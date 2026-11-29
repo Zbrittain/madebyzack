@@ -1099,7 +1099,7 @@
        "needs": [],
        "note": "",
        "group": "",
-       "overview": "Forms of attack"
+       "overview": "Malware"
       },
       {
        "slug": "social-engineering",
@@ -1110,7 +1110,7 @@
        "needs": [],
        "note": "Spot the phishing email",
        "group": "",
-       "overview": "Forms of attack"
+       "overview": "Social engineering"
       },
       {
        "slug": "brute-force",
@@ -1121,7 +1121,7 @@
        "needs": [],
        "note": "",
        "group": "",
-       "overview": "Forms of attack"
+       "overview": "Brute-force attacks"
       },
       {
        "slug": "denial-of-service",
@@ -1134,7 +1134,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Forms of attack"
+       "overview": "Denial of service"
       },
       {
        "slug": "data-interception",
@@ -1147,7 +1147,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Forms of attack"
+       "overview": "Data interception and theft"
       },
       {
        "slug": "sql-injection",
@@ -1160,7 +1160,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Forms of attack"
+       "overview": "SQL injection"
       }
      ],
      "summary": "The ways systems are attacked."
@@ -1178,7 +1178,7 @@
        "needs": [],
        "note": "",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "Penetration testing"
       },
       {
        "slug": "anti-malware",
@@ -1191,7 +1191,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "Anti-malware and firewalls"
       },
       {
        "slug": "firewalls",
@@ -1202,7 +1202,7 @@
        "needs": [],
        "note": "",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "Anti-malware and firewalls"
       },
       {
        "slug": "user-access-levels",
@@ -1213,7 +1213,7 @@
        "needs": [],
        "note": "",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "User access levels"
       },
       {
        "slug": "passwords",
@@ -1226,7 +1226,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "Passwords"
       },
       {
        "shared": "networks/encryption"
@@ -1240,7 +1240,7 @@
        "needs": [],
        "note": "",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "Physical security"
       },
       {
        "slug": "attacks-and-defences",
@@ -1259,7 +1259,7 @@
        ],
        "note": "A round-up of 1.4",
        "group": "",
-       "overview": "Prevention methods"
+       "overview": "Match the attack to the defence"
       }
      ],
      "summary": "How to stop those attacks."

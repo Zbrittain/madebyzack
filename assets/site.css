@@ -795,3 +795,39 @@ svg.dia .smp{fill:var(--k-quiz)}
 .cell i{font-style:normal;color:var(--muted);margin-right:8px}
 .reg.on,.unit.on,.cell.on{border-color:var(--accent);background:var(--accent-soft)}
 .cpustep .stepcaps{margin-top:12px}
+/* ---- 1.4 security pieces ---------------------------------------------- */
+.minih{font-size:1rem;margin:18px 0 8px}
+.mwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin:12px 0}
+.mw{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.mw h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.05rem}
+.mw dl{margin:0;display:flex;flex-direction:column;gap:2px}
+.mw dt{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.mw dd{margin:0;font-size:.95rem;line-height:1.4}
+ul.pc.gets li{display:flex;align-items:center;gap:10px}
+ul.steps3{margin:0 0 8px;padding-left:1.2em}
+.mailbox{padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:.98rem}
+.mailbox p{margin:0 0 .6em}
+.mailbox p:last-child{margin:0}
+.mhead{font-size:.9rem;color:var(--muted)}
+.mhead .ml{font-weight:600}
+.mailx .hs{cursor:pointer;border-radius:6px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px dashed var(--k-quiz);color:var(--fg)}
+.mailx .hs:hover,.mailx .hs:focus-visible{background:var(--k-quiz-soft)}
+.mailx .hs.seen{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.mailx .hs.sel{outline:2px solid var(--bad);outline-offset:1px}
+svg.dia .floodl line{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:6 5;stroke-linecap:round}
+svg.dia .si.bad{color:var(--bad)}
+.crkin{width:100%;font:inherit;font-family:var(--f-mono);font-size:1.1rem;min-height:46px;padding:6px 12px;margin:0 0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.sqlform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.sqlform input{font-family:var(--f-mono)}
+.tick{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-weight:500;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--accent)}
+.sqlq{margin:0;padding:12px 14px;border-radius:10px;background:var(--bg);font-family:var(--f-mono);font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.sqlq mark{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 2px}
+.task.bad{background:var(--bad-soft)}
+.czstrip{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 12px}
+.czstrip span{display:flex;flex-direction:column;align-items:center;width:1.7rem;padding:2px 0;border-radius:6px;background:var(--bg);font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.czstrip b{color:var(--muted);font-weight:500}
+.czout,.czback{font-family:var(--f-mono);font-size:1.15rem;letter-spacing:.06em;padding:8px 12px;border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
+.czout{color:var(--bad)}
+ul.pc.gets li::before{display:none}
+.sorter .sbtns{flex-wrap:wrap}.sorter .sbtns button{flex:1 1 auto;padding:0 10px}
