@@ -133,6 +133,14 @@
      "0 for 1,1."
     ],
     "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Identify the logic gate that has this truth table.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>Q</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></figure>",
+    "ms": [
+     "OR"
+    ],
+    "guide": ""
    }
   ],
   "x": ""
@@ -143,7 +151,8 @@
    "Work through a diagram <b>from left to right</b>.",
    "Write the expression with brackets to show what happens first, e.g. <span class=\"mono\">P = (A AND B) OR NOT C</span>.",
    "In the truth table, add a column for each gate's output before the final column.",
-   "OCR will use up to 3 inputs and two levels of gates."
+   "Brackets matter: <span class=\"mono\">NOT (A AND B)</span> is not the same as <span class=\"mono\">NOT A AND B</span>.",
+   "Exam circuits usually have up to 3 inputs."
   ],
   "k": [
    [
@@ -175,6 +184,24 @@
      "P = 1, 0 for A = 1, B = 1."
     ],
     "guide": "1 mark per pair of rows"
+   },
+   {
+    "marks": 2,
+    "q": "Draw a logic diagram for <span class=\"mono\">P = NOT (A AND B)</span>.",
+    "ms": [
+     "An AND gate with inputs A and B.",
+     "Its output goes into a NOT gate, whose output is labelled P."
+    ],
+    "guide": "Shapes must be recognisable."
+   },
+   {
+    "marks": 2,
+    "q": "Explain why <span class=\"mono\">NOT (A AND B)</span> and <span class=\"mono\">NOT A AND B</span> give different outputs.",
+    "ms": [
+     "In NOT (A AND B), the AND is done first and its output is flipped.",
+     "In NOT A AND B, only A is flipped before the AND, e.g. A = 0, B = 0 gives 1 and 0."
+    ],
+    "guide": "Allow a correct example row for the second mark."
    }
   ],
   "x": "<p><b>Example:</b> <span class=\"mono\">P = (A AND B) OR NOT C</span></p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>NOT C</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table></figure>"
@@ -182,8 +209,9 @@
  "boolean-logic/logic-problems": {
   "p": [
    "Exam questions describe a real situation and ask you to write the logic.",
-   "Look for the words <b>and</b>, <b>or</b> and <b>not</b> in the question.",
+   "Look for the words <b>and</b>, <b>or</b> and <b>not</b>. <b>Either … or</b> means OR, and <b>but not</b> means AND NOT.",
    "Give each input a letter, e.g. D = door open, S = alarm set.",
+   "Put brackets round the part that must be worked out first.",
    "Example: an alarm sounds if the door is open AND the alarm is set: <span class=\"mono\">A = D AND S</span>."
   ],
   "k": [
@@ -218,6 +246,16 @@
     "ms": [
      "W = 0 for both rows where E = 0.",
      "W = 1 only when E = 1 and B = 0; 0 when E = 1 and B = 1."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "A school door (D) opens if a valid card is tapped (C) and the school is not in lockdown (L), or if the office presses the override button (T). Write a logic expression for D.",
+    "ms": [
+     "C AND NOT L",
+     "in brackets / done first…",
+     "… OR T, so D = (C AND NOT L) OR T"
     ],
     "guide": ""
    }

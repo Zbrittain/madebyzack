@@ -2337,7 +2337,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "The three gates"
+       "overview": "Truth tables"
       },
       {
        "slug": "combining-gates",
@@ -2364,7 +2364,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Combining gates"
+       "overview": "Logic in real situations"
       }
      ],
      "summary": "AND, OR and NOT gates, truth tables and logic diagrams."
