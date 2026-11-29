@@ -1,0 +1,35 @@
+<section class="step">
+  <h2><span class="n">1</span> Learn</h2>
+  <ul class="keypoints">
+    <li>Binary uses only <b>0</b> and <b>1</b>. Denary is the normal number system, using 0 to 9.</li>
+    <li>Each binary column has a value. From the right they go <b>1, 2, 4, 8, 16, 32, 64, 128</b>. Each one doubles.</li>
+    <li>To convert, <b>add up the column values that have a 1</b> under them.</li>
+    <li>The left-most bit is the <b>most significant bit</b> (biggest value). The right-most is the <b>least significant bit</b>.</li>
+  </ul>
+  <p class="muted">Example: 00001101 has 1s under 8, 4 and 1. So 8 + 4 + 1 = <b>13</b>.</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span> Try</h2>
+  <p>Tap the boxes to switch bits on and off.</p>
+  <div data-binary data-targets="5,12,33,200"></div>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span> Check</h2>
+  <div class="q" data-answer="10" data-hint="Look for the 1s: they sit under 8 and 2.">
+    <p>What is 00001010 in denary?</p>
+    <div class="opts"><button>8</button><button>10</button><button>12</button><button>1010</button></div>
+    <p class="fb" aria-live="polite"></p>
+  </div>
+  <div class="q" data-answer="255" data-hint="Add every column: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1.">
+    <p>What is the biggest number 8 bits can hold?</p>
+    <div class="opts"><button>128</button><button>256</button><button>255</button><button>99</button></div>
+    <p class="fb" aria-live="polite"></p>
+  </div>
+  <div class="q" data-answer="The left-most bit" data-hint="The most significant bit is the one worth the most.">
+    <p>Which bit is the most significant bit?</p>
+    <div class="opts"><button>The left-most bit</button><button>The right-most bit</button><button>The middle bit</button></div>
+    <p class="fb" aria-live="polite"></p>
+  </div>
+</section>
