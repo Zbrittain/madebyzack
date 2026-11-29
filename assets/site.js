@@ -509,3 +509,253 @@ document.addEventListener("click", function (ev) {
   slot.appendChild(a);
   slot.hidden = false;
 })();
+
+// ---- Interactive diagrams -------------------------------------------------
+function mbzIcon(d) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; }
+var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12h14M13 6l6 6-6 6"/>', MBZ_AGAIN = '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>';
+
+// Step-through diagram: <div data-stepper> with an svg whose parts have data-at="1 2" (highlighted on
+// those steps) or data-from="3" (appear from step 3), a list of captions <ol class="stepcaps">,
+// and optional moving dots <circle class="pkt" data-path="1:x,y 2:x,y">.
+(function () {
+  document.querySelectorAll("[data-stepper]").forEach(function (box) {
+    var caps = box.querySelectorAll(".stepcaps > li"), n = caps.length, cur = 1;
+    caps.forEach(function (li, i) { li.setAttribute("data-n", i + 1); li.innerHTML = "<span>" + li.innerHTML + "</span>"; });
+    var bar = document.createElement("div");
+    bar.className = "stepbar";
+    bar.innerHTML = '<button type="button" class="stepbtn" data-go="-1">' + mbzIcon(MBZ_LEFT) + '<span>Back</span></button>' +
+      '<span class="stepcount" aria-live="polite"></span>' +
+      '<button type="button" class="stepbtn main" data-go="1"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + "</button>";
+    box.appendChild(bar);
+    var back = bar.querySelector('[data-go="-1"]'), next = bar.querySelector('[data-go="1"]'), count = bar.querySelector(".stepcount");
+    function has(list, k) { return (" " + list + " ").indexOf(" " + k + " ") > -1; }
+    function show() {
+      caps.forEach(function (li, i) { li.hidden = i !== cur - 1; });
+      box.querySelectorAll("[data-at]").forEach(function (el) { el.classList.toggle("on", has(el.getAttribute("data-at"), cur)); });
+      box.querySelectorAll("[data-from]").forEach(function (el) { el.classList.toggle("notyet", cur < +el.getAttribute("data-from")); });
+      box.querySelectorAll("[data-path]").forEach(function (el) {
+        var spots = {}, last = null;
+        el.getAttribute("data-path").split(" ").forEach(function (p) { var a = p.split(":"); spots[a[0]] = a[1]; });
+        for (var s = 1; s <= cur; s++) if (spots[s]) last = spots[s];
+        if (!last) return;
+        var xy = last.split(",");
+        el.style.transform = "translate(" + xy[0] + "px," + xy[1] + "px)";
+      });
+      count.textContent = "Step " + cur + " of " + n;
+      back.disabled = cur === 1;
+      next.innerHTML = cur === n ? mbzIcon(MBZ_AGAIN) + "<span>Start again</span>" : "<span>Next</span>" + mbzIcon(MBZ_RIGHT);
+    }
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b || b.disabled) return;
+      cur = +b.getAttribute("data-go") > 0 ? (cur === n ? 1 : cur + 1) : Math.max(1, cur - 1);
+      show();
+    });
+    show();
+  });
+})();
+
+// Tap to explore: <div data-explore> svg parts <g class="hs" data-key="switch" aria-label="Switch">,
+// and panels <div class="hsinfo" data-for="switch">. data-for="" is shown before anything is picked.
+(function () {
+  document.querySelectorAll("[data-explore]").forEach(function (box) {
+    var parts = box.querySelectorAll(".hs"), seen = {}, total = 0;
+    var keys = {};
+    parts.forEach(function (g) { keys[g.getAttribute("data-key")] = 1; g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); });
+    total = Object.keys(keys).length;
+    var tally = box.querySelector(".hstally");
+    function pick(k) {
+      parts.forEach(function (g) { var on = g.getAttribute("data-key") === k; g.classList.toggle("sel", on); g.setAttribute("aria-pressed", on ? "true" : "false"); });
+      box.querySelectorAll(".hsinfo").forEach(function (p) { p.hidden = p.getAttribute("data-for") !== k; });
+      if (k) { seen[k] = 1; parts.forEach(function (g) { if (seen[g.getAttribute("data-key")]) g.classList.add("seen"); }); }
+      if (tally) tally.textContent = Object.keys(seen).length === total ? "You've found all " + total + ". Nice work." : Object.keys(seen).length + " of " + total + " found";
+    }
+    parts.forEach(function (g) {
+      g.addEventListener("click", function () { pick(g.getAttribute("data-key")); });
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(g.getAttribute("data-key")); } });
+    });
+    pick("");
+  });
+})();
+
+// Sort it: <div data-sort data-opts="LAN|WAN"><ul><li data-a="LAN" data-why="...">label</li>..</ul></div>
+(function () {
+  document.querySelectorAll("[data-sort]").forEach(function (box) {
+    var opts = box.getAttribute("data-opts").split("|"), items = box.querySelectorAll("li[data-a]");
+    var score = document.createElement("p");
+    score.className = "sortscore";
+    score.setAttribute("aria-live", "polite");
+    box.appendChild(score);
+    function tally() {
+      var done = box.querySelectorAll("li.right, li.wrong").length, right = box.querySelectorAll("li.right").length;
+      score.innerHTML = done < items.length ? done + " of " + items.length + " done" :
+        "<b>" + right + " out of " + items.length + "</b>" + (right === items.length ? ". All correct!" : ". Check the ones in red, then try again.") +
+        ' <button type="button" class="stepbtn again">' + mbzIcon(MBZ_AGAIN) + "<span>Try again</span></button>";
+    }
+    items.forEach(function (li) {
+      var label = li.innerHTML;
+      li.innerHTML = '<span class="sl">' + label + '</span><span class="sbtns">' +
+        opts.map(function (o) { return '<button type="button" data-o="' + o + '">' + o + "</button>"; }).join("") +
+        '</span><span class="sfb"></span>';
+      li.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-o]");
+        if (!b || li.classList.contains("right") || li.classList.contains("wrong")) return;
+        var ok = b.getAttribute("data-o") === li.getAttribute("data-a");
+        li.classList.add(ok ? "right" : "wrong");
+        b.classList.add("picked");
+        li.querySelectorAll("button[data-o]").forEach(function (x) { x.disabled = true; if (x.getAttribute("data-o") === li.getAttribute("data-a")) x.classList.add("answer"); });
+        li.querySelector(".sfb").textContent = (ok ? "Yes! " : "Not quite. It's a " + li.getAttribute("data-a") + ". ") + (li.getAttribute("data-why") || "");
+        tally();
+      });
+    });
+    box.addEventListener("click", function (ev) {
+      if (!ev.target.closest(".again")) return;
+      items.forEach(function (li) {
+        li.classList.remove("right", "wrong");
+        li.querySelector(".sfb").textContent = "";
+        li.querySelectorAll("button[data-o]").forEach(function (x) { x.disabled = false; x.classList.remove("picked", "answer"); });
+      });
+      tally();
+    });
+    tally();
+  });
+})();
+
+// Tap to reveal: <button class="reveal"><span class="rq">question</span><span class="ra">answer</span></button>
+(function () {
+  document.querySelectorAll(".reveal").forEach(function (b) {
+    b.setAttribute("aria-expanded", "false");
+    var hint = document.createElement("span");
+    hint.className = "rhint";
+    hint.textContent = "Tap to see";
+    b.insertBefore(hint, b.querySelector(".ra"));
+    b.addEventListener("click", function () { b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
+  });
+})();
+
+// Network speed simulator: <div data-speed></div>
+(function () {
+  document.querySelectorAll("[data-speed]").forEach(function (box, n) {
+    var id = "spd" + n;
+    var BW = [[10, "10 Mbps"], [100, "100 Mbps"], [1000, "1 Gbps"]];
+    var LINK = [[1, "Cable"], [0.55, "Wi-Fi, same room"], [0.2, "Wi-Fi, through walls"]];
+    function seg(name, list, def) {
+      return '<div class="seg" role="radiogroup">' + list.map(function (o, i) {
+        return '<label><input type="radio" name="' + id + name + '" value="' + i + '"' + (i === def ? " checked" : "") + "><span>" + o[1] + "</span></label>";
+      }).join("") + "</div>";
+    }
+    box.innerHTML =
+      '<div class="spdctl"><div class="spdrow"><span class="spdl">Bandwidth of the connection</span>' + seg("b", BW, 1) + "</div>" +
+      '<div class="spdrow"><span class="spdl">How the device connects</span>' + seg("l", LINK, 0) + "</div>" +
+      '<div class="spdrow"><label class="spdl" for="' + id + 'd">Devices sharing it: <b class="spdn">4</b></label>' +
+      '<input type="range" id="' + id + 'd" min="1" max="30" value="4"></div></div>' +
+      '<div class="spdout" aria-live="polite"><div class="spdpic"></div>' +
+      '<div class="spdnums"><div><span class="spdbig"></span><span class="muted small">for each device</span></div>' +
+      '<div><span class="spdbig spdt"></span><span class="muted small">to download a 5 GB game</span></div></div>' +
+      '<div class="meter"><span></span></div><div class="spdwhy"></div></div>';
+    var range = box.querySelector("input[type=range]");
+    function val(name) { var c = box.querySelector('input[name="' + id + name + '"]:checked'); return +c.value; }
+    function fmtTime(s) {
+      if (s < 60) return Math.max(1, Math.round(s)) + " seconds";
+      if (s < 3600) { var m = Math.round(s / 60); return m + (m === 1 ? " minute" : " minutes"); }
+      var h = s / 3600; return (h < 10 ? Math.round(h * 10) / 10 : Math.round(h)) + " hours";
+    }
+    function draw() {
+      var bw = BW[val("b")][0], link = LINK[val("l")][0], dev = +range.value;
+      var per = bw / dev * link * (dev > 10 ? 0.85 : 1);   // more devices also means more collisions
+      box.querySelector(".spdn").textContent = dev;
+      box.querySelector(".spdbig").textContent = (per >= 10 ? Math.round(per) : Math.round(per * 10) / 10) + " Mbps";
+      box.querySelector(".spdt").textContent = fmtTime(40000 / per);
+      var pct = Math.max(4, Math.min(100, Math.log10(per * 10) / Math.log10(10000) * 100));
+      var meter = box.querySelector(".meter span");
+      meter.style.width = pct + "%";
+      meter.className = per >= 20 ? "fast" : per >= 5 ? "ok" : "slow";
+      meter.textContent = per >= 20 ? "Fast" : per >= 5 ? "OK" : "Slow";
+      var why = [];
+      if (dev >= 8) why.push("Lots of devices share the bandwidth");
+      if (bw === 10) why.push("Low bandwidth: little data per second");
+      if (link < 1) why.push(link < 0.5 ? "Walls and distance weaken the Wi-Fi (interference)" : "Wi-Fi is slower than a cable");
+      box.querySelector(".spdwhy").innerHTML = '<ul class="pc">' + (why.length ? why.map(function (w) { return '<li class="con">' + w + "</li>"; }).join("") :
+        '<li class="pro">Plenty of bandwidth, few devices and a cable</li>') + "</ul>";
+      // picture: one pipe, split between the devices
+      var w = 320, h = 120, pipeH = bw === 10 ? 12 : bw === 100 ? 26 : 44, cx = 120, out = "";
+      var show = Math.min(dev, 12), gap = (h - 20) / Math.max(1, show - 1);
+      out += '<rect class="pipe" x="8" y="' + (h / 2 - pipeH / 2) + '" width="' + (cx - 8) + '" height="' + pipeH + '" rx="' + Math.min(8, pipeH / 2) + '"/>';
+      for (var i = 0; i < show; i++) {
+        var y = show === 1 ? h / 2 : 10 + i * gap;
+        var sw = Math.max(1.5, pipeH / show * link);
+        out += '<path class="strm ' + (per >= 20 ? "fast" : per >= 5 ? "ok" : "slow") + '" d="M' + cx + " " + h / 2 + " C " + (cx + 60) + " " + h / 2 + ", " + (cx + 80) + " " + y + ", " + (w - 40) + " " + y + '" stroke-width="' + sw + '"' + (link < 1 ? ' stroke-dasharray="' + (link < 0.5 ? "3 6" : "8 4") + '"' : "") + "/>";
+        out += '<circle class="devdot" cx="' + (w - 28) + '" cy="' + y + '" r="' + (show > 8 ? 5 : 8) + '"/>';
+      }
+      if (dev > show) out += '<text x="' + (w - 28) + '" y="' + (h + 14) + '" text-anchor="middle" class="mut" font-size="12">+' + (dev - show) + " more</text>";
+      out += '<text x="' + (cx / 2 + 4) + '" y="' + (h / 2 + pipeH / 2 + 18) + '" text-anchor="middle" class="mut" font-size="12">' + BW[val("b")][1] + "</text>";
+      box.querySelector(".spdpic").innerHTML = '<svg class="dia" viewBox="0 0 ' + w + " " + (h + 22) + '" role="img" aria-label="' + dev + ' devices sharing a ' + BW[val("b")][1] + ' connection">' + out + "</svg>";
+    }
+    box.addEventListener("input", draw);
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// Break the network: <div data-topo> svg with nodes <g class="nd" data-id="sw" aria-label="Switch"> and
+// cables <g class="ln" data-a="sw" data-b="pc1" aria-label="..."><line class="hit"/><line class="wire"/></g>.
+// Tap to break or fix. Devices cut off from the rest go grey.
+(function () {
+  document.querySelectorAll("[data-topo]").forEach(function (box) {
+    var nodes = box.querySelectorAll(".nd"), links = box.querySelectorAll(".ln"), status = box.querySelector(".topostatus");
+    var hub = box.getAttribute("data-hub");
+    [].forEach.call(nodes, function (el) { el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); });
+    [].forEach.call(links, function (el) { el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); });
+    function update() {
+      var ok = {}, adj = {}, devs = [];
+      nodes.forEach(function (el) { var id = el.getAttribute("data-id"); ok[id] = !el.classList.contains("broken"); adj[id] = []; if (id !== hub) devs.push(id); });
+      links.forEach(function (el) {
+        if (el.classList.contains("broken")) return;
+        var a = el.getAttribute("data-a"), b = el.getAttribute("data-b");
+        if (ok[a] && ok[b]) { adj[a].push(b); adj[b].push(a); }
+      });
+      // biggest group of working devices that can reach each other
+      var comp = {}, best = [], c = 0;
+      devs.forEach(function (d) {
+        if (comp[d] != null || !ok[d]) return;
+        var stack = [d], members = []; comp[d] = c;
+        while (stack.length) { var x = stack.pop(); if (x !== hub) members.push(x); adj[x].forEach(function (y) { if (comp[y] == null) { comp[y] = c; stack.push(y); } }); }
+        if (members.length > best.length) best = members;
+        c++;
+      });
+      if (best.length < 2) best = [];
+      var cut = 0;
+      nodes.forEach(function (el) {
+        var id = el.getAttribute("data-id"), off = id !== hub && best.indexOf(id) < 0;
+        el.classList.toggle("off", off && ok[id]);
+        if (off) cut++;
+      });
+      links.forEach(function (el) {
+        var a = el.getAttribute("data-a"), b = el.getAttribute("data-b");
+        var live = !el.classList.contains("broken") && ok[a] && ok[b] && (best.indexOf(a) > -1 || a === hub) && (best.indexOf(b) > -1 || b === hub);
+        el.classList.toggle("dead", !live);
+      });
+      var anyBroken = box.querySelectorAll(".broken").length;
+      var hubDown = hub && !ok[hub];
+      var down = devs.filter(function (d) { return !ok[d]; }).length, cutOff = cut - down;
+      status.className = "topostatus " + (cutOff === 0 && !hubDown ? "good" : best.length ? "part" : "bad");
+      status.innerHTML = !anyBroken ? "Everything is working. Tap a cable or a device to break it." :
+        hubDown ? "<b>The switch has failed.</b> No device can reach any other." :
+        !best.length ? "<b>Nothing can connect.</b>" :
+        cutOff === 0 && down === 0 ? "<b>Still working!</b> Data takes another route." :
+        cutOff === 0 ? "The broken device is down, but <b>everything else still works.</b>" :
+        "<b>" + cutOff + (cutOff === 1 ? " device is" : " devices are") + " cut off.</b> The rest still work.";
+    }
+    function toggle(el) { el.classList.toggle("broken"); el.setAttribute("aria-pressed", el.classList.contains("broken") ? "true" : "false"); update(); }
+    box.addEventListener("click", function (ev) {
+      var el = ev.target.closest(".nd, .ln");
+      if (el && box.contains(el)) toggle(el);
+      if (ev.target.closest(".toporeset")) { box.querySelectorAll(".broken").forEach(function (x) { x.classList.remove("broken"); x.setAttribute("aria-pressed", "false"); }); update(); }
+    });
+    box.addEventListener("keydown", function (ev) {
+      var el = ev.target.closest(".nd, .ln");
+      if (el && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toggle(el); }
+    });
+    update();
+  });
+})();
