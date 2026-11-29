@@ -1238,3 +1238,297 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
     draw();
   });
 })();
+
+// ---- Logic gates (2.4): switches, bulbs, live circuits and truth tables ----
+// mbzLogic("(A OR B) AND NOT C") gives a function: f({A: 1, B: 0, C: 1}) is 0 or 1.
+function mbzLogic(src) {
+  var t = String(src).replace(/[()]/g, " $& ").trim().split(/\s+/), i = 0;
+  function join(op, x, y) { return op === "AND" ? function (v) { return x(v) & y(v); } : function (v) { return x(v) | y(v); }; }
+  function or() { var a = and(); while (t[i] === "OR") { i++; a = join("OR", a, and()); } return a; }
+  function and() { var a = not(); while (t[i] === "AND") { i++; a = join("AND", a, not()); } return a; }
+  function not() { if (t[i] === "NOT") { i++; var a = not(); return function (v) { return 1 - a(v); }; } return atom(); }
+  function atom() { var w = t[i++]; if (w === "(") { var e = or(); i++; return e; } return function (v) { return v[w] ? 1 : 0; }; }
+  return or();
+}
+function mbzLogicNames(src) {
+  var seen = [];
+  String(src).replace(/\b[A-Z]\b/g, function (m) { if (seen.indexOf(m) < 0) seen.push(m); });
+  return seen;
+}
+
+// Live circuit: <div class="sim logic" data-logic="(A AND B) OR NOT C" data-out="P" data-cols="A AND B|NOT C" data-table="find">
+// with an svg.lgc whose parts say what they carry: wires <path class="lw" data-w="A AND B">, gate bodies
+// <path class="gt" data-w="...">, numbers <text class="lv" data-w="...">, switches <g class="lsw" data-in="A">
+// and the output <g class="lamp bulb|bell" data-w="...">. Switches and lamps are drawn here.
+// data-in="S:Smoke|H:Heat" names the inputs (and their order). data-table: show (default), find (rows appear
+// as you find them) or none. data-pick="AND|OR|NOT" draws one gate at a time with a picker instead.
+// data-walk adds a step-through exam answer: captions in <ol class="walkcaps">, parts with data-from="2"
+// appear from that step and data-at="1 2" are highlighted on those steps; then the truth table fills row by row.
+(function () {
+  var PLAY = '<path d="M8 5l11 7-11 7z"/>', PAUSE = '<path d="M8 5v14M16 5v14"/>';
+  function swGlyph(name, label) {
+    return '<rect class="hit" x="-30" y="-20" width="82" height="' + (label ? 54 : 40) + '" rx="10"/>' +
+      '<rect class="swb" x="0" y="-13" width="46" height="26" rx="13"/><circle class="swk" cx="13" cy="0" r="9"/>' +
+      '<text class="swn" x="-9" y="6" text-anchor="end">' + name + "</text>" +
+      (label ? '<text class="swl" x="23" y="31" text-anchor="middle">' + label + "</text>" : "");
+  }
+  var LAMP = {
+    bulb: '<circle class="glow" cx="8" cy="-24" r="25"/><path class="rays" d="M8 -52v-7M28 -44l5-5M-12 -44l-5-5M36 -24h7M-20 -24h-7"/>' +
+      '<path class="glass" d="M2 -5 L1 -11 A15 15 0 1 1 15 -11 L14 -5 Z"/><rect class="base" x="0" y="-5" width="16" height="11" rx="2"/>',
+    bell: '<path class="waves" d="M33 -13a13 13 0 0 1 0 16M39 -19a21 21 0 0 1 0 28"/>' +
+      '<g class="bellb"><path class="glass" d="M0 7 H26 L23 2 V-6 A10 10 0 0 0 3 -6 V2 Z"/><circle class="base" cx="13" cy="11" r="3.2"/></g>'
+  };
+  function wire(w, d) { return '<path class="lw" data-w="' + w + '" d="' + d + '"/>'; }
+  function num(w, x, y) { return '<text class="lv" data-w="' + w + '" x="' + x + '" y="' + y + '">0</text>'; }
+  var GATES = {
+    AND: { expr: "A AND B", rule: "AND needs both inputs to be 1",
+      svg: wire("A", "M82 50 H155") + wire("B", "M82 100 H155") + wire("A AND B", "M214 75 H272") +
+        '<path class="gt" data-w="A AND B" d="M150 40 H179 A35 35 0 0 1 179 110 H150 Z"/><text class="gn" x="174" y="80" text-anchor="middle">AND</text>' },
+    OR: { expr: "A OR B", rule: "OR needs at least one input to be 1",
+      svg: wire("A", "M82 50 H152") + wire("B", "M82 100 H152") + wire("A OR B", "M219 75 H272") +
+        '<path class="gt" data-w="A OR B" d="M142 40 Q204 40 220 75 Q204 110 142 110 Q160 75 142 40 Z"/><text class="gn" x="180" y="80" text-anchor="middle">OR</text>' },
+    NOT: { expr: "NOT A", rule: "NOT flips it",
+      svg: wire("A", "M82 75 H152") + wire("NOT A", "M216 75 H272") +
+        '<path class="gt" data-w="NOT A" d="M150 47 L204 75 L150 103 Z"/><circle class="gt" data-w="NOT A" cx="210" cy="75" r="6"/><text class="gn" x="168" y="79" text-anchor="middle" style="font-size:10px">NOT</text>' }
+  };
+  function gateSvg(g) {
+    var two = g !== "NOT";
+    return '<svg class="dia lgc" viewBox="0 0 340 150" role="img" aria-label="' + g + ' gate with ' + (two ? "switches A and B" : "switch A") + ' and a bulb">' + GATES[g].svg +
+      (two ? num("A", 112, 42) + num("B", 112, 92) + '<g class="lsw" data-in="A" transform="translate(36 50)"></g><g class="lsw" data-in="B" transform="translate(36 100)"></g>'
+           : num("A", 112, 67) + '<g class="lsw" data-in="A" transform="translate(36 75)"></g>') +
+      num(GATES[g].expr, 238, 67) + '<g class="lamp bulb" data-w="' + GATES[g].expr + '" transform="translate(272 75)"></g>' +
+      '<text class="swl" x="282" y="104" text-anchor="middle">Bulb</text></svg>';
+  }
+  function has(list, k) { return (" " + list + " ").indexOf(" " + k + " ") > -1; }
+
+  document.querySelectorAll("[data-logic]").forEach(function (box, n) {
+    var pick = box.getAttribute("data-pick"), out = box.getAttribute("data-out") || "Q";
+    var labels = {}, order = [];
+    (box.getAttribute("data-in") || "").split("|").forEach(function (p) { if (!p) return; var a = p.split(":"); order.push(a[0]); labels[a[0]] = a[1] || ""; });
+    var mode = box.getAttribute("data-table") || "show";
+    var onText = box.getAttribute("data-on") || "The bulb is on.", offText = box.getAttribute("data-off") || "The bulb is off.";
+    var expr, names, cols, total, stage, gate = null, vals = {}, found = {}, cache = {};
+    var caps = [].map.call(box.querySelectorAll(".walkcaps > li"), function (li) { return li.innerHTML; });
+    var walk = box.hasAttribute("data-walk") && caps.length, step = 0, timer = null;
+    var k = caps.length, tableFrom = +box.getAttribute("data-table-from") || k;
+    var nSteps = 0;
+
+    if (pick) {
+      var gl = pick.split("|");
+      box.insertAdjacentHTML("afterbegin", '<p class="spdl">Pick a gate</p>' + mbzSeg("lg" + n, gl.map(function (g) { return [g, g]; }), 0) + '<div class="lstage"></div>');
+      stage = box.querySelector(".lstage");
+    } else {
+      stage = box;
+    }
+    box.insertAdjacentHTML("beforeend", '<p class="lsay" aria-live="polite"></p>' + (mode === "none" ? "" : '<div class="ltab"></div>') +
+      '<p class="lfound task" hidden></p>' +
+      (walk ? '<div class="stepbar lwalkbar"><button type="button" class="stepbtn" data-go="-1">' + mbzIcon(MBZ_LEFT) + '<span>Back</span></button>' +
+        '<button type="button" class="stepbtn lplay">' + mbzIcon(PLAY) + '<span>Play the answer</span></button><span class="stepcount"></span>' +
+        '<button type="button" class="stepbtn main" data-go="1"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>" : ""));
+    var say = box.querySelector(".lsay"), tab = box.querySelector(".ltab"), fnd = box.querySelector(".lfound");
+
+    function val(src) { if (!cache[src]) cache[src] = mbzLogic(src); return cache[src](vals); }
+    function rowOf() { return names.reduce(function (r, nm) { return r * 2 + (vals[nm] ? 1 : 0); }, 0); }
+    function rowVals(r) { var v = {}; names.forEach(function (nm, i) { v[nm] = (r >> (names.length - 1 - i)) & 1; }); return v; }
+    function at(r, src) { var keep = vals; vals = rowVals(r); var x = val(src); vals = keep; return x; }
+
+    function setup(src) {
+      expr = src; cache = {};
+      names = order.length ? order : mbzLogicNames(expr);
+      cols = pick ? [] : (box.getAttribute("data-cols") || "").split("|").filter(Boolean);
+      total = 1 << names.length;
+      names.forEach(function (nm) { vals[nm] = vals[nm] ? 1 : 0; });
+      found = {}; found[rowOf()] = 1;
+      if (pick) stage.innerHTML = gateSvg(gate);
+      stage.querySelectorAll(".lsw").forEach(function (g) {
+        var nm = g.getAttribute("data-in");
+        g.innerHTML = swGlyph(nm, labels[nm]);
+        g.setAttribute("role", "switch"); g.setAttribute("tabindex", "0");
+        g.setAttribute("aria-label", (labels[nm] ? labels[nm] + " (" + nm + ")" : "Switch " + nm));
+      });
+      stage.querySelectorAll(".lamp").forEach(function (g) {
+        var bell = g.classList.contains("bell");
+        g.innerHTML = '<g transform="scale(' + (bell ? 1.3 : 1.2) + ')">' + LAMP[bell ? "bell" : "bulb"] + "</g>";
+      });
+      nSteps = walk ? k + total + 1 : 0;
+    }
+
+    function subst() {
+      var s = expr;
+      cols.forEach(function (c) { var v = String(val(c)); s = s.split("(" + c + ")").join(v).split(c).join(v); });
+      return s.replace(/\b[A-Z]\b/g, function (m) { return m in vals ? vals[m] : m; });
+    }
+    function live() {
+      var v = val(expr);
+      if (gate) {
+        var ins = names.map(function (nm) { return nm + " is " + vals[nm]; }).join(" and ");
+        return ins + ". " + GATES[gate].rule + ", so the output is " + v + " and the bulb is " + (v ? "on." : "off.");
+      }
+      var parts = cols.map(function (c) { return c + " = " + val(c); });
+      return (parts.length ? parts.join(" and ") + ", so " : "") + out + " = " + subst() + " = " + v + ". " + (v ? onText : offText);
+    }
+
+    function table(curRow, filled, fresh) {
+      if (!tab) return;
+      var heads = names.concat(cols, [out]);
+      tab.innerHTML = '<table class="tbl ltt"><thead><tr>' + heads.map(function (h, i) {
+        return "<th" + (i >= names.length && i < heads.length - 1 ? ' class="mid"' : "") + ">" + h + "</th>";
+      }).join("") + "</tr></thead><tbody>" + Array.apply(null, Array(total)).map(function (_, r) {
+        var rv = rowVals(r), show = filled(r);
+        return '<tr data-r="' + r + '"' + (r === curRow ? ' class="cur"' : "") + ">" + names.map(function (nm) { return "<td>" + rv[nm] + "</td>"; }).join("") +
+          cols.concat([expr]).map(function (c) {
+            return "<td" + (show && r === fresh ? ' class="fresh"' : "") + ">" + (show ? at(r, c) : show === null ? "" : '<span class="unk">?</span>') + "</td>";
+          }).join("") + "</tr>";
+      }).join("") + "</tbody></table>";
+    }
+
+    function draw() {
+      stage.querySelectorAll("[data-w]").forEach(function (el) {
+        var v = val(el.getAttribute("data-w"));
+        el.classList.toggle("on", !!v);
+        if (el.classList.contains("lv")) el.textContent = v;
+      });
+      stage.querySelectorAll(".lsw").forEach(function (g) {
+        var on = !!vals[g.getAttribute("data-in")];
+        g.classList.toggle("on", on); g.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      box.querySelectorAll("[data-from]").forEach(function (el) { el.classList.toggle("notyet", step > 0 && step < +el.getAttribute("data-from")); });
+      box.querySelectorAll("[data-at]").forEach(function (el) { el.classList.toggle("on", step > 0 && has(el.getAttribute("data-at"), step)); });
+      if (step === 0) {
+        say.innerHTML = live();
+        table(rowOf(), function (r) { return mode === "show" || !!found[r]; }, -1);
+        if (tab) tab.hidden = false;
+        var got = Object.keys(found).length;
+        fnd.hidden = mode !== "find";
+        if (mode === "find") {
+          var ones = 0; for (var r = 0; r < total; r++) ones += at(r, expr);
+          fnd.classList.toggle("done", got === total);
+          fnd.innerHTML = got === total ? "<b>All " + total + " rows found.</b> " + out + " is 1 in " + ones + (ones === 1 ? " row." : " rows.") :
+            "Rows found: <b>" + got + " of " + total + "</b>. Flip the switches to find the rest.";
+        }
+      } else {
+        var row = step > k && step <= k + total ? step - k - 1 : -1, end = step === nSteps;
+        say.innerHTML = step <= k ? caps[step - 1] : end ? (box.getAttribute("data-done") || "Done.") :
+          "<b>Row " + (row + 1) + ":</b> " + names.map(function (nm) { return nm + " = " + vals[nm]; }).join(", ") + ". " + live();
+        if (tab) {
+          tab.hidden = step < tableFrom;
+          table(row, function (r) { return end || (row > -1 && r <= row) ? true : null; }, row);
+        }
+        fnd.hidden = true;
+      }
+      if (walk) {
+        var bar = box.querySelector(".lwalkbar");
+        bar.querySelector('[data-go="-1"]').hidden = step === 0;
+        bar.querySelector(".stepcount").textContent = step ? "Step " + step + " of " + nSteps : "";
+        bar.querySelector('[data-go="1"]').innerHTML = step === nSteps ? mbzIcon(MBZ_AGAIN) + "<span>Finish</span>" : "<span>Next</span>" + mbzIcon(MBZ_RIGHT);
+        if (!timer) bar.querySelector(".lplay").innerHTML = mbzIcon(PLAY) + "<span>" + (step ? "Play" : "Play the answer") + "</span>";
+      }
+    }
+
+    function goStep(s) {
+      step = s;
+      if (step > k && step <= k + total) { vals = rowVals(step - k - 1); found[step - k - 1] = 1; }
+      else if (step >= 1 && step <= k) names.forEach(function (nm) { vals[nm] = 0; });
+      if (step === nSteps) for (var r = 0; r < total; r++) found[r] = 1;
+      draw();
+    }
+    function stop() {
+      clearInterval(timer); timer = null;
+      var p = box.querySelector(".lplay");
+      if (p) p.innerHTML = mbzIcon(PLAY) + "<span>" + (step ? "Play" : "Play the answer") + "</span>";
+    }
+    function flip(nm) {
+      if (step) { stop(); step = 0; }
+      vals[nm] = vals[nm] ? 0 : 1; found[rowOf()] = 1; draw();
+    }
+
+    stage.addEventListener("click", function (ev) { var g = ev.target.closest(".lsw"); if (g) flip(g.getAttribute("data-in")); });
+    stage.addEventListener("keydown", function (ev) {
+      var g = ev.target.closest(".lsw");
+      if (g && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); flip(g.getAttribute("data-in")); }
+    });
+    if (tab) tab.addEventListener("click", function (ev) {
+      var tr = ev.target.closest("tbody tr");
+      if (!tr) return;
+      if (step) { stop(); step = 0; }
+      vals = rowVals(+tr.getAttribute("data-r")); found[rowOf()] = 1; draw();
+    });
+    if (pick) box.querySelector(".seg").addEventListener("change", function () {
+      gate = pick.split("|")[mbzPick(box, "lg" + n)]; setup(GATES[gate].expr); draw();
+    });
+    if (walk) {
+      var bar = box.querySelector(".lwalkbar");
+      bar.querySelector('[data-go="1"]').addEventListener("click", function () { stop(); goStep(step === nSteps ? 0 : step + 1); });
+      bar.querySelector('[data-go="-1"]').addEventListener("click", function () { stop(); goStep(Math.max(0, step - 1)); });
+      bar.querySelector(".lplay").addEventListener("click", function () {
+        var p = this;
+        if (timer) { stop(); return; }
+        if (step === nSteps) step = 0;
+        timer = setInterval(function () { goStep(step + 1); if (step === nSteps) stop(); }, MBZ_STILL ? 3400 : 2600);
+        p.innerHTML = mbzIcon(PAUSE) + "<span>Pause</span>";
+        goStep(step + 1);
+      });
+    }
+    if (pick) gate = pick.split("|")[0];
+    setup(pick ? GATES[gate].expr : box.getAttribute("data-logic"));
+    draw();
+  });
+})();
+
+// Fill in a truth table: <div class="sim" data-ttfill="A AND B|(A OR B) AND NOT C;A OR B;NOT C" data-out="P">.
+// Each question is an expression, then any middle columns after ";". Tap a cell to set 0 or 1, then Check.
+(function () {
+  document.querySelectorAll("[data-ttfill]").forEach(function (box, n) {
+    var qs = box.getAttribute("data-ttfill").split("|").map(function (s) { var a = s.split(";"); return { expr: a[0], cols: a.slice(1) }; });
+    var out = box.getAttribute("data-out") || "P", q;
+    box.innerHTML = (qs.length > 1 ? '<p class="spdl">Pick a question</p>' + mbzSeg("tt" + n, qs.map(function (x, i) { return [i, '<span class="mono">' + x.expr + "</span>"]; }), 0) : "") +
+      '<p class="ttx"></p><div class="ltab"></div><p class="muted small">Tap each <b>?</b> to set it to 0 or 1.</p>' +
+      '<div class="stepbar"><button type="button" class="stepbtn ttshow">Show the answer</button><button type="button" class="stepbtn main ttcheck">Check</button></div>' +
+      '<p class="task ttres" aria-live="polite" hidden></p>';
+    var tab = box.querySelector(".ltab"), res = box.querySelector(".ttres");
+    function draw() {
+      q = qs[qs.length > 1 ? mbzPick(box, "tt" + n) : 0];
+      var names = mbzLogicNames(q.expr), heads = q.cols.concat([q.expr]), total = 1 << names.length;
+      box.querySelector(".ttx").innerHTML = "Complete the truth table for <span class=\"mono\">" + out + " = " + q.expr + "</span>." +
+        (q.cols.length ? " Work out the middle columns first." : "");
+      tab.innerHTML = '<table class="tbl ltt"><thead><tr>' + names.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+        q.cols.map(function (h) { return '<th class="mid">' + h + "</th>"; }).join("") + "<th>" + out + "</th></tr></thead><tbody>" +
+        Array.apply(null, Array(total)).map(function (_, r) {
+          var v = {};
+          names.forEach(function (nm, i) { v[nm] = (r >> (names.length - 1 - i)) & 1; });
+          return "<tr>" + names.map(function (nm) { return "<td>" + v[nm] + "</td>"; }).join("") + heads.map(function (c, ci) {
+            return '<td><button type="button" class="ttc" data-a="' + mbzLogic(c)(v) + '" aria-label="Row ' + (r + 1) + ", " + (ci === heads.length - 1 ? out : c) + '">?</button></td>';
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table>";
+      res.hidden = true;
+    }
+    box.addEventListener("change", function (ev) { if (ev.target.name === "tt" + n) draw(); });
+    tab.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".ttc");
+      if (!b) return;
+      b.textContent = b.textContent === "0" ? "1" : "0";
+      b.classList.add("set"); b.classList.remove("ok", "no");
+      b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/: [01]$/, "") + ": " + b.textContent);
+      res.hidden = true;
+    });
+    box.querySelector(".ttcheck").addEventListener("click", function () {
+      var cells = tab.querySelectorAll(".ttc"), right = 0, blank = 0;
+      cells.forEach(function (b) {
+        var ok = b.textContent === b.getAttribute("data-a");
+        if (b.textContent === "?") blank++;
+        b.classList.toggle("ok", ok); b.classList.toggle("no", !ok && b.textContent !== "?");
+        right += ok ? 1 : 0;
+      });
+      res.hidden = false;
+      res.classList.toggle("done", right === cells.length);
+      res.innerHTML = right === cells.length ? "<b>All " + cells.length + " right.</b> Well done!" :
+        "<b>" + right + " of " + cells.length + " right.</b> " + (blank ? "Fill in every ? too. " : "") + "Change the red ones and check again.";
+    });
+    box.querySelector(".ttshow").addEventListener("click", function () {
+      tab.querySelectorAll(".ttc").forEach(function (b) { b.textContent = b.getAttribute("data-a"); b.classList.add("set", "ok"); b.classList.remove("no"); });
+      res.hidden = false; res.classList.remove("done");
+      res.innerHTML = "Here is the answer. Pick another question to try one yourself.";
+    });
+    draw();
+  });
+})();

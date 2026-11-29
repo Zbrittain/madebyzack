@@ -886,3 +886,67 @@ ul.tree,ul.tree ul{list-style:none;margin:0;padding-left:1.4em}
 ul.tree{padding-left:0}
 ul.tree li{display:block;margin:6px 0}
 ul.tree li > .ib{margin-right:8px;vertical-align:middle}
+/* ---- 2.4 logic gates: switches, bulbs, live circuits, truth tables ------ */
+.logic svg.lgc{display:block;width:100%;max-width:460px;height:auto;margin:4px auto 0;overflow:visible}
+.lgc .lw{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.5;transition:stroke .2s,opacity .2s}
+.lgc .lw.on{stroke:var(--accent);stroke-width:4;opacity:1}
+.lgc .gt{fill:var(--surface);stroke:var(--fg);stroke-width:2.2;transition:fill .2s,stroke .2s}
+.lgc .gt.on{fill:var(--accent-soft);stroke:var(--accent)}
+.lgc .gn{font-size:14px;font-weight:700;fill:var(--fg);pointer-events:none}
+.lgc .lv{font-family:var(--f-mono);font-size:16px;font-weight:700;fill:var(--muted);text-anchor:middle}
+.lgc .lv.on{fill:var(--accent)}
+.lgc .swl{font-size:14.5px;fill:var(--muted)}
+.lsw{cursor:pointer;outline:none}
+.lsw .hit{fill:transparent}
+.lsw .swb{fill:var(--chip);stroke:var(--muted);stroke-width:1.5;transition:fill .2s}
+.lsw .swk{fill:#fff;stroke:var(--muted);stroke-width:1.5;transition:transform .2s}
+.lsw.on .swb{fill:var(--accent);stroke:var(--accent)}
+.lsw.on .swk{transform:translateX(20px);stroke:var(--accent)}
+.lsw .swn{font-size:19px;font-weight:700;fill:var(--fg)}
+.lsw:hover .swb{stroke:var(--accent)}
+.lsw:focus-visible .hit{stroke:var(--accent);stroke-width:3}
+.lamp .glass{fill:var(--surface);stroke:var(--muted);stroke-width:2;transition:fill .2s,stroke .2s}
+.lamp .base{fill:var(--muted)}
+.lamp .glow,.lamp .rays,.lamp .waves{opacity:0;transition:opacity .2s}
+.lamp .rays,.lamp .waves{fill:none;stroke-width:2.5;stroke-linecap:round}
+.bulb .rays{stroke:#e0a800}
+.bulb .glow{fill:#ffd84d}
+.bulb.on .glass{fill:#ffd84d;stroke:#c99a00}
+.bulb.on .glow{opacity:.35}
+.bulb.on .rays,.bell.on .waves{opacity:1}
+.bell .waves{stroke:var(--bad)}
+.bell.on .glass{fill:#f6a23a;stroke:#b8640a}
+.bell.on .bellb{animation:lring .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes lring{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+html[data-motion="reduce"] .bell.on .bellb{animation:none}
+@media (prefers-reduced-motion: reduce){.bell.on .bellb{animation:none}}
+.lsay{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--chip);font-weight:500;min-height:3.2em}
+.ltab{margin-top:12px;overflow-x:auto}
+.ltab .tbl{width:auto;min-width:0;margin:0 auto}
+.ltab th,.ltab td{text-align:center;font-family:var(--f-mono);min-width:3.4em;white-space:nowrap}
+.ltab th.mid{font-weight:500;color:var(--muted)}
+.logic .ltab tbody tr{cursor:pointer}
+.ltab tr.cur td{background:var(--accent-soft);font-weight:700}
+.ltab td.fresh{background:var(--k-quiz-soft);font-weight:700;animation:trpop .5s}
+html[data-motion="reduce"] .ltab td.fresh{animation:none}
+@media (prefers-reduced-motion: reduce){.ltab td.fresh{animation:none}}
+.ltab .unk{color:var(--muted);opacity:.6}
+.lfound{margin:10px 0 0}
+.lq{margin:0 0 12px;padding:12px 14px;border-left:4px solid var(--k-exam);border-radius:0 12px 12px 0;background:var(--k-exam-soft)}
+.lq p{margin:0}
+.lq .eyebrow{color:var(--k-exam)}
+.lq mark{background:none;color:inherit;border-radius:3px;transition:background .2s,box-shadow .2s}
+.lq mark.on{background:#ffe27a;box-shadow:0 0 0 3px #ffe27a;color:#17252a}
+.lexpr{margin:0 0 6px;font-family:var(--f-mono);font-size:1.15rem;font-weight:700;text-align:center;min-height:1.6em}
+.logic .notyet{opacity:0;transition:opacity .3s}
+.walkcaps{display:none}
+.lwalkbar{flex-wrap:wrap}.lwalkbar .stepbtn{flex:1 1 auto;justify-content:center;padding:0 12px}.lwalkbar .stepcount:empty{display:none}
+.lwalkbar .stepcount{order:-1;flex-basis:100%;text-align:center}
+.ttx{font-weight:500}
+.ttc{min-width:2.6em;min-height:40px;border:1.5px dashed var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.ttc.set{border-style:solid}
+.ttc.ok{border-color:var(--good);background:var(--accent-soft)}
+.ttc.no{border-color:var(--bad);background:var(--bad-soft)}
+.ltab:has(.ttc) td{padding:4px 6px}
+.qs .q:last-child{margin-bottom:0}
+@media (max-width:520px){.ltab th,.ltab td{min-width:1.9em;padding-left:5px;padding-right:5px}.ltab th.mid{white-space:normal;font-size:.78rem;line-height:1.2}}
