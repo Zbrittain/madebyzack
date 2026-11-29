@@ -1532,3 +1532,291 @@ function mbzLogicNames(src) {
     draw();
   });
 })();
+
+// ---- Searching and sorting, one step at a time (2.1.3) ----
+// <div class="sim" data-algo="linear|binary|bubble|insertion|merge" data-list="3 8 12 17 23 31 40" data-target="23">
+// Searches: tap a number to search for it. Sorts: press New numbers for a fresh list.
+(function () {
+  var PLAY = '<path d="M8 5l11 7-11 7z"/>', PAUSE = '<path d="M8 5v14M16 5v14"/>', DICE = '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>';
+  function list(a) { return '<span class="mono">' + a.join(" ") + "</span>"; }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function fill(n, v) { var m = {}; for (var i = 0; i < n; i++) m[i] = v; return m; }
+
+  var GEN = {
+    linear: function (a, t) {
+      var s = [], c = 0;
+      for (var i = 0; i < a.length; i++) {
+        var m = fill(i, "out"); c++;
+        if (a[i] === t) { m[i] = "found"; s.push({ a: a, m: m, n: c, say: "Check " + a[i] + ". It's " + t + "! Found after " + plural(c, "check") + "." }); return s; }
+        m[i] = "cmp";
+        s.push({ a: a, m: m, n: c, say: "Check " + a[i] + ". Is it " + t + "? No, so move on to the next item." });
+      }
+      s.push({ a: a, m: fill(a.length, "out"), n: c, say: "That was the last item, so " + t + " isn't in the list. It took " + plural(c, "check") + "." });
+      return s;
+    },
+    binary: function (a, t) {
+      var s = [], c = 0, lo = 0, hi = a.length - 1;
+      while (lo <= hi) {
+        var mid = Math.floor((lo + hi) / 2), m = {}; c++;
+        for (var i = 0; i < a.length; i++) if (i < lo || i > hi) m[i] = "out";
+        var left = "Items left: " + list(a.slice(lo, hi + 1)) + ". The middle one is <b>" + a[mid] + "</b>. ";
+        if (a[mid] === t) { m[mid] = "found"; s.push({ a: a, m: m, n: c, say: left + "That's " + t + "! Found after " + plural(c, "check") + "." }); return s; }
+        m[mid] = "mid";
+        if (a[mid] < t) { s.push({ a: a, m: m, n: c, say: left + t + " is bigger, so throw away " + a[mid] + " and everything before it." }); lo = mid + 1; }
+        else { s.push({ a: a, m: m, n: c, say: left + t + " is smaller, so throw away " + a[mid] + " and everything after it." }); hi = mid - 1; }
+      }
+      s.push({ a: a, m: fill(a.length, "out"), n: c, say: "No items are left, so " + t + " isn't in the list. It took " + plural(c, "check") + "." });
+      return s;
+    },
+    bubble: function (a0) {
+      var a = a0.slice(), s = [], cmp = 0, sw = 0, log = [], n = a.length;
+      for (var p = 1; p < n; p++) {
+        var swaps = 0, end = n - p;
+        for (var i = 0; i < end; i++) {
+          var m = {}; for (var d = end + 1; d < n; d++) m[d] = "done";
+          m[i] = m[i + 1] = "cmp"; cmp++;
+          var big = a[i] > a[i + 1];
+          s.push({ a: a.slice(), m: m, log: log.slice(), info: "Pass " + p + ". Comparisons: " + cmp + ". Swaps: " + sw + ".",
+            say: "Compare " + a[i] + " and " + a[i + 1] + ". " + (big ? a[i] + " is bigger, so swap them." : "They're in order, so leave them.") });
+          if (big) {
+            var t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; sw++; swaps++;
+            var m2 = Object.assign({}, m); m2[i] = m2[i + 1] = "swap";
+            s.push({ a: a.slice(), m: m2, log: log.slice(), info: "Pass " + p + ". Comparisons: " + cmp + ". Swaps: " + sw + ".", say: "Swapped. The bigger one, " + a[i + 1] + ", moves right." });
+          }
+        }
+        log.push("Pass " + p + ": " + a.join(" "));
+        var md = {}; for (var e = end; e < n; e++) md[e] = "done";
+        if (!swaps) { s.push({ a: a.slice(), m: fill(n, "done"), log: log.slice(), info: "Comparisons: " + cmp + ". Swaps: " + sw + ".", say: "Pass " + p + " made no swaps, so the list is sorted. Done!" }); return s; }
+        s.push({ a: a.slice(), m: md, log: log.slice(), info: "Pass " + p + ". Comparisons: " + cmp + ". Swaps: " + sw + ".",
+          say: "End of pass " + p + ". " + a[end] + " has bubbled to the end. There " + (swaps === 1 ? "was 1 swap" : "were " + swaps + " swaps") + ", so do another pass." });
+      }
+      s.push({ a: a.slice(), m: fill(n, "done"), log: log.slice(), info: "Comparisons: " + cmp + ". Swaps: " + sw + ".", say: "Only one item is left to check, so the list is sorted. Done!" });
+      return s;
+    },
+    insertion: function (a0) {
+      var a = a0.slice(), s = [], cmp = 0, n = a.length;
+      function cut(k) { return a.slice(0, k).join(" ") + (k < n ? " | " + a.slice(k).join(" ") : ""); }
+      var log = ["Start: " + cut(1)];
+      for (var i = 1; i < n; i++) {
+        var j = i, m = fill(i, "done"); m[i] = "key";
+        s.push({ a: a.slice(), m: m, log: log.slice(), info: "Comparisons: " + cmp + ".", say: "Take " + a[i] + ". Insert it into the sorted part on the left." });
+        while (j > 0) {
+          cmp++;
+          var mm = fill(i + 1, "done"); mm[j] = "key"; mm[j - 1] = "cmp";
+          if (a[j - 1] > a[j]) {
+            s.push({ a: a.slice(), m: mm, log: log.slice(), info: "Comparisons: " + cmp + ".", say: a[j] + " is smaller than " + a[j - 1] + ", so it moves left past it." });
+            var t = a[j]; a[j] = a[j - 1]; a[j - 1] = t; j--;
+          } else {
+            s.push({ a: a.slice(), m: mm, log: log.slice(), info: "Comparisons: " + cmp + ".", say: a[j] + " is bigger than " + a[j - 1] + ", so it stays here." });
+            break;
+          }
+        }
+        if (j === 0) { var m0 = fill(i + 1, "done"); m0[0] = "key"; s.push({ a: a.slice(), m: m0, log: log.slice(), info: "Comparisons: " + cmp + ".", say: a[0] + " is the smallest so far, so it goes at the start." }); }
+        log.push("Insert " + a[j] + ": " + cut(i + 1));
+      }
+      s.push({ a: a.slice(), m: fill(n, "done"), log: log.slice(), info: "Comparisons: " + cmp + ".", say: "Every item has been inserted, so the list is sorted. Done!" });
+      return s;
+    },
+    merge: function (a0) {
+      function build(a) { if (a.length < 2) return { v: a }; var h = Math.ceil(a.length / 2); return { v: a, k: [build(a.slice(0, h)), build(a.slice(h))] }; }
+      function depth(t) { return t.k ? 1 + Math.max(depth(t.k[0]), depth(t.k[1])) : 0; }
+      function sorted(t) { return t.v.slice().sort(function (x, y) { return x - y; }); }
+      function at(t, d, f) { return !t.k || d === 0 ? [f(t)] : at(t.k[0], d - 1, f).concat(at(t.k[1], d - 1, f)); }
+      var root = build(a0), D = depth(root), rows = [], s = [];
+      rows.push({ g: [a0.slice()], kind: "split" });
+      s.push({ rows: rows.slice(), say: "Start with the whole list." });
+      for (var d = 1; d <= D; d++) {
+        rows.push({ g: at(root, d, function (t) { return t.v; }), kind: "split" });
+        s.push({ rows: rows.slice(), say: d === D ? "Split again. Now every list has just 1 item, so splitting stops." : "Split each list in half." });
+      }
+      for (var e = D - 1; e >= 0; e--) {
+        var g = at(root, e, sorted), ex = "";
+        var firstPair = (function find(t, dd) { if (!t.k) return null; if (dd === 0) return t; return find(t.k[0], dd - 1) || find(t.k[1], dd - 1); })(root, e);
+        if (firstPair) ex = " For example, " + list(sorted(firstPair.k[0])) + " and " + list(sorted(firstPair.k[1])) + " merge to make " + list(sorted(firstPair)) + ".";
+        rows.push({ g: g, kind: "merge" });
+        s.push({ rows: rows.slice(), say: (e === 0 ? "Merge the last two lists. " : "Merge pairs of lists back together. ") +
+          "Compare the first item of each list and take the smaller one, again and again." + ex + (e === 0 ? " One sorted list: done!" : "") });
+      }
+      return s;
+    }
+  };
+
+  document.querySelectorAll("[data-algo]").forEach(function (box) {
+    var kind = box.getAttribute("data-algo"), search = kind === "linear" || kind === "binary";
+    var a = (box.getAttribute("data-list") || "").split(/[\s,]+/).filter(Boolean).map(Number);
+    var target = +box.getAttribute("data-target") || a[0], steps = [], cur = 0, timer = null;
+    box.innerHTML = (search ? '<p class="spdl">Tap a number to search for it</p>' : "") +
+      '<div class="arow' + (kind === "merge" ? " mrows" : search ? " srow" : " bars") + '"></div>' +
+      '<p class="trsay asay" aria-live="polite"></p><p class="muted small ainfo"></p><ol class="alog"></ol>' +
+      '<div class="stepbar abar"><button type="button" class="stepbtn" data-go="-1">' + mbzIcon(MBZ_LEFT) + "<span>Back</span></button>" +
+      '<button type="button" class="stepbtn aplay">' + mbzIcon(PLAY) + "<span>Play</span></button>" +
+      '<span class="stepcount"></span><button type="button" class="stepbtn main" data-go="1"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>" +
+      (search ? '<button type="button" class="stepbtn anot">Try a number that isn\'t there</button>' : '<button type="button" class="stepbtn anew">' + mbzIcon(DICE) + "<span>New numbers</span></button>");
+    var row = box.querySelector(".arow"), say = box.querySelector(".asay"), info = box.querySelector(".ainfo"), logEl = box.querySelector(".alog");
+    var back = box.querySelector('[data-go="-1"]'), next = box.querySelector('[data-go="1"]'), playBtn = box.querySelector(".aplay"), count = box.querySelector(".stepcount");
+    var max = Math.max.apply(null, a);
+    function gen() { steps = GEN[kind](a, target); cur = 0; max = Math.max.apply(null, a); draw(); }
+    function draw() {
+      var st = cur ? steps[cur - 1] : null;
+      if (kind === "merge") {
+        var rows = st ? st.rows : [{ g: [a], kind: "split" }];
+        row.innerHTML = rows.map(function (r, ri) {
+          return '<div class="mrow ' + r.kind + (st && ri === rows.length - 1 ? " fresh" : "") + '">' + r.g.map(function (g) {
+            return '<span class="mgrp">' + g.map(function (v) { return "<b>" + v + "</b>"; }).join("") + "</span>";
+          }).join("") + "</div>";
+        }).join("");
+      } else {
+        var arr = st ? st.a : a, m = st ? st.m : {};
+        row.innerHTML = arr.map(function (v, i) {
+          var c = m[i] || "";
+          if (search) return '<button type="button" class="abox ' + c + (v === target ? " tgt" : "") + '" data-v="' + v + '" aria-label="Search for ' + v + '"><b>' + v + "</b><i>" + i + "</i></button>";
+          return '<span class="abar2 ' + c + '"><span class="bar" style="height:' + Math.round(18 + 82 * v / max) + '%"></span><b>' + v + "</b></span>";
+        }).join("");
+      }
+      say.innerHTML = st ? st.say : search ? "Searching for <b>" + target + "</b> with a " + kind + " search. Press <b>Next</b> or <b>Play</b>." : "Press <b>Next</b> or <b>Play</b> to start sorting.";
+      info.textContent = st && st.info ? st.info : search && st ? "Checks so far: " + st.n : "";
+      info.hidden = !info.textContent;
+      var log = st && st.log ? st.log : [];
+      logEl.innerHTML = log.map(function (l, i) { return "<li" + (i === log.length - 1 ? ' class="fresh"' : "") + ">" + l + "</li>"; }).join("");
+      logEl.hidden = !log.length;
+      count.textContent = "Step " + cur + " of " + steps.length;
+      back.disabled = cur === 0;
+      next.innerHTML = cur === steps.length ? mbzIcon(MBZ_AGAIN) + "<span>Start again</span>" : "<span>Next</span>" + mbzIcon(MBZ_RIGHT);
+      if (cur === steps.length) stop();
+    }
+    function stop() { clearInterval(timer); timer = null; playBtn.innerHTML = mbzIcon(PLAY) + "<span>Play</span>"; }
+    next.addEventListener("click", function () { stop(); cur = cur === steps.length ? 0 : cur + 1; draw(); });
+    back.addEventListener("click", function () { stop(); cur = Math.max(0, cur - 1); draw(); });
+    playBtn.addEventListener("click", function () {
+      if (timer) { stop(); return; }
+      if (cur === steps.length) cur = 0;
+      playBtn.innerHTML = mbzIcon(PAUSE) + "<span>Pause</span>";
+      timer = setInterval(function () { cur++; draw(); }, MBZ_STILL ? 2400 : kind === "merge" ? 2600 : 1500);
+      cur++; draw();
+    });
+    if (search) {
+      row.addEventListener("click", function (ev) { var b = ev.target.closest(".abox"); if (b) { stop(); target = +b.getAttribute("data-v"); gen(); } });
+      box.querySelector(".anot").addEventListener("click", function () {
+        stop();
+        var t; do { t = 1 + Math.floor(Math.random() * (max + 5)); } while (a.indexOf(t) > -1);
+        target = t; gen();
+      });
+    } else {
+      box.querySelector(".anew").addEventListener("click", function () {
+        stop();
+        var pool = []; for (var i = 1; i <= 30; i++) pool.push(i);
+        a = a.map(function () { return pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; });
+        gen();
+      });
+    }
+    gen();
+  });
+})();
+
+// Search race: <div class="sim" data-race></div>. The same sorted list, linear vs binary, counting checks.
+(function () {
+  document.querySelectorAll("[data-race]").forEach(function (box, n) {
+    var SIZES = [[10, "10"], [100, "100"], [1000, "1,000"], [1000000, "1 million"]];
+    box.innerHTML = '<p class="spdl">How many items in the sorted list?</p>' + mbzSeg("rc" + n, SIZES, 2) +
+      '<div class="race"><div class="rlane"><span class="rname">Linear search</span><span class="rtrack"><span class="rbar lin"></span></span><span class="rnum rlin">0</span></div>' +
+      '<div class="rlane"><span class="rname">Binary search</span><span class="rtrack"><span class="rbar bin"></span></span><span class="rnum rbin">0</span></div></div>' +
+      '<p class="task rmsg" aria-live="polite">Press <b>Race</b> to search for a random item.</p>' +
+      '<div class="stepbar"><span></span><button type="button" class="stepbtn main rgo">' + mbzIcon('<path d="M8 5l11 7-11 7z"/>') + "<span>Race</span></button></div>";
+    var anim = null;
+    function binChecks(N, t) { var lo = 1, hi = N, c = 0; while (lo <= hi) { var mid = Math.floor((lo + hi) / 2); c++; if (mid === t) return c; if (mid < t) lo = mid + 1; else hi = mid - 1; } return c; }
+    function fmt(x) { return Math.round(x).toLocaleString("en-GB"); }
+    function race() {
+      var N = SIZES[mbzPick(box, "rc" + n)][0], t = 1 + Math.floor(Math.random() * N), L = t, B = binChecks(N, t);
+      var worstB = Math.ceil(Math.log2(N + 1)), start = null, dur = MBZ_STILL ? 0 : 1600;
+      var lin = box.querySelector(".rbar.lin"), bin = box.querySelector(".rbar.bin"), rl = box.querySelector(".rlin"), rb = box.querySelector(".rbin");
+      cancelAnimationFrame(anim);
+      box.querySelector(".rmsg").classList.remove("done");
+      box.querySelector(".rmsg").innerHTML = "Searching for item number " + fmt(t) + "…";
+      function frame(ts) {
+        if (start === null) start = ts;
+        var k = dur ? Math.min(1, (ts - start) / dur) : 1, scale = Math.max(L, B);
+        // both search at the same speed: one check per tick
+        var done = k * scale, l = Math.min(L, done), b = Math.min(B, done);
+        lin.style.width = Math.max(1, 100 * l / scale) + "%"; bin.style.width = Math.max(1, 100 * b / scale) + "%";
+        rl.textContent = fmt(l); rb.textContent = fmt(b);
+        if (k < 1) { anim = requestAnimationFrame(frame); return; }
+        var m = box.querySelector(".rmsg");
+        m.classList.add("done");
+        m.innerHTML = "<b>Linear: " + fmt(L) + (L === 1 ? " check" : " checks") + ". Binary: " + fmt(B) + (B === 1 ? " check" : " checks") + ".</b> " +
+          "With " + SIZES[mbzPick(box, "rc" + n)][1] + " items, binary search never needs more than " + worstB + " checks, but linear search could need all " + fmt(N) + ".";
+      }
+      anim = requestAnimationFrame(frame);
+    }
+    box.querySelector(".rgo").addEventListener("click", race);
+    box.addEventListener("change", function () { box.querySelector(".rmsg").innerHTML = "Press <b>Race</b> to search for a random item."; box.querySelectorAll(".rbar").forEach(function (b) { b.style.width = "0"; }); box.querySelectorAll(".rnum").forEach(function (x) { x.textContent = "0"; }); });
+  });
+})();
+
+// Follow a flowchart: <div class="sim" data-flow data-inputs="8|30|70" data-var="age"> with an svg whose boxes are
+// <g data-node="id"> and lines <path data-edge="from-to">, and the route in <script type="application/json">
+// {"start": "s", "nodes": {"s": {"next": "in", "say": "..."}, "d1": {"q": "age < 12", "yes": "o1", "no": "d2"}, ...}}.
+// At each decision the student answers Yes or No before the token moves on.
+(function () {
+  document.querySelectorAll("[data-flow]").forEach(function (box, n) {
+    var f; try { f = JSON.parse(box.querySelector("script").textContent); } catch (e) { return; }
+    var v = box.getAttribute("data-var") || "x", ins = (box.getAttribute("data-inputs") || "").split("|");
+    var svg = box.querySelector("svg"), at, path, val, waiting;
+    box.insertAdjacentHTML("afterbegin", '<p class="spdl">Pick the ' + v + " to put in</p>" + mbzSeg("fl" + n, ins.map(function (x) { return [x, x]; }), 0));
+    box.insertAdjacentHTML("beforeend", '<p class="trsay fsay" aria-live="polite"></p><div class="fyn" hidden><button type="button" class="stepbtn" data-a="1">Yes</button><button type="button" class="stepbtn" data-a="0">No</button></div>' +
+      '<div class="stepbar"><button type="button" class="stepbtn fre">' + mbzIcon(MBZ_AGAIN) + '<span>Start again</span></button><button type="button" class="stepbtn main fnext"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>");
+    var say = box.querySelector(".fsay"), yn = box.querySelector(".fyn"), nextBtn = box.querySelector(".fnext");
+    function fill(s) { return String(s).replace(new RegExp("\\b" + v + "\\b", "g"), val); }
+    function sayOf(s) { return String(s).replace(/\{v\}/g, val); }
+    function test(q) {
+      var m = q.match(/^\s*(\w+)\s*(<=|>=|<|>|==|!=)\s*(\S+)\s*$/), x = +val, y = +m[3];
+      return { "<": x < y, ">": x > y, "<=": x <= y, ">=": x >= y, "==": x === y, "!=": x !== y }[m[2]];
+    }
+    function draw() {
+      svg.querySelectorAll("[data-node]").forEach(function (g) { var id = g.getAttribute("data-node"); g.classList.toggle("on", id === at); g.classList.toggle("been", id !== at && path.indexOf(id) > -1); });
+      svg.querySelectorAll("[data-edge]").forEach(function (e) {
+        var p = e.getAttribute("data-edge").split("-"), i = path.indexOf(p[0]);
+        e.classList.toggle("on", i > -1 && path[i + 1] === p[1]);
+      });
+      var nd = f.nodes[at];
+      waiting = !!nd.q;
+      yn.hidden = !waiting;
+      say.innerHTML = waiting ? "Is <b>" + fill(nd.q).replace(/</g, "&lt;") + "</b>? Choose Yes or No." : sayOf(nd.say);
+      nextBtn.disabled = waiting || !nd.next;
+      nextBtn.hidden = !nd.next && !waiting;
+    }
+    function reset() { val = ins[mbzPick(box, "fl" + n)]; at = f.start; path = [at]; draw(); }
+    function go(id) { at = id; path.push(id); draw(); }
+    nextBtn.addEventListener("click", function () { var nd = f.nodes[at]; if (nd.next) go(nd.next); });
+    yn.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      var nd = f.nodes[at], right = test(nd.q), pickedYes = b.getAttribute("data-a") === "1";
+      if (pickedYes !== right) { say.innerHTML = "Not quite. " + fill(nd.q).replace(/</g, "&lt;") + " is " + (right ? "true" : "false") + ", so the answer is <b>" + (right ? "Yes" : "No") + "</b>. Try again."; return; }
+      go(right ? nd.yes : nd.no);
+      say.innerHTML = "<b>" + (right ? "Yes" : "No") + ".</b> " + say.innerHTML;
+    });
+    box.querySelector(".fre").addEventListener("click", reset);
+    box.addEventListener("change", reset);
+    reset();
+  });
+})();
+
+// Find the bug: <div class="sim" data-bug="2" data-why="..."> around a numbered code block. Tap the line with the error.
+(function () {
+  document.querySelectorAll("[data-bug]").forEach(function (box) {
+    var bug = +box.getAttribute("data-bug"), lines = box.querySelectorAll(".ln");
+    var fb = document.createElement("p"); fb.className = "task bugfb"; fb.setAttribute("aria-live", "polite"); fb.textContent = "Tap the line with the error.";
+    box.appendChild(fb);
+    lines.forEach(function (ln, i) {
+      var nx = ln.nextSibling;
+      if (nx && nx.nodeType === 3) nx.textContent = nx.textContent.replace(/^\n/, "");
+      ln.setAttribute("role", "button"); ln.setAttribute("tabindex", "0"); ln.classList.add("pick");
+      function pick() {
+        lines.forEach(function (x) { x.classList.remove("no"); });
+        if (i + 1 === bug) { ln.classList.add("yes"); fb.classList.add("done"); fb.innerHTML = "<b>Found it: line " + bug + ".</b> " + box.getAttribute("data-why"); }
+        else { ln.classList.add("no"); fb.classList.remove("done"); fb.innerHTML = "Line " + (i + 1) + " is fine. Look again."; }
+      }
+      ln.addEventListener("click", pick);
+      ln.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
+    });
+  });
+})();
