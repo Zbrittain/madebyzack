@@ -692,6 +692,6 @@
     "guide": ""
    }
   ],
-  "x": "<div class=\"pair\"><div><h3>Bubble sort (Python)</h3><pre class=\"code-ex\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre></div><div><h3>Insertion sort (OCR reference language)</h3><pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre></div></div>"
+  "x": "<div class=\"pair\"><div><h3>Bubble sort (Python)</h3><pre class=\"code-ex\" data-setup=\"items = [5, 1, 4, 2]\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre></div><div><h3>Insertion sort (OCR reference language)</h3><pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre></div></div>"
  }
 }

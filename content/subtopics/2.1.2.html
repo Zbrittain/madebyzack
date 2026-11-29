@@ -73,17 +73,12 @@ else:
 </section>
 
 <section class="ov" data-icon="grid"><h2>Trace tables</h2>
-  <p>A trace table follows an algorithm line by line, writing down each variable's value as it changes.</p>
-  <div class="pair">
-    <div><h3>Code (Python)</h3>
+  <p>A trace table follows an algorithm <b>line by line</b>, writing down each variable's value when it changes. It helps you find logic errors and work out what a program outputs.</p>
+  <ul class="pc gets"><li><icon name="grid" sm><span>One column for each variable, plus one for <b>output</b></span></li><li><icon name="cycle" sm><span>Each time round a loop usually starts a <b>new row</b></span></li><li><icon name="pen" sm><span>Only write a value when it <b>changes</b></span></li></ul>
 <pre class="code-ex">total = 0
 for i in range(1, 4):
     total = total + i
-print(total)</pre></div>
-    <div><h3>Trace table</h3>
-      <table class="tbl" style="min-width:0"><tr><th>i</th><th>total</th><th>Output</th></tr>
-      <tr><td></td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr><tr><td>2</td><td>3</td><td></td></tr><tr><td>3</td><td>6</td><td></td></tr><tr><td></td><td></td><td>6</td></tr></table></div>
-  </div>
+print(total)</pre>
 </section>
 
 <section class="ov" data-icon="bug"><h2>Common errors</h2>

@@ -1298,7 +1298,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "What an operating system does"
+       "overview": "User interface"
       },
       {
        "slug": "memory-management",
@@ -1312,7 +1312,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "What an operating system does"
+       "overview": "Memory management and multitasking"
       },
       {
        "slug": "peripherals-and-drivers",
@@ -1325,7 +1325,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "What an operating system does"
+       "overview": "Peripherals and drivers"
       },
       {
        "slug": "user-management",
@@ -1338,7 +1338,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "What an operating system does"
+       "overview": "User management"
       },
       {
        "slug": "file-management",
@@ -1351,7 +1351,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "What an operating system does"
+       "overview": "File management"
       }
      ],
      "summary": "What an operating system does."
