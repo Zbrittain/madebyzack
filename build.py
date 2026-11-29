@@ -5,6 +5,7 @@ All topic structure comes from content/gcse.json. Hand-written concept
 content lives in content/pages/<topic>/<concept>.html (optional).
 """
 import html, json, os, re, shutil
+from icons import ICONS, badge
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -20,6 +21,22 @@ if os.path.isdir(_cdir):
         if _f.endswith(".json"):
             CONCEPTS.update(json.load(open(os.path.join(_cdir, _f), encoding="utf-8")))
 THEME_OF = {code: th for th in THEMES for code in th["subtopics"]}
+
+# One icon per sub topic, topic and theme (icons.py has the set)
+SUB_ICON = {"1.1.1": "cpu", "1.1.2": "gauge", "1.1.3": "washer", "1.2.1": "memory", "1.2.2": "hdd", "1.2.3": "ruler",
+            "1.2.4": "binary", "1.2.5": "compress", "1.3.1": "network", "1.3.2": "wifi", "1.4.1": "bug", "1.4.2": "lock",
+            "1.5.1": "window", "1.5.2": "wrench", "1.6.1": "scales", "2.1.1": "bulb", "2.1.2": "flowchart", "2.1.3": "bars",
+            "2.2.1": "code", "2.2.2": "tag", "2.2.3": "grid", "2.3.1": "shieldcheck", "2.3.2": "checklist", "2.4.1": "gate",
+            "2.5.1": "translate", "2.5.2": "terminal"}
+TOPIC_ICON = {"1.1": "cpu", "1.2": "hdd", "1.3": "network", "1.4": "shield", "1.5": "window", "1.6": "scales",
+              "2.1": "flowchart", "2.2": "code", "2.3": "checklist", "2.4": "gate", "2.5": "translate"}
+THEME_ICON = {"How computers work": "cpu", "Binary, data and logic": "binary", "Networks and the internet": "globe",
+              "Cyber security": "shield", "Software and languages": "window", "Problem solving and algorithms": "bulb",
+              "Programming": "code", "Testing and robust programs": "checklist", "Technology and society": "scales"}
+
+def render_icons(text):
+    """Swap <icon name="x"> (optionally with sm or lg) for the icon badge."""
+    return re.sub(r'<icon name="([a-z]+)"(?: (sm|lg))?>', lambda m: badge(m.group(1), m.group(2) or ""), text)
 e = html.escape
 
 # ---- index every concept in spec order --------------------------------------
@@ -47,10 +64,11 @@ def load_overview(code):
     text = open(frag, encoding="utf-8").read().replace('<div class="spec">', '<div class="spec" id="spec">', 1)
     secs = []
     def add_id(m):
-        sid = slugify(m.group(1))
-        secs.append((sid, html.unescape(m.group(1))))
-        return f'<section class="ov" id="{sid}"><h2>{m.group(1)}</h2>'
-    text = re.sub(r'<section class="ov"><h2>([^<]*)</h2>', add_id, text)
+        sid = slugify(m.group(2))
+        secs.append((sid, html.unescape(m.group(2))))
+        ib = badge(m.group(1)) if m.group(1) else ""
+        return f'<section class="ov" id="{sid}"><h2 class="hi">{ib}<span>{m.group(2)}</span></h2>'
+    text = re.sub(r'<section class="ov"(?: data-icon="([a-z]+)")?><h2>([^<]*)</h2>', add_id, text)
     return text, secs
 
 OV = {st["code"]: load_overview(st["code"]) for t, st in SUBS}
@@ -129,8 +147,8 @@ def sub_chunk(t, st, show_topic=False):
             items.append(f'<li class="group">{e(group)}</li>')
         k = f'{t["id"]}/{c["slug"]}'
         ready = os.path.exists(os.path.join(PAGES, t["id"], c["slug"] + ".html"))
-        badge = '<span class="chip ready">Ready</span>' if ready else ""
-        items.append(f'''<li class="row"><div><a class="ctitle" href="{url(k)}">{e(c["title"])}</a>{badge}
+        ready_chip = '<span class="chip ready">Ready</span>' if ready else ""
+        items.append(f'''<li class="row"><div><a class="ctitle" href="{url(k)}">{e(c["title"])}</a>{ready_chip}
 {needs_html(c, t["id"], pos[k])}</div></li>''')
     summary = f'<p class="subsum">{e(st.get("summary",""))}</p>' if st.get("summary") else ""
     jumps = "".join(f'<a class="jump k-learn" href="{ov_url(st["code"], sid)}">{e(n)}</a>' for sid, n in OV[st["code"]][1])
@@ -138,7 +156,7 @@ def sub_chunk(t, st, show_topic=False):
     if nq:
         jumps += f'<a class="jump k-exam" href="{ov_url(st["code"], "exam-practice")}">{icon("exam")}Exam practice ({nq})</a>'
     eyebrow = f'<p class="eyebrow">{e(t["code"])} {e(t["name"])} · Paper {t["paper"]}</p>' if show_topic else ""
-    return f'''<section class="chunk" id="s{st["code"].replace(".", "-")}">{eyebrow}<h2><span class="code">{e(st["code"])}</span> {e(st["name"])}</h2>{summary}
+    return f'''<section class="chunk" id="s{st["code"].replace(".", "-")}">{eyebrow}<h2 class="hi">{badge(SUB_ICON[st["code"]])}<span><span class="code">{e(st["code"])}</span> {e(st["name"])}</span></h2>{summary}
 <div class="jumps"><a class="ovlink" href="{ov_url(st["code"])}">Read the overview<span aria-hidden="true"> →</span></a>{jumps}</div>
 <h3 class="rows-h">Pages</h3><ol class="rows">{"".join(items)}</ol></section>'''
 
@@ -233,7 +251,7 @@ def write(path, text):
     full = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(render_icons(text))
 
 def needs_html(c, topic_id, here):
     if not c["needs"]:
@@ -294,7 +312,7 @@ def build_home():
 def sub_box(t, st):
     """A clickable box for one sub topic, used in both GCSE views."""
     return (f'<li><a class="subbox" href="/gcse/{t["id"]}/{st["code"]}/">'
-            f'<span class="code">{e(st["code"])}</span><span class="sbname">{e(st["name"])}</span></a></li>')
+            f'{badge(SUB_ICON[st["code"]], "sm")}<span class="code">{e(st["code"])}</span><span class="sbname">{e(st["name"])}</span></a></li>')
 
 def build_course():
     parts = []
@@ -305,11 +323,11 @@ def build_course():
                 continue
             n = sum(1 for st in t["subtopics"] for c in st["concepts"] if "slug" in c)
             subs = "".join(sub_box(t, st) for st in t["subtopics"])
-            rows.append(f'''<li><a class="topic" href="/gcse/{t["id"]}/"><span class="code big">{e(t["code"])}</span>
+            rows.append(f'''<li><a class="topic" href="/gcse/{t["id"]}/">{badge(TOPIC_ICON[t["code"]])}<span class="code big">{e(t["code"])}</span>
 <span class="tname">{e(t["name"])}</span><span class="muted small">{n} pages</span></a>
 <ul class="subgrid">{subs}</ul></li>''')
         parts.append(f'<section class="paper"><h2><span class="eyebrow">Paper {p}</span>{e(pname)}</h2><ol class="topics">{"".join(rows)}</ol></section>')
-    cards = "".join(f'''<li><a class="topic" href="/gcse/themes/{th["id"]}/"><span class="tname">{e(th["name"])}</span>
+    cards = "".join(f'''<li><a class="topic" href="/gcse/themes/{th["id"]}/">{badge(THEME_ICON[th["name"]])}<span class="tname">{e(th["name"])}</span>
 <span class="muted small">{len(th["subtopics"])} sub topic{"s" if len(th["subtopics"]) != 1 else ""}</span></a><p class="tblurb">{e(th["blurb"])}</p>
 <ul class="subgrid">{"".join(sub_box(*SUBT[c]) for c in th["subtopics"])}</ul></li>''' for th in THEMES)
     body = f"""<h1>GCSE Computer Science</h1>
@@ -367,11 +385,11 @@ def build_subtopic(i, t, st):
         items_toc.append(("exam-practice", "Exam practice", "exam"))
     items_toc.append(("pages", f"Pages in {st['code']}", "pages"))
     body = f"""<p class="eyebrow">{e(t["code"])} {e(t["name"])} · Paper {t["paper"]}{theme}</p>
-<h1><span class="code big">{e(st["code"])}</span> {e(st["name"])}</h1>
+<div class="h1i">{badge(SUB_ICON[st["code"]], "lg")}<h1><span class="code big">{e(st["code"])}</span> {e(st["name"])}</h1></div>
 {toc(items_toc)}
 <div class="overview">{content}
 {exam_html(st["code"])}
-<section class="chunk" id="pages"><h2>Pages in {e(st["code"])}</h2><ol class="rows">{"".join(items)}</ol></section></div>
+<section class="chunk" id="pages"><h2 class="hi">{badge("list")}<span>Pages in {e(st["code"])}</span></h2><ol class="rows">{"".join(items)}</ol></section></div>
 <nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
     tail = [(st["code"], None)]
     write(f'/gcse/{t["id"]}/{st["code"]}/', page(f'{st["code"]} {st["name"]}', body,
@@ -395,7 +413,7 @@ def build_concept(i, key):
         nav_items.append(("learn", "Learn and try", "learn"))
     elif data:
         points = "".join(f"<li>{p}</li>" for p in data["p"])
-        content = f'''<section class="ov" id="learn"><h2>Key points</h2><ul class="keypoints">{points}</ul>{data.get("x", "")}</section>'''
+        content = f'''<section class="ov" id="learn"><h2 class="hi">{badge("bulb")}<span>Key points</span></h2><ul class="keypoints">{points}</ul>{data.get("x", "")}</section>'''
         nav_items.append(("learn", "Key points", "learn"))
     else:
         note = f'<p>{e(c["note"])}.</p>' if c["note"] else ""
@@ -403,7 +421,7 @@ def build_concept(i, key):
 <p>For now, the <a href="{ov_href}">{e(ov_label)}</a> section covers this.</p></section>"""
     if data and data.get("k"):
         terms = "".join(f"<div><dt>{e(a)}</dt><dd>{b}</dd></div>" for a, b in data["k"])
-        content += f'<section class="ov kw" id="key-words"><h2>Key words</h2><dl>{terms}</dl></section>'
+        content += f'<section class="ov kw" id="key-words"><h2 class="hi">{badge("book")}<span>Key words</span></h2><dl>{terms}</dl></section>'
         nav_items.append(("key-words", "Key words", "learn"))
     if data and data.get("q"):
         content += questions_html(data["q"], "exam-style questions on this page")

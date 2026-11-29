@@ -14,7 +14,7 @@
   </ul></div>
 </div>
 
-<section class="ov"><h2>Numbers: binary</h2>
+<section class="ov" data-icon="binary"><h2>Numbers: binary</h2>
   <p>Each binary column is worth double the one to its right. Add up the columns with a 1.</p>
   <figure class="fig"><table class="pv">
     <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
@@ -23,7 +23,7 @@
   <p><b>Denary to binary:</b> work from the left. If the column value fits, write 1 and take it away. If not, write 0.</p>
 </section>
 
-<section class="ov"><h2>Numbers: adding and overflow</h2>
+<section class="ov" data-icon="plus"><h2>Numbers: adding and overflow</h2>
   <p>Rules: 0+0=0, 0+1=1, 1+1=0 carry 1, 1+1+1=1 carry 1.</p>
 <pre class="code-ex">   0 1 0 1 1 0 1 0   (90)
  + 0 0 1 1 1 0 0 1   (57)
@@ -32,14 +32,14 @@
   <p><b>Overflow</b> happens when the answer needs more than 8 bits (bigger than 255). The extra bit is lost, so the answer is wrong.</p>
 </section>
 
-<section class="ov"><h2>Numbers: binary shifts</h2>
+<section class="ov" data-icon="shift"><h2>Numbers: binary shifts</h2>
   <figure class="fig"><div class="flow">
     <div><b>Shift left 1 place</b>× 2<br><span class="mono">00000101 (5) → 00001010 (10)</span></div>
     <div><b>Shift right 1 place</b>÷ 2<br><span class="mono">00001010 (10) → 00000101 (5)</span></div>
   </div><figcaption>Shift 2 places = × 4 or ÷ 4. Shift 3 places = × 8 or ÷ 8. Gaps are filled with 0s. Bits pushed off the end are lost, which can make the answer less accurate.</figcaption></figure>
 </section>
 
-<section class="ov"><h2>Numbers: hexadecimal</h2>
+<section class="ov" data-icon="hex"><h2>Numbers: hexadecimal</h2>
   <p>Hex is base 16. It's used because it is <b>shorter and easier for people to read</b> than binary, and easy to convert. One hex digit = one nibble (4 bits).</p>
   <figure class="fig"><table class="tbl">
     <tr><th>Denary</th><td class="mono">0–9</td><td class="mono">10</td><td class="mono">11</td><td class="mono">12</td><td class="mono">13</td><td class="mono">14</td><td class="mono">15</td></tr>
@@ -51,7 +51,7 @@
   </ul>
 </section>
 
-<section class="ov"><h2>Characters</h2>
+<section class="ov" data-icon="text"><h2>Characters</h2>
   <p>Each character is given a binary code. The full list of characters a computer can use is its <b>character set</b>. Codes are in order, so if 'A' is 65, 'B' is 66.</p>
   <figure class="fig"><table class="tbl">
     <tr><th></th><th>ASCII</th><th>Unicode</th></tr>
@@ -63,7 +63,7 @@
   <p>More bits per character means more characters can be represented.</p>
 </section>
 
-<section class="ov"><h2>Images</h2>
+<section class="ov" data-icon="image"><h2>Images</h2>
   <div class="side-by-side">
     <div class="pixels" aria-label="An 8 by 8 pixel smiley face">
       <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
@@ -87,7 +87,7 @@
   </div>
 </section>
 
-<section class="ov"><h2>Sound</h2>
+<section class="ov" data-icon="sound"><h2>Sound</h2>
   <figure class="fig">
     <svg class="dia" viewBox="0 0 520 150" role="img" aria-label="A sound wave with regular samples taken along it">
       <line x1="10" y1="75" x2="510" y2="75" stroke="currentColor" stroke-opacity=".25"/>

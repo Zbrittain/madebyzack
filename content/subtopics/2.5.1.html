@@ -9,7 +9,7 @@
   </ul></div>
 </div>
 
-<section class="ov"><h2>High-level and low-level</h2>
+<section class="ov" data-icon="layers"><h2>High-level and low-level</h2>
   <figure class="fig"><table class="tbl">
     <tr><th></th><th>High-level (e.g. Python, Java)</th><th>Low-level (machine code, assembly)</th></tr>
     <tr><td><b>Looks like</b></td><td>English words and maths</td><td>Binary, or short codes for CPU instructions</td></tr>
@@ -20,7 +20,12 @@
   <p>The CPU only understands <b>machine code</b>, so other code must be <b>translated</b> first.</p>
 </section>
 
-<section class="ov"><h2>Compilers and interpreters</h2>
+<section class="ov" data-icon="translate"><h2>Compilers and interpreters</h2>
+  <figure class="fig"><div class="flow">
+    <div><icon name="code"><b>Source code</b>What the programmer writes, e.g. Python</div><div class="arrow">→</div>
+    <div><icon name="translate"><b>Translator</b>A compiler or an interpreter</div><div class="arrow">→</div>
+    <div><icon name="binary"><b>Machine code</b>Binary the CPU can run</div>
+  </div></figure>
   <figure class="fig"><table class="tbl">
     <tr><th></th><th>Compiler</th><th>Interpreter</th></tr>
     <tr><td><b>How</b></td><td>Translates the whole program at once into an executable file</td><td>Translates and runs one line at a time</td></tr>

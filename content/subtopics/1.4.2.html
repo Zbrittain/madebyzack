@@ -7,16 +7,25 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov"><h2>Prevention methods</h2>
-  <figure class="fig"><table class="tbl">
-    <tr><th>Method</th><th>What it does</th><th>Helps against</th></tr>
-    <tr><td><b>Penetration testing</b></td><td>Hiring experts to attack your own system and find weaknesses before criminals do</td><td>All attacks</td></tr>
-    <tr><td><b>Anti-malware</b></td><td>Scans files, finds known malware and removes or quarantines it</td><td>Malware</td></tr>
-    <tr><td><b>Firewall</b></td><td>Checks data coming in and out of a network, and blocks anything not allowed by its rules</td><td>Hackers, some malware, DoS</td></tr>
-    <tr><td><b>User access levels</b></td><td>Each user can only see and change what they need to</td><td>Insider threats, limits damage</td></tr>
-    <tr><td><b>Passwords</b></td><td>Strong, long passwords, and locking an account after several wrong tries</td><td>Brute-force</td></tr>
-    <tr><td><b>Encryption</b></td><td>Scrambles data so it can't be read without the key</td><td>Data interception and theft</td></tr>
-    <tr><td><b>Physical security</b></td><td>Locks, ID cards, CCTV, alarms on server rooms</td><td>Theft of hardware, people getting physical access</td></tr>
-  </table></figure>
-  <p>Against <b>social engineering</b>, the best defence is training staff to spot it. Against <b>SQL injection</b>, programs should validate input.</p>
+<section class="ov" data-icon="shield"><h2>Prevention methods</h2>
+  <figure class="fig"><div class="boxes cards2">
+    <div><icon name="search"><b>Penetration testing</b><span>Experts attack your own system to find weak spots before criminals do.</span><span class="aim">Helps against: all attacks</span></div>
+    <div><icon name="scan"><b>Anti-malware</b><span>Scans files, finds known malware, and removes or quarantines it.</span><span class="aim">Helps against: malware</span></div>
+    <div><icon name="flame"><b>Firewall</b><span>Checks data going in and out of a network and blocks anything its rules don't allow.</span><span class="aim">Helps against: hackers, malware, DoS</span></div>
+    <div><icon name="users"><b>User access levels</b><span>Each user can only see and change what they need to.</span><span class="aim">Helps against: insiders, limits damage</span></div>
+    <div><icon name="key"><b>Passwords</b><span>Long, strong passwords, and locking the account after several wrong tries.</span><span class="aim">Helps against: brute-force</span></div>
+    <div><icon name="lock"><b>Encryption</b><span>Scrambles data so it can't be read without the key.</span><span class="aim">Helps against: data interception</span></div>
+    <div><icon name="idcard"><b>Physical security</b><span>Locks, ID cards, CCTV and alarms on server rooms.</span><span class="aim">Helps against: theft of hardware</span></div>
+  </div></figure>
+</section>
+
+<section class="ov" data-icon="link"><h2>Match the attack to the defence</h2>
+  <figure class="fig"><ul class="match">
+    <li><span><icon name="bug" sm>Malware</span><i aria-hidden="true">→</i><span><icon name="scan" sm>Anti-malware, firewall</span></li>
+    <li><span><icon name="mail" sm>Social engineering</span><i aria-hidden="true">→</i><span><icon name="users" sm>Train staff to spot it</span></li>
+    <li><span><icon name="key" sm>Brute-force</span><i aria-hidden="true">→</i><span><icon name="key" sm>Strong passwords, lock after failed tries</span></li>
+    <li><span><icon name="flood" sm>Denial of service</span><i aria-hidden="true">→</i><span><icon name="flame" sm>Firewall</span></li>
+    <li><span><icon name="eye" sm>Data interception</span><i aria-hidden="true">→</i><span><icon name="lock" sm>Encryption</span></li>
+    <li><span><icon name="database" sm>SQL injection</span><i aria-hidden="true">→</i><span><icon name="checkcircle" sm>Validate input, access levels</span></li>
+  </ul></figure>
 </section>
