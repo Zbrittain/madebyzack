@@ -7,7 +7,7 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov" data-icon="shield"><h2>Prevention methods</h2>
+<section class="ov" data-icon="shield"><h2>The seven defences at a glance</h2>
   <figure class="fig"><div class="boxes cards2">
     <div><icon name="search"><b>Penetration testing</b><span>Experts attack your own system to find weak spots before criminals do.</span><span class="aim">Helps against: all attacks</span></div>
     <div><icon name="scan"><b>Anti-malware</b><span>Scans files, finds known malware, and removes or quarantines it.</span><span class="aim">Helps against: malware</span></div>
@@ -17,6 +17,83 @@
     <div><icon name="lock"><b>Encryption</b><span>Scrambles data so it can't be read without the key.</span><span class="aim">Helps against: data interception</span></div>
     <div><icon name="idcard"><b>Physical security</b><span>Locks, ID cards, CCTV and alarms on server rooms.</span><span class="aim">Helps against: theft of hardware</span></div>
   </div></figure>
+</section>
+
+
+<section class="ov" data-icon="search"><h2>Penetration testing</h2>
+  <p>A company pays trusted experts to <b>attack its own system</b>, with permission, to find weak spots <b>before criminals do</b>. They then report what they found so it can be fixed.</p>
+  <div class="vs">
+    <div class="vsc"><h3><icon name="globe" sm>Outside attacker test</h3><p class="vsline">Pretends to be a hacker on the internet with <b>no inside knowledge</b>. Can they get in?</p></div>
+    <div class="vsc"><h3><icon name="idcard" sm>Inside attacker test</h3><p class="vsline">Pretends to be a member of staff with a <b>normal login</b>. Can they reach data they shouldn't?</p></div>
+  </div>
+  <p class="tip"><b>Exam tip:</b> Penetration testing doesn't stop attacks by itself. It <b>finds the weaknesses</b> so the right defences can be added.</p>
+</section>
+
+<section class="ov" data-icon="flame"><h2>Anti-malware and firewalls</h2>
+  <div class="vs">
+    <div class="vsc"><h3><icon name="scan" sm>Anti-malware software</h3>
+      <ul class="steps3"><li><b>Scans</b> files and downloads, and checks programs as they run</li><li><b>Compares</b> them with a database of known malware</li><li><b>Quarantines</b> (isolates) or <b>deletes</b> anything it finds</li></ul>
+      <p class="vsline muted small">It must be <b>updated</b> often, or it won't know about new malware.</p></div>
+    <div class="vsc"><h3><icon name="flame" sm>Firewall</h3>
+      <ul class="steps3"><li>Sits between a network and the internet</li><li><b>Checks every packet</b> coming in and going out against a set of rules</li><li><b>Blocks</b> anything the rules don't allow, e.g. unknown connections or certain ports</li></ul>
+      <p class="vsline muted small">Can be hardware (built into a router) or software on a computer.</p></div>
+  </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">The school firewall's rules: allow web pages and email, block everything else coming in from unknown computers. Allow or block?</p>
+  <div class="sorter" data-sort data-opts="Allow|Block"><ul>
+    <li data-a="Allow" data-why="Web pages are allowed by the rules."><icon name="globe" sm>A student loading a BBC news page</li>
+    <li data-a="Block" data-why="Unknown incoming connections are blocked."><icon name="warning" sm>An unknown computer trying to connect to the school server</li>
+    <li data-a="Allow" data-why="Email is allowed by the rules."><icon name="mail" sm>Email arriving for a teacher</li>
+    <li data-a="Block" data-why="It isn't web pages or email, so the rules block it."><icon name="flood" sm>Thousands of odd requests from a botnet</li>
+  </ul></div>
+</section>
+
+<section class="ov" data-icon="users"><h2>User access levels</h2>
+  <p>Each user is given only the access they need. This <b>limits the damage</b> if an account is hacked, or if a member of staff is careless or dishonest. Access can be <b>none</b>, <b>read only</b>, or <b>read and write</b>.</p>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th class="c">Student</th><th class="c">Teacher</th><th class="c">Network manager</th></tr>
+    <tr><td><b>Their own work</b></td><td class="c">Read and write</td><td class="c">Read and write</td><td class="c">Read and write</td></tr>
+    <tr><td><b>Class marks</b></td><td class="c">None</td><td class="c">Read and write</td><td class="c">Read only</td></tr>
+    <tr><td><b>Install software</b></td><td class="c">No</td><td class="c">No</td><td class="c">Yes</td></tr>
+  </table></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Should a student be able to do this?</p>
+  <div class="sorter" data-sort data-opts="Yes|No"><ul>
+    <li data-a="Yes" data-why="Students need to save their own work."><icon name="file" sm>Save files in their own folder</li>
+    <li data-a="No" data-why="Only staff should change marks."><icon name="pen" sm>Change the marks in the class spreadsheet</li>
+    <li data-a="No" data-why="Installing software could bring in malware."><icon name="arrowin" sm>Install a game on a school computer</li>
+    <li data-a="No" data-why="Other students' work is private."><icon name="folder" sm>Open another student's folder</li>
+  </ul></div>
+</section>
+
+<section class="ov" data-icon="key"><h2>Passwords</h2>
+  <p>Strong passwords make <b>brute-force</b> and dictionary attacks take far too long to work.</p>
+  <ul class="pc"><li class="pro">Long: at least 8 characters, and longer is much better</li><li class="pro">A mix of capitals, lower case, numbers and symbols</li><li class="pro">Not a real word, name or date of birth</li><li class="pro">Different for every account, and changed if leaked</li></ul>
+  <h3 class="minih">Extra protection</h3>
+  <div class="boxes cards2">
+    <div><icon name="lock"><b>Lock after failed tries</b><span>e.g. 3 wrong passwords locks the account, which stops brute-force.</span></div>
+    <div><icon name="phone"><b>Two-factor authentication</b><span>A code sent to your phone as well, so a stolen password isn't enough.</span></div>
+    <div><icon name="checkcircle"><b>CAPTCHA</b><span>Checks a real person is logging in, not software.</span></div>
+  </div>
+  <p class="muted">Try the password strength tester in <a href="../1.4.1/#brute-force-attacks">1.4.1 Brute-force attacks</a>.</p>
+</section>
+
+<section class="ov" data-icon="lock"><h2>Encryption</h2>
+  <p>Encryption <b>scrambles data</b> using a <b>key</b>, so it can't be understood if it is intercepted or stolen. Only someone with the right key can decrypt it back to the original.</p>
+  <ul class="pc gets"><li><icon name="text" sm><span><b>Plain text:</b> the readable original</span></li><li><icon name="lock" sm><span><b>Cipher text:</b> the scrambled version an attacker sees</span></li></ul>
+  <p class="tryit">Try it</p>
+  <p class="lead">A very simple cipher, just to show the idea of a key. Real encryption is far harder to break.</p>
+  <div class="sim" data-caesar></div>
+</section>
+
+<section class="ov" data-icon="idcard"><h2>Physical security</h2>
+  <p>Stops people <b>getting to</b> the hardware, so they can't steal or damage it or plug in a USB stick.</p>
+  <div class="boxes cards2">
+    <div><icon name="lock"><b>Locks</b><span>Locked server rooms and cabinets</span></div>
+    <div><icon name="idcard"><b>Swipe cards and biometrics</b><span>Only staff with a card or fingerprint get in</span></div>
+    <div><icon name="eye"><b>CCTV and alarms</b><span>Deter thieves and record what happens</span></div>
+    <div><icon name="user"><b>Security staff</b><span>Check who comes into the building</span></div>
+  </div>
 </section>
 
 <section class="ov" data-icon="link"><h2>Match the attack to the defence</h2>

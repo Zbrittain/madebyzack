@@ -2,20 +2,112 @@
   <div class="need"><h2>You need to know</h2><ul>
     <li>The threats to devices and systems</li>
     <li>For each attack: how it is used, and what it is trying to do</li>
-    <li>Malware, social engineering (including phishing), brute-force, denial of service, data interception and theft, and the idea of SQL injection</li>
+    <li>Malware, social engineering (including phishing and people as the weak point), brute-force, denial of service, data interception and theft, and the idea of SQL injection</li>
   </ul></div>
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov" data-icon="bug"><h2>Forms of attack</h2>
-  <p>Each card shows <b>how</b> the attack works, and what the attacker is <b>trying to do</b>.</p>
+<section class="ov" data-icon="target"><h2>The six attacks at a glance</h2>
+  <p>For every attack, learn two things: <b>how</b> it works and what the attacker is <b>trying to do</b>.</p>
   <figure class="fig"><div class="boxes cards2">
-    <div><icon name="bug"><b>Malware</b><span>Harmful software: viruses, worms, trojans, ransomware, spyware.</span><span class="aim">Aim: damage or lock files, steal data</span></div>
-    <div><icon name="mail"><b>Social engineering</b><span>Tricking <b>people</b> into giving away details. Phishing uses fake emails and websites.</span><span class="aim">Aim: passwords, bank details, access</span></div>
-    <div><icon name="key"><b>Brute-force</b><span>Software tries every possible password until one works.</span><span class="aim">Aim: break into an account</span></div>
-    <div><icon name="flood"><b>Denial of service</b><span>Floods a server with so many requests it can't cope.</span><span class="aim">Aim: take a website offline</span></div>
-    <div><icon name="eye"><b>Data interception</b><span>Capturing data as it travels across a network.</span><span class="aim">Aim: steal private data, e.g. passwords</span></div>
-    <div><icon name="database"><b>SQL injection</b><span>Typing SQL code into a website's input box so the database runs it.</span><span class="aim">Aim: read, change or delete data</span></div>
+    <div><icon name="bug"><b>Malware</b><span>Harmful software that gets onto a computer.</span><span class="aim">Aim: damage, lock or steal data</span></div>
+    <div><icon name="mail"><b>Social engineering</b><span>Tricking <b>people</b> rather than computers.</span><span class="aim">Aim: passwords, money, access</span></div>
+    <div><icon name="key"><b>Brute-force</b><span>Software tries password after password.</span><span class="aim">Aim: get into an account</span></div>
+    <div><icon name="flood"><b>Denial of service</b><span>Floods a server until it can't cope.</span><span class="aim">Aim: take a service offline</span></div>
+    <div><icon name="eye"><b>Data interception</b><span>Captures data as it travels.</span><span class="aim">Aim: read private data</span></div>
+    <div><icon name="database"><b>SQL injection</b><span>Sneaks SQL code into an input box.</span><span class="aim">Aim: read or change a database</span></div>
   </div></figure>
   <p class="tip"><b>Exam tip:</b> Learn each attack together with the defence that stops it. See <a href="../1.4.2/">1.4.2</a>.</p>
+</section>
+
+<section class="ov" data-icon="bug"><h2>Malware</h2>
+  <p><b>Malware</b> (malicious software) is any software written to harm a computer or its user. Exam questions often ask you to tell the types apart.</p>
+  <div class="mwgrid">
+    <div class="mw"><h3><icon name="bug" sm>Virus</h3><dl><dt>How it spreads</dt><dd>Attaches itself to a file or program. Spreads when a <b>person runs or shares</b> that file.</dd><dt>Copies itself?</dt><dd>Yes, into other files</dd><dt>What it does</dt><dd>Deletes or corrupts files, slows the computer down</dd></dl></div>
+    <div class="mw"><h3><icon name="network" sm>Worm</h3><dl><dt>How it spreads</dt><dd>A standalone program that spreads <b>by itself</b> across a network, using security holes.</dd><dt>Copies itself?</dt><dd>Yes, with no help from people</dd><dt>What it does</dt><dd>Uses up bandwidth and slows networks; often carries other malware</dd></dl></div>
+    <div class="mw"><h3><icon name="puzzle" sm>Trojan</h3><dl><dt>How it spreads</dt><dd><b>Pretends to be useful</b> software, e.g. a free game, so the user installs it.</dd><dt>Copies itself?</dt><dd>No</dd><dt>What it does</dt><dd>Opens a <b>backdoor</b> so the attacker can control the computer or steal data</dd></dl></div>
+    <div class="mw"><h3><icon name="lock" sm>Ransomware</h3><dl><dt>How it spreads</dt><dd>Usually through phishing emails or other malware.</dd><dt>Copies itself?</dt><dd>Sometimes</dd><dt>What it does</dt><dd><b>Encrypts your files</b> and demands payment to unlock them</dd></dl></div>
+    <div class="mw"><h3><icon name="keyboard" sm>Spyware</h3><dl><dt>How it spreads</dt><dd>Hidden inside other downloads.</dd><dt>Copies itself?</dt><dd>No</dd><dt>What it does</dt><dd>Secretly records what you do. A <b>keylogger</b> records every key you press and sends passwords to the attacker.</dd></dl></div>
+  </div>
+  <p class="tip"><b>Common mistake:</b> a <b>virus</b> needs a person to run an infected file. A <b>worm</b> spreads on its own. A <b>trojan</b> doesn't copy itself at all.</p>
+  <h3 class="minih">How malware gets in</h3>
+  <ul class="pc gets"><li><icon name="mail" sm>Email attachments and links</li><li><icon name="arrowin" sm>Downloads from untrusted sites</li><li><icon name="plug" sm>Infected USB sticks</li><li><icon name="warning" sm>Software that hasn't been updated (security holes)</li></ul>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which type of malware is it?</p>
+  <div class="sorter" data-sort data-opts="Virus|Worm|Trojan|Ransomware|Spyware"><ul>
+    <li data-a="Ransomware" data-why="It encrypts files and asks for payment."><icon name="lock" sm>All the files on a school server are locked, and a message asks for £5,000 in Bitcoin.</li>
+    <li data-a="Worm" data-why="It spread by itself through the network, with no one opening anything."><icon name="network" sm>Malware spreads to every computer on a network overnight, without anyone clicking anything.</li>
+    <li data-a="Trojan" data-why="It looked like useful software but let an attacker in."><icon name="puzzle" sm>A free "speed booster" app secretly lets a hacker control the laptop.</li>
+    <li data-a="Spyware" data-why="A keylogger is a type of spyware."><icon name="keyboard" sm>Every key typed is recorded and sent to a criminal.</li>
+    <li data-a="Virus" data-why="It attached to a file and spread when people opened and shared it."><icon name="file" sm>An infected document spreads each time someone opens it and emails it on.</li>
+  </ul></div>
+</section>
+
+<section class="ov" data-icon="mail"><h2>Social engineering</h2>
+  <p>Social engineering means <b>tricking people</b> into giving away information or access. It targets people because <b>people are often the weakest point</b> in a system: the strongest security is no use if someone hands over their password.</p>
+  <div class="boxes cards2">
+    <div><icon name="mail"><b>Phishing</b><span>Fake emails, texts or websites that look real, asking you to log in or click a link.</span><span class="aim">Aim: passwords and bank details</span></div>
+    <div><icon name="phone"><b>Blagging (pretexting)</b><span>Making up a story to get information, e.g. phoning as "IT support" and asking for a password.</span><span class="aim">Aim: information or access</span></div>
+    <div><icon name="eye"><b>Shouldering</b><span>Watching someone type their PIN or password, e.g. at a cash machine.</span><span class="aim">Aim: PINs and passwords</span></div>
+  </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">This is a phishing email. Tap the 5 warning signs.</p>
+  <div class="explore mailx" data-explore>
+    <div class="mailbox" role="group" aria-label="A phishing email">
+      <p class="mhead"><span class="ml">From:</span> <span class="hs" data-key="from">Netflix Support &lt;security@netflix-acc0unts.co&gt;</span></p>
+      <p class="mhead"><span class="ml">Subject:</span> Your account has been suspended</p>
+      <p><span class="hs" data-key="greet">Dear Customer,</span></p>
+      <p>We were unable to process your payment. <span class="hs" data-key="urgent">You must update your details within 24 hours or your account will be deleted.</span></p>
+      <p><span class="hs" data-key="link">Click here to update: www.netflix.com/account</span></p>
+      <p>Thank you for <span class="hs" data-key="spell">chosing</span> Netflix.</p>
+    </div>
+    <p class="hstally muted small" aria-live="polite"></p>
+    <div class="hsinfo start" data-for=""><icon name="target"><div><p>Tap the parts of the email that look suspicious.</p></div></div>
+    <div class="hsinfo" data-for="from"><icon name="mail"><div><h3>Odd sender address</h3><p>"netflix-acc0unts.co" uses a zero instead of an o, and isn't Netflix's real address.</p></div></div>
+    <div class="hsinfo" data-for="greet"><icon name="user"><div><h3>Doesn't use your name</h3><p>Real companies usually greet you by name. "Dear Customer" is sent to thousands of people.</p></div></div>
+    <div class="hsinfo" data-for="urgent"><icon name="clock"><div><h3>Rushes you</h3><p>Threats and deadlines make you panic and click before you think.</p></div></div>
+    <div class="hsinfo" data-for="link"><icon name="link"><div><h3>The link is hidden</h3><p>The text shows a real address, but the link could go anywhere. Hover over links to check before clicking.</p></div></div>
+    <div class="hsinfo" data-for="spell"><icon name="text"><div><h3>Spelling mistake</h3><p>"Chosing" should be "choosing". Mistakes are a common sign of a fake.</p></div></div>
+  </div>
+</section>
+
+<section class="ov" data-icon="key"><h2>Brute-force attacks</h2>
+  <p>A brute-force attack uses software to <b>try every possible password</b> until one works. Computers can try billions a second, so <b>short, simple passwords fall fast</b>.</p>
+  <p>A <b>dictionary attack</b> is a quicker version: it tries common words and popular passwords first, like "password" or "123456".</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">How long would your made-up password last?</p>
+  <div class="sim" data-crack></div>
+</section>
+
+<section class="ov" data-icon="flood"><h2>Denial of service</h2>
+  <p>A <b>denial of service (DoS)</b> attack floods a server with so many requests that it slows down or crashes, so <b>real users can't get in</b>.</p>
+  <div class="vs">
+    <div class="vsc"><h3><icon name="laptop" sm>DoS</h3>
+      <svg class="dia" viewBox="0 0 260 120" role="img" aria-label="One computer flooding a server with requests"><sicon name="laptop" x="14" y="44" s="34" class="bad"><g class="floodl"><line x1="56" y1="52" x2="188" y2="52"/><line x1="56" y1="61" x2="188" y2="61"/><line x1="56" y1="70" x2="188" y2="70"/></g><sicon name="server" x="196" y="40" s="44"><text x="218" y="104" text-anchor="middle" class="lbl">Server</text></svg>
+      <p class="vsline">Comes from <b>one</b> computer, so it is easier to block.</p></div>
+    <div class="vsc"><h3><icon name="users" sm>DDoS (distributed)</h3>
+      <svg class="dia" viewBox="0 0 260 120" role="img" aria-label="Many infected computers, a botnet, flooding one server"><g class="floodl"><line x1="44" y1="14" x2="190" y2="58"/><line x1="44" y1="44" x2="190" y2="60"/><line x1="44" y1="76" x2="190" y2="64"/><line x1="44" y1="106" x2="190" y2="66"/></g><sicon name="laptop" x="12" y="2" s="26" class="bad"><sicon name="laptop" x="12" y="32" s="26" class="bad"><sicon name="laptop" x="12" y="64" s="26" class="bad"><sicon name="laptop" x="12" y="94" s="26" class="bad"><sicon name="server" x="196" y="40" s="44"><text x="218" y="104" text-anchor="middle" class="lbl">Server</text></svg>
+      <p class="vsline">Comes from <b>thousands</b> of infected computers (a <b>botnet</b>), so it is much harder to block.</p></div>
+  </div>
+  <h3 class="minih">What it costs the victim</h3>
+  <ul class="pc"><li class="con">Lost sales while the website is down</li><li class="con">Customers can't use the service</li><li class="con">Damage to the company's reputation</li></ul>
+</section>
+
+<section class="ov" data-icon="eye"><h2>Data interception and theft</h2>
+  <p>Data travels across networks in <b>packets</b>. Attackers use <b>packet sniffing</b> software to capture packets and read them, especially on <b>public Wi-Fi</b>. Data can also be stolen by taking a device or a USB stick.</p>
+  <svg class="dia wide" viewBox="0 0 340 130" role="img" aria-label="Data travelling from a laptop to a router is copied by an attacker"><sicon name="laptop" x="10" y="38" s="40"><sicon name="router" x="290" y="38" s="40"><line class="wire" x1="58" y1="58" x2="284" y2="58"/><rect class="pk" x="110" y="48" width="26" height="20" rx="4"/><rect class="pk" x="190" y="48" width="26" height="20" rx="4"/><path class="again" d="M163 64 L163 92"/><sicon name="eye" x="148" y="94" s="30" class="bad"><text x="30" y="104" text-anchor="middle" class="lbl">You</text><text x="310" y="104" text-anchor="middle" class="lbl">Router</text><text x="200" y="118" class="lbl">Attacker copies the packets</text></svg>
+  <p class="tryit">Try it</p>
+  <p class="lead">Is the data safe?</p>
+  <div class="reveals">
+    <button type="button" class="reveal"><span class="rq">Logging in to a website starting <code>http://</code> on café Wi-Fi</span><span class="ra"><b>Not safe.</b> The password is sent unencrypted, so a sniffer can read it.</span></button>
+    <button type="button" class="reveal"><span class="rq">Online banking on <code>https://</code> on café Wi-Fi</span><span class="ra"><b>Much safer.</b> HTTPS encrypts the data, so captured packets can't be read.</span></button>
+    <button type="button" class="reveal"><span class="rq">A teacher leaves an unencrypted USB stick of student records on a bus</span><span class="ra"><b>Not safe.</b> Anyone who finds it can read the data. Encrypt portable storage.</span></button>
+  </div>
+</section>
+
+<section class="ov" data-icon="database"><h2>SQL injection</h2>
+  <p>Many websites store data in a database and build an <b>SQL</b> command from what you type. In an SQL injection, the attacker types <b>SQL code into an input box</b>. If the website doesn't check its input, the database <b>runs the attacker's code</b>, letting them log in without a password or read, change or delete data.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Get into sam's account without the password. Then turn on validation.</p>
+  <div class="sim" data-sqli></div>
 </section>

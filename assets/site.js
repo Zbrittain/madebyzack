@@ -71,7 +71,29 @@ document.querySelectorAll("[data-binary]").forEach(function (box) {
       task.textContent = "Can you make " + targets[ti] + "?";
     }
   }
-  box.appendChild(grid); box.appendChild(total); if (targets.length) box.appendChild(task);
+  var hex = null;
+  if (box.hasAttribute("data-hex")) {
+    grid.classList.add("nib");
+    hex = document.createElement("p"); hex.className = "hexline";
+  }
+  var baseUpdate = update;
+  update = function () {
+    baseUpdate();
+    if (!hex) return;
+    var hi = state.slice(0, 4).join(""), lo = state.slice(4).join("");
+    var h = function (b) { return parseInt(b, 2).toString(16).toUpperCase(); };
+    hex.innerHTML = "<code>" + hi + "</code> = " + h(hi) + " and <code>" + lo + "</code> = " + h(lo) + ", so in hex it's <b>" + h(hi) + h(lo) + "</b>";
+  };
+  // used by the shift buttons (data-shift)
+  box.mbzBits = {
+    get: function () { return state.slice(); },
+    set: function (bits) {
+      bits.forEach(function (b, i) { state[i] = b; });
+      grid.querySelectorAll("button").forEach(function (btn, i) { btn.textContent = state[i]; btn.setAttribute("aria-pressed", state[i] === 1); });
+      update();
+    }
+  };
+  box.appendChild(grid); box.appendChild(total); if (hex) box.appendChild(hex); if (targets.length) box.appendChild(task);
   update();
 });
 
@@ -152,46 +174,24 @@ document.addEventListener("click", function (ev) {
   try { history.replaceState(null, "", "#" + id); } catch (e) {}
 });
 
-// Key points / Key words / Exam questions under each section: one open at a time per section,
-// tap again to close. A link to something inside a closed panel opens it first.
-function mbzOpenPanel(tab, open) {
-  var box = tab.closest(".deeper");
-  box.querySelectorAll(".dtab").forEach(function (b) {
-    var on = b === tab && open;
-    b.setAttribute("aria-expanded", on ? "true" : "false");
-    document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open", on);
-  });
+// Links to a key points card briefly highlight it.
+function mbzShow(t) {
+  t.scrollIntoView();
+  if (t.classList.contains("kpc")) { t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
 }
-function mbzShow(t, instant) {
-  var panel = t.closest ? t.closest(".dpanel") : null;
-  if (panel && !panel.classList.contains("open")) {
-    var tab = document.querySelector('.dtab[aria-controls="' + panel.id + '"]');
-    if (tab) mbzOpenPanel(tab, true);
-  }
-  t.scrollIntoView(instant ? { behavior: "instant", block: "start" } : true);
-  if (t.classList.contains("kpc")) {
-    t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
-  }
-}
-document.querySelectorAll(".dtab").forEach(function (b) {
-  b.addEventListener("click", function () { mbzOpenPanel(b, b.getAttribute("aria-expanded") !== "true"); });
-});
 (function () {
-  function fromHash(instant) {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var t = id && document.getElementById(id);
-    if (t && t.closest(".dpanel")) mbzShow(t, instant === true);
+  function fromHash() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && t.classList.contains("kpc")) { t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
   }
   window.addEventListener("hashchange", fromHash);
-  if (location.hash) {
-    fromHash(true);
-    // fonts and pictures can still move things once loaded: settle on the target again,
-    // unless the reader has already scrolled away
+  var t0 = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t0) {
+    // arriving from another page: land on the target straight away, and again once fonts have loaded
+    fromHash();
+    t0.scrollIntoView({ behavior: "instant", block: "start" });
     var y = window.scrollY;
-    window.addEventListener("load", function () {
-      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (t && t.closest(".dpanel") && Math.abs(window.scrollY - y) < 5) t.scrollIntoView({ behavior: "instant", block: "start" });
-    });
+    window.addEventListener("load", function () { if (Math.abs(window.scrollY - y) < 5) t0.scrollIntoView({ behavior: "instant", block: "start" }); });
   }
 })();
 
@@ -611,7 +611,7 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
         li.classList.add(ok ? "right" : "wrong");
         b.classList.add("picked");
         li.querySelectorAll("button[data-o]").forEach(function (x) { x.disabled = true; if (x.getAttribute("data-o") === li.getAttribute("data-a")) x.classList.add("answer"); });
-        li.querySelector(".sfb").textContent = (ok ? "Yes! " : "Not quite. It's a " + li.getAttribute("data-a") + ". ") + (li.getAttribute("data-why") || "");
+        li.querySelector(".sfb").textContent = (ok ? "Yes! " : "Not quite. The answer is " + li.getAttribute("data-a") + ". ") + (li.getAttribute("data-why") || "");
         tally();
       });
     });
@@ -764,5 +764,405 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
       if (el && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toggle(el); }
     });
     update();
+  });
+})();
+
+// ---- More things to try (CPU, units, file sizes, images, sound, compression) ----
+// A row of choice buttons, like the speed simulator's: list is [[value, label], ...].
+function mbzSeg(name, list, def) {
+  return '<div class="seg" role="radiogroup">' + list.map(function (o, i) {
+    return '<label><input type="radio" name="' + name + '" value="' + i + '"' + (i === def ? " checked" : "") + "><span>" + o[1] + "</span></label>";
+  }).join("") + "</div>";
+}
+function mbzPick(box, name) { var c = box.querySelector('input[name="' + name + '"]:checked'); return c ? +c.value : 0; }
+function mbzNum(x) {
+  if (x === 0) return "0";
+  if (Math.abs(x) < 0.001) return x.toExponential(2).replace("e", " × 10^");
+  return x.toLocaleString("en-GB", { maximumFractionDigits: 3 });
+}
+function mbzWhy(pros, cons) {
+  return '<ul class="pc">' + pros.map(function (w) { return '<li class="pro">' + w + "</li>"; }).join("") +
+    cons.map(function (w) { return '<li class="con">' + w + "</li>"; }).join("") + "</ul>";
+}
+var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+// CPU race: <div data-cpu></div>. Choose clock speed, cores and cache, run a program, see how long it takes.
+(function () {
+  document.querySelectorAll("[data-cpu]").forEach(function (box, n) {
+    var id = "cpu" + n;
+    var CLK = [[1, "1 GHz"], [2, "2 GHz"], [4, "4 GHz"]], CORES = [[1, "1 core"], [2, "2 cores"], [4, "4 cores"]];
+    var CACHE = [[0.6, "Small"], [0.9, "Large"]], SPLIT = [[1, "Yes"], [0, "No"]];
+    var best = null, timer = null;
+    box.innerHTML =
+      '<div class="spdrow"><span class="spdl">Clock speed</span>' + mbzSeg(id + "c", CLK, 0) + "</div>" +
+      '<div class="spdrow"><span class="spdl">Number of cores</span>' + mbzSeg(id + "k", CORES, 0) + "</div>" +
+      '<div class="spdrow"><span class="spdl">Cache size</span>' + mbzSeg(id + "m", CACHE, 0) + "</div>" +
+      '<div class="spdrow"><span class="spdl">Can the program be split into parts that run at the same time?</span>' + mbzSeg(id + "s", SPLIT, 0) + "</div>" +
+      '<button type="button" class="stepbtn main simgo">' + mbzIcon('<path d="M8 5l11 7-11 7z"/>') + "<span>Run the program</span></button>" +
+      '<div class="spdout" aria-live="polite"><div class="lanes"></div><div class="spdnums"><div><span class="spdbig cput">Press Run</span><span class="muted small">to run the program</span></div>' +
+      '<div><span class="spdbig cpub">None yet</span><span class="muted small">fastest so far</span></div></div><div class="spdwhy"></div></div>';
+    function setup() {
+      var k = CORES[mbzPick(box, id + "k")][0], split = SPLIT[mbzPick(box, id + "s")][0];
+      var html = "";
+      for (var i = 0; i < k; i++) {
+        var idle = !split && i > 0;
+        html += '<div class="lane' + (idle ? " idle" : "") + '"><span class="lname">Core ' + (i + 1) + '</span><span class="ltrack"><span class="lbar"></span></span><span class="lnote">' + (idle ? "Idle" : "") + "</span></div>";
+      }
+      box.querySelector(".lanes").innerHTML = html;
+      box.querySelector(".cput").textContent = "Press Run";
+      box.querySelector(".spdwhy").innerHTML = "";
+    }
+    function run() {
+      var c = CLK[mbzPick(box, id + "c")][0], k = CORES[mbzPick(box, id + "k")][0], m = CACHE[mbzPick(box, id + "m")][0], split = SPLIT[mbzPick(box, id + "s")][0];
+      var used = split ? k : 1, secs = 24 / (c * m * used);
+      setup();
+      var bars = box.querySelectorAll(".lane:not(.idle) .lbar"), ms = MBZ_STILL ? 0 : Math.min(4000, secs * 100);
+      bars.forEach(function (b) { b.style.transition = "none"; b.style.width = "0"; void b.offsetWidth; b.style.transition = "width " + ms + "ms linear"; b.style.width = "100%"; });
+      clearTimeout(timer);
+      box.querySelector(".cput").textContent = "Running…";
+      timer = setTimeout(function () {
+        var t = (secs < 10 ? Math.round(secs * 10) / 10 : Math.round(secs)) + " seconds";
+        box.querySelector(".cput").textContent = t;
+        if (best === null || secs < best) { best = secs; box.querySelector(".cpub").textContent = t; }
+        var pros = [], cons = [];
+        (c >= 4 ? pros : c === 1 ? cons : []).push(c + " GHz: " + c + (c === 1 ? " billion cycles" : " billion cycles") + " every second");
+        (m > 0.8 ? pros : cons).push(m > 0.8 ? "Large cache: less waiting for RAM" : "Small cache: the CPU often waits for RAM");
+        if (k > 1) (split ? pros : cons).push(split ? k + " cores share the work" : "Only one core can help: this program can't be split");
+        box.querySelector(".spdwhy").innerHTML = mbzWhy(pros, cons);
+      }, ms + 50);
+    }
+    box.addEventListener("change", setup);
+    box.querySelector(".simgo").addEventListener("click", run);
+    setup();
+  });
+})();
+
+// Unit converter: <div data-units></div>. Shows each step (× 1,000, × 8 ...) on the way.
+(function () {
+  var U = [["bits", 1], ["nibbles", 4], ["bytes", 8], ["KB", 8e3], ["MB", 8e6], ["GB", 8e9], ["TB", 8e12], ["PB", 8e15]];
+  document.querySelectorAll("[data-units]").forEach(function (box, n) {
+    var opts = function (def) { return U.map(function (u, i) { return '<option value="' + i + '"' + (i === def ? " selected" : "") + ">" + u[0] + "</option>"; }).join(""); };
+    box.innerHTML = '<div class="unitrow"><input type="number" min="0" step="any" value="2" aria-label="Amount">' +
+      '<select aria-label="From">' + opts(5) + '</select><span class="uto">to</span><select aria-label="To">' + opts(4) + "</select></div>" +
+      '<p class="uans" aria-live="polite"></p><ol class="usteps"></ol>';
+    var num = box.querySelector("input"), sel = box.querySelectorAll("select");
+    function draw() {
+      var v = parseFloat(num.value), a = +sel[0].value, b = +sel[1].value;
+      if (isNaN(v)) { box.querySelector(".uans").textContent = "Type a number."; box.querySelector(".usteps").innerHTML = ""; return; }
+      var steps = [], x = v, dir = b > a ? 1 : -1;
+      for (var i = a; i !== b; i += dir) {
+        var j = i + dir, f = dir < 0 ? U[i][1] / U[j][1] : U[j][1] / U[i][1], y = dir < 0 ? x * f : x / f;
+        steps.push("<li>" + mbzNum(x) + " " + U[i][0] + ' <span class="op">' + (dir < 0 ? "× " : "÷ ") + mbzNum(f) + "</span> = <b>" + mbzNum(y) + " " + U[j][0] + "</b></li>");
+        x = y;
+      }
+      box.querySelector(".uans").innerHTML = mbzNum(v) + " " + U[a][0] + " = <b>" + mbzNum(x) + " " + U[b][0] + "</b>";
+      box.querySelector(".usteps").innerHTML = steps.length ? steps.join("") : "";
+    }
+    box.addEventListener("input", draw);
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// File size calculator: <div data-fsize></div>. Image, sound or text, with the working shown.
+(function () {
+  var KINDS = [["image", "Image"], ["sound", "Sound"], ["text", "Text"]];
+  var F = {
+    image: [["Width (pixels)", 100], ["Height (pixels)", 50], ["Colour depth (bits)", 8]],
+    sound: [["Sample rate (Hz)", 44100], ["Duration (seconds)", 10], ["Bit depth (bits)", 16]],
+    text: [["Number of characters", 500], ["Bits per character", 8]]
+  };
+  document.querySelectorAll("[data-fsize]").forEach(function (box, n) {
+    var id = "fs" + n;
+    box.innerHTML = '<div class="spdrow"><span class="spdl">What kind of file?</span>' + mbzSeg(id, KINDS, 0) + '</div><div class="fsin"></div><ol class="usteps fsout" aria-live="polite"></ol>';
+    function fields() {
+      var k = KINDS[mbzPick(box, id)][0];
+      box.querySelector(".fsin").innerHTML = F[k].map(function (f, i) {
+        return '<label class="fsf"><span>' + f[0] + '</span><input type="number" min="0" step="any" value="' + f[1] + '" data-i="' + i + '"></label>';
+      }).join("");
+      draw();
+    }
+    function draw() {
+      var k = KINDS[mbzPick(box, id)][0], v = [].map.call(box.querySelectorAll(".fsin input"), function (i) { return parseFloat(i.value) || 0; });
+      var bits = v.reduce(function (a, b) { return a * b; }, 1), out = [];
+      out.push("<li>" + v.map(mbzNum).join(" × ") + " = <b>" + mbzNum(bits) + " bits</b></li>");
+      out.push("<li>" + mbzNum(bits) + ' bits <span class="op">÷ 8</span> = <b>' + mbzNum(bits / 8) + " bytes</b></li>");
+      out.push("<li>" + mbzNum(bits / 8) + ' bytes <span class="op">÷ 1,000</span> = <b>' + mbzNum(bits / 8e3) + " KB</b></li>");
+      if (bits / 8e3 >= 1000) out.push("<li>" + mbzNum(bits / 8e3) + ' KB <span class="op">÷ 1,000</span> = <b>' + mbzNum(bits / 8e6) + " MB</b></li>");
+      box.querySelector(".fsout").innerHTML = out.join("");
+    }
+    box.addEventListener("change", function (ev) { if (ev.target.type === "radio") fields(); else draw(); });
+    box.addEventListener("input", function (ev) { if (ev.target.type === "number") draw(); });
+    fields();
+  });
+})();
+
+// Binary shifts and hex for the place-value widget: <div data-binary data-shift> or <div data-binary data-hex>.
+(function () {
+  document.querySelectorAll("[data-binary][data-shift]").forEach(function (box) {
+    var bar = document.createElement("div");
+    bar.className = "stepbar shiftbar";
+    bar.innerHTML = '<button type="button" class="stepbtn" data-s="-1">' + mbzIcon(MBZ_LEFT) + '<span>Shift left</span></button>' +
+      '<button type="button" class="stepbtn" data-s="1"><span>Shift right</span>' + mbzIcon(MBZ_RIGHT) + "</button>";
+    var msg = document.createElement("p");
+    msg.className = "task shiftmsg";
+    msg.setAttribute("aria-live", "polite");
+    msg.textContent = "Make a number, then shift it.";
+    box.appendChild(bar);
+    box.appendChild(msg);
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      var bits = box.mbzBits.get(), before = parseInt(bits.join(""), 2), lost;
+      if (+b.getAttribute("data-s") < 0) { lost = bits.shift(); bits.push(0); } else { lost = bits.pop(); bits.unshift(0); }
+      box.mbzBits.set(bits);
+      var after = parseInt(bits.join(""), 2), left = +b.getAttribute("data-s") < 0;
+      msg.classList.toggle("done", !lost);
+      msg.innerHTML = left ? (lost ? "A 1 fell off the left end, so " + before + " × 2 doesn't fit in 8 bits. Now it's " + after + "." : "Shift left: " + before + " × 2 = <b>" + after + "</b>") :
+        (lost ? "A 1 fell off the right end, so it's rounded down: " + before + " ÷ 2 = <b>" + after + "</b> (not " + before / 2 + ")" : "Shift right: " + before + " ÷ 2 = <b>" + after + "</b>");
+    });
+  });
+})();
+
+// Pixel painter: <div data-pixels></div>. Paint an 8 × 8 image, change the colour depth, see the binary and the size.
+(function () {
+  var PAL = [["White", "#ffffff"], ["Black", "#1d2a30"], ["Red", "#d64545"], ["Blue", "#3a6fd8"], ["Yellow", "#f2c230"], ["Green", "#2e9e5b"], ["Purple", "#8e5bd0"], ["Orange", "#ee8a2e"]];
+  var DEPTH = [[1, "1 bit"], [2, "2 bits"], [3, "3 bits"]];
+  var START = "0001100000111100011111101111111111111111011111100011110000011000";
+  document.querySelectorAll("[data-pixels]").forEach(function (box, n) {
+    var id = "px" + n, img = START.split("").map(function (c) { return c === "1" ? 2 : 0; }), pen = 1, row = 0;
+    box.innerHTML = '<div class="spdrow"><span class="spdl">Colour depth</span>' + mbzSeg(id, DEPTH, 1) + "</div>" +
+      '<div class="pxwrap"><div class="pxgrid" role="grid" aria-label="8 by 8 image"></div><div class="pxside"><span class="spdl">Paint with</span><div class="pal"></div></div></div>' +
+      '<div class="spdout" aria-live="polite"><p class="pxrow"></p><ol class="usteps pxsize"></ol></div>';
+    var grid = box.querySelector(".pxgrid");
+    for (var i = 0; i < 64; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-i", i);
+      grid.appendChild(b);
+    }
+    function depth() { return DEPTH[mbzPick(box, id)][0]; }
+    function code(c, d) { var s = c.toString(2); while (s.length < d) s = "0" + s; return s; }
+    function draw() {
+      var d = depth(), cols = 1 << d;
+      img = img.map(function (c) { return c < cols ? c : c % cols; });
+      if (pen >= cols) pen = 1;
+      box.querySelector(".pal").innerHTML = PAL.slice(0, cols).map(function (p, i) {
+        return '<button type="button" class="sw' + (i === pen ? " on" : "") + '" data-c="' + i + '" aria-pressed="' + (i === pen) + '"><i style="background:' + p[1] + '"></i><span>' + p[0] + ' <code>' + code(i, d) + "</code></span></button>";
+      }).join("");
+      grid.querySelectorAll("button").forEach(function (b, i) {
+        b.style.background = PAL[img[i]][1];
+        b.setAttribute("aria-label", "Row " + (Math.floor(i / 8) + 1) + ", column " + (i % 8 + 1) + ": " + PAL[img[i]][0]);
+        b.classList.toggle("inrow", Math.floor(i / 8) === row);
+      });
+      var bits = img.slice(row * 8, row * 8 + 8).map(function (c) { return code(c, d); });
+      box.querySelector(".pxrow").innerHTML = "Row " + (row + 1) + " in binary: <code>" + bits.join(" ") + "</code>";
+      box.querySelector(".pxsize").innerHTML = "<li>" + cols + " colours need <b>" + d + " bit" + (d > 1 ? "s" : "") + "</b> for each pixel</li>" +
+        "<li>8 × 8 pixels × " + d + " = <b>" + 64 * d + " bits</b> = " + 8 * d + " bytes</li>";
+    }
+    grid.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      var i = +b.getAttribute("data-i");
+      img[i] = img[i] === pen ? 0 : pen;
+      row = Math.floor(i / 8);
+      draw();
+    });
+    box.querySelector(".pal").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (b) { pen = +b.getAttribute("data-c"); draw(); }
+    });
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// Sound sampler: <div data-sound></div>. Change the sample rate and bit depth, see how close the recording is.
+(function () {
+  var DEPTH = [[2, "2 bits"], [3, "3 bits"], [4, "4 bits"]];
+  function wave(t) { return 0.62 * Math.sin(2 * Math.PI * 1.5 * t) + 0.28 * Math.sin(2 * Math.PI * 4.3 * t + 0.6); }
+  document.querySelectorAll("[data-sound]").forEach(function (box, n) {
+    var id = "snd" + n;
+    box.innerHTML = '<div class="spdrow"><label class="spdl" for="' + id + 'r">Sample rate: <b class="sndr"></b></label><input type="range" id="' + id + 'r" min="4" max="40" value="10"></div>' +
+      '<div class="spdrow"><span class="spdl">Bit depth</span>' + mbzSeg(id, DEPTH, 0) + "</div>" +
+      '<div class="spdout" aria-live="polite"><div class="sndpic"></div><div class="meter"><span></span></div><ol class="usteps sndsize"></ol></div>';
+    var range = box.querySelector("input[type=range]");
+    function draw() {
+      var rate = +range.value, d = DEPTH[mbzPick(box, id)][0], levels = 1 << d;
+      var W = 320, H = 150, top = 12, bot = H - 12, y = function (v) { return top + (1 - (v + 1) / 2) * (bot - top); };
+      var out = "", path = "", step = "", err = 0;
+      for (var l = 0; l < levels && levels <= 16; l++) out += '<line class="lvl" x1="0" x2="' + W + '" y1="' + y(-1 + 2 * l / (levels - 1)) + '" y2="' + y(-1 + 2 * l / (levels - 1)) + '"/>';
+      for (var px = 0; px <= W; px += 4) path += (px ? " L" : "M") + px + " " + y(wave(px / W)).toFixed(1);
+      out += '<path class="orig" d="' + path + '"/>';
+      var dx = W / rate;
+      for (var s = 0; s < rate; s++) {
+        var x = s * dx, v = wave(x / W), q = Math.round((v + 1) / 2 * (levels - 1)) / (levels - 1) * 2 - 1;
+        step += (s ? " L" : "M") + x.toFixed(1) + " " + y(q).toFixed(1) + " L" + (x + dx).toFixed(1) + " " + y(q).toFixed(1);
+        out += '<line class="stem" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + y(0) + '" y2="' + y(q).toFixed(1) + '"/><circle class="smp" cx="' + x.toFixed(1) + '" cy="' + y(q).toFixed(1) + '" r="3.5"/>';
+        for (var k = 0; k < 8; k++) err += Math.abs(wave((x + dx * k / 8) / W) - q);
+      }
+      out += '<path class="rec" d="' + step + '"/>';
+      box.querySelector(".sndpic").innerHTML = '<svg class="dia" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="The sound wave, with ' + rate + ' samples each stored with ' + d + ' bits">' + out + "</svg>" +
+        '<p class="sndkey muted small"><span class="ko"></span>Real sound <span class="kr"></span>What gets stored</p>';
+      var match = Math.max(0, Math.min(100, Math.round(100 - err / (rate * 8) * 160)));
+      var m = box.querySelector(".meter span");
+      m.style.width = Math.max(18, match) + "%";
+      m.className = match >= 75 ? "fast" : match >= 50 ? "ok" : "slow";
+      m.textContent = match + "% like the real sound";
+      var hz = rate * 1000;
+      box.querySelector(".sndr").textContent = hz.toLocaleString("en-GB") + " samples a second";
+      box.querySelector(".sndsize").innerHTML = "<li>10 seconds of sound: " + hz.toLocaleString("en-GB") + " × 10 × " + d + " = <b>" + (hz * 10 * d).toLocaleString("en-GB") + " bits</b></li>" +
+        "<li>= <b>" + (hz * 10 * d / 8000).toLocaleString("en-GB") + " KB</b></li>";
+    }
+    box.addEventListener("input", draw);
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// Lossy squash: <div data-lossy></div>. Slide to compress a picture more; it gets smaller and blockier.
+(function () {
+  var W = 24, H = 16;
+  function scene(x, y) {   // a little landscape: sky, sun, hills, a house
+    var sky = [120 + y * 6, 180 + y * 3, 240], c = sky;
+    if ((x - 18) * (x - 18) + (y - 4) * (y - 4) < 7) c = [250, 205, 60];
+    var hill = 10 + Math.sin(x / 3.2) * 1.6;
+    if (y > hill) c = [70 + (y - hill) * 6, 160 - (y - hill) * 6, 80];
+    if (x >= 5 && x <= 10 && y >= 8 && y <= 12) c = [230, 225, 215];
+    if (y >= 5 && y <= 7 && Math.abs(x - 7.5) <= (y - 4) * 1.2) c = [190, 70, 60];
+    if (x === 7 && y >= 10 && y <= 12) c = [120, 80, 50];
+    return c;
+  }
+  var LEVELS = [[1, "None"], [2, "A bit"], [4, "Lots"], [8, "Loads"]];
+  document.querySelectorAll("[data-lossy]").forEach(function (box, n) {
+    var id = "ls" + n;
+    box.innerHTML = '<div class="spdrow"><span class="spdl">How much lossy compression?</span>' + mbzSeg(id, LEVELS, 0) + "</div>" +
+      '<div class="spdout" aria-live="polite"><div class="lspic"></div><div class="spdnums"><div><span class="spdbig lssz"></span><span class="muted small">file size</span></div>' +
+      '<div><span class="spdbig lsq"></span><span class="muted small">get the original back?</span></div></div></div>';
+    function draw() {
+      var b = LEVELS[mbzPick(box, id)][0], out = "";
+      for (var by = 0; by < H; by += b) for (var bx = 0; bx < W; bx += b) {
+        var sum = [0, 0, 0], cnt = 0;
+        for (var y = by; y < Math.min(H, by + b); y++) for (var x = bx; x < Math.min(W, bx + b); x++) { var c = scene(x, y); sum[0] += c[0]; sum[1] += c[1]; sum[2] += c[2]; cnt++; }
+        out += '<rect x="' + bx + '" y="' + by + '" width="' + b + '" height="' + b + '" fill="rgb(' + sum.map(function (s) { return Math.round(s / cnt); }).join(",") + ')"/>';
+      }
+      box.querySelector(".lspic").innerHTML = '<svg class="dia lsimg" viewBox="0 0 ' + W + " " + H + '" shape-rendering="crispEdges" role="img" aria-label="A picture of a house and hills' + (b > 1 ? ", blockier after compression" : "") + '">' + out + "</svg>";
+      box.querySelector(".lssz").textContent = Math.round(1200 / (b * b) + (b > 1 ? 20 : 0)) + " KB";
+      box.querySelector(".lsq").textContent = b > 1 ? "No, the detail is gone" : "It is the original";
+    }
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// ---- Security things to try (password cracker, SQL injection, Caesar cipher) ----
+// How long to crack? <div data-crack></div>. Nothing typed is stored or sent anywhere.
+(function () {
+  var COMMON = ["password", "password1", "123456", "12345678", "123456789", "qwerty", "letmein", "football", "monkey", "dragon",
+    "iloveyou", "admin", "welcome", "abc123", "111111", "sunshine", "princess", "liverpool", "arsenal", "chelsea", "qwerty123", "000000"];
+  function span(s) {
+    var y = s / 31557600;
+    if (s < 1) return "Less than a second";
+    if (s < 60) return Math.round(s) + " seconds";
+    if (s < 3600) return Math.round(s / 60) + " minutes";
+    if (s < 86400) return Math.round(s / 3600) + " hours";
+    if (y < 1) return Math.round(s / 86400) + " days";
+    if (y < 1000) return Math.round(y) + " years";
+    if (y < 1e6) return Math.round(y / 1000) + " thousand years";
+    if (y < 1e9) return Math.round(y / 1e6) + " million years";
+    if (y < 1.4e10) return Math.round(y / 1e9) + " billion years";
+    return "Longer than the universe has existed";
+  }
+  document.querySelectorAll("[data-crack]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="crk' + n + '">Make up a password (never type a real one)</label>' +
+      '<input class="crkin" id="crk' + n + '" type="text" value="tiger" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<div class="spdout" aria-live="polite"><div class="spdnums"><div><span class="spdbig crkt"></span><span class="muted small">to crack by brute force</span></div>' +
+      '<div><span class="spdbig crkc"></span><span class="muted small">possible passwords</span></div></div><div class="meter"><span></span></div><div class="spdwhy"></div></div>';
+    var input = box.querySelector("input");
+    function draw() {
+      var pw = input.value, len = pw.length, set = 0, pros = [], cons = [];
+      var lo = /[a-z]/.test(pw), up = /[A-Z]/.test(pw), dg = /[0-9]/.test(pw), sy = /[^a-zA-Z0-9]/.test(pw);
+      set = (lo ? 26 : 0) + (up ? 26 : 0) + (dg ? 10 : 0) + (sy ? 33 : 0);
+      var combos = len ? Math.pow(set || 1, len) : 0, secs = combos / 2 / 1e10;
+      var common = COMMON.indexOf(pw.toLowerCase()) > -1;
+      if (common) secs = 0;
+      box.querySelector(".crkt").textContent = !len ? "Type something" : common ? "Instantly" : span(secs);
+      box.querySelector(".crkc").textContent = !len ? "0" : combos < 1e15 ? Math.round(combos).toLocaleString("en-GB") : "About 10^" + Math.round(Math.log10(combos));
+      var score = common ? 0 : Math.max(0, Math.min(100, Math.log10(secs + 1) / 12 * 100));
+      var m = box.querySelector(".meter span");
+      m.style.width = Math.max(14, score) + "%";
+      m.className = score >= 70 ? "fast" : score >= 35 ? "ok" : "slow";
+      m.textContent = score >= 70 ? "Strong" : score >= 35 ? "OK" : "Weak";
+      if (common) cons.push("A common password: a dictionary attack tries these first");
+      (len >= 12 ? pros : cons).push(len + " characters" + (len >= 12 ? ": nice and long" : ": longer is much stronger"));
+      [[lo, "lower case letters"], [up, "capital letters"], [dg, "numbers"], [sy, "symbols"]].forEach(function (k) { (k[0] ? pros : cons).push((k[0] ? "Has " : "No ") + k[1]); });
+      box.querySelector(".spdwhy").innerHTML = mbzWhy(pros, cons) + '<p class="muted small">Based on a computer trying 10 billion guesses a second.</p>';
+    }
+    input.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// SQL injection: <div data-sqli></div>. A pretend login that builds its SQL from what you type.
+(function () {
+  var USERS = [["admin", "Gr8!Secret"], ["sam", "tiger99"]];
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  document.querySelectorAll("[data-sqli]").forEach(function (box, n) {
+    box.innerHTML = '<div class="sqlform"><label class="fsf"><span>Username</span><input type="text" class="squ" value="sam" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+      '<label class="fsf"><span>Password</span><input type="text" class="sqp" value="" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>' +
+      '<label class="tick"><input type="checkbox" class="sqv"><span>Turn on input validation (the fix)</span></label>' +
+      '<p class="spdl">The SQL the website builds:</p><pre class="sqlq"></pre>' +
+      '<div class="stepbar"><button type="button" class="stepbtn sqtrick">Show me the trick</button><button type="button" class="stepbtn main sqgo">Log in</button></div>' +
+      '<p class="task sqres" aria-live="polite">Try logging in as sam. You don\'t know the password…</p>';
+    var u = box.querySelector(".squ"), p = box.querySelector(".sqp"), v = box.querySelector(".sqv");
+    function query() {
+      box.querySelector(".sqlq").innerHTML = "SELECT * FROM users\nWHERE username = '<mark>" + esc(u.value) + "</mark>'\nAND password = '<mark>" + esc(p.value) + "</mark>';";
+    }
+    function login() {
+      var res = box.querySelector(".sqres"), all = u.value + p.value;
+      res.classList.remove("done", "bad");
+      if (v.checked && /['";]|--/.test(all)) { res.classList.add("done"); res.innerHTML = "<b>Blocked.</b> Validation rejected the quote marks and symbols, so the SQL code never reached the database."; return; }
+      var always = /'\s*or\s*'?(\w+)'?\s*=\s*'?\1/i.test(p.value) || /'\s*or\s*'?(\w+)'?\s*=\s*'?\1/i.test(u.value);
+      var comment = /'\s*(--|#)/.test(u.value);
+      if (always || comment) {
+        var who = comment ? (USERS.filter(function (x) { return u.value.toLowerCase().indexOf(x[0]) === 0; })[0] || USERS[0])[0] : USERS[0][0];
+        res.classList.add("bad");
+        res.innerHTML = "<b>Logged in as " + who + " without the password!</b> " + (comment ? "The -- turned the password check into a comment, so it was ignored." : "OR '1'='1' is always true, so the database matched every user and let you in as the first one, the admin.");
+        return;
+      }
+      var ok = USERS.some(function (x) { return x[0] === u.value && x[1] === p.value; });
+      if (ok) res.classList.add("done");
+      res.innerHTML = ok ? "<b>Logged in.</b> That's the right password." : "<b>Wrong username or password.</b> Try the trick button to see how an attacker gets in.";
+    }
+    box.addEventListener("input", query);
+    box.querySelector(".sqgo").addEventListener("click", login);
+    box.querySelector(".sqtrick").addEventListener("click", function () { p.value = "' OR '1'='1"; query(); login(); });
+    v.addEventListener("change", function () { if (p.value || u.value) login(); });
+    query();
+  });
+})();
+
+// Caesar cipher: <div data-caesar></div>. A very simple kind of encryption, to show the idea of a key.
+(function () {
+  var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  function shift(text, k) {
+    return text.toUpperCase().replace(/[A-Z]/g, function (c) { return A[(A.indexOf(c) + k + 26) % 26]; });
+  }
+  document.querySelectorAll("[data-caesar]").forEach(function (box, n) {
+    var id = "cz" + n;
+    box.innerHTML = '<label class="spdl" for="' + id + 'm">Message</label><input class="crkin" id="' + id + 'm" type="text" value="MEET ME AT NOON" autocomplete="off" spellcheck="false">' +
+      '<div class="spdrow"><label class="spdl" for="' + id + 'k">Key: shift each letter by <b class="czk"></b></label><input type="range" id="' + id + 'k" min="1" max="25" value="3"></div>' +
+      '<div class="czstrip" aria-hidden="true"></div>' +
+      '<div class="spdout" aria-live="polite"><p class="spdl">Encrypted (what an attacker sees)</p><p class="czout"></p><p class="spdl">Decrypted with the key</p><p class="czback"></p></div>';
+    var m = box.querySelector("input[type=text]"), k = box.querySelector("input[type=range]");
+    function draw() {
+      var key = +k.value, enc = shift(m.value, key);
+      box.querySelector(".czk").textContent = key;
+      box.querySelector(".czstrip").innerHTML = A.split("").map(function (c) { return "<span><b>" + c + "</b>" + shift(c, key) + "</span>"; }).join("");
+      box.querySelector(".czout").textContent = enc;
+      box.querySelector(".czback").textContent = shift(enc, -key);
+    }
+    box.addEventListener("input", draw);
+    draw();
   });
 })();
