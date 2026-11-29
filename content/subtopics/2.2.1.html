@@ -9,20 +9,15 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov"><h2>The building blocks</h2>
-  <ul>
-    <li><b>Variable:</b> a named store for a value that can change while the program runs.</li>
-    <li><b>Constant:</b> a named value that does not change, e.g. <span class="mono">VAT = 0.2</span>.</li>
-    <li><b>Assignment:</b> giving a variable a value, e.g. <span class="mono">score = 0</span>.</li>
-    <li><b>Input / output:</b> getting data from the user, and showing results.</li>
-  </ul>
+<section class="ov" data-icon="box"><h2>The building blocks</h2>
+  <figure class="fig"><div class="boxes"><div><icon name="box"><b>Variable</b><span>A named store for a value that can change while the program runs.</span></div><div><icon name="lock"><b>Constant</b><span>A named value that does not change, e.g. <span class="mono">VAT = 0.2</span>.</span></div><div><icon name="pen"><b>Assignment</b><span>Giving a variable a value, e.g. <span class="mono">score = 0</span>.</span></div><div><icon name="keyboard"><b>Input / output</b><span>Getting data from the user, and showing results.</span></div></div></figure>
 </section>
 
-<section class="ov"><h2>The three constructs</h2>
+<section class="ov" data-icon="fork"><h2>The three constructs</h2>
   <figure class="fig"><div class="boxes">
-    <div><b>Sequence</b><span>Instructions run one after another, in order.</span></div>
-    <div><b>Selection</b><span>A decision: <span class="mono">if</span> / <span class="mono">elif</span> / <span class="mono">else</span>. Different code runs depending on a condition.</span></div>
-    <div><b>Iteration</b><span>Repeating code. <b>Count-controlled</b> (<span class="mono">for</span>) runs a set number of times. <b>Condition-controlled</b> (<span class="mono">while</span>) runs until a condition changes.</span></div>
+    <div><icon name="list"><b>Sequence</b><span>Instructions run one after another, in order.</span></div>
+    <div><icon name="fork"><b>Selection</b><span>A decision: <span class="mono">if</span> / <span class="mono">elif</span> / <span class="mono">else</span>. Different code runs depending on a condition.</span></div>
+    <div><icon name="cycle"><b>Iteration</b><span>Repeating code. <b>Count-controlled</b> (<span class="mono">for</span>) runs a set number of times. <b>Condition-controlled</b> (<span class="mono">while</span>) runs until a condition changes.</span></div>
   </div></figure>
 <pre class="code-ex">age = int(input("Age? "))       # input + assignment
 if age >= 13:                    # selection
@@ -33,7 +28,7 @@ while age &lt; 0:                   # condition-controlled loop
     age = int(input("Try again: "))</pre>
 </section>
 
-<section class="ov"><h2>Operators</h2>
+<section class="ov" data-icon="plusminus"><h2>Operators</h2>
   <div class="pair">
     <div><h3>Arithmetic</h3><table class="tbl" style="min-width:0">
       <tr><td class="mono">+ − * /</td><td>add, subtract, multiply, divide</td></tr>

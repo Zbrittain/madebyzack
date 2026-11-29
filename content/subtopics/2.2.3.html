@@ -10,18 +10,18 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov"><h2>Strings and files</h2>
+<section class="ov" data-icon="text"><h2>Strings and files</h2>
 <pre class="code-ex">name = "Computer"
 print(name + " Science")   # concatenation → Computer Science
 print(name[0:4])           # slicing → Comp
 print(len(name))           # length → 8
 print(name.upper())        # COMPUTER</pre>
   <figure class="fig"><div class="flow">
-    <div><b>Open</b>the file</div><div class="arrow">→</div><div><b>Read</b> or <b>write</b> data</div><div class="arrow">→</div><div><b>Close</b> it so others can use it</div>
+    <div><icon name="file"><b>Open</b>the file</div><div class="arrow">→</div><div><icon name="pen"><b>Read</b> or <b>write</b> data</div><div class="arrow">→</div><div><icon name="lock"><b>Close</b> it so others can use it</div>
   </div></figure>
 </section>
 
-<section class="ov"><h2>Arrays and records</h2>
+<section class="ov" data-icon="grid"><h2>Arrays and records</h2>
   <p>An <b>array</b> stores many values of the same type under one name. Each has an index, starting at 0. A <b>2D array</b> is like a table with rows and columns.</p>
 <pre class="code-ex">scores = [12, 18, 9]          # scores[1] is 18
 grid = [[1, 2, 3],
@@ -29,14 +29,14 @@ grid = [[1, 2, 3],
   <p>A <b>record</b> groups related data of different types, like one row in a database: a student's name, age and form.</p>
 </section>
 
-<section class="ov"><h2>SQL</h2>
+<section class="ov" data-icon="database"><h2>SQL</h2>
 <pre class="code-ex">SELECT name, form
 FROM Students
 WHERE age &gt; 14</pre>
   <p><b>SELECT</b> which fields, <b>FROM</b> which table, <b>WHERE</b> the condition. <span class="mono">SELECT *</span> means every field.</p>
 </section>
 
-<section class="ov"><h2>Sub programs</h2>
+<section class="ov" data-icon="puzzle"><h2>Sub programs</h2>
   <figure class="fig"><table class="tbl">
     <tr><th>Procedure</th><th>Function</th></tr>
     <tr><td>A named block of code that does a task</td><td>A named block of code that does a task <b>and returns a value</b></td></tr>

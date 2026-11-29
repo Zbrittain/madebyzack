@@ -10,19 +10,14 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov"><h2>Why and when we test</h2>
+<section class="ov" data-icon="checklist"><h2>Why and when we test</h2>
   <p>Testing finds errors and checks the program does what it should, before users find problems.</p>
-  <ul>
-    <li><b>Iterative testing:</b> testing each part while you're building it, and fixing as you go.</li>
-    <li><b>Final (terminal) testing:</b> testing the whole finished program at the end.</li>
-  </ul>
-  <ul>
-    <li><b>Syntax error:</b> breaks the language rules, so the program won't run or translate.</li>
-    <li><b>Logic error:</b> the program runs but gives an unexpected result.</li>
-  </ul>
+  <figure class="fig"><div class="boxes"><div><icon name="cycle"><b>Iterative testing</b><span>Testing each part while you're building it, and fixing as you go.</span></div><div><icon name="checkcircle"><b>Final (terminal) testing</b><span>Testing the whole finished program at the end.</span></div></div></figure>
+  <p><b>Two kinds of error:</b></p>
+  <figure class="fig"><div class="boxes"><div><icon name="xcircle"><b>Syntax error</b><span>Breaks the language rules, so the program won't run or translate.</span></div><div><icon name="warning"><b>Logic error</b><span>The program runs but gives an unexpected result.</span></div></div></figure>
 </section>
 
-<section class="ov"><h2>Test data</h2>
+<section class="ov" data-icon="target"><h2>Test data</h2>
   <p>Example: a program accepts ages from <b>11 to 16</b>.</p>
   <figure class="fig"><div class="numline">
     <div class="ok"><b>Normal</b>13<br><span class="small">Should be accepted</span></div>
@@ -32,7 +27,7 @@
   </div></figure>
 </section>
 
-<section class="ov"><h2>Test plans</h2>
+<section class="ov" data-icon="grid"><h2>Test plans</h2>
   <figure class="fig"><table class="tbl">
     <tr><th>Test</th><th>Data</th><th>Type</th><th>Expected result</th><th>Actual result</th></tr>
     <tr><td>1</td><td class="mono">13</td><td>Normal</td><td>Accepted</td><td>Accepted ✓</td></tr>

@@ -8,12 +8,12 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov"><h2>Why computers need memory</h2>
+<section class="ov" data-icon="memory"><h2>Why computers need memory</h2>
   <p>The CPU can only work on programs and data that are in <b>primary storage</b>. It is much faster to reach than a hard drive or SSD.</p>
   <p>When you open a program, it is copied from secondary storage into RAM so the CPU can run it.</p>
 </section>
 
-<section class="ov"><h2>RAM and ROM</h2>
+<section class="ov" data-icon="layers"><h2>RAM and ROM</h2>
   <figure class="fig"><table class="tbl">
     <tr><th></th><th>RAM (random access memory)</th><th>ROM (read only memory)</th></tr>
     <tr><td><b>Purpose</b></td><td>Holds programs and data <b>currently in use</b>, including the operating system</td><td>Holds the <b>boot-up instructions</b> (BIOS) that start the computer</td></tr>
@@ -23,22 +23,22 @@
   </table></figure>
 </section>
 
-<section class="ov"><h2>Cache</h2>
+<section class="ov" data-icon="zap"><h2>Cache</h2>
   <p>Cache is a small amount of <b>very fast memory on or next to the CPU</b>. It keeps copies of data and instructions the CPU uses often, so it doesn't have to wait for RAM.</p>
   <figure class="fig"><div class="flow">
-    <div><b>Registers</b>Fastest, tiniest</div><div class="arrow">→</div>
-    <div><b>Cache</b>Very fast, small</div><div class="arrow">→</div>
-    <div><b>RAM</b>Fast, bigger</div><div class="arrow">→</div>
-    <div><b>Secondary storage</b>Slowest, biggest</div>
+    <div><icon name="box"><b>Registers</b>Fastest, tiniest</div><div class="arrow">→</div>
+    <div><icon name="zap"><b>Cache</b>Very fast, small</div><div class="arrow">→</div>
+    <div><icon name="memory"><b>RAM</b>Fast, bigger</div><div class="arrow">→</div>
+    <div><icon name="hdd"><b>Secondary storage</b>Slowest, biggest</div>
   </div><figcaption>The further from the CPU, the slower but bigger the storage.</figcaption></figure>
 </section>
 
-<section class="ov"><h2>Virtual memory</h2>
+<section class="ov" data-icon="hdd"><h2>Virtual memory</h2>
   <p>When <b>RAM is full</b>, part of secondary storage is used as extra memory. This is virtual memory.</p>
   <figure class="fig"><div class="flow">
-    <div><b>1</b>RAM fills up</div><div class="arrow">→</div>
-    <div><b>2</b>Data not being used right now is moved to secondary storage</div><div class="arrow">→</div>
-    <div><b>3</b>When it's needed again, it is swapped back into RAM</div>
+    <div><icon name="memory"><b>Step 1</b>RAM fills up</div><div class="arrow">→</div>
+    <div><icon name="hdd"><b>Step 2</b>Data not being used right now is moved to secondary storage</div><div class="arrow">→</div>
+    <div><icon name="cycle"><b>Step 3</b>When it's needed again, it is swapped back into RAM</div>
   </div></figure>
   <p class="tip"><b>Watch out:</b> Secondary storage is much slower than RAM, so using lots of virtual memory makes the computer slow down. Adding more RAM fixes this.</p>
 </section>
