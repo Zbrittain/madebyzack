@@ -14,14 +14,13 @@ DATA = json.load(open(os.path.join(ROOT, "content", "gcse.json"), encoding="utf-
 PAGES = os.path.join(ROOT, "content", "pages")
 ACTS = DATA["activities"]
 QUESTIONS = json.load(open(os.path.join(ROOT, "content", "questions.json"), encoding="utf-8"))
-THEMES = DATA.get("themes", [])
+THEMES = DATA.get("themes", [])   # old theme pages, now only redirected
 CONCEPTS = {}
 _cdir = os.path.join(ROOT, "content", "concepts")
 if os.path.isdir(_cdir):
     for _f in sorted(os.listdir(_cdir)):
         if _f.endswith(".json"):
             CONCEPTS.update(json.load(open(os.path.join(_cdir, _f), encoding="utf-8")))
-THEME_OF = {code: th for th in THEMES for code in th["subtopics"]}
 
 def _build_id():
     """Changes whenever the styles, scripts or content change. Added to asset links
@@ -46,10 +45,6 @@ SUB_ICON = {"1.1.1": "cpu", "1.1.2": "gauge", "1.1.3": "washer", "1.2.1": "memor
             "2.5.1": "translate", "2.5.2": "terminal"}
 TOPIC_ICON = {"1.1": "cpu", "1.2": "hdd", "1.3": "network", "1.4": "shield", "1.5": "window", "1.6": "scales",
               "2.1": "flowchart", "2.2": "code", "2.3": "checklist", "2.4": "gate", "2.5": "translate"}
-THEME_ICON = {"How computers work": "cpu", "Binary, data and logic": "binary", "Networks and the internet": "globe",
-              "Cyber security": "shield", "Software and languages": "window", "Problem solving and algorithms": "bulb",
-              "Programming": "code", "Testing and robust programs": "checklist", "Technology and society": "scales"}
-
 def sicon(m):
     """<sicon name="x" x="10" y="20" s="28"> inside a diagram: the icon drawn at that spot and size."""
     a = dict(re.findall(r'([a-z]+)="([^"]*)"', m.group(1)))
@@ -98,16 +93,26 @@ def load_overview(code):
 
 OV = {st["code"]: load_overview(st["code"]) for t, st in SUBS}
 
-def ov_url(code, sid=""):
-    return f'/gcse/{SUBT[code][0]["id"]}/{code}/' + (f"#{sid}" if sid else "")
+PLAIN = {
+    "1.1.1": "The CPU: how a computer runs instructions", "1.1.2": "What makes a CPU faster",
+    "1.1.3": "Embedded systems: computers inside other things", "1.2.1": "Memory: RAM, ROM and virtual memory",
+    "1.2.2": "Storage: where files are kept", "1.2.3": "Units: bits, bytes and file sizes",
+    "1.2.4": "Binary: how numbers, text, images and sound are stored", "1.2.5": "Compression: making files smaller",
+    "1.3.1": "Networks: how computers connect", "1.3.2": "Wired, wireless and the rules for sending data",
+    "1.4.1": "Attacks: how systems are threatened", "1.4.2": "Defences: keeping systems safe",
+    "1.5.1": "Operating systems: running the computer", "1.5.2": "Utility software: keeping things tidy",
+    "1.6.1": "Ethics, laws and the environment", "2.1.1": "Computational thinking: breaking problems down",
+    "2.1.2": "Planning algorithms: pseudocode, flowcharts and trace tables", "2.1.3": "Searching and sorting",
+    "2.2.1": "Programming basics: variables, if and loops", "2.2.2": "Data types and casting",
+    "2.2.3": "More programming: strings, files, arrays, SQL and sub programs", "2.3.1": "Defensive design: programs that are hard to break",
+    "2.3.2": "Testing: finding and fixing errors", "2.4.1": "Logic gates and truth tables",
+    "2.5.1": "Languages and translators", "2.5.2": "The IDE: tools for writing code",
+}
 
-def ov_target(st, c):
-    """Where a concept is covered in the overviews: (href, label)."""
-    code, head = st["code"], c.get("overview", "")
-    m = re.match(r"^(\d\.\d\.\d):(.*)$", head)
-    if m:
-        code, head = m.group(1), m.group(2)
-    return ov_url(code, slugify(head) if head else ""), f"{code} overview" + (f": {head}" if head else "")
+
+def sub_url(code, anchor=""):
+    return f'/gcse/{SUBT[code][0]["id"]}/{code}/' + (f"#{anchor}" if anchor else "")
+
 
 ICONS = {
     "spec": '<path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 14h7"/>',
@@ -137,13 +142,7 @@ def toc(items, label="On this page"):
         key = '<p class="toc-key">' + "".join(f'<span class="k-{k}">{icon(k)}{KIND_NAMES[k]}</span>' for k in kinds) + "</p>"
     return f'<nav class="toc" aria-label="{e(label)}"><p class="toc-h">{e(label)}</p><ol>{"".join(rows)}</ol>{key}</nav>'
 
-def exam_html(code):
-    return questions_html(QUESTIONS.get(code, []))
-
-def questions_html(qs, what="questions in the style of the OCR exam"):
-    if not qs:
-        return ""
-    total = sum(q["marks"] for q in qs)
+def q_items(qs):
     out = []
     for n, q in enumerate(qs, 1):
         points = [m for m in q["ms"] if not m.startswith("Example:")]
@@ -155,46 +154,107 @@ def questions_html(qs, what="questions in the style of the OCR exam"):
         out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}</span><span class="eq-m">[{mk}]</span></div>
 <div class="eq-q">{q["q"]}</div>
 <details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{ex}{guide}</details></div>''')
+    return "".join(out)
+
+def questions_html(qs, what="questions in the style of the OCR exam"):
+    if not qs:
+        return ""
+    total = sum(q["marks"] for q in qs)
     return f'''<section class="exam" id="exam-practice"><h2>{icon("exam")}Exam practice</h2>
 <p class="muted">{len(qs)} {what if len(qs) != 1 else what.replace("questions", "question", 1)}, {total} mark{"s" if total != 1 else ""} in total. Try each one, then check the mark scheme.</p>
-{"".join(out)}</section>'''
-
-def sub_chunk(t, st, show_topic=False):
-    """A rounded chunk for one sub topic: summary, overview section links, and its pages."""
-    items, group = [], None
-    for c in st["concepts"]:
-        if "shared" in c:
-            t2, st2, c2 = where[c["shared"]]
-            items.append(f'''<li class="row shared"><div><a class="ctitle" href="{url(c["shared"])}">{e(c2["title"])}</a>
-<p class="needs">Shared page from <a href="{ov_url(st2["code"])}">{e(st2["code"])} {e(st2["name"])}</a></p></div></li>''')
-            continue
-        if c.get("group") and c["group"] != group:
-            group = c["group"]
-            items.append(f'<li class="group">{e(group)}</li>')
-        k = f'{t["id"]}/{c["slug"]}'
-        ready = os.path.exists(os.path.join(PAGES, t["id"], c["slug"] + ".html"))
-        ready_chip = '<span class="chip ready">Ready</span>' if ready else ""
-        items.append(f'''<li class="row"><div><a class="ctitle" href="{url(k)}">{e(c["title"])}</a>{ready_chip}
-{needs_html(c, t["id"], pos[k])}</div></li>''')
-    summary = f'<p class="subsum">{e(st.get("summary",""))}</p>' if st.get("summary") else ""
-    jumps = "".join(f'<a class="jump k-learn" href="{ov_url(st["code"], sid)}">{e(n)}</a>' for sid, n in OV[st["code"]][1])
-    nq = len(QUESTIONS.get(st["code"], []))
-    if nq:
-        jumps += f'<a class="jump k-exam" href="{ov_url(st["code"], "exam-practice")}">{icon("exam")}Exam practice ({nq})</a>'
-    eyebrow = f'<p class="eyebrow">{e(t["code"])} {e(t["name"])} · Paper {t["paper"]}</p>' if show_topic else ""
-    return f'''<section class="chunk" id="s{st["code"].replace(".", "-")}">{eyebrow}<h2 class="hi">{badge(SUB_ICON[st["code"]])}<span><span class="code">{e(st["code"])}</span> {e(st["name"])}</span></h2>{summary}
-<div class="jumps"><a class="ovlink" href="{ov_url(st["code"])}">Read the overview{svg("arrowright")}</a>{jumps}</div>
-<h3 class="rows-h">Pages</h3><ol class="rows">{"".join(items)}</ol></section>'''
+{q_items(qs)}</section>'''
 
 def ref(r, topic_id):
     return r if "/" in r else f"{topic_id}/{r}"
 
 def url(key):
+    """Where a small page's content now lives: a section of its sub topic page."""
+    t, st, c = where[key]
+    return sub_url(st["code"], "c-" + c["slug"])
+
+
+def old_url(key):
     return f"/gcse/{key}/"
+
+
+def redirect(path, target, title):
+    write(path, f"""<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>{e(title)} · MadeByZack</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace({json.dumps(target)})</script></head>
+<body><p>This has moved to <a href="{target}">{e(title)}</a>.</p></body></html>""")
+
+
+def section_of(key):
+    """Which section of its own sub topic page a small page belongs under."""
+    t, st, c = where[key]
+    ids = [sid for sid, _ in OV[st["code"]][1]]
+    head = c.get("overview", "")
+    if ":" in head and re.match(r"^\d\.\d\.\d:", head):
+        head = head.split(":", 1)[1]
+    sid = slugify(head)
+    if sid in ids:
+        return sid
+    words = set(re.findall(r"[a-z]{4,}", c["title"].lower()))
+    best = max(OV[st["code"]][1], key=lambda s: len(words & set(re.findall(r"[a-z]{4,}", s[1].lower()))), default=None)
+    return best[0] if best else ""
+
+
+def before_chips(c, topic_id, here):
+    """'Before this' buttons: same page links jump straight to the section, others go to that page."""
+    if not c["needs"]:
+        return ""
+    chips_ = []
+    for r in c["needs"]:
+        k = ref(r, topic_id)
+        t2, st2, c2 = where[k]
+        href = f'#c-{c2["slug"]}' if st2["code"] == here else url(k)
+        other = f'<span class="nc">{e(st2["code"])}</span>' if st2["code"] != here else ""
+        chips_.append(f'<a href="{href}">{other}{e(c2["title"])}</a>')
+    return '<p class="needs"><span>Before this:</span> ' + "".join(chips_) + "</p>"
+
+
+def deeper(sid, keys):
+    """Key points, key words and exam questions for the small pages under one section."""
+    if not keys:
+        return ""
+    kp, kw, qs, seen = [], [], [], set()
+    for k in keys:
+        t, st, c = where[k]
+        d = CONCEPTS.get(k, {})
+        custom = os.path.join(PAGES, t["id"], c["slug"] + ".html")
+        if os.path.exists(custom):
+            inner = open(custom, encoding="utf-8").read()
+        elif d:
+            inner = (d.get("vp") or '<ul class="keypoints">' + "".join(f"<li>{p}</li>" for p in d["p"]) + "</ul>") + d.get("x", "") + d.get("check", "")
+        else:
+            inner = f'<p class="muted">{e(c.get("note") or "Coming soon")}.</p>'
+        kp.append(f'<div class="kpc" id="c-{c["slug"]}"><h3>{e(c["title"])}</h3>{before_chips(c, t["id"], st["code"])}{inner}</div>')
+        for a, b in d.get("k", []):
+            if a.lower() not in seen:
+                seen.add(a.lower())
+                kw.append((a, b))
+        qs += d.get("q", [])
+    tabs, panels = [], []
+    def add(kind, cls, label, n, body):
+        pid = f"{sid}-{kind}"
+        count = f'<span class="n">{n}</span>' if n else ""
+        tabs.append(f'<button type="button" class="dtab {cls}" aria-expanded="false" aria-controls="{pid}">{icon(kind if kind != "kp" else "learn")}<span>{label}</span>{count}</button>')
+        panels.append(f'<div class="dpanel" id="{pid}" data-kind="{kind}"><h3 class="sr">{label}</h3>{body}</div>')
+    add("kp", "k-learn", "Key points", 0, "".join(kp))
+    if kw:
+        cards = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{b}</span></button>' for a, b in kw)
+        add("flash", "k-flash", "Key words", len(kw), f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{cards}</div>')
+    if qs:
+        total = sum(q["marks"] for q in qs)
+        add("exam", "k-exam", "Exam questions", len(qs), f'<p class="muted small">{total} marks. Try each one, then check the mark scheme.</p>{q_items(qs)}')
+    return f'<div class="deeper"><div class="dtabs">{"".join(tabs)}</div>{"".join(panels)}</div>'
+
 
 # ---- layout -----------------------------------------------------------------
 # ---- settings menu (text size, colours, reading options) ---------------------
-HEAD_JS = """<script>(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem("mbz-settings")||"{}");if(!s.size&&localStorage.getItem("mbz-big")==="1")s.size="4"}catch(e){}
+HEAD_JS = """<script>(function(){var d=document.documentElement,s={};d.classList.add("js");try{s=JSON.parse(localStorage.getItem("mbz-settings")||"{}");if(!s.size&&localStorage.getItem("mbz-big")==="1")s.size="4"}catch(e){}
 ["size","theme","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
 d.setAttribute("data-mode",s.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 if(s.font==="easy"){var l=document.createElement("link");l.rel="stylesheet";l.id="easyfont";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";document.head.appendChild(l)}})()</script>"""
@@ -231,23 +291,17 @@ def crumb_label(n):
         return f'{m.group(1)}<span class="cn"> {e(m.group(2))}</span>'
     return e(n)
 
-def crumb_nav(crumbs, trail=None, hidden=False):
+def crumb_nav(crumbs):
     parts = [f'<a href="{u}">{crumb_label(n)}</a>' if u else f'<span aria-current="page">{crumb_label(n)}</span>' for n, u in crumbs]
-    attrs = (f' data-trail="{trail}"' if trail else "") + (" hidden" if hidden else "")
-    return f'<nav class="crumbs" aria-label="Breadcrumb"{attrs}>' + f'<span class="sep" aria-hidden="true">{svg("chevright")}</span>'.join(parts) + "</nav>"
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + f'<span class="sep" aria-hidden="true">{svg("chevright")}</span>'.join(parts) + "</nav>"
 
-def page(title, body, crumbs=(), desc="", theme_crumbs=None, trail=None, nav=None):
-    """crumbs: the OCR spec trail. theme_crumbs: the same page reached by theme
-    (site.js shows whichever trail the student used). trail: set this trail on visit."""
+def page(title, body, crumbs=(), desc="", nav=None):
+    """crumbs: [(name, link)], the last one is this page (link None)."""
     crumb_html = ""
     if crumbs:
         parent = [u for n, u in crumbs if u][-1]
         back = f'<a class="backbtn" href="{parent}">{svg("arrowleft")}<span>Back</span></a>'
-        navs = crumb_nav(crumbs, "spec" if theme_crumbs else None)
-        if theme_crumbs:
-            navs += crumb_nav(theme_crumbs, "theme", hidden=True)
-        crumb_html = f'<div class="locbar">{back}<div class="trail">{navs}</div></div>'
-    body_attr = f' data-trail="{trail}"' if trail else ""
+        crumb_html = f'<div class="locbar">{back}<div class="trail">{crumb_nav(crumbs)}</div></div>'
     if nav is None:
         nav = "gcse" if any(n.startswith("GCSE") for n, u in crumbs) else ""
     def navlink(key, href, label):
@@ -270,7 +324,7 @@ def page(title, body, crumbs=(), desc="", theme_crumbs=None, trail=None, nav=Non
 <link rel="stylesheet" href="/assets/site.css?v={BUILD}">
 {HEAD_JS}
 </head>
-<body{body_attr}>
+<body>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="inner topbar">
@@ -288,9 +342,6 @@ def page(title, body, crumbs=(), desc="", theme_crumbs=None, trail=None, nav=Non
 </html>
 """
 
-def chips(acts):
-    return "".join(f'<span class="chip">{e(ACTS[a][0])}</span>' for a in acts)
-
 # Zack dislikes the → character (it can show as an emoji): use the matching line icon instead.
 ARROW = svg("arrowright").replace('class="ico" viewBox="0 0 24 24" aria-hidden="true"', 'class="ico arr" viewBox="0 0 24 24" role="img" aria-label="to"')
 
@@ -305,17 +356,6 @@ def write(path, text):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(no_arrow_chars(render_icons(text)))
-
-def needs_html(c, topic_id, here):
-    if not c["needs"]:
-        return ""
-    items = []
-    for r in c["needs"]:
-        k = ref(r, topic_id)
-        t2, st2, c2 = where[k]
-        later = ' <span class="later">from ' + e(st2["code"]) + "</span>" if pos[k] > here else ""
-        items.append(f'<a href="{url(k)}">{e(c2["title"])}</a>{later}')
-    return '<p class="needs"><span>Before this:</span> ' + ", ".join(items) + "</p>"
 
 # ---- pages ------------------------------------------------------------------
 def search_form(value=""):
@@ -344,23 +384,21 @@ def qtext(qs):
     return " ".join(strip(q["q"]) for q in qs)
 
 def build_search():
-    """search.json: one entry per theme, topic, overview and page.
+    """search.json: one entry per topic, sub topic page and small page (now a section of its sub topic page).
     y type · t title · c where it sits · u link · n spec code · w key words · d key word meanings
-    · s overview sections [id, heading, text] · b main text · q exam question wording."""
+    · s page sections [id, heading, text] · b main text · q exam question wording."""
     idx = []
-    for th in THEMES:
-        idx.append({"y": "Theme", "t": th["name"], "c": f'{len(th["subtopics"])} sub topics', "u": f'/gcse/themes/{th["id"]}/',
-                    "n": "", "b": th["blurb"]})
     for t in DATA["topics"]:
-        idx.append({"y": "Topic", "t": t["name"], "c": f'Paper {t["paper"]}', "u": f'/gcse/{t["id"]}/', "n": t["code"],
-                    "b": " ".join(st["name"] for st in t["subtopics"])})
+        idx.append({"y": "Topic", "t": t["name"], "c": f'Paper {t["paper"]}', "u": f'/gcse/#{t["id"]}', "n": t["code"],
+                    "b": " ".join(f'{PLAIN[st["code"]]} {st["name"]}' for st in t["subtopics"])})
     for t, st in SUBS:
-        idx.append({"y": "Overview", "t": st["name"], "c": f'{t["code"]} {t["name"]}', "u": f'/gcse/{t["id"]}/{st["code"]}/',
-                    "n": st["code"], "b": st.get("summary", ""), "s": ov_sections(st["code"]), "q": qtext(QUESTIONS.get(st["code"], []))})
+        idx.append({"y": "Page", "t": PLAIN[st["code"]], "c": f'OCR: {st["name"]}', "u": sub_url(st["code"]),
+                    "n": st["code"], "b": st["name"] + " " + st.get("summary", ""), "s": ov_sections(st["code"]),
+                    "q": qtext(QUESTIONS.get(st["code"], []))})
     for k in order:
         t, st, c = where[k]
         d = CONCEPTS.get(k, {})
-        idx.append({"y": "Page", "t": c["title"], "c": st["name"], "u": url(k), "n": st["code"],
+        idx.append({"y": "Key points", "t": c["title"], "c": f'{st["code"]} {PLAIN[st["code"]]}', "u": url(k), "n": st["code"],
                     "w": [a for a, b in d.get("k", [])], "d": " ".join(b for a, b in d.get("k", [])),
                     "b": strip(" ".join(d.get("p", [])) + " " + d.get("x", "")), "q": qtext(d.get("q", []))})
     with open(os.path.join(OUT, "assets", "search.json"), "w", encoding="utf-8") as f:
@@ -368,20 +406,19 @@ def build_search():
     tries = "".join(f'<a class="trychip" href="/search/?q={e(w)}">{e(w)}</a>' for w in ["binary", "RAM", "wifi", "phishing", "bubble sort", "SQL", "1.2.4"])
     body = f"""<h1>Search</h1>
 {search_form()}
-<p class="muted small" id="search-status" aria-live="polite">Type a word to find pages, overviews and topics.</p>
+<p class="muted small" id="search-status" aria-live="polite">Type a word to find topics, pages and key points.</p>
 <div class="tries" id="search-tries"><span class="muted small">Try:</span>{tries}</div>
 <ol class="results" id="search-results"></ol>"""
     write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search"))
 
 def build_home():
     n_over = len(SUBS)
-    n_pages = len(order)
     n_q = sum(len(v) for v in QUESTIONS.values()) + sum(len(c.get("q", [])) for c in CONCEPTS.values())
-    tiles = "".join(f'''<li><a class="tile" href="/gcse/themes/{th["id"]}/">{badge(THEME_ICON[th["name"]])}<span class="tt">{e(th["name"])}</span>
-<span class="tc">{len(th["subtopics"])} sub topic{"s" if len(th["subtopics"]) != 1 else ""}</span></a></li>''' for th in THEMES)
-    steps = [("book", "Read the overview", "Each sub topic starts with a short overview of the big picture."),
-             ("list", "Learn the small pages", "Then work through the short pages, one idea at a time."),
-             ("pen", "Try the exam questions", "Every overview and page ends with exam style questions and answers.")]
+    tiles = "".join(f'''<li><a class="tile" href="/gcse/#{t["id"]}">{badge(TOPIC_ICON[t["code"]])}<span class="tt"><span class="code">{e(t["code"])}</span> {e(t["name"])}</span>
+<span class="tc">Paper {t["paper"]} · {len(t["subtopics"])} page{"s" if len(t["subtopics"]) != 1 else ""}</span></a></li>''' for t in DATA["topics"])
+    steps = [("list", "Pick a page", "Topics follow the order of the OCR specification. Each part of a topic has one page."),
+             ("play", "Look, then try", "Each section has pictures and things to tap, sort or step through."),
+             ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
     how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
     body = f"""
 <section class="hero">
@@ -395,15 +432,14 @@ def build_home():
   <div class="courses">
     <a class="course go" href="/gcse/">{badge("cpu", "lg")}
       <span class="cbody"><span class="eyebrow">KS4 · OCR J277</span><span class="cardtitle">GCSE Computer Science</span>
-      <span class="stats"><span><b>{n_over}</b> overviews</span><span><b>{n_pages}</b> short pages</span><span><b>{n_q}</b> exam questions</span></span></span>
+      <span class="stats"><span><b>{len(DATA["topics"])}</b> topics</span><span><b>{n_over}</b> pages</span><span><b>{n_q}</b> exam questions</span></span></span>
       <span class="gobtn">Start GCSE</span></a>
     <div class="course soon">{badge("book", "lg")}<span class="cbody"><span class="eyebrow">KS3 · Years 7 to 9</span><span class="cardtitle">Key Stage 3</span><span class="muted">Coming later.</span></span></div>
   </div>
 </section>
 <section class="homesec">
-  <h2>Browse GCSE by theme</h2>
+  <h2>GCSE topics</h2>
   <ul class="tiles">{tiles}</ul>
-  <p class="specnote"><a href="/gcse/#spec">Or browse by the OCR specification</a></p>
 </section>
 <section class="homesec">
   <h2>How to use this site</h2>
@@ -412,10 +448,54 @@ def build_home():
 </section>"""
     write("/", page("Home", body, nav="home"))
 
-def sub_box(t, st):
-    """A clickable box for one sub topic, used in both GCSE views."""
-    return (f'<li><a class="subbox" href="/gcse/{t["id"]}/{st["code"]}/">'
-            f'{badge(SUB_ICON[st["code"]], "sm")}<span class="code">{e(st["code"])}</span><span class="sbname">{e(st["name"])}</span></a></li>')
+def build_subtopic(i, t, st):
+    code = st["code"]
+    content, secs = OV[code]
+    owned = [k for k in order if where[k][1]["code"] == code]
+    by_sec = {}
+    for k in owned:
+        by_sec.setdefault(section_of(k), []).append(k)
+    # put each section's Key points / Key words / Exam questions just before the section ends
+    parts = re.split(r'(<section class="ov" id="[^"]+">)', content)
+    out = [parts[0]]
+    for j in range(1, len(parts), 2):
+        sid = re.search(r'id="([^"]+)"', parts[j]).group(1)
+        body = parts[j + 1]
+        cut = body.rfind("</section>")
+        out.append(parts[j] + body[:cut] + deeper(sid, by_sec.get(sid, [])) + body[cut:])
+    content = "".join(out)
+    shared = [c["shared"] for c in st["concepts"] if "shared" in c]
+    also = ""
+    if shared:
+        also = '<p class="needs alsosee"><span>Also useful:</span> ' + "".join(f'<a href="{url(k)}">{e(where[k][2]["title"])}</a>' for k in shared) + "</p>"
+    prev = SUBS[i - 1] if i > 0 else None
+    nxt = SUBS[i + 1] if i + 1 < len(SUBS) else None
+    def link(x, cls, label):
+        if not x:
+            return "<span></span>"
+        return f'<a class="{cls}" href="{sub_url(x[1]["code"])}"><span class="muted small">{label}</span>{e(x[1]["code"])} {e(PLAIN[x[1]["code"]])}</a>'
+    items_toc = [("spec", "What you need to know", "spec")] + [(sid, n, "learn") for sid, n in secs]
+    if QUESTIONS.get(code):
+        items_toc.append(("exam-practice", "Exam practice", "exam"))
+    exam = questions_html(QUESTIONS.get(code, []))
+    body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
+<div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
+<p class="howto">{svg("bulb")}<span>Each section has pictures and things to try. Underneath, open <b>Key points</b>, <b>Key words</b> and <b>Exam questions</b>.</span></p>
+{toc(items_toc)}
+<div class="overview">{content}
+{also}
+{exam}</div>
+<nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
+    write(sub_url(code), page(f'{code} {PLAIN[code]}', body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/#{t["id"]}'), (code, None)],
+                              desc=f'{code} {st["name"]}: {st.get("summary", "")}'))
+
+
+def sub_card(t, st):
+    code = st["code"]
+    return (f'<li><a class="subcard" href="{sub_url(code)}">{badge(SUB_ICON[code])}'
+            f'<span class="scbody"><span class="sct"><span class="code">{e(code)}</span> {e(PLAIN[code])}</span>'
+            f'<span class="scs">OCR: {e(st["name"])}</span></span></a></li>')
+
 
 def build_course():
     parts = []
@@ -424,135 +504,25 @@ def build_course():
         for t in DATA["topics"]:
             if str(t["paper"]) != p:
                 continue
-            n = sum(1 for st in t["subtopics"] for c in st["concepts"] if "slug" in c)
-            subs = "".join(sub_box(t, st) for st in t["subtopics"])
-            rows.append(f'''<li><a class="topic" href="/gcse/{t["id"]}/">{badge(TOPIC_ICON[t["code"]])}<span class="code big">{e(t["code"])}</span>
-<span class="tname">{e(t["name"])}</span><span class="muted small">{n} pages</span></a>
-<ul class="subgrid">{subs}</ul></li>''')
-        parts.append(f'<section class="paper"><h2><span class="eyebrow">Paper {p}</span>{e(pname)}</h2><ol class="topics">{"".join(rows)}</ol></section>')
-    cards = "".join(f'''<li><a class="topic" href="/gcse/themes/{th["id"]}/">{badge(THEME_ICON[th["name"]])}<span class="tname">{e(th["name"])}</span>
-<span class="muted small">{len(th["subtopics"])} sub topic{"s" if len(th["subtopics"]) != 1 else ""}</span></a><p class="tblurb">{e(th["blurb"])}</p>
-<ul class="subgrid">{"".join(sub_box(*SUBT[c]) for c in th["subtopics"])}</ul></li>''' for th in THEMES)
+            rows.append(f'''<li class="tgroup" id="{t["id"]}"><h3 class="hi">{badge(TOPIC_ICON[t["code"]], "sm")}<span><span class="code">{e(t["code"])}</span> {e(t["name"])}</span></h3>
+<ul class="subcards">{"".join(sub_card(t, st) for st in t["subtopics"])}</ul></li>''')
+        parts.append(f'<section class="paper" id="paper-{p}"><h2><span class="eyebrow">Paper {p}</span>{e(pname)}</h2><ol class="tgroups">{"".join(rows)}</ol></section>')
     body = f"""<h1>GCSE Computer Science</h1>
-<p class="lede">OCR J277. Pick how you want to browse: by theme, or by the OCR specification layout. Both lead to the same pages.</p>
+<p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
-<div class="viewswitch" role="group" aria-label="Browse by">
-  <button type="button" data-view="themes" aria-pressed="true">By theme</button>
-  <button type="button" data-view="spec" aria-pressed="false">OCR specification</button>
-</div>
-<section class="view" id="view-themes"><h2 class="sr">By theme</h2><ol class="topics">{cards}</ol></section>
-<section class="view" id="view-spec"><h2 class="sr">OCR specification</h2>{''.join(parts)}</section>"""
+{"".join(parts)}"""
     write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("GCSE", None)]))
 
-def build_theme(i, th):
-    blocks = [sub_chunk(SUBT[c][0], SUBT[c][1], show_topic=True) for c in th["subtopics"]]
-    nav = toc([(f's{c.replace(".", "-")}', f'{c} {SUBT[c][1]["name"]}') for c in th["subtopics"]], "Sub topics")
-    prev = THEMES[i - 1] if i > 0 else None
-    nxt = THEMES[i + 1] if i + 1 < len(THEMES) else None
-    pager = '<nav class="pager">'
-    pager += f'<a class="prev" href="/gcse/themes/{prev["id"]}/"><span class="muted small">Previous theme</span>{e(prev["name"])}</a>' if prev else "<span></span>"
-    pager += f'<a class="next" href="/gcse/themes/{nxt["id"]}/"><span class="muted small">Next theme</span>{e(nxt["name"])}</a>' if nxt else "<span></span>"
-    pager += "</nav>"
-    body = f"""<p class="eyebrow">Theme {i + 1} of {len(THEMES)}</p>
-<h1>{e(th["name"])}</h1>
-<p class="lede">{e(th["blurb"])}</p>
-{nav}
-<div class="chunks">{''.join(blocks)}</div>
-{pager}"""
-    write(f'/gcse/themes/{th["id"]}/', page(th["name"], body, [("Home", "/"), ("GCSE: by theme", "/gcse/#themes"), (th["name"], None)], trail="theme"))
 
-def build_topic(t):
-    blocks = [sub_chunk(t, st) for st in t["subtopics"]]
-    nav = toc([(f's{st["code"].replace(".", "-")}', f'{st["code"]} {st["name"]}') for st in t["subtopics"]], "Sub topics")
-    body = f"""<h1><span class="code big">{e(t["code"])}</span> {e(t["name"])}</h1>
-<p class="lede">Paper {t["paper"]}. Start with each overview, then the small pages below it. "Before this" shows what helps to know first.</p>
-{nav}
-<div class="chunks">{''.join(blocks)}</div>"""
-    write(f'/gcse/{t["id"]}/', page(t["name"], body, [("Home", "/"), ("GCSE: OCR spec", "/gcse/#spec"), (f'{t["code"]} {t["name"]}', None)], trail="spec"))
+def build_redirects():
+    """Old addresses (topic, theme and small pages) go to their new place."""
+    for t in DATA["topics"]:
+        redirect(f'/gcse/{t["id"]}/', f'/gcse/#{t["id"]}', f'{t["code"]} {t["name"]}')
+    for th in THEMES:
+        redirect(f'/gcse/themes/{th["id"]}/', "/gcse/", "GCSE Computer Science")
+    for k in order:
+        redirect(old_url(k), url(k), where[k][2]["title"])
 
-def build_subtopic(i, t, st):
-    content, secs = OV[st["code"]]
-    items = []
-    for c in st["concepts"]:
-        k = c["shared"] if "shared" in c else f'{t["id"]}/{c["slug"]}'
-        items.append(f'<li class="row"><div><a class="ctitle" href="{url(k)}">{e(where[k][2]["title"])}</a></div></li>')
-    prev = SUBS[i - 1] if i > 0 else None
-    nxt = SUBS[i + 1] if i + 1 < len(SUBS) else None
-    def link(x, cls, label):
-        if not x: return "<span></span>"
-        return f'<a class="{cls}" href="/gcse/{x[0]["id"]}/{x[1]["code"]}/"><span class="muted small">{label}</span>{e(x[1]["code"])} {e(x[1]["name"])}</a>'
-    th = THEME_OF.get(st["code"])
-    theme = f' · Theme: <a href="/gcse/themes/{th["id"]}/">{e(th["name"])}</a>' if th else ""
-    items_toc = [("spec", "What you need to know", "spec")] + [(i, n, "learn") for i, n in secs]
-    if QUESTIONS.get(st["code"]):
-        items_toc.append(("exam-practice", "Exam practice", "exam"))
-    items_toc.append(("pages", f"Pages in {st['code']}", "pages"))
-    body = f"""<p class="eyebrow">{e(t["code"])} {e(t["name"])} · Paper {t["paper"]}{theme}</p>
-<div class="h1i">{badge(SUB_ICON[st["code"]], "lg")}<h1><span class="code big">{e(st["code"])}</span> {e(st["name"])}</h1></div>
-{toc(items_toc)}
-<div class="overview">{content}
-{exam_html(st["code"])}
-<section class="chunk" id="pages"><h2 class="hi">{badge("list")}<span>Pages in {e(st["code"])}</span></h2><ol class="rows">{"".join(items)}</ol></section></div>
-<nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
-    tail = [(st["code"], None)]
-    write(f'/gcse/{t["id"]}/{st["code"]}/', page(f'{st["code"]} {st["name"]}', body,
-          [("Home", "/"), ("GCSE: OCR spec", "/gcse/#spec"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/')] + tail,
-          theme_crumbs=[("Home", "/"), ("GCSE: by theme", "/gcse/#themes"), (th["name"], f'/gcse/themes/{th["id"]}/')] + tail if th else None))
-
-def build_concept(i, key):
-    t, st, c = where[key]
-    custom = os.path.join(PAGES, t["id"], c["slug"] + ".html")
-    prev_k = order[i - 1] if i > 0 else None
-    next_k = order[i + 1] if i + 1 < len(order) else None
-    ov_href, ov_label = ov_target(st, c)
-    pre = ""
-    if c["needs"]:
-        links = "".join(f'<li><a href="{url(ref(r, t["id"]))}">{e(where[ref(r, t["id"])][2]["title"])}</a></li>' for r in c["needs"])
-        pre = f'<aside class="before"><h2>Before this page</h2><ul>{links}</ul></aside>'
-    data = CONCEPTS.get(key)
-    nav_items = []
-    if os.path.exists(custom):
-        content = f'<div id="learn">{open(custom, encoding="utf-8").read()}</div>'
-        nav_items.append(("learn", "Learn and try", "learn"))
-    elif data:
-        # "vp": a visual version of the key points (the "p" list stays for search).
-        # "try": an interactive to play with. "check": a quick self-check.
-        points = data.get("vp") or '<ul class="keypoints">' + "".join(f"<li>{p}</li>" for p in data["p"]) + "</ul>"
-        content = f'''<section class="ov" id="learn"><h2 class="hi">{badge("bulb")}<span>Key points</span></h2>{points}{data.get("x", "")}</section>'''
-        nav_items.append(("learn", "Key points", "learn"))
-        if data.get("try"):
-            content += f'<section class="ov" id="try-it"><h2 class="hi">{badge("play")}<span>Try it</span></h2>{data["try"]}</section>'
-            nav_items.append(("try-it", "Try it", "try"))
-        if data.get("check"):
-            content += f'<section class="ov" id="quick-check"><h2 class="hi">{badge("checkcircle")}<span>Quick check</span></h2>{data["check"]}</section>'
-            nav_items.append(("quick-check", "Quick check", "quiz"))
-    else:
-        note = f'<p>{e(c["note"])}.</p>' if c["note"] else ""
-        content = f"""<section class="step soon"><h2>This page is being written</h2>{note}
-<p>For now, the <a href="{ov_href}">{e(ov_label)}</a> section covers this.</p></section>"""
-    if data and data.get("k"):
-        terms = "".join(f"<div><dt>{e(a)}</dt><dd>{b}</dd></div>" for a, b in data["k"])
-        content += f'<section class="ov kw" id="key-words"><h2 class="hi">{badge("book")}<span>Key words</span></h2><dl>{terms}</dl></section>'
-        nav_items.append(("key-words", "Key words", "learn"))
-    if data and data.get("q"):
-        content += questions_html(data["q"], "exam-style questions on this page")
-        nav_items.append(("exam-practice", "Exam practice", "exam"))
-    page_toc = toc(nav_items) if len(nav_items) > 1 else ""
-    nav = '<nav class="pager">'
-    nav += f'<a class="prev" href="{url(prev_k)}"><span class="muted small">Previous</span>{e(where[prev_k][2]["title"])}</a>' if prev_k else "<span></span>"
-    nav += f'<a class="next" href="{url(next_k)}"><span class="muted small">Next</span>{e(where[next_k][2]["title"])}</a>' if next_k else "<span></span>"
-    nav += "</nav>"
-    body = f"""<p class="eyebrow">{e(st["code"])} {e(st["name"])}</p>
-<h1>{e(c["title"])}</h1>
-<a class="ovlink" href="{ov_href}">Read about this in the {e(ov_label)}{svg("arrowright")}</a>
-{pre}
-{page_toc}
-<div class="overview">{content}</div>
-{nav}"""
-    th = THEME_OF.get(st["code"])
-    tail = [(st["code"], f'/gcse/{t["id"]}/{st["code"]}/'), (c["title"], None)]
-    write(url(key), page(c["title"], body, [("Home", "/"), ("GCSE: OCR spec", "/gcse/#spec"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/')] + tail,
-          theme_crumbs=[("Home", "/"), ("GCSE: by theme", "/gcse/#themes"), (th["name"], f'/gcse/themes/{th["id"]}/')] + tail if th else None))
 
 def main():
     if os.path.exists(OUT):
@@ -563,17 +533,12 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_course()
-    for t in DATA["topics"]:
-        build_topic(t)
-    for i, th in enumerate(THEMES):
-        build_theme(i, th)
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
-    for i, k in enumerate(order):
-        build_concept(i, k)
+    build_redirects()
     build_search()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
-    print(f"Built {len(order)} concept pages into _site/")
+    print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
 
 if __name__ == "__main__":
     main()
