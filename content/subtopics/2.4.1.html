@@ -6,11 +6,12 @@
     <li>Use logic to solve problems</li>
   </ul></div>
   <div class="notneed"><h2>Also accepted</h2><ul>
-    <li class="none">Other notation is fine in the exam, e.g. T/F instead of 1/0, or V for OR.</li>
+    <li class="none">Other notation is fine in the exam, e.g. T and F instead of 1 and 0, or ∧, ∨ and ¬ for AND, OR and NOT.</li>
   </ul></div>
 </div>
 
 <section class="ov" data-icon="gate"><h2>The three gates</h2>
+  <p>A logic gate takes one or two inputs and gives one output. Every input and output is either <b>1</b> (on, true) or <b>0</b> (off, false).</p>
   <figure class="fig">
     <svg class="dia" viewBox="0 0 540 110" role="img" aria-label="Logic gate symbols for AND, OR and NOT">
       <g stroke="currentColor" stroke-width="2" fill="none">
@@ -23,34 +24,101 @@
         <path d="M228 20 Q300 20 305 50 Q300 80 228 80 Q248 50 228 20 Z"/>
         <path d="M420 25 L470 50 L420 75 Z"/><circle cx="476" cy="50" r="6"/>
       </g>
-      <g text-anchor="middle" font-size="13"><text x="85" y="104">AND</text><text x="265" y="104">OR</text><text x="450" y="104">NOT</text></g>
+      <g text-anchor="middle" font-size="13"><text x="85" y="104">AND: both</text><text x="265" y="104">OR: at least one</text><text x="450" y="104">NOT: flips it</text></g>
       <g font-size="12" class="mut"><text x="2" y="31">A</text><text x="2" y="61">B</text><text x="182" y="31">A</text><text x="182" y="61">B</text><text x="372" y="46">A</text></g>
     </svg>
   </figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Pick a gate and flip the switches. When does the bulb light up?</p>
+  <div class="sim logic" data-logic="" data-pick="AND|OR|NOT"></div>
+</section>
+
+<section class="ov" data-icon="grid"><h2>Truth tables</h2>
+  <p>A truth table shows the output for <b>every possible combination</b> of inputs.</p>
   <div class="pair">
-    <div><h3>AND: both must be 1</h3><table class="tbl" style="min-width:0"><tr><th>A</th><th>B</th><th>A AND B</th></tr>
-      <tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table></div>
-    <div><h3>OR: at least one is 1</h3><table class="tbl" style="min-width:0"><tr><th>A</th><th>B</th><th>A OR B</th></tr>
-      <tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td><b>1</b></td></tr><tr><td>1</td><td>0</td><td><b>1</b></td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table></div>
-    <div><h3>NOT: flips it</h3><table class="tbl" style="min-width:0"><tr><th>A</th><th>NOT A</th></tr>
-      <tr><td>0</td><td><b>1</b></td></tr><tr><td>1</td><td>0</td></tr></table></div>
+    <div><h3>How many rows?</h3>
+      <table class="tbl" style="min-width:0"><tr><th>Inputs</th><th>Rows</th></tr><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>8</td></tr></table>
+      <p class="muted small">Each extra input doubles the number of rows.</p></div>
+    <div><h3>Fill in the inputs</h3>
+      <p>Count up in binary, from <span class="mono">000</span> to <span class="mono">111</span>.</p>
+      <p>The last column goes <span class="mono">0 1 0 1</span>, the one before goes <span class="mono">0 0 1 1</span>, and so on. That way you never miss a row.</p></div>
   </div>
+  <p>When there is more than one gate, add a <b>middle column</b> for each gate's output, then work out the final column.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Fill in the truth table, then press Check.</p>
+  <div class="sim" data-ttfill="A AND B|A OR B|NOT (A AND B)|NOT A AND B;NOT A|(A OR B) AND NOT C;A OR B;NOT C"></div>
 </section>
 
 <section class="ov" data-icon="network"><h2>Combining gates</h2>
-  <p>Work through a diagram from left to right. Add a column to the truth table for each gate's output.</p>
-  <figure class="fig"><svg class="dia" viewBox="0 0 360 155" style="max-width:360px" role="img" aria-label="Logic circuit for P = (A AND B) OR NOT C: A and B go into an AND gate; C goes through a NOT gate; both outputs go into an OR gate which gives P.">
-    <g stroke="currentColor" stroke-width="2" fill="none">
-      <line x1="16" y1="30" x2="50" y2="30"/><line x1="16" y1="60" x2="50" y2="60"/><path d="M115 45 H160 V70 H216"/>
-      <line x1="16" y1="115" x2="60" y2="115"/><path d="M122 115 H160 V100 H216"/><line x1="285" y1="85" x2="330" y2="85"/>
-    </g>
-    <g class="acc" stroke-width="2">
-      <path d="M50 15 H85 A30 30 0 0 1 85 75 H50 Z"/>
-      <path d="M60 95 L110 115 L60 135 Z"/><circle cx="116" cy="115" r="6"/>
-      <path d="M208 55 Q280 55 285 85 Q280 115 208 115 Q228 85 208 55 Z"/>
-    </g>
-    <g font-size="13" class="mut"><text x="2" y="35">A</text><text x="2" y="65">B</text><text x="2" y="120">C</text><text x="336" y="90">P</text></g>
-    <g font-size="11" text-anchor="middle"><text x="80" y="49">AND</text><text x="88" y="148">NOT</text><text x="245" y="89">OR</text></g>
-  </svg><figcaption><span class="mono">P = (A AND B) OR NOT C</span>. With 3 inputs there are 2³ = 8 rows in the truth table.</figcaption></figure>
-  <p><b>Real life:</b> an alarm sounds if the door is open AND the alarm is set. A light turns on if it's dark OR the switch is pressed.</p>
+  <p>The output of one gate can be the input of another. Work through a diagram <b>from left to right</b>, and use brackets in the expression to show which gate comes first.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">This circuit is P = (A AND B) OR NOT C. Flip the switches to find all 8 rows of its truth table.</p>
+  <div class="sim logic" data-logic="(A AND B) OR NOT C" data-out="P" data-cols="A AND B|NOT C" data-table="find">
+    <svg class="dia lgc" viewBox="0 0 390 195" role="img" aria-label="Logic circuit for P = (A AND B) OR NOT C. A and B go into an AND gate. C goes through a NOT gate. Both outputs go into an OR gate, which lights bulb P.">
+      <path class="lw" data-w="A" d="M80 40 H142"/><path class="lw" data-w="B" d="M80 95 H142"/><path class="lw" data-w="C" d="M80 165 H140"/>
+      <path class="lw" data-w="A AND B" d="M207 67.5 H224 V90 H256"/><path class="lw" data-w="NOT C" d="M190 165 H224 V140 H256"/>
+      <path class="lw" data-w="(A AND B) OR NOT C" d="M325 115 H334"/>
+      <path class="gt" data-w="A AND B" d="M135 25 H165 A42.5 42.5 0 0 1 165 110 H135 Z"/><text class="gn" x="166" y="72" text-anchor="middle">AND</text>
+      <path class="gt" data-w="NOT C" d="M135 145 L178 165 L135 185 Z"/><circle class="gt" data-w="NOT C" cx="184" cy="165" r="6"/><text class="gn" x="151" y="169" text-anchor="middle" style="font-size:10px">NOT</text>
+      <path class="gt" data-w="(A AND B) OR NOT C" d="M244 75 Q309 75 326 115 Q309 155 244 155 Q264 115 244 75 Z"/><text class="gn" x="284" y="120" text-anchor="middle">OR</text>
+      <text class="lv" data-w="A" x="110" y="31">0</text><text class="lv" data-w="B" x="110" y="86">0</text><text class="lv" data-w="C" x="110" y="156">0</text>
+      <text class="lv" data-w="A AND B" x="216" y="58">0</text><text class="lv" data-w="NOT C" x="206" y="156">1</text>
+      <g class="lsw" data-in="A" transform="translate(34 40)"></g><g class="lsw" data-in="B" transform="translate(34 95)"></g><g class="lsw" data-in="C" transform="translate(34 165)"></g>
+      <g class="lamp bulb" data-w="(A AND B) OR NOT C" transform="translate(334 115)"></g><text class="swl" x="344" y="146" text-anchor="middle">P</text>
+    </svg>
+  </div>
+  <h3>Watch out</h3>
+  <ul>
+    <li><b>Brackets change the answer.</b> <span class="mono">NOT (A AND B)</span> does the AND first, then flips it. <span class="mono">NOT A AND B</span> flips A first, then does the AND. Try both in the truth table above.</li>
+    <li><b>Expression to diagram:</b> draw the gate inside the brackets first, then the gate that joins it to the rest.</li>
+    <li><b>Diagram to expression:</b> start at the inputs, put each gate's output in brackets, and finish at the output.</li>
+    <li>Draw the shapes clearly (AND is a D, OR is a curved shield, NOT is a triangle with a circle) and label every input and the output.</li>
+  </ul>
+</section>
+
+<section class="ov" data-icon="flame"><h2>Logic in real situations</h2>
+  <p>Exam questions often describe a real system, like an alarm or a machine, and ask you to write its logic. Do it in three steps:</p>
+  <ol>
+    <li>Find the logic words: <b>and</b>, <b>or</b>, <b>not</b>. Watch for <b>either … or</b> and <b>but not</b> too.</li>
+    <li>Give each input a letter. The question usually does this for you.</li>
+    <li>Put brackets round the part that must be worked out first.</li>
+  </ol>
+  <p class="tryit">Try it</p>
+  <p class="lead">Make the alarm ring. Then press Play to watch the exam answer, step by step.</p>
+  <div class="sim logic" data-logic="(S OR H) AND O" data-out="F" data-in="S:Smoke|H:Heat|O:On" data-cols="S OR H" data-table="find" data-walk data-table-from="5"
+    data-on="The alarm rings!" data-off="The alarm is quiet." data-done="&lt;b&gt;Done.&lt;/b&gt; The alarm rings in 3 rows: whenever the system is on and there is smoke, heat or both.">
+    <div class="lq"><span class="eyebrow">Exam-style question</span>
+      <p>A fire alarm <mark data-at="2">(F)</mark> rings when the system is switched on <mark data-at="2">(O)</mark> <mark data-at="1">and</mark> <mark data-at="1">either</mark> the smoke detector <mark data-at="2">(S)</mark> <mark data-at="1">or</mark> the heat sensor <mark data-at="2">(H)</mark> is triggered.</p>
+      <p class="muted small">(a) Write a logic expression for F. (b) Draw the logic diagram. (c) Complete the truth table.</p>
+    </div>
+    <ol class="walkcaps">
+      <li><b>Step 1: find the logic words.</b> The question says <b>and</b>, and <b>either … or</b>.</li>
+      <li><b>Step 2: name the inputs.</b> The question gives the letters: S is the smoke detector, H is the heat sensor and O is the on switch. The output is F.</li>
+      <li><b>Step 3: brackets first.</b> Smoke OR heat sets it off, so write <b>(S OR H)</b>. That's an OR gate.</li>
+      <li><b>Step 4: add the rest.</b> The system must also be on, so join the brackets to O with AND: <b>F = (S OR H) AND O</b>. That answers (a) and (b).</li>
+      <li><b>Step 5: set up the truth table.</b> 3 inputs give 2 × 2 × 2 = 8 rows. Count up in binary for the inputs, and add a middle column for S OR H.</li>
+    </ol>
+    <p class="lexpr"><span data-from="3">F = (S OR H)</span><span data-from="4"> AND O</span></p>
+    <svg class="dia lgc" viewBox="0 0 390 210" role="img" aria-label="Logic circuit for F = (S OR H) AND O. The smoke detector S and heat sensor H go into an OR gate. Its output and the on switch O go into an AND gate, which rings the alarm bell F.">
+      <g data-from="3"><path class="lw" data-w="S" d="M80 38 H140"/><path class="lw" data-w="H" d="M80 98 H140"/>
+        <path class="gt" data-w="S OR H" d="M128 22 Q194 22 212 68 Q194 114 128 114 Q148 68 128 22 Z"/><text class="gn" x="168" y="73" text-anchor="middle">OR</text>
+        <text class="lv" data-w="S" x="108" y="29">0</text><text class="lv" data-w="H" x="108" y="89">0</text></g>
+      <g data-from="4"><path class="lw" data-w="S OR H" d="M212 68 H228 V88 H252"/><path class="lw" data-w="O" d="M80 168 H228 V148 H252"/>
+        <path class="lw" data-w="(S OR H) AND O" d="M314 118 H326"/>
+        <path class="gt" data-w="(S OR H) AND O" d="M246 78 H275 A40 40 0 0 1 275 158 H246 Z"/><text class="gn" x="274" y="123" text-anchor="middle">AND</text>
+        <text class="lv" data-w="O" x="108" y="159">0</text><text class="lv" data-w="S OR H" x="220" y="59">0</text>
+        <g class="lamp bell" data-w="(S OR H) AND O" transform="translate(326 118)"></g><text class="swl" x="343" y="154" text-anchor="middle">Alarm F</text></g>
+      <g data-from="2"><g class="lsw" data-in="S" transform="translate(34 38)"></g><g class="lsw" data-in="H" transform="translate(34 98)"></g><g class="lsw" data-in="O" transform="translate(34 168)"></g></g>
+    </svg>
+  </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Pick the right expression for each one.</p>
+  <div class="qs">
+    <div class="q" data-answer="L = D AND M" data-hint="Not quite. Look for the word and, or or not in the sentence."><p>A security light (L) comes on when it is dark (D) and movement is detected (M).</p>
+      <div class="opts"><button class="mono">L = D OR M</button><button class="mono">L = D AND M</button><button class="mono">L = NOT D AND M</button></div><p class="fb" aria-live="polite"></p></div>
+    <div class="q" data-answer="K = S AND NOT B" data-hint="Not quite. The water must NOT be boiling."><p>A kettle (K) heats while it is switched on (S) and the water is not boiling (B).</p>
+      <div class="opts"><button class="mono">K = S AND B</button><button class="mono">K = NOT (S AND B)</button><button class="mono">K = S AND NOT B</button></div><p class="fb" aria-live="polite"></p></div>
+    <div class="q" data-answer="D = (C AND NOT L) OR T" data-hint="Not quite. Which two things go together in the brackets?"><p>A school door (D) opens if a valid card is tapped (C) and the school is not in lockdown (L), or if the office presses the override button (T).</p>
+      <div class="opts"><button class="mono">D = (C OR T) AND NOT L</button><button class="mono">D = (C AND NOT L) OR T</button><button class="mono">D = C AND NOT (L OR T)</button></div><p class="fb" aria-live="polite"></p></div>
+  </div>
 </section>
