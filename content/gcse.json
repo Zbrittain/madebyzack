@@ -2444,5 +2444,96 @@
     }
    ]
   }
+ ],
+ "themes": [
+  {
+   "id": "how-computers-work",
+   "name": "How computers work",
+   "blurb": "The CPU, memory and storage: what's inside a computer and how it runs programs.",
+   "subtopics": [
+    "1.1.1",
+    "1.1.2",
+    "1.1.3",
+    "1.2.1",
+    "1.2.2"
+   ]
+  },
+  {
+   "id": "binary-and-data",
+   "name": "Binary, data and logic",
+   "blurb": "How numbers, text, images and sound become 1s and 0s, file sizes, compression and logic gates.",
+   "subtopics": [
+    "1.2.3",
+    "1.2.4",
+    "1.2.5",
+    "2.4.1"
+   ]
+  },
+  {
+   "id": "networks",
+   "name": "Networks and the internet",
+   "blurb": "How computers connect, how the internet works, and the rules they use to talk.",
+   "subtopics": [
+    "1.3.1",
+    "1.3.2"
+   ]
+  },
+  {
+   "id": "cyber-security",
+   "name": "Cyber security",
+   "blurb": "How systems get attacked, and how to protect them.",
+   "subtopics": [
+    "1.4.1",
+    "1.4.2"
+   ]
+  },
+  {
+   "id": "software",
+   "name": "Software and languages",
+   "blurb": "Operating systems, utility software, programming languages and the tools programmers use.",
+   "subtopics": [
+    "1.5.1",
+    "1.5.2",
+    "2.5.1",
+    "2.5.2"
+   ]
+  },
+  {
+   "id": "problem-solving",
+   "name": "Problem solving and algorithms",
+   "blurb": "Thinking like a computer scientist, planning algorithms, searching and sorting.",
+   "subtopics": [
+    "2.1.1",
+    "2.1.2",
+    "2.1.3"
+   ]
+  },
+  {
+   "id": "programming",
+   "name": "Programming",
+   "blurb": "Variables, if statements, loops, data types, arrays, SQL and sub programs.",
+   "subtopics": [
+    "2.2.1",
+    "2.2.2",
+    "2.2.3"
+   ]
+  },
+  {
+   "id": "testing",
+   "name": "Testing and robust programs",
+   "blurb": "Making programs that cope with mistakes, and testing them properly.",
+   "subtopics": [
+    "2.3.1",
+    "2.3.2"
+   ]
+  },
+  {
+   "id": "tech-and-society",
+   "name": "Technology and society",
+   "blurb": "How tech affects people and the planet, the laws, and software licences.",
+   "subtopics": [
+    "1.6.1"
+   ]
+  }
  ]
 }

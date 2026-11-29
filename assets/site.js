@@ -94,3 +94,24 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+// GCSE page: browse by theme or by OCR spec (remembered on this device)
+(function () {
+  var btns = document.querySelectorAll(".viewswitch button");
+  if (!btns.length) return;
+  function show(v) {
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === v); });
+    document.getElementById("view-themes").hidden = v !== "themes";
+    document.getElementById("view-spec").hidden = v !== "spec";
+  }
+  var v = "themes";
+  try { v = localStorage.getItem("mbz-view") || v; } catch (e) {}
+  if (location.hash === "#spec" || location.hash === "#themes") v = location.hash.slice(1);
+  show(v);
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(b.dataset.view);
+      try { localStorage.setItem("mbz-view", b.dataset.view); } catch (e) {}
+    });
+  });
+})();
