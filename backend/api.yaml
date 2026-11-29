@@ -1,0 +1,105 @@
+# The MadeByZack sign-in API. GitHub Actions deploys this (see
+# .github/workflows/deploy-api.yml); nobody needs to touch it by hand.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: MadeByZack sign-in API (anonymous IDs only).
+
+Parameters:
+  GoogleClientId: {Type: String, Default: ""}
+  MicrosoftClientId: {Type: String, Default: ""}
+  TeacherCode: {Type: String, Default: "", NoEcho: true}
+  SiteOrigin: {Type: String, Default: "https://madebyzack.co.uk"}
+
+Resources:
+  Users:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: madebyzack-users
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: uid, AttributeType: S}]
+      KeySchema: [{AttributeName: uid, KeyType: HASH}]
+      # Records unused for a year delete themselves
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+      SSESpecification: {SSEEnabled: true}
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/madebyzack-api
+      RetentionInDays: 14
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: madebyzack-api-function
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      Policies:
+        - PolicyName: sign-in-api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:UpdateItem]
+                Resource: !GetAtt Users.Arn
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/madebyzack/secret
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: Logs
+    Properties:
+      FunctionName: madebyzack-api
+      Runtime: nodejs22.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 10
+      Role: !GetAtt FunctionRole.Arn
+      Environment:
+        Variables:
+          TABLE: !Ref Users
+          SECRET_PARAM: /madebyzack/secret
+          GOOGLE_CLIENT_ID: !Ref GoogleClientId
+          MICROSOFT_CLIENT_ID: !Ref MicrosoftClientId
+          TEACHER_CODE: !Ref TeacherCode
+      Code:
+        # Placeholder; the workflow uploads the real code straight after
+        ZipFile: "exports.handler = async () => ({statusCode: 503, body: '{\"error\":\"starting\"}'})"
+
+  FunctionUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !Ref Function
+      AuthType: NONE
+      Cors:
+        AllowOrigins: [!Ref SiteOrigin, "http://localhost:8000"]
+        AllowMethods: [GET, POST, DELETE]
+        AllowHeaders: [content-type, authorization]
+        MaxAge: 3600
+
+  PublicUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  PublicInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt FunctionUrl.FunctionUrl

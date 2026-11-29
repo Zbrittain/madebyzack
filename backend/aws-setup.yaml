@@ -1,0 +1,78 @@
+# ONE-TIME SETUP. Zack uploads this file once in the AWS console
+# (CloudFormation > Create stack, London region). It lets GitHub, and only
+# the main branch of Zbrittain/madebyzack, set up and update the sign-in API.
+# No passwords or access keys are created.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Lets GitHub Actions deploy the MadeByZack sign-in API.
+
+Parameters:
+  CreateGitHubConnection:
+    Type: String
+    Default: "yes"
+    AllowedValues: ["yes", "no"]
+    Description: Leave as "yes" unless this AWS account is already connected to GitHub Actions.
+
+Conditions:
+  MakeProvider: !Equals [!Ref CreateGitHubConnection, "yes"]
+
+Resources:
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      ThumbprintList: [6938fd4d98bab03faadb97b34396831e3780aea1]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: madebyzack-github-deploy
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - MakeProvider
+                - !Ref GitHubProvider
+                - !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: repo:Zbrittain/madebyzack:ref:refs/heads/main
+      Policies:
+        - PolicyName: deploy-sign-in-api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: cloudformation:*
+                Resource:
+                  - !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/madebyzack-api/*
+              - Effect: Allow
+                Action: [cloudformation:GetTemplateSummary, cloudformation:ValidateTemplate, cloudformation:DescribeStacks]
+                Resource: "*"
+              - Effect: Allow
+                Action: lambda:*
+                Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:madebyzack-api*
+              - Effect: Allow
+                Action: dynamodb:*
+                Resource: !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/madebyzack-*
+              - Effect: Allow
+                Action: [iam:CreateRole, iam:DeleteRole, iam:GetRole, iam:PassRole, iam:PutRolePolicy, iam:DeleteRolePolicy,
+                         iam:GetRolePolicy, iam:AttachRolePolicy, iam:DetachRolePolicy, iam:TagRole, iam:UntagRole,
+                         iam:UpdateAssumeRolePolicy, iam:ListRolePolicies, iam:ListAttachedRolePolicies]
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/madebyzack-api-*
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:PutParameter]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/madebyzack/*
+              - Effect: Allow
+                Action: [logs:CreateLogGroup, logs:PutRetentionPolicy, logs:DeleteLogGroup, logs:DescribeLogGroups, logs:TagResource]
+                Resource: "*"
+
+Outputs:
+  RoleArn:
+    Description: Copy this into GitHub (Settings > Secrets and variables > Actions > Variables, name AWS_ROLE_ARN).
+    Value: !GetAtt DeployRole.Arn

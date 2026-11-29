@@ -1,0 +1,49 @@
+# Sign-in API
+
+Anonymous sign-in for madebyzack.co.uk with Google or Microsoft school accounts.
+
+## What is kept
+
+One record per student in DynamoDB (`madebyzack-users`, London):
+
+| Field | Example | What it is |
+|---|---|---|
+| `uid` | `q3V9...` | HMAC-SHA256 of the Google/Microsoft account number with a secret key. Can't be turned back. |
+| `nick` | `Pixel Panda 42` | Generated nickname (computing word + animal + number). |
+| `role` | `teacher` | Only present for teachers (unlocked with the teacher code). |
+| `expires` | `1798000000` | Record deletes itself a year after the last sign-in. |
+
+Never stored: name, email, photo, school, the raw Google/Microsoft account number, IP addresses.
+The site asks the provider only for the `openid` scope, so the name and email are not even sent to us.
+Logs keep errors only (no tokens or request bodies) for 14 days.
+
+Later features (XP, pets, clothes, accessories, avatar, classes) add fields to the same record.
+
+## How it fits together
+
+- `assets/account.js` + `/account/` page: sends the student to Google/Microsoft (OpenID Connect, `response_type=id_token`, `scope=openid`, with nonce and state), then posts the returned ID token to the API.
+- `backend/api/index.mjs`: AWS Lambda (Node 22, no dependencies). Checks the token's signature, issuer, audience, expiry and nonce, makes the scrambled ID, and returns its own signed sign-in token (30 days).
+  Routes: `POST /login`, `GET /me`, `POST /nickname`, `POST /teacher`, `DELETE /me`.
+- `backend/api.yaml`: CloudFormation for the table, function and public Function URL.
+- `backend/aws-setup.yaml`: one-time setup that lets GitHub Actions (main branch only) deploy, with no stored AWS keys.
+- `.github/workflows/deploy-api.yml`: tests, then deploys on changes to `backend/**` or `content/auth.json`.
+- `content/auth.json`: public settings (API address, Google and Microsoft client IDs). While `api` is empty, sign-in is hidden on the site.
+
+The secret key is created on the first deploy in AWS Parameter Store as `/madebyzack/secret`.
+**Never change or delete it**: every student would get a new, empty account.
+
+## Test locally
+
+```
+node backend/api/test.mjs
+```
+
+## One-time setup (Zack)
+
+1. Google: create an OAuth "Web application" client. Redirect URI `https://madebyzack.co.uk/account/` (and `http://localhost:8000/account/` for testing). No scopes needed. Publish the app (Audience: External, In production).
+2. Microsoft: register an app in Microsoft Entra, account types "any organisational directory and personal Microsoft accounts", platform Web with redirect URI `https://madebyzack.co.uk/account/`, tick "ID tokens".
+3. AWS (London, eu-west-2): CloudFormation, create stack from `backend/aws-setup.yaml`. Copy the `RoleArn` output.
+4. GitHub, Settings > Secrets and variables > Actions: variable `AWS_ROLE_ARN` = the RoleArn; secret `TEACHER_CODE` = a long code only teachers know.
+5. Put the two client IDs in `content/auth.json`, deploy, then put the API address from the workflow summary in `api`.
+
+Schools may need to allow the site: Google Workspace admins mark the client ID as trusted (needed for under-18 accounts); Microsoft 365 admins grant consent for the app.

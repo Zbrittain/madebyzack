@@ -1,0 +1,128 @@
+/* Sign-in for MadeByZack.
+   Asks Google or Microsoft only for "openid": no name, email or photo is shared.
+   The sign-in API (AWS) turns the account number into a scrambled ID and
+   gives back a nickname. This browser keeps the sign-in token and nickname. */
+(function () {
+  var CFG = window.MBZ_AUTH || {};
+  var KEY_TOKEN = "mbz-session", KEY_USER = "mbz-user", KEY_PENDING = "mbz-signin";
+  function get(store, k) { try { return JSON.parse(store.getItem(k) || "null"); } catch (e) { return null; } }
+  function set(store, k, v) { try { v == null ? store.removeItem(k) : store.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function rand() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+
+  // ---- toolbar: show the nickname once signed in (every page) -----------------
+  function paintToolbar() {
+    var u = get(localStorage, KEY_USER), el = document.getElementById("acctool");
+    if (!el) return;
+    var lbl = el.querySelector(".lbl");
+    if (lbl) lbl.textContent = u && u.nick ? u.nick : "Sign in";
+    el.title = u && u.nick ? "Signed in as " + u.nick : "Sign in";
+  }
+  paintToolbar();
+
+  var root = document.getElementById("account");
+  if (!root) return;
+  var api = String(CFG.api || "").replace(/\/+$/, "");
+
+  function call(method, path, body) {
+    var t = get(localStorage, KEY_TOKEN), h = {};
+    if (body) h["content-type"] = "application/json";
+    if (t) h.authorization = "Bearer " + t;
+    return fetch(api + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+
+  function show(state, extra) {
+    root.querySelectorAll("[data-state]").forEach(function (el) { el.hidden = el.getAttribute("data-state") !== state; });
+    if (extra) Object.keys(extra).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = extra[id]; });
+  }
+  function signedIn(user) {
+    set(localStorage, KEY_USER, user);
+    paintToolbar();
+    show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
+    var tb = document.getElementById("acc-teacherbox");
+    if (tb) tb.hidden = user.role === "teacher";
+  }
+  function signedOut(msg) {
+    set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
+    paintToolbar();
+    show("out");
+    var m = document.getElementById("acc-msg");
+    if (m) { m.textContent = msg || ""; m.hidden = !msg; }
+  }
+
+  if (!api) { show("soon"); return; }
+
+  var redirect = location.origin + "/account/";
+  var URLS = {
+    google: "https://accounts.google.com/o/oauth2/v2/auth",
+    microsoft: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+  };
+  var IDS = { google: CFG.google_client_id, microsoft: CFG.microsoft_client_id };
+  root.querySelectorAll("[data-provider]").forEach(function (b) {
+    var p = b.getAttribute("data-provider");
+    if (!IDS[p]) { b.hidden = true; return; }
+    b.addEventListener("click", function () {
+      var pending = { provider: p, state: rand(), nonce: rand() };
+      set(sessionStorage, KEY_PENDING, pending);
+      var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: "openid",
+        nonce: pending.nonce, state: pending.state, prompt: "select_account" });
+      if (p === "microsoft") q.set("response_mode", "fragment");
+      location.assign(URLS[p] + "?" + q.toString());
+    });
+  });
+
+  var FRIENDLY = {
+    access_denied: "Sign-in was cancelled. You can try again.",
+    admin_policy_enforced: "Your school account isn't allowed to sign in here yet. Ask your teacher.",
+    consent_required: "Your school account isn't allowed to sign in here yet. Ask your teacher.",
+    wrong_code: "That teacher code isn't right.",
+    expired: "That took too long. Please try again."
+  };
+
+  // Coming back from Google or Microsoft
+  var hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.has("id_token") || hash.has("error")) {
+    history.replaceState(null, "", location.pathname);   // don't leave the token in the address bar
+    var pending = get(sessionStorage, KEY_PENDING);
+    set(sessionStorage, KEY_PENDING, null);
+    if (hash.has("error")) { signedOut(FRIENDLY[hash.get("error")] || "Sign-in didn't work. Please try again."); return; }
+    if (!pending || pending.state !== hash.get("state")) { signedOut("Sign-in didn't work. Please try again."); return; }
+    show("busy");
+    call("POST", "/login", { provider: pending.provider, id_token: hash.get("id_token"), nonce: pending.nonce }).then(function (r) {
+      if (!r.token) { signedOut(FRIENDLY[r.error] || "Sign-in didn't work. Please try again."); return; }
+      set(localStorage, KEY_TOKEN, r.token);
+      signedIn(r.user);
+      var hi = document.getElementById("acc-new"); if (hi) hi.hidden = !r.isNew;
+    }, function () { signedOut("Couldn't reach the sign-in service. Check your internet and try again."); });
+  } else if (get(localStorage, KEY_TOKEN)) {
+    var cached = get(localStorage, KEY_USER);
+    if (cached) signedIn(cached); else show("busy");
+    call("GET", "/me").then(function (r) { if (r.user) signedIn(r.user); else if (r._status === 401) signedOut(); }, function () {});
+  } else {
+    signedOut();
+  }
+
+  function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
+  on("acc-reroll", function () {
+    call("POST", "/nickname").then(function (r) { if (r.user) signedIn(r.user); });
+  });
+  on("acc-signout", function () { signedOut("You're signed out on this device."); });
+  on("acc-delete", function () {
+    var c = document.getElementById("acc-confirm"); if (c) c.hidden = false;
+  });
+  on("acc-delete-no", function () { var c = document.getElementById("acc-confirm"); if (c) c.hidden = true; });
+  on("acc-delete-yes", function () {
+    call("DELETE", "/me").then(function (r) {
+      if (r.deleted) signedOut("Done. Everything we held for you has been deleted.");
+    });
+  });
+  var tf = document.getElementById("acc-teacherform");
+  if (tf) tf.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var code = tf.querySelector("input").value, out = document.getElementById("acc-teachermsg");
+    call("POST", "/teacher", { code: code }).then(function (r) {
+      if (r.user) { signedIn(r.user); if (out) out.textContent = "Teacher tools unlocked."; }
+      else if (out) out.textContent = FRIENDLY[r.error] || "That didn't work. Please try again.";
+    });
+  });
+})();
