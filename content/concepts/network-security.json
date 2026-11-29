@@ -1,0 +1,447 @@
+{
+ "network-security/malware": {
+  "p": [
+   "Malware is <b>malicious software</b> designed to harm a computer or its user.",
+   "<b>Virus:</b> attaches to files and spreads when they are opened.",
+   "<b>Worm:</b> copies itself across networks on its own.",
+   "<b>Trojan:</b> pretends to be useful software but does harm.",
+   "<b>Ransomware:</b> encrypts your files and demands payment.",
+   "<b>Spyware:</b> secretly records what you do, e.g. keystrokes and passwords."
+  ],
+  "k": [
+   [
+    "Malware",
+    "Software designed to damage, disrupt or gain unauthorised access to a computer."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe what ransomware does.",
+    "ms": [
+     "Encrypts / locks the user's files…",
+     "…and demands payment to unlock them."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> ways malware can get onto a computer.",
+    "ms": [
+     "Opening an infected email attachment.",
+     "Downloading infected software / files.",
+     "Clicking a malicious link.",
+     "Infected USB stick."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "network-security/social-engineering": {
+  "p": [
+   "Social engineering is <b>tricking people</b> into giving away information or access. It targets people, not computers.",
+   "<b>Phishing:</b> fake emails, texts or websites that look real, asking you to log in or give details.",
+   "<b>Pretexting / blagging:</b> making up a story, e.g. pretending to be IT support on the phone.",
+   "<b>Shouldering:</b> watching someone type their PIN or password.",
+   "People are the <b>weak point</b>: even strong security fails if someone gives their password away.",
+   "Defence: train staff, and check suspicious messages carefully."
+  ],
+  "k": [
+   [
+    "Social engineering",
+    "Manipulating people into revealing information or giving access."
+   ],
+   [
+    "Phishing",
+    "Fake messages that trick people into giving personal details."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> signs that an email might be a phishing attempt.",
+    "ms": [
+     "Urgent / threatening language.",
+     "Spelling and grammar mistakes.",
+     "Sender address doesn't match the company.",
+     "Asks for personal details / passwords.",
+     "Generic greeting, e.g. Dear customer.",
+     "Suspicious link."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 2,
+    "q": "Explain why training staff helps protect against social engineering.",
+    "ms": [
+     "Staff learn to recognise scams / phishing…",
+     "…so they are less likely to give away information."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/brute-force": {
+  "p": [
+   "A brute-force attack uses software to <b>try every possible password</b> until one works.",
+   "Short and simple passwords can be cracked very quickly.",
+   "A <b>dictionary attack</b> is similar but tries common words and passwords first.",
+   "Defences: long, complex passwords; locking the account after several failed attempts; two-factor authentication."
+  ],
+  "k": [
+   [
+    "Brute-force attack",
+    "Trying every possible combination of a password until the correct one is found."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a long password with a mix of characters protects against brute-force attacks.",
+    "ms": [
+     "There are many more possible combinations…",
+     "…so it takes much longer to try them all."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> other way to protect against brute-force attacks.",
+    "ms": [
+     "Lock the account after a number of failed attempts / two-factor authentication / CAPTCHA."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/denial-of-service": {
+  "p": [
+   "A denial of service (DoS) attack <b>floods a server with requests</b> until it can't cope.",
+   "Real users can't access the website or service.",
+   "A <b>DDoS</b> (distributed) attack uses thousands of infected computers (a botnet) at once.",
+   "Aims: cause disruption, cost a business money, or as a protest.",
+   "Defence: firewalls that spot and block unusual traffic, and extra server capacity."
+  ],
+  "k": [
+   [
+    "Denial of service",
+    "An attack that floods a server with traffic so it cannot respond to genuine users."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe how a denial of service attack works.",
+    "ms": [
+     "The server is flooded with requests / traffic…",
+     "…so it can't respond to genuine users / crashes."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain how a DoS attack could affect an online shop.",
+    "ms": [
+     "Customers can't access the site…",
+     "…so the shop loses sales / reputation."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/data-interception": {
+  "p": [
+   "Data interception is <b>capturing data as it travels across a network</b>.",
+   "Attackers use <b>packet sniffers</b> to read data, especially on unsecured public Wi-Fi.",
+   "Aim: steal passwords, bank details or other private data.",
+   "Defence: <b>encryption</b> (e.g. HTTPS), so intercepted data can't be understood."
+  ],
+  "k": [
+   [
+    "Data interception",
+    "Capturing data packets as they travel across a network."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why using public Wi-Fi can be risky.",
+    "ms": [
+     "Data could be intercepted by others on the network…",
+     "…e.g. passwords if the connection isn't encrypted."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the best method to protect data that may be intercepted.",
+    "ms": [
+     "Encryption."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/sql-injection": {
+  "p": [
+   "Many websites store data in a database and use <b>SQL</b> to search it.",
+   "In SQL injection, an attacker types <b>SQL code into an input box</b>, like a login form.",
+   "If the website doesn't check input, the database <b>runs the attacker's code</b>.",
+   "This can let them log in without a password, or read, change or delete data.",
+   "Defence: <b>validate and sanitise input</b>, and limit what the database account can do."
+  ],
+  "k": [
+   [
+    "SQL injection",
+    "Entering SQL code into an input field so it is run by the database."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Explain how SQL injection works.",
+    "ms": [
+     "The attacker enters SQL code into a web form / input box.",
+     "The input isn't validated / checked.",
+     "The database runs the code, giving access to / changing data."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State <b>one</b> way to prevent SQL injection.",
+    "ms": [
+     "Input validation / sanitisation / parameterised queries."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/penetration-testing": {
+  "p": [
+   "Penetration testing is an <b>authorised, simulated attack</b> on a system.",
+   "Experts try to break in, just as a criminal would.",
+   "The aim is to <b>find weaknesses before real attackers do</b>, so they can be fixed.",
+   "Tests can simulate an outsider (no inside knowledge) or an insider (an employee)."
+  ],
+  "k": [
+   [
+    "Penetration testing",
+    "An authorised attempt to find vulnerabilities by attacking a system."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the purpose of penetration testing.",
+    "ms": [
+     "Experts carry out an authorised / simulated attack…",
+     "…to find vulnerabilities so they can be fixed."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/anti-malware": {
+  "p": [
+   "Anti-malware software <b>scans files</b> for known malware.",
+   "If it finds something, it <b>removes or quarantines</b> it.",
+   "It can scan in real time as files are downloaded or opened.",
+   "It must be <b>updated regularly</b> so it knows about new threats."
+  ],
+  "k": [
+   [
+    "Anti-malware",
+    "Software that detects and removes malware."
+   ],
+   [
+    "Quarantine",
+    "Isolating a suspicious file so it can't do harm."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why anti-malware software must be updated regularly.",
+    "ms": [
+     "New malware is created all the time…",
+     "…updates let it recognise / detect the new threats."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Describe what anti-malware software does when it finds malware.",
+    "ms": [
+     "It removes / deletes the malware…",
+     "…or quarantines it so it can't run."
+    ],
+    "guide": "Max 2"
+   }
+  ],
+  "x": ""
+ },
+ "network-security/firewalls": {
+  "p": [
+   "A firewall <b>monitors data coming into and going out of a network</b>.",
+   "It <b>blocks</b> anything that doesn't match its security rules.",
+   "It can stop hackers getting in, and stop malware sending data out.",
+   "Firewalls can be hardware (a box on the network) or software (on a computer)."
+  ],
+  "k": [
+   [
+    "Firewall",
+    "Hardware or software that monitors network traffic and blocks unauthorised access."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe how a firewall protects a network.",
+    "ms": [
+     "Checks incoming and outgoing data / traffic…",
+     "…against rules, and blocks anything unauthorised."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "network-security/user-access-levels": {
+  "p": [
+   "User access levels control <b>what each user can see and do</b>.",
+   "e.g. students can read files, teachers can edit them, the network manager can change everything.",
+   "Users only get the access they need for their job.",
+   "This reduces damage from mistakes, insider attacks or a stolen account."
+  ],
+  "k": [
+   [
+    "Access level",
+    "The permissions a user has, e.g. read only or full control."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a school gives students and teachers different access levels.",
+    "ms": [
+     "Students should only see / change what they need…",
+     "…e.g. they can't change grades, protecting data."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Describe <b>two</b> types of access a user could be given to a file.",
+    "ms": [
+     "Read only.",
+     "Read and write / edit.",
+     "No access.",
+     "Full control / delete."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "network-security/passwords": {
+  "p": [
+   "Strong passwords are <b>long</b> and use a <b>mix of upper case, lower case, numbers and symbols</b>.",
+   "They shouldn't be real words or personal details like pets' names.",
+   "Use a different password for each account.",
+   "Systems can lock an account after several wrong attempts, and force regular changes.",
+   "<b>Two-factor authentication</b> adds a second check, such as a code sent to your phone."
+  ],
+  "k": [
+   [
+    "Strong password",
+    "A long password using a mix of character types that is hard to guess."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Give <b>three</b> rules for creating a strong password.",
+    "ms": [
+     "At least 8 / 12+ characters.",
+     "Mix of upper and lower case.",
+     "Include numbers and symbols.",
+     "Not a dictionary word / personal information."
+    ],
+    "guide": "1 mark each, max 3"
+   }
+  ],
+  "x": ""
+ },
+ "network-security/physical-security": {
+  "p": [
+   "Physical security protects the <b>actual hardware</b> from theft, damage or unauthorised access.",
+   "Examples: locked server rooms, ID card or keypad entry, CCTV, alarms, security guards.",
+   "Also: locking computers to desks, and keeping backups in a separate building.",
+   "It stops attackers getting physical access to plug in devices or steal data."
+  ],
+  "k": [
+   [
+    "Physical security",
+    "Measures that protect hardware and buildings from physical access."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> methods of physical security for a server room.",
+    "ms": [
+     "Locked doors / keypad / swipe card.",
+     "CCTV.",
+     "Alarms.",
+     "Security guards.",
+     "Biometric locks."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "network-security/attacks-and-defences": {
+  "p": [
+   "Malware → <b>anti-malware software</b>, firewalls, not opening unknown attachments.",
+   "Social engineering / phishing → <b>staff training</b>.",
+   "Brute-force → <b>strong passwords</b>, account lockout.",
+   "Denial of service → <b>firewalls</b>.",
+   "Data interception → <b>encryption</b>.",
+   "SQL injection → <b>input validation</b>, user access levels.",
+   "Many threats → <b>penetration testing</b> to find weaknesses first."
+  ],
+  "k": [],
+  "q": [
+   {
+    "marks": 4,
+    "q": "For each threat, describe a suitable method of prevention.<ol type=\"a\"><li>Phishing</li><li>Data interception</li></ol>",
+    "ms": [
+     "a) Staff training…",
+     "…so users recognise fake emails and don't give away details.",
+     "b) Encryption…",
+     "…so intercepted data can't be understood."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "A company's website has been hit by SQL injection. Suggest how this could have been prevented.",
+    "ms": [
+     "Validate / sanitise all user input…",
+     "…so SQL code entered into forms isn't run."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}

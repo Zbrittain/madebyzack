@@ -1,0 +1,262 @@
+{
+ "systems-software/what-an-os-does": {
+  "p": [
+   "The operating system (OS) is software that <b>manages the computer's hardware and software</b>.",
+   "It lets users control the computer and lets programs use the hardware.",
+   "Five main functions: <b>user interface, memory management and multitasking, peripheral management and drivers, user management, file management</b>.",
+   "Examples: Windows, macOS, Linux, Android, iOS."
+  ],
+  "k": [
+   [
+    "Operating system",
+    "Software that manages the hardware and provides a platform for programs."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> example of an operating system.",
+    "ms": [
+     "Windows / macOS / Linux / Android / iOS."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "State <b>three</b> functions of an operating system.",
+    "ms": [
+     "User interface.",
+     "Memory management / multitasking.",
+     "Peripheral management / drivers.",
+     "User management.",
+     "File management."
+    ],
+    "guide": "1 mark each, max 3"
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/user-interfaces": {
+  "p": [
+   "The user interface is <b>how the user interacts with the computer</b>.",
+   "<b>Graphical (GUI):</b> windows, icons, menus and a pointer. Easy for beginners.",
+   "<b>Command line:</b> typing text commands. Fast and powerful for experts, uses few resources.",
+   "<b>Touch</b> and <b>voice</b> interfaces are used on phones and smart speakers."
+  ],
+  "k": [
+   [
+    "GUI",
+    "Graphical user interface, using windows, icons, menus and pointers."
+   ],
+   [
+    "Command line",
+    "An interface where the user types text commands."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> advantage and <b>one</b> disadvantage of a command line interface.",
+    "ms": [
+     "Advantage: fast for experts / uses fewer resources / more control.",
+     "Disadvantage: hard to learn / need to remember commands."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what GUI stands for.",
+    "ms": [
+     "Graphical user interface."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/memory-management": {
+  "p": [
+   "The OS <b>allocates memory</b> to each program, and frees it when the program closes.",
+   "It stops programs <b>overwriting each other's</b> memory.",
+   "It moves data between RAM and virtual memory when RAM is full.",
+   "<b>Multitasking:</b> the OS switches the CPU between programs very quickly, so they seem to run at the same time."
+  ],
+  "k": [
+   [
+    "Multitasking",
+    "Running more than one program at the same time."
+   ],
+   [
+    "Memory management",
+    "How the OS allocates and controls the use of RAM."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Explain how the operating system allows several programs to run at once.",
+    "ms": [
+     "Each program is allocated its own area of memory.",
+     "Programs are stopped from using each other's memory.",
+     "The CPU switches quickly between programs.",
+     "Virtual memory is used if RAM is full."
+    ],
+    "guide": "1 mark each, max 3"
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/peripherals-and-drivers": {
+  "p": [
+   "Peripherals are <b>devices connected to the computer</b>, like printers, keyboards and webcams.",
+   "The OS manages the <b>data going to and from</b> each device.",
+   "A <b>driver</b> is software that tells the OS how to communicate with a specific device.",
+   "When you plug in a new device, the OS may need to install its driver."
+  ],
+  "k": [
+   [
+    "Peripheral",
+    "An external device connected to a computer."
+   ],
+   [
+    "Driver",
+    "Software that lets the OS communicate with a hardware device."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a new printer may need a driver to be installed.",
+    "ms": [
+     "The driver lets the OS communicate with that printer…",
+     "…translating OS instructions into commands the printer understands."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/user-management": {
+  "p": [
+   "The OS lets different people use the same computer with their own <b>user accounts</b>.",
+   "Users log in with a username and password.",
+   "Each account can have different <b>access rights</b>, e.g. only admins can install software.",
+   "Each user gets their own files and settings.",
+   "It can track logins and lock accounts after failed attempts, for security."
+  ],
+  "k": [
+   [
+    "User account",
+    "A personal login with its own files, settings and access rights."
+   ],
+   [
+    "Access rights",
+    "What a user is allowed to see and do."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe <b>two</b> user management features of an operating system.",
+    "ms": [
+     "Creating user accounts with login details.",
+     "Setting access rights / permissions.",
+     "Keeping each user's files separate.",
+     "Monitoring / logging logins."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/file-management": {
+  "p": [
+   "The OS lets users and programs <b>organise and look after files</b>.",
+   "It lets you <b>name, save, open, move, copy, delete</b> and search for files.",
+   "Files are organised into <b>folders</b> (directories) in a hierarchy.",
+   "It can control who can open or edit each file."
+  ],
+  "k": [
+   [
+    "File management",
+    "Organising and controlling files and folders."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Give <b>three</b> file management tasks carried out by the operating system.",
+    "ms": [
+     "Naming / renaming files.",
+     "Saving / opening files.",
+     "Moving / copying files.",
+     "Deleting files.",
+     "Organising into folders.",
+     "Setting file permissions."
+    ],
+    "guide": "1 mark each, max 3"
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/utility-software": {
+  "p": [
+   "Utility software does <b>housekeeping and maintenance tasks</b> to keep a computer secure and running well.",
+   "Computers often come with some utilities, and others can be installed.",
+   "The ones you need for the exam: <b>encryption software, defragmentation and data compression</b>.",
+   "Others include backup software and anti-malware."
+  ],
+  "k": [
+   [
+    "Utility software",
+    "Software that maintains, analyses or optimises a computer."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "State <b>two</b> examples of utility software.",
+    "ms": [
+     "Encryption software.",
+     "Defragmentation.",
+     "Compression software.",
+     "Backup / anti-malware."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "systems-software/defragmentation": {
+  "p": [
+   "On a <b>magnetic hard disk</b>, files get split into pieces (fragments) stored in different places as files are saved and deleted.",
+   "The read/write head has to move around more to read a fragmented file, which is slow.",
+   "Defragmentation <b>moves the fragments of each file back together</b>, and groups free space together.",
+   "Files then load faster.",
+   "SSDs <b>should not</b> be defragmented: there's no speed gain and extra writes shorten their life."
+  ],
+  "k": [
+   [
+    "Fragmentation",
+    "When a file is split into pieces stored in different places on a disk."
+   ],
+   [
+    "Defragmentation",
+    "Rearranging a disk so each file's pieces are stored together."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Explain how defragmentation improves the performance of a hard disk.",
+    "ms": [
+     "Moves file fragments so each file is stored together…",
+     "…and groups free space together.",
+     "The read head moves less, so files are accessed faster."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}

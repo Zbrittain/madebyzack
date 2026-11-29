@@ -1,0 +1,902 @@
+{
+ "networks/lan-and-wan": {
+  "p": [
+   "A <b>LAN</b> (local area network) covers a <b>small area</b>, like a home, school or office. The organisation usually owns the hardware.",
+   "A <b>WAN</b> (wide area network) covers a <b>large area</b>, across towns, countries or the world. It usually uses hardware rented from telecoms companies.",
+   "The internet is the biggest WAN.",
+   "A WAN can link several LANs together, e.g. a bank connecting its branches."
+  ],
+  "k": [
+   [
+    "LAN",
+    "Local area network. Covers a small area such as one building."
+   ],
+   [
+    "WAN",
+    "Wide area network. Covers a large geographical area."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe <b>two</b> differences between a LAN and a WAN.",
+    "ms": [
+     "A LAN covers a small area, a WAN covers a large area.",
+     "LAN hardware is usually owned by the organisation, WAN hardware is usually rented / owned by telecoms companies."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> example of a WAN.",
+    "ms": [
+     "The internet / a network linking a company's offices in different cities."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/network-performance": {
+  "p": [
+   "<b>Bandwidth:</b> the amount of data that can be sent per second. More bandwidth = faster.",
+   "<b>Number of devices:</b> more devices sharing the network means more traffic and more collisions, so it slows down.",
+   "<b>Transmission media:</b> fibre optic is faster than copper cable; wired is usually faster than wireless.",
+   "<b>Interference and distance:</b> walls, other devices and distance weaken wireless signals.",
+   "<b>Errors:</b> lost or damaged data has to be sent again."
+  ],
+  "k": [
+   [
+    "Bandwidth",
+    "The amount of data that can be transmitted per second."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain how the number of devices on a network can affect its performance.",
+    "ms": [
+     "More devices means more data being sent / shared bandwidth…",
+     "…so more collisions / congestion and slower speeds."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Define bandwidth.",
+    "ms": [
+     "The amount of data that can be sent / transferred per second."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/client-server": {
+  "p": [
+   "In a client-server network, <b>clients request services</b> and a central <b>server provides them</b>.",
+   "Servers can store files, manage logins, host websites, handle email or print jobs.",
+   "Good: central backups, security and updates; users can log in from any computer.",
+   "Bad: servers are expensive and need expert staff; if the server fails, clients lose access."
+  ],
+  "k": [
+   [
+    "Server",
+    "A computer that provides a service to other computers."
+   ],
+   [
+    "Client",
+    "A computer that requests services from a server."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the role of a server in a client-server network.",
+    "ms": [
+     "Provides services / resources to clients…",
+     "…e.g. storing files, managing logins, hosting websites."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> advantages of a client-server network for a school.",
+    "ms": [
+     "Files backed up centrally.",
+     "Security managed centrally.",
+     "Students can log in from any computer.",
+     "Software updated centrally."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "networks/peer-to-peer": {
+  "p": [
+   "In a peer-to-peer (P2P) network, <b>all computers are equal</b>. There is no central server.",
+   "Each computer shares its own files and resources with the others.",
+   "Good: cheap and easy to set up; no server that could fail.",
+   "Bad: harder to back up and secure; files are spread around; a computer can slow down while others use its files.",
+   "Suits small homes or offices."
+  ],
+  "k": [
+   [
+    "Peer-to-peer",
+    "A network where all computers have equal status and share resources directly."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe how a peer-to-peer network works.",
+    "ms": [
+     "All computers have equal status / no central server.",
+     "Each computer shares its resources / files with the others."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why a large company is unlikely to use a peer-to-peer network.",
+    "ms": [
+     "Hard to back up / secure / manage centrally…",
+     "…with many users and computers."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/switches-and-routers": {
+  "p": [
+   "A <b>switch</b> connects devices together <b>within a LAN</b>. It sends data only to the device it's meant for, using MAC addresses.",
+   "A <b>router</b> connects <b>different networks</b> together, such as your LAN and the internet.",
+   "Routers send data packets towards their destination using IP addresses.",
+   "A home \"router\" box usually also contains a switch and a wireless access point."
+  ],
+  "k": [
+   [
+    "Switch",
+    "Connects devices on a LAN and sends data to the correct device."
+   ],
+   [
+    "Router",
+    "Connects networks and directs packets between them."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the purpose of a switch.",
+    "ms": [
+     "Connects devices together on a LAN…",
+     "…and sends data only to the intended device."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Describe the purpose of a router.",
+    "ms": [
+     "Connects different networks, e.g. a LAN to the internet…",
+     "…and directs data packets towards their destination."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/nics-and-waps": {
+  "p": [
+   "A <b>NIC</b> (network interface controller/card) lets a device <b>connect to a network</b>. It can be wired or wireless.",
+   "Each NIC has a unique <b>MAC address</b>.",
+   "A <b>wireless access point (WAP)</b> lets devices <b>connect to a wired network using Wi-Fi</b>.",
+   "Large buildings use several WAPs to give Wi-Fi coverage everywhere."
+  ],
+  "k": [
+   [
+    "NIC",
+    "Network interface controller. Hardware that connects a device to a network."
+   ],
+   [
+    "Wireless access point",
+    "Lets wireless devices join a network."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the purpose of a NIC.",
+    "ms": [
+     "To allow a device to connect to a network."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why a school might need several wireless access points.",
+    "ms": [
+     "Each WAP has a limited range…",
+     "…so several are needed to cover the whole building / support many devices."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/transmission-media": {
+  "p": [
+   "Transmission media is <b>what carries the data</b> between devices.",
+   "<b>Copper (Ethernet) cable:</b> cheap and common, but slower over long distances.",
+   "<b>Fibre optic cable:</b> uses light; very fast, long distances, no interference, but more expensive.",
+   "<b>Wireless (radio waves):</b> no cables, but slower and affected by interference and distance."
+  ],
+  "k": [
+   [
+    "Transmission media",
+    "The material or method used to carry data, e.g. cable or radio waves."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> advantages of fibre optic cable over copper cable.",
+    "ms": [
+     "Faster / higher bandwidth.",
+     "Works over longer distances.",
+     "Not affected by electrical interference."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "networks/the-internet": {
+  "p": [
+   "The internet is a <b>worldwide collection of computer networks</b>: a network of networks.",
+   "Data travels across it in small pieces called packets, through many routers.",
+   "Devices are identified by IP addresses.",
+   "The World Wide Web (websites) is just one service that runs on the internet. Email and online gaming are others."
+  ],
+  "k": [
+   [
+    "Internet",
+    "A worldwide network of interconnected networks."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Describe what the internet is.",
+    "ms": [
+     "A worldwide collection of interconnected computer networks."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the difference between the internet and the World Wide Web.",
+    "ms": [
+     "The internet is the network infrastructure; the WWW is the collection of websites / web pages accessed over it."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/dns": {
+  "p": [
+   "People use web addresses (URLs) like <span class=\"mono\">www.bbc.co.uk</span>. Computers need <b>IP addresses</b>.",
+   "The <b>Domain Name System (DNS)</b> converts URLs into IP addresses.",
+   "Your browser asks a DNS server for the IP address. If it doesn't know, it asks another DNS server.",
+   "The IP address is sent back, and the browser can then contact the web server.",
+   "DNS is made up of many domain name servers around the world."
+  ],
+  "k": [
+   [
+    "DNS",
+    "Domain Name System. Converts domain names into IP addresses."
+   ],
+   [
+    "URL",
+    "The address of a web page, e.g. www.example.com."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Explain how DNS is used when a user visits a website.",
+    "ms": [
+     "The browser sends the domain name / URL to a DNS server.",
+     "The DNS server looks up the matching IP address (or asks another DNS server).",
+     "The IP address is returned so the browser can request the page from the web server."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State why DNS is needed.",
+    "ms": [
+     "People remember names more easily than IP addresses / computers need IP addresses to find servers."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/hosting": {
+  "p": [
+   "Hosting means <b>storing a website or files on a server</b> connected to the internet, so others can access them.",
+   "Most people pay a hosting company rather than running their own server.",
+   "The host keeps the server running 24/7, secure and backed up.",
+   "This website is hosted on GitHub Pages."
+  ],
+  "k": [
+   [
+    "Hosting",
+    "Storing files or a website on a server so they can be accessed over the internet."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a small business might pay a company to host its website.",
+    "ms": [
+     "Doesn't need to buy / run its own server…",
+     "…the host keeps it online 24/7, secure and backed up."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/the-cloud": {
+  "p": [
+   "The cloud is <b>using storage, software or processing on someone else's servers over the internet</b>.",
+   "Examples: Google Drive, OneDrive, online games streaming, web-based apps.",
+   "Good: access from anywhere and any device; no hardware to buy; easy to get more space; provider handles backups and security.",
+   "Bad: needs an internet connection; ongoing subscription costs; your data is held by another company; outages affect you."
+  ],
+  "k": [
+   [
+    "The cloud",
+    "Remote servers accessed over the internet to provide storage, software or processing."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> advantages of storing files in the cloud.",
+    "ms": [
+     "Access from anywhere / any device.",
+     "No need to buy storage hardware.",
+     "Automatic backups.",
+     "Easy to share / collaborate."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> disadvantages of using cloud storage.",
+    "ms": [
+     "Needs an internet connection.",
+     "Ongoing cost.",
+     "Security / privacy concerns, data held by a third party.",
+     "Provider outages."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "networks/web-servers-and-clients": {
+  "p": [
+   "A <b>web server</b> stores web pages and sends them to clients when requested.",
+   "A <b>client</b> is the device and web browser requesting the page.",
+   "Steps: browser gets the IP address from DNS → sends a request to the web server → server sends back the page → browser displays it.",
+   "This is an example of the client-server model."
+  ],
+  "k": [
+   [
+    "Web server",
+    "A server that stores and delivers web pages."
+   ],
+   [
+    "Web browser",
+    "Client software that requests and displays web pages."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Describe the steps that happen when a user requests a web page.",
+    "ms": [
+     "The IP address is found using DNS.",
+     "The browser / client sends a request to the web server.",
+     "The web server sends the page back to be displayed."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/star-topology": {
+  "p": [
+   "In a star topology, <b>every device connects to a central switch</b>.",
+   "Good: if one cable fails, only that device is affected. Easy to add devices. Good performance, as the switch sends data only where needed.",
+   "Bad: if the switch fails, the whole network goes down. Needs lots of cable, which costs more.",
+   "Most home and school LANs are star networks."
+  ],
+  "k": [
+   [
+    "Topology",
+    "The layout of how devices in a network are connected."
+   ],
+   [
+    "Star topology",
+    "Each device connects to a central switch."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe a star topology.",
+    "ms": [
+     "Each device has its own connection…",
+     "…to a central switch / hub."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> advantage and <b>one</b> disadvantage of a star topology.",
+    "ms": [
+     "Advantage: one failed cable only affects one device / easy to add devices.",
+     "Disadvantage: if the central switch fails, the whole network fails / lots of cabling."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/mesh-topology": {
+  "p": [
+   "In a mesh topology, <b>devices connect directly to each other</b>, often with several possible routes.",
+   "In a full mesh, every device connects to every other device.",
+   "Good: no single point of failure; if one route breaks, data takes another. Fast and reliable.",
+   "Bad: if wired, needs lots of cable, so expensive and complex. Wireless mesh avoids the cabling.",
+   "The internet works like a mesh of routers."
+  ],
+  "k": [
+   [
+    "Mesh topology",
+    "Devices are connected to each other with multiple routes between them."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a mesh topology is reliable.",
+    "ms": [
+     "There are many routes between devices…",
+     "…so if one connection fails, data can take another route."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> disadvantage of a wired mesh topology.",
+    "ms": [
+     "Needs lots of cabling / expensive / complex to set up."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/wired-vs-wireless": {
+  "p": [
+   "<b>Wired (Ethernet):</b> faster, more reliable, more secure (harder to intercept), but cables restrict movement and cost money to install.",
+   "<b>Wireless (Wi-Fi):</b> devices can move around and it's easy to add devices, but it's slower, affected by walls, distance and interference, and signals can be intercepted.",
+   "Ethernet is a standard for wired connections on a LAN.",
+   "In the exam, recommend a connection based on the scenario: e.g. a gaming PC → wired; a café for customers → wireless."
+  ],
+  "k": [
+   [
+    "Ethernet",
+    "A standard for wired network connections."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "A gaming café wants to connect its desktop PCs. Recommend wired or wireless, and justify your answer.",
+    "ms": [
+     "Wired (no mark on its own).",
+     "Faster / higher bandwidth for online games.",
+     "More reliable / stable, less lag.",
+     "PCs stay in one place, so cables aren't a problem.",
+     "More secure."
+    ],
+    "guide": "Max 4"
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> advantages of a wireless connection.",
+    "ms": [
+     "Devices can move around.",
+     "No cables needed / cheaper to install.",
+     "Easy to add new devices."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "networks/wifi-and-bluetooth": {
+  "p": [
+   "<b>Wi-Fi</b> connects devices to a network wirelessly, with a range of tens of metres.",
+   "<b>Bluetooth</b> connects two devices directly over a <b>short range</b> (around 10 m), using little power.",
+   "Bluetooth is used for headphones, smartwatches, wireless keyboards and car hands-free systems.",
+   "Wi-Fi is faster and has a longer range than Bluetooth."
+  ],
+  "k": [
+   [
+    "Bluetooth",
+    "A short-range wireless connection between two devices."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why Bluetooth is used for wireless headphones rather than Wi-Fi.",
+    "ms": [
+     "Only needs a short range / direct connection between two devices.",
+     "Uses little power, so good for battery life."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/encryption": {
+  "p": [
+   "Encryption <b>scrambles data</b> using a key, so it can't be understood if intercepted.",
+   "Only someone with the correct key can <b>decrypt</b> it back to the original.",
+   "Used on wireless networks, HTTPS websites, messaging apps and to protect files on devices.",
+   "Encryption doesn't stop data being intercepted. It stops it being <b>understood</b>."
+  ],
+  "k": [
+   [
+    "Encryption",
+    "Scrambling data with a key so it can't be read without the key."
+   ],
+   [
+    "Decryption",
+    "Turning encrypted data back into its original form."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain how encryption protects data sent over a wireless network.",
+    "ms": [
+     "The data is scrambled / encoded using a key…",
+     "…so if it is intercepted, it can't be understood without the key."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what is needed to decrypt encrypted data.",
+    "ms": [
+     "The (correct) key."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/ip-addresses": {
+  "p": [
+   "An IP address <b>identifies a device</b> on a network, so data can be sent to it across the internet.",
+   "<b>IPv4:</b> 4 numbers from 0 to 255, separated by dots, e.g. <span class=\"mono\">192.168.1.20</span>. 32 bits.",
+   "<b>IPv6:</b> 8 groups of 4 hex digits separated by colons, e.g. <span class=\"mono\">2001:0db8:85a3:0000:0000:8a2e:0370:7334</span>. 128 bits.",
+   "IPv6 was introduced because the world was <b>running out of IPv4 addresses</b>.",
+   "A device's IP address can change when it joins a different network."
+  ],
+  "k": [
+   [
+    "IP address",
+    "A logical address used to identify a device on a network."
+   ],
+   [
+    "IPv6",
+    "A newer format of IP address with far more possible addresses."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State whether <span class=\"mono\">172.16.254.1</span> is an IPv4 or IPv6 address.",
+    "ms": [
+     "IPv4."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why IPv6 was introduced.",
+    "ms": [
+     "There were not enough IPv4 addresses for all devices…",
+     "…IPv6 uses more bits so gives far more addresses."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/mac-addresses": {
+  "p": [
+   "A MAC address is a <b>unique address given to a NIC when it is made</b>.",
+   "It is written as 6 pairs of hex digits, e.g. <span class=\"mono\">00:1A:2B:3C:4D:5E</span> (48 bits).",
+   "It <b>does not change</b>.",
+   "It is used to identify devices <b>within a local network</b>; switches use MAC addresses to send data to the right device.",
+   "IP addresses find a network across the internet; MAC addresses find the exact device on the LAN."
+  ],
+  "k": [
+   [
+    "MAC address",
+    "A unique, permanent hardware address given to a network interface card."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe <b>two</b> differences between an IP address and a MAC address.",
+    "ms": [
+     "MAC is fixed by the manufacturer; IP can change.",
+     "MAC is used within a LAN; IP is used across networks / the internet.",
+     "MAC is written in hex pairs; IPv4 is written as four denary numbers."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "networks/standards": {
+  "p": [
+   "A standard is an <b>agreed set of rules</b> that hardware and software makers follow.",
+   "Standards mean products from <b>different manufacturers can work together</b>.",
+   "Examples: Wi-Fi, USB, HTML, ASCII.",
+   "Without standards, your phone might not connect to someone else's Wi-Fi router."
+  ],
+  "k": [
+   [
+    "Standard",
+    "An agreed set of rules so that products from different companies work together."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why standards are important in computing.",
+    "ms": [
+     "They are agreed rules followed by all manufacturers…",
+     "…so hardware / software from different companies can work together."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/what-is-a-protocol": {
+  "p": [
+   "A protocol is a <b>set of rules for transferring data</b> between devices.",
+   "Protocols cover things like the format of data, how errors are handled, and how devices start and end communication.",
+   "Different jobs use different protocols: web pages (HTTP), email (SMTP), files (FTP).",
+   "Both devices must use the same protocol to understand each other."
+  ],
+  "k": [
+   [
+    "Protocol",
+    "A set of rules that governs how data is transferred."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Define the term protocol.",
+    "ms": [
+     "A set of rules for transferring data / communication between devices."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Explain why devices must use the same protocol.",
+    "ms": [
+     "So they can understand / interpret the data sent between them."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/tcp-ip": {
+  "p": [
+   "<b>TCP/IP</b> is a pair of protocols that the internet runs on.",
+   "<b>TCP</b> (Transmission Control Protocol) splits data into <b>packets</b>, numbers them, checks they all arrive, and puts them back in order. Missing packets are re-sent.",
+   "<b>IP</b> (Internet Protocol) <b>addresses</b> each packet and routes it to the right destination.",
+   "Packets may take different routes and arrive out of order; TCP fixes this."
+  ],
+  "k": [
+   [
+    "Packet",
+    "A small piece of data sent across a network."
+   ],
+   [
+    "TCP/IP",
+    "The main protocols that control how data is sent across the internet."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the role of TCP.",
+    "ms": [
+     "Splits data into packets / reassembles them in order.",
+     "Checks all packets have arrived and requests any missing ones again."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 1,
+    "q": "Describe the role of IP.",
+    "ms": [
+     "Addresses packets and routes them to the correct destination."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/http-and-https": {
+  "p": [
+   "<b>HTTP</b> (Hypertext Transfer Protocol) is used to request and send <b>web pages</b>.",
+   "<b>HTTPS</b> is the secure version: the data is <b>encrypted</b>.",
+   "HTTPS should be used for logins, payments and anything private.",
+   "Browsers show a padlock icon for HTTPS sites."
+  ],
+  "k": [
+   [
+    "HTTP",
+    "Protocol for transferring web pages."
+   ],
+   [
+    "HTTPS",
+    "Encrypted version of HTTP."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain the difference between HTTP and HTTPS.",
+    "ms": [
+     "Both are used to transfer web pages.",
+     "HTTPS encrypts the data, HTTP does not."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State why an online shop should use HTTPS.",
+    "ms": [
+     "So payment details / personal data are encrypted and can't be read if intercepted."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/ftp": {
+  "p": [
+   "<b>FTP</b> (File Transfer Protocol) is used to <b>transfer files between computers</b> over a network.",
+   "For example, uploading website files to a web server.",
+   "It can be used to upload, download, rename and delete files on a remote computer."
+  ],
+  "k": [
+   [
+    "FTP",
+    "File Transfer Protocol. Used to transfer files between computers."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the purpose of FTP.",
+    "ms": [
+     "To transfer files between computers over a network."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give an example of when FTP might be used.",
+    "ms": [
+     "Uploading website files to a web server / downloading files from a server."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/email-protocols": {
+  "p": [
+   "<b>SMTP</b> (Simple Mail Transfer Protocol): used to <b>send</b> email, and pass it between mail servers.",
+   "<b>POP</b> (Post Office Protocol): <b>downloads</b> email to one device, then usually deletes it from the server.",
+   "<b>IMAP</b> (Internet Message Access Protocol): email <b>stays on the server</b>, so it is synced across all your devices.",
+   "Most people use IMAP now, because they read email on a phone and a computer."
+  ],
+  "k": [
+   [
+    "SMTP",
+    "Protocol for sending email."
+   ],
+   [
+    "IMAP",
+    "Protocol for reading email that stays on the server."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why IMAP is better than POP for someone who reads email on a phone and a laptop.",
+    "ms": [
+     "IMAP keeps emails on the server…",
+     "…so they are synced / available on both devices."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State which protocol is used to send an email.",
+    "ms": [
+     "SMTP."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "networks/layers": {
+  "p": [
+   "Network communication is split into <b>layers</b>. Each layer does one part of the job and passes data to the layer above or below.",
+   "Each layer has its own protocols, e.g. HTTP works at a different layer to IP.",
+   "<b>Benefits:</b> each layer can be built and changed without affecting the others; problems are easier to find; makers can focus on one layer; products from different makers work together.",
+   "The 4-layer TCP/IP model is a common example. You don't need to learn the layer names."
+  ],
+  "k": [
+   [
+    "Layer",
+    "A part of the networking process with its own job and protocols."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> benefits of using layers in networking.",
+    "ms": [
+     "Layers can be changed without affecting others.",
+     "Easier to find and fix problems.",
+     "Developers can focus on one layer.",
+     "Different makers' products work together."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ }
+}

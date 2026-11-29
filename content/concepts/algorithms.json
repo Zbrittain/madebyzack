@@ -1,0 +1,697 @@
+{
+ "algorithms/abstraction": {
+  "p": [
+   "Abstraction means <b>removing detail that doesn't matter</b> so you can focus on what does.",
+   "A map of the London Underground is an abstraction: it shows stations and lines, but not streets or real distances.",
+   "Programs use abstraction too. A football game stores the score and the time, not the colour of every blade of grass.",
+   "Abstraction makes a problem simpler to solve and quicker to program."
+  ],
+  "k": [
+   [
+    "Abstraction",
+    "Removing unnecessary detail from a problem so you can focus on the important parts."
+   ],
+   [
+    "Computational thinking",
+    "Using abstraction, decomposition and algorithmic thinking to solve problems."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Define the term <b>abstraction</b>.",
+    "ms": [
+     "Removing / hiding unnecessary detail (to focus on the important parts of a problem)."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "A student is writing a program to simulate traffic lights at a crossroads.<br>Give <b>two</b> details they could remove using abstraction, and <b>one</b> detail they must keep.",
+    "ms": [
+     "Remove (max 2): the colour / make of the cars, the weather, the names of the drivers, the shape of the lights' casing, the sound of the engines.",
+     "Keep (1): the order of the light colours / how long each light stays on / the number of cars waiting."
+    ],
+    "guide": "Accept any sensible details. 1 mark each for two things removed, 1 mark for one thing kept."
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/decomposition": {
+  "p": [
+   "Decomposition means <b>breaking a big problem into smaller parts</b> that are easier to solve.",
+   "Each small part can be solved, coded and tested on its own.",
+   "Different people can work on different parts at the same time.",
+   "Parts can sometimes be reused in other programs.",
+   "A <b>structure diagram</b> is a picture of a problem after decomposition."
+  ],
+  "k": [
+   [
+    "Decomposition",
+    "Breaking a problem down into smaller sub-problems that are easier to solve."
+   ],
+   [
+    "Sub-problem",
+    "One of the smaller parts a big problem has been broken into."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe what is meant by <b>decomposition</b>.",
+    "ms": [
+     "Breaking a problem down…",
+     "…into smaller, more manageable parts / sub-problems."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> benefits of decomposing a problem.",
+    "ms": [
+     "Each part is easier to solve / code.",
+     "Parts can be tested separately.",
+     "A team can work on different parts at once.",
+     "Parts can be reused."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 3,
+    "q": "A teacher wants a program to run a times tables quiz. Decompose the problem into <b>three</b> smaller parts.",
+    "ms": [
+     "Ask the user which times table / how many questions.",
+     "Generate and ask each question.",
+     "Check the answer.",
+     "Keep / update the score.",
+     "Show the final score."
+    ],
+    "guide": "1 mark per sensible part, max 3"
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/algorithmic-thinking": {
+  "p": [
+   "Algorithmic thinking means working out <b>the steps needed to solve a problem, in the right order</b>.",
+   "An algorithm is a set of instructions that solves a problem. A recipe is an everyday algorithm.",
+   "The order matters: brushing your teeth before putting toothpaste on the brush doesn't work.",
+   "Once you have a good algorithm, it can be reused for similar problems."
+  ],
+  "k": [
+   [
+    "Algorithm",
+    "A sequence of steps that solves a problem."
+   ],
+   [
+    "Algorithmic thinking",
+    "Identifying the steps needed to solve a problem and putting them in the right order."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State what is meant by an <b>algorithm</b>.",
+    "ms": [
+     "A set of (step-by-step) instructions to solve a problem / complete a task."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Put these steps for logging into a website into the correct order:<br>A: Check the password matches<br>B: Enter username and password<br>C: Show the home page<br>D: Open the login page",
+    "ms": [
+     "D first.",
+     "B second, then A.",
+     "C last.",
+     "Example:<p>D, B, A, C</p>"
+    ],
+    "guide": "1 mark for D first, 1 for B before A, 1 for C last"
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/inputs-processes-outputs": {
+  "p": [
+   "<b>Input:</b> the data that goes into the program, e.g. typed by the user or read from a sensor.",
+   "<b>Process:</b> what the program does with the data, e.g. calculations or decisions.",
+   "<b>Output:</b> what comes out, e.g. a message on screen, a sound or a saved file.",
+   "Working out the inputs, processes and outputs first is a good way to plan a program."
+  ],
+  "k": [
+   [
+    "Input",
+    "Data that goes into a program."
+   ],
+   [
+    "Process",
+    "Something the program does to the data, such as a calculation."
+   ],
+   [
+    "Output",
+    "Information that comes out of a program."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "A cinema program asks how many adult and child tickets are wanted, and then shows the total cost.<br>Identify <b>one</b> input, <b>one</b> process and <b>one</b> output.",
+    "ms": [
+     "Input: number of adult tickets / number of child tickets.",
+     "Process: multiply each number by its price / add the costs together.",
+     "Output: the total cost."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "A program reads the temperature every minute and switches on a fan if it goes above 25°C.<br>State the input and the output.",
+    "ms": [
+     "Input: the temperature (from a sensor).",
+     "Output: switching the fan on (or off)."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/structure-diagrams": {
+  "p": [
+   "A structure diagram shows a problem <b>broken down into smaller parts</b>, like a family tree.",
+   "The whole problem goes in the box at the top.",
+   "Each level down splits a part into smaller sub-parts.",
+   "Read it from the top down and left to right.",
+   "It is a picture of <b>decomposition</b>."
+  ],
+  "k": [
+   [
+    "Structure diagram",
+    "A diagram that shows how a problem is broken down into smaller parts."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the purpose of a structure diagram.",
+    "ms": [
+     "To show how a problem is broken down / decomposed into smaller parts."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "A shop wants a program to handle online orders. The program must let the customer log in, choose products, and pay. Paying involves entering card details and confirming the order.<br>Draw a structure diagram for this program.",
+    "ms": [
+     "Top box: Online order (or similar).",
+     "Three boxes below it: Log in, Choose products, Pay.",
+     "Two boxes below Pay: Enter card details, Confirm order.",
+     "Boxes joined correctly by lines.",
+     "Example:<pre class=\"code-ex\">Online order\n├── Log in\n├── Choose products\n└── Pay\n    ├── Enter card details\n    └── Confirm order</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/flowcharts": {
+  "p": [
+   "<b>Terminal</b> (rounded box): Start and Stop.",
+   "<b>Process</b> (rectangle): a calculation or action, e.g. total = total + 1.",
+   "<b>Decision</b> (diamond): a yes/no question with two ways out.",
+   "<b>Input/Output</b> (slanted box): getting data in or showing data.",
+   "<b>Sub program</b> (rectangle with double sides): runs a separate block of code.",
+   "<b>Line</b> (arrow): shows which way the algorithm flows."
+  ],
+  "k": [
+   [
+    "Flowchart",
+    "A diagram that shows an algorithm using standard symbols joined by arrows."
+   ],
+   [
+    "Decision",
+    "A flowchart symbol for a yes/no question. It has two exits."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Name the flowchart symbol shaped like a diamond and describe what it is used for.",
+    "ms": [
+     "Decision.",
+     "Asks a yes/no question / a condition, with two possible paths."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Look at this flowchart.<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 360 320\" style=\"max-width:360px\" role=\"img\" aria-label=\"Flowchart: Start. Input mark. Decision: is mark greater than or equal to 50? Yes: output Pass. No: output Fail. Then Stop.\">\n<g stroke=\"currentColor\" stroke-opacity=\".6\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M180 42 V60 M180 92 V110 M110 145 H70 V205 M250 145 H290 V205 M70 237 V262 H290 V237 M180 262 V280\"/></g>\n<g class=\"box\" stroke-width=\"2\">\n<rect x=\"130\" y=\"10\" width=\"100\" height=\"32\" rx=\"16\"/>\n<path d=\"M125 60 H250 L235 92 H110 Z\"/>\n<path d=\"M180 110 L250 145 L180 180 L110 145 Z\"/>\n<path d=\"M20 205 H135 L120 237 H5 Z\"/>\n<path d=\"M240 205 H355 L340 237 H225 Z\"/>\n<rect x=\"130\" y=\"280\" width=\"100\" height=\"32\" rx=\"16\"/></g>\n<g text-anchor=\"middle\"><text x=\"180\" y=\"31\">Start</text><text x=\"180\" y=\"81\">Input mark</text>\n<text x=\"180\" y=\"149\" font-size=\"12\">mark &gt;= 50?</text><text x=\"70\" y=\"226\">Output \"Pass\"</text><text x=\"290\" y=\"226\">Output \"Fail\"</text><text x=\"180\" y=\"301\">Stop</text>\n<text class=\"mut\" x=\"88\" y=\"138\" font-size=\"12\">Yes</text><text class=\"mut\" x=\"272\" y=\"138\" font-size=\"12\">No</text></g>\n</svg></figure>Write this algorithm using the OCR Exam Reference Language or a programming language.",
+    "ms": [
+     "Input the mark.",
+     "Check if mark &gt;= 50 (or &gt; 49).",
+     "Output Pass if true…",
+     "…otherwise output Fail.",
+     "Example:<pre class=\"code-ex\">mark = int(input(\"Enter mark\"))\nif mark &gt;= 50 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/pseudocode": {
+  "p": [
+   "Pseudocode is a way of <b>writing an algorithm in code-like steps</b>, without worrying about exact rules.",
+   "OCR use their own pseudocode called the <b>Exam Reference Language</b> in exam papers.",
+   "Some Paper 2 questions must be answered in the OCR Exam Reference Language or a high-level language such as Python.",
+   "Small mistakes like a missing colon don't lose marks if the logic is clear.",
+   "The table below shows the main differences from Python."
+  ],
+  "k": [
+   [
+    "Pseudocode",
+    "A way of writing an algorithm that looks like code but doesn't follow the strict rules of one language."
+   ],
+   [
+    "OCR Exam Reference Language",
+    "The version of pseudocode OCR uses in its exam papers."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Write an algorithm that asks the user for a whole number and outputs whether it is odd or even.",
+    "ms": [
+     "Input a number (cast to integer).",
+     "Use MOD 2 to check the remainder.",
+     "Output Even / Odd correctly.",
+     "Example:<pre class=\"code-ex\">num = int(input(\"Enter a number\"))\nif num MOD 2 == 0 then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Rewrite this Python code in the OCR Exam Reference Language.<pre class=\"code-ex\">for i in range(1, 6):\n    print(i * 2)</pre>",
+    "ms": [
+     "for i = 1 to 5 … next i",
+     "print(i * 2) inside the loop.",
+     "Example:<pre class=\"code-ex\">for i = 1 to 5\n    print(i * 2)\nnext i</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>What</th><th>Python</th><th>OCR reference language</th></tr><tr><td>Output</td><td><span class=\"mono\">print(\"Hi\")</span></td><td><span class=\"mono\">print(\"Hi\")</span></td></tr><tr><td>Input</td><td><span class=\"mono\">name = input(\"Name?\")</span></td><td><span class=\"mono\">name = input(\"Name?\")</span></td></tr><tr><td>If</td><td><span class=\"mono\">if x &gt; 5:</span></td><td><span class=\"mono\">if x &gt; 5 then … endif</span></td></tr><tr><td>Else if</td><td><span class=\"mono\">elif</span></td><td><span class=\"mono\">elseif</span></td></tr><tr><td>For loop</td><td><span class=\"mono\">for i in range(1, 11):</span></td><td><span class=\"mono\">for i = 1 to 10 … next i</span></td></tr><tr><td>While loop</td><td><span class=\"mono\">while x &lt; 5:</span></td><td><span class=\"mono\">while x &lt; 5 … endwhile</span></td></tr><tr><td>Do until</td><td>no direct version</td><td><span class=\"mono\">do … until x == 5</span></td></tr><tr><td>MOD, DIV, power</td><td><span class=\"mono\">%  //  **</span></td><td><span class=\"mono\">MOD  DIV  ^</span></td></tr><tr><td>Length</td><td><span class=\"mono\">len(word)</span></td><td><span class=\"mono\">word.length</span></td></tr><tr><td>Comment</td><td><span class=\"mono\"># note</span></td><td><span class=\"mono\">// note</span></td></tr></table></figure>"
+ },
+ "algorithms/nesting": {
+  "p": [
+   "Nesting means <b>putting one construct inside another</b>.",
+   "You can nest an <b>if inside a loop</b>, a <b>loop inside a loop</b>, or an <b>if inside an if</b>.",
+   "Indentation shows which code is inside which block.",
+   "Each nested block must be closed properly, e.g. <span class=\"mono\">endif</span> before <span class=\"mono\">next i</span>."
+  ],
+  "k": [
+   [
+    "Nesting",
+    "Placing one programming construct inside another, such as an if inside a loop."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State what is meant by <b>nested</b> selection.",
+    "ms": [
+     "An if statement inside another if statement."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Write an algorithm that asks the user to enter 5 numbers, then outputs how many of them were bigger than 10.",
+    "ms": [
+     "Loop that runs 5 times.",
+     "Input a number inside the loop.",
+     "If the number is &gt; 10, add 1 to a count.",
+     "Count set to 0 before the loop and output after the loop.",
+     "Example:<pre class=\"code-ex\">count = 0\nfor i = 1 to 5\n    num = int(input(\"Enter a number\"))\n    if num &gt; 10 then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>A loop inside a loop (Python)</h3><pre class=\"code-ex\">for row in range(1, 4):\n    for col in range(1, 4):\n        print(row * col)</pre></div><div><h3>The same in OCR reference language</h3><pre class=\"code-ex\">for row = 1 to 3\n    for col = 1 to 3\n        print(row * col)\n    next col\nnext row</pre></div></div>"
+ },
+ "algorithms/trace-tables": {
+  "p": [
+   "A trace table records <b>the value of each variable as the algorithm runs</b>, line by line.",
+   "Make one column for each variable, plus one for the output.",
+   "Add a new row each time a value changes.",
+   "Trace tables help you find logic errors and work out what an algorithm does."
+  ],
+  "k": [
+   [
+    "Trace table",
+    "A table used to follow an algorithm and record the values of its variables as they change."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Complete a trace table for this algorithm.<pre class=\"code-ex\">x = 1\ny = 10\nwhile y &gt; x\n    x = x * 2\n    y = y - 2\nendwhile\nprint(x, y)</pre>",
+    "ms": [
+     "x = 2, y = 8",
+     "x = 4, y = 6",
+     "x = 8, y = 4",
+     "Output: 8 4",
+     "Example:<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>x</th><th>y</th><th>Output</th></tr><tr><td>1</td><td>10</td><td></td></tr><tr><td>2</td><td>8</td><td></td></tr><tr><td>4</td><td>6</td><td></td></tr><tr><td>8</td><td>4</td><td></td></tr><tr><td></td><td></td><td>8 4</td></tr></table></figure>"
+    ],
+    "guide": "1 mark for each correct row after the first"
+   },
+   {
+    "marks": 2,
+    "q": "State what this algorithm outputs.<pre class=\"code-ex\">total = 0\nfor i = 1 to 5\n    if i MOD 2 == 1 then\n        total = total + i\n    endif\nnext i\nprint(total)</pre>",
+    "ms": [
+     "9",
+     "It adds the odd numbers 1 + 3 + 5."
+    ],
+    "guide": "1 mark for 9, 1 mark for showing working"
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/fixing-algorithms": {
+  "p": [
+   "Exam questions often ask you to <b>fill in gaps</b> or <b>find and fix errors</b> in an algorithm.",
+   "Common mistakes: using <span class=\"mono\">&gt;</span> instead of <span class=\"mono\">&gt;=</span>, loops running one time too many or too few, and resetting a total inside a loop.",
+   "Check that every variable is given a value before it is used.",
+   "Check that input is cast to a number before doing maths with it.",
+   "A trace table is a good way to find where it goes wrong."
+  ],
+  "k": [
+   [
+    "Logic error",
+    "The program runs but gives the wrong result."
+   ],
+   [
+    "Syntax error",
+    "Code breaks the rules of the language so it won't run."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "This algorithm should ask for 3 numbers and output their average. It has <b>two</b> errors.<pre class=\"code-ex\">01 total = 0\n02 for i = 1 to 3\n03     total = 0\n04     num = int(input(\"Enter a number\"))\n05     total = total + num\n06 next i\n07 print(\"Average: \" + str(total / 2))</pre>Give the line number of each error and how to fix it.",
+    "ms": [
+     "Line 03.",
+     "Remove it / total should not be reset inside the loop.",
+     "Line 07.",
+     "Divide by 3 instead of 2."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Fill in the two gaps so the user must keep entering the password until it is correct.<pre class=\"code-ex\">password = input(\"Enter password\")\nwhile password ______ \"Secret1\"\n    print(\"Wrong, try again\")\n    password = ______\nendwhile\nprint(\"Welcome\")</pre>",
+    "ms": [
+     "!=",
+     "input(\"Enter password\")"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "algorithms/linear-search": {
+  "p": [
+   "A linear search checks <b>each item in turn</b>, starting at the first.",
+   "It stops when it finds the item, or reaches the end of the list.",
+   "It works on <b>unsorted</b> data.",
+   "It is simple, but slow on large lists: the item could be at the end."
+  ],
+  "k": [
+   [
+    "Linear search",
+    "A search that checks every item in a list one at a time until the item is found or the list ends."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Describe how a linear search would find the number 14 in this list:<br><span class=\"mono\">3, 9, 14, 20, 21</span>",
+    "ms": [
+     "Start at the first item, 3; it is not 14.",
+     "Move to the next item, 9; it is not 14.",
+     "Check 14, it matches, so stop / found."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Write an algorithm that uses a linear search to check whether the name stored in <span class=\"mono\">target</span> is in the array <span class=\"mono\">names</span>. Output True or False.",
+    "ms": [
+     "Loop through every item / index of the array.",
+     "Compare each item with target.",
+     "Set found to true (or output) when they match.",
+     "Output the result after the loop.",
+     "Example:<pre class=\"code-ex\">found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i\nprint(found)</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<pre class=\"code-ex\">found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i\nprint(found)</pre>"
+ },
+ "algorithms/binary-search": {
+  "p": [
+   "A binary search only works on <b>sorted</b> data.",
+   "Look at the <b>middle</b> item. If it's the one you want, stop.",
+   "If what you want is smaller, throw away the middle and everything after it. If bigger, throw away the middle and everything before it.",
+   "Repeat with the half that's left until you find it, or nothing is left.",
+   "Each check halves the list, so it is very fast on large lists."
+  ],
+  "k": [
+   [
+    "Binary search",
+    "A search that repeatedly checks the middle item of a sorted list and discards half the list each time."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Show the steps a binary search takes to find 7 in this list:<br><span class=\"mono\">2, 5, 7, 11, 13, 17, 19, 23, 29</span>",
+    "ms": [
+     "Middle is 13; 7 is smaller, so discard 13 and everything after it.",
+     "Remaining 2, 5, 7, 11. Middle is 5 (or 7); 7 is bigger, so discard 5 and before.",
+     "Middle is 7, so it is found."
+    ],
+    "guide": "Accept either middle item when the list has an even number of items."
+   },
+   {
+    "marks": 1,
+    "q": "State the condition that must be met before a binary search can be used.",
+    "ms": [
+     "The data must be sorted / in order."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p><b>Example:</b> find 21 in a sorted list.</p><pre class=\"code-ex\">3  7  9  [14]  18  21  25   middle is 14, 21 is bigger: keep the right half\n                18 [21] 25   middle is 21: found</pre>"
+ },
+ "algorithms/comparing-searches": {
+  "p": [
+   "<b>Linear search:</b> works on unsorted data and is simple to write. Fine for short lists.",
+   "<b>Binary search:</b> much faster on long lists, but the data must be sorted first.",
+   "With 1,000 sorted items, a linear search may need 1,000 checks. A binary search needs at most 10.",
+   "If data is unsorted, either use a linear search or sort it first."
+  ],
+  "k": [
+   [
+    "Efficiency",
+    "How much time (or memory) an algorithm needs to solve a problem."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "A list of one million names is stored in alphabetical order. Explain why a binary search is a better choice than a linear search.",
+    "ms": [
+     "The list is sorted, so a binary search can be used.",
+     "Binary search halves the list each time, so it needs far fewer checks / is faster on a large list."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> advantage and <b>one</b> disadvantage of a linear search.",
+    "ms": [
+     "Advantage: works on unsorted data / simple to code.",
+     "Disadvantage: slow on large lists / may have to check every item."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th></th><th>Linear search</th><th>Binary search</th></tr><tr><td>Data must be sorted?</td><td>No</td><td>Yes</td></tr><tr><td>Speed on big lists</td><td>Slow</td><td>Fast</td></tr><tr><td>How easy to code</td><td>Easy</td><td>Harder</td></tr></table></figure>"
+ },
+ "algorithms/bubble-sort": {
+  "p": [
+   "A bubble sort <b>compares each pair of items next to each other</b>, and swaps them if they're in the wrong order.",
+   "One pass through the list moves the biggest item to the end.",
+   "It keeps doing passes until a pass makes <b>no swaps</b>. Then the list is sorted.",
+   "Simple to write, but slow on large lists."
+  ],
+  "k": [
+   [
+    "Bubble sort",
+    "A sort that compares adjacent items and swaps them if they are in the wrong order, repeating until no swaps are needed."
+   ],
+   [
+    "Pass",
+    "One trip through the whole list."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Show the result of the <b>first pass</b> of a bubble sort on this list (smallest first):<br><span class=\"mono\">6, 2, 8, 3</span>",
+    "ms": [
+     "Swaps 6 and 2, then 8 and 3 (no swap for 6 and 8).",
+     "Result: 2, 6, 3, 8"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Explain how a bubble sort knows that the list is sorted.",
+    "ms": [
+     "A whole pass is made with no swaps."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> advantage and <b>one</b> disadvantage of a bubble sort.",
+    "ms": [
+     "Advantage: simple to code / understand; doesn't need extra memory.",
+     "Disadvantage: slow / inefficient on large lists."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p><b>Example:</b> sorting 5, 1, 4, 2.</p><pre class=\"code-ex\">Pass 1:  5 1 4 2 → 1 5 4 2 → 1 4 5 2 → 1 4 2 5\nPass 2:  1 4 2 5 → 1 2 4 5\nPass 3:  no swaps, so it's sorted</pre>"
+ },
+ "algorithms/merge-sort": {
+  "p": [
+   "A merge sort <b>splits the list in half again and again</b> until every list has just one item.",
+   "Then it <b>merges</b> pairs of lists back together, in order.",
+   "It keeps merging until there is one sorted list.",
+   "Much faster than a bubble sort on large lists, but it uses more memory."
+  ],
+  "k": [
+   [
+    "Merge sort",
+    "A sort that splits a list into single items, then merges them back together in order."
+   ],
+   [
+    "Merge",
+    "Joining two sorted lists into one sorted list."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Show how a merge sort would sort this list into ascending order:<br><span class=\"mono\">9, 4, 6, 2, 8, 1, 5, 3</span>",
+    "ms": [
+     "Split into halves until single items: 9 | 4 | 6 | 2 | 8 | 1 | 5 | 3",
+     "Merge into pairs: 4 9 | 2 6 | 1 8 | 3 5",
+     "Merge into fours: 2 4 6 9 | 1 3 5 8",
+     "Final merge: 1 2 3 4 5 6 8 9"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Compare a merge sort with a bubble sort.",
+    "ms": [
+     "Merge sort is faster / more efficient on large lists.",
+     "Merge sort uses more memory / is harder to code."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p><b>Example:</b> sorting 7, 3, 5, 1.</p><pre class=\"code-ex\">Split:  7 3 5 1\n        7 3 | 5 1\n        7 | 3 | 5 | 1\nMerge:  3 7 | 1 5\n        1 3 5 7</pre>"
+ },
+ "algorithms/insertion-sort": {
+  "p": [
+   "An insertion sort builds a sorted list <b>one item at a time</b>.",
+   "Start with the second item. Move it left until it is in the right place among the items before it.",
+   "Then take the next item and do the same, until every item has been inserted.",
+   "Good for small lists, or lists that are nearly sorted."
+  ],
+  "k": [
+   [
+    "Insertion sort",
+    "A sort that takes each item in turn and inserts it into the correct position in the sorted part of the list."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Show the stages of an insertion sort on this list (smallest first):<br><span class=\"mono\">8, 3, 6, 1</span>",
+    "ms": [
+     "Insert 3: 3, 8, 6, 1",
+     "Insert 6: 3, 6, 8, 1",
+     "Insert 1: 1, 3, 6, 8"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> situation where an insertion sort works well.",
+    "ms": [
+     "The list is small / nearly sorted already."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p><b>Example:</b> sorting 5, 2, 4, 1, 3. The sorted part is on the left of the bar.</p><pre class=\"code-ex\">5 | 2 4 1 3\n2 5 | 4 1 3\n2 4 5 | 1 3\n1 2 4 5 | 3\n1 2 3 4 5</pre>"
+ },
+ "algorithms/spot-the-algorithm": {
+  "p": [
+   "<b>Linear search:</b> one loop that checks every item against the target.",
+   "<b>Binary search:</b> variables like <span class=\"mono\">low</span>, <span class=\"mono\">high</span> and <span class=\"mono\">mid</span>, and <span class=\"mono\">DIV 2</span> to find the middle.",
+   "<b>Bubble sort:</b> two loops, comparing <span class=\"mono\">items[j]</span> with <span class=\"mono\">items[j + 1]</span> and swapping with a <span class=\"mono\">temp</span> variable.",
+   "<b>Insertion sort:</b> a <span class=\"mono\">while</span> loop that shifts items one place right until the gap is in the right place.",
+   "<b>Merge sort:</b> splits into left and right halves, then merges them."
+  ],
+  "k": [
+   [
+    "Swap",
+    "Exchanging two values, usually with a temporary variable so nothing is lost."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Name the algorithm shown below and give <b>one</b> reason for your answer.<pre class=\"code-ex\">low = 0\nhigh = items.length - 1\nfound = false\nwhile found == false AND low &lt;= high\n    mid = (low + high) DIV 2\n    if items[mid] == target then\n        found = true\n    elseif items[mid] &lt; target then\n        low = mid + 1\n    else\n        high = mid - 1\n    endif\nendwhile</pre>",
+    "ms": [
+     "Binary search.",
+     "It finds a middle point / uses low and high / halves the search area each time."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Name the algorithm shown below and give <b>one</b> reason for your answer.<pre class=\"code-ex\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre>",
+    "ms": [
+     "Bubble sort.",
+     "It compares items next to each other / swaps adjacent items using temp."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Name the algorithm shown below.<pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre>",
+    "ms": [
+     "Insertion sort."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Bubble sort (Python)</h3><pre class=\"code-ex\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre></div><div><h3>Insertion sort (OCR reference language)</h3><pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre></div></div>"
+ }
+}

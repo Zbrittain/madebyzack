@@ -1,0 +1,1287 @@
+{
+ "memory-and-storage/why-primary-storage": {
+  "p": [
+   "Primary storage is memory the CPU can <b>access directly</b>: RAM, ROM and cache.",
+   "The CPU can only run programs and use data that are in primary storage.",
+   "When you open a program, it is copied from secondary storage (like an SSD) into RAM.",
+   "Primary storage is much faster than secondary storage, so the CPU spends less time waiting."
+  ],
+  "k": [
+   [
+    "Primary storage",
+    "Memory the CPU can access directly: RAM, ROM and cache."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a computer needs primary storage.",
+    "ms": [
+     "The CPU can only directly access data / instructions in primary storage.",
+     "It is fast, so the CPU isn't kept waiting."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> example of primary storage.",
+    "ms": [
+     "RAM / ROM / cache."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/ram-and-rom": {
+  "p": [
+   "<b>RAM</b> holds the operating system, programs and data <b>currently in use</b>. It can be read from and written to.",
+   "RAM is <b>volatile</b>: everything in it is lost when the power is turned off.",
+   "<b>ROM</b> holds the instructions needed to <b>start the computer</b> (the BIOS / boot program).",
+   "ROM is <b>non-volatile</b> and <b>read only</b>: it keeps its contents without power and normally can't be changed.",
+   "RAM is usually much larger than ROM, e.g. 16 GB."
+  ],
+  "k": [
+   [
+    "RAM",
+    "Random access memory. Volatile, read and write, holds what's currently in use."
+   ],
+   [
+    "ROM",
+    "Read only memory. Non-volatile, holds the start-up instructions."
+   ],
+   [
+    "Volatile",
+    "Loses its contents when the power is off."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "State <b>two</b> differences between RAM and ROM.",
+    "ms": [
+     "RAM is volatile, ROM is non-volatile.",
+     "RAM can be written to, ROM is read only.",
+     "RAM holds programs/data in use, ROM holds boot instructions.",
+     "RAM is larger."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 1,
+    "q": "Explain why ROM must be non-volatile.",
+    "ms": [
+     "It must keep the start-up instructions when the power is off, so the computer can boot."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what is meant by volatile memory.",
+    "ms": [
+     "Memory that loses its contents when the power is turned off."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/virtual-memory": {
+  "p": [
+   "Virtual memory is <b>part of secondary storage used as extra RAM</b> when RAM is full.",
+   "Data that isn't being used right now is moved from RAM to virtual memory, freeing space.",
+   "When that data is needed again, it is swapped back into RAM.",
+   "Secondary storage is much slower than RAM, so lots of swapping makes the computer slow.",
+   "The fix is to add more RAM."
+  ],
+  "k": [
+   [
+    "Virtual memory",
+    "Part of secondary storage used as extra memory when RAM is full."
+   ],
+   [
+    "Swapping",
+    "Moving data between RAM and virtual memory."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State where virtual memory is located.",
+    "ms": [
+     "On secondary storage, e.g. hard drive / SSD."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Describe how virtual memory works.",
+    "ms": [
+     "When RAM is full…",
+     "…data not currently needed is moved to virtual memory on secondary storage.",
+     "It is moved back into RAM when it is needed."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why using virtual memory can make a computer run slowly.",
+    "ms": [
+     "Secondary storage is slower to access than RAM.",
+     "Time is spent swapping data in and out."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/why-secondary-storage": {
+  "p": [
+   "Secondary storage keeps data <b>permanently</b>, even when the power is off (it is <b>non-volatile</b>).",
+   "It stores the operating system, programs and your files.",
+   "It has a much bigger capacity than RAM, and costs less per gigabyte.",
+   "The CPU can't use it directly. Data has to be loaded into RAM first."
+  ],
+  "k": [
+   [
+    "Secondary storage",
+    "Non-volatile storage for keeping files and programs long term."
+   ],
+   [
+    "Non-volatile",
+    "Keeps its contents without power."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a computer needs secondary storage as well as RAM.",
+    "ms": [
+     "RAM is volatile so loses data when powered off.",
+     "Secondary storage keeps files / programs permanently."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> item that is kept on secondary storage.",
+    "ms": [
+     "Operating system / programs / user files."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/magnetic-storage": {
+  "p": [
+   "Magnetic storage stores data as <b>magnetised areas</b> on a surface. Examples: <b>hard disk drives (HDD)</b> and <b>magnetic tape</b>.",
+   "HDDs have spinning disks and a moving read/write head.",
+   "Good: very <b>high capacity</b> and <b>cheap per GB</b>.",
+   "Bad: moving parts can break if dropped, slower than solid state, heavier.",
+   "Magnetic tape is used for large backups and archives."
+  ],
+  "k": [
+   [
+    "HDD",
+    "Hard disk drive. Magnetic storage with spinning disks."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> advantages of magnetic hard disk drives.",
+    "ms": [
+     "High capacity.",
+     "Low cost per GB.",
+     "Reliable / long lifespan."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 2,
+    "q": "Explain why a hard disk drive is not suitable for a laptop that is carried around a lot.",
+    "ms": [
+     "It has moving parts…",
+     "…which can be damaged if dropped / it is heavier."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/optical-storage": {
+  "p": [
+   "Optical storage is read using a <b>laser</b>. Examples: <b>CD, DVD and Blu-ray</b>.",
+   "Good: discs are very cheap, thin and light, easy to post.",
+   "Bad: low capacity, slow, easily scratched, and need an optical drive.",
+   "Used for things like films and music, and some software."
+  ],
+  "k": [
+   [
+    "Optical storage",
+    "Storage read and written using a laser, e.g. DVD."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State how data is read from optical storage.",
+    "ms": [
+     "Using a laser."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> disadvantages of optical storage.",
+    "ms": [
+     "Low capacity.",
+     "Slow read / write speed.",
+     "Scratches easily.",
+     "Needs an optical drive."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/solid-state-storage": {
+  "p": [
+   "Solid state storage uses <b>flash memory</b> and has <b>no moving parts</b>. Examples: <b>SSD, USB stick, SD card</b>.",
+   "Good: <b>fast</b>, <b>durable</b> (won't break if dropped), small, light, silent, low power.",
+   "Bad: more expensive per GB than magnetic, and each part can only be written a limited number of times.",
+   "Used in phones, tablets, most laptops and games consoles."
+  ],
+  "k": [
+   [
+    "SSD",
+    "Solid state drive. Flash storage with no moving parts."
+   ],
+   [
+    "Flash memory",
+    "Non-volatile memory used in solid state storage."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why solid state storage is used in smartphones.",
+    "ms": [
+     "No moving parts so durable if dropped.",
+     "Small and light / low power / fast."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> disadvantage of solid state storage compared to magnetic.",
+    "ms": [
+     "More expensive per GB / limited number of writes / smaller capacity for the price."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/storage-characteristics": {
+  "p": [
+   "<b>Capacity:</b> how much data it can hold.",
+   "<b>Speed:</b> how fast data can be read and written.",
+   "<b>Portability:</b> how easy it is to carry (size and weight).",
+   "<b>Durability:</b> how well it survives knocks, drops and heat.",
+   "<b>Reliability:</b> how likely it is to keep working and keep data safe over time.",
+   "<b>Cost:</b> usually compared as price per gigabyte."
+  ],
+  "k": [
+   [
+    "Durability",
+    "How well a device survives physical damage."
+   ],
+   [
+    "Reliability",
+    "How consistently a device keeps working without losing data."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain the difference between durability and reliability.",
+    "ms": [
+     "Durability is how well it resists damage, e.g. being dropped.",
+     "Reliability is how consistently it works / keeps data safe over time."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State which type of storage usually has the lowest cost per GB.",
+    "ms": [
+     "Magnetic (accept optical for discs)."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/choosing-storage": {
+  "p": [
+   "Read the scenario and pick out what matters most: capacity, speed, portability, durability, reliability or cost.",
+   "Recommend a <b>type</b> (magnetic, optical, solid state) and a <b>device</b> where you can.",
+   "Give a reason linked to the scenario for each point, not just a fact about the device.",
+   "Examples: phone → solid state (small, durable, fast). Company backups → magnetic (huge capacity, cheap). Sending a film by post → optical (cheap, light)."
+  ],
+  "k": [],
+  "q": [
+   {
+    "marks": 4,
+    "q": "A school needs to store 50 TB of student work on its server. Recommend a type of storage and justify your choice.",
+    "ms": [
+     "Magnetic (HDD) (no mark on its own).",
+     "High capacity, can hold 50 TB.",
+     "Low cost per GB, so cheaper for this much data.",
+     "Doesn't need to be portable / durable, as it stays in the server room."
+    ],
+    "guide": "Max 4"
+   },
+   {
+    "marks": 3,
+    "q": "A runner wants a fitness tracker to store data from their runs. Explain why solid state storage is suitable.",
+    "ms": [
+     "Durable, no moving parts, survives movement / impacts.",
+     "Small and light.",
+     "Low power, good for battery life."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/why-binary": {
+  "p": [
+   "A computer is made of billions of tiny switches called <b>transistors</b>.",
+   "Each switch can only be <b>on (1)</b> or <b>off (0)</b>.",
+   "So all data (numbers, text, images, sound, programs) must be converted into <b>binary</b> before a computer can process it.",
+   "One binary digit (0 or 1) is called a <b>bit</b>."
+  ],
+  "k": [
+   [
+    "Binary",
+    "A number system using only 0 and 1."
+   ],
+   [
+    "Bit",
+    "A single binary digit, 0 or 1."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why computers use binary.",
+    "ms": [
+     "Computers are made of switches / transistors…",
+     "…which have only two states, on and off."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what is meant by a bit.",
+    "ms": [
+     "A single binary digit (0 or 1)."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/bits-and-bytes": {
+  "p": [
+   "<b>Bit:</b> a single 0 or 1.",
+   "<b>Nibble:</b> 4 bits.",
+   "<b>Byte:</b> 8 bits. One byte can store one character of text.",
+   "To change bits to bytes, <b>divide by 8</b>. Bytes to bits: × 8."
+  ],
+  "k": [
+   [
+    "Nibble",
+    "4 bits."
+   ],
+   [
+    "Byte",
+    "8 bits."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State how many bits are in a nibble.",
+    "ms": [
+     "4"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Convert 48 bits to bytes.",
+    "ms": [
+     "6 bytes."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State how many bits are in 3 bytes.",
+    "ms": [
+     "24"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/kilobytes-to-petabytes": {
+  "p": [
+   "1 kilobyte (KB) = 1,000 bytes.",
+   "1 megabyte (MB) = 1,000 KB. 1 gigabyte (GB) = 1,000 MB.",
+   "1 terabyte (TB) = 1,000 GB. 1 petabyte (PB) = 1,000 TB.",
+   "Going to a smaller unit: <b>× 1,000</b>. Going to a bigger unit: <b>÷ 1,000</b>.",
+   "Using 1,024 instead of 1,000 is also accepted in the exam."
+  ],
+  "k": [
+   [
+    "Kilobyte",
+    "1,000 bytes."
+   ],
+   [
+    "Terabyte",
+    "1,000 gigabytes."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Convert 3.5 GB to megabytes.",
+    "ms": [
+     "3,500 MB (accept 3,584)."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Convert 750 KB to megabytes.",
+    "ms": [
+     "0.75 MB."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Put in order, smallest first: PB, MB, TB, KB.",
+    "ms": [
+     "KB, MB, TB, PB."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/text-file-size": {
+  "p": [
+   "<b>Text file size = bits per character × number of characters</b>",
+   "ASCII uses 8 bits per character in the exam. Unicode may use more, e.g. 16 or 32.",
+   "Divide the answer by 8 to get bytes, then by 1,000 for KB."
+  ],
+  "k": [],
+  "q": [
+   {
+    "marks": 2,
+    "q": "A message has 500 characters stored using 8-bit ASCII. Calculate the file size in bytes.",
+    "ms": [
+     "500 × 8 = 4,000 bits.",
+     "÷ 8 = 500 bytes."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "The same 500 characters are stored using 16-bit Unicode. Calculate the size in bytes.",
+    "ms": [
+     "500 × 16 = 8,000 bits.",
+     "÷ 8 = 1,000 bytes."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p class=\"formula\">Text file size (bits) = bits per character × number of characters</p>"
+ },
+ "memory-and-storage/image-file-size": {
+  "p": [
+   "<b>Image file size = colour depth × height (pixels) × width (pixels)</b>",
+   "The answer is in bits. ÷ 8 for bytes, ÷ 1,000 for KB.",
+   "Metadata adds a little extra, but you can ignore it unless the question mentions it."
+  ],
+  "k": [
+   [
+    "Colour depth",
+    "Number of bits used for each pixel."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "An image is 400 × 300 pixels with a colour depth of 4 bits. Calculate its size in KB.",
+    "ms": [
+     "400 × 300 × 4 = 480,000 bits.",
+     "÷ 8 = 60,000 bytes.",
+     "÷ 1,000 = 60 KB."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what happens to the file size if the colour depth is doubled.",
+    "ms": [
+     "The file size doubles."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p class=\"formula\">Image file size (bits) = colour depth × height × width</p>"
+ },
+ "memory-and-storage/sound-file-size": {
+  "p": [
+   "<b>Sound file size = sample rate × duration (seconds) × bit depth</b>",
+   "Sample rate is in hertz (samples per second).",
+   "The answer is in bits. ÷ 8 for bytes, ÷ 1,000 for KB, ÷ 1,000 again for MB."
+  ],
+  "k": [
+   [
+    "Sample rate",
+    "Number of samples taken per second, in Hz."
+   ],
+   [
+    "Bit depth",
+    "Number of bits used to store each sample."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "A 5-second sound is sampled at 8,000 Hz with a bit depth of 8 bits. Calculate the file size in KB.",
+    "ms": [
+     "8,000 × 5 × 8 = 320,000 bits.",
+     "÷ 8 = 40,000 bytes.",
+     "÷ 1,000 = 40 KB."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what happens to the file size if the duration is halved.",
+    "ms": [
+     "It halves."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p class=\"formula\">Sound file size (bits) = sample rate × duration × bit depth</p>"
+ },
+ "memory-and-storage/storage-needed": {
+  "p": [
+   "Work out the size of each file, or each type of file.",
+   "Convert them all to the <b>same unit</b>.",
+   "Add them up, then compare with the device's capacity.",
+   "Number of files that fit = capacity ÷ size of one file (round down)."
+  ],
+  "k": [
+   [
+    "Capacity",
+    "The maximum amount of data a device can hold."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "A student has 120 songs at 5 MB each and 40 photos at 2 MB each. Calculate the total storage needed in MB.",
+    "ms": [
+     "120 × 5 = 600 MB and 40 × 2 = 80 MB.",
+     "Total = 680 MB."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "How many 250 MB videos can fit on a 32 GB memory card?",
+    "ms": [
+     "32 GB = 32,000 MB.",
+     "32,000 ÷ 250 = 128 videos."
+    ],
+    "guide": "Accept 131 using 1,024"
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/binary-to-denary": {
+  "p": [
+   "Write the column values above the bits: 128, 64, 32, 16, 8, 4, 2, 1.",
+   "Add up the values with a 1 underneath."
+  ],
+  "k": [
+   [
+    "Denary",
+    "Our normal base 10 number system."
+   ],
+   [
+    "Most significant bit",
+    "The left-most bit, worth the most."
+   ],
+   [
+    "Least significant bit",
+    "The right-most bit, worth the least."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Convert <span class=\"mono\">01100011</span> to denary.",
+    "ms": [
+     "99"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Convert <span class=\"mono\">11110000</span> to denary.",
+    "ms": [
+     "240"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the denary value of the most significant bit in an 8-bit binary number.",
+    "ms": [
+     "128"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/denary-to-binary": {
+  "p": [
+   "Write out the column values: 128, 64, 32, 16, 8, 4, 2, 1.",
+   "Start at the left. If the column value fits into what's left of your number, write <b>1</b> and subtract it. If not, write <b>0</b>.",
+   "Keep going until you reach the 1s column.",
+   "Always give 8 bits in the exam, adding 0s at the front if needed.",
+   "Example: 100 = 64 + 32 + 4 = <span class=\"mono\">01100100</span>."
+  ],
+  "k": [],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Convert 45 to 8-bit binary.",
+    "ms": [
+     "<span class=\"mono\">00101101</span>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Convert 200 to 8-bit binary.",
+    "ms": [
+     "<span class=\"mono\">11001000</span>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the largest denary number that can be stored in 8 bits.",
+    "ms": [
+     "255"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/binary-addition": {
+  "p": [
+   "Add from right to left, like column addition.",
+   "<b>0 + 0 = 0</b>, <b>0 + 1 = 1</b>, <b>1 + 1 = 0 carry 1</b>, <b>1 + 1 + 1 = 1 carry 1</b>.",
+   "Write any carries above the next column.",
+   "Check your answer by converting to denary."
+  ],
+  "k": [
+   [
+    "Carry",
+    "A 1 passed to the next column on the left."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Add <span class=\"mono\">00110101</span> and <span class=\"mono\">00011011</span>. Give your answer in 8-bit binary.",
+    "ms": [
+     "<span class=\"mono\">01010000</span>",
+     "(53 + 27 = 80) 1 mark for correct working with one error."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Add <span class=\"mono\">01001001</span> and <span class=\"mono\">00100110</span>.",
+    "ms": [
+     "<span class=\"mono\">01101111</span>",
+     "(73 + 38 = 111)"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<pre class=\"code-ex\">   0 0 1 1 0 1 0 1   (53)\n + 0 0 0 1 1 0 1 1   (27)\n   ---------------\n   0 1 0 1 0 0 0 0   (80)</pre>"
+ },
+ "memory-and-storage/overflow": {
+  "p": [
+   "8 bits can hold numbers up to 255.",
+   "If an addition gives an answer bigger than 255, it needs a <b>9th bit</b>.",
+   "There is no room for it, so the extra bit is lost. This is an <b>overflow error</b>.",
+   "The stored answer is wrong. Programs can detect overflow and warn the user."
+  ],
+  "k": [
+   [
+    "Overflow error",
+    "When a result is too large to fit in the number of bits available."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Add <span class=\"mono\">11000000</span> and <span class=\"mono\">10000000</span> using 8 bits. Explain the result.",
+    "ms": [
+     "8-bit result <span class=\"mono\">01000000</span>.",
+     "Overflow has occurred.",
+     "192 + 128 = 320, which is more than 255 / needs 9 bits."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what is meant by an overflow error.",
+    "ms": [
+     "When the result of a calculation is too big to be stored in the available bits."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/binary-shifts": {
+  "p": [
+   "A <b>left shift</b> moves every bit left. Each place multiplies the number by 2.",
+   "A <b>right shift</b> moves every bit right. Each place divides the number by 2.",
+   "Empty spaces are filled with 0s.",
+   "Bits that fall off the end are lost. A left shift can cause overflow; a right shift can lose accuracy (e.g. 7 ÷ 2 gives 3)."
+  ],
+  "k": [
+   [
+    "Binary shift",
+    "Moving all the bits left or right to multiply or divide by powers of 2."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Carry out a 3-place left shift on <span class=\"mono\">00000101</span> and state the effect.",
+    "ms": [
+     "<span class=\"mono\">00101000</span>",
+     "Multiplied by 8 (5 → 40)."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Carry out a 1-place right shift on <span class=\"mono\">00001101</span>. Explain why the result is not exactly half.",
+    "ms": [
+     "<span class=\"mono\">00000110</span> (6).",
+     "The right-most 1 is lost, so 13 ÷ 2 gives 6, not 6.5."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/why-hex": {
+  "p": [
+   "Hexadecimal (hex) is <b>base 16</b>. It uses 0–9 then A–F for 10–15.",
+   "One hex digit represents exactly <b>4 bits (a nibble)</b>, so 2 hex digits = 1 byte.",
+   "Hex is used because it's <b>shorter</b> and <b>easier for people to read and remember</b> than binary, with fewer mistakes.",
+   "It's easy to convert to and from binary.",
+   "Used for things like colour codes (#FF0000) and MAC addresses.",
+   "Computers still store everything in binary. Hex is just for humans."
+  ],
+  "k": [
+   [
+    "Hexadecimal",
+    "Base 16 number system using 0–9 and A–F."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> reasons why programmers use hexadecimal instead of binary.",
+    "ms": [
+     "Shorter / easier to read.",
+     "Easier to remember.",
+     "Fewer mistakes when writing / copying.",
+     "Easy to convert to binary."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 1,
+    "q": "State the denary value of hex digit C.",
+    "ms": [
+     "12"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/hex-and-denary": {
+  "p": [
+   "<b>Hex to denary:</b> first digit × 16, then add the second digit. e.g. <span class=\"mono\">2B</span> = 2 × 16 + 11 = 43.",
+   "<b>Denary to hex:</b> divide by 16. The whole number answer is the first digit; the remainder is the second. e.g. 200 ÷ 16 = 12 remainder 8 → <span class=\"mono\">C8</span>.",
+   "Remember A=10, B=11, C=12, D=13, E=14, F=15.",
+   "You can also convert through binary if you find that easier."
+  ],
+  "k": [],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Convert hex <span class=\"mono\">A4</span> to denary.",
+    "ms": [
+     "164"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Convert 95 to hexadecimal.",
+    "ms": [
+     "<span class=\"mono\">5F</span>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Convert hex <span class=\"mono\">FF</span> to denary.",
+    "ms": [
+     "255"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/hex-and-binary": {
+  "p": [
+   "<b>Binary to hex:</b> split the 8 bits into two nibbles. Convert each nibble to one hex digit.",
+   "e.g. <span class=\"mono\">1010 0111</span> → A and 7 → <span class=\"mono\">A7</span>.",
+   "<b>Hex to binary:</b> turn each hex digit into 4 bits, then join them.",
+   "e.g. <span class=\"mono\">3C</span> → 0011 and 1100 → <span class=\"mono\">00111100</span>."
+  ],
+  "k": [
+   [
+    "Nibble",
+    "4 bits, which is one hex digit."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Convert <span class=\"mono\">01011110</span> to hexadecimal.",
+    "ms": [
+     "5",
+     "E, giving <span class=\"mono\">5E</span>."
+    ],
+    "guide": "1 mark per digit"
+   },
+   {
+    "marks": 2,
+    "q": "Convert hex <span class=\"mono\">B9</span> to 8-bit binary.",
+    "ms": [
+     "<span class=\"mono\">1011</span>",
+     "<span class=\"mono\">1001</span>, giving <span class=\"mono\">10111001</span>."
+    ],
+    "guide": "1 mark per nibble"
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/characters-in-binary": {
+  "p": [
+   "Each character (letter, digit, symbol) is given a unique <b>binary code</b>.",
+   "The complete list of characters and codes a computer uses is its <b>character set</b>.",
+   "Codes are in a logical order: if 'A' is 65, then 'B' is 66 and 'C' is 67.",
+   "The more bits used per character, the more characters can be represented. n bits give 2ⁿ characters."
+  ],
+  "k": [
+   [
+    "Character set",
+    "All the characters a computer can represent, each with its own binary code."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "In ASCII, 'a' is 97. State the code for 'd'.",
+    "ms": [
+     "100"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain what is meant by a character set.",
+    "ms": [
+     "A defined list of characters a computer can represent…",
+     "…each with a unique binary code."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State how many different characters can be represented using 7 bits.",
+    "ms": [
+     "128"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/ascii-and-unicode": {
+  "p": [
+   "<b>ASCII</b> uses 7 bits, giving 128 characters (8 bits are used in the exam, giving 256). Covers English letters, digits and symbols.",
+   "<b>Unicode</b> uses more bits per character (up to 32), so it can represent over a million characters.",
+   "Unicode covers almost every language in the world, plus emoji.",
+   "Unicode's first 128 codes are the same as ASCII.",
+   "Downside of Unicode: each character may take more space, so files can be bigger."
+  ],
+  "k": [
+   [
+    "ASCII",
+    "A character set using 7 or 8 bits per character."
+   ],
+   [
+    "Unicode",
+    "A character set using more bits, covering most of the world's languages."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why Unicode was introduced.",
+    "ms": [
+     "ASCII couldn't represent enough characters…",
+     "…for other languages / symbols / emoji."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> disadvantage of Unicode compared to ASCII.",
+    "ms": [
+     "Uses more bits per character, so files are larger."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/pixels": {
+  "p": [
+   "A bitmap image is a grid of tiny squares called <b>pixels</b>.",
+   "Each pixel's colour is stored as a <b>binary code</b>.",
+   "With 1 bit per pixel, there are 2 colours (e.g. black and white). With 2 bits, 4 colours.",
+   "The number of colours = 2ⁿ, where n is the number of bits per pixel."
+  ],
+  "k": [
+   [
+    "Pixel",
+    "The smallest element of a bitmap image."
+   ],
+   [
+    "Bitmap",
+    "An image made of a grid of pixels."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State what is meant by a pixel.",
+    "ms": [
+     "The smallest single point / element of an image."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "An image uses 3 bits per pixel. State how many colours it can use, and show how you worked it out.",
+    "ms": [
+     "2³",
+     "= 8 colours."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/colour-depth-and-resolution": {
+  "p": [
+   "<b>Colour depth</b> is the number of bits used per pixel. More bits = more colours = more realistic image.",
+   "<b>Resolution</b> is the number of pixels in the image, e.g. 1920 × 1080. More pixels = more detail.",
+   "Increasing either makes the image <b>better quality</b> but the <b>file bigger</b>.",
+   "Decreasing them gives a smaller file but lower quality."
+  ],
+  "k": [
+   [
+    "Colour depth",
+    "The number of bits used to represent each pixel's colour."
+   ],
+   [
+    "Resolution",
+    "The number of pixels in an image (width × height)."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain the effect of increasing the resolution of an image.",
+    "ms": [
+     "More pixels, so more detail / better quality.",
+     "Larger file size."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the number of colours available with a colour depth of 8 bits.",
+    "ms": [
+     "256"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/metadata": {
+  "p": [
+   "Metadata is <b>data about data</b>: extra information stored with a file.",
+   "For an image it includes <b>width, height and colour depth</b>, so the computer can display it correctly.",
+   "It can also include the date taken, camera type and location.",
+   "Metadata adds a little to the file size."
+  ],
+  "k": [
+   [
+    "Metadata",
+    "Extra data stored about a file, e.g. an image's width and height."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> examples of metadata stored with an image.",
+    "ms": [
+     "Width.",
+     "Height.",
+     "Colour depth.",
+     "Date / time taken.",
+     "Location / camera model."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 1,
+    "q": "Explain why an image needs metadata.",
+    "ms": [
+     "So the computer knows how to display it, e.g. its width / height / colour depth."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/sound-sampling": {
+  "p": [
+   "Sound is an <b>analogue</b> wave. Computers can only store <b>digital</b> (binary) data.",
+   "To store sound, the wave's height (amplitude) is <b>measured at regular intervals</b>. Each measurement is a <b>sample</b>.",
+   "Each sample is stored as a binary number.",
+   "The digital version is close to the original, but not identical, because the gaps between samples are lost."
+  ],
+  "k": [
+   [
+    "Analogue",
+    "Continuously changing, like a real sound wave."
+   ],
+   [
+    "Sample",
+    "A measurement of a sound wave's amplitude at one moment."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Describe how an analogue sound is stored on a computer.",
+    "ms": [
+     "The sound wave is sampled / amplitude measured…",
+     "…at regular intervals.",
+     "Each sample is stored as a binary number."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/sample-rate-and-bit-depth": {
+  "p": [
+   "<b>Sample rate:</b> how many samples are taken each second, in hertz (Hz). CD quality is 44,100 Hz.",
+   "<b>Bit depth:</b> how many bits are used to store each sample, e.g. 16-bit.",
+   "Higher sample rate: more samples, so closer to the original sound.",
+   "Higher bit depth: each sample is more precise.",
+   "Increasing either gives <b>better quality</b> but a <b>bigger file</b>."
+  ],
+  "k": [
+   [
+    "Sample rate",
+    "Number of samples per second, measured in Hz."
+   ],
+   [
+    "Bit depth",
+    "Number of bits used for each sample."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain how increasing the sample rate affects a sound file.",
+    "ms": [
+     "More samples per second, so closer to the original / better quality.",
+     "Larger file size."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the unit used for sample rate.",
+    "ms": [
+     "Hertz (Hz)."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/why-compress": {
+  "p": [
+   "Compression <b>reduces file size</b>.",
+   "Smaller files take up <b>less storage</b>.",
+   "They <b>upload, download and send faster</b>, and use less bandwidth.",
+   "Streaming music and video needs compression so it plays smoothly.",
+   "Email services often limit attachment sizes."
+  ],
+  "k": [
+   [
+    "Compression",
+    "Reducing the size of a file."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> situations where compression would be useful.",
+    "ms": [
+     "Sending files by email (size limits).",
+     "Streaming video / music.",
+     "Saving storage space on a phone.",
+     "Uploading to a website."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/lossy-compression": {
+  "p": [
+   "Lossy compression <b>permanently removes</b> some data to make the file much smaller.",
+   "It removes data people are unlikely to notice, such as very similar colours or sounds we can't hear.",
+   "The original <b>cannot be restored</b>.",
+   "Used for photos (JPEG), music (MP3) and video (MP4).",
+   "Too much compression gives visible or audible loss of quality."
+  ],
+  "k": [
+   [
+    "Lossy",
+    "Compression that permanently removes data."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> advantage and <b>one</b> disadvantage of lossy compression.",
+    "ms": [
+     "Advantage: much smaller file size.",
+     "Disadvantage: quality is reduced / data can't be recovered."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> file format that uses lossy compression.",
+    "ms": [
+     "JPEG / MP3 / MP4."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "memory-and-storage/lossless-compression": {
+  "p": [
+   "Lossless compression makes files smaller <b>without losing any data</b>.",
+   "It stores the data more efficiently, e.g. recording that a colour repeats 50 times instead of storing it 50 times.",
+   "The original file can be <b>restored exactly</b>.",
+   "Files don't get as small as with lossy compression.",
+   "Must be used for text, program code and spreadsheets, where every bit matters. Examples: ZIP, PNG."
+  ],
+  "k": [
+   [
+    "Lossless",
+    "Compression where no data is lost and the original can be restored."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why lossless compression should be used for a spreadsheet of exam results.",
+    "ms": [
+     "No data is lost / original can be restored exactly.",
+     "Losing any data would change the results / make them wrong."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Compare lossy and lossless compression in terms of file size and quality.",
+    "ms": [
+     "Lossy gives smaller files than lossless.",
+     "Lossy reduces quality; lossless keeps the original quality."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}
