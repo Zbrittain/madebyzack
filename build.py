@@ -4,7 +4,7 @@ Run:  python3 build.py
 All topic structure comes from content/gcse.json. Hand-written concept
 content lives in content/pages/<topic>/<concept>.html (optional).
 """
-import html, json, os, shutil
+import html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -24,6 +24,42 @@ for t in DATA["topics"]:
                 where[key] = (t, st, c)
                 order.append(key)
 pos = {k: i for i, k in enumerate(order)}
+SUBS = [(t, st) for t in DATA["topics"] for st in t["subtopics"]]
+SUBT = {st["code"]: (t, st) for t, st in SUBS}
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(s).lower()).strip("-")
+
+def load_overview(code):
+    """Overview fragment with ids added to each chunk, plus its list of (id, title)."""
+    frag = os.path.join(ROOT, "content", "subtopics", code + ".html")
+    if not os.path.exists(frag):
+        return '<section class="step soon"><h2>This overview is being written</h2></section>', []
+    text = open(frag, encoding="utf-8").read().replace('<div class="spec">', '<div class="spec" id="spec">', 1)
+    secs = []
+    def add_id(m):
+        sid = slugify(m.group(1))
+        secs.append((sid, html.unescape(m.group(1))))
+        return f'<section class="ov" id="{sid}"><h2>{m.group(1)}</h2>'
+    text = re.sub(r'<section class="ov"><h2>([^<]*)</h2>', add_id, text)
+    return text, secs
+
+OV = {st["code"]: load_overview(st["code"]) for t, st in SUBS}
+
+def ov_url(code, sid=""):
+    return f'/gcse/{SUBT[code][0]["id"]}/{code}/' + (f"#{sid}" if sid else "")
+
+def ov_target(st, c):
+    """Where a concept is covered in the overviews: (href, label)."""
+    code, head = st["code"], c.get("overview", "")
+    m = re.match(r"^(\d\.\d\.\d):(.*)$", head)
+    if m:
+        code, head = m.group(1), m.group(2)
+    return ov_url(code, slugify(head) if head else ""), f"{code} overview" + (f": {head}" if head else "")
+
+def toc(items, label="On this page"):
+    links = "".join(f'<li><a href="#{i}">{e(n)}</a></li>' for i, n in items)
+    return f'<nav class="toc" aria-label="{e(label)}"><p class="toc-h">{e(label)}</p><ol>{links}</ol></nav>'
 
 def ref(r, topic_id):
     return r if "/" in r else f"{topic_id}/{r}"
@@ -52,6 +88,7 @@ def page(title, body, crumbs=(), desc=""):
 <script>try{{if(localStorage.getItem("mbz-big")==="1")document.documentElement.classList.add("big")}}catch(e){{}}</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="inner">
   <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
@@ -137,21 +174,21 @@ def build_topic(t):
             badge = '<span class="chip ready">Ready</span>' if ready else ""
             items.append(f'''<li class="row"><div><a class="ctitle" href="{url(k)}">{e(c["title"])}</a>{badge}
 {needs_html(c, t["id"], pos[k])}</div></li>''')
-        ov = f'/gcse/{t["id"]}/{st["code"]}/'
         summary = f'<p class="subsum">{e(st.get("summary",""))}</p>' if st.get("summary") else ""
-        blocks.append(f'''<section class="sub"><h2><span class="code">{e(st["code"])}</span> {e(st["name"])}</h2>{summary}
-<a class="ovlink" href="{ov}">Read the {e(st["code"])} overview<span aria-hidden="true"> →</span></a>
-<ol class="rows">{"".join(items)}</ol></section>''')
+        secs = OV[st["code"]][1]
+        jumps = "".join(f'<a class="jump" href="{ov_url(st["code"], sid)}">{e(n)}</a>' for sid, n in secs)
+        blocks.append(f'''<section class="chunk" id="s{st["code"].replace(".", "-")}"><h2><span class="code">{e(st["code"])}</span> {e(st["name"])}</h2>{summary}
+<div class="jumps"><a class="ovlink" href="{ov_url(st["code"])}">Read the overview<span aria-hidden="true"> →</span></a>{jumps}</div>
+<h3 class="rows-h">Pages</h3><ol class="rows">{"".join(items)}</ol></section>''')
+    nav = toc([(f's{st["code"].replace(".", "-")}', f'{st["code"]} {st["name"]}') for st in t["subtopics"]], "Sub topics")
     body = f"""<h1><span class="code big">{e(t["code"])}</span> {e(t["name"])}</h1>
 <p class="lede">Paper {t["paper"]}. Start with each overview, then the small pages below it. "Before this" shows what helps to know first.</p>
-{''.join(blocks)}"""
+{nav}
+<div class="chunks">{''.join(blocks)}</div>"""
     write(f'/gcse/{t["id"]}/', page(t["name"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', None)]))
 
-SUBS = [(t, st) for t in DATA["topics"] for st in t["subtopics"]]
-
 def build_subtopic(i, t, st):
-    frag = os.path.join(ROOT, "content", "subtopics", st["code"] + ".html")
-    content = open(frag, encoding="utf-8").read() if os.path.exists(frag) else '<section class="step soon"><h2>This overview is being written</h2></section>'
+    content, secs = OV[st["code"]]
     items = []
     for c in st["concepts"]:
         k = c["shared"] if "shared" in c else f'{t["id"]}/{c["slug"]}'
@@ -163,8 +200,9 @@ def build_subtopic(i, t, st):
         return f'<a class="{cls}" href="/gcse/{x[0]["id"]}/{x[1]["code"]}/"><span class="muted small">{label}</span>{e(x[1]["code"])} {e(x[1]["name"])}</a>'
     body = f"""<p class="eyebrow">{e(t["code"])} {e(t["name"])} · Paper {t["paper"]}</p>
 <h1><span class="code big">{e(st["code"])}</span> {e(st["name"])}</h1>
-<div class="overview">{content}</div>
-<section class="sub"><h2>Pages in {e(st["code"])}</h2><ol class="rows">{"".join(items)}</ol></section>
+{toc([("spec", "What you need to know")] + secs + [("pages", f"Pages in {st['code']}")])}
+<div class="overview">{content}
+<section class="chunk" id="pages"><h2>Pages in {e(st["code"])}</h2><ol class="rows">{"".join(items)}</ol></section></div>
 <nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
     write(f'/gcse/{t["id"]}/{st["code"]}/', page(f'{st["code"]} {st["name"]}', body,
           [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (st["code"], None)]))
@@ -174,6 +212,7 @@ def build_concept(i, key):
     custom = os.path.join(PAGES, t["id"], c["slug"] + ".html")
     prev_k = order[i - 1] if i > 0 else None
     next_k = order[i + 1] if i + 1 < len(order) else None
+    ov_href, ov_label = ov_target(st, c)
     pre = ""
     if c["needs"]:
         links = "".join(f'<li><a href="{url(ref(r, t["id"]))}">{e(where[ref(r, t["id"])][2]["title"])}</a></li>' for r in c["needs"])
@@ -183,13 +222,14 @@ def build_concept(i, key):
     else:
         note = f'<p>{e(c["note"])}.</p>' if c["note"] else ""
         content = f"""<section class="step soon"><h2>This page is being written</h2>{note}
-<p>For now, the <a href="/gcse/{t["id"]}/{st["code"]}/">{e(st["code"])} {e(st["name"])} overview</a> covers this.</p></section>"""
+<p>For now, the <a href="{ov_href}">{e(ov_label)}</a> section covers this.</p></section>"""
     nav = '<nav class="pager">'
     nav += f'<a class="prev" href="{url(prev_k)}"><span class="muted small">Previous</span>{e(where[prev_k][2]["title"])}</a>' if prev_k else "<span></span>"
     nav += f'<a class="next" href="{url(next_k)}"><span class="muted small">Next</span>{e(where[next_k][2]["title"])}</a>' if next_k else "<span></span>"
     nav += "</nav>"
     body = f"""<p class="eyebrow">{e(st["code"])} {e(st["name"])}</p>
 <h1>{e(c["title"])}</h1>
+<a class="ovlink" href="{ov_href}">Read about this in the {e(ov_label)}<span aria-hidden="true"> →</span></a>
 {pre}
 {content}
 {nav}"""

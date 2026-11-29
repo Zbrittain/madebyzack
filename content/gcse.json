@@ -78,7 +78,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What the CPU does"
       },
       {
        "slug": "von-neumann",
@@ -90,7 +91,8 @@
         "what-the-cpu-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Inside the CPU"
       },
       {
        "slug": "alu-and-cu",
@@ -102,7 +104,8 @@
         "von-neumann"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Inside the CPU"
       },
       {
        "slug": "registers",
@@ -115,7 +118,8 @@
         "von-neumann"
        ],
        "note": "Includes the difference between storing data and an address",
-       "group": ""
+       "group": "",
+       "overview": "The registers"
       },
       {
        "slug": "cache",
@@ -127,7 +131,8 @@
         "von-neumann"
        ],
        "note": "Also part of 1.1.2 and 1.2.1",
-       "group": ""
+       "group": "",
+       "overview": "1.2.1:Cache"
       },
       {
        "slug": "fetch-execute-cycle",
@@ -141,7 +146,8 @@
         "alu-and-cu"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The fetch-execute cycle"
       }
      ],
      "summary": "What the CPU does, its parts, and the fetch-execute cycle."
@@ -160,7 +166,8 @@
         "fetch-execute-cycle"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Three things that change CPU speed"
       },
       {
        "shared": "systems-architecture/cache"
@@ -175,7 +182,8 @@
         "fetch-execute-cycle"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Three things that change CPU speed"
       },
       {
        "slug": "comparing-cpus",
@@ -189,7 +197,8 @@
         "cache"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "It's not always that simple"
       }
      ],
      "summary": "How clock speed, cache size and cores affect performance."
@@ -208,7 +217,8 @@
         "what-the-cpu-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an embedded system is"
       }
      ],
      "summary": "Computers built into other devices to do one job."
@@ -235,7 +245,8 @@
         "systems-architecture/what-the-cpu-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Why computers need memory"
       },
       {
        "slug": "ram-and-rom",
@@ -247,7 +258,8 @@
         "why-primary-storage"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "RAM and ROM"
       },
       {
        "shared": "systems-architecture/cache"
@@ -263,7 +275,8 @@
         "why-secondary-storage"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Virtual memory"
       }
      ],
      "summary": "RAM, ROM, cache and virtual memory."
@@ -282,7 +295,8 @@
         "ram-and-rom"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Why we need secondary storage"
       },
       {
        "slug": "magnetic-storage",
@@ -294,7 +308,8 @@
         "why-secondary-storage"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three types"
       },
       {
        "slug": "optical-storage",
@@ -306,7 +321,8 @@
         "why-secondary-storage"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three types"
       },
       {
        "slug": "solid-state-storage",
@@ -318,7 +334,8 @@
         "why-secondary-storage"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three types"
       },
       {
        "slug": "storage-characteristics",
@@ -332,7 +349,8 @@
         "solid-state-storage"
        ],
        "note": "Capacity, speed, portability, durability, reliability, cost",
-       "group": ""
+       "group": "",
+       "overview": "Comparing them"
       },
       {
        "slug": "choosing-storage",
@@ -344,7 +362,8 @@
         "storage-characteristics"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Comparing them"
       }
      ],
      "summary": "Magnetic, optical and solid state storage, and how to choose."
@@ -361,7 +380,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Why binary?"
       },
       {
        "slug": "bits-and-bytes",
@@ -373,7 +393,8 @@
         "why-binary"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The units"
       },
       {
        "slug": "kilobytes-to-petabytes",
@@ -385,7 +406,8 @@
         "bits-and-bytes"
        ],
        "note": "1,000 is used; 1,024 is also accepted",
-       "group": ""
+       "group": "",
+       "overview": "The units"
       },
       {
        "slug": "text-file-size",
@@ -398,7 +420,8 @@
         "ascii-and-unicode"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "File size formulas"
       },
       {
        "slug": "image-file-size",
@@ -411,7 +434,8 @@
         "colour-depth-and-resolution"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "File size formulas"
       },
       {
        "slug": "sound-file-size",
@@ -424,7 +448,8 @@
         "sample-rate-and-bit-depth"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "File size formulas"
       },
       {
        "slug": "storage-needed",
@@ -438,7 +463,8 @@
         "sound-file-size"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "How much storage is needed?"
       }
      ],
      "summary": "Bits to petabytes, and calculating file sizes."
@@ -457,7 +483,8 @@
         "why-binary"
        ],
        "note": "Includes most and least significant bit",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: binary"
       },
       {
        "slug": "denary-to-binary",
@@ -469,7 +496,8 @@
         "binary-to-denary"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: binary"
       },
       {
        "slug": "binary-addition",
@@ -481,7 +509,8 @@
         "denary-to-binary"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: adding and overflow"
       },
       {
        "slug": "overflow",
@@ -493,7 +522,8 @@
         "binary-addition"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: adding and overflow"
       },
       {
        "slug": "binary-shifts",
@@ -505,7 +535,8 @@
         "binary-to-denary"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: binary shifts"
       },
       {
        "slug": "why-hex",
@@ -517,7 +548,8 @@
         "binary-to-denary"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: hexadecimal"
       },
       {
        "slug": "hex-and-denary",
@@ -529,7 +561,8 @@
         "why-hex"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: hexadecimal"
       },
       {
        "slug": "hex-and-binary",
@@ -541,7 +574,8 @@
         "why-hex"
        ],
        "note": "",
-       "group": "Numbers"
+       "group": "Numbers",
+       "overview": "Numbers: hexadecimal"
       },
       {
        "slug": "characters-in-binary",
@@ -553,7 +587,8 @@
         "binary-to-denary"
        ],
        "note": "",
-       "group": "Characters"
+       "group": "Characters",
+       "overview": "Characters"
       },
       {
        "slug": "ascii-and-unicode",
@@ -565,7 +600,8 @@
         "characters-in-binary"
        ],
        "note": "",
-       "group": "Characters"
+       "group": "Characters",
+       "overview": "Characters"
       },
       {
        "slug": "pixels",
@@ -577,7 +613,8 @@
         "binary-to-denary"
        ],
        "note": "",
-       "group": "Images"
+       "group": "Images",
+       "overview": "Images"
       },
       {
        "slug": "colour-depth-and-resolution",
@@ -589,7 +626,8 @@
         "pixels"
        ],
        "note": "",
-       "group": "Images"
+       "group": "Images",
+       "overview": "Images"
       },
       {
        "slug": "metadata",
@@ -601,7 +639,8 @@
         "pixels"
        ],
        "note": "",
-       "group": "Images"
+       "group": "Images",
+       "overview": "Images"
       },
       {
        "slug": "sound-sampling",
@@ -613,7 +652,8 @@
         "why-binary"
        ],
        "note": "",
-       "group": "Sound"
+       "group": "Sound",
+       "overview": "Sound"
       },
       {
        "slug": "sample-rate-and-bit-depth",
@@ -625,7 +665,8 @@
         "sound-sampling"
        ],
        "note": "",
-       "group": "Sound"
+       "group": "Sound",
+       "overview": "Sound"
       }
      ],
      "summary": "How numbers, characters, images and sound are stored in binary."
@@ -644,7 +685,8 @@
         "kilobytes-to-petabytes"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Why compress?"
       },
       {
        "slug": "lossy-compression",
@@ -656,7 +698,8 @@
         "why-compress"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Lossy and lossless"
       },
       {
        "slug": "lossless-compression",
@@ -668,7 +711,8 @@
         "why-compress"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Lossy and lossless"
       }
      ],
      "summary": "Making files smaller: lossy and lossless."
@@ -693,7 +737,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "LANs and WANs"
       },
       {
        "slug": "network-performance",
@@ -705,7 +750,8 @@
         "lan-and-wan"
        ],
        "note": "Number of devices, bandwidth and more",
-       "group": ""
+       "group": "",
+       "overview": "LANs and WANs"
       },
       {
        "slug": "client-server",
@@ -717,7 +763,8 @@
         "lan-and-wan"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Client-server and peer-to-peer"
       },
       {
        "slug": "peer-to-peer",
@@ -729,7 +776,8 @@
         "client-server"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Client-server and peer-to-peer"
       },
       {
        "slug": "switches-and-routers",
@@ -741,7 +789,8 @@
         "lan-and-wan"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Network hardware"
       },
       {
        "slug": "nics-and-waps",
@@ -753,7 +802,8 @@
         "lan-and-wan"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Network hardware"
       },
       {
        "slug": "transmission-media",
@@ -765,7 +815,8 @@
         "lan-and-wan"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Network hardware"
       },
       {
        "slug": "the-internet",
@@ -778,7 +829,8 @@
         "switches-and-routers"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The internet"
       },
       {
        "slug": "dns",
@@ -790,7 +842,8 @@
         "the-internet"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The internet"
       },
       {
        "slug": "hosting",
@@ -802,7 +855,8 @@
         "the-internet"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The internet"
       },
       {
        "slug": "the-cloud",
@@ -814,7 +868,8 @@
         "hosting"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The internet"
       },
       {
        "slug": "web-servers-and-clients",
@@ -827,7 +882,8 @@
         "dns"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The internet"
       },
       {
        "slug": "star-topology",
@@ -839,7 +895,8 @@
         "switches-and-routers"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Star and mesh topologies"
       },
       {
        "slug": "mesh-topology",
@@ -851,7 +908,8 @@
         "star-topology"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Star and mesh topologies"
       }
      ],
      "summary": "Types of network, hardware, the internet and topologies."
@@ -870,7 +928,8 @@
         "transmission-media"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Wired or wireless?"
       },
       {
        "slug": "wifi-and-bluetooth",
@@ -882,7 +941,8 @@
         "wired-vs-wireless"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Wired or wireless?"
       },
       {
        "slug": "encryption",
@@ -894,7 +954,8 @@
         "wired-vs-wireless"
        ],
        "note": "Also part of 1.4.2 and 1.5.2",
-       "group": ""
+       "group": "",
+       "overview": "Wired or wireless?"
       },
       {
        "slug": "ip-addresses",
@@ -906,7 +967,8 @@
         "the-internet"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "IP and MAC addresses"
       },
       {
        "slug": "mac-addresses",
@@ -919,7 +981,8 @@
         "nics-and-waps"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "IP and MAC addresses"
       },
       {
        "slug": "standards",
@@ -929,7 +992,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Standards and protocols"
       },
       {
        "slug": "what-is-a-protocol",
@@ -941,7 +1005,8 @@
         "standards"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Standards and protocols"
       },
       {
        "slug": "tcp-ip",
@@ -954,7 +1019,8 @@
         "ip-addresses"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Standards and protocols"
       },
       {
        "slug": "http-and-https",
@@ -967,7 +1033,8 @@
         "encryption"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Standards and protocols"
       },
       {
        "slug": "ftp",
@@ -979,7 +1046,8 @@
         "tcp-ip"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Standards and protocols"
       },
       {
        "slug": "email-protocols",
@@ -991,7 +1059,8 @@
         "tcp-ip"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Standards and protocols"
       },
       {
        "slug": "layers",
@@ -1003,7 +1072,8 @@
         "tcp-ip"
        ],
        "note": "The 4-layer TCP/IP model is the example; layer names are not examined",
-       "group": ""
+       "group": "",
+       "overview": "Layers"
       }
      ],
      "summary": "Wired and wireless, addresses, protocols and layers."
@@ -1028,7 +1098,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Forms of attack"
       },
       {
        "slug": "social-engineering",
@@ -1038,7 +1109,8 @@
        ],
        "needs": [],
        "note": "Spot the phishing email",
-       "group": ""
+       "group": "",
+       "overview": "Forms of attack"
       },
       {
        "slug": "brute-force",
@@ -1048,7 +1120,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Forms of attack"
       },
       {
        "slug": "denial-of-service",
@@ -1060,7 +1133,8 @@
         "networks/web-servers-and-clients"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Forms of attack"
       },
       {
        "slug": "data-interception",
@@ -1072,7 +1146,8 @@
         "networks/encryption"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Forms of attack"
       },
       {
        "slug": "sql-injection",
@@ -1084,7 +1159,8 @@
         "programming/sql"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Forms of attack"
       }
      ],
      "summary": "The ways systems are attacked."
@@ -1101,7 +1177,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       },
       {
        "slug": "anti-malware",
@@ -1113,7 +1190,8 @@
         "malware"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       },
       {
        "slug": "firewalls",
@@ -1123,7 +1201,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       },
       {
        "slug": "user-access-levels",
@@ -1133,7 +1212,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       },
       {
        "slug": "passwords",
@@ -1145,7 +1225,8 @@
         "brute-force"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       },
       {
        "shared": "networks/encryption"
@@ -1158,7 +1239,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       },
       {
        "slug": "attacks-and-defences",
@@ -1176,7 +1258,8 @@
         "sql-injection"
        ],
        "note": "A round-up of 1.4",
-       "group": ""
+       "group": "",
+       "overview": "Prevention methods"
       }
      ],
      "summary": "How to stop those attacks."
@@ -1201,7 +1284,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an operating system does"
       },
       {
        "slug": "user-interfaces",
@@ -1213,7 +1297,8 @@
         "what-an-os-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an operating system does"
       },
       {
        "slug": "memory-management",
@@ -1226,7 +1311,8 @@
         "memory-and-storage/virtual-memory"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an operating system does"
       },
       {
        "slug": "peripherals-and-drivers",
@@ -1238,7 +1324,8 @@
         "what-an-os-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an operating system does"
       },
       {
        "slug": "user-management",
@@ -1250,7 +1337,8 @@
         "network-security/user-access-levels"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an operating system does"
       },
       {
        "slug": "file-management",
@@ -1262,7 +1350,8 @@
         "what-an-os-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What an operating system does"
       }
      ],
      "summary": "What an operating system does."
@@ -1281,7 +1370,8 @@
         "what-an-os-does"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "What utility software is"
       },
       {
        "shared": "networks/encryption"
@@ -1296,7 +1386,8 @@
         "memory-and-storage/magnetic-storage"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "How defragmentation works"
       },
       {
        "shared": "memory-and-storage/lossless-compression"
@@ -1324,7 +1415,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The five kinds of issue"
       },
       {
        "slug": "legal-issues",
@@ -1334,7 +1426,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The five kinds of issue"
       },
       {
        "slug": "cultural-issues",
@@ -1344,7 +1437,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The five kinds of issue"
       },
       {
        "slug": "environmental-issues",
@@ -1354,7 +1448,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The five kinds of issue"
       },
       {
        "slug": "privacy-issues",
@@ -1364,7 +1459,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The five kinds of issue"
       },
       {
        "slug": "data-protection-act",
@@ -1376,7 +1472,8 @@
         "privacy-issues"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The laws"
       },
       {
        "slug": "computer-misuse-act",
@@ -1388,7 +1485,8 @@
         "network-security/brute-force"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The laws"
       },
       {
        "slug": "copyright-act",
@@ -1398,7 +1496,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The laws"
       },
       {
        "slug": "software-licences",
@@ -1410,7 +1509,8 @@
         "copyright-act"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Software licences"
       },
       {
        "slug": "open-source-vs-proprietary",
@@ -1423,7 +1523,8 @@
         "software-licences"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Software licences"
       },
       {
        "slug": "discussing-impacts",
@@ -1439,7 +1540,8 @@
         "privacy-issues"
        ],
        "note": "Practice for the extended-response question",
-       "group": ""
+       "group": "",
+       "overview": "The five kinds of issue"
       }
      ],
      "summary": "The impact of technology, the laws, and software licences."
@@ -1464,7 +1566,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three principles"
       },
       {
        "slug": "decomposition",
@@ -1474,7 +1577,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three principles"
       },
       {
        "slug": "algorithmic-thinking",
@@ -1486,7 +1590,8 @@
         "decomposition"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three principles"
       }
      ],
      "summary": "Abstraction, decomposition and algorithmic thinking."
@@ -1505,7 +1610,8 @@
         "algorithmic-thinking"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Inputs, processes and outputs"
       },
       {
        "slug": "structure-diagrams",
@@ -1517,7 +1623,8 @@
         "decomposition"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Structure diagrams"
       },
       {
        "slug": "flowcharts",
@@ -1530,7 +1637,8 @@
         "algorithmic-thinking"
        ],
        "note": "The six OCR flowchart symbols",
-       "group": ""
+       "group": "",
+       "overview": "Flowchart symbols"
       },
       {
        "slug": "pseudocode",
@@ -1542,7 +1650,8 @@
         "algorithmic-thinking"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Pseudocode"
       },
       {
        "slug": "nesting",
@@ -1555,7 +1664,8 @@
         "programming/count-controlled-loops"
        ],
        "note": "Also part of 2.2.1",
-       "group": ""
+       "group": "",
+       "overview": "2.2.1:The three constructs"
       },
       {
        "slug": "trace-tables",
@@ -1567,7 +1677,8 @@
         "programming/count-controlled-loops"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Trace tables"
       },
       {
        "shared": "robust-programs/syntax-and-logic-errors"
@@ -1583,7 +1694,8 @@
         "pseudocode"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Common errors"
       }
      ],
      "summary": "Flowcharts, pseudocode, trace tables and fixing errors."
@@ -1602,7 +1714,8 @@
         "programming/arrays"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Searching"
       },
       {
        "slug": "binary-search",
@@ -1614,7 +1727,8 @@
         "linear-search"
        ],
        "note": "Data must be sorted first",
-       "group": ""
+       "group": "",
+       "overview": "Searching"
       },
       {
        "slug": "comparing-searches",
@@ -1626,7 +1740,8 @@
         "binary-search"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Searching"
       },
       {
        "slug": "bubble-sort",
@@ -1638,7 +1753,8 @@
         "programming/arrays"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sorting"
       },
       {
        "slug": "merge-sort",
@@ -1650,7 +1766,8 @@
         "bubble-sort"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sorting"
       },
       {
        "slug": "insertion-sort",
@@ -1662,7 +1779,8 @@
         "bubble-sort"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sorting"
       },
       {
        "slug": "spot-the-algorithm",
@@ -1676,7 +1794,8 @@
         "insertion-sort"
        ],
        "note": "Recognise each one from its code",
-       "group": ""
+       "group": "",
+       "overview": "Sorting"
       }
      ],
      "summary": "Linear and binary search; bubble, insertion and merge sort."
@@ -1701,7 +1820,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The building blocks"
       },
       {
        "slug": "assignment",
@@ -1713,7 +1833,8 @@
         "variables-and-constants"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The building blocks"
       },
       {
        "slug": "inputs-and-outputs",
@@ -1725,7 +1846,8 @@
         "variables-and-constants"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The building blocks"
       },
       {
        "slug": "arithmetic-operators",
@@ -1737,7 +1859,8 @@
         "assignment"
        ],
        "note": "Includes MOD, DIV and ^",
-       "group": ""
+       "group": "",
+       "overview": "Operators"
       },
       {
        "slug": "sequence",
@@ -1749,7 +1872,8 @@
         "inputs-and-outputs"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three constructs"
       },
       {
        "slug": "comparison-operators",
@@ -1761,7 +1885,8 @@
         "variables-and-constants"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Operators"
       },
       {
        "slug": "selection",
@@ -1773,7 +1898,8 @@
         "comparison-operators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three constructs"
       },
       {
        "slug": "boolean-operators",
@@ -1785,7 +1911,8 @@
         "selection"
        ],
        "note": "Also part of 2.4.1",
-       "group": ""
+       "group": "",
+       "overview": "Operators"
       },
       {
        "shared": "algorithms/nesting"
@@ -1801,7 +1928,8 @@
         "sequence"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three constructs"
       },
       {
        "slug": "condition-controlled-loops",
@@ -1815,7 +1943,8 @@
         "comparison-operators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three constructs"
       }
      ],
      "summary": "Variables, operators, selection and loops."
@@ -1834,7 +1963,8 @@
         "variables-and-constants"
        ],
        "note": "Integer, real, Boolean, character, string",
-       "group": ""
+       "group": "",
+       "overview": "Data types"
       },
       {
        "slug": "casting",
@@ -1847,7 +1977,8 @@
         "inputs-and-outputs"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Casting"
       }
      ],
      "summary": "Integer, real, Boolean, character, string and casting."
@@ -1866,7 +1997,8 @@
         "data-types"
        ],
        "note": "Joining and slicing",
-       "group": ""
+       "group": "",
+       "overview": "Strings and files"
       },
       {
        "slug": "file-handling",
@@ -1879,7 +2011,8 @@
         "string-manipulation"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Strings and files"
       },
       {
        "slug": "records",
@@ -1891,7 +2024,8 @@
         "data-types"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Arrays and records"
       },
       {
        "slug": "sql",
@@ -1903,7 +2037,8 @@
         "records"
        ],
        "note": "SELECT, FROM, WHERE",
-       "group": ""
+       "group": "",
+       "overview": "SQL"
       },
       {
        "slug": "arrays",
@@ -1915,7 +2050,8 @@
         "count-controlled-loops"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Arrays and records"
       },
       {
        "slug": "2d-arrays",
@@ -1928,7 +2064,8 @@
         "arrays"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Arrays and records"
       },
       {
        "slug": "procedures",
@@ -1940,7 +2077,8 @@
         "sequence"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sub programs"
       },
       {
        "slug": "functions",
@@ -1952,7 +2090,8 @@
         "procedures"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sub programs"
       },
       {
        "slug": "local-and-global",
@@ -1964,7 +2103,8 @@
         "functions"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sub programs"
       },
       {
        "slug": "random-numbers",
@@ -1976,7 +2116,8 @@
         "arithmetic-operators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Sub programs"
       }
      ],
      "summary": "Strings, files, arrays, SQL, sub programs and random numbers."
@@ -2001,7 +2142,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Defensive design"
       },
       {
        "slug": "input-validation",
@@ -2014,7 +2156,8 @@
         "programming/condition-controlled-loops"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Input validation"
       },
       {
        "slug": "authentication",
@@ -2026,7 +2169,8 @@
         "input-validation"
        ],
        "note": "Simple username and password check",
-       "group": ""
+       "group": "",
+       "overview": "Defensive design"
       },
       {
        "slug": "maintainable-code",
@@ -2038,7 +2182,8 @@
         "programming/procedures"
        ],
        "note": "Sub programs, naming, indentation, comments",
-       "group": ""
+       "group": "",
+       "overview": "Maintainable code"
       }
      ],
      "summary": "Validation, authentication and code that is easy to maintain."
@@ -2055,7 +2200,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Why and when we test"
       },
       {
        "slug": "iterative-and-final-testing",
@@ -2067,7 +2213,8 @@
         "why-test"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Why and when we test"
       },
       {
        "slug": "syntax-and-logic-errors",
@@ -2078,7 +2225,8 @@
        ],
        "needs": [],
        "note": "Also part of 2.1.2",
-       "group": ""
+       "group": "",
+       "overview": "Why and when we test"
       },
       {
        "slug": "test-data",
@@ -2090,7 +2238,8 @@
         "input-validation"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Test data"
       },
       {
        "slug": "test-plans",
@@ -2102,7 +2251,8 @@
         "test-data"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Test plans"
       },
       {
        "slug": "refining-algorithms",
@@ -2114,7 +2264,8 @@
         "test-plans"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Test plans"
       }
      ],
      "summary": "Types of testing, test data and test plans."
@@ -2144,7 +2295,8 @@
         "programming/boolean-operators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three gates"
       },
       {
        "slug": "or-gate",
@@ -2156,7 +2308,8 @@
         "programming/boolean-operators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three gates"
       },
       {
        "slug": "not-gate",
@@ -2168,7 +2321,8 @@
         "programming/boolean-operators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three gates"
       },
       {
        "slug": "truth-tables",
@@ -2182,7 +2336,8 @@
         "not-gate"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "The three gates"
       },
       {
        "slug": "combining-gates",
@@ -2194,7 +2349,8 @@
         "truth-tables"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Combining gates"
       },
       {
        "slug": "logic-problems",
@@ -2207,7 +2363,8 @@
         "combining-gates"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Combining gates"
       }
      ],
      "summary": "AND, OR and NOT gates, truth tables and logic diagrams."
@@ -2232,7 +2389,8 @@
        ],
        "needs": [],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "High-level and low-level"
       },
       {
        "slug": "translators",
@@ -2244,7 +2402,8 @@
         "high-and-low-level"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "High-level and low-level"
       },
       {
        "slug": "compilers-and-interpreters",
@@ -2257,7 +2416,8 @@
         "translators"
        ],
        "note": "",
-       "group": ""
+       "group": "",
+       "overview": "Compilers and interpreters"
       }
      ],
      "summary": "High and low-level languages, compilers and interpreters."
@@ -2276,7 +2436,8 @@
         "robust-programs/syntax-and-logic-errors"
        ],
        "note": "Editors, error diagnostics, run-time environment, translators",
-       "group": ""
+       "group": "",
+       "overview": "IDE tools"
       }
      ],
      "summary": "The tools inside an IDE."
