@@ -45,4 +45,31 @@
     <div><b>2. Decode</b><ol><li>The control unit works out what the instruction means</li></ol></div>
     <div><b>3. Execute</b><ol><li>The instruction is carried out, e.g. the ALU does a sum and stores it in the accumulator</li></ol></div>
   </div><figcaption>Then the cycle starts again with the next instruction.</figcaption></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Step through one cycle and watch the registers change.</p>
+  <div class="stepper cpustep" data-stepper>
+  <div class="cpud">
+    <div class="cpubox"><span class="cpul">CPU</span>
+      <div class="regs4">
+        <div class="reg" data-at="1 2 4"><b>PC</b><span class="sv" data-at="1 2 3">0</span><span class="sv" data-at="4 5 6">1</span></div>
+        <div class="reg" data-at="2"><b>MAR</b><span class="sv" data-at="1">–</span><span class="sv" data-at="2 3 4 5 6">0</span></div>
+        <div class="reg" data-at="3"><b>MDR</b><span class="sv" data-at="1 2">–</span><span class="sv" data-at="3 4 5 6">ADD 7</span></div>
+        <div class="reg" data-at="6"><b>ACC</b><span class="sv" data-at="1 2 3 4 5">5</span><span class="sv" data-at="6">12</span></div>
+      </div>
+      <div class="units2"><div class="unit" data-at="5"><b>Control unit</b><span>decodes</span></div><div class="unit" data-at="6"><b>ALU</b><span>does the maths</span></div></div>
+    </div>
+    <div class="ram"><span class="cpul">RAM</span>
+      <div class="cell" data-at="2 3"><i>0</i>ADD 7</div><div class="cell"><i>1</i>STORE 9</div><div class="cell"><i>2</i>…</div>
+    </div>
+  </div>
+  <ol class="stepcaps">
+    <li>The <b>program counter (PC)</b> holds the address of the next instruction: 0.</li>
+    <li><b>Fetch:</b> the address in the PC is copied into the <b>MAR</b>.</li>
+    <li><b>Fetch:</b> the instruction at that address, ADD 7, is copied from RAM into the <b>MDR</b>.</li>
+    <li><b>Fetch:</b> the PC goes up by 1, ready for the next instruction.</li>
+    <li><b>Decode:</b> the <b>control unit</b> works out what ADD 7 means.</li>
+    <li><b>Execute:</b> the <b>ALU</b> adds 7 to the 5 in the <b>accumulator</b>, giving 12. Then the cycle starts again.</li>
+  </ol>
+</div>
+
 </section>

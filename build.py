@@ -142,9 +142,9 @@ def toc(items, label="On this page"):
         key = '<p class="toc-key">' + "".join(f'<span class="k-{k}">{icon(k)}{KIND_NAMES[k]}</span>' for k in kinds) + "</p>"
     return f'<nav class="toc" aria-label="{e(label)}"><p class="toc-h">{e(label)}</p><ol>{"".join(rows)}</ol>{key}</nav>'
 
-def q_items(qs):
+def q_items(qs, start=1):
     out = []
-    for n, q in enumerate(qs, 1):
+    for n, q in enumerate(qs, start):
         points = [m for m in q["ms"] if not m.startswith("Example:")]
         examples = [m[len("Example:"):] for m in q["ms"] if m.startswith("Example:")]
         ms = "".join(f"<li>{m}</li>" for m in points)
@@ -156,13 +156,18 @@ def q_items(qs):
 <details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{ex}{guide}</details></div>''')
     return "".join(out)
 
-def questions_html(qs, what="questions in the style of the OCR exam"):
-    if not qs:
+def exam_practice(groups):
+    """All the exam questions for a page, together at the end, grouped by the section they test."""
+    if not groups:
         return ""
-    total = sum(q["marks"] for q in qs)
+    n, total, body = 1, 0, []
+    for name, qs in groups:
+        body.append(f'<h3 class="eqg">{e(name)}</h3>{q_items(qs, n)}')
+        n += len(qs)
+        total += sum(q["marks"] for q in qs)
     return f'''<section class="exam" id="exam-practice"><h2>{icon("exam")}Exam practice</h2>
-<p class="muted">{len(qs)} {what if len(qs) != 1 else what.replace("questions", "question", 1)}, {total} mark{"s" if total != 1 else ""} in total. Try each one, then check the mark scheme.</p>
-{q_items(qs)}</section>'''
+<p class="muted">{n - 1} questions in the style of the OCR exam, {total} marks in total. Try each one, then check the mark scheme.</p>
+{"".join(body)}</section>'''
 
 def ref(r, topic_id):
     return r if "/" in r else f"{topic_id}/{r}"
@@ -215,10 +220,11 @@ def before_chips(c, topic_id, here):
     return '<p class="needs"><span>Before this:</span> ' + "".join(chips_) + "</p>"
 
 
-def deeper(sid, keys):
-    """Key points, key words and exam questions for the small pages under one section."""
+def section_extras(sid, keys):
+    """Key points and key words for the small pages under one section (shown openly),
+    plus that section's exam questions, which go together at the end of the page."""
     if not keys:
-        return ""
+        return "", []
     kp, kw, qs, seen = [], [], [], set()
     for k in keys:
         t, st, c = where[k]
@@ -236,20 +242,12 @@ def deeper(sid, keys):
                 seen.add(a.lower())
                 kw.append((a, b))
         qs += d.get("q", [])
-    tabs, panels = [], []
-    def add(kind, cls, label, n, body):
-        pid = f"{sid}-{kind}"
-        count = f'<span class="n">{n}</span>' if n else ""
-        tabs.append(f'<button type="button" class="dtab {cls}" aria-expanded="false" aria-controls="{pid}">{icon(kind if kind != "kp" else "learn")}<span>{label}</span>{count}</button>')
-        panels.append(f'<div class="dpanel" id="{pid}" data-kind="{kind}"><h3 class="sr">{label}</h3>{body}</div>')
-    add("kp", "k-learn", "Key points", 0, "".join(kp))
+    words = ""
     if kw:
         cards = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{b}</span></button>' for a, b in kw)
-        add("flash", "k-flash", "Key words", len(kw), f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{cards}</div>')
-    if qs:
-        total = sum(q["marks"] for q in qs)
-        add("exam", "k-exam", "Exam questions", len(qs), f'<p class="muted small">{total} marks. Try each one, then check the mark scheme.</p>{q_items(qs)}')
-    return f'<div class="deeper"><div class="dtabs">{"".join(tabs)}</div>{"".join(panels)}</div>'
+        words = (f'<div class="kwbox"><h3 class="kwh">{icon("flash")}<span>Key words</span></h3>'
+                 f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{cards}</div></div>')
+    return f'<div class="more"><h3 class="moreh">{icon("learn")}<span>Key points</span></h3>{"".join(kp)}{words}</div>', qs
 
 
 # ---- layout -----------------------------------------------------------------
@@ -455,14 +453,18 @@ def build_subtopic(i, t, st):
     by_sec = {}
     for k in owned:
         by_sec.setdefault(section_of(k), []).append(k)
-    # put each section's Key points / Key words / Exam questions just before the section ends
+    # each section's key points and key words go just before the section ends; its exam questions go to the end
     parts = re.split(r'(<section class="ov" id="[^"]+">)', content)
-    out = [parts[0]]
+    out, groups = [parts[0]], []
+    names = dict(secs)
     for j in range(1, len(parts), 2):
         sid = re.search(r'id="([^"]+)"', parts[j]).group(1)
         body = parts[j + 1]
         cut = body.rfind("</section>")
-        out.append(parts[j] + body[:cut] + deeper(sid, by_sec.get(sid, [])) + body[cut:])
+        more, qs = section_extras(sid, by_sec.get(sid, []))
+        out.append(parts[j] + body[:cut] + more + body[cut:])
+        if qs:
+            groups.append((names.get(sid, ""), qs))
     content = "".join(out)
     shared = [c["shared"] for c in st["concepts"] if "shared" in c]
     also = ""
@@ -475,12 +477,14 @@ def build_subtopic(i, t, st):
             return "<span></span>"
         return f'<a class="{cls}" href="{sub_url(x[1]["code"])}"><span class="muted small">{label}</span>{e(x[1]["code"])} {e(PLAIN[x[1]["code"]])}</a>'
     items_toc = [("spec", "What you need to know", "spec")] + [(sid, n, "learn") for sid, n in secs]
-    if QUESTIONS.get(code):
+    if groups:
         items_toc.append(("exam-practice", "Exam practice", "exam"))
-    exam = questions_html(QUESTIONS.get(code, []))
+    if QUESTIONS.get(code):
+        groups.append(("Mixed questions on the whole page", QUESTIONS[code]))
+    exam = exam_practice(groups)
     body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
 <div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
-<p class="howto">{svg("bulb")}<span>Each section has pictures and things to try. Underneath, open <b>Key points</b>, <b>Key words</b> and <b>Exam questions</b>.</span></p>
+<p class="howto">{svg("bulb")}<span>Each section has pictures and things to try, then its <b>key points</b> and <b>key words</b>. <b>Exam practice</b> is at the end of the page.</span></p>
 {toc(items_toc)}
 <div class="overview">{content}
 {also}
