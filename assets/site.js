@@ -482,7 +482,8 @@ document.addEventListener("click", function (ev) {
   var q0 = new URLSearchParams(location.search).get("q");
   if (q0) input.value = q0;
   input.focus();
-  fetch("/assets/search.json").then(function (r) { return r.json(); }).then(function (d) { prep(d); run(); })
+  var sc = document.querySelector("script[data-build]"), build = sc ? sc.getAttribute("data-build") : "";
+  fetch("/assets/search.json?v=" + build).then(function (r) { return r.json(); }).then(function (d) { prep(d); run(); })
     .catch(function () { status.textContent = "Search couldn't load. Try refreshing the page."; });
 })();
 

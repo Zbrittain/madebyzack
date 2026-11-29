@@ -4,7 +4,7 @@ Run:  python3 build.py
 All topic structure comes from content/gcse.json. Hand-written concept
 content lives in content/pages/<topic>/<concept>.html (optional).
 """
-import html, json, os, re, shutil
+import hashlib, html, json, os, re, shutil
 from icons import ICONS, badge, svg
 from icons import ICONS as ICON_SET
 
@@ -22,6 +22,21 @@ if os.path.isdir(_cdir):
         if _f.endswith(".json"):
             CONCEPTS.update(json.load(open(os.path.join(_cdir, _f), encoding="utf-8")))
 THEME_OF = {code: th for th in THEMES for code in th["subtopics"]}
+
+def _build_id():
+    """Changes whenever the styles, scripts or content change. Added to asset links
+    (?v=...) so browsers fetch the new files straight away instead of an old cached copy."""
+    h = hashlib.md5()
+    for base in ("assets", "content"):
+        for root, dirs, files in sorted(os.walk(os.path.join(ROOT, base))):
+            dirs.sort()
+            for f in sorted(files):
+                if f.endswith((".css", ".js", ".json", ".html")):
+                    h.update(open(os.path.join(root, f), "rb").read())
+    for f in ("build.py", "icons.py"):
+        h.update(open(os.path.join(ROOT, f), "rb").read())
+    return h.hexdigest()[:10]
+BUILD = _build_id()
 
 # One icon per sub topic, topic and theme (icons.py has the set)
 SUB_ICON = {"1.1.1": "cpu", "1.1.2": "gauge", "1.1.3": "washer", "1.2.1": "memory", "1.2.2": "hdd", "1.2.3": "ruler",
@@ -252,7 +267,7 @@ def page(title, body, crumbs=(), desc="", theme_crumbs=None, trail=None, nav=Non
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={BUILD}">
 {HEAD_JS}
 </head>
 <body{body_attr}>
@@ -268,7 +283,7 @@ def page(title, body, crumbs=(), desc="", theme_crumbs=None, trail=None, nav=Non
 {body}
 </main>
 <footer class="inner foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/gcse/">GCSE</a><a href="/search/">Search</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>
 </body>
 </html>
 """
