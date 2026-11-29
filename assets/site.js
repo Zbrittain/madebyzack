@@ -1054,3 +1054,115 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
     draw();
   });
 })();
+
+// ---- Security things to try (password cracker, SQL injection, Caesar cipher) ----
+// How long to crack? <div data-crack></div>. Nothing typed is stored or sent anywhere.
+(function () {
+  var COMMON = ["password", "password1", "123456", "12345678", "123456789", "qwerty", "letmein", "football", "monkey", "dragon",
+    "iloveyou", "admin", "welcome", "abc123", "111111", "sunshine", "princess", "liverpool", "arsenal", "chelsea", "qwerty123", "000000"];
+  function span(s) {
+    var y = s / 31557600;
+    if (s < 1) return "Less than a second";
+    if (s < 60) return Math.round(s) + " seconds";
+    if (s < 3600) return Math.round(s / 60) + " minutes";
+    if (s < 86400) return Math.round(s / 3600) + " hours";
+    if (y < 1) return Math.round(s / 86400) + " days";
+    if (y < 1000) return Math.round(y) + " years";
+    if (y < 1e6) return Math.round(y / 1000) + " thousand years";
+    if (y < 1e9) return Math.round(y / 1e6) + " million years";
+    if (y < 1.4e10) return Math.round(y / 1e9) + " billion years";
+    return "Longer than the universe has existed";
+  }
+  document.querySelectorAll("[data-crack]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="crk' + n + '">Make up a password (never type a real one)</label>' +
+      '<input class="crkin" id="crk' + n + '" type="text" value="tiger" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<div class="spdout" aria-live="polite"><div class="spdnums"><div><span class="spdbig crkt"></span><span class="muted small">to crack by brute force</span></div>' +
+      '<div><span class="spdbig crkc"></span><span class="muted small">possible passwords</span></div></div><div class="meter"><span></span></div><div class="spdwhy"></div></div>';
+    var input = box.querySelector("input");
+    function draw() {
+      var pw = input.value, len = pw.length, set = 0, pros = [], cons = [];
+      var lo = /[a-z]/.test(pw), up = /[A-Z]/.test(pw), dg = /[0-9]/.test(pw), sy = /[^a-zA-Z0-9]/.test(pw);
+      set = (lo ? 26 : 0) + (up ? 26 : 0) + (dg ? 10 : 0) + (sy ? 33 : 0);
+      var combos = len ? Math.pow(set || 1, len) : 0, secs = combos / 2 / 1e10;
+      var common = COMMON.indexOf(pw.toLowerCase()) > -1;
+      if (common) secs = 0;
+      box.querySelector(".crkt").textContent = !len ? "Type something" : common ? "Instantly" : span(secs);
+      box.querySelector(".crkc").textContent = !len ? "0" : combos < 1e15 ? Math.round(combos).toLocaleString("en-GB") : "About 10^" + Math.round(Math.log10(combos));
+      var score = common ? 0 : Math.max(0, Math.min(100, Math.log10(secs + 1) / 12 * 100));
+      var m = box.querySelector(".meter span");
+      m.style.width = Math.max(14, score) + "%";
+      m.className = score >= 70 ? "fast" : score >= 35 ? "ok" : "slow";
+      m.textContent = score >= 70 ? "Strong" : score >= 35 ? "OK" : "Weak";
+      if (common) cons.push("A common password: a dictionary attack tries these first");
+      (len >= 12 ? pros : cons).push(len + " characters" + (len >= 12 ? ": nice and long" : ": longer is much stronger"));
+      [[lo, "lower case letters"], [up, "capital letters"], [dg, "numbers"], [sy, "symbols"]].forEach(function (k) { (k[0] ? pros : cons).push((k[0] ? "Has " : "No ") + k[1]); });
+      box.querySelector(".spdwhy").innerHTML = mbzWhy(pros, cons) + '<p class="muted small">Based on a computer trying 10 billion guesses a second.</p>';
+    }
+    input.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// SQL injection: <div data-sqli></div>. A pretend login that builds its SQL from what you type.
+(function () {
+  var USERS = [["admin", "Gr8!Secret"], ["sam", "tiger99"]];
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  document.querySelectorAll("[data-sqli]").forEach(function (box, n) {
+    box.innerHTML = '<div class="sqlform"><label class="fsf"><span>Username</span><input type="text" class="squ" value="sam" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+      '<label class="fsf"><span>Password</span><input type="text" class="sqp" value="" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>' +
+      '<label class="tick"><input type="checkbox" class="sqv"><span>Turn on input validation (the fix)</span></label>' +
+      '<p class="spdl">The SQL the website builds:</p><pre class="sqlq"></pre>' +
+      '<div class="stepbar"><button type="button" class="stepbtn sqtrick">Show me the trick</button><button type="button" class="stepbtn main sqgo">Log in</button></div>' +
+      '<p class="task sqres" aria-live="polite">Try logging in as sam. You don\'t know the password…</p>';
+    var u = box.querySelector(".squ"), p = box.querySelector(".sqp"), v = box.querySelector(".sqv");
+    function query() {
+      box.querySelector(".sqlq").innerHTML = "SELECT * FROM users\nWHERE username = '<mark>" + esc(u.value) + "</mark>'\nAND password = '<mark>" + esc(p.value) + "</mark>';";
+    }
+    function login() {
+      var res = box.querySelector(".sqres"), all = u.value + p.value;
+      res.classList.remove("done", "bad");
+      if (v.checked && /['";]|--/.test(all)) { res.classList.add("done"); res.innerHTML = "<b>Blocked.</b> Validation rejected the quote marks and symbols, so the SQL code never reached the database."; return; }
+      var always = /'\s*or\s*'?(\w+)'?\s*=\s*'?\1/i.test(p.value) || /'\s*or\s*'?(\w+)'?\s*=\s*'?\1/i.test(u.value);
+      var comment = /'\s*(--|#)/.test(u.value);
+      if (always || comment) {
+        var who = comment ? (USERS.filter(function (x) { return u.value.toLowerCase().indexOf(x[0]) === 0; })[0] || USERS[0])[0] : USERS[0][0];
+        res.classList.add("bad");
+        res.innerHTML = "<b>Logged in as " + who + " without the password!</b> " + (comment ? "The -- turned the password check into a comment, so it was ignored." : "OR '1'='1' is always true, so the database matched every user and let you in as the first one, the admin.");
+        return;
+      }
+      var ok = USERS.some(function (x) { return x[0] === u.value && x[1] === p.value; });
+      if (ok) res.classList.add("done");
+      res.innerHTML = ok ? "<b>Logged in.</b> That's the right password." : "<b>Wrong username or password.</b> Try the trick button to see how an attacker gets in.";
+    }
+    box.addEventListener("input", query);
+    box.querySelector(".sqgo").addEventListener("click", login);
+    box.querySelector(".sqtrick").addEventListener("click", function () { p.value = "' OR '1'='1"; query(); login(); });
+    v.addEventListener("change", function () { if (p.value || u.value) login(); });
+    query();
+  });
+})();
+
+// Caesar cipher: <div data-caesar></div>. A very simple kind of encryption, to show the idea of a key.
+(function () {
+  var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  function shift(text, k) {
+    return text.toUpperCase().replace(/[A-Z]/g, function (c) { return A[(A.indexOf(c) + k + 26) % 26]; });
+  }
+  document.querySelectorAll("[data-caesar]").forEach(function (box, n) {
+    var id = "cz" + n;
+    box.innerHTML = '<label class="spdl" for="' + id + 'm">Message</label><input class="crkin" id="' + id + 'm" type="text" value="MEET ME AT NOON" autocomplete="off" spellcheck="false">' +
+      '<div class="spdrow"><label class="spdl" for="' + id + 'k">Key: shift each letter by <b class="czk"></b></label><input type="range" id="' + id + 'k" min="1" max="25" value="3"></div>' +
+      '<div class="czstrip" aria-hidden="true"></div>' +
+      '<div class="spdout" aria-live="polite"><p class="spdl">Encrypted (what an attacker sees)</p><p class="czout"></p><p class="spdl">Decrypted with the key</p><p class="czback"></p></div>';
+    var m = box.querySelector("input[type=text]"), k = box.querySelector("input[type=range]");
+    function draw() {
+      var key = +k.value, enc = shift(m.value, key);
+      box.querySelector(".czk").textContent = key;
+      box.querySelector(".czstrip").innerHTML = A.split("").map(function (c) { return "<span><b>" + c + "</b>" + shift(c, key) + "</span>"; }).join("");
+      box.querySelector(".czout").textContent = enc;
+      box.querySelector(".czback").textContent = shift(enc, -key);
+    }
+    box.addEventListener("input", draw);
+    draw();
+  });
+})();
