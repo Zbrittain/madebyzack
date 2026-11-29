@@ -1,0 +1,68 @@
+// Local test: node backend/api/test.mjs  (no AWS needed)
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+process.env.GOOGLE_CLIENT_ID = "g-client";
+process.env.MICROSOFT_CLIENT_ID = "ms-client";
+process.env.TEACHER_CODE = "purple-otter-staffroom";
+const api = await import("./index.mjs");
+
+const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+const jwk = { ...publicKey.export({ format: "jwk" }), kid: "k1", alg: "RS256", use: "sig" };
+const sign = (claims, kid = "k1", key = privateKey) => {
+  const h = Buffer.from(JSON.stringify({ alg: "RS256", kid, typ: "JWT" })).toString("base64url");
+  const p = Buffer.from(JSON.stringify(claims)).toString("base64url");
+  return `${h}.${p}.` + crypto.sign("RSA-SHA256", Buffer.from(`${h}.${p}`), key).toString("base64url");
+};
+const t = Math.floor(Date.now() / 1000);
+const store = new Map();
+const handler = api.makeHandler({
+  keys: async () => api.deriveKeys("test-secret"),
+  fetchJson: async () => ({ keys: [jwk] }),
+  db: { get: async (u) => store.get(u) && { ...store.get(u) }, put: async (i) => store.set(i.uid, { ...i }), remove: async (u) => store.delete(u) },
+});
+const call = async (method, path, body, token) => {
+  const r = await handler({ requestContext: { http: { method } }, rawPath: path, body: body && JSON.stringify(body), headers: token ? { authorization: "Bearer " + token } : {} });
+  return { status: r.statusCode, ...JSON.parse(r.body) };
+};
+const google = (extra = {}) => sign({ iss: "https://accounts.google.com", aud: "g-client", sub: "1234567890", exp: t + 600, iat: t, nonce: "n1", email: "kid@school.org", name: "A Student", ...extra });
+
+// Sign in with Google
+let r = await call("POST", "/login", { provider: "google", id_token: google(), nonce: "n1" });
+assert.equal(r.status, 200); assert.ok(r.token); assert.ok(r.isNew); assert.match(r.user.nick, /^\w+ \w+ \d\d$/);
+const tok = r.token, nick = r.user.nick;
+// Only the scrambled id, nickname and expiry are stored; no email, name or Google number
+assert.equal(store.size, 1);
+const [item] = store.values();
+assert.deepEqual(Object.keys(item).sort(), ["expires", "nick", "uid"]);
+assert.ok(!JSON.stringify(item).includes("1234567890") && !JSON.stringify(item).includes("kid@school"));
+// Same account again: same record, not new
+r = await call("POST", "/login", { provider: "google", id_token: google(), nonce: "n1" });
+assert.equal(r.isNew, false); assert.equal(r.user.nick, nick); assert.equal(store.size, 1);
+// Microsoft
+const tid = "9188040d-6c67-4c5b-b112-36a304b66dad";
+r = await call("POST", "/login", { provider: "microsoft", nonce: "n2", id_token: sign({ iss: `https://login.microsoftonline.com/${tid}/v2.0`, tid, aud: "ms-client", sub: "abc", exp: t + 600, iat: t, nonce: "n2" }) });
+assert.equal(r.status, 200); assert.equal(store.size, 2);
+// Rejections
+const bad = async (body, code) => { const x = await call("POST", "/login", body); assert.equal(x.status >= 400, true, JSON.stringify(x)); if (code) assert.equal(x.error, code); };
+await bad({ provider: "google", id_token: google({ aud: "someone-else" }), nonce: "n1" });
+await bad({ provider: "google", id_token: google({ iss: "https://evil.example" }), nonce: "n1" });
+await bad({ provider: "google", id_token: google({ exp: t - 3600 }), nonce: "n1" }, "expired");
+await bad({ provider: "google", id_token: google(), nonce: "wrong" });
+await bad({ provider: "google", id_token: google().slice(0, -4) + "AAAA", nonce: "n1" });
+const other = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey;
+await bad({ provider: "google", id_token: sign({ iss: "accounts.google.com", aud: "g-client", sub: "x", exp: t + 600, nonce: "n1" }, "k1", other), nonce: "n1" });
+await bad({ provider: "microsoft", nonce: "n2", id_token: sign({ iss: "https://login.microsoftonline.com/other/v2.0", tid, aud: "ms-client", sub: "abc", exp: t + 600, nonce: "n2" }) });
+await bad({ provider: "facebook", id_token: google(), nonce: "n1" }, "unknown_provider");
+// Session use
+r = await call("GET", "/me", null, tok); assert.equal(r.user.nick, nick);
+r = await call("GET", "/me", null, tok.slice(0, -3) + "abc"); assert.equal(r.status, 401);
+r = await call("GET", "/me"); assert.equal(r.status, 401);
+r = await call("POST", "/nickname", null, tok); assert.equal(r.status, 200); assert.match(r.user.nick, /^\w+ \w+ \d\d$/);
+assert.equal(r.user.role, "student");
+r = await call("POST", "/teacher", { code: "guess" }, tok); assert.equal(r.status, 403);
+r = await call("POST", "/teacher", { code: " purple-otter-staffroom " }, tok); assert.equal(r.user.role, "teacher");
+r = await call("GET", "/me", null, tok); assert.equal(r.user.role, "teacher");
+r = await call("DELETE", "/me", null, tok); assert.equal(r.deleted, true); assert.equal(store.size, 1);
+r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
+r = await call("GET", "/nope"); assert.equal(r.status, 404);
+console.log("All sign-in API tests passed");

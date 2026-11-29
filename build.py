@@ -14,6 +14,7 @@ DATA = json.load(open(os.path.join(ROOT, "content", "gcse.json"), encoding="utf-
 PAGES = os.path.join(ROOT, "content", "pages")
 ACTS = DATA["activities"]
 QUESTIONS = json.load(open(os.path.join(ROOT, "content", "questions.json"), encoding="utf-8"))
+AUTH = json.load(open(os.path.join(ROOT, "content", "auth.json"), encoding="utf-8"))   # sign-in settings (public IDs)
 THEMES = DATA.get("themes", [])   # old theme pages, now only redirected
 CONCEPTS = {}
 _cdir = os.path.join(ROOT, "content", "concepts")
@@ -310,6 +311,11 @@ def page(title, body, crumbs=(), desc="", nav=None):
     mainnav = navlink("home", "/", "Home") + navlink("gcse", "/gcse/", "GCSE")
     scur = ' aria-current="page"' if nav == "search" else ""
     search_btn = f'<a class="tool searchtool" href="/search/"{scur}>{svg("search")}<span class="lbl">Search topics</span></a>'
+    acc_btn = acc_js = ""
+    if AUTH.get("api") or nav == "account":   # sign-in only shows once it has been set up
+        acur = ' aria-current="page"' if nav == "account" else ""
+        acc_btn = f'<a class="tool acctool" id="acctool" href="/account/"{acur}>{svg("user")}<span class="lbl">Sign in</span></a>' if AUTH.get("api") else ""
+        acc_js = f'\n<script src="/assets/account.js?v={BUILD}"></script>'
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -330,14 +336,14 @@ def page(title, body, crumbs=(), desc="", nav=None):
 <header class="top"><div class="inner topbar">
   <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
-  <div class="tools">{search_btn}{SETTINGS_HTML}</div>
+  <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
 <main id="main" class="inner">
 {crumb_html}
 {body}
 </main>
 <footer class="inner foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/gcse/">GCSE</a><a href="/search/">Search</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
-<script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>
+<script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 </body>
 </html>
 """
@@ -514,6 +520,66 @@ def build_course():
     write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("GCSE", None)]))
 
 
+GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/>'
+            '<path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/>'
+            '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/>'
+            '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>')
+MS_LOGO = ('<svg class="brandlogo" viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M1 1h9v9H1z"/><path fill="#7FBA00" d="M11 1h9v9h-9z"/>'
+           '<path fill="#00A4EF" d="M1 11h9v9H1z"/><path fill="#FFB900" d="M11 11h9v9h-9z"/></svg>')
+
+def build_account():
+    """Sign-in page. Everything is drawn here; assets/account.js switches between the states."""
+    cfg = json.dumps({k: AUTH.get(k, "") for k in ("api", "google_client_id", "microsoft_client_id")})
+    keep = [("eyeoff", "No name, no email", "We never ask Google or Microsoft for your name, email or photo."),
+            ("idcard", "A scrambled ID", "We turn your account into a code that can't be turned back into who you are."),
+            ("clock", "Gone when you want", "Delete it all with one tap. If you don't sign in for a year, it deletes itself.")]
+    keep_html = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in keep)
+    body = f"""<script>window.MBZ_AUTH={cfg}</script>
+<div id="account" class="account">
+<section data-state="soon">
+  <h1>Sign in</h1>
+  <p class="lede">Signing in is coming soon. Everything on the site works without it.</p>
+</section>
+<section data-state="busy" hidden><h1>Signing you in</h1><p class="lede">One moment.</p></section>
+<section data-state="out" hidden>
+  <h1>Sign in</h1>
+  <p class="lede">Use your school account. You get a fun nickname, and nobody here sees your real name.</p>
+  <p class="accmsg" id="acc-msg" role="status" hidden></p>
+  <div class="signbtns">
+    <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>
+    <button type="button" class="signbtn" data-provider="microsoft">{MS_LOGO}<span>Sign in with Microsoft</span></button>
+  </div>
+</section>
+<section data-state="in" hidden>
+  <p class="accnew" id="acc-new" hidden>Welcome! This is your nickname. Don't like it? Get a new one.</p>
+  <div class="nickcard">{badge("user", "lg")}
+    <div><span class="eyebrow" id="acc-role">Student</span><span class="nick" id="acc-nick"></span></div>
+  </div>
+  <div class="accbtns">
+    <button type="button" class="btn" id="acc-reroll">{svg("cycle")}<span>New nickname</span></button>
+    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
+  </div>
+  <details class="accmore" id="acc-teacherbox"><summary>{svg("key")} I'm a teacher</summary>
+    <form id="acc-teacherform" class="teacherform"><label for="acc-code">Teacher code</label>
+    <input id="acc-code" type="password" autocomplete="off" required><button class="btn" type="submit">Unlock</button>
+    <p id="acc-teachermsg" role="status"></p></form>
+  </details>
+  <details class="accmore"><summary>{svg("xcircle")} Delete my account</summary>
+    <p>This deletes your nickname and anything saved with it. It can't be undone.</p>
+    <button type="button" class="btn danger" id="acc-delete">Delete my account</button>
+    <p class="confirm" id="acc-confirm" hidden>Are you sure? <button type="button" class="btn danger" id="acc-delete-yes">Yes, delete it</button>
+    <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></p>
+  </details>
+</section>
+<section class="keep">
+  <h2>What we keep about you</h2>
+  <ol class="how">{keep_html}</ol>
+</section>
+</div>"""
+    write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account",
+                            desc="Sign in to MadeByZack. No name or email is kept."))
+
+
 def build_redirects():
     """Old addresses (topic, theme and small pages) go to their new place."""
     for t in DATA["topics"]:
@@ -536,6 +602,7 @@ def main():
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
     build_redirects()
+    build_account()
     build_search()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")

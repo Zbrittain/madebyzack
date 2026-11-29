@@ -1,0 +1,211 @@
+// MadeByZack sign-in API (runs on AWS Lambda behind a Function URL).
+//
+// What it keeps about a student: a scrambled ID, a nickname, and a date after
+// which the record deletes itself. Nothing else. It never asks Google or
+// Microsoft for a name, email or photo (scope "openid" only), and it throws
+// away everything in the sign-in token apart from the account number, which
+// it scrambles with a secret key before storing.
+//
+// Routes:
+//   POST   /login     {provider: "google"|"microsoft", id_token, nonce} -> {token, user}
+//   GET    /me        (Authorization: Bearer <token>)                  -> {user}
+//   POST   /nickname  (Authorization)                                   -> {user} with a new nickname
+//   POST   /teacher   (Authorization) {code}                            -> {user} with role "teacher"
+//   DELETE /me        (Authorization)                                   -> deletes everything we hold
+//
+// Teachers sign in the same way, then type the teacher code once (set by Zack
+// as the TEACHER_CODE secret) to unlock teacher tools such as hosting quizzes.
+//
+// The record is built to grow: later fields such as xp, items (pets, clothes,
+// accessories) and avatar sit on the same record. They hold no personal data.
+import crypto from "node:crypto";
+
+const DAY = 86400;
+export const KEEP_DAYS = 365;          // a record unused for a year deletes itself
+const SESSION_DAYS = 30;               // how long a sign-in lasts on a device
+
+const PROVIDERS = {
+  google: {
+    jwks: "https://www.googleapis.com/oauth2/v3/certs",
+    aud: () => process.env.GOOGLE_CLIENT_ID,
+    iss: (p) => p.iss === "https://accounts.google.com" || p.iss === "accounts.google.com",
+  },
+  microsoft: {
+    jwks: "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+    aud: () => process.env.MICROSOFT_CLIENT_ID,
+    iss: (p) => typeof p.tid === "string" && /^[0-9a-f-]{36}$/.test(p.tid) &&
+      p.iss === `https://login.microsoftonline.com/${p.tid}/v2.0`,
+  },
+};
+
+// ---- nicknames ---------------------------------------------------------------
+// Theme: computing word + animal + number, e.g. "Pixel Panda 42".
+export const NICK_WORDS = ["Binary", "Pixel", "Turbo", "Cyber", "Quantum", "Laser", "Digital", "Logic", "Sonic", "Neon",
+  "Rocket", "Atomic", "Cosmic", "Data", "Robo", "Hex", "Byte", "Silicon", "Cloud", "Circuit", "Vector", "Matrix", "Turing", "Lovelace"];
+export const NICK_ANIMALS = ["Badger", "Panda", "Turtle", "Otter", "Fox", "Owl", "Falcon", "Penguin", "Koala", "Lynx", "Gecko",
+  "Hedgehog", "Dolphin", "Llama", "Tiger", "Raven", "Bison", "Moose", "Hare", "Wombat", "Puffin", "Meerkat", "Squirrel", "Narwhal"];
+const pick = (a) => a[crypto.randomInt(a.length)];
+export const newNick = () => `${pick(NICK_WORDS)} ${pick(NICK_ANIMALS)} ${crypto.randomInt(10, 100)}`;
+
+// ---- small helpers -----------------------------------------------------------
+const b64u = (buf) => Buffer.from(buf).toString("base64url");
+const hmac = (key, text) => crypto.createHmac("sha256", key).update(text).digest();
+const now = () => Math.floor(Date.now() / 1000);
+
+function reply(status, body) {
+  return { statusCode: status, headers: { "content-type": "application/json", "cache-control": "no-store" }, body: JSON.stringify(body) };
+}
+class Problem extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
+
+// ---- checking a Google / Microsoft sign-in token -----------------------------
+const jwksCache = new Map();   // url -> {at, keys}
+async function keysFor(url, fetchJson, fresh = false) {
+  const c = jwksCache.get(url);
+  if (c && !fresh && now() - c.at < 6 * 3600) return c.keys;
+  const keys = (await fetchJson(url)).keys || [];
+  jwksCache.set(url, { at: now(), keys });
+  return keys;
+}
+
+export async function verifyIdToken(provider, token, nonce, fetchJson) {
+  const p = PROVIDERS[provider];
+  if (!p || !p.aud()) throw new Problem(400, "unknown_provider");
+  const parts = String(token || "").split(".");
+  if (parts.length !== 3) throw new Problem(400, "bad_token");
+  let head, claims;
+  try {
+    head = JSON.parse(Buffer.from(parts[0], "base64url"));
+    claims = JSON.parse(Buffer.from(parts[1], "base64url"));
+  } catch { throw new Problem(400, "bad_token"); }
+  if (head.alg !== "RS256" || !head.kid) throw new Problem(400, "bad_token");
+  let jwk = (await keysFor(p.jwks, fetchJson)).find((k) => k.kid === head.kid);
+  if (!jwk) jwk = (await keysFor(p.jwks, fetchJson, true)).find((k) => k.kid === head.kid);   // keys were rotated
+  if (!jwk) throw new Problem(401, "bad_token");
+  const key = crypto.createPublicKey({ key: { kty: jwk.kty, n: jwk.n, e: jwk.e }, format: "jwk" });
+  const ok = crypto.verify("RSA-SHA256", Buffer.from(parts[0] + "." + parts[1]), key, Buffer.from(parts[2], "base64url"));
+  if (!ok) throw new Problem(401, "bad_token");
+  const t = now();
+  if (!p.iss(claims) || claims.aud !== p.aud()) throw new Problem(401, "bad_token");
+  if (typeof claims.exp !== "number" || claims.exp < t - 60) throw new Problem(401, "expired");
+  if (typeof claims.iat === "number" && claims.iat > t + 300) throw new Problem(401, "bad_token");
+  if (!nonce || claims.nonce !== nonce) throw new Problem(401, "bad_token");
+  if (typeof claims.sub !== "string" || !claims.sub) throw new Problem(401, "bad_token");
+  return claims.sub;   // the only thing we use; the rest of the token is dropped
+}
+
+// ---- our own sign-in token (kept by the browser) -----------------------------
+export function makeSession(keys, uid) {
+  const body = b64u(JSON.stringify({ u: uid, e: now() + SESSION_DAYS * DAY }));
+  return body + "." + b64u(hmac(keys.session, body));
+}
+export function readSession(keys, header) {
+  const m = /^Bearer (.+)$/.exec(header || "");
+  if (!m) throw new Problem(401, "signed_out");
+  const [body, sig] = m[1].split(".");
+  if (!body || !sig) throw new Problem(401, "signed_out");
+  const want = hmac(keys.session, body), got = Buffer.from(sig, "base64url");
+  if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) throw new Problem(401, "signed_out");
+  const s = JSON.parse(Buffer.from(body, "base64url"));
+  if (!s.u || s.e < now()) throw new Problem(401, "signed_out");
+  return s.u;
+}
+
+// The scrambled ID. The secret key lives in AWS Parameter Store, never in the
+// database, so the IDs in the database can't be matched back to an account.
+export const anonId = (keys, provider, sub) => b64u(hmac(keys.id, `${provider}:${sub}`));
+
+export function deriveKeys(secret) {
+  return { id: hmac(secret, "madebyzack/id"), session: hmac(secret, "madebyzack/session") };
+}
+
+// ---- the handler -------------------------------------------------------------
+// deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
+export function makeHandler(deps) {
+  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student" });
+  return async function handler(event) {
+    try {
+      const method = event.requestContext?.http?.method || "GET";
+      const path = (event.rawPath || "/").replace(/\/+$/, "") || "/";
+      const keys = await deps.keys();
+      let body = {};
+      if (event.body) {
+        try { body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body); }
+        catch { throw new Problem(400, "bad_request"); }
+      }
+      const auth = event.headers?.authorization || event.headers?.Authorization;
+
+      if (method === "POST" && path === "/login") {
+        const sub = await verifyIdToken(body.provider, body.id_token, body.nonce, deps.fetchJson);
+        const uid = anonId(keys, body.provider, sub);
+        const expires = now() + KEEP_DAYS * DAY;
+        let item = await deps.db.get(uid);
+        const isNew = !item;
+        item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
+        await deps.db.put(item);
+        return reply(200, { token: makeSession(keys, uid), user: publicUser(item), isNew });
+      }
+      if (path === "/me" && method === "GET") {
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        return reply(200, { user: publicUser(item) });
+      }
+      if (path === "/nickname" && method === "POST") {
+        const uid = readSession(keys, auth);
+        const item = await deps.db.get(uid);
+        if (!item) throw new Problem(401, "signed_out");
+        item.nick = newNick();
+        await deps.db.put(item);
+        return reply(200, { user: publicUser(item) });
+      }
+      if (path === "/teacher" && method === "POST") {
+        const uid = readSession(keys, auth);
+        const item = await deps.db.get(uid);
+        if (!item) throw new Problem(401, "signed_out");
+        const want = process.env.TEACHER_CODE || "";
+        const a = hmac(keys.session, String(body.code || "").trim()), b = hmac(keys.session, want);
+        if (want.length < 8 || !crypto.timingSafeEqual(a, b)) throw new Problem(403, "wrong_code");
+        item.role = "teacher";
+        await deps.db.put(item);
+        return reply(200, { user: publicUser(item) });
+      }
+      if (path === "/me" && method === "DELETE") {
+        await deps.db.remove(readSession(keys, auth));
+        return reply(200, { deleted: true });
+      }
+      throw new Problem(404, "not_found");
+    } catch (err) {
+      if (err instanceof Problem) return reply(err.status, { error: err.code });
+      console.error("error", err && err.name, err && err.message);   // never log tokens or bodies
+      return reply(500, { error: "server" });
+    }
+  };
+}
+
+// ---- wiring for AWS (only loaded on Lambda) ----------------------------------
+let realHandler;
+export async function handler(event) {
+  if (!realHandler) {
+    const { DynamoDBClient } = await import("@aws-sdk/client-dynamodb");
+    const { DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand } = await import("@aws-sdk/lib-dynamodb");
+    const { SSMClient, GetParameterCommand } = await import("@aws-sdk/client-ssm");
+    const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}));
+    const TableName = process.env.TABLE;
+    let keys;
+    realHandler = makeHandler({
+      keys: async () => {
+        if (!keys) {
+          const r = await new SSMClient({}).send(new GetParameterCommand({ Name: process.env.SECRET_PARAM, WithDecryption: true }));
+          keys = deriveKeys(r.Parameter.Value);
+        }
+        return keys;
+      },
+      fetchJson: async (url) => { const r = await fetch(url); if (!r.ok) throw new Error("jwks " + r.status); return r.json(); },
+      db: {
+        get: async (uid) => (await doc.send(new GetCommand({ TableName, Key: { uid } }))).Item,
+        put: async (item) => doc.send(new PutCommand({ TableName, Item: item })),
+        remove: async (uid) => doc.send(new DeleteCommand({ TableName, Key: { uid } })),
+      },
+    });
+  }
+  return realHandler(event);
+}

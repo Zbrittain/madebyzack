@@ -1,0 +1,65 @@
+# Sets up and updates the sign-in API on AWS (London). Runs when the backend
+# or the sign-in settings change on main. Does nothing until Zack has done the
+# one-time AWS setup (repository variable AWS_ROLE_ARN), see backend/README.md.
+name: Deploy sign-in API
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["backend/**", "content/auth.json", ".github/workflows/deploy-api.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: "api"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: eu-west-2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the API code
+        run: node backend/api/test.mjs
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-west-2
+
+      - name: Create the secret key (first run only)
+        run: |
+          if ! aws ssm get-parameter --name /madebyzack/secret >/dev/null 2>&1; then
+            aws ssm put-parameter --name /madebyzack/secret --type SecureString \
+              --value "$(openssl rand -hex 32)" --description "MadeByZack sign-in key. Do not change or delete: every student would get a new account."
+          fi
+
+      - name: Set up or update AWS
+        env:
+          TEACHER_CODE: ${{ secrets.TEACHER_CODE }}
+        run: |
+          G=$(jq -r '.google_client_id // ""' content/auth.json)
+          M=$(jq -r '.microsoft_client_id // ""' content/auth.json)
+          aws cloudformation deploy --stack-name madebyzack-api --template-file backend/api.yaml \
+            --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset \
+            --parameter-overrides "GoogleClientId=$G" "MicrosoftClientId=$M" "TeacherCode=$TEACHER_CODE"
+
+      - name: Upload the API code
+        run: |
+          cd backend/api && zip -q ../api.zip index.mjs && cd ../..
+          aws lambda update-function-code --function-name madebyzack-api --zip-file fileb://backend/api.zip >/dev/null
+          aws lambda wait function-updated --function-name madebyzack-api
+
+      - name: Show the API address
+        run: |
+          URL=$(aws cloudformation describe-stacks --stack-name madebyzack-api --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" --output text)
+          echo "API address: $URL"
+          echo "### Sign-in API address: $URL" >> "$GITHUB_STEP_SUMMARY"

@@ -743,3 +743,26 @@ html[data-motion="reduce"] .kpc.flash{animation:none}
 .dtab.k-flash{--k:var(--k-flash);--ks:var(--k-flash-soft)}
 .dtab.k-exam{--k:var(--k-exam);--ks:var(--k-exam-soft)}
 .reveal.kwr .rhint{color:var(--k-flash)}
+
+/* sign-in (account page + toolbar) */
+@media (max-width:700px){.acctool{min-width:42px;width:42px;padding:0}.acctool .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.account [hidden]{display:none}
+.signbtns{display:flex;flex-direction:column;gap:12px;max-width:360px;margin:24px 0}
+.signbtn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:500;font-size:1.05rem;cursor:pointer;text-align:left}
+.signbtn:hover{border-color:var(--accent)}
+.brandlogo{width:24px;height:24px;flex:0 0 auto}
+.accmsg,.accnew{padding:12px 16px;border-radius:12px;background:var(--accent-soft);max-width:60ch}
+.nickcard{display:flex;align-items:center;gap:16px;padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin:20px 0;max-width:520px}
+.nickcard .eyebrow{display:block}
+.nick{display:block;font-size:1.7rem;font-weight:600;color:var(--accent)}
+.accbtns{display:flex;flex-wrap:wrap;gap:10px}
+.accbtns .btn,.accmore .btn{display:inline-flex;align-items:center;gap:8px}
+.accbtns .ico{width:1.1rem;height:1.1rem}
+.accmore{margin-top:18px;max-width:520px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.accmore summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:500}
+.accmore summary .ico{width:1.1rem;height:1.1rem;color:var(--muted)}
+.teacherform{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.teacherform input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.teacherform p{flex-basis:100%;margin:0;color:var(--muted)}
+.btn.danger{background:var(--bad);color:#fff}
+.keep{margin-top:40px}
