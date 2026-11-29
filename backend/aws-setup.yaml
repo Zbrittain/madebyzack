@@ -1,7 +1,7 @@
 # ONE-TIME SETUP. Zack uploads this file once in the AWS console
-# (CloudFormation > Create stack, London region). It lets GitHub, and only
-# the main branch of Zbrittain/madebyzack, set up and update the sign-in API.
-# No passwords or access keys are created.
+# (CloudFormation > Create stack). It lets GitHub, and only the main branch of
+# Zbrittain/madebyzack, set up and update the sign-in API in London (eu-west-2),
+# whichever region the stack itself is created in. No passwords or keys are made.
 AWSTemplateFormatVersion: "2010-09-09"
 Description: Lets GitHub Actions deploy the MadeByZack sign-in API.
 
@@ -50,16 +50,16 @@ Resources:
               - Effect: Allow
                 Action: cloudformation:*
                 Resource:
-                  - !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/madebyzack-api/*
+                  - !Sub arn:aws:cloudformation:eu-west-2:${AWS::AccountId}:stack/madebyzack-api/*
               - Effect: Allow
                 Action: [cloudformation:GetTemplateSummary, cloudformation:ValidateTemplate, cloudformation:DescribeStacks]
                 Resource: "*"
               - Effect: Allow
                 Action: lambda:*
-                Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:madebyzack-api*
+                Resource: !Sub arn:aws:lambda:eu-west-2:${AWS::AccountId}:function:madebyzack-api*
               - Effect: Allow
                 Action: dynamodb:*
-                Resource: !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/madebyzack-*
+                Resource: !Sub arn:aws:dynamodb:eu-west-2:${AWS::AccountId}:table/madebyzack-*
               - Effect: Allow
                 Action: [iam:CreateRole, iam:DeleteRole, iam:GetRole, iam:PassRole, iam:PutRolePolicy, iam:DeleteRolePolicy,
                          iam:GetRolePolicy, iam:AttachRolePolicy, iam:DetachRolePolicy, iam:TagRole, iam:UntagRole,
@@ -67,7 +67,7 @@ Resources:
                 Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/madebyzack-api-*
               - Effect: Allow
                 Action: [ssm:GetParameter, ssm:PutParameter]
-                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/madebyzack/*
+                Resource: !Sub arn:aws:ssm:eu-west-2:${AWS::AccountId}:parameter/madebyzack/*
               - Effect: Allow
                 Action: [logs:CreateLogGroup, logs:PutRetentionPolicy, logs:DeleteLogGroup, logs:DescribeLogGroups, logs:TagResource]
                 Resource: "*"
