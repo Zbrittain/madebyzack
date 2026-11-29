@@ -1,0 +1,388 @@
+{
+ "robust-programs/anticipating-misuse": {
+  "p": [
+   "Defensive design means <b>planning for things going wrong</b> before they happen.",
+   "Users make mistakes: typing letters into a number box, leaving boxes empty, or typing far too much.",
+   "Some users try to break or get into a program on purpose, e.g. guessing passwords.",
+   "Programmers plan for this with <b>validation</b>, <b>authentication</b> and clear instructions, so the program doesn't crash."
+  ],
+  "k": [
+   [
+    "Defensive design",
+    "Designing a program so it keeps working even when users make mistakes or try to misuse it."
+   ],
+   [
+    "Misuse",
+    "Using a program in a way it wasn't meant to be used, by accident or on purpose."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> ways a user might misuse a login screen.",
+    "ms": [
+     "Leave the username / password blank.",
+     "Type something far too long.",
+     "Keep guessing passwords (brute force).",
+     "Enter code / symbols to try to break it."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 2,
+    "q": "Explain why programmers should anticipate misuse.",
+    "ms": [
+     "Users will enter unexpected data / try to break the program…",
+     "…so planning for it stops the program crashing / being hacked."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/input-validation": {
+  "p": [
+   "Validation <b>checks input is sensible</b> before the program uses it.",
+   "<b>Range check:</b> a number is between limits, e.g. age 11 to 18.",
+   "<b>Type check:</b> the data is the right type, e.g. a whole number.",
+   "<b>Length check:</b> e.g. a password has at least 8 characters.",
+   "<b>Presence check:</b> something has been entered.",
+   "<b>Format check:</b> data matches a pattern, e.g. a postcode.",
+   "Validation can't check data is <b>correct</b>. A valid age could still be the wrong age."
+  ],
+  "k": [
+   [
+    "Validation",
+    "Checking that input data is sensible and allowed before it is processed."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Suggest a suitable validation check for each input.<br>An age that must be 11 to 18<br>A username box that must not be empty<br>A password that must be at least 8 characters",
+    "ms": [
+     "Range check",
+     "Presence check",
+     "Length check"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Write an algorithm that asks the user for a number from 1 to 10, and keeps asking until a valid number is entered.",
+    "ms": [
+     "Input a number (as an integer).",
+     "Loop while the number is less than 1 or more than 10.",
+     "Ask again inside the loop with a message.",
+     "Loop ends when valid.",
+     "Example:<pre class=\"code-ex\">num = int(input(\"Enter 1 to 10\"))\nwhile num &lt; 1 OR num &gt; 10\n    num = int(input(\"Invalid. Enter 1 to 10\"))\nendwhile</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/authentication": {
+  "p": [
+   "Authentication means <b>checking a user is who they say they are</b>.",
+   "The most common way is a <b>username and password</b>, checked against stored details.",
+   "Limiting the number of attempts stops people guessing forever.",
+   "You need to be able to write a simple username and password check."
+  ],
+  "k": [
+   [
+    "Authentication",
+    "Confirming the identity of a user, e.g. with a username and password."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 5,
+    "q": "Write an algorithm that gives the user <b>three</b> attempts to enter the password <span class=\"mono\">Pa55word</span>. If they get it right, output Access granted. After three wrong attempts, output Locked out.",
+    "ms": [
+     "Count attempts, starting at 0.",
+     "Loop until correct or 3 attempts used.",
+     "Input the password inside the loop and add 1 to attempts.",
+     "Output Access granted if correct.",
+     "Output Locked out after 3 wrong attempts.",
+     "Example:<pre class=\"code-ex\">attempts = 0\ncorrect = false\nwhile attempts &lt; 3 AND correct == false\n    pw = input(\"Password\")\n    attempts = attempts + 1\n    if pw == \"Pa55word\" then\n        correct = true\n    endif\nendwhile\nif correct then\n    print(\"Access granted\")\nelse\n    print(\"Locked out\")\nendif</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what is meant by <b>authentication</b>.",
+    "ms": [
+     "Checking / confirming the identity of a user."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/maintainable-code": {
+  "p": [
+   "Maintainable code is <b>easy for someone else (or you, later) to read, fix and update</b>.",
+   "<b>Sub programs</b> split code into clear, reusable parts.",
+   "<b>Naming conventions:</b> names that say what they store, e.g. <span class=\"mono\">totalScore</span> not <span class=\"mono\">x</span>.",
+   "<b>Indentation</b> shows which code is inside loops and ifs.",
+   "<b>Comments</b> explain what parts of the code do."
+  ],
+  "k": [
+   [
+    "Maintainability",
+    "How easy a program is to understand, fix and improve."
+   ],
+   [
+    "Comment",
+    "A note in the code for people to read. The computer ignores it."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Give <b>two</b> ways to make code easier to maintain, and explain how each one helps.",
+    "ms": [
+     "Comments… explain what the code does.",
+     "Meaningful names… show what each variable stores.",
+     "Indentation… shows the structure / what is inside loops and ifs.",
+     "Sub programs… split code into parts that can be read / tested on their own."
+    ],
+    "guide": "1 mark for each way, 1 mark for each explanation"
+   },
+   {
+    "marks": 2,
+    "q": "This code works but is hard to maintain. Give <b>two</b> improvements.<pre class=\"code-ex\">a = int(input())\nb = int(input())\nif a &gt; b then\nprint(a)\nelse\nprint(b)\nendif</pre>",
+    "ms": [
+     "Use meaningful variable names, e.g. first / second.",
+     "Indent the code inside the if.",
+     "Add comments.",
+     "Add prompts to the inputs."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/why-test": {
+  "p": [
+   "Testing <b>finds errors</b> so they can be fixed before users find them.",
+   "It checks the program <b>does what it should</b> (meets the requirements).",
+   "It checks the program <b>doesn't crash</b> when given unexpected input.",
+   "Good testing uses a plan with lots of different test data."
+  ],
+  "k": [
+   [
+    "Testing",
+    "Running a program with chosen data to find errors and check it works as expected."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> reasons why programs are tested.",
+    "ms": [
+     "To find and fix errors / bugs.",
+     "To check it meets the requirements / does what it should.",
+     "To make sure it doesn't crash with unexpected input."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/iterative-and-final-testing": {
+  "p": [
+   "<b>Iterative testing</b> happens <b>while</b> the program is being written. Each part is tested, fixed, and tested again.",
+   "<b>Final (terminal) testing</b> happens <b>at the end</b>. The whole program is tested to check it all works together and meets the requirements.",
+   "Most programs need both."
+  ],
+  "k": [
+   [
+    "Iterative testing",
+    "Testing each part of a program repeatedly during development."
+   ],
+   [
+    "Final testing",
+    "Testing the whole program at the end of development. Also called terminal testing."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the difference between iterative testing and final testing.",
+    "ms": [
+     "Iterative testing is done during development, on each part / after each change.",
+     "Final testing is done at the end, on the whole program."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why final testing is still needed if iterative testing has been done.",
+    "ms": [
+     "Parts may work alone but not together…",
+     "…so the whole program needs checking against the requirements."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/syntax-and-logic-errors": {
+  "p": [
+   "A <b>syntax error</b> breaks the rules of the language, so the program <b>won't run</b>.",
+   "Examples: a missing bracket, <span class=\"mono\">pritn</span> instead of <span class=\"mono\">print</span>, or a missing <span class=\"mono\">endif</span>.",
+   "A <b>logic error</b> means the program runs but gives the <b>wrong result</b>.",
+   "Examples: <span class=\"mono\">&gt;</span> instead of <span class=\"mono\">&gt;=</span>, adding instead of multiplying, or a loop running one time too few.",
+   "The IDE finds syntax errors for you. Logic errors are found by testing and trace tables."
+  ],
+  "k": [
+   [
+    "Syntax error",
+    "An error that breaks the rules of the programming language, so the code can't be translated or run."
+   ],
+   [
+    "Logic error",
+    "An error that lets the program run but makes it give the wrong result."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the difference between a syntax error and a logic error.",
+    "ms": [
+     "A syntax error breaks the rules of the language / stops the program running.",
+     "A logic error lets the program run but gives the wrong output."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State whether each line contains a syntax error or a logic error.<br>A: <span class=\"mono\">print(\"Hello\"</span><br>B: <span class=\"mono\">if score &gt; 50 then</span> (when 50 should count as a pass)",
+    "ms": [
+     "A: syntax error",
+     "B: logic error"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/test-data": {
+  "p": [
+   "<b>Normal:</b> sensible data that should be accepted.",
+   "<b>Boundary:</b> data on the very edge of what is allowed.",
+   "<b>Invalid:</b> the right data type, but outside the allowed range. It should be rejected.",
+   "<b>Erroneous:</b> the wrong data type completely. It should be rejected.",
+   "Example: a program accepts ages 11 to 16. Normal 13, boundary 11 or 16, invalid 25, erroneous \"ten\"."
+  ],
+  "k": [
+   [
+    "Normal data",
+    "Typical data that should be accepted."
+   ],
+   [
+    "Boundary data",
+    "Data at the edge of the allowed range."
+   ],
+   [
+    "Invalid data",
+    "Data of the correct type that should be rejected."
+   ],
+   [
+    "Erroneous data",
+    "Data of the wrong type that should be rejected."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "A program accepts a number of tickets from 1 to 8. Give an example of each type of test data.<br>Normal, Boundary, Invalid, Erroneous",
+    "ms": [
+     "Normal: any of 2 to 7.",
+     "Boundary: 1 or 8.",
+     "Invalid: a number outside 1 to 8, e.g. 0 or 12.",
+     "Erroneous: not a number, e.g. \"two\" or 3.5."
+    ],
+    "guide": "Some mark schemes also accept the values just outside the range (0 or 9) as boundary data."
+   },
+   {
+    "marks": 1,
+    "q": "Explain why boundary data is tested.",
+    "ms": [
+     "Logic errors often happen at the edges, e.g. &lt; used instead of &lt;=."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "robust-programs/test-plans": {
+  "p": [
+   "A test plan lists <b>each test before it is carried out</b>.",
+   "Each row has: what is being tested, the test data, the type of data, and the <b>expected result</b>.",
+   "When the test is run, the <b>actual result</b> is filled in.",
+   "If the actual result doesn't match the expected result, there's an error to fix."
+  ],
+  "k": [
+   [
+    "Test plan",
+    "A table of planned tests, with test data and expected results."
+   ],
+   [
+    "Expected result",
+    "What should happen if the program works."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "A program asks for a percentage from 0 to 100. Complete <b>three</b> rows of a test plan: one normal, one boundary and one erroneous test. Give the test data and expected result for each.",
+    "ms": [
+     "Normal, e.g. 55: accepted.",
+     "Boundary, e.g. 0 or 100: accepted.",
+     "Erroneous, e.g. \"fifty\": rejected / error message."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what should happen when the actual result of a test doesn't match the expected result.",
+    "ms": [
+     "The error is found and fixed, then the test is run again."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p><b>Example:</b> a program accepts ages from 11 to 16.</p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>Test</th><th>What is tested</th><th>Test data</th><th>Type</th><th>Expected result</th></tr><tr><td>1</td><td>Age in range</td><td>13</td><td>Normal</td><td>Accepted</td></tr><tr><td>2</td><td>Lowest allowed age</td><td>11</td><td>Boundary</td><td>Accepted</td></tr><tr><td>3</td><td>Age too high</td><td>25</td><td>Invalid</td><td>Error message</td></tr><tr><td>4</td><td>Not a number</td><td>ten</td><td>Erroneous</td><td>Error message</td></tr></table></figure>"
+ },
+ "robust-programs/refining-algorithms": {
+  "p": [
+   "Refining means <b>improving an algorithm</b> after testing.",
+   "Fix errors that testing found, then test again.",
+   "Make it cope with unexpected input, e.g. add validation.",
+   "Make it more efficient or easier to read."
+  ],
+  "k": [
+   [
+    "Refining",
+    "Improving an algorithm so it works correctly, copes with all inputs, or runs better."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "This algorithm crashes if the user enters 0 as the number of people, because it can't divide by 0. Refine it so it asks again until a number above 0 is entered.<pre class=\"code-ex\">bill = float(input(\"Total bill\"))\npeople = int(input(\"How many people?\"))\nprint(bill / people)</pre>",
+    "ms": [
+     "Loop while people is 0 or less.",
+     "Ask for the number of people again inside the loop.",
+     "Division only happens after valid input.",
+     "Example:<pre class=\"code-ex\">bill = float(input(\"Total bill\"))\npeople = int(input(\"How many people?\"))\nwhile people &lt;= 0\n    people = int(input(\"Must be 1 or more\"))\nendwhile\nprint(bill / people)</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}

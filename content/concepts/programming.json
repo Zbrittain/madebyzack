@@ -1,0 +1,954 @@
+{
+ "programming/variables-and-constants": {
+  "p": [
+   "A <b>variable</b> is a named place in memory that stores a value. The value <b>can change</b> while the program runs.",
+   "A <b>constant</b> is a named value that <b>can't change</b> while the program runs, e.g. the VAT rate.",
+   "Constants mean you only change the value in one place, and it can't be changed by mistake.",
+   "In the OCR reference language you write <span class=\"mono\">const VAT = 0.2</span>. In Python, constants are written in capitals by habit.",
+   "Use names that say what they store, like <span class=\"mono\">score</span>, not <span class=\"mono\">x</span>."
+  ],
+  "k": [
+   [
+    "Variable",
+    "A named memory location that holds a value which can change while the program runs."
+   ],
+   [
+    "Constant",
+    "A named value that cannot change while the program runs."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the difference between a variable and a constant.",
+    "ms": [
+     "A variable's value can change while the program is running…",
+     "…a constant's value cannot change while the program is running."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Identify <b>one</b> variable and <b>one</b> constant in this code.<pre class=\"code-ex\">const MAX_TRIES = 3\ntries = 0\nwhile tries &lt; MAX_TRIES\n    guess = input(\"Guess\")\n    tries = tries + 1\nendwhile</pre>",
+    "ms": [
+     "Variable: tries / guess.",
+     "Constant: MAX_TRIES."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> reasons for storing the VAT rate as a constant.",
+    "ms": [
+     "If the rate changes, it only needs changing in one place.",
+     "It can't be changed by mistake while the program runs.",
+     "The name makes the code easier to read."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "programming/assignment": {
+  "p": [
+   "Assignment means <b>giving a variable a value</b>, using <span class=\"mono\">=</span>.",
+   "The right-hand side is worked out first, then stored in the variable on the left.",
+   "<span class=\"mono\">score = score + 1</span> means take the score, add 1, and store it back in score.",
+   "Don't mix up <span class=\"mono\">=</span> (assignment) with <span class=\"mono\">==</span> (checking if two things are equal)."
+  ],
+  "k": [
+   [
+    "Assignment",
+    "Storing a value in a variable."
+   ],
+   [
+    "Initialise",
+    "Give a variable its first value, e.g. total = 0."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the value of <span class=\"mono\">x</span> after this code runs.<pre class=\"code-ex\">x = 4\ny = x * 2\nx = y + 1</pre>",
+    "ms": [
+     "9"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain the difference between <span class=\"mono\">=</span> and <span class=\"mono\">==</span>.",
+    "ms": [
+     "= assigns / stores a value in a variable.",
+     "== compares two values to see if they are equal."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/inputs-and-outputs": {
+  "p": [
+   "<b>Input</b> gets data from the user: <span class=\"mono\">name = input(\"Name?\")</span>.",
+   "Input always arrives as a <b>string</b>, so cast it if you need a number.",
+   "<b>Output</b> shows data to the user: <span class=\"mono\">print(\"Hello\")</span>.",
+   "You can join text and variables in an output with <span class=\"mono\">+</span>."
+  ],
+  "k": [
+   [
+    "Input",
+    "Data entered into a program, e.g. typed by the user."
+   ],
+   [
+    "Output",
+    "Data the program shows or sends out, e.g. on screen."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Write code that asks the user for their name and then outputs <span class=\"mono\">Hello</span> followed by their name.",
+    "ms": [
+     "Input the name into a variable.",
+     "Output Hello joined to the name.",
+     "Example:<pre class=\"code-ex\">name = input(\"What is your name?\")\nprint(\"Hello \" + name)</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "A program uses <span class=\"mono\">age = int(input(\"Age?\"))</span>. Explain why <span class=\"mono\">int()</span> is needed.",
+    "ms": [
+     "Input is always a string.",
+     "int() turns it into an integer so it can be used in maths / compared with numbers."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/arithmetic-operators": {
+  "p": [
+   "<span class=\"mono\">+ - * /</span> add, subtract, multiply and divide.",
+   "<b>MOD</b> gives the <b>remainder</b>: 17 MOD 5 = 2.",
+   "<b>DIV</b> gives the <b>whole number</b> part of a division: 17 DIV 5 = 3.",
+   "<b>^</b> means <b>to the power of</b>: 2 ^ 3 = 8.",
+   "In Python, MOD is <span class=\"mono\">%</span>, DIV is <span class=\"mono\">//</span> and power is <span class=\"mono\">**</span>.",
+   "MOD 2 is a quick way to test for even numbers: if <span class=\"mono\">n MOD 2 == 0</span>, n is even."
+  ],
+  "k": [
+   [
+    "MOD",
+    "Modulus: the remainder after dividing."
+   ],
+   [
+    "DIV",
+    "Integer division: the whole number of times one number goes into another."
+   ],
+   [
+    "Exponent",
+    "A power, e.g. 2 ^ 3."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "State the result of each calculation.<br><span class=\"mono\">20 MOD 6</span><br><span class=\"mono\">20 DIV 6</span><br><span class=\"mono\">3 ^ 2</span>",
+    "ms": [
+     "2",
+     "3",
+     "9"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "A program turns a number of minutes into hours and minutes, e.g. 135 minutes is 2 hours 15 minutes. Fill in the two missing operators.<pre class=\"code-ex\">mins = 135\nhours = mins ____ 60\nleft = mins ____ 60\nprint(hours, \"hours\", left, \"minutes\")</pre>",
+    "ms": [
+     "DIV",
+     "MOD"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>Operator</th><th>Example</th><th>Result</th></tr><tr><td>/</td><td>17 / 5</td><td>3.4</td></tr><tr><td>DIV</td><td>17 DIV 5</td><td>3</td></tr><tr><td>MOD</td><td>17 MOD 5</td><td>2</td></tr><tr><td>^</td><td>2 ^ 3</td><td>8</td></tr></table></figure>"
+ },
+ "programming/sequence": {
+  "p": [
+   "Sequence means <b>instructions run one after another, in order</b>.",
+   "It is one of the three programming constructs, with selection and iteration.",
+   "The order matters. A value must be input or worked out <b>before</b> it is used."
+  ],
+  "k": [
+   [
+    "Sequence",
+    "Running instructions one after another in the order they are written."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Define the term <b>sequence</b>.",
+    "ms": [
+     "Instructions are carried out one after another, in order."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "This code doesn't work. Explain what is wrong and how to fix it.<pre class=\"code-ex\">01 total = price * quantity\n02 price = float(input(\"Price\"))\n03 quantity = int(input(\"How many?\"))\n04 print(total)</pre>",
+    "ms": [
+     "total is worked out before price and quantity have values.",
+     "Move line 01 after line 03 (before the print)."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/comparison-operators": {
+  "p": [
+   "Comparison operators compare two values. The answer is always <b>True or False</b>.",
+   "<span class=\"mono\">==</span> equal to, <span class=\"mono\">!=</span> not equal to.",
+   "<span class=\"mono\">&lt;</span> less than, <span class=\"mono\">&lt;=</span> less than or equal to.",
+   "<span class=\"mono\">&gt;</span> greater than, <span class=\"mono\">&gt;=</span> greater than or equal to.",
+   "Watch the boundary: <span class=\"mono\">age &gt; 18</span> is False when age is 18."
+  ],
+  "k": [
+   [
+    "Comparison operator",
+    "A symbol that compares two values and gives True or False."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "<span class=\"mono\">x = 7</span>. State whether each expression is True or False.<br><span class=\"mono\">x &gt; 7</span><br><span class=\"mono\">x &gt;= 7</span><br><span class=\"mono\">x != 3</span>",
+    "ms": [
+     "False",
+     "True",
+     "True"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the operator that means <b>not equal to</b>.",
+    "ms": [
+     "!="
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/selection": {
+  "p": [
+   "Selection means the program <b>makes a decision</b> and runs different code depending on a condition.",
+   "<span class=\"mono\">if</span> checks a condition. <span class=\"mono\">elseif</span> (Python: <span class=\"mono\">elif</span>) checks another. <span class=\"mono\">else</span> runs if none were true.",
+   "Only the first true branch runs, so put the conditions in a sensible order.",
+   "The OCR reference language also has <span class=\"mono\">switch</span> / <span class=\"mono\">case</span> for checking one variable against many values."
+  ],
+  "k": [
+   [
+    "Selection",
+    "Choosing which code to run based on a condition."
+   ],
+   [
+    "Condition",
+    "An expression that is either True or False."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Write a program that inputs a test score and outputs:<br>Distinction for 70 or more<br>Merit for 50 to 69<br>Pass for 30 to 49<br>Fail for anything lower.",
+    "ms": [
+     "Input the score as an integer.",
+     "Check &gt;= 70 for Distinction.",
+     "Check &gt;= 50 for Merit and &gt;= 30 for Pass using elseif.",
+     "Else Fail.",
+     "Example:<pre class=\"code-ex\">score = int(input(\"Score\"))\nif score &gt;= 70 then\n    print(\"Distinction\")\nelseif score &gt;= 50 then\n    print(\"Merit\")\nelseif score &gt;= 30 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State what this code outputs when <span class=\"mono\">temp</span> is 12, and when it is 25.<pre class=\"code-ex\">if temp &gt; 20 then\n    print(\"Hot\")\nelseif temp &gt; 10 then\n    print(\"Warm\")\nelse\n    print(\"Cold\")\nendif</pre>",
+    "ms": [
+     "12: Warm",
+     "25: Hot"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">if score &gt;= 50:\n    print(\"Pass\")\nelif score &gt;= 40:\n    print(\"Close\")\nelse:\n    print(\"Fail\")</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">if score &gt;= 50 then\n    print(\"Pass\")\nelseif score &gt;= 40 then\n    print(\"Close\")\nelse\n    print(\"Fail\")\nendif</pre></div></div>"
+ },
+ "programming/boolean-operators": {
+  "p": [
+   "<b>AND:</b> true only if <b>both</b> conditions are true.",
+   "<b>OR:</b> true if <b>at least one</b> condition is true.",
+   "<b>NOT:</b> flips true to false, and false to true.",
+   "They join conditions: <span class=\"mono\">if age &gt;= 13 AND age &lt;= 19 then</span> checks for a teenager.",
+   "Python writes them in lower case: <span class=\"mono\">and</span>, <span class=\"mono\">or</span>, <span class=\"mono\">not</span>."
+  ],
+  "k": [
+   [
+    "Boolean operator",
+    "AND, OR or NOT: used to combine or reverse conditions."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "<span class=\"mono\">age = 15</span> and <span class=\"mono\">member = false</span>. State whether each is True or False.<br><span class=\"mono\">age &gt; 12 AND member == true</span><br><span class=\"mono\">age &gt; 12 OR member == true</span><br><span class=\"mono\">NOT member</span>",
+    "ms": [
+     "False",
+     "True",
+     "True"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Write a condition that is true when <span class=\"mono\">temp</span> is between 18 and 24, including both.",
+    "ms": [
+     "temp &gt;= 18 …",
+     "… AND temp &lt;= 24",
+     "Example:<pre class=\"code-ex\">if temp &gt;= 18 AND temp &lt;= 24 then</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/count-controlled-loops": {
+  "p": [
+   "A count-controlled loop <b>repeats a set number of times</b>.",
+   "OCR reference language: <span class=\"mono\">for i = 1 to 10 … next i</span> runs 10 times, with i going 1, 2, 3 … 10.",
+   "Python: <span class=\"mono\">for i in range(1, 11):</span>. range stops <b>before</b> the second number.",
+   "Add <span class=\"mono\">step</span> to count in jumps: <span class=\"mono\">for i = 0 to 10 step 2</span> gives 0, 2, 4, 6, 8, 10.",
+   "Use it when you know how many times to repeat."
+  ],
+  "k": [
+   [
+    "Iteration",
+    "Repeating a section of code."
+   ],
+   [
+    "Count-controlled loop",
+    "A loop that repeats a fixed number of times (a for loop)."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State how many times this loop runs: <span class=\"mono\">for i = 2 to 6</span>",
+    "ms": [
+     "5"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Write a program that outputs the 5 times table from 5 × 1 to 5 × 12, e.g. <span class=\"mono\">5 x 3 = 15</span>.",
+    "ms": [
+     "A for loop from 1 to 12.",
+     "Works out 5 * i.",
+     "Outputs in the right format.",
+     "Example:<pre class=\"code-ex\">for i = 1 to 12\n    print(\"5 x \" + str(i) + \" = \" + str(5 * i))\nnext i</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State the values of <span class=\"mono\">i</span> produced by the Python loop <span class=\"mono\">for i in range(0, 10, 2):</span>",
+    "ms": [
+     "0, 2, 4, 6, 8"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">for i in range(1, 6):\n    print(i)</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">for i = 1 to 5\n    print(i)\nnext i</pre></div></div>"
+ },
+ "programming/condition-controlled-loops": {
+  "p": [
+   "A condition-controlled loop <b>repeats until a condition changes</b>. Use it when you don't know how many times it will run.",
+   "<span class=\"mono\">while</span> checks the condition <b>at the start</b>. If it is false straight away, the loop never runs.",
+   "<span class=\"mono\">do … until</span> checks the condition <b>at the end</b>, so it always runs at least once. (OCR reference language only.)",
+   "Make sure something inside the loop can change the condition, or it will loop forever."
+  ],
+  "k": [
+   [
+    "Condition-controlled loop",
+    "A loop that repeats while (or until) a condition is met."
+   ],
+   [
+    "Infinite loop",
+    "A loop that never stops because its condition never changes."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain the difference between a <span class=\"mono\">while</span> loop and a <span class=\"mono\">do … until</span> loop.",
+    "ms": [
+     "while checks the condition at the start, so it may not run at all.",
+     "do … until checks at the end, so it always runs at least once."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Write a program that keeps asking the user for numbers and adds them up. It stops when the user enters 0, then outputs the total.",
+    "ms": [
+     "Total set to 0 at the start.",
+     "Loop that repeats until the number is 0.",
+     "Number input inside the loop and added to total.",
+     "Total output after the loop.",
+     "Example:<pre class=\"code-ex\">total = 0\nnum = int(input(\"Number\"))\nwhile num != 0\n    total = total + num\n    num = int(input(\"Number\"))\nendwhile\nprint(total)</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Explain why a condition-controlled loop is used to check a password, not a count-controlled loop.",
+    "ms": [
+     "You don't know how many attempts the user will need."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>while loop (Python)</h3><pre class=\"code-ex\">answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Ready? \")</pre></div><div><h3>do until (OCR reference language)</h3><pre class=\"code-ex\">do\n    answer = input(\"Ready?\")\nuntil answer == \"yes\"</pre></div></div>"
+ },
+ "programming/data-types": {
+  "p": [
+   "<b>Integer:</b> whole numbers, e.g. 42.",
+   "<b>Real</b> (or float): numbers with a decimal part, e.g. 3.75.",
+   "<b>Boolean:</b> only True or False.",
+   "<b>Character:</b> one letter, digit or symbol, e.g. \"A\".",
+   "<b>String:</b> a sequence of characters, e.g. \"Hello\".",
+   "Phone numbers are <b>strings</b>: they can start with 0 and you never do maths with them."
+  ],
+  "k": [
+   [
+    "Data type",
+    "The kind of data a value is, which decides what you can do with it."
+   ],
+   [
+    "Real",
+    "A number with a fractional (decimal) part. Also called float."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 5,
+    "q": "Give the most suitable data type for each item.<br>The number of students in a class<br>A person's height in metres<br>Whether a customer is a member<br>A postcode<br>The first letter of a surname",
+    "ms": [
+     "Integer",
+     "Real / float",
+     "Boolean",
+     "String",
+     "Character"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Explain why a phone number should be stored as a string, not an integer.",
+    "ms": [
+     "It can start with 0 (which an integer would lose) / it may contain spaces or + / no maths is done with it."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/casting": {
+  "p": [
+   "Casting means <b>changing a value from one data type to another</b>.",
+   "<span class=\"mono\">int(\"42\")</span> → 42, <span class=\"mono\">float(\"3.5\")</span> (or <span class=\"mono\">real</span>) → 3.5, <span class=\"mono\">str(42)</span> → \"42\".",
+   "<span class=\"mono\">input()</span> always gives a string, so cast it before doing maths.",
+   "Cast numbers to strings before joining them to text with <span class=\"mono\">+</span>."
+  ],
+  "k": [
+   [
+    "Casting",
+    "Converting a value from one data type to another."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "This code causes an error. Explain why, and how to fix it.<pre class=\"code-ex\">age = input(\"Age\")\nprint(age + 1)</pre>",
+    "ms": [
+     "age is a string, so you can't add a number to it.",
+     "Cast it: age = int(input(\"Age\"))."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State the output of each line.<br><span class=\"mono\">print(str(5) + str(5))</span><br><span class=\"mono\">print(int(\"5\") + int(\"5\"))</span>",
+    "ms": [
+     "55",
+     "10"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "programming/string-manipulation": {
+  "p": [
+   "<b>Concatenation</b> joins strings with <span class=\"mono\">+</span>: \"Comp\" + \"uter\" → \"Computer\".",
+   "Characters are numbered from <b>0</b>.",
+   "<b>Length:</b> <span class=\"mono\">word.length</span> (Python <span class=\"mono\">len(word)</span>).",
+   "<b>Slicing:</b> <span class=\"mono\">word.substring(start, howMany)</span>, <span class=\"mono\">word.left(n)</span>, <span class=\"mono\">word.right(n)</span>.",
+   "<b>Case:</b> <span class=\"mono\">word.upper</span> and <span class=\"mono\">word.lower</span>."
+  ],
+  "k": [
+   [
+    "Concatenation",
+    "Joining two or more strings together."
+   ],
+   [
+    "Substring",
+    "Part of a string, e.g. the first three characters."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "<span class=\"mono\">name = \"Jessica\"</span>. State the output of:<br><span class=\"mono\">print(name.substring(0, 3))</span><br><span class=\"mono\">print(name.length)</span>",
+    "ms": [
+     "Jes",
+     "7"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "A username is the first 3 letters of the first name followed by the last 3 letters of the surname. For Amir Khan it is <span class=\"mono\">Amihan</span>.<br>Write an algorithm that inputs a first name and surname and outputs the username.",
+    "ms": [
+     "Input both names.",
+     "Take the first 3 letters of the first name and last 3 of the surname.",
+     "Concatenate them and output.",
+     "Example:<pre class=\"code-ex\">first = input(\"First name\")\nlast = input(\"Surname\")\nuser = first.left(3) + last.right(3)\nprint(user)</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>word = \"Computer\"</th><th>OCR reference language</th><th>Python</th><th>Result</th></tr><tr><td>Length</td><td><span class=\"mono\">word.length</span></td><td><span class=\"mono\">len(word)</span></td><td>8</td></tr><tr><td>First 4</td><td><span class=\"mono\">word.substring(0, 4)</span></td><td><span class=\"mono\">word[0:4]</span></td><td>Comp</td></tr><tr><td>Left 3</td><td><span class=\"mono\">word.left(3)</span></td><td><span class=\"mono\">word[:3]</span></td><td>Com</td></tr><tr><td>Right 3</td><td><span class=\"mono\">word.right(3)</span></td><td><span class=\"mono\">word[-3:]</span></td><td>ter</td></tr><tr><td>Capitals</td><td><span class=\"mono\">word.upper</span></td><td><span class=\"mono\">word.upper()</span></td><td>COMPUTER</td></tr></table></figure>"
+ },
+ "programming/file-handling": {
+  "p": [
+   "Files keep data <b>after the program closes</b>. Variables are lost when it ends.",
+   "Three steps: <b>open</b> the file, <b>read or write</b>, then <b>close</b> it.",
+   "<span class=\"mono\">readLine()</span> reads one line. <span class=\"mono\">writeLine()</span> writes one line.",
+   "<span class=\"mono\">endOfFile()</span> tells you when there's nothing left to read.",
+   "Always close the file, so the data is saved and other programs can use it."
+  ],
+  "k": [
+   [
+    "File handling",
+    "Reading data from and writing data to files stored on secondary storage."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a program should close a file when it has finished with it.",
+    "ms": [
+     "Makes sure the data is saved / written.",
+     "Frees the file so other programs / users can use it."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Write an algorithm that reads every line from a file called <span class=\"mono\">names.txt</span> and outputs each one.",
+    "ms": [
+     "Open names.txt.",
+     "Loop until end of file.",
+     "Read a line and output it inside the loop.",
+     "Close the file.",
+     "Example:<pre class=\"code-ex\">myFile = open(\"names.txt\")\nwhile NOT myFile.endOfFile()\n    print(myFile.readLine())\nendwhile\nmyFile.close()</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> reason to store high scores in a file instead of a variable.",
+    "ms": [
+     "The scores are kept after the program closes / when the computer is turned off."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Writing (Python)</h3><pre class=\"code-ex\">f = open(\"scores.txt\", \"a\")\nf.write(\"Ali,12\\n\")\nf.close()</pre></div><div><h3>Writing (OCR reference language)</h3><pre class=\"code-ex\">myFile = open(\"scores.txt\")\nmyFile.writeLine(\"Ali,12\")\nmyFile.close()</pre></div></div>"
+ },
+ "programming/records": {
+  "p": [
+   "A <b>record</b> stores all the data about <b>one thing</b>, like one row in a table.",
+   "Each piece of data in a record is a <b>field</b>, like a column in a table.",
+   "Fields can be different data types, e.g. a name (string) and an age (integer).",
+   "A <b>table</b> is a collection of records with the same fields.",
+   "Records can be searched with <b>SQL</b>."
+  ],
+  "k": [
+   [
+    "Record",
+    "A group of related fields about one item, like one row in a table."
+   ],
+   [
+    "Field",
+    "One piece of data in a record, like one column in a table."
+   ],
+   [
+    "Table",
+    "A set of records that all have the same fields."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "State the difference between a <b>field</b> and a <b>record</b>.",
+    "ms": [
+     "A field is one item of data / a column.",
+     "A record is all the data about one thing / a row."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Look at the table below. State how many records and how many fields it has.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>PetID</th><th>Name</th><th>Type</th><th>Age</th></tr><tr><td>1</td><td>Bella</td><td>Dog</td><td>4</td></tr><tr><td>2</td><td>Milo</td><td>Cat</td><td>2</td></tr><tr><td>3</td><td>Coco</td><td>Rabbit</td><td>1</td></tr><tr><td>4</td><td>Max</td><td>Dog</td><td>7</td></tr><tr><td>5</td><td>Luna</td><td>Cat</td><td>5</td></tr></table></figure>",
+    "ms": [
+     "5 records",
+     "4 fields"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>PetID</th><th>Name</th><th>Type</th><th>Age</th></tr><tr><td>1</td><td>Bella</td><td>Dog</td><td>4</td></tr><tr><td>2</td><td>Milo</td><td>Cat</td><td>2</td></tr><tr><td>3</td><td>Coco</td><td>Rabbit</td><td>1</td></tr><tr><td>4</td><td>Max</td><td>Dog</td><td>7</td></tr><tr><td>5</td><td>Luna</td><td>Cat</td><td>5</td></tr></table></figure>"
+ },
+ "programming/sql": {
+  "p": [
+   "SQL is used to <b>search a database</b>.",
+   "<b>SELECT</b> which fields to show. <b>FROM</b> which table. <b>WHERE</b> the condition.",
+   "<span class=\"mono\">SELECT *</span> shows every field.",
+   "Join conditions with <b>AND</b> and <b>OR</b>.",
+   "<b>LIKE</b> with <b>%</b> finds patterns: <span class=\"mono\">WHERE Name LIKE \"M%\"</span> finds names starting with M."
+  ],
+  "k": [
+   [
+    "SQL",
+    "Structured Query Language: a language for searching and managing databases."
+   ],
+   [
+    "Query",
+    "A request to find data in a database."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Using the Pets table below, write an SQL statement to show the names of all the dogs.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>PetID</th><th>Name</th><th>Type</th><th>Age</th></tr><tr><td>1</td><td>Bella</td><td>Dog</td><td>4</td></tr><tr><td>2</td><td>Milo</td><td>Cat</td><td>2</td></tr><tr><td>3</td><td>Coco</td><td>Rabbit</td><td>1</td></tr><tr><td>4</td><td>Max</td><td>Dog</td><td>7</td></tr><tr><td>5</td><td>Luna</td><td>Cat</td><td>5</td></tr></table></figure>",
+    "ms": [
+     "SELECT Name",
+     "FROM Pets",
+     "WHERE Type = \"Dog\"",
+     "Example:<pre class=\"code-ex\">SELECT Name\nFROM Pets\nWHERE Type = \"Dog\"</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State the results of this query on the Pets table.<pre class=\"code-ex\">SELECT Name, Age\nFROM Pets\nWHERE Age &gt; 4</pre>",
+    "ms": [
+     "Max, 7",
+     "Luna, 5"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Write an SQL statement to show the name and type of every cat older than 3.",
+    "ms": [
+     "SELECT Name, Type",
+     "FROM Pets",
+     "WHERE Type = \"Cat\" AND Age &gt; 3"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<p><b>Example table:</b> Pets</p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>PetID</th><th>Name</th><th>Type</th><th>Age</th></tr><tr><td>1</td><td>Bella</td><td>Dog</td><td>4</td></tr><tr><td>2</td><td>Milo</td><td>Cat</td><td>2</td></tr><tr><td>3</td><td>Coco</td><td>Rabbit</td><td>1</td></tr><tr><td>4</td><td>Max</td><td>Dog</td><td>7</td></tr><tr><td>5</td><td>Luna</td><td>Cat</td><td>5</td></tr></table></figure><pre class=\"code-ex\">SELECT Name, Age\nFROM Pets\nWHERE Type = \"Cat\"\n\n→ Milo 2, Luna 5</pre>"
+ },
+ "programming/arrays": {
+  "p": [
+   "An array stores <b>many values under one name</b>, usually all the same data type.",
+   "Each value has an <b>index</b>. The first index is <b>0</b>.",
+   "<span class=\"mono\">scores[2]</span> means the third item.",
+   "In the OCR reference language arrays have a fixed size: <span class=\"mono\">array scores[5]</span>.",
+   "Use a <b>for loop</b> to go through every item."
+  ],
+  "k": [
+   [
+    "Array",
+    "A data structure that stores several values of the same type under one name."
+   ],
+   [
+    "Index",
+    "The number of an item's position in an array, starting at 0."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "<span class=\"mono\">colours = [\"red\", \"green\", \"blue\", \"pink\"]</span>. State the value of <span class=\"mono\">colours[2]</span>.",
+    "ms": [
+     "\"blue\""
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "The array <span class=\"mono\">scores</span> holds 10 integers. Write an algorithm that adds them all up and outputs the total.",
+    "ms": [
+     "Total set to 0.",
+     "Loop through all 10 items (index 0 to 9).",
+     "Add each item to the total.",
+     "Output the total after the loop.",
+     "Example:<pre class=\"code-ex\">total = 0\nfor i = 0 to 9\n    total = total + scores[i]\nnext i\nprint(total)</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> reasons for using an array instead of 10 separate variables.",
+    "ms": [
+     "Less code to write.",
+     "Can use a loop to process every item.",
+     "Easier to find / sort / search the data.",
+     "Data is grouped under one name."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "programming/2d-arrays": {
+  "p": [
+   "A 2D array is like a <b>table</b> or grid, with rows and columns.",
+   "You need <b>two indexes</b> to find an item: <span class=\"mono\">scores[1, 2]</span>. In Python, <span class=\"mono\">scores[1][2]</span>.",
+   "Both indexes start at 0. The question will say which index is the row and which is the column.",
+   "Use a loop inside a loop (nesting) to visit every item."
+  ],
+  "k": [
+   [
+    "2D array",
+    "An array with rows and columns, like a table. Each item needs two indexes."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "The 2D array <span class=\"mono\">scores</span> is shown below. The first index is the student, the second is the test.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th></th><th>Test 0</th><th>Test 1</th><th>Test 2</th><th>Test 3</th></tr><tr><td>Student 0</td><td>12</td><td>15</td><td>9</td><td>18</td></tr><tr><td>Student 1</td><td>7</td><td>14</td><td>20</td><td>11</td></tr><tr><td>Student 2</td><td>16</td><td>10</td><td>13</td><td>19</td></tr></table></figure>State the value of <span class=\"mono\">scores[1, 2]</span> and <span class=\"mono\">scores[2, 0]</span>.",
+    "ms": [
+     "20",
+     "16"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Write an algorithm that outputs the total of all of student 2's test scores in the array above.",
+    "ms": [
+     "Loop through tests 0 to 3.",
+     "Add scores[2, test] to a total.",
+     "Output the total (58).",
+     "Example:<pre class=\"code-ex\">total = 0\nfor t = 0 to 3\n    total = total + scores[2, t]\nnext t\nprint(total)</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th></th><th>Test 0</th><th>Test 1</th><th>Test 2</th><th>Test 3</th></tr><tr><td>Student 0</td><td>12</td><td>15</td><td>9</td><td>18</td></tr><tr><td>Student 1</td><td>7</td><td>14</td><td>20</td><td>11</td></tr><tr><td>Student 2</td><td>16</td><td>10</td><td>13</td><td>19</td></tr></table></figure><p class=\"muted\">scores[1, 2] is student 1, test 2: the value 20.</p>"
+ },
+ "programming/procedures": {
+  "p": [
+   "A procedure is a <b>named block of code</b> that does a task. You run it by <b>calling</b> its name.",
+   "Values can be passed in using <b>parameters</b>.",
+   "A procedure <b>doesn't return</b> a value. (A function does.)",
+   "Sub programs mean you write code once and reuse it, which makes programs shorter and easier to test."
+  ],
+  "k": [
+   [
+    "Procedure",
+    "A sub program that carries out a task and does not return a value."
+   ],
+   [
+    "Parameter",
+    "A variable in a sub program's definition that receives a value when it's called."
+   ],
+   [
+    "Argument",
+    "The actual value passed in when a sub program is called."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Write a procedure called <span class=\"mono\">stars</span> that takes a number and outputs that many <span class=\"mono\">*</span> symbols, one per line.",
+    "ms": [
+     "procedure stars(n) … endprocedure",
+     "Loop n times.",
+     "Output * inside the loop.",
+     "Example:<pre class=\"code-ex\">procedure stars(n)\n    for i = 1 to n\n        print(\"*\")\n    next i\nendprocedure</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> benefits of using sub programs.",
+    "ms": [
+     "Code can be reused / no need to repeat code.",
+     "Easier to test each part.",
+     "Easier to read / maintain.",
+     "Different programmers can work on different sub programs."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">def greet(name):\n    print(\"Hello \" + name)\n\ngreet(\"Sam\")</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">procedure greet(name)\n    print(\"Hello \" + name)\nendprocedure\n\ngreet(\"Sam\")</pre></div></div>"
+ },
+ "programming/functions": {
+  "p": [
+   "A function is a sub program that <b>returns a value</b> to the code that called it.",
+   "Use <span class=\"mono\">return</span> to send the value back.",
+   "The returned value is usually stored in a variable or output: <span class=\"mono\">a = area(3, 4)</span>.",
+   "<span class=\"mono\">input()</span>, <span class=\"mono\">len()</span> and <span class=\"mono\">int()</span> are built-in functions."
+  ],
+  "k": [
+   [
+    "Function",
+    "A sub program that returns a value."
+   ],
+   [
+    "Return value",
+    "The value a function sends back to where it was called."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the difference between a function and a procedure.",
+    "ms": [
+     "A function returns a value; a procedure doesn't."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Write a function called <span class=\"mono\">toFahrenheit</span> that takes a temperature in Celsius and returns it in Fahrenheit. (F = C × 9 ÷ 5 + 32)",
+    "ms": [
+     "Function with one parameter.",
+     "Correct calculation.",
+     "Returns the result.",
+     "Example:<pre class=\"code-ex\">function toFahrenheit(c)\n    return c * 9 / 5 + 32\nendfunction</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State what this code outputs.<pre class=\"code-ex\">function double(n)\n    return n * 2\nendfunction\n\nprint(double(double(3)))</pre>",
+    "ms": [
+     "12"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">def area(w, h):\n    return w * h\n\na = area(3, 4)\nprint(a)</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">function area(w, h)\n    return w * h\nendfunction\n\na = area(3, 4)\nprint(a)</pre></div></div>"
+ },
+ "programming/local-and-global": {
+  "p": [
+   "A <b>local</b> variable is made inside a sub program. It only exists while that sub program runs.",
+   "A <b>global</b> variable is made in the main program and can be used anywhere.",
+   "OCR reference language: <span class=\"mono\">global score = 0</span>.",
+   "Local variables are safer: other parts of the program can't change them by mistake, and the same name can be reused in different sub programs."
+  ],
+  "k": [
+   [
+    "Local variable",
+    "A variable that can only be used inside the sub program where it was declared."
+   ],
+   [
+    "Global variable",
+    "A variable that can be used anywhere in the program."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain the difference between a local and a global variable.",
+    "ms": [
+     "A local variable can only be used in the sub program it was made in.",
+     "A global variable can be used anywhere in the program."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> reasons why programmers prefer local variables.",
+    "ms": [
+     "Can't be changed by mistake by other parts of the program.",
+     "The same name can be used in different sub programs.",
+     "Memory is freed when the sub program ends.",
+     "Sub programs are easier to reuse / test on their own."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "programming/random-numbers": {
+  "p": [
+   "Programs can make random numbers for games, quizzes and simulations.",
+   "OCR reference language: <span class=\"mono\">random(1, 6)</span> gives a whole number from 1 to 6, like a dice.",
+   "Python: <span class=\"mono\">import random</span> then <span class=\"mono\">random.randint(1, 6)</span>. Both ends are included.",
+   "Each time the program runs, the number will probably be different."
+  ],
+  "k": [
+   [
+    "Random number",
+    "A number picked by chance from a range."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Write a program that simulates rolling two dice and outputs the total.",
+    "ms": [
+     "Two random numbers from 1 to 6.",
+     "Add them together.",
+     "Output the total.",
+     "Example:<pre class=\"code-ex\">d1 = random(1, 6)\nd2 = random(1, 6)\nprint(d1 + d2)</pre>"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 5,
+    "q": "Write a guessing game. The program picks a random number from 1 to 100. The user keeps guessing until they get it right. After each wrong guess it says Higher or Lower. At the end it outputs how many guesses they took.",
+    "ms": [
+     "Random number from 1 to 100.",
+     "Loop until the guess is correct.",
+     "Input a guess (as an integer) inside the loop.",
+     "Output Higher / Lower correctly.",
+     "Count the guesses and output the count at the end.",
+     "Example:<pre class=\"code-ex\">target = random(1, 100)\nguesses = 0\ndo\n    guess = int(input(\"Guess\"))\n    guesses = guesses + 1\n    if guess &lt; target then\n        print(\"Higher\")\n    elseif guess &gt; target then\n        print(\"Lower\")\n    endif\nuntil guess == target\nprint(\"Got it in \" + str(guesses))</pre>"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">import random\nroll = random.randint(1, 6)\nprint(roll)</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">roll = random(1, 6)\nprint(roll)</pre></div></div>"
+ }
+}

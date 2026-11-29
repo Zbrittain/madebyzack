@@ -1,0 +1,346 @@
+{
+ "impacts/ethical-issues": {
+  "p": [
+   "Ethical issues are about <b>what is right or wrong</b>, even if it is legal.",
+   "Examples: automation replacing jobs; AI making decisions about people; collecting data on people without them knowing; self-driving cars deciding who to protect in a crash.",
+   "Ask: who benefits, and who could be harmed?"
+  ],
+  "k": [
+   [
+    "Ethics",
+    "Moral principles about what is right and wrong."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "A company is replacing call centre staff with an AI chatbot. Discuss the ethical issues.",
+    "ms": [
+     "Staff lose their jobs / need retraining.",
+     "Customers may get faster answers, 24/7.",
+     "Is it fair to replace people to save money?",
+     "Customers may not know they're talking to AI / AI may give wrong answers."
+    ],
+    "guide": "Max 4, must be balanced"
+   }
+  ],
+  "x": ""
+ },
+ "impacts/legal-issues": {
+  "p": [
+   "Legal issues are about <b>breaking the law</b> using technology.",
+   "Examples: hacking, spreading malware, copying software or music illegally, misusing personal data.",
+   "The laws for the exam are the <b>Data Protection Act 2018</b>, <b>Computer Misuse Act 1990</b> and <b>Copyright, Designs and Patents Act 1988</b>.",
+   "Technology often changes faster than the law, and laws differ between countries."
+  ],
+  "k": [],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why it can be hard to stop crimes committed using the internet.",
+    "ms": [
+     "Criminals may be in another country with different laws…",
+     "…/ technology changes faster than laws are made."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "impacts/cultural-issues": {
+  "p": [
+   "Cultural issues are about <b>how technology changes the way people live</b>.",
+   "Examples: social media changing how we communicate; working from home; online shopping replacing high streets.",
+   "The <b>digital divide</b>: some people (e.g. older, poorer or rural) have less access to technology and the internet, so they miss out.",
+   "Technology can also help: video calls with family abroad, accessibility tools."
+  ],
+  "k": [
+   [
+    "Digital divide",
+    "The gap between people who have access to technology and those who don't."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain what is meant by the digital divide.",
+    "ms": [
+     "The gap between people who have access to technology / the internet and those who don't…",
+     "…e.g. due to cost, location or age."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> ways social media has changed how people communicate.",
+    "ms": [
+     "Instant communication worldwide.",
+     "Sharing photos / updates publicly.",
+     "Less face-to-face contact.",
+     "Cyberbullying / pressure."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "impacts/environmental-issues": {
+  "p": [
+   "<b>Negative:</b> devices use energy; data centres use huge amounts of electricity and water for cooling.",
+   "<b>Negative:</b> making devices uses rare metals that must be mined.",
+   "<b>Negative:</b> e-waste: old devices are thrown away, often shipped abroad, and can release toxic chemicals.",
+   "<b>Positive:</b> less paper, less travel (video calls, online shopping), smart heating saving energy, monitoring climate change."
+  ],
+  "k": [
+   [
+    "E-waste",
+    "Electronic devices that have been thrown away."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Discuss the environmental impact of people replacing their smartphones every year.",
+    "ms": [
+     "More e-waste, which can be toxic.",
+     "Mining for rare materials.",
+     "Energy used in manufacturing / shipping.",
+     "Old phones can be recycled / reused / donated."
+    ],
+    "guide": "Max 4"
+   }
+  ],
+  "x": ""
+ },
+ "impacts/privacy-issues": {
+  "p": [
+   "Privacy is about <b>who can see and use your personal data</b>.",
+   "Websites and apps track what you do, collect location data and build profiles for advertising.",
+   "CCTV and facial recognition can track people in public.",
+   "Data can be leaked in hacks, or sold to other companies.",
+   "Some argue tracking keeps people safe, e.g. catching criminals."
+  ],
+  "k": [
+   [
+    "Personal data",
+    "Information that can identify a living person."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "A city plans to use facial recognition cameras in shopping centres. Discuss the privacy issues.",
+    "ms": [
+     "People are tracked without consent.",
+     "Data could be hacked / misused.",
+     "Could help catch criminals / find missing people.",
+     "Errors could wrongly identify innocent people."
+    ],
+    "guide": "Max 4, balanced"
+   }
+  ],
+  "x": ""
+ },
+ "impacts/data-protection-act": {
+  "p": [
+   "The Data Protection Act 2018 controls <b>how organisations use personal data</b>.",
+   "Data must be: used fairly and lawfully; used only for the stated purpose; adequate and not excessive; accurate and up to date; not kept longer than needed; kept secure.",
+   "People have the right to <b>see the data</b> held about them, and to have it corrected.",
+   "Organisations can be fined for breaking it."
+  ],
+  "k": [
+   [
+    "Data subject",
+    "The person the data is about."
+   ],
+   [
+    "Data controller",
+    "The organisation that decides how personal data is used."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "State <b>two</b> principles of the Data Protection Act 2018.",
+    "ms": [
+     "Used fairly and lawfully.",
+     "Only used for its stated purpose.",
+     "Accurate and up to date.",
+     "Not kept longer than necessary.",
+     "Kept secure.",
+     "Not excessive."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> right a person has under the Data Protection Act.",
+    "ms": [
+     "To see the data held about them / to have it corrected / deleted."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "impacts/computer-misuse-act": {
+  "p": [
+   "The Computer Misuse Act 1990 makes three things illegal:",
+   "1. <b>Unauthorised access</b> to computer material (e.g. guessing someone's password and logging in).",
+   "2. Unauthorised access <b>with intent to commit further crimes</b> (e.g. logging in to steal money).",
+   "3. <b>Unauthorised modification</b> of data (e.g. deleting files, spreading malware)."
+  ],
+  "k": [
+   [
+    "Unauthorised access",
+    "Using a computer system without permission."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "State the <b>three</b> offences under the Computer Misuse Act 1990.",
+    "ms": [
+     "Unauthorised access to computer material.",
+     "Unauthorised access with intent to commit further offences.",
+     "Unauthorised modification of computer material."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "A student logs into a friend's account without permission just to look. Has the Computer Misuse Act been broken?",
+    "ms": [
+     "Yes: unauthorised access."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "impacts/copyright-act": {
+  "p": [
+   "The Copyright, Designs and Patents Act 1988 <b>protects people's original work</b> from being copied without permission.",
+   "It covers software, music, films, images, books and designs.",
+   "It is illegal to copy, share or sell copyrighted work without permission, e.g. pirating games.",
+   "Copyright applies automatically. You don't have to register it."
+  ],
+  "k": [
+   [
+    "Copyright",
+    "The legal right of a creator to control how their work is copied and used."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> actions that would break the Copyright, Designs and Patents Act.",
+    "ms": [
+     "Copying software without a licence.",
+     "Sharing / downloading pirated music or films.",
+     "Using someone's images without permission.",
+     "Selling copies of someone else's work."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "impacts/software-licences": {
+  "p": [
+   "A software licence is a <b>legal agreement</b> that says how software can be used.",
+   "It protects the creator's work, and may limit how many devices it can be installed on.",
+   "The two types for the exam are <b>open source</b> and <b>proprietary</b>."
+  ],
+  "k": [
+   [
+    "Software licence",
+    "A legal agreement setting out how software may be used and shared."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the purpose of a software licence.",
+    "ms": [
+     "To set out how software can legally be used / protect the creator's rights."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "impacts/open-source-vs-proprietary": {
+  "p": [
+   "<b>Open source:</b> the source code is available; users can see, change and share it. Usually free. Support comes from the community.",
+   "<b>Proprietary:</b> the source code is hidden; it can't be changed. Usually paid for, often off-the-shelf. Comes with official support and updates.",
+   "Examples: Linux, LibreOffice (open source); Windows, Microsoft Office (proprietary).",
+   "Recommend based on the scenario: budget, need to customise, need for support."
+  ],
+  "k": [
+   [
+    "Open source",
+    "Software whose source code is freely available to view and change."
+   ],
+   [
+    "Proprietary",
+    "Software whose source code is hidden and which usually must be paid for."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "A small charity with very little money needs office software. Recommend open source or proprietary, and justify your answer.",
+    "ms": [
+     "Open source (no mark on its own).",
+     "Usually free, which suits a small budget.",
+     "Can be adapted to their needs.",
+     "Community support available.",
+     "But may lack official support / training."
+    ],
+    "guide": "Max 4"
+   },
+   {
+    "marks": 2,
+    "q": "Describe <b>two</b> features of proprietary software.",
+    "ms": [
+     "Source code is hidden / can't be changed.",
+     "Usually paid for.",
+     "Official support / regular updates.",
+     "Licence limits use / copying."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "impacts/discussing-impacts": {
+  "p": [
+   "Long questions (often 8 marks) ask you to <b>discuss</b> the impact of a technology.",
+   "Cover the areas the question names, e.g. ethical, legal, cultural, environmental, privacy.",
+   "For each point: <b>make a point → explain it → give the other side</b>.",
+   "Use the scenario in the question, not general facts.",
+   "Finish with a short <b>conclusion</b>: overall, is it positive or negative, and why?"
+  ],
+  "k": [
+   [
+    "Discuss",
+    "Look at both sides of an issue and reach a conclusion."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 8,
+    "q": "A school plans to give every student a tablet and stop using paper textbooks.<br>Discuss the impact of this decision. Consider ethical, environmental and cultural issues.",
+    "ms": [
+     "Ethical: students without home internet may be disadvantaged; tracking of student use; is it fair to make families responsible for damage?",
+     "Environmental: less paper; but manufacturing, energy use and e-waste from tablets.",
+     "Cultural: more digital skills; less handwriting; distraction; changes how students study and communicate.",
+     "Conclusion weighing up benefits and drawbacks."
+    ],
+    "guide": "Levels: 7 to 8 thorough, balanced, all areas, conclusion; 4 to 6 good points on most areas; 1 to 3 basic points."
+   }
+  ],
+  "x": ""
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "boolean-logic/and-gate": {
+  "p": [
+   "An AND gate has two inputs and one output.",
+   "The output is 1 <b>only when both inputs are 1</b>.",
+   "Its symbol is a D shape.",
+   "Real life: a car starts only if the key is turned AND the brake is pressed."
+  ],
+  "k": [
+   [
+    "AND gate",
+    "A logic gate that outputs 1 only if both inputs are 1."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the output of an AND gate when A = 1 and B = 0.",
+    "ms": [
+     "0"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "A machine only runs when the guard is closed (G) AND the start button is pressed (S). Complete the truth table for the output R.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>G</th><th>S</th><th>R</th></tr><tr><td>0</td><td>0</td><td>?</td></tr><tr><td>0</td><td>1</td><td>?</td></tr><tr><td>1</td><td>0</td><td>?</td></tr><tr><td>1</td><td>1</td><td>?</td></tr></table></figure>",
+    "ms": [
+     "R is 0, 0, 0 …",
+     "… and 1 only when G = 1 and S = 1."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 190 100\" style=\"max-width:200px\" role=\"img\" aria-label=\"AND gate with inputs A and B and output Q\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"35\" x2=\"50\" y2=\"35\"/><line x1=\"16\" y1=\"65\" x2=\"50\" y2=\"65\"/><line x1=\"115\" y1=\"50\" x2=\"170\" y2=\"50\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 20 H85 A30 30 0 0 1 85 80 H50 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"40\">A</text><text x=\"2\" y=\"70\">B</text><text x=\"176\" y=\"55\">Q</text></g></svg></figure><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>A AND B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></figure>"
+ },
+ "boolean-logic/or-gate": {
+  "p": [
+   "An OR gate has two inputs and one output.",
+   "The output is 1 when <b>at least one</b> input is 1.",
+   "The only time the output is 0 is when both inputs are 0.",
+   "Real life: a light comes on if the switch is pressed OR a motion sensor is triggered."
+  ],
+  "k": [
+   [
+    "OR gate",
+    "A logic gate that outputs 1 if either or both inputs are 1."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the only input combination that makes an OR gate output 0.",
+    "ms": [
+     "A = 0 and B = 0 (both inputs 0)."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Draw the symbol for an OR gate, and label its inputs and output.",
+    "ms": [
+     "Correct curved / shield shape.",
+     "Two inputs and one output labelled."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 190 100\" style=\"max-width:200px\" role=\"img\" aria-label=\"OR gate with inputs A and B and output Q\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"35\" x2=\"56\" y2=\"35\"/><line x1=\"16\" y1=\"65\" x2=\"56\" y2=\"65\"/><line x1=\"125\" y1=\"50\" x2=\"170\" y2=\"50\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M48 20 Q120 20 125 50 Q120 80 48 80 Q68 50 48 20 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"40\">A</text><text x=\"2\" y=\"70\">B</text><text x=\"176\" y=\"55\">Q</text></g></svg></figure><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>A OR B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></figure>"
+ },
+ "boolean-logic/not-gate": {
+  "p": [
+   "A NOT gate has <b>one</b> input and one output.",
+   "It <b>flips</b> the input: 1 becomes 0, and 0 becomes 1.",
+   "Its symbol is a triangle with a small circle on the end.",
+   "Real life: a heater is on when the room is NOT warm."
+  ],
+  "k": [
+   [
+    "NOT gate",
+    "A logic gate with one input that outputs the opposite value."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State how many inputs a NOT gate has.",
+    "ms": [
+     "1"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State the output of each expression.<br><span class=\"mono\">NOT 0</span><br><span class=\"mono\">NOT (1 AND 1)</span>",
+    "ms": [
+     "1",
+     "0"
+    ],
+    "guide": ""
+   }
+  ],
+  "x": "<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 190 100\" style=\"max-width:200px\" role=\"img\" aria-label=\"NOT gate with input A and output Q\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"50\" x2=\"50\" y2=\"50\"/><line x1=\"112\" y1=\"50\" x2=\"170\" y2=\"50\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 25 L100 50 L50 75 Z\"/><circle cx=\"106\" cy=\"50\" r=\"6\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"55\">A</text><text x=\"176\" y=\"55\">Q</text></g></svg></figure><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>NOT A</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table></figure>"
+ },
+ "boolean-logic/truth-tables": {
+  "p": [
+   "A truth table shows <b>the output for every possible combination of inputs</b>.",
+   "1 means true (on) and 0 means false (off).",
+   "2 inputs give 4 rows. 3 inputs give 8 rows.",
+   "Count up in binary to get every combination: 000, 001, 010 … 111.",
+   "Add a column for each gate in the middle, then work out the final output."
+  ],
+  "k": [
+   [
+    "Truth table",
+    "A table showing the output of a logic circuit for every possible combination of inputs."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State how many rows a truth table needs for a circuit with 3 inputs (not counting the heading row).",
+    "ms": [
+     "8"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "Complete the truth table for <span class=\"mono\">P = NOT (A OR B)</span>.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>P</th></tr><tr><td>0</td><td>0</td><td>?</td></tr><tr><td>0</td><td>1</td><td>?</td></tr><tr><td>1</td><td>0</td><td>?</td></tr><tr><td>1</td><td>1</td><td>?</td></tr></table></figure>",
+    "ms": [
+     "1 when A = 0 and B = 0.",
+     "0 for 0,1 and 1,0.",
+     "0 for 1,1."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "boolean-logic/combining-gates": {
+  "p": [
+   "Gates can be joined so the output of one becomes the input of another.",
+   "Work through a diagram <b>from left to right</b>.",
+   "Write the expression with brackets to show what happens first, e.g. <span class=\"mono\">P = (A AND B) OR NOT C</span>.",
+   "In the truth table, add a column for each gate's output before the final column.",
+   "OCR will use up to 3 inputs and two levels of gates."
+  ],
+  "k": [
+   [
+    "Logic diagram",
+    "A drawing of logic gates joined together."
+   ],
+   [
+    "Logic expression",
+    "A circuit written in words or symbols, e.g. P = (A AND B) OR C."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Write the logic expression for this circuit.<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 340 125\" style=\"max-width:340px\" role=\"img\" aria-label=\"Logic circuit: A and B go into an AND gate. Its output and C go into an OR gate, which gives P.\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"35\" x2=\"50\" y2=\"35\"/><line x1=\"16\" y1=\"65\" x2=\"50\" y2=\"65\"/><path d=\"M115 50 H150 V65 H206\"/><line x1=\"16\" y1=\"95\" x2=\"206\" y2=\"95\"/><line x1=\"275\" y1=\"80\" x2=\"320\" y2=\"80\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 20 H85 A30 30 0 0 1 85 80 H50 Z\"/><path d=\"M198 50 Q270 50 275 80 Q270 110 198 110 Q218 80 198 50 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"40\">A</text><text x=\"2\" y=\"70\">B</text><text x=\"2\" y=\"100\">C</text><text x=\"326\" y=\"85\">P</text></g></svg></figure>",
+    "ms": [
+     "(A AND B)…",
+     "…OR C, so P = (A AND B) OR C"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Complete the truth table for <span class=\"mono\">P = (A OR B) AND NOT C</span>.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>C</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td><td>?</td></tr><tr><td>0</td><td>0</td><td>1</td><td>?</td></tr><tr><td>0</td><td>1</td><td>0</td><td>?</td></tr><tr><td>0</td><td>1</td><td>1</td><td>?</td></tr><tr><td>1</td><td>0</td><td>0</td><td>?</td></tr><tr><td>1</td><td>0</td><td>1</td><td>?</td></tr><tr><td>1</td><td>1</td><td>0</td><td>?</td></tr><tr><td>1</td><td>1</td><td>1</td><td>?</td></tr></table></figure>",
+    "ms": [
+     "P = 0, 0 for the first two rows.",
+     "P = 1, 0 for A = 0, B = 1.",
+     "P = 1, 0 for A = 1, B = 0.",
+     "P = 1, 0 for A = 1, B = 1."
+    ],
+    "guide": "1 mark per pair of rows"
+   }
+  ],
+  "x": "<p><b>Example:</b> <span class=\"mono\">P = (A AND B) OR NOT C</span></p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>NOT C</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table></figure>"
+ },
+ "boolean-logic/logic-problems": {
+  "p": [
+   "Exam questions describe a real situation and ask you to write the logic.",
+   "Look for the words <b>and</b>, <b>or</b> and <b>not</b> in the question.",
+   "Give each input a letter, e.g. D = door open, S = alarm set.",
+   "Example: an alarm sounds if the door is open AND the alarm is set: <span class=\"mono\">A = D AND S</span>."
+  ],
+  "k": [
+   [
+    "Logic expression",
+    "A way of writing a logic circuit using letters and AND, OR and NOT."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "A car's warning light (W) comes on when the engine is running (E) and the seatbelt is not fastened (B). Write a logic expression for W.",
+    "ms": [
+     "E AND …",
+     "… NOT B, so W = E AND NOT B"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 3,
+    "q": "A greenhouse fan (F) turns on when the system is switched on (S) and either the temperature is too high (T) or the humidity is too high (H). Write a logic expression for F.",
+    "ms": [
+     "T OR H",
+     "in brackets / done first…",
+     "… AND S, so F = S AND (T OR H)"
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Complete the truth table for <span class=\"mono\">W = E AND NOT B</span>.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>E</th><th>B</th><th>W</th></tr><tr><td>0</td><td>0</td><td>?</td></tr><tr><td>0</td><td>1</td><td>?</td></tr><tr><td>1</td><td>0</td><td>?</td></tr><tr><td>1</td><td>1</td><td>?</td></tr></table></figure>",
+    "ms": [
+     "W = 0 for both rows where E = 0.",
+     "W = 1 only when E = 1 and B = 0; 0 when E = 1 and B = 1."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}

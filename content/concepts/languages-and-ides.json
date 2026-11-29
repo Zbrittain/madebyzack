@@ -1,0 +1,173 @@
+{
+ "languages-and-ides/high-and-low-level": {
+  "p": [
+   "<b>High-level languages</b> (e.g. Python, Java) use English-like words. They are easier to read, write and debug.",
+   "One high-level line can turn into many machine code instructions.",
+   "High-level code can run on many types of computer, once translated.",
+   "<b>Low-level languages</b> are machine code (binary) and assembly language (short codes like ADD and LDA).",
+   "Low-level code works on one type of CPU only. It gives direct control of the hardware, and can be very fast and use little memory."
+  ],
+  "k": [
+   [
+    "High-level language",
+    "A language that uses English-like words and must be translated before the CPU can run it."
+   ],
+   [
+    "Low-level language",
+    "Machine code or assembly language: close to the instructions the CPU understands."
+   ],
+   [
+    "Machine code",
+    "Binary instructions the CPU can run directly."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> reasons why most programmers write in high-level languages.",
+    "ms": [
+     "Easier to read / write / understand.",
+     "Easier to debug.",
+     "Code works on many types of computer / portable.",
+     "Quicker to write programs."
+    ],
+    "guide": "1 mark each, max 2"
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> reason a programmer might choose a low-level language.",
+    "ms": [
+     "Direct control of hardware / memory.",
+     "Programs can run faster / use less memory.",
+     "Needed for hardware such as embedded systems or device drivers."
+    ],
+    "guide": "2 marks: 1 for the reason, 1 for expanding it"
+   }
+  ],
+  "x": ""
+ },
+ "languages-and-ides/translators": {
+  "p": [
+   "The CPU can only run <b>machine code</b>.",
+   "Programs written in any other language must be <b>translated</b> into machine code first.",
+   "A <b>translator</b> is the program that does this.",
+   "The two you need to know are <b>compilers</b> and <b>interpreters</b>."
+  ],
+  "k": [
+   [
+    "Translator",
+    "A program that converts code into machine code."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a program written in a high-level language needs a translator.",
+    "ms": [
+     "The CPU / computer only understands machine code (binary)…",
+     "…so the code must be converted before it can run."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "languages-and-ides/compilers-and-interpreters": {
+  "p": [
+   "A <b>compiler</b> translates the <b>whole program at once</b> into an executable file.",
+   "The compiled file runs fast, doesn't need the compiler to run, and keeps the code hidden.",
+   "A compiler lists all the errors at the end, and nothing runs until they're fixed.",
+   "An <b>interpreter</b> translates and runs the code <b>one line at a time</b>.",
+   "It stops at the first error, which makes errors easy to find. But it runs slower and is needed every time the program runs."
+  ],
+  "k": [
+   [
+    "Compiler",
+    "A translator that converts the whole program into machine code at once, making an executable file."
+   ],
+   [
+    "Interpreter",
+    "A translator that converts and runs a program one line at a time."
+   ],
+   [
+    "Executable",
+    "A file of machine code that can run on its own."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Describe <b>two</b> differences between a compiler and an interpreter.",
+    "ms": [
+     "A compiler translates the whole program at once; an interpreter translates one line at a time.",
+     "A compiler makes an executable file; an interpreter doesn't.",
+     "A compiler reports all errors at the end; an interpreter stops at the first error.",
+     "Compiled code runs faster / doesn't need the translator to run; interpreted code needs the interpreter every time."
+    ],
+    "guide": "2 marks for each difference"
+   },
+   {
+    "marks": 2,
+    "q": "A company is selling a game. Explain why it should be compiled.",
+    "ms": [
+     "It makes an executable that runs without the translator / runs fast.",
+     "Users can't see / copy the source code."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why an interpreter is useful while a program is being written.",
+    "ms": [
+     "It stops at the line where the error is…",
+     "…so errors are easy to find and fix / you can test parts quickly."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "languages-and-ides/ide-tools": {
+  "p": [
+   "An IDE (integrated development environment) is a program for writing code, e.g. IDLE, Thonny or Visual Studio Code.",
+   "<b>Editor:</b> where you write code, with line numbers, colours for keywords, auto-indent and auto-complete.",
+   "<b>Error diagnostics:</b> shows where errors are, and has debugging tools like breakpoints and stepping through code.",
+   "<b>Run-time environment:</b> runs the program inside the IDE so you can see the output.",
+   "<b>Translator:</b> a built-in compiler or interpreter."
+  ],
+  "k": [
+   [
+    "IDE",
+    "Integrated development environment: software with tools to help write, test and debug programs."
+   ],
+   [
+    "Breakpoint",
+    "A point where the program pauses so you can check the values of variables."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "Describe <b>two</b> tools in an IDE that help a programmer find and fix errors.",
+    "ms": [
+     "Error diagnostics: highlight / show the line of an error and explain it.",
+     "Breakpoints: pause the program to check variable values.",
+     "Stepping: run one line at a time.",
+     "Variable watch: shows values of variables as the program runs.",
+     "Syntax highlighting: colours make mistakes easier to spot."
+    ],
+    "guide": "1 mark for each tool, 1 mark for each description"
+   },
+   {
+    "marks": 2,
+    "q": "Describe what the run-time environment in an IDE allows a programmer to do.",
+    "ms": [
+     "Run the program inside the IDE…",
+     "…and see the output / test it without a separate program."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}

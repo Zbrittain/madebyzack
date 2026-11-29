@@ -1,0 +1,422 @@
+{
+ "systems-architecture/what-the-cpu-does": {
+  "p": [
+   "The CPU (central processing unit) is the part of the computer that <b>processes data and instructions</b>.",
+   "Every program you run is a list of instructions. The CPU carries them out one after another.",
+   "It does this by repeating the <b>fetch-execute cycle</b>: fetch an instruction from memory, decode it, then execute it.",
+   "Modern CPUs repeat this cycle billions of times every second."
+  ],
+  "k": [
+   [
+    "CPU",
+    "Central processing unit. Processes data and instructions."
+   ],
+   [
+    "Instruction",
+    "A single step of a program, such as add two numbers."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the purpose of the CPU.",
+    "ms": [
+     "To process data and instructions."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Name the cycle the CPU repeats to run a program.",
+    "ms": [
+     "The fetch-execute cycle."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/von-neumann": {
+  "p": [
+   "Von Neumann architecture is a design for a computer where <b>programs and data are stored together in the same memory</b>.",
+   "The CPU fetches instructions and data from memory, one at a time.",
+   "It includes a control unit, an ALU, registers (including the PC, MAR, MDR and accumulator) and memory.",
+   "Almost all everyday computers use this design."
+  ],
+  "k": [
+   [
+    "Von Neumann architecture",
+    "A computer design where instructions and data are stored in the same memory."
+   ],
+   [
+    "Stored program",
+    "The idea that a program is held in memory while it runs."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the key feature of Von Neumann architecture.",
+    "ms": [
+     "Instructions (programs) and data…",
+     "…are stored together in the same memory."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 4,
+    "q": "Name <b>four</b> registers used in Von Neumann architecture.",
+    "ms": [
+     "Program counter (PC).",
+     "Memory address register (MAR).",
+     "Memory data register (MDR).",
+     "Accumulator (ACC)."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/alu-and-cu": {
+  "p": [
+   "The <b>ALU</b> (arithmetic logic unit) does calculations (+, −, ×, ÷) and logic operations (AND, OR, NOT, comparisons such as &gt; and =).",
+   "The <b>CU</b> (control unit) is in charge. It decodes instructions and sends control signals to the other parts of the computer.",
+   "The CU manages the fetch-execute cycle and controls the flow of data inside the CPU.",
+   "Results from the ALU are usually stored in the <b>accumulator</b>."
+  ],
+  "k": [
+   [
+    "ALU",
+    "Arithmetic logic unit. Does maths and logic."
+   ],
+   [
+    "Control unit",
+    "Decodes instructions and sends control signals."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Describe the purpose of the ALU.",
+    "ms": [
+     "Carries out arithmetic / calculations, e.g. addition.",
+     "Carries out logic operations / comparisons, e.g. AND, greater than."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State <b>two</b> things the control unit does.",
+    "ms": [
+     "Decodes instructions.",
+     "Sends control signals.",
+     "Manages the fetch-execute cycle.",
+     "Controls the flow of data in the CPU."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/registers": {
+  "p": [
+   "Registers are tiny, extremely fast storage locations inside the CPU. Each one holds a single value.",
+   "<b>Program counter (PC):</b> holds the address of the next instruction.",
+   "<b>Memory address register (MAR):</b> holds the address being read from or written to.",
+   "<b>Memory data register (MDR):</b> holds the data or instruction just fetched, or about to be written.",
+   "<b>Accumulator (ACC):</b> holds results of calculations from the ALU.",
+   "PC and MAR hold <b>addresses</b>. MDR and ACC hold <b>data</b>."
+  ],
+  "k": [
+   [
+    "Register",
+    "A tiny, very fast storage location in the CPU."
+   ],
+   [
+    "Address",
+    "Where something is stored in memory."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "Identify the register that holds the result of a calculation carried out by the ALU.",
+    "ms": [
+     "Accumulator."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "State whether each register holds an address or data: (a) MAR (b) MDR.",
+    "ms": [
+     "a) Address.",
+     "b) Data."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Describe the purpose of the program counter.",
+    "ms": [
+     "Holds the address of the next instruction to be fetched.",
+     "Is incremented after each fetch."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/cache": {
+  "p": [
+   "Cache is a small amount of <b>very fast memory</b> inside or very close to the CPU.",
+   "It stores copies of <b>frequently used data and instructions</b>, so the CPU doesn't have to wait for slower RAM.",
+   "Cache is faster than RAM but much smaller and more expensive.",
+   "A bigger cache usually means better performance, because more data can be kept close to the CPU.",
+   "Cache is often split into levels (L1, L2, L3). L1 is the smallest and fastest."
+  ],
+  "k": [
+   [
+    "Cache",
+    "Small, very fast memory that stores frequently used data and instructions for the CPU."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain why a CPU uses cache.",
+    "ms": [
+     "Cache is faster to access than RAM.",
+     "It stores frequently used data / instructions so the CPU waits less."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> differences between cache and RAM.",
+    "ms": [
+     "Cache is faster.",
+     "Cache is smaller.",
+     "Cache is more expensive per byte.",
+     "Cache is on / closer to the CPU."
+    ],
+    "guide": "1 mark each, max 2"
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/fetch-execute-cycle": {
+  "p": [
+   "<b>Fetch:</b> the address in the PC is copied to the MAR. The instruction at that address is copied from memory into the MDR. The PC goes up by 1.",
+   "<b>Decode:</b> the control unit works out what the instruction means.",
+   "<b>Execute:</b> the instruction is carried out, for example the ALU does a calculation and the result goes into the accumulator.",
+   "The cycle then repeats for the next instruction."
+  ],
+  "k": [
+   [
+    "Fetch",
+    "Get the next instruction from memory."
+   ],
+   [
+    "Decode",
+    "Work out what the instruction means."
+   ],
+   [
+    "Execute",
+    "Carry out the instruction."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 3,
+    "q": "Name the three stages of the fetch-execute cycle in order.",
+    "ms": [
+     "Fetch.",
+     "Decode.",
+     "Execute."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain why the program counter is incremented during the fetch stage.",
+    "ms": [
+     "So it holds the address of the next instruction…",
+     "…ready for the next cycle."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State which component decodes the instruction.",
+    "ms": [
+     "Control unit."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/clock-speed": {
+  "p": [
+   "Clock speed is the <b>number of fetch-execute cycles a CPU can carry out each second</b>.",
+   "It is measured in hertz (Hz). 1 GHz = 1 billion cycles per second.",
+   "A higher clock speed means more instructions can be processed each second, so programs run faster.",
+   "Higher clock speeds make the CPU hotter and use more power.",
+   "Some CPUs can be <b>overclocked</b> to run faster than intended, but this can cause overheating."
+  ],
+  "k": [
+   [
+    "Clock speed",
+    "How many fetch-execute cycles happen per second."
+   ],
+   [
+    "Gigahertz (GHz)",
+    "One billion cycles per second."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 1,
+    "q": "State the unit used to measure clock speed.",
+    "ms": [
+     "Hertz / GHz."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Explain how increasing the clock speed affects the performance of a CPU.",
+    "ms": [
+     "More fetch-execute cycles per second…",
+     "…so more instructions are processed / programs run faster."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "Give <b>one</b> disadvantage of a higher clock speed.",
+    "ms": [
+     "Produces more heat / uses more power / may need better cooling."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/cores": {
+  "p": [
+   "A core is a <b>processing unit</b> inside the CPU. Each core can fetch, decode and execute its own instructions.",
+   "A quad-core CPU has 4 cores, so it can process up to 4 instructions at the same time.",
+   "More cores help with <b>multitasking</b> and with programs designed to use many cores, such as video editing.",
+   "Doubling the cores does <b>not</b> double the speed. Some programs can't be split up, and cores sometimes have to wait for each other."
+  ],
+  "k": [
+   [
+    "Core",
+    "A processing unit in the CPU that can run instructions independently."
+   ],
+   [
+    "Multi-core",
+    "A CPU with more than one core."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Explain how having more cores can improve performance.",
+    "ms": [
+     "Each core can process instructions independently…",
+     "…so more instructions can be processed at the same time."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 2,
+    "q": "Give <b>one</b> reason why a quad-core CPU may not be twice as fast as a dual-core CPU.",
+    "ms": [
+     "Not all software is designed to use multiple cores / tasks can't always be split…",
+     "…so some cores may be idle / waiting."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/comparing-cpus": {
+  "p": [
+   "When comparing CPUs, look at all three characteristics together: <b>clock speed, cache size and number of cores</b>.",
+   "A high clock speed suits tasks that run on one core, like many games.",
+   "More cores suit tasks that can be split up, like video editing or running lots of programs.",
+   "A bigger cache helps all tasks, by reducing trips to RAM.",
+   "Other things also affect speed, such as the amount of RAM."
+  ],
+  "k": [
+   [
+    "Performance",
+    "How quickly a computer can carry out tasks."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 4,
+    "q": "<p>Compare these CPUs for a student who mainly browses the web and writes essays.</p><table class=\"tbl\" style=\"min-width:0\"><tr><th></th><th>CPU X</th><th>CPU Y</th></tr><tr><td>Clock speed</td><td>2.8 GHz</td><td>3.4 GHz</td></tr><tr><td>Cores</td><td>4</td><td>8</td></tr><tr><td>Cache</td><td>6 MB</td><td>16 MB</td></tr></table>",
+    "ms": [
+     "CPU Y has a higher clock speed, so more instructions per second.",
+     "CPU Y has more cores, so can multitask better.",
+     "CPU Y has a larger cache, so fewer accesses to RAM.",
+     "For browsing and essays, CPU X would be enough / Y may be unnecessary and more expensive."
+    ],
+    "guide": "Max 4. Credit a justified recommendation."
+   }
+  ],
+  "x": ""
+ },
+ "systems-architecture/embedded-systems": {
+  "p": [
+   "An embedded system is a <b>computer built into a larger device</b> to do <b>one dedicated job</b>.",
+   "Examples: washing machines, microwaves, car engine control units, traffic lights, smart thermostats, fitness trackers.",
+   "They are usually small, cheap, low-power and very reliable.",
+   "Their program is usually stored in <b>ROM</b> and rarely changes.",
+   "A general purpose computer, like a laptop, can run many different programs instead."
+  ],
+  "k": [
+   [
+    "Embedded system",
+    "A computer system built into a larger device, with a dedicated function."
+   ],
+   [
+    "General purpose computer",
+    "A computer that can do many different tasks, e.g. a laptop."
+   ]
+  ],
+  "q": [
+   {
+    "marks": 2,
+    "q": "Give <b>two</b> examples of embedded systems.",
+    "ms": [
+     "Any two valid examples, e.g. dishwasher, microwave, car ECU, smart TV remote, pacemaker."
+    ],
+    "guide": "1 mark each"
+   },
+   {
+    "marks": 2,
+    "q": "Explain why embedded systems are usually low power.",
+    "ms": [
+     "They often run on batteries / are always on…",
+     "…and only need to do one simple task, so need little processing power."
+    ],
+    "guide": ""
+   },
+   {
+    "marks": 1,
+    "q": "State where the program for an embedded system is usually stored.",
+    "ms": [
+     "ROM / flash memory."
+    ],
+    "guide": ""
+   }
+  ],
+  "x": ""
+ }
+}

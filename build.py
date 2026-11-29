@@ -13,6 +13,12 @@ PAGES = os.path.join(ROOT, "content", "pages")
 ACTS = DATA["activities"]
 QUESTIONS = json.load(open(os.path.join(ROOT, "content", "questions.json"), encoding="utf-8"))
 THEMES = DATA.get("themes", [])
+CONCEPTS = {}
+_cdir = os.path.join(ROOT, "content", "concepts")
+if os.path.isdir(_cdir):
+    for _f in sorted(os.listdir(_cdir)):
+        if _f.endswith(".json"):
+            CONCEPTS.update(json.load(open(os.path.join(_cdir, _f), encoding="utf-8")))
 THEME_OF = {code: th for th in THEMES for code in th["subtopics"]}
 e = html.escape
 
@@ -88,7 +94,9 @@ def toc(items, label="On this page"):
     return f'<nav class="toc" aria-label="{e(label)}"><p class="toc-h">{e(label)}</p><ol>{"".join(rows)}</ol>{key}</nav>'
 
 def exam_html(code):
-    qs = QUESTIONS.get(code, [])
+    return questions_html(QUESTIONS.get(code, []))
+
+def questions_html(qs, what="questions in the style of the OCR exam"):
     if not qs:
         return ""
     total = sum(q["marks"] for q in qs)
@@ -104,7 +112,7 @@ def exam_html(code):
 <div class="eq-q">{q["q"]}</div>
 <details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{ex}{guide}</details></div>''')
     return f'''<section class="exam" id="exam-practice"><h2>{icon("exam")}Exam practice</h2>
-<p class="muted">{len(qs)} questions in the style of the OCR exam, {total} marks in total. Try each one, then check the mark scheme.</p>
+<p class="muted">{len(qs)} {what if len(qs) != 1 else what.replace("questions", "question", 1)}, {total} mark{"s" if total != 1 else ""} in total. Try each one, then check the mark scheme.</p>
 {"".join(out)}</section>'''
 
 def sub_chunk(t, st, show_topic=False):
@@ -300,12 +308,27 @@ def build_concept(i, key):
     if c["needs"]:
         links = "".join(f'<li><a href="{url(ref(r, t["id"]))}">{e(where[ref(r, t["id"])][2]["title"])}</a></li>' for r in c["needs"])
         pre = f'<aside class="before"><h2>Before this page</h2><ul>{links}</ul></aside>'
+    data = CONCEPTS.get(key)
+    nav_items = []
     if os.path.exists(custom):
-        content = open(custom, encoding="utf-8").read()
+        content = f'<div id="learn">{open(custom, encoding="utf-8").read()}</div>'
+        nav_items.append(("learn", "Learn and try", "learn"))
+    elif data:
+        points = "".join(f"<li>{p}</li>" for p in data["p"])
+        content = f'''<section class="ov" id="learn"><h2>Key points</h2><ul class="keypoints">{points}</ul>{data.get("x", "")}</section>'''
+        nav_items.append(("learn", "Key points", "learn"))
     else:
         note = f'<p>{e(c["note"])}.</p>' if c["note"] else ""
         content = f"""<section class="step soon"><h2>This page is being written</h2>{note}
 <p>For now, the <a href="{ov_href}">{e(ov_label)}</a> section covers this.</p></section>"""
+    if data and data.get("k"):
+        terms = "".join(f"<div><dt>{e(a)}</dt><dd>{b}</dd></div>" for a, b in data["k"])
+        content += f'<section class="ov kw" id="key-words"><h2>Key words</h2><dl>{terms}</dl></section>'
+        nav_items.append(("key-words", "Key words", "learn"))
+    if data and data.get("q"):
+        content += questions_html(data["q"], "exam-style questions on this page")
+        nav_items.append(("exam-practice", "Exam practice", "exam"))
+    page_toc = toc(nav_items) if len(nav_items) > 1 else ""
     nav = '<nav class="pager">'
     nav += f'<a class="prev" href="{url(prev_k)}"><span class="muted small">Previous</span>{e(where[prev_k][2]["title"])}</a>' if prev_k else "<span></span>"
     nav += f'<a class="next" href="{url(next_k)}"><span class="muted small">Next</span>{e(where[next_k][2]["title"])}</a>' if next_k else "<span></span>"
@@ -314,7 +337,8 @@ def build_concept(i, key):
 <h1>{e(c["title"])}</h1>
 <a class="ovlink" href="{ov_href}">Read about this in the {e(ov_label)}<span aria-hidden="true"> →</span></a>
 {pre}
-{content}
+{page_toc}
+<div class="overview">{content}</div>
 {nav}"""
     write(url(key), page(c["title"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (st["code"], f'/gcse/{t["id"]}/{st["code"]}/'), (c["title"], None)]))
 
