@@ -340,7 +340,7 @@ def page(title, body, crumbs=(), desc="", nav=None):
 {crumb_html}
 {body}
 </main>
-<footer class="inner foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/gcse/">GCSE</a><a href="/search/">Search</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
+<footer class="inner foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/gcse/">GCSE</a><a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
 <script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 </body>
 </html>
@@ -578,10 +578,37 @@ def build_account():
 <section class="keep">
   <h2>What we keep about you</h2>
   <ol class="how">{keep_html}</ol>
+  <p><a href="/privacy/">Read the full privacy notice</a></p>
 </section>
 </div>"""
     write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account",
                             desc="Sign in to MadeByZack. No name or email is kept."))
+
+
+def build_privacy():
+    """Privacy notice (also the privacy policy link Google and Microsoft ask for)."""
+    body = """<h1>Privacy</h1>
+<p class="lede">MadeByZack is a free revision site for OCR GCSE Computer Science. You can use every page without signing in, and we don't use adverts or tracking cookies.</p>
+<h2>If you sign in</h2>
+<p>You can sign in with a Google or Microsoft account. We ask them only to confirm who is signing in. We don't ask for, receive or keep your name, email address or photo.</p>
+<p>We keep only:</p>
+<ul>
+<li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
+<li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
+<li><b>Whether you are a teacher</b>, if a teacher has unlocked teacher tools.</li>
+<li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
+</ul>
+<p>Later, things you do on the site (such as quiz scores or progress) may be saved with your nickname. These are never sold, shared or used for adverts.</p>
+<h2>Where it is kept</h2>
+<p>On Amazon Web Services in London, UK, encrypted. Your browser keeps a sign-in token so you stay signed in for up to 30 days, and your settings (like text size) stay on your device.</p>
+<h2>Deleting it</h2>
+<p>Go to <a href="/account/">Sign in</a> and choose <b>Delete my account</b>. It is removed straight away. You can also ask your teacher.</p>
+<h2>Settings and fonts</h2>
+<p>Settings such as text size are saved only on your device. The site's fonts come from Google Fonts.</p>
+<h2>Questions</h2>
+<p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
+<p class="muted">Last updated 29 November 2026.</p>"""
+    write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))
 
 
 def build_redirects():
@@ -607,6 +634,7 @@ def main():
         build_subtopic(i, t, st)
     build_redirects()
     build_account()
+    build_privacy()
     build_search()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
