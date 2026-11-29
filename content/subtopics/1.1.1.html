@@ -1,0 +1,48 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>What the CPU is for, and what happens at each stage of the fetch-execute cycle</li>
+    <li>What the ALU, control unit, cache and registers do</li>
+    <li>Von Neumann architecture, and the four registers: MAR, MDR, program counter and accumulator</li>
+    <li>Whether each register holds data or an address</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul>
+    <li>Exactly how data passes between registers at each stage of the cycle</li>
+  </ul></div>
+</div>
+
+<section class="ov"><h2>What the CPU does</h2>
+  <p>The CPU (central processing unit) <b>processes data and instructions</b>. It runs every program on the computer.</p>
+  <p>It does this by repeating the <b>fetch-execute cycle</b> billions of times a second.</p>
+</section>
+
+<section class="ov"><h2>Inside the CPU</h2>
+  <figure class="fig"><div class="cpu">
+    <div class="chip-box"><span class="lbl">CPU</span>
+      <div class="part"><b>Control unit (CU)</b>Sends signals to control what happens</div>
+      <div class="part"><b>ALU</b>Does maths and logic (+, −, AND, OR, comparisons)</div>
+      <div class="part" style="grid-column:1/-1"><b>Cache</b>Small, very fast memory for things the CPU uses a lot</div>
+      <div class="regs"><div>PC</div><div>MAR</div><div>MDR</div><div>ACC</div></div>
+    </div>
+    <div class="mem"><b>Main memory (RAM)</b><span class="muted small">Holds programs and data. Both are stored together.</span></div>
+  </div><figcaption>Von Neumann architecture: the CPU, with instructions and data stored together in memory.</figcaption></figure>
+</section>
+
+<section class="ov"><h2>The registers</h2>
+  <p>Registers are tiny, super-fast stores inside the CPU. Each one holds one thing.</p>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Register</th><th>What it holds</th><th>Data or address?</th></tr>
+    <tr><td><b>Program counter (PC)</b></td><td>The address of the next instruction</td><td>Address</td></tr>
+    <tr><td><b>Memory address register (MAR)</b></td><td>The address about to be read from or written to</td><td>Address</td></tr>
+    <tr><td><b>Memory data register (MDR)</b></td><td>The data or instruction just fetched, or about to be stored</td><td>Data</td></tr>
+    <tr><td><b>Accumulator (ACC)</b></td><td>Results of calculations from the ALU</td><td>Data</td></tr>
+  </table></figure>
+  <p class="tip"><b>Tip:</b> An <b>address</b> is <i>where</i> something is in memory. <b>Data</b> is <i>what</i> is stored there.</p>
+</section>
+
+<section class="ov"><h2>The fetch-execute cycle</h2>
+  <figure class="fig"><div class="cycle">
+    <div><b>1. Fetch</b><ol><li>Address in the PC is copied to the MAR</li><li>Instruction at that address is copied into the MDR</li><li>PC goes up by 1</li></ol></div>
+    <div><b>2. Decode</b><ol><li>The control unit works out what the instruction means</li></ol></div>
+    <div><b>3. Execute</b><ol><li>The instruction is carried out, e.g. the ALU does a sum and stores it in the accumulator</li></ol></div>
+  </div><figcaption>Then the cycle starts again with the next instruction.</figcaption></figure>
+</section>

@@ -1,0 +1,62 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Wired (Ethernet) and wireless (Wi-Fi, Bluetooth) connections, and when to recommend each</li>
+    <li>Why encryption is used on networks</li>
+    <li>IP addresses (IPv4 and IPv6) and MAC addresses</li>
+    <li>What standards are</li>
+    <li>What a protocol is, and the purpose of TCP/IP, HTTP, HTTPS, FTP, POP, IMAP and SMTP</li>
+    <li>How layers are used, and why</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul>
+    <li>How Ethernet, Wi-Fi and Bluetooth protocols work</li>
+    <li>Static vs dynamic, or public vs private IP addresses</li>
+    <li>Details of individual standards</li>
+    <li>The names and jobs of each TCP/IP layer</li>
+  </ul></div>
+</div>
+
+<section class="ov"><h2>Wired or wireless?</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>Wired (Ethernet)</th><th>Wireless (Wi-Fi, Bluetooth)</th></tr>
+    <tr><td><b>Speed</b></td><td>Faster and steadier</td><td>Slower, drops with distance and walls</td></tr>
+    <tr><td><b>Security</b></td><td>Harder to intercept</td><td>Signals can be picked up, so must be encrypted</td></tr>
+    <tr><td><b>Convenience</b></td><td>Cables limit where you can be</td><td>Move around freely, easy to add devices</td></tr>
+  </table></figure>
+  <p><b>Bluetooth</b> is for short range connections between two devices, like headphones and a phone.</p>
+  <p><b>Encryption</b> scrambles data before it is sent, so anyone who intercepts it can't understand it without the key.</p>
+</section>
+
+<section class="ov"><h2>IP and MAC addresses</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>IP address</th><th>MAC address</th></tr>
+    <tr><td><b>What for</b></td><td>Finds a device across networks, like the internet</td><td>Identifies a device on its local network</td></tr>
+    <tr><td><b>Can it change?</b></td><td>Yes, depends on the network</td><td>No, set in the NIC when made</td></tr>
+    <tr><td><b>Format</b></td><td>IPv4: 4 numbers 0 to 255, e.g. <span class="mono">192.168.0.12</span><br>IPv6: 8 groups of hex, e.g. <span class="mono">2001:0db8:…:7334</span></td><td>6 pairs of hex, e.g. <span class="mono">3C:22:FB:9A:01:5E</span></td></tr>
+  </table></figure>
+</section>
+
+<section class="ov"><h2>Standards and protocols</h2>
+  <p>A <b>standard</b> is an agreed set of rules, so hardware and software from different makers can work together.</p>
+  <p>A <b>protocol</b> is a set of rules for sending data. Different jobs use different protocols.</p>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Protocol</th><th>Used for</th></tr>
+    <tr><td><b>TCP/IP</b></td><td>Splitting data into packets, addressing them, and making sure they all arrive in order</td></tr>
+    <tr><td><b>HTTP</b></td><td>Requesting and sending web pages</td></tr>
+    <tr><td><b>HTTPS</b></td><td>Web pages, but encrypted. Used for logins and payments.</td></tr>
+    <tr><td><b>FTP</b></td><td>Transferring files between computers</td></tr>
+    <tr><td><b>SMTP</b></td><td>Sending email</td></tr>
+    <tr><td><b>POP</b></td><td>Downloading email to one device, then usually deleting it from the server</td></tr>
+    <tr><td><b>IMAP</b></td><td>Reading email that stays on the server, so it syncs across devices</td></tr>
+  </table></figure>
+</section>
+
+<section class="ov"><h2>Layers</h2>
+  <p>Networking is split into <b>layers</b>. Each layer does one part of the job and passes data to the next.</p>
+  <figure class="fig"><div class="ladder">
+    <div><b>Application</b><span>e.g. HTTP, FTP, SMTP</span></div>
+    <div><b>Transport</b><span>e.g. TCP</span></div>
+    <div><b>Internet</b><span>e.g. IP</span></div>
+    <div><b>Link</b><span>e.g. Ethernet, Wi-Fi</span></div>
+  </div><figcaption>The TCP/IP model as an example. You don't need to learn these layer names.</figcaption></figure>
+  <p><b>Why use layers?</b> Each layer can be built and changed without affecting the others, problems are easier to find, and different makers' products work together.</p>
+</section>

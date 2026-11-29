@@ -1,0 +1,44 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Why computers need primary storage (memory)</li>
+    <li>The difference between RAM and ROM, and what each is for</li>
+    <li>Why virtual memory may be needed, and how it works</li>
+    <li>What cache is</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
+</div>
+
+<section class="ov"><h2>Why computers need memory</h2>
+  <p>The CPU can only work on programs and data that are in <b>primary storage</b>. It is much faster to reach than a hard drive or SSD.</p>
+  <p>When you open a program, it is copied from secondary storage into RAM so the CPU can run it.</p>
+</section>
+
+<section class="ov"><h2>RAM and ROM</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>RAM (random access memory)</th><th>ROM (read only memory)</th></tr>
+    <tr><td><b>Purpose</b></td><td>Holds programs and data <b>currently in use</b>, including the operating system</td><td>Holds the <b>boot-up instructions</b> (BIOS) that start the computer</td></tr>
+    <tr><td><b>Can it be changed?</b></td><td>Yes, read and write</td><td>No, read only</td></tr>
+    <tr><td><b>Power off?</b></td><td>Contents are lost (<b>volatile</b>)</td><td>Contents are kept (<b>non-volatile</b>)</td></tr>
+    <tr><td><b>Size</b></td><td>Large, e.g. 8 to 32 GB</td><td>Small</td></tr>
+  </table></figure>
+</section>
+
+<section class="ov"><h2>Cache</h2>
+  <p>Cache is a small amount of <b>very fast memory on or next to the CPU</b>. It keeps copies of data and instructions the CPU uses often, so it doesn't have to wait for RAM.</p>
+  <figure class="fig"><div class="flow">
+    <div><b>Registers</b>Fastest, tiniest</div><div class="arrow">→</div>
+    <div><b>Cache</b>Very fast, small</div><div class="arrow">→</div>
+    <div><b>RAM</b>Fast, bigger</div><div class="arrow">→</div>
+    <div><b>Secondary storage</b>Slowest, biggest</div>
+  </div><figcaption>The further from the CPU, the slower but bigger the storage.</figcaption></figure>
+</section>
+
+<section class="ov"><h2>Virtual memory</h2>
+  <p>When <b>RAM is full</b>, part of secondary storage is used as extra memory. This is virtual memory.</p>
+  <figure class="fig"><div class="flow">
+    <div><b>1</b>RAM fills up</div><div class="arrow">→</div>
+    <div><b>2</b>Data not being used right now is moved to secondary storage</div><div class="arrow">→</div>
+    <div><b>3</b>When it's needed again, it is swapped back into RAM</div>
+  </div></figure>
+  <p class="tip"><b>Watch out:</b> Secondary storage is much slower than RAM, so using lots of virtual memory makes the computer slow down. Adding more RAM fixes this.</p>
+</section>

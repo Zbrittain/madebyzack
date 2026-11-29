@@ -1,0 +1,49 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Variables, constants, operators, inputs, outputs and assignment</li>
+    <li>The three constructs: sequence, selection and iteration (count-controlled and condition-controlled loops)</li>
+    <li>Arithmetic operators, including MOD, DIV and ^</li>
+    <li>Comparison operators, and the Boolean operators AND, OR and NOT</li>
+    <li>Using all of these in a real programming language in class</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
+</div>
+
+<section class="ov"><h2>The building blocks</h2>
+  <ul>
+    <li><b>Variable:</b> a named store for a value that can change while the program runs.</li>
+    <li><b>Constant:</b> a named value that does not change, e.g. <span class="mono">VAT = 0.2</span>.</li>
+    <li><b>Assignment:</b> giving a variable a value, e.g. <span class="mono">score = 0</span>.</li>
+    <li><b>Input / output:</b> getting data from the user, and showing results.</li>
+  </ul>
+</section>
+
+<section class="ov"><h2>The three constructs</h2>
+  <figure class="fig"><div class="boxes">
+    <div><b>Sequence</b><span>Instructions run one after another, in order.</span></div>
+    <div><b>Selection</b><span>A decision: <span class="mono">if</span> / <span class="mono">elif</span> / <span class="mono">else</span>. Different code runs depending on a condition.</span></div>
+    <div><b>Iteration</b><span>Repeating code. <b>Count-controlled</b> (<span class="mono">for</span>) runs a set number of times. <b>Condition-controlled</b> (<span class="mono">while</span>) runs until a condition changes.</span></div>
+  </div></figure>
+<pre class="code-ex">age = int(input("Age? "))       # input + assignment
+if age >= 13:                    # selection
+    print("You can join")
+for i in range(3):               # count-controlled loop
+    print("Hello")
+while age &lt; 0:                   # condition-controlled loop
+    age = int(input("Try again: "))</pre>
+</section>
+
+<section class="ov"><h2>Operators</h2>
+  <div class="pair">
+    <div><h3>Arithmetic</h3><table class="tbl" style="min-width:0">
+      <tr><td class="mono">+ − * /</td><td>add, subtract, multiply, divide</td></tr>
+      <tr><td class="mono">MOD</td><td>remainder: 17 MOD 5 = 2</td></tr>
+      <tr><td class="mono">DIV</td><td>whole number division: 17 DIV 5 = 3</td></tr>
+      <tr><td class="mono">^</td><td>power: 2 ^ 3 = 8</td></tr></table></div>
+    <div><h3>Comparison</h3><table class="tbl" style="min-width:0">
+      <tr><td class="mono">==</td><td>equal to</td></tr><tr><td class="mono">!=</td><td>not equal to</td></tr>
+      <tr><td class="mono">&lt; &lt;=</td><td>less than (or equal)</td></tr><tr><td class="mono">&gt; &gt;=</td><td>greater than (or equal)</td></tr></table></div>
+  </div>
+  <p><b>Boolean operators</b> join conditions: <span class="mono">AND</span> (both true), <span class="mono">OR</span> (at least one true), <span class="mono">NOT</span> (flips true and false).</p>
+  <p class="tip"><b>Tip:</b> In Python, MOD is <span class="mono">%</span>, DIV is <span class="mono">//</span> and ^ is <span class="mono">**</span>.</p>
+</section>
