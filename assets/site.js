@@ -188,10 +188,14 @@ function mbzShow(t) {
   var t0 = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (t0) {
     // arriving from another page: land on the target straight away, and again once fonts have loaded
-    fromHash();
-    t0.scrollIntoView({ behavior: "instant", block: "start" });
-    var y = window.scrollY;
-    window.addEventListener("load", function () { if (Math.abs(window.scrollY - y) < 5) t0.scrollIntoView({ behavior: "instant", block: "start" }); });
+    // wait until every interactive on the page has been drawn, so nothing above moves the target
+    var y = null;
+    setTimeout(function () {
+      fromHash();
+      t0.scrollIntoView({ behavior: "instant", block: "start" });
+      y = window.scrollY;
+    }, 0);
+    window.addEventListener("load", function () { if (y !== null && Math.abs(window.scrollY - y) < 5) t0.scrollIntoView({ behavior: "instant", block: "start" }); });
   }
 })();
 
@@ -1163,6 +1167,74 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
       box.querySelector(".czback").textContent = shift(enc, -key);
     }
     box.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// Step-through code: <div class="trace" data-trace><script type="application/json">{code, cols, start, steps}</script></div>
+// (built by tracer.py from real Python). Shows line numbers, the line running now, the variables and a trace table filling in.
+(function () {
+  var PLAY = '<path d="M8 5l11 7-11 7z"/>', PAUSE = '<path d="M8 5v14M16 5v14"/>';
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  document.querySelectorAll("[data-trace]").forEach(function (box) {
+    var t;
+    try { t = JSON.parse(box.querySelector("script").textContent); } catch (e) { return; }
+    var n = t.steps.length, cur = 0, timer = null;   // cur = how many steps have run
+    var vars = t.cols.filter(function (c) { return c !== "Output"; });
+    box.innerHTML =
+      '<p class="trhint">' + mbzIcon('<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 14a2 2 0 0 1 3.2-2.4L9 13"/>') +
+      "<span>Press <b>Next</b> to run the code one line at a time, or <b>Play</b> to watch it.</span></p>" +
+      '<div class="trgrid"><ol class="trcode">' + t.code.map(function (l) { return "<li><code>" + (esc(l) || " ") + "</code></li>"; }).join("") + "</ol>" +
+      '<div class="trside"><p class="trsay" aria-live="polite"></p>' +
+      (vars.length ? '<div class="trvars"></div>' : "") +
+      '<div class="trout"><span class="spdl">Output</span><pre></pre></div></div></div>' +
+      '<div class="trtab"><span class="spdl">Trace table</span><table class="tbl"><thead><tr>' + t.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody></tbody></table></div>" +
+      '<div class="stepbar"><button type="button" class="stepbtn" data-go="-1">' + mbzIcon(MBZ_LEFT) + '<span>Back</span></button>' +
+      '<button type="button" class="stepbtn trplay">' + mbzIcon(PLAY) + "<span>Play</span></button>" +
+      '<span class="stepcount"></span>' +
+      '<button type="button" class="stepbtn main" data-go="1"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var lis = box.querySelectorAll(".trcode li"), say = box.querySelector(".trsay"), outp = box.querySelector(".trout pre");
+    var tbody = box.querySelector("tbody"), varbox = box.querySelector(".trvars"), playBtn = box.querySelector(".trplay");
+    var back = box.querySelector('[data-go="-1"]'), next = box.querySelector('[data-go="1"]'), count = box.querySelector(".stepcount");
+    function draw() {
+      var vals = {}, rows = [], out = [], last = cur ? t.steps[cur - 1] : null;
+      Object.keys(t.start || {}).forEach(function (k) { vals[k] = t.start[k]; });
+      if (Object.keys(t.start || {}).length) rows[0] = Object.assign({}, t.start);
+      for (var i = 0; i < cur; i++) {
+        var s = t.steps[i];
+        rows[s.r] = rows[s.r] || {};
+        Object.keys(s.set).forEach(function (k) { vals[k] = s.set[k]; rows[s.r][k] = s.set[k]; });
+        if (s.out !== null) { out.push(s.out); rows[s.r].Output = (rows[s.r].Output ? rows[s.r].Output + " " : "") + s.out; }
+      }
+      lis.forEach(function (li, i) { li.classList.toggle("cur", !!last && last.l === i + 1); });
+      say.innerHTML = last ? esc(last.say) : "The program hasn't started yet. Press <b>Next</b>.";
+      if (varbox) varbox.innerHTML = vars.map(function (k) {
+        var fresh = last && k in last.set;
+        return '<span class="trv' + (fresh ? " fresh" : "") + (k in vals ? "" : " unset") + '"><b>' + esc(k) + "</b>" + (k in vals ? esc(vals[k]) : "–") + "</span>";
+      }).join("");
+      outp.textContent = out.join("\n");
+      tbody.innerHTML = rows.map(function (r, ri) {
+        if (!r) return "";
+        return "<tr>" + t.cols.map(function (c) {
+          var fresh = last && last.r === ri && ((c in last.set) || (c === "Output" && last.out !== null));
+          return "<td" + (fresh ? ' class="fresh"' : "") + ">" + (c in r ? esc(c === "Output" ? r[c] : r[c]) : "") + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      count.textContent = "Step " + cur + " of " + n;
+      back.disabled = cur === 0;
+      next.innerHTML = cur === n ? mbzIcon(MBZ_AGAIN) + "<span>Start again</span>" : "<span>Next</span>" + mbzIcon(MBZ_RIGHT);
+      if (cur === n) stop();
+    }
+    function stop() { clearInterval(timer); timer = null; playBtn.innerHTML = mbzIcon(PLAY) + "<span>Play</span>"; }
+    next.addEventListener("click", function () { stop(); cur = cur === n ? 0 : cur + 1; draw(); });
+    back.addEventListener("click", function () { stop(); cur = Math.max(0, cur - 1); draw(); });
+    playBtn.addEventListener("click", function () {
+      if (timer) { stop(); return; }
+      if (cur === n) cur = 0;
+      playBtn.innerHTML = mbzIcon(PAUSE) + "<span>Pause</span>";
+      timer = setInterval(function () { cur++; draw(); }, MBZ_STILL ? 2200 : 1400);
+      cur++; draw();
+    });
     draw();
   });
 })();

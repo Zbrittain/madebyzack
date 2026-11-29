@@ -282,7 +282,7 @@
     "guide": ""
    }
   ],
-  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">if score &gt;= 50:\n    print(\"Pass\")\nelif score &gt;= 40:\n    print(\"Close\")\nelse:\n    print(\"Fail\")</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">if score &gt;= 50 then\n    print(\"Pass\")\nelseif score &gt;= 40 then\n    print(\"Close\")\nelse\n    print(\"Fail\")\nendif</pre></div></div>"
+  "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\" data-setup=\"score = 45\">if score &gt;= 50:\n    print(\"Pass\")\nelif score &gt;= 40:\n    print(\"Close\")\nelse:\n    print(\"Fail\")</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">if score &gt;= 50 then\n    print(\"Pass\")\nelseif score &gt;= 40 then\n    print(\"Close\")\nelse\n    print(\"Fail\")\nendif</pre></div></div>"
  },
  "programming/boolean-operators": {
   "p": [
@@ -419,7 +419,7 @@
     "guide": ""
    }
   ],
-  "x": "<div class=\"pair\"><div><h3>while loop (Python)</h3><pre class=\"code-ex\">answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Ready? \")</pre></div><div><h3>do until (OCR reference language)</h3><pre class=\"code-ex\">do\n    answer = input(\"Ready?\")\nuntil answer == \"yes\"</pre></div></div>"
+  "x": "<div class=\"pair\"><div><h3>while loop (Python)</h3><pre class=\"code-ex\" data-inputs=\"no|maybe|yes\">answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Ready? \")</pre></div><div><h3>do until (OCR reference language)</h3><pre class=\"code-ex\">do\n    answer = input(\"Ready?\")\nuntil answer == \"yes\"</pre></div></div>"
  },
  "programming/data-types": {
   "p": [

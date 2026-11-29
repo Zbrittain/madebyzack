@@ -16,12 +16,54 @@
     <li class="hl"><icon name="cog" sm><span><b>Operating system</b> sits in the middle and manages everything</span></li>
     <li><icon name="cpu" sm><span><b>Hardware</b> CPU, memory, storage, devices</span></li>
   </ol><figcaption>The OS sits between apps and the hardware.</figcaption></figure>
-  <p><b>Its five main jobs:</b></p>
-  <figure class="fig"><div class="boxes">
-    <div><icon name="window"><b>User interface</b><span>How you interact with the computer: graphical (windows, icons, menus), command line, touch or voice.</span></div>
-    <div><icon name="memory"><b>Memory management and multitasking</b><span>Moves data between memory and the CPU, gives each program its own part of RAM, and switches between programs so several can run at once.</span></div>
-    <div><icon name="printer"><b>Peripheral management and drivers</b><span>Controls data going to and from devices like printers and keyboards. A driver is software that tells the OS how to talk to a device.</span></div>
-    <div><icon name="users"><b>User management</b><span>User accounts, logins, access rights and security.</span></div>
-    <div><icon name="folder"><b>File management</b><span>Naming, saving, moving, deleting files, and organising them into folders.</span></div>
-  </div></figure>
+  <p><b>Its five main jobs</b> each have their own section below.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which job is the operating system doing?</p>
+  <div class="sorter" data-sort data-opts="Interface|Memory|Peripherals|Users|Files"><ul>
+    <li data-a="Files" data-why="Saving and naming files is file management."><icon name="folder" sm>You save an essay as "History.docx" in your Documents folder</li>
+    <li data-a="Memory" data-why="Sharing out RAM and CPU time is memory management and multitasking."><icon name="memory" sm>Music keeps playing while you browse the web</li>
+    <li data-a="Peripherals" data-why="Talking to devices through drivers is peripheral management."><icon name="printer" sm>You plug in a new printer and it just works</li>
+    <li data-a="Users" data-why="Logins and access rights are user management."><icon name="users" sm>You log in and only see your own files</li>
+    <li data-a="Interface" data-why="Windows, icons and menus are the user interface."><icon name="window" sm>You double-click an icon to open an app</li>
+  </ul></div>
+</section>
+
+<section class="ov" data-icon="window"><h2>User interface</h2>
+  <p>The user interface lets people <b>control the computer and see what it is doing</b>. There are different kinds:</p>
+  <div class="mwgrid">
+    <div class="mw"><h3><icon name="window" sm>Graphical (GUI)</h3><dl><dt>Looks like</dt><dd>Windows, icons, menus and a pointer (WIMP)</dd><dt>Good</dt><dd>Easy to learn, no commands to remember</dd><dt>Not so good</dt><dd>Uses more memory and processing power</dd></dl></div>
+    <div class="mw"><h3><icon name="terminal" sm>Command line</h3><dl><dt>Looks like</dt><dd>Typed commands, e.g. <code>copy notes.txt backup</code></dd><dt>Good</dt><dd>Fast for experts, uses few resources, can run scripts</dd><dt>Not so good</dt><dd>Hard to learn; you must remember commands</dd></dl></div>
+    <div class="mw"><h3><icon name="phone" sm>Touch and voice</h3><dl><dt>Looks like</dt><dd>Tapping and swiping a screen, or speaking to a smart speaker</dd><dt>Good</dt><dd>Natural to use, hands-free with voice</dd><dt>Not so good</dt><dd>Voice can mishear; fiddly for detailed work</dd></dl></div>
+  </div>
+</section>
+
+<section class="ov" data-icon="memory"><h2>Memory management and multitasking</h2>
+  <p>When you open a program, the OS <b>copies it from storage into RAM</b> and gives it its own space, so programs <b>don't overwrite each other</b>. When RAM is full it moves data to <b>virtual memory</b>, and frees the space when a program closes.</p>
+  <div class="rambar" role="img" aria-label="RAM shared between the operating system, a browser, a game and music, with some free space"><span class="r-os">OS</span><span class="r-a">Browser</span><span class="r-b">Game</span><span class="r-c">Music</span><span class="r-free">Free</span></div>
+  <p><b>Multitasking:</b> a CPU core can only run one instruction at a time. The OS <b>switches between programs</b> so fast that they all seem to run at once, deciding which one gets the CPU next.</p>
+  <div class="slices" role="img" aria-label="The CPU's time shared out in turns between the browser, the game and music"><span class="r-a">Browser</span><span class="r-b">Game</span><span class="r-c">Music</span><span class="r-a">Browser</span><span class="r-b">Game</span><span class="r-c">Music</span></div>
+  <p class="muted small">Each program gets a tiny slice of CPU time in turn.</p>
+</section>
+
+<section class="ov" data-icon="printer"><h2>Peripherals and drivers</h2>
+  <p>Peripherals are devices connected to the computer: printers, keyboards, mice, webcams. The OS manages the data going to and from them, for example <b>queuing</b> documents for the printer.</p>
+  <p>A <b>device driver</b> is a small program that <b>translates</b> between the OS and one particular device. Every printer model works differently, so the OS uses the right driver for each one.</p>
+  <div class="stepper" data-stepper>
+    <div class="chainrow"><div class="chainbox" data-at="1"><icon name="window" sm><span>App</span></div><div class="chainbox" data-at="2"><icon name="cog" sm><span>OS</span></div><div class="chainbox" data-at="3"><icon name="code" sm><span>Driver</span></div><div class="chainbox" data-at="4"><icon name="printer" sm><span>Printer</span></div></div>
+    <ol class="stepcaps">
+      <li>You press <b>Print</b> in a word processor.</li>
+      <li>The <b>OS</b> adds the document to the print queue and sends it on when the printer is free.</li>
+      <li>The <b>driver</b> translates it into the exact instructions this printer model understands.</li>
+      <li>The <b>printer</b> prints the page, and tells the OS if it runs out of paper.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="ov" data-icon="users"><h2>User management</h2>
+  <ul class="pc gets"><li><icon name="user" sm><span>Creates <b>user accounts</b>, each with a username and password</span></li><li><icon name="key" sm><span>Checks logins, so only real users get in</span></li><li><icon name="lock" sm><span>Sets <b>access rights</b>: which files and settings each user can use</span></li><li><icon name="eye" sm><span>Can keep a log of who logged in and when</span></li></ul>
+</section>
+
+<section class="ov" data-icon="folder"><h2>File management</h2>
+  <p>The OS lets users <b>name, save, open, move, copy and delete files</b>, and organise them into <b>folders</b> (directories). It keeps track of where each file is stored on the disk, and who is allowed to open it.</p>
+  <ul class="tree"><li><icon name="folder" sm>Documents<ul><li><icon name="folder" sm>School<ul><li><icon name="file" sm>History essay.docx</li><li><icon name="file" sm>Maths notes.pdf</li></ul></li><li><icon name="image" sm>Holiday.jpg</li></ul></li></ul>
 </section>

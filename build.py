@@ -7,6 +7,7 @@ content lives in content/pages/<topic>/<concept>.html (optional).
 import hashlib, html, json, os, re, shutil
 from icons import ICONS, badge, svg
 from icons import ICONS as ICON_SET
+from tracer import trace_code
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -32,7 +33,7 @@ def _build_id():
             for f in sorted(files):
                 if f.endswith((".css", ".js", ".json", ".html")):
                     h.update(open(os.path.join(root, f), "rb").read())
-    for f in ("build.py", "icons.py"):
+    for f in ("build.py", "icons.py", "tracer.py"):
         h.update(open(os.path.join(ROOT, f), "rb").read())
     return h.hexdigest()[:10]
 BUILD = _build_id()
@@ -152,8 +153,8 @@ def q_items(qs, start=1):
         guide = f'<p class="guide">{e(q["guide"])}</p>' if q.get("guide") else ""
         mk = f'{q["marks"]} mark' + ("s" if q["marks"] != 1 else "")
         out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}</span><span class="eq-m">[{mk}]</span></div>
-<div class="eq-q">{q["q"]}</div>
-<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{ex}{guide}</details></div>''')
+<div class="eq-q">{q["q"].replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}</div>
+<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div>''')
     return "".join(out)
 
 def exam_practice(groups):
@@ -349,11 +350,54 @@ def no_arrow_chars(text):
     text = re.sub(r"<title>.*?</title>", lambda m: m.group(0).replace("\u2192", "to"), text, flags=re.S)
     return re.sub(r"<[^>]*>|[^<]+", lambda m: m.group(0).replace("\u2192", "to") if m.group(0)[0] == "<" else m.group(0).replace("\u2192", ARROW), text)
 
+def _element_end(text, i):
+    """Index just after the element that starts at text[i] (matching nested tags of the same name)."""
+    tag = re.match(r"<(\w+)", text[i:]).group(1)
+    depth, pos = 0, i
+    for m in re.finditer(r"<(/?)%s\b[^>]*?(/?)>" % tag, text[i:]):
+        if m.group(2):
+            continue
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return i + m.end()
+    return len(text)
+
+def try_blocks(text):
+    """Each 'Try it' label, its instruction and the activity after it, boxed together so the task is clear."""
+    out, pos = [], 0
+    for m in re.finditer(r'<p class="tryit">Try it</p>\s*(<p class="lead">(.*?)</p>)?\s*', text, re.S):
+        if m.start() < pos:
+            continue
+        j = m.end()
+        if not re.match(r"<(div|ul|ol|svg)\b", text[j:]):
+            continue
+        end = _element_end(text, j)
+        lead = f'<p class="trylead">{m.group(2)}</p>' if m.group(2) else ""
+        out.append(text[pos:m.start()])
+        out.append(f'<div class="tryblock"><p class="tryh">{svg("play")}<span>Try it</span></p>{lead}{text[j:end]}</div>')
+        pos = end
+    out.append(text[pos:])
+    return "".join(out)
+
+def code_blocks(text):
+    """Python examples that run become step-through code with a trace table; the rest get line numbers."""
+    def one(m):
+        attrs, body = m.group(1), m.group(2)
+        code = html.unescape(re.sub(r"<[^>]+>", "", body)).strip("\n")
+        a = dict(re.findall(r'data-(setup|inputs)="([^"]*)"', attrs))
+        t = None if "data-static" in attrs else trace_code(code, html.unescape(a.get("setup", "")), [x for x in html.unescape(a.get("inputs", "")).split("|") if x] if a.get("inputs") else ())
+        nums = "".join(f'<span class="ln">{l}</span>\n' for l in body.strip("\n").split("\n"))
+        if not t:
+            return f'<pre class="code-ex numbered">{nums}</pre>'
+        data = json.dumps(t, ensure_ascii=False).replace("</", "<\\/")
+        return f'<div class="trace" data-trace><script type="application/json">{data}</script><pre class="code-ex numbered">{nums}</pre></div>'
+    return re.sub(r'<pre class="code-ex"([^>]*)>(.*?)</pre>', one, text, flags=re.S)
+
 def write(path, text):
     full = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
-        f.write(no_arrow_chars(render_icons(text)))
+        f.write(no_arrow_chars(render_icons(try_blocks(code_blocks(text)))))
 
 # ---- pages ------------------------------------------------------------------
 def search_form(value=""):
