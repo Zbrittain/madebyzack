@@ -10,22 +10,79 @@
   </ul></div>
 </div>
 
-<section class="ov" data-icon="search"><h2>Searching</h2>
-  <figure class="fig"><table class="tbl">
-    <tr><th></th><th>Linear search</th><th>Binary search</th></tr>
-    <tr><td><b>Steps</b></td><td>Check each item in turn from the start until you find it or reach the end</td><td>Check the middle item. If it's too big, throw away the top half. If too small, the bottom half. Repeat.</td></tr>
-    <tr><td><b>Needs sorted data?</b></td><td>No</td><td><b>Yes</b></td></tr>
-    <tr><td><b>Speed</b></td><td>Slow on big lists</td><td>Much faster on big lists</td></tr>
-  </table></figure>
-  <p class="muted">Binary search for 23 in <span class="mono">3 8 12 17 23 31 40</span>: middle is 17, too small, keep <span class="mono">23 31 40</span>. Middle is 31, too big, keep <span class="mono">23</span>. Found.</p>
+
+<section class="ov" data-icon="search"><h2>Linear search</h2>
+  <p>A linear search checks <b>each item in turn</b>, starting at the first, until it finds the item or reaches the end of the list.</p>
+  <ul class="pc"><li class="pro">Works on unsorted data</li><li class="pro">Simple to write</li><li class="con">Slow on long lists: the item might be last, or not there at all</li></ul>
+  <p class="tryit">Try it</p>
+  <p class="lead">Tap a number, then press Play to watch a linear search find it.</p>
+  <div class="sim" data-algo="linear" data-list="12 7 31 3 23 17 40 8" data-target="23"></div>
 </section>
 
-<section class="ov" data-icon="bars"><h2>Sorting</h2>
-  <figure class="fig"><table class="tbl">
-    <tr><th>Algorithm</th><th>Main steps</th><th>Notes</th></tr>
-    <tr><td><b>Bubble sort</b></td><td>Compare each pair of neighbours and swap if they're in the wrong order. Repeat passes until a pass makes no swaps.</td><td>Simple but slow on big lists</td></tr>
-    <tr><td><b>Insertion sort</b></td><td>Take each item in turn and insert it into the right place in the sorted part on the left.</td><td>Good on small or nearly sorted lists</td></tr>
-    <tr><td><b>Merge sort</b></td><td>Split the list in half again and again until each list has 1 item. Then merge the lists back together in order.</td><td>Fastest on big lists, but uses more memory</td></tr>
+<section class="ov" data-icon="target"><h2>Binary search</h2>
+  <p>A binary search only works on <b>sorted</b> data. Each check throws away half of the items that are left.</p>
+  <ol>
+    <li>Look at the <b>middle</b> item. If there are two middle items, pick either one (this page uses the left one).</li>
+    <li>If it's the item you want, stop.</li>
+    <li>If what you want is <b>smaller</b>, throw away the middle and everything after it. If it's <b>bigger</b>, throw away the middle and everything before it.</li>
+    <li>Repeat with the items that are left, until you find it or nothing is left.</li>
+  </ol>
+  <p class="tryit">Try it</p>
+  <p class="lead">Tap a number, then step through the binary search. Watch half the list disappear each time.</p>
+  <div class="sim" data-algo="binary" data-list="2 5 8 12 16 23 38 45 56 72 91" data-target="23"></div>
+</section>
+
+<section class="ov" data-icon="gauge"><h2>Which search is faster?</h2>
+  <figure class="fig"><table class="tbl" style="min-width:0">
+    <tr><th></th><th>Linear search</th><th>Binary search</th></tr>
+    <tr><td><b>Data must be sorted?</b></td><td>No</td><td><b>Yes</b></td></tr>
+    <tr><td><b>Speed on long lists</b></td><td>Slow</td><td>Very fast</td></tr>
+    <tr><td><b>Easy to code?</b></td><td>Yes</td><td>Harder</td></tr>
   </table></figure>
-  <p class="muted">Bubble sort, first pass on <span class="mono">5 2 4 1</span>: swap 5 and 2 → <span class="mono">2 5 4 1</span>, swap 5 and 4 → <span class="mono">2 4 5 1</span>, swap 5 and 1 → <span class="mono">2 4 1 5</span>. The biggest number has "bubbled" to the end.</p>
+  <p>Each binary search check halves what's left, so <b>doubling the list adds only one more check</b>. But if the data isn't sorted, it has to be sorted first, which takes time too.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Race the two searches. Try a bigger list each time.</p>
+  <div class="sim" data-race></div>
+</section>
+
+<section class="ov" data-icon="bars"><h2>Bubble sort</h2>
+  <p>A bubble sort <b>compares each pair of neighbours</b> and swaps them if they're in the wrong order. One pass moves the biggest item to the end, like a bubble rising.</p>
+  <p>It keeps doing passes until a pass makes <b>no swaps</b>. Then the list is sorted.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Step through a bubble sort. Watch the list after each pass build up underneath.</p>
+  <div class="sim" data-algo="bubble" data-list="5 2 4 1 6 3"></div>
+</section>
+
+<section class="ov" data-icon="stairs"><h2>Insertion sort</h2>
+  <p>An insertion sort builds a sorted part on the left, <b>one item at a time</b>. Take the next item and slide it left until it's in the right place among the sorted items.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Step through an insertion sort. The purple bar is the item being inserted.</p>
+  <div class="sim" data-algo="insertion" data-list="5 2 4 1 6 3"></div>
+</section>
+
+<section class="ov" data-icon="fork"><h2>Merge sort</h2>
+  <p>A merge sort <b>splits</b> the list in half again and again until every list has one item. Then it <b>merges</b> pairs of lists back together in order, until there is one sorted list.</p>
+  <p>To merge two sorted lists, compare their first items and take the smaller one. Repeat until both lists are empty.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Step through a merge sort. This is how to set out your working in the exam.</p>
+  <div class="sim" data-algo="merge" data-list="6 2 8 4 3 7 5 1"></div>
+</section>
+
+<section class="ov" data-icon="scales"><h2>Which sort?</h2>
+  <figure class="fig"><table class="tbl" style="min-width:0">
+    <tr><th></th><th>Bubble sort</th><th>Insertion sort</th><th>Merge sort</th></tr>
+    <tr><td><b>Long lists</b></td><td>Slow</td><td>Slow</td><td><b>Fast</b></td></tr>
+    <tr><td><b>Short or nearly sorted lists</b></td><td>OK</td><td><b>Good</b></td><td>OK</td></tr>
+    <tr><td><b>Extra memory</b></td><td>None</td><td>None</td><td>Needs more</td></tr>
+    <tr><td><b>Easy to code?</b></td><td>Yes</td><td>Yes</td><td>Harder</td></tr>
+  </table></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which algorithm is it?</p>
+  <div class="sorter" data-sort data-opts="Linear search|Binary search|Bubble sort|Insertion sort|Merge sort"><ul>
+    <li data-a="Binary search" data-why="Throwing away half each time is binary search. It needs sorted data.">Looks at the middle item and throws away half the list each time.</li>
+    <li data-a="Bubble sort" data-why="Comparing neighbours and stopping after a pass with no swaps is bubble sort.">Compares neighbours and swaps them. Stops after a pass with no swaps.</li>
+    <li data-a="Merge sort" data-why="Splitting into single items and joining back in order is merge sort.">Splits the list into single items, then joins them back together in order.</li>
+    <li data-a="Linear search" data-why="Checking every item in turn is linear search. It works on unsorted data.">Checks every item in turn, from the start.</li>
+    <li data-a="Insertion sort" data-why="Sliding each item into place in the sorted part is insertion sort.">Takes each item and slides it into place among the sorted items on its left.</li>
+  </ul></div>
 </section>

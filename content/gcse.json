@@ -1715,7 +1715,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Searching"
+       "overview": "Linear search"
       },
       {
        "slug": "binary-search",
@@ -1728,7 +1728,7 @@
        ],
        "note": "Data must be sorted first",
        "group": "",
-       "overview": "Searching"
+       "overview": "Binary search"
       },
       {
        "slug": "comparing-searches",
@@ -1741,7 +1741,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Searching"
+       "overview": "Which search is faster?"
       },
       {
        "slug": "bubble-sort",
@@ -1754,7 +1754,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Sorting"
+       "overview": "Bubble sort"
       },
       {
        "slug": "merge-sort",
@@ -1767,7 +1767,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Sorting"
+       "overview": "Merge sort"
       },
       {
        "slug": "insertion-sort",
@@ -1780,7 +1780,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Sorting"
+       "overview": "Insertion sort"
       },
       {
        "slug": "spot-the-algorithm",
@@ -1795,7 +1795,7 @@
        ],
        "note": "Recognise each one from its code",
        "group": "",
-       "overview": "Sorting"
+       "overview": "Which sort?"
       }
      ],
      "summary": "Linear and binary search; bubble, insertion and merge sort."

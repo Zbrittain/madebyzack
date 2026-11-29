@@ -50,6 +50,48 @@
     </svg>
     <figcaption>Terminal = start or end. Decision = a yes/no question with two ways out.</figcaption>
   </figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which flowchart symbol would you use?</p>
+  <div class="sorter" data-sort data-opts="Terminal|Process|Decision|Input/Output|Sub program"><ul>
+    <li data-a="Terminal" data-why="Start and End always go in a terminal (the rounded box).">Start</li>
+    <li data-a="Input/Output" data-why="Getting data from the user is input, so it's the slanted box.">Ask the user for their name</li>
+    <li data-a="Process" data-why="A calculation is a process (a rectangle).">total = total + price</li>
+    <li data-a="Decision" data-why="A yes/no question is a decision (a diamond) with two ways out.">Is the score over 50?</li>
+    <li data-a="Sub program" data-why="Running a separate block of code is a sub program (a rectangle with double sides).">Run the drawBoard sub program</li>
+    <li data-a="Input/Output" data-why="Showing data on screen is output, so it's the slanted box.">Display "Well done"</li>
+  </ul></div>
+</section>
+
+<section class="ov" data-icon="route"><h2>Following a flowchart</h2>
+  <p>Start at the terminal at the top and follow the lines. At each <b>decision</b>, answer the question with the data you have, then take the Yes or No line.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Pick an age, then follow the cinema ticket flowchart. You decide at each diamond.</p>
+  <div class="sim" data-flow data-var="age" data-inputs="8|30|70|12|65">
+    <script type="application/json">{"start": "s", "nodes": {
+      "s": {"next": "in", "say": "Start at the top."},
+      "in": {"next": "d1", "say": "Input the age. The user types <b>{v}</b>."},
+      "d1": {"q": "age < 12", "yes": "o1", "no": "d2"},
+      "o1": {"next": "e", "say": "Output <b>Child: £5</b>."},
+      "d2": {"q": "age >= 65", "yes": "o2", "no": "o3"},
+      "o2": {"next": "e", "say": "Output <b>Senior: £6</b>."},
+      "o3": {"next": "e", "say": "Output <b>Adult: £9</b>."},
+      "e": {"say": "End. Pick another age and try again. Try 12 and 65: they're on the boundary."}}}</script>
+    <svg class="flowc" viewBox="0 0 390 480" role="img" aria-label="Flowchart: Start. Input age. Is age less than 12? Yes: output Child £5. No: is age 65 or more? Yes: output Senior £6. No: output Adult £9. End.">
+      <path data-edge="s-in" d="M180 44 V74"/><path data-edge="in-d1" d="M180 110 V134"/>
+      <path data-edge="d1-o1" d="M240 170 H270"/><path data-edge="d1-d2" d="M180 206 V234"/>
+      <path data-edge="d2-o2" d="M240 270 H270"/><path data-edge="d2-o3" d="M180 306 V340"/>
+      <path data-edge="o1-e" d="M364 170 H382 V448 H235"/><path data-edge="o2-e" d="M364 270 H382 V448 H235"/><path data-edge="o3-e" d="M180 376 V430"/>
+      <text class="yn" x="244" y="162">Yes</text><text class="yn" x="188" y="225">No</text><text class="yn" x="244" y="262">Yes</text><text class="yn" x="188" y="327">No</text>
+      <g data-node="s"><rect class="fs" x="125" y="8" width="110" height="36" rx="18"/><text x="180" y="31" text-anchor="middle">Start</text></g>
+      <g data-node="in"><path class="fs" d="M122 74 H252 L238 110 H108 Z"/><text x="180" y="97" text-anchor="middle">Input age</text></g>
+      <g data-node="d1"><path class="fs" d="M180 134 L240 170 L180 206 L120 170 Z"/><text x="180" y="175" text-anchor="middle">age &lt; 12?</text></g>
+      <g data-node="o1"><path class="fs" d="M282 152 H370 L358 188 H270 Z"/><text x="320" y="175" text-anchor="middle">Child £5</text></g>
+      <g data-node="d2"><path class="fs" d="M180 234 L240 270 L180 306 L120 270 Z"/><text x="180" y="275" text-anchor="middle" style="font-size:13px">age &gt;= 65?</text></g>
+      <g data-node="o2"><path class="fs" d="M282 252 H370 L358 288 H270 Z"/><text x="320" y="275" text-anchor="middle">Senior £6</text></g>
+      <g data-node="o3"><path class="fs" d="M122 340 H252 L238 376 H108 Z"/><text x="180" y="363" text-anchor="middle">Adult £9</text></g>
+      <g data-node="e"><rect class="fs" x="125" y="430" width="110" height="36" rx="18"/><text x="180" y="453" text-anchor="middle">End</text></g>
+    </svg>
+  </div>
 </section>
 
 <section class="ov" data-icon="code"><h2>Pseudocode</h2>
@@ -83,4 +125,22 @@ print(total)</pre>
 
 <section class="ov" data-icon="bug"><h2>Common errors</h2>
   <figure class="fig"><div class="boxes"><div><icon name="xcircle"><b>Syntax error</b><span>Breaks the rules of the language, so the program won't run. e.g. a missing bracket or misspelt keyword.</span></div><div><icon name="warning"><b>Logic error</b><span>The program runs but gives the wrong result. e.g. using <span class="mono">&lt;</span> instead of <span class="mono">&lt;=</span>.</span></div></div></figure>
+  <p>Logic errors to look for: a loop that runs one time too many or too few, <span class="mono">&lt;</span> where it should be <span class="mono">&lt;=</span>, a total reset inside a loop, and maths done in the wrong order.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Each program has one logic error. Tap the line that's wrong.</p>
+  <div class="qs">
+    <p><b>1.</b> This should print the numbers 1 to 5.</p>
+    <div class="sim" data-bug="2" data-why="&lt;span class='mono'&gt;count &amp;lt; 5&lt;/span&gt; stops after 4. It should be &lt;span class='mono'&gt;count &amp;lt;= 5&lt;/span&gt;.">
+<pre class="code-ex" data-static>count = 1
+while count &lt; 5:
+    print(count)
+    count = count + 1</pre></div>
+    <p><b>2.</b> This should print the average of three scores.</p>
+    <div class="sim" data-bug="4" data-why="Division happens before addition, so only c is divided by 3. It should be &lt;span class='mono'&gt;(a + b + c) / 3&lt;/span&gt;.">
+<pre class="code-ex" data-static>a = 6
+b = 8
+c = 10
+average = a + b + c / 3
+print(average)</pre></div>
+  </div>
 </section>
