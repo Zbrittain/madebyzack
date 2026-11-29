@@ -122,48 +122,12 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   update();
 })();
 
-// GCSE page: browse by theme or by OCR spec (remembered on this device)
-(function () {
-  var btns = document.querySelectorAll(".viewswitch button");
-  if (!btns.length) return;
-  function show(v) {
-    try { sessionStorage.setItem("mbz-trail", v === "themes" ? "theme" : "spec"); } catch (e) {}
-    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === v); });
-    document.getElementById("view-themes").hidden = v !== "themes";
-    document.getElementById("view-spec").hidden = v !== "spec";
-  }
-  var v = "themes";
-  try { v = localStorage.getItem("mbz-view") || v; } catch (e) {}
-  if (location.hash === "#spec" || location.hash === "#themes") v = location.hash.slice(1);
-  show(v);
-  btns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      show(b.dataset.view);
-      try { localStorage.setItem("mbz-view", b.dataset.view); } catch (e) {}
-    });
-  });
-})();
-
-// Trail: remember whether this tab is browsing by theme or by OCR spec,
-// and show the matching breadcrumb trail on sub topic and topic pages.
-(function () {
-  var trail = null;
-  try {
-    if (document.body.dataset.trail) sessionStorage.setItem("mbz-trail", document.body.dataset.trail);
-    trail = sessionStorage.getItem("mbz-trail");
-  } catch (e) {}
-  var navs = document.querySelectorAll(".crumbs[data-trail]");
-  if (navs.length > 1 && trail) {
-    navs.forEach(function (n) { n.hidden = n.dataset.trail !== trail; });
-  }
-})();
-
 // Back button: go back to the page you came from on this site,
 // otherwise go up one level in the trail.
 (function () {
   var back = document.querySelector(".backbtn");
   if (!back) return;
-  var shown = document.querySelector(".crumbs:not([hidden])");
+  var shown = document.querySelector(".crumbs");
   var links = shown ? shown.querySelectorAll("a") : [];
   if (links.length) back.href = links[links.length - 1].getAttribute("href");
   var cameFromSite = false;
@@ -184,9 +148,52 @@ document.addEventListener("click", function (ev) {
   var t = id && document.getElementById(id);
   if (!t) return;
   ev.preventDefault();
-  t.scrollIntoView();
+  mbzShow(t);
   try { history.replaceState(null, "", "#" + id); } catch (e) {}
 });
+
+// Key points / Key words / Exam questions under each section: one open at a time per section,
+// tap again to close. A link to something inside a closed panel opens it first.
+function mbzOpenPanel(tab, open) {
+  var box = tab.closest(".deeper");
+  box.querySelectorAll(".dtab").forEach(function (b) {
+    var on = b === tab && open;
+    b.setAttribute("aria-expanded", on ? "true" : "false");
+    document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open", on);
+  });
+}
+function mbzShow(t, instant) {
+  var panel = t.closest ? t.closest(".dpanel") : null;
+  if (panel && !panel.classList.contains("open")) {
+    var tab = document.querySelector('.dtab[aria-controls="' + panel.id + '"]');
+    if (tab) mbzOpenPanel(tab, true);
+  }
+  t.scrollIntoView(instant ? { behavior: "instant", block: "start" } : true);
+  if (t.classList.contains("kpc")) {
+    t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
+  }
+}
+document.querySelectorAll(".dtab").forEach(function (b) {
+  b.addEventListener("click", function () { mbzOpenPanel(b, b.getAttribute("aria-expanded") !== "true"); });
+});
+(function () {
+  function fromHash(instant) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var t = id && document.getElementById(id);
+    if (t && t.closest(".dpanel")) mbzShow(t, instant === true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (location.hash) {
+    fromHash(true);
+    // fonts and pictures can still move things once loaded: settle on the target again,
+    // unless the reader has already scrolled away
+    var y = window.scrollY;
+    window.addEventListener("load", function () {
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t && t.closest(".dpanel") && Math.abs(window.scrollY - y) < 5) t.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+  }
+})();
 
 // Search page: /search/?q=binary
 // Ranks title > spec code > key words > section headings > meanings > text > exam questions.
@@ -347,8 +354,8 @@ document.addEventListener("click", function (ev) {
       var part = parts[p], best = 0, bestField = null;
       if (part.code) {
         var n = e.it.n || "";
-        if (n === part.code) best = W.n * (e.it.y === "Overview" || e.it.y === "Topic" ? 1.6 : 1);
-        else if (n.indexOf(part.code + ".") === 0) best = W.n * (e.it.y === "Overview" ? 0.7 : 0.45);
+        if (n === part.code) best = W.n * (e.it.y === "Page" || e.it.y === "Topic" ? 1.6 : 1);
+        else if (n.indexOf(part.code + ".") === 0) best = W.n * (e.it.y === "Page" ? 0.7 : 0.45);
         if (best) { total += best; continue; }
       }
       for (var a = 0; a < part.alts.length; a++) {
@@ -371,7 +378,7 @@ document.addEventListener("click", function (ev) {
     parts.forEach(function (p) { p.alts.forEach(function (a) { a.k.split(" ").forEach(function (w) { alts[w] = 1; }); }); });
     var tw = tk.split(" ").filter(function (w) { return !STOP[w]; });
     if (tw.length) total += 6 * tw.filter(function (w) { return alts[w]; }).length / tw.length;
-    total *= e.it.y === "Topic" ? 0.9 : e.it.y === "Theme" ? 0.85 : 1;
+    total *= e.it.y === "Topic" ? 0.9 : 1;
     (extra || []).forEach(function (w) { if (e.f.t.indexOf(" " + w + " ") > -1) total += 3; });
     return total;
   }
@@ -427,7 +434,7 @@ document.addEventListener("click", function (ev) {
   }
 
   var TYPE_ICON = {
-    Overview: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+    "Key points": '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
     Page: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
     Topic: '<path d="M4 6h16M4 12h16M4 18h10"/>',
     Theme: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
@@ -437,10 +444,10 @@ document.addEventListener("click", function (ev) {
     var q = input.value.trim();
     try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {}
     if (tries) tries.hidden = !!q;
-    if (!q) { list.innerHTML = ""; status.textContent = "Type a word to find pages, overviews and topics."; return; }
+    if (!q) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
     if (!index) { status.textContent = "Loading…"; return; }
     var pq = parse(q);
-    if (!pq.parts.length) { list.innerHTML = ""; status.textContent = "Type a word to find pages, overviews and topics."; return; }
+    if (!pq.parts.length) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
     var qkey = key(words(q).filter(function (w) { return !STOP[w]; }).join(" ") || q), fkey = key(q);
     var extra = words(q).filter(function (w) { return STOP[w] && w.length > 2; });
     var hits = [];
@@ -491,10 +498,9 @@ document.addEventListener("click", function (ev) {
 // and offer it on the home page.
 (function () {
   var p = location.pathname;
-  if (/^\/gcse\/(?!themes\/)[^\/]+\/[^\/]+\/$/.test(p)) {
-    var h = document.querySelector("main h1");
-    var kind = /\/\d\.\d\.\d\/$/.test(p) ? "Overview" : "Page";
-    try { localStorage.setItem("mbz-last", JSON.stringify({ u: p, t: h ? h.textContent.trim() : "", k: kind })); } catch (e) {}
+  if (/^\/gcse\/[^\/]+\/\d\.\d\.\d\/$/.test(p)) {
+    var h = document.querySelector("main h1"), code = p.split("/")[3];
+    try { localStorage.setItem("mbz-last", JSON.stringify({ u: p, t: code + " " + (h ? h.textContent.trim() : ""), k: "" })); } catch (e) {}
     return;
   }
   var slot = document.getElementById("carryon");
