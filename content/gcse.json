@@ -1,0 +1,2261 @@
+{
+ "course": {
+  "id": "gcse",
+  "name": "GCSE Computer Science",
+  "spec": "OCR J277",
+  "specVersion": "3.1 (May 2026)",
+  "papers": {
+   "1": "Computer systems",
+   "2": "Computational thinking, algorithms and programming"
+  }
+ },
+ "activities": {
+  "sim": [
+   "Simulator",
+   "Step through or play with a working model"
+  ],
+  "convert": [
+   "Number trainer",
+   "Endless generated conversion questions"
+  ],
+  "calc": [
+   "Calculate it",
+   "A worked example, then generated sums"
+  ],
+  "code": [
+   "Code it",
+   "Write and run Python in the page"
+  ],
+  "trace": [
+   "Trace table",
+   "Follow code line by line"
+  ],
+  "logic": [
+   "Gate builder",
+   "Drag gates and see the output"
+  ],
+  "match": [
+   "Match up",
+   "Drag each term to its meaning"
+  ],
+  "sort": [
+   "Sort it",
+   "Drag items into groups"
+  ],
+  "order": [
+   "Put in order",
+   "Arrange steps in sequence"
+  ],
+  "label": [
+   "Label it",
+   "Name the parts of a diagram"
+  ],
+  "scenario": [
+   "Which would you pick?",
+   "Choose for a real situation"
+  ],
+  "bug": [
+   "Spot the error",
+   "Find and fix the mistake"
+  ]
+ },
+ "topics": [
+  {
+   "id": "systems-architecture",
+   "code": "1.1",
+   "name": "Systems architecture",
+   "paper": 1,
+   "subtopics": [
+    {
+     "code": "1.1.1",
+     "name": "Architecture of the CPU",
+     "concepts": [
+      {
+       "slug": "what-the-cpu-does",
+       "title": "What the CPU does",
+       "activities": [
+        "order"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "von-neumann",
+       "title": "Von Neumann architecture",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "what-the-cpu-does"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "alu-and-cu",
+       "title": "The ALU and control unit",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "von-neumann"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "registers",
+       "title": "Registers (MAR, MDR, PC, accumulator)",
+       "activities": [
+        "match",
+        "sort"
+       ],
+       "needs": [
+        "von-neumann"
+       ],
+       "note": "Includes the difference between storing data and an address",
+       "group": ""
+      },
+      {
+       "slug": "cache",
+       "title": "Cache",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "von-neumann"
+       ],
+       "note": "Also part of 1.1.2 and 1.2.1",
+       "group": ""
+      },
+      {
+       "slug": "fetch-execute-cycle",
+       "title": "The fetch-execute cycle",
+       "activities": [
+        "sim",
+        "order"
+       ],
+       "needs": [
+        "registers",
+        "alu-and-cu"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.1.2",
+     "name": "CPU performance",
+     "concepts": [
+      {
+       "slug": "clock-speed",
+       "title": "Clock speed",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "fetch-execute-cycle"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "shared": "systems-architecture/cache"
+      },
+      {
+       "slug": "cores",
+       "title": "Number of cores",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "fetch-execute-cycle"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "comparing-cpus",
+       "title": "Comparing CPUs",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "clock-speed",
+        "cores",
+        "cache"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.1.3",
+     "name": "Embedded systems",
+     "concepts": [
+      {
+       "slug": "embedded-systems",
+       "title": "Embedded systems",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "what-the-cpu-does"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory-and-storage",
+   "code": "1.2",
+   "name": "Memory and storage",
+   "paper": 1,
+   "subtopics": [
+    {
+     "code": "1.2.1",
+     "name": "Primary storage (memory)",
+     "concepts": [
+      {
+       "slug": "why-primary-storage",
+       "title": "Why computers need memory",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "systems-architecture/what-the-cpu-does"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "ram-and-rom",
+       "title": "RAM and ROM",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "why-primary-storage"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "shared": "systems-architecture/cache"
+      },
+      {
+       "slug": "virtual-memory",
+       "title": "Virtual memory",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "ram-and-rom",
+        "why-secondary-storage"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.2.2",
+     "name": "Secondary storage",
+     "concepts": [
+      {
+       "slug": "why-secondary-storage",
+       "title": "Why we need secondary storage",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "ram-and-rom"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "magnetic-storage",
+       "title": "Magnetic storage",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "why-secondary-storage"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "optical-storage",
+       "title": "Optical storage",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "why-secondary-storage"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "solid-state-storage",
+       "title": "Solid state storage",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "why-secondary-storage"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "storage-characteristics",
+       "title": "Capacity, speed, cost and more",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "magnetic-storage",
+        "optical-storage",
+        "solid-state-storage"
+       ],
+       "note": "Capacity, speed, portability, durability, reliability, cost",
+       "group": ""
+      },
+      {
+       "slug": "choosing-storage",
+       "title": "Choosing storage for a job",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "storage-characteristics"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.2.3",
+     "name": "Units",
+     "concepts": [
+      {
+       "slug": "why-binary",
+       "title": "Why computers use binary",
+       "activities": [
+        "sim"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "bits-and-bytes",
+       "title": "Bits, nibbles and bytes",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "why-binary"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "kilobytes-to-petabytes",
+       "title": "Kilobytes to petabytes",
+       "activities": [
+        "calc"
+       ],
+       "needs": [
+        "bits-and-bytes"
+       ],
+       "note": "1,000 is used; 1,024 is also accepted",
+       "group": ""
+      },
+      {
+       "slug": "text-file-size",
+       "title": "Text file size",
+       "activities": [
+        "calc"
+       ],
+       "needs": [
+        "kilobytes-to-petabytes",
+        "ascii-and-unicode"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "image-file-size",
+       "title": "Image file size",
+       "activities": [
+        "calc"
+       ],
+       "needs": [
+        "kilobytes-to-petabytes",
+        "colour-depth-and-resolution"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "sound-file-size",
+       "title": "Sound file size",
+       "activities": [
+        "calc"
+       ],
+       "needs": [
+        "kilobytes-to-petabytes",
+        "sample-rate-and-bit-depth"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "storage-needed",
+       "title": "How much storage do I need?",
+       "activities": [
+        "calc"
+       ],
+       "needs": [
+        "text-file-size",
+        "image-file-size",
+        "sound-file-size"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.2.4",
+     "name": "Data storage",
+     "concepts": [
+      {
+       "slug": "binary-to-denary",
+       "title": "Binary to denary",
+       "activities": [
+        "convert"
+       ],
+       "needs": [
+        "why-binary"
+       ],
+       "note": "Includes most and least significant bit",
+       "group": "Numbers"
+      },
+      {
+       "slug": "denary-to-binary",
+       "title": "Denary to binary",
+       "activities": [
+        "convert"
+       ],
+       "needs": [
+        "binary-to-denary"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "binary-addition",
+       "title": "Adding binary numbers",
+       "activities": [
+        "convert"
+       ],
+       "needs": [
+        "denary-to-binary"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "overflow",
+       "title": "Overflow errors",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "binary-addition"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "binary-shifts",
+       "title": "Binary shifts",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "binary-to-denary"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "why-hex",
+       "title": "Why we use hexadecimal",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "binary-to-denary"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "hex-and-denary",
+       "title": "Hex and denary",
+       "activities": [
+        "convert"
+       ],
+       "needs": [
+        "why-hex"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "hex-and-binary",
+       "title": "Hex and binary",
+       "activities": [
+        "convert"
+       ],
+       "needs": [
+        "why-hex"
+       ],
+       "note": "",
+       "group": "Numbers"
+      },
+      {
+       "slug": "characters-in-binary",
+       "title": "Characters in binary",
+       "activities": [
+        "convert"
+       ],
+       "needs": [
+        "binary-to-denary"
+       ],
+       "note": "",
+       "group": "Characters"
+      },
+      {
+       "slug": "ascii-and-unicode",
+       "title": "ASCII and Unicode",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "characters-in-binary"
+       ],
+       "note": "",
+       "group": "Characters"
+      },
+      {
+       "slug": "pixels",
+       "title": "Images as pixels",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "binary-to-denary"
+       ],
+       "note": "",
+       "group": "Images"
+      },
+      {
+       "slug": "colour-depth-and-resolution",
+       "title": "Colour depth and resolution",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "pixels"
+       ],
+       "note": "",
+       "group": "Images"
+      },
+      {
+       "slug": "metadata",
+       "title": "Image metadata",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "pixels"
+       ],
+       "note": "",
+       "group": "Images"
+      },
+      {
+       "slug": "sound-sampling",
+       "title": "Sampling sound",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "why-binary"
+       ],
+       "note": "",
+       "group": "Sound"
+      },
+      {
+       "slug": "sample-rate-and-bit-depth",
+       "title": "Sample rate and bit depth",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "sound-sampling"
+       ],
+       "note": "",
+       "group": "Sound"
+      }
+     ]
+    },
+    {
+     "code": "1.2.5",
+     "name": "Compression",
+     "concepts": [
+      {
+       "slug": "why-compress",
+       "title": "Why we compress files",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "kilobytes-to-petabytes"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "lossy-compression",
+       "title": "Lossy compression",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "why-compress"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "lossless-compression",
+       "title": "Lossless compression",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "why-compress"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "networks",
+   "code": "1.3",
+   "name": "Computer networks, connections and protocols",
+   "paper": 1,
+   "subtopics": [
+    {
+     "code": "1.3.1",
+     "name": "Networks and topologies",
+     "concepts": [
+      {
+       "slug": "lan-and-wan",
+       "title": "LANs and WANs",
+       "activities": [
+        "sort"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "network-performance",
+       "title": "What slows a network down",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "lan-and-wan"
+       ],
+       "note": "Number of devices, bandwidth and more",
+       "group": ""
+      },
+      {
+       "slug": "client-server",
+       "title": "Client-server networks",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "lan-and-wan"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "peer-to-peer",
+       "title": "Peer-to-peer networks",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "client-server"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "switches-and-routers",
+       "title": "Switches and routers",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "lan-and-wan"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "nics-and-waps",
+       "title": "NICs and wireless access points",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "lan-and-wan"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "transmission-media",
+       "title": "Cables and transmission media",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "lan-and-wan"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "the-internet",
+       "title": "The internet",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "lan-and-wan",
+        "switches-and-routers"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "dns",
+       "title": "DNS",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "the-internet"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "hosting",
+       "title": "Hosting",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "the-internet"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "the-cloud",
+       "title": "The cloud",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "hosting"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "web-servers-and-clients",
+       "title": "Web servers and clients",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "client-server",
+        "dns"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "star-topology",
+       "title": "Star topology",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "switches-and-routers"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "mesh-topology",
+       "title": "Mesh topology",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "star-topology"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.3.2",
+     "name": "Wired and wireless networks, protocols and layers",
+     "concepts": [
+      {
+       "slug": "wired-vs-wireless",
+       "title": "Wired vs wireless (Ethernet)",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "transmission-media"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "wifi-and-bluetooth",
+       "title": "Wi-Fi and Bluetooth",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "wired-vs-wireless"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "encryption",
+       "title": "Encryption",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "wired-vs-wireless"
+       ],
+       "note": "Also part of 1.4.2 and 1.5.2",
+       "group": ""
+      },
+      {
+       "slug": "ip-addresses",
+       "title": "IP addresses (IPv4 and IPv6)",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "the-internet"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "mac-addresses",
+       "title": "MAC addresses",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "ip-addresses",
+        "nics-and-waps"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "standards",
+       "title": "Standards",
+       "activities": [
+        "match"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "what-is-a-protocol",
+       "title": "What a protocol is",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "standards"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "tcp-ip",
+       "title": "TCP/IP",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "what-is-a-protocol",
+        "ip-addresses"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "http-and-https",
+       "title": "HTTP and HTTPS",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "tcp-ip",
+        "encryption"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "ftp",
+       "title": "FTP",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "tcp-ip"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "email-protocols",
+       "title": "Email protocols (SMTP, POP, IMAP)",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "tcp-ip"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "layers",
+       "title": "Layers",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "tcp-ip"
+       ],
+       "note": "The 4-layer TCP/IP model is the example; layer names are not examined",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network-security",
+   "code": "1.4",
+   "name": "Network security",
+   "paper": 1,
+   "subtopics": [
+    {
+     "code": "1.4.1",
+     "name": "Threats to computer systems and networks",
+     "concepts": [
+      {
+       "slug": "malware",
+       "title": "Malware",
+       "activities": [
+        "match"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "social-engineering",
+       "title": "Social engineering and phishing",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "Spot the phishing email",
+       "group": ""
+      },
+      {
+       "slug": "brute-force",
+       "title": "Brute-force attacks",
+       "activities": [
+        "sim"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "denial-of-service",
+       "title": "Denial of service attacks",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "networks/web-servers-and-clients"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "data-interception",
+       "title": "Data interception and theft",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "networks/encryption"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "sql-injection",
+       "title": "SQL injection",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "programming/sql"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.4.2",
+     "name": "Identifying and preventing vulnerabilities",
+     "concepts": [
+      {
+       "slug": "penetration-testing",
+       "title": "Penetration testing",
+       "activities": [
+        "match"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "anti-malware",
+       "title": "Anti-malware software",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "malware"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "firewalls",
+       "title": "Firewalls",
+       "activities": [
+        "sim"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "user-access-levels",
+       "title": "User access levels",
+       "activities": [
+        "sort"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "passwords",
+       "title": "Strong passwords",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "brute-force"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "shared": "networks/encryption"
+      },
+      {
+       "slug": "physical-security",
+       "title": "Physical security",
+       "activities": [
+        "sort"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "attacks-and-defences",
+       "title": "Matching attacks to defences",
+       "activities": [
+        "match",
+        "scenario"
+       ],
+       "needs": [
+        "malware",
+        "social-engineering",
+        "brute-force",
+        "denial-of-service",
+        "data-interception",
+        "sql-injection"
+       ],
+       "note": "A round-up of 1.4",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "systems-software",
+   "code": "1.5",
+   "name": "Systems software",
+   "paper": 1,
+   "subtopics": [
+    {
+     "code": "1.5.1",
+     "name": "Operating systems",
+     "concepts": [
+      {
+       "slug": "what-an-os-does",
+       "title": "What an operating system does",
+       "activities": [
+        "match"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "user-interfaces",
+       "title": "User interfaces",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "what-an-os-does"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "memory-management",
+       "title": "Memory management and multitasking",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "memory-and-storage/ram-and-rom",
+        "memory-and-storage/virtual-memory"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "peripherals-and-drivers",
+       "title": "Peripherals and drivers",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "what-an-os-does"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "user-management",
+       "title": "User management",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "network-security/user-access-levels"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "file-management",
+       "title": "File management",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "what-an-os-does"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "1.5.2",
+     "name": "Utility software",
+     "concepts": [
+      {
+       "slug": "utility-software",
+       "title": "What utility software is",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "what-an-os-does"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "shared": "networks/encryption"
+      },
+      {
+       "slug": "defragmentation",
+       "title": "Defragmentation",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "memory-and-storage/magnetic-storage"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "shared": "memory-and-storage/lossless-compression"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "impacts",
+   "code": "1.6",
+   "name": "Ethical, legal, cultural and environmental impacts",
+   "paper": 1,
+   "subtopics": [
+    {
+     "code": "1.6.1",
+     "name": "Ethical, legal, cultural and environmental impact",
+     "concepts": [
+      {
+       "slug": "ethical-issues",
+       "title": "Ethical issues",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "legal-issues",
+       "title": "Legal issues",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "cultural-issues",
+       "title": "Cultural issues",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "environmental-issues",
+       "title": "Environmental issues",
+       "activities": [
+        "sort"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "privacy-issues",
+       "title": "Privacy issues",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "data-protection-act",
+       "title": "Data Protection Act 2018",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "privacy-issues"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "computer-misuse-act",
+       "title": "Computer Misuse Act 1990",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "network-security/brute-force"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "copyright-act",
+       "title": "Copyright, Designs and Patents Act 1988",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "software-licences",
+       "title": "Why software needs a licence",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "copyright-act"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "open-source-vs-proprietary",
+       "title": "Open source vs proprietary",
+       "activities": [
+        "sort",
+        "scenario"
+       ],
+       "needs": [
+        "software-licences"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "discussing-impacts",
+       "title": "Writing a longer answer on impacts",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "ethical-issues",
+        "legal-issues",
+        "cultural-issues",
+        "environmental-issues",
+        "privacy-issues"
+       ],
+       "note": "Practice for the extended-response question",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "code": "2.1",
+   "name": "Algorithms",
+   "paper": 2,
+   "subtopics": [
+    {
+     "code": "2.1.1",
+     "name": "Computational thinking",
+     "concepts": [
+      {
+       "slug": "abstraction",
+       "title": "Abstraction",
+       "activities": [
+        "sort"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "decomposition",
+       "title": "Decomposition",
+       "activities": [
+        "order"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "algorithmic-thinking",
+       "title": "Algorithmic thinking",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "decomposition"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "2.1.2",
+     "name": "Designing, creating and refining algorithms",
+     "concepts": [
+      {
+       "slug": "inputs-processes-outputs",
+       "title": "Inputs, processes and outputs",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "algorithmic-thinking"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "structure-diagrams",
+       "title": "Structure diagrams",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "decomposition"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "flowcharts",
+       "title": "Flowcharts",
+       "activities": [
+        "label",
+        "match"
+       ],
+       "needs": [
+        "algorithmic-thinking"
+       ],
+       "note": "The six OCR flowchart symbols",
+       "group": ""
+      },
+      {
+       "slug": "pseudocode",
+       "title": "Pseudocode and the OCR reference language",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "algorithmic-thinking"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "nesting",
+       "title": "Nesting",
+       "activities": [
+        "trace"
+       ],
+       "needs": [
+        "programming/selection",
+        "programming/count-controlled-loops"
+       ],
+       "note": "Also part of 2.2.1",
+       "group": ""
+      },
+      {
+       "slug": "trace-tables",
+       "title": "Trace tables",
+       "activities": [
+        "trace"
+       ],
+       "needs": [
+        "programming/count-controlled-loops"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "shared": "robust-programs/syntax-and-logic-errors"
+      },
+      {
+       "slug": "fixing-algorithms",
+       "title": "Completing and fixing algorithms",
+       "activities": [
+        "bug"
+       ],
+       "needs": [
+        "flowcharts",
+        "pseudocode"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "2.1.3",
+     "name": "Searching and sorting algorithms",
+     "concepts": [
+      {
+       "slug": "linear-search",
+       "title": "Linear search",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "programming/arrays"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "binary-search",
+       "title": "Binary search",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "linear-search"
+       ],
+       "note": "Data must be sorted first",
+       "group": ""
+      },
+      {
+       "slug": "comparing-searches",
+       "title": "Linear or binary?",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [
+        "binary-search"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "bubble-sort",
+       "title": "Bubble sort",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "programming/arrays"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "merge-sort",
+       "title": "Merge sort",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "bubble-sort"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "insertion-sort",
+       "title": "Insertion sort",
+       "activities": [
+        "sim"
+       ],
+       "needs": [
+        "bubble-sort"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "spot-the-algorithm",
+       "title": "Spot the algorithm",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "comparing-searches",
+        "merge-sort",
+        "insertion-sort"
+       ],
+       "note": "Recognise each one from its code",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "programming",
+   "code": "2.2",
+   "name": "Programming fundamentals",
+   "paper": 2,
+   "subtopics": [
+    {
+     "code": "2.2.1",
+     "name": "Programming fundamentals",
+     "concepts": [
+      {
+       "slug": "variables-and-constants",
+       "title": "Variables and constants",
+       "activities": [
+        "code"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "assignment",
+       "title": "Assignment",
+       "activities": [
+        "trace"
+       ],
+       "needs": [
+        "variables-and-constants"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "inputs-and-outputs",
+       "title": "Input and output",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "variables-and-constants"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "arithmetic-operators",
+       "title": "Arithmetic operators",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "assignment"
+       ],
+       "note": "Includes MOD, DIV and ^",
+       "group": ""
+      },
+      {
+       "slug": "sequence",
+       "title": "Sequence",
+       "activities": [
+        "order"
+       ],
+       "needs": [
+        "inputs-and-outputs"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "comparison-operators",
+       "title": "Comparison operators",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "variables-and-constants"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "selection",
+       "title": "Selection (if)",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "comparison-operators"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "boolean-operators",
+       "title": "AND, OR and NOT",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "selection"
+       ],
+       "note": "Also part of 2.4.1",
+       "group": ""
+      },
+      {
+       "shared": "algorithms/nesting"
+      },
+      {
+       "slug": "count-controlled-loops",
+       "title": "Count-controlled loops (for)",
+       "activities": [
+        "code",
+        "trace"
+       ],
+       "needs": [
+        "sequence"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "condition-controlled-loops",
+       "title": "Condition-controlled loops (while)",
+       "activities": [
+        "code",
+        "trace"
+       ],
+       "needs": [
+        "count-controlled-loops",
+        "comparison-operators"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "2.2.2",
+     "name": "Data types",
+     "concepts": [
+      {
+       "slug": "data-types",
+       "title": "Data types",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "variables-and-constants"
+       ],
+       "note": "Integer, real, Boolean, character, string",
+       "group": ""
+      },
+      {
+       "slug": "casting",
+       "title": "Casting",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "data-types",
+        "inputs-and-outputs"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "2.2.3",
+     "name": "Additional programming techniques",
+     "concepts": [
+      {
+       "slug": "string-manipulation",
+       "title": "Working with strings",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "data-types"
+       ],
+       "note": "Joining and slicing",
+       "group": ""
+      },
+      {
+       "slug": "file-handling",
+       "title": "Reading and writing files",
+       "activities": [
+        "order",
+        "code"
+       ],
+       "needs": [
+        "string-manipulation"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "records",
+       "title": "Records",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "data-types"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "sql",
+       "title": "Searching data with SQL",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "records"
+       ],
+       "note": "SELECT, FROM, WHERE",
+       "group": ""
+      },
+      {
+       "slug": "arrays",
+       "title": "Arrays",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "count-controlled-loops"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "2d-arrays",
+       "title": "2D arrays",
+       "activities": [
+        "label",
+        "code"
+       ],
+       "needs": [
+        "arrays"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "procedures",
+       "title": "Procedures",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "sequence"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "functions",
+       "title": "Functions",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "procedures"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "local-and-global",
+       "title": "Local and global variables",
+       "activities": [
+        "trace"
+       ],
+       "needs": [
+        "functions"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "random-numbers",
+       "title": "Random numbers",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "arithmetic-operators"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robust-programs",
+   "code": "2.3",
+   "name": "Producing robust programs",
+   "paper": 2,
+   "subtopics": [
+    {
+     "code": "2.3.1",
+     "name": "Defensive design",
+     "concepts": [
+      {
+       "slug": "anticipating-misuse",
+       "title": "Anticipating misuse",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "input-validation",
+       "title": "Input validation",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "anticipating-misuse",
+        "programming/condition-controlled-loops"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "authentication",
+       "title": "Authentication",
+       "activities": [
+        "code"
+       ],
+       "needs": [
+        "input-validation"
+       ],
+       "note": "Simple username and password check",
+       "group": ""
+      },
+      {
+       "slug": "maintainable-code",
+       "title": "Writing code others can read",
+       "activities": [
+        "bug"
+       ],
+       "needs": [
+        "programming/procedures"
+       ],
+       "note": "Sub programs, naming, indentation, comments",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "2.3.2",
+     "name": "Testing",
+     "concepts": [
+      {
+       "slug": "why-test",
+       "title": "Why we test",
+       "activities": [
+        "scenario"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "iterative-and-final-testing",
+       "title": "Iterative and final testing",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "why-test"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "syntax-and-logic-errors",
+       "title": "Syntax and logic errors",
+       "activities": [
+        "sort",
+        "bug"
+       ],
+       "needs": [],
+       "note": "Also part of 2.1.2",
+       "group": ""
+      },
+      {
+       "slug": "test-data",
+       "title": "Normal, boundary, invalid and erroneous data",
+       "activities": [
+        "sort"
+       ],
+       "needs": [
+        "input-validation"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "test-plans",
+       "title": "Test plans",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "test-data"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "refining-algorithms",
+       "title": "Refining algorithms",
+       "activities": [
+        "bug"
+       ],
+       "needs": [
+        "test-plans"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boolean-logic",
+   "code": "2.4",
+   "name": "Boolean logic",
+   "paper": 2,
+   "subtopics": [
+    {
+     "code": "2.4.1",
+     "name": "Boolean logic",
+     "concepts": [
+      {
+       "shared": "programming/boolean-operators"
+      },
+      {
+       "slug": "and-gate",
+       "title": "The AND gate",
+       "activities": [
+        "logic"
+       ],
+       "needs": [
+        "programming/boolean-operators"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "or-gate",
+       "title": "The OR gate",
+       "activities": [
+        "logic"
+       ],
+       "needs": [
+        "programming/boolean-operators"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "not-gate",
+       "title": "The NOT gate",
+       "activities": [
+        "logic"
+       ],
+       "needs": [
+        "programming/boolean-operators"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "truth-tables",
+       "title": "Truth tables",
+       "activities": [
+        "logic"
+       ],
+       "needs": [
+        "and-gate",
+        "or-gate",
+        "not-gate"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "combining-gates",
+       "title": "Combining gates",
+       "activities": [
+        "logic"
+       ],
+       "needs": [
+        "truth-tables"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "logic-problems",
+       "title": "Logic in real situations",
+       "activities": [
+        "scenario",
+        "logic"
+       ],
+       "needs": [
+        "combining-gates"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "languages-and-ides",
+   "code": "2.5",
+   "name": "Programming languages and IDEs",
+   "paper": 2,
+   "subtopics": [
+    {
+     "code": "2.5.1",
+     "name": "Languages",
+     "concepts": [
+      {
+       "slug": "high-and-low-level",
+       "title": "High-level and low-level languages",
+       "activities": [
+        "sort"
+       ],
+       "needs": [],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "translators",
+       "title": "Why we need translators",
+       "activities": [
+        "match"
+       ],
+       "needs": [
+        "high-and-low-level"
+       ],
+       "note": "",
+       "group": ""
+      },
+      {
+       "slug": "compilers-and-interpreters",
+       "title": "Compilers vs interpreters",
+       "activities": [
+        "sort",
+        "sim"
+       ],
+       "needs": [
+        "translators"
+       ],
+       "note": "",
+       "group": ""
+      }
+     ]
+    },
+    {
+     "code": "2.5.2",
+     "name": "The Integrated Development Environment (IDE)",
+     "concepts": [
+      {
+       "slug": "ide-tools",
+       "title": "IDE tools",
+       "activities": [
+        "label"
+       ],
+       "needs": [
+        "robust-programs/syntax-and-logic-errors"
+       ],
+       "note": "Editors, error diagnostics, run-time environment, translators",
+       "group": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
