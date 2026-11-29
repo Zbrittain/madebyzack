@@ -1,0 +1,44 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>The AND, OR and NOT gates: their symbols and truth tables</li>
+    <li>Create, complete and edit logic diagrams and truth tables</li>
+    <li>Combine more than one gate</li>
+    <li>Use logic to solve problems</li>
+  </ul></div>
+  <div class="notneed"><h2>Also accepted</h2><ul>
+    <li class="none">Other notation is fine in the exam, e.g. T/F instead of 1/0, or V for OR.</li>
+  </ul></div>
+</div>
+
+<section class="ov"><h2>The three gates</h2>
+  <figure class="fig">
+    <svg class="dia" viewBox="0 0 540 110" role="img" aria-label="Logic gate symbols for AND, OR and NOT">
+      <g stroke="currentColor" stroke-width="2" fill="none">
+        <line x1="10" y1="35" x2="50" y2="35"/><line x1="10" y1="65" x2="50" y2="65"/><line x1="120" y1="50" x2="160" y2="50"/>
+        <line x1="190" y1="35" x2="236" y2="35"/><line x1="190" y1="65" x2="236" y2="65"/><line x1="305" y1="50" x2="345" y2="50"/>
+        <line x1="380" y1="50" x2="420" y2="50"/><line x1="483" y1="50" x2="525" y2="50"/>
+      </g>
+      <g class="acc" stroke-width="2">
+        <path d="M50 20 H85 A30 30 0 0 1 85 80 H50 Z"/>
+        <path d="M228 20 Q300 20 305 50 Q300 80 228 80 Q248 50 228 20 Z"/>
+        <path d="M420 25 L470 50 L420 75 Z"/><circle cx="476" cy="50" r="6"/>
+      </g>
+      <g text-anchor="middle" font-size="13"><text x="85" y="104">AND</text><text x="265" y="104">OR</text><text x="450" y="104">NOT</text></g>
+      <g font-size="12" class="mut"><text x="2" y="31">A</text><text x="2" y="61">B</text><text x="182" y="31">A</text><text x="182" y="61">B</text><text x="372" y="46">A</text></g>
+    </svg>
+  </figure>
+  <div class="pair">
+    <div><h3>AND: both must be 1</h3><table class="tbl" style="min-width:0"><tr><th>A</th><th>B</th><th>A AND B</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table></div>
+    <div><h3>OR: at least one is 1</h3><table class="tbl" style="min-width:0"><tr><th>A</th><th>B</th><th>A OR B</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td><b>1</b></td></tr><tr><td>1</td><td>0</td><td><b>1</b></td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table></div>
+    <div><h3>NOT: flips it</h3><table class="tbl" style="min-width:0"><tr><th>A</th><th>NOT A</th></tr>
+      <tr><td>0</td><td><b>1</b></td></tr><tr><td>1</td><td>0</td></tr></table></div>
+  </div>
+</section>
+
+<section class="ov"><h2>Combining gates</h2>
+  <p>Work through a diagram from left to right. Add a column to the truth table for each gate's output.</p>
+  <p class="muted">Example: <span class="mono">P = (A AND B) OR NOT C</span>. With 3 inputs there are 2³ = 8 rows in the truth table.</p>
+  <p><b>Real life:</b> an alarm sounds if the door is open AND the alarm is set. A light turns on if it's dark OR the switch is pressed.</p>
+</section>

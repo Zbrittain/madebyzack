@@ -1,0 +1,109 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Convert between denary (0 to 255), binary (8 bits) and 2-digit hex (00 to FF)</li>
+    <li>Add two 8-bit binary numbers, and explain overflow</li>
+    <li>Carry out binary shifts left and right, and say what they do</li>
+    <li>Most and least significant bit</li>
+    <li>How characters are stored, character sets, ASCII and Unicode</li>
+    <li>How images are stored as pixels, metadata, colour depth and resolution</li>
+    <li>How sound is sampled, sample rate, duration and bit depth</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul>
+    <li>Character codes off by heart</li>
+    <li>Numbers bigger than 8 bits or 255</li>
+  </ul></div>
+</div>
+
+<section class="ov"><h2>Numbers: binary</h2>
+  <p>Each binary column is worth double the one to its right. Add up the columns with a 1.</p>
+  <figure class="fig"><table class="pv">
+    <tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+    <tr><td>0</td><td>0</td><td class="on">1</td><td>0</td><td class="on">1</td><td class="on">1</td><td>0</td><td class="on">1</td></tr>
+  </table><figcaption>00101101 = 32 + 8 + 4 + 1 = <b>45</b>. The left bit is the most significant bit (MSB), the right bit is the least significant bit (LSB).</figcaption></figure>
+  <p><b>Denary to binary:</b> work from the left. If the column value fits, write 1 and take it away. If not, write 0.</p>
+</section>
+
+<section class="ov"><h2>Numbers: adding and overflow</h2>
+  <p>Rules: 0+0=0, 0+1=1, 1+1=0 carry 1, 1+1+1=1 carry 1.</p>
+<pre class="code-ex">   0 1 0 1 1 0 1 0   (90)
+ + 0 0 1 1 1 0 0 1   (57)
+   ---------------
+   1 0 0 1 0 0 1 1   (147)</pre>
+  <p><b>Overflow</b> happens when the answer needs more than 8 bits (bigger than 255). The extra bit is lost, so the answer is wrong.</p>
+</section>
+
+<section class="ov"><h2>Numbers: binary shifts</h2>
+  <figure class="fig"><div class="flow">
+    <div><b>Shift left 1 place</b>× 2<br><span class="mono">00000101 (5) → 00001010 (10)</span></div>
+    <div><b>Shift right 1 place</b>÷ 2<br><span class="mono">00001010 (10) → 00000101 (5)</span></div>
+  </div><figcaption>Shift 2 places = × 4 or ÷ 4. Shift 3 places = × 8 or ÷ 8. Gaps are filled with 0s. Bits pushed off the end are lost, which can make the answer less accurate.</figcaption></figure>
+</section>
+
+<section class="ov"><h2>Numbers: hexadecimal</h2>
+  <p>Hex is base 16. It's used because it is <b>shorter and easier for people to read</b> than binary, and easy to convert. One hex digit = one nibble (4 bits).</p>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Denary</th><td class="mono">0–9</td><td class="mono">10</td><td class="mono">11</td><td class="mono">12</td><td class="mono">13</td><td class="mono">14</td><td class="mono">15</td></tr>
+    <tr><th>Hex</th><td class="mono">0–9</td><td class="mono">A</td><td class="mono">B</td><td class="mono">C</td><td class="mono">D</td><td class="mono">E</td><td class="mono">F</td></tr>
+  </table></figure>
+  <ul>
+    <li><b>Binary to hex:</b> split into two nibbles. <span class="mono">1011 0110</span> → <span class="mono">B 6</span> → <b>B6</b></li>
+    <li><b>Hex to denary:</b> first digit × 16, plus the second. <span class="mono">B6</span> = 11 × 16 + 6 = <b>182</b></li>
+  </ul>
+</section>
+
+<section class="ov"><h2>Characters</h2>
+  <p>Each character is given a binary code. The full list of characters a computer can use is its <b>character set</b>. Codes are in order, so if 'A' is 65, 'B' is 66.</p>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>ASCII</th><th>Unicode</th></tr>
+    <tr><td><b>Bits per character</b></td><td>7 bits (8 in the exam)</td><td>Up to 32 bits</td></tr>
+    <tr><td><b>Number of characters</b></td><td>128 (256 with 8 bits)</td><td>Over a million possible</td></tr>
+    <tr><td><b>Covers</b></td><td>English letters, digits, symbols</td><td>Every language, plus emoji</td></tr>
+    <tr><td><b>Downside</b></td><td>Can't show other languages</td><td>Files take more space</td></tr>
+  </table></figure>
+  <p>More bits per character means more characters can be represented.</p>
+</section>
+
+<section class="ov"><h2>Images</h2>
+  <div class="side-by-side">
+    <div class="pixels" aria-label="An 8 by 8 pixel smiley face">
+      <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+      <i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i>
+      <i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i>
+      <i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i>
+      <i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i>
+      <i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i>
+      <i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i>
+      <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+    </div>
+    <div style="flex:1 1 260px">
+      <p>An image is a grid of <b>pixels</b>. Each pixel's colour is stored as a binary code.</p>
+      <ul>
+        <li><b>Colour depth:</b> bits per pixel. 1 bit = 2 colours, 8 bits = 256 colours.</li>
+        <li><b>Resolution:</b> how many pixels, e.g. 1920 × 1080.</li>
+        <li>Increase either one: <b>better quality, bigger file</b>.</li>
+        <li><b>Metadata:</b> extra information stored with the image, such as width, height and colour depth.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ov"><h2>Sound</h2>
+  <figure class="fig">
+    <svg class="dia" viewBox="0 0 520 150" role="img" aria-label="A sound wave with regular samples taken along it">
+      <line x1="10" y1="75" x2="510" y2="75" stroke="currentColor" stroke-opacity=".25"/>
+      <path d="M10 75 C 60 5, 110 5, 160 75 S 260 145, 310 75 S 410 5, 460 75 S 500 110, 510 100" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g class="acc" stroke-width="2">
+        <line x1="35" y1="75" x2="35" y2="38"/><line x1="85" y1="75" x2="85" y2="22"/><line x1="135" y1="75" x2="135" y2="45"/>
+        <line x1="185" y1="75" x2="185" y2="108"/><line x1="235" y1="75" x2="235" y2="128"/><line x1="285" y1="75" x2="285" y2="102"/>
+        <line x1="335" y1="75" x2="335" y2="42"/><line x1="385" y1="75" x2="385" y2="22"/><line x1="435" y1="75" x2="435" y2="45"/><line x1="485" y1="75" x2="485" y2="98"/>
+      </g>
+    </svg>
+    <figcaption>Sound is an analogue wave. The computer measures (samples) its height at regular intervals and stores each sample in binary.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Sample rate:</b> samples per second, in hertz (Hz). e.g. 44,100 Hz.</li>
+    <li><b>Bit depth:</b> bits used for each sample. e.g. 16-bit.</li>
+    <li><b>Duration:</b> how many seconds long the sound is.</li>
+    <li>Higher sample rate or bit depth: <b>closer to the real sound, bigger file</b>.</li>
+  </ul>
+</section>

@@ -1,0 +1,42 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Why we test programs</li>
+    <li>Iterative testing and final (terminal) testing</li>
+    <li>Syntax and logic errors</li>
+    <li>Normal, boundary, invalid and erroneous test data, and choosing test data for a scenario</li>
+    <li>Creating and completing a test plan</li>
+    <li>Refining algorithms</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
+</div>
+
+<section class="ov"><h2>Why and when we test</h2>
+  <p>Testing finds errors and checks the program does what it should, before users find problems.</p>
+  <ul>
+    <li><b>Iterative testing:</b> testing each part while you're building it, and fixing as you go.</li>
+    <li><b>Final (terminal) testing:</b> testing the whole finished program at the end.</li>
+  </ul>
+  <ul>
+    <li><b>Syntax error:</b> breaks the language rules, so the program won't run or translate.</li>
+    <li><b>Logic error:</b> the program runs but gives an unexpected result.</li>
+  </ul>
+</section>
+
+<section class="ov"><h2>Test data</h2>
+  <p>Example: a program accepts ages from <b>11 to 16</b>.</p>
+  <figure class="fig"><div class="numline">
+    <div class="ok"><b>Normal</b>13<br><span class="small">Should be accepted</span></div>
+    <div class="edge"><b>Boundary</b>11 or 16<br><span class="small">On the very edge of valid</span></div>
+    <div class="bad"><b>Invalid</b>25<br><span class="small">Right type, should be rejected</span></div>
+    <div class="bad"><b>Erroneous</b>"ten"<br><span class="small">Wrong type, should be rejected</span></div>
+  </div></figure>
+</section>
+
+<section class="ov"><h2>Test plans</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Test</th><th>Data</th><th>Type</th><th>Expected result</th><th>Actual result</th></tr>
+    <tr><td>1</td><td class="mono">13</td><td>Normal</td><td>Accepted</td><td>Accepted ✓</td></tr>
+    <tr><td>2</td><td class="mono">16</td><td>Boundary</td><td>Accepted</td><td>Rejected ✗</td></tr>
+    <tr><td>3</td><td class="mono">"ten"</td><td>Erroneous</td><td>Error message</td><td>Error message ✓</td></tr>
+  </table><figcaption>Test 2 failed, which shows a logic error (probably <span class="mono">&lt;</span> used instead of <span class="mono">&lt;=</span>). Fixing it is refining the algorithm.</figcaption></figure>
+</section>

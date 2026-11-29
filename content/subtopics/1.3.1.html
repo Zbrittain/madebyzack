@@ -1,0 +1,77 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>LANs and WANs, with examples</li>
+    <li>What affects network performance</li>
+    <li>Client-server and peer-to-peer networks</li>
+    <li>The hardware needed to build a LAN: wireless access points, routers, switches, NICs and transmission media</li>
+    <li>The internet, DNS, hosting, the cloud, web servers and clients</li>
+    <li>Star and mesh topologies, with advantages and disadvantages</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
+</div>
+
+<section class="ov"><h2>LANs and WANs</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>LAN (local area network)</th><th>WAN (wide area network)</th></tr>
+    <tr><td><b>Area</b></td><td>Small, one site: a home, school or office</td><td>Large, across towns or countries</td></tr>
+    <tr><td><b>Hardware owned by</b></td><td>The organisation itself</td><td>Usually rented from telecoms companies</td></tr>
+    <tr><td><b>Example</b></td><td>A school network</td><td>The internet, a bank linking its branches</td></tr>
+  </table></figure>
+  <p><b>What slows a network down:</b> lots of devices sharing it, low bandwidth (how much data can be sent per second), interference on wireless, and the type of cable.</p>
+</section>
+
+<section class="ov"><h2>Client-server and peer-to-peer</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>Client-server</th><th>Peer-to-peer</th></tr>
+    <tr><td><b>How it works</b></td><td>Clients request services from a central server (files, logins, web pages)</td><td>All computers are equal and share with each other directly</td></tr>
+    <tr><td><b>Good</b></td><td>Central backups, security and updates</td><td>Cheap and easy to set up, no server to fail</td></tr>
+    <tr><td><b>Bad</b></td><td>Server is expensive, and if it fails clients lose access</td><td>Harder to back up and secure, files spread around</td></tr>
+  </table></figure>
+</section>
+
+<section class="ov"><h2>Network hardware</h2>
+  <figure class="fig"><div class="boxes">
+    <div><b>NIC</b><span>Network interface card. Lets a device connect to a network.</span></div>
+    <div><b>Switch</b><span>Connects devices in a LAN and sends data to the right one.</span></div>
+    <div><b>Router</b><span>Sends data between different networks, e.g. your LAN and the internet.</span></div>
+    <div><b>Wireless access point</b><span>Lets devices join the network using Wi-Fi.</span></div>
+    <div><b>Transmission media</b><span>What carries the data: copper cable, fibre optic cable or radio waves.</span></div>
+  </div></figure>
+</section>
+
+<section class="ov"><h2>The internet</h2>
+  <p>The internet is a <b>worldwide network of networks</b>.</p>
+  <figure class="fig"><div class="flow">
+    <div><b>1</b>You type a web address (URL)</div><div class="arrow">→</div>
+    <div><b>2</b>A DNS server looks up the IP address for it</div><div class="arrow">→</div>
+    <div><b>3</b>Your browser (the client) asks that web server for the page</div><div class="arrow">→</div>
+    <div><b>4</b>The server sends the page back</div>
+  </div><figcaption>DNS is made up of many domain name servers. If one doesn't know the address, it asks another.</figcaption></figure>
+  <ul>
+    <li><b>Hosting:</b> storing a website or files on a server so others can reach them.</li>
+    <li><b>The cloud:</b> using storage, software or processing on someone else's servers over the internet. Good: access anywhere, no hardware to buy, easy to scale. Bad: needs the internet, ongoing cost, your data is held by someone else.</li>
+  </ul>
+</section>
+
+<section class="ov"><h2>Star and mesh topologies</h2>
+  <figure class="fig">
+    <svg class="dia" viewBox="0 0 520 190" role="img" aria-label="Star topology with devices connected to a central switch, and mesh topology with devices connected to each other">
+      <g stroke="currentColor" stroke-opacity=".5" stroke-width="2">
+        <line x1="130" y1="95" x2="130" y2="25"/><line x1="130" y1="95" x2="200" y2="70"/><line x1="130" y1="95" x2="190" y2="150"/><line x1="130" y1="95" x2="70" y2="150"/><line x1="130" y1="95" x2="60" y2="70"/>
+        <line x1="330" y1="40" x2="450" y2="40"/><line x1="330" y1="40" x2="300" y2="140"/><line x1="330" y1="40" x2="480" y2="140"/><line x1="330" y1="40" x2="390" y2="170"/>
+        <line x1="450" y1="40" x2="480" y2="140"/><line x1="450" y1="40" x2="300" y2="140"/><line x1="450" y1="40" x2="390" y2="170"/>
+        <line x1="300" y1="140" x2="390" y2="170"/><line x1="390" y1="170" x2="480" y2="140"/>
+      </g>
+      <rect class="acc" x="105" y="80" width="50" height="30" rx="6" stroke-width="2"/><text x="130" y="100" text-anchor="middle" font-size="11">switch</text>
+      <g class="box" stroke-width="2"><circle cx="130" cy="25" r="12"/><circle cx="200" cy="70" r="12"/><circle cx="190" cy="150" r="12"/><circle cx="70" cy="150" r="12"/><circle cx="60" cy="70" r="12"/>
+      <circle cx="330" cy="40" r="12"/><circle cx="450" cy="40" r="12"/><circle cx="300" cy="140" r="12"/><circle cx="480" cy="140" r="12"/><circle cx="390" cy="170" r="12"/></g>
+      <text x="130" y="185" text-anchor="middle" class="mut">Star</text><text x="390" y="15" text-anchor="middle" class="mut">Mesh</text>
+    </svg>
+  </figure>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>Star</th><th>Mesh</th></tr>
+    <tr><td><b>Layout</b></td><td>Every device connects to a central switch</td><td>Devices connect to each other, often many routes</td></tr>
+    <tr><td><b>Good</b></td><td>One broken cable only affects one device. Easy to add devices.</td><td>No single point of failure. Data can take another route.</td></tr>
+    <tr><td><b>Bad</b></td><td>If the switch fails, the whole network fails</td><td>Lots of cables (if wired), expensive and complex</td></tr>
+  </table></figure>
+</section>

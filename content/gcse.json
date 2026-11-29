@@ -143,7 +143,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "What the CPU does, its parts, and the fetch-execute cycle."
     },
     {
      "code": "1.1.2",
@@ -190,7 +191,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "How clock speed, cache size and cores affect performance."
     },
     {
      "code": "1.1.3",
@@ -208,7 +210,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Computers built into other devices to do one job."
     }
    ]
   },
@@ -262,7 +265,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "RAM, ROM, cache and virtual memory."
     },
     {
      "code": "1.2.2",
@@ -342,7 +346,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Magnetic, optical and solid state storage, and how to choose."
     },
     {
      "code": "1.2.3",
@@ -435,7 +440,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Bits to petabytes, and calculating file sizes."
     },
     {
      "code": "1.2.4",
@@ -621,7 +627,8 @@
        "note": "",
        "group": "Sound"
       }
-     ]
+     ],
+     "summary": "How numbers, characters, images and sound are stored in binary."
     },
     {
      "code": "1.2.5",
@@ -663,7 +670,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Making files smaller: lossy and lossless."
     }
    ]
   },
@@ -845,7 +853,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Types of network, hardware, the internet and topologies."
     },
     {
      "code": "1.3.2",
@@ -996,7 +1005,8 @@
        "note": "The 4-layer TCP/IP model is the example; layer names are not examined",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Wired and wireless, addresses, protocols and layers."
     }
    ]
   },
@@ -1076,7 +1086,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "The ways systems are attacked."
     },
     {
      "code": "1.4.2",
@@ -1167,7 +1178,8 @@
        "note": "A round-up of 1.4",
        "group": ""
       }
-     ]
+     ],
+     "summary": "How to stop those attacks."
     }
    ]
   },
@@ -1252,7 +1264,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "What an operating system does."
     },
     {
      "code": "1.5.2",
@@ -1288,7 +1301,8 @@
       {
        "shared": "memory-and-storage/lossless-compression"
       }
-     ]
+     ],
+     "summary": "Encryption, defragmentation and compression tools."
     }
    ]
   },
@@ -1427,7 +1441,8 @@
        "note": "Practice for the extended-response question",
        "group": ""
       }
-     ]
+     ],
+     "summary": "The impact of technology, the laws, and software licences."
     }
    ]
   },
@@ -1473,7 +1488,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Abstraction, decomposition and algorithmic thinking."
     },
     {
      "code": "2.1.2",
@@ -1569,7 +1585,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Flowcharts, pseudocode, trace tables and fixing errors."
     },
     {
      "code": "2.1.3",
@@ -1661,7 +1678,8 @@
        "note": "Recognise each one from its code",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Linear and binary search; bubble, insertion and merge sort."
     }
    ]
   },
@@ -1799,7 +1817,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Variables, operators, selection and loops."
     },
     {
      "code": "2.2.2",
@@ -1830,7 +1849,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Integer, real, Boolean, character, string and casting."
     },
     {
      "code": "2.2.3",
@@ -1958,7 +1978,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Strings, files, arrays, SQL, sub programs and random numbers."
     }
    ]
   },
@@ -2019,7 +2040,8 @@
        "note": "Sub programs, naming, indentation, comments",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Validation, authentication and code that is easy to maintain."
     },
     {
      "code": "2.3.2",
@@ -2094,7 +2116,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "Types of testing, test data and test plans."
     }
    ]
   },
@@ -2186,7 +2209,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "AND, OR and NOT gates, truth tables and logic diagrams."
     }
    ]
   },
@@ -2235,7 +2259,8 @@
        "note": "",
        "group": ""
       }
-     ]
+     ],
+     "summary": "High and low-level languages, compilers and interpreters."
     },
     {
      "code": "2.5.2",
@@ -2253,7 +2278,8 @@
        "note": "Editors, error diagnostics, run-time environment, translators",
        "group": ""
       }
-     ]
+     ],
+     "summary": "The tools inside an IDE."
     }
    ]
   }

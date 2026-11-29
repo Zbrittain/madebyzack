@@ -1,0 +1,31 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Binary search, linear search, bubble sort, merge sort and insertion sort</li>
+    <li>The main steps of each, and any pre-requisites (e.g. binary search needs sorted data)</li>
+    <li>Apply each one to a set of data</li>
+    <li>Recognise each algorithm from its code or pseudocode</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul>
+    <li>The code or pseudocode for these algorithms off by heart</li>
+  </ul></div>
+</div>
+
+<section class="ov"><h2>Searching</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th></th><th>Linear search</th><th>Binary search</th></tr>
+    <tr><td><b>Steps</b></td><td>Check each item in turn from the start until you find it or reach the end</td><td>Check the middle item. If it's too big, throw away the top half. If too small, the bottom half. Repeat.</td></tr>
+    <tr><td><b>Needs sorted data?</b></td><td>No</td><td><b>Yes</b></td></tr>
+    <tr><td><b>Speed</b></td><td>Slow on big lists</td><td>Much faster on big lists</td></tr>
+  </table></figure>
+  <p class="muted">Binary search for 23 in <span class="mono">3 8 12 17 23 31 40</span>: middle is 17, too small, keep <span class="mono">23 31 40</span>. Middle is 31, too big, keep <span class="mono">23</span>. Found.</p>
+</section>
+
+<section class="ov"><h2>Sorting</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Algorithm</th><th>Main steps</th><th>Notes</th></tr>
+    <tr><td><b>Bubble sort</b></td><td>Compare each pair of neighbours and swap if they're in the wrong order. Repeat passes until a pass makes no swaps.</td><td>Simple but slow on big lists</td></tr>
+    <tr><td><b>Insertion sort</b></td><td>Take each item in turn and insert it into the right place in the sorted part on the left.</td><td>Good on small or nearly sorted lists</td></tr>
+    <tr><td><b>Merge sort</b></td><td>Split the list in half again and again until each list has 1 item. Then merge the lists back together in order.</td><td>Fastest on big lists, but uses more memory</td></tr>
+  </table></figure>
+  <p class="muted">Bubble sort, first pass on <span class="mono">5 2 4 1</span>: swap 5 and 2 → <span class="mono">2 5 4 1</span>, swap 5 and 4 → <span class="mono">2 4 5 1</span>, swap 5 and 1 → <span class="mono">2 4 1 5</span>. The biggest number has "bubbled" to the end.</p>
+</section>

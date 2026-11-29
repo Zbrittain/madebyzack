@@ -1,0 +1,51 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Basic string manipulation, including joining (concatenation) and slicing</li>
+    <li>File handling: open, read, write, close</li>
+    <li>Records, and using SQL (SELECT, FROM, WHERE) to search data</li>
+    <li>1D and 2D arrays (fixed length), and using 2D arrays like database tables</li>
+    <li>Functions and procedures, local and global variables, passing and returning values</li>
+    <li>Random number generation</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
+</div>
+
+<section class="ov"><h2>Strings and files</h2>
+<pre class="code-ex">name = "Computer"
+print(name + " Science")   # concatenation → Computer Science
+print(name[0:4])           # slicing → Comp
+print(len(name))           # length → 8
+print(name.upper())        # COMPUTER</pre>
+  <figure class="fig"><div class="flow">
+    <div><b>Open</b>the file</div><div class="arrow">→</div><div><b>Read</b> or <b>write</b> data</div><div class="arrow">→</div><div><b>Close</b> it so others can use it</div>
+  </div></figure>
+</section>
+
+<section class="ov"><h2>Arrays and records</h2>
+  <p>An <b>array</b> stores many values of the same type under one name. Each has an index, starting at 0. A <b>2D array</b> is like a table with rows and columns.</p>
+<pre class="code-ex">scores = [12, 18, 9]          # scores[1] is 18
+grid = [[1, 2, 3],
+        [4, 5, 6]]           # grid[1][2] is 6 (row 1, column 2)</pre>
+  <p>A <b>record</b> groups related data of different types, like one row in a database: a student's name, age and form.</p>
+</section>
+
+<section class="ov"><h2>SQL</h2>
+<pre class="code-ex">SELECT name, form
+FROM Students
+WHERE age &gt; 14</pre>
+  <p><b>SELECT</b> which fields, <b>FROM</b> which table, <b>WHERE</b> the condition. <span class="mono">SELECT *</span> means every field.</p>
+</section>
+
+<section class="ov"><h2>Sub programs</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Procedure</th><th>Function</th></tr>
+    <tr><td>A named block of code that does a task</td><td>A named block of code that does a task <b>and returns a value</b></td></tr>
+    <tr><td class="mono">def greet(name):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Hi " + name)</td><td class="mono">def double(n):<br>&nbsp;&nbsp;&nbsp;&nbsp;return n * 2</td></tr>
+  </table></figure>
+  <ul>
+    <li><b>Local variable:</b> only exists inside its sub program.</li>
+    <li><b>Global variable:</b> can be used anywhere in the program.</li>
+    <li>Sub programs avoid repeating code and make programs easier to test and read.</li>
+  </ul>
+  <p><b>Random numbers:</b> <span class="mono">random.randint(1, 6)</span> gives a whole number from 1 to 6, like rolling a dice.</p>
+</section>

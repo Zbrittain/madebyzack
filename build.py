@@ -109,7 +109,7 @@ def build_course():
             if str(t["paper"]) != p:
                 continue
             n = sum(1 for st in t["subtopics"] for c in st["concepts"] if "slug" in c)
-            subs = "".join(f'<li><span class="code">{e(st["code"])}</span> {e(st["name"])}</li>' for st in t["subtopics"])
+            subs = "".join(f'<li><a href="/gcse/{t["id"]}/{st["code"]}/"><span class="code">{e(st["code"])}</span> {e(st["name"])}</a></li>' for st in t["subtopics"])
             rows.append(f'''<li><a class="topic" href="/gcse/{t["id"]}/"><span class="code big">{e(t["code"])}</span>
 <span class="tname">{e(t["name"])}</span><span class="muted small">{n} pages</span></a>
 <ul class="subs">{subs}</ul></li>''')
@@ -136,12 +136,38 @@ def build_topic(t):
             ready = os.path.exists(os.path.join(PAGES, t["id"], c["slug"] + ".html"))
             badge = '<span class="chip ready">Ready</span>' if ready else ""
             items.append(f'''<li class="row"><div><a class="ctitle" href="{url(k)}">{e(c["title"])}</a>{badge}
-{needs_html(c, t["id"], pos[k])}</div><div class="acts">{chips(c["activities"])}</div></li>''')
-        blocks.append(f'<section class="sub"><h2><span class="code">{e(st["code"])}</span> {e(st["name"])}</h2><ol class="rows">{"".join(items)}</ol></section>')
+{needs_html(c, t["id"], pos[k])}</div></li>''')
+        ov = f'/gcse/{t["id"]}/{st["code"]}/'
+        summary = f'<p class="subsum">{e(st.get("summary",""))}</p>' if st.get("summary") else ""
+        blocks.append(f'''<section class="sub"><h2><span class="code">{e(st["code"])}</span> {e(st["name"])}</h2>{summary}
+<a class="ovlink" href="{ov}">Read the {e(st["code"])} overview<span aria-hidden="true"> →</span></a>
+<ol class="rows">{"".join(items)}</ol></section>''')
     body = f"""<h1><span class="code big">{e(t["code"])}</span> {e(t["name"])}</h1>
-<p class="lede">Paper {t["paper"]}. Work down the list, or jump to any page. "Before this" shows what helps to know first.</p>
+<p class="lede">Paper {t["paper"]}. Start with each overview, then the small pages below it. "Before this" shows what helps to know first.</p>
 {''.join(blocks)}"""
     write(f'/gcse/{t["id"]}/', page(t["name"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', None)]))
+
+SUBS = [(t, st) for t in DATA["topics"] for st in t["subtopics"]]
+
+def build_subtopic(i, t, st):
+    frag = os.path.join(ROOT, "content", "subtopics", st["code"] + ".html")
+    content = open(frag, encoding="utf-8").read() if os.path.exists(frag) else '<section class="step soon"><h2>This overview is being written</h2></section>'
+    items = []
+    for c in st["concepts"]:
+        k = c["shared"] if "shared" in c else f'{t["id"]}/{c["slug"]}'
+        items.append(f'<li class="row"><div><a class="ctitle" href="{url(k)}">{e(where[k][2]["title"])}</a></div></li>')
+    prev = SUBS[i - 1] if i > 0 else None
+    nxt = SUBS[i + 1] if i + 1 < len(SUBS) else None
+    def link(x, cls, label):
+        if not x: return "<span></span>"
+        return f'<a class="{cls}" href="/gcse/{x[0]["id"]}/{x[1]["code"]}/"><span class="muted small">{label}</span>{e(x[1]["code"])} {e(x[1]["name"])}</a>'
+    body = f"""<p class="eyebrow">{e(t["code"])} {e(t["name"])} · Paper {t["paper"]}</p>
+<h1><span class="code big">{e(st["code"])}</span> {e(st["name"])}</h1>
+<div class="overview">{content}</div>
+<section class="sub"><h2>Pages in {e(st["code"])}</h2><ol class="rows">{"".join(items)}</ol></section>
+<nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
+    write(f'/gcse/{t["id"]}/{st["code"]}/', page(f'{st["code"]} {st["name"]}', body,
+          [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (st["code"], None)]))
 
 def build_concept(i, key):
     t, st, c = where[key]
@@ -155,10 +181,9 @@ def build_concept(i, key):
     if os.path.exists(custom):
         content = open(custom, encoding="utf-8").read()
     else:
-        acts = "".join(f'<li><b>{e(ACTS[a][0])}</b>: {e(ACTS[a][1].lower())}</li>' for a in c["activities"])
         note = f'<p>{e(c["note"])}.</p>' if c["note"] else ""
         content = f"""<section class="step soon"><h2>This page is being written</h2>{note}
-<p>When it is ready it will have a few key points, then:</p><ul>{acts}<li><b>Check</b>: a short quiz</li></ul></section>"""
+<p>For now, the <a href="/gcse/{t["id"]}/{st["code"]}/">{e(st["code"])} {e(st["name"])} overview</a> covers this.</p></section>"""
     nav = '<nav class="pager">'
     nav += f'<a class="prev" href="{url(prev_k)}"><span class="muted small">Previous</span>{e(where[prev_k][2]["title"])}</a>' if prev_k else "<span></span>"
     nav += f'<a class="next" href="{url(next_k)}"><span class="muted small">Next</span>{e(where[next_k][2]["title"])}</a>' if next_k else "<span></span>"
@@ -168,7 +193,7 @@ def build_concept(i, key):
 {pre}
 {content}
 {nav}"""
-    write(url(key), page(c["title"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (c["title"], None)]))
+    write(url(key), page(c["title"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (st["code"], f'/gcse/{t["id"]}/{st["code"]}/'), (c["title"], None)]))
 
 def main():
     if os.path.exists(OUT):
@@ -181,6 +206,8 @@ def main():
     build_course()
     for t in DATA["topics"]:
         build_topic(t)
+    for i, (t, st) in enumerate(SUBS):
+        build_subtopic(i, t, st)
     for i, k in enumerate(order):
         build_concept(i, k)
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))

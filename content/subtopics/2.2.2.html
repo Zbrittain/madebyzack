@@ -1,0 +1,26 @@
+<div class="spec">
+  <div class="need"><h2>You need to know</h2><ul>
+    <li>Integer, real, Boolean, character and string data types</li>
+    <li>Choosing a suitable data type for data in a scenario</li>
+    <li>Casting: changing a value's type, and when it's useful</li>
+  </ul></div>
+  <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
+</div>
+
+<section class="ov"><h2>Data types</h2>
+  <figure class="fig"><table class="tbl">
+    <tr><th>Type</th><th>Holds</th><th>Example</th></tr>
+    <tr><td><b>Integer</b></td><td>Whole numbers</td><td class="mono">42, -7</td></tr>
+    <tr><td><b>Real</b> (float)</td><td>Numbers with a decimal part</td><td class="mono">3.14, 9.99</td></tr>
+    <tr><td><b>Boolean</b></td><td>True or False only</td><td class="mono">True</td></tr>
+    <tr><td><b>Character</b></td><td>A single letter, digit or symbol</td><td class="mono">"A"</td></tr>
+    <tr><td><b>String</b></td><td>A sequence of characters</td><td class="mono">"Hello"</td></tr>
+  </table></figure>
+  <p class="tip"><b>Watch out:</b> Phone numbers are stored as <b>strings</b>, not integers. They can start with 0 and you never do maths with them.</p>
+</section>
+
+<section class="ov"><h2>Casting</h2>
+  <p>Casting changes a value from one type to another. <span class="mono">input()</span> always gives a string, so you cast it to do maths.</p>
+<pre class="code-ex">age = int(input("Age? "))     # string → integer
+print("You are " + str(age))   # integer → string to join text</pre>
+</section>
