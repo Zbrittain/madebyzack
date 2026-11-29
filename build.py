@@ -300,27 +300,50 @@ def search_form(value=""):
 def strip(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or "")).replace("\u2192", " to ")).strip()
 
+def ov_sections(code):
+    """[(section id, heading, plain text)] for an overview, used by search."""
+    text, secs = OV[code]
+    out = []
+    spec = re.search(r'<div class="spec" id="spec">(.*?)</div>\s*</div>', text, re.S)
+    if spec:
+        out.append(["spec", "What you need to know", strip(spec.group(1))[:600]])
+    parts = re.split(r'<section class="ov" id="([^"]+)">', text)
+    names = dict(secs)
+    for i in range(1, len(parts), 2):
+        body = re.sub(r"<h2[^>]*>.*?</h2>", " ", parts[i + 1], count=1, flags=re.S)
+        out.append([parts[i], names.get(parts[i], ""), strip(body)])
+    return out
+
+def qtext(qs):
+    return " ".join(strip(q["q"]) for q in qs)
+
 def build_search():
+    """search.json: one entry per theme, topic, overview and page.
+    y type · t title · c where it sits · u link · n spec code · w key words · d key word meanings
+    · s overview sections [id, heading, text] · b main text · q exam question wording."""
     idx = []
     for th in THEMES:
-        idx.append({"t": th["name"], "c": "Theme", "u": f'/gcse/themes/{th["id"]}/', "k": "", "b": th["blurb"]})
+        idx.append({"y": "Theme", "t": th["name"], "c": f'{len(th["subtopics"])} sub topics', "u": f'/gcse/themes/{th["id"]}/',
+                    "n": "", "b": th["blurb"]})
     for t in DATA["topics"]:
-        idx.append({"t": f'{t["code"]} {t["name"]}', "c": f'Topic · Paper {t["paper"]}', "u": f'/gcse/{t["id"]}/', "k": "", "b": ""})
+        idx.append({"y": "Topic", "t": t["name"], "c": f'Paper {t["paper"]}', "u": f'/gcse/{t["id"]}/', "n": t["code"],
+                    "b": " ".join(st["name"] for st in t["subtopics"])})
     for t, st in SUBS:
-        secs = " ".join(n for _, n in OV[st["code"]][1])
-        idx.append({"t": f'{st["code"]} {st["name"]}', "c": f'Overview · {t["code"]} {t["name"]}', "u": f'/gcse/{t["id"]}/{st["code"]}/',
-                    "k": secs, "b": st.get("summary", "")})
+        idx.append({"y": "Overview", "t": st["name"], "c": f'{t["code"]} {t["name"]}', "u": f'/gcse/{t["id"]}/{st["code"]}/',
+                    "n": st["code"], "b": st.get("summary", ""), "s": ov_sections(st["code"]), "q": qtext(QUESTIONS.get(st["code"], []))})
     for k in order:
         t, st, c = where[k]
         d = CONCEPTS.get(k, {})
-        kw = " ".join(a + " " + b for a, b in d.get("k", []))
-        idx.append({"t": c["title"], "c": f'{st["code"]} {st["name"]}', "u": url(k), "k": kw,
-                    "b": strip(" ".join(d.get("p", [])))})
+        idx.append({"y": "Page", "t": c["title"], "c": st["name"], "u": url(k), "n": st["code"],
+                    "w": [a for a, b in d.get("k", [])], "d": " ".join(b for a, b in d.get("k", [])),
+                    "b": strip(" ".join(d.get("p", [])) + " " + d.get("x", "")), "q": qtext(d.get("q", []))})
     with open(os.path.join(OUT, "assets", "search.json"), "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
+    tries = "".join(f'<a class="trychip" href="/search/?q={e(w)}">{e(w)}</a>' for w in ["binary", "RAM", "wifi", "phishing", "bubble sort", "SQL", "1.2.4"])
     body = f"""<h1>Search</h1>
 {search_form()}
 <p class="muted small" id="search-status" aria-live="polite">Type a word to find pages, overviews and topics.</p>
+<div class="tries" id="search-tries"><span class="muted small">Try:</span>{tries}</div>
 <ol class="results" id="search-results"></ol>"""
     write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search"))
 
