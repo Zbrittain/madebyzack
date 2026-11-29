@@ -149,11 +149,51 @@ def url(key):
     return f"/gcse/{key}/"
 
 # ---- layout -----------------------------------------------------------------
-def page(title, body, crumbs=(), desc=""):
+# ---- settings menu (text size, colours, reading options) ---------------------
+HEAD_JS = """<script>(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem("mbz-settings")||"{}");if(!s.size&&localStorage.getItem("mbz-big")==="1")s.size="4"}catch(e){}
+["size","theme","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
+d.setAttribute("data-mode",s.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+if(s.font==="easy"){var l=document.createElement("link");l.rel="stylesheet";l.id="easyfont";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";document.head.appendChild(l)}})()</script>"""
+
+GEAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+
+def _seg(name, legend, opts, hint=""):
+    items = "".join(f'<label><input type="radio" name="{name}" value="{v}"><span>{lab}</span></label>' for v, lab in opts)
+    hint = f'<p class="sethint">{hint}</p>' if hint else ""
+    return f'<fieldset class="set"><legend>{legend}</legend><div class="seg">{items}</div>{hint}</fieldset>'
+
+_SIZES = [("1", "Small"), ("", "Normal"), ("3", "Large"), ("4", "Larger"), ("5", "Largest")]
+SETTINGS_HTML = (
+    f'<div class="settings"><button type="button" class="setbtn" id="setbtn" aria-expanded="false" aria-controls="setpanel">{GEAR}<span class="lbl">Settings</span></button>'
+    '<div class="setpanel" id="setpanel" role="dialog" aria-label="Settings" hidden><form id="setform">'
+    + _seg("size", "Text size", [(v, f'<span class="sz sz{i}" aria-hidden="true">A</span><span class="sr">{n}</span>') for i, (v, n) in enumerate(_SIZES, 1)])
+    + _seg("theme", "Colours", [("", "Auto"), ("light", "Light"), ("dark", "Dark")], "Auto matches your device.")
+    + _seg("tint", "Page tint", [("", "None"), ("cream", "Cream"), ("blue", "Blue"), ("yellow", "Yellow")], "Some people find a tinted page easier to read. Light colours only.")
+    + _seg("font", "Font", [("", "Standard"), ("easy", "Easy-read")])
+    + _seg("spacing", "Spacing", [("", "Normal"), ("wide", "Wider")])
+    + '<fieldset class="set"><legend>More</legend>'
+      '<label class="tog"><input type="checkbox" name="contrast" value="high"><span>Higher contrast</span></label>'
+      '<label class="tog"><input type="checkbox" name="motion" value="reduce"><span>Reduce motion</span></label></fieldset>'
+      '<button type="button" class="resetbtn" id="setreset">Reset all</button></form></div></div>'
+)
+
+def crumb_nav(crumbs, trail=None, hidden=False):
+    parts = [f'<a href="{u}">{e(n)}</a>' if u else f'<span aria-current="page">{e(n)}</span>' for n, u in crumbs]
+    attrs = (f' data-trail="{trail}"' if trail else "") + (" hidden" if hidden else "")
+    return f'<nav class="crumbs" aria-label="Breadcrumb"{attrs}>' + '<span aria-hidden="true">›</span>'.join(parts) + "</nav>"
+
+def page(title, body, crumbs=(), desc="", theme_crumbs=None, trail=None):
+    """crumbs: the OCR spec trail. theme_crumbs: the same page reached by theme
+    (site.js shows whichever trail the student used). trail: set this trail on visit."""
     crumb_html = ""
     if crumbs:
-        parts = [f'<a href="{u}">{e(n)}</a>' if u else f'<span aria-current="page">{e(n)}</span>' for n, u in crumbs]
-        crumb_html = '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">›</span>'.join(parts) + "</nav>"
+        parent = [u for n, u in crumbs if u][-1]
+        back = f'<a class="backbtn" href="{parent}"><span aria-hidden="true">←</span> Back</a>'
+        navs = crumb_nav(crumbs, "spec" if theme_crumbs else None)
+        if theme_crumbs:
+            navs += crumb_nav(theme_crumbs, "theme", hidden=True)
+        crumb_html = f'<div class="crumbbar">{back}{navs}</div>'
+    body_attr = f' data-trail="{trail}"' if trail else ""
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -166,15 +206,15 @@ def page(title, body, crumbs=(), desc=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
-<script>try{{if(localStorage.getItem("mbz-big")==="1")document.documentElement.classList.add("big")}}catch(e){{}}</script>
+{HEAD_JS}
 </head>
-<body>
+<body{body_attr}>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="inner">
   <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
-  <nav class="mainnav"><a href="/gcse/">GCSE</a></nav>
-  <button type="button" class="bigbtn" id="bigbtn" aria-pressed="false">Bigger text</button>
+  <nav class="mainnav"><a href="/gcse/">GCSE</a><a class="searchlink" href="/search/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search</span></a></nav>
+  {SETTINGS_HTML}
 </div></header>
 <main id="main" class="inner">
 {crumb_html}
@@ -207,6 +247,38 @@ def needs_html(c, topic_id, here):
     return '<p class="needs"><span>Before this:</span> ' + ", ".join(items) + "</p>"
 
 # ---- pages ------------------------------------------------------------------
+def search_form(value=""):
+    return f'''<form class="searchform" action="/search/" role="search">
+<input type="search" name="q" value="{e(value)}" placeholder="Search, e.g. binary, RAM or SQL" aria-label="Search the site" autocomplete="off">
+<button type="submit" class="btn">Search</button></form>'''
+
+def strip(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
+
+def build_search():
+    idx = []
+    for th in THEMES:
+        idx.append({"t": th["name"], "c": "Theme", "u": f'/gcse/themes/{th["id"]}/', "k": "", "b": th["blurb"]})
+    for t in DATA["topics"]:
+        idx.append({"t": f'{t["code"]} {t["name"]}', "c": f'Topic · Paper {t["paper"]}', "u": f'/gcse/{t["id"]}/', "k": "", "b": ""})
+    for t, st in SUBS:
+        secs = " ".join(n for _, n in OV[st["code"]][1])
+        idx.append({"t": f'{st["code"]} {st["name"]}', "c": f'Overview · {t["code"]} {t["name"]}', "u": f'/gcse/{t["id"]}/{st["code"]}/',
+                    "k": secs, "b": st.get("summary", "")})
+    for k in order:
+        t, st, c = where[k]
+        d = CONCEPTS.get(k, {})
+        kw = " ".join(a + " " + b for a, b in d.get("k", []))
+        idx.append({"t": c["title"], "c": f'{st["code"]} {st["name"]}', "u": url(k), "k": kw,
+                    "b": strip(" ".join(d.get("p", [])))})
+    with open(os.path.join(OUT, "assets", "search.json"), "w", encoding="utf-8") as f:
+        json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
+    body = f"""<h1>Search</h1>
+{search_form()}
+<p class="muted small" id="search-status" aria-live="polite">Type a word to find pages, overviews and topics.</p>
+<ol class="results" id="search-results"></ol>"""
+    write("/search/", page("Search", body, [("Home", "/"), ("Search", None)]))
+
 def build_home():
     body = """
 <section class="hero">
@@ -219,6 +291,11 @@ def build_home():
 </div>"""
     write("/", page("Home", body))
 
+def sub_box(t, st):
+    """A clickable box for one sub topic, used in both GCSE views."""
+    return (f'<li><a class="subbox" href="/gcse/{t["id"]}/{st["code"]}/">'
+            f'<span class="code">{e(st["code"])}</span><span class="sbname">{e(st["name"])}</span></a></li>')
+
 def build_course():
     parts = []
     for p, pname in DATA["course"]["papers"].items():
@@ -227,16 +304,17 @@ def build_course():
             if str(t["paper"]) != p:
                 continue
             n = sum(1 for st in t["subtopics"] for c in st["concepts"] if "slug" in c)
-            subs = "".join(f'<li><a href="/gcse/{t["id"]}/{st["code"]}/"><span class="code">{e(st["code"])}</span> {e(st["name"])}</a></li>' for st in t["subtopics"])
+            subs = "".join(sub_box(t, st) for st in t["subtopics"])
             rows.append(f'''<li><a class="topic" href="/gcse/{t["id"]}/"><span class="code big">{e(t["code"])}</span>
 <span class="tname">{e(t["name"])}</span><span class="muted small">{n} pages</span></a>
-<ul class="subs">{subs}</ul></li>''')
+<ul class="subgrid">{subs}</ul></li>''')
         parts.append(f'<section class="paper"><h2><span class="eyebrow">Paper {p}</span>{e(pname)}</h2><ol class="topics">{"".join(rows)}</ol></section>')
     cards = "".join(f'''<li><a class="topic" href="/gcse/themes/{th["id"]}/"><span class="tname">{e(th["name"])}</span>
 <span class="muted small">{len(th["subtopics"])} sub topic{"s" if len(th["subtopics"]) != 1 else ""}</span></a><p class="tblurb">{e(th["blurb"])}</p>
-<p class="tcodes">{" ".join(f'<span class="code">{c}</span>' for c in th["subtopics"])}</p></li>''' for th in THEMES)
+<ul class="subgrid">{"".join(sub_box(*SUBT[c]) for c in th["subtopics"])}</ul></li>''' for th in THEMES)
     body = f"""<h1>GCSE Computer Science</h1>
 <p class="lede">OCR J277. Pick how you want to browse: by theme, or by the OCR specification layout. Both lead to the same pages.</p>
+{search_form()}
 <div class="viewswitch" role="group" aria-label="Browse by">
   <button type="button" data-view="themes" aria-pressed="true">By theme</button>
   <button type="button" data-view="spec" aria-pressed="false">OCR specification</button>
@@ -260,7 +338,7 @@ def build_theme(i, th):
 {nav}
 <div class="chunks">{''.join(blocks)}</div>
 {pager}"""
-    write(f'/gcse/themes/{th["id"]}/', page(th["name"], body, [("Home", "/"), ("GCSE", "/gcse/#themes"), (th["name"], None)]))
+    write(f'/gcse/themes/{th["id"]}/', page(th["name"], body, [("Home", "/"), ("GCSE: by theme", "/gcse/#themes"), (th["name"], None)], trail="theme"))
 
 def build_topic(t):
     blocks = [sub_chunk(t, st) for st in t["subtopics"]]
@@ -269,7 +347,7 @@ def build_topic(t):
 <p class="lede">Paper {t["paper"]}. Start with each overview, then the small pages below it. "Before this" shows what helps to know first.</p>
 {nav}
 <div class="chunks">{''.join(blocks)}</div>"""
-    write(f'/gcse/{t["id"]}/', page(t["name"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', None)]))
+    write(f'/gcse/{t["id"]}/', page(t["name"], body, [("Home", "/"), ("GCSE: OCR spec", "/gcse/#spec"), (f'{t["code"]} {t["name"]}', None)], trail="spec"))
 
 def build_subtopic(i, t, st):
     content, secs = OV[st["code"]]
@@ -295,8 +373,10 @@ def build_subtopic(i, t, st):
 {exam_html(st["code"])}
 <section class="chunk" id="pages"><h2>Pages in {e(st["code"])}</h2><ol class="rows">{"".join(items)}</ol></section></div>
 <nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
+    tail = [(st["code"], None)]
     write(f'/gcse/{t["id"]}/{st["code"]}/', page(f'{st["code"]} {st["name"]}', body,
-          [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (st["code"], None)]))
+          [("Home", "/"), ("GCSE: OCR spec", "/gcse/#spec"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/')] + tail,
+          theme_crumbs=[("Home", "/"), ("GCSE: by theme", "/gcse/#themes"), (th["name"], f'/gcse/themes/{th["id"]}/')] + tail if th else None))
 
 def build_concept(i, key):
     t, st, c = where[key]
@@ -340,7 +420,10 @@ def build_concept(i, key):
 {page_toc}
 <div class="overview">{content}</div>
 {nav}"""
-    write(url(key), page(c["title"], body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/'), (st["code"], f'/gcse/{t["id"]}/{st["code"]}/'), (c["title"], None)]))
+    th = THEME_OF.get(st["code"])
+    tail = [(st["code"], f'/gcse/{t["id"]}/{st["code"]}/'), (c["title"], None)]
+    write(url(key), page(c["title"], body, [("Home", "/"), ("GCSE: OCR spec", "/gcse/#spec"), (f'{t["code"]} {t["name"]}', f'/gcse/{t["id"]}/')] + tail,
+          theme_crumbs=[("Home", "/"), ("GCSE: by theme", "/gcse/#themes"), (th["name"], f'/gcse/themes/{th["id"]}/')] + tail if th else None))
 
 def main():
     if os.path.exists(OUT):
@@ -359,6 +442,7 @@ def main():
         build_subtopic(i, t, st)
     for i, k in enumerate(order):
         build_concept(i, k)
+    build_search()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
     print(f"Built {len(order)} concept pages into _site/")
 
