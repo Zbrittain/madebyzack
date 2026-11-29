@@ -235,3 +235,27 @@ document.addEventListener("click", function (ev) {
   fetch("/assets/search.json").then(function (r) { return r.json(); }).then(function (d) { index = d; run(); })
     .catch(function () { status.textContent = "Search couldn't load. Try refreshing the page."; });
 })();
+
+// Carry on where you left off: remember the last overview or page read on this device,
+// and offer it on the home page.
+(function () {
+  var p = location.pathname;
+  if (/^\/gcse\/(?!themes\/)[^\/]+\/[^\/]+\/$/.test(p)) {
+    var h = document.querySelector("main h1");
+    var kind = /\/\d\.\d\.\d\/$/.test(p) ? "Overview" : "Page";
+    try { localStorage.setItem("mbz-last", JSON.stringify({ u: p, t: h ? h.textContent.trim() : "", k: kind })); } catch (e) {}
+    return;
+  }
+  var slot = document.getElementById("carryon");
+  if (!slot) return;
+  var last = null;
+  try { last = JSON.parse(localStorage.getItem("mbz-last") || "null"); } catch (e) {}
+  if (!last || !last.u || !/^\/gcse\//.test(last.u)) return;
+  var a = document.createElement("a");
+  a.className = "carryon";
+  a.href = last.u;
+  a.innerHTML = '<span class="ib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span><span class="cbody"><b>Carry on where you left off</b><span></span></span>';
+  a.querySelector(".cbody span").textContent = (last.k ? last.k + ": " : "") + (last.t || last.u);
+  slot.appendChild(a);
+  slot.hidden = false;
+})();
