@@ -6,6 +6,7 @@ content lives in content/pages/<topic>/<concept>.html (optional).
 """
 import html, json, os, re, shutil
 from icons import ICONS, badge, svg
+from icons import ICONS as ICON_SET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -34,8 +35,17 @@ THEME_ICON = {"How computers work": "cpu", "Binary, data and logic": "binary", "
               "Cyber security": "shield", "Software and languages": "window", "Problem solving and algorithms": "bulb",
               "Programming": "code", "Testing and robust programs": "checklist", "Technology and society": "scales"}
 
+def sicon(m):
+    """<sicon name="x" x="10" y="20" s="28"> inside a diagram: the icon drawn at that spot and size."""
+    a = dict(re.findall(r'([a-z]+)="([^"]*)"', m.group(1)))
+    size = a.get("s", "24")
+    cls = ("si " + a["class"]).strip() if "class" in a else "si"
+    return (f'<svg class="{cls}" x="{a.get("x", "0")}" y="{a.get("y", "0")}" width="{size}" height="{size}" viewBox="0 0 24 24" '
+            f'aria-hidden="true">{ICON_SET[a["name"]]}</svg>')
+
 def render_icons(text):
-    """Swap <icon name="x"> (optionally with sm or lg) for the icon badge."""
+    """Swap <icon name="x"> (optionally with sm or lg) for the icon badge, and <sicon ...> for an icon inside a diagram."""
+    text = re.sub(r"<sicon ([^>]*)>", sicon, text)
     return re.sub(r'<icon name="([a-z]+)"(?: (sm|lg))?>', lambda m: badge(m.group(1), m.group(2) or ""), text)
 e = html.escape
 
@@ -89,11 +99,12 @@ ICONS = {
     "learn": '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/>',
     "exam": '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
     "quiz": '<path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17v.5"/>',
+    "try": '<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 14a2 2 0 0 1 3.2-2.4L9 13"/>',
     "flash": '<path d="M4 7h12v12H4zM8 4h12v12"/>',
     "pages": '<path d="M5 6h14M5 12h14M5 18h14"/>',
     "sub": '<path d="M9 6l6 6-6 6"/>',
 }
-KIND_NAMES = {"learn": "Learn", "exam": "Exam practice", "quiz": "Quiz", "flash": "Flash cards"}
+KIND_NAMES = {"learn": "Learn", "try": "Try it", "exam": "Exam practice", "quiz": "Quiz", "flash": "Flash cards"}
 
 def icon(kind):
     return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS.get(kind, ICONS["sub"])}</svg>'
@@ -489,9 +500,17 @@ def build_concept(i, key):
         content = f'<div id="learn">{open(custom, encoding="utf-8").read()}</div>'
         nav_items.append(("learn", "Learn and try", "learn"))
     elif data:
-        points = "".join(f"<li>{p}</li>" for p in data["p"])
-        content = f'''<section class="ov" id="learn"><h2 class="hi">{badge("bulb")}<span>Key points</span></h2><ul class="keypoints">{points}</ul>{data.get("x", "")}</section>'''
+        # "vp": a visual version of the key points (the "p" list stays for search).
+        # "try": an interactive to play with. "check": a quick self-check.
+        points = data.get("vp") or '<ul class="keypoints">' + "".join(f"<li>{p}</li>" for p in data["p"]) + "</ul>"
+        content = f'''<section class="ov" id="learn"><h2 class="hi">{badge("bulb")}<span>Key points</span></h2>{points}{data.get("x", "")}</section>'''
         nav_items.append(("learn", "Key points", "learn"))
+        if data.get("try"):
+            content += f'<section class="ov" id="try-it"><h2 class="hi">{badge("play")}<span>Try it</span></h2>{data["try"]}</section>'
+            nav_items.append(("try-it", "Try it", "try"))
+        if data.get("check"):
+            content += f'<section class="ov" id="quick-check"><h2 class="hi">{badge("checkcircle")}<span>Quick check</span></h2>{data["check"]}</section>'
+            nav_items.append(("quick-check", "Quick check", "quiz"))
     else:
         note = f'<p>{e(c["note"])}.</p>' if c["note"] else ""
         content = f"""<section class="step soon"><h2>This page is being written</h2>{note}
