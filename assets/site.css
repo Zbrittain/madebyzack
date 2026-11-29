@@ -4,6 +4,10 @@
   --accent:#1a7a57; --accent-ink:#ffffff; --accent-soft:#dff0e8;
   --chip:#eaf0ee; --warn:#8a5a00; --warn-soft:#fbefd6;
   --good:#1a7a57; --bad:#b0372f;
+  --k-learn:#1a7a57; --k-learn-soft:#dff0e8;
+  --k-exam:#9a5b00; --k-exam-soft:#fbefd6;
+  --k-quiz:#2f62a8; --k-quiz-soft:#e2ecf8;
+  --k-flash:#7a4bb0; --k-flash-soft:#efe6f8;
   --f-body:"Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme:light;
@@ -14,6 +18,10 @@
     --accent:#54c795; --accent-ink:#0d1a15; --accent-soft:#173829;
     --chip:#203030; --warn:#f0c071; --warn-soft:#3a2d13;
     --good:#54c795; --bad:#f08a80;
+    --k-learn:#54c795; --k-learn-soft:#173829;
+    --k-exam:#f0c071; --k-exam-soft:#3a2d13;
+    --k-quiz:#8cb6ef; --k-quiz-soft:#1c2c42;
+    --k-flash:#c4a2ef; --k-flash-soft:#2e2140;
     color-scheme:dark;
   }
 }
@@ -258,3 +266,56 @@ svg.dia .mut{fill:var(--muted)}
   .toc a{background:none;border-radius:0 8px 8px 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.9rem}
   .toc a[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:500}
 }
+
+/* ---- kinds: colour + icon ---- */
+.ico{width:1.05em;height:1.05em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.k-learn{--k:var(--k-learn);--ks:var(--k-learn-soft)}
+.k-exam{--k:var(--k-exam);--ks:var(--k-exam-soft)}
+.k-quiz{--k:var(--k-quiz);--ks:var(--k-quiz-soft)}
+.k-flash{--k:var(--k-flash);--ks:var(--k-flash-soft)}
+.toc a{display:flex;align-items:center;gap:6px}
+.toc a .ico{color:var(--k,var(--muted))}
+.toc a[class*="k-"]:not(.k-spec):not(.k-pages):not(.k-sub){background:var(--ks)}
+.toc a[aria-current="true"]{background:var(--k,var(--accent));color:var(--accent-ink)}
+.toc a[aria-current="true"] .ico{color:inherit}
+.toc-key{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.toc-key span{display:inline-flex;align-items:center;gap:4px}
+.toc-key .ico{color:var(--k)}
+@media (min-width:1320px){
+  .toc a[class*="k-"]:not(.k-spec):not(.k-pages):not(.k-sub){background:none}
+  .toc a{border-left-color:var(--k,var(--line))}
+  .toc a[aria-current="true"]{background:var(--ks,var(--accent-soft));color:var(--k,var(--accent))}
+  .toc-key{padding-left:10px}
+}
+.jump.k-exam{background:var(--k-exam-soft);color:var(--k-exam);display:inline-flex;align-items:center;gap:4px;font-weight:500}
+
+/* ---- exam practice ---- */
+.exam{background:var(--k-exam-soft);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.exam > h2{display:flex;align-items:center;gap:8px;color:var(--k-exam);font-size:1.2rem;margin:0}
+.exam > p{margin:0}
+.eq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.eq-top{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
+.eq-n{color:var(--k-exam)}
+.eq-m{font-family:var(--f-mono);font-size:.9rem;color:var(--muted)}
+.eq-q p{margin:0 0 .5em}
+.eq-q ol{margin:.4em 0;padding-left:1.4em}
+.eq-q .tbl{margin:.4em 0 .6em}
+.eq-ms{margin-top:10px}
+.eq-ms summary{cursor:pointer;display:inline-block;font-weight:500;font-size:.92rem;background:var(--chip);border-radius:999px;padding:5px 14px;list-style:none}
+.eq-ms summary::-webkit-details-marker{display:none}
+.eq-ms[open] summary{background:var(--k-exam);color:var(--surface)}
+.eq-ms ul{margin:10px 0 6px;padding-left:1.3em}
+.eq-ms li{margin:.3em 0}
+.ex-h{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 2px;font-weight:600}
+.guide{font-size:.88rem;color:var(--muted);margin:6px 0 0;font-style:italic}
+
+/* ---- browse switch + themes ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.viewswitch{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);margin:8px 0 20px}
+.viewswitch button{font:inherit;font-size:.95rem;border:0;background:transparent;color:var(--fg);padding:9px 18px;cursor:pointer}
+.viewswitch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.tblurb{margin:6px 0 4px;color:var(--muted);font-size:.95rem}
+.tcodes{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.view.paper:first-child{margin-top:0}
+#view-spec .paper:first-of-type{margin-top:4px}
+.jump.k-learn{background:var(--k-learn-soft);color:var(--k-learn)}
