@@ -10,11 +10,12 @@
 //   POST   /login     {provider: "google"|"microsoft", id_token, nonce} -> {token, user}
 //   GET    /me        (Authorization: Bearer <token>)                  -> {user}
 //   POST   /nickname  (Authorization)                                   -> {user} with a new nickname
-//   POST   /teacher   (Authorization) {code}                            -> {user} with role "teacher"
 //   DELETE /me        (Authorization)                                   -> deletes everything we hold
 //
-// Teachers sign in the same way, then type the teacher code once (set by Zack
-// as the TEACHER_CODE secret) to unlock teacher tools such as hosting quizzes.
+// Teachers use the teacher sign-in (/account/?teacher), which sends
+// {teacher: true} and asks Google for the email address too. The email is
+// checked against TEACHER_EMAILS (a list Zack controls in GitHub) and then
+// thrown away: it is never stored or logged. Students never share an email.
 //
 // The record is built to grow: later fields such as xp, items (pets, clothes,
 // accessories) and avatar sit on the same record. They hold no personal data.
@@ -91,7 +92,9 @@ export async function verifyIdToken(provider, token, nonce, fetchJson) {
   if (typeof claims.iat === "number" && claims.iat > t + 300) throw new Problem(401, "bad_token");
   if (!nonce || claims.nonce !== nonce) throw new Problem(401, "bad_token");
   if (typeof claims.sub !== "string" || !claims.sub) throw new Problem(401, "bad_token");
-  return claims.sub;   // the only thing we use; the rest of the token is dropped
+  // Only the account number is kept; the email (teacher sign-in only) is used
+  // for the teacher check and then dropped.
+  return { sub: claims.sub, email: claims.email_verified === true || claims.email_verified === "true" ? String(claims.email || "").toLowerCase() : "" };
 }
 
 // ---- our own sign-in token (kept by the browser) -----------------------------
@@ -119,6 +122,12 @@ export function deriveKeys(secret) {
   return { id: hmac(secret, "madebyzack/id"), session: hmac(secret, "madebyzack/session") };
 }
 
+// Teacher email list: TEACHER_EMAILS, comma separated, set by Zack in GitHub.
+export function isTeacherEmail(email) {
+  const list = String(process.env.TEACHER_EMAILS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  return !!email && list.includes(email);
+}
+
 // ---- the handler -------------------------------------------------------------
 // deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
 export function makeHandler(deps) {
@@ -136,12 +145,14 @@ export function makeHandler(deps) {
       const auth = event.headers?.authorization || event.headers?.Authorization;
 
       if (method === "POST" && path === "/login") {
-        const sub = await verifyIdToken(body.provider, body.id_token, body.nonce, deps.fetchJson);
+        const { sub, email } = await verifyIdToken(body.provider, body.id_token, body.nonce, deps.fetchJson);
+        if (body.teacher && !isTeacherEmail(email)) throw new Problem(403, "not_teacher");
         const uid = anonId(keys, body.provider, sub);
         const expires = now() + KEEP_DAYS * DAY;
         let item = await deps.db.get(uid);
         const isNew = !item;
         item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
+        if (body.teacher) item.role = "teacher";
         await deps.db.put(item);
         return reply(200, { token: makeSession(keys, uid), user: publicUser(item), isNew });
       }
@@ -155,17 +166,6 @@ export function makeHandler(deps) {
         const item = await deps.db.get(uid);
         if (!item) throw new Problem(401, "signed_out");
         item.nick = newNick();
-        await deps.db.put(item);
-        return reply(200, { user: publicUser(item) });
-      }
-      if (path === "/teacher" && method === "POST") {
-        const uid = readSession(keys, auth);
-        const item = await deps.db.get(uid);
-        if (!item) throw new Problem(401, "signed_out");
-        const want = process.env.TEACHER_CODE || "";
-        const a = hmac(keys.session, String(body.code || "").trim()), b = hmac(keys.session, want);
-        if (want.length < 8 || !crypto.timingSafeEqual(a, b)) throw new Problem(403, "wrong_code");
-        item.role = "teacher";
         await deps.db.put(item);
         return reply(200, { user: publicUser(item) });
       }

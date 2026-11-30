@@ -43,7 +43,7 @@ node backend/api/test.mjs
 1. Google: create an OAuth "Web application" client. Redirect URI `https://madebyzack.co.uk/account/` (and `http://localhost:8000/account/` for testing). No scopes needed. Publish the app (Audience: External, In production).
 2. Microsoft: register an app in Microsoft Entra, account types "any organisational directory and personal Microsoft accounts", platform Web with redirect URI `https://madebyzack.co.uk/account/`, tick "ID tokens".
 3. AWS (London, eu-west-2): CloudFormation, create stack from `backend/aws-setup.yaml`. Copy the `RoleArn` output.
-4. GitHub, Settings > Secrets and variables > Actions: variable `AWS_ROLE_ARN` = the RoleArn; secret `TEACHER_CODE` = a long code only teachers know.
+4. GitHub, Settings > Secrets and variables > Actions: variable `AWS_ROLE_ARN` = the RoleArn; variable `TEACHER_EMAILS` = teacher Google email addresses, comma separated (checked at teacher sign-in, never stored). After changing it, run the "Deploy sign-in API" workflow.
 5. Put the two client IDs in `content/auth.json`, deploy, then put the API address from the workflow summary in `api`.
 
 Schools may need to allow the site: Google Workspace admins mark the client ID as trusted (needed for under-18 accounts); Microsoft 365 admins grant consent for the app.

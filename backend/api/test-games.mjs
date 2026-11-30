@@ -1,6 +1,6 @@
 // Local test for live quiz games: node backend/api/test-games.mjs  (no AWS needed)
 import assert from "node:assert/strict";
-process.env.TEACHER_CODE = "purple-otter-staffroom";
+process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames, bossMaxFor } = await import("./games.mjs");
 

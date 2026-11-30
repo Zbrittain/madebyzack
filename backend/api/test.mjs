@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 process.env.GOOGLE_CLIENT_ID = "g-client";
 process.env.MICROSOFT_CLIENT_ID = "ms-client";
-process.env.TEACHER_CODE = "purple-otter-staffroom";
+process.env.TEACHER_EMAILS = "Zack@School.org, other@school.org";
 const api = await import("./index.mjs");
 
 const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -59,9 +59,15 @@ r = await call("GET", "/me", null, tok.slice(0, -3) + "abc"); assert.equal(r.sta
 r = await call("GET", "/me"); assert.equal(r.status, 401);
 r = await call("POST", "/nickname", null, tok); assert.equal(r.status, 200); assert.match(r.user.nick, /^\w+ \w+ \d\d$/);
 assert.equal(r.user.role, "student");
-r = await call("POST", "/teacher", { code: "guess" }, tok); assert.equal(r.status, 403);
-r = await call("POST", "/teacher", { code: " purple-otter-staffroom " }, tok); assert.equal(r.user.role, "teacher");
-r = await call("GET", "/me", null, tok); assert.equal(r.user.role, "teacher");
+// Teacher sign-in: email checked against the list, never stored
+r = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ email: "kid@school.org", email_verified: true }) });
+assert.equal(r.status, 403); assert.equal(r.error, "not_teacher");
+r = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ email: "zack@school.org", email_verified: false }) });
+assert.equal(r.status, 403);
+r = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ email: "zack@school.org", email_verified: true }) });
+assert.equal(r.user.role, "teacher");
+assert.ok(![...store.values()].some((i) => JSON.stringify(i).includes("@")));
+r = await call("GET", "/me", null, r.token); assert.equal(r.user.role, "teacher");
 r = await call("DELETE", "/me", null, tok); assert.equal(r.deleted, true); assert.equal(store.size, 1);
 r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
