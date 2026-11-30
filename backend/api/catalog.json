@@ -8,14 +8,14 @@
     "top": [["tee", "T-shirt", 0], ["stripy", "Stripy tee", 0], ["hoodie", "Hoodie", 0], ["jumper", "Jumper", 0], ["shirt", "Shirt and tie", 0], ["blazer", "Blazer", 0], ["jacket", "Zip jacket", 0], ["football", "Football kit", 60], ["lab", "Lab coat", 180], ["cape", "Hero cape", 220], ["circuit", "Circuit tee", 0, "byte"], ["gatetee", "Logic gate tee", 0, "and"], ["goldcape", "Golden cape", 0, "mb"]],
     "bottom": [["trousers", "Trousers", 0], ["shorts", "Shorts", 0], ["skirt", "Skirt", 0]],
     "shoes": [["trainers", "Trainers", 0], ["school", "School shoes", 0], ["boots", "Boots", 0]],
-    "hat": [["none", "None", 0], ["hijab", "Hijab", 0], ["beanie", "Beanie", 0], ["cap", "Cap", 60], ["grad", "Grad cap", 220], ["wizard", "Wizard hat", 300], ["crown", "Crown", 350], ["flame", "Flame hat", 0, "while"], ["diamond", "Diamond crown", 0, "gb"]],
-    "gadget": [["none", "None", 0], ["shades", "Sunglasses", 90], ["phones", "Headphones", 140], ["visor", "Pixel visor", 160], ["halo", "Infinity halo", 0, "inf"]],
-    "pet": [["none", "No pet", 0], ["blob", "Blob", 150], ["bug", "Bug", 180, "zero"], ["frog", "Frog", 200], ["cat", "Cat", 250], ["owl", "Owl", 300], ["bot", "Bitbot", 400]]
+    "hat": [["none", "None", 0], ["hijab", "Hijab", 0], ["beanie", "Beanie", 0], ["cap", "Cap", 60], ["grad", "Grad cap", 220], ["wizard", "Wizard hat", 300], ["crown", "Crown", 350], ["flame", "Flame hat", 0, "while"], ["diamond", "Diamond crown", 0, "gb"], ["party", "Party hat", 100], ["cone", "Traffic cone", 400], ["chef", "Chef hat", 600], ["cowboy", "Cowboy hat", 900], ["viking", "Viking helmet", 1500], ["propeller", "Propeller cap", 2000]],
+    "gadget": [["none", "None", 0], ["shades", "Sunglasses", 90], ["phones", "Headphones", 140], ["visor", "Pixel visor", 160], ["halo", "Infinity halo", 0, "inf"], ["tache", "Moustache", 120], ["monocle", "Monocle", 450]],
+    "pet": [["none", "No pet", 0], ["blob", "Blob", 150], ["bug", "Bug", 180, "zero"], ["frog", "Frog", 200], ["cat", "Cat", 250], ["owl", "Owl", 300], ["bot", "Bitbot", 400], ["duck", "Debug Duck", 120], ["pigeon", "Chonky Pigeon", 350], ["toaster", "Toast Goblin", 500], ["croissant", "Sir Croissant", 650], ["cactus", "Cactus Cowboy", 800], ["banana", "Banana Phone", 1000], ["sloth", "Chill Sloth", 1300], ["capy", "Capybara Zen", 1700], ["hamster", "Hamster Overlord", 2200], ["ghost", "404 Ghost", 3000, "404"]]
   },
   "feats": ["freckles", "cheeks", "aid"],
   "colours": {"skin": 8, "hairC": 8, "topC": 8, "botC": 4, "shoeC": 4, "accC": 8},
   "start": {"skin": 2, "eyes": "bright", "mouth": "smile", "feat": [], "glasses": "none", "hair": "short", "hairC": 2, "top": "hoodie", "topC": 0, "bottom": "trousers", "botC": 0, "shoes": "trainers", "shoeC": 0, "hat": "none", "gadget": "none", "accC": 5, "pet": "none"},
-  "xp": {"page": 10, "exam": 2, "examDay": 40, "gameBase": 5, "gameRight": 2, "gameMax": 25, "gameDay": 75, "streak3": 15},
+  "xp": {"daily": 5, "page": 10, "exam": 0, "examDay": 0, "gameBase": 5, "gameRight": 2, "gameMax": 25, "gameDay": 75, "streak3": 15},
   "topics": {
     "1.1": ["1.1.1", "1.1.2", "1.1.3"], "1.2": ["1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5"], "1.3": ["1.3.1", "1.3.2"],
     "1.4": ["1.4.1", "1.4.2"], "1.5": ["1.5.1", "1.5.2"], "1.6": ["1.6.1"], "2.1": ["2.1.1", "2.1.2", "2.1.3"],
@@ -56,6 +56,6 @@
     {"id": "ack", "group": "From your teacher", "name": "Helping Hand", "glyph": "ACK", "colour": "#3f8f8a", "how": "For helping someone else", "rule": ["teacher", 1]},
     {"id": "inc", "group": "From your teacher", "name": "Growth Mindset", "glyph": "++", "colour": "#e07a5f", "how": "For trying hard and improving", "rule": ["teacher", 1]},
     {"id": "egg", "group": "Secret", "name": "Easter Egg", "glyph": "???", "colour": "#6c4128", "how": "It's a secret. Keep exploring!", "rule": ["secret", "egg"]},
-    {"id": "404", "group": "Secret", "name": "Page Not Found", "glyph": "404", "colour": "#5a616b", "how": "It's a secret. Keep exploring!", "rule": ["secret", "404"]}
+    {"id": "404", "group": "Secret", "name": "Page Not Found", "glyph": "404", "colour": "#5a616b", "how": "It's a secret. Keep exploring!", "rule": ["secret", "404"], "unlock": "Unlocks the 404 Ghost pet for free"}
   ]
 }

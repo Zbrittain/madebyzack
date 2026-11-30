@@ -39,8 +39,18 @@ export function touchDay(rec, ms = Date.now()) {
     else { rec.streak = 1; if (gap >= 7) rec.reboot = 1; }
   } else rec.streak = 1;
   rec.day = d;
-  if (rec.streak % 3 === 0) { rec.xp = (rec.xp || 0) + CAT.xp.streak3; return CAT.xp.streak3; }
-  return 0;
+  // XP for coming back each day, plus a bonus every third day in a row
+  const n = (CAT.xp.daily || 0) + (rec.streak % 3 === 0 ? CAT.xp.streak3 : 0);
+  rec.xp = (rec.xp || 0) + n;
+  return n;
+}
+
+// Teachers get near-unlimited XP so they can try everything. Their spendable
+// XP is topped back up to TEACHER_XP whenever it drops below half.
+export const TEACHER_XP = 999999;
+export function teacherTopUp(rec) {
+  if (rec.role !== "teacher") return;
+  if ((rec.xp || 0) - (rec.spent || 0) < TEACHER_XP / 2) rec.xp = (rec.spent || 0) + TEACHER_XP;
 }
 
 function daily(rec, ms) {

@@ -107,6 +107,8 @@
    if(s.glasses!=="none"){const r=s.glasses!=="square";frame(10,r);frame(18,r);rect(14,10,4,1,s.glasses==="gold"?"#e6b23c":D)}
    /* gadgets and hats */
    if(s.gadget==="shades"){rect(10,10,4,3,"#30303c");rect(18,10,4,3,"#30303c");rect(14,10,4,1,D);pts([[11,10],[19,10]],"#7a7a92")}
+   if(s.gadget==="tache"){rows([[13,13,12,19]],"#3a2a22");pts([[11,12],[20,12]],"#3a2a22")}
+   if(s.gadget==="monocle"){for(let i=0;i<4;i++)for(let j=0;j<5;j++){if((i===0||i===3||j===0||j===4)&&!((i===0||i===3)&&(j===0||j===4)))px(18+i,9+j,"#e6b23c")}pts([[21,14],[22,15],[22,16],[22,17]],"#e6b23c")}
    if(s.gadget==="halo"){rows([[-3,-3,11,20],[-1,-1,11,20]],"#e6b23c");pts([[10,-2],[21,-2]],"#e6b23c")}
    if(s.gadget==="visor"){rect(9,9,14,4,ac);pts([[11,10],[13,10],[18,10],[20,10]],shade(ac,95))}
    if(s.gadget==="phones"){const b=shade(ac,-45);rect(10,0,12,1,b);pts([[8,1],[9,1],[22,1],[23,1]],b);rect(7,2,1,6,b);rect(24,2,1,6,b);rect(5,8,3,6,ac);rect(24,8,3,6,ac)}
@@ -116,6 +118,12 @@
     wizard:()=>{rows([[-3,-3,17,18],[-2,-2,16,18],[-1,-1,15,19],[0,0,14,20],[1,1,12,21],[2,2,11,22],[3,4,9,23]],ac);rect(6,5,20,1,shade(ac,-35));pts([[16,0],[15,1],[16,1],[17,1],[16,2]],"#e6b23c")},
     flame:()=>{rows([[1,4,8,23]],"#e0843a");rows([[-2,0,10,11],[-3,0,15,16],[-1,0,20,21],[-1,0,13,13],[-2,0,18,18]],"#e0843a");rows([[-1,2,15,16],[0,2,10,11],[1,2,20,21],[2,3,12,19]],"#f2c14e");rect(8,4,16,1,"#c4622d")},
     diamond:()=>{rows([[-1,-1,9,9],[-1,-1,15,16],[-1,-1,22,22],[0,0,9,10],[0,0,14,17],[0,0,21,22],[1,3,9,22]],"#8fdcef");rect(9,3,14,1,"#4fa8c4");rect(15,1,2,2,"#ffffff");pts([[11,2],[20,2]],"#d8f6ff")},
+    party:()=>{rows([[-2,-1,14,17],[0,1,13,18],[2,3,12,19],[4,4,11,20]],ac);rect(15,-3,2,1,WHITE);pts([[15,0],[13,3],[18,2],[16,4]],shade(ac,90))},
+    cone:()=>{rows([[-3,-3,15,16],[-2,-1,14,17],[0,1,13,18],[2,3,12,19],[4,4,11,20]],"#e0843a");rect(14,-1,4,1,WHITE);rect(12,2,8,1,WHITE);rect(8,5,16,1,"#b5622a")},
+    chef:()=>{rows([[-3,-3,11,14],[-3,-3,17,20],[-2,0,9,22],[1,4,10,21]],WHITE);rect(10,4,12,1,"#d8d6cf");pts([[12,-1],[16,-2],[19,0]],"#e4e1d8")},
+    cowboy:()=>{rows([[0,0,11,20],[1,3,10,21]],"#8a5a32");rect(10,3,12,1,ac);rows([[4,4,5,26],[5,5,7,24]],"#7a4a2c")},
+    viking:()=>{rows([[0,0,11,20],[1,4,9,22]],"#9aa3ad");rect(8,5,16,1,"#6f7882");rect(15,0,2,5,"#b9c0c7");pts([[6,0],[7,1],[7,2],[8,3],[25,0],[24,1],[24,2],[23,3]],"#f1eee6")},
+    propeller:()=>{rows([[1,1,11,20],[2,4,9,22]],ac);rows([[1,4,15,16]],shade(ac,-35));pts([[15,0],[16,0]],D);rect(11,-1,5,1,"#d9443a");rect(16,-1,5,1,"#3f7cc0")},
     crown:()=>{rows([[-1,-1,9,9],[-1,-1,15,16],[-1,-1,22,22],[0,0,9,10],[0,0,14,17],[0,0,21,22],[1,3,9,22]],"#e6b23c");rect(9,3,14,1,"#b5841c");rect(15,1,2,2,ac)}
    })[s.hat]?.();
    drawPet(s.pet,ac);
@@ -133,6 +141,16 @@
     frog:{pal:{g:"#6fb36a",l:"#b8e0a8",w:"#ffffff",d:D},m:["............","............","..gg....gg..",".gwdg..gwdg.",".gggggggggg.","gggggggggggg","ggdggggggdgg","gggddddddggg","gggggggggggg",".gllllllllg.",".gllllllllg.","gg.gg..gg.gg"]},
     cat:{pal:{o:"#e39b50",d:D,p:"#e0708a",w:"#fbe8d3"},m:["..o....o....","..oo..oo....","..oooooo....","..odoodo....","..ooppoo....","..oooooo...o","...oooo...o.","..oooooo..o.","..oowwoooo..","..oowwooo...","..oooooo....","..o.oo.o...."]},
     owl:{pal:{u:"#8a6f9e",l:"#c9b6d8",w:"#ffffff",d:D,y:"#e6b23c"},m:[".u........u.",".uu......uu.",".uuuuuuuuuu.",".uwwwuuwwwu.",".uwdwuuwdwu.",".uwwwyywwwu.",".uuuuyyuuuu.",".uulllllluu.",".uulllllluu.",".uulllllluu.","..uuuuuuuu..","...yy..yy..."]},
+    duck:{pal:{y:"#f2cf4a",o:"#e0843a",d:D},m:["............", "....yyyy....", "...yyyyyy...", "...yydyyy...", "...yyyyyyoo.", "...yyyyyoo..", "....yyyy....", ".yyyyyyyyy..", "yyyyyyyyyyy.", "yyyyyyyyyyy.", ".yyyyyyyyy..", "..yyyyyyy..."]},
+    croissant:{pal:{k:"#2a2a33",c:"#d9a05b",b:"#a8692e",w:"#ffffff",d:D},m:["....kkkk....", "....kkkk....", "...kkkkkk...", "..cbccccbc..", ".ccbcwkcbcc.", "cccbcdkcbccc", "ccbccccccbcc", ".cbccddccbc.", "..bcccccb...", "...c....c...", "...d....d...", "............"]},
+    pigeon:{pal:{g:"#9aa3ad",p:"#6a8f7a",w:"#e6e9ec",d:D,o:"#e0843a"},m:["............", "....ggg.....", "...gggdg....", "...ggggoo...", "...pppgg....", "..ggggggg...", ".gggggggggg.", "gggggggggggg", "gggwwwwwgggg", ".gggggggggg.", "..gggggggg..", "...oo..oo..."]},
+    toaster:{pal:{t:"#d9a05b",s:"#c9ced4",k:"#4a4f57",d:D,r:"#d9443a"},m:["...tt..tt...", "...tt..tt...", ".ssssssssss.", ".sskksskkss.", ".ssssssssss.", ".ssdssssdss.", ".ssssssssss.", ".sssdddddss.", ".ssssssssss.", ".ssssssssrs.", "..s......s..", "..d......d.."]},
+    cactus:{pal:{h:"#7a4a2c",g:"#4f9a5a",d:D,p:"#c4622d"},m:["....hhh.....", "...hhhhh....", ".hhhhhhhhh..", "...ggggg....", "...gdggdg...", "g..ggggg..g.", "g..gdddg..g.", "ggggggggggg.", "...ggggg....", "...ggggg....", "..ppppppp...", "...ppppp...."]},
+    sloth:{pal:{b:"#8a6a4a",l:"#d9c2a0",k:"#24262b",d:D},m:["............", "...bbbbbb...", "..bbbbbbbb..", ".bblllllbbb.", ".bkkklkkkbb.", ".bbllllllbb.", ".bblldddlbb.", "..bbbbbbbb..", ".bbbbbbbbbb.", "bb.bbbbbb.bb", "b..bbbbbb..b", "...bb..bb..."]},
+    banana:{pal:{y:"#e8c84a",g:"#6fae4a",d:D,a:"#8b95a1"},m:[".........a..", ".........a..", "........yy..", ".......yyy..", "......yyyy..", "....yyyyy...", "..yyydyyd...", ".yyyyyyyy...", "gyyyyddyy...", ".yyyyyyy....", "..yyyyy.....", "............"]},
+    ghost:{pal:{w:"#eef2f5",c:"#7fe0d0",m:"#e07aa8",d:D},m:["...wwwww....", "..wwwwwwww..", ".wwwwwwwwww.", ".wwdwwwdwww.", ".wwdwwwdwwc.", ".wwwwwwwwwc.", "mwwwwddwwww.", ".wwwwwwwwww.", ".wwwwwwwwwm.", ".wwwwwwwwww.", ".ww.ww.ww.w.", ".w...w..w..."]},
+    capy:{pal:{c:"#a87a52",d:D,n:"#6e4a30",o:"#f0a03a",l:"#5f9a4a"},m:[".....ol.....", "....ooo.....", "...cccccc...", "..cccccccc..", "..cdccccdc..", "..cccnnccc..", ".cccccccccc.", "cccccccccccc", "cccccccccccc", "cccccccccccc", ".cc.cc.cc.c.", "............"]},
+    hamster:{pal:{o:"#e0a060",w:"#fbeedd",d:D,p:"#e8a0b0",n:"#c0607a"},m:["............", "..o......o..", ".ooo....ooo.", ".oooooooooo.", "oowdowwodwoo", "oowwwwwwwwoo", "ooppwnnwppoo", ".owwwwwwwwo.", ".oooooooooo.", "..oooooooo..", "..pp....pp..", "............"]},
     bot:{pal:{s:"#aab4bf",k:"#24313a",c:"#7fe0d0",a:ac,g:"#8b95a1"},m:[".....a......",".....s......","..ssssssss..","..skkkkkks..","..skckkcks..","..skkkkkks..","..ssssssss..","...gggggg...",".sggggggggs.","...gg..gg...","..kkk..kkk..","............"]}
    }[p];
    if(S)sprite(S.m,29,20,S.pal);

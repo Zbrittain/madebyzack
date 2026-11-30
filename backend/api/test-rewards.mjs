@@ -9,15 +9,15 @@ const R = await import("./rewards.mjs");
 // ---- rules on their own ----
 const day = (s) => Date.parse(s + "T10:00:00Z");
 let rec = {};
-assert.equal(R.touchDay(rec, day("2026-01-05")), 0); assert.equal(rec.streak, 1);
-R.touchDay(rec, day("2026-01-06")); assert.equal(R.touchDay(rec, day("2026-01-07")), 15); assert.equal(rec.streak, 3);
+assert.equal(R.touchDay(rec, day("2026-01-05")), 5); assert.equal(rec.streak, 1);
+R.touchDay(rec, day("2026-01-06")); assert.equal(R.touchDay(rec, day("2026-01-07")), 20); assert.equal(rec.streak, 3);
 assert.equal(R.touchDay(rec, day("2026-01-07")), 0);            // same day again: nothing
 R.touchDay(rec, day("2026-01-20")); assert.equal(rec.streak, 1); assert.equal(rec.reboot, 1);
 assert.equal(R.award(rec, { kind: "page", ref: "1.1.1" }), 10);
 assert.equal(R.award(rec, { kind: "page", ref: "1.1.1" }), 0);  // once per page
 assert.throws(() => R.award(rec, { kind: "page", ref: "9.9.9" }));
 let exam = 0; for (let i = 0; i < 30; i++) exam += R.award(rec, { kind: "exam", ref: "1.1.1#" + i }, day("2026-01-20"));
-assert.equal(exam, 40);                                          // daily cap
+assert.equal(exam, 0);                                           // mark schemes count for the badge but give no XP
 let game = 0; for (let i = 0; i < 5; i++) game += R.award(rec, { kind: "game", right: 12, total: 12, win: true }, day("2026-01-20"));
 assert.equal(game, 75); assert.equal(rec.perfect, 1); assert.equal(rec.teamwin, 1);
 R.award(rec, { kind: "secret", ref: "404" });
@@ -56,15 +56,15 @@ const call = async (method, path, body, token) => {
 const login = (sub, extra = {}) => call("POST", "/login", { provider: "google", nonce: "n1", id_token: sign({ iss: "https://accounts.google.com", aud: "g-client", sub, exp: t + 600, iat: t, nonce: "n1", ...extra }), ...extra.body });
 
 let r = await login("student1");
-assert.equal(r.status, 200); assert.ok(r.badges.includes("hello")); assert.equal(r.user.xp, 0);
+assert.equal(r.status, 200); assert.ok(r.badges.includes("hello")); assert.equal(r.user.xp, 5);
 const stu = r.token, stuNick = r.user.nick;
 r = await call("POST", "/xp", { kind: "page", ref: "1.1.1" }, stu);
-assert.equal(r.gained, 10); assert.equal(r.user.xp, 10); assert.deepEqual(r.user.progress.pages, ["1.1.1"]);
+assert.equal(r.gained, 10); assert.equal(r.user.xp, 15); assert.deepEqual(r.user.progress.pages, ["1.1.1"]);
 r = await call("POST", "/xp", { kind: "nope" }, stu); assert.equal(r.status, 400);
 r = await call("POST", "/look", { look: { hair: "bun", topC: 2 } }, stu);
 assert.equal(r.status, 200); assert.equal(r.user.look.hair, "bun"); assert.ok(r.badges.includes("rgb"));
 r = await call("POST", "/look", { look: { hat: "crown" } }, stu); assert.equal(r.status, 403);
-r = await call("POST", "/buy", { key: "hat", id: "cap" }, stu); assert.equal(r.status, 403);   // only 10 XP
+r = await call("POST", "/buy", { key: "hat", id: "cap" }, stu); assert.equal(r.status, 403);   // only 15 XP
 r = await call("POST", "/pin", { badge: "hello" }, stu); assert.equal(r.user.pin, "hello");
 r = await call("POST", "/pin", { badge: "gb" }, stu); assert.equal(r.status, 400);
 r = await call("POST", "/xp", { kind: "page", ref: "1.1.1" }); assert.equal(r.status, 401);
@@ -73,12 +73,14 @@ r = await call("POST", "/xp", { kind: "page", ref: "1.1.1" }); assert.equal(r.st
 r = await call("POST", "/gift", { nick: stuNick, badge: "star" }, stu); assert.equal(r.status, 403);   // students can't
 r = await login("teacher1", { email: "teach@school.org", email_verified: true, body: { teacher: true } });
 const tch = r.token;
+assert.ok(r.user.coins >= R.TEACHER_XP); assert.ok(r.badges.includes("gb"));   // teachers get near-unlimited XP
+r = await call("POST", "/buy", { key: "pet", id: "hamster" }, tch); assert.equal(r.status, 200); assert.ok(r.user.coins >= R.TEACHER_XP - 2200);
 r = await call("POST", "/gift", { nick: "Nobody Here 10", badge: "star" }, tch); assert.equal(r.status, 404);
 r = await call("POST", "/gift", { nick: stuNick, badge: "gb" }, tch); assert.equal(r.status, 400);
 r = await call("POST", "/gift", { nick: "  " + stuNick + " ", badge: "star" }, tch); assert.equal(r.given, true);
 r = await call("GET", "/me", null, stu); assert.deepEqual(r.user.gifts, ["star"]);
 r = await call("POST", "/gifts/open", {}, stu);
-assert.deepEqual(r.opened, ["star"]); assert.ok(r.user.badges.includes("star")); assert.equal(r.user.xp, 35); assert.deepEqual(r.user.gifts, []);
+assert.deepEqual(r.opened, ["star"]); assert.ok(r.user.badges.includes("star")); assert.equal(r.user.xp, 40); assert.deepEqual(r.user.gifts, []);
 // Nothing personal is stored
 const saved = [...store.values()].find((i) => i.nick === stuNick);
 assert.ok(!JSON.stringify(saved).includes("student1"));
