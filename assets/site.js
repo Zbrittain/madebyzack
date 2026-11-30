@@ -2083,3 +2083,156 @@ function mbzStepWire(box, draw) {
     draw();
   });
 })();
+
+// ---- Robust programs (2.3): validation, logins, readable code, test plans ----
+// Validation: <div class="sim" data-valid></div>. An age box (11 to 18). Turn checks on and see what gets through.
+(function () {
+  document.querySelectorAll("[data-valid]").forEach(function (box, n) {
+    var tries = ["14", "11", "18", "", "ten", "250", "-3", "12.5"];
+    box.innerHTML = '<label class="spdl" for="va' + n + '">A sign-up form asks for your age. Only ages 11 to 18 are allowed.</label>' +
+      '<input class="crkin" id="va' + n + '" type="text" value="ten" autocomplete="off" spellcheck="false">' +
+      '<div class="seg vaq">' + tries.map(function (x) { return '<button type="button" class="stepbtn" data-x="' + x + '">' + (x === "" ? "(empty)" : x) + "</button>"; }).join("") + "</div>" +
+      '<p class="spdl vahd">Validation checks</p>' +
+      [["vp", "Presence check: something must be entered"], ["vt", "Type check: it must be a whole number"], ["vr", "Range check: it must be from 11 to 18"]].map(function (c) {
+        return '<label class="tick"><input type="checkbox" class="' + c[0] + '"><span>' + c[1] + "</span></label>";
+      }).join("") +
+      '<div class="stepbar"><button type="button" class="stepbtn main vago">Submit</button></div>' +
+      '<p class="task vares" aria-live="polite">Pick an age, or type one, then press Submit. Start with every check turned off.</p>';
+    var inp = box.querySelector("input.crkin"), res = box.querySelector(".vares");
+    function on(c) { return box.querySelector("." + c).checked; }
+    function submit() {
+      var s = inp.value.trim(), whole = /^[-+]?\d+$/.test(s), v = whole ? parseInt(s, 10) : NaN, q = '"' + mbzEsc(s) + '"';
+      res.classList.remove("done", "bad");
+      if (on("vp") && s === "") { res.classList.add("done"); res.innerHTML = "<b>Rejected by the presence check.</b> The box is empty, so the form asks again."; return; }
+      if (on("vt") && s !== "" && !whole) { res.classList.add("done"); res.innerHTML = "<b>Rejected by the type check.</b> " + q + " is not a whole number, so the form asks again."; return; }
+      if (on("vr") && whole && (v < 11 || v > 18)) { res.classList.add("done"); res.innerHTML = "<b>Rejected by the range check.</b> " + v + " is not from 11 to 18, so the form asks again."; return; }
+      if (s === "") { res.classList.add("bad"); res.innerHTML = "<b>Accepted an empty box!</b> The program now has no age to work with. Which check would stop this?"; return; }
+      if (!whole) { res.classList.add("bad"); res.innerHTML = "<b>Accepted " + q + "!</b> The program crashes when it tries to do maths with it. Which check would stop this?"; return; }
+      if (v < 11 || v > 18) { res.classList.add("bad"); res.innerHTML = "<b>Accepted " + v + "!</b> It is a whole number, but it makes no sense for this form. Which check would stop this?"; return; }
+      res.classList.add("done");
+      res.innerHTML = "<b>Accepted " + v + ".</b> That is a sensible age. Validation can only check data is sensible, not that it is true: it can't tell if this is really your age.";
+    }
+    box.querySelector(".vaq").addEventListener("click", function (ev) { var b = ev.target.closest("[data-x]"); if (b) { inp.value = b.getAttribute("data-x"); submit(); } });
+    box.querySelector(".vago").addEventListener("click", submit);
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+  });
+})();
+
+// Login with a limit: <div class="sim" data-login></div>. Three tries, then locked out. A pretend bot shows why the limit matters.
+(function () {
+  var PW = "Pa55word";
+  document.querySelectorAll("[data-login]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="lg' + n + '">Password (it is <span class="mono">' + PW + '</span>, but try some wrong ones first)</label>' +
+      '<input class="crkin" id="lg' + n + '" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<label class="tick"><input type="checkbox" class="lglim" checked><span>Lock the account after 3 wrong attempts</span></label>' +
+      '<div class="stepbar"><button type="button" class="stepbtn lgbot">Let a bot guess</button><button type="button" class="stepbtn main lggo">Log in</button></div>' +
+      '<p class="task lgres" aria-live="polite">3 attempts left.</p>';
+    var inp = box.querySelector("input.crkin"), lim = box.querySelector(".lglim"), res = box.querySelector(".lgres"), left = 3, locked = false, timer = null;
+    function reset() { clearInterval(timer); left = 3; locked = false; inp.disabled = false; res.classList.remove("done", "bad"); res.textContent = lim.checked ? "3 attempts left." : "No limit: you can try as many times as you like."; }
+    function lockOut(extra) { locked = true; inp.disabled = true; res.classList.add("done"); res.innerHTML = "<b>Locked out.</b> " + extra + ' <button type="button" class="stepbtn again lgagain">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button>"; }
+    function attempt(pw) {
+      if (locked) return;
+      res.classList.remove("done", "bad");
+      if (pw === PW) { res.classList.add("done"); res.innerHTML = '<b>Access granted.</b> <button type="button" class="stepbtn again lgagain">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button>"; locked = true; inp.disabled = true; return; }
+      if (!lim.checked) { res.textContent = "Wrong password. No limit, so you can keep guessing."; return; }
+      left--;
+      if (left <= 0) lockOut("Three wrong passwords. Someone guessing, or a brute-force program, can't keep trying.");
+      else res.textContent = "Wrong password. " + left + (left === 1 ? " attempt" : " attempts") + " left.";
+    }
+    box.querySelector(".lggo").addEventListener("click", function () { attempt(inp.value); });
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") attempt(inp.value); });
+    box.querySelector(".lgbot").addEventListener("click", function () {
+      reset();
+      var tries = 0, goal = lim.checked ? 3 : 48213;
+      res.innerHTML = "The bot is guessing…";
+      timer = setInterval(function () {
+        tries = Math.min(goal, tries + (lim.checked ? 1 : 1709));
+        if (lim.checked) {
+          left = 3 - tries;
+          if (tries >= 3) { clearInterval(timer); lockOut("The bot made 3 wrong guesses and was stopped. That is how a limit defeats a brute-force attack."); }
+          else res.textContent = "Guess " + tries + " was wrong. " + left + (left === 1 ? " attempt" : " attempts") + " left.";
+        } else {
+          res.textContent = "Guesses so far: " + tries.toLocaleString("en-GB");
+          if (tries >= goal) { clearInterval(timer); res.classList.add("bad"); res.innerHTML = "<b>The bot got in after " + goal.toLocaleString("en-GB") + " guesses.</b> With no limit, it just keeps trying. Turn the lock back on."; }
+        }
+      }, lim.checked ? 600 : 40);
+    });
+    lim.addEventListener("change", reset);
+    box.addEventListener("click", function (ev) { if (ev.target.closest(".lgagain")) { reset(); inp.value = ""; } });
+  });
+})();
+
+// Maintainable code: <div class="sim" data-maint></div>. Tick each improvement and watch the same program get easier to read.
+(function () {
+  document.querySelectorAll("[data-maint]").forEach(function (box) {
+    box.innerHTML = '<p class="spdl">This program works, but it is hard to read. Make it easier to maintain:</p>' +
+      [["mn", "Use sensible names"], ["mi", "Indent the code inside the if"], ["mc", "Add comments"]].map(function (c) {
+        return '<label class="tick"><input type="checkbox" class="' + c[0] + '"><span>' + c[1] + "</span></label>";
+      }).join("") + '<pre class="code-ex numbered mtcode"></pre><p class="trsay mtsay" aria-live="polite"></p>';
+    function on(c) { return box.querySelector("." + c).checked; }
+    function draw() {
+      var nm = on("mn"), ind = on("mi"), cm = on("mc"), a = nm ? "length" : "a", b = nm ? "width" : "b", c = nm ? "area" : "c", lines = [];
+      if (cm) lines.push("// Area of a room");
+      lines.push(a + ' = float(input("Length"))', b + ' = float(input("Width"))', c + " = " + a + " * " + b);
+      if (cm) lines.push("// Warn if it is a big room");
+      lines.push("if " + c + " > 100 then", (ind ? "    " : "") + 'print("Big room")', "endif", "print(" + c + ")");
+      box.querySelector(".mtcode").innerHTML = lines.map(function (l) { return '<span class="ln">' + mbzEsc(l) + "</span>\n"; }).join("");
+      var done = [nm, ind, cm].filter(Boolean).length;
+      box.querySelector(".mtsay").textContent = done === 3 ? "Much easier to read and fix. And the program still does exactly the same thing." :
+        done === 0 ? "Can you tell what a, b and c store? Tick an improvement." : done + " of 3 done. The program does exactly the same thing, but it is easier to understand.";
+    }
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// Test plan: <div class="sim" data-testplan></div>. Run five tests on a program that should accept ages 11 to 16, then refine it.
+(function () {
+  var TESTS = [["13", "Normal", "Accepted"], ["11", "Boundary", "Accepted"], ["16", "Boundary", "Accepted"], ["25", "Invalid", "Error message"], ['"ten"', "Erroneous", "Error message"]];
+  document.querySelectorAll("[data-testplan]").forEach(function (box) {
+    box.innerHTML = '<p class="spdl">This program should accept ages from 11 to 16.</p><pre class="code-ex numbered tpcode"></pre>' +
+      '<div class="tblwrap"><table class="tbl tptab"><thead><tr><th>Data</th><th>Type</th><th>Expected</th><th>Actual</th></tr></thead><tbody></tbody></table></div>' +
+      '<div class="stepbar"><button type="button" class="stepbtn main tpgo">Run the tests</button></div>' +
+      '<p class="task tpres" aria-live="polite">Press Run the tests to fill in the actual results.</p>' +
+      '<div class="tpfix" hidden><p class="spdl">Refine the program:</p>' +
+      '<label class="tick"><input type="checkbox" class="tfa"><span>Use &gt;= and &lt;= so 11 and 16 are allowed</span></label>' +
+      '<label class="tick"><input type="checkbox" class="tfb"><span>Check the input is a whole number before using it</span></label></div>';
+    function on(c) { return box.querySelector("." + c).checked; }
+    function code() {
+      var a = on("tfa"), b = on("tfb"), o1 = a ? ">=" : ">", o2 = a ? "<=" : "<", L;
+      if (!b) L = ['age = int(input("Age: "))', "if age " + o1 + " 11 and age " + o2 + " 16:"];
+      else L = ['age = input("Age: ")', "if not age.isdigit():", '    print("Error")', "elif int(age) " + o1 + " 11 and int(age) " + o2 + " 16:"];
+      L = L.concat(['    print("Accepted")', "else:", '    print("Error")']);
+      box.querySelector(".tpcode").innerHTML = L.map(function (l) { return '<span class="ln">' + mbzEsc(l) + "</span>\n"; }).join("");
+    }
+    function actual(d) {
+      var s = d.replace(/"/g, ""), whole = /^\d+$/.test(s);
+      if (!whole) return on("tfb") ? "Error message" : "Crashed";
+      var v = +s, ok = on("tfa") ? v >= 11 && v <= 16 : v > 11 && v < 16;
+      return ok ? "Accepted" : "Error message";
+    }
+    function table(run) {
+      box.querySelector(".tptab tbody").innerHTML = TESTS.map(function (t) {
+        var act = run ? actual(t[0]) : "", pass = act === t[2];
+        return "<tr" + (run ? ' class="' + (pass ? "tpok" : "tpbad") + '"' : "") + '><td class="mono">' + mbzEsc(t[0]) + "</td><td>" + t[1] + "</td><td>" + t[2] + "</td><td>" +
+          (run ? "<b>" + act + "</b> " + (pass ? "&#10003;" : "&#10007;") : '<span class="muted">Not run</span>') + "</td></tr>";
+      }).join("");
+      if (!run) return;
+      var fails = TESTS.filter(function (t) { return actual(t[0]) !== t[2]; }), res = box.querySelector(".tpres"), why = [];
+      res.classList.remove("done", "bad");
+      if (!fails.length) { res.classList.add("done"); res.innerHTML = "<b>All 5 tests passed.</b> Testing found the errors, and refining the program fixed them."; return; }
+      res.classList.add("bad");
+      if (!on("tfa")) why.push("11 and 16 should be accepted, but they were rejected. That is a <b>logic error</b> at the boundaries: look at the &gt; and &lt; on line " + (on("tfb") ? 4 : 2) + ".");
+      if (!on("tfb")) why.push('"ten" made the program crash, because int() can\'t turn text into a number. The program needs to check the input first.');
+      res.innerHTML = "<b>" + (TESTS.length - fails.length) + " of 5 tests passed.</b> " + why.join(" ");
+      box.querySelector(".tpfix").hidden = false;
+    }
+    box.querySelector(".tpgo").addEventListener("click", function () { table(true); });
+    box.addEventListener("change", function (ev) {
+      if (!ev.target.closest(".tpfix")) return;
+      code(); table(false);
+      var res = box.querySelector(".tpres"); res.classList.remove("done", "bad"); res.textContent = "The program has changed, so run the tests again.";
+    });
+    code(); table(false);
+  });
+})();
