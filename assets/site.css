@@ -1127,3 +1127,7 @@ html[data-motion="reduce"] .dbig.pop{animation:none}
 .dbar .bar{display:block;border-radius:6px 6px 2px 2px;background:var(--k-quiz-soft);border:2px solid var(--k-quiz)}
 .dbar b{font-size:.85rem;margin-top:2px}.dbar i{font-style:normal;font-size:.7rem;color:var(--muted)}
 .dbars.many{gap:2px}.dbars.many .dbar b{font-size:.72rem}.dbars.many .dbar i{display:none}
+/* 2.3 robust programs */
+.sim .vahd{margin:6px 0 2px}.vaq,.tpfix{margin-bottom:10px}.vaq{margin-top:-4px}
+.tbl.tptab{min-width:0;font-size:.85rem}.tptab td,.tptab th{vertical-align:middle;padding:6px 5px}.tptab tr.tpok td:last-child{color:var(--good)}.tptab tr.tpbad td:last-child{color:var(--bad)}
+.tpfix{margin-top:12px}.mtcode,.tpcode{margin:6px 0 12px}
