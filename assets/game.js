@@ -176,14 +176,16 @@
     if (st) root.appendChild(st);
   }
   function timeLeft(s) {
+    if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
     if (!s.settings.timer || s.phase !== "question") return null;
     return Math.max(0, s.settings.timer - (Date.now() + (s.offset || 0) - s.qStart) / 1000);
   }
 
+  function mmss(t) { t = Math.ceil(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
-    signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Unlock teacher tools on the Sign in page.",
+    signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Use the teacher sign-in.",
     no_players: "Wait for at least one player to join.", no_questions: "Pick at least one topic."
   };
   function errText(e) { return ERR[e] || "Something went wrong. Try again."; }
@@ -240,10 +242,11 @@
     }
     function refreshLocal() { game.state().then(function (s) { onState(s); }); }
 
-    var lastKey = "";
+    var lastKey = "", fbShowing = false;
     function onState(s, prev, err) {
       if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
       theme(s);
+      if (s.pace === "self" && s.phase === "live") { selfPaced(s); return; }
       // Only redraw when something changed, so buttons don't flicker
       var key = [s.phase, s.qi, s.myChoice, s.phase === "lobby" ? s.players : "", s.boss && s.boss.hp].join("|");
       var tl = timeLeft(s);
@@ -296,6 +299,36 @@
         document.getElementById("again").onclick = function () { joinScreen(); };
       }
     }
+    // Students at their own pace: answer, see if it was right, then straight on to the next one
+    function selfPaced(s) {
+      var tl = timeLeft(s), mine = s.me || {};
+      var key = ["live", s.n].join("|");
+      var head = '<div class="spread"><span class="pill tabnum">' + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + " · " + (mine.right || 0) + " right</span>" +
+        '<span class="pill tabnum" id="tleft">' + mmss(tl) + " left</span></div>";
+      if (fbShowing || key === lastKey) { var t = root.querySelector("#tleft"); if (t) t.textContent = mmss(tl) + " left"; return; }
+      lastKey = key;
+      draw(head + '<p class="g-big">' + esc(s.q.q) + "</p>" +
+        '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + ICO.speaker + "Read aloud</button></div>" +
+        answersHTML(s.q, { buttons: true }) + '<p class="gm g-small">Answer as many as you can. Click an answer, or press 1, 2, 3 or 4.</p>');
+      document.getElementById("say").onclick = function () { speak(s.q); };
+      root.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () {
+        if (fbShowing) return;
+        var i = +b.getAttribute("data-i"); fbShowing = true;
+        call("/game/answer", { code: poll.code, n: s.n, choice: i }).then(function (r) {
+          if (r._status !== 200) { fbShowing = false; lastKey = ""; if (poll.last) onState(poll.last); return; }
+          var run = r.right ? (mine.run || 0) + 1 : 0;
+          draw(head + '<p class="g-big">' + esc(s.q.q) + "</p>" + answersHTML(s.q, { right: r.c, picked: i }) +
+            '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' + (r.right ? (run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! Zap!") : "Not this time.") + "</b>" +
+            (r.right ? "" : esc(r.why)) + "</div>" + (r.right ? "" : '<div><button class="gbtn" id="nx" type="button">Next question</button></div>'));
+          function next() {
+            fbShowing = false; lastKey = "";
+            call("/game/state", { code: poll.code }).then(function (st) { if (st._status === 200) { st.offset = st.now - Date.now(); poll.last = st; onState(st); } });
+          }
+          var nx = document.getElementById("nx");
+          if (nx) { nx.onclick = next; nx.focus(); } else setTimeout(next, 900);
+        }).catch(function () { fbShowing = false; });
+      }; });
+    }
     function tickTimer(s) {
       var bar = root.querySelector(".timer i"), tl = timeLeft(s);
       if (bar && tl != null) bar.style.width = (100 * tl / s.settings.timer) + "%";
@@ -327,26 +360,26 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = get("mbz-host-setup") || { subs: [], n: 15, timer: 30, theme: "circuit", calm: false, board: false };
+    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: false, pace: "teacher", minutes: 8 }, get("mbz-host-setup") || {});
     var askKick = null, autoShown = {}, lastHp = null;
 
     function blocked(msg, link) {
       draw('<h1>Host Bug Hunt</h1><div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">' + esc(msg) + "</p>" +
-        (link ? '<a class="gbtn" href="/account/">Go to Sign in</a>' : "") + "</div>");
+        (link ? '<a class="gbtn" href="/account/?teacher">Teacher sign-in</a>' : "") + "</div>");
     }
     if (!API) { blocked("Live games need the sign-in server, which isn't switched on yet."); return; }
-    if (!token()) { blocked("Sign in first, then unlock teacher tools with the teacher code.", true); return; }
+    if (!token()) { blocked("Sign in as a teacher first.", true); return; }
     call("/me", null, "GET").then(function (r) {
       if (r._status !== 200) { blocked("Please sign in again.", true); return; }
       user = r.user; put("mbz-user", r.user);
-      if (user.role !== "teacher") { blocked("Unlock teacher tools first: on the Sign in page, open \"I'm a teacher\" and type the teacher code.", true); return; }
+      if (user.role !== "teacher") { blocked("This account isn't set up as a teacher. Sign out, then use the teacher sign-in.", true); return; }
       var saved = get("mbz-hosting");
       if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
       else setupScreen();
     }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
 
     function setupScreen(msg) {
-      stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : setup.theme, calm: setup.calm } });
+      stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : "circuit", calm: setup.calm } });
       var groups = (CFG.topics || []).map(function (t) {
         var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
         return '<div class="g-tgroup"><h3><button type="button" class="g-chip" data-topic="' + esc(t.code) + '" aria-pressed="' + all + '">' + esc(t.code + " " + t.name) + "</button></h3>" +
@@ -359,19 +392,20 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var themes = [["circuit", "Circuit board", "#0d2a22", "#3ee6a8"], ["space", "Deep space", "#141633", "#ffd166"], ["reef", "Coral reef", "#0f4c6b", "#ffb4a2"], ["calm", "Calm", "#e9eef3", "#2f7d5b"]];
+      var self = setup.pace === "self";
       draw('<div class="spread"><h1>Host Bug Hunt</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="gm">The whole class fights one bug. Each right answer zaps it, and 3 in a row is a power zap. If fewer than half get a question right, the bug heals a little.</p>' +
         '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
-        '<div class="gcard"><p class="g-lbl">2. Questions</p>' + seg("n", [[10, "10"], [15, "15"], [20, "20"], [30, "30"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-        '<div class="gcard"><p class="g-lbl">3. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>" +
-        '<div class="gcard"><p class="g-lbl">4. Theme</p><div class="g-seg">' + themes.map(function (t) {
-          return '<button type="button" class="g-chip g-sw" data-set="theme" data-v="' + t[0] + '" aria-pressed="' + (setup.theme === t[0]) + '"><i style="background:linear-gradient(135deg,' + t[2] + " 55%," + t[3] + ' 55%)"></i>' + t[1] + "</button>";
-        }).join("") + "</div></div>" +
+        '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["teacher", "Teacher led"], ["self", "Students at their own pace"]]) +
+        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out. Every right answer zaps the bug."
+          : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
+        (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
+          : '<div class="gcard"><p class="g-lbl">3. Questions</p>' + seg("n", [[10, "10"], [15, "15"], [20, "20"], [30, "30"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+            '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
-        '<div class="opt"><span><b>Show top zappers</b><br><span class="gm g-small">The 3 players with the most zaps, at the end.</span></span>' +
+        '<div class="opt"><span><b>Show top zappers</b><br><span class="gm g-small">' + (self ? "The top 5 on the board while playing, and at the end." : "The 3 players with the most zaps, at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
         '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       bank().then(function (b) {
@@ -389,14 +423,14 @@
         setup.subs = setup.subs.filter(function (s) { return t.subs.indexOf(s) < 0; });
         if (!all) setup.subs = setup.subs.concat(t.subs); save(); }; });
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "theme" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" ? v : +v; save(); }; });
       root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = !setup[k]; save(); }; });
       document.getElementById("create").onclick = function () {
         if (!setup.subs.length) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.n);
-          return call("/game/create", { questions: qs, settings: { timer: setup.timer, theme: setup.theme, calm: setup.calm, board: setup.board } });
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" ? 40 : setup.n);
+          return call("/game/create", { questions: qs, settings: { pace: setup.pace || "teacher", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         }).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
@@ -420,7 +454,8 @@
       }
       var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid; }).join()].join("|");
       if (key === lastKey) { var bar = root.querySelector(".timer i"), t = root.querySelector("#tleft");
-        if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }
+        if (s.phase === "live" && t) t.textContent = mmss(tl);
+        else if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }
       lastKey = key;
       var hit = lastHp != null && s.boss.hp < lastHp, healed = lastHp != null && s.boss.hp > lastHp;
       lastHp = s.boss.hp;
@@ -445,6 +480,22 @@
           lastKey = ""; onState(s); }; });
         document.getElementById("go").onclick = function () { act("/game/next"); };
         document.getElementById("cancel").onclick = function () { act("/game/end").then(function () { put("mbz-hosting", null); setupScreen(); }); };
+      } else if (s.phase === "live") {
+        var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
+        var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) {
+          return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") : "";
+        draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+          '<p class="g-big">Answer as many questions as you can!</p>' +
+          '<p class="joincode tabnum" id="tleft" aria-label="Time left">' + mmss(tl) + "</p>" +
+          '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
+          '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.boss.zaps + '</div><div class="gm">zaps</div></div></div>' +
+          (leaders ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+          '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
+          '<div class="bugwrap">' + bugSVG(hit ? "g-hit" : "") + hpBar(s.boss) + "</div></div>");
+        var end2 = document.getElementById("end");
+        end2.onclick = function () {
+          if (end2.getAttribute("data-sure")) act("/game/end"); else { end2.setAttribute("data-sure", "1"); end2.textContent = "Click again to end"; }
+        };
       } else if (s.phase === "question" || s.phase === "reveal") {
         var rev = s.phase === "reveal";
         var heal = rev && s.heal ? '<p class="gcard">Fewer than half got that right, so the bug healed a little.</p>' : "";
