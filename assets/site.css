@@ -1164,3 +1164,5 @@ svg.ide .icaret{fill:var(--accent)}svg.ide .irun{fill:var(--accent)}svg.ide .ibr
 svg.ide .ihit{fill:transparent}svg.ide .ierrt{fill:var(--bad)}svg.ide .isquig{fill:none;stroke:var(--bad);stroke-width:1.5}
 svg.ide .ierrbox{fill:var(--bad-soft);stroke:var(--bad)}svg.ide .ierrtx{font-size:10px;fill:var(--bad);font-weight:600}
 svg.ide .iauto{fill:var(--surface);stroke:var(--k-quiz)}svg.ide .ihl{font-weight:700;fill:var(--k-quiz)}
+/* Very small phones (320px wide): fit the top bar */
+@media (max-width:360px){.inner{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right))}.topbar{gap:6px}.tools{gap:4px}.mainnav a{padding:8px 7px}.tool,.searchtool,.acctool,.setbtn.tool{height:38px;min-width:38px;width:38px}.tbl th,.tbl td{padding:7px 6px}}
