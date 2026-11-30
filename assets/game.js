@@ -464,8 +464,11 @@
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (s.phase === "lobby") {
         var names = (s.names || []).map(function (n) {
-          return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '"><span class="av" style="background:' + avColour(n.nick) + '"></span>' +
-            esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</button>";
+          return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '">'+
+            (window.MBZA && n.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, n.look) + "</span>"
+                         : '<span class="av" style="background:' + avColour(n.nick) + '"></span>') +
+            '<span' + (n.gold ? ' class="g-gold"' : "") + ">" + esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</span>" +
+            (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
           '<p class="g-big">Go to <b>' + esc(CFG.joinUrl || location.host + "/play") + "</b> and type</p>" +

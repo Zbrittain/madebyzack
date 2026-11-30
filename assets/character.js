@@ -69,7 +69,7 @@
     '<div class="cc-tryon" id="cc-tryon" hidden></div><p class="cc-msg" id="cc-msg" role="status"></p></section>' +
     '<section class="cc-card" aria-label="Steps"><nav class="cc-steps" id="cc-steps" aria-label="Steps"></nav><div id="cc-panel"></div>' +
     '<div class="cc-stepnav"><button type="button" class="btn ghost" id="cc-back">Back</button><button type="button" class="btn" id="cc-next">Next</button></div></section></div>' +
-    '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for XP goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name.</p><div id="cc-badges"></div></section>' +
+    '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for XP goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
     '<section class="cc-card"><h2>Ways to earn XP</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">XP is only ever spent, never lost. Nobody else sees how much XP you have.</p></section>' +
     '<section class="cc-card" id="cc-teacher" hidden><h2>Give a student a badge</h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
     '<form class="cc-giftform" id="cc-giftform"><label>Nickname<input id="cc-gnick" autocomplete="off" required maxlength="60" placeholder="For example Pixel Panda 42"></label>' +

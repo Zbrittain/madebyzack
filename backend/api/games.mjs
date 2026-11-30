@@ -141,7 +141,10 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (!existing) {
       const all = await games.players(code);
       if (all.length >= MAX_PLAYERS) fail(409, "full");
-      await games.putPlayer({ pk: "g#" + code, sk: "p#" + pid, nick: user.nick, ans: {}, joined: nowMs(), expires: meta.expires });
+      // The player's pixel character, pinned badge and gold name (rewards.mjs) show in the host's lobby.
+      const look = user.look || null, badges = user.badges || {};
+      await games.putPlayer({ pk: "g#" + code, sk: "p#" + pid, nick: user.nick, look, pin: user.pin || null, gold: !!badges.star,
+                              ans: {}, joined: nowMs(), expires: meta.expires });
     }
     return { ok: true, pid };
   }
@@ -242,7 +245,7 @@ export function view(meta, players, { isHost, pid }) {
     joined: !!mine, players: players.length, now: nowMs(),
     boss: { max: meta.bossMax, hp: s.hp, healed: s.healed, zaps: s.zaps },
   };
-  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick }));
+  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold }));
   if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick, n: me.n };
   if (isSelf(meta)) {
     out.pace = "self";

@@ -52,7 +52,7 @@
     {"id": "zero", "group": "Games", "name": "Zero Bugs", "glyph": "0", "colour": "#2c4a7a", "how": "Get every answer right in a game", "rule": ["perfect", 1], "unlock": "Unlocks the Bug pet for free"},
     {"id": "team", "group": "Games", "name": "Team Player", "glyph": "ALL", "colour": "#e07a5f", "how": "Squash the bug with your class", "rule": ["teamwin", 1]},
     {"id": "best", "group": "Games", "name": "Personal Best", "glyph": "+1", "colour": "#d9a93a", "how": "Beat your own best score", "rule": ["best", 1]},
-    {"id": "star", "group": "From your teacher", "name": "Star of the Week", "glyph": "star", "colour": "#d9a93a", "how": "Your teacher gives this", "rule": ["teacher", 1], "unlock": "A gold name on your character"},
+    {"id": "star", "group": "From your teacher", "name": "Star of the Week", "glyph": "star", "colour": "#d9a93a", "how": "Your teacher gives this", "rule": ["teacher", 1], "unlock": "A gold name in Bug Hunt lobbies"},
     {"id": "ack", "group": "From your teacher", "name": "Helping Hand", "glyph": "ACK", "colour": "#3f8f8a", "how": "For helping someone else", "rule": ["teacher", 1]},
     {"id": "inc", "group": "From your teacher", "name": "Growth Mindset", "glyph": "++", "colour": "#e07a5f", "how": "For trying hard and improving", "rule": ["teacher", 1]},
     {"id": "egg", "group": "Secret", "name": "Easter Egg", "glyph": "???", "colour": "#6c4128", "how": "It's a secret. Keep exploring!", "rule": ["secret", "egg"]},
