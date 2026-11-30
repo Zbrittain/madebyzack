@@ -47,3 +47,12 @@ node backend/api/test.mjs
 5. Put the two client IDs in `content/auth.json`, deploy, then put the API address from the workflow summary in `api`.
 
 Schools may need to allow the site: Google Workspace admins mark the client ID as trusted (needed for under-18 accounts); Microsoft 365 admins grant consent for the app.
+
+## Live quiz games (Bug Hunt)
+
+`backend/api/games.mjs` adds `/game/*` routes to the same function (create, join, state, answer, next, kick, end).
+Browsers ask for the game state about once a second (plain HTTPS, so it works on school networks that block live connections).
+Games are kept in a second table, `madebyzack-games`, and delete themselves after 12 hours:
+the questions, the host's scrambled ID, and per player the nickname and answers (keyed by an ID scrambled again with the game code).
+Only teachers (role `teacher`) can host. Test locally with `node backend/api/test-games.mjs`.
+Questions: `content/games/bank-*.json`, built into `/assets/games/bank.json`. Pages: `/play/` (students) and `/play/host/` (teachers).
