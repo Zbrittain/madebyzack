@@ -6,7 +6,7 @@ Description: MadeByZack sign-in API (anonymous IDs only).
 Parameters:
   GoogleClientId: {Type: String, Default: ""}
   MicrosoftClientId: {Type: String, Default: ""}
-  TeacherCode: {Type: String, Default: "", NoEcho: true}
+  TeacherEmails: {Type: String, Default: ""}
   SiteOrigin: {Type: String, Default: "https://madebyzack.co.uk"}
 
 Resources:
@@ -83,7 +83,7 @@ Resources:
           SECRET_PARAM: /madebyzack/secret
           GOOGLE_CLIENT_ID: !Ref GoogleClientId
           MICROSOFT_CLIENT_ID: !Ref MicrosoftClientId
-          TEACHER_CODE: !Ref TeacherCode
+          TEACHER_EMAILS: !Ref TeacherEmails
       Code:
         # Placeholder; the workflow uploads the real code straight after
         ZipFile: "exports.handler = async () => ({statusCode: 503, body: '{\"error\":\"starting\"}'})"

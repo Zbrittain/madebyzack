@@ -44,13 +44,13 @@ jobs:
 
       - name: Set up or update AWS
         env:
-          TEACHER_CODE: ${{ secrets.TEACHER_CODE }}
+          TEACHER_EMAILS: ${{ vars.TEACHER_EMAILS }}
         run: |
           G=$(jq -r '.google_client_id // ""' content/auth.json)
           M=$(jq -r '.microsoft_client_id // ""' content/auth.json)
           aws cloudformation deploy --stack-name madebyzack-api --template-file backend/api.yaml \
             --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset \
-            --parameter-overrides "GoogleClientId=$G" "MicrosoftClientId=$M" "TeacherCode=$TEACHER_CODE"
+            --parameter-overrides "GoogleClientId=$G" "MicrosoftClientId=$M" "TeacherEmails=$TEACHER_EMAILS"
 
       - name: Upload the API code
         run: |

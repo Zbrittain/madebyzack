@@ -403,8 +403,8 @@ def crumb_nav(crumbs):
     parts = [f'<a href="{u}">{crumb_label(n)}</a>' if u else f'<span aria-current="page">{crumb_label(n)}</span>' for n, u in crumbs]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + f'<span class="sep" aria-hidden="true">{svg("chevright")}</span>'.join(parts) + "</nav>"
 
-# The main menu: (key, link, label, icon, what it is). Add a new feature here and it shows in the header,
-# the phone menu, the footer and the "What's on this site" cards on the home page.
+# The main menu: (key, link, label, icon, what it is). Add a new feature here and it shows as a button in the
+# header (a row of buttons under the bar on phones) and in the footer. Add a card for it in build_home too.
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
        ("gcse", "/gcse/", "Topics", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions.")]
@@ -424,15 +424,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
         cur = ' aria-current="page"' if nav == key else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV)
-    def mitem(k, h, l, i, d):
-        cur = ' aria-current="page"' if nav == k else ""
-        return f'<a class="mitem" href="{h}"{cur}>{badge(i, "sm")}<span class="mt"><b>{e(l)}</b><span>{e(d)}</span></span></a>'
-    extras = [("search", "/search/", "Search", "search", "Find any topic, key word or exam question.")]
-    if AUTH.get("api"):
-        extras.append(("account", "/account/", "Sign in", "user", "Sign in with a nickname to save your progress."))
     foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV)
-    menu = (f'<div class="menu"><button type="button" class="tool menubtn" id="menubtn" aria-expanded="false" aria-controls="menupanel">{svg("menu")}<span class="lbl">Menu</span></button>'
-            f'<nav class="menupanel" id="menupanel" aria-label="Menu" hidden>{"".join(mitem(*x) for x in NAV + extras)}</nav></div>')
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'
                   '<div class="hspanel" id="hspanel" hidden><p class="hsstatus" id="hsstatus" aria-live="polite"></p><ul class="hsres" id="hsres"></ul>'
@@ -463,7 +455,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
 <header class="top"><div class="inner topbar">
   <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
-  <div class="tools">{search_btn}{menu}{acc_btn}{SETTINGS_HTML}</div>
+  <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
 <main id="main" class="inner{(" " + main_cls) if main_cls else ""}">
 {crumb_html}
@@ -610,6 +602,7 @@ def build_home():
 <section class="hero">
   <h1>Computer Science, one idea at a time</h1>
   <p class="lede">Short pages, clear pictures and exam practice for OCR GCSE Computer Science.</p>
+  <p class="whoami" id="whoami" hidden>{badge("user", "sm")}<span>Signed in as <b id="whoami-nick"></b></span><a href="/account/">Your account</a></p>
   {search_form()}
 </section>
 <div id="carryon" hidden></div>
@@ -715,53 +708,56 @@ GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path
             '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/>'
             '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>')
 def build_account():
-    """Sign-in page. Everything is drawn here; assets/account.js switches between the states."""
+    """Sign-in page. Everything is drawn here; assets/account.js switches between the states.
+    /account/?teacher shows the teacher sign-in (Google email checked against TEACHER_EMAILS)."""
     cfg = json.dumps({k: AUTH.get(k, "") for k in ("api", "google_client_id")})
     keep = [("eyeoff", "No name, no email", "We never ask Google for your name, email or photo."),
-            ("idcard", "A scrambled ID", "We turn your account into a code that can't be turned back into who you are."),
-            ("clock", "Gone when you want", "Delete it all with one tap. If you don't sign in for a year, it deletes itself.")]
-    keep_html = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in keep)
+            ("idcard", "A scrambled ID", "Your account becomes a code that can't be turned back into who you are."),
+            ("clock", "Gone after a year", "If you don't sign in for a year, everything is deleted.")]
+    keep_html = "".join(f'<li>{svg(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in keep)
     body = f"""<script>window.MBZ_AUTH={cfg}</script>
 <div id="account" class="account">
-<section data-state="soon">
+<section class="acard" data-state="soon">
   <h1>Sign in</h1>
-  <p class="lede">Signing in is coming soon. Everything on the site works without it.</p>
+  <p>Signing in is coming soon. Everything on the site works without it.</p>
 </section>
-<section data-state="busy" hidden><h1>Signing you in</h1><p class="lede">One moment.</p></section>
-<section data-state="out" hidden>
-  <h1>Sign in</h1>
-  <p class="lede">Use your school Google account. You get a fun nickname, and nobody here sees your real name.</p>
+<section class="acard" data-state="busy" hidden><h1>Signing you in</h1><p>One moment.</p></section>
+<section class="acard" data-state="out" hidden>
+  <div class="abadge">{svg("user")}</div>
+  <h1 data-view="student">Sign in</h1>
+  <h1 data-view="teacher" hidden>Teacher sign in</h1>
+  <p data-view="student">Use your school Google account. You get a fun nickname, and nobody here sees your real name.</p>
+  <p data-view="teacher" hidden>Only email addresses on the teacher list can sign in here. Your email is checked, then forgotten.</p>
   <p class="accmsg" id="acc-msg" role="status" hidden></p>
-  <div class="signbtns">
-    <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>
-  </div>
+  <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>
 </section>
-<section data-state="in" hidden>
-  <p class="accnew" id="acc-new" hidden>Welcome! This is your nickname. Don't like it? Get a new one.</p>
-  <div class="nickcard">{badge("user", "lg")}
-    <div><span class="eyebrow" id="acc-role">Student</span><span class="nick" id="acc-nick"></span></div>
-  </div>
-  <div class="accbtns">
-    <button type="button" class="btn" id="acc-reroll">{svg("cycle")}<span>New nickname</span></button>
+<section class="acard" data-state="in" hidden>
+  <div class="abadge big">{svg("user")}</div>
+  <p class="accnew" id="acc-new" hidden>Welcome! This is your nickname.</p>
+  <span class="rolepill" id="acc-role">Student</span>
+  <p class="nick" id="acc-nick"></p>
+  <div class="accbtns" id="acc-btns">
+    <button type="button" class="btn ghost" id="acc-reroll">{svg("cycle")}<span>Change nickname</span></button>
     <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
-  <details class="accmore" id="acc-teacherbox" hidden><summary>{svg("key")} I'm a teacher</summary>
-    <form id="acc-teacherform" class="teacherform"><label for="acc-code">Teacher code</label>
-    <input id="acc-code" type="password" autocomplete="off" required><button class="btn" type="submit">Unlock</button>
-    <p id="acc-teachermsg" role="status"></p></form>
-  </details>
+  <div class="aconfirm" id="acc-nickconfirm" hidden>
+    <p>Get a new random nickname? You can't get this one back.</p>
+    <div class="accbtns"><button type="button" class="btn" id="acc-nick-yes">Yes, change it</button>
+    <button type="button" class="btn ghost" id="acc-nick-no">Keep this one</button></div>
+  </div>
 </section>
 <section class="keep">
   <h2>What we keep about you</h2>
-  <ol class="how">{keep_html}</ol>
+  <ul class="keeplist">{keep_html}</ul>
   <p><a href="/privacy/">Read the full privacy notice</a></p>
 </section>
 <section class="accdelete" data-state="in" hidden>
-  <h2>Delete my account</h2>
+  <button type="button" class="linkbtn" id="acc-delete">Delete my account</button>
+  <div class="aconfirm" id="acc-confirm" hidden>
     <p>This deletes your nickname and anything saved with it. It can't be undone.</p>
-    <button type="button" class="btn danger" id="acc-delete">Delete my account</button>
-    <p class="confirm" id="acc-confirm" hidden>Are you sure? <button type="button" class="btn danger" id="acc-delete-yes">Yes, delete it</button>
-    <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></p>
+    <div class="accbtns"><button type="button" class="btn danger" id="acc-delete-yes">Yes, delete it</button>
+    <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></div>
+  </div>
 </section>
 </div>"""
     write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account",
@@ -778,7 +774,7 @@ def build_privacy():
 <ul>
 <li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
-<li><b>Whether you are a teacher</b>, if a teacher has unlocked teacher tools.</li>
+<li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
 <p>If you join a live game such as Bug Hunt, your nickname and answers are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>

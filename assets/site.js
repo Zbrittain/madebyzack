@@ -571,11 +571,14 @@ function mbzShow(t) {
 })();
 
 // Header: if the links, search box and buttons don't fit on one line (small screen, big text or wide spacing),
-// move the links into the Menu button, then turn the search box into a button.
+// move Home, Topics and Quiz games to a row of buttons under the bar, then turn the search box into a button.
 (function () {
   var top = document.querySelector(".top"), bar = top && top.querySelector(".topbar");
   if (!bar) return;
-  function fits() { return bar.scrollWidth <= bar.clientWidth + 1; }
+  var brand = bar.querySelector(".brand"), tools = bar.querySelector(".tools");
+  function mid(el) { var r = el.getBoundingClientRect(); return r.top + r.height / 2; }
+  // Fits: nothing sticks out sideways, and the buttons on the right are on the same line as the logo.
+  function fits() { return bar.scrollWidth <= bar.clientWidth + 1 && (!brand || !tools || Math.abs(mid(brand) - mid(tools)) < 8); }
   function fit() {
     top.classList.remove("compact", "tiny");
     if (!fits()) { top.classList.add("compact"); if (!fits()) top.classList.add("tiny"); }
@@ -585,16 +588,6 @@ function mbzShow(t) {
   window.addEventListener("resize", fit);
   if (window.MutationObserver) new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["data-size", "data-spacing", "data-font"] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-})();
-
-// Phone menu: the Menu button opens a list of everything on the site.
-(function () {
-  var btn = document.getElementById("menubtn"), panel = document.getElementById("menupanel");
-  if (!btn || !panel) return;
-  function open(o) { panel.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
-  btn.addEventListener("click", function () { open(panel.hidden); });
-  document.addEventListener("click", function (ev) { if (!panel.hidden && !panel.contains(ev.target) && !btn.contains(ev.target)) open(false); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
 })();
 
 // Home page: the Settings card opens the settings panel at the top of the page.

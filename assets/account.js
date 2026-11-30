@@ -13,9 +13,13 @@
   function paintToolbar() {
     var u = get(localStorage, KEY_USER), el = document.getElementById("acctool");
     if (!el) return;
-    var lbl = el.querySelector(".lbl");
-    if (lbl) lbl.textContent = u && u.nick ? u.nick : "Sign in";
-    el.title = u && u.nick ? "Signed in as " + u.nick : "Sign in";
+    // The nickname is not shown in the top bar (Zack's choice): just the person icon with a green dot.
+    var lbl = el.querySelector(".lbl"), signed = !!(u && u.nick);
+    if (lbl) lbl.textContent = signed ? "Your account" : "Sign in";
+    el.title = signed ? "Your account" : "Sign in";
+    el.classList.toggle("in", signed);
+    var who = document.getElementById("whoami"), nick = document.getElementById("whoami-nick");
+    if (who && nick) { who.hidden = !signed; nick.textContent = signed ? u.nick : ""; }
   }
   paintToolbar();
 
@@ -35,15 +39,16 @@
     root.querySelectorAll("[data-state]").forEach(function (el) { el.hidden = el.getAttribute("data-state") !== state; });
     if (extra) Object.keys(extra).forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = extra[id]; });
   }
+  function nickConfirm(open) {
+    var c = document.getElementById("acc-nickconfirm"), b = document.getElementById("acc-btns");
+    if (c) c.hidden = !open;
+    if (b) b.hidden = open;
+  }
   function signedIn(user) {
     set(localStorage, KEY_USER, user);
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
-    var tb = document.getElementById("acc-teacherbox");
-    // Only shown at /account/?teacher (Zack's bookmark), never to students
-    var teacherView = /[?&]teacher\b/.test(location.search);
-    try { teacherView = teacherView || sessionStorage.getItem("mbz-teacher") === "1"; } catch (e) {}
-    if (tb) tb.hidden = user.role === "teacher" || !teacherView;
+    nickConfirm(false);
   }
   function signedOut(msg) {
     set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
@@ -56,7 +61,10 @@
   if (!api) { show("soon"); return; }
 
   var redirect = location.origin + "/account/";
-  if (/[?&]teacher\b/.test(location.search)) { try { sessionStorage.setItem("mbz-teacher", "1"); } catch (e) {} }
+  // Teacher sign-in lives at /account/?teacher: it also asks Google for the
+  // email, which the API checks against the teacher list and then forgets.
+  var teacherView = /[?&]teacher\b/.test(location.search);
+  root.querySelectorAll("[data-view]").forEach(function (el) { el.hidden = el.getAttribute("data-view") !== (teacherView ? "teacher" : "student"); });
   var URLS = {
     google: "https://accounts.google.com/o/oauth2/v2/auth"
   };
@@ -65,9 +73,9 @@
     var p = b.getAttribute("data-provider");
     if (!IDS[p]) { b.hidden = true; return; }
     b.addEventListener("click", function () {
-      var pending = { provider: p, state: rand(), nonce: rand() };
+      var pending = { provider: p, state: rand(), nonce: rand(), teacher: teacherView };
       set(sessionStorage, KEY_PENDING, pending);
-      var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: "openid",
+      var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: teacherView ? "openid email" : "openid",
         nonce: pending.nonce, state: pending.state, prompt: "select_account" });
       location.assign(URLS[p] + "?" + q.toString());
     });
@@ -77,7 +85,7 @@
     access_denied: "Sign-in was cancelled. You can try again.",
     admin_policy_enforced: "Your school account isn't allowed to sign in here yet. Ask your teacher.",
     consent_required: "Your school account isn't allowed to sign in here yet. Ask your teacher.",
-    wrong_code: "That teacher code isn't right.",
+    not_teacher: "That Google account isn't on the teacher list.",
     expired: "That took too long. Please try again."
   };
 
@@ -90,7 +98,7 @@
     if (hash.has("error")) { signedOut(FRIENDLY[hash.get("error")] || "Sign-in didn't work. Please try again."); return; }
     if (!pending || pending.state !== hash.get("state")) { signedOut("Sign-in didn't work. Please try again."); return; }
     show("busy");
-    call("POST", "/login", { provider: pending.provider, id_token: hash.get("id_token"), nonce: pending.nonce }).then(function (r) {
+    call("POST", "/login", { provider: pending.provider, id_token: hash.get("id_token"), nonce: pending.nonce, teacher: !!pending.teacher }).then(function (r) {
       if (!r.token) { signedOut(FRIENDLY[r.error] || "Sign-in didn't work. Please try again."); return; }
       set(localStorage, KEY_TOKEN, r.token);
       signedIn(r.user);
@@ -105,7 +113,9 @@
   }
 
   function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
-  on("acc-reroll", function () {
+  on("acc-reroll", function () { nickConfirm(true); });
+  on("acc-nick-no", function () { nickConfirm(false); });
+  on("acc-nick-yes", function () {
     call("POST", "/nickname").then(function (r) { if (r.user) signedIn(r.user); });
   });
   on("acc-signout", function () { signedOut("You're signed out on this device."); });
@@ -116,15 +126,6 @@
   on("acc-delete-yes", function () {
     call("DELETE", "/me").then(function (r) {
       if (r.deleted) signedOut("Done. Everything we held for you has been deleted.");
-    });
-  });
-  var tf = document.getElementById("acc-teacherform");
-  if (tf) tf.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var code = tf.querySelector("input").value, out = document.getElementById("acc-teachermsg");
-    call("POST", "/teacher", { code: code }).then(function (r) {
-      if (r.user) { signedIn(r.user); if (out) out.textContent = "Teacher tools unlocked."; }
-      else if (out) out.textContent = FRIENDLY[r.error] || "That didn't work. Please try again.";
     });
   });
 })();
