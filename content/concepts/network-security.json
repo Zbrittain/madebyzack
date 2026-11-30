@@ -236,7 +236,13 @@
      "The database runs the code, giving access to / changing data."
     ],
     "guide": "",
-    "hint": "Where does the attacker type, what do they type, and why does the database run it?"
+    "hint": "Where does the attacker type, what do they type, and why does the database run it?",
+    "accept": [
+     "An example, e.g. typing code into a login box so the database lets them in without a password."
+    ],
+    "reject": [
+     "\"Hacking the database\" with no detail of how."
+    ]
    },
    {
     "marks": 1,
@@ -418,7 +424,13 @@
      "Not a dictionary word / personal information."
     ],
     "guide": "1 mark each, max 3",
-    "hint": "Think of the password tester: length, types of character, and what to avoid."
+    "hint": "Think of the password tester: length, types of character, and what to avoid.",
+    "accept": [
+     "Use a passphrase of several random words."
+    ],
+    "reject": [
+     "\"Make it hard to guess\" with no rule."
+    ]
    }
   ],
   "x": ""
@@ -478,7 +490,14 @@
      "…so intercepted data can't be understood."
     ],
     "guide": "For each threat: 1 mark for the method, 1 mark for how it helps.",
-    "hint": "For each threat, name the defence, then say how it stops that threat."
+    "hint": "For each threat, name the defence, then say how it stops that threat.",
+    "accept": [
+     "a) Spam / email filters, so phishing emails are blocked.",
+     "b) Use HTTPS or a VPN, which encrypts the data."
+    ],
+    "reject": [
+     "b) \"Firewall\". A firewall doesn't stop intercepted data being read."
+    ]
    },
    {
     "marks": 2,

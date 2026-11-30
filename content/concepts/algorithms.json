@@ -37,7 +37,13 @@
      "Keep (1): the order of the light colours / how long each light stays on / the number of cars waiting."
     ],
     "guide": "Accept any sensible details. 1 mark each for two things removed, 1 mark for one thing kept.",
-    "hint": "What does the simulation need in order to work properly? Anything else can be removed."
+    "hint": "What does the simulation need in order to work properly? Anything else can be removed.",
+    "accept": [
+     "Keep: which roads the lights control / the timing pattern."
+    ],
+    "reject": [
+     "Removing the light colours or how long they stay on. The simulation needs these to work."
+    ]
    }
   ],
   "x": ""
@@ -97,7 +103,11 @@
      "Show the final score."
     ],
     "guide": "1 mark per sensible part, max 3",
-    "hint": "What does the quiz do at the start, during each question, and at the end?"
+    "hint": "What does the quiz do at the start, during each question, and at the end?",
+    "reject": [
+     "Parts that are too vague, e.g. \"make the program\".",
+     "Three parts that are really the same, e.g. \"ask question 1, ask question 2, ask question 3\"."
+    ]
    }
   ],
   "x": ""
@@ -139,7 +149,10 @@
      "Example:<p class=\"mono\">D, B, A, C</p>"
     ],
     "guide": "1 mark for D first, 1 for B before A, 1 for C last",
-    "hint": "What must you do before you can type a password? What happens once it has been checked?"
+    "hint": "What must you do before you can type a password? What happens once it has been checked?",
+    "reject": [
+     "A before B. The password has to be entered before it can be checked."
+    ]
    }
   ],
   "x": ""
@@ -175,7 +188,10 @@
      "Output: the total cost."
     ],
     "guide": "1 mark for each.",
-    "hint": "The input is what the user enters. The process is the maths. The output is what is shown."
+    "hint": "The input is what the user enters. The process is the maths. The output is what is shown.",
+    "reject": [
+     "Input: \"the price\". The user doesn't type the price in. It is stored in the program."
+    ]
    },
    {
     "marks": 2,
@@ -225,7 +241,13 @@
      "Example:<pre class=\"code-ex\">Online order\n├── Log in\n├── Choose products\n└── Pay\n    ├── Enter card details\n    └── Confirm order</pre>"
     ],
     "guide": "1 mark for each point.",
-    "hint": "Put the whole program in the top box. Then add one box for each main part, and split Pay into its two smaller parts."
+    "hint": "Put the whole program in the top box. Then add one box for each main part, and split Pay into its two smaller parts.",
+    "accept": [
+     "Boxes and lines in any layout, as long as the levels are clear."
+    ],
+    "reject": [
+     "A flowchart. A structure diagram shows the parts of a problem, not the order of the steps."
+    ]
    }
   ],
   "x": ""
@@ -271,7 +293,10 @@
      "Example:<pre class=\"code-ex\">mark = int(input(\"Enter mark\"))\nif mark &gt;= 50 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "Follow the flowchart from Start. What is input? What question is in the diamond? What is output on each path?"
+    "hint": "Follow the flowchart from Start. What is input? What question is in the diamond? What is output on each path?",
+    "reject": [
+     "mark > 50. A mark of exactly 50 would then fail."
+    ]
    }
   ],
   "x": ""
@@ -305,7 +330,13 @@
      "Example:<pre class=\"code-ex\">num = int(input(\"Enter a number\"))\nif num MOD 2 == 0 then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too (use % instead of MOD).",
-    "hint": "A number is even if dividing it by 2 leaves no remainder. Which operator gives the remainder?"
+    "hint": "A number is even if dividing it by 2 leaves no remainder. Which operator gives the remainder?",
+    "accept": [
+     "Checking num MOD 2 == 1 for odd."
+    ],
+    "reject": [
+     "num / 2 == 0. That only checks whether the number is 0, not whether it is even."
+    ]
    },
    {
     "marks": 2,
@@ -358,7 +389,13 @@
      "Example:<pre class=\"code-ex\">count = 0\nfor i = 1 to 5\n    num = int(input(\"Enter a number\"))\n    if num &gt; 10 then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "You need a count that starts at 0, a loop that runs 5 times, and an if inside the loop."
+    "hint": "What do you need to keep track of, and what should it start at? Which part repeats 5 times, and where does the check go?",
+    "accept": [
+     "A while loop with a counter, as long as it runs exactly 5 times."
+    ],
+    "reject": [
+     "num >= 10. A number equal to 10 is not bigger than 10."
+    ]
    }
   ],
   "x": "<div class=\"pair\"><div><h3>A loop inside a loop (Python)</h3><pre class=\"code-ex\">for row in range(1, 4):\n    for col in range(1, 4):\n        print(row * col)</pre></div><div><h3>The same in OCR reference language</h3><pre class=\"code-ex\">for row = 1 to 3\n    for col = 1 to 3\n        print(row * col)\n    next col\nnext row</pre></div></div>"
@@ -388,7 +425,10 @@
      "Example:<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>x</th><th>y</th><th>Output</th></tr><tr><td>1</td><td>10</td><td></td></tr><tr><td>2</td><td>8</td><td></td></tr><tr><td>4</td><td>6</td><td></td></tr><tr><td>8</td><td>4</td><td></td></tr><tr><td></td><td></td><td>8 4</td></tr></table></figure>"
     ],
     "guide": "1 mark for each correct row after the first",
-    "hint": "Check the condition before each time round the loop. Stop as soon as <span class=\"mono\">y > x</span> is False."
+    "hint": "Check the condition before each time round the loop. Stop as soon as <span class=\"mono\">y > x</span> is False.",
+    "reject": [
+     "Output 16 2. The loop stops once y is no longer bigger than x, which happens when x = 8 and y = 4."
+    ]
    },
    {
     "marks": 2,
@@ -432,7 +472,10 @@
      "Divide by 3 instead of 2."
     ],
     "guide": "1 mark for each line number, 1 mark for each fix.",
-    "hint": "Trace it with 3, 6 and 9. The average should be 6. Where does it go wrong?"
+    "hint": "Trace it with 3, 6 and 9. The average should be 6. Where does it go wrong?",
+    "reject": [
+     "Line 01. Setting total to 0 before the loop is correct."
+    ]
    },
    {
     "marks": 2,
@@ -473,7 +516,10 @@
      "Check 14, it matches, so stop / found."
     ],
     "guide": "1 mark for each step.",
-    "hint": "Start at the first item. Say what happens at each one until you reach 14."
+    "hint": "Start at the first item. Say what happens at each one until you reach 14.",
+    "reject": [
+     "Starting in the middle of the list. That is a binary search."
+    ]
    },
    {
     "marks": 4,
@@ -486,7 +532,13 @@
      "Example:<pre class=\"code-ex\">found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i\nprint(found)</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "You need a loop through every index, an if that compares each item with target, and an output after the loop."
+    "hint": "Which items do you need to look at? What do you compare each one with? When can you be sure the name isn't there?",
+    "accept": [
+     "A while loop that stops as soon as the name is found."
+    ],
+    "reject": [
+     "Just \"if target in names\". This does not show the linear search."
+    ]
    }
   ],
   "x": "<pre class=\"code-ex\">found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i\nprint(found)</pre>"
@@ -515,7 +567,10 @@
      "Middle is 7, so it is found."
     ],
     "guide": "Accept either middle item when the list has an even number of items.",
-    "hint": "Find the middle item (13). Is 7 smaller or bigger? Throw away the half it can't be in, then repeat."
+    "hint": "Find the middle item (13). Is 7 smaller or bigger? Throw away the half it can't be in, then repeat.",
+    "reject": [
+     "Checking 2, 5, then 7 from the start. That is a linear search."
+    ]
    },
    {
     "marks": 1,
@@ -644,7 +699,13 @@
      "Final merge: 1 2 3 4 5 6 8 9"
     ],
     "guide": "1 mark for each stage.",
-    "hint": "First split until every item is on its own. Then merge into pairs, then fours, then all eight."
+    "hint": "First split until every item is on its own. Then merge into pairs, then fours, then all eight.",
+    "accept": [
+     "The splitting shown in stages (fours, then twos, then ones) before the merging."
+    ],
+    "reject": [
+     "Swapping pairs of neighbours. That is a bubble sort."
+    ]
    },
    {
     "marks": 2,
@@ -685,7 +746,10 @@
      "Insert 1: 1, 3, 6, 8"
     ],
     "guide": "1 mark for each stage.",
-    "hint": "Start with the second item, 3. Move it left into place. Then do the same with 6, then with 1."
+    "hint": "Start with the second item, 3. Move it left into place. Then do the same with 6, then with 1.",
+    "reject": [
+     "Only the final sorted list. Each stage needs to be shown."
+    ]
    },
    {
     "marks": 1,
