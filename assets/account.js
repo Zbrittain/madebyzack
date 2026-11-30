@@ -40,7 +40,10 @@
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
     var tb = document.getElementById("acc-teacherbox");
-    if (tb) tb.hidden = user.role === "teacher";
+    // Only shown at /account/?teacher (Zack's bookmark), never to students
+    var teacherView = /[?&]teacher\b/.test(location.search);
+    try { teacherView = teacherView || sessionStorage.getItem("mbz-teacher") === "1"; } catch (e) {}
+    if (tb) tb.hidden = user.role === "teacher" || !teacherView;
   }
   function signedOut(msg) {
     set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
@@ -53,6 +56,7 @@
   if (!api) { show("soon"); return; }
 
   var redirect = location.origin + "/account/";
+  if (/[?&]teacher\b/.test(location.search)) { try { sessionStorage.setItem("mbz-teacher", "1"); } catch (e) {} }
   var URLS = {
     google: "https://accounts.google.com/o/oauth2/v2/auth",
     microsoft: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"

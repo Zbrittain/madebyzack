@@ -715,22 +715,23 @@ def build_account():
     <button type="button" class="btn" id="acc-reroll">{svg("cycle")}<span>New nickname</span></button>
     <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
-  <details class="accmore" id="acc-teacherbox"><summary>{svg("key")} I'm a teacher</summary>
+  <details class="accmore" id="acc-teacherbox" hidden><summary>{svg("key")} I'm a teacher</summary>
     <form id="acc-teacherform" class="teacherform"><label for="acc-code">Teacher code</label>
     <input id="acc-code" type="password" autocomplete="off" required><button class="btn" type="submit">Unlock</button>
     <p id="acc-teachermsg" role="status"></p></form>
-  </details>
-  <details class="accmore"><summary>{svg("xcircle")} Delete my account</summary>
-    <p>This deletes your nickname and anything saved with it. It can't be undone.</p>
-    <button type="button" class="btn danger" id="acc-delete">Delete my account</button>
-    <p class="confirm" id="acc-confirm" hidden>Are you sure? <button type="button" class="btn danger" id="acc-delete-yes">Yes, delete it</button>
-    <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></p>
   </details>
 </section>
 <section class="keep">
   <h2>What we keep about you</h2>
   <ol class="how">{keep_html}</ol>
   <p><a href="/privacy/">Read the full privacy notice</a></p>
+</section>
+<section class="accdelete" data-state="in" hidden>
+  <h2>Delete my account</h2>
+    <p>This deletes your nickname and anything saved with it. It can't be undone.</p>
+    <button type="button" class="btn danger" id="acc-delete">Delete my account</button>
+    <p class="confirm" id="acc-confirm" hidden>Are you sure? <button type="button" class="btn danger" id="acc-delete-yes">Yes, delete it</button>
+    <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></p>
 </section>
 </div>"""
     write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account",
