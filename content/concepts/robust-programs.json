@@ -167,7 +167,8 @@
      "Comments… explain what the code does.",
      "Meaningful names… show what each variable stores.",
      "Indentation… shows the structure / what is inside loops and ifs.",
-     "Sub programs… split code into parts that can be read / tested on their own."
+     "Sub programs… split code into parts that can be read / tested on their own.",
+     "Example:<p>Add comments that explain what each part of the code does, so another programmer can quickly understand it. Use meaningful variable names, such as totalScore instead of x, so it is clear what each variable stores.</p>"
     ],
     "guide": "For each way: 1 mark for the way, 1 mark for how it helps.",
     "hint": "Pick two of: comments, sensible names, indentation, sub programs. For each one, say how it helps someone reading the code.",
