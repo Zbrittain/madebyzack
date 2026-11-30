@@ -665,7 +665,8 @@
     "Fake emails / messages / websites that appear to come from a trusted source.",
     "Used to trick people into giving away personal details such as passwords."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Think about the fake Netflix email. Who does it pretend to be, and what does it want from you?"
   },
   {
    "marks": 2,
@@ -674,26 +675,35 @@
     "Software automatically tries every possible password combination…",
     "…until the correct one is found."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What does the software do, over and over, and when does it stop?"
   },
   {
    "marks": 2,
-   "q": "Describe the purpose of a denial of service attack.",
+   "q": "Explain the difference between a virus and a worm.",
    "ms": [
-    "To flood a server with requests…",
-    "…so it cannot respond to genuine users / the website goes offline."
+    "A virus attaches itself to a file or program, and needs a person to run or share that file to spread…",
+    "…a worm is a standalone program that spreads by itself across a network, using security holes."
    ],
-   "guide": ""
+   "guide": "1 mark for the virus, 1 mark for the worm.",
+   "hint": "Both copy themselves. The difference is how they spread: does a person need to do anything?",
+   "reject": [
+    "\"A worm is worse\" or \"a worm is bigger\". The marks are for how each one spreads."
+   ]
   },
   {
    "marks": 3,
-   "q": "Explain how an SQL injection attack could be used on a website's login page.",
+   "q": "A student downloads a free game from a website. A week later, an attacker is controlling their laptop. Identify the type of malware and explain how you know.",
    "ms": [
-    "The attacker types SQL code into an input box.",
-    "The input is not validated, so the database runs the code.",
-    "This could let them log in without a password / read, change or delete data."
+    "Trojan.",
+    "It pretended to be useful software (a free game)…",
+    "…so the user installed it themselves / it opened a backdoor so the attacker could control the laptop."
    ],
-   "guide": ""
+   "guide": "1 mark for trojan, 1 mark for each point.",
+   "hint": "Did it spread by itself, or did the student install it because it looked useful?",
+   "reject": [
+    "Virus or worm. Nothing here copies itself or spreads to other files or computers."
+   ]
   },
   {
    "marks": 2,
@@ -702,27 +712,32 @@
     "People can be tricked (social engineering), e.g. into revealing passwords.",
     "They may use weak passwords / click on unsafe links / not follow rules."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Even with great security, what can a person be tricked into doing, or forget to do?"
   }
  ],
  "1.4.2": [
   {
    "marks": 2,
-   "q": "Describe how a firewall helps to protect a network.",
+   "q": "An employee opens a phishing email and types their password into a fake website. Explain why the company's firewall did not stop this.",
    "ms": [
-    "It monitors data coming into and leaving the network.",
-    "It blocks data that does not meet its rules / is unauthorised."
+    "A firewall checks network traffic against rules and blocks unauthorised connections…",
+    "…but the employee chose to send the password, and it looked like normal web traffic, so the firewall allowed it.",
+    "Staff training is needed to stop this kind of attack."
    ],
-   "guide": ""
+   "guide": "1 mark for each point, up to 2.",
+   "hint": "What does a firewall actually check? Did anything break in, or did a person give the password away?"
   },
   {
-   "marks": 2,
-   "q": "Explain how user access levels help to protect data.",
+   "marks": 3,
+   "q": "A doctor's surgery stores patient records. Describe how user access levels could be set up for a receptionist and a doctor.",
    "ms": [
-    "Users can only access the files and features they need.",
-    "This limits damage from accidental changes or a compromised account."
+    "Receptionist: can see contact details and appointments, but not medical notes (read only / no access to notes).",
+    "Doctor: can read and change the medical records of their patients (read and write).",
+    "So each person only sees what they need, protecting patient privacy / limiting damage if an account is hacked."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What does each person actually need to see or change to do their job? Why limit it?"
   },
   {
    "marks": 4,
@@ -731,68 +746,83 @@
     "Strong password rules, e.g. long passwords with a mix of characters…",
     "…so there are far more combinations to try.",
     "Lock the account after a set number of failed attempts…",
-    "…so the software cannot keep guessing."
+    "…so the software cannot keep guessing.",
+    "Two-factor authentication…",
+    "…so a guessed password on its own is not enough.",
+    "Example:<p>The company could make staff use long passwords with a mix of capitals, numbers and symbols, so there are far more combinations to try and a brute-force attack would take too long. It could also lock an account after 3 wrong attempts, so the software can't keep guessing.</p>"
    ],
-   "guide": "1 mark for each method, 1 for the description"
+   "guide": "For each method: 1 mark for the method, 1 mark for how it reduces the risk.",
+   "hint": "Pick two defences from the Passwords section. For each one, say how it slows down or stops the guessing."
   },
   {
    "marks": 2,
-   "q": "Explain the purpose of penetration testing.",
+   "q": "A company asks a penetration tester to pretend to be a member of staff with a normal login. Explain why the company tests in this way, as well as from outside.",
    "ms": [
-    "An authorised, simulated attack on a system…",
-    "…to find weaknesses so they can be fixed before criminals find them."
+    "Some attacks come from inside, from staff or from stolen staff accounts…",
+    "…so the test shows what a normal login can reach that it shouldn't, and access levels can be fixed."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Do all attacks come from strangers on the internet? What could a dishonest or hacked staff account do?"
   },
   {
    "marks": 2,
-   "q": "Describe how encryption protects data that is intercepted.",
+   "q": "Explain the difference between <b>plain text</b> and <b>cipher text</b>.",
    "ms": [
-    "Data is scrambled using a key.",
-    "It cannot be understood without the key."
+    "Plain text is the original data, which can be read…",
+    "…cipher text is the scrambled version after encryption, which can't be understood without the key."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Try the cipher wheel. Which one is the message you typed, and which one would an attacker see?"
   }
  ],
  "1.5.1": [
   {
-   "marks": 3,
-   "q": "State <b>three</b> functions of an operating system.",
+   "marks": 4,
+   "q": "State which function of the operating system is being used in each case.<ol type=\"a\"><li>A user drags a file into a new folder.</li><li>A teacher logs in and sees only their own files.</li><li>A user clicks an icon to open an app.</li><li>A document waits in the queue until the printer is free.</li></ol>",
    "ms": [
-    "Any three: user interface, memory management / multitasking, peripheral management / drivers, user management, file management."
+    "a) File management",
+    "b) User management",
+    "c) User interface",
+    "d) Peripheral management"
    ],
-   "guide": "1 mark each"
-  },
-  {
-   "marks": 3,
-   "q": "Explain how an operating system manages memory to allow multitasking.",
-   "ms": [
-    "It allocates a separate area of RAM to each program.",
-    "It stops programs overwriting each other's memory.",
-    "It moves data between RAM and virtual memory when needed.",
-    "It switches the CPU between programs quickly."
-   ],
-   "guide": "1 mark each, max 3"
+   "guide": "1 mark for each.",
+   "hint": "Match each one to a section of this page."
   },
   {
    "marks": 2,
-   "q": "Describe the purpose of a device driver.",
+   "q": "Explain what could happen if the operating system did not keep each program's memory separate.",
    "ms": [
-    "Software that lets the operating system communicate with a hardware device / peripheral.",
-    "It translates the OS's instructions into commands the device understands."
+    "One program could overwrite another program's data or instructions in RAM…",
+    "…so that program could crash / give wrong results / lose data."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "If two programs used the same part of RAM, what would one do to the other's data?"
   },
   {
    "marks": 4,
-   "q": "Describe <b>two</b> features of user management.",
+   "q": "Compare a graphical user interface (GUI) with a command line interface, for a person who is new to computers.",
    "ms": [
-    "Creating user accounts…",
-    "…with a username and password to log in.",
-    "Setting access rights…",
-    "…so users only access certain files / programs."
+    "A GUI is easier to learn / uses icons and menus, so there are no commands to remember.",
+    "A command line needs commands to be remembered and typed exactly.",
+    "A GUI uses more memory / processing power.",
+    "A command line is faster for experts / can run scripts.",
+    "A GUI is more suitable for a beginner.",
+    "Example:<p>A GUI uses windows, icons and menus, so a beginner can point and click without remembering any commands. A command line needs commands to be typed exactly, which is hard to learn, although it is faster for experts and uses less memory. So a GUI is better for someone new to computers.</p>"
    ],
-   "guide": "1 mark for each feature, 1 for the description"
+   "guide": "Max 4. Mention both interfaces.",
+   "hint": "What does a beginner need? Is it easier to click a picture or to remember a command?"
+  },
+  {
+   "marks": 3,
+   "q": "A family shares one laptop. Explain how the operating system's user management helps them.",
+   "ms": [
+    "Each person has their own account, with a username and password…",
+    "…so they each have their own files and settings / others can't see their files.",
+    "Access rights can stop children installing software or changing settings.",
+    "Logins can be monitored / accounts locked after failed attempts."
+   ],
+   "guide": "1 mark for each point, up to 3.",
+   "hint": "Think about logging in, keeping files private, and who should be allowed to install things."
   }
  ],
  "1.5.2": [
@@ -803,17 +833,18 @@
     "It carries out housekeeping / maintenance tasks…",
     "…that the operating system may not do, to keep the computer secure and running well."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What \"housekeeping\" jobs keep a computer secure and running well?"
   },
   {
-   "marks": 3,
-   "q": "Describe how defragmentation can improve the performance of a hard disk drive.",
+   "marks": 2,
+   "q": "A hard disk stores the pieces of files A and B like this: <span class=\"mono\">A B A B A B</span>, with free space at the end. Describe how the disk will look after defragmentation.",
    "ms": [
-    "Over time, files are split into fragments stored in different places on the disk.",
-    "Defragmentation moves the fragments of each file back together.",
-    "The read head moves less, so files load faster."
+    "Each file's pieces are moved together: <span class=\"mono\">A A A B B B</span>.",
+    "The free space is grouped together (at the end)."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Look at the before and after picture of defragmentation."
   },
   {
    "marks": 2,
@@ -822,7 +853,8 @@
     "SSDs have no moving parts, so there is no speed benefit.",
     "Extra writing reduces the lifespan of the SSD."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Does an SSD have a read head that moves? What does extra writing do to an SSD?"
   },
   {
    "marks": 2,
@@ -831,7 +863,8 @@
     "Encrypting files / a whole drive…",
     "…so the data cannot be read if the device is lost or stolen."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What happens to the data if a laptop with encrypted files is stolen?"
   }
  ],
  "1.6.1": [
