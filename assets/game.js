@@ -35,6 +35,13 @@
     play: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>'
   };
   var AV = ["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c", "#90be6d", "#f15bb5", "#00bbf9", "#e9c46a"];
+  // A player's pixel character (assets/avatar.js), or a coloured dot if they haven't made one
+  function face(p, cls) {
+    var inner = window.MBZA && p && p.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, p.look) + "</span>"
+                                          : '<span class="av" style="background:' + avColour((p && p.nick) || "") + '"></span>';
+    return cls ? '<span class="' + cls + '">' + inner + "</span>" : inner;
+  }
+  function nameHTML(p) { return '<span class="g-who">' + face(p) + '<span' + (p.gold ? ' class="g-gold"' : "") + ">" + esc(p.nick) + "</span></span>"; }
   function avColour(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return AV[h % AV.length]; }
 
   function bugSVG(cls) {
@@ -260,7 +267,7 @@
       } else if (s.phase === "question") {
         var answered = s.myChoice !== undefined;
         draw('<div class="spread"><span class="pill">Question ' + (s.qi + 1) + " of " + s.nq + "</span>" +
-          '<span class="pill tabnum">' + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + "</span></div>" +
+          '<span class="pill tabnum">' + face(mine) + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + "</span></div>" +
           (tl != null ? '<div class="timer" aria-hidden="true"><i style="width:' + (100 * tl / s.settings.timer) + '%"></i></div>' : "") +
           bugMini +
           '<p class="g-big" id="qtext">' + esc(s.q.q) + "</p>" +
@@ -272,7 +279,7 @@
       } else if (s.phase === "reveal") {
         var ok = s.myChoice === s.q.c, none = s.myChoice === undefined;
         draw('<div class="spread"><span class="pill">Question ' + (s.qi + 1) + " of " + s.nq + "</span>" +
-          '<span class="pill tabnum">' + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + "</span></div>" +
+          '<span class="pill tabnum">' + face(mine) + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + "</span></div>" +
           bugMini + '<p class="g-big">' + esc(s.q.q) + "</p>" + answersHTML(s.q, { right: s.q.c, picked: s.myChoice }) +
           '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? (mine.run && mine.run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! You zapped the bug.") : none ? "Out of time." : "Not this time.") + "</b>" +
           esc(s.q.why) + "</div>" +
@@ -287,7 +294,7 @@
         var review = (s.review || []).map(function (r) {
           return "<li class=\"gcard\"><b>" + esc(r.q) + "</b><br>Answer: " + esc(r.a) + '<br><span class="gm">' + esc(r.why) + "</span><br>" + subLink(r.t) + "</li>";
         }).join("");
-        var top = (s.top || []).map(function (t) { return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
+        var top = (s.top || []).map(function (t) { return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
         draw('<div class="bugwrap" style="text-align:center">' + bugSVG(s.win ? "g-dead" : "") +
           '<h2 class="g-big">' + (s.win ? "The bug is squashed!" : "The bug got away this time.") + "</h2>" +
           '<p class="gm">' + (s.win ? "Great teamwork." : "It's weaker now. Beat it next time.") + "</p></div>" +
@@ -303,7 +310,7 @@
     function selfPaced(s) {
       var tl = timeLeft(s), mine = s.me || {};
       var key = ["live", s.n].join("|");
-      var head = '<div class="spread"><span class="pill tabnum">' + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + " · " + (mine.right || 0) + " right</span>" +
+      var head = '<div class="spread"><span class="pill tabnum">' + face(mine) + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + " · " + (mine.right || 0) + " right</span>" +
         '<span class="pill tabnum" id="tleft">' + mmss(tl) + " left</span></div>";
       if (fbShowing || key === lastKey) { var t = root.querySelector("#tleft"); if (t) t.textContent = mmss(tl) + " left"; return; }
       lastKey = key;
@@ -361,7 +368,7 @@
   function host() {
     var user = get("mbz-user");
     var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: false, pace: "teacher", minutes: 8 }, get("mbz-host-setup") || {});
-    var askKick = null, autoShown = {}, lastHp = null;
+    var zapsBefore = {}, askKick = null, autoShown = {}, lastHp = null;
 
     function blocked(msg, link) {
       draw('<h1>Host Bug Hunt</h1><div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">' + esc(msg) + "</p>" +
@@ -401,7 +408,7 @@
         '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out. Every right answer zaps the bug."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
         (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
-          : '<div class="gcard"><p class="g-lbl">3. Questions</p>' + seg("n", [[10, "10"], [15, "15"], [20, "20"], [30, "30"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
@@ -485,14 +492,18 @@
         document.getElementById("cancel").onclick = function () { act("/game/end").then(function () { put("mbz-hosting", null); setupScreen(); }); };
       } else if (s.phase === "live") {
         var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
+        var squad = (s.top || []).slice().sort(function (a, b) { return a.nick < b.nick ? -1 : 1; }).map(function (t) {
+          var lit = zapsBefore[t.pid] != null && t.zaps > zapsBefore[t.pid]; zapsBefore[t.pid] = t.zaps;
+          return '<span class="g-mate' + (lit ? " g-lit" : "") + '" title="' + esc(t.nick) + '">' + face(t) + "</span>"; }).join("");
         var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) {
-          return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") : "";
+          return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") : "";
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
           '<p class="g-big">Answer as many questions as you can!</p>' +
           '<p class="joincode tabnum" id="tleft" aria-label="Time left">' + mmss(tl) + "</p>" +
           '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
           '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.boss.zaps + '</div><div class="gm">zaps</div></div></div>' +
           (leaders ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+          '<div class="g-squad" aria-hidden="true">' + squad + "</div>" +
           '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
           '<div class="bugwrap">' + bugSVG(hit ? "g-hit" : "") + hpBar(s.boss) + "</div></div>");
         var end2 = document.getElementById("end");
@@ -509,7 +520,8 @@
           (tl != null ? '<div class="timer" aria-hidden="true"><i style="width:' + (100 * tl / s.settings.timer) + '%"></i></div>' : "") +
           '<p class="g-big">' + esc(s.q.q) + "</p>" +
           (rev ? answersHTML(s.q, { right: s.q.c, counts: s.counts, total: s.answered }) + '<p class="g-fb g-ok">' + esc(s.q.why) + "</p>" + heal
-               : answersHTML(s.q, {})) +
+               : answersHTML(s.q, {}) + '<div class="g-squad" aria-label="Who has answered">' + (s.names || []).map(function (n) {
+                   return '<span class="g-mate' + (n.done ? " g-done" : " g-wait") + '" title="' + esc(n.nick) + '">' + face(n) + "</span>"; }).join("") + "</div>") +
           '<div class="g-row"><button type="button" class="gbtn" id="nx">' + (rev ? (s.boss.hp <= 0 || s.qi >= s.nq - 1 ? "See the results" : "Next question") : "Show the answer") + "</button>" +
           (!rev ? '<button type="button" class="gbtn g-ghost g-small" id="say">' + ICO.speaker + "Read aloud</button>" : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
@@ -530,12 +542,12 @@
             '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>";
         }).join("");
         var showTop = s.settings.board ? (s.top || []).slice(0, 3) : [];
-        var all = (s.top || []).map(function (t) { return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.right + " right · " + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
+        var all = (s.top || []).map(function (t) { return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.right + " right · " + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
           '<h2 class="g-big">' + (s.win ? "The class squashed the bug!" : "The bug got away this time.") + "</h2>" +
           '<p class="gm">' + s.boss.zaps + " zaps from " + s.players + " player" + (s.players === 1 ? "" : "s") + ".</p>" +
           (showTop.length ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + showTop.map(function (t) {
-            return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") + "</ol></div>" : "") +
+            return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") + "</ol></div>" : "") +
           '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
           '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' +
           '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + all + "</ol></details>" +

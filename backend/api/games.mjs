@@ -78,7 +78,7 @@ export function score(meta, players) {
         if (ch === meta.questions[qi].c) { perQ[qi].right++; right++; run++; z += run % 3 === 0 ? 2 : 1; } else run = 0;
       }
       zaps += z;
-      return { pid: p.sk.slice(2), nick: p.nick, right, zaps: z, run, n };
+      return { pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold, right, zaps: z, run, n };
     });
     return { rows, perQ, zaps, healed: 0, hp: Math.max(0, (meta.bossMax || 1) - zaps) };
   }
@@ -96,7 +96,7 @@ export function score(meta, players) {
       else run = 0;
     }
     zaps += z;
-    return { pid: p.sk.slice(2), nick: p.nick, right, zaps: z, run };
+    return { pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold, right, zaps: z, run };
   });
   const healed = (meta.heals || []).reduce((a, b) => a + b, 0);
   const hp = Math.max(0, (meta.bossMax || 1) - zaps + healed);
@@ -245,8 +245,9 @@ export function view(meta, players, { isHost, pid }) {
     joined: !!mine, players: players.length, now: nowMs(),
     boss: { max: meta.bossMax, hp: s.hp, healed: s.healed, zaps: s.zaps },
   };
-  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold }));
-  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick, n: me.n };
+  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold,
+    done: meta.phase === "question" && !isSelf(meta) ? !!(p.ans && p.ans[meta.qi] !== undefined) : undefined }));
+  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick, n: me.n, look: mine.look || null };
   if (isSelf(meta)) {
     out.pace = "self";
     if (meta.phase === "live") {
@@ -254,7 +255,7 @@ export function view(meta, players, { isHost, pid }) {
       out.answered = s.rows.reduce((a, r) => a + r.n, 0);
       out.right = s.rows.reduce((a, r) => a + r.right, 0);
       if (mine) { const qi = selfQi(pid, me.n, nq), q = meta.questions[qi]; out.n = me.n; out.q = { q: q.q, a: q.a, t: q.t }; }
-      if (isHost) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).map((r) => ({ nick: r.nick, zaps: r.zaps, right: r.right, n: r.n }));
+      if (isHost) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).map((r) => ({ pid: r.pid, nick: r.nick, look: r.look, gold: r.gold, zaps: r.zaps, right: r.right, n: r.n }));
     }
   }
   if (!isSelf(meta) && (meta.phase === "question" || meta.phase === "reveal")) {
@@ -274,7 +275,7 @@ export function view(meta, players, { isHost, pid }) {
     out.win = s.hp <= 0;
     if (isHost) out.perQ = meta.questions.map((q, i) => ({ q: q.q, t: q.t, answered: s.perQ[i].answered, right: s.perQ[i].right }));
     if (isHost || meta.settings.board) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).slice(0, isHost ? 60 : 3)
-      .map((r) => ({ nick: r.nick, zaps: r.zaps, right: r.right }));
+      .map((r) => ({ nick: r.nick, look: r.look, gold: r.gold, zaps: r.zaps, right: r.right }));
     if (mine && isSelf(meta)) {
       const wrong = new Set(), got = new Set();
       Object.values(mine.ans || {}).forEach((v) => { const qi = Math.floor(v / 4); (v % 4 === meta.questions[qi].c ? got : wrong).add(qi); });
