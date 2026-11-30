@@ -1436,60 +1436,60 @@
  ],
  "2.5.1": [
   {
-   "marks": 2,
-   "q": "Give <b>two</b> differences between high-level and low-level languages.",
+   "marks": 3,
+   "q": "State whether each statement describes a high-level or a low-level language.<ol type=\"a\"><li>One line can become many machine code instructions.</li><li>It only works on one type of CPU.</li><li>It uses English-like words such as print and if.</li></ol>",
    "ms": [
-    "High-level is easier for people to read and write.",
-    "High-level must be translated / low-level is closer to machine code.",
-    "Low-level is specific to one type of CPU, high-level is portable.",
-    "Low-level gives direct control of hardware / memory."
+    "a) High-level",
+    "b) Low-level",
+    "c) High-level"
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each.",
+   "hint": "Which one is close to the CPU's own instructions? Which one is close to English?"
   },
   {
    "marks": 2,
-   "q": "Explain why translators are needed.",
+   "q": "A programmer writes <span class=\"mono\">print(\"Hello\")</span> in Python. Explain what must happen before the CPU can run it.",
    "ms": [
-    "The CPU only understands machine code (binary).",
-    "Code written in a high-level language must be translated into machine code before it can run."
+    "It must be translated into machine code…",
+    "…by a translator (a compiler or an interpreter), because the CPU only understands machine code / binary."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Python is a high-level language. What is the only language the CPU can run?"
   },
   {
    "marks": 4,
-   "q": "Compare a compiler and an interpreter.",
+   "q": "A student is writing and testing a new program. Their teacher says to use an interpreter now, and a compiler when the program is finished. Explain why.",
    "ms": [
-    "A compiler translates the whole program at once; an interpreter translates one line at a time.",
-    "A compiler produces an executable file; an interpreter does not.",
-    "A compiler reports all errors at the end; an interpreter stops at the first error.",
-    "Compiled programs run faster; interpreted code needs the interpreter every time it runs."
+    "Interpreter: it stops at the line with the error…",
+    "…so errors are easy to find and fix while testing.",
+    "Compiler: it makes an executable file that runs quickly / without the translator…",
+    "…and the source code stays hidden from users."
    ],
-   "guide": "Max 4. Must cover both."
+   "guide": "2 marks for the interpreter, 2 marks for the compiler.",
+   "hint": "What is most useful while you are still finding errors? What is most useful when you give the program to other people?"
   },
   {
    "marks": 2,
-   "q": "A developer is selling a game they have written. Explain why they would compile it.",
+   "q": "Give one disadvantage of a compiler and one disadvantage of an interpreter.",
    "ms": [
-    "Users can run the executable without needing a translator.",
-    "The source code is hidden, so it cannot easily be copied or changed.",
-    "Compiled code runs faster."
+    "Compiler: errors are only shown after the whole program is translated / it must translate again after every change / the executable only runs on one type of computer.",
+    "Interpreter: the program runs slower / the interpreter is needed every time it runs / users get the source code, so it can be copied."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each.",
+   "hint": "Think about the downside of each one: when you see the errors, how fast it runs, and what users need."
   }
  ],
  "2.5.2": [
   {
-   "marks": 4,
-   "q": "Describe <b>two</b> features of an IDE that help a programmer find and fix errors.",
+   "marks": 3,
+   "q": "A program runs, but the total it outputs at the end is wrong. Describe how the programmer could use the IDE to find the error.",
    "ms": [
-    "Error diagnostics…",
-    "…highlight errors and show which line they are on.",
-    "Breakpoints…",
-    "…pause the program at a chosen line so variable values can be checked.",
-    "Stepping…",
-    "…run the program one line at a time."
+    "Set a breakpoint where the total is worked out, so the program pauses there…",
+    "…step through the code one line at a time…",
+    "…and watch the value of total to see where it goes wrong."
    ],
-   "guide": "1 mark for each feature, 1 for the description, max 4"
+   "guide": "1 mark for each point.",
+   "hint": "This is a logic error, so the program still runs. Which IDE tools let you pause and look at the variables?"
   },
   {
    "marks": 2,
@@ -1497,15 +1497,18 @@
    "ms": [
     "Any two: line numbers, syntax highlighting / colour coding, auto-indent, auto-complete, bracket matching."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each, up to 2.",
+   "hint": "Think about what you see while you type: numbers down the side, colours, and code it fills in for you."
   },
   {
-   "marks": 1,
-   "q": "State the purpose of a run-time environment in an IDE.",
+   "marks": 2,
+   "q": "Explain why an IDE includes a translator.",
    "ms": [
-    "To let the programmer run and test the program inside the IDE."
+    "To turn the code into machine code…",
+    "…so it can be run and tested without leaving the IDE / needing a separate program."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What must happen to code before the CPU can run it? Where does that happen if you never leave the IDE?"
   }
  ]
 }
