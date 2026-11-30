@@ -1,5 +1,5 @@
 /* Sign-in for MadeByZack.
-   Asks Google or Microsoft only for "openid": no name, email or photo is shared.
+   Asks Google only for "openid": no name, email or photo is shared.
    The sign-in API (AWS) turns the account number into a scrambled ID and
    gives back a nickname. This browser keeps the sign-in token and nickname. */
 (function () {
@@ -40,7 +40,10 @@
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
     var tb = document.getElementById("acc-teacherbox");
-    if (tb) tb.hidden = user.role === "teacher";
+    // Only shown at /account/?teacher (Zack's bookmark), never to students
+    var teacherView = /[?&]teacher\b/.test(location.search);
+    try { teacherView = teacherView || sessionStorage.getItem("mbz-teacher") === "1"; } catch (e) {}
+    if (tb) tb.hidden = user.role === "teacher" || !teacherView;
   }
   function signedOut(msg) {
     set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
@@ -53,11 +56,11 @@
   if (!api) { show("soon"); return; }
 
   var redirect = location.origin + "/account/";
+  if (/[?&]teacher\b/.test(location.search)) { try { sessionStorage.setItem("mbz-teacher", "1"); } catch (e) {} }
   var URLS = {
-    google: "https://accounts.google.com/o/oauth2/v2/auth",
-    microsoft: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+    google: "https://accounts.google.com/o/oauth2/v2/auth"
   };
-  var IDS = { google: CFG.google_client_id, microsoft: CFG.microsoft_client_id };
+  var IDS = { google: CFG.google_client_id };
   root.querySelectorAll("[data-provider]").forEach(function (b) {
     var p = b.getAttribute("data-provider");
     if (!IDS[p]) { b.hidden = true; return; }
@@ -66,7 +69,6 @@
       set(sessionStorage, KEY_PENDING, pending);
       var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: "openid",
         nonce: pending.nonce, state: pending.state, prompt: "select_account" });
-      if (p === "microsoft") q.set("response_mode", "fragment");
       location.assign(URLS[p] + "?" + q.toString());
     });
   });
@@ -79,7 +81,7 @@
     expired: "That took too long. Please try again."
   };
 
-  // Coming back from Google or Microsoft
+  // Coming back from Google
   var hash = new URLSearchParams(location.hash.slice(1));
   if (hash.has("id_token") || hash.has("error")) {
     history.replaceState(null, "", location.pathname);   // don't leave the token in the address bar

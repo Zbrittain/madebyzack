@@ -1258,3 +1258,4 @@ h1{overflow-wrap:break-word}
 .acro .acdot{background:var(--warn)}.acro > span:last-child span{color:var(--warn)}
 .acno .acdot{background:transparent;border:2px solid var(--bad)}.acno > span:last-child span{color:var(--bad)}
 .acno{opacity:.85}
+.accdelete{margin-top:40px;max-width:520px}
