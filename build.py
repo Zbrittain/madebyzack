@@ -266,6 +266,10 @@ def q_items(qs, start=1):
 <div class="eq-acts">{hint}<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{acc}{rej}{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div></div>''')
     return "".join(out)
 
+# Pages whose exam questions get the "mist": it covers them when someone right-clicks, copies,
+# or leaves the page (for example to use Google Lens). Add a page code here to switch it on.
+MIST_PAGES = {"1.3.1"}
+
 def exam_practice(groups):
     """All the exam questions for a page, together at the end, grouped by the section they test."""
     if not groups:
@@ -670,6 +674,8 @@ def build_subtopic(i, t, st):
     if QUESTIONS.get(code):
         groups.append(("Mixed questions on the whole page", QUESTIONS[code]))
     exam = exam_practice(groups)
+    if code in MIST_PAGES:
+        exam = exam.replace('<section class="exam"', '<section class="exam" data-mist', 1)
     body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
 <div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
 <p class="howto">{svg("bulb")}<span>Each section has pictures and things to try, then its <b>key points</b> and <b>key words</b>. <b>Exam practice</b> is at the end of the page.</span></p>
