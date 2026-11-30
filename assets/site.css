@@ -1166,3 +1166,28 @@ svg.ide .ierrbox{fill:var(--bad-soft);stroke:var(--bad)}svg.ide .ierrtx{font-siz
 svg.ide .iauto{fill:var(--surface);stroke:var(--k-quiz)}svg.ide .ihl{font-weight:700;fill:var(--k-quiz)}
 /* Very small phones (320px wide): fit the top bar */
 @media (max-width:360px){.inner{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right))}.topbar{gap:6px}.tools{gap:4px}.mainnav a{padding:8px 7px}.tool,.searchtool,.acctool,.setbtn.tool{height:38px;min-width:38px;width:38px}.tbl th,.tbl td{padding:7px 6px}}
+/* Storage lab and choose-and-justify */
+.slseg{margin-bottom:10px}
+.slq{margin:0 0 10px}
+.slrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.slrow > div{flex:1;min-width:0}
+.slhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:0}
+.slres{font-size:.95rem;flex-basis:100%}
+.slres.fast{color:var(--good)}.slres.ok{color:var(--warn)}.slres.slow{color:var(--bad)}
+.slrow .meter{margin:6px 0 6px;height:14px}
+.slrow .meter span{min-width:0;padding:0}
+.slsay{margin:0;font-size:.95rem;min-height:1.5em}
+.slagain{margin:4px 0 10px}
+.slex{margin-top:4px}
+.jq{margin:4px 0 12px}
+.jrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-bottom:12px}
+.jr{border-radius:10px;padding:4px 6px;margin:0}
+.jr.ok{background:var(--accent-soft)}
+.jr.no{background:var(--bad-soft)}
+.jopt{margin-bottom:12px}
+.jbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.jres .pc{margin-bottom:8px}
+.jmark{margin:6px 0}
+.jopt label.ok span{box-shadow:0 0 0 2px var(--good)}
+.jopt label.no input:checked + span{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.jopt input:disabled + span,.jr input:disabled + span{cursor:default}

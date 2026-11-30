@@ -20,6 +20,17 @@
     <div><icon name="disc"><b>Optical</b><span>CD, DVD, Blu-ray. Data read with a laser.</span></div>
     <div><icon name="ssd"><b>Solid state</b><span>SSD, USB stick, SD card. No moving parts, uses flash memory.</span></div>
   </div></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Sort each device into its type.</p>
+  <div class="sorter" data-sort data-opts="Magnetic|Optical|Solid state"><ul>
+    <li data-a="Magnetic" data-why="A hard disk drive stores data as magnetised areas on spinning disks.">Hard disk drive (HDD)</li>
+    <li data-a="Solid state" data-why="USB sticks use flash memory, with no moving parts.">USB memory stick</li>
+    <li data-a="Optical" data-why="A laser reads the data from the disc.">Blu-ray disc</li>
+    <li data-a="Solid state" data-why="SD cards use flash memory, like an SSD.">SD card in a camera</li>
+    <li data-a="Magnetic" data-why="Tape is magnetic. It is slow, but holds a lot for a low cost, so it is used for backups.">Tape used for backups</li>
+    <li data-a="Optical" data-why="CDs and DVDs are read with a laser.">DVD</li>
+    <li data-a="Solid state" data-why="The storage in a phone is flash memory.">The storage inside a phone</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="scales"><h2>Comparing them</h2>
@@ -32,9 +43,32 @@
     <tr><td><b>Reliability</b></td><td class="c">Good, but parts wear out</td><td class="c">Good if looked after</td><td class="c">Good, limited number of writes</td></tr>
     <tr><td><b>Cost per GB</b></td><td class="c">Lowest</td><td class="c">Low (each disc is very cheap)</td><td class="c">Highest</td></tr>
   </table><figcaption>General patterns. Real devices vary.</figcaption></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Put the three types to the test. Pick a test and compare the results.</p>
+  <div class="sim storlab" data-storlab>
+    <div class="slrow" data-dev="hdd"><icon name="hdd"><div><p class="slhead"><span><b>Magnetic</b> <span class="muted small">hard disk</span></span><b class="slres"></b></p><div class="meter"><span></span></div><p class="slsay"></p></div></div>
+    <div class="slrow" data-dev="opt"><icon name="disc"><div><p class="slhead"><span><b>Optical</b> <span class="muted small">Blu-ray</span></span><b class="slres"></b></p><div class="meter"><span></span></div><p class="slsay"></p></div></div>
+    <div class="slrow" data-dev="ssd"><icon name="ssd"><div><p class="slhead"><span><b>Solid state</b> <span class="muted small">SSD</span></span><b class="slres"></b></p><div class="meter"><span></span></div><p class="slsay"></p></div></div>
+  </div>
   <p class="tip"><b>Exam tip:</b> For "choose a device" questions, pick the characteristics that matter in that situation and explain why. For example, a phone needs storage that is small, durable and fast: solid state.</p>
   <p class="tryit">Try it</p>
-  <p class="lead">Which type of storage would you choose?</p>
-  <div class="reveals"><button type="button" class="reveal"><span class="rq">A phone</span><span class="ra"><b>Solid state.</b> Small, light, fast, and no moving parts to break if it's dropped.</span></button><button type="button" class="reveal"><span class="rq">Backing up a whole school every night</span><span class="ra"><b>Magnetic</b> (hard drives or tape). Huge capacity for a low cost per GB.</span></button><button type="button" class="reveal"><span class="rq">Giving out a film at a festival</span><span class="ra"><b>Optical</b> (DVD or Blu-ray). Very cheap to make lots of copies.</span></button><button type="button" class="reveal"><span class="rq">A games console that must load fast</span><span class="ra"><b>Solid state.</b> Fastest to read, so games load quickly.</span></button></div>
+  <p class="lead">Practise a "choose a device" exam question. Choose the type, then two reasons that fit the situation.</p>
+  <div class="sim" data-justify data-opts="Magnetic|Optical|Solid state">
+    <ul class="jreasons">
+      <li data-r="cap">High capacity</li>
+      <li data-r="fast">Fast to read and write</li>
+      <li data-r="small">Small and light</li>
+      <li data-r="dur">Durable: no moving parts</li>
+      <li data-r="cost">Low cost per GB</li>
+      <li data-r="copy">Cheap to make lots of copies</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Solid state" data-r="small dur fast" data-model="Solid state, because it has no moving parts, so it won't break if the phone is dropped. It is also small and light, so it fits inside a thin phone.">A phone</li>
+      <li data-a="Magnetic" data-r="cap cost" data-model="Magnetic (hard disks or tape), because it has a high capacity, so all the school's files fit. It also has a low cost per GB, so storing that much is affordable.">Backing up all of a school's files every night</li>
+      <li data-a="Optical" data-r="copy small" data-model="Optical (DVD or Blu-ray), because each disc is very cheap to make, so 500 copies cost little. The discs are also thin and light, so they are easy to hand out.">Giving a free film to 500 people at a festival</li>
+      <li data-a="Solid state" data-r="dur small fast" data-model="Solid state (an SD card), because it has no moving parts, so it survives knocks on a hike. It is also fast, so photos save quickly.">A camera used by a photographer on mountain hikes</li>
+      <li data-a="Magnetic" data-r="cap cost" data-model="Magnetic (a hard disk), because it has a high capacity, so lots of films fit. It also has the lowest cost per GB, which suits a small budget.">A home PC that stores a huge film collection, on a small budget</li>
+    </ol>
+  </div>
 
 </section>
