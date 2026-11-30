@@ -2931,3 +2931,86 @@ function mbzStepWire(box, draw) {
   document.addEventListener("click", function (ev) { if (!ev.target.closest || !ev.target.closest(".ddpanel")) close(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
 })();
+
+// Motorway: lanes are cores, the speed limit is the clock speed, cars are jobs. Separate cars can use every lane,
+// but a convoy (work that can't be split up) has to stay in one lane, so extra lanes don't help it.
+document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
+  var id = "mw" + n, N = 12;
+  var LANES = [[1, "1 lane"], [2, "2 lanes"], [4, "4 lanes"]], SPEED = [[1, "Slow (1 GHz)"], [2, "Medium (2 GHz)"], [4, "Fast (4 GHz)"]];
+  var TRAF = [[0, "Separate cars"], [1, "One convoy"]];
+  var COL = ["var(--accent)", "var(--k-quiz)", "var(--k-flash)", "var(--k-exam)"];
+  box.innerHTML =
+    '<div class="spdrow"><span class="spdl">Lanes (cores)</span>' + mbzSeg(id + "l", LANES, 0) + "</div>" +
+    '<div class="spdrow"><span class="spdl">Speed limit (clock speed)</span>' + mbzSeg(id + "s", SPEED, 0) + "</div>" +
+    '<div class="spdrow"><span class="spdl">Traffic (the program)</span>' + mbzSeg(id + "t", TRAF, 0) + "</div>" +
+    '<p class="muted small mwkey">Separate cars can drive side by side, like a program split into parts. A convoy must stay nose to tail in one line, like a program that can\'t be split up.</p>' +
+    '<svg class="mwroad" viewBox="0 0 600 160" role="img" aria-label="A motorway. Cars drive from left to right."></svg>' +
+    '<button type="button" class="stepbtn main simgo">' + mbzIcon('<path d="M8 5l11 7-11 7z"/>') + "<span>Send the 12 cars</span></button>" +
+    '<div class="spdout" aria-live="polite"><div class="spdnums"><div><span class="spdbig mwt">Press Send</span><span class="muted small">time for all 12 cars</span></div>' +
+    '<div><span class="spdbig mwb">None yet</span><span class="muted small">fastest so far</span></div></div><div class="spdwhy mwwhy"></div><ol class="mwlog"></ol></div>';
+  var svg = box.querySelector(".mwroad"), raf = null, best = null, runs = [];
+  function pick() { return { L: LANES[mbzPick(box, id + "l")][0], s: SPEED[mbzPick(box, id + "s")][0], conv: TRAF[mbzPick(box, id + "t")][0] === 1 }; }
+  function road(L) {
+    var h = L * 34, top = 12, out = '<rect x="0" y="' + (top - 6) + '" width="600" height="' + (h + 12) + '" rx="10" class="mwtar"/>';
+    for (var i = 1; i < L; i++) out += '<line x1="8" x2="592" y1="' + (top + i * 34) + '" y2="' + (top + i * 34) + '" class="mwdash"/>';
+    out += '<line x1="560" x2="560" y1="' + (top - 6) + '" y2="' + (top + h + 6) + '" class="mwfin"/>';
+    svg.setAttribute("viewBox", "0 0 600 " + (h + top * 2));
+    svg.innerHTML = out + '<g class="mwcars"></g>';
+    return top;
+  }
+  function cars(o) {
+    var tt = 8 / o.s, gap = tt * 0.3, list = [], perLane = [];
+    for (var i = 0; i < N; i++) {
+      var lane = o.conv ? 0 : i % o.L, j = o.conv ? i : Math.floor(i / o.L);
+      list.push({ lane: lane, start: j * gap, col: o.conv ? COL[0] : COL[lane % 4] });
+      perLane[lane] = (perLane[lane] || 0) + 1;
+    }
+    var last = Math.max.apply(null, list.map(function (c) { return c.start; }));
+    return { list: list, tt: tt, total: last + tt };
+  }
+  function draw(top, plan, t) {
+    var g = svg.querySelector(".mwcars"), html = "";
+    plan.list.forEach(function (c) {
+      var p = (t - c.start) / plan.tt;
+      if (p < 0) return;
+      if (p >= 1) return;   // past the finish line
+      var x = -44 + p * 600;
+      var y = top + c.lane * 34 + 7;
+      html += '<g transform="translate(' + x.toFixed(1) + "," + y + ')"><rect width="40" height="20" rx="6" style="fill:' + c.col + '"/><rect x="26" y="4" width="9" height="12" rx="2" class="mwwin"/></g>';
+    });
+    g.innerHTML = html;
+  }
+  function fmt(x) { return (Math.round(x * 10) / 10) + " s"; }
+  function why(o, plan) {
+    var used = o.conv ? 1 : Math.min(o.L, N);
+    if (o.conv && o.L > 1) return '<p><b>The extra lanes stayed empty.</b> A convoy has to stay in one line, so ' + (o.L - 1) + " lane" + (o.L > 2 ? "s were" : " was") + " never used. A program that can't be split up only uses one core, so more cores don't make it faster. A higher speed limit (clock speed) does.</p>";
+    if (o.L > 1) return "<p><b>" + used + " cars drove side by side,</b> so the traffic got through about " + used + " times sooner. A program that can be split into parts can use all " + used + " cores at once. Now try a convoy with the same lanes.</p>";
+    return "<p><b>One lane:</b> every car waits for the one in front, like a single core running one instruction after another. Try more lanes, or a higher speed limit.</p>";
+  }
+  function reset() { cancelAnimationFrame(raf); var o = pick(), top = road(o.L); draw(top, cars(o), -1); box.querySelector(".mwt").textContent = "Press Send"; box.querySelector(".mwwhy").innerHTML = ""; }
+  box.addEventListener("change", reset);
+  box.querySelector(".simgo").addEventListener("click", function () {
+    cancelAnimationFrame(raf);
+    var o = pick(), top = road(o.L), plan = cars(o), scale = Math.min(250, 6000 / plan.total), t0 = null, out = box.querySelector(".mwt");
+    out.textContent = "Driving…";
+    function finish() {
+      draw(top, plan, plan.total + 1);
+      out.textContent = fmt(plan.total);
+      if (best === null || plan.total < best) { best = plan.total; box.querySelector(".mwb").textContent = fmt(best); }
+      box.querySelector(".mwwhy").innerHTML = why(o, plan);
+      runs.unshift(o.L + (o.L > 1 ? " lanes" : " lane") + ", " + SPEED[[1, 2, 4].indexOf(o.s)][1].split(" (")[0].toLowerCase() + ", " + (o.conv ? "convoy" : "separate cars") + ": <b>" + fmt(plan.total) + "</b>");
+      runs = runs.slice(0, 5);
+      box.querySelector(".mwlog").innerHTML = runs.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+    }
+    if (MBZ_STILL) { finish(); return; }
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var t = (ts - t0) / scale;
+      if (t >= plan.total) { finish(); return; }
+      draw(top, plan, t);
+      raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  });
+  reset();
+});
