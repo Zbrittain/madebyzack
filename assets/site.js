@@ -203,10 +203,10 @@ function mbzShow(t) {
 // Ranks title > spec code > key words > section headings > meanings > text > exam questions.
 // Understands short forms (RAM, wifi, NIC), small typos, plurals, and spec codes like 1.2.4.
 (function () {
-  var list = document.getElementById("search-results");
-  if (!list) return;
-  var form = document.querySelector(".searchform");
-  var input = form.querySelector("input");
+  var list = document.getElementById("search-results"), hs = document.getElementById("hsearch");
+  if (!list && !hs) return;
+  var form = list ? document.querySelector(".searchform") : null;
+  var input = form ? form.querySelector("input") : null;
   var status = document.getElementById("search-status");
   var tries = document.getElementById("search-tries");
   var index = null, vocab = null;
@@ -231,7 +231,7 @@ function mbzShow(t) {
     ["internet", "world wide web", "www"],
     ["ddos", "dos", "denial of service"], ["sql", "structured query language", "database"],
     ["virus", "malware", "worm", "trojan", "ransomware", "spyware"], ["malware", "virus", "worm", "trojan", "ransomware", "spyware"],
-    ["phishing", "social engineering", "scam", "blagging", "shouldering"], ["hacking", "hacker", "brute force", "computer misuse act"],
+    ["phishing", "social engineering", "scam", "blagging", "shouldering"], ["fishing", "phishing"], ["hacking", "hacker", "brute force", "computer misuse act"],
     ["password", "passwords", "authentication", "login"], ["encryption", "encrypt", "encrypted"], ["pentest", "penetration testing"],
     ["os", "operating system"], ["defrag", "defragmentation"], ["utility", "utility software"],
     ["compress", "compression", "zip"], ["hex", "hexadecimal", "base 16"], ["denary", "decimal", "base 10"], ["binary", "base 2"],
@@ -444,14 +444,10 @@ function mbzShow(t) {
     Theme: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
   };
 
-  function run() {
-    var q = input.value.trim();
-    try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {}
-    if (tries) tries.hidden = !!q;
-    if (!q) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
-    if (!index) { status.textContent = "Loading…"; return; }
+  // The best matches for q (null if there is nothing to search for).
+  function find(q, max) {
     var pq = parse(q);
-    if (!pq.parts.length) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
+    if (!pq.parts.length) return null;
     var qkey = key(words(q).filter(function (w) { return !STOP[w]; }).join(" ") || q), fkey = key(q);
     var extra = words(q).filter(function (w) { return STOP[w] && w.length > 2; });
     var hits = [];
@@ -470,33 +466,148 @@ function mbzShow(t) {
       });
     }
     hits.sort(function (a, b) { return b.s - a.s || a.e.i - b.e.i; });
-    hits = hits.slice(0, 20);
-    var re = rx(pq.parts);
-    var msg = hits.length ? (hits.length === 20 ? "Best 20 matches" : hits.length + (hits.length === 1 ? " match" : " matches")) : "Nothing found. Try a different word, or one of these:";
-    if (hits.length && pq.fixes.length) msg = "Showing results for “" + pq.fixes.join(", ") + "”. " + msg;
-    if (loose && hits.length) msg = "No page has all of those words, so here are the closest. " + msg;
-    status.textContent = msg;
-    if (tries && !hits.length) tries.hidden = false;
-    list.innerHTML = hits.map(function (h, n) {
-      var it = h.e.it, sn = snippet(h.e, pq.parts, re);
-      var code = it.n ? '<span class="rcode">' + esc(it.n) + "</span>" : "";
-      return '<li><a class="result' + (n === 0 ? " top" : "") + '" href="' + esc(sn.u) + '">' +
-        '<span class="rtype"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + TYPE_ICON[it.y] + "</svg>" + it.y + "</span>" +
-        '<span class="rt">' + mark(it.t, re) + "</span>" +
-        '<span class="rc">' + code + esc(it.c) + (sn.label ? " · Section: " + esc(sn.label) : "") + "</span>" +
-        (sn.html ? '<span class="rs">' + sn.html + "</span>" : "") + "</a></li>";
-    }).join("");
+    return { hits: hits.slice(0, max), pq: pq, re: rx(pq.parts), loose: loose };
   }
-  var timer = null;
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
-  input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
-  var q0 = new URLSearchParams(location.search).get("q");
-  if (q0) input.value = q0;
-  input.focus();
+  function icon(y) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + TYPE_ICON[y] + "</svg>"; }
+
   var sc = document.querySelector("script[data-build]"), build = sc ? sc.getAttribute("data-build") : "";
-  fetch("/assets/search.json?v=" + build).then(function (r) { return r.json(); }).then(function (d) { prep(d); run(); })
-    .catch(function () { status.textContent = "Search couldn't load. Try refreshing the page."; });
+  var loading = null;
+  function load() {
+    if (!loading) loading = fetch("/assets/search.json?v=" + build).then(function (r) { return r.json(); }).then(prep);
+    return loading;
+  }
+
+  // The search page: /search/?q=binary
+  if (list) (function () {
+    function run() {
+      var q = input.value.trim();
+      try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {}
+      if (tries) tries.hidden = !!q;
+      if (!q) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
+      if (!index) { status.textContent = "Loading…"; return; }
+      var f = find(q, 20);
+      if (!f) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
+      var hits = f.hits, pq = f.pq, re = f.re;
+      var msg = hits.length ? (hits.length === 20 ? "Best 20 matches" : hits.length + (hits.length === 1 ? " match" : " matches")) : "Nothing found. Try a different word, or one of these:";
+      if (hits.length && pq.fixes.length) msg = "Showing results for “" + pq.fixes.join(", ") + "”. " + msg;
+      if (f.loose && hits.length) msg = "No page has all of those words, so here are the closest. " + msg;
+      status.textContent = msg;
+      if (tries && !hits.length) tries.hidden = false;
+      list.innerHTML = hits.map(function (h, n) {
+        var it = h.e.it, sn = snippet(h.e, pq.parts, re);
+        var code = it.n ? '<span class="rcode">' + esc(it.n) + "</span>" : "";
+        return '<li><a class="result' + (n === 0 ? " top" : "") + '" href="' + esc(sn.u) + '">' +
+          '<span class="rtype">' + icon(it.y) + it.y + "</span>" +
+          '<span class="rt">' + mark(it.t, re) + "</span>" +
+          '<span class="rc">' + code + esc(it.c) + (sn.label ? " · Section: " + esc(sn.label) : "") + "</span>" +
+          (sn.html ? '<span class="rs">' + sn.html + "</span>" : "") + "</a></li>";
+      }).join("");
+    }
+    var timer = null;
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+    var q0 = new URLSearchParams(location.search).get("q");
+    if (q0) input.value = q0;
+    input.focus();
+    load().then(run).catch(function () { status.textContent = "Search couldn't load. Try refreshing the page."; });
+  })();
+
+  // The search box at the top of every page: the best matches show right under it as you type.
+  // Down arrow moves into the results, Escape closes them, Enter opens the full search page.
+  if (hs) (function () {
+    var top = hs.closest(".top") || document.body, hq = document.getElementById("hsq"), panel = document.getElementById("hspanel"),
+      res = document.getElementById("hsres"), st = document.getElementById("hsstatus"), all = document.getElementById("hsall"),
+      btn = document.getElementById("hsbtn"), timer = null, failed = false;
+    function show(o) { panel.hidden = !o; }
+    function opened() { return top.classList.contains("sopen"); }
+    function openRow() { top.classList.add("sopen"); btn.setAttribute("aria-expanded", "true"); hq.focus(); if (hq.value.trim()) hrun(); }
+    function closeRow(focus) { top.classList.remove("sopen"); btn.setAttribute("aria-expanded", "false"); show(false); if (focus) btn.focus(); }
+    function hrun() {
+      var q = hq.value.trim();
+      if (!q) { show(false); res.innerHTML = ""; return; }
+      all.href = "/search/?q=" + encodeURIComponent(q);
+      all.lastChild.textContent = "See all results for “" + q + "”";
+      if (!index) {
+        res.innerHTML = "";
+        st.textContent = failed ? "Search couldn't load. Try refreshing the page." : "Loading…";
+        show(true);
+        if (!failed) load().then(hrun, function () { failed = true; hrun(); });
+        return;
+      }
+      var f = find(q, 6), hits = f ? f.hits : [];
+      st.textContent = !hits.length ? "Nothing found. Try a different word, such as RAM or SQL." :
+        f.pq.fixes.length ? "Showing results for “" + f.pq.fixes.join(", ") + "”." : "";
+      res.innerHTML = hits.map(function (h) {
+        var it = h.e.it, sn = snippet(h.e, f.pq.parts, f.re), where = it.c;
+        if (it.n && where.indexOf(it.n + " ") === 0) where = where.slice(it.n.length + 1);
+        if (sn.label) where = sn.label;
+        return '<li><a class="hsr" href="' + esc(sn.u) + '"><span class="ib">' + icon(it.y) + '</span><span class="hst"><b>' + mark(it.t, f.re) + "</b>" +
+          '<span class="hsw">' + (it.n ? '<span class="rcode">' + esc(it.n) + "</span>" : "") + esc(where) + "</span></span></a></li>";
+      }).join("");
+      show(true);
+    }
+    hq.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(hrun, 120); });
+    hq.addEventListener("focus", function () { if (!failed) load().catch(function () { failed = true; }); });
+    hq.addEventListener("click", function () { if (hq.value.trim() && panel.hidden) hrun(); });
+    hq.form.addEventListener("submit", function (ev) { if (!hq.value.trim()) ev.preventDefault(); });
+    hq.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" && !panel.hidden) { var a = panel.querySelector("a.hsr") || all; ev.preventDefault(); a.focus(); }
+      else if (ev.key === "Escape") { if (!panel.hidden) { ev.preventDefault(); show(false); } else if (opened()) closeRow(true); }
+    });
+    panel.addEventListener("keydown", function (ev) {
+      var links = Array.prototype.slice.call(panel.querySelectorAll("a")), i = links.indexOf(document.activeElement);
+      if (ev.key === "ArrowDown" && i > -1) { ev.preventDefault(); (links[i + 1] || links[i]).focus(); }
+      else if (ev.key === "ArrowUp" && i > -1) { ev.preventDefault(); (i ? links[i - 1] : hq).focus(); }
+      else if (ev.key === "Escape") { ev.preventDefault(); show(false); hq.focus(); }
+    });
+    panel.addEventListener("click", function (ev) { if (ev.target.closest("a")) { show(false); if (opened()) closeRow(false); } });
+    btn.addEventListener("click", function () { if (opened()) closeRow(true); else openRow(); });
+    document.addEventListener("click", function (ev) {
+      if (hs.contains(ev.target) || btn.contains(ev.target)) return;
+      show(false);
+      if (opened()) closeRow(false);
+    });
+  })();
 })();
+
+// Header: if the links, search box and buttons don't fit on one line (small screen, big text or wide spacing),
+// move the links into the Menu button, then turn the search box into a button.
+(function () {
+  var top = document.querySelector(".top"), bar = top && top.querySelector(".topbar");
+  if (!bar) return;
+  function fits() { return bar.scrollWidth <= bar.clientWidth + 1; }
+  function fit() {
+    top.classList.remove("compact", "tiny");
+    if (!fits()) { top.classList.add("compact"); if (!fits()) top.classList.add("tiny"); }
+    if (!top.classList.contains("tiny") && top.classList.contains("sopen") && getComputedStyle(document.getElementById("hsbtn")).display === "none") top.classList.remove("sopen");
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  if (window.MutationObserver) new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["data-size", "data-spacing", "data-font"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+// Phone menu: the Menu button opens a list of everything on the site.
+(function () {
+  var btn = document.getElementById("menubtn"), panel = document.getElementById("menupanel");
+  if (!btn || !panel) return;
+  function open(o) { panel.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+  btn.addEventListener("click", function () { open(panel.hidden); });
+  document.addEventListener("click", function (ev) { if (!panel.hidden && !panel.contains(ev.target) && !btn.contains(ev.target)) open(false); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+})();
+
+// Home page: the Settings card opens the settings panel at the top of the page.
+document.querySelectorAll("[data-open-settings]").forEach(function (b) {
+  b.addEventListener("click", function (ev) {
+    var s = document.getElementById("setbtn");
+    if (!s) return;
+    ev.stopPropagation();
+    window.scrollTo(0, 0);
+    if (document.getElementById("setpanel").hidden) s.click();
+    s.focus();
+  });
+});
 
 // Carry on where you left off: remember the last overview or page read on this device,
 // and offer it on the home page.

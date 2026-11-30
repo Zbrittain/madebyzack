@@ -84,6 +84,7 @@ ICONS = {
     "code": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
     "bars": '<rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/>',
+    "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>',
     "list": '<path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" ' + DOT + '/>',
     "fork": '<path d="M12 3v6M12 9l-6 6M12 9l6 6M6 15v6M18 15v6"/>',
     "cycle": '<path d="M20.5 13a8.5 8.5 0 0 1-15 4.5M3.5 11a8.5 8.5 0 0 1 15-4.5"/><path d="M19 3v4h-4M5 21v-4h4"/>',
