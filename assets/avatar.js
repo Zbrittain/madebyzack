@@ -169,6 +169,7 @@
     chicken:{pal:{y:"#f2d64a",r:"#d9443a",o:"#e0843a",d:D},m:["...rr.......", "..yyyy......", "..ydyyoo....", "..yyyyooo...", "...yy..o....", "...yy.......", "...yy.......", "..yyyyyyy...", ".yyyyyyyyyy.", "..yyyyyyyy..", "...oo..oo...", "............"]},
     dragon:{pal:{r:"#d9443a",o:"#e0843a",y:"#f2c14e",d:D},m:["............", "o........rr.", "oo......rrrr", "ooo.....rdrr", "oooo...rrrrr", ".oooorrrrr..", "..rrrrrrrr..", ".rrryyyyrr..", "rr.ryyyyr...", "r..rrrrrr...", "r..rr..rr...", ".r.........."]},
     goose:{pal:{g:"#e6b23c",w:"#b5841c",o:"#e0843a",p:"#6a3d9a",d:D},m:["............", ".....gggg...", "....ggdgg...", "....gggggoo.", ".....gggoo..", ".....ppp....", ".....ggg....", "..gggggggg..", ".gggwgggggg.", "gggwwwgggggg", ".gggggggggg.", "...oo..oo..."]},
+    pork:{pal:{p:"#f2a7b8",n:"#e07a95",d:D,s:"#2c3440",w:"#f7f5ef",r:"#d9443a",k:"#24262b",c:"#7fe0d0"},m:["..pp....pp..", "..pppppppp..", ".pppppppppkk", ".ppdppppdpkc", ".ppppnnpppkc", ".pppnddnppkk", "..pppppppp..", "..swwrrwws..", ".ssssrrssss.", "sssssrrsssss", ".ssssssssss.", "..kk....kk.."]},
     bot:{pal:{s:"#aab4bf",k:"#24313a",c:"#7fe0d0",a:ac,g:"#8b95a1"},m:[".....a......",".....s......","..ssssssss..","..skkkkkks..","..skckkcks..","..skkkkkks..","..ssssssss..","...gggggg...",".sggggggggs.","...gg..gg...","..kkk..kkk..","............"]}
    }[p];
    if(S)sprite(S.m,29,20,S.pal);
