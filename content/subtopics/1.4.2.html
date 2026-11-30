@@ -27,6 +27,14 @@
     <div class="vsc"><h3><icon name="idcard" sm>Inside attacker test</h3><p class="vsline">Pretends to be a member of staff with a <b>normal login</b>. Can they reach data they shouldn't?</p></div>
   </div>
   <p class="tip"><b>Exam tip:</b> Penetration testing doesn't stop attacks by itself. It <b>finds the weaknesses</b> so the right defences can be added.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Is each one an outside attacker test or an inside attacker test?</p>
+  <div class="sorter" data-sort data-opts="Outside|Inside"><ul>
+    <li data-a="Outside" data-why="They start from the internet with no login, like a hacker would.">Tries to break into the company website from home</li>
+    <li data-a="Inside" data-why="They use a normal staff login, like a dishonest or careless employee.">Logs in as a receptionist and tries to open the pay records</li>
+    <li data-a="Outside" data-why="No inside knowledge: they are guessing from outside.">Tries to guess staff passwords on the login page, with no account of their own</li>
+    <li data-a="Inside" data-why="They already have an account, so it tests what staff could do.">Uses a normal staff account to try to install software</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="flame"><h2>Anti-malware and firewalls</h2>
@@ -94,6 +102,16 @@
     <div><icon name="eye"><b>CCTV and alarms</b><span>Deter thieves and record what happens</span></div>
     <div><icon name="user"><b>Security staff</b><span>Check who comes into the building</span></div>
   </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Is each defence physical or software?</p>
+  <div class="sorter" data-sort data-opts="Physical|Software"><ul>
+    <li data-a="Physical" data-why="It stops people getting to the hardware."><icon name="lock" sm>A locked server room</li>
+    <li data-a="Software" data-why="A firewall is software (or a device running it) that checks network traffic."><icon name="flame" sm>A firewall</li>
+    <li data-a="Physical" data-why="It controls who can get into a room or building."><icon name="idcard" sm>A fingerprint scanner on the office door</li>
+    <li data-a="Software" data-why="It scans files for malware."><icon name="scan" sm>Anti-malware</li>
+    <li data-a="Physical" data-why="It watches the building and records what happens."><icon name="eye" sm>CCTV cameras</li>
+    <li data-a="Software" data-why="It scrambles data so it can't be understood without the key."><icon name="lock" sm>Encryption</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="link"><h2>Match the attack to the defence</h2>
