@@ -403,8 +403,8 @@ def crumb_nav(crumbs):
     parts = [f'<a href="{u}">{crumb_label(n)}</a>' if u else f'<span aria-current="page">{crumb_label(n)}</span>' for n, u in crumbs]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + f'<span class="sep" aria-hidden="true">{svg("chevright")}</span>'.join(parts) + "</nav>"
 
-# The main menu: (key, link, label, icon, what it is). Add a new feature here and it shows in the header,
-# the phone menu, the footer and the "What's on this site" cards on the home page.
+# The main menu: (key, link, label, icon, what it is). Add a new feature here and it shows as a button in the
+# header (a row of buttons under the bar on phones) and in the footer. Add a card for it in build_home too.
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
        ("gcse", "/gcse/", "Topics", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions.")]
@@ -424,15 +424,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
         cur = ' aria-current="page"' if nav == key else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV)
-    def mitem(k, h, l, i, d):
-        cur = ' aria-current="page"' if nav == k else ""
-        return f'<a class="mitem" href="{h}"{cur}>{badge(i, "sm")}<span class="mt"><b>{e(l)}</b><span>{e(d)}</span></span></a>'
-    extras = [("search", "/search/", "Search", "search", "Find any topic, key word or exam question.")]
-    if AUTH.get("api"):
-        extras.append(("account", "/account/", "Sign in", "user", "Sign in with a nickname to save your progress."))
     foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV)
-    menu = (f'<div class="menu"><button type="button" class="tool menubtn" id="menubtn" aria-expanded="false" aria-controls="menupanel">{svg("menu")}<span class="lbl">Menu</span></button>'
-            f'<nav class="menupanel" id="menupanel" aria-label="Menu" hidden>{"".join(mitem(*x) for x in NAV + extras)}</nav></div>')
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'
                   '<div class="hspanel" id="hspanel" hidden><p class="hsstatus" id="hsstatus" aria-live="polite"></p><ul class="hsres" id="hsres"></ul>'
@@ -463,7 +455,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
 <header class="top"><div class="inner topbar">
   <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
-  <div class="tools">{search_btn}{menu}{acc_btn}{SETTINGS_HTML}</div>
+  <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
 <main id="main" class="inner{(" " + main_cls) if main_cls else ""}">
 {crumb_html}
@@ -610,6 +602,7 @@ def build_home():
 <section class="hero">
   <h1>Computer Science, one idea at a time</h1>
   <p class="lede">Short pages, clear pictures and exam practice for OCR GCSE Computer Science.</p>
+  <p class="whoami" id="whoami" hidden>{badge("user", "sm")}<span>Signed in as <b id="whoami-nick"></b></span><a href="/account/">Your account</a></p>
   {search_form()}
 </section>
 <div id="carryon" hidden></div>

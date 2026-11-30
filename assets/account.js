@@ -13,9 +13,13 @@
   function paintToolbar() {
     var u = get(localStorage, KEY_USER), el = document.getElementById("acctool");
     if (!el) return;
-    var lbl = el.querySelector(".lbl");
-    if (lbl) lbl.textContent = u && u.nick ? u.nick : "Sign in";
-    el.title = u && u.nick ? "Signed in as " + u.nick : "Sign in";
+    // The nickname is not shown in the top bar (Zack's choice): just the person icon with a green dot.
+    var lbl = el.querySelector(".lbl"), signed = !!(u && u.nick);
+    if (lbl) lbl.textContent = signed ? "Your account" : "Sign in";
+    el.title = signed ? "Your account" : "Sign in";
+    el.classList.toggle("in", signed);
+    var who = document.getElementById("whoami"), nick = document.getElementById("whoami-nick");
+    if (who && nick) { who.hidden = !signed; nick.textContent = signed ? u.nick : ""; }
   }
   paintToolbar();
 
