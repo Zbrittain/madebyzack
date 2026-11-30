@@ -1131,3 +1131,10 @@ html[data-motion="reduce"] .dbig.pop{animation:none}
 .sim .vahd{margin:6px 0 2px}.vaq,.tpfix{margin-bottom:10px}.vaq{margin-top:-4px}
 .tbl.tptab{min-width:0;font-size:.85rem}.tptab td,.tptab th{vertical-align:middle;padding:6px 5px}.tptab tr.tpok td:last-child{color:var(--good)}.tptab tr.tpbad td:last-child{color:var(--bad)}
 .tpfix{margin-top:12px}.mtcode,.tpcode{margin:6px 0 12px}
+/* 1.5.2 defragmenter */
+.disk{margin:12px 0;max-width:420px}.disk i{width:auto;min-width:0;aspect-ratio:1;font-size:.72rem;transition:outline-color .2s,transform .2s}
+.disk{display:grid;grid-template-columns:repeat(8,1fr)}
+.blocks i.c{background:var(--k-quiz);color:var(--surface)}.blocks i.d{background:var(--k-flash-soft);color:var(--k-flash);border:1px solid var(--k-flash)}.blocks i.e{background:var(--bad-soft);color:var(--bad)}
+.disk i.rd{outline:3px solid var(--fg);outline-offset:-3px}.disk i.head{transform:scale(1.08)}
+.dfkind .stepbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dfread{margin-bottom:6px}.dfbar{flex-wrap:wrap}
