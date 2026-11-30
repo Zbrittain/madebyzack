@@ -680,13 +680,10 @@ GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path
             '<path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/>'
             '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/>'
             '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>')
-MS_LOGO = ('<svg class="brandlogo" viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M1 1h9v9H1z"/><path fill="#7FBA00" d="M11 1h9v9h-9z"/>'
-           '<path fill="#00A4EF" d="M1 11h9v9H1z"/><path fill="#FFB900" d="M11 11h9v9h-9z"/></svg>')
-
 def build_account():
     """Sign-in page. Everything is drawn here; assets/account.js switches between the states."""
-    cfg = json.dumps({k: AUTH.get(k, "") for k in ("api", "google_client_id", "microsoft_client_id")})
-    keep = [("eyeoff", "No name, no email", "We never ask Google or Microsoft for your name, email or photo."),
+    cfg = json.dumps({k: AUTH.get(k, "") for k in ("api", "google_client_id")})
+    keep = [("eyeoff", "No name, no email", "We never ask Google for your name, email or photo."),
             ("idcard", "A scrambled ID", "We turn your account into a code that can't be turned back into who you are."),
             ("clock", "Gone when you want", "Delete it all with one tap. If you don't sign in for a year, it deletes itself.")]
     keep_html = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in keep)
@@ -699,11 +696,10 @@ def build_account():
 <section data-state="busy" hidden><h1>Signing you in</h1><p class="lede">One moment.</p></section>
 <section data-state="out" hidden>
   <h1>Sign in</h1>
-  <p class="lede">Use your school account. You get a fun nickname, and nobody here sees your real name.</p>
+  <p class="lede">Use your school Google account. You get a fun nickname, and nobody here sees your real name.</p>
   <p class="accmsg" id="acc-msg" role="status" hidden></p>
   <div class="signbtns">
     <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>
-    <button type="button" class="signbtn" data-provider="microsoft">{MS_LOGO}<span>Sign in with Microsoft</span></button>
   </div>
 </section>
 <section data-state="in" hidden>
@@ -739,11 +735,11 @@ def build_account():
 
 
 def build_privacy():
-    """Privacy notice (also the privacy policy link Google and Microsoft ask for)."""
+    """Privacy notice (also the privacy policy link Google asks for)."""
     body = """<h1>Privacy</h1>
 <p class="lede">MadeByZack is a free revision site for OCR GCSE Computer Science. You can use every page without signing in, and we don't use adverts or tracking cookies.</p>
 <h2>If you sign in</h2>
-<p>You can sign in with a Google or Microsoft account. We ask them only to confirm who is signing in. We don't ask for, receive or keep your name, email address or photo.</p>
+<p>You can sign in with a Google account. We ask Google only to confirm who is signing in. We don't ask for, receive or keep your name, email address or photo.</p>
 <p>We keep only:</p>
 <ul>
 <li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
