@@ -1439,3 +1439,12 @@ p.tzone a{color:var(--gold);font-weight:600}
 .mainnav .ddpanel a.ddi.tdd b{color:var(--gold)}
 .cc-unl.tonly{color:var(--gold);font-size:.72rem;padding:1px 8px}
 .ddx span span.tonly{display:inline-flex;margin:3px 0 2px;color:var(--gold);font-size:.74rem}
+/* motorway (1.1.2): lanes = cores, speed limit = clock speed */
+.mwroad{display:block;width:100%;height:auto;margin:10px 0 12px}
+.mwtar{fill:var(--chip);stroke:var(--line)}
+.mwdash{stroke:var(--surface);stroke-width:3;stroke-dasharray:18 14}
+.mwfin{stroke:var(--fg);stroke-width:3;stroke-dasharray:4 4;opacity:.5}
+.mwwin{fill:var(--surface);opacity:.75}
+.mwkey{margin:4px 0 0}
+.mwlog{margin:8px 0 0;padding-left:1.3em;font-size:.9rem;color:var(--muted)}
+.mwlog li{margin:2px 0}.mwlog b{color:var(--fg)}
