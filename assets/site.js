@@ -2855,3 +2855,53 @@ function mbzStepWire(box, draw) {
     draw();
   });
 })();
+
+// Mist: anything marked data-mist (exam questions, quiz games) is gently covered when someone
+// right-clicks, copies, or leaves the page (Google Lens, screenshots, other tabs). A tap brings it back.
+(function () {
+  var zones = document.querySelectorAll("[data-mist]");
+  if (!zones.length) return;
+  var card = null, on = false;
+  function show() {
+    if (on) return;
+    on = true;
+    Array.prototype.forEach.call(zones, function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
+    if (!card) {
+      card = document.createElement("div");
+      card.className = "mist-card";
+      card.setAttribute("role", "dialog");
+      card.setAttribute("aria-label", "Questions hidden");
+      card.innerHTML = '<p class="mist-t">The questions are resting</p>' +
+        '<p>They hide when you right-click, copy or leave the page, so the answers are your own work.</p>' +
+        '<button type="button" class="mist-go">Carry on</button>';
+      card.querySelector(".mist-go").addEventListener("click", hide);
+      document.body.appendChild(card);
+    }
+    card.hidden = false;
+  }
+  function hide() {
+    if (!on) return;
+    on = false;
+    Array.prototype.forEach.call(zones, function (z) { z.classList.remove("misted"); z.removeAttribute("aria-hidden"); });
+    if (card) card.hidden = true;
+  }
+  function inZone(t) { for (var i = 0; i < zones.length; i++) if (zones[i].contains(t)) return true; return false; }
+  document.addEventListener("contextmenu", function (ev) { if (inZone(ev.target)) { ev.preventDefault(); show(); } });
+  ["copy", "cut", "dragstart"].forEach(function (k) {
+    document.addEventListener(k, function (ev) {
+      var sel = window.getSelection && window.getSelection();
+      var node = sel && sel.anchorNode;
+      if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show(); }
+    });
+  });
+  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") show(); });
+  // leaving the page only matters if questions are on screen (a screenshot could catch them)
+  function onScreen() {
+    for (var i = 0; i < zones.length; i++) { var r = zones[i].getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) return true; }
+    return false;
+  }
+  window.addEventListener("blur", function () { if (onScreen()) show(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && onScreen()) show(); });
+  Array.prototype.forEach.call(zones, function (z) { z.addEventListener("click", function () { if (on) hide(); }); });
+  document.addEventListener("keydown", function (ev) { if (on && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
+})();
