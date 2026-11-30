@@ -11,6 +11,16 @@
 
 <section class="ov" data-icon="box"><h2>The building blocks</h2>
   <figure class="fig"><div class="boxes"><div><icon name="box"><b>Variable</b><span>A named store for a value that can change while the program runs.</span></div><div><icon name="lock"><b>Constant</b><span>A named value that does not change, e.g. <span class="mono">VAT = 0.2</span>.</span></div><div><icon name="pen"><b>Assignment</b><span>Giving a variable a value, e.g. <span class="mono">score = 0</span>.</span></div><div><icon name="keyboard"><b>Input / output</b><span>Getting data from the user, and showing results.</span></div></div></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Variable or constant?</p>
+  <div class="sorter" data-sort data-opts="Variable|Constant"><ul>
+    <li data-a="Constant" data-why="The VAT rate stays the same while the program runs, so it is a constant."><span class="mono">VAT = 0.2</span>, the tax rate used in a shop</li>
+    <li data-a="Variable" data-why="The score changes during the game, so it must be a variable."><span class="mono">score</span>, which goes up each time you win a point</li>
+    <li data-a="Constant" data-why="Pi never changes."><span class="mono">PI = 3.14159</span></li>
+    <li data-a="Variable" data-why="A different name is typed in each time the program runs, so it is a variable."><span class="mono">name</span>, typed in by the user</li>
+    <li data-a="Constant" data-why="The game always allows 4 players, so it is fixed while the program runs."><span class="mono">MAX_PLAYERS = 4</span></li>
+    <li data-a="Variable" data-why="Lives go down when you are hit, so the value changes."><span class="mono">lives</span>, which goes down when you are hit</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="fork"><h2>The three constructs</h2>
@@ -26,6 +36,17 @@ for i in range(3):               # count-controlled loop
     print("Hello")
 while age &lt; 0:                   # condition-controlled loop
     age = int(input("Try again: "))</pre>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which construct is each one?</p>
+  <div class="sorter" data-sort data-opts="Sequence|Selection|Count-controlled loop|Condition-controlled loop"><ul>
+    <li data-a="Count-controlled loop" data-why="It runs a set number of times: 10."><span class="mono">for i in range(10):</span></li>
+    <li data-a="Selection" data-why="It makes a decision: the code inside only runs if the condition is True."><span class="mono">if age &gt;= 18:</span></li>
+    <li data-a="Condition-controlled loop" data-why="It keeps repeating while lives is above 0. Nobody knows how many times that will be."><span class="mono">while lives &gt; 0:</span></li>
+    <li data-a="Sequence" data-why="Instructions that run one after another, in order, with no decisions or loops.">Three lines that ask for a name, ask for an age, then print both</li>
+    <li data-a="Condition-controlled loop" data-why="You don't know how many tries it will take, so it repeats until a condition is met.">Keep asking for the password until it is right</li>
+    <li data-a="Count-controlled loop" data-why="You know it repeats exactly 12 times.">Print the 12 times table, from 1 × 12 to 12 × 12</li>
+    <li data-a="Selection" data-why="elif is part of an if statement, so it is selection."><span class="mono">elif score &gt; 50:</span></li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="plusminus"><h2>Arithmetic operators</h2>
