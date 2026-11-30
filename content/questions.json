@@ -1,12 +1,14 @@
 {
  "1.1.1": [
   {
-   "marks": 1,
-   "q": "State the purpose of the CPU.",
+   "marks": 2,
+   "q": "A program is stored in memory, starting at address 0. At the start of a fetch-execute cycle, the program counter (PC) holds <b>4</b>.<ol type=\"a\"><li>State the address that will be copied into the MAR.</li><li>State the value in the PC at the end of the fetch stage.</li></ol>",
    "ms": [
-    "To process data and instructions / to carry out the fetch-execute cycle."
+    "a) 4",
+    "b) 5"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "The PC holds the address of the next instruction. What happens to the PC at the end of the fetch stage?"
   },
   {
    "marks": 1,
@@ -14,7 +16,11 @@
    "ms": [
     "Program counter (PC)."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "This register keeps track of where the program has got to.",
+   "reject": [
+    "MAR. It holds the address being used right now, not the next one."
+   ]
   },
   {
    "marks": 3,
@@ -24,7 +30,14 @@
     "The instruction at that address is fetched from memory and stored in the MDR.",
     "The program counter is incremented (by 1)."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "There are three steps: one about the PC and the MAR, one about the MDR, and one about the PC again.",
+   "accept": [
+    "The address is sent along the address bus and the instruction comes back along the data bus."
+   ],
+   "reject": [
+    "Anything about decoding or executing. Those happen after the fetch stage."
+   ]
   },
   {
    "marks": 2,
@@ -33,18 +46,21 @@
     "The MAR holds the <b>address</b> of the memory location being read from or written to.",
     "The MDR holds the <b>data or instruction</b> that has been fetched from, or is about to be written to, memory."
    ],
-   "guide": ""
+   "guide": "1 mark for the MAR, 1 mark for the MDR.",
+   "hint": "One of them holds <b>where</b> in memory, the other holds <b>what</b> is there."
   },
   {
-   "marks": 2,
-   "q": "State <b>two</b> functions of the control unit.",
+   "marks": 3,
+   "q": "Describe what happens during the <b>decode</b> and <b>execute</b> stages of the fetch-execute cycle.",
    "ms": [
-    "Decodes instructions.",
-    "Sends control signals to other components.",
-    "Coordinates / manages the fetch-execute cycle.",
-    "Controls the flow of data inside the CPU."
+    "Decode: the control unit works out what the instruction means / decodes it.",
+    "The control unit sends control signals to other parts of the CPU.",
+    "Execute: the instruction is carried out.",
+    "e.g. the ALU does a calculation or comparison.",
+    "The result is stored in the accumulator / data is read from or written to memory."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point, up to 3. For full marks, say something about both stages.",
+   "hint": "Which part decodes the instruction? Then which part does the work, and where does the result go?"
   }
  ],
  "1.1.2": [
@@ -55,7 +71,8 @@
     "It is the number of fetch-execute cycles the CPU carries out each second.",
     "3.2 GHz is 3.2 billion cycles per second."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What does the clock speed count? And how many is \"giga\"?"
   },
   {
    "marks": 3,
@@ -65,7 +82,11 @@
     "Cache is faster to access than RAM.",
     "So the CPU has to fetch from slower RAM less often."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Think about what cache stores, how fast it is compared with RAM, and what a bigger one lets the CPU do.",
+   "reject": [
+    "\"Cache is faster\" on its own, without linking it to fetching from RAM less often."
+   ]
   },
   {
    "marks": 2,
@@ -75,7 +96,8 @@
     "Some tasks cannot be split up to run at the same time.",
     "Cores may have to wait for each other / for data from RAM."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Does every program know how to use more than one core?"
   },
   {
    "marks": 4,
@@ -85,9 +107,11 @@
     "A has more cores, so more instructions can be processed at the same time.",
     "Video editing software can make use of multiple cores.",
     "A has a larger cache, so data needs fetching from RAM less often.",
-    "B has a higher clock speed, so it would be faster at tasks that only use one core."
+    "B has a higher clock speed, so it would be faster at tasks that only use one core.",
+    "Example:<p>CPU A. It has 8 cores instead of 4, and video editing software can split its work across cores, so more instructions can be processed at the same time. CPU A also has a bigger cache (16 MB), so it has to fetch from slower RAM less often. CPU B has a higher clock speed, but that mainly helps tasks that only use one core.</p>"
    ],
-   "guide": "Max 4. Accept B if well justified."
+   "guide": "Max 4. Accept B if well justified.",
+   "hint": "Video editing can be split into lots of parts that run at the same time. Which CPU is best at that?"
   }
  ],
  "1.1.3": [
@@ -97,15 +121,25 @@
    "ms": [
     "A computer system built into a larger device, with a dedicated function."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Two key ideas: where the computer is, and how many jobs it does.",
+   "reject": [
+    "\"A small computer\" on its own."
+   ]
   },
   {
-   "marks": 2,
-   "q": "Give <b>two</b> examples of devices that contain an embedded system.",
+   "marks": 4,
+   "q": "Explain <b>two</b> differences between an embedded system and a general purpose computer.",
    "ms": [
-    "Any two, e.g. washing machine, microwave, car engine management, smart thermostat, traffic lights, fitness tracker."
+    "An embedded system does one dedicated task…",
+    "…whereas a general purpose computer can do many different tasks / run many programs.",
+    "An embedded system's program is stored in ROM and rarely changes…",
+    "…whereas users can install and change software on a general purpose computer.",
+    "An embedded system is usually smaller / cheaper / uses less power…",
+    "…than a general purpose computer."
    ],
-   "guide": "1 mark each"
+   "guide": "For each difference: 1 mark for the embedded system, 1 mark for the general purpose computer. Max 4.",
+   "hint": "Picture a microwave and a laptop. How many jobs does each one do? Can you install new software on each one?"
   },
   {
    "marks": 4,
@@ -118,7 +152,8 @@
     "Program stored in ROM and rarely changes.",
     "Very reliable."
    ],
-   "guide": "1 mark for each characteristic, 1 mark for a description, max 4"
+   "guide": "1 mark for each characteristic, 1 mark for a description, max 4",
+   "hint": "Pick two rows from the characteristics table, such as size or number of jobs, and add a little more about each."
   },
   {
    "marks": 2,
@@ -128,7 +163,8 @@
     "ROM is non-volatile, so the program is kept when the power is off.",
     "It cannot be accidentally overwritten."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Does a washing machine's program need to change? And what happens to it when the machine is unplugged?"
   }
  ],
  "1.2.1": [
