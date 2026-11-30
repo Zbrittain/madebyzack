@@ -1450,3 +1450,17 @@ p.tzone a{color:var(--gold);font-weight:600}
 .mwkey{margin:4px 0 0}
 .mwlog{margin:8px 0 0;padding-left:1.3em;font-size:.9rem;color:var(--muted)}
 .mwlog li{margin:2px 0}.mwlog b{color:var(--fg)}
+/* pet animations: stepped (pixel-crisp), slow, and off for reduced motion */
+.cc-stage .pet,.cc-item:hover .pet{transform-box:fill-box;transform-origin:50% 100%}
+.cc-stage .pa-bob,.cc-item:hover .pa-bob{animation:pa-bob 1.6s step-end infinite}
+.cc-stage .pa-slow,.cc-item:hover .pa-slow{animation:pa-bob 3.2s step-end infinite}
+.cc-stage .pa-hop,.cc-item:hover .pa-hop{animation:pa-hop 2.4s step-end infinite}
+.cc-stage .pa-float,.cc-item:hover .pa-float{animation:pa-float 2.4s step-end infinite}
+.cc-stage .pa-sway,.cc-item:hover .pa-sway{animation:pa-sway 1.4s step-end infinite}
+.cc-stage .pa-ring,.cc-item:hover .pa-ring{animation:pa-ring 2.6s step-end infinite}
+@keyframes pa-bob{0%{transform:none}50%{transform:translateY(-1px)}}
+@keyframes pa-hop{0%{transform:none}70%{transform:translateY(-1px)}75%{transform:translateY(-3px)}85%{transform:translateY(-1px)}90%{transform:none}}
+@keyframes pa-float{0%{transform:none}25%{transform:translateY(-1px)}50%{transform:translateY(-2px)}75%{transform:translateY(-1px)}}
+@keyframes pa-sway{0%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes pa-ring{0%{transform:none}80%{transform:rotate(6deg)}84%{transform:rotate(-6deg)}88%{transform:rotate(6deg)}92%{transform:rotate(-6deg)}96%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pet{animation:none!important}}
