@@ -30,5 +30,24 @@
   <p class="tryit">Try it</p>
   <p class="lead">Lossy or lossless?</p>
   <div class="sorter" data-sort data-opts="Lossy|Lossless"><ul><li data-a="Lossy" data-why="A small loss of quality won't be noticed."><icon name="image" sm>A photo to post online</li><li data-a="Lossless" data-why="Losing any data would stop it working."><icon name="code" sm>A program file</li><li data-a="Lossy" data-why="MP3 makes files much smaller."><icon name="sound" sm>Songs for a music app</li><li data-a="Lossless" data-why="Every character must come back exactly."><icon name="text" sm>An essay</li><li data-a="Lossless" data-why="The numbers must stay exactly right."><icon name="grid" sm>A spreadsheet of exam marks</li></ul></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose the type of compression, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Lossy|Lossless" data-l1="Choose the type" data-ask="Which type of compression should be used? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="small">Much smaller file size</li>
+      <li data-r="fast">Quicker to send, download or stream</li>
+      <li data-r="unnoticed">The lost detail is hard to notice</li>
+      <li data-r="exact">Nothing is lost: the original can be rebuilt exactly</li>
+      <li data-r="every">Every bit matters: losing any could break it or change its meaning</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Lossy" data-r="small fast unnoticed" data-model="Lossy, because it makes the file much smaller, so the video streams smoothly without using as much data. The small loss of quality is hard to notice on a phone screen.">A video app streaming films to phones.</li>
+      <li data-a="Lossless" data-r="exact every" data-model="Lossless, because no data is lost, so the app can be rebuilt exactly as it was. If even one bit changed, the program might not run.">An app that people download and install.</li>
+      <li data-a="Lossless" data-r="exact every" data-model="Lossless, because the scan can be rebuilt exactly. Losing even small details could hide a problem the doctor needs to see.">A hospital sending X-ray scans to a doctor.</li>
+      <li data-a="Lossy" data-r="small fast unnoticed" data-model="Lossy, because the photos become much smaller, so more of them fit on the phone and they upload faster. The lost detail is hard to notice in a holiday photo.">Sharing 200 holiday photos from a phone.</li>
+      <li data-a="Lossless" data-r="exact every" data-model="Lossless, because the text can be rebuilt exactly. Losing even one character could change a word or a number in the contract.">Emailing a signed contract to a lawyer.</li>
+    </ol>
+  </div>
+
 
 </section>
