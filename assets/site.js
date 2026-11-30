@@ -2629,3 +2629,102 @@ function mbzStepWire(box, draw) {
     reset();
   });
 })();
+
+// Binary addition: <div class="sim" data-badd data-sums="90+57|200+100"></div>. Tap bits to change the
+// numbers, then add one column at a time from the right, with carries. A carry out of the 8th column is overflow.
+(function () {
+  document.querySelectorAll("[data-badd]").forEach(function (box, n) {
+    var PV = [128, 64, 32, 16, 8, 4, 2, 1];
+    var sums = (box.getAttribute("data-sums") || "90+57|200+100").split("|").map(function (s) { return s.split("+").map(Number); });
+    var a, b, col, carry, res, carries;
+    function bits(n) { return PV.map(function (v) { return (n & v) ? 1 : 0; }); }
+    box.innerHTML =
+      '<div class="seg baddp" role="group" aria-label="Pick a sum">' + sums.map(function (s, i) {
+        return '<label><input type="radio" name="bp' + n + '" value="' + i + '"' + (i ? "" : " checked") + "><span>" + s[0] + " + " + s[1] + "</span></label>";
+      }).join("") + "</div>" +
+      '<p class="muted small">Or tap the bits in the top two rows to make your own sum.</p>' +
+      '<div class="badd" role="grid" aria-label="Binary addition"></div>' +
+      '<p class="trsay baddsay" aria-live="polite"></p>' +
+      '<div class="stepbar"><button type="button" class="stepbtn baddreset">' + mbzIcon(MBZ_AGAIN) + '<span>Start again</span></button>' +
+      '<button type="button" class="stepbtn main baddgo"><span>Next column</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var grid = box.querySelector(".badd"), say = box.querySelector(".baddsay"), go = box.querySelector(".baddgo");
+    var radios = box.querySelectorAll(".baddp input");
+    function load(x, y) { a = bits(x); b = bits(y); reset(); }
+    function reset() { col = 8; carry = 0; res = PV.map(function () { return ""; }); carries = PV.map(function () { return ""; }); carries.push(""); say.innerHTML = "Start with the right-hand column, the 1s."; go.disabled = false; draw(); }
+    function num(arr) { return arr.reduce(function (s, v, i) { return s + (v === 1 ? PV[i] : 0); }, 0); }
+    function draw() {
+      var h = '<div class="br br-pv"><span></span>' + PV.map(function (v) { return "<span>" + v + "</span>"; }).join("") + '<span class="bd"></span></div>';
+      // carries row: index 0 is the carry out of the 128s column (a 9th bit)
+      h += '<div class="br br-c"><span class="bo">' + (carries[8] ? "1" : "") + "</span>" + PV.map(function (v, i) { return "<span>" + (carries[i] || "") + "</span>"; }).join("") + '<span class="bd"></span></div>';
+      h += '<div class="br br-a"><span></span>' + a.map(function (v, i) { return '<button type="button" data-r="a" data-i="' + i + '" class="' + (i === col - 1 ? "cur" : "") + '" aria-label="Top number, ' + PV[i] + 's column, ' + v + '">' + v + "</button>"; }).join("") + '<span class="bd">' + num(a) + "</span></div>";
+      h += '<div class="br br-b"><span class="bplus">+</span>' + b.map(function (v, i) { return '<button type="button" data-r="b" data-i="' + i + '" class="' + (i === col - 1 ? "cur" : "") + '" aria-label="Bottom number, ' + PV[i] + 's column, ' + v + '">' + v + "</button>"; }).join("") + '<span class="bd">' + num(b) + "</span></div>";
+      h += '<div class="br br-r"><span class="bo">' + (col === 0 && carry ? "1" : "") + "</span>" + res.map(function (v, i) { return '<span class="' + (i === col ? "just" : "") + '">' + v + "</span>"; }).join("") + '<span class="bd">' + (col === 0 ? num(res) : "") + "</span></div>";
+      grid.innerHTML = h;
+    }
+    grid.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      var arr = t.getAttribute("data-r") === "a" ? a : b, i = +t.getAttribute("data-i");
+      arr[i] = 1 - arr[i];
+      radios.forEach(function (r) { r.checked = false; });
+      reset();
+    });
+    go.addEventListener("click", function () {
+      if (col === 0) return;
+      col--;
+      var x = a[col], y = b[col], cin = carry, s = x + y + cin;
+      res[col] = s % 2; carry = s >= 2 ? 1 : 0;
+      if (carry) carries[col === 0 ? 8 : col - 1] = "1";
+      var sumTxt = x + " + " + y + (cin ? " + 1 (carried)" : "");
+      var rule = s === 0 ? "0" : s === 1 ? "1" : s === 2 ? "10 in binary: write 0, carry 1" : "11 in binary: write 1, carry 1";
+      var msg = "<b>" + PV[col] + "s column:</b> " + sumTxt + " = " + s + ", which is " + rule + ".";
+      if (s < 2) msg = "<b>" + PV[col] + "s column:</b> " + sumTxt + " = " + rule + ".";
+      if (col === 0) {
+        var real = num(a) + num(b);
+        go.disabled = true;
+        if (carry) msg += ' <span class="baddover"><b>Overflow!</b> ' + num(a) + " + " + num(b) + " = " + real + ", which is more than 255. It needs 9 bits, so the carry is lost and the 8 bits show " + num(res) + ".</span>";
+        else msg += " <b>Done.</b> " + num(a) + " + " + num(b) + " = " + real + ". Check it: the answer in binary is " + res.join("") + ".";
+      }
+      say.innerHTML = msg;
+      draw();
+    });
+    box.querySelector(".baddreset").addEventListener("click", reset);
+    box.querySelector(".baddp").addEventListener("change", function () {
+      var c = box.querySelector(".baddp input:checked"); if (c) { var s = sums[+c.value]; load(s[0], s[1]); }
+    });
+    load(sums[0][0], sums[0][1]);
+  });
+})();
+
+// Character codes: <div class="sim" data-chars data-text="Hi!"></div>. Type text; see each character's
+// code and binary, and the total bits for 8-bit ASCII or Unicode.
+(function () {
+  document.querySelectorAll("[data-chars]").forEach(function (box, n) {
+    box.innerHTML =
+      '<label class="spdl" for="chx' + n + '">Type some text</label>' +
+      '<input id="chx' + n + '" class="crkin chin" maxlength="12" autocomplete="off" spellcheck="false" value="' + mbzEsc(box.getAttribute("data-text") || "Hi!") + '">' +
+      '<div class="spdrow"><span class="spdl">Character set</span><div class="seg chset" role="radiogroup">' +
+      '<label><input type="radio" name="chs' + n + '" value="8" checked><span>ASCII (8 bits)</span></label>' +
+      '<label><input type="radio" name="chs' + n + '" value="32"><span>Unicode (32 bits)</span></label></div></div>' +
+      '<div class="tblwrap"><table class="tbl chtab"><thead><tr><th>Character</th><th>Code</th><th>Binary</th></tr></thead><tbody></tbody></table></div>' +
+      '<p class="trsay chsay" aria-live="polite"></p>';
+    var inp = box.querySelector(".chin"), body = box.querySelector(".chtab tbody"), say = box.querySelector(".chsay");
+    function draw() {
+      var bitsPer = +box.querySelector(".chset input:checked").value;
+      var chars = Array.from(inp.value), bad = [];
+      body.innerHTML = chars.map(function (c) {
+        var code = c.codePointAt(0), bin;
+        if (bitsPer === 8 && code > 127) { bad.push(c); bin = '<span class="chbad">Not in ASCII</span>'; }
+        else { bin = code.toString(2); while (bin.length < bitsPer) bin = "0" + bin; bin = '<span class="mono">' + (bitsPer === 32 ? bin.replace(/(\d{8})(?=\d)/g, "$1 ") : bin) + "</span>"; }
+        return "<tr><td class=\"mono chc\">" + (c === " " ? "<i>space</i>" : mbzEsc(c)) + "</td><td>" + code + "</td><td>" + bin + "</td></tr>";
+      }).join("");
+      var t = chars.length * bitsPer;
+      if (!chars.length) { say.innerHTML = "Type something to see its codes."; return; }
+      say.innerHTML = bad.length ? "<b>" + bad.join(" ") + "</b> " + (bad.length > 1 ? "aren't" : "isn't") + " in ASCII. Switch to Unicode, which has a code for every language and emoji, but uses more bits." :
+        "<b>" + chars.length + " characters × " + bitsPer + " bits = " + t + " bits</b>, which is " + t / 8 + " bytes." +
+        (bitsPer === 8 ? " Codes are in order, so if A is 65, B is 66." : " That's 4 times the size of ASCII, but Unicode can show every language.");
+    }
+    box.addEventListener("input", draw);
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();

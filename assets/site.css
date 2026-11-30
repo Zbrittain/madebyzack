@@ -1227,3 +1227,23 @@ h1{overflow-wrap:break-word}
 @media (max-width:480px){:root[data-size="4"] .topbar,:root[data-size="5"] .topbar{gap:6px}:root[data-size="4"] .tools,:root[data-size="5"] .tools{gap:4px}:root[data-size="4"] .mainnav a,:root[data-size="5"] .mainnav a{padding:8px 6px;font-size:16px}:root[data-size="4"] .inner,:root[data-size="5"] .inner{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right))}}
 /* Tiny screens with big text: let rows wrap instead of spilling off the side */
 @media (max-width:360px){h1{font-size:1.4rem}.h1i{gap:10px}.h1i .ib.lg{display:none}.stepbar{flex-wrap:wrap}.stepbar .stepbtn{flex:1 1 auto;justify-content:center;padding:0 12px}span.mono,.mailx .hs,h2{overflow-wrap:anywhere}.chainbox{min-width:0;overflow-wrap:anywhere}}
+/* Binary addition */
+.badd{display:flex;flex-direction:column;gap:4px;margin:10px 0;max-width:460px;font-family:var(--f-mono)}
+.badd .br{display:grid;grid-template-columns:repeat(9,1fr) 2.6em;gap:3px;align-items:center;text-align:center}
+.badd .br > *{min-width:0}
+.badd .br-pv{font-size:.72rem;color:var(--muted)}
+.badd .br-c{font-size:.85rem;color:var(--k-quiz);font-weight:700;min-height:1.2em}
+.badd .br-a button,.badd .br-b button{font:inherit;font-size:1.15rem;aspect-ratio:1;min-width:0;padding:0;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.badd button.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.badd .br-b{border-bottom:2px solid var(--fg);padding-bottom:6px}
+.badd .bplus{font-size:1.2rem;font-weight:700}
+.badd .br-r span{font-size:1.15rem;font-weight:700;min-height:1.6em;display:flex;align-items:center;justify-content:center}
+.badd .br-r span.just{background:var(--accent-soft);border-radius:8px;color:var(--accent)}
+.badd .bo{color:var(--bad);font-weight:700}
+.badd .bd{font-size:.8rem;color:var(--muted);text-align:right}
+.baddover{display:block;margin-top:6px;color:var(--bad)}
+.baddp{margin-bottom:6px}
+/* Character codes */
+.chtab{min-width:0;font-size:.9rem}
+.chtab .chc{font-size:1.1rem;font-weight:700}
+.chbad{color:var(--bad);font-weight:600}
