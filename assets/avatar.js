@@ -131,11 +131,19 @@
     boss:()=>{rows([[-4,1,11,20]],"#6a3d9a");rect(11,0,10,1,"#e6b23c");px(15,0,"#8fdcef");px(16,0,"#8fdcef");rect(8,2,16,1,"#4e2a78");pts([[12,-3],[12,-2]],"#8a5cc0")},
     crown:()=>{rows([[-1,-1,9,9],[-1,-1,15,16],[-1,-1,22,22],[0,0,9,10],[0,0,14,17],[0,0,21,22],[1,3,9,22]],"#e6b23c");rect(9,3,14,1,"#b5841c");rect(15,1,2,2,ac)}
    })[s.hat]?.();
+   const body=paintOut(true);
+   G=Array.from({length:H},()=>Array(W).fill(null));
    drawPet(s.pet,ac);
+   const pet=paintOut(false);
+   return body+(pet?'<g class="pet'+(PET_ANIM[s.pet]?" pa-"+PET_ANIM[s.pet]:"")+'">'+pet+"</g>":"");
+  }
+  // The dearer pets get a small, slow animation (only on the big character view)
+  const PET_ANIM={axo:"bob",raccoon:"bob",sloth:"slow",capy:"bob",goose:"bob",banana:"ring",pork:"ring",penguin:"sway",dino:"hop",hamster:"hop",chicken:"hop",ghost:"float",dragon:"float"};
+  function paintOut(shadow){
    /* outline + shadow */
    const out=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!G[y][x]&&((G[y-1]&&G[y-1][x])||(G[y+1]&&G[y+1][x])||G[y][x-1]||G[y][x+1]))out.push([x,y]);
    for(const [x,y] of out)G[y][x]=OUT;
-   for(let x=9;x<=22;x++)if(!G[36][x])G[36][x]="rgba(0,0,0,.13)";
+   if(shadow)for(let x=9;x<=22;x++)if(!G[36][x])G[36][x]="rgba(0,0,0,.13)";
    let o="";for(let y=0;y<H;y++){let x=0;while(x<W){const c=G[y][x];if(!c){x++;continue}let e=x;while(e+1<W&&G[y][e+1]===c)e++;o+=`<rect x="${x}" y="${y}" width="${e-x+1}" height="1" fill="${c}"/>`;x=e+1}}
    return o;
   }

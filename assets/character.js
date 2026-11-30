@@ -9,7 +9,7 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   var look = Object.assign(clone(A.START), clone((user && user.look) || {}));
   if (look.hair === "hijab") { look.hair = "short"; look.hat = "hijab"; }   // the hijab moved to head coverings
-  var saved = clone(look), step = 0, zoomOut = false, busy = false;
+  var saved = clone(look), step = 0, zoomIn = false, busy = false;
   var P = A.pal;
   var STEPS = [
     { k: "head", name: "Head", intro: "Your face and hair. Everything here is free.", view: "head", groups: [
@@ -101,9 +101,9 @@
       return '<li' + (x[0] === "cc-teacher" ? ' id="cc-teachlink" hidden' : "") + '><a href="#' + x[0] + '"><span>' + x[1] + "</span></a></li>";
     }).join("") + "</ol></nav>" +
     '<div class="cc-main" id="maker"><section class="cc-card cc-stagecard" aria-label="Your character">' +
-    '<div class="cc-stage"><svg id="cc-big" role="img" aria-label="Your character" shape-rendering="crispEdges"></svg></div>' +
+    '<div class="cc-stage"><svg id="cc-big" role="img" aria-label="Your character" shape-rendering="crispEdges"></svg>' +
+    '<button type="button" class="cc-mag" id="cc-zoom" aria-pressed="false">' + ico("zoom") + '<span class="sr">Zoom in on the face</span></button></div>' +
     '<p class="cc-zoomnote" id="cc-zoomnote"></p><p class="cc-nick" id="cc-nick"></p>' +
-    '<div class="cc-btns"><button type="button" class="btn ghost" id="cc-zoom">' + ico("zoom") + '<span>Whole body</span></button></div>' +
     '<div class="cc-tryon" id="cc-tryon" hidden></div><p class="cc-msg" id="cc-msg" role="status"></p></section>' +
     '<section class="cc-card" aria-label="Steps"><nav class="cc-steps" id="cc-steps" aria-label="Steps"></nav><div id="cc-panel"></div>' +
     '<div class="cc-stepnav"><button type="button" class="btn ghost" id="cc-back">Back</button><button type="button" class="btn" id="cc-next">Next</button></div></section></div>' +
@@ -118,10 +118,10 @@
 
   // ---- the character -----------------------------------------------------------------
   function renderStage() {
-    var v = STEPS[step].view === "head" && !zoomOut;
+    var v = zoomIn;
     var b = $("cc-big"); b.setAttribute("viewBox", v ? A.CROP.head : A.CROP.full); b.innerHTML = A.draw(look);
-    $("cc-zoom").hidden = STEPS[step].view !== "head";
-    $("cc-zoom").querySelector("span").textContent = v ? "Whole body" : "Zoom to face";
+    $("cc-zoom").setAttribute("aria-pressed", v); $("cc-zoom").title = v ? "Show the whole body" : "Zoom in on the face";
+    $("cc-zoom").querySelector("span").textContent = $("cc-zoom").title;
     $("cc-zoomnote").textContent = v ? "Zoomed in on your face" : "";
     var pb = signed && user.pin && badge(user.pin);
     $("cc-nick").innerHTML = (signed ? '<span' + (earned("star") ? ' class="cc-gold"' : "") + ">" + esc(user.nick) + "</span>" : "Your character") +
@@ -197,7 +197,7 @@
     $("cc-panel").innerHTML = h;
     $("cc-rand").onclick = surprise;
     $("cc-panel").querySelectorAll("[data-o]").forEach(function (b) {
-      b.onclick = function () { var o = OUTFITS.filter(function (x) { return x[0] === b.getAttribute("data-o"); })[0]; Object.assign(look, o[1]); zoomOut = true; all(); };
+      b.onclick = function () { var o = OUTFITS.filter(function (x) { return x[0] === b.getAttribute("data-o"); })[0]; Object.assign(look, o[1]); zoomIn = false; all(); };
     });
     $("cc-panel").querySelectorAll("[data-k]").forEach(function (b) {
       b.onclick = function () {
@@ -223,7 +223,7 @@
     });
     $("cc-shop").innerHTML = h;
     $("cc-shop").querySelectorAll("[data-wk]").forEach(function (b) {
-      b.onclick = function () { look[b.getAttribute("data-wk")] = b.getAttribute("data-v"); zoomOut = true; all(); };
+      b.onclick = function () { look[b.getAttribute("data-wk")] = b.getAttribute("data-v"); zoomIn = false; all(); };
     });
     $("cc-shop").querySelectorAll("[data-bk]").forEach(function (b) {
       b.onclick = function () {
@@ -234,14 +234,14 @@
         A.call("POST", "/buy", { key: key, id: id }).then(function (r) {
           busy = false;
           if (r.error) { say(apiError(r)); return; }
-          user = r.user; look[key] = id; zoomOut = true; all();
+          user = r.user; look[key] = id; zoomIn = false; all();
           A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " Brittcoins left");
         }, function () { busy = false; say(apiError({})); });
       };
     });
     $("cc-shop").querySelectorAll("[data-sk]").forEach(function (b) {
       b.onclick = function () {
-        look[b.getAttribute("data-sk")] = b.getAttribute("data-v"); zoomOut = true; all();
+        look[b.getAttribute("data-sk")] = b.getAttribute("data-v"); zoomIn = false; all();
         if (window.innerWidth < 820) $("cc-big").scrollIntoView({ behavior: "smooth", block: "center" });
       };
     });
@@ -265,8 +265,8 @@
       renderBadges(); if (again) { again = false; autosave(); }
     }, function () { saving = false; say(apiError({})); });
   }
-  function go(i) { step = Math.max(0, Math.min(STEPS.length - 1, i)); zoomOut = false; renderSteps(); all(); }
-  $("cc-zoom").onclick = function () { zoomOut = !zoomOut; renderStage(); };
+  function go(i) { step = Math.max(0, Math.min(STEPS.length - 1, i)); renderSteps(); all(); }
+  $("cc-zoom").onclick = function () { zoomIn = !zoomIn; renderStage(); };
   $("cc-back").onclick = function () { go(step - 1); };
   $("cc-next").onclick = function () {
     if (step < STEPS.length - 1) { go(step + 1); window.scrollTo({ top: root.offsetTop, behavior: "smooth" }); return; }
