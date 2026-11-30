@@ -185,7 +185,7 @@
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
-    signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Unlock teacher tools on the Sign in page.",
+    signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Use the teacher sign-in.",
     no_players: "Wait for at least one player to join.", no_questions: "Pick at least one topic."
   };
   function errText(e) { return ERR[e] || "Something went wrong. Try again."; }
@@ -363,14 +363,14 @@
 
     function blocked(msg, link) {
       draw('<h1>Host Bug Hunt</h1><div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">' + esc(msg) + "</p>" +
-        (link ? '<a class="gbtn" href="/account/">Go to Sign in</a>' : "") + "</div>");
+        (link ? '<a class="gbtn" href="/account/?teacher">Teacher sign-in</a>' : "") + "</div>");
     }
     if (!API) { blocked("Live games need the sign-in server, which isn't switched on yet."); return; }
-    if (!token()) { blocked("Sign in first, then unlock teacher tools with the teacher code.", true); return; }
+    if (!token()) { blocked("Sign in as a teacher first.", true); return; }
     call("/me", null, "GET").then(function (r) {
       if (r._status !== 200) { blocked("Please sign in again.", true); return; }
       user = r.user; put("mbz-user", r.user);
-      if (user.role !== "teacher") { blocked("Unlock teacher tools first: on the Sign in page, open \"I'm a teacher\" and type the teacher code.", true); return; }
+      if (user.role !== "teacher") { blocked("This account isn't set up as a teacher. Sign out, then use the teacher sign-in.", true); return; }
       var saved = get("mbz-hosting");
       if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
       else setupScreen();
