@@ -11,6 +11,12 @@
 //   GET    /me        (Authorization: Bearer <token>)                  -> {user}
 //   POST   /nickname  (Authorization)                                   -> {user} with a new nickname
 //   DELETE /me        (Authorization)                                   -> deletes everything we hold
+//   POST   /xp        {kind: page|exam|game|secret, ...}                   -> {user, gained, badges}
+//   POST   /look      {look}   save the character                         -> {user, badges}
+//   POST   /buy       {key, id}  spend XP on an item                      -> {user}
+//   POST   /pin       {badge}  the badge shown next to your nickname       -> {user}
+//   POST   /gifts/open         open gifts from a teacher                   -> {user, opened, badges}
+//   POST   /gift      {nick, badge}  teachers only: give a badge          -> {given}
 //
 // Teachers use the teacher sign-in (/account/?teacher), which sends
 // {teacher: true} and asks Google for the email address too. The email is
@@ -21,6 +27,7 @@
 // accessories) and avatar sit on the same record. They hold no personal data.
 import crypto from "node:crypto";
 import { gameRoute, GameProblem } from "./games.mjs";
+import * as R from "./rewards.mjs";
 
 const DAY = 86400;
 export const KEEP_DAYS = 365;          // a record unused for a year deletes itself
@@ -131,7 +138,7 @@ export function isTeacherEmail(email) {
 // ---- the handler -------------------------------------------------------------
 // deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
 export function makeHandler(deps) {
-  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student" });
+  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...R.profile(item) });
   return async function handler(event) {
     try {
       const method = event.requestContext?.http?.method || "GET";
@@ -153,13 +160,17 @@ export function makeHandler(deps) {
         const isNew = !item;
         item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
         if (body.teacher) item.role = "teacher";
+        R.touchDay(item);
+        const badges = R.checkBadges(item);
         await deps.db.put(item);
-        return reply(200, { token: makeSession(keys, uid), user: publicUser(item), isNew });
+        return reply(200, { token: makeSession(keys, uid), user: publicUser(item), isNew, badges });
       }
       if (path === "/me" && method === "GET") {
         const item = await deps.db.get(readSession(keys, auth));
         if (!item) throw new Problem(401, "signed_out");
-        return reply(200, { user: publicUser(item) });
+        const before = item.day, gained = R.touchDay(item), badges = R.checkBadges(item);
+        if (before !== item.day || badges.length) await deps.db.put(item);
+        return reply(200, { user: publicUser(item), gained, badges });
       }
       if (path === "/nickname" && method === "POST") {
         const uid = readSession(keys, auth);
@@ -173,13 +184,38 @@ export function makeHandler(deps) {
         await deps.db.remove(readSession(keys, auth));
         return reply(200, { deleted: true });
       }
+      if (method === "POST" && ["/xp", "/look", "/buy", "/pin", "/gifts/open", "/gift"].includes(path)) {
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (path === "/gift") {   // a teacher gives a student a badge, by nickname
+          if (item.role !== "teacher") throw new Problem(403, "not_teacher");
+          const nick = String(body.nick || "").trim().replace(/\s+/g, " ");
+          if (!nick || nick.length > 60) throw new Problem(400, "bad_request");
+          const found = await deps.db.findByNick(nick);
+          if (!found.length) throw new Problem(404, "no_student");
+          if (found.length > 1) throw new Problem(409, "many_students");
+          const target = found[0];
+          R.addGift(target, body.badge);
+          await deps.db.put(target);
+          return reply(200, { given: true, nick: target.nick });
+        }
+        let gained = R.touchDay(item), opened;
+        if (path === "/xp") gained += R.award(item, body);
+        if (path === "/look") { item.look = R.cleanLook(item, body.look); item.saved = 1; }
+        if (path === "/buy") R.buy(item, String(body.key || ""), String(body.id || ""));
+        if (path === "/pin") R.pin(item, body.badge);
+        if (path === "/gifts/open") opened = R.openGifts(item);
+        const badges = R.checkBadges(item);
+        await deps.db.put(item);
+        return reply(200, { user: publicUser(item), gained, badges, opened });
+      }
       if (path.startsWith("/game/") && deps.games) {   // live quiz games, see games.mjs
         const uid = readSession(keys, auth);
         return reply(200, await gameRoute({ method, path, body, uid, keys, users: deps.db, games: deps.games }));
       }
       throw new Problem(404, "not_found");
     } catch (err) {
-      if (err instanceof Problem || err instanceof GameProblem) return reply(err.status, { error: err.code });
+      if (err instanceof Problem || err instanceof GameProblem || err instanceof R.RewardProblem) return reply(err.status, { error: err.code });
       console.error("error", err && err.name, err && err.message);   // never log tokens or bodies
       return reply(500, { error: "server" });
     }
@@ -191,7 +227,7 @@ let realHandler;
 export async function handler(event) {
   if (!realHandler) {
     const { DynamoDBClient } = await import("@aws-sdk/client-dynamodb");
-    const { DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand, UpdateCommand, QueryCommand } = await import("@aws-sdk/lib-dynamodb");
+    const { DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand, UpdateCommand, QueryCommand, ScanCommand } = await import("@aws-sdk/lib-dynamodb");
     const { SSMClient, GetParameterCommand } = await import("@aws-sdk/client-ssm");
     const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}));
     const TableName = process.env.TABLE;
@@ -209,6 +245,14 @@ export async function handler(event) {
         get: async (uid) => (await doc.send(new GetCommand({ TableName, Key: { uid } }))).Item,
         put: async (item) => doc.send(new PutCommand({ TableName, Item: item })),
         remove: async (uid) => doc.send(new DeleteCommand({ TableName, Key: { uid } })),
+        findByNick: async (nick) => {   // small table, so a filtered scan is fine
+          const out = []; let start;
+          do {
+            const r = await doc.send(new ScanCommand({ TableName, FilterExpression: "nick = :n", ExpressionAttributeValues: { ":n": nick }, ExclusiveStartKey: start }));
+            out.push(...r.Items); start = r.LastEvaluatedKey;
+          } while (start);
+          return out;
+        },
       },
       games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });

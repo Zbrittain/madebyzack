@@ -279,6 +279,8 @@
       } else if (s.phase === "done") {
         put("mbz-game", null);
         stopPolling();
+        // XP for finishing a game (avatar.js passes it to the sign-in API)
+        try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: mine.right || 0, total: s.nq || 0, win: !!s.win, practice: !!s.practice } })); } catch (e) {}
         var review = (s.review || []).map(function (r) {
           return "<li class=\"gcard\"><b>" + esc(r.q) + "</b><br>Answer: " + esc(r.a) + '<br><span class="gm">' + esc(r.why) + "</span><br>" + subLink(r.t) + "</li>";
         }).join("");

@@ -1,0 +1,243 @@
+/* Pixel characters, XP and badges for signed-in students.
+   Draws each character from a few rules (no image files), shows your face and XP
+   in the top right, and tells the sign-in API when you earn XP:
+   reading a topic page, opening exam mark schemes, finishing a Bug Hunt game. */
+(function () {
+  "use strict";
+  const SKIN=["#fbe3d2","#f1cdb1","#e2ad86","#cf9670","#b07a52","#8a5636","#6c4128","#4f2f1f"];
+  const HAIRC=["#231c1a","#4a2f22","#7a4a2c","#c4622d","#e1b862","#a3a3a3","#4f78c4","#d97aa6"];
+  const TOPC=["#2f7d74","#2c4a7a","#5d9fd0","#4f8f5a","#d9a93a","#e07a5f","#7b5ea7","#5a616b"];
+  const BOTC=["#2c3a55","#3a3f47","#4a6fa5","#a8946a"];
+  const SHOEC=["#f1eee6","#24262b","#c2443a","#2c4a7a"];
+  const OUT="#2b2433", WHITE="#f7f5ef", D="#2a2230";
+  const CROP={head:"4 0 24 23",eyes:"8 10 16 7",mouth:"10 14 12 7",body:"5 19 22 17",legs:"8 28 16 8",pet:"29 22 13 14",full:"0 0 42 37"};
+  function shade(hex,amt){const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,v));return "#"+((1<<24)+(c((n>>16)+amt)<<16)+(c((n>>8&255)+amt)<<8)+c((n&255)+amt)).toString(16).slice(1)}
+  function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const f=s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return "#"+((1<<24)+(f(16)<<16)+(f(8)<<8)+f(0)).toString(16).slice(1)}
+  
+  /* ---------- pixel engine: 42 x 37 grid, chunky head, y offset 3 ---------- */
+  const W=42,H=37,OFF=3;let G;
+  function px(x,y,c){y+=OFF;if(x>=0&&x<W&&y>=0&&y<H&&c)G[y][x]=c}
+  function get(x,y){y+=OFF;return (x>=0&&x<W&&y>=0&&y<H)?G[y][x]:null}
+  function rect(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)}
+  function rows(spec,c){for(const [y0,y1,x0,x1] of spec)rect(x0,y0,x1-x0+1,y1-y0+1,c)}
+  function pts(list,c){for(const [x,y] of list)px(x,y,c)}
+  function sprite(lines,x0,y0,pal){lines.forEach((l,j)=>[...l].forEach((ch,i)=>{if(ch!==".")px(x0+i,y0+j,pal[ch])}))}
+  const HEAD=[[3,3,11,20],[4,4,9,22],[5,15,8,23],[16,16,9,22],[17,17,11,20]];
+  const SHORT=[[1,1,10,21],[2,2,8,23],[3,5,7,24],[6,9,7,8],[6,9,23,24],[6,6,10,13]];
+  
+  function draw(s){
+   G=Array.from({length:H},()=>Array(W).fill(null));
+   const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC], tc=TOPC[s.topC], bc=BOTC[s.botC], shc=SHOEC[s.shoeC], ac=TOPC[s.accC];
+   const con=s.top==="goldcape"?"#e6b23c":(s.topC===4?TOPC[1]:TOPC[4]); // contrast for ties, badges, numbers
+   const hij=s.hair==="hijab", t=s.top==="goldcape"?"cape":(s.top==="circuit"||s.top==="gatetee")?"tee":s.top;
+   /* back layers */
+   if(t==="cape") rows([[19,19,9,22],[20,30,8,23]],shade(con,-25));
+   if(s.hair==="long") rows([[3,24,6,25]],hc);
+   if(s.hair==="pony") rows([[4,6,24,27],[7,17,26,28]],hc);
+   if(hij) rows([[0,0,11,20],[1,1,9,22],[2,2,7,24],[3,17,6,25]],hc);
+   /* legs and shoes */
+   if(s.bottom==="trousers"){rect(11,27,4,3,bc);rect(17,27,4,3,bc);rect(15,27,2,1,bc)}
+   if(s.bottom==="shorts"){rect(11,27,10,2,bc);rect(15,28,2,1,null);rect(11,29,4,1,sk);rect(17,29,4,1,sk);G[28+OFF][15]=null;G[28+OFF][16]=null}
+   if(s.bottom==="skirt"){rows([[27,28,9,22]],bc);rect(11,29,4,1,sk);rect(17,29,4,1,sk)}
+   const feet=c=>{rect(10,30,5,2,c);rect(17,30,5,2,c)};
+   const sole=c=>{rect(10,31,5,1,c);rect(17,31,5,1,c)};
+   if(s.shoes==="trainers"){feet(shc);sole(shc===SHOEC[0]?"#c9c4b8":WHITE)}
+   if(s.shoes==="school"){feet(shc);sole(shade(shc,-35));pts([[11,30],[18,30]],shade(shc,70))}
+   if(s.shoes==="boots"){rect(11,29,4,1,shc);rect(17,29,4,1,shc);feet(shc);sole(shade(shc,-45))}
+   /* arms */
+   const shirtC=t==="shirt"?WHITE:t==="lab"?WHITE:tc;
+   const longArm=["hoodie","jumper","shirt","blazer","jacket","lab","cape"].includes(t);
+   if(longArm){rect(7,20,3,6,shirtC);rect(22,20,3,6,shirtC);if(!["lab","shirt"].includes(t)){rect(7,25,3,1,shade(tc,-30));rect(22,25,3,1,shade(tc,-30))}}
+   else{rect(7,20,3,2,tc);rect(22,20,3,2,tc);rect(7,22,3,4,sk);rect(22,22,3,4,sk)}
+   rect(7,26,3,1,sk);rect(22,26,3,1,sk);
+   /* torso */
+   rect(14,18,4,1,skd);
+   if(t==="hoodie") rows([[18,18,10,13],[18,18,18,21]],shade(tc,-35));
+   rows([[19,19,11,20],[20,26,10,21]],t==="shirt"?WHITE:tc);
+   const collar=()=>rows([[19,19,14,17],[20,20,15,16]],sk);
+   if(t==="tee"||t==="stripy"||t==="football") collar();
+   if(s.top==="circuit"){const g="#9be0a6";rect(11,21,4,1,g);rect(14,22,1,2,g);rect(14,23,5,1,g);rect(18,24,1,2,g);rect(12,25,4,1,g);pts([[11,22],[18,21],[20,25],[12,24]],"#e6b23c")}
+   if(s.top==="gatetee"){const w=WHITE;rect(13,21,3,1,w);rect(13,25,3,1,w);rect(13,22,1,3,w);pts([[16,21],[17,22],[17,23],[17,24],[16,25]],w);rect(11,22,2,1,w);rect(11,24,2,1,w);rect(18,23,2,1,w)}
+   if(t==="stripy") for(const y of [21,23,25]) for(let x=10;x<=21;x++) px(x,y,WHITE);
+   if(t==="football"){for(let y=20;y<=26;y++){px(10,y,WHITE);px(21,y,WHITE)}pts([[14,21],[15,21],[16,21],[17,21],[17,22],[16,23],[16,24],[15,25]],WHITE)}
+   if(t==="hoodie"){rect(13,23,6,2,shade(tc,-28));pts([[14,20],[14,21],[17,20],[17,21]],WHITE)}
+   if(t==="jumper"){rect(13,19,6,1,shade(tc,-30));rect(10,26,12,1,shade(tc,-30))}
+   if(t==="shirt"){pts([[13,19],[14,20],[18,19],[17,20]],"#dcd8cc");rows([[19,19,15,16],[20,24,15,16]],tc);px(15,25,tc);px(16,25,tc)}
+   if(t==="blazer"){rows([[19,19,13,18],[20,20,14,17],[21,21,15,16]],WHITE);rows([[20,23,15,16]],con);pts([[13,20],[14,21],[18,20],[17,21]],shade(tc,-35));rect(11,22,2,2,con)}
+   if(t==="jacket"){collar();for(let y=20;y<=26;y++)px(16,y,shade(tc,-55));pts([[13,19],[18,19]],shade(tc,-35))}
+   if(t==="lab"){collar();rows([[19,26,10,14],[19,26,17,21]],WHITE);for(let y=19;y<=26;y++){px(14,y,"#d8d6cf");px(17,y,"#d8d6cf")}rect(18,22,2,2,"#d8d6cf")}
+   if(t==="cape"){collar();pts([[15,22],[16,22],[14,23],[15,23],[16,23],[17,23],[15,24],[16,24]],con);rect(10,19,2,2,shade(con,-25));rect(20,19,2,2,shade(con,-25))}
+   /* head */
+   if(!hij){rect(7,10,1,3,sk);rect(24,10,1,3,sk);px(7,11,skd);px(24,11,skd);
+    if(s.feat.includes("aid"))pts([[6,9],[6,10],[6,11],[7,9]],"#6f8597")}
+   rows(HEAD,sk);
+   if(s.feat.includes("cheeks")){rect(9,13,2,1,mix(sk,"#e86a7a",.4));rect(21,13,2,1,mix(sk,"#e86a7a",.4))}
+   if(s.feat.includes("freckles"))pts([[10,14],[12,14],[11,15],[19,14],[21,14],[20,15]],shade(sk,-55));
+   // brows follow hair colour, nose is fixed
+   const bcol=hij?"#3a2a22":shade(hc,-20);
+   rect(11,8,2,1,bcol);rect(19,8,2,1,bcol);
+   rect(15,13,2,1,shade(sk,-32));
+   // eyes: left at x11, right mirrored at x20
+   const EY={bright:[[0,0,"D"],[1,0,"D"],[0,1,"D"],[1,1,"D"],[0,2,"D"],[1,2,"D"],[0,0,"W"]],
+    round:[[0,1,"W"],[1,1,"D"],[0,2,"D"],[1,2,"D"]],
+    happy:[[0,1,"D"],[1,1,"D"],[-1,2,"D"],[2,2,"D"]],
+    calm:[[-1,1,"D"],[0,2,"D"],[1,2,"D"],[2,1,"D"]]}[s.eyes];
+   const E={D,W:WHITE};
+   for(const [dx,dy,c] of EY){px(11+dx,10+dy,E[c]);px(20-dx,10+dy,E[c])}
+   // mouth
+   if(s.mouth==="smile")pts([[14,14],[15,15],[16,15],[17,14]],D);
+   if(s.mouth==="big"){pts([[13,14],[18,14]],D);rect(14,14,4,1,WHITE);rect(14,15,4,1,D)}
+   if(s.mouth==="calm")rect(14,15,4,1,D);
+   if(s.mouth==="oh")rect(15,14,2,2,D);
+   /* front hair */
+   const hl=shade(hc,45);
+   if(hij){rows([[1,3,8,23],[4,5,7,9],[4,5,22,24],[6,17,6,8],[6,17,23,25]],hc);pts([[10,2],[11,1],[21,3],[7,12],[24,14]],shade(hc,-28))}
+   else ({
+    short:()=>{rows(SHORT,hc);pts([[12,2],[13,2]],hl)},
+    spiky:()=>{rows([[0,0,10,10],[0,0,14,14],[0,0,18,18],[0,0,22,22],[1,1,9,11],[1,1,13,15],[1,1,17,19],[1,1,21,23],[2,5,7,24],[6,8,7,8],[6,8,23,24],[6,6,12,12],[6,6,17,17]],hc);pts([[12,3],[13,3]],hl)},
+    curly:()=>{rows([[0,1,10,21],[1,2,8,23],[2,6,6,25],[7,12,6,8],[7,12,23,25],[7,7,11,11],[7,7,15,16],[7,7,20,20]],hc);pts([[9,3],[13,1],[17,4],[21,2],[7,9],[24,11],[11,5],[19,6]],shade(hc,-35))},
+    buzz:()=>rows([[2,2,11,20],[3,3,9,22],[4,4,8,23],[5,6,8,8],[5,6,23,23]],mix(hc,sk,.4)),
+    long:()=>{rows(SHORT,hc);rows([[6,16,7,8],[6,16,23,24]],hc);pts([[12,2],[13,2]],hl)},
+    pony:()=>{rows(SHORT,hc);pts([[25,5],[25,6]],TOPC[5]);pts([[12,2],[13,2]],hl)},
+    bun:()=>{rows(SHORT,hc);rows([[-2,-2,14,17],[-1,0,13,18]],hc);pts([[12,2],[13,2]],hl)},
+    braids:()=>{rows(SHORT,hc);pts([[15,1],[15,2],[16,2],[15,3]],shade(hc,-40));for(let y=10;y<=22;y++){const c=y%2?hc:shade(hc,-30);px(6,y,c);px(7,y,c);px(24,y,c);px(25,y,c)}rect(6,23,2,1,TOPC[5]);rect(24,23,2,1,TOPC[5])}
+   })[s.hair]();
+   /* glasses (dark frames around the eyes) */
+   const frame=(x,round)=>{for(let i=0;i<4;i++)for(let j=0;j<5;j++){const edge=i===0||j===0||i===3||j===4;const corner=(i===0||i===3)&&(j===0||j===4);if(edge&&!(round&&corner))px(x+i,9+j,s.glasses==="gold"?"#e6b23c":D)}};
+   if(s.glasses!=="none"){const r=s.glasses!=="square";frame(10,r);frame(18,r);rect(14,10,4,1,s.glasses==="gold"?"#e6b23c":D)}
+   /* gadgets and hats */
+   if(s.gadget==="shades"){rect(10,10,4,3,"#30303c");rect(18,10,4,3,"#30303c");rect(14,10,4,1,D);pts([[11,10],[19,10]],"#7a7a92")}
+   if(s.gadget==="halo"){rows([[-3,-3,11,20],[-1,-1,11,20]],"#e6b23c");pts([[10,-2],[21,-2]],"#e6b23c")}
+   if(s.gadget==="visor"){rect(9,9,14,4,ac);pts([[11,10],[13,10],[18,10],[20,10]],shade(ac,95))}
+   if(s.gadget==="phones"){const b=shade(ac,-45);rect(10,0,12,1,b);pts([[8,1],[9,1],[22,1],[23,1]],b);rect(7,2,1,6,b);rect(24,2,1,6,b);rect(5,8,3,6,ac);rect(24,8,3,6,ac)}
+   ({beanie:()=>{rows([[-1,-1,12,19],[0,0,10,21],[1,4,8,23]],ac);rect(7,5,18,1,shade(ac,-35));rect(15,-3,2,2,WHITE);for(let x=10;x<=22;x+=2)px(x,3,shade(ac,-18))},
+    cap:()=>{rows([[0,0,11,20],[1,1,9,22],[2,4,8,23]],ac);rect(8,5,21,1,shade(ac,-35));px(15,0,shade(ac,-35))},
+    grad:()=>{rect(9,2,14,3,"#2b2f36");rows([[0,0,7,24],[1,1,5,26]],"#3a404a");pts([[16,0],[26,2],[26,3],[26,4],[26,5]],"#e6b23c")},
+    wizard:()=>{rows([[-3,-3,17,18],[-2,-2,16,18],[-1,-1,15,19],[0,0,14,20],[1,1,12,21],[2,2,11,22],[3,4,9,23]],ac);rect(6,5,20,1,shade(ac,-35));pts([[16,0],[15,1],[16,1],[17,1],[16,2]],"#e6b23c")},
+    flame:()=>{rows([[1,4,8,23]],"#e0843a");rows([[-2,0,10,11],[-3,0,15,16],[-1,0,20,21],[-1,0,13,13],[-2,0,18,18]],"#e0843a");rows([[-1,2,15,16],[0,2,10,11],[1,2,20,21],[2,3,12,19]],"#f2c14e");rect(8,4,16,1,"#c4622d")},
+    diamond:()=>{rows([[-1,-1,9,9],[-1,-1,15,16],[-1,-1,22,22],[0,0,9,10],[0,0,14,17],[0,0,21,22],[1,3,9,22]],"#8fdcef");rect(9,3,14,1,"#4fa8c4");rect(15,1,2,2,"#ffffff");pts([[11,2],[20,2]],"#d8f6ff")},
+    crown:()=>{rows([[-1,-1,9,9],[-1,-1,15,16],[-1,-1,22,22],[0,0,9,10],[0,0,14,17],[0,0,21,22],[1,3,9,22]],"#e6b23c");rect(9,3,14,1,"#b5841c");rect(15,1,2,2,ac)}
+   })[s.hat]?.();
+   drawPet(s.pet,ac);
+   /* outline + shadow */
+   const out=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!G[y][x]&&((G[y-1]&&G[y-1][x])||(G[y+1]&&G[y+1][x])||G[y][x-1]||G[y][x+1]))out.push([x,y]);
+   for(const [x,y] of out)G[y][x]=OUT;
+   for(let x=9;x<=22;x++)if(!G[36][x])G[36][x]="rgba(0,0,0,.13)";
+   let o="";for(let y=0;y<H;y++){let x=0;while(x<W){const c=G[y][x];if(!c){x++;continue}let e=x;while(e+1<W&&G[y][e+1]===c)e++;o+=`<rect x="${x}" y="${y}" width="${e-x+1}" height="1" fill="${c}"/>`;x=e+1}}
+   return o;
+  }
+  function drawPet(p,ac){
+   const S={
+    blob:{pal:{g:"#7fc8a9",w:"#e9fbf2",d:D},m:["............","............","............","....gggg....","...gggggg...","..gwgggggg..","..gggggggg..",".ggdggggdgg.",".gggggggggg.",".ggggddgggg.","gggggggggggg","gggggggggggg"]},
+    bug:{pal:{r:"#d9443a",k:D,d:"#3a3340"},m:["............","............","...d....d...","....d..d....","....dddd....","..rrrkrrr...",".rrkrrkrkrr.",".rrrrrkrrrr.",".rkrrrkrrkr.",".rrrrrkrrrr.","..rrrrkrrr..","...d.d.d...."]},
+    frog:{pal:{g:"#6fb36a",l:"#b8e0a8",w:"#ffffff",d:D},m:["............","............","..gg....gg..",".gwdg..gwdg.",".gggggggggg.","gggggggggggg","ggdggggggdgg","gggddddddggg","gggggggggggg",".gllllllllg.",".gllllllllg.","gg.gg..gg.gg"]},
+    cat:{pal:{o:"#e39b50",d:D,p:"#e0708a",w:"#fbe8d3"},m:["..o....o....","..oo..oo....","..oooooo....","..odoodo....","..ooppoo....","..oooooo...o","...oooo...o.","..oooooo..o.","..oowwoooo..","..oowwooo...","..oooooo....","..o.oo.o...."]},
+    owl:{pal:{u:"#8a6f9e",l:"#c9b6d8",w:"#ffffff",d:D,y:"#e6b23c"},m:[".u........u.",".uu......uu.",".uuuuuuuuuu.",".uwwwuuwwwu.",".uwdwuuwdwu.",".uwwwyywwwu.",".uuuuyyuuuu.",".uulllllluu.",".uulllllluu.",".uulllllluu.","..uuuuuuuu..","...yy..yy..."]},
+    bot:{pal:{s:"#aab4bf",k:"#24313a",c:"#7fe0d0",a:ac,g:"#8b95a1"},m:[".....a......",".....s......","..ssssssss..","..skkkkkks..","..skckkcks..","..skkkkkks..","..ssssssss..","...gggggg...",".sggggggggs.","...gg..gg...","..kkk..kkk..","............"]}
+   }[p];
+   if(S)sprite(S.m,29,20,S.pal);
+  }
+  
+
+  var START = { skin: 2, eyes: "bright", mouth: "smile", feat: [], glasses: "none", hair: "short", hairC: 2, top: "hoodie", topC: 0, bottom: "trousers", botC: 0, shoes: "trainers", shoeC: 0, hat: "none", gadget: "none", accC: 5, pet: "none" };
+  function drawLook(look) { var s = Object.assign({}, START, look || {}); if (!Array.isArray(s.feat)) s.feat = []; return draw(s); }
+  function svg(view, look, cls) { return '<svg viewBox="' + view + '" shape-rendering="crispEdges" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + ">" + drawLook(look) + "</svg>"; }
+
+  // ---- talking to the sign-in API -----------------------------------------------
+  var me = document.currentScript, API = String((me && me.getAttribute("data-api")) || "").replace(/\/+$/, "");
+  var KEY_TOKEN = "mbz-session", KEY_USER = "mbz-user", KEY_SEEN = "mbz-user-at";
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function save(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function call(method, path, body) {
+    var t = load(KEY_TOKEN), h = {};
+    if (!API || !t) return Promise.reject(new Error("signed_out"));
+    if (body) h["content-type"] = "application/json";
+    h.authorization = "Bearer " + t;
+    return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); })
+      .then(function (j) {
+        if (j.user) { save(KEY_USER, j.user); save(KEY_SEEN, Date.now()); paint(); }
+        if (j._status === 401) { save(KEY_TOKEN, null); save(KEY_USER, null); paint(); }
+        announce(j);
+        document.dispatchEvent(new CustomEvent("mbz:user", { detail: j }));
+        return j;
+      });
+  }
+
+  // ---- little pop-up for XP and new badges ------------------------------------------
+  var BADGE_NAMES = window.MBZ_BADGES || {};
+  function toast(html) {
+    var box = document.getElementById("mbz-toasts");
+    if (!box) { box = document.createElement("div"); box.id = "mbz-toasts"; box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
+    var el = document.createElement("div"); el.className = "mbz-toast"; el.innerHTML = html; box.appendChild(el);
+    setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 400); }, 3800);
+  }
+  function announce(j) {
+    if (j.gained > 0) toast('<b class="mbz-xpd">+' + j.gained + " XP</b>");
+    (j.badges || []).forEach(function (id) {
+      if (id === "hello") return;
+      toast('<a href="/character/#badges"><b>New badge!</b> ' + (BADGE_NAMES[id] || "Open your badges to see it") + "</a>");
+    });
+  }
+
+  // ---- top right: your character's face and your XP ---------------------------------
+  function paint() {
+    var el = document.getElementById("acctool"), u = load(KEY_USER);
+    if (!el) return;
+    var on = !!(u && u.nick && load(KEY_TOKEN));
+    var box = el.querySelector(".avbox");
+    el.classList.toggle("av", on);
+    if (!on) { if (box) box.remove(); el.setAttribute("href", "/account/"); return; }
+    el.setAttribute("href", "/character/");
+    el.title = "Your character and XP";
+    if (!box) { box = document.createElement("span"); box.className = "avbox"; el.appendChild(box); }
+    box.innerHTML = svg(CROP.head, u.look, "avface") + '<span class="avxp"><b>' + (u.coins != null ? u.coins : 0).toLocaleString("en-GB") + "</b> XP</span>";
+  }
+
+  // ---- earning XP around the site -------------------------------------------------------
+  function signedIn() { return !!(API && load(KEY_TOKEN) && load(KEY_USER)); }
+  function earn(body) { if (signedIn()) call("POST", "/xp", body).catch(function () {}); }
+  var pageCode = (/^\/gcse\/[^/]+\/(\d\.\d\.\d)\/$/.exec(location.pathname) || [])[1];
+  if (pageCode) {
+    // Reading a page: scroll most of the way down and stay at least 20 seconds.
+    var start = Date.now(), done = false;
+    var check = function () {
+      if (done || !signedIn()) return;
+      var u = load(KEY_USER), read = u && u.progress && u.progress.pages || [];
+      if (read.indexOf(pageCode) >= 0) { done = true; return; }
+      var seen = (window.scrollY + window.innerHeight) / Math.max(1, document.documentElement.scrollHeight);
+      if (seen > 0.85 && Date.now() - start > 20000) { done = true; earn({ kind: "page", ref: pageCode }); }
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    setInterval(check, 5000);
+    // Opening an exam question's mark scheme
+    document.addEventListener("toggle", function (ev) {
+      var d = ev.target;
+      if (!d || !d.classList || !d.classList.contains("eq-ms") || !d.open) return;
+      var all = Array.prototype.slice.call(document.querySelectorAll("details.eq-ms"));
+      earn({ kind: "exam", ref: pageCode + "#" + all.indexOf(d) });
+    }, true);
+  }
+  // Finishing a Bug Hunt game (game.js sends this)
+  var lastGame = 0;
+  window.addEventListener("mbz:game", function (ev) {
+    if (Date.now() - lastGame < 10000) return;
+    lastGame = Date.now();
+    var d = ev.detail || {};
+    earn({ kind: "game", right: d.right, total: d.total, win: !!d.win, practice: !!d.practice });
+  });
+  // Secrets
+  if (/^Page not found/.test(document.title)) earn({ kind: "secret", ref: "404" });
+  var clicks = [];
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest || !ev.target.closest("footer.foot p")) return;
+    var t = Date.now(); clicks = clicks.filter(function (c) { return t - c < 3000; }); clicks.push(t);
+    if (clicks.length >= 5) { clicks = []; earn({ kind: "secret", ref: "egg" }); }
+  });
+
+  window.MBZA = { draw: drawLook, svg: svg, CROP: CROP, call: call, paint: paint, toast: toast, load: load, START: START,
+                  pal: { skin: SKIN, hairC: HAIRC, topC: TOPC, botC: BOTC, shoeC: SHOEC, accC: TOPC } };
+  paint();
+  // Check in now and then (this is also what keeps a streak going).
+  if (signedIn() && Date.now() - (load(KEY_SEEN) || 0) > 5 * 60000) call("GET", "/me").catch(function () {});
+})();

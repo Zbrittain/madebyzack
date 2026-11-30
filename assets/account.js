@@ -20,6 +20,7 @@
     el.classList.toggle("in", signed);
     var who = document.getElementById("whoami"), nick = document.getElementById("whoami-nick");
     if (who && nick) { who.hidden = !signed; nick.textContent = signed ? u.nick : ""; }
+    if (window.MBZA) window.MBZA.paint();   // character face + XP (avatar.js)
   }
   paintToolbar();
 
