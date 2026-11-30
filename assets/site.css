@@ -581,6 +581,10 @@ svg.dia [data-at] .nbox{transition:fill .25s,stroke .25s}
 svg.dia [data-at].on .nbox{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
 svg.dia .wire[data-at].on{stroke:var(--accent);stroke-width:3.5}
 svg.dia .pkt circle{fill:var(--k-quiz);stroke:var(--surface);stroke-width:3}
+svg.dia .pk rect{fill:var(--k-quiz);stroke:var(--surface);stroke-width:2}svg.dia .pk text{fill:var(--surface);stroke:none;font-size:16px;font-weight:700}
+.stepper svg.dia .pkt[data-at]:not(.on){opacity:.3}
+.stepper svg.dia .only{transition:opacity .35s}.stepper svg.dia .only:not(.on){opacity:0}
+svg.dia .lostx circle{fill:var(--surface);stroke:var(--bad);stroke-width:2.5}svg.dia .lostx path{stroke:var(--bad);stroke-width:3;stroke-linecap:round}
 svg.dia .bubble rect{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
 svg.dia .bubble text{font-size:14px;font-weight:600;fill:var(--fg)}
 svg.dia .bubble:not(.on){opacity:.35}
@@ -600,7 +604,7 @@ svg.dia .bubble:not(.on){opacity:.35}
 .sorter ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .sorter li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
 .sorter .sl{display:flex;align-items:center;gap:10px;font-weight:500;line-height:1.35}
-.sorter .sbtns{display:flex;gap:6px}
+.sorter .sbtns{display:flex;gap:6px}.sorter .sl{min-width:0}.sorter .sl .mono{overflow-wrap:anywhere}
 .sorter .sbtns button{min-width:62px;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
 .sorter .sbtns button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .sorter .sbtns button:disabled{cursor:default;opacity:.55}
