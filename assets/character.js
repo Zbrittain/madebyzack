@@ -30,6 +30,7 @@
     shuffle: '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
     zoom: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     book: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
     pen: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
     bug: '<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M8 11H4M8 15H4M16 11h4M16 15h4M9 4l1 3M15 4l-1 3"/>',
     flame: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 2 0-3-1-5 0-7z"/>',
@@ -265,7 +266,7 @@
 
   // ---- ways to earn, teacher gifts ---------------------------------------------------------
   var X = CAT.xp;
-  $("cc-earn").innerHTML = [["book", "Read a topic page to the end", "+" + X.page + " XP"], ["pen", "Check an exam question's mark scheme", "+" + X.exam + " XP (up to " + X.examDay + " a day)"],
+  $("cc-earn").innerHTML = [["book", "Read a topic page to the end", "+" + X.page + " XP"], ["check", "Visit on a new day", "+" + X.daily + " XP"],
     ["bug", "Finish a Bug Hunt game", "+" + X.gameBase + " XP, plus " + X.gameRight + " for each right answer"], ["flame", "Learn 3 days in a row", "+" + X.streak3 + " XP"]]
     .map(function (w) { return '<div class="cc-ew"><span class="cc-ib">' + ico(w[0]) + "</span><span>" + w[1] + "<small>" + w[2] + "</small></span></div>"; }).join("");
   if (user && user.role === "teacher") {

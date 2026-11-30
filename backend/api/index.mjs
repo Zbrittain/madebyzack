@@ -160,7 +160,7 @@ export function makeHandler(deps) {
         const isNew = !item;
         item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
         if (body.teacher) item.role = "teacher";
-        R.touchDay(item);
+        R.touchDay(item); R.teacherTopUp(item);
         const badges = R.checkBadges(item);
         await deps.db.put(item);
         return reply(200, { token: makeSession(keys, uid), user: publicUser(item), isNew, badges });
@@ -168,8 +168,10 @@ export function makeHandler(deps) {
       if (path === "/me" && method === "GET") {
         const item = await deps.db.get(readSession(keys, auth));
         if (!item) throw new Problem(401, "signed_out");
-        const before = item.day, gained = R.touchDay(item), badges = R.checkBadges(item);
-        if (before !== item.day || badges.length) await deps.db.put(item);
+        const before = item.day, xp0 = item.xp, gained = R.touchDay(item);
+        R.teacherTopUp(item);
+        const badges = R.checkBadges(item);
+        if (before !== item.day || xp0 !== item.xp || badges.length) await deps.db.put(item);
         return reply(200, { user: publicUser(item), gained, badges });
       }
       if (path === "/nickname" && method === "POST") {
@@ -205,6 +207,7 @@ export function makeHandler(deps) {
         if (path === "/buy") R.buy(item, String(body.key || ""), String(body.id || ""));
         if (path === "/pin") R.pin(item, body.badge);
         if (path === "/gifts/open") opened = R.openGifts(item);
+        R.teacherTopUp(item);
         const badges = R.checkBadges(item);
         await deps.db.put(item);
         return reply(200, { user: publicUser(item), gained, badges, opened });
