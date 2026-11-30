@@ -22,7 +22,7 @@
     { k: "acc", name: "Accessories", intro: "Hats, gadgets and pets you own. Get more in the Extras shop below.", view: "full", groups: [
       ["Hats and head coverings", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Pet", "pet", "tile", "pet"], ["Accessory colour (hats, head coverings, gadgets)", "accC", "sw", P.accC]] }
   ];
-  // XP items live in the Extras shop until they are bought
+  // Paid items live in the Extras shop until they are bought
   var SHOP = [["Clothes", "top", "body"], ["Hats", "hat", "head"], ["Gadgets", "gadget", "head"], ["Pets", "pet", "pet"]];
   function isTeacher() { return !!(user && user.role === "teacher"); }
   function inSteps(key, it) { return it[3] === "staff" ? isTeacher() : !(it[2] > 0) || owns(key, it[0]); }
@@ -71,12 +71,12 @@
     Object.keys(CAT.items).forEach(function (k) { var id = look[k]; if (!owns(k, id)) t.push([k, id, info(k, id)]); });
     return t;
   }
-  // a small "+10 XP" / "-120 XP" by the XP counter in the corner
+  // a small "+10 Brittcoins" / "-120 Brittcoins" by the Brittcoins counter in the corner
   var lastCoins = null;
   function xpDelta(n) {
     var f = $("cc-xpfloat"), wasHidden = f.hidden, d = document.createElement("span");
     d.className = "cc-delta " + (n > 0 ? "plus" : "minus"); d.setAttribute("aria-hidden", "true");
-    d.textContent = (n > 0 ? "+" : "\u2212") + Math.abs(n).toLocaleString("en-GB") + " XP";
+    d.innerHTML = (n > 0 ? "+" : "\u2212") + Math.abs(n).toLocaleString("en-GB") + " " + A.coin();
     f.hidden = false; document.body.appendChild(d);
     clearTimeout(xpDelta.t);
     setTimeout(function () { d.classList.add("out"); }, 1800);
@@ -85,19 +85,19 @@
   }
   function say(t) { var e = $("cc-msg"); e.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { e.textContent = ""; }, 4500); }
   function apiError(r) {
-    return { not_enough_xp: "You don't have enough XP for that yet.", not_owned: "Buy or put back the things you are trying on first.",
+    return { not_enough_xp: "You don't have enough Brittcoins for that yet.", not_owned: "Buy or put back the things you are trying on first.",
              signed_out: "You've been signed out. Sign in again to save." }[r.error] || "That didn't work. Check your internet and try again.";
   }
 
   // ---- the page frame --------------------------------------------------------------
   root.innerHTML =
-    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Start with your head, then your body and accessories. Earn XP by learning and spend it in the Extras shop.</p>' +
+    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Start with your head, then your body and accessories. Earn Brittcoins by learning and spend them in the Extras shop.</p>' +
     '</div>' +
-    '<div class="cc-xp" id="cc-xpbox"><span class="cc-coin">XP</span><span><b id="cc-xp">0</b> XP to spend</span></div></div>' +
-    '<div class="cc-note" id="cc-signin" hidden>You can try everything here, but you need to <a href="/account/">sign in</a> to save your character and earn XP.</div>' +
+    '<div class="cc-xp" id="cc-xpbox">'+ A.coin("cc-coin") + '<span><b id="cc-xp">0</b> Brittcoins to spend</span></div></div>' +
+    '<div class="cc-note" id="cc-signin" hidden>You can try everything here, but you need to <a href="/account/">sign in</a> to save your character and earn Brittcoins.</div>' +
     '<div class="cc-gift" id="cc-gift" hidden>' + ico("gift") + '<div><b id="cc-gift-t"></b><div class="muted">Your teacher sent you something.</div></div><button type="button" class="btn" id="cc-open">Open it</button></div>' +
     '<nav class="toc cc-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>' +
-    [["maker", "Make your character"], ["extras", "Extras shop"], ["badges", "Badges"], ["earn", "Ways to earn XP"], ["cc-teacher", "Give a badge"]].map(function (x) {
+    [["maker", "Make your character"], ["extras", "Extras shop"], ["badges", "Badges"], ["earn", "Ways to earn Brittcoins"], ["cc-teacher", "Give a badge"]].map(function (x) {
       return '<li' + (x[0] === "cc-teacher" ? ' id="cc-teachlink" hidden' : "") + '><a href="#' + x[0] + '"><span>' + x[1] + "</span></a></li>";
     }).join("") + "</ol></nav>" +
     '<div class="cc-main" id="maker"><section class="cc-card cc-stagecard" aria-label="Your character">' +
@@ -107,13 +107,13 @@
     '<div class="cc-tryon" id="cc-tryon" hidden></div><p class="cc-msg" id="cc-msg" role="status"></p></section>' +
     '<section class="cc-card" aria-label="Steps"><nav class="cc-steps" id="cc-steps" aria-label="Steps"></nav><div id="cc-panel"></div>' +
     '<div class="cc-stepnav"><button type="button" class="btn ghost" id="cc-back">Back</button><button type="button" class="btn" id="cc-next">Next</button></div></section></div>' +
-    '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your XP here. Tap something to try it on, then buy it. Once it\'s yours it shows in Accessories (or Body for clothes).</p><div id="cc-shop"></div></section>' +
-    '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for XP goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
-    '<section class="cc-card" id="earn"><h2>Ways to earn XP</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">XP is only ever spent, never lost. Nobody else sees how much XP you have.</p></section>' +
-    '<section class="cc-card tzone" id="cc-teacher" hidden><h2>Give a student a badge <span class="tonly">Teacher only</span></h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
+    '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your Brittcoins here. Tap something to try it on, then buy it. Once it\'s yours it shows in Accessories (or Body for clothes).</p><div id="cc-shop"></div></section>' +
+    '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for Brittcoin goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
+    '<section class="cc-card" id="earn"><h2>Ways to earn Brittcoins</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">Brittcoins are only ever spent, never lost. Nobody else sees how many you have.</p></section>' +
+    '<section class="cc-card tzone" id="cc-teacher" hidden><h2>Give a student a badge <span class="tonly">Teacher only</span></h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' Brittcoins when they open their gift.</p>' +
     '<form class="cc-giftform" id="cc-giftform"><label>Nickname<input id="cc-gnick" autocomplete="off" required maxlength="60" placeholder="For example Pixel Panda 42"></label>' +
     '<label>Badge<select id="cc-gbadge"></select></label><button class="btn" type="submit">Give badge</button></form><p class="cc-msg" id="cc-gmsg" role="status"></p></section>' +
-    '<div class="cc-xp cc-xpfloat" id="cc-xpfloat" hidden aria-hidden="true"><span class="cc-coin">XP</span><span><b id="cc-xp2">0</b> XP</span></div>' +
+    '<div class="cc-xp cc-xpfloat" id="cc-xpfloat" hidden aria-hidden="true">' + A.coin("cc-coin") + '<span><b id="cc-xp2">0</b></span></div>' +
     '<p class="muted"><a href="/account/">Account settings</a> (nickname, sign out, delete account)</p>';
 
   // ---- the character -----------------------------------------------------------------
@@ -137,7 +137,7 @@
     var h = "<div><b>Trying on:</b> " + t.map(function (x) { return esc(x[2][1]); }).join(", ") + "</div>";
     if (locked.length) h += "<div>" + locked.map(function (x) { return esc(x[2][1]) + (x[2][3] === "staff" ? " is for teachers only" : " needs the " + esc((badge(x[2][3]) || {}).name || "") + " badge"); }).join(". ") + ".</div>";
     h += '<div class="cc-row">';
-    if (!locked.length && signed) h += cost <= coins() ? '<button type="button" class="btn" id="cc-buy">Buy for ' + cost + " XP</button>" : "<span>You need <b>" + (cost - coins()) + " more XP</b> for this.</span>";
+    if (!locked.length && signed) h += cost <= coins() ? '<button type="button" class="btn" id="cc-buy">Buy for ' + cost + " Brittcoins</button>" : "<span>You need <b>" + (cost - coins()) + " more Brittcoins</b> for this.</span>";
     h += '<button type="button" class="btn ghost" id="cc-putback">Put back</button></div>';
     box.innerHTML = h; box.hidden = false;
     var by = $("cc-buy");
@@ -145,7 +145,7 @@
       if (busy) return; busy = true;
       var chain = Promise.resolve({});
       buyable.forEach(function (x) { chain = chain.then(function (r) { return r.error ? r : A.call("POST", "/buy", { key: x[0], id: x[1] }); }); });
-      chain.then(function (r) { busy = false; if (r.error) say(apiError(r)); else { user = r.user; say("Bought! You have " + coins() + " XP left."); } all(); },
+      chain.then(function (r) { busy = false; if (r.error) say(apiError(r)); else { user = r.user; say("Bought! You have " + coins() + " Brittcoins left."); } all(); },
                  function () { busy = false; say(apiError({})); });
     };
     $("cc-putback").onclick = function () { t.forEach(function (x) { look[x[0]] = saved[x[0]]; }); all(); };
@@ -164,7 +164,7 @@
     if (it[3] === "staff") return '<span class="cc-unl tonly">Teacher only</span>';
     if (it[3] && !own && !(p > 0)) return '<span class="cc-unl">Badge: ' + esc(badge(it[3]).name) + "</span>";
     if (own) return '<span class="cc-own">' + (p || it[3] ? "Yours" : "Free") + "</span>";
-    return '<span class="cc-price"><i></i>' + p + " XP</span>";
+    return '<span class="cc-price">' + A.coin() + p.toLocaleString("en-GB") + "</span>";
   }
   function renderPanel() {
     var S = STEPS[step], h = '<div class="cc-stephead"><div><h2>' + (setup() ? step + 1 + ". " : "") + S.name + "</h2><p>" + S.intro + "</p></div>" +
@@ -218,7 +218,7 @@
         return '<div class="cc-item"><button type="button" class="cc-tile" aria-pressed="' + (look[key] === it[0]) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
           A.svg(A.CROP[g[2]], s) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], own) + "</button>" +
           (own ? '<button type="button" class="cc-buy1 own" data-wk="' + key + '" data-v="' + it[0] + '">Wear</button>'
-               : '<button type="button" class="cc-buy1" data-bk="' + key + '" data-v="' + it[0] + '"' + (short > 0 ? ' aria-disabled="true" title="You need ' + short + ' more XP"' : "") + ">Buy</button>") + "</div>";
+               : '<button type="button" class="cc-buy1" data-bk="' + key + '" data-v="' + it[0] + '"' + (short > 0 ? ' aria-disabled="true" title="You need ' + short + ' more Brittcoins"' : "") + ">Buy</button>") + "</div>";
       }).join("") + "</div></div>";
     });
     $("cc-shop").innerHTML = h;
@@ -228,14 +228,14 @@
     $("cc-shop").querySelectorAll("[data-bk]").forEach(function (b) {
       b.onclick = function () {
         var key = b.getAttribute("data-bk"), id = b.getAttribute("data-v"), it = info(key, id);
-        if (!signed) { say("Sign in to buy things with XP."); return; }
-        if (it[2] > coins()) { say("You need " + (it[2] - coins()) + " more XP for the " + it[1] + "."); return; }
+        if (!signed) { say("Sign in to buy things with Brittcoins."); return; }
+        if (it[2] > coins()) { say("You need " + (it[2] - coins()) + " more Brittcoins for the " + it[1] + "."); return; }
         if (busy) return; busy = true;
         A.call("POST", "/buy", { key: key, id: id }).then(function (r) {
           busy = false;
           if (r.error) { say(apiError(r)); return; }
           user = r.user; look[key] = id; zoomOut = true; all();
-          A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " XP left");
+          A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " Brittcoins left");
         }, function () { busy = false; say(apiError({})); });
       };
     });
@@ -338,15 +338,15 @@
     A.call("POST", "/gifts/open", {}).then(function (r) {
       if (!r.user) return;
       user = r.user;
-      (r.opened || []).forEach(function (id) { A.toast("<b>You got " + esc(badge(id).name) + "!</b> +25 XP"); });
+      (r.opened || []).forEach(function (id) { A.toast("<b>You got " + esc(badge(id).name) + "!</b> +25 Brittcoins"); });
       renderBadges(); renderStage();
     });
   };
 
   // ---- ways to earn, teacher gifts ---------------------------------------------------------
   var X = CAT.xp;
-  $("cc-earn").innerHTML = [["book", "Read a topic page to the end", "+" + X.page + " XP"], ["check", "Visit on a new day", "+" + X.daily + " XP"],
-    ["bug", "Finish a Bug Hunt game", "+" + X.gameBase + " XP, plus " + X.gameRight + " for each right answer"], ["flame", "Learn 3 days in a row", "+" + X.streak3 + " XP"]]
+  $("cc-earn").innerHTML = [["book", "Read a topic page to the end", "+" + X.page + " Brittcoins"], ["check", "Visit on a new day", "+" + X.daily + " Brittcoins"],
+    ["bug", "Finish a Bug Hunt game", "+" + X.gameBase + " Brittcoins, plus " + X.gameRight + " for each right answer"], ["flame", "Learn 3 days in a row", "+" + X.streak3 + " Brittcoins"]]
     .map(function (w) { return '<div class="cc-ew"><span class="cc-ib">' + ico(w[0]) + "</span><span>" + w[1] + "<small>" + w[2] + "</small></span></div>"; }).join("");
   if (user && user.role === "teacher") {
     $("cc-teacher").hidden = false; $("cc-teachlink").hidden = false;
@@ -364,9 +364,9 @@
     });
   }
 
-  // Fresh details arrive from the API (XP earned elsewhere, gifts)
+  // Fresh details arrive from the API (Brittcoins earned elsewhere, gifts)
   document.addEventListener("mbz:user", function (ev) { if (ev.detail && ev.detail.user) { user = ev.detail.user; renderStage(); renderBadges(); } });
-  // keep your XP in view once the top counter scrolls away
+  // keep your Brittcoins in view once the top counter scrolls away
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("cc-xpfloat").hidden = !signed || es[0].isIntersecting; }).observe($("cc-xpbox"));
   // highlight the section you are looking at in the menu
   (function () {

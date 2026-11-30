@@ -22,12 +22,12 @@
     "2.2": ["2.2.1", "2.2.2", "2.2.3"], "2.3": ["2.3.1", "2.3.2"], "2.4": ["2.4.1"], "2.5": ["2.5.1", "2.5.2"]
   },
   "badges": [
-    {"id": "bit", "group": "XP goals", "name": "Bit", "glyph": "1", "colour": "#5d9fd0", "how": "Earn 50 XP", "rule": ["xp", 50]},
-    {"id": "nibble", "group": "XP goals", "name": "Nibble", "glyph": "4", "colour": "#3f8f8a", "how": "Earn 100 XP", "rule": ["xp", 100]},
-    {"id": "byte", "group": "XP goals", "name": "Byte", "glyph": "8", "colour": "#2f7d74", "how": "Earn 250 XP", "rule": ["xp", 250], "unlock": "Unlocks the Circuit tee"},
-    {"id": "kb", "group": "XP goals", "name": "Kilobyte", "glyph": "KB", "colour": "#2c4a7a", "how": "Earn 1,000 XP", "rule": ["xp", 1000], "unlock": "Unlocks Gold glasses"},
-    {"id": "mb", "group": "XP goals", "name": "Megabyte", "glyph": "MB", "colour": "#7b5ea7", "how": "Earn 5,000 XP", "rule": ["xp", 5000], "unlock": "Unlocks the Golden cape"},
-    {"id": "gb", "group": "XP goals", "name": "Gigabyte", "glyph": "GB", "colour": "#b7791f", "how": "Earn 20,000 XP", "rule": ["xp", 20000], "unlock": "Unlocks the Diamond crown"},
+    {"id": "bit", "group": "Brittcoin goals", "name": "Bit", "glyph": "1", "colour": "#5d9fd0", "how": "Earn 50 Brittcoins", "rule": ["xp", 50]},
+    {"id": "nibble", "group": "Brittcoin goals", "name": "Nibble", "glyph": "4", "colour": "#3f8f8a", "how": "Earn 100 Brittcoins", "rule": ["xp", 100]},
+    {"id": "byte", "group": "Brittcoin goals", "name": "Byte", "glyph": "8", "colour": "#2f7d74", "how": "Earn 250 Brittcoins", "rule": ["xp", 250], "unlock": "Unlocks the Circuit tee"},
+    {"id": "kb", "group": "Brittcoin goals", "name": "Kilobyte", "glyph": "KB", "colour": "#2c4a7a", "how": "Earn 1,000 Brittcoins", "rule": ["xp", 1000], "unlock": "Unlocks Gold glasses"},
+    {"id": "mb", "group": "Brittcoin goals", "name": "Megabyte", "glyph": "MB", "colour": "#7b5ea7", "how": "Earn 5,000 Brittcoins", "rule": ["xp", 5000], "unlock": "Unlocks the Golden cape"},
+    {"id": "gb", "group": "Brittcoin goals", "name": "Gigabyte", "glyph": "GB", "colour": "#b7791f", "how": "Earn 20,000 Brittcoins", "rule": ["xp", 20000], "unlock": "Unlocks the Diamond crown"},
     {"id": "for", "group": "Streaks", "name": "For loop", "glyph": "for", "colour": "#e07a5f", "how": "Learn 3 days in a row", "rule": ["streak", 3]},
     {"id": "while", "group": "Streaks", "name": "While loop", "glyph": "while", "colour": "#c4622d", "how": "Learn 7 days in a row", "rule": ["streak", 7], "unlock": "Unlocks the Flame hat"},
     {"id": "inf", "group": "Streaks", "name": "Infinite loop", "glyph": "inf", "colour": "#a0472d", "how": "Learn 30 days in a row", "rule": ["streak", 30], "unlock": "Unlocks the Infinity halo"},
