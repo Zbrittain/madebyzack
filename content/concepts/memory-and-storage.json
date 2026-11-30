@@ -20,7 +20,11 @@
      "The CPU can only directly access data / instructions in primary storage.",
      "It is fast, so the CPU isn't kept waiting."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Where must a program be before the CPU can run it? And why does speed matter?",
+    "reject": [
+     "\"To store files permanently\". That is what secondary storage is for."
+    ]
    },
    {
     "marks": 1,
@@ -28,7 +32,11 @@
     "ms": [
      "RAM / ROM / cache."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think of the memory types on this page, including the one inside the CPU.",
+    "reject": [
+     "Hard drive, SSD or USB stick. These are secondary storage."
+    ]
    }
   ],
   "x": ""
@@ -65,7 +73,11 @@
      "RAM holds programs/data in use, ROM holds boot instructions.",
      "RAM is larger."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about what happens when the power goes off, whether it can be changed, what each one holds, and how big each one is.",
+    "reject": [
+     "\"RAM is volatile\" and \"ROM is non-volatile\" as two separate answers. That is one difference, so 1 mark."
+    ]
    },
    {
     "marks": 1,
@@ -73,7 +85,8 @@
     "ms": [
      "It must keep the start-up instructions when the power is off, so the computer can boot."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What would happen when you switched the computer on, if the start-up instructions had been lost?"
    },
    {
     "marks": 1,
@@ -81,7 +94,8 @@
     "ms": [
      "Memory that loses its contents when the power is turned off."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about what happens to RAM when you switch the computer off."
    }
   ],
   "x": ""
@@ -111,7 +125,11 @@
     "ms": [
      "On secondary storage, e.g. hard drive / SSD."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It isn't real RAM. It borrows space from somewhere else.",
+    "reject": [
+     "In RAM, in cache or in the CPU."
+    ]
    },
    {
     "marks": 3,
@@ -121,7 +139,8 @@
      "…data not currently needed is moved to virtual memory on secondary storage.",
      "It is moved back into RAM when it is needed."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Three steps: when is it used, what gets moved and where to, and what happens when that data is needed again?"
    },
    {
     "marks": 2,
@@ -130,7 +149,8 @@
      "Secondary storage is slower to access than RAM.",
      "Time is spent swapping data in and out."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Compare the speed of secondary storage with RAM, and think about all the moving back and forth."
    }
   ],
   "x": ""
@@ -160,7 +180,8 @@
      "RAM is volatile so loses data when powered off.",
      "Secondary storage keeps files / programs permanently."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What happens to everything in RAM when the computer is switched off?"
    },
    {
     "marks": 1,
@@ -168,7 +189,8 @@
     "ms": [
      "Operating system / programs / user files."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What is still on your computer after you switch it off and on again?"
    }
   ],
   "x": ""
@@ -196,7 +218,11 @@
      "Low cost per GB.",
      "Reliable / long lifespan."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about how much it can hold, and how much that space costs.",
+    "reject": [
+     "Fast, portable or durable. Solid state beats magnetic on all of these."
+    ]
    },
    {
     "marks": 2,
@@ -205,7 +231,8 @@
      "It has moving parts…",
      "…which can be damaged if dropped / it is heavier."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What moves inside a hard drive? What could happen when a laptop is knocked or dropped?"
    }
   ],
   "x": ""
@@ -230,7 +257,8 @@
     "ms": [
      "Using a laser."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How does a DVD player read a disc without touching it?"
    },
    {
     "marks": 2,
@@ -241,7 +269,8 @@
      "Scratches easily.",
      "Needs an optical drive."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about how much a disc holds, how fast it is, and what happens if it gets scratched."
    }
   ],
   "x": ""
@@ -271,7 +300,11 @@
      "No moving parts so durable if dropped.",
      "Small and light / low power / fast."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Phones get dropped and carried everywhere. What makes solid state good for that?",
+    "reject": [
+     "\"Large capacity\" on its own. Magnetic drives hold more for the same price."
+    ]
    },
    {
     "marks": 1,
@@ -279,7 +312,8 @@
     "ms": [
      "More expensive per GB / limited number of writes / smaller capacity for the price."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Compare its price and its lifespan with a hard drive."
    }
   ],
   "x": ""
@@ -311,15 +345,20 @@
      "Durability is how well it resists damage, e.g. being dropped.",
      "Reliability is how consistently it works / keeps data safe over time."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think of dropping a device, compared with using it every day for years."
    },
    {
     "marks": 1,
     "q": "State which type of storage usually has the lowest cost per GB.",
     "ms": [
-     "Magnetic (accept optical for discs)."
+     "Magnetic (e.g. hard disk drive or tape)."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which type is used for huge, cheap backups?",
+    "accept": [
+     "Optical, if the answer is about how cheap each disc is."
+    ]
    }
   ],
   "x": ""
@@ -340,9 +379,11 @@
      "Magnetic (HDD) (no mark on its own).",
      "High capacity, can hold 50 TB.",
      "Low cost per GB, so cheaper for this much data.",
-     "Doesn't need to be portable / durable, as it stays in the server room."
+     "Doesn't need to be portable / durable, as it stays in the server room.",
+     "Example:<p>Magnetic hard disk drives. They have a very high capacity, so they can hold 50 TB, and they have a low cost per GB, so storing this much data is affordable. The server stays in one room, so it doesn't matter that hard drives are heavy or could be damaged if dropped.</p>"
     ],
-    "guide": "Max 4"
+    "guide": "Max 4. The type gets no mark on its own; the marks are for the reasons.",
+    "hint": "50 TB is a lot of data. Which type gives the most space for the money? Does the storage need to move?"
    },
    {
     "marks": 3,
@@ -352,7 +393,8 @@
      "Small and light.",
      "Low power, good for battery life."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about what a runner does with it: lots of movement and bumps, and it needs a long battery life."
    }
   ],
   "x": ""
@@ -382,7 +424,8 @@
      "Computers are made of switches / transistors…",
      "…which have only two states, on and off."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What is a computer made of, and how many states can each of those parts be in?"
    },
    {
     "marks": 1,
@@ -390,7 +433,8 @@
     "ms": [
      "A single binary digit (0 or 1)."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "\"Bit\" is short for <b>bi</b>nary digi<b>t</b>."
    }
   ],
   "x": ""
@@ -419,7 +463,8 @@
     "ms": [
      "4"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A nibble is half a byte."
    },
    {
     "marks": 1,
@@ -427,7 +472,8 @@
     "ms": [
      "6 bytes."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "There are 8 bits in every byte. Going from bits to bytes, do you multiply or divide?"
    },
    {
     "marks": 1,
@@ -435,7 +481,8 @@
     "ms": [
      "24"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Each byte is 8 bits."
    }
   ],
   "x": ""
@@ -465,7 +512,8 @@
     "ms": [
      "3,500 MB (accept 3,584)."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "GB to MB is going to a smaller unit, so there will be more of them. Multiply by 1,000."
    },
    {
     "marks": 1,
@@ -473,7 +521,11 @@
     "ms": [
      "0.75 MB."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "KB to MB is going to a bigger unit, so there will be fewer of them. Divide by 1,000.",
+    "accept": [
+     "0.73 MB (using 1,024)."
+    ]
    },
    {
     "marks": 1,
@@ -481,7 +533,8 @@
     "ms": [
      "KB, MB, TB, PB."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Kilo, mega, giga, tera, peta. Each one is 1,000 times the one before."
    }
   ],
   "x": ""
@@ -501,7 +554,8 @@
      "500 × 8 = 4,000 bits.",
      "÷ 8 = 500 bytes."
     ],
-    "guide": ""
+    "guide": "1 mark for the working, 1 mark for the answer.",
+    "hint": "Bits per character × number of characters gives bits. Then ÷ 8 for bytes."
    },
    {
     "marks": 2,
@@ -510,7 +564,8 @@
      "500 × 16 = 8,000 bits.",
      "÷ 8 = 1,000 bytes."
     ],
-    "guide": ""
+    "guide": "1 mark for the working, 1 mark for the answer.",
+    "hint": "Same method, but each character now takes 16 bits."
    }
   ],
   "x": "<p class=\"formula\">Text file size (bits) = bits per character × number of characters</p>"
@@ -536,7 +591,8 @@
      "÷ 8 = 60,000 bytes.",
      "÷ 1,000 = 60 KB."
     ],
-    "guide": ""
+    "guide": "1 mark for each step. Accept 58.59 KB using 1,024.",
+    "hint": "Colour depth × height × width gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
    },
    {
     "marks": 1,
@@ -544,7 +600,8 @@
     "ms": [
      "The file size doubles."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Look at the formula. If one of the numbers you multiply doubles, what happens to the answer?"
    }
   ],
   "x": "<p class=\"formula\">Image file size (bits) = colour depth × height × width</p>"
@@ -574,7 +631,8 @@
      "÷ 8 = 40,000 bytes.",
      "÷ 1,000 = 40 KB."
     ],
-    "guide": ""
+    "guide": "1 mark for each step. Accept 39.06 KB using 1,024.",
+    "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
    },
    {
     "marks": 1,
@@ -582,7 +640,8 @@
     "ms": [
      "It halves."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Duration is one of the numbers in the formula. Halve it, and what happens to the answer?"
    }
   ],
   "x": "<p class=\"formula\">Sound file size (bits) = sample rate × duration × bit depth</p>"
@@ -608,7 +667,8 @@
      "120 × 5 = 600 MB and 40 × 2 = 80 MB.",
      "Total = 680 MB."
     ],
-    "guide": ""
+    "guide": "1 mark for the working, 1 mark for the total.",
+    "hint": "Work out the songs and the photos separately, then add them."
    },
    {
     "marks": 2,
@@ -617,7 +677,8 @@
      "32 GB = 32,000 MB.",
      "32,000 ÷ 250 = 128 videos."
     ],
-    "guide": "Accept 131 using 1,024"
+    "guide": "1 mark for converting to the same unit, 1 mark for the answer. Accept 131 using 1,024.",
+    "hint": "Change 32 GB into MB first, so both numbers are in the same unit. Then divide."
    }
   ],
   "x": ""
@@ -648,7 +709,8 @@
     "ms": [
      "99"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits. Add up the columns with a 1."
    },
    {
     "marks": 1,
@@ -656,7 +718,8 @@
     "ms": [
      "240"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits. Add up the columns with a 1."
    },
    {
     "marks": 1,
@@ -664,7 +727,8 @@
     "ms": [
      "128"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "The most significant bit is the one on the far left."
    }
   ],
   "x": ""
@@ -685,7 +749,11 @@
     "ms": [
      "<span class=\"mono\">00101101</span>"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Start at 128. Does it fit into 45? If not, write 0 and move right. When one fits, write 1 and take it away.",
+    "reject": [
+     "101101 (it must be 8 bits, with leading 0s)."
+    ]
    },
    {
     "marks": 1,
@@ -693,7 +761,8 @@
     "ms": [
      "<span class=\"mono\">11001000</span>"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Start at 128. If it fits, write 1 and take it away from 200. Carry on with what is left."
    },
    {
     "marks": 1,
@@ -701,7 +770,8 @@
     "ms": [
      "255"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What do you get if every one of the 8 bits is a 1?"
    }
   ],
   "x": ""
@@ -727,7 +797,8 @@
      "<span class=\"mono\">01010000</span>",
      "(53 + 27 = 80) 1 mark for correct working with one error."
     ],
-    "guide": ""
+    "guide": "2 marks for the correct answer. 1 mark for correct working with one error.",
+    "hint": "Add from the right. Remember 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1. Check by converting to denary."
    },
    {
     "marks": 2,
@@ -736,7 +807,8 @@
      "<span class=\"mono\">01101111</span>",
      "(73 + 38 = 111)"
     ],
-    "guide": ""
+    "guide": "2 marks for the correct answer. 1 mark for correct working with one error.",
+    "hint": "Add from the right, writing each carry above the next column. Check: 73 + 38 = ?"
    }
   ],
   "x": "<pre class=\"code-ex\">   0 0 1 1 0 1 0 1   (53)\n + 0 0 0 1 1 0 1 1   (27)\n   ---------------\n   0 1 0 1 0 0 0 0   (80)</pre>"
@@ -763,7 +835,8 @@
      "Overflow has occurred.",
      "192 + 128 = 320, which is more than 255 / needs 9 bits."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Add as normal. What happens to a carry out of the left-most column when there are only 8 bits?"
    },
    {
     "marks": 1,
@@ -771,7 +844,8 @@
     "ms": [
      "When the result of a calculation is too big to be stored in the available bits."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What is the biggest number 8 bits can hold? What happens if an answer is bigger?"
    }
   ],
   "x": ""
@@ -797,7 +871,8 @@
      "<span class=\"mono\">00101000</span>",
      "Multiplied by 8 (5 → 40)."
     ],
-    "guide": ""
+    "guide": "1 mark for the binary, 1 mark for the effect.",
+    "hint": "Move every bit 3 places left and fill the gaps with 0s. Each place left multiplies by 2."
    },
    {
     "marks": 2,
@@ -806,7 +881,8 @@
      "<span class=\"mono\">00000110</span> (6).",
      "The right-most 1 is lost, so 13 ÷ 2 gives 6, not 6.5."
     ],
-    "guide": ""
+    "guide": "1 mark for the binary, 1 mark for the explanation.",
+    "hint": "Move every bit 1 place right. What happens to the 1 on the far right?"
    }
   ],
   "x": ""
@@ -836,7 +912,11 @@
      "Fewer mistakes when writing / copying.",
      "Easy to convert to binary."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Compare writing <span class=\"mono\">11111111</span> with writing <span class=\"mono\">FF</span>. Which is easier for a person?",
+    "reject": [
+     "\"Computers use hex\" or \"it takes less memory\". Computers still store everything in binary."
+    ]
    },
    {
     "marks": 1,
@@ -844,7 +924,8 @@
     "ms": [
      "12"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A is 10. Count on from there."
    }
   ],
   "x": ""
@@ -864,7 +945,8 @@
     "ms": [
      "164"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "First digit × 16, then add the second digit. A is 10."
    },
    {
     "marks": 1,
@@ -872,7 +954,8 @@
     "ms": [
      "<span class=\"mono\">5F</span>"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How many 16s go into 95? That is the first digit. The remainder is the second digit."
    },
    {
     "marks": 1,
@@ -880,7 +963,8 @@
     "ms": [
      "255"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "F is 15. So 15 × 16, plus 15."
    }
   ],
   "x": ""
@@ -906,7 +990,8 @@
      "5",
      "E, giving <span class=\"mono\">5E</span>."
     ],
-    "guide": "1 mark per digit"
+    "guide": "1 mark per digit",
+    "hint": "Split it into two groups of 4 bits. Turn each group into one hex digit."
    },
    {
     "marks": 2,
@@ -915,7 +1000,8 @@
      "<span class=\"mono\">1011</span>",
      "<span class=\"mono\">1001</span>, giving <span class=\"mono\">10111001</span>."
     ],
-    "guide": "1 mark per nibble"
+    "guide": "1 mark per nibble",
+    "hint": "Turn each hex digit into 4 bits, using 8, 4, 2, 1. B is 11."
    }
   ],
   "x": ""
@@ -940,7 +1026,8 @@
     "ms": [
      "100"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "The codes are in order: a, b, c, d."
    },
    {
     "marks": 2,
@@ -949,7 +1036,8 @@
      "A defined list of characters a computer can represent…",
      "…each with a unique binary code."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about the full list of characters a computer can use, and what each one is given."
    },
    {
     "marks": 1,
@@ -957,7 +1045,8 @@
     "ms": [
      "128"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Each extra bit doubles the number of codes. Work out 2 to the power of 7."
    }
   ],
   "x": ""
@@ -988,7 +1077,8 @@
      "ASCII couldn't represent enough characters…",
      "…for other languages / symbols / emoji."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How many characters can ASCII store? Is that enough for every language in the world?"
    },
    {
     "marks": 1,
@@ -996,7 +1086,8 @@
     "ms": [
      "Uses more bits per character, so files are larger."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Unicode uses more bits for each character. What does that do to a file?"
    }
   ],
   "x": ""
@@ -1025,7 +1116,8 @@
     "ms": [
      "The smallest single point / element of an image."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Zoom right into a photo. What are the tiny squares called?"
    },
    {
     "marks": 2,
@@ -1034,7 +1126,8 @@
      "2³",
      "= 8 colours."
     ],
-    "guide": ""
+    "guide": "1 mark for the working, 1 mark for the answer.",
+    "hint": "Number of colours = 2 to the power of the number of bits."
    }
   ],
   "x": ""
@@ -1064,7 +1157,8 @@
      "More pixels, so more detail / better quality.",
      "Larger file size."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Resolution is how many pixels. More pixels means what for the picture, and for the file?"
    },
    {
     "marks": 1,
@@ -1072,7 +1166,8 @@
     "ms": [
      "256"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Number of colours = 2 to the power of the number of bits."
    }
   ],
   "x": ""
@@ -1101,7 +1196,8 @@
      "Date / time taken.",
      "Location / camera model."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "What would a computer need to know before it could draw the image? What else does a camera save?"
    },
    {
     "marks": 1,
@@ -1109,7 +1205,8 @@
     "ms": [
      "So the computer knows how to display it, e.g. its width / height / colour depth."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Without it, how would the computer know where each row of pixels ends?"
    }
   ],
   "x": ""
@@ -1140,7 +1237,8 @@
      "…at regular intervals.",
      "Each sample is stored as a binary number."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Three steps: what is measured, how often, and how each measurement is stored."
    }
   ],
   "x": ""
@@ -1171,7 +1269,8 @@
      "More samples per second, so closer to the original / better quality.",
      "Larger file size."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "More samples each second means what for the quality, and what for the file?"
    },
    {
     "marks": 1,
@@ -1179,7 +1278,8 @@
     "ms": [
      "Hertz (Hz)."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It counts samples per second, like clock speed counts cycles per second."
    }
   ],
   "x": ""
@@ -1208,7 +1308,8 @@
      "Saving storage space on a phone.",
      "Uploading to a website."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about when a big file causes a problem: sending it, storing it or streaming it."
    }
   ],
   "x": ""
@@ -1235,7 +1336,8 @@
      "Advantage: much smaller file size.",
      "Disadvantage: quality is reduced / data can't be recovered."
     ],
-    "guide": ""
+    "guide": "1 mark for the advantage, 1 mark for the disadvantage.",
+    "hint": "What do you gain, and what do you lose, when data is thrown away?"
    },
    {
     "marks": 1,
@@ -1243,7 +1345,11 @@
     "ms": [
      "JPEG / MP3 / MP4."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about the file types used for photos, songs and videos.",
+    "reject": [
+     "PNG or ZIP. These are lossless."
+    ]
    }
   ],
   "x": ""
@@ -1270,7 +1376,8 @@
      "No data is lost / original can be restored exactly.",
      "Losing any data would change the results / make them wrong."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What would happen to the results if some of the data was thrown away?"
    },
    {
     "marks": 2,
@@ -1279,7 +1386,11 @@
      "Lossy gives smaller files than lossless.",
      "Lossy reduces quality; lossless keeps the original quality."
     ],
-    "guide": ""
+    "guide": "1 mark for file size, 1 mark for quality.",
+    "hint": "Which one gives the smaller file? Which one keeps the quality?",
+    "reject": [
+     "Describing only one type. A compare answer must mention both."
+    ]
    }
   ],
   "x": ""
