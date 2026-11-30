@@ -28,17 +28,32 @@ while age &lt; 0:                   # condition-controlled loop
     age = int(input("Try again: "))</pre>
 </section>
 
-<section class="ov" data-icon="plusminus"><h2>Operators</h2>
+<section class="ov" data-icon="plusminus"><h2>Arithmetic operators</h2>
+  <table class="tbl" style="min-width:0">
+    <tr><th>OCR</th><th>Python</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td class="mono">+ - * /</td><td class="mono">+ - * /</td><td>add, subtract, multiply, divide</td><td class="mono">7 / 2 = 3.5</td></tr>
+    <tr><td class="mono">MOD</td><td class="mono">%</td><td>the remainder after dividing</td><td class="mono">17 MOD 5 = 2</td></tr>
+    <tr><td class="mono">DIV</td><td class="mono">//</td><td>whole number division</td><td class="mono">17 DIV 5 = 3</td></tr>
+    <tr><td class="mono">^</td><td class="mono">**</td><td>to the power of</td><td class="mono">2 ^ 3 = 8</td></tr>
+  </table>
+  <p><b>Uses:</b> MOD 2 tells you if a number is even (the answer is 0). DIV and MOD together turn 135 minutes into 2 hours (135 DIV 60) and 15 minutes (135 MOD 60).</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Change the two numbers. Watch MOD and DIV share out the sweets.</p>
+  <div class="sim" data-ops></div>
+</section>
+
+<section class="ov" data-icon="scales"><h2>Comparison and Boolean operators</h2>
   <div class="pair">
-    <div><h3>Arithmetic</h3><table class="tbl" style="min-width:0">
-      <tr><td class="mono">+ − * /</td><td>add, subtract, multiply, divide</td></tr>
-      <tr><td class="mono">MOD</td><td>remainder: 17 MOD 5 = 2</td></tr>
-      <tr><td class="mono">DIV</td><td>whole number division: 17 DIV 5 = 3</td></tr>
-      <tr><td class="mono">^</td><td>power: 2 ^ 3 = 8</td></tr></table></div>
     <div><h3>Comparison</h3><table class="tbl" style="min-width:0">
       <tr><td class="mono">==</td><td>equal to</td></tr><tr><td class="mono">!=</td><td>not equal to</td></tr>
-      <tr><td class="mono">&lt; &lt;=</td><td>less than (or equal)</td></tr><tr><td class="mono">&gt; &gt;=</td><td>greater than (or equal)</td></tr></table></div>
+      <tr><td class="mono">&lt; &lt;=</td><td>less than (or equal to)</td></tr><tr><td class="mono">&gt; &gt;=</td><td>greater than (or equal to)</td></tr></table></div>
+    <div><h3>Boolean</h3><table class="tbl" style="min-width:0">
+      <tr><td class="mono">AND</td><td>both must be true</td></tr><tr><td class="mono">OR</td><td>at least one must be true</td></tr>
+      <tr><td class="mono">NOT</td><td>flips true and false</td></tr></table></div>
   </div>
-  <p><b>Boolean operators</b> join conditions: <span class="mono">AND</span> (both true), <span class="mono">OR</span> (at least one true), <span class="mono">NOT</span> (flips true and false).</p>
-  <p class="tip"><b>Tip:</b> In Python, MOD is <span class="mono">%</span>, DIV is <span class="mono">//</span> and ^ is <span class="mono">**</span>.</p>
+  <p>A comparison always gives <b>True</b> or <b>False</b>. Boolean operators join comparisons into one bigger condition. Python writes them in lower case: <span class="mono">and</span>, <span class="mono">or</span>, <span class="mono">not</span>.</p>
+  <p class="tip"><b>Watch out:</b> <span class="mono">=</span> stores a value (assignment). <span class="mono">==</span> compares two values.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Slide the age. Which conditions are True?</p>
+  <div class="sim" data-cond data-var="age" data-min="0" data-max="80" data-val="14" data-conds="age &gt;= 13|age &lt;= 19|age &gt;= 13 AND age &lt;= 19|age &lt; 5 OR age &gt;= 65|NOT (age &gt;= 18)"></div>
 </section>

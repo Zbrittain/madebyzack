@@ -17,10 +17,28 @@
     <tr><td><b>String</b></td><td>A sequence of characters</td><td class="mono">"Hello"</td></tr>
   </table></figure>
   <p class="tip"><b>Watch out:</b> Phone numbers are stored as <b>strings</b>, not integers. They can start with 0 and you never do maths with them.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which data type would you use?</p>
+  <div class="sorter" data-sort data-opts="Integer|Real|Boolean|Character|String"><ul>
+    <li data-a="Integer" data-why="You can't have half a student, so it's a whole number.">The number of students in a class</li>
+    <li data-a="Real" data-why="Prices have a decimal part, so they need a real.">The price of a drink, £1.25</li>
+    <li data-a="Boolean" data-why="It can only be True or False.">Whether a door is locked</li>
+    <li data-a="Character" data-why="It's one single letter.">A grade, like A or B</li>
+    <li data-a="String" data-why="It can start with 0 and you never do maths with it.">A phone number, 07700 900123</li>
+    <li data-a="Real" data-why="It has a decimal part.">A temperature, 21.5°C</li>
+    <li data-a="String" data-why="It mixes letters, digits and a space.">A postcode, like SW1A 1AA</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="shift"><h2>Casting</h2>
   <p>Casting changes a value from one type to another. <span class="mono">input()</span> always gives a string, so you cast it to do maths.</p>
-<pre class="code-ex">age = int(input("Age? "))     # string → integer
-print("You are " + str(age))   # integer → string to join text</pre>
+<pre class="code-ex" data-static>age = int(input("Age? "))     # string to integer
+print("You are " + str(age))   # integer to string to join text</pre>
+  <ul>
+    <li><span class="mono">int()</span> makes an integer, <span class="mono">float()</span> (OCR: <span class="mono">real()</span>) makes a real, <span class="mono">str()</span> makes a string and <span class="mono">bool()</span> makes a Boolean.</li>
+    <li>Casting fails if the value doesn't fit, e.g. <span class="mono">int("hello")</span> causes an error.</li>
+  </ul>
+  <p class="tryit">Try it</p>
+  <p class="lead">Type something, as if a user typed it. What does each cast do?</p>
+  <div class="sim" data-cast></div>
 </section>
