@@ -1218,3 +1218,12 @@ svg.dia rect.house{fill:var(--bg)}
 @keyframes vmblink{to{opacity:.45}}
 .vmsay{margin-top:12px}
 .vmreset{margin-top:8px}
+/* Largest text sizes: keep everything inside the screen */
+.tblwrap{overflow-x:auto}
+.spdnums > div{min-width:0}
+.spdbig{overflow-wrap:anywhere}
+h1{overflow-wrap:break-word}
+.h1i > *{min-width:0}
+@media (max-width:480px){:root[data-size="4"] .topbar,:root[data-size="5"] .topbar{gap:6px}:root[data-size="4"] .tools,:root[data-size="5"] .tools{gap:4px}:root[data-size="4"] .mainnav a,:root[data-size="5"] .mainnav a{padding:8px 6px;font-size:16px}:root[data-size="4"] .inner,:root[data-size="5"] .inner{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right))}}
+/* Tiny screens with big text: let rows wrap instead of spilling off the side */
+@media (max-width:360px){h1{font-size:1.4rem}.h1i{gap:10px}.h1i .ib.lg{display:none}.stepbar{flex-wrap:wrap}.stepbar .stepbtn{flex:1 1 auto;justify-content:center;padding:0 12px}span.mono,.mailx .hs,h2{overflow-wrap:anywhere}.chainbox{min-width:0;overflow-wrap:anywhere}}

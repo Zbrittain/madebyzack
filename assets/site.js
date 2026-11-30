@@ -1841,7 +1841,7 @@ function mbzStepWire(box, draw) {
 (function () {
   document.querySelectorAll("[data-ops]").forEach(function (box) {
     box.innerHTML = '<div class="nsteps">' + mbzStep("opa", "First number (a)", 17, 0, 40) + mbzStep("opb", "Second number (b)", 5, 1, 12) + "</div>" +
-      '<table class="tbl optab"><thead><tr><th>OCR</th><th>Python</th><th>Answer</th></tr></thead><tbody></tbody></table>' +
+      '<div class="tblwrap"><table class="tbl optab"><thead><tr><th>OCR</th><th>Python</th><th>Answer</th></tr></thead><tbody></tbody></table></div>' +
       '<div class="sweets" aria-hidden="true"></div><p class="trsay opsay" aria-live="polite"></p>';
     function draw() {
       var a = Math.max(0, Math.min(40, Math.round(+box.querySelector(".opa").value || 0))), b = Math.max(1, Math.min(12, Math.round(+box.querySelector(".opb").value || 1)));
@@ -1898,7 +1898,7 @@ function mbzStepWire(box, draw) {
     box.innerHTML = '<label class="spdl" for="cs' + n + '">The user types (input() always gives a <b>string</b>)</label>' +
       '<input class="crkin" id="cs' + n + '" type="text" value="17" autocomplete="off" spellcheck="false">' +
       '<div class="seg csq">' + ["17", "4.5", "hello", "007"].map(function (x) { return '<button type="button" class="stepbtn" data-x="' + x + '">' + x + "</button>"; }).join("") + "</div>" +
-      '<table class="tbl casttab"><thead><tr><th>Code</th><th>Result</th><th>Type</th></tr></thead><tbody aria-live="polite"></tbody></table>';
+      '<div class="tblwrap"><table class="tbl casttab"><thead><tr><th>Code</th><th>Result</th><th>Type</th></tr></thead><tbody aria-live="polite"></tbody></table></div>';
     var inp = box.querySelector("input");
     function draw() {
       var s = inp.value, i = asInt(s), r = asReal(s), q = '"' + mbzEsc(s) + '"';
