@@ -75,4 +75,9 @@ main.playwide{max-width:1200px}
 .cc-pinned svg{width:26px;height:26px;display:block}
 .cc-stephead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .cc-jump{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0;font-weight:500}
-#extras,#badges{scroll-margin-top:80px}
+#maker,#extras,#badges,#earn,#cc-teacher{scroll-margin-top:80px}
+.cc .cc-toc{margin:0;position:static;width:auto;max-height:none;padding:14px 20px}
+.cc .cc-toc ol{flex-direction:row;gap:6px}
+.cc .cc-toc a{border-left:0;border-radius:999px;padding:4px 14px;background:var(--chip)}
+.cc .cc-toc a[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.cc .cc-toc li[hidden]{display:none}

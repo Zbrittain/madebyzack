@@ -27,7 +27,7 @@
   
   function draw(s){
    G=Array.from({length:H},()=>Array(W).fill(null));
-   const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC], tc=TOPC[s.topC], bc=BOTC[s.botC], shc=SHOEC[s.shoeC], ac=TOPC[s.accC];
+   const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC], tc=s.top==="boss"?"#6a3d9a":TOPC[s.topC], bc=BOTC[s.botC], shc=SHOEC[s.shoeC], ac=TOPC[s.accC];
    const con=s.top==="goldcape"?"#e6b23c":(s.topC===4?TOPC[1]:TOPC[4]); // contrast for ties, badges, numbers
    const hij=s.hat==="hijab", t=s.top==="goldcape"?"cape":(s.top==="circuit"||s.top==="gatetee")?"tee":s.top;
    /* back layers */
@@ -39,14 +39,16 @@
    if(s.bottom==="trousers"){rect(11,27,4,3,bc);rect(17,27,4,3,bc);rect(15,27,2,1,bc)}
    if(s.bottom==="shorts"){rect(11,27,10,2,bc);rect(15,28,2,1,null);rect(11,29,4,1,sk);rect(17,29,4,1,sk);G[28+OFF][15]=null;G[28+OFF][16]=null}
    if(s.bottom==="skirt"){rows([[27,28,9,22]],bc);rect(11,29,4,1,sk);rect(17,29,4,1,sk)}
+   if(s.bottom==="boss"){const P2="#4e2a78";rect(11,27,4,3,P2);rect(17,27,4,3,P2);rect(15,27,2,1,P2);for(let y=27;y<=29;y++){px(11,y,"#e6b23c");px(20,y,"#e6b23c")}}
    const feet=c=>{rect(10,30,5,2,c);rect(17,30,5,2,c)};
    const sole=c=>{rect(10,31,5,1,c);rect(17,31,5,1,c)};
    if(s.shoes==="trainers"){feet(shc);sole(shc===SHOEC[0]?"#c9c4b8":WHITE)}
    if(s.shoes==="school"){feet(shc);sole(shade(shc,-35));pts([[11,30],[18,30]],shade(shc,70))}
    if(s.shoes==="boots"){rect(11,29,4,1,shc);rect(17,29,4,1,shc);feet(shc);sole(shade(shc,-45))}
+   if(s.shoes==="gold"){feet("#e6b23c");sole("#b5841c");pts([[11,30],[18,30]],"#fff3c4")}
    /* arms */
    const shirtC=t==="shirt"?WHITE:t==="lab"?WHITE:tc;
-   const longArm=["hoodie","jumper","shirt","blazer","jacket","lab","cape"].includes(t);
+   const longArm=["hoodie","jumper","shirt","blazer","jacket","lab","cape","boss"].includes(t);
    if(longArm){rect(7,20,3,6,shirtC);rect(22,20,3,6,shirtC);if(!["lab","shirt"].includes(t)){rect(7,25,3,1,shade(tc,-30));rect(22,25,3,1,shade(tc,-30))}}
    else{rect(7,20,3,2,tc);rect(22,20,3,2,tc);rect(7,22,3,4,sk);rect(22,22,3,4,sk)}
    rect(7,26,3,1,sk);rect(22,26,3,1,sk);
@@ -67,6 +69,7 @@
    if(t==="jacket"){collar();for(let y=20;y<=26;y++)px(16,y,shade(tc,-55));pts([[13,19],[18,19]],shade(tc,-35))}
    if(t==="lab"){collar();rows([[19,26,10,14],[19,26,17,21]],WHITE);for(let y=19;y<=26;y++){px(14,y,"#d8d6cf");px(17,y,"#d8d6cf")}rect(18,22,2,2,"#d8d6cf")}
    if(t==="cape"){collar();pts([[15,22],[16,22],[14,23],[15,23],[16,23],[17,23],[15,24],[16,24]],con);rect(10,19,2,2,shade(con,-25));rect(20,19,2,2,shade(con,-25))}
+   if(t==="boss"){const GO="#e6b23c",GD="#b5841c";rows([[19,19,13,18],[20,20,14,17],[21,21,15,16]],WHITE);pts([[12,19],[13,20],[14,21],[19,19],[18,20],[17,21]],GO);rect(14,19,4,1,GO);pts([[15,19],[16,19]],GD);pts([[15,23],[16,23],[15,25],[16,25]],GO);rect(18,22,2,1,GO);rect(7,25,3,1,GO);rect(22,25,3,1,GO)}
    /* head */
    if(!hij){rect(7,10,1,3,sk);rect(24,10,1,3,sk);px(7,11,skd);px(24,11,skd);
     if(s.feat.includes("aid"))pts([[6,9],[6,10],[6,11],[7,9]],"#6f8597")}
@@ -109,6 +112,7 @@
    if(s.gadget==="shades"){rect(10,10,4,3,"#30303c");rect(18,10,4,3,"#30303c");rect(14,10,4,1,D);pts([[11,10],[19,10]],"#7a7a92")}
    if(s.gadget==="tache"){rows([[13,13,12,19]],"#3a2a22");pts([[11,12],[20,12]],"#3a2a22")}
    if(s.gadget==="monocle"){for(let i=0;i<4;i++)for(let j=0;j<5;j++){if((i===0||i===3||j===0||j===4)&&!((i===0||i===3)&&(j===0||j===4)))px(18+i,9+j,"#e6b23c")}pts([[21,14],[22,15],[22,16],[22,17]],"#e6b23c")}
+   if(s.gadget==="goldshades"){rect(10,10,4,3,"#30303c");rect(18,10,4,3,"#30303c");rect(10,9,4,1,"#e6b23c");rect(18,9,4,1,"#e6b23c");rect(14,10,4,1,"#e6b23c");pts([[11,10],[19,10]],"#8a8aa2")}
    if(s.gadget==="halo"){rows([[-3,-3,11,20],[-1,-1,11,20]],"#e6b23c");pts([[10,-2],[21,-2]],"#e6b23c")}
    if(s.gadget==="visor"){rect(9,9,14,4,ac);pts([[11,10],[13,10],[18,10],[20,10]],shade(ac,95))}
    if(s.gadget==="phones"){const b=shade(ac,-45);rect(10,0,12,1,b);pts([[8,1],[9,1],[22,1],[23,1]],b);rect(7,2,1,6,b);rect(24,2,1,6,b);rect(5,8,3,6,ac);rect(24,8,3,6,ac)}
@@ -124,6 +128,7 @@
     cowboy:()=>{rows([[0,0,11,20],[1,3,10,21]],"#8a5a32");rect(10,3,12,1,ac);rows([[4,4,5,26],[5,5,7,24]],"#7a4a2c")},
     viking:()=>{rows([[0,0,11,20],[1,4,9,22]],"#9aa3ad");rect(8,5,16,1,"#6f7882");rect(15,0,2,5,"#b9c0c7");pts([[6,0],[7,1],[7,2],[8,3],[25,0],[24,1],[24,2],[23,3]],"#f1eee6")},
     propeller:()=>{rows([[1,1,11,20],[2,4,9,22]],ac);rows([[1,4,15,16]],shade(ac,-35));pts([[15,0],[16,0]],D);rect(11,-1,5,1,"#d9443a");rect(16,-1,5,1,"#3f7cc0")},
+    boss:()=>{rows([[-4,1,11,20]],"#6a3d9a");rect(11,0,10,1,"#e6b23c");px(15,0,"#8fdcef");px(16,0,"#8fdcef");rect(8,2,16,1,"#4e2a78");pts([[12,-3],[12,-2]],"#8a5cc0")},
     crown:()=>{rows([[-1,-1,9,9],[-1,-1,15,16],[-1,-1,22,22],[0,0,9,10],[0,0,14,17],[0,0,21,22],[1,3,9,22]],"#e6b23c");rect(9,3,14,1,"#b5841c");rect(15,1,2,2,ac)}
    })[s.hat]?.();
    drawPet(s.pet,ac);
@@ -151,6 +156,20 @@
     ghost:{pal:{w:"#eef2f5",c:"#7fe0d0",m:"#e07aa8",d:D},m:["...wwwww....", "..wwwwwwww..", ".wwwwwwwwww.", ".wwdwwwdwww.", ".wwdwwwdwwc.", ".wwwwwwwwwc.", "mwwwwddwwww.", ".wwwwwwwwww.", ".wwwwwwwwwm.", ".wwwwwwwwww.", ".ww.ww.ww.w.", ".w...w..w..."]},
     capy:{pal:{c:"#a87a52",d:D,n:"#6e4a30",o:"#f0a03a",l:"#5f9a4a"},m:[".....ol.....", "....ooo.....", "...cccccc...", "..cccccccc..", "..cdccccdc..", "..cccnnccc..", ".cccccccccc.", "cccccccccccc", "cccccccccccc", "cccccccccccc", ".cc.cc.cc.c.", "............"]},
     hamster:{pal:{o:"#e0a060",w:"#fbeedd",d:D,p:"#e8a0b0",n:"#c0607a"},m:["............", "..o......o..", ".ooo....ooo.", ".oooooooooo.", "oowdowwodwoo", "oowwwwwwwwoo", "ooppwnnwppoo", ".owwwwwwwwo.", ".oooooooooo.", "..oooooooo..", "..pp....pp..", "............"]},
+    rock:{pal:{g:"#8b95a1",l:"#b0b8c1",w:"#ffffff",d:D},m:["............", "............", "............", "............", "....gggg....", "..gllggggg..", ".gwwgggwwgg.", ".gwdgggwdgg.", "gggggggggggg", "ggggggdggggg", "gggggggggggg", ".gggggggggg."]},
+    snail:{pal:{y:"#d9c27a",b:"#a0522d",s:"#e0843a",d:D},m:["............", "............", "......bbbb..", ".....bsssbb.", "....bsbbbsb.", "d.d.bsbsbsb.", "y.y.bsbbsbb.", "yyy.bssssb..", "ydyy.bbbb...", "yyyyyyyyyyy.", "yyyyyyyyyyyy", "............"]},
+    pizza:{pal:{c:"#c98a3e",y:"#f2cf4a",r:"#d9443a",d:D},m:["............", "cccccccccccc", "cyyyyyyyyyyc", ".yyryyyyryy.", ".yrrydyydyy.", "..yyyyyyyy..", "..yyyddyyy..", "...yyyyyy...", "...yyyryy...", "....yyyy....", "....yyy.....", ".....y......"]},
+    shroom:{pal:{r:"#d9443a",w:"#f7f5ef",s:"#f1e3c8",d:D},m:["............", "....rrrr....", "..rrwrrrrr..", ".rrrrrrwrrr.", "rwrrrrrrrrwr", "rrrrwrrrrrrr", "..ssssssss..", "..sdssssds..", "..ssssssss..", "..sssddsss..", "...ssssss...", "..ssssssss.."]},
+    fish:{pal:{g:"#d8f0f8",w:"#7fc8e0",o:"#e0843a",d:D,s:"#a8946a"},m:["............", "...gggggg...", "..gwwwwgwg..", ".gwwwwwwwwg.", ".gwwooowowg.", ".gwodoooowg.", ".gwwooowowg.", ".gwwwwwwwwg.", ".gwwwwwwwwg.", "..gwwwwwwg..", "...gggggg...", "..ssssssss.."]},
+    loaf:{pal:{t:"#c98a3e",l:"#e8b86a",p:"#e0708a",d:D},m:["............", "............", "............", "..t......t..", "..tt....tt..", ".tllllllllt.", "tllllllllllt", "tlldlllldllt", "tllllppllllt", "tllllllllllt", "tttttttttttt", "............"]},
+    axo:{pal:{g:"#d9608a",p:"#f4a6c0",d:D},m:["............", "............", "............", "g..pppppp..g", ".gpppppppppg", "ggpdppppdpgg", ".gpppddpppg.", "g.pppppppp.g", "..pppppppp..", ".pppppppppp.", ".pp.pppp.pp.", "............"]},
+    raccoon:{pal:{g:"#8b95a1",k:"#3a3f47",w:"#f1eee6",d:D},m:["............", ".g........g.", ".gg......gg.", ".gggggggggg.", ".gkkkggkkkg.", ".gkwkggkwkg.", ".ggggwwgggg.", "..gggddggg..", "...gggggg.gk", "..ggggggggk.", "..gggggggg..", "...kk..kk..."]},
+    penguin:{pal:{k:"#2c3440",w:"#f1eee6",o:"#e0a03a",r:"#d9443a",d:D},m:["............", "....kkkk....", "...kkkkkk...", "..kkwdkwdk..", "..kkkookkk..", "..kkwwwwkk..", ".kkwrrrrwkk.", ".kkwwwwwwkk.", "kkkwwwwwwkkk", ".kkwwwwwwkk.", "..kwwwwwwk..", "..oo....oo.."]},
+    dino:{pal:{g:"#5fa86a",l:"#b8e0a8",w:"#ffffff",d:D},m:["......gggg..", ".....gggggg.", ".....gwdgggg", ".....ggggggg", ".....gggddd.", "....gggg....", "...gllllggg.", "g.gglllllg..", "gggglllllg..", ".ggglllllg..", "...gg..gg...", "...gg..gg..."]},
+    chicken:{pal:{y:"#f2d64a",r:"#d9443a",o:"#e0843a",d:D},m:["...rr.......", "..yyyy......", "..ydyyoo....", "..yyyyooo...", "...yy..o....", "...yy.......", "...yy.......", "..yyyyyyy...", ".yyyyyyyyyy.", "..yyyyyyyy..", "...oo..oo...", "............"]},
+    dragon:{pal:{r:"#d9443a",o:"#e0843a",y:"#f2c14e",d:D},m:["............", "o........rr.", "oo......rrrr", "ooo.....rdrr", "oooo...rrrrr", ".oooorrrrr..", "..rrrrrrrr..", ".rrryyyyrr..", "rr.ryyyyr...", "r..rrrrrr...", "r..rr..rr...", ".r.........."]},
+    goose:{pal:{g:"#e6b23c",w:"#b5841c",o:"#e0843a",p:"#6a3d9a",d:D},m:["............", ".....gggg...", "....ggdgg...", "....gggggoo.", ".....gggoo..", ".....ppp....", ".....ggg....", "..gggggggg..", ".gggwgggggg.", "gggwwwgggggg", ".gggggggggg.", "...oo..oo..."]},
+    pork:{pal:{p:"#f2a7b8",n:"#e07a95",d:D,s:"#2c3440",w:"#f7f5ef",r:"#d9443a",k:"#24262b",c:"#7fe0d0"},m:["..pp....pp..", "..pppppppp..", ".pppppppppkk", ".ppdppppdpkc", ".ppppnnpppkc", ".pppnddnppkk", "..pppppppp..", "..swwrrwws..", ".ssssrrssss.", "sssssrrsssss", ".ssssssssss.", "..kk....kk.."]},
     bot:{pal:{s:"#aab4bf",k:"#24313a",c:"#7fe0d0",a:ac,g:"#8b95a1"},m:[".....a......",".....s......","..ssssssss..","..skkkkkks..","..skckkcks..","..skkkkkks..","..ssssssss..","...gggggg...",".sggggggggs.","...gg..gg...","..kkk..kkk..","............"]}
    }[p];
    if(S)sprite(S.m,29,20,S.pal);
