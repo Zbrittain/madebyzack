@@ -749,26 +749,36 @@ html[data-motion="reduce"] .kpc.flash{animation:none}
 
 /* sign-in (account page + toolbar) */
 @media (max-width:700px){.acctool{min-width:42px;width:42px;padding:0}.acctool .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
-.account [hidden]{display:none}
-.signbtns{display:flex;flex-direction:column;gap:12px;max-width:360px;margin:24px 0}
-.signbtn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:500;font-size:1.05rem;cursor:pointer;text-align:left}
+.account{max-width:520px;margin:8px auto 0}
+.account [hidden]{display:none!important}
+.acard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:32px 24px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.acard h1{margin:0;font-size:1.8rem}
+.acard p{margin:0;color:var(--muted);max-width:40ch}
+.abadge{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.abadge .ico{width:30px;height:30px}
+.abadge.big{width:96px;height:96px}.abadge.big .ico{width:44px;height:44px}
+.signbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;margin-top:8px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:500;font-size:1.05rem;cursor:pointer}
 .signbtn:hover{border-color:var(--accent)}
-.brandlogo{width:24px;height:24px;flex:0 0 auto}
-.accmsg,.accnew{padding:12px 16px;border-radius:12px;background:var(--accent-soft);max-width:60ch}
-.nickcard{display:flex;align-items:center;gap:16px;padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin:20px 0;max-width:520px}
-.nickcard .eyebrow{display:block}
-.nick{display:block;font-size:1.7rem;font-weight:600;color:var(--accent)}
-.accbtns{display:flex;flex-wrap:wrap;gap:10px}
-.accbtns .btn,.accmore .btn{display:inline-flex;align-items:center;gap:8px}
+.brandlogo{width:22px;height:22px;flex:0 0 auto}
+.accmsg,.accnew{padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--fg)!important}
+.rolepill{padding:3px 12px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.acard .nick{font-size:1.9rem;font-weight:600;color:var(--accent);line-height:1.2}
+.accbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.accbtns .btn{display:inline-flex;align-items:center;gap:8px}
 .accbtns .ico{width:1.1rem;height:1.1rem}
-.accmore{margin-top:18px;max-width:520px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.accmore summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:500}
-.accmore summary .ico{width:1.1rem;height:1.1rem;color:var(--muted)}
-.teacherform{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
-.teacherform input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-.teacherform p{flex-basis:100%;margin:0;color:var(--muted)}
+.aconfirm{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:14px;background:var(--bg);width:100%}
+.aconfirm p{color:var(--fg)}
 .btn.danger{background:var(--bad);color:#fff}
-.keep{margin-top:40px}
+.keep{margin-top:32px}
+.keep h2{font-size:1.1rem}
+.keeplist{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-direction:column;gap:12px}
+.keeplist li{display:flex;gap:12px;align-items:flex-start}
+.keeplist .ico{width:1.3rem;height:1.3rem;color:var(--accent);flex:0 0 auto;margin-top:2px}
+.keeplist b{display:block}.keeplist span{color:var(--muted);font-size:.95rem}
+.accdelete{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+.linkbtn{font:inherit;font-size:.9rem;background:none;border:0;padding:4px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.linkbtn:hover{color:var(--bad)}
+.accdelete .aconfirm{margin-top:10px}
 /* ---- More things to try ------------------------------------------------ */
 .sim{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .sim input[type=range]{width:100%;height:32px;accent-color:var(--accent);cursor:pointer}
@@ -1258,7 +1268,6 @@ h1{overflow-wrap:break-word}
 .acro .acdot{background:var(--warn)}.acro > span:last-child span{color:var(--warn)}
 .acno .acdot{background:transparent;border:2px solid var(--bad)}.acno > span:last-child span{color:var(--bad)}
 .acno{opacity:.85}
-.accdelete{margin-top:40px;max-width:520px}
 
 /* header: menu with icons, search that shows results in place, phone menu */
 .top{position:relative;z-index:20}
