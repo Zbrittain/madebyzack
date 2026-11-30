@@ -2236,3 +2236,79 @@ function mbzStepWire(box, draw) {
     code(); table(false);
   });
 })();
+
+// ---- Utility software (1.5.2) ----
+// Defragmenter: <div class="sim" data-defrag></div>. Read a file and count the read head's jumps, delete and save to fragment it, then defragment.
+(function () {
+  var START = "A1 A2 B1 B2 C1 C2 C3 _ A3 D1 D2 B3 _ C4 A4 D3 _ _ C5 D4 _ _ _ _";
+  var NAMES = { A: "photo", B: "essay", C: "game", D: "song", E: "video" };
+  document.querySelectorAll("[data-defrag]").forEach(function (box) {
+    box.innerHTML = '<div class="seg dfkind" role="group" aria-label="Type of drive"><button type="button" class="stepbtn on" data-k="hdd" aria-pressed="true">Hard disk (magnetic)</button><button type="button" class="stepbtn" data-k="ssd" aria-pressed="false">SSD (solid state)</button></div>' +
+      '<div class="blocks disk" aria-label="The blocks on the disk"></div>' +
+      '<p class="spdl">Read a file:</p><div class="seg dfread"></div>' +
+      '<div class="stepbar dfbar"><button type="button" class="stepbtn dfdel">Delete the essay</button><button type="button" class="stepbtn dfsave">Save a video</button>' +
+      '<button type="button" class="stepbtn main dfgo">Defragment</button><button type="button" class="stepbtn dfreset">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button></div>" +
+      '<p class="trsay dfsay" aria-live="polite"></p>';
+    var cells, ssd = false, busy = null, disk = box.querySelector(".disk"), say = box.querySelector(".dfsay");
+    function load() { cells = START.split(" ").map(function (c) { return c === "_" ? null : { f: c[0], n: +c.slice(1) }; }); }
+    function files() { var s = {}; cells.forEach(function (c) { if (c) s[c.f] = 1; }); return Object.keys(s).sort(); }
+    function draw(hl) {
+      disk.innerHTML = cells.map(function (c, i) {
+        return c ? '<i class="' + c.f.toLowerCase() + (hl && hl.indexOf(i) > -1 ? " rd" : "") + (hl && hl[hl.length - 1] === i ? " head" : "") + '" title="' + NAMES[c.f] + ", part " + c.n + '">' + c.f + c.n + "</i>" : '<i class="f"></i>';
+      }).join("");
+      box.querySelector(".dfread").innerHTML = files().map(function (f) { return '<button type="button" class="stepbtn" data-f="' + f + '">' + f + ": " + NAMES[f] + "</button>"; }).join("");
+      box.querySelector(".dfdel").disabled = files().indexOf("B") < 0;
+      box.querySelector(".dfsave").disabled = files().indexOf("E") > -1 || cells.filter(function (c) { return !c; }).length < 5;
+    }
+    function stop() { clearInterval(busy); busy = null; }
+    function read(f) {
+      stop();
+      var order = [];
+      cells.forEach(function (c, i) { if (c && c.f === f) order.push([c.n, i]); });
+      order.sort(function (a, b) { return a[0] - b[0]; });
+      var idx = order.map(function (o) { return o[1]; }), jumps = 0;
+      for (var k = 1; k < idx.length; k++) if (idx[k] !== idx[k - 1] + 1) jumps++;
+      if (ssd) {
+        draw(idx);
+        say.innerHTML = "An SSD has <b>no read head</b>. Every block is just as quick to reach, so it doesn't matter that the " + NAMES[f] + " is in " + (jumps + 1) + (jumps ? " pieces." : " piece.");
+        return;
+      }
+      var step = 0;
+      say.textContent = "Reading the " + NAMES[f] + "…";
+      busy = setInterval(function () {
+        step++;
+        draw(idx.slice(0, step));
+        if (step >= idx.length) {
+          stop();
+          say.innerHTML = jumps ? "To read the " + NAMES[f] + ", the read head had to <b>jump " + jumps + (jumps === 1 ? " time" : " times") + "</b> to find its pieces. Every jump wastes time on a hard disk."
+            : "The " + NAMES[f] + " is in one piece, so the read head read it <b>without jumping</b>. That's quick.";
+        }
+      }, 350);
+    }
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b || b.disabled) return;
+      if (b.hasAttribute("data-k")) {
+        ssd = b.getAttribute("data-k") === "ssd";
+        box.querySelectorAll(".dfkind button").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+        stop(); draw(); say.textContent = ssd ? "Now it's an SSD. Try reading a file, or defragmenting." : "Now it's a hard disk, with a read head that moves to each block.";
+        return;
+      }
+      if (b.hasAttribute("data-f")) { read(b.getAttribute("data-f")); return; }
+      stop();
+      if (b.classList.contains("dfdel")) {
+        cells = cells.map(function (c) { return c && c.f === "B" ? null : c; }); draw();
+        say.innerHTML = "The essay is deleted. Its blocks are now <b>gaps</b> of free space, spread around the disk.";
+      } else if (b.classList.contains("dfsave")) {
+        var n = 0; cells = cells.map(function (c) { if (!c && n < 5) { n++; return { f: "E", n: n }; } return c; }); draw();
+        say.innerHTML = "The video was saved into the first free gaps it found, so it is split into pieces. This is how a disk becomes <b>fragmented</b>. Try reading it.";
+      } else if (b.classList.contains("dfgo")) {
+        if (ssd) { say.innerHTML = "<b>Don't defragment an SSD.</b> It gives no speed gain, and all the extra writing wears it out sooner."; return; }
+        var used = cells.filter(Boolean).sort(function (x, y) { return x.f < y.f ? -1 : x.f > y.f ? 1 : x.n - y.n; });
+        cells = used.concat(Array(cells.length - used.length).fill(null)); draw();
+        say.innerHTML = "<b>Defragmented.</b> Each file's pieces now sit together, and the free space is in one block at the end. Read a file again: no jumps.";
+      } else if (b.classList.contains("dfreset")) { load(); draw(); say.textContent = "Back to the start. Read a file to see how far the read head has to jump."; }
+    });
+    load(); draw();
+    say.textContent = "This disk is fragmented. Read a file to see how far the read head has to jump.";
+  });
+})();
