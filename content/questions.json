@@ -153,7 +153,8 @@
     "An embedded system's program is stored in ROM and rarely changes…",
     "…whereas users can install and change software on a general purpose computer.",
     "An embedded system is usually smaller / cheaper / uses less power…",
-    "…than a general purpose computer."
+    "…than a general purpose computer.",
+    "Example:<p>An embedded system does one dedicated task, such as controlling a washing machine, whereas a general purpose computer can do many different tasks. The program in an embedded system is stored in ROM and rarely changes, whereas users can install and change software on a general purpose computer.</p>"
    ],
    "guide": "For each difference: 1 mark for the embedded system, 1 mark for the general purpose computer. Max 4.",
    "hint": "Picture a microwave and a laptop. How many jobs does each one do? Can you install new software on each one?",
@@ -173,7 +174,8 @@
     "Low power use.",
     "Cheap to manufacture.",
     "Program stored in ROM and rarely changes.",
-    "Very reliable."
+    "Very reliable.",
+    "Example:<p>Embedded systems are dedicated to one task, such as controlling the heating in a house. They are also low power, so they can run for a long time on batteries or be left on all the time without using much electricity.</p>"
    ],
    "guide": "1 mark for each characteristic, 1 mark for a description, max 4",
    "hint": "Pick two rows from the characteristics table, such as size or number of jobs, and add a little more about each.",
@@ -619,7 +621,8 @@
     "Bandwidth: the more data that can be sent per second, the faster the network.",
     "Number of devices: more devices sharing the network means more traffic / collisions.",
     "Interference: walls or other signals can slow wireless connections.",
-    "Transmission media: e.g. fibre is faster than copper cable."
+    "Transmission media: e.g. fibre is faster than copper cable.",
+    "Example:<p>Bandwidth is the amount of data that can be sent each second, so a network with a higher bandwidth can transfer files faster. The number of devices also matters: when more devices share the network there is more traffic and more collisions, so each device gets its data more slowly.</p>"
    ],
    "guide": "1 mark for each factor, 1 for the description, max 4",
    "hint": "Pick two from the speed simulator, such as bandwidth or the number of devices. Say how each one changes the speed.",
@@ -638,7 +641,8 @@
     "Wireless access point: lets wireless devices connect to the (wired) network…",
     "…by sending and receiving data using radio waves / Wi-Fi.",
     "NIC: hardware inside the laptop that lets it connect to a network…",
-    "…it has a unique MAC address / sends and receives the wireless signals."
+    "…it has a unique MAC address / sends and receives the wireless signals.",
+    "Example:<p>The wireless access point connects wireless devices, such as the laptop, to the school's wired network, sending and receiving data using radio waves. The NIC is hardware inside the laptop that lets it connect to the network. It has a unique MAC address and sends and receives the Wi-Fi signals.</p>"
    ],
    "guide": "2 marks for each: 1 mark for what it does, 1 mark for more detail.",
    "hint": "One is part of the school's network, the other is inside the laptop. What does each one let happen?",
@@ -1053,7 +1057,8 @@
     "…proprietary: the source code is hidden.",
     "Open source can be changed / adapted by users…",
     "…proprietary cannot be changed.",
-    "Open source is usually free, proprietary is usually paid for."
+    "Open source is usually free, proprietary is usually paid for.",
+    "Example:<p>The source code of open source software is available for anyone to see, whereas the source code of proprietary software is kept hidden. Open source software can be changed and shared by its users, whereas proprietary software can't be changed and its licence limits how it can be copied.</p>"
    ],
    "guide": "For each difference: 1 mark for open source, 1 mark for proprietary. Max 4.",
    "hint": "For each difference, say what open source is like, then what proprietary is like.",
@@ -1071,7 +1076,8 @@
     "Cultural: customers get used to serving themselves; younger people may prefer it.",
     "Environmental: machines use electricity and will become e-waste; manufacturing uses resources.",
     "Environmental: may use digital receipts, reducing paper.",
-    "A balanced conclusion."
+    "A balanced conclusion.",
+    "Example:<p><b>Ethical:</b> Fewer staffed tills means some cashiers will lose their jobs or have their hours cut, and others will need retraining for new roles, such as helping customers at the machines. Is it fair to replace people just to save money? On the other hand, lower costs could mean lower prices, and shorter queues save customers time.</p><p><b>Cultural:</b> Customers have less human contact. This matters to older or lonely people, for whom a chat at the till may be their main conversation of the day. Some people find the machines hard to use, which widens the digital divide. However, many younger customers prefer to serve themselves, and it is becoming normal.</p><p><b>Environmental:</b> The machines use electricity all day, and making them uses raw materials and energy. When they are replaced they become e-waste unless they are recycled. They could offer digital receipts, which would save paper.</p><p><b>Conclusion:</b> Overall the change helps the supermarket and many customers, but it should keep some staffed tills for people who need them, retrain staff rather than make them redundant, and recycle old machines.</p>"
    ],
    "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points.",
    "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion.",
@@ -1123,7 +1129,8 @@
     "Different programmers can work on different parts at the same time…",
     "…so the program is finished sooner.",
     "Parts can be reused, e.g. the payment part in another program…",
-    "…which saves time."
+    "…which saves time.",
+    "Example:<p>The ticket program can be split into smaller parts, such as choosing a film, picking seats and taking payment. Each part is easier to code and can be tested on its own, so errors are easier to find. Different programmers can also work on different parts at the same time, so the program is finished sooner.</p>"
    ],
    "guide": "For each benefit: 1 mark for the benefit, 1 mark for explaining it. Max 4.",
    "hint": "Name a few parts of a ticket website first. Then think: what is easier when the work is split up like that?",
@@ -1520,7 +1527,8 @@
     "Type check…",
     "…the age must be a whole number.",
     "Presence check…",
-    "…the age box must not be left empty."
+    "…the age box must not be left empty.",
+    "Example:<p>A range check makes sure the age entered is between 11 and 18, so an age such as 40 is rejected. A type check makes sure the age is a whole number, so text such as \"twelve\" is rejected.</p>"
    ],
    "guide": "For each check: 1 mark for naming it, 1 mark for describing it. Up to 4.",
    "hint": "For each check, name it and then say what it checks about the age.",
@@ -1715,7 +1723,8 @@
     "Interpreter: it stops at the line with the error…",
     "…so errors are easy to find and fix while testing.",
     "Compiler: it makes an executable file that runs quickly / without the translator…",
-    "…and the source code stays hidden from users."
+    "…and the source code stays hidden from users.",
+    "Example:<p>While the student is testing, an interpreter stops at the line where an error is, so they can find and fix errors straight away and test parts of the program quickly. When the program is finished, a compiler makes an executable file that runs quickly without a translator, and the source code stays hidden from users.</p>"
    ],
    "guide": "2 marks for the interpreter, 2 marks for the compiler.",
    "hint": "What is most useful while you are still finding errors? What is most useful when you give the program to other people?",

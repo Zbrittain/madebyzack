@@ -496,7 +496,8 @@
      "a) Staff training…",
      "…so users recognise fake emails and don't give away details.",
      "b) Encryption…",
-     "…so intercepted data can't be understood."
+     "…so intercepted data can't be understood.",
+     "Example:<p>a) Phishing: train staff to recognise fake emails, such as ones with spelling mistakes or links to strange websites, so they don't give away their passwords.</p><p>b) Data interception: encrypt the data, so if it is intercepted it can't be understood without the key.</p>"
     ],
     "guide": "For each threat: 1 mark for the method, 1 mark for how it helps.",
     "hint": "For each threat, name the defence, then say how it stops that threat.",

@@ -106,7 +106,8 @@
      "A compiler translates the whole program at once; an interpreter translates one line at a time.",
      "A compiler makes an executable file; an interpreter doesn't.",
      "A compiler reports all errors at the end; an interpreter stops at the first error.",
-     "Compiled code runs faster / doesn't need the translator to run; interpreted code needs the interpreter every time."
+     "Compiled code runs faster / doesn't need the translator to run; interpreted code needs the interpreter every time.",
+     "Example:<p>A compiler translates the whole program in one go, whereas an interpreter translates and runs it one line at a time. A compiler makes an executable file that can run without the compiler, whereas an interpreter makes no executable file, so the interpreter is needed every time the program runs.</p>"
     ],
     "guide": "For each difference: 1 mark for the compiler, 1 mark for the interpreter.",
     "hint": "Think about how much is translated at a time, what file is made, how errors are shown, and what is needed to run it.",
@@ -167,7 +168,8 @@
      "Breakpoints: pause the program to check variable values.",
      "Stepping: run one line at a time.",
      "Variable watch: shows values of variables as the program runs.",
-     "Syntax highlighting: colours make mistakes easier to spot."
+     "Syntax highlighting: colours make mistakes easier to spot.",
+     "Example:<p>Breakpoints let the programmer pause the program at a chosen line, so they can check the values of the variables at that point. Error diagnostics highlight the line where an error is and explain what is wrong, so the programmer knows where to look.</p>"
     ],
     "guide": "For each tool: 1 mark for naming it, 1 mark for describing it.",
     "hint": "Think about tools that show you where an error is, and tools that let you pause the program and look inside it.",
