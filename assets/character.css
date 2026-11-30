@@ -90,4 +90,7 @@ main.playwide{max-width:1200px}
 .cc-delta.minus{color:var(--warn)}
 .cc-delta.out{opacity:0;transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){.cc-delta{transition:opacity .5s}.cc-delta.out{transform:none}}
+.cc-free .cc-stepnav{display:none}
+.cc-free .cc-step .n{display:none}
+.cc-free .cc-step{padding:6px 16px}
 .cc-xpfloat{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.18)}
