@@ -80,8 +80,8 @@
   <ul class="pc gets"><li><icon name="user" sm><span>Creates <b>user accounts</b>, each with a username and password</span></li><li><icon name="key" sm><span>Checks logins, so only real users get in</span></li><li><icon name="lock" sm><span>Sets <b>access rights</b>: which files and settings each user can use</span></li><li><icon name="eye" sm><span>Can keep a log of who logged in and when</span></li></ul>
   <p class="tryit">Try it</p>
   <p class="lead">Pick a user on a school network. What can they get to?</p>
-  <div class="sim" data-access data-users="Student|Teacher|Network manager" data-items="Their own work:rw|rw|rw;Shared class worksheets:r|rw|rw;Another student's work:-|r|rw;Test answers:-|rw|rw;Install new software:-|-|rw;Other users' passwords:-|-|-"></div>
-  <p class="muted small">Nobody can see other users' passwords, not even the network manager. The manager can only reset them.</p>
+  <div class="sim" data-access data-users="Student|Teacher|Network manager" data-items="Their own work:rw|rw|rw;Shared class worksheets:r|rw|r;Another student's work:-|r|r;Test answers:-|rw|-;Install new software:-|-|rw;Other users' passwords:-|-|-"></div>
+  <p class="muted small">Each user only gets the access they need. The network manager can install software, but doesn't need to see the test answers. Nobody can see other users' passwords: the manager can only reset them.</p>
 </section>
 
 <section class="ov" data-icon="folder"><h2>File management</h2>
