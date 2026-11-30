@@ -2409,3 +2409,140 @@ function mbzStepWire(box, draw) {
     draw(); count(); say.textContent = "This program has two errors. Try each translator and compare what happens.";
   });
 })();
+
+// Storage lab: <div data-storlab> with .slrow[data-dev=hdd|opt|ssd] rows (icon, .meter span, .slsay).
+// Pick a test; each row's bar shows how well that type does. Speed is a race.
+(function () {
+  var TESTS = [
+    { k: "speed", t: "Speed", q: "Copy a 10 GB film from each one.",
+      hdd: [45, "ok", "About 1 minute", "Medium. The disk has to spin round to the right place."],
+      opt: [15, "slow", "About 5 minutes", "Slow. A laser reads the disc as it spins."],
+      ssd: [100, "fast", "About 5 seconds", "Fast. No moving parts, so no waiting for a disk to spin."],
+      ex: "Solid state is fastest, because it has no moving parts." },
+    { k: "drop", t: "Drop it", q: "Drop each one on the floor.",
+      hdd: [25, "slow", "May break", "The read head sits just above a spinning disk. A knock can make it crash into the disk."],
+      opt: [60, "ok", "Scratched?", "The disc often survives, but a scratch can stop the laser reading the data."],
+      ssd: [100, "fast", "Still works", "No moving parts to break."],
+      ex: "Solid state is the most durable, because it has no moving parts." },
+    { k: "cap", t: "Capacity", q: "How much can one hold?",
+      hdd: [100, "fast", "High", "Often 1 TB to 20 TB."],
+      opt: [12, "slow", "Low", "A Blu-ray holds 25 to 100 GB. A DVD holds 4.7 GB."],
+      ssd: [65, "fast", "Medium to high", "Often 256 GB to 4 TB."],
+      ex: "Magnetic hard disks have the highest capacity, so they suit backups and servers." },
+    { k: "cost", t: "Cost", q: "How cheap is it to store each GB?",
+      hdd: [100, "fast", "Lowest cost", "The cheapest way to store a lot of data."],
+      opt: [70, "fast", "Low cost", "Each disc costs very little, so it is cheap to give out lots of copies."],
+      ssd: [30, "slow", "Highest cost", "Costs the most for each GB, though prices keep falling."],
+      ex: "Magnetic has the lowest cost per GB. Optical discs are cheap to make in bulk." },
+    { k: "carry", t: "Carry it", q: "Carry it around in a bag every day.",
+      hdd: [35, "slow", "Heavier", "Bigger and heavier, and knocks can damage the moving parts."],
+      opt: [70, "ok", "Light discs", "Thin and light, but you need a drive to read them, and most laptops don't have one."],
+      ssd: [100, "fast", "Small and light", "A USB stick fits on a keyring."],
+      ex: "Solid state is the smallest and lightest, so it suits phones, cameras and laptops." }
+  ];
+  document.querySelectorAll("[data-storlab]").forEach(function (box, n) {
+    var rows = box.querySelectorAll(".slrow"), timers = [];
+    var bar = document.createElement("div");
+    bar.className = "seg slseg"; bar.setAttribute("role", "radiogroup"); bar.setAttribute("aria-label", "Test");
+    bar.innerHTML = TESTS.map(function (t, i) {
+      return '<label><input type="radio" name="slt' + n + '" value="' + i + '"' + (i ? "" : " checked") + "><span>" + t.t + "</span></label>";
+    }).join("");
+    var q = document.createElement("p"); q.className = "slq";
+    var ex = document.createElement("p"); ex.className = "trsay slex"; ex.setAttribute("aria-live", "polite");
+    var again = document.createElement("button"); again.type = "button"; again.className = "stepbtn slagain";
+    again.innerHTML = mbzIcon(MBZ_AGAIN) + "<span>Race again</span>";
+    box.insertBefore(q, box.firstChild); box.insertBefore(bar, q);
+    box.appendChild(again); box.appendChild(ex);
+    function run() {
+      var t = TESTS[+box.querySelector("input:checked").value];
+      timers.forEach(clearTimeout); timers = [];
+      q.innerHTML = "<b>Test:</b> " + t.q;
+      again.hidden = t.k !== "speed";
+      ex.innerHTML = "<b>Exam words:</b> " + t.ex;
+      [].forEach.call(rows, function (r) {
+        var d = t[r.getAttribute("data-dev")], m = r.querySelector(".meter span"), say = r.querySelector(".slsay"), lab = r.querySelector(".slres");
+        m.className = d[1]; lab.className = "slres " + d[1];
+        if (t.k === "speed" && !MBZ_STILL) {
+          var secs = d[0] === 100 ? 0.7 : d[0] === 45 ? 2.6 : 6;
+          m.style.transition = "none"; m.style.width = "0%"; lab.textContent = "Copying…"; say.textContent = "";
+          void m.offsetWidth;
+          m.style.transition = "width " + secs + "s linear";
+          m.style.width = "100%";
+          timers.push(setTimeout(function () { lab.textContent = d[2]; say.textContent = d[3]; }, secs * 1000));
+        } else {
+          m.style.transition = ""; m.style.width = (t.k === "speed" ? 100 : d[0]) + "%"; lab.textContent = d[2]; say.textContent = d[3];
+        }
+      });
+    }
+    box.addEventListener("change", run);
+    again.addEventListener("click", run);
+    run();
+  });
+})();
+
+// Choose and justify: <div data-justify data-opts="A|B|C"> with ul.jreasons li[data-r] (the reason chips)
+// and ol.jcases li[data-a][data-r="r1 r2"][data-model] (one situation each). 1 mark for the choice,
+// 1 mark for each of two reasons that fit the situation.
+(function () {
+  document.querySelectorAll("[data-justify]").forEach(function (box, n) {
+    var opts = box.getAttribute("data-opts").split("|");
+    var reasons = [].map.call(box.querySelectorAll(".jreasons li"), function (li) { return [li.getAttribute("data-r"), li.innerHTML]; });
+    var cases = [].map.call(box.querySelectorAll(".jcases li"), function (li) {
+      return { q: li.innerHTML, a: li.getAttribute("data-a"), r: li.getAttribute("data-r").split(" "), m: li.getAttribute("data-model") };
+    });
+    var at = 0, total = 0, done = 0;
+    box.innerHTML =
+      '<p class="jcount muted small"></p><p class="jq"></p>' +
+      '<p class="spdl">1. Choose a type</p><div class="seg jopt" role="radiogroup" aria-label="Type of storage">' +
+      opts.map(function (o) { return '<label><input type="radio" name="jo' + n + '" value="' + mbzEsc(o) + '"><span>' + o + "</span></label>"; }).join("") + "</div>" +
+      '<p class="spdl">2. Choose two reasons</p><div class="jrs">' +
+      reasons.map(function (r) { return '<label class="tick jr"><input type="checkbox" value="' + r[0] + '"><span>' + r[1] + "</span></label>"; }).join("") + "</div>" +
+      '<div class="jres" aria-live="polite"></div>' +
+      '<div class="jbtns"><button type="button" class="stepbtn main jcheck">Check my answer</button>' +
+      '<button type="button" class="stepbtn main jnext" hidden><span>Next situation</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var checkBtn = box.querySelector(".jcheck"), nextBtn = box.querySelector(".jnext"), res = box.querySelector(".jres");
+    function ticks() { return box.querySelectorAll(".jr input:checked"); }
+    function load() {
+      var c = cases[at];
+      box.querySelector(".jcount").textContent = "Situation " + (at + 1) + " of " + cases.length;
+      box.querySelector(".jq").innerHTML = "<b>" + c.q + ".</b> Which type of storage should it use? Give two reasons. <span class=\"muted\">[3 marks]</span>";
+      box.querySelectorAll("input").forEach(function (i) { i.checked = false; i.disabled = false; });
+      box.querySelectorAll(".jr, .jopt label").forEach(function (l) { l.classList.remove("ok", "no"); });
+      res.innerHTML = ""; checkBtn.hidden = false; nextBtn.hidden = true;
+    }
+    box.addEventListener("change", function (e) {
+      if (!e.target.closest(".jr")) return;
+      var on = ticks();
+      box.querySelectorAll(".jr input").forEach(function (i) { if (!i.checked) i.disabled = on.length >= 2; });
+    });
+    checkBtn.addEventListener("click", function () {
+      var c = cases[at], pick = box.querySelector(".jopt input:checked"), on = ticks();
+      if (!pick || on.length < 2) { res.innerHTML = '<p class="trsay">' + (!pick ? "Choose a type first." : "Choose two reasons.") + "</p>"; return; }
+      var mark = 0, lines = [];
+      box.querySelectorAll(".jopt input").forEach(function (i) { if (i.value === c.a) i.parentNode.classList.add("ok"); else if (i.checked) i.parentNode.classList.add("no"); });
+      if (pick.value === c.a) { mark++; lines.push('<li class="pro">' + c.a + ' is the best choice. 1 mark.</li>'); }
+      else lines.push('<li class="con">The best choice is ' + c.a + ". No mark for " + mbzEsc(pick.value) + ".</li>");
+      [].forEach.call(on, function (i) {
+        var good = c.r.indexOf(i.value) >= 0, lab = i.closest(".jr"), right = pick.value === c.a;
+        lab.classList.add(good ? "ok" : "no");
+        if (good && right) mark++;
+        lines.push('<li class="' + (good && right ? "pro" : "con") + '">' + lab.textContent +
+          (!good ? ": this isn't what matters most here." : right ? ": this matters here. 1 mark." : ": this matters here, but it is a reason for " + c.a + ", so no mark.") + "</li>");
+      });
+      box.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+      total += mark; done++;
+      res.innerHTML = '<ul class="pc">' + lines.join("") + "</ul>" +
+        '<p class="jmark"><b>' + mark + " out of 3</b></p>" +
+        '<p class="trsay"><b>A full-mark answer:</b> ' + c.m + "</p>";
+      checkBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.innerHTML = at === cases.length - 1 ? mbzIcon(MBZ_AGAIN) + "<span>Start again</span>" : "<span>Next situation</span>" + mbzIcon(MBZ_RIGHT);
+      if (at === cases.length - 1) res.insertAdjacentHTML("beforeend", '<p class="jmark">Total: <b>' + total + " out of " + done * 3 + "</b></p>");
+    });
+    nextBtn.addEventListener("click", function () {
+      if (at === cases.length - 1) { at = 0; total = 0; done = 0; } else at++;
+      load();
+    });
+    load();
+  });
+})();
