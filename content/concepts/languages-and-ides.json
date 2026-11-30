@@ -167,7 +167,13 @@
      "Syntax highlighting: colours make mistakes easier to spot."
     ],
     "guide": "For each tool: 1 mark for naming it, 1 mark for describing it.",
-    "hint": "Think about tools that show you where an error is, and tools that let you pause the program and look inside it."
+    "hint": "Think about tools that show you where an error is, and tools that let you pause the program and look inside it.",
+    "accept": [
+     "Translator error messages, e.g. the compiler shows which line an error is on."
+    ],
+    "reject": [
+     "\"Debugger\" with no description of what it does."
+    ]
    },
    {
     "marks": 2,

@@ -68,7 +68,10 @@
      "c) Length check"
     ],
     "guide": "1 mark for each.",
-    "hint": "Is each one about a number between limits, something being there at all, or how many characters there are?"
+    "hint": "Is each one about a number between limits, something being there at all, or how many characters there are?",
+    "reject": [
+     "a) \"Length check\". An age needs a range check."
+    ]
    },
    {
     "marks": 4,
@@ -115,7 +118,13 @@
      "Example:<pre class=\"code-ex\">attempts = 0\ncorrect = false\nwhile attempts &lt; 3 AND correct == false\n    pw = input(\"Password\")\n    attempts = attempts + 1\n    if pw == \"Pa55word\" then\n        correct = true\n    endif\nendwhile\nif correct then\n    print(\"Access granted\")\nelse\n    print(\"Locked out\")\nendif</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "You need a count of attempts, a loop that stops after 3 tries or a correct password, and an if after the loop to pick the message."
+    "hint": "You need a count of attempts, a loop that stops after 3 tries or a correct password, and an if after the loop to pick the message.",
+    "accept": [
+     "A for loop that runs 3 times and stops early when the password is right."
+    ],
+    "reject": [
+     "Outputting Locked out after every wrong guess. It should only appear after the third wrong attempt."
+    ]
    },
    {
     "marks": 1,
@@ -161,7 +170,13 @@
      "Sub programs… split code into parts that can be read / tested on their own."
     ],
     "guide": "For each way: 1 mark for the way, 1 mark for how it helps.",
-    "hint": "Pick two of: comments, sensible names, indentation, sub programs. For each one, say how it helps someone reading the code."
+    "hint": "Pick two of: comments, sensible names, indentation, sub programs. For each one, say how it helps someone reading the code.",
+    "accept": [
+     "Constants for values that don't change, so they only need updating in one place."
+    ],
+    "reject": [
+     "Naming a way with no explanation."
+    ]
    },
    {
     "marks": 2,
@@ -273,7 +288,7 @@
      "A logic error lets the program run but gives the wrong output."
     ],
     "guide": "1 mark for each.",
-    "hint": "Which one stops the program running? Which one runs but gives the wrong answer?"
+    "hint": "One of them is caught by the translator. The other one the computer can't spot. Why not?"
    },
    {
     "marks": 2,
@@ -369,7 +384,13 @@
      "Erroneous, e.g. \"fifty\": rejected / error message."
     ],
     "guide": "1 mark for each row with the test data and expected result.",
-    "hint": "Choose a value for each type of test data. Then say whether the program should accept it or show an error."
+    "hint": "Choose a value for each type of test data. Then say whether the program should accept it or show an error.",
+    "accept": [
+     "Boundary data just outside the range, e.g. 101, if the expected result is rejected."
+    ],
+    "reject": [
+     "Erroneous: 150. That is the right data type but out of range, so it is invalid, not erroneous."
+    ]
    },
    {
     "marks": 1,

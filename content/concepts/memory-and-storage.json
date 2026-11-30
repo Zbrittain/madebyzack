@@ -140,7 +140,11 @@
      "It is moved back into RAM when it is needed."
     ],
     "guide": "",
-    "hint": "Three steps: when is it used, what gets moved and where to, and what happens when that data is needed again?"
+    "hint": "Three steps: when is it used, what gets moved and where to, and what happens when that data is needed again?",
+    "reject": [
+     "\"Virtual memory is extra RAM\". It is part of secondary storage used as if it were RAM.",
+     "\"It makes the computer faster\". Virtual memory is slower than RAM."
+    ]
    },
    {
     "marks": 2,
@@ -383,7 +387,14 @@
      "Example:<p>Magnetic hard disk drives. They have a very high capacity, so they can hold 50 TB, and they have a low cost per GB, so storing this much data is affordable. The server stays in one room, so it doesn't matter that hard drives are heavy or could be damaged if dropped.</p>"
     ],
     "guide": "Max 4. The type gets no mark on its own; the marks are for the reasons.",
-    "hint": "50 TB is a lot of data. Which type gives the most space for the money? Does the storage need to move?"
+    "hint": "50 TB is a lot of data. Which type gives the most space for the money? Does the storage need to move?",
+    "accept": [
+     "Solid state, if it is justified, e.g. faster access when many students open files at once."
+    ],
+    "reject": [
+     "Optical discs. Their capacity is far too small for 50 TB.",
+     "\"Cloud storage\". The question asks for a type of storage in the school's server."
+    ]
    },
    {
     "marks": 3,
@@ -394,7 +405,13 @@
      "Low power, good for battery life."
     ],
     "guide": "",
-    "hint": "Think about what a runner does with it: lots of movement and bumps, and it needs a long battery life."
+    "hint": "Think about what a runner does with it: lots of movement and bumps, and it needs a long battery life.",
+    "accept": [
+     "Fast access, so run data saves quickly."
+    ],
+    "reject": [
+     "\"It has a large capacity\". A fitness tracker only needs a small amount of storage."
+    ]
    }
   ],
   "x": ""
@@ -592,7 +609,13 @@
      "÷ 1,000 = 60 KB."
     ],
     "guide": "1 mark for each step. Accept 58.59 KB using 1,024.",
-    "hint": "Colour depth × height × width gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
+    "hint": "Colour depth × height × width gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB.",
+    "accept": [
+     "A correct final answer with no working gets full marks."
+    ],
+    "reject": [
+     "480 KB. The bits were not divided by 8 to make bytes."
+    ]
    },
    {
     "marks": 1,
@@ -632,7 +655,13 @@
      "÷ 1,000 = 40 KB."
     ],
     "guide": "1 mark for each step. Accept 39.06 KB using 1,024.",
-    "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
+    "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB.",
+    "accept": [
+     "A correct final answer with no working gets full marks."
+    ],
+    "reject": [
+     "320 KB. The bits were not divided by 8 to make bytes."
+    ]
    },
    {
     "marks": 1,
@@ -836,7 +865,13 @@
      "192 + 128 = 320, which is more than 255 / needs 9 bits."
     ],
     "guide": "",
-    "hint": "Add as normal. What happens to a carry out of the left-most column when there are only 8 bits?"
+    "hint": "Add as normal. What happens to a carry out of the left-most column when there are only 8 bits?",
+    "accept": [
+     "Showing the 9-bit answer 101000000, with the left-most bit marked as lost."
+    ],
+    "reject": [
+     "\"The answer is wrong\" with no reason."
+    ]
    },
    {
     "marks": 1,
@@ -1238,7 +1273,13 @@
      "Each sample is stored as a binary number."
     ],
     "guide": "",
-    "hint": "Three steps: what is measured, how often, and how each measurement is stored."
+    "hint": "Three steps: what is measured, how often, and how each measurement is stored.",
+    "accept": [
+     "Mentions the sample rate (how often samples are taken) or the bit depth (bits per sample)."
+    ],
+    "reject": [
+     "\"The sound is recorded\" with no detail."
+    ]
    }
   ],
   "x": ""

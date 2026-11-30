@@ -23,7 +23,11 @@
      "Example:<p>Replacing staff with a chatbot means people lose their jobs, and it raises the question of whether it is fair to replace people just to save money. The staff may need retraining for new roles. On the other hand, customers can get answers 24 hours a day without waiting on hold. However, the chatbot may give wrong answers, and customers may not realise they are talking to a computer, which could be seen as dishonest.</p>"
     ],
     "guide": "Max 4, must be balanced",
-    "hint": "Who gains (the company, its customers) and who loses (the staff)? Is it fair? Give both sides."
+    "hint": "Who gains (the company, its customers) and who loses (the staff)? Is it fair? Give both sides.",
+    "reject": [
+     "Only one side, e.g. only job losses. Discuss means looking at both sides.",
+     "Environmental points, such as energy use. The question asks about ethical issues."
+    ]
    }
   ],
   "x": ""
@@ -114,7 +118,10 @@
      "Example:<p>Replacing phones every year creates more e-waste, which often ends up in landfill or is shipped abroad, where toxic chemicals can leak out. Making each new phone means mining rare metals and using energy in factories and for shipping. However, old phones can be recycled, reused or donated, which reduces the harm.</p>"
     ],
     "guide": "Max 4. For full marks, include at least one point on the other side, such as recycling.",
-    "hint": "What happens to the old phones? What goes into making a new one? Is there anything that reduces the harm?"
+    "hint": "What happens to the old phones? What goes into making a new one? Is there anything that reduces the harm?",
+    "reject": [
+     "Points about cost or fashion with no link to the environment."
+    ]
    }
   ],
   "x": ""
@@ -145,7 +152,13 @@
      "Example:<p>Facial recognition means people are tracked and identified without giving their consent, which many people see as an invasion of privacy. The images could be hacked or misused, for example to follow someone. However, the cameras could help police catch criminals or find missing people. The system can also make mistakes and wrongly identify innocent people.</p>"
     ],
     "guide": "Max 4, balanced",
-    "hint": "Think about being watched without agreeing to it, what could happen to the data, and how it could help keep people safe."
+    "hint": "Think about being watched without agreeing to it, what could happen to the data, and how it could help keep people safe.",
+    "accept": [
+     "Links to the Data Protection Act, e.g. the images must be kept secure and not kept for longer than needed."
+    ],
+    "reject": [
+     "Points that are not about privacy, e.g. the cost of the cameras."
+    ]
    }
   ],
   "x": ""
@@ -217,7 +230,13 @@
      "Unauthorised modification of computer material."
     ],
     "guide": "1 mark for each.",
-    "hint": "All three offences begin with the word \"unauthorised\"."
+    "hint": "All three offences begin with the word \"unauthorised\".",
+    "accept": [
+     "Each offence in plain words, e.g. \"changing or deleting files without permission\"."
+    ],
+    "reject": [
+     "\"Hacking\", \"making viruses\" or \"stealing data\" on their own. Use the wording of the offences."
+    ]
    },
    {
     "marks": 1,
@@ -321,7 +340,13 @@
      "Example:<p>Open source. It is usually free, which suits a charity with very little money, and it can be adapted to the charity's needs because the source code is available. Help is available from the online community. However, there is no official support, so the charity may need a volunteer who is confident with computers.</p>"
     ],
     "guide": "Max 4. The choice gets no mark on its own; the marks are for the reasons.",
-    "hint": "The charity has very little money. Which type is usually free? Is there anything it might lack?"
+    "hint": "The charity has very little money. Which type is usually free? Is there anything it might lack?",
+    "accept": [
+     "Proprietary, if it is justified, e.g. official support and training for staff who are not confident with computers."
+    ],
+    "reject": [
+     "\"Open source has viruses / isn't safe\". Being able to see the code doesn't make it less safe."
+    ]
    },
    {
     "marks": 2,
@@ -364,7 +389,13 @@
      "Example:<p><b>Ethical:</b> Giving every student a tablet could be fairer, as everyone gets the same up-to-date resources. But students without internet at home may not be able to use them for homework, so they would be at a disadvantage. The school could also track what students do on the tablets, which raises privacy concerns, and it may not be fair to make families pay for damage.</p><p><b>Environmental:</b> Fewer paper textbooks means less paper and printing. However, making tablets uses rare metals and energy, they need charging every day, and in a few years they will become e-waste unless they are recycled.</p><p><b>Cultural:</b> Students will build digital skills they need for work, and textbooks can be updated instantly. But they may write by hand less, and could be distracted by games or social media in lessons.</p><p><b>Conclusion:</b> Overall the plan is positive, as long as the school makes sure every student can get online at home and has a plan to recycle old tablets.</p>"
     ],
     "guide": "Levels: 7 to 8 thorough, balanced, all areas, conclusion; 4 to 6 good points on most areas; 1 to 3 basic points.",
-    "hint": "Plan first: write the three headings (ethical, environmental, cultural). Under each, put one good point and one bad point. Finish with a conclusion."
+    "hint": "Plan first: write the three headings (ethical, environmental, cultural). Under each, put one good point and one bad point. Finish with a conclusion.",
+    "accept": [
+     "Legal points, e.g. data protection when student use is tracked, can be credited as part of the ethical discussion."
+    ],
+    "reject": [
+     "A list of points with no explanation stays in the bottom band, however many points there are."
+    ]
    }
   ],
   "x": ""

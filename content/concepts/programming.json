@@ -167,7 +167,11 @@
      "9"
     ],
     "guide": "1 mark for each.",
-    "hint": "MOD is the remainder. DIV is how many whole times it goes in. ^ is a power. Try them in the operators table."
+    "hint": "MOD is the remainder. DIV is how many whole times it goes in. ^ is a power. Try them in the operators table.",
+    "reject": [
+     "20 DIV 6 = 3.33. DIV gives the whole number part only.",
+     "3 ^ 2 = 6. ^ means \"to the power of\", so 3 × 3."
+    ]
    },
    {
     "marks": 2,
@@ -244,7 +248,10 @@
      "True"
     ],
     "guide": "1 mark for each.",
-    "hint": "Is 7 greater than 7? Is it greater than or equal to 7?"
+    "hint": "Is 7 greater than 7? Is it greater than or equal to 7?",
+    "reject": [
+     "x > 7 is True. 7 is not greater than 7."
+    ]
    },
    {
     "marks": 1,
@@ -290,7 +297,13 @@
      "Example:<pre class=\"code-ex\">score = int(input(\"Score\"))\nif score &gt;= 70 then\n    print(\"Distinction\")\nelseif score &gt;= 50 then\n    print(\"Merit\")\nelseif score &gt;= 30 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
     ],
     "guide": "1 mark for each point, up to 4. Python is fine too.",
-    "hint": "Check the highest grade first, then work down with elseif. Test it with 70, 69, 30 and 29."
+    "hint": "Check the highest grade first, then work down with elseif. Test it with 70, 69, 30 and 29.",
+    "accept": [
+     "Separate ifs with ranges, e.g. score &gt;= 50 AND score &lt; 70."
+    ],
+    "reject": [
+     "Checking >= 30 first with no ranges. Every score of 30 or more would then get Pass."
+    ]
    },
    {
     "marks": 2,
@@ -329,7 +342,10 @@
      "True"
     ],
     "guide": "1 mark for each.",
-    "hint": "member is false. AND needs both sides to be true, OR needs at least one, and NOT flips it. Try them on the conditions slider."
+    "hint": "member is false. AND needs both sides to be true, OR needs at least one, and NOT flips it. Try them on the conditions slider.",
+    "reject": [
+     "NOT member is False. member is false, so NOT member is true."
+    ]
    },
    {
     "marks": 2,
@@ -387,7 +403,13 @@
      "Example:<pre class=\"code-ex\">for i = 1 to 12\n    print(\"5 x \" + str(i) + \" = \" + str(5 * i))\nnext i</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "A loop from 1 to 12. Each time round, work out 5 × the counter and print it."
+    "hint": "A loop from 1 to 12. Each time round, work out 5 × the counter and print it.",
+    "accept": [
+     "Commas instead of +, e.g. print(\"5 x\", i, \"=\", 5 * i)."
+    ],
+    "reject": [
+     "A loop from 0 to 11. That outputs 5 × 0 to 5 × 11."
+    ]
    },
    {
     "marks": 1,
@@ -443,7 +465,13 @@
      "Example:<pre class=\"code-ex\">total = 0\nnum = int(input(\"Number\"))\nwhile num != 0\n    total = total + num\n    num = int(input(\"Number\"))\nendwhile\nprint(total)</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "You need a total that starts at 0, a loop that stops when 0 is entered, and an input inside the loop."
+    "hint": "You need a total that starts at 0, a loop that stops when 0 is entered, and an input inside the loop.",
+    "accept": [
+     "A do … until loop that stops when 0 is entered."
+    ],
+    "reject": [
+     "A for loop with a fixed number of goes. The user decides when to stop."
+    ]
    },
    {
     "marks": 1,
@@ -634,7 +662,13 @@
      "Example:<pre class=\"code-ex\">myFile = open(\"names.txt\")\nwhile NOT myFile.endOfFile()\n    print(myFile.readLine())\nendwhile\nmyFile.close()</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "Open it, loop until the end of the file reading one line each time, then close it."
+    "hint": "Open it, loop until the end of the file reading one line each time, then close it.",
+    "accept": [
+     "Python: for line in file: print(line)"
+    ],
+    "reject": [
+     "Reading only one line. A loop is needed to read every line."
+    ]
    },
    {
     "marks": 1,
@@ -726,7 +760,14 @@
      "Example:<pre class=\"code-ex\">SELECT Name\nFROM Pets\nWHERE Type = \"Dog\"</pre>"
     ],
     "guide": "1 mark for each line.",
-    "hint": "Three lines: SELECT the field you want, FROM the table, WHERE the condition. Text goes in quote marks."
+    "hint": "Three lines: SELECT the field you want, FROM the table, WHERE the condition. Text goes in quote marks.",
+    "accept": [
+     "Single quotes, e.g. Type = 'Dog'.",
+     "Keywords in lower case."
+    ],
+    "reject": [
+     "SELECT * for the first line. It shows every field, not just the names."
+    ]
    },
    {
     "marks": 2,
@@ -751,7 +792,11 @@
      "Example:<pre class=\"code-ex\">SELECT Name, Type\nFROM Pets\nWHERE Type = \"Cat\" AND Age &gt; 3</pre>"
     ],
     "guide": "1 mark for each line.",
-    "hint": "The WHERE line needs two conditions joined with AND."
+    "hint": "The WHERE line needs two conditions joined with AND.",
+    "reject": [
+     "Two WHERE lines, e.g. WHERE Type = \"Cat\" WHERE Age > 3. Join the conditions with AND.",
+     "Age >= 3. A cat aged 3 is not older than 3."
+    ]
    }
   ],
   "x": "<p><b>Example table:</b> Pets</p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>PetID</th><th>Name</th><th>Type</th><th>Age</th></tr><tr><td>1</td><td>Bella</td><td>Dog</td><td>4</td></tr><tr><td>2</td><td>Milo</td><td>Cat</td><td>2</td></tr><tr><td>3</td><td>Coco</td><td>Rabbit</td><td>1</td></tr><tr><td>4</td><td>Max</td><td>Dog</td><td>7</td></tr><tr><td>5</td><td>Luna</td><td>Cat</td><td>5</td></tr></table></figure><pre class=\"code-ex\">SELECT Name, Age\nFROM Pets\nWHERE Type = \"Cat\"\n\n→ Milo 2, Luna 5</pre>"
@@ -798,7 +843,13 @@
      "Example:<pre class=\"code-ex\">total = 0\nfor i = 0 to 9\n    total = total + scores[i]\nnext i\nprint(total)</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "Start a total at 0. Loop through every index from 0 to 9 and add each item. Output after the loop."
+    "hint": "What should the total start at? Which indexes does a 10-item array use? Should you output inside the loop or after it?",
+    "accept": [
+     "for i = 0 to scores.length - 1"
+    ],
+    "reject": [
+     "for i = 1 to 10. The indexes go from 0 to 9, so scores[10] doesn't exist."
+    ]
    },
    {
     "marks": 2,
@@ -849,7 +900,10 @@
      "Example:<pre class=\"code-ex\">total = 0\nfor t = 0 to 3\n    total = total + scores[2, t]\nnext t\nprint(total)</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "Student 2 is the third row. Keep the first index as 2 and loop the second index from 0 to 3."
+    "hint": "Student 2 is the third row. Keep the first index as 2 and loop the second index from 0 to 3.",
+    "accept": [
+     "Adding the four items directly, e.g. scores[2,0] + scores[2,1] + scores[2,2] + scores[2,3]."
+    ]
    }
   ],
   "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th></th><th>Test 0</th><th>Test 1</th><th>Test 2</th><th>Test 3</th></tr><tr><td>Student 0</td><td>12</td><td>15</td><td>9</td><td>18</td></tr><tr><td>Student 1</td><td>7</td><td>14</td><td>20</td><td>11</td></tr><tr><td>Student 2</td><td>16</td><td>10</td><td>13</td><td>19</td></tr></table></figure><p class=\"muted\">scores[1, 2] is student 1, test 2: the value 20.</p>"
@@ -886,7 +940,13 @@
      "Example:<pre class=\"code-ex\">procedure stars(n)\n    for i = 1 to n\n        print(\"*\")\n    next i\nendprocedure</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "Start with procedure stars(n). Inside it, loop n times and print a * each time."
+    "hint": "Start with procedure stars(n). Inside it, loop n times and print a * each time.",
+    "accept": [
+     "Python: def stars(n): with a for loop inside."
+    ],
+    "reject": [
+     "A procedure with no parameter. The number must be passed in."
+    ]
    },
    {
     "marks": 2,
@@ -1044,7 +1104,13 @@
      "Example:<pre class=\"code-ex\">target = random(1, 100)\nguesses = 0\ndo\n    guess = int(input(\"Guess\"))\n    guesses = guesses + 1\n    if guess &lt; target then\n        print(\"Higher\")\n    elseif guess &gt; target then\n        print(\"Lower\")\n    endif\nuntil guess == target\nprint(\"Got it in \" + str(guesses))</pre>"
     ],
     "guide": "1 mark for each point. Python is fine too.",
-    "hint": "Break it into steps: pick the number, then a loop that asks for a guess, adds 1 to a count, and says Higher or Lower. When should the loop stop?"
+    "hint": "Break it into steps: pick the number, then a loop that asks for a guess, adds 1 to a count, and says Higher or Lower. When should the loop stop?",
+    "accept": [
+     "A while loop that repeats while guess != target."
+    ],
+    "reject": [
+     "Picking a new random number inside the loop. The number must stay the same until it is guessed."
+    ]
    }
   ],
   "x": "<div class=\"pair\"><div><h3>Python</h3><pre class=\"code-ex\">import random\nroll = random.randint(1, 6)\nprint(roll)</pre></div><div><h3>OCR reference language</h3><pre class=\"code-ex\">roll = random(1, 6)\nprint(roll)</pre></div></div>"

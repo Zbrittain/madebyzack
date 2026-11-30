@@ -350,7 +350,10 @@
      "The IP address is returned so the browser can request the page from the web server."
     ],
     "guide": "",
-    "hint": "Three steps: what the browser sends, what the DNS server does, and what comes back."
+    "hint": "Three steps: what the browser sends, what the DNS server does, and what comes back.",
+    "reject": [
+     "\"DNS stores websites\". It stores domain names and their IP addresses, not the pages."
+    ]
    },
    {
     "marks": 1,
@@ -459,7 +462,13 @@
      "The web server sends the page back to be displayed."
     ],
     "guide": "",
-    "hint": "Start with finding the IP address, then the request, then the reply."
+    "hint": "Start with finding the IP address, then the request, then the reply.",
+    "accept": [
+     "The browser displays / renders the page."
+    ],
+    "reject": [
+     "\"The router sends the page\". The web server holds and sends the page."
+    ]
    }
   ],
   "x": ""
@@ -568,7 +577,13 @@
      "Example:<p>Wired. Ethernet cables are faster and more stable than Wi-Fi, so games run with less lag. The PCs are desktops that stay in one place, so the cables don't get in the way. A wired connection is also harder to intercept.</p>"
     ],
     "guide": "Max 4. The choice gets no mark on its own; the marks are for the reasons.",
-    "hint": "A gaming café needs speed and no lag, and its PCs don't move. Which connection suits that?"
+    "hint": "A gaming café needs speed and no lag, and its PCs don't move. Which connection suits that?",
+    "accept": [
+     "Wireless, if it is justified, e.g. no cables to trip over in a busy café."
+    ],
+    "reject": [
+     "\"Wired is better\" with no reason."
+    ]
    },
    {
     "marks": 2,
