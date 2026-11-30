@@ -154,7 +154,10 @@
      "Time is spent swapping data in and out."
     ],
     "guide": "",
-    "hint": "Compare the speed of secondary storage with RAM, and think about all the moving back and forth."
+    "hint": "Compare the speed of secondary storage with RAM, and think about all the moving back and forth.",
+    "reject": [
+     "\"Virtual memory is slow\" with no reason. Say it is on secondary storage, which is slower than RAM."
+    ]
    }
   ],
   "x": ""
@@ -442,7 +445,10 @@
      "…which have only two states, on and off."
     ],
     "guide": "",
-    "hint": "What is a computer made of, and how many states can each of those parts be in?"
+    "hint": "What is a computer made of, and how many states can each of those parts be in?",
+    "reject": [
+     "\"Computers understand 1s and 0s\" with no reason. Link it to switches that have two states."
+    ]
    },
    {
     "marks": 1,
@@ -1113,7 +1119,10 @@
      "…for other languages / symbols / emoji."
     ],
     "guide": "",
-    "hint": "How many characters can ASCII store? Is that enough for every language in the world?"
+    "hint": "How many characters can ASCII store? Is that enough for every language in the world?",
+    "reject": [
+     "\"Unicode uses more bits\" on its own. Say why more bits were needed."
+    ]
    },
    {
     "marks": 1,
@@ -1193,7 +1202,10 @@
      "Larger file size."
     ],
     "guide": "",
-    "hint": "Resolution is how many pixels. More pixels means what for the picture, and for the file?"
+    "hint": "Resolution is how many pixels. More pixels means what for the picture, and for the file?",
+    "reject": [
+     "\"The image is bigger on the screen\". Resolution is the number of pixels, not the size it is shown at."
+    ]
    },
    {
     "marks": 1,
@@ -1311,7 +1323,10 @@
      "Larger file size."
     ],
     "guide": "",
-    "hint": "More samples each second means what for the quality, and what for the file?"
+    "hint": "More samples each second means what for the quality, and what for the file?",
+    "reject": [
+     "\"The sound is louder\". The sample rate changes the quality, not the volume."
+    ]
    },
    {
     "marks": 1,
@@ -1418,7 +1433,10 @@
      "Losing any data would change the results / make them wrong."
     ],
     "guide": "",
-    "hint": "What would happen to the results if some of the data was thrown away?"
+    "hint": "What would happen to the results if some of the data was thrown away?",
+    "reject": [
+     "\"The file is smaller\" on its own. Say why losing data would matter for exam results."
+    ]
    },
    {
     "marks": 2,

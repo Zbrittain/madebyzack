@@ -76,7 +76,10 @@
      "…e.g. due to cost, location or age."
     ],
     "guide": "",
-    "hint": "Think about who might not have a laptop or fast internet at home, and why."
+    "hint": "Think about who might not have a laptop or fast internet at home, and why.",
+    "reject": [
+     "\"People who don't like technology\". The digital divide is about having access to technology, not liking it."
+    ]
    },
    {
     "marks": 2,

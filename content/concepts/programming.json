@@ -1046,7 +1046,10 @@
      "A global variable can be used anywhere in the program."
     ],
     "guide": "1 mark for each.",
-    "hint": "Where is each one made, and where can it be used?"
+    "hint": "Where is each one made, and where can it be used?",
+    "accept": [
+     "A local variable only exists while its sub program is running."
+    ]
    },
    {
     "marks": 2,

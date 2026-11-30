@@ -132,7 +132,10 @@
      "…so errors are easy to find and fix / you can test parts quickly."
     ],
     "guide": "1 mark for each point.",
-    "hint": "What does an interpreter do when it reaches a line with an error?"
+    "hint": "What does an interpreter do when it reaches a line with an error?",
+    "reject": [
+     "\"It is faster\". Interpreted code runs more slowly. The benefit is finding errors."
+    ]
    }
   ],
   "x": ""

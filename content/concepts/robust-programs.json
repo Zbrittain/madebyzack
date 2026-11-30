@@ -288,7 +288,10 @@
      "A logic error lets the program run but gives the wrong output."
     ],
     "guide": "1 mark for each.",
-    "hint": "One of them is caught by the translator. The other one the computer can't spot. Why not?"
+    "hint": "One of them is caught by the translator. The other one the computer can't spot. Why not?",
+    "reject": [
+     "\"A logic error crashes the program\". A logic error lets the program run but gives the wrong result."
+    ]
    },
    {
     "marks": 2,

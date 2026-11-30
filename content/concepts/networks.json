@@ -499,7 +499,10 @@
      "…to a central switch / hub."
     ],
     "guide": "",
-    "hint": "Picture it: what is in the middle, and how is each device connected to it?"
+    "hint": "Picture it: what is in the middle, and how is each device connected to it?",
+    "reject": [
+     "\"The devices are in a star shape\". Say that each device connects to a central switch."
+    ]
    },
    {
     "marks": 2,
@@ -708,7 +711,10 @@
      "…IPv6 uses more bits so gives far more addresses."
     ],
     "guide": "",
-    "hint": "Think about how many devices are online today, compared with when IPv4 was invented."
+    "hint": "Think about how many devices are online today, compared with when IPv4 was invented.",
+    "reject": [
+     "\"IPv6 is faster\". It was introduced to give far more addresses."
+    ]
    }
   ],
   "x": ""
@@ -833,7 +839,10 @@
      "Checks all packets have arrived and requests any missing ones again."
     ],
     "guide": "1 mark each, max 2",
-    "hint": "TCP looks after the packets from start to finish. What does it do with them?"
+    "hint": "TCP looks after the packets from start to finish. What does it do with them?",
+    "reject": [
+     "\"TCP sends the data to the right address\". Addressing and routing packets is the job of IP."
+    ]
    },
    {
     "marks": 1,
@@ -873,7 +882,10 @@
      "HTTPS encrypts the data, HTTP does not."
     ],
     "guide": "1 mark for both being used for web pages, 1 mark for the encryption difference.",
-    "hint": "What does the S in HTTPS stand for, and what does it do to the data?"
+    "hint": "What does the S in HTTPS stand for, and what does it do to the data?",
+    "reject": [
+     "\"HTTPS is safer\" with no reason. Say that it encrypts the data."
+    ]
    },
    {
     "marks": 1,
@@ -947,7 +959,10 @@
      "…so they are synced / available on both devices."
     ],
     "guide": "",
-    "hint": "Where do the emails stay with IMAP? What does that mean for the second device?"
+    "hint": "Where do the emails stay with IMAP? What does that mean for the second device?",
+    "reject": [
+     "\"IMAP is faster\". The reason is that the emails stay on the server."
+    ]
    },
    {
     "marks": 1,

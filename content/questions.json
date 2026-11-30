@@ -47,7 +47,10 @@
     "The MDR holds the <b>data or instruction</b> that has been fetched from, or is about to be written to, memory."
    ],
    "guide": "1 mark for the MAR, 1 mark for the MDR.",
-   "hint": "One of them holds <b>where</b> in memory, the other holds <b>what</b> is there."
+   "hint": "One of them holds <b>where</b> in memory, the other holds <b>what</b> is there.",
+   "reject": [
+    "Swapping them round. The MAR holds addresses and the MDR holds data or instructions."
+   ]
   },
   {
    "marks": 3,
@@ -218,7 +221,10 @@
     "Read only, so the instructions cannot be changed."
    ],
    "guide": "1 mark each, max 2",
-   "hint": "What does a computer need to do the moment it is switched on, before anything has been loaded into RAM?"
+   "hint": "What does a computer need to do the moment it is switched on, before anything has been loaded into RAM?",
+   "reject": [
+    "\"ROM stores the programs that are running\". That is RAM."
+   ]
   },
   {
    "marks": 4,
@@ -515,7 +521,10 @@
     "More bits per pixel, so a bigger file size."
    ],
    "guide": "",
-   "hint": "More bits per pixel gives more what? And what happens to the file?"
+   "hint": "More bits per pixel gives more what? And what happens to the file?",
+   "reject": [
+    "\"The image has more pixels\". That is resolution, not colour depth."
+   ]
   },
   {
    "marks": 3,
@@ -778,7 +787,10 @@
     "Used to trick people into giving away personal details such as passwords."
    ],
    "guide": "",
-   "hint": "Think about the fake Netflix email. Who does it pretend to be, and what does it want from you?"
+   "hint": "Think about the fake Netflix email. Who does it pretend to be, and what does it want from you?",
+   "reject": [
+    "\"A virus sent by email\". Phishing tricks people into giving away details. It doesn't need to contain malware."
+   ]
   },
   {
    "marks": 2,
@@ -788,7 +800,10 @@
     "…until the correct one is found."
    ],
    "guide": "",
-   "hint": "What does the software do, over and over, and when does it stop?"
+   "hint": "What does the software do, over and over, and when does it stop?",
+   "reject": [
+    "\"Guessing the password\" with no detail. Say that software tries every combination automatically."
+   ]
   },
   {
    "marks": 2,
@@ -989,7 +1004,10 @@
     "Extra writing reduces the lifespan of the SSD."
    ],
    "guide": "",
-   "hint": "Does an SSD have a read head that moves? What does extra writing do to an SSD?"
+   "hint": "Does an SSD have a read head that moves? What does extra writing do to an SSD?",
+   "reject": [
+    "\"It would delete the data\". Defragmenting moves data around. It doesn't delete it."
+   ]
   },
   {
    "marks": 2,
@@ -1208,7 +1226,10 @@
     "Binary search rules out half the list by comparing with the middle item, which only works if the items are in order / it could throw away the half that contains the item."
    ],
    "guide": "1 mark for each point.",
-   "hint": "Look at the order of the numbers. What does a binary search do after it checks the middle item?"
+   "hint": "Look at the order of the numbers. What does a binary search do after it checks the middle item?",
+   "reject": [
+    "\"The list is too short\". A binary search only works on a sorted list."
+   ]
   },
   {
    "marks": 3,
