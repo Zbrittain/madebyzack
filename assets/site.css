@@ -1138,3 +1138,8 @@ html[data-motion="reduce"] .dbig.pop{animation:none}
 .disk i.rd{outline:3px solid var(--fg);outline-offset:-3px}.disk i.head{transform:scale(1.08)}
 .dfkind .stepbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .dfread{margin-bottom:6px}.dfbar{flex-wrap:wrap}
+/* pros and cons inside a tap-to-reveal */
+.reveal .pcl{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.reveal .pcl::before{content:"";flex:0 0 auto;width:1.2rem;height:1.2rem;margin-top:.12rem;background:currentColor}
+.reveal .pcl.pro::before{color:var(--good);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+.reveal .pcl.con::before{color:var(--bad);-webkit-mask:var(--cross) center/contain no-repeat;mask:var(--cross) center/contain no-repeat}
