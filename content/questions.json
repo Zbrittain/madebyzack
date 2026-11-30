@@ -1287,75 +1287,95 @@
     "Presence check…",
     "…the age box must not be left empty."
    ],
-   "guide": "1 mark for each check, 1 for the description, max 4"
+   "guide": "For each check: 1 mark for naming it, 1 mark for describing it. Up to 4.",
+   "hint": "For each check, name it and then say what it checks about the age."
   },
   {
    "marks": 2,
-   "q": "Explain the purpose of authentication.",
+   "q": "A student enters their date of birth as 14/03/2010. Their real date of birth is 14/03/2011. Explain why validation would not stop this mistake.",
    "ms": [
-    "To check that a user is who they claim to be…",
-    "…e.g. with a username and password, before giving access."
+    "The date is in the right format and range, so it passes the validation checks.",
+    "Validation only checks that data is sensible / allowed, not that it is correct."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Is 14/03/2010 a sensible date of birth for a student? What does validation actually check?"
   },
   {
    "marks": 2,
-   "q": "Give <b>two</b> ways a programmer can make their code easier to maintain.",
+   "q": "A login system lets users try as many passwords as they like. Explain one problem with this, and how the programmer could fix it.",
    "ms": [
-    "Any two: comments, meaningful variable names, indentation, using sub programs."
+    "Someone could keep guessing (a brute force attack) until they get the password right.",
+    "Limit the number of attempts, e.g. lock the account after 3 wrong passwords."
    ],
-   "guide": "1 mark each"
+   "guide": "1 mark for the problem, 1 mark for the fix.",
+   "hint": "If there is no limit, what could an attacker do? How could the program stop that?",
+   "accept": [
+    "Add a wait after each wrong attempt, so guessing takes much longer."
+   ]
   },
   {
    "marks": 3,
-   "q": "Write an algorithm that asks the user to enter their age, and keeps asking until the age is between 11 and 18 inclusive.",
+   "q": "Write an algorithm that asks the user to create a password, and keeps asking until it is at least 8 characters long. Then it outputs <span class=\"mono\">Password saved</span>.",
    "ms": [
-    "Inputs the age.",
-    "Uses a loop with a correct condition (less than 11 OR more than 18).",
-    "Asks again inside the loop.",
-    "Example:<pre class=\"code-ex\">age = int(input(\"Age\"))\nwhile age &lt; 11 or age &gt; 18:\n    age = int(input(\"Must be 11 to 18\"))</pre>"
+    "Inputs the password.",
+    "A loop that repeats while the length is less than 8, asking again inside the loop.",
+    "Outputs Password saved after the loop.",
+    "Example:<pre class=\"code-ex\">password = input(\"Create a password\")\nwhile password.length &lt; 8\n    password = input(\"Too short. Use at least 8 characters\")\nendwhile\nprint(\"Password saved\")</pre>"
    ],
-   "guide": "Max 3"
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "This is a length check. Use .length (or len() in Python) in a while loop condition.",
+   "accept": [
+    "<span class=\"mono\">len(password) &lt; 8</span> (Python)."
+   ],
+   "reject": [
+    "<span class=\"mono\">if password.length &lt; 8</span> on its own. It only asks again once, not until it is long enough."
+   ]
   }
  ],
  "2.3.2": [
   {
    "marks": 2,
-   "q": "Explain the difference between iterative testing and final testing.",
+   "q": "State which type of testing is being used in each case.<ol type=\"a\"><li>A programmer tests the login procedure as soon as they finish writing it.</li><li>Before the app is released, the whole app is tested to check it meets all its requirements.</li></ol>",
    "ms": [
-    "Iterative testing happens during development, testing each part as it is written.",
-    "Final testing happens at the end, testing the whole finished program."
+    "a) Iterative testing",
+    "b) Final / terminal testing"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Is it during development on one part, or at the end on everything?"
   },
   {
    "marks": 4,
-   "q": "A program accepts whole numbers from 1 to 100. Give an example of each type of test data.<ol type=\"a\"><li>Normal</li><li>Boundary</li><li>Invalid</li><li>Erroneous</li></ol>",
+   "q": "A program should accept a test mark from 0 to 50. Complete the test plan by giving the type of test data and the expected result for each test.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>Test data</th><th>Type of test data</th><th>Expected result</th></tr><tr><td>25</td><td></td><td></td></tr><tr><td>0</td><td></td><td></td></tr><tr><td>75</td><td></td><td></td></tr><tr><td>\"abc\"</td><td></td><td></td></tr></table></figure>",
    "ms": [
-    "a) Normal: any whole number from 2 to 99, e.g. 50.",
-    "b) Boundary: 1 or 100 (accept 0 or 101).",
-    "c) Invalid: a number outside the range, e.g. 150 or -5.",
-    "d) Erroneous: wrong data type, e.g. \"ten\" or 4.5."
+    "25: Normal, accepted.",
+    "0: Boundary, accepted.",
+    "75: Invalid, rejected / error message.",
+    "\"abc\": Erroneous, rejected / error message."
    ],
-   "guide": ""
+   "guide": "1 mark for each row with both parts correct.",
+   "hint": "Is the value in the middle of 0 to 50, on the edge, outside it, or not a number at all? Then decide if it should be accepted."
+  },
+  {
+   "marks": 4,
+   "q": "This code should output Pass for a score of 40 or more. It has one syntax error and one logic error. Identify each error and say how to fix it.<pre class=\"code-ex\">score = int(input(\"Score\"))\nif score &gt; 40 then\n    print(\"Pass\")\nelse\n    pritn(\"Fail\")\nendif</pre>",
+   "ms": [
+    "Syntax error: line 5, pritn…",
+    "…should be print.",
+    "Logic error: line 2, &gt; means a score of 40 fails…",
+    "…so it should be &gt;=."
+   ],
+   "guide": "1 mark for each error, 1 mark for each fix.",
+   "hint": "One line breaks the rules of the language. For the other, try a score of exactly 40. Does it pass?"
   },
   {
    "marks": 2,
-   "q": "Describe the difference between a syntax error and a logic error.",
+   "q": "Explain why testing a program with only normal data is not enough.",
    "ms": [
-    "A syntax error breaks the rules of the language, so the program will not run.",
-    "A logic error lets the program run, but it gives an unexpected / wrong result."
+    "Errors often happen at the edges of the range, e.g. &lt; used instead of &lt;=, which only boundary data finds.",
+    "Invalid or erroneous data might not be rejected, or might make the program crash."
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Explain why programs are tested.",
-   "ms": [
-    "To find and fix errors / bugs.",
-    "To make sure the program meets its requirements / handles all inputs."
-   ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Normal data might all work fine. What could still go wrong with the edge values, or with silly inputs?"
   }
  ],
  "2.4.1": [
