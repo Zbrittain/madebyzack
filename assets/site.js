@@ -1820,3 +1820,266 @@ function mbzLogicNames(src) {
     });
   });
 })();
+
+// ---- Programming tools (2.2): operators, conditions, casting, strings, arrays, SQL, random numbers ----
+function mbzEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+// A number box with - and + buttons: mbzStep("a", "First number", 17, 0, 50)
+function mbzStep(cls, label, v, lo, hi) {
+  return '<div class="nstep"><span class="spdl">' + label + '</span><div class="nsrow"><button type="button" class="stepbtn" data-d="-1" aria-label="Smaller">-</button>' +
+    '<input type="number" class="' + cls + '" value="' + v + '" min="' + lo + '" max="' + hi + '" aria-label="' + label + '"><button type="button" class="stepbtn" data-d="1" aria-label="Bigger">+</button></div></div>';
+}
+function mbzStepWire(box, draw) {
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".nstep [data-d]"); if (!b) return;
+    var inp = b.parentNode.querySelector("input"), v = (+inp.value || 0) + +b.getAttribute("data-d");
+    inp.value = Math.max(+inp.min, Math.min(+inp.max, v)); draw();
+  });
+  box.addEventListener("input", draw);
+}
+
+// Operators: <div class="sim" data-ops></div>. Two numbers, every operator, and MOD / DIV shown as sharing out sweets.
+(function () {
+  document.querySelectorAll("[data-ops]").forEach(function (box) {
+    box.innerHTML = '<div class="nsteps">' + mbzStep("opa", "First number (a)", 17, 0, 40) + mbzStep("opb", "Second number (b)", 5, 1, 12) + "</div>" +
+      '<table class="tbl optab"><thead><tr><th>OCR</th><th>Python</th><th>Answer</th></tr></thead><tbody></tbody></table>' +
+      '<div class="sweets" aria-hidden="true"></div><p class="trsay opsay" aria-live="polite"></p>';
+    function draw() {
+      var a = Math.max(0, Math.min(40, Math.round(+box.querySelector(".opa").value || 0))), b = Math.max(1, Math.min(12, Math.round(+box.querySelector(".opb").value || 1)));
+      var p = Math.pow(a, b), rows = [
+        ["a + b", "a + b", a + b, "add"], ["a - b", "a - b", a - b, "subtract"], ["a * b", "a * b", a * b, "multiply"],
+        ["a / b", "a / b", +(a / b).toFixed(4), "divide"], ["a MOD b", "a % b", a % b, "the remainder"], ["a DIV b", "a // b", Math.floor(a / b), "whole number divide"],
+        ["a ^ b", "a ** b", p < 1e9 ? p.toLocaleString("en-GB") : "over a billion", "a to the power of b"]];
+      var sub = function (t) { return t.replace(/\ba\b/g, a).replace(/\bb\b/g, b); };
+      box.querySelector(".optab tbody").innerHTML = rows.map(function (r, i) {
+        return "<tr" + (i === 4 || i === 5 ? ' class="hl"' : "") + '><td><span class="mono nw">' + sub(r[0]) + '</span><i class="opw">' + r[3] + '</i></td><td class="mono nw">' + sub(r[1]) +
+          '</td><td class="mono nw"><b>' + r[2] + "</b></td></tr>";
+      }).join("");
+      var d = Math.floor(a / b), m = a % b, html = "";
+      for (var g = 0; g < d; g++) html += '<span class="sgrp">' + new Array(b + 1).join("<i></i>") + "</span>";
+      html += m ? '<span class="sgrp left">' + new Array(m + 1).join("<i></i>") + "</span>" : "";
+      box.querySelector(".sweets").innerHTML = a <= 40 ? html : "";
+      box.querySelector(".opsay").innerHTML = "Share " + a + " sweets into groups of " + b + ": you make <b>" + d + "</b> full " + (d === 1 ? "group" : "groups") + " (that's DIV) with <b>" + m + "</b> left over (that's MOD).";
+    }
+    mbzStepWire(box, draw);
+    draw();
+  });
+})();
+
+// Conditions: <div class="sim" data-cond data-var="age" data-min="0" data-max="25" data-val="14"
+//   data-conds="age >= 13|age >= 13 AND age <= 19|NOT (age >= 18)">. Slide the value and watch each condition.
+(function () {
+  function js(c) { return c.replace(/\bAND\b/g, "&&").replace(/\bOR\b/g, "||").replace(/\bNOT\b/g, "!"); }
+  document.querySelectorAll("[data-cond]").forEach(function (box, n) {
+    var v = box.getAttribute("data-var") || "x", conds = box.getAttribute("data-conds").split("|");
+    var fns = conds.map(function (c) { try { return new Function(v, "return !!(" + js(c) + ")"); } catch (e) { return function () { return false; }; } });
+    box.innerHTML = '<div class="spdrow"><label class="spdl" for="cd' + n + '"><span class="mono">' + v + "</span> = <b class=\"cdv\"></b></label>" +
+      '<input type="range" id="cd' + n + '" min="' + box.getAttribute("data-min") + '" max="' + box.getAttribute("data-max") + '" value="' + box.getAttribute("data-val") + '"></div>' +
+      '<ul class="conds" aria-live="polite">' + conds.map(function (c) { return '<li><span class="mono">' + mbzEsc(c) + '</span><b class="tf"></b></li>'; }).join("") + "</ul>";
+    var r = box.querySelector("input");
+    function draw() {
+      var x = +r.value;
+      box.querySelector(".cdv").textContent = x;
+      box.querySelectorAll(".conds li").forEach(function (li, i) {
+        var t = fns[i](x), b = li.querySelector(".tf");
+        li.classList.toggle("t", t); b.textContent = t ? "True" : "False";
+      });
+    }
+    r.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// Casting: <div class="sim" data-cast></div>. Type what input() would give, see what each cast turns it into.
+(function () {
+  function asInt(s) { return /^\s*[-+]?\d+\s*$/.test(s) ? parseInt(s, 10) : null; }
+  function asReal(s) { return /^\s*[-+]?(\d+\.?\d*|\.\d+)\s*$/.test(s) ? parseFloat(s) : null; }
+  function real(x) { return Number.isInteger(x) ? x + ".0" : String(x); }
+  document.querySelectorAll("[data-cast]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="cs' + n + '">The user types (input() always gives a <b>string</b>)</label>' +
+      '<input class="crkin" id="cs' + n + '" type="text" value="17" autocomplete="off" spellcheck="false">' +
+      '<div class="seg csq">' + ["17", "4.5", "hello", "007"].map(function (x) { return '<button type="button" class="stepbtn" data-x="' + x + '">' + x + "</button>"; }).join("") + "</div>" +
+      '<table class="tbl casttab"><thead><tr><th>Code</th><th>Result</th><th>Type</th></tr></thead><tbody aria-live="polite"></tbody></table>';
+    var inp = box.querySelector("input");
+    function draw() {
+      var s = inp.value, i = asInt(s), r = asReal(s), q = '"' + mbzEsc(s) + '"';
+      var err = function (w) { return '<span class="cerr">Error: can\'t turn ' + q + " into " + w + "</span>"; };
+      var rows = [
+        ["x", q, "string"],
+        ["x + \"1\"", '"' + mbzEsc(s) + '1"', "string: joined, not added"],
+        ["int(x)", i !== null ? i : err("a whole number"), i !== null ? "integer" : ""],
+        ["int(x) + 1", i !== null ? i + 1 : err("a whole number"), i !== null ? "integer: added" : ""],
+        ["float(x)", r !== null ? real(r) : err("a number"), r !== null ? "real" : ""],
+        ["str(int(x))", i !== null ? '"' + i + '"' : err("a whole number"), i !== null ? "string" : ""]];
+      box.querySelector("tbody").innerHTML = rows.map(function (w) { return '<tr><td class="mono nw">' + mbzEsc(w[0]) + '</td><td class="mono">' + w[1] + "</td><td>" + w[2] + "</td></tr>"; }).join("");
+    }
+    box.querySelector(".csq").addEventListener("click", function (ev) { var b = ev.target.closest("[data-x]"); if (b) { inp.value = b.getAttribute("data-x"); draw(); } });
+    inp.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// Strings: <div class="sim" data-str data-word="Computer"></div>. Each character with its index, slicing, and the OCR string functions.
+(function () {
+  document.querySelectorAll("[data-str]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="st' + n + '">A string, stored in <span class="mono">word</span></label>' +
+      '<input class="crkin" id="st' + n + '" type="text" maxlength="14" value="' + mbzEsc(box.getAttribute("data-word") || "Computer") + '" autocomplete="off" spellcheck="false">' +
+      '<div class="chars" aria-hidden="true"></div>' +
+      '<div class="nsteps">' + mbzStep("sts", "Start position", 0, 0, 13) + mbzStep("stn", "Number of characters", 4, 0, 14) + "</div>" +
+      '<table class="tbl casttab strtab"><thead><tr><th>OCR</th><th>Python</th><th>Result</th></tr></thead><tbody aria-live="polite"></tbody></table>';
+    function draw() {
+      var w = box.querySelector("#st" + n).value, L = w.length, si = box.querySelector(".sts"), ni = box.querySelector(".stn");
+      si.max = Math.max(0, L - 1); var s = Math.min(+si.value || 0, Math.max(0, L - 1)); si.value = s;
+      ni.max = L - s; var k = Math.min(+ni.value || 0, L - s); ni.value = k;
+      box.querySelector(".chars").innerHTML = w.split("").map(function (c, i) {
+        return '<span class="' + (i >= s && i < s + k ? "on" : "") + '"><b>' + (c === " " ? "&nbsp;" : mbzEsc(c)) + "</b><i>" + i + "</i></span>";
+      }).join("");
+      var q = function (x) { return '"' + mbzEsc(x) + '"'; };
+      var rows = [
+        ["word.substring(" + s + ", " + k + ")", "word[" + s + ":" + (s + k) + "]", q(w.substr(s, k))],
+        ["word.length", "len(word)", L],
+        ["word.left(3)", "word[:3]", q(w.slice(0, 3))],
+        ["word.right(3)", "word[-3:]", q(w.slice(-3))],
+        ["word.upper", "word.upper()", q(w.toUpperCase())],
+        ["word.lower", "word.lower()", q(w.toLowerCase())],
+        ["word + \"!\"", "word + \"!\"", q(w + "!")],
+        ["ASC(word.left(1))", "ord(word[0])", L ? w.charCodeAt(0) : "-"]];
+      box.querySelector("tbody").innerHTML = rows.map(function (r, i) { return "<tr" + (i === 0 ? ' class="hl"' : "") + '><td class="mono">' + mbzEsc(r[0]) + '</td><td class="mono">' + mbzEsc(r[1]) + '</td><td class="mono"><b>' + r[2] + "</b></td></tr>"; }).join("");
+    }
+    mbzStepWire(box, draw);
+    draw();
+  });
+})();
+
+// Arrays: <div class="sim" data-arr></div>. Tap any box to see its index. Or press "Give me a challenge".
+(function () {
+  var NAMES = ["Amir", "Bea", "Cal", "Dee"], TESTS = 4, ONE = [12, 18, 9, 15, 20];
+  var GRID = [[14, 12, 17, 19], [9, 11, 10, 13], [20, 18, 19, 20], [7, 12, 15, 14]];
+  document.querySelectorAll("[data-arr]").forEach(function (box) {
+    box.innerHTML = '<p class="spdl">1D array: <span class="mono">scores</span></p><div class="arr1">' + ONE.map(function (v, i) {
+      return '<button type="button" class="acell" data-i="' + i + '"><b>' + v + "</b><i>" + i + "</i></button>";
+    }).join("") + "</div>" +
+      '<p class="spdl">2D array: <span class="mono">marks</span> (one row per student, one column per test)</p>' +
+      '<div class="arr2"><table class="tbl"><thead><tr><th></th>' + Array.apply(null, Array(TESTS)).map(function (_, c) { return '<th class="ch">' + c + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      GRID.map(function (row, r) {
+        return '<tr><th class="rh">' + r + " <span>" + NAMES[r] + "</span></th>" + row.map(function (v, c) { return '<td><button type="button" class="acell" data-r="' + r + '" data-c="' + c + '">' + v + "</button></td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="trsay arrsay" aria-live="polite">Tap any box to see how to get to it.</p>' +
+      '<div class="stepbar"><span class="arrscore muted small"></span><button type="button" class="stepbtn main arrgo">Give me a challenge</button></div>';
+    var say = box.querySelector(".arrsay"), goal = null, score = 0, tries = 0;
+    function clear() { box.querySelectorAll(".on,.row,.col,.no").forEach(function (e) { e.classList.remove("on", "row", "col", "no"); }); }
+    function challenge() {
+      clear();
+      if (Math.random() < 0.35) { var i = Math.floor(Math.random() * ONE.length); goal = { i: i }; say.innerHTML = "<b>Challenge:</b> tap <span class=\"mono\">scores[" + i + "]</span>"; }
+      else { var r = Math.floor(Math.random() * 4), c = Math.floor(Math.random() * TESTS); goal = { r: r, c: c }; say.innerHTML = "<b>Challenge:</b> tap <span class=\"mono\">marks[" + r + "][" + c + "]</span> (OCR writes it <span class=\"mono\">marks[" + r + "," + c + "]</span>)"; }
+    }
+    box.querySelector(".arrgo").addEventListener("click", challenge);
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".acell"); if (!b) return;
+      var i = b.getAttribute("data-i"), r = b.getAttribute("data-r"), c = b.getAttribute("data-c");
+      if (goal) {
+        tries++;
+        var hit = goal.i !== undefined ? i !== null && +i === goal.i : r !== null && +r === goal.r && +c === goal.c;
+        if (!hit) {
+          b.classList.add("no");
+          say.innerHTML = "Not that one. " + (i !== null ? "That's <span class=\"mono\">scores[" + i + "]</span>." : "That's <span class=\"mono\">marks[" + r + "][" + c + "]</span>: row " + r + ", column " + c + ".") + " Remember, counting starts at 0. Try again.";
+          return;
+        }
+        score++; goal = null;
+        box.querySelector(".arrscore").textContent = "Found " + score + " of " + tries + " tries";
+      }
+      clear(); b.classList.add("on");
+      if (i !== null) say.innerHTML = '<span class="mono">scores[' + i + "]</span> is <b>" + ONE[i] + "</b>. It's item number " + (+i + 1) + ", because indexes start at 0.";
+      else {
+        box.querySelectorAll('.arr2 [data-r="' + r + '"]').forEach(function (e) { if (e !== b) e.classList.add("row"); });
+        box.querySelectorAll('.arr2 [data-c="' + c + '"]').forEach(function (e) { if (e !== b) e.classList.add("col"); });
+        say.innerHTML = '<span class="mono">marks[' + r + "][" + c + "]</span> is <b>" + GRID[r][c] + "</b>: row " + r + " (" + NAMES[r] + "), column " + c + " (test " + (+c + 1) + "). In OCR's language it's <span class=\"mono\">marks[" + r + "," + c + "]</span>.";
+      }
+      if (tries && !goal) say.innerHTML = "<b>Yes!</b> " + say.innerHTML;
+    });
+  });
+})();
+
+// SQL: <div class="sim" data-sql></div>. Build SELECT ... FROM Students WHERE ... and see which records match.
+(function () {
+  var F = ["name", "form", "age", "house"];
+  var ROWS = [["Ava", "10A", 15, "Red"], ["Ben", "10B", 14, "Blue"], ["Chloe", "11A", 16, "Green"], ["Dan", "10B", 15, "Red"],
+    ["Ella", "11B", 15, "Blue"], ["Finn", "11A", 16, "Red"], ["Grace", "10A", 14, "Green"], ["Hari", "11B", 16, "Blue"]];
+  var OPS = ["=", ">", "<", ">=", "<=", "!="];
+  document.querySelectorAll("[data-sql]").forEach(function (box, n) {
+    box.innerHTML = '<p class="spdl">SELECT these fields</p><div class="seg sqlf">' + ["*"].concat(F).map(function (f, i) {
+      return '<label><input type="checkbox" value="' + f + '"' + (f === "name" || f === "form" ? " checked" : "") + "><span>" + f + "</span></label>";
+    }).join("") + "</div>" +
+      '<p class="spdl">WHERE</p><div class="sqlw"><select class="sqf" aria-label="Field">' + ["(no WHERE)"].concat(F).map(function (f, i) { return "<option" + (f === "age" ? " selected" : "") + ">" + f + "</option>"; }).join("") + "</select>" +
+      '<select class="sqo" aria-label="Comparison">' + OPS.map(function (o) { return "<option" + (o === ">" ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>" +
+      '<input class="sqv" type="text" value="14" aria-label="Value" autocomplete="off" spellcheck="false"></div>' +
+      '<pre class="sqlq" aria-live="polite"></pre><p class="spdl sqlhow"></p><div class="ltab"><table class="tbl sqltab"></table></div><p class="spdl">Result</p><div class="ltab"><table class="tbl sqlres"></table></div>';
+    function draw() {
+      var picks = [].map.call(box.querySelectorAll(".sqlf input:checked"), function (c) { return c.value; });
+      var star = picks.indexOf("*") > -1, cols = star ? F : F.filter(function (f) { return picks.indexOf(f) > -1; });
+      var wf = box.querySelector(".sqf").value, op = box.querySelector(".sqo").value, raw = box.querySelector(".sqv").value.trim();
+      var where = F.indexOf(wf) > -1, isNum = wf === "age", val = isNum ? +raw : raw.replace(/^["']|["']$/g, "");
+      box.querySelector(".sqo").disabled = box.querySelector(".sqv").disabled = !where;
+      function test(r) {
+        if (!where) return true;
+        var x = r[F.indexOf(wf)], y = val;
+        if (!isNum) { x = String(x).toLowerCase(); y = String(y).toLowerCase(); }
+        return { "=": x == y, ">": x > y, "<": x < y, ">=": x >= y, "<=": x <= y, "!=": x != y }[op];
+      }
+      var shown = isNum ? raw : '"' + mbzEsc(val) + '"';
+      box.querySelector(".sqlq").innerHTML = "SELECT " + (star ? "*" : cols.join(", ") || "<mark>pick a field</mark>") + "\nFROM Students" + (where ? "\nWHERE " + wf + " " + mbzEsc(op) + " " + shown : "") + ";";
+      var hits = ROWS.filter(test);
+      box.querySelector(".sqlhow").textContent = "The Students table: " + hits.length + " of " + ROWS.length + " records match";
+      box.querySelector(".sqltab").innerHTML = "<thead><tr>" + F.map(function (f) { return "<th" + (cols.indexOf(f) > -1 ? ' class="pick"' : "") + ">" + f + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        ROWS.map(function (r) { var ok = test(r); return "<tr" + (ok ? ' class="hit"' : ' class="miss"') + ">" + r.map(function (v, i) { return "<td" + (ok && cols.indexOf(F[i]) > -1 ? ' class="pick"' : "") + ">" + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+      box.querySelector(".sqlres").innerHTML = cols.length ? "<thead><tr>" + cols.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        (hits.length ? hits.map(function (r) { return "<tr>" + cols.map(function (f) { return "<td>" + r[F.indexOf(f)] + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + cols.length + '">No records match</td></tr>') + "</tbody>" : "";
+    }
+    box.addEventListener("input", draw); box.addEventListener("change", function (ev) {
+      if (ev.target.value === "*" && ev.target.checked) box.querySelectorAll('.sqlf input:not([value="*"])').forEach(function (c) { c.checked = false; });
+      else if (ev.target.closest(".sqlf") && ev.target.checked) box.querySelector('.sqlf input[value="*"]').checked = false;
+      if (ev.target.classList.contains("sqf")) box.querySelector(".sqv").value = ev.target.value === "age" ? "15" : ev.target.value === "form" ? "10B" : ev.target.value === "house" ? "Red" : ev.target.value === "name" ? "Ava" : "";
+      draw();
+    });
+    draw();
+  });
+})();
+
+// Random numbers: <div class="sim" data-dice></div>. random(1, 6) / random.randint(1, 6), one roll or 600 at once.
+(function () {
+  document.querySelectorAll("[data-dice]").forEach(function (box) {
+    box.innerHTML = '<div class="nsteps">' + mbzStep("dlo", "Lowest", 1, 0, 10) + mbzStep("dhi", "Highest", 6, 1, 12) + "</div>" +
+      '<pre class="sqlq dcode"></pre><div class="dbig" aria-live="polite">?</div>' +
+      '<div class="stepbar"><button type="button" class="stepbtn droll1">Roll once</button><button type="button" class="stepbtn main droll">Roll 600 times</button></div>' +
+      '<div class="dbars"></div><p class="muted small dnote"></p>';
+    var counts = {}, total = 0;
+    function lohi() { var lo = Math.round(+box.querySelector(".dlo").value || 0), hi = Math.round(+box.querySelector(".dhi").value || 0); if (hi < lo) hi = lo; return [lo, hi]; }
+    function roll(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+    function bars() {
+      var lh = lohi(), max = 1;
+      for (var k = lh[0]; k <= lh[1]; k++) max = Math.max(max, counts[k] || 0);
+      box.querySelector(".dbars").classList.toggle("many", lh[1] - lh[0] > 7);
+      box.querySelector(".dbars").innerHTML = total ? Array.apply(null, Array(lh[1] - lh[0] + 1)).map(function (_, i) {
+        var k = lh[0] + i, c = counts[k] || 0;
+        return '<span class="dbar"><span class="bar" style="height:' + Math.round(6 + 94 * c / max) + '%"></span><b>' + k + "</b><i>" + c + "</i></span>";
+      }).join("") : "";
+      box.querySelector(".dnote").textContent = total ? total + " rolls so far. Every number from " + lh[0] + " to " + lh[1] + " (both included) comes up about as often." : "";
+    }
+    function draw() {
+      var lh = lohi(); counts = {}; total = 0;
+      box.querySelector(".dcode").textContent = "# OCR\nroll = random(" + lh[0] + ", " + lh[1] + ")\n# Python (after import random)\nroll = random.randint(" + lh[0] + ", " + lh[1] + ")";
+      box.querySelector(".dbig").textContent = "?"; bars();
+    }
+    box.querySelector(".droll1").addEventListener("click", function () {
+      var lh = lohi(), r = roll(lh[0], lh[1]), big = box.querySelector(".dbig");
+      counts[r] = (counts[r] || 0) + 1; total++;
+      big.textContent = r; big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop"); bars();
+    });
+    box.querySelector(".droll").addEventListener("click", function () {
+      var lh = lohi();
+      for (var i = 0; i < 600; i++) { var r = roll(lh[0], lh[1]); counts[r] = (counts[r] || 0) + 1; total++; }
+      box.querySelector(".dbig").textContent = r; bars();
+    });
+    mbzStepWire(box, draw);
+    draw();
+  });
+})();
