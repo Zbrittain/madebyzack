@@ -70,6 +70,18 @@
     Object.keys(CAT.items).forEach(function (k) { var id = look[k]; if (!owns(k, id)) t.push([k, id, info(k, id)]); });
     return t;
   }
+  // a small "+10 XP" / "-120 XP" by the XP counter in the corner
+  var lastCoins = null;
+  function xpDelta(n) {
+    var f = $("cc-xpfloat"), wasHidden = f.hidden, d = document.createElement("span");
+    d.className = "cc-delta " + (n > 0 ? "plus" : "minus"); d.setAttribute("aria-hidden", "true");
+    d.textContent = (n > 0 ? "+" : "\u2212") + Math.abs(n).toLocaleString("en-GB") + " XP";
+    f.hidden = false; document.body.appendChild(d);
+    clearTimeout(xpDelta.t);
+    setTimeout(function () { d.classList.add("out"); }, 1800);
+    setTimeout(function () { d.remove(); }, 2400);
+    if (wasHidden) xpDelta.t = setTimeout(function () { var top = $("cc-xpbox").getBoundingClientRect(); f.hidden = top.bottom > 0 && top.top < window.innerHeight; }, 2400);
+  }
   function say(t) { var e = $("cc-msg"); e.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { e.textContent = ""; }, 4500); }
   function apiError(r) {
     return { not_enough_xp: "You don't have enough XP for that yet.", not_owned: "Buy or put back the things you are trying on first.",
@@ -114,6 +126,7 @@
     $("cc-nick").innerHTML = (signed ? '<span' + (earned("star") ? ' class="cc-gold"' : "") + ">" + esc(user.nick) + "</span>" : "Your character") +
       (pb ? '<span class="cc-pinned" title="' + esc(pb.name) + '">' + badgeSVG(pb, false) + "</span>" : "");
     $("cc-xp").textContent = $("cc-xp2").textContent = coins().toLocaleString("en-GB");
+    if (signed) { if (lastCoins !== null && coins() !== lastCoins) xpDelta(coins() - lastCoins); lastCoins = coins(); }
     $("cc-xpbox").hidden = !signed;
     $("cc-signin").hidden = signed;
     var t = trying(), box = $("cc-tryon");
