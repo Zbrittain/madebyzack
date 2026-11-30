@@ -33,10 +33,14 @@ line = myFile.readLine()
 myFile.writeLine("Sam,12")
 myFile.close()</pre></div>
     <div><h3>Python</h3>
-<pre class="code-ex" data-static>myFile = open("scores.txt", "a+")
+<pre class="code-ex" data-static>myFile = open("scores.txt", "r")
 line = myFile.readline()
+myFile.close()
+
+myFile = open("scores.txt", "a")
 myFile.write("Sam,12\n")
-myFile.close()</pre></div>
+myFile.close()</pre>
+    <p class="muted">Python opens a file once to read ("r") and again to add to it ("a").</p></div>
   </div>
   <p>OCR also uses <span class="mono">newFile("name.txt")</span> to make a new file, and <span class="mono">myFile.endOfFile()</span> to check when there is nothing left to read.</p>
 </section>
