@@ -39,4 +39,21 @@
   <p class="tryit">Try it</p>
   <p class="lead">Run the same program with each translator. Then fix the errors and try again.</p>
   <div class="sim" data-xlate></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose a translator, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Compiler|Interpreter" data-l1="Choose a translator" data-ask="Which translator should be used? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="fastrun">The finished program runs faster</li>
+      <li data-r="hide">Users don't get the source code, so it is harder to copy</li>
+      <li data-r="notrans">Users don't need a translator to run it</li>
+      <li data-r="stops">It stops at the first error, so errors are easy to find</li>
+      <li data-r="quick">Changes can be tested straight away, without translating the whole program</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Compiler" data-r="hide notrans fastrun" data-model="A compiler, because it makes an executable file, so customers don't need a translator to run the game. They also don't get the source code, so it is harder to copy.">A company selling a game to the public.</li>
+      <li data-a="Interpreter" data-r="stops quick" data-model="An interpreter, because it stops at the first error and shows which line it is on, so errors are easy to find. Changes can also be tested straight away.">A student writing and testing a new program in class.</li>
+      <li data-a="Compiler" data-r="fastrun notrans" data-model="A compiler, because the compiled program runs faster: it is already in machine code, so nothing is translated while it runs. Customers also don't need a translator.">An app that must run as fast as possible on customers' computers.</li>
+      <li data-a="Interpreter" data-r="quick stops" data-model="An interpreter, because each change can be tested straight away, without translating the whole program again. It also stops at the line with the error, so each bug is easy to find.">A programmer fixing lots of small bugs, one at a time.</li>
+    </ol>
+  </div>
 </section>

@@ -41,4 +41,7 @@ print("You are " + str(age))   # integer to string to join text</pre>
   <p class="tryit">Try it</p>
   <p class="lead">Type something, as if a user typed it. What does each cast do?</p>
   <div class="sim" data-cast></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Predict what each line prints. Then tap to check.</p>
+  <div class="reveals"><button type="button" class="reveal"><span class="rq"><span class="mono">print("5" + "3")</span></span><span class="ra"><b>53</b>. Both are strings, so + joins them together.</span></button><button type="button" class="reveal"><span class="rq"><span class="mono">print(5 + 3)</span></span><span class="ra"><b>8</b>. Both are integers, so + adds them.</span></button><button type="button" class="reveal"><span class="rq"><span class="mono">print(int("5") + 3)</span></span><span class="ra"><b>8</b>. The string "5" is cast to the integer 5 first.</span></button><button type="button" class="reveal"><span class="rq"><span class="mono">print("Ha" * 3)</span></span><span class="ra"><b>HaHaHa</b>. A string times a number repeats it.</span></button><button type="button" class="reveal"><span class="rq"><span class="mono">print("Score: " + 10)</span></span><span class="ra"><b>An error.</b> You can't join a string and an integer. Use <span class="mono">str(10)</span>.</span></button><button type="button" class="reveal"><span class="rq"><span class="mono">print(7 / 2)</span></span><span class="ra"><b>3.5</b>. Dividing gives a real, even when both numbers are integers.</span></button></div>
 </section>
