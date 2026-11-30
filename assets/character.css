@@ -85,4 +85,9 @@ main.playwide{max-width:1200px}
 .cc-buy1{font:inherit;font-size:.8rem;font-weight:600;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 8px;cursor:pointer}
 .cc-buy1.own{background:var(--surface);color:var(--accent)}
 .cc-buy1[aria-disabled="true"]{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.cc-delta{position:fixed;right:20px;bottom:66px;z-index:41;font-weight:600;font-size:.95rem;padding:4px 12px;border-radius:999px;border:2px solid currentColor;background:var(--surface);transition:opacity .5s,transform .5s;font-variant-numeric:tabular-nums}
+.cc-delta.plus{color:var(--accent)}
+.cc-delta.minus{color:var(--warn)}
+.cc-delta.out{opacity:0;transform:translateY(-8px)}
+@media (prefers-reduced-motion:reduce){.cc-delta{transition:opacity .5s}.cc-delta.out{transform:none}}
 .cc-xpfloat{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.18)}
