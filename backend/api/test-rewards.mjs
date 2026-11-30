@@ -73,7 +73,10 @@ r = await call("POST", "/xp", { kind: "page", ref: "1.1.1" }); assert.equal(r.st
 r = await call("POST", "/gift", { nick: stuNick, badge: "star" }, stu); assert.equal(r.status, 403);   // students can't
 r = await login("teacher1", { email: "teach@school.org", email_verified: true, body: { teacher: true } });
 const tch = r.token;
-assert.ok(r.user.coins >= R.TEACHER_XP); assert.ok(r.badges.includes("gb"));   // teachers get near-unlimited XP
+r = await call("POST", "/look", { look: { top: "boss", bottom: "boss", shoes: "gold", hat: "boss", pet: "goose" } }, tch); assert.equal(r.status, 200);   // the teacher outfit
+assert.equal((await call("POST", "/look", { look: { top: "boss" } }, stu)).status, 403);   // students can't wear it
+r = await call("GET", "/me", null, tch);
+assert.ok(r.user.coins >= R.TEACHER_XP); assert.ok(r.user.badges.includes("gb"));   // teachers get near-unlimited XP
 r = await call("POST", "/buy", { key: "pet", id: "hamster" }, tch); assert.equal(r.status, 200); assert.ok(r.user.coins >= R.TEACHER_XP - 2200);
 r = await call("POST", "/gift", { nick: "Nobody Here 10", badge: "star" }, tch); assert.equal(r.status, 404);
 r = await call("POST", "/gift", { nick: stuNick, badge: "gb" }, tch); assert.equal(r.status, 400);

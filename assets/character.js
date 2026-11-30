@@ -17,14 +17,30 @@
       ["Hair style", "hair", "tile", "head"], ["Hair colour", "hairC", "sw", P.hairC],
       ["Glasses", "glasses", "tile", "eyes"], ["Extras (pick any)", "feat", "multi", "head"]] },
     { k: "body", name: "Body", intro: "Your clothes. Every colour goes with every other, so you can't get it wrong.", view: "full", groups: [
-      ["Top", "top", "tile", "body"], ["Top colour", "topC", "sw", P.topC], ["Bottoms", "bottom", "tile", "legs"], ["Bottoms colour", "botC", "sw", P.botC],
+      ["Ready-made outfits", "outfit", "outfit", "body"], ["Top", "top", "tile", "body"], ["Top colour", "topC", "sw", P.topC], ["Bottoms", "bottom", "tile", "legs"], ["Bottoms colour", "botC", "sw", P.botC],
       ["Shoes", "shoes", "tile", "legs"], ["Shoe colour", "shoeC", "sw", P.shoeC]] },
     { k: "acc", name: "Accessories", intro: "Hats, gadgets and pets you own. Get more in the Extras shop below.", view: "full", groups: [
       ["Hats and head coverings", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Pet", "pet", "tile", "pet"], ["Accessory colour (hats, head coverings, gadgets)", "accC", "sw", P.accC]] }
   ];
   // XP items live in the Extras shop until they are bought
   var SHOP = [["Clothes", "top", "body"], ["Hats", "hat", "head"], ["Gadgets", "gadget", "head"], ["Pets", "pet", "pet"]];
-  function inSteps(key, it) { return !(it[2] > 0) || owns(key, it[0]); }
+  function isTeacher() { return !!(user && user.role === "teacher"); }
+  function inSteps(key, it) { return it[3] === "staff" ? isTeacher() : !(it[2] > 0) || owns(key, it[0]); }
+  // Ready-made outfits: only shown when you own every part
+  var OUTFITS = [
+    ["School day", { top: "shirt", topC: 1, bottom: "trousers", botC: 1, shoes: "school", shoeC: 1 }],
+    ["PE kit", { top: "tee", topC: 3, bottom: "shorts", botC: 0, shoes: "trainers", shoeC: 0 }],
+    ["Cosy", { top: "hoodie", topC: 6, bottom: "trousers", botC: 2, shoes: "trainers", shoeC: 0 }],
+    ["Smart", { top: "blazer", topC: 1, bottom: "skirt", botC: 1, shoes: "school", shoeC: 1 }],
+    ["Weekend", { top: "jacket", topC: 5, bottom: "trousers", botC: 2, shoes: "boots", shoeC: 1 }],
+    ["Stripes", { top: "stripy", topC: 2, bottom: "shorts", botC: 3, shoes: "trainers", shoeC: 2 }],
+    ["Footballer", { top: "football", topC: 5, bottom: "shorts", botC: 1, shoes: "trainers", shoeC: 1 }],
+    ["Scientist", { top: "lab", topC: 0, bottom: "trousers", botC: 1, shoes: "school", shoeC: 1 }],
+    ["Superhero", { top: "cape", topC: 1, bottom: "trousers", botC: 1, shoes: "boots", shoeC: 2 }],
+    ["Boss mode", { top: "boss", topC: 6, bottom: "boss", botC: 1, shoes: "gold", shoeC: 1, hat: "boss", gadget: "goldshades", pet: "goose" }]
+  ];
+  function outfitOwned(o) { return Object.keys(o).every(function (k) { return typeof o[k] === "number" || owns(k, o[k]); }); }
+  function outfitOn(o) { return Object.keys(o).every(function (k) { return look[k] === o[k]; }); }
   var FEATS = { freckles: "Freckles", cheeks: "Rosy cheeks", aid: "Hearing aid" };
   var ICON = {
     shuffle: '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
@@ -63,11 +79,15 @@
   // ---- the page frame --------------------------------------------------------------
   root.innerHTML =
     '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Start with your head, then your body and accessories. Earn XP by learning and spend it in the Extras shop.</p>' +
-    '<p class="cc-jump"><a href="#extras">Extras shop</a><a href="#badges">Your badges</a></p></div>' +
+    '</div>' +
     '<div class="cc-xp" id="cc-xpbox"><span class="cc-coin">XP</span><span><b id="cc-xp">0</b> XP to spend</span></div></div>' +
     '<div class="cc-note" id="cc-signin" hidden>You can try everything here, but you need to <a href="/account/">sign in</a> to save your character and earn XP.</div>' +
     '<div class="cc-gift" id="cc-gift" hidden>' + ico("gift") + '<div><b id="cc-gift-t"></b><div class="muted">Your teacher sent you something.</div></div><button type="button" class="btn" id="cc-open">Open it</button></div>' +
-    '<div class="cc-main"><section class="cc-card cc-stagecard" aria-label="Your character">' +
+    '<nav class="toc cc-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>' +
+    [["maker", "Make your character"], ["extras", "Extras shop"], ["badges", "Badges"], ["earn", "Ways to earn XP"], ["cc-teacher", "Give a badge"]].map(function (x) {
+      return '<li' + (x[0] === "cc-teacher" ? ' id="cc-teachlink" hidden' : "") + '><a href="#' + x[0] + '"><span>' + x[1] + "</span></a></li>";
+    }).join("") + "</ol></nav>" +
+    '<div class="cc-main" id="maker"><section class="cc-card cc-stagecard" aria-label="Your character">' +
     '<div class="cc-stage"><svg id="cc-big" role="img" aria-label="Your character" shape-rendering="crispEdges"></svg></div>' +
     '<p class="cc-zoomnote" id="cc-zoomnote"></p><p class="cc-nick" id="cc-nick"></p>' +
     '<div class="cc-btns"><button type="button" class="btn ghost" id="cc-zoom">' + ico("zoom") + '<span>Whole body</span></button></div>' +
@@ -76,7 +96,7 @@
     '<div class="cc-stepnav"><button type="button" class="btn ghost" id="cc-back">Back</button><button type="button" class="btn" id="cc-next">Next</button></div></section></div>' +
     '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your XP here. Tap something to try it on, then buy it. Once it\'s yours it shows in Accessories (or Body for clothes).</p><div id="cc-shop"></div></section>' +
     '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for XP goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
-    '<section class="cc-card"><h2>Ways to earn XP</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">XP is only ever spent, never lost. Nobody else sees how much XP you have.</p></section>' +
+    '<section class="cc-card" id="earn"><h2>Ways to earn XP</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">XP is only ever spent, never lost. Nobody else sees how much XP you have.</p></section>' +
     '<section class="cc-card" id="cc-teacher" hidden><h2>Give a student a badge</h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
     '<form class="cc-giftform" id="cc-giftform"><label>Nickname<input id="cc-gnick" autocomplete="off" required maxlength="60" placeholder="For example Pixel Panda 42"></label>' +
     '<label>Badge<select id="cc-gbadge"></select></label><button class="btn" type="submit">Give badge</button></form><p class="cc-msg" id="cc-gmsg" role="status"></p></section>' +
@@ -125,6 +145,7 @@
   }
   function tag(key, id, p, own) {
     var it = info(key, id);
+    if (it[3] === "staff") return '<span class="cc-unl">Teachers only</span>';
     if (it[3] && !own && !(p > 0)) return '<span class="cc-unl">Badge: ' + esc(badge(it[3]).name) + "</span>";
     if (own) return '<span class="cc-own">' + (p || it[3] ? "Yours" : "Free") + "</span>";
     return '<span class="cc-price"><i></i>' + p + " XP</span>";
@@ -136,7 +157,12 @@
     S.groups.forEach(function (g) {
       var label = g[0], key = g[1], kind = g[2], extra = g[3];
       h += '<div class="cc-group"><h3>' + label + "</h3>";
-      if (kind === "sw") {
+      if (kind === "outfit") {
+        h += '<div class="cc-tiles">' + OUTFITS.filter(function (o) { return outfitOwned(o[1]); }).map(function (o) {
+          return '<button type="button" class="cc-tile" aria-pressed="' + outfitOn(o[1]) + '" data-o="' + esc(o[0]) + '">' + A.svg(A.CROP.body, Object.assign({}, look, o[1])) +
+            "<span>" + esc(o[0]) + "</span>" + (o[1].top === "boss" ? '<span class="cc-unl">Teachers only</span>' : "") + "</button>";
+        }).join("") + "</div>";
+      } else if (kind === "sw") {
         h += '<div class="cc-sws">' + extra.map(function (c, i) {
           return '<button type="button" class="cc-sw" style="background:' + c + '" aria-label="' + label + " " + (i + 1) + '" aria-pressed="' + (look[key] === i) + '" data-k="' + key + '" data-v="' + i + '"></button>';
         }).join("") + "</div>";
@@ -154,6 +180,9 @@
     });
     $("cc-panel").innerHTML = h;
     $("cc-rand").onclick = surprise;
+    $("cc-panel").querySelectorAll("[data-o]").forEach(function (b) {
+      b.onclick = function () { var o = OUTFITS.filter(function (x) { return x[0] === b.getAttribute("data-o"); })[0]; Object.assign(look, o[1]); zoomOut = true; all(); };
+    });
     $("cc-panel").querySelectorAll("[data-k]").forEach(function (b) {
       b.onclick = function () {
         var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
@@ -201,6 +230,7 @@
     S.groups.forEach(function (g) {
       var key = g[1], kind = g[2];
       if (kind === "sw") look[key] = Math.floor(Math.random() * g[3].length);
+      else if (kind === "outfit") return;
       else if (kind === "multi") look.feat = CAT.feats.filter(function () { return Math.random() < 0.3; });
       else { var mine = CAT.items[key].filter(function (x) { return owns(key, x[0]); }); look[key] = mine[Math.floor(Math.random() * mine.length)][0]; }
     });
@@ -270,7 +300,7 @@
     ["bug", "Finish a Bug Hunt game", "+" + X.gameBase + " XP, plus " + X.gameRight + " for each right answer"], ["flame", "Learn 3 days in a row", "+" + X.streak3 + " XP"]]
     .map(function (w) { return '<div class="cc-ew"><span class="cc-ib">' + ico(w[0]) + "</span><span>" + w[1] + "<small>" + w[2] + "</small></span></div>"; }).join("");
   if (user && user.role === "teacher") {
-    $("cc-teacher").hidden = false;
+    $("cc-teacher").hidden = false; $("cc-teachlink").hidden = false;
     $("cc-gbadge").innerHTML = CAT.badges.filter(function (b) { return b.rule[0] === "teacher"; }).map(function (b) { return '<option value="' + b.id + '">' + esc(b.name) + "</option>"; }).join("");
     $("cc-giftform").addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -287,6 +317,17 @@
 
   // Fresh details arrive from the API (XP earned elsewhere, gifts)
   document.addEventListener("mbz:user", function (ev) { if (ev.detail && ev.detail.user) { user = ev.detail.user; renderStage(); renderBadges(); } });
+  // highlight the section you are looking at in the menu
+  (function () {
+    var links = [].slice.call(root.querySelectorAll(".cc-toc a")), tick = false;
+    function upd() {
+      var cur = 0, line = window.innerHeight * 0.3;
+      links.forEach(function (a, i) { var t = $(a.getAttribute("href").slice(1)); if (t && !t.hidden && t.getBoundingClientRect().top <= line) cur = i; });
+      links.forEach(function (a, i) { a.setAttribute("aria-current", i === cur ? "true" : "false"); }); tick = false;
+    }
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    setTimeout(upd, 0);
+  })();
   renderSteps(); all(); renderBadges();
-  if (location.hash === "#badges") setTimeout(function () { $("badges").scrollIntoView(); }, 50);
+  if (location.hash.length > 1 && $(location.hash.slice(1))) setTimeout(function () { $(location.hash.slice(1)).scrollIntoView(); }, 50);
 })();
