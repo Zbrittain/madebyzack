@@ -19,9 +19,11 @@
      "Staff lose their jobs / need retraining.",
      "Customers may get faster answers, 24/7.",
      "Is it fair to replace people to save money?",
-     "Customers may not know they're talking to AI / AI may give wrong answers."
+     "Customers may not know they're talking to AI / AI may give wrong answers.",
+     "Example:<p>Replacing staff with a chatbot means people lose their jobs, and it raises the question of whether it is fair to replace people just to save money. The staff may need retraining for new roles. On the other hand, customers can get answers 24 hours a day without waiting on hold. However, the chatbot may give wrong answers, and customers may not realise they are talking to a computer, which could be seen as dishonest.</p>"
     ],
-    "guide": "Max 4, must be balanced"
+    "guide": "Max 4, must be balanced",
+    "hint": "Who gains (the company, its customers) and who loses (the staff)? Is it fair? Give both sides."
    }
   ],
   "x": ""
@@ -42,7 +44,8 @@
      "Criminals may be in another country with different laws…",
      "…/ technology changes faster than laws are made."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Where might the criminal live? Do laws keep up with new technology?"
    }
   ],
   "x": ""
@@ -68,7 +71,8 @@
      "The gap between people who have access to technology / the internet and those who don't…",
      "…e.g. due to cost, location or age."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about who might not have a laptop or fast internet at home, and why."
    },
    {
     "marks": 2,
@@ -79,7 +83,8 @@
      "Less face-to-face contact.",
      "Cyberbullying / pressure."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about how people talk to friends now, compared with before smartphones. Good and bad changes both count."
    }
   ],
   "x": ""
@@ -105,9 +110,11 @@
      "More e-waste, which can be toxic.",
      "Mining for rare materials.",
      "Energy used in manufacturing / shipping.",
-     "Old phones can be recycled / reused / donated."
+     "Old phones can be recycled / reused / donated.",
+     "Example:<p>Replacing phones every year creates more e-waste, which often ends up in landfill or is shipped abroad, where toxic chemicals can leak out. Making each new phone means mining rare metals and using energy in factories and for shipping. However, old phones can be recycled, reused or donated, which reduces the harm.</p>"
     ],
-    "guide": "Max 4"
+    "guide": "Max 4. For full marks, include at least one point on the other side, such as recycling.",
+    "hint": "What happens to the old phones? What goes into making a new one? Is there anything that reduces the harm?"
    }
   ],
   "x": ""
@@ -134,9 +141,11 @@
      "People are tracked without consent.",
      "Data could be hacked / misused.",
      "Could help catch criminals / find missing people.",
-     "Errors could wrongly identify innocent people."
+     "Errors could wrongly identify innocent people.",
+     "Example:<p>Facial recognition means people are tracked and identified without giving their consent, which many people see as an invasion of privacy. The images could be hacked or misused, for example to follow someone. However, the cameras could help police catch criminals or find missing people. The system can also make mistakes and wrongly identify innocent people.</p>"
     ],
-    "guide": "Max 4, balanced"
+    "guide": "Max 4, balanced",
+    "hint": "Think about being watched without agreeing to it, what could happen to the data, and how it could help keep people safe."
    }
   ],
   "x": ""
@@ -170,7 +179,8 @@
      "Kept secure.",
      "Not excessive."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about how data must be used, how accurate it must be, how long it can be kept, and how safe it must be."
    },
    {
     "marks": 1,
@@ -178,7 +188,8 @@
     "ms": [
      "To see the data held about them / to have it corrected / deleted."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "If a company holds data about you, what can you ask it to do?"
    }
   ],
   "x": ""
@@ -205,7 +216,8 @@
      "Unauthorised access with intent to commit further offences.",
      "Unauthorised modification of computer material."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "All three offences begin with the word \"unauthorised\"."
    },
    {
     "marks": 1,
@@ -213,7 +225,11 @@
     "ms": [
      "Yes: unauthorised access."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Did the student have permission to log in? Does it matter that they only looked?",
+    "reject": [
+     "\"No, because nothing was changed\". Getting in without permission is an offence on its own."
+    ]
    }
   ],
   "x": ""
@@ -241,7 +257,11 @@
      "Using someone's images without permission.",
      "Selling copies of someone else's work."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about games, music, films and images. What can't you do with them without permission?",
+    "reject": [
+     "Hacking or spreading malware. That is the Computer Misuse Act."
+    ]
    }
   ],
   "x": ""
@@ -265,7 +285,8 @@
     "ms": [
      "To set out how software can legally be used / protect the creator's rights."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It is a legal agreement. What does it control?"
    }
   ],
   "x": ""
@@ -296,9 +317,11 @@
      "Usually free, which suits a small budget.",
      "Can be adapted to their needs.",
      "Community support available.",
-     "But may lack official support / training."
+     "But may lack official support / training.",
+     "Example:<p>Open source. It is usually free, which suits a charity with very little money, and it can be adapted to the charity's needs because the source code is available. Help is available from the online community. However, there is no official support, so the charity may need a volunteer who is confident with computers.</p>"
     ],
-    "guide": "Max 4"
+    "guide": "Max 4. The choice gets no mark on its own; the marks are for the reasons.",
+    "hint": "The charity has very little money. Which type is usually free? Is there anything it might lack?"
    },
    {
     "marks": 2,
@@ -309,7 +332,8 @@
      "Official support / regular updates.",
      "Licence limits use / copying."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about the source code, the cost and the support."
    }
   ],
   "x": ""
@@ -336,9 +360,11 @@
      "Ethical: students without home internet may be disadvantaged; tracking of student use; is it fair to make families responsible for damage?",
      "Environmental: less paper; but manufacturing, energy use and e-waste from tablets.",
      "Cultural: more digital skills; less handwriting; distraction; changes how students study and communicate.",
-     "Conclusion weighing up benefits and drawbacks."
+     "Conclusion weighing up benefits and drawbacks.",
+     "Example:<p><b>Ethical:</b> Giving every student a tablet could be fairer, as everyone gets the same up-to-date resources. But students without internet at home may not be able to use them for homework, so they would be at a disadvantage. The school could also track what students do on the tablets, which raises privacy concerns, and it may not be fair to make families pay for damage.</p><p><b>Environmental:</b> Fewer paper textbooks means less paper and printing. However, making tablets uses rare metals and energy, they need charging every day, and in a few years they will become e-waste unless they are recycled.</p><p><b>Cultural:</b> Students will build digital skills they need for work, and textbooks can be updated instantly. But they may write by hand less, and could be distracted by games or social media in lessons.</p><p><b>Conclusion:</b> Overall the plan is positive, as long as the school makes sure every student can get online at home and has a plan to recycle old tablets.</p>"
     ],
-    "guide": "Levels: 7 to 8 thorough, balanced, all areas, conclusion; 4 to 6 good points on most areas; 1 to 3 basic points."
+    "guide": "Levels: 7 to 8 thorough, balanced, all areas, conclusion; 4 to 6 good points on most areas; 1 to 3 basic points.",
+    "hint": "Plan first: write the three headings (ethical, environmental, cultural). Under each, put one good point and one bad point. Finish with a conclusion."
    }
   ],
   "x": ""
