@@ -1195,3 +1195,26 @@ svg.ide .iauto{fill:var(--surface);stroke:var(--k-quiz)}svg.ide .ihl{font-weight
 .jq .jspec td:not(:first-child),.jq .jspec th{text-align:center}
 svg.dia .house{fill:none;stroke:var(--muted);stroke-width:2;stroke-linejoin:round}
 svg.dia rect.house{fill:var(--bg)}
+/* Virtual memory */
+.vmapps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.vmapp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
+.vmapp .vmst{font-weight:500;font-size:.8rem;color:var(--muted)}
+.vmapp.on{border-color:var(--accent)}
+.vmapp.out{border-style:dashed;border-color:var(--warn)}
+.vmapp.out .vmst{color:var(--warn)}
+.vmdot{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+.vmlab{margin:10px 0 6px}
+.vmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:420px}
+.vmgrid i{display:flex;align-items:center;justify-content:center;min-height:40px;padding:2px;border-radius:8px;font-style:normal;font-size:.78rem;font-weight:700;color:var(--surface);text-align:center;line-height:1.1;transition:background .3s}
+.vmgrid i.free{background:transparent;border:1.5px dashed var(--line)}
+.vmvm i.free{border-color:var(--chip)}
+.vmgrid .c0,.vmapp.c0 .vmdot{background:var(--muted)}
+.vmgrid .c1,.vmapp.c1 .vmdot{background:var(--k-quiz)}
+.vmgrid .c2,.vmapp.c2 .vmdot{background:var(--k-flash)}
+.vmgrid .c3,.vmapp.c3 .vmdot{background:var(--k-exam)}
+.vmgrid .c4,.vmapp.c4 .vmdot{background:var(--accent)}
+.vmgrid .c5,.vmapp.c5 .vmdot{background:var(--bad)}
+.vmbusy .vmgrid i:not(.free){animation:vmblink .5s ease-in-out infinite alternate}
+@keyframes vmblink{to{opacity:.45}}
+.vmsay{margin-top:12px}
+.vmreset{margin-top:8px}

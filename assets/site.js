@@ -2550,3 +2550,82 @@ function mbzStepWire(box, draw) {
     load();
   });
 })();
+
+// Virtual memory: <div class="sim" data-vmem></div>. Open apps until RAM is full; the app used least
+// recently is moved to virtual memory on the SSD, and has to be swapped back before it can be used.
+(function () {
+  var APPS = [["Operating system", "OS", 2], ["Browser", "Browser", 2], ["Game", "Game", 3], ["Music", "Music", 1], ["Photos", "Photos", 2], ["Video call", "Video call", 2]];
+  document.querySelectorAll("[data-vmem]").forEach(function (box, n) {
+    var cap, st, used, clock, swaps, busy = false;
+    box.innerHTML =
+      '<div class="spdrow"><span class="spdl">How much RAM?</span><div class="seg vmcap" role="radiogroup">' +
+      '<label><input type="radio" name="vmc' + n + '" value="8" checked><span>8 GB</span></label>' +
+      '<label><input type="radio" name="vmc' + n + '" value="16"><span>16 GB</span></label></div></div>' +
+      '<p class="spdl">Tap an app to open it or switch to it</p><div class="vmapps"></div>' +
+      '<p class="spdl vmlab">RAM <span class="muted">(each square is 1 GB)</span></p><div class="vmgrid vmram" aria-hidden="true"></div>' +
+      '<p class="spdl vmlab">Virtual memory <span class="muted">(part of the SSD)</span></p><div class="vmgrid vmvm" aria-hidden="true"></div>' +
+      '<p class="trsay vmsay" aria-live="polite"></p><p class="muted small vmcount"></p>' +
+      '<button type="button" class="stepbtn vmreset">' + mbzIcon(MBZ_AGAIN) + "<span>Close everything</span></button>";
+    var appsEl = box.querySelector(".vmapps"), ram = box.querySelector(".vmram"), vm = box.querySelector(".vmvm"), say = box.querySelector(".vmsay");
+    appsEl.innerHTML = APPS.slice(1).map(function (a, i) {
+      return '<button type="button" class="vmapp c' + (i + 1) + '" data-i="' + (i + 1) + '"><span class="vmdot"></span><span>' + a[0] + '</span><span class="vmst"></span></button>';
+    }).join("");
+    function inRam() { var t = 0; st.forEach(function (s, i) { if (s === "ram") t += APPS[i][2]; }); return t; }
+    function cells(where, total) {
+      var out = "";
+      st.forEach(function (s, i) { if (s === where) for (var k = 0; k < APPS[i][2]; k++) out += '<i class="c' + i + (k ? " vmx" : "") + '">' + (k ? "" : APPS[i][1]) + "</i>"; });
+      var c = out.split("<i").length - 1;
+      for (; c < total; c++) out += '<i class="free"></i>';
+      return out;
+    }
+    function draw() {
+      ram.innerHTML = cells("ram", cap);
+      var inVm = 0; st.forEach(function (s, i) { if (s === "vm") inVm += APPS[i][2]; });
+      vm.innerHTML = cells("vm", Math.max(4, Math.ceil(inVm / 4) * 4));
+      appsEl.querySelectorAll(".vmapp").forEach(function (b) {
+        var s = st[+b.getAttribute("data-i")];
+        b.classList.toggle("on", s === "ram"); b.classList.toggle("out", s === "vm");
+        b.querySelector(".vmst").textContent = s === "ram" ? "in RAM" : s === "vm" ? "in virtual memory" : "";
+        b.setAttribute("aria-label", APPS[+b.getAttribute("data-i")][0] + (s === "ram" ? ", in RAM" : s === "vm" ? ", in virtual memory" : ", closed"));
+      });
+      box.querySelector(".vmcount").textContent = "RAM used: " + inRam() + " of " + cap + " GB. Swaps so far: " + swaps + ".";
+    }
+    function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+    function use(i) {
+      if (busy) return;
+      var was = st[i], need = APPS[i][2], moved = [];
+      clock++; last[i] = clock;
+      if (was === "ram") { say.innerHTML = "<b>" + APPS[i][0] + "</b> is already in RAM, so it is ready straight away."; draw(); return; }
+      while (cap - inRam() < need) {
+        var lru = -1;
+        st.forEach(function (s, k) { if (s === "ram" && k !== 0 && k !== i && (lru < 0 || last[k] < last[lru])) lru = k; });
+        if (lru < 0) break;
+        st[lru] = "vm"; moved.push(APPS[lru][0]); swaps++;
+      }
+      var msg = was === "vm" ?
+        "<b>" + APPS[i][0] + "</b> was in virtual memory. It has to be copied back into RAM before the CPU can use it. That is slow." :
+        "<b>" + APPS[i][0] + "</b> opened. It was copied from secondary storage into RAM.";
+      if (moved.length) msg += " RAM was full, so " + list(moved) + (moved.length > 1 ? " were" : " was") + " moved out to virtual memory, because " + (moved.length > 1 ? "they were" : "it was") + " used least recently.";
+      if (was === "vm") swaps++;
+      st[i] = "ram";
+      if (was === "vm" && !MBZ_STILL) {
+        busy = true; box.classList.add("vmbusy"); say.innerHTML = "Swapping… please wait.";
+        setTimeout(function () { busy = false; box.classList.remove("vmbusy"); say.innerHTML = msg; draw(); }, 1400);
+        return;
+      }
+      say.innerHTML = msg; draw();
+    }
+    var last;
+    function reset() {
+      cap = +box.querySelector(".vmcap input:checked").value;
+      st = APPS.map(function (a, i) { return i ? "closed" : "ram"; }); last = APPS.map(function () { return 0; });
+      clock = 0; swaps = 0; busy = false; box.classList.remove("vmbusy");
+      say.innerHTML = "The operating system is always in RAM. Open some apps.";
+      draw();
+    }
+    appsEl.addEventListener("click", function (e) { var b = e.target.closest(".vmapp"); if (b) use(+b.getAttribute("data-i")); });
+    box.querySelector(".vmcap").addEventListener("change", reset);
+    box.querySelector(".vmreset").addEventListener("click", reset);
+    reset();
+  });
+})();
