@@ -2480,20 +2480,24 @@ function mbzStepWire(box, draw) {
   });
 })();
 
-// Choose and justify: <div data-justify data-opts="A|B|C"> with ul.jreasons li[data-r] (the reason chips)
+// Choose and justify: <div data-justify data-opts="A|B|C" [data-ask="question"] [data-l1="Choose a type"]> with ul.jreasons li[data-r] (the reason chips)
 // and ol.jcases li[data-a][data-r="r1 r2"][data-model] (one situation each). 1 mark for the choice,
 // 1 mark for each of two reasons that fit the situation.
 (function () {
   document.querySelectorAll("[data-justify]").forEach(function (box, n) {
     var opts = box.getAttribute("data-opts").split("|");
+    var ask = box.getAttribute("data-ask") || "Which type of storage should it use? Give two reasons.";
+    var l1 = box.getAttribute("data-l1") || "Choose a type";
     var reasons = [].map.call(box.querySelectorAll(".jreasons li"), function (li) { return [li.getAttribute("data-r"), li.innerHTML]; });
     var cases = [].map.call(box.querySelectorAll(".jcases li"), function (li) {
-      return { q: li.innerHTML, a: li.getAttribute("data-a"), r: li.getAttribute("data-r").split(" "), m: li.getAttribute("data-model") };
+      var cl = li.cloneNode(true), extra = "";
+      cl.querySelectorAll("table, figure").forEach(function (t) { extra += t.outerHTML; t.remove(); });
+      return { q: cl.innerHTML.trim(), x: extra, a: li.getAttribute("data-a"), r: li.getAttribute("data-r").split(" "), m: li.getAttribute("data-model") };
     });
     var at = 0, total = 0, done = 0;
     box.innerHTML =
       '<p class="jcount muted small"></p><p class="jq"></p>' +
-      '<p class="spdl">1. Choose a type</p><div class="seg jopt" role="radiogroup" aria-label="Type of storage">' +
+      '<p class="spdl">1. ' + l1 + '</p><div class="seg jopt" role="radiogroup" aria-label="' + mbzEsc(l1) + '">' +
       opts.map(function (o) { return '<label><input type="radio" name="jo' + n + '" value="' + mbzEsc(o) + '"><span>' + o + "</span></label>"; }).join("") + "</div>" +
       '<p class="spdl">2. Choose two reasons</p><div class="jrs">' +
       reasons.map(function (r) { return '<label class="tick jr"><input type="checkbox" value="' + r[0] + '"><span>' + r[1] + "</span></label>"; }).join("") + "</div>" +
@@ -2505,7 +2509,7 @@ function mbzStepWire(box, draw) {
     function load() {
       var c = cases[at];
       box.querySelector(".jcount").textContent = "Situation " + (at + 1) + " of " + cases.length;
-      box.querySelector(".jq").innerHTML = "<b>" + c.q + ".</b> Which type of storage should it use? Give two reasons. <span class=\"muted\">[3 marks]</span>";
+      box.querySelector(".jq").innerHTML = "<b>" + c.q + "</b> " + ask + ' <span class="muted">[3 marks]</span>' + c.x;
       box.querySelectorAll("input").forEach(function (i) { i.checked = false; i.disabled = false; });
       box.querySelectorAll(".jr, .jopt label").forEach(function (l) { l.classList.remove("ok", "no"); });
       res.innerHTML = ""; checkBtn.hidden = false; nextBtn.hidden = true;
@@ -2517,7 +2521,7 @@ function mbzStepWire(box, draw) {
     });
     checkBtn.addEventListener("click", function () {
       var c = cases[at], pick = box.querySelector(".jopt input:checked"), on = ticks();
-      if (!pick || on.length < 2) { res.innerHTML = '<p class="trsay">' + (!pick ? "Choose a type first." : "Choose two reasons.") + "</p>"; return; }
+      if (!pick || on.length < 2) { res.innerHTML = '<p class="trsay">' + (!pick ? "Choose one first." : "Choose two reasons.") + "</p>"; return; }
       var mark = 0, lines = [];
       box.querySelectorAll(".jopt input").forEach(function (i) { if (i.value === c.a) i.parentNode.classList.add("ok"); else if (i.checked) i.parentNode.classList.add("no"); });
       if (pick.value === c.a) { mark++; lines.push('<li class="pro">' + c.a + ' is the best choice. 1 mark.</li>'); }
@@ -2527,7 +2531,7 @@ function mbzStepWire(box, draw) {
         lab.classList.add(good ? "ok" : "no");
         if (good && right) mark++;
         lines.push('<li class="' + (good && right ? "pro" : "con") + '">' + lab.textContent +
-          (!good ? ": this isn't what matters most here." : right ? ": this matters here. 1 mark." : ": this matters here, but it is a reason for " + c.a + ", so no mark.") + "</li>");
+          (!good ? ". This doesn't fit here." : right ? ". This matters here. 1 mark." : ". This matters here, but it is a reason for " + c.a + ", so no mark.") + "</li>");
       });
       box.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
       total += mark; done++;

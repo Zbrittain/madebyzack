@@ -25,6 +25,17 @@
     </div>
     <div class="mem"><b>Main memory (RAM)</b><span class="muted small">Holds programs and data. Both are stored together.</span></div>
   </div><figcaption>Von Neumann architecture: the CPU, with instructions and data stored together in memory.</figcaption></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which part of the CPU does each job?</p>
+  <div class="sorter" data-sort data-opts="Control unit|ALU|Cache|Registers"><ul>
+    <li data-a="Control unit" data-why="The control unit decodes each instruction, then sends signals to carry it out.">Works out what an instruction means</li>
+    <li data-a="ALU" data-why="Comparisons are logic, so the ALU does them.">Checks if one number is bigger than another</li>
+    <li data-a="Cache" data-why="Cache keeps a copy of things the CPU uses a lot, so it doesn't have to wait for RAM.">Keeps a copy of instructions the CPU uses a lot</li>
+    <li data-a="Registers" data-why="The program counter is a register. It holds the address of the next instruction.">Holds the address of the next instruction</li>
+    <li data-a="Control unit" data-why="The control unit sends control signals to move data and tell other parts what to do.">Sends signals to tell the other parts what to do</li>
+    <li data-a="ALU" data-why="The arithmetic logic unit does sums like 5 + 7.">Adds 5 and 7</li>
+    <li data-a="Registers" data-why="The accumulator is a register that holds results from the ALU.">Holds the answer to a sum, straight after the ALU works it out</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="box"><h2>The registers</h2>
@@ -37,6 +48,14 @@
     <tr><td><b>Accumulator (ACC)</b></td><td>Results of calculations from the ALU</td><td>Data</td></tr>
   </table></figure>
   <p class="tip"><b>Tip:</b> An <b>address</b> is <i>where</i> something is in memory. <b>Data</b> is <i>what</i> is stored there.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Does each register hold an address or data?</p>
+  <div class="sorter" data-sort data-opts="Address|Data"><ul>
+    <li data-a="Address" data-why="The PC holds the address of the next instruction: where it is, not what it is.">Program counter (PC)</li>
+    <li data-a="Data" data-why="The accumulator holds results of calculations, such as 12.">Accumulator (ACC)</li>
+    <li data-a="Address" data-why="The MAR holds the address in memory that is about to be read from or written to.">Memory address register (MAR)</li>
+    <li data-a="Data" data-why="The MDR holds the data or instruction that was just fetched, or is about to be stored.">Memory data register (MDR)</li>
+  </ul></div>
 </section>
 
 <section class="ov" data-icon="cycle"><h2>The fetch-execute cycle</h2>
@@ -71,5 +90,8 @@
     <li><b>Execute:</b> the <b>ALU</b> adds 7 to the 5 in the <b>accumulator</b>, giving 12. Then the cycle starts again.</li>
   </ol>
 </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Now put the steps of the cycle in order. Try it with the diagram covered.</p>
+  <div class="sim" data-order data-done="That is one full fetch-execute cycle. Then it starts again with the next instruction."><ol><li>The address in the PC is copied to the MAR</li><li>The instruction at that address is copied into the MDR</li><li>The PC goes up by 1</li><li>The control unit decodes the instruction</li><li>The instruction is executed</li></ol></div>
 
 </section>
