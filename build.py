@@ -415,6 +415,31 @@ NAV = [("home", "/", "Home", "home", "The start page."),
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Quiz games", "play", "Bug Hunt: play live with your class, or practise on your own."))
 
+_NAV_SUB = {}
+def nav_sub(key):
+    """The drop-down under a header button: every topic and its pages under Topics, the ways to play under Quiz games."""
+    if key in _NAV_SUB:
+        return _NAV_SUB[key]
+    out = ""
+    if key == "gcse":
+        cols = []
+        for p in sorted({str(t["paper"]) for t in DATA["topics"]}):
+            groups = []
+            for t in DATA["topics"]:
+                if str(t["paper"]) != p:
+                    continue
+                pages = "".join(f'<a class="ddi ddp" href="{sub_url(st["code"])}"><span class="code">{e(st["code"])}</span> {e(PLAIN.get(st["code"], st["name"]))}</a>' for st in t["subtopics"])
+                groups.append(f'<div class="ddg"><a class="ddi ddt" href="/gcse/#{t["id"]}">{badge(TOPIC_ICON[t["code"]], "sm")}<span><span class="code">{e(t["code"])}</span> {e(t["name"])}</span></a>{pages}</div>')
+            cols.append(f'<div class="ddcol"><p class="ddh">Paper {p}</p>{"".join(groups)}</div>')
+        out = f'<a class="ddi ddall" href="/gcse/">{svg("book")}<span>All topics</span></a><div class="ddcols">{"".join(cols)}</div>'
+    elif key == "play":
+        items = [("/play/", "users", "Join your class's game", "Type the code your teacher shows you."),
+                 ("/play/#practice", "play", "Practise on your own", "Answer questions at your own pace, no sign in needed."),
+                 ("/play/host/", "monitor", "Host a game", "For teachers: start Bug Hunt for your class.")]
+        out = "".join(f'<a class="ddi ddx" href="{h}">{badge(i, "sm")}<span><b>{e(t)}</b><span>{e(d)}</span></span></a>' for h, i, t, d in items)
+    _NAV_SUB[key] = out
+    return out
+
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
     """crumbs: [(name, link)], the last one is this page (link None)."""
     crumb_html = ""
@@ -427,7 +452,15 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
     def navlink(key, href, label):
         cur = ' aria-current="page"' if nav == key else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV)
+    def navitem(k, h, l, i, d):
+        sub = nav_sub(k)
+        link = navlink(k, h, f'{svg(i)}<span>{e(l)}</span>')
+        if not sub:
+            return f'<div class="navi">{link}</div>'
+        return (f'<div class="navi">{link}<button type="button" class="navdd" aria-expanded="false" aria-controls="dd-{k}">'
+                f'{svg("chevdown")}<span class="sr">More in {e(l)}</span></button>'
+                f'<div class="ddpanel dd-{k}" id="dd-{k}" hidden>{sub}</div></div>')
+    mainnav = "".join(navitem(*x) for x in NAV)
     foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV)
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'

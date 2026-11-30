@@ -96,6 +96,7 @@ ICONS = {
     "home": '<path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
     "arrowleft": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     "arrowright": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "chevdown": '<path d="M6 9l6 6 6-6"/>',
     "chevright": '<path d="M9 6l6 6-6 6"/>',
     "laptop": '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
     "phone": '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
