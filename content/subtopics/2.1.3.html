@@ -102,4 +102,21 @@
     <li data-a="Linear search" data-why="Checking every item in turn is linear search. It works on unsorted data.">Checks every item in turn, from the start.</li>
     <li data-a="Insertion sort" data-why="Sliding each item into place in the sorted part is insertion sort.">Takes each item and slides it into place among the sorted items on its left.</li>
   </ul></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose a sort, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Insertion sort|Merge sort" data-l1="Choose a sort" data-ask="Which sorting algorithm should be used? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="fastlong">Much faster on long lists</li>
+      <li data-r="consistent">Takes about the same time however mixed up the list is</li>
+      <li data-r="nearly">Very quick when the list is short or nearly sorted</li>
+      <li data-r="nomem">Needs no extra memory</li>
+      <li data-r="simple">Simple to write</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Merge sort" data-r="fastlong consistent" data-model="Merge sort, because it is much faster on long lists like 2 million records. It also takes about the same time however mixed up the records are. The server has plenty of memory for the extra lists it needs.">A bank sorting 2 million customer records on a powerful server.</li>
+      <li data-a="Insertion sort" data-r="nomem nearly simple" data-model="Insertion sort, because it needs no extra memory, which matters on a tiny sensor. With only 10 readings, the list is short, so it is very quick.">A tiny sensor with very little memory, sorting its last 10 readings.</li>
+      <li data-a="Insertion sort" data-r="nearly nomem" data-model="Insertion sort, because the list is nearly sorted, so only the new score has to slide into place. It also needs no extra memory.">Adding one new score to a leaderboard that is already in order.</li>
+      <li data-a="Merge sort" data-r="fastlong consistent" data-model="Merge sort, because it is much faster on a long list of 500,000 songs. It takes about the same time however mixed up the songs are.">Sorting every song in a music library of 500,000 songs.</li>
+    </ol>
+  </div>
 </section>
