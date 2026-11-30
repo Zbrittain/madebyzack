@@ -266,10 +266,6 @@ def q_items(qs, start=1):
 <div class="eq-acts">{hint}<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{acc}{rej}{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div></div>''')
     return "".join(out)
 
-# Pages whose exam questions get the "mist": it covers them when someone right-clicks, copies,
-# or leaves the page (for example to use Google Lens). Add a page code here to switch it on.
-MIST_PAGES = {"1.3.1"}
-
 def exam_practice(groups):
     """All the exam questions for a page, together at the end, grouped by the section they test."""
     if not groups:
@@ -279,7 +275,7 @@ def exam_practice(groups):
         body.append(f'<h3 class="eqg">{e(name)}</h3>{q_items(qs, n)}')
         n += len(qs)
         total += sum(q["marks"] for q in qs)
-    return f'''<section class="exam" id="exam-practice"><h2>{icon("exam")}Exam practice</h2>
+    return f'''<section class="exam" id="exam-practice" data-mist><h2>{icon("exam")}Exam practice</h2>
 <p class="muted">{n - 1} questions in the style of the OCR exam, {total} marks in total. Try each one, then check the mark scheme.</p>
 {"".join(body)}</section>'''
 
@@ -707,8 +703,6 @@ def build_subtopic(i, t, st):
     if QUESTIONS.get(code):
         groups.append(("Mixed questions on the whole page", QUESTIONS[code]))
     exam = exam_practice(groups)
-    if code in MIST_PAGES:
-        exam = exam.replace('<section class="exam"', '<section class="exam" data-mist', 1)
     body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
 <div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
 <p class="howto">{svg("bulb")}<span>Each section has pictures and things to try, then its <b>key points</b> and <b>key words</b>. <b>Exam practice</b> is at the end of the page.</span></p>
@@ -871,7 +865,7 @@ def build_games():
                       "joinUrl": "madebyzack.co.uk/play"})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/game.js?v={BUILD}" defer></script>'
-    student = f"""<div id="game" class="game" data-role="student" data-g="circuit"><p>Loading Bug Hunt...</p></div>
+    student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading Bug Hunt...</p></div>
 <p class="muted small" style="margin-top:12px">Teachers: <a href="/play/host/">host a game</a>.</p>{js}"""
     write("/play/", page("Bug Hunt", student, [("Home", "/"), ("Quiz games", None)], nav="play", head=head,
                          desc="Join your class's Bug Hunt quiz, or practise on your own."))
