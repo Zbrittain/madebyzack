@@ -325,7 +325,7 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = get("mbz-host-setup") || { subs: [], n: 15, timer: 30, theme: "circuit", calm: false, board: true };
+    var setup = get("mbz-host-setup") || { subs: [], n: 15, timer: 30, theme: "circuit", calm: false, board: false };
     var askKick = null, autoShown = {}, lastHp = null;
 
     function blocked(msg, link) {

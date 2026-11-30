@@ -50,7 +50,7 @@ function cleanSettings(s) {
   s = s || {};
   const timer = TIMERS.includes(Number(s.timer)) ? Number(s.timer) : 30;
   const calm = !!s.calm;
-  return { timer: calm ? 0 : timer, calm, board: calm ? false : s.board !== false,
+  return { timer: calm ? 0 : timer, calm, board: calm ? false : !!s.board,
            theme: THEMES.includes(s.theme) ? s.theme : (calm ? "calm" : "circuit"), title: str(s.title, 80) };
 }
 
