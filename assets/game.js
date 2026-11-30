@@ -1,0 +1,505 @@
+/* Live quiz games: Bug Hunt.
+   Teacher (host) page: /play/host/   Student page: /play/
+   The browser asks the game server for the state about once a second and draws
+   what it gets. Practice mode runs the same game on the student's own computer. */
+(function () {
+  var root = document.getElementById("game");
+  if (!root) return;
+  var CFG = window.MBZ_GAME || {};
+  var API = String(CFG.api || "").replace(/\/+$/, "");
+  var ROLE = root.getAttribute("data-role");
+  var L = "ABCD";
+
+  // ---- small helpers ---------------------------------------------------------
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function put(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function token() { return get("mbz-session"); }
+  function call(path, body, method) {
+    var h = { "content-type": "application/json" }, t = token();
+    if (t) h.authorization = "Bearer " + t;
+    return fetch(API + path, { method: method || "POST", headers: h, body: method === "GET" ? undefined : JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  var SHAPE = {
+    A: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#fff"/></svg>',
+    B: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19H3z" fill="#fff"/></svg>',
+    C: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="#fff"/></svg>',
+    D: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 .8-4.5 4.3 1.1 6.4L12 17.5 6.4 20.5l1.1-6.4L3 9.8 9 9z" fill="#fff"/></svg>'
+  };
+  var SHAPE_NAME = { A: "circle", B: "triangle", C: "square", D: "star" };
+  var ICO = {
+    speaker: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',
+    full: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    play: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>'
+  };
+  var AV = ["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c", "#90be6d", "#f15bb5", "#00bbf9", "#e9c46a"];
+  function avColour(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return AV[h % AV.length]; }
+
+  function bugSVG(cls) {
+    return '<svg class="bug ' + (cls || "") + '" viewBox="0 0 200 175" role="img" aria-label="The 404 Bug">' +
+      '<g class="legs" stroke-width="7" stroke-linecap="round" fill="none"><path d="M60 82 18 60M58 106 12 112M64 130 28 158M140 82l42-22M142 106l46 6M136 130l36 28M86 44 70 12M114 44l16-32"/></g>' +
+      '<ellipse class="body" cx="100" cy="102" rx="49" ry="60"/><path d="M100 46v116" stroke="rgba(0,0,0,.25)" stroke-width="4"/>' +
+      '<circle class="body" cx="100" cy="50" r="27"/>' +
+      (cls && cls.indexOf("g-dead") >= 0
+        ? '<path d="M84 40l10 10M94 40 84 50M106 40l10 10M116 40l-10 10" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
+        : '<circle cx="89" cy="45" r="8" fill="#fff"/><circle cx="111" cy="45" r="8" fill="#fff"/><circle cx="90" cy="46" r="4" fill="#111"/><circle cx="112" cy="46" r="4" fill="#111"/>') +
+      '<text x="100" y="114" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="24" fill="rgba(0,0,0,.35)">404</text></svg>';
+  }
+  function hpBar(b) {
+    var pc = b.max ? Math.round(100 * b.hp / b.max) : 100;
+    return '<div class="hp" role="meter" aria-label="Bug health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div>' +
+      '<p class="gm tabnum">' + pc + "% health left</p>";
+  }
+  function speak(q) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var text = q.q + ". " + q.a.map(function (a, i) { return "Answer " + (i + 1) + ", " + SHAPE_NAME[L[i]] + ": " + a; }).join(". ");
+    var u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  }
+  function answersHTML(q, opts) {
+    // opts: {buttons, picked, right, counts, total}
+    return '<div class="ans">' + q.a.map(function (a, i) {
+      var k = L[i], cls = k;
+      if (opts.right != null) cls += i === opts.right ? " g-right" : " dim";
+      if (opts.picked === i) cls += " g-picked";
+      var inner = '<span class="k">' + SHAPE[k] + "</span><span>" + esc(a) + "</span>";
+      if (opts.counts) {
+        inner += '<span class="cnt">' + opts.counts[i] + "</span>";
+        if (opts.total) inner += '<span class="fill" style="width:' + Math.round(100 * opts.counts[i] / opts.total) + '%"></span>';
+      } else if (opts.buttons) inner += '<span class="g-key" aria-hidden="true">' + (i + 1) + "</span>";
+      var label = 'aria-label="' + esc("Answer " + (i + 1) + " (" + SHAPE_NAME[k] + "): " + a) + (opts.right === i ? ", the right answer" : "") + '"';
+      return opts.buttons ? '<button type="button" class="' + cls + '" data-i="' + i + '" ' + label + ">" + inner + "</button>"
+                          : '<div class="' + cls + '" ' + label + ">" + inner + "</div>";
+    }).join("") + "</div>";
+  }
+  function subLink(code) {
+    var s = (CFG.subs || {})[code];
+    return s ? '<a href="' + esc(s.url) + '">' + esc(code + " " + s.name) + "</a>" : esc(code);
+  }
+
+  // ---- the question bank -------------------------------------------------------
+  var bankP = null;
+  function bank() {
+    if (!bankP) bankP = fetch(CFG.bank).then(function (r) { return r.json(); });
+    return bankP;
+  }
+  // Pick n questions spread across the chosen sub topics, with the answers shuffled.
+  function pickQuestions(b, subs, n) {
+    var pools = subs.map(function (s) { return shuffle((b[s] || []).map(function (x) { return { s: s, x: x }; })); }).filter(function (p) { return p.length; });
+    var out = [];
+    while (out.length < n && pools.some(function (p) { return p.length; })) {
+      pools.forEach(function (p) { if (p.length && out.length < n) out.push(p.pop()); });
+    }
+    return shuffle(out).map(function (o) {
+      var x = o.x, opts = shuffle([0, 1, 2, 3]);
+      return { q: x[0], a: opts.map(function (i) { return x[1 + i]; }), c: opts.indexOf(0), why: x[5], t: o.s };
+    });
+  }
+
+  // ---- a local game, for practice on your own (same rules as the server) -------
+  function LocalGame(questions) {
+    var g = { questions: questions, phase: "question", qi: 0, ans: {}, heals: [], max: Math.max(8, Math.round(questions.length * 0.55)), qStart: Date.now() };
+    function score() {
+      var upto = g.phase === "question" ? g.qi - 1 : g.qi, z = 0, right = 0, run = 0;
+      for (var i = 0; i <= upto; i++) {
+        if (g.ans[i] === questions[i].c) { right++; run++; z += run % 3 === 0 ? 2 : 1; } else run = 0;
+      }
+      var healed = g.heals.reduce(function (a, b) { return a + (b || 0); }, 0);
+      return { z: z, right: right, run: run, healed: healed, hp: Math.max(0, g.max - z + healed) };
+    }
+    return {
+      state: function () {
+        var s = score(), q = questions[g.qi], out = { phase: g.phase, qi: g.qi, nq: questions.length, settings: { timer: 0, calm: false, board: false },
+          boss: { max: g.max, hp: s.hp, zaps: s.z, healed: s.healed }, me: { right: s.right, zaps: s.z, run: s.run }, joined: true, players: 1, practice: true };
+        if (g.phase !== "done") {
+          out.q = { q: q.q, a: q.a, t: q.t }; out.myChoice = g.ans[g.qi];
+          if (g.phase === "reveal") { out.q.c = q.c; out.q.why = q.why; out.heal = g.heals[g.qi] || 0; }
+        } else {
+          out.win = s.hp <= 0;
+          out.review = questions.slice(0, g.qi + 1).map(function (q, i) { return { q: q.q, t: q.t, a: q.a[q.c], ok: g.ans[i] === q.c, why: q.why }; })
+            .filter(function (r) { return !r.ok; });
+        }
+        return Promise.resolve(out);
+      },
+      answer: function (qi, ch) {
+        if (g.phase !== "question" || qi !== g.qi) return Promise.resolve({});
+        g.ans[qi] = ch; g.phase = "reveal";
+        // On your own the bug heals a little after a wrong answer
+        var sc = score(); if (ch !== questions[qi].c && sc.hp > 0 && sc.hp < g.max) g.heals[qi] = 1;
+        return Promise.resolve({ ok: true });
+      },
+      next: function () {
+        if (g.phase === "reveal") {
+          if (score().hp <= 0 || g.qi >= questions.length - 1) g.phase = "done";
+          else { g.qi++; g.phase = "question"; }
+        }
+        return Promise.resolve({});
+      }
+    };
+  }
+
+  // ---- polling -------------------------------------------------------------------
+  var poll = { timer: null, code: null, fails: 0, last: null, every: 1200 };
+  function startPolling(code, draw) {
+    poll.code = code; poll.fails = 0;
+    clearTimeout(poll.timer);
+    (function tick() {
+      call("/game/state", { code: code }).then(function (s) {
+        if (s._status === 200) { poll.fails = 0; setStatus(""); s.offset = s.now - Date.now(); var prev = poll.last; poll.last = s; draw(s, prev); }
+        else if (s._status === 404 || s._status === 401) { stopPolling(); draw(null, null, s.error || "no_game"); return; }
+        else throw new Error("status " + s._status);
+        poll.timer = setTimeout(tick, poll.every);
+      }).catch(function () {
+        poll.fails++;
+        setStatus(poll.fails > 2 ? "Reconnecting..." : "");
+        poll.timer = setTimeout(tick, Math.min(8000, poll.every * (1 + poll.fails)));
+      });
+    })();
+  }
+  function stopPolling() { clearTimeout(poll.timer); poll.code = null; poll.last = null; }
+  function setStatus(msg) {
+    var el = root.querySelector(".status");
+    if (!el) { el = document.createElement("p"); el.className = "status pill"; el.setAttribute("role", "status"); root.appendChild(el); }
+    el.textContent = msg; el.hidden = !msg;
+  }
+  function theme(s) {
+    var g = s && s.settings ? s.settings.theme : null;
+    root.setAttribute("data-g", g || "circuit");
+    root.classList.toggle("calm", !!(s && s.settings && s.settings.calm));
+  }
+  function draw(html) {
+    var st = root.querySelector(".status");
+    root.innerHTML = html;
+    if (st) root.appendChild(st);
+  }
+  function timeLeft(s) {
+    if (!s.settings.timer || s.phase !== "question") return null;
+    return Math.max(0, s.settings.timer - (Date.now() + (s.offset || 0) - s.qStart) / 1000);
+  }
+
+  var ERR = {
+    no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
+    game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
+    signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Unlock teacher tools on the Sign in page.",
+    no_players: "Wait for at least one player to join.", no_questions: "Pick at least one topic."
+  };
+  function errText(e) { return ERR[e] || "Something went wrong. Try again."; }
+
+  // =================================================================================
+  // STUDENT
+  // =================================================================================
+  function student() {
+    var game = null;   // LocalGame when practising
+    var user = get("mbz-user");
+    var signedIn = !!(token() && user);
+
+    function joinScreen(msg) {
+      stopPolling(); game = null; theme(null);
+      var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
+      draw('<div class="spread"><h1>Bug Hunt</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
+        '<p class="gm">The whole class works together to zap a giant bug. Every right answer is a zap.</p>' +
+        (API ? (signedIn
+          ? '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
+            '<label for="code" class="g-big">Type the code on the board</label>' +
+            '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
+            '<button class="gbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p></form>"
+          : '<div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">Sign in to join your class</p>' +
+            '<p class="gm">Use your school account. Nobody sees your real name, only your nickname.</p><a class="gbtn" href="/account/">Sign in</a></div>')
+          : "") +
+        '<form class="gcard" id="practice" style="display:flex;flex-direction:column;gap:10px"><h2>Practise on your own</h2>' +
+        '<p class="gm">Fight the bug on your own with 10 questions. Nothing is saved.</p>' +
+        '<label for="ptopic">Topic</label><select id="ptopic" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"><option value="all">All topics</option>' + topics + "</select>" +
+        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form>");
+      var jf = document.getElementById("joinform");
+      if (jf) {
+        var inp = document.getElementById("code");
+        inp.addEventListener("input", function () { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); });
+        jf.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var code = inp.value;
+          document.getElementById("joinmsg").textContent = "Joining...";
+          call("/game/join", { code: code }).then(function (r) {
+            if (r._status === 200) { put("mbz-game", { code: code, at: Date.now() }); startPolling(code, onState); }
+            else document.getElementById("joinmsg").textContent = errText(r.error);
+          }).catch(function () { document.getElementById("joinmsg").textContent = "Can't reach the game server. Check the internet connection."; });
+        });
+        inp.focus();
+      }
+      document.getElementById("practice").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var v = document.getElementById("ptopic").value;
+        bank().then(function (b) {
+          var subs = v === "all" ? Object.keys(b).filter(function (k) { return k[0] !== "_"; }) : v.split(",");
+          game = LocalGame(pickQuestions(b, subs, 10));
+          refreshLocal();
+        });
+      });
+    }
+    function refreshLocal() { game.state().then(function (s) { onState(s); }); }
+
+    var lastKey = "";
+    function onState(s, prev, err) {
+      if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
+      theme(s);
+      // Only redraw when something changed, so buttons don't flicker
+      var key = [s.phase, s.qi, s.myChoice, s.phase === "lobby" ? s.players : "", s.boss && s.boss.hp].join("|");
+      var tl = timeLeft(s);
+      if (key === lastKey && !s.practice) { tickTimer(s); return; }
+      lastKey = key;
+      var mine = s.me || {};
+      var bugMini = s.practice ? '<div class="bugwrap">' + bugSVG("g-small") + hpBar(s.boss) + "</div>" : "";
+      if (s.phase === "lobby") {
+        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + bugSVG() +
+          '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p><p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p></div>");
+      } else if (s.phase === "question") {
+        var answered = s.myChoice !== undefined;
+        draw('<div class="spread"><span class="pill">Question ' + (s.qi + 1) + " of " + s.nq + "</span>" +
+          '<span class="pill tabnum">' + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + "</span></div>" +
+          (tl != null ? '<div class="timer" aria-hidden="true"><i style="width:' + (100 * tl / s.settings.timer) + '%"></i></div>' : "") +
+          bugMini +
+          '<p class="g-big" id="qtext">' + esc(s.q.q) + "</p>" +
+          '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + ICO.speaker + "Read aloud</button></div>" +
+          (answered ? answersHTML(s.q, { picked: s.myChoice }) + '<p class="gcard" role="status">Answer locked in. Look at the board.</p>'
+                    : answersHTML(s.q, { buttons: true }) + '<p class="gm g-small">Click an answer, or press 1, 2, 3 or 4.</p>'));
+        document.getElementById("say").onclick = function () { speak(s.q); };
+        root.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () { choose(s, +b.getAttribute("data-i")); }; });
+      } else if (s.phase === "reveal") {
+        var ok = s.myChoice === s.q.c, none = s.myChoice === undefined;
+        draw('<div class="spread"><span class="pill">Question ' + (s.qi + 1) + " of " + s.nq + "</span>" +
+          '<span class="pill tabnum">' + (mine.zaps || 0) + " zap" + (mine.zaps === 1 ? "" : "s") + "</span></div>" +
+          bugMini + '<p class="g-big">' + esc(s.q.q) + "</p>" + answersHTML(s.q, { right: s.q.c, picked: s.myChoice }) +
+          '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? (mine.run && mine.run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! You zapped the bug.") : none ? "Out of time." : "Not this time.") + "</b>" +
+          esc(s.q.why) + "</div>" +
+          (s.practice ? '<div><button class="gbtn" id="nx" type="button">Next question</button></div>' : '<p class="gm">Waiting for the next question.</p>'));
+        var nx = document.getElementById("nx");
+        if (nx) { nx.onclick = function () { game.next().then(refreshLocal); }; nx.focus(); }
+      } else if (s.phase === "done") {
+        put("mbz-game", null);
+        stopPolling();
+        var review = (s.review || []).map(function (r) {
+          return "<li class=\"gcard\"><b>" + esc(r.q) + "</b><br>Answer: " + esc(r.a) + '<br><span class="gm">' + esc(r.why) + "</span><br>" + subLink(r.t) + "</li>";
+        }).join("");
+        var top = (s.top || []).map(function (t) { return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
+        draw('<div class="bugwrap" style="text-align:center">' + bugSVG(s.win ? "g-dead" : "") +
+          '<h2 class="g-big">' + (s.win ? "The bug is squashed!" : "The bug got away this time.") + "</h2>" +
+          '<p class="gm">' + (s.win ? "Great teamwork." : "It's weaker now. Beat it next time.") + "</p></div>" +
+          '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + (mine.right || 0) + "</div><div class=\"gm\">right</div></div>" +
+          '<div><div class="g-big tabnum">' + (mine.zaps || 0) + '</div><div class="gm">zaps</div></div></div>' +
+          (top ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + top + "</ol></div>" : "") +
+          (review ? '<div><p class="g-lbl">Go over these</p><ul class="review">' + review + "</ul></div>" : '<p class="gcard">You got every question right.</p>') +
+          '<div><button class="gbtn" id="again" type="button">' + (s.practice ? "Play again" : "Back to start") + "</button></div>");
+        document.getElementById("again").onclick = function () { joinScreen(); };
+      }
+    }
+    function tickTimer(s) {
+      var bar = root.querySelector(".timer i"), tl = timeLeft(s);
+      if (bar && tl != null) bar.style.width = (100 * tl / s.settings.timer) + "%";
+    }
+    function choose(s, i) {
+      if (s.myChoice !== undefined) return;
+      s.myChoice = i;
+      if (game) { game.answer(s.qi, i).then(refreshLocal); return; }
+      lastKey = "";
+      onState(s);   // show it locked in straight away
+      call("/game/answer", { code: poll.code, qi: s.qi, choice: i }).then(function (r) {
+        if (r._status !== 200 && r.error === "too_late") { var p = root.querySelector('[role="status"]'); if (p) p.textContent = "Too late for that one."; }
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (/^[1-4]$/.test(ev.key) && !ev.target.closest("input,select,textarea")) {
+        var b = root.querySelector('.ans button[data-i="' + (ev.key - 1) + '"]');
+        if (b) b.click();
+      }
+    });
+    // Back into a game after a page refresh
+    var saved = get("mbz-game");
+    if (signedIn && saved && Date.now() - saved.at < 3 * 3600 * 1000) startPolling(saved.code, onState);
+    else joinScreen();
+  }
+
+  // =================================================================================
+  // HOST (teacher)
+  // =================================================================================
+  function host() {
+    var user = get("mbz-user");
+    var setup = get("mbz-host-setup") || { subs: [], n: 15, timer: 30, theme: "circuit", calm: false, board: true };
+    var askKick = null, autoShown = {}, lastHp = null;
+
+    function blocked(msg, link) {
+      draw('<h1>Host Bug Hunt</h1><div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">' + esc(msg) + "</p>" +
+        (link ? '<a class="gbtn" href="/account/">Go to Sign in</a>' : "") + "</div>");
+    }
+    if (!API) { blocked("Live games need the sign-in server, which isn't switched on yet."); return; }
+    if (!token()) { blocked("Sign in first, then unlock teacher tools with the teacher code.", true); return; }
+    call("/me", null, "GET").then(function (r) {
+      if (r._status !== 200) { blocked("Please sign in again.", true); return; }
+      user = r.user; put("mbz-user", r.user);
+      if (user.role !== "teacher") { blocked("Unlock teacher tools first: on the Sign in page, open \"I'm a teacher\" and type the teacher code.", true); return; }
+      var saved = get("mbz-hosting");
+      if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
+      else setupScreen();
+    }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
+
+    function setupScreen(msg) {
+      stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : setup.theme, calm: setup.calm } });
+      var groups = (CFG.topics || []).map(function (t) {
+        var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
+        return '<div class="g-tgroup"><h3><button type="button" class="g-chip" data-topic="' + esc(t.code) + '" aria-pressed="' + all + '">' + esc(t.code + " " + t.name) + "</button></h3>" +
+          '<div class="chips">' + t.subs.map(function (s) {
+            return '<button type="button" class="g-chip" data-sub="' + s + '" aria-pressed="' + (setup.subs.indexOf(s) >= 0) + '">' + esc(s + " " + ((CFG.subs[s] || {}).short || "")) + "</button>";
+          }).join("") + "</div></div>";
+      }).join("");
+      function seg(key, opts) {
+        return '<div class="g-seg">' + opts.map(function (o) {
+          return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
+        }).join("") + "</div>";
+      }
+      var themes = [["circuit", "Circuit board", "#0d2a22", "#3ee6a8"], ["space", "Deep space", "#141633", "#ffd166"], ["reef", "Coral reef", "#0f4c6b", "#ffb4a2"], ["calm", "Calm", "#e9eef3", "#2f7d5b"]];
+      draw('<div class="spread"><h1>Host Bug Hunt</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
+        '<p class="gm">The whole class fights one bug. Each right answer zaps it, and 3 in a row is a power zap. If fewer than half get a question right, the bug heals a little.</p>' +
+        '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+        '<div style="display:flex;flex-direction:column;gap:14px">' +
+        '<div class="gcard"><p class="g-lbl">2. Questions</p>' + seg("n", [[10, "10"], [15, "15"], [20, "20"], [30, "30"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+        '<div class="gcard"><p class="g-lbl">3. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>" +
+        '<div class="gcard"><p class="g-lbl">4. Theme</p><div class="g-seg">' + themes.map(function (t) {
+          return '<button type="button" class="g-chip g-sw" data-set="theme" data-v="' + t[0] + '" aria-pressed="' + (setup.theme === t[0]) + '"><i style="background:linear-gradient(135deg,' + t[2] + " 55%," + t[3] + ' 55%)"></i>' + t[1] + "</button>";
+        }).join("") + "</div></div>" +
+        '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
+        '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
+        '<div class="opt"><span><b>Show top zappers</b><br><span class="gm g-small">The 3 players with the most zaps, at the end.</span></span>' +
+        '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
+        '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      bank().then(function (b) {
+        var n = setup.subs.reduce(function (a, s) { return a + (b[s] || []).length; }, 0);
+        var el = document.getElementById("avail");
+        if (el) el.textContent = setup.subs.length ? n + " questions in the topics you picked." : "Pick at least one topic.";
+      });
+      function save() { put("mbz-host-setup", setup); setupScreen(); }
+      root.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
+        var s = b.getAttribute("data-sub"), i = setup.subs.indexOf(s);
+        if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(s); save(); }; });
+      root.querySelectorAll("[data-topic]").forEach(function (b) { b.onclick = function () {
+        var t = (CFG.topics || []).filter(function (x) { return x.code === b.getAttribute("data-topic"); })[0];
+        var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
+        setup.subs = setup.subs.filter(function (s) { return t.subs.indexOf(s) < 0; });
+        if (!all) setup.subs = setup.subs.concat(t.subs); save(); }; });
+      root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "theme" ? v : +v; save(); }; });
+      root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = !setup[k]; save(); }; });
+      document.getElementById("create").onclick = function () {
+        if (!setup.subs.length) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
+        document.getElementById("setmsg").textContent = "Setting up...";
+        bank().then(function (b) {
+          var qs = pickQuestions(b, setup.subs, setup.n);
+          return call("/game/create", { questions: qs, settings: { timer: setup.timer, theme: setup.theme, calm: setup.calm, board: setup.board } });
+        }).then(function (r) {
+          if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
+          put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
+          startPolling(r.code, onState);
+        }).catch(function () { document.getElementById("setmsg").textContent = "Can't reach the game server."; });
+      };
+    }
+
+    function act(path, extra) {
+      var b = Object.assign({ code: poll.code }, extra || {});
+      return call(path, b);
+    }
+    var lastKey = "";
+    function onState(s, prev, err) {
+      if (err) { put("mbz-hosting", null); setupScreen(errText(err)); return; }
+      theme(s);
+      var tl = timeLeft(s);
+      // Show the answer automatically when everyone has answered or time is up
+      if (s.phase === "question" && !autoShown[s.qi] && ((s.answered >= s.players && s.players > 0) || (tl != null && tl <= 0))) {
+        autoShown[s.qi] = true; act("/game/next");
+      }
+      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid; }).join()].join("|");
+      if (key === lastKey) { var bar = root.querySelector(".timer i"), t = root.querySelector("#tleft");
+        if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }
+      lastKey = key;
+      var hit = lastHp != null && s.boss.hp < lastHp, healed = lastHp != null && s.boss.hp > lastHp;
+      lastHp = s.boss.hp;
+      var top = '<div class="spread"><span class="pill">Bug Hunt · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+        '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
+        '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
+      if (s.phase === "lobby") {
+        var names = (s.names || []).map(function (n) {
+          return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '"><span class="av" style="background:' + avColour(n.nick) + '"></span>' +
+            esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</button>";
+        }).join("");
+        draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
+          '<p class="g-big">Go to <b>' + esc(CFG.joinUrl || location.host + "/play") + "</b> and type</p>" +
+          '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + "</p>" +
+          '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
+          (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") + "</div>" +
+          '<div class="bugwrap">' + bugSVG() + '<button type="button" class="gbtn" id="go"' + (s.players ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
+          '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
+        root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
+          var p = b.getAttribute("data-pid");
+          if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
+          lastKey = ""; onState(s); }; });
+        document.getElementById("go").onclick = function () { act("/game/next"); };
+        document.getElementById("cancel").onclick = function () { act("/game/end").then(function () { put("mbz-hosting", null); setupScreen(); }); };
+      } else if (s.phase === "question" || s.phase === "reveal") {
+        var rev = s.phase === "reveal";
+        var heal = rev && s.heal ? '<p class="gcard">Fewer than half got that right, so the bug healed a little.</p>' : "";
+        draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+          '<div class="spread"><span class="pill">Question ' + (s.qi + 1) + " of " + s.nq + " · " + esc(s.q.t) + "</span>" +
+          '<span class="pill tabnum">' + (rev ? s.right + " of " + s.answered + " right" : s.answered + " of " + s.players + " answered") + "</span>" +
+          (tl != null ? '<span class="pill tabnum" id="tleft">' + Math.ceil(tl) + "s</span>" : "") + "</div>" +
+          (tl != null ? '<div class="timer" aria-hidden="true"><i style="width:' + (100 * tl / s.settings.timer) + '%"></i></div>' : "") +
+          '<p class="g-big">' + esc(s.q.q) + "</p>" +
+          (rev ? answersHTML(s.q, { right: s.q.c, counts: s.counts, total: s.answered }) + '<p class="g-fb g-ok">' + esc(s.q.why) + "</p>" + heal
+               : answersHTML(s.q, {})) +
+          '<div class="g-row"><button type="button" class="gbtn" id="nx">' + (rev ? (s.boss.hp <= 0 || s.qi >= s.nq - 1 ? "See the results" : "Next question") : "Show the answer") + "</button>" +
+          (!rev ? '<button type="button" class="gbtn g-ghost g-small" id="say">' + ICO.speaker + "Read aloud</button>" : "") +
+          '<button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
+          '<div class="bugwrap">' + bugSVG(hit ? "g-hit" : healed ? "heal" : "") + hpBar(s.boss) +
+          '<p class="gm tabnum">' + s.boss.zaps + " zaps so far</p></div></div>");
+        document.getElementById("nx").onclick = function () { autoShown[s.qi] = true; act("/game/next"); };
+        var say = document.getElementById("say"); if (say) say.onclick = function () { speak(s.q); };
+        var end = document.getElementById("end");
+        end.onclick = function () {
+          if (end.getAttribute("data-sure")) act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; }
+        };
+      } else if (s.phase === "done") {
+        put("mbz-hosting", null);
+        stopPolling();
+        var rows = (s.perQ || []).filter(function (q) { return q.answered; }).map(function (q) {
+          var pc = Math.round(100 * q.right / q.answered);
+          return '<div class="qrow' + (pc < 60 ? " low" : "") + '"><span>' + esc(q.q) + ' <span class="gm g-small">' + subLink(q.t) + "</span></span>" +
+            '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>";
+        }).join("");
+        var showTop = s.settings.board ? (s.top || []).slice(0, 3) : [];
+        var all = (s.top || []).map(function (t) { return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.right + " right · " + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
+        draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+          '<h2 class="g-big">' + (s.win ? "The class squashed the bug!" : "The bug got away this time.") + "</h2>" +
+          '<p class="gm">' + s.boss.zaps + " zaps from " + s.players + " player" + (s.players === 1 ? "" : "s") + ".</p>" +
+          (showTop.length ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + showTop.map(function (t) {
+            return "<li><span>" + esc(t.nick) + '</span><span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") + "</ol></div>" : "") +
+          '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
+          '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' +
+          '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + all + "</ol></details>" +
+          '<div class="g-row"><button type="button" class="gbtn" id="again">Play again</button><button type="button" class="gbtn g-ghost" id="new">Change topics</button></div></div>' +
+          '<div class="bugwrap">' + bugSVG(s.win ? "g-dead" : "") + hpBar(s.boss) + "</div></div>");
+        document.getElementById("again").onclick = function () { setupScreen(); document.getElementById("create").click(); };
+        document.getElementById("new").onclick = function () { setupScreen(); };
+      }
+      var fs = document.getElementById("fs");
+      if (fs) fs.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen().catch(function () {}); };
+    }
+    // Clickers and keyboards: Space, Enter, Page Down or the right arrow press the main button
+    document.addEventListener("keydown", function (ev) {
+      if (ev.target.closest("input,select,textarea,button")) return;
+      if ([" ", "Enter", "PageDown", "ArrowRight"].indexOf(ev.key) >= 0) {
+        var b = document.getElementById("nx") || document.getElementById("go");
+        if (b && !b.disabled) { ev.preventDefault(); b.click(); }
+      }
+    });
+  }
+
+  if (ROLE === "host") host(); else student();
+})();

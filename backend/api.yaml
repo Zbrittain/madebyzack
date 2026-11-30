@@ -23,6 +23,17 @@ Resources:
       TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
       SSESpecification: {SSEEnabled: true}
 
+  # Live quiz games. Each game deletes itself 12 hours after it was made.
+  Games:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: madebyzack-games
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: pk, AttributeType: S}, {AttributeName: sk, AttributeType: S}]
+      KeySchema: [{AttributeName: pk, KeyType: HASH}, {AttributeName: sk, KeyType: RANGE}]
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+      SSESpecification: {SSEEnabled: true}
+
   Logs:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -45,6 +56,9 @@ Resources:
                 Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:UpdateItem]
                 Resource: !GetAtt Users.Arn
               - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:UpdateItem, dynamodb:Query]
+                Resource: !GetAtt Games.Arn
+              - Effect: Allow
                 Action: ssm:GetParameter
                 Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/madebyzack/secret
               - Effect: Allow
@@ -59,12 +73,13 @@ Resources:
       Runtime: nodejs22.x
       Architectures: [arm64]
       Handler: index.handler
-      MemorySize: 256
+      MemorySize: 512
       Timeout: 10
       Role: !GetAtt FunctionRole.Arn
       Environment:
         Variables:
           TABLE: !Ref Users
+          GAMES_TABLE: !Ref Games
           SECRET_PARAM: /madebyzack/secret
           GOOGLE_CLIENT_ID: !Ref GoogleClientId
           MICROSOFT_CLIENT_ID: !Ref MicrosoftClientId

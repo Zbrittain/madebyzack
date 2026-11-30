@@ -1,0 +1,238 @@
+// Live quiz games (Bug Hunt), served by the same Lambda as sign-in.
+//
+// A teacher creates a game with a list of 4-option questions and gets a
+// 6 digit code. Signed-in students join with the code. Everyone's browser
+// asks for the game state about once a second (simple polling, which works on
+// school networks that block live connections).
+//
+// Bug Hunt: the whole class fights one bug. Every correct answer is a zap.
+// Three right in a row gives a bonus zap. If fewer than half the class get a
+// question right, the bug heals a little. Beat it before the questions run out.
+//
+// Kept per game (deleted automatically after 12 hours): the questions, the
+// host's scrambled ID, and for each player their nickname and answers.
+// A player's key is scrambled again with the game code, so other players never
+// see anyone's ID.
+//
+// Routes (all need the sign-in token):
+//   POST /game/create {questions, settings}   teacher only  -> {code}
+//   POST /game/join   {code}                                -> {ok}
+//   POST /game/state  {code}                                -> what this person should see now
+//   POST /game/answer {code, qi, choice}                    -> {ok}
+//   POST /game/next   {code}                  host only     -> moves lobby > question > answer shown > ... > results
+//   POST /game/kick   {code, pid}             host only
+//   POST /game/end    {code}                  host only     -> straight to results
+import crypto from "node:crypto";
+
+export const GAME_HOURS = 12;
+const MAX_Q = 40, MAX_PLAYERS = 60;
+const THEMES = ["circuit", "space", "reef", "calm"];
+const TIMERS = [0, 20, 30, 45, 60];
+
+class GameProblem extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
+const fail = (status, code) => { throw new GameProblem(status, code); };
+const nowMs = () => Date.now();
+const str = (v, max) => String(v == null ? "" : v).slice(0, max);
+
+export const playerId = (keys, code, uid) =>
+  crypto.createHmac("sha256", keys.id).update(`game:${code}:${uid}`).digest("base64url").slice(0, 12);
+
+function cleanQuestions(list) {
+  if (!Array.isArray(list) || list.length < 1) fail(400, "no_questions");
+  return list.slice(0, MAX_Q).map((q) => {
+    const a = Array.isArray(q && q.a) ? q.a.slice(0, 4).map((x) => str(x, 160)) : [];
+    const c = Number(q && q.c);
+    if (a.length !== 4 || a.some((x) => !x.trim()) || !(c >= 0 && c <= 3) || !str(q.q, 400).trim()) fail(400, "bad_question");
+    return { q: str(q.q, 400), a, c, why: str(q.why, 300), t: str(q.t, 10) };
+  });
+}
+function cleanSettings(s) {
+  s = s || {};
+  const timer = TIMERS.includes(Number(s.timer)) ? Number(s.timer) : 30;
+  const calm = !!s.calm;
+  return { timer: calm ? 0 : timer, calm, board: calm ? false : s.board !== false,
+           theme: THEMES.includes(s.theme) ? s.theme : (calm ? "calm" : "circuit"), title: str(s.title, 80) };
+}
+
+// ---- scoring (worked out from the answers each time, so nothing drifts) -----
+export function score(meta, players) {
+  const nq = meta.questions.length;
+  const upto = meta.phase === "question" ? meta.qi - 1 : meta.qi;   // answers that have been shown
+  const perQ = [];
+  for (let i = 0; i < nq; i++) perQ.push({ answered: 0, right: 0, counts: [0, 0, 0, 0] });
+  let zaps = 0;
+  const rows = players.map((p) => {
+    let right = 0, run = 0, z = 0;
+    for (let i = 0; i <= upto && i < nq; i++) {
+      const ch = p.ans ? p.ans[i] : undefined;
+      if (ch === undefined) { run = 0; continue; }
+      perQ[i].answered++; perQ[i].counts[ch]++;
+      if (ch === meta.questions[i].c) { perQ[i].right++; right++; run++; z += run % 3 === 0 ? 2 : 1; }
+      else run = 0;
+    }
+    zaps += z;
+    return { pid: p.sk.slice(2), nick: p.nick, right, zaps: z, run };
+  });
+  const healed = (meta.heals || []).reduce((a, b) => a + b, 0);
+  const hp = Math.max(0, (meta.bossMax || 1) - zaps + healed);
+  return { rows, perQ, zaps, healed, hp };
+}
+export const bossMaxFor = (players, nq) => Math.max(8, Math.round(players * nq * 0.55));
+
+// ---- routes -------------------------------------------------------------------
+// deps.games: {getMeta(code), createMeta(item) (fails if code taken), updateMeta(code, fields, ifPhase, ifQi),
+//              players(code), getPlayer(code, pid), putPlayer(item), setAnswer(code, pid, qi, choice, ms), removePlayer(code, pid)}
+export async function gameRoute({ method, path, body, uid, keys, users, games }) {
+  if (method !== "POST") fail(404, "not_found");
+  const user = await users.get(uid);
+  if (!user) fail(401, "signed_out");
+  const code = str(body.code, 6);
+
+  if (path === "/game/create") {
+    if (user.role !== "teacher") fail(403, "teacher_only");
+    const questions = cleanQuestions(body.questions);
+    const settings = cleanSettings(body.settings);
+    for (let tries = 0; tries < 6; tries++) {
+      const c = String(crypto.randomInt(100000, 1000000));
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: "bughunt", settings, questions, phase: "lobby", qi: -1,
+                     qStart: 0, heals: [], bossMax: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+      if (await games.createMeta(item)) return { code: c };
+    }
+    fail(500, "server");
+  }
+
+  if (!/^\d{6}$/.test(code)) fail(400, "bad_code");
+  const meta = await games.getMeta(code);
+  if (!meta) fail(404, "no_game");
+  const isHost = meta.host === uid;
+  const pid = playerId(keys, code, uid);
+
+  if (path === "/game/join") {
+    if (meta.phase === "done") fail(409, "game_over");
+    if ((meta.kicked || []).includes(pid)) fail(403, "removed");
+    const existing = await games.getPlayer(code, pid);
+    if (!existing) {
+      const all = await games.players(code);
+      if (all.length >= MAX_PLAYERS) fail(409, "full");
+      await games.putPlayer({ pk: "g#" + code, sk: "p#" + pid, nick: user.nick, ans: {}, joined: nowMs(), expires: meta.expires });
+    }
+    return { ok: true, pid };
+  }
+
+  if (path === "/game/answer") {
+    const qi = Number(body.qi), ch = Number(body.choice);
+    if (meta.phase !== "question" || qi !== meta.qi) fail(409, "too_late");
+    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
+    const t = meta.settings.timer;
+    if (t && nowMs() > meta.qStart + (t + 2) * 1000) fail(409, "too_late");   // 2 seconds' grace for slow networks
+    const p = await games.getPlayer(code, pid);
+    if (!p) fail(403, "not_joined");
+    const ok = await games.setAnswer(code, pid, qi, ch, nowMs() - meta.qStart);
+    if (!ok) fail(409, "already_answered");
+    return { ok: true };
+  }
+
+  if (path === "/game/state") return view(meta, await games.players(code), { isHost, pid });
+
+  if (!isHost) fail(403, "host_only");
+
+  if (path === "/game/next") {
+    const players = await games.players(code);
+    if (meta.phase === "lobby") {
+      if (!players.length) fail(409, "no_players");
+      await games.updateMeta(code, { phase: "question", qi: 0, qStart: nowMs(), bossMax: bossMaxFor(players.length, meta.questions.length) }, "lobby", -1);
+    } else if (meta.phase === "question") {
+      // Show the answer. If fewer than half got it right, the bug heals.
+      const s = score({ ...meta, phase: "reveal" }, players);
+      const q = s.perQ[meta.qi];
+      // It can only heal damage it has taken, and not once it is beaten
+      let heal = q.answered && q.right / q.answered < 0.5 ? Math.max(1, Math.round(meta.bossMax * 0.04)) : 0;
+      heal = s.hp > 0 ? Math.max(0, Math.min(heal, meta.bossMax - s.hp)) : 0;
+      const heals = (meta.heals || []).slice(); heals[meta.qi] = heal;
+      await games.updateMeta(code, { phase: "reveal", heals }, "question", meta.qi);
+    } else if (meta.phase === "reveal") {
+      const s = score(meta, players);
+      if (s.hp <= 0 || meta.qi >= meta.questions.length - 1) await games.updateMeta(code, { phase: "done" }, "reveal", meta.qi);
+      else await games.updateMeta(code, { phase: "question", qi: meta.qi + 1, qStart: nowMs() }, "reveal", meta.qi);
+    }
+    return { ok: true };
+  }
+  if (path === "/game/kick") {
+    const who = str(body.pid, 12);
+    await games.removePlayer(code, who);
+    await games.updateMeta(code, { kicked: [...(meta.kicked || []), who] });
+    return { ok: true };
+  }
+  if (path === "/game/end") {
+    if (meta.phase === "question") {
+      await games.updateMeta(code, { phase: "reveal" }, "question", meta.qi);
+      meta.phase = "reveal";
+    }
+    await games.updateMeta(code, { phase: "done" });
+    return { ok: true };
+  }
+  fail(404, "not_found");
+}
+
+// What each person sees. Students never get the right answer before it is shown.
+export function view(meta, players, { isHost, pid }) {
+  const nq = meta.questions.length;
+  const s = score(meta, players);
+  const me = s.rows.find((r) => r.pid === pid);
+  const mine = players.find((p) => p.sk === "p#" + pid);
+  const out = {
+    code: meta.pk.slice(2), phase: meta.phase, qi: meta.qi, nq, settings: meta.settings, isHost,
+    joined: !!mine, players: players.length, now: nowMs(),
+    boss: { max: meta.bossMax, hp: s.hp, healed: s.healed, zaps: s.zaps },
+  };
+  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick }));
+  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick };
+  if (meta.phase === "question" || meta.phase === "reveal") {
+    const q = meta.questions[meta.qi];
+    out.q = { q: q.q, a: q.a, t: q.t };
+    out.qStart = meta.qStart;
+    out.answered = players.filter((p) => p.ans && p.ans[meta.qi] !== undefined).length;
+    if (mine && mine.ans) out.myChoice = mine.ans[meta.qi];
+    if (meta.phase === "reveal") {
+      const pq = s.perQ[meta.qi];
+      out.q.c = q.c; out.q.why = q.why;
+      out.counts = pq.counts; out.right = pq.right;
+      out.heal = (meta.heals || [])[meta.qi] || 0;
+    }
+  }
+  if (meta.phase === "done") {
+    out.win = s.hp <= 0;
+    if (isHost) out.perQ = meta.questions.map((q, i) => ({ q: q.q, t: q.t, answered: s.perQ[i].answered, right: s.perQ[i].right }));
+    if (isHost || meta.settings.board) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).slice(0, isHost ? 60 : 3)
+      .map((r) => ({ nick: r.nick, zaps: r.zaps, right: r.right }));
+    if (mine) out.review = meta.questions.map((q, i) => ({ q: q.q, t: q.t, a: q.a[q.c], ok: mine.ans[i] === q.c, why: q.why }))
+      .filter((r) => !r.ok);
+  }
+  return out;
+}
+
+export { GameProblem };
+
+// In-memory storage with the same behaviour as the DynamoDB one (used by the tests).
+export function memoryGames() {
+  const m = new Map(), copy = (x) => x && JSON.parse(JSON.stringify(x));
+  const key = (code, sk) => `g#${code}|${sk}`;
+  return {
+    getMeta: async (code) => copy(m.get(key(code, "meta"))),
+    createMeta: async (item) => { if (m.has(key(item.pk.slice(2), "meta"))) return false; m.set(key(item.pk.slice(2), "meta"), copy(item)); return true; },
+    updateMeta: async (code, fields, ifPhase, ifQi) => {
+      const it = m.get(key(code, "meta"));
+      if (!it || (ifPhase !== undefined && (it.phase !== ifPhase || it.qi !== ifQi))) return false;
+      Object.assign(it, copy(fields)); return true;
+    },
+    players: async (code) => [...m.entries()].filter(([k]) => k.startsWith(`g#${code}|p#`)).map(([, v]) => copy(v)),
+    getPlayer: async (code, pid) => copy(m.get(key(code, "p#" + pid))),
+    putPlayer: async (item) => { m.set(key(item.pk.slice(2), item.sk), copy(item)); },
+    removePlayer: async (code, pid) => { m.delete(key(code, "p#" + pid)); },
+    setAnswer: async (code, pid, qi, choice) => {
+      const it = m.get(key(code, "p#" + pid));
+      if (!it || it.ans[qi] !== undefined) return false;
+      it.ans[qi] = choice; return true;
+    },
+  };
+}
