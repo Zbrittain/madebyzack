@@ -2312,3 +2312,38 @@ function mbzStepWire(box, draw) {
     say.textContent = "This disk is fragmented. Read a file to see how far the read head has to jump.";
   });
 })();
+
+// Put it in order: <div class="sim" data-order data-done="..."><ol><li>first</li><li>second</li>..</ol></div>.
+// The steps are shuffled; tap them in the right order. Works for any list of steps.
+(function () {
+  document.querySelectorAll("[data-order]").forEach(function (box) {
+    var steps = Array.prototype.map.call(box.querySelectorAll("ol > li"), function (li) { return li.innerHTML; }), done = box.getAttribute("data-done") || "";
+    function shuffled() {
+      var a = steps.map(function (_, i) { return i; });
+      do { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } } while (a.every(function (v, i) { return v === i; }));
+      return a;
+    }
+    function start() {
+      var order = shuffled(), next = 0;
+      box.innerHTML = '<p class="spdl">Tap the steps in the right order.</p><ol class="orddone"></ol><div class="ordpool">' +
+        order.map(function (i) { return '<button type="button" class="ordbtn" data-i="' + i + '">' + steps[i] + "</button>"; }).join("") +
+        '</div><p class="trsay ordsay" aria-live="polite">What happens first?</p>';
+      var say = box.querySelector(".ordsay");
+      box.querySelector(".ordpool").addEventListener("click", function (ev) {
+        var b = ev.target.closest(".ordbtn"); if (!b) return;
+        if (+b.getAttribute("data-i") !== next) {
+          b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+          say.textContent = "Not yet. Something else has to happen before that.";
+          return;
+        }
+        var li = document.createElement("li"); li.innerHTML = steps[next]; box.querySelector(".orddone").appendChild(li);
+        b.remove(); next++;
+        if (next === steps.length) {
+          say.innerHTML = "<b>All in the right order.</b> " + done + ' <button type="button" class="stepbtn again ordagain">' + mbzIcon(MBZ_AGAIN) + "<span>Try again</span></button>";
+          box.querySelector(".ordagain").addEventListener("click", start);
+        } else say.textContent = "Yes. What comes next?";
+      });
+    }
+    start();
+  });
+})();

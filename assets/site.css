@@ -1143,3 +1143,13 @@ html[data-motion="reduce"] .dbig.pop{animation:none}
 .reveal .pcl::before{content:"";flex:0 0 auto;width:1.2rem;height:1.2rem;margin-top:.12rem;background:currentColor}
 .reveal .pcl.pro::before{color:var(--good);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
 .reveal .pcl.con::before{color:var(--bad);-webkit-mask:var(--cross) center/contain no-repeat;mask:var(--cross) center/contain no-repeat}
+/* put it in order */
+.orddone{margin:0 0 10px;padding-left:1.6em;display:grid;gap:6px}.orddone li{padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-weight:500}
+.orddone:empty{display:none}
+.ordpool{display:grid;gap:8px;margin-bottom:10px}
+.ordbtn{text-align:left;min-height:46px;padding:8px 14px;border-radius:12px;border:2px dashed var(--k-quiz);background:var(--surface);color:var(--fg);font:inherit;font-weight:500;cursor:pointer}
+.ordbtn:hover{border-style:solid}
+.ordbtn.nope{animation:ordno .4s}
+@keyframes ordno{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.ordbtn.nope{animation:none;border-color:var(--bad)}}
+svg.dia .lbl.sm{font-size:12.5px}
