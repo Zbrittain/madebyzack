@@ -60,6 +60,7 @@
   function earned(id) { return !!(user && user.badges && user.badges.indexOf(id) >= 0); }
   function owns(key, id) {
     var it = info(key, id); if (!it) return false;
+    if (it[3] === "staff") return isTeacher();
     if (it[3] && earned(it[3])) return true;
     if (!it[2] && !it[3]) return true;
     return !!(user && user.owned && user.owned.indexOf(key + ":" + id) >= 0);
@@ -134,7 +135,7 @@
     var buyable = t.filter(function (x) { return x[2][2] > 0; }), locked = t.filter(function (x) { return !(x[2][2] > 0); });
     var cost = buyable.reduce(function (a, x) { return a + x[2][2]; }, 0);
     var h = "<div><b>Trying on:</b> " + t.map(function (x) { return esc(x[2][1]); }).join(", ") + "</div>";
-    if (locked.length) h += "<div>" + locked.map(function (x) { return esc(x[2][1]) + " needs the " + esc(badge(x[2][3]).name) + " badge"; }).join(". ") + ".</div>";
+    if (locked.length) h += "<div>" + locked.map(function (x) { return esc(x[2][1]) + (x[2][3] === "staff" ? " is for teachers only" : " needs the " + esc((badge(x[2][3]) || {}).name || "") + " badge"); }).join(". ") + ".</div>";
     h += '<div class="cc-row">';
     if (!locked.length && signed) h += cost <= coins() ? '<button type="button" class="btn" id="cc-buy">Buy for ' + cost + " XP</button>" : "<span>You need <b>" + (cost - coins()) + " more XP</b> for this.</span>";
     h += '<button type="button" class="btn ghost" id="cc-putback">Put back</button></div>';
@@ -144,7 +145,7 @@
       if (busy) return; busy = true;
       var chain = Promise.resolve({});
       buyable.forEach(function (x) { chain = chain.then(function (r) { return r.error ? r : A.call("POST", "/buy", { key: x[0], id: x[1] }); }); });
-      chain.then(function (r) { busy = false; if (r.error) say(apiError(r)); else { user = r.user; say("Bought! You have " + coins() + " XP left. Press Save to keep this look."); } all(); },
+      chain.then(function (r) { busy = false; if (r.error) say(apiError(r)); else { user = r.user; say("Bought! You have " + coins() + " XP left."); } all(); },
                  function () { busy = false; say(apiError({})); });
     };
     $("cc-putback").onclick = function () { t.forEach(function (x) { look[x[0]] = saved[x[0]]; }); all(); };
@@ -154,6 +155,7 @@
       return '<button type="button" class="cc-step' + (i < step ? " done" : "") + '"' + (i === step ? ' aria-current="step"' : "") + ' data-i="' + i + '"><span class="n">' + (i + 1) + "</span>" + s.name + "</button>";
     }).join("");
     $("cc-steps").querySelectorAll(".cc-step").forEach(function (b) { b.onclick = function () { go(+b.getAttribute("data-i")); }; });
+    root.classList.toggle("cc-free", !setup());
     $("cc-back").style.visibility = step ? "visible" : "hidden";
     $("cc-next").textContent = step < STEPS.length - 1 ? "Next: " + STEPS[step + 1].name : "Save my character";
   }
@@ -165,7 +167,7 @@
     return '<span class="cc-price"><i></i>' + p + " XP</span>";
   }
   function renderPanel() {
-    var S = STEPS[step], h = '<div class="cc-stephead"><div><h2>' + (step + 1) + ". " + S.name + "</h2><p>" + S.intro + "</p></div>" +
+    var S = STEPS[step], h = '<div class="cc-stephead"><div><h2>' + (setup() ? step + 1 + ". " : "") + S.name + "</h2><p>" + S.intro + "</p></div>" +
       '<button type="button" class="btn ghost" id="cc-rand">' + ico("shuffle") + "Surprise me</button></div>";
     var clean = (S.view === "head" || S.k === "pets") ? { hat: "none", gadget: "none" } : {};
     S.groups.forEach(function (g) {
@@ -221,7 +223,7 @@
     });
     $("cc-shop").innerHTML = h;
     $("cc-shop").querySelectorAll("[data-wk]").forEach(function (b) {
-      b.onclick = function () { look[b.getAttribute("data-wk")] = b.getAttribute("data-v"); zoomOut = true; all(); say("Wearing it. Press Save on step 3 to keep this look."); };
+      b.onclick = function () { look[b.getAttribute("data-wk")] = b.getAttribute("data-v"); zoomOut = true; all(); };
     });
     $("cc-shop").querySelectorAll("[data-bk]").forEach(function (b) {
       b.onclick = function () {
@@ -234,7 +236,6 @@
           if (r.error) { say(apiError(r)); return; }
           user = r.user; look[key] = id; zoomOut = true; all();
           A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " XP left");
-          say("Bought! Press Save on step 3 to keep wearing it.");
         }, function () { busy = false; say(apiError({})); });
       };
     });
@@ -245,7 +246,25 @@
       };
     });
   }
-  function all() { renderStage(); renderPanel(); renderShop(); }
+  // First time: Head, Body, Accessories as steps, then Save. After that every change saves itself.
+  function setup() { return !(signed && user && user.look); }
+  function all() { renderStage(); renderPanel(); renderShop(); autosave(); }
+  var saveT, saving = false, again = false;
+  function autosave() {
+    if (setup() || JSON.stringify(look) === JSON.stringify(saved) || trying().length) return;
+    clearTimeout(saveT); saveT = setTimeout(saveNow, 700);
+  }
+  function saveNow(done) {
+    if (saving) { again = true; return; }
+    saving = true; var sent = clone(look), first = setup();
+    A.call("POST", "/look", { look: sent }).then(function (r) {
+      saving = false;
+      if (r.error) { say(apiError(r)); return; }
+      user = r.user; saved = sent;
+      if (first) { renderSteps(); say("Saved! From now on, anything you tap is saved straight away."); } else say("Saved");
+      renderBadges(); if (again) { again = false; autosave(); }
+    }, function () { saving = false; say(apiError({})); });
+  }
   function go(i) { step = Math.max(0, Math.min(STEPS.length - 1, i)); zoomOut = false; renderSteps(); all(); }
   $("cc-zoom").onclick = function () { zoomOut = !zoomOut; renderStage(); };
   $("cc-back").onclick = function () { go(step - 1); };
@@ -253,12 +272,7 @@
     if (step < STEPS.length - 1) { go(step + 1); window.scrollTo({ top: root.offsetTop, behavior: "smooth" }); return; }
     if (!signed) { say("Sign in to save your character."); return; }
     if (trying().length) { say("Buy or put back the things you are trying on first."); return; }
-    if (busy) return; busy = true;
-    A.call("POST", "/look", { look: look }).then(function (r) {
-      busy = false;
-      if (r.error) { say(apiError(r)); return; }
-      user = r.user; saved = clone(look); say("Saved! This is how you look around the site now."); renderBadges();
-    }, function () { busy = false; say(apiError({})); });
+    saveNow();
   };
   function surprise() {
     var S = STEPS[step];
