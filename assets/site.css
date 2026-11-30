@@ -1259,3 +1259,84 @@ h1{overflow-wrap:break-word}
 .acno .acdot{background:transparent;border:2px solid var(--bad)}.acno > span:last-child span{color:var(--bad)}
 .acno{opacity:.85}
 .accdelete{margin-top:40px;max-width:520px}
+
+/* header: menu with icons, search that shows results in place, phone menu */
+.top{position:relative;z-index:20}
+.mainnav a{display:inline-flex;align-items:center;gap:8px}
+.mainnav .ico{width:1.15rem;height:1.15rem;flex:0 0 auto}
+.tools{margin-left:auto}
+.hsearch{position:relative;flex:0 1 250px;min-width:150px}
+.hsform{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--muted)}
+.hsform:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.hsform .ico{width:1.2rem;height:1.2rem;flex:0 0 auto}
+.hsform input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:.95rem;color:var(--fg);padding:0;outline:none}
+.hsform input::placeholder{color:var(--muted);opacity:1}
+.hsform input::-webkit-search-cancel-button{cursor:pointer}
+.hspanel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:8px}
+.hsstatus{margin:4px 8px 6px;font-size:.85rem;color:var(--muted)}
+.hsstatus:empty{display:none}
+.hsres{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.hsres:empty{display:none}
+.hsr{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;color:var(--fg);text-decoration:none;line-height:1.35}
+.hsr:hover,.hsr:focus{background:var(--accent-soft);outline:none}
+.hsr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hsr .ib{width:2rem;height:2rem;border-radius:9px}
+.hsr .ib .ico{width:1.1rem;height:1.1rem}
+.hsr .hst{display:flex;flex-direction:column;min-width:0;gap:2px}
+.hsr b{font-weight:600;overflow-wrap:anywhere}
+.hsr .hsw{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.hsr .rcode{font-family:var(--f-mono);font-weight:500;color:var(--accent);margin-right:.4em}
+.hsr mark,.hsr b mark{background:var(--k-exam-soft);color:inherit;border-radius:3px;padding:0 1px}
+.hsall{display:flex;align-items:center;gap:8px;margin-top:6px;padding:12px 10px;border-top:1px solid var(--line);color:var(--accent);font-weight:500;text-decoration:none;border-radius:0 0 10px 10px}
+.hsall:hover,.hsall:focus{background:var(--accent-soft)}
+.hsall .ico{width:1.1rem;height:1.1rem;flex:0 0 auto}
+.hsbtn,.menubtn{display:none}
+.menu{position:static}
+.menubtn .ico{width:1.25rem;height:1.25rem}
+.menupanel{position:absolute;right:max(12px, calc((100% - 1100px) / 2 + 12px));top:calc(100% + 6px);z-index:30;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:2px}
+.menupanel[hidden]{display:none}
+.mitem{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;color:var(--fg);text-decoration:none;line-height:1.35}
+.mitem:hover,.mitem:focus{background:var(--chip)}
+.mitem[aria-current="page"]{background:var(--accent-soft)}
+.mitem .mt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mitem .mt span{font-size:.86rem;color:var(--muted)}
+.topbar{max-width:1100px}
+.tool,.mainnav a,.brand{white-space:nowrap}
+/* When the header gets too full (small screen or big text), site.js adds .compact (the links move into the Menu
+   button) and then .tiny (the search box becomes a button that opens a search row). The media queries do the same
+   before the script runs, so the header doesn't jump on a phone. */
+.top.compact .mainnav{display:none}
+.top.compact .menubtn{display:inline-flex}
+.top.compact .hsearch{flex:1 1 auto}
+.top.compact .tools{flex:1 1 auto;justify-content:flex-end}
+.top.tiny .hsearch{display:none}
+.top.tiny .hsbtn{display:inline-flex;padding:0;width:42px}
+.top.tiny .menubtn{width:42px;padding:0}
+.top.tiny .menubtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top.tiny.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:10px max(16px, env(safe-area-inset-left)) 12px}
+.top.tiny.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
+@media (max-width:959px){
+  .mainnav{display:none}
+  .menubtn{display:inline-flex}
+  .hsearch{flex:1 1 auto}
+  .topbar .tools{flex:1 1 auto;justify-content:flex-end}
+}
+@media (max-width:600px){
+  .hsearch{display:none}
+  .hsbtn{display:inline-flex;padding:0;width:42px}
+  .top.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:10px max(16px, env(safe-area-inset-left)) 12px}
+  .top.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
+}
+@media (max-width:359px){.menubtn{width:42px;padding:0}.menubtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:360px){.hsbtn,.menubtn,.top.tiny .hsbtn,.top.tiny .menubtn{height:38px;min-width:38px;width:38px}}
+
+/* home: what's on this site */
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.feats li{display:flex}
+.feat{display:flex;align-items:flex-start;gap:14px;width:100%;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none;font:inherit;text-align:left;cursor:pointer}
+.feat:hover{border-color:var(--accent);background:var(--accent-soft)}
+.feat .fb{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.feat .fb b{font-size:1.05rem}
+.feat .fb>span:not(.fgo){color:var(--muted);font-size:.93rem;line-height:1.45}
+.feat .fgo{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--accent);font-weight:500;font-size:.93rem}
+.feat .fgo .ico{width:1rem;height:1rem}

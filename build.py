@@ -403,6 +403,14 @@ def crumb_nav(crumbs):
     parts = [f'<a href="{u}">{crumb_label(n)}</a>' if u else f'<span aria-current="page">{crumb_label(n)}</span>' for n, u in crumbs]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + f'<span class="sep" aria-hidden="true">{svg("chevright")}</span>'.join(parts) + "</nav>"
 
+# The main menu: (key, link, label, icon, what it is). Add a new feature here and it shows in the header,
+# the phone menu, the footer and the "What's on this site" cards on the home page.
+HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
+NAV = [("home", "/", "Home", "home", "The start page."),
+       ("gcse", "/gcse/", "Topics", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions.")]
+if HAS_GAMES:
+    NAV.append(("play", "/play/", "Quiz games", "play", "Bug Hunt: play live with your class, or practise on your own."))
+
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
     """crumbs: [(name, link)], the last one is this page (link None)."""
     crumb_html = ""
@@ -415,9 +423,21 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
     def navlink(key, href, label):
         cur = ' aria-current="page"' if nav == key else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    mainnav = navlink("home", "/", "Home") + navlink("gcse", "/gcse/", "GCSE") + navlink("play", "/play/", "Play")
-    scur = ' aria-current="page"' if nav == "search" else ""
-    search_btn = f'<a class="tool searchtool" href="/search/"{scur}>{svg("search")}<span class="lbl">Search topics</span></a>'
+    mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV)
+    def mitem(k, h, l, i, d):
+        cur = ' aria-current="page"' if nav == k else ""
+        return f'<a class="mitem" href="{h}"{cur}>{badge(i, "sm")}<span class="mt"><b>{e(l)}</b><span>{e(d)}</span></span></a>'
+    extras = [("search", "/search/", "Search", "search", "Find any topic, key word or exam question.")]
+    if AUTH.get("api"):
+        extras.append(("account", "/account/", "Sign in", "user", "Sign in with a nickname to save your progress."))
+    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV)
+    menu = (f'<div class="menu"><button type="button" class="tool menubtn" id="menubtn" aria-expanded="false" aria-controls="menupanel">{svg("menu")}<span class="lbl">Menu</span></button>'
+            f'<nav class="menupanel" id="menupanel" aria-label="Menu" hidden>{"".join(mitem(*x) for x in NAV + extras)}</nav></div>')
+    search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
+                  '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'
+                  '<div class="hspanel" id="hspanel" hidden><p class="hsstatus" id="hsstatus" aria-live="polite"></p><ul class="hsres" id="hsres"></ul>'
+                  f'<a class="hsall" id="hsall" href="/search/">{svg("search")}<span>See all results</span></a></div></div>'
+                  f'<button type="button" class="tool hsbtn" id="hsbtn" aria-expanded="false" aria-controls="hsearch">{svg("search")}<span class="sr">Search</span></button>')
     acc_btn = acc_js = ""
     if AUTH.get("api") or nav == "account":   # sign-in only shows once it has been set up
         acur = ' aria-current="page"' if nav == "account" else ""
@@ -443,13 +463,13 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
 <header class="top"><div class="inner topbar">
   <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
-  <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
+  <div class="tools">{search_btn}{menu}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
 <main id="main" class="inner{(" " + main_cls) if main_cls else ""}">
 {crumb_html}
 {body}
 </main>
-<footer class="inner foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/gcse/">GCSE</a><a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
+<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
 <script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 <script>(function(){{try{{var m=/[?&]teachernotes=(on|off)/.exec(location.search);if(m)localStorage.setItem("mbz-teachernotes",m[1]==="on"?"1":"0");if(localStorage.getItem("mbz-teachernotes")==="1"){{var t=document.createElement("script");t.src="/assets/notes.js?v={BUILD}";document.body.appendChild(t)}}}}catch(e){{}}}})()</script>
 </body>
@@ -577,6 +597,15 @@ def build_home():
              ("play", "Look, then try", "Each section has pictures and things to tap, sort or step through."),
              ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
     how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
+    # What's on this site: one card per feature, so students and teachers can see where everything is.
+    feats = [("gcse", "/gcse/", "book", "Topics", f"All {n_over} GCSE pages, in OCR order. Pictures, things to tap and sort, key words and key points.", "Open topics")]
+    feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
+    if HAS_GAMES:
+        feats.append(("play", "/play/", "play", "Quiz games", "Bug Hunt: join your class's live game with a code, or practise on your own.", "Play"))
+    feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
+    cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
+    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, dark mode, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
+
     body = f"""
 <section class="hero">
   <h1>Computer Science, one idea at a time</h1>
@@ -584,6 +613,10 @@ def build_home():
   {search_form()}
 </section>
 <div id="carryon" hidden></div>
+<section class="homesec">
+  <h2>What's on this site</h2>
+  <ul class="feats">{cards}</ul>
+</section>
 <section class="homesec">
   <h2>Courses</h2>
   <div class="courses">
@@ -782,10 +815,10 @@ def build_games():
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit"><p>Loading Bug Hunt...</p></div>
 <p class="muted small" style="margin-top:12px">Teachers: <a href="/play/host/">host a game</a>.</p>{js}"""
-    write("/play/", page("Bug Hunt", student, [("Home", "/"), ("Play", None)], nav="play", head=head,
+    write("/play/", page("Bug Hunt", student, [("Home", "/"), ("Quiz games", None)], nav="play", head=head,
                          desc="Join your class's Bug Hunt quiz, or practise on your own."))
     hosting = f"""<div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
-    write("/play/host/", page("Host Bug Hunt", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
+    write("/play/host/", page("Host Bug Hunt", hosting, [("Home", "/"), ("Quiz games", "/play/"), ("Host", None)], nav="play", head=head,
                               main_cls="playwide", desc="Host a live Bug Hunt quiz for your class."))
 
 
