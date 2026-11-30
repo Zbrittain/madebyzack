@@ -6,6 +6,7 @@
   --good:#1a7a57; --bad:#b0372f; --bad-soft:#fbe4e1;
   --k-learn:#1a7a57; --k-learn-soft:#dff0e8;
   --k-exam:#9a5b00; --k-exam-soft:#fbefd6;
+  --gold:#7a5600; --gold-soft:#fdf3d4; --gold-line:#d9ad2b;
   --k-quiz:#2f62a8; --k-quiz-soft:#e2ecf8;
   --k-flash:#7a4bb0; --k-flash-soft:#efe6f8;
   --f-body:"Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -19,6 +20,7 @@
     --good:#54c795; --bad:#f08a80; --bad-soft:#3b1f1c;
     --k-learn:#54c795; --k-learn-soft:#173829;
     --k-exam:#f0c071; --k-exam-soft:#3a2d13;
+    --gold:#f3cd5c; --gold-soft:#30270e; --gold-line:#a8861f;
     --k-quiz:#8cb6ef; --k-quiz-soft:#1c2c42;
     --k-flash:#c4a2ef; --k-flash-soft:#2e2140;
     color-scheme:dark;
@@ -31,6 +33,7 @@
     --good:#54c795; --bad:#f08a80; --bad-soft:#3b1f1c;
     --k-learn:#54c795; --k-learn-soft:#173829;
     --k-exam:#f0c071; --k-exam-soft:#3a2d13;
+    --gold:#f3cd5c; --gold-soft:#30270e; --gold-line:#a8861f;
     --k-quiz:#8cb6ef; --k-quiz-soft:#1c2c42;
     --k-flash:#c4a2ef; --k-flash-soft:#2e2140;
     color-scheme:dark;
@@ -1424,3 +1427,15 @@ h1{overflow-wrap:break-word}
 .top .ddpanel{left:12px;right:12px;width:auto;max-width:none;top:calc(100% + 4px)}
 }
 @media (max-width:640px){.ddcols{grid-template-columns:1fr}}
+
+/* Teacher only: one gold style for everything students can't use (hosting games, teacher gifts, the boss outfit,
+   teacher sign-in, change notes). .tonly is the small gold label; .tzone is a gold-edged box around a teacher area. */
+.tonly{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);font-size:.78rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.tonly .ico{width:.95em;height:.95em}
+.tzone{border:2px solid var(--gold-line)!important;background:var(--gold-soft)!important;border-radius:14px}
+p.tzone{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;margin:14px 0}
+p.tzone a{color:var(--gold);font-weight:600}
+.mainnav .ddpanel a.ddi.tdd .ib{background:var(--gold-soft);color:var(--gold)}
+.mainnav .ddpanel a.ddi.tdd b{color:var(--gold)}
+.cc-unl.tonly{color:var(--gold);font-size:.72rem;padding:1px 8px}
+.ddx span span.tonly{display:inline-flex;margin:3px 0 2px;color:var(--gold);font-size:.74rem}

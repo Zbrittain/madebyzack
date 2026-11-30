@@ -97,7 +97,7 @@
     '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your XP here. Tap something to try it on, then buy it. Once it\'s yours it shows in Accessories (or Body for clothes).</p><div id="cc-shop"></div></section>' +
     '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for XP goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
     '<section class="cc-card" id="earn"><h2>Ways to earn XP</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">XP is only ever spent, never lost. Nobody else sees how much XP you have.</p></section>' +
-    '<section class="cc-card" id="cc-teacher" hidden><h2>Give a student a badge</h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
+    '<section class="cc-card tzone" id="cc-teacher" hidden><h2>Give a student a badge <span class="tonly">Teacher only</span></h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
     '<form class="cc-giftform" id="cc-giftform"><label>Nickname<input id="cc-gnick" autocomplete="off" required maxlength="60" placeholder="For example Pixel Panda 42"></label>' +
     '<label>Badge<select id="cc-gbadge"></select></label><button class="btn" type="submit">Give badge</button></form><p class="cc-msg" id="cc-gmsg" role="status"></p></section>' +
     '<div class="cc-xp cc-xpfloat" id="cc-xpfloat" hidden aria-hidden="true"><span class="cc-coin">XP</span><span><b id="cc-xp2">0</b> XP</span></div>' +
@@ -146,7 +146,7 @@
   }
   function tag(key, id, p, own) {
     var it = info(key, id);
-    if (it[3] === "staff") return '<span class="cc-unl">Teachers only</span>';
+    if (it[3] === "staff") return '<span class="cc-unl tonly">Teacher only</span>';
     if (it[3] && !own && !(p > 0)) return '<span class="cc-unl">Badge: ' + esc(badge(it[3]).name) + "</span>";
     if (own) return '<span class="cc-own">' + (p || it[3] ? "Yours" : "Free") + "</span>";
     return '<span class="cc-price"><i></i>' + p + " XP</span>";
@@ -161,7 +161,7 @@
       if (kind === "outfit") {
         h += '<div class="cc-tiles">' + OUTFITS.filter(function (o) { return outfitOwned(o[1]); }).map(function (o) {
           return '<button type="button" class="cc-tile" aria-pressed="' + outfitOn(o[1]) + '" data-o="' + esc(o[0]) + '">' + A.svg(A.CROP.body, Object.assign({}, look, o[1])) +
-            "<span>" + esc(o[0]) + "</span>" + (o[1].top === "boss" ? '<span class="cc-unl">Teachers only</span>' : "") + "</button>";
+            "<span>" + esc(o[0]) + "</span>" + (o[1].top === "boss" ? '<span class="cc-unl tonly">Teacher only</span>' : "") + "</button>";
         }).join("") + "</div>";
       } else if (kind === "sw") {
         h += '<div class="cc-sws">' + extra.map(function (c, i) {

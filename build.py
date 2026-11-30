@@ -411,6 +411,7 @@ NAV = [("home", "/", "Home", "home", "The start page."),
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Quiz games", "play", "Bug Hunt: play live with your class, or practise on your own."))
 
+TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 _NAV_SUB = {}
 def nav_sub(key):
     """The drop-down under a header button: every topic and its pages under Topics, the ways to play under Quiz games."""
@@ -431,8 +432,9 @@ def nav_sub(key):
     elif key == "play":
         items = [("/play/", "users", "Join your class's game", "Type the code your teacher shows you."),
                  ("/play/#practice", "play", "Practise on your own", "Answer questions at your own pace, no sign in needed."),
-                 ("/play/host/", "monitor", "Host a game", "For teachers: start Bug Hunt for your class.")]
-        out = "".join(f'<a class="ddi ddx" href="{h}">{badge(i, "sm")}<span><b>{e(t)}</b><span>{e(d)}</span></span></a>' for h, i, t, d in items)
+                 ("/play/host/", "monitor", "Host a game", "Start Bug Hunt for your class.")]
+        out = "".join(f'<a class="ddi ddx{" tdd" if h.endswith("/host/") else ""}" href="{h}">{badge(i, "sm")}<span><b>{e(t)}</b>'
+                      f'<span>{TONLY + " " if h.endswith("/host/") else ""}{e(d)}</span></span></a>' for h, i, t, d in items)
     _NAV_SUB[key] = out
     return out
 
@@ -761,7 +763,7 @@ def build_account():
 <section class="acard" data-state="out" hidden>
   <div class="abadge">{svg("user")}</div>
   <h1 data-view="student">Sign in</h1>
-  <h1 data-view="teacher" hidden>Teacher sign in</h1>
+  <h1 data-view="teacher" hidden>Teacher sign in {TONLY}</h1>
   <p data-view="student">Use your school Google account. You get a fun nickname, and nobody here sees your real name.</p>
   <p data-view="teacher" hidden>Only email addresses on the teacher list can sign in here. Your email is checked, then forgotten.</p>
   <p class="accmsg" id="acc-msg" role="status" hidden></p>
@@ -866,10 +868,10 @@ def build_games():
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading Bug Hunt...</p></div>
-<p class="muted small" style="margin-top:12px">Teachers: <a href="/play/host/">host a game</a>.</p>{js}"""
+<p class="tzone">{TONLY}<a href="/play/host/">Host a Bug Hunt game for your class</a></p>{js}"""
     write("/play/", page("Bug Hunt", student, [("Home", "/"), ("Quiz games", None)], nav="play", head=head,
                          desc="Join your class's Bug Hunt quiz, or practise on your own."))
-    hosting = f"""<div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
+    hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>madebyzack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host Bug Hunt", hosting, [("Home", "/"), ("Quiz games", "/play/"), ("Host", None)], nav="play", head=head,
                               main_cls="playwide", desc="Host a live Bug Hunt quiz for your class."))
 
