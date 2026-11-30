@@ -6,14 +6,14 @@
   var REPO = "Zbrittain/madebyzack-notes";
   var css = document.createElement("style");
   css.textContent =
-    ".tn-btn{position:absolute;z-index:9999;font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;border:0;background:#b4530f;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}" +
-    ".tn-tag{position:fixed;left:12px;bottom:12px;z-index:9998;font:inherit;font-size:.8rem;padding:4px 10px;border-radius:999px;background:#b4530f;color:#fff;opacity:.85}" +
+    ".tn-btn{position:absolute;z-index:9999;font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;border:0;background:#8a6200;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}" +
+    ".tn-tag{position:fixed;left:12px;bottom:12px;z-index:9998;font:inherit;font-size:.8rem;padding:4px 10px;border-radius:999px;background:#8a6200;color:#fff;opacity:.85}" +
     ".tn-wrap{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".tn-box{background:var(--surface,#fff);color:var(--fg,#17252a);border-radius:16px;padding:20px;width:min(520px,100%);box-shadow:0 8px 30px rgba(0,0,0,.3)}" +
-    ".tn-box h2{margin:0 0 8px;font-size:1.15rem}.tn-q{margin:0 0 12px;padding:8px 12px;border-left:4px solid #b4530f;background:var(--bg,#f1f6f4);max-height:120px;overflow:auto;font-size:.9rem}" +
+    ".tn-box h2{margin:0 0 8px;font-size:1.15rem}.tn-q{margin:0 0 12px;padding:8px 12px;border-left:4px solid #8a6200;background:var(--bg,#f1f6f4);max-height:120px;overflow:auto;font-size:.9rem}" +
     ".tn-box textarea{width:100%;box-sizing:border-box;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit}" +
     ".tn-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.tn-row button{font:inherit;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;cursor:pointer}" +
-    ".tn-row .tn-save{background:#b4530f;border-color:#b4530f;color:#fff}";
+    ".tn-row .tn-save{background:#8a6200;border-color:#8a6200;color:#fff}";
   document.head.appendChild(css);
 
   var tag = document.createElement("div");
