@@ -162,6 +162,8 @@ CMD = {
     "justify": ("Justify", "give reasons that back up your answer."),
     "suggest": ("Suggest", "use what you know to give a sensible idea for this situation."),
     "write": ("Write", "write the code or algorithm. OCR Exam Reference Language or Python both get marks."),
+    "write-logic": ("Write", "write it with the input letters, AND, OR and NOT. Use brackets to show which part is worked out first."),
+    "write-sql": ("Write", "write the SQL. Put SELECT, FROM and WHERE each on its own line."),
     "rewrite": ("Rewrite", "write the code again with the change made. Keep everything else working."),
     "refine": ("Refine", "improve the code so it does what is asked. Keep everything else working."),
     "design": ("Design", "plan the solution: the inputs, what it does with them, and the outputs."),
@@ -198,6 +200,10 @@ def command_word(qhtml):
     cw = m.group(1).lower()
     if cw == "add" and re.search(r"\badd\s+(the binary numbers\s+)?[01]{4}", t, re.I):
         return "add-bin"
+    if cw == "write" and re.search(r"\bwrite\s+(a|an|the)\s+(logic|Boolean)\s+expression", t, re.I):
+        return "write-logic"
+    if cw == "write" and re.search(r"\bwrite\s+an?\s+SQL\b", t, re.I):
+        return "write-sql"
     return cw
 
 def marks_tip(cw, n):
@@ -212,6 +218,10 @@ def marks_tip(cw, n):
         return f"{mk}: each point should mention both things."
     if cw in LONG:
         return f"{mk}: marked by how full and balanced your answer is. Plan it first." if n >= 6 else f"{mk}: give reasons for each point you make."
+    if cw == "write-logic":
+        return f"{mk}: each correct part earns a mark, so get the gates and the brackets right."
+    if cw == "write-sql":
+        return f"{mk}: usually one mark for each correct line."
     if cw in CODE:
         return f"{mk}: each part that works earns marks, even if the whole thing isn't perfect."
     if cw in WORK:

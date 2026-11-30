@@ -19,7 +19,8 @@
     "ms": [
      "0"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How many of the inputs does an AND gate need to be 1?"
    },
    {
     "marks": 2,
@@ -28,7 +29,8 @@
      "R is 0, 0, 0 …",
      "… and 1 only when G = 1 and S = 1."
     ],
-    "guide": ""
+    "guide": "1 mark for the three 0s, 1 mark for the 1.",
+    "hint": "The machine needs both things to be true. Which row has G and S both as 1?"
    }
   ],
   "x": "<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 190 100\" style=\"max-width:200px\" role=\"img\" aria-label=\"AND gate with inputs A and B and output Q\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"35\" x2=\"50\" y2=\"35\"/><line x1=\"16\" y1=\"65\" x2=\"50\" y2=\"65\"/><line x1=\"115\" y1=\"50\" x2=\"170\" y2=\"50\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 20 H85 A30 30 0 0 1 85 80 H50 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"40\">A</text><text x=\"2\" y=\"70\">B</text><text x=\"176\" y=\"55\">Q</text></g></svg></figure><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>A AND B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></figure>"
@@ -53,7 +55,8 @@
     "ms": [
      "A = 0 and B = 0 (both inputs 0)."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "An OR gate outputs 1 if at least one input is 1. So when is it 0?"
    },
    {
     "marks": 2,
@@ -62,7 +65,11 @@
      "Correct curved / shield shape.",
      "Two inputs and one output labelled."
     ],
-    "guide": ""
+    "guide": "1 mark for the shape, 1 mark for the labels.",
+    "hint": "OR is the curved shield shape, with two inputs on the left and one output on the right.",
+    "reject": [
+     "A D shape. That is an AND gate."
+    ]
    }
   ],
   "x": "<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 190 100\" style=\"max-width:200px\" role=\"img\" aria-label=\"OR gate with inputs A and B and output Q\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"35\" x2=\"56\" y2=\"35\"/><line x1=\"16\" y1=\"65\" x2=\"56\" y2=\"65\"/><line x1=\"125\" y1=\"50\" x2=\"170\" y2=\"50\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M48 20 Q120 20 125 50 Q120 80 48 80 Q68 50 48 20 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"40\">A</text><text x=\"2\" y=\"70\">B</text><text x=\"176\" y=\"55\">Q</text></g></svg></figure><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>A OR B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></figure>"
@@ -87,16 +94,18 @@
     "ms": [
      "1"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A NOT gate flips just one value."
    },
    {
     "marks": 2,
-    "q": "State the output of each expression.<br><span class=\"mono\">NOT 0</span><br><span class=\"mono\">NOT (1 AND 1)</span>",
+    "q": "State the output of each expression.<ol type=\"a\"><li><span class=\"mono\">NOT 0</span></li><li><span class=\"mono\">NOT (1 AND 1)</span></li></ol>",
     "ms": [
-     "1",
-     "0"
+     "a) 1",
+     "b) 0"
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "For b, work out the brackets first, then flip the answer."
    }
   ],
   "x": "<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 190 100\" style=\"max-width:200px\" role=\"img\" aria-label=\"NOT gate with input A and output Q\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"50\" x2=\"50\" y2=\"50\"/><line x1=\"112\" y1=\"50\" x2=\"170\" y2=\"50\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 25 L100 50 L50 75 Z\"/><circle cx=\"106\" cy=\"50\" r=\"6\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"55\">A</text><text x=\"176\" y=\"55\">Q</text></g></svg></figure><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>NOT A</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table></figure>"
@@ -122,7 +131,8 @@
     "ms": [
      "8"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Each extra input doubles the number of rows. One input gives 2 rows."
    },
    {
     "marks": 3,
@@ -132,7 +142,8 @@
      "0 for 0,1 and 1,0.",
      "0 for 1,1."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "Work out A OR B for each row first, then flip it."
    },
    {
     "marks": 1,
@@ -140,7 +151,8 @@
     "ms": [
      "OR"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Look at when Q is 0. Which gate is 0 only when both inputs are 0?"
    }
   ],
   "x": ""
@@ -172,7 +184,8 @@
      "(A AND B)…",
      "…OR C, so P = (A AND B) OR C"
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "Start at the inputs. Which gate do A and B go into? Put that in brackets, then add the last gate."
    },
    {
     "marks": 4,
@@ -183,7 +196,8 @@
      "P = 1, 0 for A = 1, B = 0.",
      "P = 1, 0 for A = 1, B = 1."
     ],
-    "guide": "1 mark per pair of rows"
+    "guide": "1 mark for each pair of rows.",
+    "hint": "Add middle columns for A OR B and for NOT C. Then AND those two columns together."
    },
    {
     "marks": 2,
@@ -192,7 +206,8 @@
      "An AND gate with inputs A and B.",
      "Its output goes into a NOT gate, whose output is labelled P."
     ],
-    "guide": "Shapes must be recognisable."
+    "guide": "1 mark for each point. The shapes must be clear.",
+    "hint": "The brackets are done first, so draw the AND gate first. Then send its output into the NOT gate."
    },
    {
     "marks": 2,
@@ -201,7 +216,8 @@
      "In NOT (A AND B), the AND is done first and its output is flipped.",
      "In NOT A AND B, only A is flipped before the AND, e.g. A = 0, B = 0 gives 1 and 0."
     ],
-    "guide": "Allow a correct example row for the second mark."
+    "guide": "1 mark for each point. A correct example row can get the second mark.",
+    "hint": "Try A = 0 and B = 0 in both. In each one, what does the NOT apply to?"
    }
   ],
   "x": "<p><b>Example:</b> <span class=\"mono\">P = (A AND B) OR NOT C</span></p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>NOT C</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table></figure>"
@@ -228,7 +244,11 @@
      "E AND …",
      "… NOT B, so W = E AND NOT B"
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "Look for the word not. Which input does it go with?",
+    "accept": [
+     "<span class=\"mono\">W = NOT B AND E</span>"
+    ]
    },
    {
     "marks": 3,
@@ -238,7 +258,11 @@
      "in brackets / done first…",
      "… AND S, so F = S AND (T OR H)"
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "\"Either … or\" goes in brackets. Then join the brackets to S.",
+    "accept": [
+     "<span class=\"mono\">F = (T OR H) AND S</span>"
+    ]
    },
    {
     "marks": 2,
@@ -247,7 +271,8 @@
      "W = 0 for both rows where E = 0.",
      "W = 1 only when E = 1 and B = 0; 0 when E = 1 and B = 1."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "W can only be 1 when E is 1. NOT B means B must be 0."
    },
    {
     "marks": 3,
@@ -257,7 +282,11 @@
      "in brackets / done first…",
      "… OR T, so D = (C AND NOT L) OR T"
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "Find the part joined by \"and\". Put it in brackets, then join it to T with OR.",
+    "reject": [
+     "<span class=\"mono\">D = C AND NOT (L OR T)</span>. The override would never open the door."
+    ]
    }
   ],
   "x": ""
