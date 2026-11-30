@@ -23,7 +23,11 @@
     "ms": [
      "Removing / hiding unnecessary detail (to focus on the important parts of a problem)."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think of the tube map. What has it left out, and why?",
+    "reject": [
+     "\"Breaking a problem into smaller parts\". That is decomposition."
+    ]
    },
    {
     "marks": 3,
@@ -32,7 +36,8 @@
      "Remove (max 2): the colour / make of the cars, the weather, the names of the drivers, the shape of the lights' casing, the sound of the engines.",
      "Keep (1): the order of the light colours / how long each light stays on / the number of cars waiting."
     ],
-    "guide": "Accept any sensible details. 1 mark each for two things removed, 1 mark for one thing kept."
+    "guide": "Accept any sensible details. 1 mark each for two things removed, 1 mark for one thing kept.",
+    "hint": "What does the simulation need in order to work properly? Anything else can be removed."
    }
   ],
   "x": ""
@@ -63,7 +68,11 @@
      "Breaking a problem down…",
      "…into smaller, more manageable parts / sub-problems."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "To decompose something is to take it apart. What is broken into what?",
+    "reject": [
+     "\"Removing unnecessary detail\". That is abstraction."
+    ]
    },
    {
     "marks": 2,
@@ -74,7 +83,8 @@
      "A team can work on different parts at once.",
      "Parts can be reused."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about solving each part, testing it, and sharing out the work."
    },
    {
     "marks": 3,
@@ -86,7 +96,8 @@
      "Keep / update the score.",
      "Show the final score."
     ],
-    "guide": "1 mark per sensible part, max 3"
+    "guide": "1 mark per sensible part, max 3",
+    "hint": "What does the quiz do at the start, during each question, and at the end?"
    }
   ],
   "x": ""
@@ -115,7 +126,8 @@
     "ms": [
      "A set of (step-by-step) instructions to solve a problem / complete a task."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A recipe is one. What is it a set of?"
    },
    {
     "marks": 3,
@@ -124,9 +136,10 @@
      "D first.",
      "B second, then A.",
      "C last.",
-     "Example:<p>D, B, A, C</p>"
+     "Example:<p class=\"mono\">D, B, A, C</p>"
     ],
-    "guide": "1 mark for D first, 1 for B before A, 1 for C last"
+    "guide": "1 mark for D first, 1 for B before A, 1 for C last",
+    "hint": "What must you do before you can type a password? What happens once it has been checked?"
    }
   ],
   "x": ""
@@ -161,7 +174,8 @@
      "Process: multiply each number by its price / add the costs together.",
      "Output: the total cost."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "The input is what the user enters. The process is the maths. The output is what is shown."
    },
    {
     "marks": 2,
@@ -170,7 +184,8 @@
      "Input: the temperature (from a sensor).",
      "Output: switching the fan on (or off)."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "What does the program read every minute? What does it control?"
    }
   ],
   "x": ""
@@ -196,7 +211,8 @@
     "ms": [
      "To show how a problem is broken down / decomposed into smaller parts."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It is a picture of decomposition."
    },
    {
     "marks": 4,
@@ -208,7 +224,8 @@
      "Boxes joined correctly by lines.",
      "Example:<pre class=\"code-ex\">Online order\n├── Log in\n├── Choose products\n└── Pay\n    ├── Enter card details\n    └── Confirm order</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "Put the whole program in the top box. Then add one box for each main part, and split Pay into its two smaller parts."
    }
   ],
   "x": ""
@@ -240,7 +257,8 @@
      "Decision.",
      "Asks a yes/no question / a condition, with two possible paths."
     ],
-    "guide": ""
+    "guide": "1 mark for the name, 1 mark for what it is used for.",
+    "hint": "It is the shape with two ways out: Yes and No."
    },
    {
     "marks": 4,
@@ -252,7 +270,8 @@
      "…otherwise output Fail.",
      "Example:<pre class=\"code-ex\">mark = int(input(\"Enter mark\"))\nif mark &gt;= 50 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too.",
+    "hint": "Follow the flowchart from Start. What is input? What question is in the diamond? What is output on each path?"
    }
   ],
   "x": ""
@@ -285,7 +304,8 @@
      "Output Even / Odd correctly.",
      "Example:<pre class=\"code-ex\">num = int(input(\"Enter a number\"))\nif num MOD 2 == 0 then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too (use % instead of MOD).",
+    "hint": "A number is even if dividing it by 2 leaves no remainder. Which operator gives the remainder?"
    },
    {
     "marks": 2,
@@ -295,7 +315,11 @@
      "print(i * 2) inside the loop.",
      "Example:<pre class=\"code-ex\">for i = 1 to 5\n    print(i * 2)\nnext i</pre>"
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "In OCR's language, <span class=\"mono\">range(1, 6)</span> becomes <span class=\"mono\">for i = 1 to 5</span>. Don't forget how the loop ends.",
+    "reject": [
+     "<span class=\"mono\">for i = 1 to 6</span>. range(1, 6) stops before 6."
+    ]
    }
   ],
   "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>What</th><th>Python</th><th>OCR reference language</th></tr><tr><td>Output</td><td><span class=\"mono\">print(\"Hi\")</span></td><td><span class=\"mono\">print(\"Hi\")</span></td></tr><tr><td>Input</td><td><span class=\"mono\">name = input(\"Name?\")</span></td><td><span class=\"mono\">name = input(\"Name?\")</span></td></tr><tr><td>If</td><td><span class=\"mono\">if x &gt; 5:</span></td><td><span class=\"mono\">if x &gt; 5 then … endif</span></td></tr><tr><td>Else if</td><td><span class=\"mono\">elif</span></td><td><span class=\"mono\">elseif</span></td></tr><tr><td>For loop</td><td><span class=\"mono\">for i in range(1, 11):</span></td><td><span class=\"mono\">for i = 1 to 10 … next i</span></td></tr><tr><td>While loop</td><td><span class=\"mono\">while x &lt; 5:</span></td><td><span class=\"mono\">while x &lt; 5 … endwhile</span></td></tr><tr><td>Do until</td><td>no direct version</td><td><span class=\"mono\">do … until x == 5</span></td></tr><tr><td>MOD, DIV, power</td><td><span class=\"mono\">%  //  **</span></td><td><span class=\"mono\">MOD  DIV  ^</span></td></tr><tr><td>Length</td><td><span class=\"mono\">len(word)</span></td><td><span class=\"mono\">word.length</span></td></tr><tr><td>Comment</td><td><span class=\"mono\"># note</span></td><td><span class=\"mono\">// note</span></td></tr></table></figure>"
@@ -320,7 +344,8 @@
     "ms": [
      "An if statement inside another if statement."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Nested means one inside another. Selection means an if."
    },
    {
     "marks": 4,
@@ -332,7 +357,8 @@
      "Count set to 0 before the loop and output after the loop.",
      "Example:<pre class=\"code-ex\">count = 0\nfor i = 1 to 5\n    num = int(input(\"Enter a number\"))\n    if num &gt; 10 then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too.",
+    "hint": "You need a count that starts at 0, a loop that runs 5 times, and an if inside the loop."
    }
   ],
   "x": "<div class=\"pair\"><div><h3>A loop inside a loop (Python)</h3><pre class=\"code-ex\">for row in range(1, 4):\n    for col in range(1, 4):\n        print(row * col)</pre></div><div><h3>The same in OCR reference language</h3><pre class=\"code-ex\">for row = 1 to 3\n    for col = 1 to 3\n        print(row * col)\n    next col\nnext row</pre></div></div>"
@@ -361,7 +387,8 @@
      "Output: 8 4",
      "Example:<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>x</th><th>y</th><th>Output</th></tr><tr><td>1</td><td>10</td><td></td></tr><tr><td>2</td><td>8</td><td></td></tr><tr><td>4</td><td>6</td><td></td></tr><tr><td>8</td><td>4</td><td></td></tr><tr><td></td><td></td><td>8 4</td></tr></table></figure>"
     ],
-    "guide": "1 mark for each correct row after the first"
+    "guide": "1 mark for each correct row after the first",
+    "hint": "Check the condition before each time round the loop. Stop as soon as <span class=\"mono\">y > x</span> is False."
    },
    {
     "marks": 2,
@@ -370,7 +397,8 @@
      "9",
      "It adds the odd numbers 1 + 3 + 5."
     ],
-    "guide": "1 mark for 9, 1 mark for showing working"
+    "guide": "1 mark for 9, 1 mark for showing working",
+    "hint": "Which values of i make <span class=\"mono\">i MOD 2</span> equal 1? Add those up."
    }
   ],
   "x": ""
@@ -403,7 +431,8 @@
      "Line 07.",
      "Divide by 3 instead of 2."
     ],
-    "guide": ""
+    "guide": "1 mark for each line number, 1 mark for each fix.",
+    "hint": "Trace it with 3, 6 and 9. The average should be 6. Where does it go wrong?"
    },
    {
     "marks": 2,
@@ -412,7 +441,11 @@
      "!=",
      "input(\"Enter password\")"
     ],
-    "guide": ""
+    "guide": "1 mark for each gap.",
+    "hint": "The loop should keep going while the password is wrong. How do you write \"not equal to\"? And the user must be asked again inside the loop.",
+    "accept": [
+     "<span class=\"mono\"><></span> for the first gap."
+    ]
    }
   ],
   "x": ""
@@ -439,7 +472,8 @@
      "Move to the next item, 9; it is not 14.",
      "Check 14, it matches, so stop / found."
     ],
-    "guide": ""
+    "guide": "1 mark for each step.",
+    "hint": "Start at the first item. Say what happens at each one until you reach 14."
    },
    {
     "marks": 4,
@@ -451,7 +485,8 @@
      "Output the result after the loop.",
      "Example:<pre class=\"code-ex\">found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i\nprint(found)</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too.",
+    "hint": "You need a loop through every index, an if that compares each item with target, and an output after the loop."
    }
   ],
   "x": "<pre class=\"code-ex\">found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i\nprint(found)</pre>"
@@ -479,7 +514,8 @@
      "Remaining 2, 5, 7, 11. Middle is 5 (or 7); 7 is bigger, so discard 5 and before.",
      "Middle is 7, so it is found."
     ],
-    "guide": "Accept either middle item when the list has an even number of items."
+    "guide": "Accept either middle item when the list has an even number of items.",
+    "hint": "Find the middle item (13). Is 7 smaller or bigger? Throw away the half it can't be in, then repeat."
    },
    {
     "marks": 1,
@@ -487,7 +523,8 @@
     "ms": [
      "The data must be sorted / in order."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A binary search throws away half the list after checking the middle. What must be true about the list for that to work?"
    }
   ],
   "x": "<p><b>Example:</b> find 21 in a sorted list.</p><pre class=\"code-ex\">3  7  9  [14]  18  21  25   middle is 14, 21 is bigger: keep the right half\n                18 [21] 25   middle is 21: found</pre>"
@@ -513,7 +550,8 @@
      "The list is sorted, so a binary search can be used.",
      "Binary search halves the list each time, so it needs far fewer checks / is faster on a large list."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What is special about this list? And how much of the list can each search rule out with one check?"
    },
    {
     "marks": 2,
@@ -522,7 +560,8 @@
      "Advantage: works on unsorted data / simple to code.",
      "Disadvantage: slow on large lists / may have to check every item."
     ],
-    "guide": ""
+    "guide": "1 mark for the advantage, 1 mark for the disadvantage.",
+    "hint": "Think about what kind of data it works on, and how long it takes on a huge list."
    }
   ],
   "x": "<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th></th><th>Linear search</th><th>Binary search</th></tr><tr><td>Data must be sorted?</td><td>No</td><td>Yes</td></tr><tr><td>Speed on big lists</td><td>Slow</td><td>Fast</td></tr><tr><td>How easy to code</td><td>Easy</td><td>Harder</td></tr></table></figure>"
@@ -552,7 +591,8 @@
      "Swaps 6 and 2, then 8 and 3 (no swap for 6 and 8).",
      "Result: 2, 6, 3, 8"
     ],
-    "guide": ""
+    "guide": "1 mark for the swaps, 1 mark for the result.",
+    "hint": "Compare 6 and 2, then 6 and 8, then 8 and 3. Swap each pair that is the wrong way round."
    },
    {
     "marks": 1,
@@ -560,7 +600,8 @@
     "ms": [
      "A whole pass is made with no swaps."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "When does a bubble sort stop doing passes?"
    },
    {
     "marks": 2,
@@ -569,7 +610,8 @@
      "Advantage: simple to code / understand; doesn't need extra memory.",
      "Disadvantage: slow / inefficient on large lists."
     ],
-    "guide": ""
+    "guide": "1 mark for the advantage, 1 mark for the disadvantage.",
+    "hint": "Is it easy to write? Is it quick on a big list?"
    }
   ],
   "x": "<p><b>Example:</b> sorting 5, 1, 4, 2.</p><pre class=\"code-ex\">Pass 1:  5 1 4 2 → 1 5 4 2 → 1 4 5 2 → 1 4 2 5\nPass 2:  1 4 2 5 → 1 2 4 5\nPass 3:  no swaps, so it's sorted</pre>"
@@ -601,7 +643,8 @@
      "Merge into fours: 2 4 6 9 | 1 3 5 8",
      "Final merge: 1 2 3 4 5 6 8 9"
     ],
-    "guide": ""
+    "guide": "1 mark for each stage.",
+    "hint": "First split until every item is on its own. Then merge into pairs, then fours, then all eight."
    },
    {
     "marks": 2,
@@ -610,7 +653,11 @@
      "Merge sort is faster / more efficient on large lists.",
      "Merge sort uses more memory / is harder to code."
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Each point must compare the two sorts.",
+    "hint": "Which one is faster on big lists? Which one uses more memory?",
+    "reject": [
+     "Describing how each sort works without comparing them."
+    ]
    }
   ],
   "x": "<p><b>Example:</b> sorting 7, 3, 5, 1.</p><pre class=\"code-ex\">Split:  7 3 5 1\n        7 3 | 5 1\n        7 | 3 | 5 | 1\nMerge:  3 7 | 1 5\n        1 3 5 7</pre>"
@@ -637,7 +684,8 @@
      "Insert 6: 3, 6, 8, 1",
      "Insert 1: 1, 3, 6, 8"
     ],
-    "guide": ""
+    "guide": "1 mark for each stage.",
+    "hint": "Start with the second item, 3. Move it left into place. Then do the same with 6, then with 1."
    },
    {
     "marks": 1,
@@ -645,7 +693,8 @@
     "ms": [
      "The list is small / nearly sorted already."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "When does an insertion sort have the least work to do?"
    }
   ],
   "x": "<p><b>Example:</b> sorting 5, 2, 4, 1, 3. The sorted part is on the left of the bar.</p><pre class=\"code-ex\">5 | 2 4 1 3\n2 5 | 4 1 3\n2 4 5 | 1 3\n1 2 4 5 | 3\n1 2 3 4 5</pre>"
@@ -672,7 +721,8 @@
      "Binary search.",
      "It finds a middle point / uses low and high / halves the search area each time."
     ],
-    "guide": ""
+    "guide": "1 mark for the name, 1 mark for the reason.",
+    "hint": "Look at the variable names, and at how mid is worked out."
    },
    {
     "marks": 2,
@@ -681,7 +731,8 @@
      "Bubble sort.",
      "It compares items next to each other / swaps adjacent items using temp."
     ],
-    "guide": ""
+    "guide": "1 mark for the name, 1 mark for the reason.",
+    "hint": "Two loops, comparing <span class=\"mono\">items[j]</span> with <span class=\"mono\">items[j + 1]</span>. Which algorithm does that?"
    },
    {
     "marks": 1,
@@ -689,7 +740,8 @@
     "ms": [
      "Insertion sort."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Look at the while loop: it shifts items one place right to make a gap for current."
    }
   ],
   "x": "<div class=\"pair\"><div><h3>Bubble sort (Python)</h3><pre class=\"code-ex\" data-setup=\"items = [5, 1, 4, 2]\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre></div><div><h3>Insertion sort (OCR reference language)</h3><pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre></div></div>"
