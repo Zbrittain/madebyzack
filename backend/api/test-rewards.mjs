@@ -29,6 +29,7 @@ assert.ok(!R.owns(rec, "top", "circuit"));                       // needs the By
 assert.throws(() => R.cleanLook(rec, { top: "circuit" }), /not_owned/);
 assert.equal(R.cleanLook(rec, { hair: "braids", topC: 3, feat: ["aid", "aid", "x"] }).feat.join(), "aid");
 assert.throws(() => R.cleanLook(rec, { topC: 99 }));
+const moved = R.cleanLook(rec, { hair: "hijab" }); assert.equal(moved.hair, "short"); assert.equal(moved.hat, "hijab");
 assert.throws(() => R.buy(rec, "hat", "crown"), /not_enough_xp/);
 R.buy(rec, "hat", "cap"); assert.ok(R.owns(rec, "hat", "cap")); assert.equal(rec.spent, 60);
 

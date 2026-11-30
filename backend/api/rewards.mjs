@@ -130,6 +130,7 @@ export function checkBadges(rec, ms = Date.now()) {
 export function cleanLook(rec, look) {
   if (!look || typeof look !== "object") throw new RewardProblem(400, "bad_request");
   const out = {};
+  if (look.hair === "hijab") { look = { ...look, hair: "short", hat: "hijab" }; }   // older looks: the hijab moved from hair to head coverings
   for (const key of Object.keys(CAT.items)) {
     const v = look[key] === undefined ? CAT.start[key] : look[key];
     if (typeof v !== "string" || !itemDef(key, v)) throw new RewardProblem(400, "bad_request");

@@ -4,11 +4,11 @@
     "eyes": [["bright", "Bright", 0], ["round", "Round", 0], ["happy", "Happy", 0], ["calm", "Calm", 0]],
     "mouth": [["smile", "Smile", 0], ["big", "Big smile", 0], ["calm", "Calm", 0], ["oh", "Oh!", 0]],
     "glasses": [["none", "None", 0], ["round", "Round", 0], ["square", "Square", 0], ["gold", "Gold glasses", 0, "kb"]],
-    "hair": [["short", "Short", 0], ["spiky", "Spiky", 0], ["curly", "Curly", 0], ["buzz", "Buzz cut", 0], ["long", "Long", 0], ["pony", "Ponytail", 0], ["bun", "Bun", 0], ["braids", "Braids", 0], ["hijab", "Hijab", 0]],
+    "hair": [["short", "Short", 0], ["spiky", "Spiky", 0], ["curly", "Curly", 0], ["buzz", "Buzz cut", 0], ["long", "Long", 0], ["pony", "Ponytail", 0], ["bun", "Bun", 0], ["braids", "Braids", 0]],
     "top": [["tee", "T-shirt", 0], ["stripy", "Stripy tee", 0], ["hoodie", "Hoodie", 0], ["jumper", "Jumper", 0], ["shirt", "Shirt and tie", 0], ["blazer", "Blazer", 0], ["jacket", "Zip jacket", 0], ["football", "Football kit", 60], ["lab", "Lab coat", 180], ["cape", "Hero cape", 220], ["circuit", "Circuit tee", 0, "byte"], ["gatetee", "Logic gate tee", 0, "and"], ["goldcape", "Golden cape", 0, "mb"]],
     "bottom": [["trousers", "Trousers", 0], ["shorts", "Shorts", 0], ["skirt", "Skirt", 0]],
     "shoes": [["trainers", "Trainers", 0], ["school", "School shoes", 0], ["boots", "Boots", 0]],
-    "hat": [["none", "No hat", 0], ["beanie", "Beanie", 0], ["cap", "Cap", 60], ["grad", "Grad cap", 220], ["wizard", "Wizard hat", 300], ["crown", "Crown", 350], ["flame", "Flame hat", 0, "while"], ["diamond", "Diamond crown", 0, "gb"]],
+    "hat": [["none", "None", 0], ["hijab", "Hijab", 0], ["beanie", "Beanie", 0], ["cap", "Cap", 60], ["grad", "Grad cap", 220], ["wizard", "Wizard hat", 300], ["crown", "Crown", 350], ["flame", "Flame hat", 0, "while"], ["diamond", "Diamond crown", 0, "gb"]],
     "gadget": [["none", "None", 0], ["shades", "Sunglasses", 90], ["phones", "Headphones", 140], ["visor", "Pixel visor", 160], ["halo", "Infinity halo", 0, "inf"]],
     "pet": [["none", "No pet", 0], ["blob", "Blob", 150], ["bug", "Bug", 180, "zero"], ["frog", "Frog", 200], ["cat", "Cat", 250], ["owl", "Owl", 300], ["bot", "Bitbot", 400]]
   },

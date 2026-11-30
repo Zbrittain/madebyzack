@@ -8,19 +8,23 @@
   var user = A.load("mbz-user"), signed = !!(user && A.load("mbz-session"));
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   var look = Object.assign(clone(A.START), clone((user && user.look) || {}));
+  if (look.hair === "hijab") { look.hair = "short"; look.hat = "hijab"; }   // the hijab moved to head coverings
   var saved = clone(look), step = 0, zoomOut = false, busy = false;
   var P = A.pal;
   var STEPS = [
-    { k: "face", name: "Face", intro: "Start with your face. Everything here is free.", view: "head", groups: [
+    { k: "head", name: "Head", intro: "Your face and hair. Everything here is free.", view: "head", groups: [
       ["Skin tone", "skin", "sw", P.skin], ["Eyes", "eyes", "tile", "eyes"], ["Mouth", "mouth", "tile", "mouth"],
+      ["Hair style", "hair", "tile", "head"], ["Hair colour", "hairC", "sw", P.hairC],
       ["Glasses", "glasses", "tile", "eyes"], ["Extras (pick any)", "feat", "multi", "head"]] },
-    { k: "hair", name: "Hair", intro: "Pick a style and a colour. All free.", view: "head", groups: [["Hair style", "hair", "tile", "head"], ["Hair colour", "hairC", "sw", P.hairC]] },
-    { k: "clothes", name: "Clothes", intro: "Every colour here goes with every other, so you can't get it wrong.", view: "full", groups: [
+    { k: "body", name: "Body", intro: "Your clothes. Every colour goes with every other, so you can't get it wrong.", view: "full", groups: [
       ["Top", "top", "tile", "body"], ["Top colour", "topC", "sw", P.topC], ["Bottoms", "bottom", "tile", "legs"], ["Bottoms colour", "botC", "sw", P.botC],
       ["Shoes", "shoes", "tile", "legs"], ["Shoe colour", "shoeC", "sw", P.shoeC]] },
-    { k: "extras", name: "Extras", intro: "Hats and gadgets. Spend your XP here.", view: "full", groups: [["Hats", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Extras colour", "accC", "sw", P.accC]] },
-    { k: "pets", name: "Pets", intro: "A pet to keep you company.", view: "full", groups: [["Pets", "pet", "tile", "pet"]] }
+    { k: "acc", name: "Accessories", intro: "Hats, gadgets and pets you own. Get more in the Extras shop below.", view: "full", groups: [
+      ["Hats and head coverings", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Pet", "pet", "tile", "pet"], ["Accessory colour (hats, head coverings, gadgets)", "accC", "sw", P.accC]] }
   ];
+  // XP items live in the Extras shop until they are bought
+  var SHOP = [["Clothes", "top", "body"], ["Hats", "hat", "head"], ["Gadgets", "gadget", "head"], ["Pets", "pet", "pet"]];
+  function inSteps(key, it) { return !(it[2] > 0) || owns(key, it[0]); }
   var FEATS = { freckles: "Freckles", cheeks: "Rosy cheeks", aid: "Hearing aid" };
   var ICON = {
     shuffle: '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
@@ -57,18 +61,19 @@
 
   // ---- the page frame --------------------------------------------------------------
   root.innerHTML =
-    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Start with your face, then pick your clothes. Earn XP by learning and spend it on extras and pets.</p></div>' +
+    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Start with your head, then your body and accessories. Earn XP by learning and spend it in the Extras shop.</p>' +
+    '<p class="cc-jump"><a href="#extras">Extras shop</a><a href="#badges">Your badges</a></p></div>' +
     '<div class="cc-xp" id="cc-xpbox"><span class="cc-coin">XP</span><span><b id="cc-xp">0</b> XP to spend</span></div></div>' +
     '<div class="cc-note" id="cc-signin" hidden>You can try everything here, but you need to <a href="/account/">sign in</a> to save your character and earn XP.</div>' +
     '<div class="cc-gift" id="cc-gift" hidden>' + ico("gift") + '<div><b id="cc-gift-t"></b><div class="muted">Your teacher sent you something.</div></div><button type="button" class="btn" id="cc-open">Open it</button></div>' +
     '<div class="cc-main"><section class="cc-card cc-stagecard" aria-label="Your character">' +
     '<div class="cc-stage"><svg id="cc-big" role="img" aria-label="Your character" shape-rendering="crispEdges"></svg></div>' +
     '<p class="cc-zoomnote" id="cc-zoomnote"></p><p class="cc-nick" id="cc-nick"></p>' +
-    '<div class="cc-btns"><button type="button" class="btn ghost" id="cc-rand">' + ico("shuffle") + 'Surprise me</button>' +
-    '<button type="button" class="btn ghost" id="cc-zoom">' + ico("zoom") + '<span>Whole body</span></button></div>' +
+    '<div class="cc-btns"><button type="button" class="btn ghost" id="cc-zoom">' + ico("zoom") + '<span>Whole body</span></button></div>' +
     '<div class="cc-tryon" id="cc-tryon" hidden></div><p class="cc-msg" id="cc-msg" role="status"></p></section>' +
     '<section class="cc-card" aria-label="Steps"><nav class="cc-steps" id="cc-steps" aria-label="Steps"></nav><div id="cc-panel"></div>' +
     '<div class="cc-stepnav"><button type="button" class="btn ghost" id="cc-back">Back</button><button type="button" class="btn" id="cc-next">Next</button></div></section></div>' +
+    '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your XP here. Tap something to try it on, then buy it. Once it\'s yours it shows in Accessories (or Body for clothes).</p><div id="cc-shop"></div></section>' +
     '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for XP goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
     '<section class="cc-card"><h2>Ways to earn XP</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">XP is only ever spent, never lost. Nobody else sees how much XP you have.</p></section>' +
     '<section class="cc-card" id="cc-teacher" hidden><h2>Give a student a badge</h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
@@ -124,7 +129,8 @@
     return '<span class="cc-price"><i></i>' + p + " XP</span>";
   }
   function renderPanel() {
-    var S = STEPS[step], h = '<div class="cc-stephead"><h2>' + (step + 1) + ". " + S.name + "</h2><p>" + S.intro + "</p></div>";
+    var S = STEPS[step], h = '<div class="cc-stephead"><div><h2>' + (step + 1) + ". " + S.name + "</h2><p>" + S.intro + "</p></div>" +
+      '<button type="button" class="btn ghost" id="cc-rand">' + ico("shuffle") + "Surprise me</button></div>";
     var clean = (S.view === "head" || S.k === "pets") ? { hat: "none", gadget: "none" } : {};
     S.groups.forEach(function (g) {
       var label = g[0], key = g[1], kind = g[2], extra = g[3];
@@ -134,7 +140,7 @@
           return '<button type="button" class="cc-sw" style="background:' + c + '" aria-label="' + label + " " + (i + 1) + '" aria-pressed="' + (look[key] === i) + '" data-k="' + key + '" data-v="' + i + '"></button>';
         }).join("") + "</div>";
       } else {
-        var list = kind === "multi" ? CAT.feats.map(function (f) { return [f, FEATS[f] || f, 0]; }) : CAT.items[key];
+        var list = kind === "multi" ? CAT.feats.map(function (f) { return [f, FEATS[f] || f, 0]; }) : CAT.items[key].filter(function (it) { return inSteps(key, it); });
         h += '<div class="cc-tiles">' + list.map(function (it) {
           var id = it[0], on = kind === "multi" ? look.feat.indexOf(id) >= 0 : look[key] === id;
           var s = Object.assign({}, look, clean); s[key] = kind === "multi" ? [id] : id;
@@ -146,6 +152,7 @@
       h += "</div>";
     });
     $("cc-panel").innerHTML = h;
+    $("cc-rand").onclick = surprise;
     $("cc-panel").querySelectorAll("[data-k]").forEach(function (b) {
       b.onclick = function () {
         var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
@@ -155,7 +162,25 @@
       };
     });
   }
-  function all() { renderStage(); renderPanel(); }
+  function renderShop() {
+    var h = "";
+    SHOP.forEach(function (g) {
+      var key = g[1], list = CAT.items[key].filter(function (it) { return it[2] > 0; });
+      h += '<div class="cc-group"><h3>' + g[0] + '</h3><div class="cc-tiles">' + list.map(function (it) {
+        var s = Object.assign({}, look); s[key] = it[0]; if (key !== "hat") s.hat = "none"; if (key !== "gadget") s.gadget = "none";
+        return '<button type="button" class="cc-tile" aria-pressed="' + (look[key] === it[0]) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
+          A.svg(A.CROP[g[2]], s) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], owns(key, it[0])) + "</button>";
+      }).join("") + "</div></div>";
+    });
+    $("cc-shop").innerHTML = h;
+    $("cc-shop").querySelectorAll("[data-sk]").forEach(function (b) {
+      b.onclick = function () {
+        look[b.getAttribute("data-sk")] = b.getAttribute("data-v"); zoomOut = true; all();
+        if (window.innerWidth < 820) $("cc-big").scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    });
+  }
+  function all() { renderStage(); renderPanel(); renderShop(); }
   function go(i) { step = Math.max(0, Math.min(STEPS.length - 1, i)); zoomOut = false; renderSteps(); all(); }
   $("cc-zoom").onclick = function () { zoomOut = !zoomOut; renderStage(); };
   $("cc-back").onclick = function () { go(step - 1); };
@@ -170,7 +195,7 @@
       user = r.user; saved = clone(look); say("Saved! This is how you look around the site now."); renderBadges();
     }, function () { busy = false; say(apiError({})); });
   };
-  $("cc-rand").onclick = function () {
+  function surprise() {
     var S = STEPS[step];
     S.groups.forEach(function (g) {
       var key = g[1], kind = g[2];
@@ -179,7 +204,7 @@
       else { var mine = CAT.items[key].filter(function (x) { return owns(key, x[0]); }); look[key] = mine[Math.floor(Math.random() * mine.length)][0]; }
     });
     all(); say("A new " + S.name.toLowerCase() + ", using things you already have.");
-  };
+  }
 
   // ---- badges ----------------------------------------------------------------------------
   function badgeSVG(b, locked) {

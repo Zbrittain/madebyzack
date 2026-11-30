@@ -29,12 +29,12 @@
    G=Array.from({length:H},()=>Array(W).fill(null));
    const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC], tc=TOPC[s.topC], bc=BOTC[s.botC], shc=SHOEC[s.shoeC], ac=TOPC[s.accC];
    const con=s.top==="goldcape"?"#e6b23c":(s.topC===4?TOPC[1]:TOPC[4]); // contrast for ties, badges, numbers
-   const hij=s.hair==="hijab", t=s.top==="goldcape"?"cape":(s.top==="circuit"||s.top==="gatetee")?"tee":s.top;
+   const hij=s.hat==="hijab", t=s.top==="goldcape"?"cape":(s.top==="circuit"||s.top==="gatetee")?"tee":s.top;
    /* back layers */
    if(t==="cape") rows([[19,19,9,22],[20,30,8,23]],shade(con,-25));
-   if(s.hair==="long") rows([[3,24,6,25]],hc);
-   if(s.hair==="pony") rows([[4,6,24,27],[7,17,26,28]],hc);
-   if(hij) rows([[0,0,11,20],[1,1,9,22],[2,2,7,24],[3,17,6,25]],hc);
+   if(s.hair==="long"&&!hij) rows([[3,24,6,25]],hc);
+   if(s.hair==="pony"&&!hij) rows([[4,6,24,27],[7,17,26,28]],hc);
+   if(hij) rows([[0,0,11,20],[1,1,9,22],[2,2,7,24],[3,17,6,25]],ac);
    /* legs and shoes */
    if(s.bottom==="trousers"){rect(11,27,4,3,bc);rect(17,27,4,3,bc);rect(15,27,2,1,bc)}
    if(s.bottom==="shorts"){rect(11,27,10,2,bc);rect(15,28,2,1,null);rect(11,29,4,1,sk);rect(17,29,4,1,sk);G[28+OFF][15]=null;G[28+OFF][16]=null}
@@ -91,7 +91,7 @@
    if(s.mouth==="oh")rect(15,14,2,2,D);
    /* front hair */
    const hl=shade(hc,45);
-   if(hij){rows([[1,3,8,23],[4,5,7,9],[4,5,22,24],[6,17,6,8],[6,17,23,25]],hc);pts([[10,2],[11,1],[21,3],[7,12],[24,14]],shade(hc,-28))}
+   if(hij){rows([[1,3,8,23],[4,5,7,9],[4,5,22,24],[6,17,6,8],[6,17,23,25]],ac);pts([[10,2],[11,1],[21,3],[7,12],[24,14]],shade(ac,-28))}
    else ({
     short:()=>{rows(SHORT,hc);pts([[12,2],[13,2]],hl)},
     spiky:()=>{rows([[0,0,10,10],[0,0,14,14],[0,0,18,18],[0,0,22,22],[1,1,9,11],[1,1,13,15],[1,1,17,19],[1,1,21,23],[2,5,7,24],[6,8,7,8],[6,8,23,24],[6,6,12,12],[6,6,17,17]],hc);pts([[12,3],[13,3]],hl)},
@@ -140,7 +140,7 @@
   
 
   var START = { skin: 2, eyes: "bright", mouth: "smile", feat: [], glasses: "none", hair: "short", hairC: 2, top: "hoodie", topC: 0, bottom: "trousers", botC: 0, shoes: "trainers", shoeC: 0, hat: "none", gadget: "none", accC: 5, pet: "none" };
-  function drawLook(look) { var s = Object.assign({}, START, look || {}); if (!Array.isArray(s.feat)) s.feat = []; return draw(s); }
+  function drawLook(look) { var s = Object.assign({}, START, look || {}); if (s.hair === "hijab") { s.hair = "short"; s.hat = "hijab"; } if (!Array.isArray(s.feat)) s.feat = []; return draw(s); }
   function svg(view, look, cls) { return '<svg viewBox="' + view + '" shape-rendering="crispEdges" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + ">" + drawLook(look) + "</svg>"; }
 
   // ---- talking to the sign-in API -----------------------------------------------
