@@ -33,7 +33,7 @@ const tok = r.token, nick = r.user.nick;
 // Only the scrambled id, nickname and expiry are stored; no email, name or Google number
 assert.equal(store.size, 1);
 const [item] = store.values();
-assert.deepEqual(Object.keys(item).sort(), ["expires", "nick", "uid"]);
+assert.deepEqual(Object.keys(item).sort(), ["badges", "day", "expires", "nick", "streak", "uid"]);   // day + streak + badges: see rewards.mjs
 assert.ok(!JSON.stringify(item).includes("1234567890") && !JSON.stringify(item).includes("kid@school"));
 // Same account again: same record, not new
 r = await call("POST", "/login", { provider: "google", id_token: google(), nonce: "n1" });

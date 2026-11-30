@@ -435,6 +435,9 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
         acur = ' aria-current="page"' if nav == "account" else ""
         acc_btn = f'<a class="tool acctool" id="acctool" href="/account/"{acur}>{svg("user")}<span class="lbl">Sign in</span></a>' if AUTH.get("api") else ""
         acc_js = f'\n<script src="/assets/account.js?v={BUILD}"></script>'
+        if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
+            acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
+                       f'\n<script src="/assets/avatar.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>')
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -764,6 +767,25 @@ def build_account():
                             desc="Sign in to MadeByZack. No name or email is kept."))
 
 
+CATALOG = json.load(open(os.path.join(ROOT, "backend", "api", "catalog.json"), encoding="utf-8"))
+BADGE_NAMES = json.dumps({b["id"]: b["name"] for b in CATALOG["badges"]}, ensure_ascii=False, separators=(",", ":"))
+
+
+def build_character():
+    """/character/: make your pixel character, spend XP, see badges (assets/character.js).
+    Items, prices and badges come from backend/api/catalog.json, which the API also uses."""
+    cat = json.dumps({k: CATALOG[k] for k in ("items", "feats", "xp", "topics", "badges")}, ensure_ascii=False, separators=(",", ":"))
+    for t in DATA["topics"]:   # the badge for each topic must list that topic's pages
+        want = [st["code"] for st in t["subtopics"]]
+        if CATALOG["topics"].get(t["code"]) != want:
+            print(f'WARNING: backend/api/catalog.json "topics" {t["code"]} should be {want}')
+    head = f'\n<link rel="stylesheet" href="/assets/character.css?v={BUILD}">'
+    body = f"""<div id="cc" class="cc"><p>Loading your character...</p></div>
+<script>window.MBZ_CAT={cat}</script><script src="/assets/character.js?v={BUILD}" defer></script>"""
+    write("/character/", page("Your character", body, [("Home", "/"), ("Your character", None)], nav="account", head=head, main_cls="playwide",
+                              desc="Make your pixel character, earn XP and collect badges."))
+
+
 def build_privacy():
     """Privacy notice (also the privacy policy link Google asks for)."""
     body = """<h1>Privacy</h1>
@@ -774,6 +796,7 @@ def build_privacy():
 <ul>
 <li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
+<li><b>Your character and progress.</b> How your pixel character looks, your XP, your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
 <li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
@@ -841,6 +864,8 @@ def main():
         build_subtopic(i, t, st)
     build_redirects()
     build_account()
+    if AUTH.get("api"):
+        build_character()
     build_privacy()
     build_search()
     build_games()

@@ -1,0 +1,84 @@
+// Local test: node backend/api/test-rewards.mjs  (no AWS needed)
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+process.env.GOOGLE_CLIENT_ID = "g-client";
+process.env.TEACHER_EMAILS = "teach@school.org";
+const api = await import("./index.mjs");
+const R = await import("./rewards.mjs");
+
+// ---- rules on their own ----
+const day = (s) => Date.parse(s + "T10:00:00Z");
+let rec = {};
+assert.equal(R.touchDay(rec, day("2026-01-05")), 0); assert.equal(rec.streak, 1);
+R.touchDay(rec, day("2026-01-06")); assert.equal(R.touchDay(rec, day("2026-01-07")), 15); assert.equal(rec.streak, 3);
+assert.equal(R.touchDay(rec, day("2026-01-07")), 0);            // same day again: nothing
+R.touchDay(rec, day("2026-01-20")); assert.equal(rec.streak, 1); assert.equal(rec.reboot, 1);
+assert.equal(R.award(rec, { kind: "page", ref: "1.1.1" }), 10);
+assert.equal(R.award(rec, { kind: "page", ref: "1.1.1" }), 0);  // once per page
+assert.throws(() => R.award(rec, { kind: "page", ref: "9.9.9" }));
+let exam = 0; for (let i = 0; i < 30; i++) exam += R.award(rec, { kind: "exam", ref: "1.1.1#" + i }, day("2026-01-20"));
+assert.equal(exam, 40);                                          // daily cap
+let game = 0; for (let i = 0; i < 5; i++) game += R.award(rec, { kind: "game", right: 12, total: 12, win: true }, day("2026-01-20"));
+assert.equal(game, 75); assert.equal(rec.perfect, 1); assert.equal(rec.teamwin, 1);
+R.award(rec, { kind: "secret", ref: "404" });
+const fresh = R.checkBadges(rec);
+for (const b of ["bit", "nibble", "reboot", "hello", "exam", "squash", "zero", "team", "404"]) assert.ok(fresh.includes(b), b);
+assert.ok(!fresh.includes("cpu") && !fresh.includes("star"));
+assert.ok(R.owns(rec, "pet", "bug"));                            // Zero Bugs unlocks the Bug pet
+assert.ok(!R.owns(rec, "top", "circuit"));                       // needs the Byte badge
+assert.throws(() => R.cleanLook(rec, { top: "circuit" }), /not_owned/);
+assert.equal(R.cleanLook(rec, { hair: "braids", topC: 3, feat: ["aid", "aid", "x"] }).feat.join(), "aid");
+assert.throws(() => R.cleanLook(rec, { topC: 99 }));
+assert.throws(() => R.buy(rec, "hat", "crown"), /not_enough_xp/);
+R.buy(rec, "hat", "cap"); assert.ok(R.owns(rec, "hat", "cap")); assert.equal(rec.spent, 60);
+
+// ---- through the API ----
+const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+const jwk = { ...publicKey.export({ format: "jwk" }), kid: "k1", alg: "RS256", use: "sig" };
+const sign = (claims) => {
+  const h = Buffer.from(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT" })).toString("base64url");
+  const p = Buffer.from(JSON.stringify(claims)).toString("base64url");
+  return `${h}.${p}.` + crypto.sign("RSA-SHA256", Buffer.from(`${h}.${p}`), privateKey).toString("base64url");
+};
+const t = Math.floor(Date.now() / 1000);
+const store = new Map();
+const handler = api.makeHandler({
+  keys: async () => api.deriveKeys("test-secret"),
+  fetchJson: async () => ({ keys: [jwk] }),
+  db: { get: async (u) => store.get(u) && structuredClone(store.get(u)), put: async (i) => store.set(i.uid, structuredClone(i)), remove: async (u) => store.delete(u),
+        findByNick: async (n) => [...store.values()].filter((i) => i.nick === n).map((i) => structuredClone(i)) },
+});
+const call = async (method, path, body, token) => {
+  const r = await handler({ requestContext: { http: { method } }, rawPath: path, body: body && JSON.stringify(body), headers: token ? { authorization: "Bearer " + token } : {} });
+  return { status: r.statusCode, ...JSON.parse(r.body) };
+};
+const login = (sub, extra = {}) => call("POST", "/login", { provider: "google", nonce: "n1", id_token: sign({ iss: "https://accounts.google.com", aud: "g-client", sub, exp: t + 600, iat: t, nonce: "n1", ...extra }), ...extra.body });
+
+let r = await login("student1");
+assert.equal(r.status, 200); assert.ok(r.badges.includes("hello")); assert.equal(r.user.xp, 0);
+const stu = r.token, stuNick = r.user.nick;
+r = await call("POST", "/xp", { kind: "page", ref: "1.1.1" }, stu);
+assert.equal(r.gained, 10); assert.equal(r.user.xp, 10); assert.deepEqual(r.user.progress.pages, ["1.1.1"]);
+r = await call("POST", "/xp", { kind: "nope" }, stu); assert.equal(r.status, 400);
+r = await call("POST", "/look", { look: { hair: "bun", topC: 2 } }, stu);
+assert.equal(r.status, 200); assert.equal(r.user.look.hair, "bun"); assert.ok(r.badges.includes("rgb"));
+r = await call("POST", "/look", { look: { hat: "crown" } }, stu); assert.equal(r.status, 403);
+r = await call("POST", "/buy", { key: "hat", id: "cap" }, stu); assert.equal(r.status, 403);   // only 10 XP
+r = await call("POST", "/pin", { badge: "hello" }, stu); assert.equal(r.user.pin, "hello");
+r = await call("POST", "/pin", { badge: "gb" }, stu); assert.equal(r.status, 400);
+r = await call("POST", "/xp", { kind: "page", ref: "1.1.1" }); assert.equal(r.status, 401);
+
+// Teacher gives a badge by nickname; the student opens it
+r = await call("POST", "/gift", { nick: stuNick, badge: "star" }, stu); assert.equal(r.status, 403);   // students can't
+r = await login("teacher1", { email: "teach@school.org", email_verified: true, body: { teacher: true } });
+const tch = r.token;
+r = await call("POST", "/gift", { nick: "Nobody Here 10", badge: "star" }, tch); assert.equal(r.status, 404);
+r = await call("POST", "/gift", { nick: stuNick, badge: "gb" }, tch); assert.equal(r.status, 400);
+r = await call("POST", "/gift", { nick: "  " + stuNick + " ", badge: "star" }, tch); assert.equal(r.given, true);
+r = await call("GET", "/me", null, stu); assert.deepEqual(r.user.gifts, ["star"]);
+r = await call("POST", "/gifts/open", {}, stu);
+assert.deepEqual(r.opened, ["star"]); assert.ok(r.user.badges.includes("star")); assert.equal(r.user.xp, 35); assert.deepEqual(r.user.gifts, []);
+// Nothing personal is stored
+const saved = [...store.values()].find((i) => i.nick === stuNick);
+assert.ok(!JSON.stringify(saved).includes("student1"));
+console.log("All rewards tests passed");
