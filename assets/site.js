@@ -2728,3 +2728,26 @@ function mbzStepWire(box, draw) {
     draw();
   });
 })();
+
+// Access rights: <div class="sim" data-access data-users="A|B|C" data-items="Thing:rw|r|-;Other:-|rw|rw">.
+// Pick a user to see what they can do with each item: rw = open and change, r = open only, - = no access.
+(function () {
+  var SAY = { rw: ["ok", "Can open and change"], r: ["ro", "Can open, but not change"], "-": ["no", "No access"] };
+  document.querySelectorAll("[data-access]").forEach(function (box, n) {
+    var users = box.getAttribute("data-users").split("|");
+    var items = box.getAttribute("data-items").split(";").map(function (s) { var p = s.split(":"); return [p[0], p[1].split("|")]; });
+    box.innerHTML = '<div class="seg acuser" role="radiogroup" aria-label="User">' + users.map(function (u, i) {
+      return '<label><input type="radio" name="acu' + n + '" value="' + i + '"' + (i ? "" : " checked") + "><span>" + u + "</span></label>";
+    }).join("") + '</div><ul class="aclist" aria-live="polite"></ul>';
+    var list = box.querySelector(".aclist");
+    function draw() {
+      var u = +box.querySelector(".acuser input:checked").value;
+      list.innerHTML = items.map(function (it) {
+        var s = SAY[it[1][u]] || SAY["-"];
+        return '<li class="ac' + s[0] + '"><span class="acdot" aria-hidden="true"></span><span><b>' + it[0] + "</b><span>" + s[1] + "</span></span></li>";
+      }).join("");
+    }
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
