@@ -47,7 +47,10 @@
     "The MDR holds the <b>data or instruction</b> that has been fetched from, or is about to be written to, memory."
    ],
    "guide": "1 mark for the MAR, 1 mark for the MDR.",
-   "hint": "One of them holds <b>where</b> in memory, the other holds <b>what</b> is there."
+   "hint": "One of them holds <b>where</b> in memory, the other holds <b>what</b> is there.",
+   "reject": [
+    "Swapping them round. The MAR holds addresses and the MDR holds data or instructions."
+   ]
   },
   {
    "marks": 3,
@@ -60,7 +63,14 @@
     "The result is stored in the accumulator / data is read from or written to memory."
    ],
    "guide": "1 mark for each point, up to 3. For full marks, say something about both stages.",
-   "hint": "Which part decodes the instruction? Then which part does the work, and where does the result go?"
+   "hint": "Which part decodes the instruction? Then which part does the work, and where does the result go?",
+   "accept": [
+    "The control unit splits the instruction into an opcode and an operand."
+   ],
+   "reject": [
+    "\"The instruction is fetched from memory\". That is the fetch stage, not decode or execute.",
+    "\"The CPU does the instruction\" with no detail. Say what carries it out, e.g. the ALU does a calculation."
+   ]
   }
  ],
  "1.1.2": [
@@ -111,7 +121,14 @@
     "Example:<p>CPU A. It has 8 cores instead of 4, and video editing software can split its work across cores, so more instructions can be processed at the same time. CPU A also has a bigger cache (16 MB), so it has to fetch from slower RAM less often. CPU B has a higher clock speed, but that mainly helps tasks that only use one core.</p>"
    ],
    "guide": "Max 4. Accept B if well justified.",
-   "hint": "Video editing can be split into lots of parts that run at the same time. Which CPU is best at that?"
+   "hint": "Video editing can be split into lots of parts that run at the same time. Which CPU is best at that?",
+   "accept": [
+    "CPU B, if it is justified, e.g. its higher clock speed helps parts of the software that only use one core."
+   ],
+   "reject": [
+    "\"It is faster\" with no reason. Say which feature makes it faster and why.",
+    "\"8 cores is twice as fast as 4\". Not every task can be split across all the cores."
+   ]
   }
  ],
  "1.1.3": [
@@ -136,10 +153,17 @@
     "An embedded system's program is stored in ROM and rarely changes…",
     "…whereas users can install and change software on a general purpose computer.",
     "An embedded system is usually smaller / cheaper / uses less power…",
-    "…than a general purpose computer."
+    "…than a general purpose computer.",
+    "Example:<p>An embedded system does one dedicated task, such as controlling a washing machine, whereas a general purpose computer can do many different tasks. The program in an embedded system is stored in ROM and rarely changes, whereas users can install and change software on a general purpose computer.</p>"
    ],
    "guide": "For each difference: 1 mark for the embedded system, 1 mark for the general purpose computer. Max 4.",
-   "hint": "Picture a microwave and a laptop. How many jobs does each one do? Can you install new software on each one?"
+   "hint": "Picture a microwave and a laptop. How many jobs does each one do? Can you install new software on each one?",
+   "accept": [
+    "An embedded system usually has a simple interface, such as a few buttons, whereas a general purpose computer has a keyboard, mouse and screen."
+   ],
+   "reject": [
+    "A point about only one side, e.g. \"embedded systems are small\". A difference needs both sides."
+   ]
   },
   {
    "marks": 4,
@@ -150,10 +174,18 @@
     "Low power use.",
     "Cheap to manufacture.",
     "Program stored in ROM and rarely changes.",
-    "Very reliable."
+    "Very reliable.",
+    "Example:<p>Embedded systems are dedicated to one task, such as controlling the heating in a house. They are also low power, so they can run for a long time on batteries or be left on all the time without using much electricity.</p>"
    ],
    "guide": "1 mark for each characteristic, 1 mark for a description, max 4",
-   "hint": "Pick two rows from the characteristics table, such as size or number of jobs, and add a little more about each."
+   "hint": "Pick two rows from the characteristics table, such as size or number of jobs, and add a little more about each.",
+   "accept": [
+    "Often has a simple interface, e.g. a few buttons and a small display."
+   ],
+   "reject": [
+    "Naming an example, such as \"a washing machine\". The question asks for characteristics, not examples.",
+    "\"It is a small computer\" with nothing more."
+   ]
   },
   {
    "marks": 2,
@@ -191,7 +223,10 @@
     "Read only, so the instructions cannot be changed."
    ],
    "guide": "1 mark each, max 2",
-   "hint": "What does a computer need to do the moment it is switched on, before anything has been loaded into RAM?"
+   "hint": "What does a computer need to do the moment it is switched on, before anything has been loaded into RAM?",
+   "reject": [
+    "\"ROM stores the programs that are running\". That is RAM."
+   ]
   },
   {
    "marks": 4,
@@ -215,7 +250,14 @@
     "This takes time because secondary storage is slower than RAM, so there may be a delay."
    ],
    "guide": "1 mark for each point, up to 3.",
-   "hint": "Where might the browser's data be now? What has to happen before the CPU can use it again, and why is that slow?"
+   "hint": "Where might the browser's data be now? What has to happen before the CPU can use it again, and why is that slow?",
+   "accept": [
+    "The computer slows down / lags, as long as it says why (secondary storage is slower than RAM)."
+   ],
+   "reject": [
+    "\"The computer crashes\". Virtual memory is used so this does not happen.",
+    "\"The browser closes\". Its data is moved to virtual memory, not deleted."
+   ]
   },
   {
    "marks": 2,
@@ -241,7 +283,7 @@
     "Secondary storage is non-volatile, so it keeps data when the power is off."
    ],
    "guide": "1 mark for each point.",
-   "hint": "Where did the essay go when it was saved? What kind of storage keeps data without power?",
+   "hint": "Where did the essay go when the user pressed Save? What is special about that kind of storage when the power goes off?",
    "reject": [
     "\"It was saved in RAM\". RAM loses its contents when the power is off."
    ]
@@ -255,7 +297,14 @@
     "Solid state: SSD / USB memory stick / SD card."
    ],
    "guide": "1 mark for each.",
-   "hint": "Optical uses a laser, magnetic has spinning parts, and solid state has no moving parts. Name a device for each."
+   "hint": "Optical uses a laser, magnetic has spinning parts, and solid state has no moving parts. Name a device for each.",
+   "accept": [
+    "Magnetic: floppy disk."
+   ],
+   "reject": [
+    "\"Hard drive\" or \"HDD\" for solid state. A hard disk drive is magnetic. Solid state is an SSD.",
+    "\"Cloud\". The cloud is storage on someone else's servers, not a type of storage."
+   ]
   },
   {
    "marks": 4,
@@ -269,7 +318,11 @@
     "Example:<p>Solid state, such as an SD card. It has no moving parts, so it is unlikely to break if it is dropped while travelling. It is small and light, so it is easy to carry. It also has fast write speeds, so photos are saved quickly, and enough capacity to hold thousands of photos.</p>"
    ],
    "guide": "Max 4",
-   "hint": "Think about travelling outdoors: drops, carrying it around, and lots of big photo files."
+   "hint": "Think about travelling outdoors: drops, carrying it around, and lots of big photo files.",
+   "reject": [
+    "\"It is fast\" with no link to the photographer. Say why it matters, e.g. photos save quickly between shots.",
+    "A magnetic hard disk. Its moving parts could break if it is knocked while travelling."
+   ]
   },
   {
    "marks": 2,
@@ -329,7 +382,13 @@
     "÷ 1,000 = <b>20 KB</b>."
    ],
    "guide": "Accept 19.53 KB using 1,024",
-   "hint": "Width × height × colour depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
+   "hint": "Width × height × colour depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB.",
+   "accept": [
+    "A correct final answer with no working gets full marks."
+   ],
+   "reject": [
+    "160 KB. The bits were not divided by 8 to make bytes."
+   ]
   },
   {
    "marks": 3,
@@ -340,7 +399,13 @@
     "÷ 1,000 = <b>800 KB</b>."
    ],
    "guide": "Accept 781.25 KB using 1,024",
-   "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
+   "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB.",
+   "accept": [
+    "A correct final answer with no working gets full marks."
+   ],
+   "reject": [
+    "6,400 KB. The bits were not divided by 8 to make bytes."
+   ]
   },
   {
    "marks": 2,
@@ -361,7 +426,13 @@
     "Total = 3.4 GB (3,400 MB), which is less than 4 GB, so yes, they fit."
    ],
    "guide": "1 mark for each step.",
-   "hint": "Work out the photos first. Then put everything in the same unit before you add it up and compare."
+   "hint": "Work out the photos first. Then put everything in the same unit before you add it up and compare.",
+   "accept": [
+    "Working with 1,024, e.g. 900 MB = 0.88 GB, so the total is about 3.38 GB."
+   ],
+   "reject": [
+    "\"Yes\" with no working. The working gets the marks."
+   ]
   }
  ],
  "1.2.4": [
@@ -414,7 +485,13 @@
     "The answer (290) is bigger than 255 / needs 9 bits, so the extra bit is lost."
    ],
    "guide": "",
-   "hint": "Add from the right. Is there a carry out of the left-most column? What happens to it?"
+   "hint": "Add from the right. Is there a carry out of the left-most column? What happens to it?",
+   "accept": [
+    "Showing the answer as 1 00100010, with the 9th bit marked as the overflow."
+   ],
+   "reject": [
+    "\"The answer is wrong\" with no reason. Say that it needs more than 8 bits."
+   ]
   },
   {
    "marks": 2,
@@ -446,7 +523,10 @@
     "More bits per pixel, so a bigger file size."
    ],
    "guide": "",
-   "hint": "More bits per pixel gives more what? And what happens to the file?"
+   "hint": "More bits per pixel gives more what? And what happens to the file?",
+   "reject": [
+    "\"The image has more pixels\". That is resolution, not colour depth."
+   ]
   },
   {
    "marks": 3,
@@ -457,7 +537,11 @@
     "Drawback: the file is bigger / needs more storage / takes longer to download."
    ],
    "guide": "1 mark for each point.",
-   "hint": "What does the sample rate count? What does more of those do to the stored wave, and to the file?"
+   "hint": "What does the sample rate count? What does more of those do to the stored wave, and to the file?",
+   "reject": [
+    "\"It is louder\" or \"it is clearer\" with no reason. Say that more samples are taken each second.",
+    "\"The bit depth is higher\". Only the sample rate has changed."
+   ]
   }
  ],
  "1.2.5": [
@@ -511,7 +595,13 @@
     "Example:<p>An advantage is that the files are much smaller, so songs stream faster and use less mobile data, with less buffering. A disadvantage is that some sound quality is lost, and the original quality can't be got back from the compressed file.</p>"
    ],
    "guide": "For each of the advantage and the disadvantage: 1 mark for the point, 1 mark for explaining it.",
-   "hint": "For each one, make a point and then say what it means for someone listening to music."
+   "hint": "For each one, make a point and then say what it means for someone listening to music.",
+   "accept": [
+    "Advantage: the service can store more songs on its servers for less money."
+   ],
+   "reject": [
+    "\"Data is deleted\" without saying what is lost. Say that some sound quality / detail is removed."
+   ]
   }
  ],
  "1.3.1": [
@@ -531,10 +621,18 @@
     "Bandwidth: the more data that can be sent per second, the faster the network.",
     "Number of devices: more devices sharing the network means more traffic / collisions.",
     "Interference: walls or other signals can slow wireless connections.",
-    "Transmission media: e.g. fibre is faster than copper cable."
+    "Transmission media: e.g. fibre is faster than copper cable.",
+    "Example:<p>Bandwidth is the amount of data that can be sent each second, so a network with a higher bandwidth can transfer files faster. The number of devices also matters: when more devices share the network there is more traffic and more collisions, so each device gets its data more slowly.</p>"
    ],
    "guide": "1 mark for each factor, 1 for the description, max 4",
-   "hint": "Pick two from the speed simulator, such as bandwidth or the number of devices. Say how each one changes the speed."
+   "hint": "Pick two from the speed simulator, such as bandwidth or the number of devices. Say how each one changes the speed.",
+   "accept": [
+    "Latency / how far the data has to travel.",
+    "Error rate, as data with errors has to be sent again."
+   ],
+   "reject": [
+    "\"Internet speed\" on its own. Name the factor, e.g. bandwidth."
+   ]
   },
   {
    "marks": 4,
@@ -543,10 +641,15 @@
     "Wireless access point: lets wireless devices connect to the (wired) network…",
     "…by sending and receiving data using radio waves / Wi-Fi.",
     "NIC: hardware inside the laptop that lets it connect to a network…",
-    "…it has a unique MAC address / sends and receives the wireless signals."
+    "…it has a unique MAC address / sends and receives the wireless signals.",
+    "Example:<p>The wireless access point connects wireless devices, such as the laptop, to the school's wired network, sending and receiving data using radio waves. The NIC is hardware inside the laptop that lets it connect to the network. It has a unique MAC address and sends and receives the Wi-Fi signals.</p>"
    ],
    "guide": "2 marks for each: 1 mark for what it does, 1 mark for more detail.",
-   "hint": "One is part of the school's network, the other is inside the laptop. What does each one let happen?"
+   "hint": "One is part of the school's network, the other is inside the laptop. What does each one let happen?",
+   "reject": [
+    "\"The access point gives the laptop the internet\". It connects devices to the network. The router connects the network to the internet.",
+    "Just \"NIC stands for network interface card\". Say what it does."
+   ]
   },
   {
    "marks": 2,
@@ -569,7 +672,11 @@
     "Disadvantage: needs a lot of cable."
    ],
    "guide": "Max 2 advantages, max 1 disadvantage",
-   "hint": "Think of the break-the-network simulator: what happens when one cable breaks, and when the switch breaks?"
+   "hint": "Think of the break-the-network simulator: what happens when one cable breaks, and when the switch breaks?",
+   "reject": [
+    "\"It is fast\" with no reason. Say why, e.g. the switch sends data only to the device it is for.",
+    "\"It is cheap\". A star needs a lot of cable and a switch."
+   ]
   },
   {
    "marks": 4,
@@ -584,7 +691,14 @@
     "Example:<p>Students and teachers can get to their files from anywhere with an internet connection, so students can carry on with their work at home. The school also doesn't need to buy and look after its own file servers, which saves money and technician time.</p>"
    ],
    "guide": "1 mark for each benefit, 1 for the explanation, max 4",
-   "hint": "For each benefit, say what it is and then how it helps the school."
+   "hint": "For each benefit, say what it is and then how it helps the school.",
+   "accept": [
+    "Files can be shared and worked on by several people at once."
+   ],
+   "reject": [
+    "\"It is free\". Cloud storage is usually paid for, often as a subscription.",
+    "\"Files are safe\" with no reason. Say why, e.g. the provider makes backups."
+   ]
   }
  ],
  "1.3.2": [
@@ -608,7 +722,11 @@
     "d) IMAP"
    ],
    "guide": "1 mark for each.",
-   "hint": "Use the protocols table. One is for sending email, one for secure web pages, one for files, and one keeps email on the server."
+   "hint": "Use the protocols table. One is for sending email, one for secure web pages, one for files, and one keeps email on the server.",
+   "reject": [
+    "b) \"HTTP\". It is not secure.",
+    "d) \"POP\". POP downloads emails and usually removes them from the server."
+   ]
   },
   {
    "marks": 3,
@@ -633,7 +751,11 @@
     "Example:<p>Wired connections are faster and more reliable, and harder to intercept, which suits a room of desktop PCs that stay in one place. Wireless needs no cables, so it is quicker and cheaper to set up and laptops can move around, but it is slower, affected by walls and interference, and the signal must be encrypted.</p>"
    ],
    "guide": "Max 4. Must cover both.",
-   "hint": "Use the wired or wireless table: speed, security and convenience. Mention both types."
+   "hint": "Use the wired or wireless table: speed, security and convenience. Mention both types.",
+   "reject": [
+    "Points about only one type. Compare means saying something about both.",
+    "\"Wireless is slow\" with nothing more. Say why, e.g. walls and distance weaken the signal."
+   ]
   },
   {
    "marks": 3,
@@ -644,7 +766,10 @@
     "Wi-Fi has a longer range and is faster, so it suits connecting the phone to the router / internet."
    ],
    "guide": "1 mark for each point.",
-   "hint": "How far apart are the watch and the phone? How big is the watch's battery? What does the phone need to reach?"
+   "hint": "How far apart are the watch and the phone? How big is the watch's battery? What does the phone need to reach?",
+   "reject": [
+    "\"Bluetooth is faster\". Wi-Fi is faster than Bluetooth."
+   ]
   },
   {
    "marks": 2,
@@ -666,7 +791,10 @@
     "Used to trick people into giving away personal details such as passwords."
    ],
    "guide": "",
-   "hint": "Think about the fake Netflix email. Who does it pretend to be, and what does it want from you?"
+   "hint": "Think about the fake Netflix email. Who does it pretend to be, and what does it want from you?",
+   "reject": [
+    "\"A virus sent by email\". Phishing tricks people into giving away details. It doesn't need to contain malware."
+   ]
   },
   {
    "marks": 2,
@@ -676,7 +804,10 @@
     "…until the correct one is found."
    ],
    "guide": "",
-   "hint": "What does the software do, over and over, and when does it stop?"
+   "hint": "What does the software do, over and over, and when does it stop?",
+   "reject": [
+    "\"Guessing the password\" with no detail. Say that software tries every combination automatically."
+   ]
   },
   {
    "marks": 2,
@@ -737,7 +868,11 @@
     "So each person only sees what they need, protecting patient privacy / limiting damage if an account is hacked."
    ],
    "guide": "1 mark for each point.",
-   "hint": "What does each person actually need to see or change to do their job? Why limit it?"
+   "hint": "What does each person actually need to see or change to do their job? Why limit it?",
+   "reject": [
+    "\"The doctor gets full access to everything\". The doctor only needs their patients' records.",
+    "Just \"they get different levels\" without saying what each person can do."
+   ]
   },
   {
    "marks": 4,
@@ -752,7 +887,13 @@
     "Example:<p>The company could make staff use long passwords with a mix of capitals, numbers and symbols, so there are far more combinations to try and a brute-force attack would take too long. It could also lock an account after 3 wrong attempts, so the software can't keep guessing.</p>"
    ],
    "guide": "For each method: 1 mark for the method, 1 mark for how it reduces the risk.",
-   "hint": "Pick two defences from the Passwords section. For each one, say how it slows down or stops the guessing."
+   "hint": "Pick two defences from the Passwords section. For each one, say how it slows down or stops the guessing.",
+   "accept": [
+    "A CAPTCHA, so an automated program can't keep trying passwords."
+   ],
+   "reject": [
+    "\"Use a firewall\" or \"anti-malware\". These don't stop someone guessing passwords."
+   ]
   },
   {
    "marks": 2,
@@ -786,7 +927,10 @@
     "d) Peripheral management"
    ],
    "guide": "1 mark for each.",
-   "hint": "Match each one to a section of this page."
+   "hint": "Match each one to a section of this page.",
+   "reject": [
+    "d) \"Memory management\". The printer is a peripheral, so this is peripheral management."
+   ]
   },
   {
    "marks": 2,
@@ -810,7 +954,11 @@
     "Example:<p>A GUI uses windows, icons and menus, so a beginner can point and click without remembering any commands. A command line needs commands to be typed exactly, which is hard to learn, although it is faster for experts and uses less memory. So a GUI is better for someone new to computers.</p>"
    ],
    "guide": "Max 4. Mention both interfaces.",
-   "hint": "What does a beginner need? Is it easier to click a picture or to remember a command?"
+   "hint": "What does a beginner need? Is it easier to click a picture or to remember a command?",
+   "reject": [
+    "\"A GUI is better\" with no reason.",
+    "Only describing one interface. Compare needs points about both."
+   ]
   },
   {
    "marks": 3,
@@ -822,7 +970,13 @@
     "Logins can be monitored / accounts locked after failed attempts."
    ],
    "guide": "1 mark for each point, up to 3.",
-   "hint": "Think about logging in, keeping files private, and who should be allowed to install things."
+   "hint": "Think about logging in, keeping files private, and who should be allowed to install things.",
+   "accept": [
+    "Parental controls, e.g. time limits or blocked apps on a child's account."
+   ],
+   "reject": [
+    "\"It stops viruses\". That is anti-malware, not user management."
+   ]
   }
  ],
  "1.5.2": [
@@ -834,7 +988,7 @@
     "…that the operating system may not do, to keep the computer secure and running well."
    ],
    "guide": "",
-   "hint": "What \"housekeeping\" jobs keep a computer secure and running well?"
+   "hint": "Think of jobs like virus scanning, defragmenting and backing up. What do they have in common?"
   },
   {
    "marks": 2,
@@ -854,7 +1008,10 @@
     "Extra writing reduces the lifespan of the SSD."
    ],
    "guide": "",
-   "hint": "Does an SSD have a read head that moves? What does extra writing do to an SSD?"
+   "hint": "Does an SSD have a read head that moves? What does extra writing do to an SSD?",
+   "reject": [
+    "\"It would delete the data\". Defragmenting moves data around. It doesn't delete it."
+   ]
   },
   {
    "marks": 2,
@@ -886,7 +1043,11 @@
     "They changed data without permission (unauthorised modification)."
    ],
    "guide": "1 mark for the law, 1 mark for each reason.",
-   "hint": "Did the student have permission? What did they do once they were in?"
+   "hint": "Did the student have permission? What did they do once they were in?",
+   "reject": [
+    "The Data Protection Act. The student broke into the system and changed data, which is the Computer Misuse Act.",
+    "\"Hacking\" on its own. Say they gained unauthorised access."
+   ]
   },
   {
    "marks": 4,
@@ -896,10 +1057,14 @@
     "…proprietary: the source code is hidden.",
     "Open source can be changed / adapted by users…",
     "…proprietary cannot be changed.",
-    "Open source is usually free, proprietary is usually paid for."
+    "Open source is usually free, proprietary is usually paid for.",
+    "Example:<p>The source code of open source software is available for anyone to see, whereas the source code of proprietary software is kept hidden. Open source software can be changed and shared by its users, whereas proprietary software can't be changed and its licence limits how it can be copied.</p>"
    ],
    "guide": "For each difference: 1 mark for open source, 1 mark for proprietary. Max 4.",
-   "hint": "For each difference, say what open source is like, then what proprietary is like."
+   "hint": "For each difference, say what open source is like, then what proprietary is like.",
+   "reject": [
+    "\"Open source has no copyright\". It is still protected by copyright. Its licence lets people use and change it."
+   ]
   },
   {
    "marks": 8,
@@ -911,10 +1076,17 @@
     "Cultural: customers get used to serving themselves; younger people may prefer it.",
     "Environmental: machines use electricity and will become e-waste; manufacturing uses resources.",
     "Environmental: may use digital receipts, reducing paper.",
-    "A balanced conclusion."
+    "A balanced conclusion.",
+    "Example:<p><b>Ethical:</b> Fewer staffed tills means some cashiers will lose their jobs or have their hours cut, and others will need retraining for new roles, such as helping customers at the machines. Is it fair to replace people just to save money? On the other hand, lower costs could mean lower prices, and shorter queues save customers time.</p><p><b>Cultural:</b> Customers have less human contact. This matters to older or lonely people, for whom a chat at the till may be their main conversation of the day. Some people find the machines hard to use, which widens the digital divide. However, many younger customers prefer to serve themselves, and it is becoming normal.</p><p><b>Environmental:</b> The machines use electricity all day, and making them uses raw materials and energy. When they are replaced they become e-waste unless they are recycled. They could offer digital receipts, which would save paper.</p><p><b>Conclusion:</b> Overall the change helps the supermarket and many customers, but it should keep some staffed tills for people who need them, retrain staff rather than make them redundant, and recycle old machines.</p>"
    ],
    "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points.",
-   "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion."
+   "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion.",
+   "accept": [
+    "Legal points, e.g. the Data Protection Act if the machines collect data, can be credited as part of the discussion."
+   ],
+   "reject": [
+    "A list of points with no explanation stays in the bottom band, however many points there are."
+   ]
   }
  ],
  "2.1.1": [
@@ -927,7 +1099,10 @@
     "c) Algorithmic thinking"
    ],
    "guide": "1 mark for each.",
-   "hint": "Splitting up, leaving out, or putting steps in order: which principle is which?"
+   "hint": "Splitting up, leaving out, or putting steps in order: which principle is which?",
+   "reject": [
+    "a) \"Abstraction\". Splitting a problem into parts is decomposition."
+   ]
   },
   {
    "marks": 3,
@@ -937,7 +1112,13 @@
     "Kept (any one): roads, junctions, distances, speed limits, destination."
    ],
    "guide": "2 marks for removed, 1 for kept",
-   "hint": "What would a driver need to see to follow the route? What wouldn't they need?"
+   "hint": "What would a driver need to see to follow the route? What wouldn't they need?",
+   "accept": [
+    "Kept: road names, one-way streets, traffic."
+   ],
+   "reject": [
+    "Roads or junctions as removed. The driver needs these to follow the route."
+   ]
   },
   {
    "marks": 4,
@@ -948,10 +1129,15 @@
     "Different programmers can work on different parts at the same time…",
     "…so the program is finished sooner.",
     "Parts can be reused, e.g. the payment part in another program…",
-    "…which saves time."
+    "…which saves time.",
+    "Example:<p>The ticket program can be split into smaller parts, such as choosing a film, picking seats and taking payment. Each part is easier to code and can be tested on its own, so errors are easier to find. Different programmers can also work on different parts at the same time, so the program is finished sooner.</p>"
    ],
    "guide": "For each benefit: 1 mark for the benefit, 1 mark for explaining it. Max 4.",
-   "hint": "Name a few parts of a ticket website first. Then think: what is easier when the work is split up like that?"
+   "hint": "Name a few parts of a ticket website first. Then think: what is easier when the work is split up like that?",
+   "reject": [
+    "\"It makes it easier\" with no reason. Say why, e.g. each part is small enough to code and test on its own.",
+    "Benefits that are not about decomposing, e.g. \"the program runs faster\"."
+   ]
   },
   {
    "marks": 2,
@@ -974,7 +1160,10 @@
     "Output: the area."
    ],
    "guide": "1 mark for each.",
-   "hint": "The inputs are what the user enters. The process is the calculation. The output is what is shown."
+   "hint": "The inputs are what the user enters. The process is the calculation. The output is what is shown.",
+   "reject": [
+    "Putting the calculation as an input or output. Working out the area is the process."
+   ]
   },
   {
    "marks": 2,
@@ -996,7 +1185,13 @@
     "Output: <b>12</b>."
    ],
    "guide": "1 mark for each point.",
-   "hint": "Make columns for x, total and output. Check <span class=\"mono\">x < 4</span> before each time round the loop."
+   "hint": "Make columns for x, total and output. Check <span class=\"mono\">x < 4</span> before each time round the loop.",
+   "accept": [
+    "The same values in a different layout, e.g. a new row each time a value changes."
+   ],
+   "reject": [
+    "Output 20. The loop stops when x is 4, so 4 is never added."
+   ]
   },
   {
    "marks": 2,
@@ -1020,7 +1215,13 @@
     "Example:<pre class=\"code-ex\">hours = int(input(\"Hours stayed\"))\nif hours <= 2 then\n    cost = 3\nelse\n    cost = 3 + (hours - 2) * 2\nendif\nprint(\"Cost: £\" + str(cost))</pre>"
    ],
    "guide": "1 mark for each point, up to 4. Python is fine too.",
-   "hint": "Ask for the hours first. Then use if / else: one cost for 2 hours or less, a calculation for more. Test it: 5 hours should cost £9."
+   "hint": "Ask for the hours first. Then use if / else: one cost for 2 hours or less, a calculation for more. Test it: 5 hours should cost £9.",
+   "accept": [
+    "Checking hours > 2 first, as long as both costs are worked out correctly."
+   ],
+   "reject": [
+    "cost = 3 + hours * 2. This also charges £2 for the first 2 hours."
+   ]
   }
  ],
  "2.1.3": [
@@ -1032,7 +1233,10 @@
     "Binary search rules out half the list by comparing with the middle item, which only works if the items are in order / it could throw away the half that contains the item."
    ],
    "guide": "1 mark for each point.",
-   "hint": "Look at the order of the numbers. What does a binary search do after it checks the middle item?"
+   "hint": "Look at the order of the numbers. What does a binary search do after it checks the middle item?",
+   "reject": [
+    "\"The list is too short\". A binary search only works on a sorted list."
+   ]
   },
   {
    "marks": 3,
@@ -1043,7 +1247,13 @@
     "41 is found."
    ],
    "guide": "1 mark for each step.",
-   "hint": "Find the middle item (22). Is 41 bigger or smaller? Keep the half it could be in, then repeat."
+   "hint": "Find the middle item (22). Is 41 bigger or smaller? Keep the half it could be in, then repeat.",
+   "accept": [
+    "Showing index positions instead of values, e.g. the middle is at index 3."
+   ],
+   "reject": [
+    "Checking the items one by one from the start. That is a linear search."
+   ]
   },
   {
    "marks": 3,
@@ -1054,7 +1264,11 @@
     "Compare 9 and 2, swap: <b>3, 7, 2, 9</b>."
    ],
    "guide": "1 mark for each comparison.",
-   "hint": "Compare each pair from left to right: 7 and 3, then 7 and 9, then 9 and 2."
+   "hint": "Compare each pair from left to right: 7 and 3, then 7 and 9, then 9 and 2.",
+   "reject": [
+    "3, 2, 7, 9. That is the list after the second pass.",
+    "The sorted list 2, 3, 7, 9. The question asks for the first pass only."
+   ]
   },
   {
    "marks": 3,
@@ -1066,7 +1280,13 @@
     "…until there is one sorted list."
    ],
    "guide": "1 mark each, max 3",
-   "hint": "Two stages: splitting, then merging. What happens in each?"
+   "hint": "Two stages: splitting, then merging. What happens in each?",
+   "accept": [
+    "A worked example with a list, if it shows both the splitting and the merging."
+   ],
+   "reject": [
+    "Swapping pairs of neighbours. That is a bubble sort."
+   ]
   },
   {
    "marks": 2,
@@ -1115,7 +1335,10 @@
     "Iteration."
    ],
    "guide": "1 mark for each.",
-   "hint": "One runs in order, one makes decisions, and one repeats."
+   "hint": "One runs in order, one makes decisions, and one repeats.",
+   "accept": [
+    "Iteration: \"repetition\" or \"loops\"."
+   ]
   },
   {
    "marks": 2,
@@ -1163,7 +1386,13 @@
     "quantity * price: real / float (it is 7.5)"
    ],
    "guide": "1 mark for each.",
-   "hint": "Whole number or decimal? Then work out 3 × 2.5. Does the answer have a decimal part?"
+   "hint": "Whole number or decimal? Then work out 3 × 2.5. Does the answer have a decimal part?",
+   "accept": [
+    "price: \"float\" or \"decimal\"."
+   ],
+   "reject": [
+    "quantity * price: \"integer\". 3 × 2.5 = 7.5, which is not a whole number."
+   ]
   },
   {
    "marks": 2,
@@ -1199,7 +1428,10 @@
     "c) COMPUTER"
    ],
    "guide": "1 mark for each.",
-   "hint": "Count every letter for the length. The slice starts at index 0 and stops before index 3."
+   "hint": "Count every letter for the length. The slice starts at index 0 and stops before index 3.",
+   "reject": [
+    "b) \"Comp\". [0:3] stops before position 3, so only 3 characters are shown."
+   ]
   },
   {
    "marks": 3,
@@ -1247,7 +1479,11 @@
     "Example:<pre class=\"code-ex\">highest = temps[0]\nfor i = 1 to 6\n    if temps[i] &gt; highest then\n        highest = temps[i]\n    endif\nnext i\nprint(highest)</pre>"
    ],
    "guide": "1 mark for each point. Python is fine too. Just using max(temps) gets 1 mark, as it does not show the algorithm.",
-   "hint": "Keep the biggest value so far in a variable. Start it at temps[0], then check every other item against it."
+   "hint": "Keep the biggest value so far in a variable. Start it at temps[0], then check every other item against it.",
+   "accept": [
+    "Setting highest to a very low number first, e.g. -100, instead of temps[0].",
+    "Looping through all 7 items (0 to 6)."
+   ]
   },
   {
    "marks": 2,
@@ -1272,7 +1508,13 @@
     "Example:<pre class=\"code-ex\">num = random(1, 10)\nif num == 7 then\n    print(\"Lucky!\")\nelse\n    print(num)\nendif</pre>"
    ],
    "guide": "1 mark for each point. Python is fine too.",
-   "hint": "Store the random number in a variable first, so you can check it and output it."
+   "hint": "Store the random number in a variable first, so you can check it and output it.",
+   "accept": [
+    "random.randint(1, 10) in Python."
+   ],
+   "reject": [
+    "Comparing with \"7\" in quotes. The random number is an integer, so it will never equal the string \"7\"."
+   ]
   }
  ],
  "2.3.1": [
@@ -1285,10 +1527,18 @@
     "Type check…",
     "…the age must be a whole number.",
     "Presence check…",
-    "…the age box must not be left empty."
+    "…the age box must not be left empty.",
+    "Example:<p>A range check makes sure the age entered is between 11 and 18, so an age such as 40 is rejected. A type check makes sure the age is a whole number, so text such as \"twelve\" is rejected.</p>"
    ],
    "guide": "For each check: 1 mark for naming it, 1 mark for describing it. Up to 4.",
-   "hint": "For each check, name it and then say what it checks about the age."
+   "hint": "For each check, name it and then say what it checks about the age.",
+   "accept": [
+    "Length check, e.g. the age must be 1 or 2 digits long."
+   ],
+   "reject": [
+    "Verification / double entry. That checks the data was typed correctly, not that it is sensible.",
+    "Naming a check with no description."
+   ]
   },
   {
    "marks": 2,
@@ -1353,7 +1603,10 @@
     "\"abc\": Erroneous, rejected / error message."
    ],
    "guide": "1 mark for each row with both parts correct.",
-   "hint": "Is the value in the middle of 0 to 50, on the edge, outside it, or not a number at all? Then decide if it should be accepted."
+   "hint": "Is the value in the middle of 0 to 50, on the edge, outside it, or not a number at all? Then decide if it should be accepted.",
+   "reject": [
+    "75 as \"erroneous\". It is the right data type but outside the range, so it is invalid."
+   ]
   },
   {
    "marks": 4,
@@ -1365,7 +1618,14 @@
     "…so it should be &gt;=."
    ],
    "guide": "1 mark for each error, 1 mark for each fix.",
-   "hint": "One line breaks the rules of the language. For the other, try a score of exactly 40. Does it pass?"
+   "hint": "One line breaks the rules of the language. For the other, try a score of exactly 40. Does it pass?",
+   "accept": [
+    "No line numbers, as long as each error is clearly identified.",
+    "Logic fix: score > 39."
+   ],
+   "reject": [
+    "Saying the else or endif lines are wrong. Those lines are correct."
+   ]
   },
   {
    "marks": 2,
@@ -1463,10 +1723,15 @@
     "Interpreter: it stops at the line with the error…",
     "…so errors are easy to find and fix while testing.",
     "Compiler: it makes an executable file that runs quickly / without the translator…",
-    "…and the source code stays hidden from users."
+    "…and the source code stays hidden from users.",
+    "Example:<p>While the student is testing, an interpreter stops at the line where an error is, so they can find and fix errors straight away and test parts of the program quickly. When the program is finished, a compiler makes an executable file that runs quickly without a translator, and the source code stays hidden from users.</p>"
    ],
    "guide": "2 marks for the interpreter, 2 marks for the compiler.",
-   "hint": "What is most useful while you are still finding errors? What is most useful when you give the program to other people?"
+   "hint": "What is most useful while you are still finding errors? What is most useful when you give the program to other people?",
+   "reject": [
+    "\"An interpreter is faster\" on its own. An interpreted program usually runs more slowly.",
+    "Only explaining one of the two translators."
+   ]
   },
   {
    "marks": 2,
@@ -1489,16 +1754,30 @@
     "…and watch the value of total to see where it goes wrong."
    ],
    "guide": "1 mark for each point.",
-   "hint": "This is a logic error, so the program still runs. Which IDE tools let you pause and look at the variables?"
+   "hint": "This is a logic error, so the program still runs. Which IDE tools let you pause and look at the variables?",
+   "accept": [
+    "Watch window / variable watch to see the value of total."
+   ],
+   "reject": [
+    "Error messages on their own. The program runs, so there is no syntax error to show."
+   ]
   },
   {
    "marks": 2,
    "q": "Describe how the editor in an IDE helps a programmer write code.",
    "ms": [
-    "Any two: line numbers, syntax highlighting / colour coding, auto-indent, auto-complete, bracket matching."
+    "Syntax highlighting: keywords are coloured, so typing mistakes stand out.",
+    "Auto-indent: code inside loops and ifs is lined up, so the structure is easy to see.",
+    "Auto-complete: suggests the rest of a command or variable name, so there are fewer typing mistakes.",
+    "Line numbers: help the programmer find the line that an error message points to.",
+    "Bracket matching: shows which brackets pair up, so missing ones are spotted."
    ],
-   "guide": "1 mark for each, up to 2.",
-   "hint": "Think about what you see while you type: numbers down the side, colours, and code it fills in for you."
+   "guide": "Any two. 1 mark for each feature described with how it helps.",
+   "hint": "Think about what you see while you type: numbers down the side, colours, and code it fills in for you.",
+   "reject": [
+    "Naming a feature with no description, e.g. just \"auto-complete\".",
+    "The debugger or translator. These are IDE tools, but not part of the editor."
+   ]
   },
   {
    "marks": 2,

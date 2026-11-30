@@ -36,7 +36,10 @@
      "File management."
     ],
     "guide": "1 mark each, max 3",
-    "hint": "This page has a section for each function."
+    "hint": "This page has a section for each function.",
+    "reject": [
+     "Utility jobs, e.g. defragmenting or virus scanning. These are done by utility software."
+    ]
    }
   ],
   "x": ""
@@ -109,7 +112,10 @@
      "Virtual memory is used if RAM is full."
     ],
     "guide": "1 mark each, max 3",
-    "hint": "Think about RAM: where each program goes and how they are kept apart. Then think about how the CPU is shared."
+    "hint": "Think about RAM: where each program goes and how they are kept apart. Then think about how the CPU is shared.",
+    "reject": [
+     "\"It has lots of RAM\". The question asks what the operating system does."
+    ]
    }
   ],
   "x": ""
@@ -205,7 +211,10 @@
      "Setting file permissions."
     ],
     "guide": "1 mark each, max 3",
-    "hint": "Think of everything you can do to a file in a folder window."
+    "hint": "Think of everything you can do to a file in a folder window.",
+    "reject": [
+     "\"Storing files\" on its own. Say what the OS does, e.g. saves, moves or deletes them."
+    ]
    }
   ],
   "x": ""

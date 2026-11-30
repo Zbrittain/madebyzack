@@ -155,7 +155,10 @@
      "…so it can't respond to genuine users / crashes."
     ],
     "guide": "",
-    "hint": "Picture a shop doorway jammed with thousands of fake customers. What happens to the real ones?"
+    "hint": "Picture a shop doorway jammed with thousands of fake customers. What happens to the real ones?",
+    "reject": [
+     "\"It hacks into the server\". A denial of service attack overloads the server. It doesn't need to break in."
+    ]
    },
    {
     "marks": 2,
@@ -195,7 +198,10 @@
      "…e.g. passwords if the connection isn't encrypted."
     ],
     "guide": "",
-    "hint": "Who else could be on the same café Wi-Fi, and what could they capture?"
+    "hint": "Who else could be on the same café Wi-Fi, and what could they capture?",
+    "accept": [
+     "Criminals can set up fake hotspots to capture data."
+    ]
    },
    {
     "marks": 1,
@@ -236,7 +242,13 @@
      "The database runs the code, giving access to / changing data."
     ],
     "guide": "",
-    "hint": "Where does the attacker type, what do they type, and why does the database run it?"
+    "hint": "Where does the attacker type, what do they type, and why does the database run it?",
+    "accept": [
+     "An example, e.g. typing code into a login box so the database lets them in without a password."
+    ],
+    "reject": [
+     "\"Hacking the database\" with no detail of how."
+    ]
    },
    {
     "marks": 1,
@@ -309,7 +321,10 @@
      "…updates let it recognise / detect the new threats."
     ],
     "guide": "",
-    "hint": "Anti-malware compares files with a list of known malware. What happens when brand new malware appears?"
+    "hint": "Anti-malware compares files with a list of known malware. What happens when brand new malware appears?",
+    "reject": [
+     "\"To make it run faster\". Updates add details of new malware so it can be spotted."
+    ]
    },
    {
     "marks": 2,
@@ -382,12 +397,12 @@
     "marks": 2,
     "q": "Describe <b>two</b> types of access a user could be given to a file.",
     "ms": [
-     "Read only.",
-     "Read and write / edit.",
-     "No access.",
-     "Full control / delete."
+     "Read only: the user can open and view the file but not change it.",
+     "Read and write: the user can view and change the file.",
+     "No access: the user can't open the file at all.",
+     "Full control: the user can also delete the file or change who can use it."
     ],
-    "guide": "1 mark each, max 2",
+    "guide": "1 mark for each type of access described, up to 2.",
     "hint": "Think of the access table: none, read only, or read and write."
    }
   ],
@@ -418,7 +433,13 @@
      "Not a dictionary word / personal information."
     ],
     "guide": "1 mark each, max 3",
-    "hint": "Think of the password tester: length, types of character, and what to avoid."
+    "hint": "Think of the password tester: length, types of character, and what to avoid.",
+    "accept": [
+     "Use a passphrase of several random words."
+    ],
+    "reject": [
+     "\"Make it hard to guess\" with no rule."
+    ]
    }
   ],
   "x": ""
@@ -475,10 +496,18 @@
      "a) Staff training…",
      "…so users recognise fake emails and don't give away details.",
      "b) Encryption…",
-     "…so intercepted data can't be understood."
+     "…so intercepted data can't be understood.",
+     "Example:<p>a) Phishing: train staff to recognise fake emails, such as ones with spelling mistakes or links to strange websites, so they don't give away their passwords.</p><p>b) Data interception: encrypt the data, so if it is intercepted it can't be understood without the key.</p>"
     ],
     "guide": "For each threat: 1 mark for the method, 1 mark for how it helps.",
-    "hint": "For each threat, name the defence, then say how it stops that threat."
+    "hint": "For each threat, name the defence, then say how it stops that threat.",
+    "accept": [
+     "a) Spam / email filters, so phishing emails are blocked.",
+     "b) Use HTTPS or a VPN, which encrypts the data."
+    ],
+    "reject": [
+     "b) \"Firewall\". A firewall doesn't stop intercepted data being read."
+    ]
    },
    {
     "marks": 2,
