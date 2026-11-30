@@ -170,13 +170,17 @@
  "1.2.1": [
   {
    "marks": 2,
-   "q": "Explain why a computer needs primary storage.",
+   "q": "Describe what is stored in RAM while a computer is switched on.",
    "ms": [
-    "The CPU can only directly access data and instructions held in primary storage.",
-    "It holds the programs and data currently in use.",
-    "It is much faster to access than secondary storage."
+    "The operating system.",
+    "Programs / applications that are currently running.",
+    "Data / files that are currently in use."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Think about everything you have open right now, plus the software that runs the computer itself.",
+   "reject": [
+    "\"All the files on the computer\". Only what is in use is in RAM."
+   ]
   },
   {
    "marks": 2,
@@ -186,28 +190,32 @@
     "Non-volatile, so the instructions are kept when the power is off.",
     "Read only, so the instructions cannot be changed."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "What does a computer need to do the moment it is switched on, before anything has been loaded into RAM?"
   },
   {
-   "marks": 2,
-   "q": "Give <b>two</b> differences between RAM and ROM.",
+   "marks": 4,
+   "q": "State whether each statement describes RAM or ROM.<ol type=\"a\"><li>Its contents are lost when the power is turned off.</li><li>It stores the start-up (boot) instructions.</li><li>It holds the programs that are running right now.</li><li>Its contents normally can't be changed.</li></ol>",
    "ms": [
-    "RAM is volatile, ROM is non-volatile.",
-    "RAM can be read from and written to, ROM is read only.",
-    "RAM stores programs and data in use, ROM stores boot-up instructions.",
-    "RAM usually has a larger capacity."
+    "a) RAM",
+    "b) ROM",
+    "c) RAM",
+    "d) ROM"
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each.",
+   "hint": "Look back at the RAM and ROM table. Which one is volatile? Which one is read only?"
   },
   {
    "marks": 3,
-   "q": "Explain how virtual memory is used when RAM is full.",
+   "q": "A user has a web browser, a music app and a game open, and the RAM is full. Explain what may happen when the user switches back to the web browser.",
    "ms": [
-    "Part of secondary storage is used as extra memory.",
-    "Data that is not currently needed is moved out of RAM into virtual memory.",
-    "When it is needed again it is swapped back into RAM."
+    "The browser's data may have been moved to virtual memory on secondary storage.",
+    "It has to be swapped back into RAM before the CPU can use it…",
+    "…and other data may be moved out to virtual memory to make space.",
+    "This takes time because secondary storage is slower than RAM, so there may be a delay."
    ],
-   "guide": ""
+   "guide": "1 mark for each point, up to 3.",
+   "hint": "Where might the browser's data be now? What has to happen before the CPU can use it again, and why is that slow?"
   },
   {
    "marks": 2,
@@ -217,19 +225,26 @@
     "Less virtual memory is needed.",
     "So less time is spent swapping data with slower secondary storage."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "If more fits in RAM, how much moving back and forth to virtual memory is needed?",
+   "reject": [
+    "\"More RAM makes the CPU faster\". The CPU is the same; it just waits less."
+   ]
   }
  ],
  "1.2.2": [
   {
    "marks": 2,
-   "q": "Explain why computers need secondary storage.",
+   "q": "A user saves an essay and switches off their computer. Explain why the essay is still there when they switch it back on.",
    "ms": [
-    "RAM is volatile / loses its contents when power is off.",
-    "Secondary storage keeps files and programs permanently / is non-volatile.",
-    "It has a much larger capacity."
+    "It was saved to secondary storage (e.g. HDD / SSD).",
+    "Secondary storage is non-volatile, so it keeps data when the power is off."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "Where did the essay go when it was saved? What kind of storage keeps data without power?",
+   "reject": [
+    "\"It was saved in RAM\". RAM loses its contents when the power is off."
+   ]
   },
   {
    "marks": 3,
@@ -239,7 +254,8 @@
     "Magnetic: hard disk drive / magnetic tape.",
     "Solid state: SSD / USB memory stick / SD card."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Optical uses a laser, magnetic has spinning parts, and solid state has no moving parts. Name a device for each."
   },
   {
    "marks": 4,
@@ -249,41 +265,51 @@
     "Durable, with no moving parts, so less likely to break if dropped.",
     "Small and light, so it is portable.",
     "Fast read and write speeds.",
-    "Enough capacity for many photos."
+    "Enough capacity for many photos.",
+    "Example:<p>Solid state, such as an SD card. It has no moving parts, so it is unlikely to break if it is dropped while travelling. It is small and light, so it is easy to carry. It also has fast write speeds, so photos are saved quickly, and enough capacity to hold thousands of photos.</p>"
    ],
-   "guide": "Max 4"
+   "guide": "Max 4",
+   "hint": "Think about travelling outdoors: drops, carrying it around, and lots of big photo files."
   },
   {
    "marks": 2,
-   "q": "A company backs up 20 TB of data every night. Explain why magnetic storage is suitable.",
+   "q": "A band wants to sell copies of its new album on CD at its concerts. Explain why optical storage is suitable.",
    "ms": [
-    "High capacity.",
-    "Low cost per gigabyte.",
-    "It does not need to be portable."
+    "Discs are cheap to make in large numbers.",
+    "Discs are thin and light, so they are easy to carry, sell or post.",
+    "Fans can play them in CD players / the album won't need to be changed."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Think about the cost of making hundreds of copies, and how easy they are to carry and hand out."
   },
   {
    "marks": 2,
-   "q": "Give <b>two</b> disadvantages of optical storage compared to solid state storage.",
+   "q": "State <b>two</b> differences between magnetic storage and solid state storage.",
    "ms": [
-    "Lower capacity.",
-    "Slower to read and write.",
-    "Easily scratched.",
-    "Needs an optical drive to read it."
+    "Solid state has no moving parts, so it is more durable / magnetic has moving parts that can break.",
+    "Solid state is faster to read from and write to.",
+    "Magnetic is cheaper per GB.",
+    "Magnetic usually has a higher capacity for the price.",
+    "Solid state is smaller / lighter / uses less power.",
+    "Solid state can only be written to a limited number of times."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2. Each answer must compare the two types.",
+   "hint": "Think about moving parts, speed, cost per GB and size.",
+   "reject": [
+    "\"Solid state is faster\" and \"magnetic is slower\" together. That is the same difference twice."
+   ]
   }
  ],
  "1.2.3": [
   {
    "marks": 2,
-   "q": "Explain why data must be stored in binary.",
+   "q": "A student says: \"Computers store photos and music in a different way from numbers, so they don't need binary.\" Explain why the student is wrong.",
    "ms": [
-    "Computers are made of switches / transistors.",
-    "These only have two states, on and off (1 and 0)."
+    "All data, including photos and music, has to be converted into binary…",
+    "…because a computer is made of switches / transistors that only have two states, on and off (1 and 0)."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What is a computer made of? How many states can each of those parts be in?"
   },
   {
    "marks": 2,
@@ -291,7 +317,8 @@
    "ms": [
     "bit, nibble, KB, GB, TB."
    ],
-   "guide": "2 marks all correct, 1 mark with one error"
+   "guide": "2 marks all correct, 1 mark with one error",
+   "hint": "A nibble is half a byte. Then go up in steps of 1,000."
   },
   {
    "marks": 3,
@@ -301,7 +328,8 @@
     "÷ 8 = 20,000 bytes.",
     "÷ 1,000 = <b>20 KB</b>."
    ],
-   "guide": "Accept 19.53 KB using 1,024"
+   "guide": "Accept 19.53 KB using 1,024",
+   "hint": "Width × height × colour depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
   },
   {
    "marks": 3,
@@ -311,25 +339,29 @@
     "÷ 8 = 800,000 bytes.",
     "÷ 1,000 = <b>800 KB</b>."
    ],
-   "guide": "Accept 781.25 KB using 1,024"
+   "guide": "Accept 781.25 KB using 1,024",
+   "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB."
   },
   {
    "marks": 2,
-   "q": "A text file contains 2,000 characters stored using 8-bit ASCII. Calculate the file size in bytes.",
+   "q": "A text file is 4 KB in size. It is stored using 8-bit ASCII. Calculate how many characters it contains.",
    "ms": [
-    "2,000 × 8 = 16,000 bits.",
-    "÷ 8 = <b>2,000 bytes</b>."
+    "4 KB = 4,000 bytes (or 32,000 bits).",
+    "Each character is 1 byte (8 bits), so 4,000 characters."
    ],
-   "guide": ""
+   "guide": "1 mark for the working, 1 mark for the answer. Accept 4,096 using 1,024.",
+   "hint": "Work backwards: change KB into bytes. How many bytes does one ASCII character take?"
   },
   {
-   "marks": 2,
-   "q": "A memory stick has a capacity of 16 GB. Each photo is 4 MB. Calculate how many photos can be stored.",
+   "marks": 3,
+   "q": "A student wants to copy 300 photos, each 3 MB, and one 2.5 GB video onto a 4 GB USB stick. Will they all fit? Show your working.",
    "ms": [
-    "16 GB = 16,000 MB.",
-    "16,000 ÷ 4 = <b>4,000 photos</b>."
+    "300 × 3 = 900 MB.",
+    "Converts to the same unit, e.g. 900 MB = 0.9 GB (or 2.5 GB = 2,500 MB).",
+    "Total = 3.4 GB (3,400 MB), which is less than 4 GB, so yes, they fit."
    ],
-   "guide": "Accept 4,096 using 1,024"
+   "guide": "1 mark for each step.",
+   "hint": "Work out the photos first. Then put everything in the same unit before you add it up and compare."
   }
  ],
  "1.2.4": [
@@ -339,7 +371,8 @@
    "ms": [
     "150"
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits. Add up the columns with a 1."
   },
   {
    "marks": 1,
@@ -347,7 +380,11 @@
    "ms": [
     "<span class=\"mono\">01001101</span>"
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Start at 128 and work right. If the column fits, write 1 and take it away.",
+   "reject": [
+    "1001101 (it must be 8 bits)."
+   ]
   },
   {
    "marks": 1,
@@ -355,7 +392,8 @@
    "ms": [
     "63"
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "First digit × 16, then add the second digit. F is 15."
   },
   {
    "marks": 2,
@@ -364,7 +402,8 @@
     "D (for 1101)",
     "A (for 1010), giving <b>DA</b>."
    ],
-   "guide": "1 mark per correct digit"
+   "guide": "1 mark per correct digit",
+   "hint": "Split it into two nibbles: 1101 and 1010. Turn each one into a hex digit."
   },
   {
    "marks": 3,
@@ -374,7 +413,8 @@
     "An overflow error has occurred.",
     "The answer (290) is bigger than 255 / needs 9 bits, so the extra bit is lost."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Add from the right. Is there a carry out of the left-most column? What happens to it?"
   },
   {
    "marks": 2,
@@ -383,7 +423,8 @@
     "<span class=\"mono\">01010100</span>",
     "The number is multiplied by 4 (21 becomes 84)."
    ],
-   "guide": ""
+   "guide": "1 mark for the binary, 1 mark for the effect.",
+   "hint": "Move every bit 2 places left and fill the gaps with 0s. Each place left multiplies by 2."
   },
   {
    "marks": 2,
@@ -394,7 +435,8 @@
     "Including characters from other languages / alphabets / emoji.",
     "ASCII can only represent English characters."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "How many characters can ASCII represent? Will that be enough for people all around the world?"
   },
   {
    "marks": 2,
@@ -403,17 +445,19 @@
     "More colours can be represented / better image quality.",
     "More bits per pixel, so a bigger file size."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "More bits per pixel gives more what? And what happens to the file?"
   },
   {
    "marks": 3,
-   "q": "Describe how sound is converted into binary.",
+   "q": "A song is recorded twice: once at a sample rate of 8,000 Hz and once at 44,100 Hz. Explain why the second recording sounds more like the original, and give one drawback of it.",
    "ms": [
-    "The analogue sound wave is sampled.",
-    "Its amplitude is measured at regular intervals (the sample rate).",
-    "Each sample is stored as a binary number, using the bit depth."
+    "More samples are taken each second…",
+    "…so the gaps between samples are smaller / the stored wave is closer to the real sound.",
+    "Drawback: the file is bigger / needs more storage / takes longer to download."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What does the sample rate count? What does more of those do to the stored wave, and to the file?"
   }
  ],
  "1.2.5": [
@@ -426,7 +470,8 @@
     "Uses less bandwidth.",
     "Smoother streaming."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Think about storage space, and sending files over the internet."
   },
   {
    "marks": 2,
@@ -436,7 +481,11 @@
     "It removes data that people are unlikely to notice.",
     "The original file cannot be restored."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "What does lossy compression throw away, and how does it choose which data?",
+   "reject": [
+    "\"It stores the data more efficiently\". That describes lossless compression."
+   ]
   },
   {
    "marks": 2,
@@ -445,7 +494,11 @@
     "Lossless.",
     "No data is lost, so the code still works / is identical to the original."
    ],
-   "guide": ""
+   "guide": "1 mark for lossless, 1 mark for the reason.",
+   "hint": "Would it matter if one character of the code changed?",
+   "reject": [
+    "Lossy. That gets no marks, and the reason can't get a mark either."
+   ]
   },
   {
    "marks": 4,
@@ -454,9 +507,11 @@
     "Advantage: files are much smaller…",
     "…so they stream faster / use less data / less buffering.",
     "Disadvantage: some sound quality is lost…",
-    "…and the original quality cannot be restored."
+    "…and the original quality cannot be restored.",
+    "Example:<p>An advantage is that the files are much smaller, so songs stream faster and use less mobile data, with less buffering. A disadvantage is that some sound quality is lost, and the original quality can't be got back from the compressed file.</p>"
    ],
-   "guide": ""
+   "guide": "For each of the advantage and the disadvantage: 1 mark for the point, 1 mark for explaining it.",
+   "hint": "For each one, make a point and then say what it means for someone listening to music."
   }
  ],
  "1.3.1": [
