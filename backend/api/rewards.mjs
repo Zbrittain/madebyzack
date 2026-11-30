@@ -24,6 +24,7 @@ export function owns(rec, key, id) {
   const it = itemDef(key, id);
   if (!it) return false;
   const [, , price, badge] = it;
+  if (badge === "staff") return rec.role === "teacher";
   if (badge && rec.badges && rec.badges[badge]) return true;
   if (!price && !badge) return true;
   return arr(rec.owned).includes(key + ":" + id);
