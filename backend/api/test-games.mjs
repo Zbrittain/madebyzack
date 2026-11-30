@@ -145,7 +145,9 @@ console.log("All game API tests passed");
     assert.equal(r.right, true); assert.equal(r.c, qi % 4);
   }
   r = await call("S0", "/game/answer", { code: c, n: 1, choice: 0 }); assert.equal(r.error, "already_answered");
-  r = await call("S1", "/game/answer", { code: c, n: 0, choice: 3 });
+  const s1q = await call("S1", "/game/state", { code: c });
+  const s1qi = Q(6).findIndex((q) => q.q === s1q.q.q);
+  r = await call("S1", "/game/answer", { code: c, n: 0, choice: (s1qi + 1) % 4 });   // always wrong
   v = await call("T", "/game/state", { code: c });
   assert.equal(v.answered, 5); assert.equal(v.boss.zaps, 5); assert.equal(v.top[0].zaps, 5);   // 1+1+2+1
   v = await call("S1", "/game/state", { code: c }); assert.equal(v.top, undefined, "students don't see others while playing");
