@@ -26,8 +26,8 @@ import crypto from "node:crypto";
 
 export const GAME_HOURS = 12;
 const MAX_Q = 40, MAX_PLAYERS = 60;
-const THEMES = ["circuit", "space", "reef", "calm"];
 const TIMERS = [0, 20, 30, 45, 60];
+const MINUTES = [3, 5, 8, 10, 15];
 
 class GameProblem extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 const fail = (status, code) => { throw new GameProblem(status, code); };
@@ -50,13 +50,38 @@ function cleanSettings(s) {
   s = s || {};
   const timer = TIMERS.includes(Number(s.timer)) ? Number(s.timer) : 30;
   const calm = !!s.calm;
-  return { timer: calm ? 0 : timer, calm, board: calm ? false : !!s.board,
-           theme: THEMES.includes(s.theme) ? s.theme : (calm ? "calm" : "circuit"), title: str(s.title, 80) };
+  const pace = s.pace === "self" ? "self" : "teacher";
+  const minutes = MINUTES.includes(Number(s.minutes)) ? Number(s.minutes) : 8;
+  // Each game mode has its own look; calm mode swaps it for calm colours
+  return { pace, minutes, timer: calm || pace === "self" ? 0 : timer, calm, board: calm ? false : !!s.board,
+           theme: calm ? "calm" : "circuit", title: str(s.title, 80) };
 }
 
 // ---- scoring (worked out from the answers each time, so nothing drifts) -----
+// Students at their own pace: answers are kept in the order given, each as question*4 + choice.
+// Each player starts at a different place in the question list and works through it in order.
+export const selfQi = (pid, n, nq) => { let h = 0; for (const ch of pid) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h + n) % nq; };
+const isSelf = (meta) => meta.settings && meta.settings.pace === "self";
+
 export function score(meta, players) {
   const nq = meta.questions.length;
+  if (isSelf(meta)) {
+    const perQ = []; for (let i = 0; i < nq; i++) perQ.push({ answered: 0, right: 0, counts: [0, 0, 0, 0] });
+    let zaps = 0;
+    const rows = players.map((p) => {
+      let right = 0, run = 0, z = 0;
+      const n = Object.keys(p.ans || {}).length;
+      for (let i = 0; i < n; i++) {
+        const v = Number(p.ans[i]), qi = Math.floor(v / 4), ch = v % 4;
+        if (!meta.questions[qi]) continue;
+        perQ[qi].answered++; perQ[qi].counts[ch]++;
+        if (ch === meta.questions[qi].c) { perQ[qi].right++; right++; run++; z += run % 3 === 0 ? 2 : 1; } else run = 0;
+      }
+      zaps += z;
+      return { pid: p.sk.slice(2), nick: p.nick, right, zaps: z, run, n };
+    });
+    return { rows, perQ, zaps, healed: 0, hp: Math.max(0, (meta.bossMax || 1) - zaps) };
+  }
   const upto = meta.phase === "question" ? meta.qi - 1 : meta.qi;   // answers that have been shown
   const perQ = [];
   for (let i = 0; i < nq; i++) perQ.push({ answered: 0, right: 0, counts: [0, 0, 0, 0] });
@@ -78,6 +103,8 @@ export function score(meta, players) {
   return { rows, perQ, zaps, healed, hp };
 }
 export const bossMaxFor = (players, nq) => Math.max(8, Math.round(players * nq * 0.55));
+// At their own pace a student manages roughly 4 zaps a minute, so the class needs most of the time
+export const bossMaxSelf = (players, minutes) => Math.max(10, Math.round(players * minutes * 3));
 
 // ---- routes -------------------------------------------------------------------
 // deps.games: {getMeta(code), createMeta(item) (fails if code taken), updateMeta(code, fields, ifPhase, ifQi),
@@ -119,6 +146,19 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     return { ok: true, pid };
   }
 
+  if (path === "/game/answer" && isSelf(meta)) {
+    if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");
+    const ch = Number(body.choice), n = Number(body.n);
+    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
+    const p = await games.getPlayer(code, pid);
+    if (!p) fail(403, "not_joined");
+    if (n !== Object.keys(p.ans || {}).length) fail(409, "already_answered");
+    const qi = selfQi(pid, n, meta.questions.length), q = meta.questions[qi];
+    const ok = await games.setAnswer(code, pid, n, qi * 4 + ch, 0);
+    if (!ok) fail(409, "already_answered");
+    return { ok: true, right: ch === q.c, c: q.c, why: q.why };
+  }
+
   if (path === "/game/answer") {
     const qi = Number(body.qi), ch = Number(body.choice);
     if (meta.phase !== "question" || qi !== meta.qi) fail(409, "too_late");
@@ -132,12 +172,29 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     return { ok: true };
   }
 
-  if (path === "/game/state") return view(meta, await games.players(code), { isHost, pid });
+  if (path === "/game/state") {
+    const players = await games.players(code);
+    // At their own pace the game ends when time runs out or the bug is beaten
+    if (isSelf(meta) && meta.phase === "live" && (nowMs() > meta.endsAt || score(meta, players).hp <= 0)) {
+      await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
+      meta.phase = "done";
+    }
+    return view(meta, players, { isHost, pid });
+  }
 
   if (!isHost) fail(403, "host_only");
 
   if (path === "/game/next") {
     const players = await games.players(code);
+    if (isSelf(meta)) {
+      if (meta.phase === "lobby") {
+        if (!players.length) fail(409, "no_players");
+        const t = nowMs();
+        await games.updateMeta(code, { phase: "live", startAt: t, endsAt: t + meta.settings.minutes * 60000,
+                                       bossMax: bossMaxSelf(players.length, meta.settings.minutes) }, "lobby", -1);
+      } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
+      return { ok: true };
+    }
     if (meta.phase === "lobby") {
       if (!players.length) fail(409, "no_players");
       await games.updateMeta(code, { phase: "question", qi: 0, qStart: nowMs(), bossMax: bossMaxFor(players.length, meta.questions.length) }, "lobby", -1);
@@ -186,8 +243,18 @@ export function view(meta, players, { isHost, pid }) {
     boss: { max: meta.bossMax, hp: s.hp, healed: s.healed, zaps: s.zaps },
   };
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick }));
-  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick };
-  if (meta.phase === "question" || meta.phase === "reveal") {
+  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick, n: me.n };
+  if (isSelf(meta)) {
+    out.pace = "self";
+    if (meta.phase === "live") {
+      out.endsAt = meta.endsAt;
+      out.answered = s.rows.reduce((a, r) => a + r.n, 0);
+      out.right = s.rows.reduce((a, r) => a + r.right, 0);
+      if (mine) { const qi = selfQi(pid, me.n, nq), q = meta.questions[qi]; out.n = me.n; out.q = { q: q.q, a: q.a, t: q.t }; }
+      if (isHost) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).map((r) => ({ nick: r.nick, zaps: r.zaps, right: r.right, n: r.n }));
+    }
+  }
+  if (!isSelf(meta) && (meta.phase === "question" || meta.phase === "reveal")) {
     const q = meta.questions[meta.qi];
     out.q = { q: q.q, a: q.a, t: q.t };
     out.qStart = meta.qStart;
@@ -205,7 +272,11 @@ export function view(meta, players, { isHost, pid }) {
     if (isHost) out.perQ = meta.questions.map((q, i) => ({ q: q.q, t: q.t, answered: s.perQ[i].answered, right: s.perQ[i].right }));
     if (isHost || meta.settings.board) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).slice(0, isHost ? 60 : 3)
       .map((r) => ({ nick: r.nick, zaps: r.zaps, right: r.right }));
-    if (mine) out.review = meta.questions.map((q, i) => ({ q: q.q, t: q.t, a: q.a[q.c], ok: mine.ans[i] === q.c, why: q.why }))
+    if (mine && isSelf(meta)) {
+      const wrong = new Set(), got = new Set();
+      Object.values(mine.ans || {}).forEach((v) => { const qi = Math.floor(v / 4); (v % 4 === meta.questions[qi].c ? got : wrong).add(qi); });
+      out.review = [...wrong].filter((qi) => !got.has(qi)).map((qi) => { const q = meta.questions[qi]; return { q: q.q, t: q.t, a: q.a[q.c], ok: false, why: q.why }; });
+    } else if (mine) out.review = meta.questions.map((q, i) => ({ q: q.q, t: q.t, a: q.a[q.c], ok: mine.ans[i] === q.c, why: q.why }))
       .filter((r) => !r.ok);
   }
   return out;

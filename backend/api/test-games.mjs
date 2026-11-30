@@ -33,7 +33,7 @@ r = await call("S0", "/game/join", { code: code === "999999" ? "999998" : "99999
 for (let i = 0; i < 4; i++) { r = await call("S" + i, "/game/join", { code }); assert.equal(r.status, 200); }
 r = await call("S0", "/game/join", { code }); assert.equal(r.status, 200);   // joining twice is fine
 let st = await call("S0", "/game/state", { code });
-assert.equal(st.phase, "lobby"); assert.equal(st.players, 4); assert.equal(st.names.length, 4); assert.equal(st.settings.theme, "space");
+assert.equal(st.phase, "lobby"); assert.equal(st.players, 4); assert.equal(st.names.length, 4); assert.equal(st.settings.theme, "circuit");
 assert.ok(!JSON.stringify(st).includes('"S1"'), "no scrambled IDs shown to players");
 
 // Host removes one player, who can't rejoin
@@ -124,4 +124,37 @@ console.log("All game API tests passed");
     await call("T", "/game/next", { code: r1.code });
   }
   console.log("Health stays at most full: ok");
+}
+// Students at their own pace
+{
+  const { selfQi } = await import("./games.mjs");
+  const r1 = await call("T", "/game/create", { questions: Q(6), settings: { pace: "self", minutes: 5, timer: 30 } });
+  const c = r1.code;
+  let v = await call("T", "/game/state", { code: c });
+  assert.deepEqual([v.settings.pace, v.settings.minutes, v.settings.timer], ["self", 5, 0]);
+  await call("S0", "/game/join", { code: c }); await call("S1", "/game/join", { code: c });
+  r = await call("S0", "/game/answer", { code: c, n: 0, choice: 0 }); assert.equal(r.error, "too_late");   // not started
+  await call("T", "/game/next", { code: c });
+  v = await call("S0", "/game/state", { code: c });
+  assert.equal(v.phase, "live"); assert.equal(v.n, 0); assert.ok(v.q && v.q.c === undefined); assert.ok(v.endsAt > Date.now());
+  // Answer 4 in a row correctly (each player gets their own question order)
+  for (let n = 0; n < 4; n++) {
+    const st2 = await call("S0", "/game/state", { code: c });
+    const qi = Q(6).findIndex((q) => q.q === st2.q.q);
+    r = await call("S0", "/game/answer", { code: c, n, choice: qi % 4 });
+    assert.equal(r.right, true); assert.equal(r.c, qi % 4);
+  }
+  r = await call("S0", "/game/answer", { code: c, n: 1, choice: 0 }); assert.equal(r.error, "already_answered");
+  r = await call("S1", "/game/answer", { code: c, n: 0, choice: 3 });
+  v = await call("T", "/game/state", { code: c });
+  assert.equal(v.answered, 5); assert.equal(v.boss.zaps, 5); assert.equal(v.top[0].zaps, 5);   // 1+1+2+1
+  v = await call("S1", "/game/state", { code: c }); assert.equal(v.top, undefined, "students don't see others while playing");
+  // Time runs out: the game ends by itself
+  const realNow = Date.now; Date.now = () => realNow() + 6 * 60000;
+  r = await call("S0", "/game/answer", { code: c, n: 4, choice: 0 }); assert.equal(r.error, "too_late");
+  v = await call("S0", "/game/state", { code: c }); assert.equal(v.phase, "done"); assert.equal(v.me.zaps, 5);
+  Date.now = realNow;
+  v = await call("T", "/game/state", { code: c }); assert.equal(v.phase, "done"); assert.ok(v.perQ.some((q) => q.answered));
+  const s1 = await call("S1", "/game/state", { code: c }); assert.equal(s1.review.length <= 1, true);
+  console.log("Own pace games: ok");
 }
