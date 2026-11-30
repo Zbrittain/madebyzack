@@ -203,6 +203,15 @@
 
   // ---- little pop-up for XP and new badges ------------------------------------------
   var BADGE_NAMES = window.MBZ_BADGES || {};
+  // Brittcoins: the site's points. A pixel gold coin with a B.
+  var COIN = ["....oooo....", "..oowwyyoo..", ".owyddddyyo.", ".oyydyyydyo.", "oyyydyyydyyo", "oyyyddddyyyo", "oyyydyyydyyo", "oyyydyyydyyo", ".oyyddddyyo.", ".oyyyyyyyyo.", "..ooyyyyoo..", "....oooo...."];
+  var COINPAL = { o: "#b5841c", y: "#e6b23c", d: "#7a4e0c", w: "#fff3c4" };
+  var coinSVG = (function () {
+    var r = "";
+    COIN.forEach(function (row, y) { var x = 0; while (x < 12) { var c = row[x]; if (c === ".") { x++; continue; } var e = x; while (e + 1 < 12 && row[e + 1] === c) e++; r += '<rect x="' + x + '" y="' + y + '" width="' + (e - x + 1) + '" height="1" fill="' + COINPAL[c] + '"/>'; x = e + 1; } });
+    return r;
+  })();
+  function coin(cls) { return '<svg class="bcoin' + (cls ? " " + cls : "") + '" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Brittcoins">' + coinSVG + "</svg>"; }
   function toast(html) {
     var box = document.getElementById("mbz-toasts");
     if (!box) { box = document.createElement("div"); box.id = "mbz-toasts"; box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
@@ -210,7 +219,7 @@
     setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 400); }, 3800);
   }
   function announce(j) {
-    if (j.gained > 0) toast('<b class="mbz-xpd">+' + j.gained + " XP</b>");
+    if (j.gained > 0) toast('<b class="mbz-xpd">+' + j.gained + " Brittcoins</b> " + coin());
     (j.badges || []).forEach(function (id) {
       if (id === "hello") return;
       toast('<a href="/character/#badges"><b>New badge!</b> ' + (BADGE_NAMES[id] || "Open your badges to see it") + "</a>");
@@ -226,9 +235,9 @@
     el.classList.toggle("av", on);
     if (!on) { if (box) box.remove(); el.setAttribute("href", "/account/"); return; }
     el.setAttribute("href", "/character/");
-    el.title = "Your character and XP";
+    el.title = "Your character and Brittcoins";
     if (!box) { box = document.createElement("span"); box.className = "avbox"; el.appendChild(box); }
-    box.innerHTML = svg(CROP.head, u.look, "avface") + '<span class="avxp"><b>' + (u.coins != null ? u.coins : 0).toLocaleString("en-GB") + "</b> XP</span>";
+    box.innerHTML = svg(CROP.head, u.look, "avface") + '<span class="avxp">' + coin() + "<b>" + (u.coins != null ? u.coins : 0).toLocaleString("en-GB") + "</b></span>";
   }
 
   // ---- earning XP around the site -------------------------------------------------------
@@ -272,7 +281,7 @@
     if (clicks.length >= 5) { clicks = []; earn({ kind: "secret", ref: "egg" }); }
   });
 
-  window.MBZA = { draw: drawLook, svg: svg, CROP: CROP, call: call, paint: paint, toast: toast, load: load, START: START,
+  window.MBZA = { coin: coin, draw: drawLook, svg: svg, CROP: CROP, call: call, paint: paint, toast: toast, load: load, START: START,
                   pal: { skin: SKIN, hairC: HAIRC, topC: TOPC, botC: BOTC, shoeC: SHOEC, accC: TOPC } };
   paint();
   // Check in now and then (this is also what keeps a streak going).

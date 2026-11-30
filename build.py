@@ -818,7 +818,7 @@ def build_character():
     body = f"""<div id="cc" class="cc"><p>Loading your character...</p></div>
 <script>window.MBZ_CAT={cat}</script><script src="/assets/character.js?v={BUILD}" defer></script>"""
     write("/character/", page("Your character", body, [("Home", "/"), ("Your character", None)], nav="account", head=head, main_cls="playwide",
-                              desc="Make your pixel character, earn XP and collect badges."))
+                              desc="Make your pixel character, earn Brittcoins and collect badges."))
 
 
 def build_privacy():
@@ -831,7 +831,7 @@ def build_privacy():
 <ul>
 <li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
-<li><b>Your character and progress.</b> How your pixel character looks, your XP, your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
+<li><b>Your character and progress.</b> How your pixel character looks, your Brittcoins (points), your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
 <li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>

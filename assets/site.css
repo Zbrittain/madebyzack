@@ -1365,7 +1365,9 @@ h1{overflow-wrap:break-word}
 .acctool.av::after{display:none}
 .avbox{display:inline-flex;align-items:center;gap:8px}
 .avface{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);image-rendering:pixelated}
-.avxp{font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.avxp{font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
+.bcoin{width:18px;height:18px;display:inline-block;vertical-align:-4px;flex:none}
+.mbz-toast .bcoin{width:16px;height:16px}
 .avxp b{font-weight:600}
 @media (max-width:700px){.acctool.av{padding:0 8px 0 3px;gap:5px}.avxp{font-size:.8rem}}
 @media (max-width:420px){.avxp{display:none}.acctool.av{width:42px;padding:0;justify-content:center}}
