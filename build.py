@@ -403,7 +403,7 @@ def crumb_nav(crumbs):
     parts = [f'<a href="{u}">{crumb_label(n)}</a>' if u else f'<span aria-current="page">{crumb_label(n)}</span>' for n, u in crumbs]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + f'<span class="sep" aria-hidden="true">{svg("chevright")}</span>'.join(parts) + "</nav>"
 
-def page(title, body, crumbs=(), desc="", nav=None):
+def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
     """crumbs: [(name, link)], the last one is this page (link None)."""
     crumb_html = ""
     if crumbs:
@@ -415,7 +415,7 @@ def page(title, body, crumbs=(), desc="", nav=None):
     def navlink(key, href, label):
         cur = ' aria-current="page"' if nav == key else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    mainnav = navlink("home", "/", "Home") + navlink("gcse", "/gcse/", "GCSE")
+    mainnav = navlink("home", "/", "Home") + navlink("gcse", "/gcse/", "GCSE") + navlink("play", "/play/", "Play")
     scur = ' aria-current="page"' if nav == "search" else ""
     search_btn = f'<a class="tool searchtool" href="/search/"{scur}>{svg("search")}<span class="lbl">Search topics</span></a>'
     acc_btn = acc_js = ""
@@ -434,7 +434,7 @@ def page(title, body, crumbs=(), desc="", nav=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v={BUILD}">
+<link rel="stylesheet" href="/assets/site.css?v={BUILD}">{head}
 {HEAD_JS}
 </head>
 <body>
@@ -445,7 +445,7 @@ def page(title, body, crumbs=(), desc="", nav=None):
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
   <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
-<main id="main" class="inner">
+<main id="main" class="inner{(" " + main_cls) if main_cls else ""}">
 {crumb_html}
 {body}
 </main>
@@ -750,6 +750,7 @@ def build_privacy():
 <li><b>Whether you are a teacher</b>, if a teacher has unlocked teacher tools.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
+<p>If you join a live game such as Bug Hunt, your nickname and answers are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>
 <p>Later, things you do on the site (such as quiz scores or progress) may be saved with your nickname. These are never sold, shared or used for adverts.</p>
 <h2>Where it is kept</h2>
 <p>On Amazon Web Services in London, UK, encrypted. Your browser keeps a sign-in token so you stay signed in for up to 30 days, and your settings (like text size) stay on your device.</p>
@@ -761,6 +762,33 @@ def build_privacy():
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
 <p class="muted">Last updated 29 November 2026.</p>"""
     write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))
+
+
+def build_games():
+    """Live quiz games (Bug Hunt): /play/ for students, /play/host/ for teachers.
+    Questions come from content/games/bank-*.json: [question, right answer, wrong, wrong, wrong, reason]."""
+    bank = {}
+    for f in sorted(os.listdir(os.path.join(ROOT, "content", "games"))):
+        if f.startswith("bank") and f.endswith(".json"):
+            for k, v in json.load(open(os.path.join(ROOT, "content", "games", f), encoding="utf-8")).items():
+                if not k.startswith("_"):
+                    bank[k] = v
+    os.makedirs(os.path.join(OUT, "assets", "games"), exist_ok=True)
+    with open(os.path.join(OUT, "assets", "games", "bank.json"), "w", encoding="utf-8") as fh:
+        json.dump(bank, fh, ensure_ascii=False, separators=(",", ":"))
+    subs = {st["code"]: {"name": st["name"], "short": PLAIN.get(st["code"], st["name"]).split(":")[0], "url": sub_url(st["code"])} for t, st in SUBS}
+    topics = [{"code": t["code"], "name": t["name"], "subs": [st["code"] for st in t["subtopics"] if st["code"] in bank]} for t in DATA["topics"]]
+    cfg = json.dumps({"api": AUTH.get("api", ""), "bank": f"/assets/games/bank.json?v={BUILD}", "subs": subs, "topics": topics,
+                      "joinUrl": "madebyzack.co.uk/play"})
+    head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    student = f"""<div id="game" class="game" data-role="student" data-g="circuit"><p>Loading Bug Hunt...</p></div>
+<p class="muted small" style="margin-top:12px">Teachers: <a href="/play/host/">host a game</a>.</p>{js}"""
+    write("/play/", page("Bug Hunt", student, [("Home", "/"), ("Play", None)], nav="play", head=head,
+                         desc="Join your class's Bug Hunt quiz, or practise on your own."))
+    hosting = f"""<div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
+    write("/play/host/", page("Host Bug Hunt", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
+                              main_cls="playwide", desc="Host a live Bug Hunt quiz for your class."))
 
 
 def build_redirects():
@@ -788,6 +816,7 @@ def main():
     build_account()
     build_privacy()
     build_search()
+    build_games()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
 

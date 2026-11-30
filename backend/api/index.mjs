@@ -19,6 +19,7 @@
 // The record is built to grow: later fields such as xp, items (pets, clothes,
 // accessories) and avatar sit on the same record. They hold no personal data.
 import crypto from "node:crypto";
+import { gameRoute, GameProblem } from "./games.mjs";
 
 const DAY = 86400;
 export const KEEP_DAYS = 365;          // a record unused for a year deletes itself
@@ -172,9 +173,13 @@ export function makeHandler(deps) {
         await deps.db.remove(readSession(keys, auth));
         return reply(200, { deleted: true });
       }
+      if (path.startsWith("/game/") && deps.games) {   // live quiz games, see games.mjs
+        const uid = readSession(keys, auth);
+        return reply(200, await gameRoute({ method, path, body, uid, keys, users: deps.db, games: deps.games }));
+      }
       throw new Problem(404, "not_found");
     } catch (err) {
-      if (err instanceof Problem) return reply(err.status, { error: err.code });
+      if (err instanceof Problem || err instanceof GameProblem) return reply(err.status, { error: err.code });
       console.error("error", err && err.name, err && err.message);   // never log tokens or bodies
       return reply(500, { error: "server" });
     }
@@ -186,7 +191,7 @@ let realHandler;
 export async function handler(event) {
   if (!realHandler) {
     const { DynamoDBClient } = await import("@aws-sdk/client-dynamodb");
-    const { DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand } = await import("@aws-sdk/lib-dynamodb");
+    const { DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand, UpdateCommand, QueryCommand } = await import("@aws-sdk/lib-dynamodb");
     const { SSMClient, GetParameterCommand } = await import("@aws-sdk/client-ssm");
     const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}));
     const TableName = process.env.TABLE;
@@ -205,7 +210,53 @@ export async function handler(event) {
         put: async (item) => doc.send(new PutCommand({ TableName, Item: item })),
         remove: async (uid) => doc.send(new DeleteCommand({ TableName, Key: { uid } })),
       },
+      games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });
   }
   return realHandler(event);
+}
+
+// Game storage: table madebyzack-games, one "meta" item per game plus one item per player.
+function dynamoGames(doc, C) {
+  const TableName = process.env.GAMES_TABLE;
+  const isCondFail = (e) => e && e.name === "ConditionalCheckFailedException";
+  return {
+    getMeta: async (code) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "g#" + code, sk: "meta" }, ConsistentRead: true }))).Item,
+    createMeta: async (item) => {
+      try { await doc.send(new C.PutCommand({ TableName, Item: item, ConditionExpression: "attribute_not_exists(pk)" })); return true; }
+      catch (e) { if (isCondFail(e)) return false; throw e; }
+    },
+    updateMeta: async (code, fields, ifPhase, ifQi) => {
+      const names = {}, values = {}, sets = [];
+      Object.entries(fields).forEach(([k, v], i) => { names["#f" + i] = k; values[":v" + i] = v; sets.push(`#f${i} = :v${i}`); });
+      const cmd = { TableName, Key: { pk: "g#" + code, sk: "meta" }, UpdateExpression: "SET " + sets.join(", "),
+                    ExpressionAttributeNames: names, ExpressionAttributeValues: values };
+      if (ifPhase !== undefined) {
+        cmd.ConditionExpression = "#ph = :ph AND #qi = :qi";
+        names["#ph"] = "phase"; names["#qi"] = "qi"; values[":ph"] = ifPhase; values[":qi"] = ifQi;
+      }
+      try { await doc.send(new C.UpdateCommand(cmd)); return true; }
+      catch (e) { if (isCondFail(e)) return false; throw e; }   // someone else moved the game on first: fine
+    },
+    players: async (code) => {
+      const out = []; let start;
+      do {
+        const r = await doc.send(new C.QueryCommand({ TableName, KeyConditionExpression: "pk = :pk AND begins_with(sk, :p)",
+          ExpressionAttributeValues: { ":pk": "g#" + code, ":p": "p#" }, ExclusiveStartKey: start, ConsistentRead: true }));
+        out.push(...r.Items); start = r.LastEvaluatedKey;
+      } while (start);
+      return out;
+    },
+    getPlayer: async (code, pid) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid } }))).Item,
+    putPlayer: async (item) => doc.send(new C.PutCommand({ TableName, Item: item })),
+    removePlayer: async (code, pid) => doc.send(new C.DeleteCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid } })),
+    setAnswer: async (code, pid, qi, choice) => {
+      try {
+        await doc.send(new C.UpdateCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid },
+          UpdateExpression: "SET ans.#q = :c", ConditionExpression: "attribute_exists(sk) AND attribute_not_exists(ans.#q)",
+          ExpressionAttributeNames: { "#q": String(qi) }, ExpressionAttributeValues: { ":c": choice } }));
+        return true;
+      } catch (e) { if (isCondFail(e)) return false; throw e; }
+    },
+  };
 }

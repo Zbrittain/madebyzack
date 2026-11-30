@@ -1,0 +1,127 @@
+// Local test for live quiz games: node backend/api/test-games.mjs  (no AWS needed)
+import assert from "node:assert/strict";
+process.env.TEACHER_CODE = "purple-otter-staffroom";
+const api = await import("./index.mjs");
+const { memoryGames, bossMaxFor } = await import("./games.mjs");
+
+const keys = api.deriveKeys("test-secret");
+const users = new Map([["T", { uid: "T", nick: "Logic Owl 11", role: "teacher" }]]);
+for (let i = 0; i < 5; i++) users.set("S" + i, { uid: "S" + i, nick: "Pixel Fox " + (20 + i) });
+const handler = api.makeHandler({
+  keys: async () => keys, fetchJson: async () => ({ keys: [] }),
+  db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) },
+  games: memoryGames(),
+});
+const tok = (u) => api.makeSession(keys, u);
+const call = async (who, path, body) => {
+  const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: who ? { authorization: "Bearer " + tok(who) } : {} });
+  return { status: r.statusCode, ...JSON.parse(r.body) };
+};
+const Q = (n) => Array.from({ length: n }, (_, i) => ({ q: "Question " + i, a: ["A", "B", "C", "D"], c: i % 4, why: "Because " + i, t: "1.1.1" }));
+
+// Only teachers can host; questions are checked
+let r = await call("S0", "/game/create", { questions: Q(3) }); assert.equal(r.status, 403);
+r = await call(null, "/game/create", { questions: Q(3) }); assert.equal(r.status, 401);
+r = await call("T", "/game/create", { questions: [{ q: "x", a: ["a", "b"], c: 0 }] }); assert.equal(r.status, 400);
+r = await call("T", "/game/create", { questions: Q(3), settings: { timer: 0, theme: "space", board: true } });
+assert.equal(r.status, 200); assert.match(r.code, /^\d{6}$/);
+const code = r.code;
+
+// Students join; bad codes are refused
+r = await call("S0", "/game/join", { code: "12" }); assert.equal(r.status, 400);
+r = await call("S0", "/game/join", { code: code === "999999" ? "999998" : "999999" }); assert.equal(r.status, 404);
+for (let i = 0; i < 4; i++) { r = await call("S" + i, "/game/join", { code }); assert.equal(r.status, 200); }
+r = await call("S0", "/game/join", { code }); assert.equal(r.status, 200);   // joining twice is fine
+let st = await call("S0", "/game/state", { code });
+assert.equal(st.phase, "lobby"); assert.equal(st.players, 4); assert.equal(st.names.length, 4); assert.equal(st.settings.theme, "space");
+assert.ok(!JSON.stringify(st).includes('"S1"'), "no scrambled IDs shown to players");
+
+// Host removes one player, who can't rejoin
+const host = await call("T", "/game/state", { code });
+const kickPid = host.names.find((n) => n.nick === "Pixel Fox 23").pid;
+r = await call("S0", "/game/kick", { code, pid: kickPid }); assert.equal(r.status, 403);
+r = await call("T", "/game/kick", { code, pid: kickPid }); assert.equal(r.status, 200);
+r = await call("S3", "/game/join", { code }); assert.equal(r.error, "removed");
+
+// Start: 3 players, 3 questions
+r = await call("S0", "/game/next", { code }); assert.equal(r.status, 403);
+r = await call("T", "/game/next", { code }); assert.equal(r.status, 200);
+st = await call("S0", "/game/state", { code });
+assert.equal(st.phase, "question"); assert.equal(st.qi, 0); assert.equal(st.q.c, undefined, "answer hidden during the question");
+assert.equal(st.boss.max, bossMaxFor(3, 3)); assert.equal(st.boss.hp, st.boss.max);
+// Q0 (right answer 0): S0, S1 right, S2 wrong
+await call("S0", "/game/answer", { code, qi: 0, choice: 0 });
+await call("S1", "/game/answer", { code, qi: 0, choice: 0 });
+await call("S2", "/game/answer", { code, qi: 0, choice: 3 });
+r = await call("S0", "/game/answer", { code, qi: 0, choice: 1 }); assert.equal(r.error, "already_answered");
+r = await call("S3", "/game/answer", { code, qi: 0, choice: 1 }); assert.equal(r.status, 403);
+r = await call("S0", "/game/answer", { code, qi: 1, choice: 1 }); assert.equal(r.error, "too_late");
+st = await call("T", "/game/state", { code }); assert.equal(st.answered, 3); assert.equal(st.boss.hp, st.boss.max, "no damage until shown");
+await call("T", "/game/next", { code });   // show answer
+st = await call("S2", "/game/state", { code });
+assert.equal(st.phase, "reveal"); assert.equal(st.q.c, 0); assert.deepEqual(st.counts, [2, 0, 0, 1]); assert.equal(st.myChoice, 3);
+assert.equal(st.boss.zaps, 2); assert.equal(st.heal, 0); assert.equal(st.me.right, 0);
+// Q1 (right answer 1): nobody right, so the bug heals
+await call("T", "/game/next", { code });
+st = await call("S0", "/game/state", { code }); assert.equal(st.qi, 1); assert.equal(st.myChoice, undefined);
+await call("S0", "/game/answer", { code, qi: 1, choice: 0 });
+await call("S1", "/game/answer", { code, qi: 1, choice: 2 });
+await call("T", "/game/next", { code });
+st = await call("T", "/game/state", { code }); assert.ok(st.heal >= 1); assert.equal(st.boss.healed, st.heal);
+// Q2, then results
+await call("T", "/game/next", { code });
+for (const s of ["S0", "S1", "S2"]) await call(s, "/game/answer", { code, qi: 2, choice: 2 });
+await call("T", "/game/next", { code });
+await call("T", "/game/next", { code });
+st = await call("T", "/game/state", { code });
+assert.equal(st.phase, "done"); assert.equal(st.perQ.length, 3); assert.equal(st.perQ[0].right, 2); assert.equal(st.perQ[1].right, 0);
+assert.equal(st.top[0].right, 2);
+const s0 = await call("S0", "/game/state", { code });
+assert.equal(s0.me.right, 2); assert.equal(s0.review.length, 1); assert.equal(s0.review[0].a, "B"); assert.ok(s0.top.length <= 3); assert.equal(s0.perQ, undefined);
+r = await call("S4", "/game/join", { code }); assert.equal(r.error, "game_over");
+
+// Calm mode: no timer, no leaderboard for students, calm theme
+r = await call("T", "/game/create", { questions: Q(2), settings: { calm: true, timer: 30, board: true } });
+st = await call("T", "/game/state", { code: r.code });
+assert.deepEqual([st.settings.timer, st.settings.board, st.settings.theme], [0, false, "calm"]);
+
+// Timer: answers after time (plus grace) are refused
+r = await call("T", "/game/create", { questions: Q(2), settings: { timer: 20 } });
+const c2 = r.code;
+await call("S0", "/game/join", { code: c2 }); await call("T", "/game/next", { code: c2 });
+const realNow = Date.now; Date.now = () => realNow() + 23000;
+r = await call("S0", "/game/answer", { code: c2, qi: 0, choice: 0 }); assert.equal(r.error, "too_late");
+Date.now = realNow;
+
+// Winning early ends the game: one player, enough right answers
+r = await call("T", "/game/create", { questions: Q(40) });
+const c3 = r.code;
+await call("S0", "/game/join", { code: c3 }); await call("T", "/game/next", { code: c3 });
+let rounds = 0;
+for (;;) {
+  st = await call("T", "/game/state", { code: c3 });
+  if (st.phase === "done") break;
+  if (st.phase === "question") await call("S0", "/game/answer", { code: c3, qi: st.qi, choice: st.qi % 4 });
+  await call("T", "/game/next", { code: c3 }); rounds++;
+}
+assert.equal(st.win, true); assert.ok(st.perQ.filter((q) => q.answered).length < 40, "stopped once the bug was beaten");
+
+// End early from a question
+r = await call("T", "/game/create", { questions: Q(5) });
+await call("S0", "/game/join", { code: r.code }); await call("T", "/game/next", { code: r.code });
+await call("T", "/game/end", { code: r.code });
+st = await call("S0", "/game/state", { code: r.code }); assert.equal(st.phase, "done"); assert.equal(st.win, false);
+console.log("All game API tests passed");
+// The bug never goes above full health
+{
+  const r1 = await call("T", "/game/create", { questions: Q(4) });
+  await call("S0", "/game/join", { code: r1.code }); await call("T", "/game/next", { code: r1.code });
+  for (let i = 0; i < 3; i++) {
+    await call("S0", "/game/answer", { code: r1.code, qi: i, choice: (i + 1) % 4 });   // always wrong
+    await call("T", "/game/next", { code: r1.code });
+    const v = await call("T", "/game/state", { code: r1.code });
+    assert.equal(v.boss.hp, v.boss.max); assert.equal(v.heal, 0);
+    await call("T", "/game/next", { code: r1.code });
+  }
+  console.log("Health stays at most full: ok");
+}
