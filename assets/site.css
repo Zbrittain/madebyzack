@@ -1299,45 +1299,51 @@ h1{overflow-wrap:break-word}
 .hsall{display:flex;align-items:center;gap:8px;margin-top:6px;padding:12px 10px;border-top:1px solid var(--line);color:var(--accent);font-weight:500;text-decoration:none;border-radius:0 0 10px 10px}
 .hsall:hover,.hsall:focus{background:var(--accent-soft)}
 .hsall .ico{width:1.1rem;height:1.1rem;flex:0 0 auto}
-.hsbtn,.menubtn{display:none}
-.menu{position:static}
-.menubtn .ico{width:1.25rem;height:1.25rem}
-.menupanel{position:absolute;right:max(12px, calc((100% - 1100px) / 2 + 12px));top:calc(100% + 6px);z-index:30;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:2px}
-.menupanel[hidden]{display:none}
-.mitem{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;color:var(--fg);text-decoration:none;line-height:1.35}
-.mitem:hover,.mitem:focus{background:var(--chip)}
-.mitem[aria-current="page"]{background:var(--accent-soft)}
-.mitem .mt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.mitem .mt span{font-size:.86rem;color:var(--muted)}
+.hsbtn{display:none}
 .topbar{max-width:1100px}
 .tool,.mainnav a,.brand{white-space:nowrap}
-/* When the header gets too full (small screen or big text), site.js adds .compact (the links move into the Menu
-   button) and then .tiny (the search box becomes a button that opens a search row). The media queries do the same
-   before the script runs, so the header doesn't jump on a phone. */
-.top.compact .mainnav{display:none}
-.top.compact .menubtn{display:inline-flex}
-.top.compact .hsearch{flex:1 1 auto}
-.top.compact .tools{flex:1 1 auto;justify-content:flex-end}
+/* When the header gets too full (small screen or big text), site.js adds .compact (Home, Topics and Quiz games
+   become a row of buttons under the header bar) and then .tiny (the search box becomes a button that opens a
+   search row). The media queries do the same before the script runs, so the header doesn't jump on a phone. */
+.top.compact .topbar{flex-wrap:wrap;row-gap:8px;position:relative}
+.top.compact .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.top.compact .mainnav a{justify-content:center;padding:8px 6px;min-height:42px;border:1px solid var(--line);background:var(--bg);white-space:normal;text-align:center;line-height:1.2}
+.top.compact .mainnav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
+.top.compact .hsearch{flex:1 1 0;position:static}
+.top.compact .hspanel{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
+.top.compact .tools{flex:1 1 0;min-width:0;justify-content:flex-end}
 .top.tiny .hsearch{display:none}
 .top.tiny .hsbtn{display:inline-flex;padding:0;width:42px}
-.top.tiny .menubtn{width:42px;padding:0}
-.top.tiny .menubtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .top.tiny.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:10px max(16px, env(safe-area-inset-left)) 12px}
 .top.tiny.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
 @media (max-width:959px){
-  .mainnav{display:none}
-  .menubtn{display:inline-flex}
-  .hsearch{flex:1 1 auto}
-  .topbar .tools{flex:1 1 auto;justify-content:flex-end}
+.top .topbar{flex-wrap:wrap;row-gap:8px;position:relative}
+.top .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.top .mainnav a{justify-content:center;padding:8px 6px;min-height:42px;border:1px solid var(--line);background:var(--bg);white-space:normal;text-align:center;line-height:1.2}
+.top .mainnav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
+.top .hsearch{flex:1 1 0;position:static}
+.top .hspanel{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
+.top .tools{flex:1 1 0;min-width:0;justify-content:flex-end}
 }
-@media (max-width:600px){
-  .hsearch{display:none}
-  .hsbtn{display:inline-flex;padding:0;width:42px}
-  .top.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:10px max(16px, env(safe-area-inset-left)) 12px}
-  .top.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
+@media (max-width:520px){
+.top .mainnav a{flex-direction:column;gap:3px;font-size:.88rem}
 }
-@media (max-width:359px){.menubtn{width:42px;padding:0}.menubtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
-@media (max-width:360px){.hsbtn,.menubtn,.top.tiny .hsbtn,.top.tiny .menubtn{height:38px;min-width:38px;width:38px}}
+.top.tiny .mainnav a{flex-direction:column;gap:3px;font-size:.88rem}
+@media (max-width:330px){
+.top .hsearch{display:none}
+.top .hsbtn{display:inline-flex;padding:0;width:42px}
+.top.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:10px max(16px, env(safe-area-inset-left)) 12px}
+.top.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
+}
+/* signed in: just the person icon with a small green dot, no nickname (it shows on the home page instead) */
+.acctool.in{width:42px;min-width:42px;padding:0;position:relative}
+.acctool.in .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.acctool.in::after{content:"";position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--bg)}
+@media (max-width:360px){.hsbtn{height:38px;min-width:38px;width:38px}.acctool.in{width:38px;min-width:38px}}
+.whoami{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font-size:.95rem;color:var(--muted)}
+.whoami[hidden]{display:none}
+.whoami b{color:var(--fg)}
+.whoami a{font-weight:500}
 
 /* home: what's on this site */
 .feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
