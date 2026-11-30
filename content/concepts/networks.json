@@ -24,7 +24,11 @@
      "A LAN covers a small area, a WAN covers a large area.",
      "LAN hardware is usually owned by the organisation, WAN hardware is usually rented / owned by telecoms companies."
     ],
-    "guide": ""
+    "guide": "1 mark for each difference.",
+    "hint": "Think about how big an area each one covers, and who owns the cables and other hardware.",
+    "reject": [
+     "\"A WAN is faster\" or \"a LAN is wireless\". Neither is true in general."
+    ]
    },
    {
     "marks": 1,
@@ -32,7 +36,8 @@
     "ms": [
      "The internet / a network linking a company's offices in different cities."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which network covers the whole world?"
    }
   ],
   "x": ""
@@ -59,7 +64,8 @@
      "More devices means more data being sent / shared bandwidth…",
      "…so more collisions / congestion and slower speeds."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What happens when lots of devices share the same bandwidth at the same time?"
    },
    {
     "marks": 1,
@@ -67,7 +73,8 @@
     "ms": [
      "The amount of data that can be sent / transferred per second."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It is measured in bits per second, e.g. 100 Mbps."
    }
   ],
   "x": "",
@@ -100,7 +107,8 @@
      "Provides services / resources to clients…",
      "…e.g. storing files, managing logins, hosting websites."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What does a client ask for? What does the server send back?"
    },
    {
     "marks": 2,
@@ -111,7 +119,11 @@
      "Students can log in from any computer.",
      "Software updated centrally."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about what becomes easier when everything is kept in one central place.",
+    "reject": [
+     "\"It is cheaper\". Servers are expensive to buy and run."
+    ]
    }
   ],
   "x": ""
@@ -138,7 +150,8 @@
      "All computers have equal status / no central server.",
      "Each computer shares its resources / files with the others."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Is there a central server? Who shares files with whom?"
    },
    {
     "marks": 2,
@@ -147,7 +160,8 @@
      "Hard to back up / secure / manage centrally…",
      "…with many users and computers."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about backups, security and looking after hundreds of computers with no central server."
    }
   ],
   "x": ""
@@ -177,7 +191,11 @@
      "Connects devices together on a LAN…",
      "…and sends data only to the intended device."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A switch works inside one LAN. Where does it send each piece of data?",
+    "reject": [
+     "\"Connects the network to the internet\". That is a router's job."
+    ]
    },
    {
     "marks": 2,
@@ -186,7 +204,11 @@
      "Connects different networks, e.g. a LAN to the internet…",
      "…and directs data packets towards their destination."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "A router works between networks. What does it use to decide where each packet goes next?",
+    "reject": [
+     "\"Connects the devices in a LAN\". That is a switch's job."
+    ]
    }
   ],
   "x": ""
@@ -215,7 +237,8 @@
     "ms": [
      "To allow a device to connect to a network."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Every device that joins a network has one of these inside it."
    },
    {
     "marks": 2,
@@ -224,7 +247,8 @@
      "Each WAP has a limited range…",
      "…so several are needed to cover the whole building / support many devices."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How far can a Wi-Fi signal reach through walls, and how many devices can one handle?"
    }
   ],
   "x": ""
@@ -251,7 +275,11 @@
      "Works over longer distances.",
      "Not affected by electrical interference."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Fibre carries data as light. How fast is it, how far can it go, and what can't affect it?",
+    "reject": [
+     "\"It is cheaper\". Fibre costs more than copper."
+    ]
    }
   ],
   "x": ""
@@ -276,7 +304,11 @@
     "ms": [
      "A worldwide collection of interconnected computer networks."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It is a network of what?",
+    "reject": [
+     "\"The World Wide Web\". The web is one service that runs on the internet."
+    ]
    },
    {
     "marks": 1,
@@ -284,7 +316,8 @@
     "ms": [
      "The internet is the network infrastructure; the WWW is the collection of websites / web pages accessed over it."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "One is the network itself. The other is something you use on it."
    }
   ],
   "x": ""
@@ -316,7 +349,8 @@
      "The DNS server looks up the matching IP address (or asks another DNS server).",
      "The IP address is returned so the browser can request the page from the web server."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Three steps: what the browser sends, what the DNS server does, and what comes back."
    },
    {
     "marks": 1,
@@ -324,7 +358,8 @@
     "ms": [
      "People remember names more easily than IP addresses / computers need IP addresses to find servers."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which is easier to remember: bbc.co.uk or 151.101.0.81?"
    }
   ],
   "x": ""
@@ -350,7 +385,8 @@
      "Doesn't need to buy / run its own server…",
      "…the host keeps it online 24/7, secure and backed up."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What would the business have to buy and look after itself if it didn't pay a host?"
    }
   ],
   "x": ""
@@ -378,7 +414,8 @@
      "Automatic backups.",
      "Easy to share / collaborate."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about where you can get to your files from, and what you don't need to buy."
    },
    {
     "marks": 2,
@@ -389,7 +426,8 @@
      "Security / privacy concerns, data held by a third party.",
      "Provider outages."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "What do you need before you can reach the cloud? Who else is holding your data?"
    }
   ],
   "x": ""
@@ -420,7 +458,8 @@
      "The browser / client sends a request to the web server.",
      "The web server sends the page back to be displayed."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Start with finding the IP address, then the request, then the reply."
    }
   ],
   "x": ""
@@ -450,7 +489,8 @@
      "Each device has its own connection…",
      "…to a central switch / hub."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Picture it: what is in the middle, and how is each device connected to it?"
    },
    {
     "marks": 2,
@@ -459,7 +499,8 @@
      "Advantage: one failed cable only affects one device / easy to add devices.",
      "Disadvantage: if the central switch fails, the whole network fails / lots of cabling."
     ],
-    "guide": ""
+    "guide": "1 mark for the advantage, 1 mark for the disadvantage.",
+    "hint": "What happens if one cable breaks? What happens if the device in the middle breaks?"
    }
   ],
   "x": ""
@@ -486,7 +527,8 @@
      "There are many routes between devices…",
      "…so if one connection fails, data can take another route."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "If one cable or device breaks, can data still get through? How?"
    },
    {
     "marks": 1,
@@ -494,7 +536,8 @@
     "ms": [
      "Needs lots of cabling / expensive / complex to set up."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about how many cables you need if every device connects to every other one."
    }
   ],
   "x": ""
@@ -521,9 +564,11 @@
      "Faster / higher bandwidth for online games.",
      "More reliable / stable, less lag.",
      "PCs stay in one place, so cables aren't a problem.",
-     "More secure."
+     "More secure.",
+     "Example:<p>Wired. Ethernet cables are faster and more stable than Wi-Fi, so games run with less lag. The PCs are desktops that stay in one place, so the cables don't get in the way. A wired connection is also harder to intercept.</p>"
     ],
-    "guide": "Max 4"
+    "guide": "Max 4. The choice gets no mark on its own; the marks are for the reasons.",
+    "hint": "A gaming café needs speed and no lag, and its PCs don't move. Which connection suits that?"
    },
    {
     "marks": 2,
@@ -533,7 +578,11 @@
      "No cables needed / cheaper to install.",
      "Easy to add new devices."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about moving around, cables and adding new devices.",
+    "reject": [
+     "\"Faster\" or \"more secure\". Wired is better at both."
+    ]
    }
   ],
   "x": ""
@@ -559,7 +608,8 @@
      "Only needs a short range / direct connection between two devices.",
      "Uses little power, so good for battery life."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How far apart are headphones and a phone? And what matters most for a tiny battery?"
    }
   ],
   "x": ""
@@ -589,7 +639,11 @@
      "The data is scrambled / encoded using a key…",
      "…so if it is intercepted, it can't be understood without the key."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Encryption doesn't stop data being intercepted. What does it stop?",
+    "reject": [
+     "\"It stops hackers getting the data\". It stops them understanding it."
+    ]
    },
    {
     "marks": 1,
@@ -597,7 +651,8 @@
     "ms": [
      "The (correct) key."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Encryption uses one of these to scramble the data, and you need it to unscramble it too."
    }
   ],
   "x": ""
@@ -627,7 +682,8 @@
     "ms": [
      "IPv4."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Count the parts and look at what separates them: dots or colons?"
    },
    {
     "marks": 2,
@@ -636,7 +692,8 @@
      "There were not enough IPv4 addresses for all devices…",
      "…IPv6 uses more bits so gives far more addresses."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about how many devices are online today, compared with when IPv4 was invented."
    }
   ],
   "x": ""
@@ -664,7 +721,11 @@
      "MAC is used within a LAN; IP is used across networks / the internet.",
      "MAC is written in hex pairs; IPv4 is written as four denary numbers."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about who sets each address, whether it can change, where it is used, and what it looks like.",
+    "reject": [
+     "\"A MAC address is for Apple Macs\". Every network device has one."
+    ]
    }
   ],
   "x": ""
@@ -690,7 +751,8 @@
      "They are agreed rules followed by all manufacturers…",
      "…so hardware / software from different companies can work together."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Why can your phone connect to the Wi-Fi in any café, whoever made the router?"
    }
   ],
   "x": ""
@@ -715,7 +777,8 @@
     "ms": [
      "A set of rules for transferring data / communication between devices."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It is a set of what, for doing what?"
    },
    {
     "marks": 1,
@@ -723,7 +786,8 @@
     "ms": [
      "So they can understand / interpret the data sent between them."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What would happen if two devices followed different rules for sending data?"
    }
   ],
   "x": ""
@@ -753,7 +817,8 @@
      "Splits data into packets / reassembles them in order.",
      "Checks all packets have arrived and requests any missing ones again."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "TCP looks after the packets from start to finish. What does it do with them?"
    },
    {
     "marks": 1,
@@ -761,7 +826,8 @@
     "ms": [
      "Addresses packets and routes them to the correct destination."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "IP is all about addresses. What does it add to each packet, and what does it do next?"
    }
   ],
   "x": ""
@@ -791,7 +857,8 @@
      "Both are used to transfer web pages.",
      "HTTPS encrypts the data, HTTP does not."
     ],
-    "guide": ""
+    "guide": "1 mark for both being used for web pages, 1 mark for the encryption difference.",
+    "hint": "What does the S in HTTPS stand for, and what does it do to the data?"
    },
    {
     "marks": 1,
@@ -799,7 +866,8 @@
     "ms": [
      "So payment details / personal data are encrypted and can't be read if intercepted."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What does a customer type in at the checkout? What could happen if it was intercepted?"
    }
   ],
   "x": ""
@@ -823,7 +891,8 @@
     "ms": [
      "To transfer files between computers over a network."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "The F stands for file."
    },
    {
     "marks": 1,
@@ -831,7 +900,8 @@
     "ms": [
      "Uploading website files to a web server / downloading files from a server."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "How does a web designer get their pages onto a web server?"
    }
   ],
   "x": ""
@@ -861,7 +931,8 @@
      "IMAP keeps emails on the server…",
      "…so they are synced / available on both devices."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Where do the emails stay with IMAP? What does that mean for the second device?"
    },
    {
     "marks": 1,
@@ -869,7 +940,8 @@
     "ms": [
      "SMTP."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Its name includes the words \"mail transfer\"."
    }
   ],
   "x": ""
@@ -897,7 +969,8 @@
      "Developers can focus on one layer.",
      "Different makers' products work together."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "What becomes easier when a big job is split into separate parts, each with its own rules?"
    }
   ],
   "x": ""

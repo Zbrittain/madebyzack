@@ -521,7 +521,8 @@
    "ms": [
     "A network that covers a small geographical area / a single site."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What does the L in LAN stand for?"
   },
   {
    "marks": 4,
@@ -532,29 +533,30 @@
     "Interference: walls or other signals can slow wireless connections.",
     "Transmission media: e.g. fibre is faster than copper cable."
    ],
-   "guide": "1 mark for each factor, 1 for the description, max 4"
+   "guide": "1 mark for each factor, 1 for the description, max 4",
+   "hint": "Pick two from the speed simulator, such as bandwidth or the number of devices. Say how each one changes the speed."
   },
   {
    "marks": 4,
-   "q": "Describe the role of a <b>switch</b> and a <b>router</b> in a network.",
+   "q": "A student connects their laptop to the school network using Wi-Fi. Describe the role of the <b>wireless access point</b> and the <b>NIC</b>.",
    "ms": [
-    "Switch: connects devices together on a LAN…",
-    "…and sends data only to the device it is addressed to.",
-    "Router: connects different networks together, e.g. a LAN to the internet…",
-    "…and directs packets towards their destination (using IP addresses)."
+    "Wireless access point: lets wireless devices connect to the (wired) network…",
+    "…by sending and receiving data using radio waves / Wi-Fi.",
+    "NIC: hardware inside the laptop that lets it connect to a network…",
+    "…it has a unique MAC address / sends and receives the wireless signals."
    ],
-   "guide": ""
+   "guide": "2 marks for each: 1 mark for what it does, 1 mark for more detail.",
+   "hint": "One is part of the school's network, the other is inside the laptop. What does each one let happen?"
   },
   {
-   "marks": 3,
-   "q": "A user types a website address (URL) into their browser. Explain the role of DNS.",
+   "marks": 2,
+   "q": "A user types a website's IP address straight into their browser, instead of its domain name. Explain why the website can still load even if the DNS server is not working.",
    "ms": [
-    "The URL is sent to a DNS server.",
-    "The DNS server looks up the matching IP address.",
-    "If it does not know it, it passes the request to another DNS server.",
-    "The IP address is returned so the browser can contact the web server."
+    "DNS is only needed to turn a domain name / URL into an IP address.",
+    "With the IP address, the browser can send its request straight to the web server."
    ],
-   "guide": "1 mark each, max 3"
+   "guide": "1 mark for each point.",
+   "hint": "What is DNS actually used for? If you already have the IP address, do you still need it?"
   },
   {
    "marks": 3,
@@ -566,7 +568,8 @@
     "Disadvantage: if the central switch fails, the whole network fails.",
     "Disadvantage: needs a lot of cable."
    ],
-   "guide": "Max 2 advantages, max 1 disadvantage"
+   "guide": "Max 2 advantages, max 1 disadvantage",
+   "hint": "Think of the break-the-network simulator: what happens when one cable breaks, and when the switch breaks?"
   },
   {
    "marks": 4,
@@ -577,19 +580,23 @@
     "No need to buy / maintain their own servers…",
     "…saving money and staff time.",
     "Storage can easily be increased…",
-    "Backups are handled by the provider."
+    "Backups are handled by the provider.",
+    "Example:<p>Students and teachers can get to their files from anywhere with an internet connection, so students can carry on with their work at home. The school also doesn't need to buy and look after its own file servers, which saves money and technician time.</p>"
    ],
-   "guide": "1 mark for each benefit, 1 for the explanation, max 4"
+   "guide": "1 mark for each benefit, 1 for the explanation, max 4",
+   "hint": "For each benefit, say what it is and then how it helps the school."
   }
  ],
  "1.3.2": [
   {
-   "marks": 1,
-   "q": "State what is meant by a <b>protocol</b>.",
+   "marks": 2,
+   "q": "A user's email app uses POP. They read an email on their laptop, but later it isn't on their phone. Explain why.",
    "ms": [
-    "A set of rules for transferring data / communicating."
+    "POP downloads the email to one device (the laptop)…",
+    "…and usually deletes it from the server, so the phone can't download it."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Where does POP put the email, and what happens to the copy on the server?"
   },
   {
    "marks": 4,
@@ -600,17 +607,19 @@
     "c) FTP",
     "d) IMAP"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Use the protocols table. One is for sending email, one for secure web pages, one for files, and one keeps email on the server."
   },
   {
-   "marks": 2,
-   "q": "Describe <b>one</b> difference between an IP address and a MAC address.",
+   "marks": 3,
+   "q": "State whether each of these is an IPv4 address, an IPv6 address or a MAC address.<ol type=\"a\"><li><span class=\"mono\">192.168.0.12</span></li><li><span class=\"mono\">3C:22:FB:9A:01:5E</span></li><li><span class=\"mono\">2001:0db8:85a3:0000:0000:8a2e:0370:7334</span></li></ol>",
    "ms": [
-    "An IP address identifies a device across networks / the internet…",
-    "…a MAC address identifies a device on its local network.",
-    "An IP address can change, a MAC address is fixed by the manufacturer."
+    "a) IPv4",
+    "b) MAC address",
+    "c) IPv6"
    ],
-   "guide": "Max 2"
+   "guide": "1 mark for each.",
+   "hint": "IPv4 is 4 denary numbers with dots. A MAC address is 6 pairs of hex. IPv6 is 8 groups of hex."
   },
   {
    "marks": 4,
@@ -620,29 +629,32 @@
     "Wired is more secure, as signals cannot easily be intercepted.",
     "Wireless lets devices move around / no cables needed.",
     "Wireless is affected by distance and interference.",
-    "Wired costs more to install cables."
+    "Wired costs more to install cables.",
+    "Example:<p>Wired connections are faster and more reliable, and harder to intercept, which suits a room of desktop PCs that stay in one place. Wireless needs no cables, so it is quicker and cheaper to set up and laptops can move around, but it is slower, affected by walls and interference, and the signal must be encrypted.</p>"
    ],
-   "guide": "Max 4. Must cover both."
+   "guide": "Max 4. Must cover both.",
+   "hint": "Use the wired or wireless table: speed, security and convenience. Mention both types."
+  },
+  {
+   "marks": 3,
+   "q": "A smartwatch connects to a phone using Bluetooth. The phone connects to the internet using Wi-Fi. Explain why two different kinds of connection are used.",
+   "ms": [
+    "Bluetooth is short range / connects two devices directly…",
+    "…and uses little power, so the watch's battery lasts longer.",
+    "Wi-Fi has a longer range and is faster, so it suits connecting the phone to the router / internet."
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "How far apart are the watch and the phone? How big is the watch's battery? What does the phone need to reach?"
   },
   {
    "marks": 2,
-   "q": "Explain why online banking websites use HTTPS.",
+   "q": "Networks use layers. Explain how this helps different companies make network products that work together.",
    "ms": [
-    "Data is encrypted.",
-    "So if it is intercepted, it cannot be understood / passwords stay secret."
+    "Each layer has its own job and protocols / agreed rules for passing data to the next layer…",
+    "…so a company can make a product for one layer (e.g. a Wi-Fi card) and it will work with other companies' products at the other layers."
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Give <b>two</b> benefits of using layers in network protocols.",
-   "ms": [
-    "Each layer can be developed / changed without affecting the others.",
-    "Problems are easier to find and fix.",
-    "Hardware and software from different makers can work together.",
-    "Breaks a complex task into smaller parts."
-   ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "If every layer follows agreed rules, does a company need to know how the other layers were made?"
   }
  ],
  "1.4.1": [
