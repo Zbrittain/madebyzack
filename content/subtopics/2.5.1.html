@@ -18,6 +18,9 @@
     <tr><td><b>Control</b></td><td>Less direct control of hardware</td><td>Direct control of hardware and memory, very efficient</td></tr>
   </table></figure>
   <p>The CPU only understands <b>machine code</b>, so other code must be <b>translated</b> first.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">High-level or low-level?</p>
+  <div class="sorter" data-sort data-opts="High-level|Low-level"><ul><li data-a="High-level" data-why="English-like words. It must be translated first."><icon name="code" sm><span class="mono">print("Hello")</span></li><li data-a="Low-level" data-why="Machine code: binary instructions the CPU runs directly."><icon name="binary" sm><span class="mono">10110000 01100001</span></li><li data-a="Low-level" data-why="Assembly language: a short code for one CPU instruction."><icon name="cpu" sm><span class="mono">LDA 5</span></li><li data-a="High-level" data-why="Easy for people to read and write."><icon name="code" sm><span class="mono">if score &gt; 10:</span></li><li data-a="Low-level" data-why="Low-level code gives direct control of the hardware."><icon name="plug" sm>Code that controls a printer's hardware directly</li><li data-a="High-level" data-why="High-level code is portable."><icon name="monitor" sm>Code that runs on Windows, Mac and Linux once translated</li></ul></div>
 </section>
 
 <section class="ov" data-icon="translate"><h2>Compilers and interpreters</h2>
@@ -33,4 +36,7 @@
     <tr><td><b>Running</b></td><td>Fast. The file runs without the compiler, and code stays hidden.</td><td>Slower. Needs the interpreter every time.</td></tr>
     <tr><td><b>Best for</b></td><td>Finished programs to give to users</td><td>Writing and testing code</td></tr>
   </table></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Run the same program with each translator. Then fix the errors and try again.</p>
+  <div class="sim" data-xlate></div>
 </section>

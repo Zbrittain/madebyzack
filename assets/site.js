@@ -2347,3 +2347,65 @@ function mbzStepWire(box, draw) {
     start();
   });
 })();
+
+// ---- Languages (2.5.1) ----
+// Compiler or interpreter: <div class="sim" data-xlate></div>. The same program with two errors, translated each way.
+(function () {
+  var GOOD = ['name = "Sam"', 'print("Hello " + name)', "score = 10", "print(score)", "score = score * 2", "print(score)"];
+  var OUT = { 1: "Hello Sam", 3: "10", 5: "20" };
+  var BAD = { 3: ["pritn(score)", "pritn is not a command"], 5: ["print(score", "missing ) at the end"] };
+  document.querySelectorAll("[data-xlate]").forEach(function (box) {
+    box.innerHTML = '<pre class="code-ex numbered xlcode"></pre>' +
+      '<label class="tick"><input type="checkbox" class="xlfix"><span>Fix the two errors</span></label>' +
+      '<div class="stepbar"><button type="button" class="stepbtn xlint">Use an interpreter</button><button type="button" class="stepbtn main xlcomp">Use a compiler</button></div>' +
+      '<p class="spdl" style="margin-top:14px">Output</p><pre class="sqlq xlout" aria-live="polite"></pre><p class="trsay xlsay" aria-live="polite"></p><p class="muted small xlcount"></p>';
+    var fix = box.querySelector(".xlfix"), out = box.querySelector(".xlout"), say = box.querySelector(".xlsay"), timer = null, exe = false, nI = 0, nC = 0;
+    function lines() { return GOOD.map(function (g, i) { return !fix.checked && BAD[i] ? BAD[i][0] : g; }); }
+    function draw(cur, errs) {
+      box.querySelector(".xlcode").innerHTML = lines().map(function (l, i) {
+        var cls = (i === cur ? " xlcur" : "") + (errs && errs.indexOf(i) > -1 ? " xlerr" : "");
+        return '<span class="ln' + cls + '">' + mbzEsc(l) + "</span>\n";
+      }).join("");
+    }
+    function count() { box.querySelector(".xlcount").textContent = "Lines translated so far: interpreter " + nI + ", compiler " + nC + "."; }
+    function busy(b) { box.querySelectorAll(".stepbar button, .xlfix").forEach(function (x) { x.disabled = b; }); }
+    function interp() {
+      var i = 0, shown = [];
+      out.textContent = ""; say.textContent = "The interpreter translates one line, runs it, then moves on to the next…"; busy(true);
+      timer = setInterval(function () {
+        if (i >= GOOD.length) { clearInterval(timer); busy(false); draw(); say.innerHTML = "<b>Done.</b> Every line was translated and run, one at a time. Press it again and it has to translate every line all over again."; return; }
+        nI++; count();
+        if (!fix.checked && BAD[i]) {
+          clearInterval(timer); busy(false); draw(i, [i]);
+          shown.push("Error on line " + (i + 1) + ": " + BAD[i][1]); out.textContent = shown.join("\n");
+          say.innerHTML = "The interpreter ran lines 1 to " + i + ", then <b>stopped at the first error</b>, on line " + (i + 1) + ". It's easy to find, but there could be more errors after it.";
+          return;
+        }
+        draw(i); if (OUT[i]) { shown.push(OUT[i]); out.textContent = shown.join("\n"); }
+        i++;
+      }, 650);
+    }
+    function comp() {
+      if (exe && fix.checked) { out.textContent = GOOD.map(function (_, i) { return OUT[i]; }).filter(Boolean).join("\n"); draw(); say.innerHTML = "Ran <b>hello.exe</b> again. No translating this time, so it starts straight away. Users only get the .exe, not the source code."; return; }
+      var i = 0; out.textContent = ""; say.textContent = "The compiler translates the whole program first…"; busy(true);
+      timer = setInterval(function () {
+        if (i < GOOD.length) { draw(i); nC++; count(); i++; return; }
+        clearInterval(timer); busy(false);
+        var errs = Object.keys(BAD).map(Number).filter(function () { return !fix.checked; });
+        if (errs.length) {
+          draw(-1, errs);
+          out.textContent = errs.map(function (e) { return "Error on line " + (e + 1) + ": " + BAD[e][1]; }).join("\n");
+          say.innerHTML = "<b>" + errs.length + " errors found</b>, listed together at the end. <b>Nothing runs</b> until every error is fixed.";
+          return;
+        }
+        exe = true; draw();
+        out.textContent = "Made hello.exe\n" + GOOD.map(function (_, k) { return OUT[k]; }).filter(Boolean).join("\n");
+        say.innerHTML = "No errors, so the compiler made an <b>executable file</b>, hello.exe, and it ran. Press it again: the .exe runs without translating again.";
+      }, 220);
+    }
+    box.querySelector(".xlint").addEventListener("click", interp);
+    box.querySelector(".xlcomp").addEventListener("click", comp);
+    fix.addEventListener("change", function () { exe = false; out.textContent = ""; draw(); say.textContent = fix.checked ? "Errors fixed. Try both translators again." : "The two errors are back."; });
+    draw(); count(); say.textContent = "This program has two errors. Try each translator and compare what happens.";
+  });
+})();
