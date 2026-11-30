@@ -1085,22 +1085,26 @@
  "2.2.1": [
   {
    "marks": 2,
-   "q": "State the difference between a variable and a constant.",
+   "q": "A game stores the number of lives a player has left, and the maximum number of lives, which is always 3. State which should be a variable and which should be a constant, and explain why.",
    "ms": [
-    "A variable's value can change while the program runs.",
-    "A constant's value cannot change while the program runs."
+    "Lives left is a variable, because it changes during the game.",
+    "Maximum lives is a constant, because it never changes while the program runs."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Which value goes up and down while you play? Which one stays the same?"
   },
   {
-   "marks": 3,
-   "q": "State the result of each expression.<ol type=\"a\"><li><span class=\"mono\">17 MOD 5</span></li><li><span class=\"mono\">17 DIV 5</span></li><li><span class=\"mono\">2 ^ 4</span></li></ol>",
+   "marks": 2,
+   "q": "A program needs to check whether a number, <span class=\"mono\">num</span>, is a multiple of 7. Write the condition it should use, and explain how it works.",
    "ms": [
-    "a) 2",
-    "b) 3",
-    "c) 16"
+    "<span class=\"mono\">num MOD 7 == 0</span>",
+    "MOD gives the remainder, and a multiple of 7 leaves a remainder of 0."
    ],
-   "guide": ""
+   "guide": "1 mark for the condition, 1 mark for the explanation.",
+   "hint": "Think about the remainder when you divide a multiple of 7 by 7.",
+   "accept": [
+    "<span class=\"mono\">num % 7 == 0</span> (Python)."
+   ]
   },
   {
    "marks": 3,
@@ -1110,7 +1114,8 @@
     "Selection.",
     "Iteration."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "One runs in order, one makes decisions, and one repeats."
   },
   {
    "marks": 2,
@@ -1119,43 +1124,46 @@
     "Count-controlled repeats a set number of times (e.g. a for loop).",
     "Condition-controlled repeats until / while a condition is met (e.g. a while loop)."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Which one knows how many times it will run before it starts?"
   },
   {
-   "marks": 3,
-   "q": "Write a program that asks the user for a test score and outputs <span class=\"mono\">Pass</span> if the score is 40 or more, otherwise <span class=\"mono\">Fail</span>.",
+   "marks": 2,
+   "q": "Rewrite this code so that it uses one if statement with a Boolean operator.<pre class=\"code-ex\">if age >= 13 then\n    if age <= 19 then\n        print(\"Teenager\")\n    endif\nendif</pre>",
    "ms": [
-    "Inputs the score (and casts to an integer).",
-    "Uses selection with a correct condition (>= 40).",
-    "Outputs Pass and Fail correctly.",
-    "Example:<pre class=\"code-ex\">score = int(input(\"Score\"))\nif score &gt;= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")</pre>"
+    "<span class=\"mono\">if age >= 13 AND age <= 19 then</span>",
+    "<span class=\"mono\">print(\"Teenager\")</span> inside it, with one <span class=\"mono\">endif</span>.",
+    "Example:<pre class=\"code-ex\">if age >= 13 AND age <= 19 then\n    print(\"Teenager\")\nendif</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Both conditions must be true for \"Teenager\" to print. Which Boolean operator means \"both\"?"
   },
   {
-   "marks": 3,
-   "q": "Write a program that uses a loop to output the 5 times table, from 5 × 1 to 5 × 12.",
+   "marks": 2,
+   "q": "This loop should output 10, 8, 6, 4, 2. Write the missing first line.<pre class=\"code-ex\">______\n    print(i)\nnext i</pre>",
    "ms": [
-    "Uses a count-controlled loop.",
-    "Loop runs 12 times (1 to 12).",
-    "Outputs 5 × the loop counter.",
-    "Example:<pre class=\"code-ex\">for i in range(1, 13):\n    print(5 * i)</pre>"
+    "<span class=\"mono\">for i = 10 to 2</span>",
+    "<span class=\"mono\">step -2</span>",
+    "Example:<pre class=\"code-ex\">for i = 10 to 2 step -2\n    print(i)\nnext i</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for the start and end values, 1 mark for step -2.",
+   "hint": "Where does it start and end? It goes down by 2 each time, so what step does it need?",
+   "accept": [
+    "<span class=\"mono\">for i in range(10, 0, -2):</span> (Python)."
+   ]
   }
  ],
  "2.2.2": [
   {
-   "marks": 5,
-   "q": "State the most suitable data type for each item.<ol type=\"a\"><li>A person's age in years</li><li>The price of an item, e.g. £4.99</li><li>Whether a customer is a member</li><li>A postcode</li><li>A single grade letter, e.g. B</li></ol>",
+   "marks": 3,
+   "q": "A program stores <span class=\"mono\">quantity = 3</span> and <span class=\"mono\">price = 2.5</span>. State the data type of <span class=\"mono\">quantity</span>, of <span class=\"mono\">price</span>, and of <span class=\"mono\">quantity * price</span>.",
    "ms": [
-    "a) Integer",
-    "b) Real / float",
-    "c) Boolean",
-    "d) String",
-    "e) Character (accept string)"
+    "quantity: integer",
+    "price: real / float",
+    "quantity * price: real / float (it is 7.5)"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Whole number or decimal? Then work out 3 × 2.5. Does the answer have a decimal part?"
   },
   {
    "marks": 2,
@@ -1164,16 +1172,21 @@
     "Casting changes a value from one data type to another.",
     "Input is stored as a string, so it must be cast to an integer / real to do calculations."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "What does casting change? What type does <span class=\"mono\">input()</span> always give?"
   },
   {
    "marks": 2,
-   "q": "Explain why a phone number should be stored as a string and not an integer.",
+   "q": "The integer variable <span class=\"mono\">points</span> holds 8. Write one line of code that outputs <span class=\"mono\">You scored 8 points</span>, using the variable.",
    "ms": [
-    "Phone numbers can start with 0, which would be lost.",
-    "No calculations are done with them / may contain spaces or +."
+    "Casts points to a string with <span class=\"mono\">str(points)</span>…",
+    "…and joins it to the text with +, e.g. <span class=\"mono\">print(\"You scored \" + str(points) + \" points\")</span>"
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "You can't join an integer to a string with +. What do you need to do to points first?",
+   "accept": [
+    "<span class=\"mono\">print(\"You scored\", points, \"points\")</span> in Python, which needs no cast."
+   ]
   }
  ],
  "2.2.3": [
@@ -1185,67 +1198,81 @@
     "b) Com",
     "c) COMPUTER"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Count every letter for the length. The slice starts at index 0 and stops before index 3."
   },
   {
    "marks": 3,
    "q": "A table called <span class=\"mono\">Results</span> has the fields <span class=\"mono\">name</span>, <span class=\"mono\">form</span> and <span class=\"mono\">score</span>. Write an SQL statement to show the name and score of every student with a score over 50.",
    "ms": [
-    "<span class=\"mono\">SELECT name, score</span>",
-    "<span class=\"mono\">FROM Results</span>",
-    "<span class=\"mono\">WHERE score &gt; 50</span>"
+    "SELECT name, score",
+    "FROM Results",
+    "WHERE score &gt; 50",
+    "Example:<pre class=\"code-ex\">SELECT name, score\nFROM Results\nWHERE score &gt; 50</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for each line.",
+   "hint": "SELECT the two fields, FROM the table, WHERE the condition. \"Over 50\" means &gt; 50.",
+   "reject": [
+    "WHERE score &gt;= 50. That includes a score of exactly 50."
+   ]
   },
   {
    "marks": 2,
-   "q": "Explain the difference between a function and a procedure.",
+   "q": "Look at this code. State whether <span class=\"mono\">check</span> is a function or a procedure, and give a reason.<pre class=\"code-ex\">def check(age):\n    return age &gt;= 18</pre>",
    "ms": [
-    "Both are named sub programs that carry out a task.",
-    "A function returns a value, a procedure does not."
+    "Function.",
+    "It returns a value (True or False)."
    ],
-   "guide": ""
+   "guide": "1 mark for function, 1 mark for the reason.",
+   "hint": "Look for the word return. What does a function do that a procedure doesn't?"
   },
   {
    "marks": 2,
-   "q": "State <b>two</b> benefits of using sub programs.",
+   "q": "A program works out the area of a rectangle in five different places. Explain why the programmer should write it as a function.",
    "ms": [
-    "Code can be reused without writing it again.",
-    "Programs are easier to read / maintain.",
-    "Each sub program can be tested separately.",
-    "Tasks can be split between programmers."
+    "The code is written once and called five times, so there is less code / no repeated code.",
+    "If there is a mistake it only needs fixing and testing in one place."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "What would happen if the same lines were copied five times, and then you found a mistake in them?"
+  },
+  {
+   "marks": 4,
+   "q": "An array called <span class=\"mono\">temps</span> holds 7 temperatures, one for each day of the week. Write an algorithm that outputs the highest temperature.",
+   "ms": [
+    "Sets highest to the first item, temps[0].",
+    "Loops through the rest of the array.",
+    "Compares each item with highest and replaces highest if it is bigger.",
+    "Outputs highest after the loop.",
+    "Example:<pre class=\"code-ex\">highest = temps[0]\nfor i = 1 to 6\n    if temps[i] &gt; highest then\n        highest = temps[i]\n    endif\nnext i\nprint(highest)</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too. Just using max(temps) gets 1 mark, as it does not show the algorithm.",
+   "hint": "Keep the biggest value so far in a variable. Start it at temps[0], then check every other item against it."
+  },
+  {
+   "marks": 2,
+   "q": "State what this program outputs, and explain why.<pre class=\"code-ex\">procedure addOne()\n    count = 1\nendprocedure\n\ncount = 5\naddOne()\nprint(count)</pre>",
+   "ms": [
+    "5",
+    "The count inside the procedure is a local variable, so changing it does not change the count in the main program."
+   ],
+   "guide": "1 mark for the output, 1 mark for the reason.",
+   "hint": "Is the count inside the procedure the same variable as the count in the main program? Where was each one made?",
+   "reject": [
+    "1. The procedure only changes its own local count."
+   ]
   },
   {
    "marks": 3,
-   "q": "An array called <span class=\"mono\">scores</span> holds <span class=\"mono\">[12, 7, 19, 4]</span>. Write code to output the total of all the values.",
+   "q": "Write a program that picks a random whole number from 1 to 10. If the number is 7, it outputs <span class=\"mono\">Lucky!</span>. Otherwise it outputs the number.",
    "ms": [
-    "Sets a total to 0.",
-    "Loops through every item in the array.",
-    "Adds each item to the total and outputs the total after the loop.",
-    "Example:<pre class=\"code-ex\">total = 0\nfor s in scores:\n    total = total + s\nprint(total)</pre>"
+    "A random integer from 1 to 10, stored in a variable.",
+    "An if that checks whether it equals 7…",
+    "…and outputs Lucky! or the number.",
+    "Example:<pre class=\"code-ex\">num = random(1, 10)\nif num == 7 then\n    print(\"Lucky!\")\nelse\n    print(num)\nendif</pre>"
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Describe the difference between a local variable and a global variable.",
-   "ms": [
-    "A local variable can only be used inside the sub program where it is declared.",
-    "A global variable can be used anywhere in the program."
-   ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Write code that generates a random whole number from 1 to 6 and outputs it.",
-   "ms": [
-    "Generates a random integer in the correct range.",
-    "Outputs it.",
-    "Example:<pre class=\"code-ex\">import random\nroll = random.randint(1, 6)\nprint(roll)</pre>"
-   ],
-   "guide": ""
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Store the random number in a variable first, so you can check it and output it."
   }
  ],
  "2.3.1": [
