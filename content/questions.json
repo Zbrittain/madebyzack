@@ -874,7 +874,8 @@
    "ms": [
     "To control how personal data is used / protect people's personal data."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Whose data does it protect, and what does it control?"
   },
   {
    "marks": 3,
@@ -884,7 +885,8 @@
     "They gained unauthorised access to a computer system.",
     "They changed data without permission (unauthorised modification)."
    ],
-   "guide": ""
+   "guide": "1 mark for the law, 1 mark for each reason.",
+   "hint": "Did the student have permission? What did they do once they were in?"
   },
   {
    "marks": 4,
@@ -896,7 +898,8 @@
     "…proprietary cannot be changed.",
     "Open source is usually free, proprietary is usually paid for."
    ],
-   "guide": "Max 4"
+   "guide": "For each difference: 1 mark for open source, 1 mark for proprietary. Max 4.",
+   "hint": "For each difference, say what open source is like, then what proprietary is like."
   },
   {
    "marks": 8,
@@ -910,7 +913,8 @@
     "Environmental: may use digital receipts, reducing paper.",
     "A balanced conclusion."
    ],
-   "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points."
+   "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points.",
+   "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion."
   }
  ],
  "2.1.1": [
