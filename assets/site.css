@@ -1191,3 +1191,7 @@ svg.ide .iauto{fill:var(--surface);stroke:var(--k-quiz)}svg.ide .ihl{font-weight
 .jopt label.ok span{box-shadow:0 0 0 2px var(--good)}
 .jopt label.no input:checked + span{background:var(--bad);border-color:var(--bad);color:var(--surface)}
 .jopt input:disabled + span,.jr input:disabled + span{cursor:default}
+.jq .jspec{min-width:0;width:auto;margin:10px 0 0}
+.jq .jspec td:not(:first-child),.jq .jspec th{text-align:center}
+svg.dia .house{fill:none;stroke:var(--muted);stroke-width:2;stroke-linejoin:round}
+svg.dia rect.house{fill:var(--bg)}
