@@ -22,7 +22,8 @@
      "Encrypts / locks the user's files…",
      "…and demands payment to unlock them."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "The clue is in the name: a ransom. What is held hostage, and what is asked for?"
    },
    {
     "marks": 2,
@@ -33,7 +34,17 @@
      "Clicking a malicious link.",
      "Infected USB stick."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Look back at the list of ways malware gets in."
+   },
+   {
+    "marks": 1,
+    "q": "State the name of the spyware that records every key a user presses.",
+    "ms": [
+     "Keylogger."
+    ],
+    "hint": "Its name says exactly what it does with the keys.",
+    "guide": ""
    }
   ],
   "x": ""
@@ -69,7 +80,8 @@
      "Generic greeting, e.g. Dear customer.",
      "Suspicious link."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Look back at the fake Netflix email you tapped on. What gave it away?"
    },
    {
     "marks": 2,
@@ -78,7 +90,8 @@
      "Staff learn to recognise scams / phishing…",
      "…so they are less likely to give away information."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "If staff can spot a scam, what are they less likely to do?"
    }
   ],
   "x": ""
@@ -104,7 +117,8 @@
      "There are many more possible combinations…",
      "…so it takes much longer to try them all."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Every extra character multiplies the number of guesses. Try it in the password tester."
    },
    {
     "marks": 1,
@@ -112,7 +126,8 @@
     "ms": [
      "Lock the account after a number of failed attempts / two-factor authentication / CAPTCHA."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What could happen after a few wrong guesses? What could be needed as well as the password?"
    }
   ],
   "x": ""
@@ -139,7 +154,8 @@
      "The server is flooded with requests / traffic…",
      "…so it can't respond to genuine users / crashes."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Picture a shop doorway jammed with thousands of fake customers. What happens to the real ones?"
    },
    {
     "marks": 2,
@@ -148,7 +164,11 @@
      "Customers can't access the site…",
      "…so the shop loses sales / reputation."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What happens to sales, and to customers' trust, while the site is down?",
+    "reject": [
+     "\"Data is stolen\". A DoS attack stops the service; it doesn't steal data."
+    ]
    }
   ],
   "x": ""
@@ -174,7 +194,8 @@
      "Data could be intercepted by others on the network…",
      "…e.g. passwords if the connection isn't encrypted."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Who else could be on the same café Wi-Fi, and what could they capture?"
    },
    {
     "marks": 1,
@@ -182,7 +203,11 @@
     "ms": [
      "Encryption."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Even if the data is captured, what would make it unreadable?",
+    "reject": [
+     "Firewall or anti-malware. They don't stop data being read as it travels."
+    ]
    }
   ],
   "x": ""
@@ -210,7 +235,8 @@
      "The input isn't validated / checked.",
      "The database runs the code, giving access to / changing data."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Where does the attacker type, what do they type, and why does the database run it?"
    },
    {
     "marks": 1,
@@ -218,7 +244,11 @@
     "ms": [
      "Input validation / sanitisation / parameterised queries."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "The website should check what is typed in before it uses it.",
+    "reject": [
+     "Firewall or anti-malware. They don't stop SQL typed into a form."
+    ]
    }
   ],
   "x": ""
@@ -244,7 +274,11 @@
      "Experts carry out an authorised / simulated attack…",
      "…to find vulnerabilities so they can be fixed."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Who does the attacking, are they allowed to, and what happens to what they find?",
+    "reject": [
+     "\"It stops hackers\". It finds the weak spots; other defences then stop the attacks."
+    ]
    }
   ],
   "x": ""
@@ -274,7 +308,8 @@
      "New malware is created all the time…",
      "…updates let it recognise / detect the new threats."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Anti-malware compares files with a list of known malware. What happens when brand new malware appears?"
    },
    {
     "marks": 2,
@@ -283,7 +318,8 @@
      "It removes / deletes the malware…",
      "…or quarantines it so it can't run."
     ],
-    "guide": "Max 2"
+    "guide": "Max 2",
+    "hint": "It can do one of two things: get rid of it, or lock it away."
    }
   ],
   "x": ""
@@ -309,7 +345,11 @@
      "Checks incoming and outgoing data / traffic…",
      "…against rules, and blocks anything unauthorised."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which way does the data travel, and what does the firewall compare it with?",
+    "reject": [
+     "\"It removes viruses\". That is what anti-malware does."
+    ]
    }
   ],
   "x": ""
@@ -335,7 +375,8 @@
      "Students should only see / change what they need…",
      "…e.g. they can't change grades, protecting data."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What could go wrong if every student could change anything on the network?"
    },
    {
     "marks": 2,
@@ -346,7 +387,8 @@
      "No access.",
      "Full control / delete."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think of the access table: none, read only, or read and write."
    }
   ],
   "x": ""
@@ -375,7 +417,8 @@
      "Include numbers and symbols.",
      "Not a dictionary word / personal information."
     ],
-    "guide": "1 mark each, max 3"
+    "guide": "1 mark each, max 3",
+    "hint": "Think of the password tester: length, types of character, and what to avoid."
    }
   ],
   "x": ""
@@ -404,7 +447,11 @@
      "Security guards.",
      "Biometric locks."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "How would you stop someone simply walking into the server room?",
+    "reject": [
+     "Passwords, firewalls or encryption. These are not physical security."
+    ]
    }
   ],
   "x": ""
@@ -430,7 +477,8 @@
      "b) Encryption…",
      "…so intercepted data can't be understood."
     ],
-    "guide": ""
+    "guide": "For each threat: 1 mark for the method, 1 mark for how it helps.",
+    "hint": "For each threat, name the defence, then say how it stops that threat."
    },
    {
     "marks": 2,
@@ -439,7 +487,11 @@
      "Validate / sanitise all user input…",
      "…so SQL code entered into forms isn't run."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What should the website do with everything typed into its forms before using it?",
+    "reject": [
+     "Firewall or anti-malware. They don't check what is typed into a form."
+    ]
    }
   ],
   "x": ""
