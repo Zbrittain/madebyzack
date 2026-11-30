@@ -23,7 +23,16 @@
     "ms": [
      "To process data and instructions."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What does the CPU do with a program's instructions and data?",
+    "accept": [
+     "To run programs / carry out (execute) instructions.",
+     "To carry out the fetch-execute cycle."
+    ],
+    "reject": [
+     "\"To control the computer\" on its own.",
+     "\"To store data\". That is the job of memory."
+    ]
    },
    {
     "marks": 1,
@@ -31,7 +40,11 @@
     "ms": [
      "The fetch-execute cycle."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Its name comes from what happens to each instruction: it is got from memory, then carried out.",
+    "accept": [
+     "Fetch-decode-execute cycle."
+    ]
    }
   ],
   "x": ""
@@ -61,7 +74,11 @@
      "Instructions (programs) and data…",
      "…are stored together in the same memory."
     ],
-    "guide": ""
+    "guide": "1 mark for instructions and data, 1 mark for being stored in the same memory.",
+    "hint": "Think about <b>where</b> the program and the data are kept while the program runs.",
+    "accept": [
+     "The stored program concept: the program is held in memory along with the data."
+    ]
    },
    {
     "marks": 4,
@@ -72,7 +89,11 @@
      "Memory data register (MDR).",
      "Accumulator (ACC)."
     ],
-    "guide": ""
+    "guide": "1 mark for each register. Short names (PC, MAR, MDR, ACC) are fine.",
+    "hint": "Look back at the registers table. Two of them hold addresses and two hold data.",
+    "reject": [
+     "ALU, control unit or cache. These are parts of the CPU, but not registers."
+    ]
    }
   ],
   "x": ""
@@ -102,7 +123,11 @@
      "Carries out arithmetic / calculations, e.g. addition.",
      "Carries out logic operations / comparisons, e.g. AND, greater than."
     ],
-    "guide": ""
+    "guide": "1 mark for arithmetic, 1 mark for logic.",
+    "hint": "The letters in ALU give you both marks: A for arithmetic, L for logic.",
+    "accept": [
+     "Carries out binary shifts."
+    ]
    },
    {
     "marks": 2,
@@ -113,7 +138,8 @@
      "Manages the fetch-execute cycle.",
      "Controls the flow of data in the CPU."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "The control unit is the part in charge. What does it do in the decode stage, and how does it tell other parts what to do?"
    }
   ],
   "x": ""
@@ -144,7 +170,8 @@
     "ms": [
      "Accumulator."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "This register works closely with the ALU and keeps its results."
    },
    {
     "marks": 2,
@@ -153,7 +180,8 @@
      "a) Address.",
      "b) Data."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "The middle letter of each name gives it away."
    },
    {
     "marks": 2,
@@ -162,7 +190,14 @@
      "Holds the address of the next instruction to be fetched.",
      "Is incremented after each fetch."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Say what the PC holds, then what happens to it every time an instruction is fetched.",
+    "accept": [
+     "It points to the next instruction."
+    ],
+    "reject": [
+     "\"It holds the next instruction\". It holds the instruction's <b>address</b>, not the instruction itself."
+    ]
    }
   ],
   "x": ""
@@ -189,7 +224,11 @@
      "Cache is faster to access than RAM.",
      "It stores frequently used data / instructions so the CPU waits less."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Compare how fast cache is with RAM, and think about what it keeps a copy of.",
+    "reject": [
+     "\"Cache stores all the data\". It only keeps copies of data and instructions that are used often."
+    ]
    },
    {
     "marks": 2,
@@ -200,7 +239,11 @@
      "Cache is more expensive per byte.",
      "Cache is on / closer to the CPU."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about speed, size, cost and where each one is.",
+    "reject": [
+     "\"Cache is faster\" and \"RAM is slower\" together. That is the same point twice, so 1 mark."
+    ]
    }
   ],
   "x": ""
@@ -235,7 +278,8 @@
      "Decode.",
      "Execute."
     ],
-    "guide": ""
+    "guide": "1 mark for each stage, in the right order.",
+    "hint": "The cycle's full name lists all three stages."
    },
    {
     "marks": 2,
@@ -244,7 +288,11 @@
      "So it holds the address of the next instruction…",
      "…ready for the next cycle."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Once an instruction has been fetched, where will the address of the next one come from?",
+    "reject": [
+     "\"So it holds the next instruction\". It holds the next instruction's <b>address</b>."
+    ]
    },
    {
     "marks": 1,
@@ -252,7 +300,11 @@
     "ms": [
      "Control unit."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which part of the CPU is in charge of the cycle?",
+    "reject": [
+     "ALU."
+    ]
    }
   ],
   "x": ""
@@ -282,7 +334,11 @@
     "ms": [
      "Hertz / GHz."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Look at the letters in \"3.5 GHz\".",
+    "accept": [
+     "GHz / MHz (any hertz unit)."
+    ]
    },
    {
     "marks": 2,
@@ -291,7 +347,11 @@
      "More fetch-execute cycles per second…",
      "…so more instructions are processed / programs run faster."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What does the clock speed count, and what does more of those each second mean for a program?",
+    "reject": [
+     "\"The computer is faster\" with no reason."
+    ]
    },
    {
     "marks": 1,
@@ -299,7 +359,8 @@
     "ms": [
      "Produces more heat / uses more power / may need better cooling."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about how a laptop feels when it has been working hard for a long time."
    }
   ],
   "x": ""
@@ -329,7 +390,11 @@
      "Each core can process instructions independently…",
      "…so more instructions can be processed at the same time."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "What can each core do on its own? So what can several cores do together?",
+    "reject": [
+     "\"More cores means more speed\" with no explanation."
+    ]
    },
    {
     "marks": 2,
@@ -338,7 +403,8 @@
      "Not all software is designed to use multiple cores / tasks can't always be split…",
      "…so some cores may be idle / waiting."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Can every program be split into parts that run at the same time?"
    }
   ],
   "x": ""
@@ -365,9 +431,15 @@
      "CPU Y has a higher clock speed, so more instructions per second.",
      "CPU Y has more cores, so can multitask better.",
      "CPU Y has a larger cache, so fewer accesses to RAM.",
-     "For browsing and essays, CPU X would be enough / Y may be unnecessary and more expensive."
+     "For browsing and essays, CPU X would be enough / Y may be unnecessary and more expensive.",
+     "Example:<p>CPU Y has a higher clock speed (3.4 GHz), so it can carry out more instructions each second. It also has more cores and a bigger cache, so it can multitask better and needs to use slower RAM less often. But web browsing and writing essays are light tasks, so CPU X would be fast enough and is likely to be cheaper.</p>"
     ],
-    "guide": "Max 4. Credit a justified recommendation."
+    "guide": "Max 4. Credit a justified recommendation.",
+    "hint": "Go through clock speed, cores and cache one at a time. Then ask: does this student really need the faster CPU?",
+    "reject": [
+     "\"CPU Y is better\" with no reasons.",
+     "Only listing the numbers from the table without saying what effect they have."
+    ]
    }
   ],
   "x": ""
@@ -397,7 +469,11 @@
     "ms": [
      "Any two valid examples, e.g. dishwasher, microwave, car ECU, smart TV remote, pacemaker."
     ],
-    "guide": "1 mark each"
+    "guide": "1 mark each",
+    "hint": "Think of devices at home or in a car that have a computer inside, but that you can't install apps on.",
+    "reject": [
+     "Laptop, desktop PC, smartphone or tablet. These are general purpose computers."
+    ]
    },
    {
     "marks": 2,
@@ -406,7 +482,8 @@
      "They often run on batteries / are always on…",
      "…and only need to do one simple task, so need little processing power."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Think about where they often get their power from, and how much work they have to do."
    },
    {
     "marks": 1,
@@ -414,7 +491,11 @@
     "ms": [
      "ROM / flash memory."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which memory keeps its contents when the power is off, and isn't usually changed?",
+    "reject": [
+     "RAM. It is volatile, so the program would be lost when the device is switched off."
+    ]
    }
   ],
   "x": ""

@@ -379,9 +379,9 @@ svg.dia .mut{fill:var(--muted)}
 .hintb{margin:10px 0 2px;padding:10px 14px;border-left:4px solid var(--k-quiz);background:var(--k-quiz-soft);border-radius:0 10px 10px 0}
 .hintb p{margin:.3em 0}
 .hintb .cwtip{font-size:.92rem;color:var(--muted)}
-.hintb p:first-child:not(.cwtip){font-weight:500}
+
 .ms-acc,.ms-rej{font-size:.92rem;margin:6px 0 0}
-.ms-acc b{color:var(--good)}.ms-rej b{color:var(--bad)}
+.ms-acc>b:first-child{color:var(--good)}.ms-rej>b:first-child{color:var(--bad)}
 .eq-ms summary{cursor:pointer;display:inline-block;font-weight:500;font-size:.92rem;background:var(--chip);border-radius:999px;padding:5px 14px;list-style:none}
 .eq-ms summary::-webkit-details-marker{display:none}
 .eq-ms[open] summary{background:var(--k-exam);color:var(--surface)}
