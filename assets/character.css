@@ -81,3 +81,8 @@ main.playwide{max-width:1200px}
 .cc .cc-toc a{border-left:0;border-radius:999px;padding:4px 14px;background:var(--chip)}
 .cc .cc-toc a[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
 .cc .cc-toc li[hidden]{display:none}
+.cc-item{display:grid;grid-template-rows:1fr auto;gap:4px}
+.cc-buy1{font:inherit;font-size:.8rem;font-weight:600;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 8px;cursor:pointer}
+.cc-buy1.own{background:var(--surface);color:var(--accent)}
+.cc-buy1[aria-disabled="true"]{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.cc-xpfloat{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.18)}

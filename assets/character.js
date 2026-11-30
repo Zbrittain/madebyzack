@@ -100,6 +100,7 @@
     '<section class="cc-card" id="cc-teacher" hidden><h2>Give a student a badge</h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' XP when they open their gift.</p>' +
     '<form class="cc-giftform" id="cc-giftform"><label>Nickname<input id="cc-gnick" autocomplete="off" required maxlength="60" placeholder="For example Pixel Panda 42"></label>' +
     '<label>Badge<select id="cc-gbadge"></select></label><button class="btn" type="submit">Give badge</button></form><p class="cc-msg" id="cc-gmsg" role="status"></p></section>' +
+    '<div class="cc-xp cc-xpfloat" id="cc-xpfloat" hidden aria-hidden="true"><span class="cc-coin">XP</span><span><b id="cc-xp2">0</b> XP</span></div>' +
     '<p class="muted"><a href="/account/">Account settings</a> (nickname, sign out, delete account)</p>';
 
   // ---- the character -----------------------------------------------------------------
@@ -112,7 +113,7 @@
     var pb = signed && user.pin && badge(user.pin);
     $("cc-nick").innerHTML = (signed ? '<span' + (earned("star") ? ' class="cc-gold"' : "") + ">" + esc(user.nick) + "</span>" : "Your character") +
       (pb ? '<span class="cc-pinned" title="' + esc(pb.name) + '">' + badgeSVG(pb, false) + "</span>" : "");
-    $("cc-xp").textContent = coins().toLocaleString("en-GB");
+    $("cc-xp").textContent = $("cc-xp2").textContent = coins().toLocaleString("en-GB");
     $("cc-xpbox").hidden = !signed;
     $("cc-signin").hidden = signed;
     var t = trying(), box = $("cc-tryon");
@@ -195,14 +196,35 @@
   function renderShop() {
     var h = "";
     SHOP.forEach(function (g) {
-      var key = g[1], list = CAT.items[key].filter(function (it) { return it[2] > 0; });
+      var key = g[1], list = CAT.items[key].filter(function (it) { return it[2] > 0; }).sort(function (a, b) { return a[2] - b[2]; });
       h += '<div class="cc-group"><h3>' + g[0] + '</h3><div class="cc-tiles">' + list.map(function (it) {
         var s = Object.assign({}, look); s[key] = it[0]; if (key !== "hat") s.hat = "none"; if (key !== "gadget") s.gadget = "none";
-        return '<button type="button" class="cc-tile" aria-pressed="' + (look[key] === it[0]) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
-          A.svg(A.CROP[g[2]], s) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], owns(key, it[0])) + "</button>";
+        var own = owns(key, it[0]), short = signed && !own ? it[2] - coins() : 0;
+        return '<div class="cc-item"><button type="button" class="cc-tile" aria-pressed="' + (look[key] === it[0]) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
+          A.svg(A.CROP[g[2]], s) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], own) + "</button>" +
+          (own ? '<button type="button" class="cc-buy1 own" data-wk="' + key + '" data-v="' + it[0] + '">Wear</button>'
+               : '<button type="button" class="cc-buy1" data-bk="' + key + '" data-v="' + it[0] + '"' + (short > 0 ? ' aria-disabled="true" title="You need ' + short + ' more XP"' : "") + ">Buy</button>") + "</div>";
       }).join("") + "</div></div>";
     });
     $("cc-shop").innerHTML = h;
+    $("cc-shop").querySelectorAll("[data-wk]").forEach(function (b) {
+      b.onclick = function () { look[b.getAttribute("data-wk")] = b.getAttribute("data-v"); zoomOut = true; all(); say("Wearing it. Press Save on step 3 to keep this look."); };
+    });
+    $("cc-shop").querySelectorAll("[data-bk]").forEach(function (b) {
+      b.onclick = function () {
+        var key = b.getAttribute("data-bk"), id = b.getAttribute("data-v"), it = info(key, id);
+        if (!signed) { say("Sign in to buy things with XP."); return; }
+        if (it[2] > coins()) { say("You need " + (it[2] - coins()) + " more XP for the " + it[1] + "."); return; }
+        if (busy) return; busy = true;
+        A.call("POST", "/buy", { key: key, id: id }).then(function (r) {
+          busy = false;
+          if (r.error) { say(apiError(r)); return; }
+          user = r.user; look[key] = id; zoomOut = true; all();
+          A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " XP left");
+          say("Bought! Press Save on step 3 to keep wearing it.");
+        }, function () { busy = false; say(apiError({})); });
+      };
+    });
     $("cc-shop").querySelectorAll("[data-sk]").forEach(function (b) {
       b.onclick = function () {
         look[b.getAttribute("data-sk")] = b.getAttribute("data-v"); zoomOut = true; all();
@@ -317,6 +339,8 @@
 
   // Fresh details arrive from the API (XP earned elsewhere, gifts)
   document.addEventListener("mbz:user", function (ev) { if (ev.detail && ev.detail.user) { user = ev.detail.user; renderStage(); renderBadges(); } });
+  // keep your XP in view once the top counter scrolls away
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("cc-xpfloat").hidden = !signed || es[0].isIntersecting; }).observe($("cc-xpbox"));
   // highlight the section you are looking at in the menu
   (function () {
     var links = [].slice.call(root.querySelectorAll(".cc-toc a")), tick = false;
