@@ -1820,3 +1820,934 @@ function mbzLogicNames(src) {
     });
   });
 })();
+
+// ---- Programming tools (2.2): operators, conditions, casting, strings, arrays, SQL, random numbers ----
+function mbzEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+// A number box with - and + buttons: mbzStep("a", "First number", 17, 0, 50)
+function mbzStep(cls, label, v, lo, hi) {
+  return '<div class="nstep"><span class="spdl">' + label + '</span><div class="nsrow"><button type="button" class="stepbtn" data-d="-1" aria-label="Smaller">-</button>' +
+    '<input type="number" class="' + cls + '" value="' + v + '" min="' + lo + '" max="' + hi + '" aria-label="' + label + '"><button type="button" class="stepbtn" data-d="1" aria-label="Bigger">+</button></div></div>';
+}
+function mbzStepWire(box, draw) {
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".nstep [data-d]"); if (!b) return;
+    var inp = b.parentNode.querySelector("input"), v = (+inp.value || 0) + +b.getAttribute("data-d");
+    inp.value = Math.max(+inp.min, Math.min(+inp.max, v)); draw();
+  });
+  box.addEventListener("input", draw);
+}
+
+// Operators: <div class="sim" data-ops></div>. Two numbers, every operator, and MOD / DIV shown as sharing out sweets.
+(function () {
+  document.querySelectorAll("[data-ops]").forEach(function (box) {
+    box.innerHTML = '<div class="nsteps">' + mbzStep("opa", "First number (a)", 17, 0, 40) + mbzStep("opb", "Second number (b)", 5, 1, 12) + "</div>" +
+      '<div class="tblwrap"><table class="tbl optab"><thead><tr><th>OCR</th><th>Python</th><th>Answer</th></tr></thead><tbody></tbody></table></div>' +
+      '<div class="sweets" aria-hidden="true"></div><p class="trsay opsay" aria-live="polite"></p>';
+    function draw() {
+      var a = Math.max(0, Math.min(40, Math.round(+box.querySelector(".opa").value || 0))), b = Math.max(1, Math.min(12, Math.round(+box.querySelector(".opb").value || 1)));
+      var p = Math.pow(a, b), rows = [
+        ["a + b", "a + b", a + b, "add"], ["a - b", "a - b", a - b, "subtract"], ["a * b", "a * b", a * b, "multiply"],
+        ["a / b", "a / b", +(a / b).toFixed(4), "divide"], ["a MOD b", "a % b", a % b, "the remainder"], ["a DIV b", "a // b", Math.floor(a / b), "whole number divide"],
+        ["a ^ b", "a ** b", p < 1e9 ? p.toLocaleString("en-GB") : "over a billion", "a to the power of b"]];
+      var sub = function (t) { return t.replace(/\ba\b/g, a).replace(/\bb\b/g, b); };
+      box.querySelector(".optab tbody").innerHTML = rows.map(function (r, i) {
+        return "<tr" + (i === 4 || i === 5 ? ' class="hl"' : "") + '><td><span class="mono nw">' + sub(r[0]) + '</span><i class="opw">' + r[3] + '</i></td><td class="mono nw">' + sub(r[1]) +
+          '</td><td class="mono nw"><b>' + r[2] + "</b></td></tr>";
+      }).join("");
+      var d = Math.floor(a / b), m = a % b, html = "";
+      for (var g = 0; g < d; g++) html += '<span class="sgrp">' + new Array(b + 1).join("<i></i>") + "</span>";
+      html += m ? '<span class="sgrp left">' + new Array(m + 1).join("<i></i>") + "</span>" : "";
+      box.querySelector(".sweets").innerHTML = a <= 40 ? html : "";
+      box.querySelector(".opsay").innerHTML = "Share " + a + " sweets into groups of " + b + ": you make <b>" + d + "</b> full " + (d === 1 ? "group" : "groups") + " (that's DIV) with <b>" + m + "</b> left over (that's MOD).";
+    }
+    mbzStepWire(box, draw);
+    draw();
+  });
+})();
+
+// Conditions: <div class="sim" data-cond data-var="age" data-min="0" data-max="25" data-val="14"
+//   data-conds="age >= 13|age >= 13 AND age <= 19|NOT (age >= 18)">. Slide the value and watch each condition.
+(function () {
+  function js(c) { return c.replace(/\bAND\b/g, "&&").replace(/\bOR\b/g, "||").replace(/\bNOT\b/g, "!"); }
+  document.querySelectorAll("[data-cond]").forEach(function (box, n) {
+    var v = box.getAttribute("data-var") || "x", conds = box.getAttribute("data-conds").split("|");
+    var fns = conds.map(function (c) { try { return new Function(v, "return !!(" + js(c) + ")"); } catch (e) { return function () { return false; }; } });
+    box.innerHTML = '<div class="spdrow"><label class="spdl" for="cd' + n + '"><span class="mono">' + v + "</span> = <b class=\"cdv\"></b></label>" +
+      '<input type="range" id="cd' + n + '" min="' + box.getAttribute("data-min") + '" max="' + box.getAttribute("data-max") + '" value="' + box.getAttribute("data-val") + '"></div>' +
+      '<ul class="conds" aria-live="polite">' + conds.map(function (c) { return '<li><span class="mono">' + mbzEsc(c) + '</span><b class="tf"></b></li>'; }).join("") + "</ul>";
+    var r = box.querySelector("input");
+    function draw() {
+      var x = +r.value;
+      box.querySelector(".cdv").textContent = x;
+      box.querySelectorAll(".conds li").forEach(function (li, i) {
+        var t = fns[i](x), b = li.querySelector(".tf");
+        li.classList.toggle("t", t); b.textContent = t ? "True" : "False";
+      });
+    }
+    r.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// Casting: <div class="sim" data-cast></div>. Type what input() would give, see what each cast turns it into.
+(function () {
+  function asInt(s) { return /^\s*[-+]?\d+\s*$/.test(s) ? parseInt(s, 10) : null; }
+  function asReal(s) { return /^\s*[-+]?(\d+\.?\d*|\.\d+)\s*$/.test(s) ? parseFloat(s) : null; }
+  function real(x) { return Number.isInteger(x) ? x + ".0" : String(x); }
+  document.querySelectorAll("[data-cast]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="cs' + n + '">The user types (input() always gives a <b>string</b>)</label>' +
+      '<input class="crkin" id="cs' + n + '" type="text" value="17" autocomplete="off" spellcheck="false">' +
+      '<div class="seg csq">' + ["17", "4.5", "hello", "007"].map(function (x) { return '<button type="button" class="stepbtn" data-x="' + x + '">' + x + "</button>"; }).join("") + "</div>" +
+      '<div class="tblwrap"><table class="tbl casttab"><thead><tr><th>Code</th><th>Result</th><th>Type</th></tr></thead><tbody aria-live="polite"></tbody></table></div>';
+    var inp = box.querySelector("input");
+    function draw() {
+      var s = inp.value, i = asInt(s), r = asReal(s), q = '"' + mbzEsc(s) + '"';
+      var err = function (w) { return '<span class="cerr">Error: can\'t turn ' + q + " into " + w + "</span>"; };
+      var rows = [
+        ["x", q, "string"],
+        ["x + \"1\"", '"' + mbzEsc(s) + '1"', "string: joined, not added"],
+        ["int(x)", i !== null ? i : err("a whole number"), i !== null ? "integer" : ""],
+        ["int(x) + 1", i !== null ? i + 1 : err("a whole number"), i !== null ? "integer: added" : ""],
+        ["float(x)", r !== null ? real(r) : err("a number"), r !== null ? "real" : ""],
+        ["str(int(x))", i !== null ? '"' + i + '"' : err("a whole number"), i !== null ? "string" : ""]];
+      box.querySelector("tbody").innerHTML = rows.map(function (w) { return '<tr><td class="mono nw">' + mbzEsc(w[0]) + '</td><td class="mono">' + w[1] + "</td><td>" + w[2] + "</td></tr>"; }).join("");
+    }
+    box.querySelector(".csq").addEventListener("click", function (ev) { var b = ev.target.closest("[data-x]"); if (b) { inp.value = b.getAttribute("data-x"); draw(); } });
+    inp.addEventListener("input", draw);
+    draw();
+  });
+})();
+
+// Strings: <div class="sim" data-str data-word="Computer"></div>. Each character with its index, slicing, and the OCR string functions.
+(function () {
+  document.querySelectorAll("[data-str]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="st' + n + '">A string, stored in <span class="mono">word</span></label>' +
+      '<input class="crkin" id="st' + n + '" type="text" maxlength="14" value="' + mbzEsc(box.getAttribute("data-word") || "Computer") + '" autocomplete="off" spellcheck="false">' +
+      '<div class="chars" aria-hidden="true"></div>' +
+      '<div class="nsteps">' + mbzStep("sts", "Start position", 0, 0, 13) + mbzStep("stn", "Number of characters", 4, 0, 14) + "</div>" +
+      '<table class="tbl casttab strtab"><thead><tr><th>OCR</th><th>Python</th><th>Result</th></tr></thead><tbody aria-live="polite"></tbody></table>';
+    function draw() {
+      var w = box.querySelector("#st" + n).value, L = w.length, si = box.querySelector(".sts"), ni = box.querySelector(".stn");
+      si.max = Math.max(0, L - 1); var s = Math.min(+si.value || 0, Math.max(0, L - 1)); si.value = s;
+      ni.max = L - s; var k = Math.min(+ni.value || 0, L - s); ni.value = k;
+      box.querySelector(".chars").innerHTML = w.split("").map(function (c, i) {
+        return '<span class="' + (i >= s && i < s + k ? "on" : "") + '"><b>' + (c === " " ? "&nbsp;" : mbzEsc(c)) + "</b><i>" + i + "</i></span>";
+      }).join("");
+      var q = function (x) { return '"' + mbzEsc(x) + '"'; };
+      var rows = [
+        ["word.substring(" + s + ", " + k + ")", "word[" + s + ":" + (s + k) + "]", q(w.substr(s, k))],
+        ["word.length", "len(word)", L],
+        ["word.left(3)", "word[:3]", q(w.slice(0, 3))],
+        ["word.right(3)", "word[-3:]", q(w.slice(-3))],
+        ["word.upper", "word.upper()", q(w.toUpperCase())],
+        ["word.lower", "word.lower()", q(w.toLowerCase())],
+        ["word + \"!\"", "word + \"!\"", q(w + "!")],
+        ["ASC(word.left(1))", "ord(word[0])", L ? w.charCodeAt(0) : "-"]];
+      box.querySelector("tbody").innerHTML = rows.map(function (r, i) { return "<tr" + (i === 0 ? ' class="hl"' : "") + '><td class="mono">' + mbzEsc(r[0]) + '</td><td class="mono">' + mbzEsc(r[1]) + '</td><td class="mono"><b>' + r[2] + "</b></td></tr>"; }).join("");
+    }
+    mbzStepWire(box, draw);
+    draw();
+  });
+})();
+
+// Arrays: <div class="sim" data-arr></div>. Tap any box to see its index. Or press "Give me a challenge".
+(function () {
+  var NAMES = ["Amir", "Bea", "Cal", "Dee"], TESTS = 4, ONE = [12, 18, 9, 15, 20];
+  var GRID = [[14, 12, 17, 19], [9, 11, 10, 13], [20, 18, 19, 20], [7, 12, 15, 14]];
+  document.querySelectorAll("[data-arr]").forEach(function (box) {
+    box.innerHTML = '<p class="spdl">1D array: <span class="mono">scores</span></p><div class="arr1">' + ONE.map(function (v, i) {
+      return '<button type="button" class="acell" data-i="' + i + '"><b>' + v + "</b><i>" + i + "</i></button>";
+    }).join("") + "</div>" +
+      '<p class="spdl">2D array: <span class="mono">marks</span> (one row per student, one column per test)</p>' +
+      '<div class="arr2"><table class="tbl"><thead><tr><th></th>' + Array.apply(null, Array(TESTS)).map(function (_, c) { return '<th class="ch">' + c + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      GRID.map(function (row, r) {
+        return '<tr><th class="rh">' + r + " <span>" + NAMES[r] + "</span></th>" + row.map(function (v, c) { return '<td><button type="button" class="acell" data-r="' + r + '" data-c="' + c + '">' + v + "</button></td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="trsay arrsay" aria-live="polite">Tap any box to see how to get to it.</p>' +
+      '<div class="stepbar"><span class="arrscore muted small"></span><button type="button" class="stepbtn main arrgo">Give me a challenge</button></div>';
+    var say = box.querySelector(".arrsay"), goal = null, score = 0, tries = 0;
+    function clear() { box.querySelectorAll(".on,.row,.col,.no").forEach(function (e) { e.classList.remove("on", "row", "col", "no"); }); }
+    function challenge() {
+      clear();
+      if (Math.random() < 0.35) { var i = Math.floor(Math.random() * ONE.length); goal = { i: i }; say.innerHTML = "<b>Challenge:</b> tap <span class=\"mono\">scores[" + i + "]</span>"; }
+      else { var r = Math.floor(Math.random() * 4), c = Math.floor(Math.random() * TESTS); goal = { r: r, c: c }; say.innerHTML = "<b>Challenge:</b> tap <span class=\"mono\">marks[" + r + "][" + c + "]</span> (OCR writes it <span class=\"mono\">marks[" + r + "," + c + "]</span>)"; }
+    }
+    box.querySelector(".arrgo").addEventListener("click", challenge);
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".acell"); if (!b) return;
+      var i = b.getAttribute("data-i"), r = b.getAttribute("data-r"), c = b.getAttribute("data-c");
+      if (goal) {
+        tries++;
+        var hit = goal.i !== undefined ? i !== null && +i === goal.i : r !== null && +r === goal.r && +c === goal.c;
+        if (!hit) {
+          b.classList.add("no");
+          say.innerHTML = "Not that one. " + (i !== null ? "That's <span class=\"mono\">scores[" + i + "]</span>." : "That's <span class=\"mono\">marks[" + r + "][" + c + "]</span>: row " + r + ", column " + c + ".") + " Remember, counting starts at 0. Try again.";
+          return;
+        }
+        score++; goal = null;
+        box.querySelector(".arrscore").textContent = "Found " + score + " of " + tries + " tries";
+      }
+      clear(); b.classList.add("on");
+      if (i !== null) say.innerHTML = '<span class="mono">scores[' + i + "]</span> is <b>" + ONE[i] + "</b>. It's item number " + (+i + 1) + ", because indexes start at 0.";
+      else {
+        box.querySelectorAll('.arr2 [data-r="' + r + '"]').forEach(function (e) { if (e !== b) e.classList.add("row"); });
+        box.querySelectorAll('.arr2 [data-c="' + c + '"]').forEach(function (e) { if (e !== b) e.classList.add("col"); });
+        say.innerHTML = '<span class="mono">marks[' + r + "][" + c + "]</span> is <b>" + GRID[r][c] + "</b>: row " + r + " (" + NAMES[r] + "), column " + c + " (test " + (+c + 1) + "). In OCR's language it's <span class=\"mono\">marks[" + r + "," + c + "]</span>.";
+      }
+      if (tries && !goal) say.innerHTML = "<b>Yes!</b> " + say.innerHTML;
+    });
+  });
+})();
+
+// SQL: <div class="sim" data-sql></div>. Build SELECT ... FROM Students WHERE ... and see which records match.
+(function () {
+  var F = ["name", "form", "age", "house"];
+  var ROWS = [["Ava", "10A", 15, "Red"], ["Ben", "10B", 14, "Blue"], ["Chloe", "11A", 16, "Green"], ["Dan", "10B", 15, "Red"],
+    ["Ella", "11B", 15, "Blue"], ["Finn", "11A", 16, "Red"], ["Grace", "10A", 14, "Green"], ["Hari", "11B", 16, "Blue"]];
+  var OPS = ["=", ">", "<", ">=", "<=", "!="];
+  document.querySelectorAll("[data-sql]").forEach(function (box, n) {
+    box.innerHTML = '<p class="spdl">SELECT these fields</p><div class="seg sqlf">' + ["*"].concat(F).map(function (f, i) {
+      return '<label><input type="checkbox" value="' + f + '"' + (f === "name" || f === "form" ? " checked" : "") + "><span>" + f + "</span></label>";
+    }).join("") + "</div>" +
+      '<p class="spdl">WHERE</p><div class="sqlw"><select class="sqf" aria-label="Field">' + ["(no WHERE)"].concat(F).map(function (f, i) { return "<option" + (f === "age" ? " selected" : "") + ">" + f + "</option>"; }).join("") + "</select>" +
+      '<select class="sqo" aria-label="Comparison">' + OPS.map(function (o) { return "<option" + (o === ">" ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>" +
+      '<input class="sqv" type="text" value="14" aria-label="Value" autocomplete="off" spellcheck="false"></div>' +
+      '<pre class="sqlq" aria-live="polite"></pre><p class="spdl sqlhow"></p><div class="ltab"><table class="tbl sqltab"></table></div><p class="spdl">Result</p><div class="ltab"><table class="tbl sqlres"></table></div>';
+    function draw() {
+      var picks = [].map.call(box.querySelectorAll(".sqlf input:checked"), function (c) { return c.value; });
+      var star = picks.indexOf("*") > -1, cols = star ? F : F.filter(function (f) { return picks.indexOf(f) > -1; });
+      var wf = box.querySelector(".sqf").value, op = box.querySelector(".sqo").value, raw = box.querySelector(".sqv").value.trim();
+      var where = F.indexOf(wf) > -1, isNum = wf === "age", val = isNum ? +raw : raw.replace(/^["']|["']$/g, "");
+      box.querySelector(".sqo").disabled = box.querySelector(".sqv").disabled = !where;
+      function test(r) {
+        if (!where) return true;
+        var x = r[F.indexOf(wf)], y = val;
+        if (!isNum) { x = String(x).toLowerCase(); y = String(y).toLowerCase(); }
+        return { "=": x == y, ">": x > y, "<": x < y, ">=": x >= y, "<=": x <= y, "!=": x != y }[op];
+      }
+      var shown = isNum ? raw : '"' + mbzEsc(val) + '"';
+      box.querySelector(".sqlq").innerHTML = "SELECT " + (star ? "*" : cols.join(", ") || "<mark>pick a field</mark>") + "\nFROM Students" + (where ? "\nWHERE " + wf + " " + mbzEsc(op) + " " + shown : "") + ";";
+      var hits = ROWS.filter(test);
+      box.querySelector(".sqlhow").textContent = "The Students table: " + hits.length + " of " + ROWS.length + " records match";
+      box.querySelector(".sqltab").innerHTML = "<thead><tr>" + F.map(function (f) { return "<th" + (cols.indexOf(f) > -1 ? ' class="pick"' : "") + ">" + f + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        ROWS.map(function (r) { var ok = test(r); return "<tr" + (ok ? ' class="hit"' : ' class="miss"') + ">" + r.map(function (v, i) { return "<td" + (ok && cols.indexOf(F[i]) > -1 ? ' class="pick"' : "") + ">" + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+      box.querySelector(".sqlres").innerHTML = cols.length ? "<thead><tr>" + cols.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        (hits.length ? hits.map(function (r) { return "<tr>" + cols.map(function (f) { return "<td>" + r[F.indexOf(f)] + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + cols.length + '">No records match</td></tr>') + "</tbody>" : "";
+    }
+    box.addEventListener("input", draw); box.addEventListener("change", function (ev) {
+      if (ev.target.value === "*" && ev.target.checked) box.querySelectorAll('.sqlf input:not([value="*"])').forEach(function (c) { c.checked = false; });
+      else if (ev.target.closest(".sqlf") && ev.target.checked) box.querySelector('.sqlf input[value="*"]').checked = false;
+      if (ev.target.classList.contains("sqf")) box.querySelector(".sqv").value = ev.target.value === "age" ? "15" : ev.target.value === "form" ? "10B" : ev.target.value === "house" ? "Red" : ev.target.value === "name" ? "Ava" : "";
+      draw();
+    });
+    draw();
+  });
+})();
+
+// Random numbers: <div class="sim" data-dice></div>. random(1, 6) / random.randint(1, 6), one roll or 600 at once.
+(function () {
+  document.querySelectorAll("[data-dice]").forEach(function (box) {
+    box.innerHTML = '<div class="nsteps">' + mbzStep("dlo", "Lowest", 1, 0, 10) + mbzStep("dhi", "Highest", 6, 1, 12) + "</div>" +
+      '<pre class="sqlq dcode"></pre><div class="dbig" aria-live="polite">?</div>' +
+      '<div class="stepbar"><button type="button" class="stepbtn droll1">Roll once</button><button type="button" class="stepbtn main droll">Roll 600 times</button></div>' +
+      '<div class="dbars"></div><p class="muted small dnote"></p>';
+    var counts = {}, total = 0;
+    function lohi() { var lo = Math.round(+box.querySelector(".dlo").value || 0), hi = Math.round(+box.querySelector(".dhi").value || 0); if (hi < lo) hi = lo; return [lo, hi]; }
+    function roll(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+    function bars() {
+      var lh = lohi(), max = 1;
+      for (var k = lh[0]; k <= lh[1]; k++) max = Math.max(max, counts[k] || 0);
+      box.querySelector(".dbars").classList.toggle("many", lh[1] - lh[0] > 7);
+      box.querySelector(".dbars").innerHTML = total ? Array.apply(null, Array(lh[1] - lh[0] + 1)).map(function (_, i) {
+        var k = lh[0] + i, c = counts[k] || 0;
+        return '<span class="dbar"><span class="bar" style="height:' + Math.round(6 + 94 * c / max) + '%"></span><b>' + k + "</b><i>" + c + "</i></span>";
+      }).join("") : "";
+      box.querySelector(".dnote").textContent = total ? total + " rolls so far. Every number from " + lh[0] + " to " + lh[1] + " (both included) comes up about as often." : "";
+    }
+    function draw() {
+      var lh = lohi(); counts = {}; total = 0;
+      box.querySelector(".dcode").textContent = "# OCR\nroll = random(" + lh[0] + ", " + lh[1] + ")\n# Python (after import random)\nroll = random.randint(" + lh[0] + ", " + lh[1] + ")";
+      box.querySelector(".dbig").textContent = "?"; bars();
+    }
+    box.querySelector(".droll1").addEventListener("click", function () {
+      var lh = lohi(), r = roll(lh[0], lh[1]), big = box.querySelector(".dbig");
+      counts[r] = (counts[r] || 0) + 1; total++;
+      big.textContent = r; big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop"); bars();
+    });
+    box.querySelector(".droll").addEventListener("click", function () {
+      var lh = lohi();
+      for (var i = 0; i < 600; i++) { var r = roll(lh[0], lh[1]); counts[r] = (counts[r] || 0) + 1; total++; }
+      box.querySelector(".dbig").textContent = r; bars();
+    });
+    mbzStepWire(box, draw);
+    draw();
+  });
+})();
+
+// ---- Robust programs (2.3): validation, logins, readable code, test plans ----
+// Validation: <div class="sim" data-valid></div>. An age box (11 to 18). Turn checks on and see what gets through.
+(function () {
+  document.querySelectorAll("[data-valid]").forEach(function (box, n) {
+    var tries = ["14", "11", "18", "", "ten", "250", "-3", "12.5"];
+    box.innerHTML = '<label class="spdl" for="va' + n + '">A sign-up form asks for your age. Only ages 11 to 18 are allowed.</label>' +
+      '<input class="crkin" id="va' + n + '" type="text" value="ten" autocomplete="off" spellcheck="false">' +
+      '<div class="seg vaq">' + tries.map(function (x) { return '<button type="button" class="stepbtn" data-x="' + x + '">' + (x === "" ? "(empty)" : x) + "</button>"; }).join("") + "</div>" +
+      '<p class="spdl vahd">Validation checks</p>' +
+      [["vp", "Presence check: something must be entered"], ["vt", "Type check: it must be a whole number"], ["vr", "Range check: it must be from 11 to 18"]].map(function (c) {
+        return '<label class="tick"><input type="checkbox" class="' + c[0] + '"><span>' + c[1] + "</span></label>";
+      }).join("") +
+      '<div class="stepbar"><button type="button" class="stepbtn main vago">Submit</button></div>' +
+      '<p class="task vares" aria-live="polite">Pick an age, or type one, then press Submit. Start with every check turned off.</p>';
+    var inp = box.querySelector("input.crkin"), res = box.querySelector(".vares");
+    function on(c) { return box.querySelector("." + c).checked; }
+    function submit() {
+      var s = inp.value.trim(), whole = /^[-+]?\d+$/.test(s), v = whole ? parseInt(s, 10) : NaN, q = '"' + mbzEsc(s) + '"';
+      res.classList.remove("done", "bad");
+      if (on("vp") && s === "") { res.classList.add("done"); res.innerHTML = "<b>Rejected by the presence check.</b> The box is empty, so the form asks again."; return; }
+      if (on("vt") && s !== "" && !whole) { res.classList.add("done"); res.innerHTML = "<b>Rejected by the type check.</b> " + q + " is not a whole number, so the form asks again."; return; }
+      if (on("vr") && whole && (v < 11 || v > 18)) { res.classList.add("done"); res.innerHTML = "<b>Rejected by the range check.</b> " + v + " is not from 11 to 18, so the form asks again."; return; }
+      if (s === "") { res.classList.add("bad"); res.innerHTML = "<b>Accepted an empty box!</b> The program now has no age to work with. Which check would stop this?"; return; }
+      if (!whole) { res.classList.add("bad"); res.innerHTML = "<b>Accepted " + q + "!</b> The program crashes when it tries to do maths with it. Which check would stop this?"; return; }
+      if (v < 11 || v > 18) { res.classList.add("bad"); res.innerHTML = "<b>Accepted " + v + "!</b> It is a whole number, but it makes no sense for this form. Which check would stop this?"; return; }
+      res.classList.add("done");
+      res.innerHTML = "<b>Accepted " + v + ".</b> That is a sensible age. Validation can only check data is sensible, not that it is true: it can't tell if this is really your age.";
+    }
+    box.querySelector(".vaq").addEventListener("click", function (ev) { var b = ev.target.closest("[data-x]"); if (b) { inp.value = b.getAttribute("data-x"); submit(); } });
+    box.querySelector(".vago").addEventListener("click", submit);
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+  });
+})();
+
+// Login with a limit: <div class="sim" data-login></div>. Three tries, then locked out. A pretend bot shows why the limit matters.
+(function () {
+  var PW = "Pa55word";
+  document.querySelectorAll("[data-login]").forEach(function (box, n) {
+    box.innerHTML = '<label class="spdl" for="lg' + n + '">Password (it is <span class="mono">' + PW + '</span>, but try some wrong ones first)</label>' +
+      '<input class="crkin" id="lg' + n + '" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<label class="tick"><input type="checkbox" class="lglim" checked><span>Lock the account after 3 wrong attempts</span></label>' +
+      '<div class="stepbar"><button type="button" class="stepbtn lgbot">Let a bot guess</button><button type="button" class="stepbtn main lggo">Log in</button></div>' +
+      '<p class="task lgres" aria-live="polite">3 attempts left.</p>';
+    var inp = box.querySelector("input.crkin"), lim = box.querySelector(".lglim"), res = box.querySelector(".lgres"), left = 3, locked = false, timer = null;
+    function reset() { clearInterval(timer); left = 3; locked = false; inp.disabled = false; res.classList.remove("done", "bad"); res.textContent = lim.checked ? "3 attempts left." : "No limit: you can try as many times as you like."; }
+    function lockOut(extra) { locked = true; inp.disabled = true; res.classList.add("done"); res.innerHTML = "<b>Locked out.</b> " + extra + ' <button type="button" class="stepbtn again lgagain">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button>"; }
+    function attempt(pw) {
+      if (locked) return;
+      res.classList.remove("done", "bad");
+      if (pw === PW) { res.classList.add("done"); res.innerHTML = '<b>Access granted.</b> <button type="button" class="stepbtn again lgagain">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button>"; locked = true; inp.disabled = true; return; }
+      if (!lim.checked) { res.textContent = "Wrong password. No limit, so you can keep guessing."; return; }
+      left--;
+      if (left <= 0) lockOut("Three wrong passwords. Someone guessing, or a brute-force program, can't keep trying.");
+      else res.textContent = "Wrong password. " + left + (left === 1 ? " attempt" : " attempts") + " left.";
+    }
+    box.querySelector(".lggo").addEventListener("click", function () { attempt(inp.value); });
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") attempt(inp.value); });
+    box.querySelector(".lgbot").addEventListener("click", function () {
+      reset();
+      var tries = 0, goal = lim.checked ? 3 : 48213;
+      res.innerHTML = "The bot is guessing…";
+      timer = setInterval(function () {
+        tries = Math.min(goal, tries + (lim.checked ? 1 : 1709));
+        if (lim.checked) {
+          left = 3 - tries;
+          if (tries >= 3) { clearInterval(timer); lockOut("The bot made 3 wrong guesses and was stopped. That is how a limit defeats a brute-force attack."); }
+          else res.textContent = "Guess " + tries + " was wrong. " + left + (left === 1 ? " attempt" : " attempts") + " left.";
+        } else {
+          res.textContent = "Guesses so far: " + tries.toLocaleString("en-GB");
+          if (tries >= goal) { clearInterval(timer); res.classList.add("bad"); res.innerHTML = "<b>The bot got in after " + goal.toLocaleString("en-GB") + " guesses.</b> With no limit, it just keeps trying. Turn the lock back on."; }
+        }
+      }, lim.checked ? 600 : 40);
+    });
+    lim.addEventListener("change", reset);
+    box.addEventListener("click", function (ev) { if (ev.target.closest(".lgagain")) { reset(); inp.value = ""; } });
+  });
+})();
+
+// Maintainable code: <div class="sim" data-maint></div>. Tick each improvement and watch the same program get easier to read.
+(function () {
+  document.querySelectorAll("[data-maint]").forEach(function (box) {
+    box.innerHTML = '<p class="spdl">This program works, but it is hard to read. Make it easier to maintain:</p>' +
+      [["mn", "Use sensible names"], ["mi", "Indent the code inside the if"], ["mc", "Add comments"]].map(function (c) {
+        return '<label class="tick"><input type="checkbox" class="' + c[0] + '"><span>' + c[1] + "</span></label>";
+      }).join("") + '<pre class="code-ex numbered mtcode"></pre><p class="trsay mtsay" aria-live="polite"></p>';
+    function on(c) { return box.querySelector("." + c).checked; }
+    function draw() {
+      var nm = on("mn"), ind = on("mi"), cm = on("mc"), a = nm ? "length" : "a", b = nm ? "width" : "b", c = nm ? "area" : "c", lines = [];
+      if (cm) lines.push("// Area of a room");
+      lines.push(a + ' = float(input("Length"))', b + ' = float(input("Width"))', c + " = " + a + " * " + b);
+      if (cm) lines.push("// Warn if it is a big room");
+      lines.push("if " + c + " > 100 then", (ind ? "    " : "") + 'print("Big room")', "endif", "print(" + c + ")");
+      box.querySelector(".mtcode").innerHTML = lines.map(function (l) { return '<span class="ln">' + mbzEsc(l) + "</span>\n"; }).join("");
+      var done = [nm, ind, cm].filter(Boolean).length;
+      box.querySelector(".mtsay").textContent = done === 3 ? "Much easier to read and fix. And the program still does exactly the same thing." :
+        done === 0 ? "Can you tell what a, b and c store? Tick an improvement." : done + " of 3 done. The program does exactly the same thing, but it is easier to understand.";
+    }
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// Test plan: <div class="sim" data-testplan></div>. Run five tests on a program that should accept ages 11 to 16, then refine it.
+(function () {
+  var TESTS = [["13", "Normal", "Accepted"], ["11", "Boundary", "Accepted"], ["16", "Boundary", "Accepted"], ["25", "Invalid", "Error message"], ['"ten"', "Erroneous", "Error message"]];
+  document.querySelectorAll("[data-testplan]").forEach(function (box) {
+    box.innerHTML = '<p class="spdl">This program should accept ages from 11 to 16.</p><pre class="code-ex numbered tpcode"></pre>' +
+      '<div class="tblwrap"><table class="tbl tptab"><thead><tr><th>Data</th><th>Type</th><th>Expected</th><th>Actual</th></tr></thead><tbody></tbody></table></div>' +
+      '<div class="stepbar"><button type="button" class="stepbtn main tpgo">Run the tests</button></div>' +
+      '<p class="task tpres" aria-live="polite">Press Run the tests to fill in the actual results.</p>' +
+      '<div class="tpfix" hidden><p class="spdl">Refine the program:</p>' +
+      '<label class="tick"><input type="checkbox" class="tfa"><span>Use &gt;= and &lt;= so 11 and 16 are allowed</span></label>' +
+      '<label class="tick"><input type="checkbox" class="tfb"><span>Check the input is a whole number before using it</span></label></div>';
+    function on(c) { return box.querySelector("." + c).checked; }
+    function code() {
+      var a = on("tfa"), b = on("tfb"), o1 = a ? ">=" : ">", o2 = a ? "<=" : "<", L;
+      if (!b) L = ['age = int(input("Age: "))', "if age " + o1 + " 11 and age " + o2 + " 16:"];
+      else L = ['age = input("Age: ")', "if not age.isdigit():", '    print("Error")', "elif int(age) " + o1 + " 11 and int(age) " + o2 + " 16:"];
+      L = L.concat(['    print("Accepted")', "else:", '    print("Error")']);
+      box.querySelector(".tpcode").innerHTML = L.map(function (l) { return '<span class="ln">' + mbzEsc(l) + "</span>\n"; }).join("");
+    }
+    function actual(d) {
+      var s = d.replace(/"/g, ""), whole = /^\d+$/.test(s);
+      if (!whole) return on("tfb") ? "Error message" : "Crashed";
+      var v = +s, ok = on("tfa") ? v >= 11 && v <= 16 : v > 11 && v < 16;
+      return ok ? "Accepted" : "Error message";
+    }
+    function table(run) {
+      box.querySelector(".tptab tbody").innerHTML = TESTS.map(function (t) {
+        var act = run ? actual(t[0]) : "", pass = act === t[2];
+        return "<tr" + (run ? ' class="' + (pass ? "tpok" : "tpbad") + '"' : "") + '><td class="mono">' + mbzEsc(t[0]) + "</td><td>" + t[1] + "</td><td>" + t[2] + "</td><td>" +
+          (run ? "<b>" + act + "</b> " + (pass ? "&#10003;" : "&#10007;") : '<span class="muted">Not run</span>') + "</td></tr>";
+      }).join("");
+      if (!run) return;
+      var fails = TESTS.filter(function (t) { return actual(t[0]) !== t[2]; }), res = box.querySelector(".tpres"), why = [];
+      res.classList.remove("done", "bad");
+      if (!fails.length) { res.classList.add("done"); res.innerHTML = "<b>All 5 tests passed.</b> Testing found the errors, and refining the program fixed them."; return; }
+      res.classList.add("bad");
+      if (!on("tfa")) why.push("11 and 16 should be accepted, but they were rejected. That is a <b>logic error</b> at the boundaries: look at the &gt; and &lt; on line " + (on("tfb") ? 4 : 2) + ".");
+      if (!on("tfb")) why.push('"ten" made the program crash, because int() can\'t turn text into a number. The program needs to check the input first.');
+      res.innerHTML = "<b>" + (TESTS.length - fails.length) + " of 5 tests passed.</b> " + why.join(" ");
+      box.querySelector(".tpfix").hidden = false;
+    }
+    box.querySelector(".tpgo").addEventListener("click", function () { table(true); });
+    box.addEventListener("change", function (ev) {
+      if (!ev.target.closest(".tpfix")) return;
+      code(); table(false);
+      var res = box.querySelector(".tpres"); res.classList.remove("done", "bad"); res.textContent = "The program has changed, so run the tests again.";
+    });
+    code(); table(false);
+  });
+})();
+
+// ---- Utility software (1.5.2) ----
+// Defragmenter: <div class="sim" data-defrag></div>. Read a file and count the read head's jumps, delete and save to fragment it, then defragment.
+(function () {
+  var START = "A1 A2 B1 B2 C1 C2 C3 _ A3 D1 D2 B3 _ C4 A4 D3 _ _ C5 D4 _ _ _ _";
+  var NAMES = { A: "photo", B: "essay", C: "game", D: "song", E: "video" };
+  document.querySelectorAll("[data-defrag]").forEach(function (box) {
+    box.innerHTML = '<div class="seg dfkind" role="group" aria-label="Type of drive"><button type="button" class="stepbtn on" data-k="hdd" aria-pressed="true">Hard disk (magnetic)</button><button type="button" class="stepbtn" data-k="ssd" aria-pressed="false">SSD (solid state)</button></div>' +
+      '<div class="blocks disk" aria-label="The blocks on the disk"></div>' +
+      '<p class="spdl">Read a file:</p><div class="seg dfread"></div>' +
+      '<div class="stepbar dfbar"><button type="button" class="stepbtn dfdel">Delete the essay</button><button type="button" class="stepbtn dfsave">Save a video</button>' +
+      '<button type="button" class="stepbtn main dfgo">Defragment</button><button type="button" class="stepbtn dfreset">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button></div>" +
+      '<p class="trsay dfsay" aria-live="polite"></p>';
+    var cells, ssd = false, busy = null, disk = box.querySelector(".disk"), say = box.querySelector(".dfsay");
+    function load() { cells = START.split(" ").map(function (c) { return c === "_" ? null : { f: c[0], n: +c.slice(1) }; }); }
+    function files() { var s = {}; cells.forEach(function (c) { if (c) s[c.f] = 1; }); return Object.keys(s).sort(); }
+    function draw(hl) {
+      disk.innerHTML = cells.map(function (c, i) {
+        return c ? '<i class="' + c.f.toLowerCase() + (hl && hl.indexOf(i) > -1 ? " rd" : "") + (hl && hl[hl.length - 1] === i ? " head" : "") + '" title="' + NAMES[c.f] + ", part " + c.n + '">' + c.f + c.n + "</i>" : '<i class="f"></i>';
+      }).join("");
+      box.querySelector(".dfread").innerHTML = files().map(function (f) { return '<button type="button" class="stepbtn" data-f="' + f + '">' + f + ": " + NAMES[f] + "</button>"; }).join("");
+      box.querySelector(".dfdel").disabled = files().indexOf("B") < 0;
+      box.querySelector(".dfsave").disabled = files().indexOf("E") > -1 || cells.filter(function (c) { return !c; }).length < 5;
+    }
+    function stop() { clearInterval(busy); busy = null; }
+    function read(f) {
+      stop();
+      var order = [];
+      cells.forEach(function (c, i) { if (c && c.f === f) order.push([c.n, i]); });
+      order.sort(function (a, b) { return a[0] - b[0]; });
+      var idx = order.map(function (o) { return o[1]; }), jumps = 0;
+      for (var k = 1; k < idx.length; k++) if (idx[k] !== idx[k - 1] + 1) jumps++;
+      if (ssd) {
+        draw(idx);
+        say.innerHTML = "An SSD has <b>no read head</b>. Every block is just as quick to reach, so it doesn't matter that the " + NAMES[f] + " is in " + (jumps + 1) + (jumps ? " pieces." : " piece.");
+        return;
+      }
+      var step = 0;
+      say.textContent = "Reading the " + NAMES[f] + "…";
+      busy = setInterval(function () {
+        step++;
+        draw(idx.slice(0, step));
+        if (step >= idx.length) {
+          stop();
+          say.innerHTML = jumps ? "To read the " + NAMES[f] + ", the read head had to <b>jump " + jumps + (jumps === 1 ? " time" : " times") + "</b> to find its pieces. Every jump wastes time on a hard disk."
+            : "The " + NAMES[f] + " is in one piece, so the read head read it <b>without jumping</b>. That's quick.";
+        }
+      }, 350);
+    }
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b || b.disabled) return;
+      if (b.hasAttribute("data-k")) {
+        ssd = b.getAttribute("data-k") === "ssd";
+        box.querySelectorAll(".dfkind button").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+        stop(); draw(); say.textContent = ssd ? "Now it's an SSD. Try reading a file, or defragmenting." : "Now it's a hard disk, with a read head that moves to each block.";
+        return;
+      }
+      if (b.hasAttribute("data-f")) { read(b.getAttribute("data-f")); return; }
+      stop();
+      if (b.classList.contains("dfdel")) {
+        cells = cells.map(function (c) { return c && c.f === "B" ? null : c; }); draw();
+        say.innerHTML = "The essay is deleted. Its blocks are now <b>gaps</b> of free space, spread around the disk.";
+      } else if (b.classList.contains("dfsave")) {
+        var n = 0; cells = cells.map(function (c) { if (!c && n < 5) { n++; return { f: "E", n: n }; } return c; }); draw();
+        say.innerHTML = "The video was saved into the first free gaps it found, so it is split into pieces. This is how a disk becomes <b>fragmented</b>. Try reading it.";
+      } else if (b.classList.contains("dfgo")) {
+        if (ssd) { say.innerHTML = "<b>Don't defragment an SSD.</b> It gives no speed gain, and all the extra writing wears it out sooner."; return; }
+        var used = cells.filter(Boolean).sort(function (x, y) { return x.f < y.f ? -1 : x.f > y.f ? 1 : x.n - y.n; });
+        cells = used.concat(Array(cells.length - used.length).fill(null)); draw();
+        say.innerHTML = "<b>Defragmented.</b> Each file's pieces now sit together, and the free space is in one block at the end. Read a file again: no jumps.";
+      } else if (b.classList.contains("dfreset")) { load(); draw(); say.textContent = "Back to the start. Read a file to see how far the read head has to jump."; }
+    });
+    load(); draw();
+    say.textContent = "This disk is fragmented. Read a file to see how far the read head has to jump.";
+  });
+})();
+
+// Put it in order: <div class="sim" data-order data-done="..."><ol><li>first</li><li>second</li>..</ol></div>.
+// The steps are shuffled; tap them in the right order. Works for any list of steps.
+(function () {
+  document.querySelectorAll("[data-order]").forEach(function (box) {
+    var steps = Array.prototype.map.call(box.querySelectorAll("ol > li"), function (li) { return li.innerHTML; }), done = box.getAttribute("data-done") || "";
+    function shuffled() {
+      var a = steps.map(function (_, i) { return i; });
+      do { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } } while (a.every(function (v, i) { return v === i; }));
+      return a;
+    }
+    function start() {
+      var order = shuffled(), next = 0;
+      box.innerHTML = '<p class="spdl">Tap the steps in the right order.</p><ol class="orddone"></ol><div class="ordpool">' +
+        order.map(function (i) { return '<button type="button" class="ordbtn" data-i="' + i + '">' + steps[i] + "</button>"; }).join("") +
+        '</div><p class="trsay ordsay" aria-live="polite">What happens first?</p>';
+      var say = box.querySelector(".ordsay");
+      box.querySelector(".ordpool").addEventListener("click", function (ev) {
+        var b = ev.target.closest(".ordbtn"); if (!b) return;
+        if (+b.getAttribute("data-i") !== next) {
+          b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+          say.textContent = "Not yet. Something else has to happen before that.";
+          return;
+        }
+        var li = document.createElement("li"); li.innerHTML = steps[next]; box.querySelector(".orddone").appendChild(li);
+        b.remove(); next++;
+        if (next === steps.length) {
+          say.innerHTML = "<b>All in the right order.</b> " + done + ' <button type="button" class="stepbtn again ordagain">' + mbzIcon(MBZ_AGAIN) + "<span>Try again</span></button>";
+          box.querySelector(".ordagain").addEventListener("click", start);
+        } else say.textContent = "Yes. What comes next?";
+      });
+    }
+    start();
+  });
+})();
+
+// ---- Languages (2.5.1) ----
+// Compiler or interpreter: <div class="sim" data-xlate></div>. The same program with two errors, translated each way.
+(function () {
+  var GOOD = ['name = "Sam"', 'print("Hello " + name)', "score = 10", "print(score)", "score = score * 2", "print(score)"];
+  var OUT = { 1: "Hello Sam", 3: "10", 5: "20" };
+  var BAD = { 3: ["pritn(score)", "pritn is not a command"], 5: ["print(score", "missing ) at the end"] };
+  document.querySelectorAll("[data-xlate]").forEach(function (box) {
+    box.innerHTML = '<pre class="code-ex numbered xlcode"></pre>' +
+      '<label class="tick"><input type="checkbox" class="xlfix"><span>Fix the two errors</span></label>' +
+      '<div class="stepbar"><button type="button" class="stepbtn xlint">Use an interpreter</button><button type="button" class="stepbtn main xlcomp">Use a compiler</button></div>' +
+      '<p class="spdl" style="margin-top:14px">Output</p><pre class="sqlq xlout" aria-live="polite"></pre><p class="trsay xlsay" aria-live="polite"></p><p class="muted small xlcount"></p>';
+    var fix = box.querySelector(".xlfix"), out = box.querySelector(".xlout"), say = box.querySelector(".xlsay"), timer = null, exe = false, nI = 0, nC = 0;
+    function lines() { return GOOD.map(function (g, i) { return !fix.checked && BAD[i] ? BAD[i][0] : g; }); }
+    function draw(cur, errs) {
+      box.querySelector(".xlcode").innerHTML = lines().map(function (l, i) {
+        var cls = (i === cur ? " xlcur" : "") + (errs && errs.indexOf(i) > -1 ? " xlerr" : "");
+        return '<span class="ln' + cls + '">' + mbzEsc(l) + "</span>\n";
+      }).join("");
+    }
+    function count() { box.querySelector(".xlcount").textContent = "Lines translated so far: interpreter " + nI + ", compiler " + nC + "."; }
+    function busy(b) { box.querySelectorAll(".stepbar button, .xlfix").forEach(function (x) { x.disabled = b; }); }
+    function interp() {
+      var i = 0, shown = [];
+      out.textContent = ""; say.textContent = "The interpreter translates one line, runs it, then moves on to the next…"; busy(true);
+      timer = setInterval(function () {
+        if (i >= GOOD.length) { clearInterval(timer); busy(false); draw(); say.innerHTML = "<b>Done.</b> Every line was translated and run, one at a time. Press it again and it has to translate every line all over again."; return; }
+        nI++; count();
+        if (!fix.checked && BAD[i]) {
+          clearInterval(timer); busy(false); draw(i, [i]);
+          shown.push("Error on line " + (i + 1) + ": " + BAD[i][1]); out.textContent = shown.join("\n");
+          say.innerHTML = "The interpreter ran lines 1 to " + i + ", then <b>stopped at the first error</b>, on line " + (i + 1) + ". It's easy to find, but there could be more errors after it.";
+          return;
+        }
+        draw(i); if (OUT[i]) { shown.push(OUT[i]); out.textContent = shown.join("\n"); }
+        i++;
+      }, 650);
+    }
+    function comp() {
+      if (exe && fix.checked) { out.textContent = GOOD.map(function (_, i) { return OUT[i]; }).filter(Boolean).join("\n"); draw(); say.innerHTML = "Ran <b>hello.exe</b> again. No translating this time, so it starts straight away. Users only get the .exe, not the source code."; return; }
+      var i = 0; out.textContent = ""; say.textContent = "The compiler translates the whole program first…"; busy(true);
+      timer = setInterval(function () {
+        if (i < GOOD.length) { draw(i); nC++; count(); i++; return; }
+        clearInterval(timer); busy(false);
+        var errs = Object.keys(BAD).map(Number).filter(function () { return !fix.checked; });
+        if (errs.length) {
+          draw(-1, errs);
+          out.textContent = errs.map(function (e) { return "Error on line " + (e + 1) + ": " + BAD[e][1]; }).join("\n");
+          say.innerHTML = "<b>" + errs.length + " errors found</b>, listed together at the end. <b>Nothing runs</b> until every error is fixed.";
+          return;
+        }
+        exe = true; draw();
+        out.textContent = "Made hello.exe\n" + GOOD.map(function (_, k) { return OUT[k]; }).filter(Boolean).join("\n");
+        say.innerHTML = "No errors, so the compiler made an <b>executable file</b>, hello.exe, and it ran. Press it again: the .exe runs without translating again.";
+      }, 220);
+    }
+    box.querySelector(".xlint").addEventListener("click", interp);
+    box.querySelector(".xlcomp").addEventListener("click", comp);
+    fix.addEventListener("change", function () { exe = false; out.textContent = ""; draw(); say.textContent = fix.checked ? "Errors fixed. Try both translators again." : "The two errors are back."; });
+    draw(); count(); say.textContent = "This program has two errors. Try each translator and compare what happens.";
+  });
+})();
+
+// Storage lab: <div data-storlab> with .slrow[data-dev=hdd|opt|ssd] rows (icon, .meter span, .slsay).
+// Pick a test; each row's bar shows how well that type does. Speed is a race.
+(function () {
+  var TESTS = [
+    { k: "speed", t: "Speed", q: "Copy a 10 GB film from each one.",
+      hdd: [45, "ok", "About 1 minute", "Medium. The disk has to spin round to the right place."],
+      opt: [15, "slow", "About 5 minutes", "Slow. A laser reads the disc as it spins."],
+      ssd: [100, "fast", "About 5 seconds", "Fast. No moving parts, so no waiting for a disk to spin."],
+      ex: "Solid state is fastest, because it has no moving parts." },
+    { k: "drop", t: "Drop it", q: "Drop each one on the floor.",
+      hdd: [25, "slow", "May break", "The read head sits just above a spinning disk. A knock can make it crash into the disk."],
+      opt: [60, "ok", "Scratched?", "The disc often survives, but a scratch can stop the laser reading the data."],
+      ssd: [100, "fast", "Still works", "No moving parts to break."],
+      ex: "Solid state is the most durable, because it has no moving parts." },
+    { k: "cap", t: "Capacity", q: "How much can one hold?",
+      hdd: [100, "fast", "High", "Often 1 TB to 20 TB."],
+      opt: [12, "slow", "Low", "A Blu-ray holds 25 to 100 GB. A DVD holds 4.7 GB."],
+      ssd: [65, "fast", "Medium to high", "Often 256 GB to 4 TB."],
+      ex: "Magnetic hard disks have the highest capacity, so they suit backups and servers." },
+    { k: "cost", t: "Cost", q: "How cheap is it to store each GB?",
+      hdd: [100, "fast", "Lowest cost", "The cheapest way to store a lot of data."],
+      opt: [70, "fast", "Low cost", "Each disc costs very little, so it is cheap to give out lots of copies."],
+      ssd: [30, "slow", "Highest cost", "Costs the most for each GB, though prices keep falling."],
+      ex: "Magnetic has the lowest cost per GB. Optical discs are cheap to make in bulk." },
+    { k: "carry", t: "Carry it", q: "Carry it around in a bag every day.",
+      hdd: [35, "slow", "Heavier", "Bigger and heavier, and knocks can damage the moving parts."],
+      opt: [70, "ok", "Light discs", "Thin and light, but you need a drive to read them, and most laptops don't have one."],
+      ssd: [100, "fast", "Small and light", "A USB stick fits on a keyring."],
+      ex: "Solid state is the smallest and lightest, so it suits phones, cameras and laptops." }
+  ];
+  document.querySelectorAll("[data-storlab]").forEach(function (box, n) {
+    var rows = box.querySelectorAll(".slrow"), timers = [];
+    var bar = document.createElement("div");
+    bar.className = "seg slseg"; bar.setAttribute("role", "radiogroup"); bar.setAttribute("aria-label", "Test");
+    bar.innerHTML = TESTS.map(function (t, i) {
+      return '<label><input type="radio" name="slt' + n + '" value="' + i + '"' + (i ? "" : " checked") + "><span>" + t.t + "</span></label>";
+    }).join("");
+    var q = document.createElement("p"); q.className = "slq";
+    var ex = document.createElement("p"); ex.className = "trsay slex"; ex.setAttribute("aria-live", "polite");
+    var again = document.createElement("button"); again.type = "button"; again.className = "stepbtn slagain";
+    again.innerHTML = mbzIcon(MBZ_AGAIN) + "<span>Race again</span>";
+    box.insertBefore(q, box.firstChild); box.insertBefore(bar, q);
+    box.appendChild(again); box.appendChild(ex);
+    function run() {
+      var t = TESTS[+box.querySelector("input:checked").value];
+      timers.forEach(clearTimeout); timers = [];
+      q.innerHTML = "<b>Test:</b> " + t.q;
+      again.hidden = t.k !== "speed";
+      ex.innerHTML = "<b>Exam words:</b> " + t.ex;
+      [].forEach.call(rows, function (r) {
+        var d = t[r.getAttribute("data-dev")], m = r.querySelector(".meter span"), say = r.querySelector(".slsay"), lab = r.querySelector(".slres");
+        m.className = d[1]; lab.className = "slres " + d[1];
+        if (t.k === "speed" && !MBZ_STILL) {
+          var secs = d[0] === 100 ? 0.7 : d[0] === 45 ? 2.6 : 6;
+          m.style.transition = "none"; m.style.width = "0%"; lab.textContent = "Copying…"; say.textContent = "";
+          void m.offsetWidth;
+          m.style.transition = "width " + secs + "s linear";
+          m.style.width = "100%";
+          timers.push(setTimeout(function () { lab.textContent = d[2]; say.textContent = d[3]; }, secs * 1000));
+        } else {
+          m.style.transition = ""; m.style.width = (t.k === "speed" ? 100 : d[0]) + "%"; lab.textContent = d[2]; say.textContent = d[3];
+        }
+      });
+    }
+    box.addEventListener("change", run);
+    again.addEventListener("click", run);
+    run();
+  });
+})();
+
+// Choose and justify: <div data-justify data-opts="A|B|C" [data-ask="question"] [data-l1="Choose a type"]> with ul.jreasons li[data-r] (the reason chips)
+// and ol.jcases li[data-a][data-r="r1 r2"][data-model] (one situation each). 1 mark for the choice,
+// 1 mark for each of two reasons that fit the situation.
+(function () {
+  document.querySelectorAll("[data-justify]").forEach(function (box, n) {
+    var opts = box.getAttribute("data-opts").split("|");
+    var ask = box.getAttribute("data-ask") || "Which type of storage should it use? Give two reasons.";
+    var l1 = box.getAttribute("data-l1") || "Choose a type";
+    var reasons = [].map.call(box.querySelectorAll(".jreasons li"), function (li) { return [li.getAttribute("data-r"), li.innerHTML]; });
+    var cases = [].map.call(box.querySelectorAll(".jcases li"), function (li) {
+      var cl = li.cloneNode(true), extra = "";
+      cl.querySelectorAll("table, figure").forEach(function (t) { extra += t.outerHTML; t.remove(); });
+      return { q: cl.innerHTML.trim(), x: extra, a: li.getAttribute("data-a"), r: li.getAttribute("data-r").split(" "), m: li.getAttribute("data-model") };
+    });
+    var at = 0, total = 0, done = 0;
+    box.innerHTML =
+      '<p class="jcount muted small"></p><p class="jq"></p>' +
+      '<p class="spdl">1. ' + l1 + '</p><div class="seg jopt" role="radiogroup" aria-label="' + mbzEsc(l1) + '">' +
+      opts.map(function (o) { return '<label><input type="radio" name="jo' + n + '" value="' + mbzEsc(o) + '"><span>' + o + "</span></label>"; }).join("") + "</div>" +
+      '<p class="spdl">2. Choose two reasons</p><div class="jrs">' +
+      reasons.map(function (r) { return '<label class="tick jr"><input type="checkbox" value="' + r[0] + '"><span>' + r[1] + "</span></label>"; }).join("") + "</div>" +
+      '<div class="jres" aria-live="polite"></div>' +
+      '<div class="jbtns"><button type="button" class="stepbtn main jcheck">Check my answer</button>' +
+      '<button type="button" class="stepbtn main jnext" hidden><span>Next situation</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var checkBtn = box.querySelector(".jcheck"), nextBtn = box.querySelector(".jnext"), res = box.querySelector(".jres");
+    function ticks() { return box.querySelectorAll(".jr input:checked"); }
+    function load() {
+      var c = cases[at];
+      box.querySelector(".jcount").textContent = "Situation " + (at + 1) + " of " + cases.length;
+      box.querySelector(".jq").innerHTML = "<b>" + c.q + "</b> " + ask + ' <span class="muted">[3 marks]</span>' + c.x;
+      box.querySelectorAll("input").forEach(function (i) { i.checked = false; i.disabled = false; });
+      box.querySelectorAll(".jr, .jopt label").forEach(function (l) { l.classList.remove("ok", "no"); });
+      res.innerHTML = ""; checkBtn.hidden = false; nextBtn.hidden = true;
+    }
+    box.addEventListener("change", function (e) {
+      if (!e.target.closest(".jr")) return;
+      var on = ticks();
+      box.querySelectorAll(".jr input").forEach(function (i) { if (!i.checked) i.disabled = on.length >= 2; });
+    });
+    checkBtn.addEventListener("click", function () {
+      var c = cases[at], pick = box.querySelector(".jopt input:checked"), on = ticks();
+      if (!pick || on.length < 2) { res.innerHTML = '<p class="trsay">' + (!pick ? "Choose one first." : "Choose two reasons.") + "</p>"; return; }
+      var mark = 0, lines = [];
+      box.querySelectorAll(".jopt input").forEach(function (i) { if (i.value === c.a) i.parentNode.classList.add("ok"); else if (i.checked) i.parentNode.classList.add("no"); });
+      if (pick.value === c.a) { mark++; lines.push('<li class="pro">' + c.a + ' is the best choice. 1 mark.</li>'); }
+      else lines.push('<li class="con">The best choice is ' + c.a + ". No mark for " + mbzEsc(pick.value) + ".</li>");
+      [].forEach.call(on, function (i) {
+        var good = c.r.indexOf(i.value) >= 0, lab = i.closest(".jr"), right = pick.value === c.a;
+        lab.classList.add(good ? "ok" : "no");
+        if (good && right) mark++;
+        lines.push('<li class="' + (good && right ? "pro" : "con") + '">' + lab.textContent +
+          (!good ? ". This doesn't fit here." : right ? ". This matters here. 1 mark." : ". This matters here, but it is a reason for " + c.a + ", so no mark.") + "</li>");
+      });
+      box.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+      total += mark; done++;
+      res.innerHTML = '<ul class="pc">' + lines.join("") + "</ul>" +
+        '<p class="jmark"><b>' + mark + " out of 3</b></p>" +
+        '<p class="trsay"><b>A full-mark answer:</b> ' + c.m + "</p>";
+      checkBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.innerHTML = at === cases.length - 1 ? mbzIcon(MBZ_AGAIN) + "<span>Start again</span>" : "<span>Next situation</span>" + mbzIcon(MBZ_RIGHT);
+      if (at === cases.length - 1) res.insertAdjacentHTML("beforeend", '<p class="jmark">Total: <b>' + total + " out of " + done * 3 + "</b></p>");
+    });
+    nextBtn.addEventListener("click", function () {
+      if (at === cases.length - 1) { at = 0; total = 0; done = 0; } else at++;
+      load();
+    });
+    load();
+  });
+})();
+
+// Virtual memory: <div class="sim" data-vmem></div>. Open apps until RAM is full; the app used least
+// recently is moved to virtual memory on the SSD, and has to be swapped back before it can be used.
+(function () {
+  var APPS = [["Operating system", "OS", 2], ["Browser", "Browser", 2], ["Game", "Game", 3], ["Music", "Music", 1], ["Photos", "Photos", 2], ["Video call", "Video call", 2]];
+  document.querySelectorAll("[data-vmem]").forEach(function (box, n) {
+    var cap, st, used, clock, swaps, busy = false;
+    box.innerHTML =
+      '<div class="spdrow"><span class="spdl">How much RAM?</span><div class="seg vmcap" role="radiogroup">' +
+      '<label><input type="radio" name="vmc' + n + '" value="8" checked><span>8 GB</span></label>' +
+      '<label><input type="radio" name="vmc' + n + '" value="16"><span>16 GB</span></label></div></div>' +
+      '<p class="spdl">Tap an app to open it or switch to it</p><div class="vmapps"></div>' +
+      '<p class="spdl vmlab">RAM <span class="muted">(each square is 1 GB)</span></p><div class="vmgrid vmram" aria-hidden="true"></div>' +
+      '<p class="spdl vmlab">Virtual memory <span class="muted">(part of the SSD)</span></p><div class="vmgrid vmvm" aria-hidden="true"></div>' +
+      '<p class="trsay vmsay" aria-live="polite"></p><p class="muted small vmcount"></p>' +
+      '<button type="button" class="stepbtn vmreset">' + mbzIcon(MBZ_AGAIN) + "<span>Close everything</span></button>";
+    var appsEl = box.querySelector(".vmapps"), ram = box.querySelector(".vmram"), vm = box.querySelector(".vmvm"), say = box.querySelector(".vmsay");
+    appsEl.innerHTML = APPS.slice(1).map(function (a, i) {
+      return '<button type="button" class="vmapp c' + (i + 1) + '" data-i="' + (i + 1) + '"><span class="vmdot"></span><span>' + a[0] + '</span><span class="vmst"></span></button>';
+    }).join("");
+    function inRam() { var t = 0; st.forEach(function (s, i) { if (s === "ram") t += APPS[i][2]; }); return t; }
+    function cells(where, total) {
+      var out = "";
+      st.forEach(function (s, i) { if (s === where) for (var k = 0; k < APPS[i][2]; k++) out += '<i class="c' + i + (k ? " vmx" : "") + '">' + (k ? "" : APPS[i][1]) + "</i>"; });
+      var c = out.split("<i").length - 1;
+      for (; c < total; c++) out += '<i class="free"></i>';
+      return out;
+    }
+    function draw() {
+      ram.innerHTML = cells("ram", cap);
+      var inVm = 0; st.forEach(function (s, i) { if (s === "vm") inVm += APPS[i][2]; });
+      vm.innerHTML = cells("vm", Math.max(4, Math.ceil(inVm / 4) * 4));
+      appsEl.querySelectorAll(".vmapp").forEach(function (b) {
+        var s = st[+b.getAttribute("data-i")];
+        b.classList.toggle("on", s === "ram"); b.classList.toggle("out", s === "vm");
+        b.querySelector(".vmst").textContent = s === "ram" ? "in RAM" : s === "vm" ? "in virtual memory" : "";
+        b.setAttribute("aria-label", APPS[+b.getAttribute("data-i")][0] + (s === "ram" ? ", in RAM" : s === "vm" ? ", in virtual memory" : ", closed"));
+      });
+      box.querySelector(".vmcount").textContent = "RAM used: " + inRam() + " of " + cap + " GB. Swaps so far: " + swaps + ".";
+    }
+    function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+    function use(i) {
+      if (busy) return;
+      var was = st[i], need = APPS[i][2], moved = [];
+      clock++; last[i] = clock;
+      if (was === "ram") { say.innerHTML = "<b>" + APPS[i][0] + "</b> is already in RAM, so it is ready straight away."; draw(); return; }
+      while (cap - inRam() < need) {
+        var lru = -1;
+        st.forEach(function (s, k) { if (s === "ram" && k !== 0 && k !== i && (lru < 0 || last[k] < last[lru])) lru = k; });
+        if (lru < 0) break;
+        st[lru] = "vm"; moved.push(APPS[lru][0]); swaps++;
+      }
+      var msg = was === "vm" ?
+        "<b>" + APPS[i][0] + "</b> was in virtual memory. It has to be copied back into RAM before the CPU can use it. That is slow." :
+        "<b>" + APPS[i][0] + "</b> opened. It was copied from secondary storage into RAM.";
+      if (moved.length) msg += " RAM was full, so " + list(moved) + (moved.length > 1 ? " were" : " was") + " moved out to virtual memory, because " + (moved.length > 1 ? "they were" : "it was") + " used least recently.";
+      if (was === "vm") swaps++;
+      st[i] = "ram";
+      if (was === "vm" && !MBZ_STILL) {
+        busy = true; box.classList.add("vmbusy"); say.innerHTML = "Swapping… please wait.";
+        setTimeout(function () { busy = false; box.classList.remove("vmbusy"); say.innerHTML = msg; draw(); }, 1400);
+        return;
+      }
+      say.innerHTML = msg; draw();
+    }
+    var last;
+    function reset() {
+      cap = +box.querySelector(".vmcap input:checked").value;
+      st = APPS.map(function (a, i) { return i ? "closed" : "ram"; }); last = APPS.map(function () { return 0; });
+      clock = 0; swaps = 0; busy = false; box.classList.remove("vmbusy");
+      say.innerHTML = "The operating system is always in RAM. Open some apps.";
+      draw();
+    }
+    appsEl.addEventListener("click", function (e) { var b = e.target.closest(".vmapp"); if (b) use(+b.getAttribute("data-i")); });
+    box.querySelector(".vmcap").addEventListener("change", reset);
+    box.querySelector(".vmreset").addEventListener("click", reset);
+    reset();
+  });
+})();
+
+// Binary addition: <div class="sim" data-badd data-sums="90+57|200+100"></div>. Tap bits to change the
+// numbers, then add one column at a time from the right, with carries. A carry out of the 8th column is overflow.
+(function () {
+  document.querySelectorAll("[data-badd]").forEach(function (box, n) {
+    var PV = [128, 64, 32, 16, 8, 4, 2, 1];
+    var sums = (box.getAttribute("data-sums") || "90+57|200+100").split("|").map(function (s) { return s.split("+").map(Number); });
+    var a, b, col, carry, res, carries;
+    function bits(n) { return PV.map(function (v) { return (n & v) ? 1 : 0; }); }
+    box.innerHTML =
+      '<div class="seg baddp" role="group" aria-label="Pick a sum">' + sums.map(function (s, i) {
+        return '<label><input type="radio" name="bp' + n + '" value="' + i + '"' + (i ? "" : " checked") + "><span>" + s[0] + " + " + s[1] + "</span></label>";
+      }).join("") + "</div>" +
+      '<p class="muted small">Or tap the bits in the top two rows to make your own sum.</p>' +
+      '<div class="badd" role="grid" aria-label="Binary addition"></div>' +
+      '<p class="trsay baddsay" aria-live="polite"></p>' +
+      '<div class="stepbar"><button type="button" class="stepbtn baddreset">' + mbzIcon(MBZ_AGAIN) + '<span>Start again</span></button>' +
+      '<button type="button" class="stepbtn main baddgo"><span>Next column</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var grid = box.querySelector(".badd"), say = box.querySelector(".baddsay"), go = box.querySelector(".baddgo");
+    var radios = box.querySelectorAll(".baddp input");
+    function load(x, y) { a = bits(x); b = bits(y); reset(); }
+    function reset() { col = 8; carry = 0; res = PV.map(function () { return ""; }); carries = PV.map(function () { return ""; }); carries.push(""); say.innerHTML = "Start with the right-hand column, the 1s."; go.disabled = false; draw(); }
+    function num(arr) { return arr.reduce(function (s, v, i) { return s + (v === 1 ? PV[i] : 0); }, 0); }
+    function draw() {
+      var h = '<div class="br br-pv"><span></span>' + PV.map(function (v) { return "<span>" + v + "</span>"; }).join("") + '<span class="bd"></span></div>';
+      // carries row: index 0 is the carry out of the 128s column (a 9th bit)
+      h += '<div class="br br-c"><span class="bo">' + (carries[8] ? "1" : "") + "</span>" + PV.map(function (v, i) { return "<span>" + (carries[i] || "") + "</span>"; }).join("") + '<span class="bd"></span></div>';
+      h += '<div class="br br-a"><span></span>' + a.map(function (v, i) { return '<button type="button" data-r="a" data-i="' + i + '" class="' + (i === col - 1 ? "cur" : "") + '" aria-label="Top number, ' + PV[i] + 's column, ' + v + '">' + v + "</button>"; }).join("") + '<span class="bd">' + num(a) + "</span></div>";
+      h += '<div class="br br-b"><span class="bplus">+</span>' + b.map(function (v, i) { return '<button type="button" data-r="b" data-i="' + i + '" class="' + (i === col - 1 ? "cur" : "") + '" aria-label="Bottom number, ' + PV[i] + 's column, ' + v + '">' + v + "</button>"; }).join("") + '<span class="bd">' + num(b) + "</span></div>";
+      h += '<div class="br br-r"><span class="bo">' + (col === 0 && carry ? "1" : "") + "</span>" + res.map(function (v, i) { return '<span class="' + (i === col ? "just" : "") + '">' + v + "</span>"; }).join("") + '<span class="bd">' + (col === 0 ? num(res) : "") + "</span></div>";
+      grid.innerHTML = h;
+    }
+    grid.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      var arr = t.getAttribute("data-r") === "a" ? a : b, i = +t.getAttribute("data-i");
+      arr[i] = 1 - arr[i];
+      radios.forEach(function (r) { r.checked = false; });
+      reset();
+    });
+    go.addEventListener("click", function () {
+      if (col === 0) return;
+      col--;
+      var x = a[col], y = b[col], cin = carry, s = x + y + cin;
+      res[col] = s % 2; carry = s >= 2 ? 1 : 0;
+      if (carry) carries[col === 0 ? 8 : col - 1] = "1";
+      var sumTxt = x + " + " + y + (cin ? " + 1 (carried)" : "");
+      var rule = s === 0 ? "0" : s === 1 ? "1" : s === 2 ? "10 in binary: write 0, carry 1" : "11 in binary: write 1, carry 1";
+      var msg = "<b>" + PV[col] + "s column:</b> " + sumTxt + " = " + s + ", which is " + rule + ".";
+      if (s < 2) msg = "<b>" + PV[col] + "s column:</b> " + sumTxt + " = " + rule + ".";
+      if (col === 0) {
+        var real = num(a) + num(b);
+        go.disabled = true;
+        if (carry) msg += ' <span class="baddover"><b>Overflow!</b> ' + num(a) + " + " + num(b) + " = " + real + ", which is more than 255. It needs 9 bits, so the carry is lost and the 8 bits show " + num(res) + ".</span>";
+        else msg += " <b>Done.</b> " + num(a) + " + " + num(b) + " = " + real + ". Check it: the answer in binary is " + res.join("") + ".";
+      }
+      say.innerHTML = msg;
+      draw();
+    });
+    box.querySelector(".baddreset").addEventListener("click", reset);
+    box.querySelector(".baddp").addEventListener("change", function () {
+      var c = box.querySelector(".baddp input:checked"); if (c) { var s = sums[+c.value]; load(s[0], s[1]); }
+    });
+    load(sums[0][0], sums[0][1]);
+  });
+})();
+
+// Character codes: <div class="sim" data-chars data-text="Hi!"></div>. Type text; see each character's
+// code and binary, and the total bits for 8-bit ASCII or Unicode.
+(function () {
+  document.querySelectorAll("[data-chars]").forEach(function (box, n) {
+    box.innerHTML =
+      '<label class="spdl" for="chx' + n + '">Type some text</label>' +
+      '<input id="chx' + n + '" class="crkin chin" maxlength="12" autocomplete="off" spellcheck="false" value="' + mbzEsc(box.getAttribute("data-text") || "Hi!") + '">' +
+      '<div class="spdrow"><span class="spdl">Character set</span><div class="seg chset" role="radiogroup">' +
+      '<label><input type="radio" name="chs' + n + '" value="8" checked><span>ASCII (8 bits)</span></label>' +
+      '<label><input type="radio" name="chs' + n + '" value="32"><span>Unicode (32 bits)</span></label></div></div>' +
+      '<div class="tblwrap"><table class="tbl chtab"><thead><tr><th>Character</th><th>Code</th><th>Binary</th></tr></thead><tbody></tbody></table></div>' +
+      '<p class="trsay chsay" aria-live="polite"></p>';
+    var inp = box.querySelector(".chin"), body = box.querySelector(".chtab tbody"), say = box.querySelector(".chsay");
+    function draw() {
+      var bitsPer = +box.querySelector(".chset input:checked").value;
+      var chars = Array.from(inp.value), bad = [];
+      body.innerHTML = chars.map(function (c) {
+        var code = c.codePointAt(0), bin;
+        if (bitsPer === 8 && code > 127) { bad.push(c); bin = '<span class="chbad">Not in ASCII</span>'; }
+        else { bin = code.toString(2); while (bin.length < bitsPer) bin = "0" + bin; bin = '<span class="mono">' + (bitsPer === 32 ? bin.replace(/(\d{8})(?=\d)/g, "$1 ") : bin) + "</span>"; }
+        return "<tr><td class=\"mono chc\">" + (c === " " ? "<i>space</i>" : mbzEsc(c)) + "</td><td>" + code + "</td><td>" + bin + "</td></tr>";
+      }).join("");
+      var t = chars.length * bitsPer;
+      if (!chars.length) { say.innerHTML = "Type something to see its codes."; return; }
+      say.innerHTML = bad.length ? "<b>" + bad.join(" ") + "</b> " + (bad.length > 1 ? "aren't" : "isn't") + " in ASCII. Switch to Unicode, which has a code for every language and emoji, but uses more bits." :
+        "<b>" + chars.length + " characters × " + bitsPer + " bits = " + t + " bits</b>, which is " + t / 8 + " bytes." +
+        (bitsPer === 8 ? " Codes are in order, so if A is 65, B is 66." : " That's 4 times the size of ASCII, but Unicode can show every language.");
+    }
+    box.addEventListener("input", draw);
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();
+
+// Access rights: <div class="sim" data-access data-users="A|B|C" data-items="Thing:rw|r|-;Other:-|rw|rw">.
+// Pick a user to see what they can do with each item: rw = open and change, r = open only, - = no access.
+(function () {
+  var SAY = { rw: ["ok", "Can open and change"], r: ["ro", "Can open, but not change"], "-": ["no", "No access"] };
+  document.querySelectorAll("[data-access]").forEach(function (box, n) {
+    var users = box.getAttribute("data-users").split("|");
+    var items = box.getAttribute("data-items").split(";").map(function (s) { var p = s.split(":"); return [p[0], p[1].split("|")]; });
+    box.innerHTML = '<div class="seg acuser" role="radiogroup" aria-label="User">' + users.map(function (u, i) {
+      return '<label><input type="radio" name="acu' + n + '" value="' + i + '"' + (i ? "" : " checked") + "><span>" + u + "</span></label>";
+    }).join("") + '</div><ul class="aclist" aria-live="polite"></ul>';
+    var list = box.querySelector(".aclist");
+    function draw() {
+      var u = +box.querySelector(".acuser input:checked").value;
+      list.innerHTML = items.map(function (it) {
+        var s = SAY[it[1][u]] || SAY["-"];
+        return '<li class="ac' + s[0] + '"><span class="acdot" aria-hidden="true"></span><span><b>' + it[0] + "</b><span>" + s[1] + "</span></span></li>";
+      }).join("");
+    }
+    box.addEventListener("change", draw);
+    draw();
+  });
+})();

@@ -10,15 +10,39 @@
   <div class="notneed"><h2>You don't need to know</h2><ul><li class="none">OCR doesn't rule anything out here.</li></ul></div>
 </div>
 
-<section class="ov" data-icon="text"><h2>Strings and files</h2>
-<pre class="code-ex">name = "Computer"
-print(name + " Science")   # concatenation → Computer Science
-print(name[0:4])           # slicing → Comp
-print(len(name))           # length → 8
-print(name.upper())        # COMPUTER</pre>
+<section class="ov" data-icon="text"><h2>Strings</h2>
+  <p>A string is a row of characters. Each character has an <b>index</b> (position), starting at <b>0</b>.</p>
+  <ul>
+    <li><b>Concatenation</b> joins strings with <span class="mono">+</span>: <span class="mono">"Computer" + " Science"</span>.</li>
+    <li><b>Slicing</b> (a substring) takes part of a string. OCR writes <span class="mono">word.substring(start, length)</span>. Python writes <span class="mono">word[start:end]</span>, where <i>end</i> is not included.</li>
+  </ul>
+  <p class="tryit">Try it</p>
+  <p class="lead">Type a word, then change the start and length to take a slice.</p>
+  <div class="sim" data-str data-word="Computer"></div>
+</section>
+
+<section class="ov" data-icon="file"><h2>Files</h2>
+  <p>Programs save data in files so it is still there after the program ends.</p>
   <figure class="fig"><div class="flow">
     <div><icon name="file"><b>Open</b>the file</div><div class="arrow">→</div><div><icon name="pen"><b>Read</b> or <b>write</b> data</div><div class="arrow">→</div><div><icon name="lock"><b>Close</b> it so others can use it</div>
   </div></figure>
+  <div class="pair">
+    <div><h3>OCR Exam Reference Language</h3>
+<pre class="code-ex" data-static>myFile = open("scores.txt")
+line = myFile.readLine()
+myFile.writeLine("Sam,12")
+myFile.close()</pre></div>
+    <div><h3>Python</h3>
+<pre class="code-ex" data-static>myFile = open("scores.txt", "r")
+line = myFile.readline()
+myFile.close()
+
+myFile = open("scores.txt", "a")
+myFile.write("Sam,12\n")
+myFile.close()</pre>
+    <p class="muted">Python opens a file once to read ("r") and again to add to it ("a").</p></div>
+  </div>
+  <p>OCR also uses <span class="mono">newFile("name.txt")</span> to make a new file, and <span class="mono">myFile.endOfFile()</span> to check when there is nothing left to read.</p>
 </section>
 
 <section class="ov" data-icon="grid"><h2>Arrays and records</h2>
@@ -27,13 +51,20 @@ print(name.upper())        # COMPUTER</pre>
 grid = [[1, 2, 3],
         [4, 5, 6]]           # grid[1][2] is 6 (row 1, column 2)</pre>
   <p>A <b>record</b> groups related data of different types, like one row in a database: a student's name, age and form.</p>
+  <p>OCR writes a 2D array index with a comma, <span class="mono">grid[1,2]</span>. Python uses two sets of brackets, <span class="mono">grid[1][2]</span>.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Tap boxes to see their index. Then press "Give me a challenge".</p>
+  <div class="sim" data-arr></div>
 </section>
 
 <section class="ov" data-icon="database"><h2>SQL</h2>
 <pre class="code-ex">SELECT name, form
 FROM Students
 WHERE age &gt; 14</pre>
-  <p><b>SELECT</b> which fields, <b>FROM</b> which table, <b>WHERE</b> the condition. <span class="mono">SELECT *</span> means every field.</p>
+  <p><b>SELECT</b> which fields, <b>FROM</b> which table, <b>WHERE</b> the condition. <span class="mono">SELECT *</span> means every field. Text values go in quote marks, e.g. <span class="mono">WHERE form = "10B"</span>.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Build a query. Can you show just the names of everyone in 10B? Everyone in Red house, with every field?</p>
+  <div class="sim" data-sql></div>
 </section>
 
 <section class="ov" data-icon="puzzle"><h2>Sub programs</h2>
@@ -47,5 +78,11 @@ WHERE age &gt; 14</pre>
     <li><b>Global variable:</b> can be used anywhere in the program.</li>
     <li>Sub programs avoid repeating code and make programs easier to test and read.</li>
   </ul>
-  <p><b>Random numbers:</b> <span class="mono">random.randint(1, 6)</span> gives a whole number from 1 to 6, like rolling a dice.</p>
+</section>
+
+<section class="ov" data-icon="dice"><h2>Random numbers</h2>
+  <p><span class="mono">random(1, 6)</span> in OCR, or <span class="mono">random.randint(1, 6)</span> in Python, gives a random whole number from 1 to 6. Both ends are included. Games, quizzes and simulations use random numbers.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Roll once, then roll 600 times. Does every number come up?</p>
+  <div class="sim" data-dice></div>
 </section>

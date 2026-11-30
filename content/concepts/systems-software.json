@@ -19,7 +19,11 @@
     "ms": [
      "Windows / macOS / Linux / Android / iOS."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Which software starts when your laptop or phone turns on, before any apps?",
+    "reject": [
+     "Microsoft Word, Chrome or any other app. These run on top of the OS."
+    ]
    },
    {
     "marks": 3,
@@ -31,7 +35,11 @@
      "User management.",
      "File management."
     ],
-    "guide": "1 mark each, max 3"
+    "guide": "1 mark each, max 3",
+    "hint": "This page has a section for each function.",
+    "reject": [
+     "Utility jobs, e.g. defragmenting or virus scanning. These are done by utility software."
+    ]
    }
   ],
   "x": ""
@@ -61,7 +69,8 @@
      "Advantage: fast for experts / uses fewer resources / more control.",
      "Disadvantage: hard to learn / need to remember commands."
     ],
-    "guide": ""
+    "guide": "1 mark for the advantage, 1 mark for the disadvantage.",
+    "hint": "Who finds typed commands easy, and who finds them hard?"
    },
    {
     "marks": 1,
@@ -69,7 +78,8 @@
     "ms": [
      "Graphical user interface."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "G is for graphical."
    }
   ],
   "x": ""
@@ -101,7 +111,11 @@
      "The CPU switches quickly between programs.",
      "Virtual memory is used if RAM is full."
     ],
-    "guide": "1 mark each, max 3"
+    "guide": "1 mark each, max 3",
+    "hint": "Think about RAM: where each program goes and how they are kept apart. Then think about how the CPU is shared.",
+    "reject": [
+     "\"It has lots of RAM\". The question asks what the operating system does."
+    ]
    }
   ],
   "x": ""
@@ -131,7 +145,8 @@
      "The driver lets the OS communicate with that printer…",
      "…translating OS instructions into commands the printer understands."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Every printer model works differently. How does the OS know how to talk to this one?"
    }
   ],
   "x": ""
@@ -164,7 +179,8 @@
      "Keeping each user's files separate.",
      "Monitoring / logging logins."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "Think about what happens when you log in at school, and what you can and can't see."
    }
   ],
   "x": ""
@@ -194,7 +210,11 @@
      "Organising into folders.",
      "Setting file permissions."
     ],
-    "guide": "1 mark each, max 3"
+    "guide": "1 mark each, max 3",
+    "hint": "Think of everything you can do to a file in a folder window.",
+    "reject": [
+     "\"Storing files\" on its own. Say what the OS does, e.g. saves, moves or deletes them."
+    ]
    }
   ],
   "x": ""
@@ -222,7 +242,8 @@
      "Compression software.",
      "Backup / anti-malware."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark each, max 2",
+    "hint": "The three on this page, plus two more you may already have on your computer."
    }
   ],
   "x": ""
@@ -254,7 +275,11 @@
      "…and groups free space together.",
      "The read head moves less, so files are accessed faster."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Before and after: where are the pieces of each file, and how far does the read head have to move?",
+    "reject": [
+     "\"It frees up space\" or \"it makes files smaller\". Defragmenting moves data; it doesn't delete or shrink it."
+    ]
    }
   ],
   "x": ""

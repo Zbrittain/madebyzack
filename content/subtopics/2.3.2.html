@@ -15,6 +15,12 @@
   <figure class="fig"><div class="boxes"><div><icon name="cycle"><b>Iterative testing</b><span>Testing each part while you're building it, and fixing as you go.</span></div><div><icon name="checkcircle"><b>Final (terminal) testing</b><span>Testing the whole finished program at the end.</span></div></div></figure>
   <p><b>Two kinds of error:</b></p>
   <figure class="fig"><div class="boxes"><div><icon name="xcircle"><b>Syntax error</b><span>Breaks the language rules, so the program won't run or translate.</span></div><div><icon name="warning"><b>Logic error</b><span>The program runs but gives an unexpected result.</span></div></div></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Iterative or final testing?</p>
+  <div class="sorter" data-sort data-opts="Iterative|Final"><ul><li data-a="Iterative" data-why="One part, during development."><icon name="cycle" sm>Testing the login procedure as soon as it is written</li><li data-a="Final" data-why="The whole program, at the end."><icon name="checkcircle" sm>Testing the whole app before it is released</li><li data-a="Iterative" data-why="Test, fix and test again while building it."><icon name="bug" sm>Fixing a bug, then testing that part again</li><li data-a="Final" data-why="The finished program, against the requirements."><icon name="checklist" sm>Checking the finished game meets every requirement</li></ul></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Syntax error or logic error?</p>
+  <div class="sorter" data-sort data-opts="Syntax|Logic"><ul><li data-a="Syntax" data-why="print is spelt wrong, so the program won't run."><icon name="code" sm><span class="mono">pritn("Hello")</span></li><li data-a="Logic" data-why="It runs, but a score of 50 gives the wrong result."><icon name="code" sm><span class="mono">if score &gt; 50 then</span>, when 50 should pass</li><li data-a="Syntax" data-why="The closing bracket is missing."><icon name="code" sm><span class="mono">print("Hello"</span></li><li data-a="Logic" data-why="It runs, but the total comes out wrong."><icon name="code" sm><span class="mono">total = total - price</span> in a program that adds up prices</li><li data-a="Syntax" data-why="The loop is never closed, which breaks the rules."><icon name="code" sm>A <span class="mono">for</span> loop with no <span class="mono">next i</span></li><li data-a="Logic" data-why="It runs, but only b is divided by 2."><icon name="code" sm><span class="mono">average = a + b / 2</span></li></ul></div>
 </section>
 
 <section class="ov" data-icon="target"><h2>Test data</h2>
@@ -25,6 +31,9 @@
     <div class="bad"><b>Invalid</b>25<br><span class="small">Right type, should be rejected</span></div>
     <div class="bad"><b>Erroneous</b>"ten"<br><span class="small">Wrong type, should be rejected</span></div>
   </div></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">A program accepts whole numbers from <b>1 to 10</b>. What type of test data is each one?</p>
+  <div class="sorter" data-sort data-opts="Normal|Boundary|Invalid|Erroneous"><ul><li data-a="Normal" data-why="Safely inside the range."><icon name="target" sm><span class="mono">5</span></li><li data-a="Boundary" data-why="The lowest allowed value."><icon name="target" sm><span class="mono">1</span></li><li data-a="Invalid" data-why="A whole number, but outside 1 to 10."><icon name="target" sm><span class="mono">15</span></li><li data-a="Erroneous" data-why="Text, so the wrong data type."><icon name="target" sm><span class="mono">"five"</span></li><li data-a="Boundary" data-why="The highest allowed value."><icon name="target" sm><span class="mono">10</span></li><li data-a="Erroneous" data-why="Not a whole number, so the wrong data type."><icon name="target" sm><span class="mono">7.5</span></li><li data-a="Invalid" data-why="A whole number, but outside 1 to 10."><icon name="target" sm><span class="mono">-4</span></li></ul></div>
 </section>
 
 <section class="ov" data-icon="grid"><h2>Test plans</h2>
@@ -34,4 +43,7 @@
     <tr><td>2</td><td class="mono">16</td><td>Boundary</td><td>Accepted</td><td>Rejected ✗</td></tr>
     <tr><td>3</td><td class="mono">"ten"</td><td>Erroneous</td><td>Error message</td><td>Error message ✓</td></tr>
   </table><figcaption>Test 2 failed, which shows a logic error (probably <span class="mono">&lt;</span> used instead of <span class="mono">&lt;=</span>). Fixing it is refining the algorithm.</figcaption></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Run the test plan. Then refine the program until every test passes.</p>
+  <div class="sim" data-testplan></div>
 </section>

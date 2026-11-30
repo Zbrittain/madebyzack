@@ -144,6 +144,103 @@ def toc(items, label="On this page"):
         key = '<p class="toc-key">' + "".join(f'<span class="k-{k}">{icon(k)}{KIND_NAMES[k]}</span>' for k in kinds) + "</p>"
     return f'<nav class="toc" aria-label="{e(label)}"><p class="toc-h">{e(label)}</p><ol>{"".join(rows)}</ol>{key}</nav>'
 
+# What each OCR command word asks for, in plain words. Used for every question's hint.
+CMD = {
+    "state": ("State", "give a short, clear answer. You don't need to explain it."),
+    "give": ("Give", "give a short, clear answer. You don't need to explain it."),
+    "identify": ("Identify", "pick out or name the right thing. A short answer is enough."),
+    "name": ("Name", "a word or a short phrase is enough."),
+    "list": ("List", "write the items one after another. A word or phrase each is enough."),
+    "define": ("Define", "give the exact meaning in one clear sentence."),
+    "describe": ("Describe", "say what it is like or what happens. Make each point a separate fact."),
+    "outline": ("Outline", "give the main points, briefly."),
+    "explain": ("Explain", "say what happens <b>and why</b>. Words like \u201cbecause\u201d and \u201cso\u201d help."),
+    "compare": ("Compare", "say how the two things are similar or different. Mention both of them in each point."),
+    "discuss": ("Discuss", "look at both sides: the good points and the bad points. Finish with a conclusion."),
+    "evaluate": ("Evaluate", "weigh up the good and bad points, then say which matters most and why."),
+    "recommend": ("Recommend", "choose one option and give reasons for your choice."),
+    "justify": ("Justify", "give reasons that back up your answer."),
+    "suggest": ("Suggest", "use what you know to give a sensible idea for this situation."),
+    "write": ("Write", "write the code or algorithm. OCR Exam Reference Language or Python both get marks."),
+    "write-logic": ("Write", "write it with the input letters, AND, OR and NOT. Use brackets to show which part is worked out first."),
+    "write-sql": ("Write", "write the SQL. Put SELECT, FROM and WHERE each on its own line."),
+    "rewrite": ("Rewrite", "write the code again with the change made. Keep everything else working."),
+    "refine": ("Refine", "improve the code so it does what is asked. Keep everything else working."),
+    "design": ("Design", "plan the solution: the inputs, what it does with them, and the outputs."),
+    "complete": ("Complete", "fill in every gap."),
+    "fill": ("Complete", "fill in every gap."),
+    "add": ("Add", "add the missing parts to what is already there."),
+    "add-bin": ("Add", "work out the binary sum, column by column from the right. Write your carries above."),
+    "convert": ("Convert", "change it into the other form. Show your working."),
+    "calculate": ("Calculate", "work out the answer. Show your working."),
+    "show": ("Show", "show each step of your working, not just the answer."),
+    "carry out": ("Carry out", "do each step and show your working."),
+    "draw": ("Draw", "use the correct symbols, and label them."),
+    "order": ("Put in order", "arrange them from first to last."),
+    "decompose": ("Decompose", "break the problem into smaller parts that could each be solved on their own."),
+}
+SHORT = {"state", "give", "identify", "name", "list", "define", "outline"}
+LONG = {"discuss", "evaluate", "recommend", "justify"}
+CODE = {"write", "rewrite", "refine", "design"}
+WORK = {"convert", "calculate", "show", "carry out", "add-bin"}
+_WORDS = "|".join(sorted(CMD, key=len, reverse=True))
+_CMD_RE = re.compile(r"(?:^|[.?!:,]\s+)(" + _WORDS + r")\b(?!\s*[=(.\[])|\b(put\b[^.?!]*\binto?\b[^.?!]*\border)|^(how many)\b", re.I)
+
+def command_word(qhtml):
+    """The command word that tells students what kind of answer to give."""
+    t = strip(qhtml)
+    m = _CMD_RE.search(t)
+    if not m:
+        m = re.search(r"\b(" + _WORDS + r")\b(?!\s*[=(.\[])", t, re.I)
+        return m.group(1).lower() if m else None
+    if m.group(2):
+        return "order"
+    if m.group(3):
+        return "calculate"
+    cw = m.group(1).lower()
+    if cw == "add" and re.search(r"\badd\s+(the binary numbers\s+)?[01]{4}", t, re.I):
+        return "add-bin"
+    if cw == "write" and re.search(r"\bwrite\s+(a|an|the)\s+(logic|Boolean)\s+expression", t, re.I):
+        return "write-logic"
+    if cw == "write" and re.search(r"\bwrite\s+an?\s+SQL\b", t, re.I):
+        return "write-sql"
+    return cw
+
+def marks_tip(cw, n):
+    mk = f"{n} mark" + ("s" if n != 1 else "")
+    if cw in SHORT:
+        return f"{mk}: one answer is enough." if n == 1 else f"{mk}: make {n} separate points."
+    if cw == "describe":
+        return f"{mk}: make {n} separate point" + ("s." if n != 1 else ".")
+    if cw == "explain":
+        return f"{mk}: one point, with the reason." if n == 1 else f"{mk}: aim for {n} things said, such as a point and then the reason for it."
+    if cw == "compare":
+        return f"{mk}: each point should mention both things."
+    if cw in LONG:
+        return f"{mk}: marked by how full and balanced your answer is. Plan it first." if n >= 6 else f"{mk}: give reasons for each point you make."
+    if cw == "write-logic":
+        return f"{mk}: each correct part earns a mark, so get the gates and the brackets right."
+    if cw == "write-sql":
+        return f"{mk}: usually one mark for each correct line."
+    if cw in CODE:
+        return f"{mk}: each part that works earns marks, even if the whole thing isn't perfect."
+    if cw in WORK:
+        return f"{mk}: for the correct answer." if n == 1 else f"{mk}: your working can earn marks as well as the answer."
+    return f"{mk}: check every part before you finish." if n > 1 else ""
+
+def marking_line(q, points):
+    """How the marks are given, when the question doesn't say already."""
+    if q.get("guide"):
+        return q["guide"]
+    n = q["marks"]
+    if any(p.lower().startswith(("level", "band")) for p in points):
+        return ""
+    if len(points) > n:
+        return f"1 mark for each point, up to {n}." if n > 1 else "1 mark for any one of these."
+    if len(points) == n and n > 1:
+        return "1 mark for each point."
+    return ""
+
 def q_items(qs, start=1):
     out = []
     for n, q in enumerate(qs, start):
@@ -151,11 +248,22 @@ def q_items(qs, start=1):
         examples = [m[len("Example:"):] for m in q["ms"] if m.startswith("Example:")]
         ms = "".join(f"<li>{m}</li>" for m in points)
         ex = "".join(f'<p class="ex-h">Example answer</p>{x}' for x in examples)
-        guide = f'<p class="guide">{e(q["guide"])}</p>' if q.get("guide") else ""
+        line = marking_line(q, points)
+        guide = f'<p class="guide">{e(line)}</p>' if line else ""
+        acc = "".join(f'<p class="ms-acc"><b>Also accept:</b> {a}</p>' for a in q.get("accept", []))
+        rej = "".join(f'<p class="ms-rej"><b>Don\'t accept:</b> {r}</p>' for r in q.get("reject", []))
         mk = f'{q["marks"]} mark' + ("s" if q["marks"] != 1 else "")
+        cw = command_word(q["q"])
+        how = ""
+        if cw in CMD:
+            word, what = CMD[cw]
+            tip = marks_tip(cw, q["marks"])
+            how = f'<p class="cwtip"><b>{word}</b> means {what}</p>' + (f'<p class="cwtip">{tip}</p>' if tip else "")
+        own = f'<p>{q["hint"]}</p>' if q.get("hint") else ""
+        hint = f'<details class="eq-hint"><summary>Hint</summary><div class="hintb">{own}{how}</div></details>' if (own or how) else ""
         out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}</span><span class="eq-m">[{mk}]</span></div>
 <div class="eq-q">{q["q"].replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}</div>
-<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div>''')
+<div class="eq-acts">{hint}<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{acc}{rej}{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div></div>''')
     return "".join(out)
 
 def exam_practice(groups):

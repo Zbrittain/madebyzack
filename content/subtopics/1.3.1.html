@@ -31,11 +31,21 @@
       <ul class="pc"><li class="pro">Cheap and easy to set up</li><li class="pro">No server that can fail</li><li class="con">Hard to back up</li><li class="con">Files are spread around, so less secure</li></ul></div>
   </div>
   <p class="tryit">Try it</p>
-  <p class="lead">Which would you choose?</p>
-  <div class="reveals">
-    <button type="button" class="reveal"><span class="rq">A family sharing photos at home</span><span class="ra"><b>Peer-to-peer.</b> Cheap and simple, with no server needed.</span></button>
-    <button type="button" class="reveal"><span class="rq">A school with 1,000 students</span><span class="ra"><b>Client-server.</b> Central logins, backups and security.</span></button>
-    <button type="button" class="reveal"><span class="rq">Two friends swapping game files</span><span class="ra"><b>Peer-to-peer.</b> They share straight with each other.</span></button>
+  <p class="lead">Practise an exam question. Choose a network model, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Client-server|Peer-to-peer" data-l1="Choose a model" data-ask="Which network model should it use? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="central">Backups and updates are done in one place</li>
+      <li data-r="secure">Easier to keep secure: logins are checked by the server</li>
+      <li data-r="cheap">Cheap and easy to set up: no server to buy</li>
+      <li data-r="noserver">No server that can fail and stop everyone</li>
+      <li data-r="direct">Computers share files straight with each other</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Client-server" data-r="central secure" data-model="Client-server, because the server can back up and update everyone's files in one place. It is also easier to keep secure, because every login is checked by the server.">A school network for 1,000 students.</li>
+      <li data-a="Peer-to-peer" data-r="cheap direct" data-model="Peer-to-peer, because it is cheap and easy to set up, with no server to buy. The laptops can share the photos straight with each other.">A family sharing photos between two laptops at home.</li>
+      <li data-a="Peer-to-peer" data-r="cheap direct noserver" data-model="Peer-to-peer, because it is cheap and easy to set up, with no server to buy or look after. The three computers can share files straight with each other.">A small business with 3 computers and no IT staff.</li>
+      <li data-a="Client-server" data-r="secure central" data-model="Client-server, because the records are easier to keep secure, with logins checked by the server. They can also be backed up in one place, so they aren't lost.">A doctor's surgery storing patient records.</li>
+    </ol>
   </div>
 </section>
 
@@ -67,5 +77,22 @@
       <ul class="pc"><li class="pro">A broken cable only stops one device</li><li class="pro">Easy to add devices</li><li class="con">If the switch fails, everything stops</li></ul></div>
     <div class="vsc"><h3>Mesh</h3><p class="vsline">Devices connect <b>to each other</b>, so there are many routes.</p>
       <ul class="pc"><li class="pro">No single point of failure</li><li class="pro">Data can take another route</li><li class="con">Lots of cables: costly and complex</li></ul></div>
+  </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose a topology, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Star|Mesh" data-l1="Choose a topology" data-ask="Which topology should it use? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="onecable">A broken cable only stops one device</li>
+      <li data-r="easyadd">Easy to add new devices</li>
+      <li data-r="cheap">Fewer cables, so it costs less</li>
+      <li data-r="routes">Data can take another route if a link fails</li>
+      <li data-r="nosingle">No single point of failure</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Star" data-r="cheap easyadd" data-model="Star, because it needs fewer cables, so it costs less. It is also easy to add a new device: just plug another cable into the switch.">A small office on a tight budget that often takes on new staff.</li>
+      <li data-a="Mesh" data-r="routes nosingle" data-model="Mesh, because data can take another route if one link fails. There is no single point of failure, so one fault won't stop the whole network.">A bank's network that must keep working even if a link fails.</li>
+      <li data-a="Mesh" data-r="routes nosingle" data-model="Mesh, because if one sensor or link fails, the data can take another route. There is no single point of failure, so production keeps going.">Sensors across a large factory that pass data to each other, where one fault must not stop production.</li>
+      <li data-a="Star" data-r="onecable easyadd cheap" data-model="Star, because if one cable breaks, only that one computer stops working. It is also easy to add more computers, and it needs fewer cables than a mesh.">A classroom of 30 computers, where one broken cable must not stop the whole class.</li>
+    </ol>
   </div>
 </section>

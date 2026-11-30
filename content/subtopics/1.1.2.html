@@ -26,4 +26,20 @@
     <li>A higher clock speed makes the CPU hotter and use more power.</li>
   </ul>
   <p class="tip"><b>Exam tip:</b> When comparing two CPUs, talk about all three characteristics together, and say what effect each has.</p>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise a "which CPU is better" exam question. Choose a CPU, then two reasons that fit the job.</p>
+  <div class="sim" data-justify data-opts="CPU A|CPU B" data-l1="Choose a CPU" data-ask="Which CPU would run it faster? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="clock">Higher clock speed: more instructions each second</li>
+      <li data-r="cores">More cores: more instructions at the same time</li>
+      <li data-r="cache">Bigger cache: waits for RAM less often</li>
+      <li data-r="fewer">Fewer cores: less to keep track of</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="CPU B" data-r="cores cache" data-model="CPU B, because it has more cores, so it can run more instructions at the same time when the work is split up. It also has a bigger cache, so it waits for RAM less often.">A video editing app that can split its work across lots of cores.<table class="tbl jspec"><tr><th></th><th>CPU A</th><th>CPU B</th></tr><tr><td>Clock speed</td><td>3.6 GHz</td><td>3.2 GHz</td></tr><tr><td>Cores</td><td>4</td><td>8</td></tr><tr><td>Cache</td><td>8 MB</td><td>16 MB</td></tr></table></li>
+      <li data-a="CPU A" data-r="clock cache" data-model="CPU A, because the game can only use one core, so the extra cores on CPU B are wasted. CPU A has a higher clock speed, so it runs more instructions each second, and a bigger cache, so it waits for RAM less often.">An old game that can only use one core.<table class="tbl jspec"><tr><th></th><th>CPU A</th><th>CPU B</th></tr><tr><td>Clock speed</td><td>4.2 GHz</td><td>3.0 GHz</td></tr><tr><td>Cores</td><td>4</td><td>8</td></tr><tr><td>Cache</td><td>16 MB</td><td>8 MB</td></tr></table></li>
+      <li data-a="CPU A" data-r="cache clock" data-model="CPU A, because it has a bigger cache, so more of the data used again and again can be kept close to the CPU. It also has a higher clock speed, so it runs more instructions each second.">A program that uses the same data over and over again.<table class="tbl jspec"><tr><th></th><th>CPU A</th><th>CPU B</th></tr><tr><td>Clock speed</td><td>3.8 GHz</td><td>3.5 GHz</td></tr><tr><td>Cores</td><td>6</td><td>6</td></tr><tr><td>Cache</td><td>32 MB</td><td>8 MB</td></tr></table></li>
+      <li data-a="CPU A" data-r="cores cache" data-model="CPU A, because it has more cores, so it can deal with many visitors at the same time. It also has a bigger cache, so it waits for RAM less often.">A web server that handles thousands of visitors at the same time.<table class="tbl jspec"><tr><th></th><th>CPU A</th><th>CPU B</th></tr><tr><td>Clock speed</td><td>2.9 GHz</td><td>3.9 GHz</td></tr><tr><td>Cores</td><td>16</td><td>4</td></tr><tr><td>Cache</td><td>32 MB</td><td>8 MB</td></tr></table></li>
+    </ol>
+  </div>
 </section>

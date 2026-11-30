@@ -35,6 +35,23 @@
     <div class="mw"><h3><icon name="terminal" sm>Command line</h3><dl><dt>Looks like</dt><dd>Typed commands, e.g. <code>copy notes.txt backup</code></dd><dt>Good</dt><dd>Fast for experts, uses few resources, can run scripts</dd><dt>Not so good</dt><dd>Hard to learn; you must remember commands</dd></dl></div>
     <div class="mw"><h3><icon name="phone" sm>Touch and voice</h3><dl><dt>Looks like</dt><dd>Tapping and swiping a screen, or speaking to a smart speaker</dd><dt>Good</dt><dd>Natural to use, hands-free with voice</dd><dt>Not so good</dt><dd>Voice can mishear; fiddly for detailed work</dd></dl></div>
   </div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose a user interface, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Graphical (GUI)|Command line" data-l1="Choose an interface" data-ask="Which type of user interface should it use? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="easy">Easy to learn: no commands to remember</li>
+      <li data-r="expert">Fast for an expert who knows the commands</li>
+      <li data-r="few">Uses very little memory and processing power</li>
+      <li data-r="script">Can run scripts to repeat a job many times</li>
+      <li data-r="see">You can see the files and options as pictures</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Command line" data-r="script expert" data-model="A command line, because the technician can write a script to repeat the same job on all 200 computers. It is also fast for an expert who knows the commands.">A network technician setting up the same settings on 200 computers.</li>
+      <li data-a="Graphical (GUI)" data-r="easy see" data-model="A GUI, because it is easy to learn, with no commands to remember. The child can see the options as pictures and just tap them.">A young child using a reading app.</li>
+      <li data-a="Graphical (GUI)" data-r="easy see" data-model="A GUI, because it is easy to learn, with no commands to remember. The receptionist can see the options as icons and menus.">A receptionist booking appointments, with very little IT training.</li>
+      <li data-a="Command line" data-r="few script expert" data-model="A command line, because it uses very little memory and processing power, which matters on an old computer. Jobs can also be run as scripts.">An old computer with very little RAM, used to run a web server.</li>
+    </ol>
+  </div>
 </section>
 
 <section class="ov" data-icon="memory"><h2>Memory management and multitasking</h2>
@@ -61,6 +78,10 @@
 
 <section class="ov" data-icon="users"><h2>User management</h2>
   <ul class="pc gets"><li><icon name="user" sm><span>Creates <b>user accounts</b>, each with a username and password</span></li><li><icon name="key" sm><span>Checks logins, so only real users get in</span></li><li><icon name="lock" sm><span>Sets <b>access rights</b>: which files and settings each user can use</span></li><li><icon name="eye" sm><span>Can keep a log of who logged in and when</span></li></ul>
+  <p class="tryit">Try it</p>
+  <p class="lead">Pick a user on a school network. What can they get to?</p>
+  <div class="sim" data-access data-users="Student|Teacher|Network manager" data-items="Their own work:rw|rw|rw;Shared class worksheets:r|rw|r;Another student's work:-|r|r;Test answers:-|rw|-;Install new software:-|-|rw;Other users' passwords:-|-|-"></div>
+  <p class="muted small">Each user only gets the access they need. The network manager can install software, but doesn't need to see the test answers. Nobody can see other users' passwords: the manager can only reset them.</p>
 </section>
 
 <section class="ov" data-icon="folder"><h2>File management</h2>

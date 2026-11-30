@@ -1,12 +1,14 @@
 {
  "1.1.1": [
   {
-   "marks": 1,
-   "q": "State the purpose of the CPU.",
+   "marks": 2,
+   "q": "A program is stored in memory, starting at address 0. At the start of a fetch-execute cycle, the program counter (PC) holds <b>4</b>.<ol type=\"a\"><li>State the address that will be copied into the MAR.</li><li>State the value in the PC at the end of the fetch stage.</li></ol>",
    "ms": [
-    "To process data and instructions / to carry out the fetch-execute cycle."
+    "a) 4",
+    "b) 5"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "The PC holds the address of the next instruction. What happens to the PC at the end of the fetch stage?"
   },
   {
    "marks": 1,
@@ -14,7 +16,11 @@
    "ms": [
     "Program counter (PC)."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "This register keeps track of where the program has got to.",
+   "reject": [
+    "MAR. It holds the address being used right now, not the next one."
+   ]
   },
   {
    "marks": 3,
@@ -24,7 +30,14 @@
     "The instruction at that address is fetched from memory and stored in the MDR.",
     "The program counter is incremented (by 1)."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "There are three steps: one about the PC and the MAR, one about the MDR, and one about the PC again.",
+   "accept": [
+    "The address is sent along the address bus and the instruction comes back along the data bus."
+   ],
+   "reject": [
+    "Anything about decoding or executing. Those happen after the fetch stage."
+   ]
   },
   {
    "marks": 2,
@@ -33,18 +46,31 @@
     "The MAR holds the <b>address</b> of the memory location being read from or written to.",
     "The MDR holds the <b>data or instruction</b> that has been fetched from, or is about to be written to, memory."
    ],
-   "guide": ""
+   "guide": "1 mark for the MAR, 1 mark for the MDR.",
+   "hint": "One of them holds <b>where</b> in memory, the other holds <b>what</b> is there.",
+   "reject": [
+    "Swapping them round. The MAR holds addresses and the MDR holds data or instructions."
+   ]
   },
   {
-   "marks": 2,
-   "q": "State <b>two</b> functions of the control unit.",
+   "marks": 3,
+   "q": "Describe what happens during the <b>decode</b> and <b>execute</b> stages of the fetch-execute cycle.",
    "ms": [
-    "Decodes instructions.",
-    "Sends control signals to other components.",
-    "Coordinates / manages the fetch-execute cycle.",
-    "Controls the flow of data inside the CPU."
+    "Decode: the control unit works out what the instruction means / decodes it.",
+    "The control unit sends control signals to other parts of the CPU.",
+    "Execute: the instruction is carried out.",
+    "e.g. the ALU does a calculation or comparison.",
+    "The result is stored in the accumulator / data is read from or written to memory."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point, up to 3. For full marks, say something about both stages.",
+   "hint": "Which part decodes the instruction? Then which part does the work, and where does the result go?",
+   "accept": [
+    "The control unit splits the instruction into an opcode and an operand."
+   ],
+   "reject": [
+    "\"The instruction is fetched from memory\". That is the fetch stage, not decode or execute.",
+    "\"The CPU does the instruction\" with no detail. Say what carries it out, e.g. the ALU does a calculation."
+   ]
   }
  ],
  "1.1.2": [
@@ -55,7 +81,8 @@
     "It is the number of fetch-execute cycles the CPU carries out each second.",
     "3.2 GHz is 3.2 billion cycles per second."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What does the clock speed count? And how many is \"giga\"?"
   },
   {
    "marks": 3,
@@ -65,7 +92,11 @@
     "Cache is faster to access than RAM.",
     "So the CPU has to fetch from slower RAM less often."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Think about what cache stores, how fast it is compared with RAM, and what a bigger one lets the CPU do.",
+   "reject": [
+    "\"Cache is faster\" on its own, without linking it to fetching from RAM less often."
+   ]
   },
   {
    "marks": 2,
@@ -75,7 +106,8 @@
     "Some tasks cannot be split up to run at the same time.",
     "Cores may have to wait for each other / for data from RAM."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Does every program know how to use more than one core?"
   },
   {
    "marks": 4,
@@ -85,9 +117,18 @@
     "A has more cores, so more instructions can be processed at the same time.",
     "Video editing software can make use of multiple cores.",
     "A has a larger cache, so data needs fetching from RAM less often.",
-    "B has a higher clock speed, so it would be faster at tasks that only use one core."
+    "B has a higher clock speed, so it would be faster at tasks that only use one core.",
+    "Example:<p>CPU A. It has 8 cores instead of 4, and video editing software can split its work across cores, so more instructions can be processed at the same time. CPU A also has a bigger cache (16 MB), so it has to fetch from slower RAM less often. CPU B has a higher clock speed, but that mainly helps tasks that only use one core.</p>"
    ],
-   "guide": "Max 4. Accept B if well justified."
+   "guide": "Max 4. Accept B if well justified.",
+   "hint": "Video editing can be split into lots of parts that run at the same time. Which CPU is best at that?",
+   "accept": [
+    "CPU B, if it is justified, e.g. its higher clock speed helps parts of the software that only use one core."
+   ],
+   "reject": [
+    "\"It is faster\" with no reason. Say which feature makes it faster and why.",
+    "\"8 cores is twice as fast as 4\". Not every task can be split across all the cores."
+   ]
   }
  ],
  "1.1.3": [
@@ -97,15 +138,32 @@
    "ms": [
     "A computer system built into a larger device, with a dedicated function."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Two key ideas: where the computer is, and how many jobs it does.",
+   "reject": [
+    "\"A small computer\" on its own."
+   ]
   },
   {
-   "marks": 2,
-   "q": "Give <b>two</b> examples of devices that contain an embedded system.",
+   "marks": 4,
+   "q": "Explain <b>two</b> differences between an embedded system and a general purpose computer.",
    "ms": [
-    "Any two, e.g. washing machine, microwave, car engine management, smart thermostat, traffic lights, fitness tracker."
+    "An embedded system does one dedicated task…",
+    "…whereas a general purpose computer can do many different tasks / run many programs.",
+    "An embedded system's program is stored in ROM and rarely changes…",
+    "…whereas users can install and change software on a general purpose computer.",
+    "An embedded system is usually smaller / cheaper / uses less power…",
+    "…than a general purpose computer.",
+    "Example:<p>An embedded system does one dedicated task, such as controlling a washing machine, whereas a general purpose computer can do many different tasks. The program in an embedded system is stored in ROM and rarely changes, whereas users can install and change software on a general purpose computer.</p>"
    ],
-   "guide": "1 mark each"
+   "guide": "For each difference: 1 mark for the embedded system, 1 mark for the general purpose computer. Max 4.",
+   "hint": "Picture a microwave and a laptop. How many jobs does each one do? Can you install new software on each one?",
+   "accept": [
+    "An embedded system usually has a simple interface, such as a few buttons, whereas a general purpose computer has a keyboard, mouse and screen."
+   ],
+   "reject": [
+    "A point about only one side, e.g. \"embedded systems are small\". A difference needs both sides."
+   ]
   },
   {
    "marks": 4,
@@ -116,9 +174,18 @@
     "Low power use.",
     "Cheap to manufacture.",
     "Program stored in ROM and rarely changes.",
-    "Very reliable."
+    "Very reliable.",
+    "Example:<p>Embedded systems are dedicated to one task, such as controlling the heating in a house. They are also low power, so they can run for a long time on batteries or be left on all the time without using much electricity.</p>"
    ],
-   "guide": "1 mark for each characteristic, 1 mark for a description, max 4"
+   "guide": "1 mark for each characteristic, 1 mark for a description, max 4",
+   "hint": "Pick two rows from the characteristics table, such as size or number of jobs, and add a little more about each.",
+   "accept": [
+    "Often has a simple interface, e.g. a few buttons and a small display."
+   ],
+   "reject": [
+    "Naming an example, such as \"a washing machine\". The question asks for characteristics, not examples.",
+    "\"It is a small computer\" with nothing more."
+   ]
   },
   {
    "marks": 2,
@@ -128,19 +195,24 @@
     "ROM is non-volatile, so the program is kept when the power is off.",
     "It cannot be accidentally overwritten."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Does a washing machine's program need to change? And what happens to it when the machine is unplugged?"
   }
  ],
  "1.2.1": [
   {
    "marks": 2,
-   "q": "Explain why a computer needs primary storage.",
+   "q": "Describe what is stored in RAM while a computer is switched on.",
    "ms": [
-    "The CPU can only directly access data and instructions held in primary storage.",
-    "It holds the programs and data currently in use.",
-    "It is much faster to access than secondary storage."
+    "The operating system.",
+    "Programs / applications that are currently running.",
+    "Data / files that are currently in use."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Think about everything you have open right now, plus the software that runs the computer itself.",
+   "reject": [
+    "\"All the files on the computer\". Only what is in use is in RAM."
+   ]
   },
   {
    "marks": 2,
@@ -150,28 +222,42 @@
     "Non-volatile, so the instructions are kept when the power is off.",
     "Read only, so the instructions cannot be changed."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "What does a computer need to do the moment it is switched on, before anything has been loaded into RAM?",
+   "reject": [
+    "\"ROM stores the programs that are running\". That is RAM."
+   ]
   },
   {
-   "marks": 2,
-   "q": "Give <b>two</b> differences between RAM and ROM.",
+   "marks": 4,
+   "q": "State whether each statement describes RAM or ROM.<ol type=\"a\"><li>Its contents are lost when the power is turned off.</li><li>It stores the start-up (boot) instructions.</li><li>It holds the programs that are running right now.</li><li>Its contents normally can't be changed.</li></ol>",
    "ms": [
-    "RAM is volatile, ROM is non-volatile.",
-    "RAM can be read from and written to, ROM is read only.",
-    "RAM stores programs and data in use, ROM stores boot-up instructions.",
-    "RAM usually has a larger capacity."
+    "a) RAM",
+    "b) ROM",
+    "c) RAM",
+    "d) ROM"
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each.",
+   "hint": "Look back at the RAM and ROM table. Which one is volatile? Which one is read only?"
   },
   {
    "marks": 3,
-   "q": "Explain how virtual memory is used when RAM is full.",
+   "q": "A user has a web browser, a music app and a game open, and the RAM is full. Explain what may happen when the user switches back to the web browser.",
    "ms": [
-    "Part of secondary storage is used as extra memory.",
-    "Data that is not currently needed is moved out of RAM into virtual memory.",
-    "When it is needed again it is swapped back into RAM."
+    "The browser's data may have been moved to virtual memory on secondary storage.",
+    "It has to be swapped back into RAM before the CPU can use it…",
+    "…and other data may be moved out to virtual memory to make space.",
+    "This takes time because secondary storage is slower than RAM, so there may be a delay."
    ],
-   "guide": ""
+   "guide": "1 mark for each point, up to 3.",
+   "hint": "Where might the browser's data be now? What has to happen before the CPU can use it again, and why is that slow?",
+   "accept": [
+    "The computer slows down / lags, as long as it says why (secondary storage is slower than RAM)."
+   ],
+   "reject": [
+    "\"The computer crashes\". Virtual memory is used so this does not happen.",
+    "\"The browser closes\". Its data is moved to virtual memory, not deleted."
+   ]
   },
   {
    "marks": 2,
@@ -181,19 +267,26 @@
     "Less virtual memory is needed.",
     "So less time is spent swapping data with slower secondary storage."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "If more fits in RAM, how much moving back and forth to virtual memory is needed?",
+   "reject": [
+    "\"More RAM makes the CPU faster\". The CPU is the same; it just waits less."
+   ]
   }
  ],
  "1.2.2": [
   {
    "marks": 2,
-   "q": "Explain why computers need secondary storage.",
+   "q": "A user saves an essay and switches off their computer. Explain why the essay is still there when they switch it back on.",
    "ms": [
-    "RAM is volatile / loses its contents when power is off.",
-    "Secondary storage keeps files and programs permanently / is non-volatile.",
-    "It has a much larger capacity."
+    "It was saved to secondary storage (e.g. HDD / SSD).",
+    "Secondary storage is non-volatile, so it keeps data when the power is off."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "Where did the essay go when the user pressed Save? What is special about that kind of storage when the power goes off?",
+   "reject": [
+    "\"It was saved in RAM\". RAM loses its contents when the power is off."
+   ]
   },
   {
    "marks": 3,
@@ -203,7 +296,15 @@
     "Magnetic: hard disk drive / magnetic tape.",
     "Solid state: SSD / USB memory stick / SD card."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Optical uses a laser, magnetic has spinning parts, and solid state has no moving parts. Name a device for each.",
+   "accept": [
+    "Magnetic: floppy disk."
+   ],
+   "reject": [
+    "\"Hard drive\" or \"HDD\" for solid state. A hard disk drive is magnetic. Solid state is an SSD.",
+    "\"Cloud\". The cloud is storage on someone else's servers, not a type of storage."
+   ]
   },
   {
    "marks": 4,
@@ -213,41 +314,55 @@
     "Durable, with no moving parts, so less likely to break if dropped.",
     "Small and light, so it is portable.",
     "Fast read and write speeds.",
-    "Enough capacity for many photos."
+    "Enough capacity for many photos.",
+    "Example:<p>Solid state, such as an SD card. It has no moving parts, so it is unlikely to break if it is dropped while travelling. It is small and light, so it is easy to carry. It also has fast write speeds, so photos are saved quickly, and enough capacity to hold thousands of photos.</p>"
    ],
-   "guide": "Max 4"
+   "guide": "Max 4",
+   "hint": "Think about travelling outdoors: drops, carrying it around, and lots of big photo files.",
+   "reject": [
+    "\"It is fast\" with no link to the photographer. Say why it matters, e.g. photos save quickly between shots.",
+    "A magnetic hard disk. Its moving parts could break if it is knocked while travelling."
+   ]
   },
   {
    "marks": 2,
-   "q": "A company backs up 20 TB of data every night. Explain why magnetic storage is suitable.",
+   "q": "A band wants to sell copies of its new album on CD at its concerts. Explain why optical storage is suitable.",
    "ms": [
-    "High capacity.",
-    "Low cost per gigabyte.",
-    "It does not need to be portable."
+    "Discs are cheap to make in large numbers.",
+    "Discs are thin and light, so they are easy to carry, sell or post.",
+    "Fans can play them in CD players / the album won't need to be changed."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Think about the cost of making hundreds of copies, and how easy they are to carry and hand out."
   },
   {
    "marks": 2,
-   "q": "Give <b>two</b> disadvantages of optical storage compared to solid state storage.",
+   "q": "State <b>two</b> differences between magnetic storage and solid state storage.",
    "ms": [
-    "Lower capacity.",
-    "Slower to read and write.",
-    "Easily scratched.",
-    "Needs an optical drive to read it."
+    "Solid state has no moving parts, so it is more durable / magnetic has moving parts that can break.",
+    "Solid state is faster to read from and write to.",
+    "Magnetic is cheaper per GB.",
+    "Magnetic usually has a higher capacity for the price.",
+    "Solid state is smaller / lighter / uses less power.",
+    "Solid state can only be written to a limited number of times."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2. Each answer must compare the two types.",
+   "hint": "Think about moving parts, speed, cost per GB and size.",
+   "reject": [
+    "\"Solid state is faster\" and \"magnetic is slower\" together. That is the same difference twice."
+   ]
   }
  ],
  "1.2.3": [
   {
    "marks": 2,
-   "q": "Explain why data must be stored in binary.",
+   "q": "A student says: \"Computers store photos and music in a different way from numbers, so they don't need binary.\" Explain why the student is wrong.",
    "ms": [
-    "Computers are made of switches / transistors.",
-    "These only have two states, on and off (1 and 0)."
+    "All data, including photos and music, has to be converted into binary…",
+    "…because a computer is made of switches / transistors that only have two states, on and off (1 and 0)."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What is a computer made of? How many states can each of those parts be in?"
   },
   {
    "marks": 2,
@@ -255,7 +370,8 @@
    "ms": [
     "bit, nibble, KB, GB, TB."
    ],
-   "guide": "2 marks all correct, 1 mark with one error"
+   "guide": "2 marks all correct, 1 mark with one error",
+   "hint": "A nibble is half a byte. Then go up in steps of 1,000."
   },
   {
    "marks": 3,
@@ -265,7 +381,14 @@
     "÷ 8 = 20,000 bytes.",
     "÷ 1,000 = <b>20 KB</b>."
    ],
-   "guide": "Accept 19.53 KB using 1,024"
+   "guide": "Accept 19.53 KB using 1,024",
+   "hint": "Width × height × colour depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB.",
+   "accept": [
+    "A correct final answer with no working gets full marks."
+   ],
+   "reject": [
+    "160 KB. The bits were not divided by 8 to make bytes."
+   ]
   },
   {
    "marks": 3,
@@ -275,25 +398,41 @@
     "÷ 8 = 800,000 bytes.",
     "÷ 1,000 = <b>800 KB</b>."
    ],
-   "guide": "Accept 781.25 KB using 1,024"
+   "guide": "Accept 781.25 KB using 1,024",
+   "hint": "Sample rate × seconds × bit depth gives bits. Then ÷ 8 for bytes, and ÷ 1,000 for KB.",
+   "accept": [
+    "A correct final answer with no working gets full marks."
+   ],
+   "reject": [
+    "6,400 KB. The bits were not divided by 8 to make bytes."
+   ]
   },
   {
    "marks": 2,
-   "q": "A text file contains 2,000 characters stored using 8-bit ASCII. Calculate the file size in bytes.",
+   "q": "A text file is 4 KB in size. It is stored using 8-bit ASCII. Calculate how many characters it contains.",
    "ms": [
-    "2,000 × 8 = 16,000 bits.",
-    "÷ 8 = <b>2,000 bytes</b>."
+    "4 KB = 4,000 bytes (or 32,000 bits).",
+    "Each character is 1 byte (8 bits), so 4,000 characters."
    ],
-   "guide": ""
+   "guide": "1 mark for the working, 1 mark for the answer. Accept 4,096 using 1,024.",
+   "hint": "Work backwards: change KB into bytes. How many bytes does one ASCII character take?"
   },
   {
-   "marks": 2,
-   "q": "A memory stick has a capacity of 16 GB. Each photo is 4 MB. Calculate how many photos can be stored.",
+   "marks": 3,
+   "q": "A student wants to copy 300 photos, each 3 MB, and one 2.5 GB video onto a 4 GB USB stick. Will they all fit? Show your working.",
    "ms": [
-    "16 GB = 16,000 MB.",
-    "16,000 ÷ 4 = <b>4,000 photos</b>."
+    "300 × 3 = 900 MB.",
+    "Converts to the same unit, e.g. 900 MB = 0.9 GB (or 2.5 GB = 2,500 MB).",
+    "Total = 3.4 GB (3,400 MB), which is less than 4 GB, so yes, they fit."
    ],
-   "guide": "Accept 4,096 using 1,024"
+   "guide": "1 mark for each step.",
+   "hint": "Work out the photos first. Then put everything in the same unit before you add it up and compare.",
+   "accept": [
+    "Working with 1,024, e.g. 900 MB = 0.88 GB, so the total is about 3.38 GB."
+   ],
+   "reject": [
+    "\"Yes\" with no working. The working gets the marks."
+   ]
   }
  ],
  "1.2.4": [
@@ -303,7 +442,8 @@
    "ms": [
     "150"
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits. Add up the columns with a 1."
   },
   {
    "marks": 1,
@@ -311,7 +451,11 @@
    "ms": [
     "<span class=\"mono\">01001101</span>"
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Start at 128 and work right. If the column fits, write 1 and take it away.",
+   "reject": [
+    "1001101 (it must be 8 bits)."
+   ]
   },
   {
    "marks": 1,
@@ -319,7 +463,8 @@
    "ms": [
     "63"
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "First digit × 16, then add the second digit. F is 15."
   },
   {
    "marks": 2,
@@ -328,7 +473,8 @@
     "D (for 1101)",
     "A (for 1010), giving <b>DA</b>."
    ],
-   "guide": "1 mark per correct digit"
+   "guide": "1 mark per correct digit",
+   "hint": "Split it into two nibbles: 1101 and 1010. Turn each one into a hex digit."
   },
   {
    "marks": 3,
@@ -338,7 +484,14 @@
     "An overflow error has occurred.",
     "The answer (290) is bigger than 255 / needs 9 bits, so the extra bit is lost."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Add from the right. Is there a carry out of the left-most column? What happens to it?",
+   "accept": [
+    "Showing the answer as 1 00100010, with the 9th bit marked as the overflow."
+   ],
+   "reject": [
+    "\"The answer is wrong\" with no reason. Say that it needs more than 8 bits."
+   ]
   },
   {
    "marks": 2,
@@ -347,7 +500,8 @@
     "<span class=\"mono\">01010100</span>",
     "The number is multiplied by 4 (21 becomes 84)."
    ],
-   "guide": ""
+   "guide": "1 mark for the binary, 1 mark for the effect.",
+   "hint": "Move every bit 2 places left and fill the gaps with 0s. Each place left multiplies by 2."
   },
   {
    "marks": 2,
@@ -358,7 +512,8 @@
     "Including characters from other languages / alphabets / emoji.",
     "ASCII can only represent English characters."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "How many characters can ASCII represent? Will that be enough for people all around the world?"
   },
   {
    "marks": 2,
@@ -367,17 +522,26 @@
     "More colours can be represented / better image quality.",
     "More bits per pixel, so a bigger file size."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "More bits per pixel gives more what? And what happens to the file?",
+   "reject": [
+    "\"The image has more pixels\". That is resolution, not colour depth."
+   ]
   },
   {
    "marks": 3,
-   "q": "Describe how sound is converted into binary.",
+   "q": "A song is recorded twice: once at a sample rate of 8,000 Hz and once at 44,100 Hz. Explain why the second recording sounds more like the original, and give one drawback of it.",
    "ms": [
-    "The analogue sound wave is sampled.",
-    "Its amplitude is measured at regular intervals (the sample rate).",
-    "Each sample is stored as a binary number, using the bit depth."
+    "More samples are taken each second…",
+    "…so the gaps between samples are smaller / the stored wave is closer to the real sound.",
+    "Drawback: the file is bigger / needs more storage / takes longer to download."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What does the sample rate count? What does more of those do to the stored wave, and to the file?",
+   "reject": [
+    "\"It is louder\" or \"it is clearer\" with no reason. Say that more samples are taken each second.",
+    "\"The bit depth is higher\". Only the sample rate has changed."
+   ]
   }
  ],
  "1.2.5": [
@@ -390,7 +554,8 @@
     "Uses less bandwidth.",
     "Smoother streaming."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Think about storage space, and sending files over the internet."
   },
   {
    "marks": 2,
@@ -400,7 +565,11 @@
     "It removes data that people are unlikely to notice.",
     "The original file cannot be restored."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "What does lossy compression throw away, and how does it choose which data?",
+   "reject": [
+    "\"It stores the data more efficiently\". That describes lossless compression."
+   ]
   },
   {
    "marks": 2,
@@ -409,7 +578,11 @@
     "Lossless.",
     "No data is lost, so the code still works / is identical to the original."
    ],
-   "guide": ""
+   "guide": "1 mark for lossless, 1 mark for the reason.",
+   "hint": "Would it matter if one character of the code changed?",
+   "reject": [
+    "Lossy. That gets no marks, and the reason can't get a mark either."
+   ]
   },
   {
    "marks": 4,
@@ -418,9 +591,17 @@
     "Advantage: files are much smaller…",
     "…so they stream faster / use less data / less buffering.",
     "Disadvantage: some sound quality is lost…",
-    "…and the original quality cannot be restored."
+    "…and the original quality cannot be restored.",
+    "Example:<p>An advantage is that the files are much smaller, so songs stream faster and use less mobile data, with less buffering. A disadvantage is that some sound quality is lost, and the original quality can't be got back from the compressed file.</p>"
    ],
-   "guide": ""
+   "guide": "For each of the advantage and the disadvantage: 1 mark for the point, 1 mark for explaining it.",
+   "hint": "For each one, make a point and then say what it means for someone listening to music.",
+   "accept": [
+    "Advantage: the service can store more songs on its servers for less money."
+   ],
+   "reject": [
+    "\"Data is deleted\" without saying what is lost. Say that some sound quality / detail is removed."
+   ]
   }
  ],
  "1.3.1": [
@@ -430,7 +611,8 @@
    "ms": [
     "A network that covers a small geographical area / a single site."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What does the L in LAN stand for?"
   },
   {
    "marks": 4,
@@ -439,31 +621,45 @@
     "Bandwidth: the more data that can be sent per second, the faster the network.",
     "Number of devices: more devices sharing the network means more traffic / collisions.",
     "Interference: walls or other signals can slow wireless connections.",
-    "Transmission media: e.g. fibre is faster than copper cable."
+    "Transmission media: e.g. fibre is faster than copper cable.",
+    "Example:<p>Bandwidth is the amount of data that can be sent each second, so a network with a higher bandwidth can transfer files faster. The number of devices also matters: when more devices share the network there is more traffic and more collisions, so each device gets its data more slowly.</p>"
    ],
-   "guide": "1 mark for each factor, 1 for the description, max 4"
+   "guide": "1 mark for each factor, 1 for the description, max 4",
+   "hint": "Pick two from the speed simulator, such as bandwidth or the number of devices. Say how each one changes the speed.",
+   "accept": [
+    "Latency / how far the data has to travel.",
+    "Error rate, as data with errors has to be sent again."
+   ],
+   "reject": [
+    "\"Internet speed\" on its own. Name the factor, e.g. bandwidth."
+   ]
   },
   {
    "marks": 4,
-   "q": "Describe the role of a <b>switch</b> and a <b>router</b> in a network.",
+   "q": "A student connects their laptop to the school network using Wi-Fi. Describe the role of the <b>wireless access point</b> and the <b>NIC</b>.",
    "ms": [
-    "Switch: connects devices together on a LAN…",
-    "…and sends data only to the device it is addressed to.",
-    "Router: connects different networks together, e.g. a LAN to the internet…",
-    "…and directs packets towards their destination (using IP addresses)."
+    "Wireless access point: lets wireless devices connect to the (wired) network…",
+    "…by sending and receiving data using radio waves / Wi-Fi.",
+    "NIC: hardware inside the laptop that lets it connect to a network…",
+    "…it has a unique MAC address / sends and receives the wireless signals.",
+    "Example:<p>The wireless access point connects wireless devices, such as the laptop, to the school's wired network, sending and receiving data using radio waves. The NIC is hardware inside the laptop that lets it connect to the network. It has a unique MAC address and sends and receives the Wi-Fi signals.</p>"
    ],
-   "guide": ""
+   "guide": "2 marks for each: 1 mark for what it does, 1 mark for more detail.",
+   "hint": "One is part of the school's network, the other is inside the laptop. What does each one let happen?",
+   "reject": [
+    "\"The access point gives the laptop the internet\". It connects devices to the network. The router connects the network to the internet.",
+    "Just \"NIC stands for network interface card\". Say what it does."
+   ]
   },
   {
-   "marks": 3,
-   "q": "A user types a website address (URL) into their browser. Explain the role of DNS.",
+   "marks": 2,
+   "q": "A user types a website's IP address straight into their browser, instead of its domain name. Explain why the website can still load even if the DNS server is not working.",
    "ms": [
-    "The URL is sent to a DNS server.",
-    "The DNS server looks up the matching IP address.",
-    "If it does not know it, it passes the request to another DNS server.",
-    "The IP address is returned so the browser can contact the web server."
+    "DNS is only needed to turn a domain name / URL into an IP address.",
+    "With the IP address, the browser can send its request straight to the web server."
    ],
-   "guide": "1 mark each, max 3"
+   "guide": "1 mark for each point.",
+   "hint": "What is DNS actually used for? If you already have the IP address, do you still need it?"
   },
   {
    "marks": 3,
@@ -475,7 +671,12 @@
     "Disadvantage: if the central switch fails, the whole network fails.",
     "Disadvantage: needs a lot of cable."
    ],
-   "guide": "Max 2 advantages, max 1 disadvantage"
+   "guide": "Max 2 advantages, max 1 disadvantage",
+   "hint": "Think of the break-the-network simulator: what happens when one cable breaks, and when the switch breaks?",
+   "reject": [
+    "\"It is fast\" with no reason. Say why, e.g. the switch sends data only to the device it is for.",
+    "\"It is cheap\". A star needs a lot of cable and a switch."
+   ]
   },
   {
    "marks": 4,
@@ -486,19 +687,30 @@
     "No need to buy / maintain their own servers…",
     "…saving money and staff time.",
     "Storage can easily be increased…",
-    "Backups are handled by the provider."
+    "Backups are handled by the provider.",
+    "Example:<p>Students and teachers can get to their files from anywhere with an internet connection, so students can carry on with their work at home. The school also doesn't need to buy and look after its own file servers, which saves money and technician time.</p>"
    ],
-   "guide": "1 mark for each benefit, 1 for the explanation, max 4"
+   "guide": "1 mark for each benefit, 1 for the explanation, max 4",
+   "hint": "For each benefit, say what it is and then how it helps the school.",
+   "accept": [
+    "Files can be shared and worked on by several people at once."
+   ],
+   "reject": [
+    "\"It is free\". Cloud storage is usually paid for, often as a subscription.",
+    "\"Files are safe\" with no reason. Say why, e.g. the provider makes backups."
+   ]
   }
  ],
  "1.3.2": [
   {
-   "marks": 1,
-   "q": "State what is meant by a <b>protocol</b>.",
+   "marks": 2,
+   "q": "A user's email app uses POP. They read an email on their laptop, but later it isn't on their phone. Explain why.",
    "ms": [
-    "A set of rules for transferring data / communicating."
+    "POP downloads the email to one device (the laptop)…",
+    "…and usually deletes it from the server, so the phone can't download it."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Where does POP put the email, and what happens to the copy on the server?"
   },
   {
    "marks": 4,
@@ -509,17 +721,23 @@
     "c) FTP",
     "d) IMAP"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Use the protocols table. One is for sending email, one for secure web pages, one for files, and one keeps email on the server.",
+   "reject": [
+    "b) \"HTTP\". It is not secure.",
+    "d) \"POP\". POP downloads emails and usually removes them from the server."
+   ]
   },
   {
-   "marks": 2,
-   "q": "Describe <b>one</b> difference between an IP address and a MAC address.",
+   "marks": 3,
+   "q": "State whether each of these is an IPv4 address, an IPv6 address or a MAC address.<ol type=\"a\"><li><span class=\"mono\">192.168.0.12</span></li><li><span class=\"mono\">3C:22:FB:9A:01:5E</span></li><li><span class=\"mono\">2001:0db8:85a3:0000:0000:8a2e:0370:7334</span></li></ol>",
    "ms": [
-    "An IP address identifies a device across networks / the internet…",
-    "…a MAC address identifies a device on its local network.",
-    "An IP address can change, a MAC address is fixed by the manufacturer."
+    "a) IPv4",
+    "b) MAC address",
+    "c) IPv6"
    ],
-   "guide": "Max 2"
+   "guide": "1 mark for each.",
+   "hint": "IPv4 is 4 denary numbers with dots. A MAC address is 6 pairs of hex. IPv6 is 8 groups of hex."
   },
   {
    "marks": 4,
@@ -529,29 +747,39 @@
     "Wired is more secure, as signals cannot easily be intercepted.",
     "Wireless lets devices move around / no cables needed.",
     "Wireless is affected by distance and interference.",
-    "Wired costs more to install cables."
+    "Wired costs more to install cables.",
+    "Example:<p>Wired connections are faster and more reliable, and harder to intercept, which suits a room of desktop PCs that stay in one place. Wireless needs no cables, so it is quicker and cheaper to set up and laptops can move around, but it is slower, affected by walls and interference, and the signal must be encrypted.</p>"
    ],
-   "guide": "Max 4. Must cover both."
+   "guide": "Max 4. Must cover both.",
+   "hint": "Use the wired or wireless table: speed, security and convenience. Mention both types.",
+   "reject": [
+    "Points about only one type. Compare means saying something about both.",
+    "\"Wireless is slow\" with nothing more. Say why, e.g. walls and distance weaken the signal."
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "A smartwatch connects to a phone using Bluetooth. The phone connects to the internet using Wi-Fi. Explain why two different kinds of connection are used.",
+   "ms": [
+    "Bluetooth is short range / connects two devices directly…",
+    "…and uses little power, so the watch's battery lasts longer.",
+    "Wi-Fi has a longer range and is faster, so it suits connecting the phone to the router / internet."
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "How far apart are the watch and the phone? How big is the watch's battery? What does the phone need to reach?",
+   "reject": [
+    "\"Bluetooth is faster\". Wi-Fi is faster than Bluetooth."
+   ]
   },
   {
    "marks": 2,
-   "q": "Explain why online banking websites use HTTPS.",
+   "q": "Networks use layers. Explain how this helps different companies make network products that work together.",
    "ms": [
-    "Data is encrypted.",
-    "So if it is intercepted, it cannot be understood / passwords stay secret."
+    "Each layer has its own job and protocols / agreed rules for passing data to the next layer…",
+    "…so a company can make a product for one layer (e.g. a Wi-Fi card) and it will work with other companies' products at the other layers."
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Give <b>two</b> benefits of using layers in network protocols.",
-   "ms": [
-    "Each layer can be developed / changed without affecting the others.",
-    "Problems are easier to find and fix.",
-    "Hardware and software from different makers can work together.",
-    "Breaks a complex task into smaller parts."
-   ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "If every layer follows agreed rules, does a company need to know how the other layers were made?"
   }
  ],
  "1.4.1": [
@@ -562,7 +790,11 @@
     "Fake emails / messages / websites that appear to come from a trusted source.",
     "Used to trick people into giving away personal details such as passwords."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Think about the fake Netflix email. Who does it pretend to be, and what does it want from you?",
+   "reject": [
+    "\"A virus sent by email\". Phishing tricks people into giving away details. It doesn't need to contain malware."
+   ]
   },
   {
    "marks": 2,
@@ -571,26 +803,38 @@
     "Software automatically tries every possible password combination…",
     "…until the correct one is found."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What does the software do, over and over, and when does it stop?",
+   "reject": [
+    "\"Guessing the password\" with no detail. Say that software tries every combination automatically."
+   ]
   },
   {
    "marks": 2,
-   "q": "Describe the purpose of a denial of service attack.",
+   "q": "Explain the difference between a virus and a worm.",
    "ms": [
-    "To flood a server with requests…",
-    "…so it cannot respond to genuine users / the website goes offline."
+    "A virus attaches itself to a file or program, and needs a person to run or share that file to spread…",
+    "…a worm is a standalone program that spreads by itself across a network, using security holes."
    ],
-   "guide": ""
+   "guide": "1 mark for the virus, 1 mark for the worm.",
+   "hint": "Both copy themselves. The difference is how they spread: does a person need to do anything?",
+   "reject": [
+    "\"A worm is worse\" or \"a worm is bigger\". The marks are for how each one spreads."
+   ]
   },
   {
    "marks": 3,
-   "q": "Explain how an SQL injection attack could be used on a website's login page.",
+   "q": "A student downloads a free game from a website. A week later, an attacker is controlling their laptop. Identify the type of malware and explain how you know.",
    "ms": [
-    "The attacker types SQL code into an input box.",
-    "The input is not validated, so the database runs the code.",
-    "This could let them log in without a password / read, change or delete data."
+    "Trojan.",
+    "It pretended to be useful software (a free game)…",
+    "…so the user installed it themselves / it opened a backdoor so the attacker could control the laptop."
    ],
-   "guide": ""
+   "guide": "1 mark for trojan, 1 mark for each point.",
+   "hint": "Did it spread by itself, or did the student install it because it looked useful?",
+   "reject": [
+    "Virus or worm. Nothing here copies itself or spreads to other files or computers."
+   ]
   },
   {
    "marks": 2,
@@ -599,27 +843,36 @@
     "People can be tricked (social engineering), e.g. into revealing passwords.",
     "They may use weak passwords / click on unsafe links / not follow rules."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark each, max 2",
+   "hint": "Even with great security, what can a person be tricked into doing, or forget to do?"
   }
  ],
  "1.4.2": [
   {
    "marks": 2,
-   "q": "Describe how a firewall helps to protect a network.",
+   "q": "An employee opens a phishing email and types their password into a fake website. Explain why the company's firewall did not stop this.",
    "ms": [
-    "It monitors data coming into and leaving the network.",
-    "It blocks data that does not meet its rules / is unauthorised."
+    "A firewall checks network traffic against rules and blocks unauthorised connections…",
+    "…but the employee chose to send the password, and it looked like normal web traffic, so the firewall allowed it.",
+    "Staff training is needed to stop this kind of attack."
    ],
-   "guide": ""
+   "guide": "1 mark for each point, up to 2.",
+   "hint": "What does a firewall actually check? Did anything break in, or did a person give the password away?"
   },
   {
-   "marks": 2,
-   "q": "Explain how user access levels help to protect data.",
+   "marks": 3,
+   "q": "A doctor's surgery stores patient records. Describe how user access levels could be set up for a receptionist and a doctor.",
    "ms": [
-    "Users can only access the files and features they need.",
-    "This limits damage from accidental changes or a compromised account."
+    "Receptionist: can see contact details and appointments, but not medical notes (read only / no access to notes).",
+    "Doctor: can read and change the medical records of their patients (read and write).",
+    "So each person only sees what they need, protecting patient privacy / limiting damage if an account is hacked."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What does each person actually need to see or change to do their job? Why limit it?",
+   "reject": [
+    "\"The doctor gets full access to everything\". The doctor only needs their patients' records.",
+    "Just \"they get different levels\" without saying what each person can do."
+   ]
   },
   {
    "marks": 4,
@@ -628,68 +881,102 @@
     "Strong password rules, e.g. long passwords with a mix of characters…",
     "…so there are far more combinations to try.",
     "Lock the account after a set number of failed attempts…",
-    "…so the software cannot keep guessing."
+    "…so the software cannot keep guessing.",
+    "Two-factor authentication…",
+    "…so a guessed password on its own is not enough.",
+    "Example:<p>The company could make staff use long passwords with a mix of capitals, numbers and symbols, so there are far more combinations to try and a brute-force attack would take too long. It could also lock an account after 3 wrong attempts, so the software can't keep guessing.</p>"
    ],
-   "guide": "1 mark for each method, 1 for the description"
+   "guide": "For each method: 1 mark for the method, 1 mark for how it reduces the risk.",
+   "hint": "Pick two defences from the Passwords section. For each one, say how it slows down or stops the guessing.",
+   "accept": [
+    "A CAPTCHA, so an automated program can't keep trying passwords."
+   ],
+   "reject": [
+    "\"Use a firewall\" or \"anti-malware\". These don't stop someone guessing passwords."
+   ]
   },
   {
    "marks": 2,
-   "q": "Explain the purpose of penetration testing.",
+   "q": "A company asks a penetration tester to pretend to be a member of staff with a normal login. Explain why the company tests in this way, as well as from outside.",
    "ms": [
-    "An authorised, simulated attack on a system…",
-    "…to find weaknesses so they can be fixed before criminals find them."
+    "Some attacks come from inside, from staff or from stolen staff accounts…",
+    "…so the test shows what a normal login can reach that it shouldn't, and access levels can be fixed."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Do all attacks come from strangers on the internet? What could a dishonest or hacked staff account do?"
   },
   {
    "marks": 2,
-   "q": "Describe how encryption protects data that is intercepted.",
+   "q": "Explain the difference between <b>plain text</b> and <b>cipher text</b>.",
    "ms": [
-    "Data is scrambled using a key.",
-    "It cannot be understood without the key."
+    "Plain text is the original data, which can be read…",
+    "…cipher text is the scrambled version after encryption, which can't be understood without the key."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Try the cipher wheel. Which one is the message you typed, and which one would an attacker see?"
   }
  ],
  "1.5.1": [
   {
-   "marks": 3,
-   "q": "State <b>three</b> functions of an operating system.",
+   "marks": 4,
+   "q": "State which function of the operating system is being used in each case.<ol type=\"a\"><li>A user drags a file into a new folder.</li><li>A teacher logs in and sees only their own files.</li><li>A user clicks an icon to open an app.</li><li>A document waits in the queue until the printer is free.</li></ol>",
    "ms": [
-    "Any three: user interface, memory management / multitasking, peripheral management / drivers, user management, file management."
+    "a) File management",
+    "b) User management",
+    "c) User interface",
+    "d) Peripheral management"
    ],
-   "guide": "1 mark each"
-  },
-  {
-   "marks": 3,
-   "q": "Explain how an operating system manages memory to allow multitasking.",
-   "ms": [
-    "It allocates a separate area of RAM to each program.",
-    "It stops programs overwriting each other's memory.",
-    "It moves data between RAM and virtual memory when needed.",
-    "It switches the CPU between programs quickly."
-   ],
-   "guide": "1 mark each, max 3"
+   "guide": "1 mark for each.",
+   "hint": "Match each one to a section of this page.",
+   "reject": [
+    "d) \"Memory management\". The printer is a peripheral, so this is peripheral management."
+   ]
   },
   {
    "marks": 2,
-   "q": "Describe the purpose of a device driver.",
+   "q": "Explain what could happen if the operating system did not keep each program's memory separate.",
    "ms": [
-    "Software that lets the operating system communicate with a hardware device / peripheral.",
-    "It translates the OS's instructions into commands the device understands."
+    "One program could overwrite another program's data or instructions in RAM…",
+    "…so that program could crash / give wrong results / lose data."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "If two programs used the same part of RAM, what would one do to the other's data?"
   },
   {
    "marks": 4,
-   "q": "Describe <b>two</b> features of user management.",
+   "q": "Compare a graphical user interface (GUI) with a command line interface, for a person who is new to computers.",
    "ms": [
-    "Creating user accounts…",
-    "…with a username and password to log in.",
-    "Setting access rights…",
-    "…so users only access certain files / programs."
+    "A GUI is easier to learn / uses icons and menus, so there are no commands to remember.",
+    "A command line needs commands to be remembered and typed exactly.",
+    "A GUI uses more memory / processing power.",
+    "A command line is faster for experts / can run scripts.",
+    "A GUI is more suitable for a beginner.",
+    "Example:<p>A GUI uses windows, icons and menus, so a beginner can point and click without remembering any commands. A command line needs commands to be typed exactly, which is hard to learn, although it is faster for experts and uses less memory. So a GUI is better for someone new to computers.</p>"
    ],
-   "guide": "1 mark for each feature, 1 for the description"
+   "guide": "Max 4. Mention both interfaces.",
+   "hint": "What does a beginner need? Is it easier to click a picture or to remember a command?",
+   "reject": [
+    "\"A GUI is better\" with no reason.",
+    "Only describing one interface. Compare needs points about both."
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "A family shares one laptop. Explain how the operating system's user management helps them.",
+   "ms": [
+    "Each person has their own account, with a username and password…",
+    "…so they each have their own files and settings / others can't see their files.",
+    "Access rights can stop children installing software or changing settings.",
+    "Logins can be monitored / accounts locked after failed attempts."
+   ],
+   "guide": "1 mark for each point, up to 3.",
+   "hint": "Think about logging in, keeping files private, and who should be allowed to install things.",
+   "accept": [
+    "Parental controls, e.g. time limits or blocked apps on a child's account."
+   ],
+   "reject": [
+    "\"It stops viruses\". That is anti-malware, not user management."
+   ]
   }
  ],
  "1.5.2": [
@@ -700,17 +987,18 @@
     "It carries out housekeeping / maintenance tasks…",
     "…that the operating system may not do, to keep the computer secure and running well."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Think of jobs like virus scanning, defragmenting and backing up. What do they have in common?"
   },
   {
-   "marks": 3,
-   "q": "Describe how defragmentation can improve the performance of a hard disk drive.",
+   "marks": 2,
+   "q": "A hard disk stores the pieces of files A and B like this: <span class=\"mono\">A B A B A B</span>, with free space at the end. Describe how the disk will look after defragmentation.",
    "ms": [
-    "Over time, files are split into fragments stored in different places on the disk.",
-    "Defragmentation moves the fragments of each file back together.",
-    "The read head moves less, so files load faster."
+    "Each file's pieces are moved together: <span class=\"mono\">A A A B B B</span>.",
+    "The free space is grouped together (at the end)."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Look at the before and after picture of defragmentation."
   },
   {
    "marks": 2,
@@ -719,7 +1007,11 @@
     "SSDs have no moving parts, so there is no speed benefit.",
     "Extra writing reduces the lifespan of the SSD."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Does an SSD have a read head that moves? What does extra writing do to an SSD?",
+   "reject": [
+    "\"It would delete the data\". Defragmenting moves data around. It doesn't delete it."
+   ]
   },
   {
    "marks": 2,
@@ -728,7 +1020,8 @@
     "Encrypting files / a whole drive…",
     "…so the data cannot be read if the device is lost or stolen."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "What happens to the data if a laptop with encrypted files is stolen?"
   }
  ],
  "1.6.1": [
@@ -738,7 +1031,8 @@
    "ms": [
     "To control how personal data is used / protect people's personal data."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Whose data does it protect, and what does it control?"
   },
   {
    "marks": 3,
@@ -748,7 +1042,12 @@
     "They gained unauthorised access to a computer system.",
     "They changed data without permission (unauthorised modification)."
    ],
-   "guide": ""
+   "guide": "1 mark for the law, 1 mark for each reason.",
+   "hint": "Did the student have permission? What did they do once they were in?",
+   "reject": [
+    "The Data Protection Act. The student broke into the system and changed data, which is the Computer Misuse Act.",
+    "\"Hacking\" on its own. Say they gained unauthorised access."
+   ]
   },
   {
    "marks": 4,
@@ -758,9 +1057,14 @@
     "…proprietary: the source code is hidden.",
     "Open source can be changed / adapted by users…",
     "…proprietary cannot be changed.",
-    "Open source is usually free, proprietary is usually paid for."
+    "Open source is usually free, proprietary is usually paid for.",
+    "Example:<p>The source code of open source software is available for anyone to see, whereas the source code of proprietary software is kept hidden. Open source software can be changed and shared by its users, whereas proprietary software can't be changed and its licence limits how it can be copied.</p>"
    ],
-   "guide": "Max 4"
+   "guide": "For each difference: 1 mark for open source, 1 mark for proprietary. Max 4.",
+   "hint": "For each difference, say what open source is like, then what proprietary is like.",
+   "reject": [
+    "\"Open source has no copyright\". It is still protected by copyright. Its licence lets people use and change it."
+   ]
   },
   {
    "marks": 8,
@@ -772,19 +1076,33 @@
     "Cultural: customers get used to serving themselves; younger people may prefer it.",
     "Environmental: machines use electricity and will become e-waste; manufacturing uses resources.",
     "Environmental: may use digital receipts, reducing paper.",
-    "A balanced conclusion."
+    "A balanced conclusion.",
+    "Example:<p><b>Ethical:</b> Fewer staffed tills means some cashiers will lose their jobs or have their hours cut, and others will need retraining for new roles, such as helping customers at the machines. Is it fair to replace people just to save money? On the other hand, lower costs could mean lower prices, and shorter queues save customers time.</p><p><b>Cultural:</b> Customers have less human contact. This matters to older or lonely people, for whom a chat at the till may be their main conversation of the day. Some people find the machines hard to use, which widens the digital divide. However, many younger customers prefer to serve themselves, and it is becoming normal.</p><p><b>Environmental:</b> The machines use electricity all day, and making them uses raw materials and energy. When they are replaced they become e-waste unless they are recycled. They could offer digital receipts, which would save paper.</p><p><b>Conclusion:</b> Overall the change helps the supermarket and many customers, but it should keep some staffed tills for people who need them, retrain staff rather than make them redundant, and recycle old machines.</p>"
    ],
-   "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points."
+   "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points.",
+   "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion.",
+   "accept": [
+    "Legal points, e.g. the Data Protection Act if the machines collect data, can be credited as part of the discussion."
+   ],
+   "reject": [
+    "A list of points with no explanation stays in the bottom band, however many points there are."
+   ]
   }
  ],
  "2.1.1": [
   {
-   "marks": 1,
-   "q": "Define the term <b>abstraction</b>.",
+   "marks": 3,
+   "q": "State which computational thinking principle is being used in each case.<ol type=\"a\"><li>A game designer splits a new game into a menu, levels and scoring.</li><li>A map of the school shows only rooms and corridors, not the furniture.</li><li>A student writes out the steps to make a cup of tea, in order.</li></ol>",
    "ms": [
-    "Removing unnecessary detail to focus on the important parts of a problem."
+    "a) Decomposition",
+    "b) Abstraction",
+    "c) Algorithmic thinking"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Splitting up, leaving out, or putting steps in order: which principle is which?",
+   "reject": [
+    "a) \"Abstraction\". Splitting a problem into parts is decomposition."
+   ]
   },
   {
    "marks": 3,
@@ -793,16 +1111,33 @@
     "Removed (any two): buildings, trees, house colours, shop names, exact shape of land…",
     "Kept (any one): roads, junctions, distances, speed limits, destination."
    ],
-   "guide": "2 marks for removed, 1 for kept"
+   "guide": "2 marks for removed, 1 for kept",
+   "hint": "What would a driver need to see to follow the route? What wouldn't they need?",
+   "accept": [
+    "Kept: road names, one-way streets, traffic."
+   ],
+   "reject": [
+    "Roads or junctions as removed. The driver needs these to follow the route."
+   ]
   },
   {
-   "marks": 2,
-   "q": "Explain how decomposition could be used when creating a quiz game.",
+   "marks": 4,
+   "q": "A programmer is writing a program for a cinema to sell tickets online. Explain <b>two</b> benefits of decomposing this problem.",
    "ms": [
-    "Breaking the game into smaller sub-problems…",
-    "…e.g. menu, asking questions, checking answers, keeping score, which are easier to solve / can be worked on separately."
+    "Each part (e.g. choosing a film, picking seats, taking payment) is smaller, so it is easier to solve and code…",
+    "…and it can be tested on its own, so errors are easier to find.",
+    "Different programmers can work on different parts at the same time…",
+    "…so the program is finished sooner.",
+    "Parts can be reused, e.g. the payment part in another program…",
+    "…which saves time.",
+    "Example:<p>The ticket program can be split into smaller parts, such as choosing a film, picking seats and taking payment. Each part is easier to code and can be tested on its own, so errors are easier to find. Different programmers can also work on different parts at the same time, so the program is finished sooner.</p>"
    ],
-   "guide": ""
+   "guide": "For each benefit: 1 mark for the benefit, 1 mark for explaining it. Max 4.",
+   "hint": "Name a few parts of a ticket website first. Then think: what is easier when the work is split up like that?",
+   "reject": [
+    "\"It makes it easier\" with no reason. Say why, e.g. each part is small enough to code and test on its own.",
+    "Benefits that are not about decomposing, e.g. \"the program runs faster\"."
+   ]
   },
   {
    "marks": 2,
@@ -811,7 +1146,8 @@
     "Working out the steps needed to solve a problem…",
     "…in the correct order / so they can be followed to reach a solution."
    ],
-   "guide": ""
+   "guide": "",
+   "hint": "Think of a recipe: the steps, and the order they go in."
   }
  ],
  "2.1.2": [
@@ -823,15 +1159,21 @@
     "Process: area = length × width.",
     "Output: the area."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "The inputs are what the user enters. The process is the calculation. The output is what is shown.",
+   "reject": [
+    "Putting the calculation as an input or output. Working out the area is the process."
+   ]
   },
   {
-   "marks": 1,
-   "q": "State the name of the flowchart symbol used to show a decision.",
+   "marks": 2,
+   "q": "Describe the difference between a <b>process</b> symbol and a <b>decision</b> symbol in a flowchart.",
    "ms": [
-    "Decision (diamond)."
+    "A process symbol (rectangle) shows an action or calculation, e.g. total = total + 1, and has one way out.",
+    "A decision symbol (diamond) asks a yes/no question and has two ways out (Yes and No)."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Think about the shape of each one, what goes inside it, and how many lines come out of it."
   },
   {
    "marks": 4,
@@ -842,7 +1184,14 @@
     "total becomes 12, then x becomes 4.",
     "Output: <b>12</b>."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Make columns for x, total and output. Check <span class=\"mono\">x < 4</span> before each time round the loop.",
+   "accept": [
+    "The same values in a different layout, e.g. a new row each time a value changes."
+   ],
+   "reject": [
+    "Output 20. The loop stops when x is 4, so 4 is never added."
+   ]
   },
   {
    "marks": 2,
@@ -851,29 +1200,43 @@
     "Line 3: only b is divided by 2.",
     "Corrected: <span class=\"mono\">average = (a + b) / 2</span>."
    ],
-   "guide": ""
+   "guide": "1 mark for the error, 1 mark for the fix.",
+   "hint": "Try it with 4 and 6. The average should be 5. What does the code give? Which happens first, + or /?"
   },
   {
    "marks": 4,
-   "q": "Write an algorithm that asks the user to enter a password. It should keep asking until the user enters <span class=\"mono\">letmein</span>, then output <span class=\"mono\">Access granted</span>.",
+   "q": "A car park charges £3 for up to 2 hours. Over 2 hours, it costs £3 plus £2 for each extra hour. Write an algorithm that asks how many whole hours a car stayed, then outputs the cost.",
    "ms": [
-    "Asks the user to input a password.",
-    "Uses a loop (e.g. while / do until).",
-    "Loop continues while the password is not \"letmein\" / re-asks inside the loop.",
-    "Outputs \"Access granted\" after the loop.",
-    "Example:<pre class=\"code-ex\">password = input(\"Password\")\nwhile password != \"letmein\"\n    password = input(\"Try again\")\nendwhile\nprint(\"Access granted\")</pre>"
+    "Inputs the hours (as a number).",
+    "Checks whether hours <= 2.",
+    "If so, cost = 3…",
+    "…otherwise cost = 3 + (hours - 2) * 2.",
+    "Outputs the cost.",
+    "Example:<pre class=\"code-ex\">hours = int(input(\"Hours stayed\"))\nif hours <= 2 then\n    cost = 3\nelse\n    cost = 3 + (hours - 2) * 2\nendif\nprint(\"Cost: £\" + str(cost))</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for each point, up to 4. Python is fine too.",
+   "hint": "Ask for the hours first. Then use if / else: one cost for 2 hours or less, a calculation for more. Test it: 5 hours should cost £9.",
+   "accept": [
+    "Checking hours > 2 first, as long as both costs are worked out correctly."
+   ],
+   "reject": [
+    "cost = 3 + hours * 2. This also charges £2 for the first 2 hours."
+   ]
   }
  ],
  "2.1.3": [
   {
-   "marks": 1,
-   "q": "State <b>one</b> requirement for a binary search to work.",
+   "marks": 2,
+   "q": "Explain why a binary search can't be used on this list: 12, 4, 19, 7, 25",
    "ms": [
-    "The data must be sorted / in order."
+    "The list is not sorted / not in order.",
+    "Binary search rules out half the list by comparing with the middle item, which only works if the items are in order / it could throw away the half that contains the item."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Look at the order of the numbers. What does a binary search do after it checks the middle item?",
+   "reject": [
+    "\"The list is too short\". A binary search only works on a sorted list."
+   ]
   },
   {
    "marks": 3,
@@ -883,7 +1246,14 @@
     "Remaining list is 30, 41, 56. Middle item is 41.",
     "41 is found."
    ],
-   "guide": ""
+   "guide": "1 mark for each step.",
+   "hint": "Find the middle item (22). Is 41 bigger or smaller? Keep the half it could be in, then repeat.",
+   "accept": [
+    "Showing index positions instead of values, e.g. the middle is at index 3."
+   ],
+   "reject": [
+    "Checking the items one by one from the start. That is a linear search."
+   ]
   },
   {
    "marks": 3,
@@ -893,7 +1263,12 @@
     "Compare 7 and 9, no swap.",
     "Compare 9 and 2, swap: <b>3, 7, 2, 9</b>."
    ],
-   "guide": ""
+   "guide": "1 mark for each comparison.",
+   "hint": "Compare each pair from left to right: 7 and 3, then 7 and 9, then 9 and 2.",
+   "reject": [
+    "3, 2, 7, 9. That is the list after the second pass.",
+    "The sorted list 2, 3, 7, 9. The question asks for the first pass only."
+   ]
   },
   {
    "marks": 3,
@@ -904,38 +1279,52 @@
     "Pairs of lists are merged together in order…",
     "…until there is one sorted list."
    ],
-   "guide": "1 mark each, max 3"
+   "guide": "1 mark each, max 3",
+   "hint": "Two stages: splitting, then merging. What happens in each?",
+   "accept": [
+    "A worked example with a list, if it shows both the splitting and the merging."
+   ],
+   "reject": [
+    "Swapping pairs of neighbours. That is a bubble sort."
+   ]
   },
   {
-   "marks": 3,
-   "q": "A sorted list contains 1 million items. Compare using a linear search and a binary search to find an item.",
+   "marks": 2,
+   "q": "A shop has an unsorted list of 50 product codes. Explain which search algorithm it should use to find a product, and why.",
    "ms": [
-    "Linear search checks each item in turn, so could take up to 1 million checks.",
-    "Binary search halves the list each time, so needs about 20 checks.",
-    "Binary search is much faster here, as the list is already sorted."
+    "Linear search.",
+    "The list is unsorted, so a binary search can't be used unless it is sorted first / with only 50 items a linear search is quick enough."
    ],
-   "guide": ""
+   "guide": "1 mark for linear search, 1 mark for the reason.",
+   "hint": "Look at the word \"unsorted\". Which search works on any list?",
+   "reject": [
+    "Binary search. It only works on sorted data."
+   ]
   }
  ],
  "2.2.1": [
   {
    "marks": 2,
-   "q": "State the difference between a variable and a constant.",
+   "q": "A game stores the number of lives a player has left, and the maximum number of lives, which is always 3. State which should be a variable and which should be a constant, and explain why.",
    "ms": [
-    "A variable's value can change while the program runs.",
-    "A constant's value cannot change while the program runs."
+    "Lives left is a variable, because it changes during the game.",
+    "Maximum lives is a constant, because it never changes while the program runs."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Which value goes up and down while you play? Which one stays the same?"
   },
   {
-   "marks": 3,
-   "q": "State the result of each expression.<ol type=\"a\"><li><span class=\"mono\">17 MOD 5</span></li><li><span class=\"mono\">17 DIV 5</span></li><li><span class=\"mono\">2 ^ 4</span></li></ol>",
+   "marks": 2,
+   "q": "A program needs to check whether a number, <span class=\"mono\">num</span>, is a multiple of 7. Write the condition it should use, and explain how it works.",
    "ms": [
-    "a) 2",
-    "b) 3",
-    "c) 16"
+    "<span class=\"mono\">num MOD 7 == 0</span>",
+    "MOD gives the remainder, and a multiple of 7 leaves a remainder of 0."
    ],
-   "guide": ""
+   "guide": "1 mark for the condition, 1 mark for the explanation.",
+   "hint": "Think about the remainder when you divide a multiple of 7 by 7.",
+   "accept": [
+    "<span class=\"mono\">num % 7 == 0</span> (Python)."
+   ]
   },
   {
    "marks": 3,
@@ -945,7 +1334,11 @@
     "Selection.",
     "Iteration."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "One runs in order, one makes decisions, and one repeats.",
+   "accept": [
+    "Iteration: \"repetition\" or \"loops\"."
+   ]
   },
   {
    "marks": 2,
@@ -954,43 +1347,52 @@
     "Count-controlled repeats a set number of times (e.g. a for loop).",
     "Condition-controlled repeats until / while a condition is met (e.g. a while loop)."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Which one knows how many times it will run before it starts?"
   },
   {
-   "marks": 3,
-   "q": "Write a program that asks the user for a test score and outputs <span class=\"mono\">Pass</span> if the score is 40 or more, otherwise <span class=\"mono\">Fail</span>.",
+   "marks": 2,
+   "q": "Rewrite this code so that it uses one if statement with a Boolean operator.<pre class=\"code-ex\">if age >= 13 then\n    if age <= 19 then\n        print(\"Teenager\")\n    endif\nendif</pre>",
    "ms": [
-    "Inputs the score (and casts to an integer).",
-    "Uses selection with a correct condition (>= 40).",
-    "Outputs Pass and Fail correctly.",
-    "Example:<pre class=\"code-ex\">score = int(input(\"Score\"))\nif score &gt;= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")</pre>"
+    "<span class=\"mono\">if age >= 13 AND age <= 19 then</span>",
+    "<span class=\"mono\">print(\"Teenager\")</span> inside it, with one <span class=\"mono\">endif</span>.",
+    "Example:<pre class=\"code-ex\">if age >= 13 AND age <= 19 then\n    print(\"Teenager\")\nendif</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Both conditions must be true for \"Teenager\" to print. Which Boolean operator means \"both\"?"
   },
   {
-   "marks": 3,
-   "q": "Write a program that uses a loop to output the 5 times table, from 5 × 1 to 5 × 12.",
+   "marks": 2,
+   "q": "This loop should output 10, 8, 6, 4, 2. Write the missing first line.<pre class=\"code-ex\">______\n    print(i)\nnext i</pre>",
    "ms": [
-    "Uses a count-controlled loop.",
-    "Loop runs 12 times (1 to 12).",
-    "Outputs 5 × the loop counter.",
-    "Example:<pre class=\"code-ex\">for i in range(1, 13):\n    print(5 * i)</pre>"
+    "<span class=\"mono\">for i = 10 to 2</span>",
+    "<span class=\"mono\">step -2</span>",
+    "Example:<pre class=\"code-ex\">for i = 10 to 2 step -2\n    print(i)\nnext i</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for the start and end values, 1 mark for step -2.",
+   "hint": "Where does it start and end? It goes down by 2 each time, so what step does it need?",
+   "accept": [
+    "<span class=\"mono\">for i in range(10, 0, -2):</span> (Python)."
+   ]
   }
  ],
  "2.2.2": [
   {
-   "marks": 5,
-   "q": "State the most suitable data type for each item.<ol type=\"a\"><li>A person's age in years</li><li>The price of an item, e.g. £4.99</li><li>Whether a customer is a member</li><li>A postcode</li><li>A single grade letter, e.g. B</li></ol>",
+   "marks": 3,
+   "q": "A program stores <span class=\"mono\">quantity = 3</span> and <span class=\"mono\">price = 2.5</span>. State the data type of <span class=\"mono\">quantity</span>, of <span class=\"mono\">price</span>, and of <span class=\"mono\">quantity * price</span>.",
    "ms": [
-    "a) Integer",
-    "b) Real / float",
-    "c) Boolean",
-    "d) String",
-    "e) Character (accept string)"
+    "quantity: integer",
+    "price: real / float",
+    "quantity * price: real / float (it is 7.5)"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Whole number or decimal? Then work out 3 × 2.5. Does the answer have a decimal part?",
+   "accept": [
+    "price: \"float\" or \"decimal\"."
+   ],
+   "reject": [
+    "quantity * price: \"integer\". 3 × 2.5 = 7.5, which is not a whole number."
+   ]
   },
   {
    "marks": 2,
@@ -999,16 +1401,21 @@
     "Casting changes a value from one data type to another.",
     "Input is stored as a string, so it must be cast to an integer / real to do calculations."
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "What does casting change? What type does <span class=\"mono\">input()</span> always give?"
   },
   {
    "marks": 2,
-   "q": "Explain why a phone number should be stored as a string and not an integer.",
+   "q": "The integer variable <span class=\"mono\">points</span> holds 8. Write one line of code that outputs <span class=\"mono\">You scored 8 points</span>, using the variable.",
    "ms": [
-    "Phone numbers can start with 0, which would be lost.",
-    "No calculations are done with them / may contain spaces or +."
+    "Casts points to a string with <span class=\"mono\">str(points)</span>…",
+    "…and joins it to the text with +, e.g. <span class=\"mono\">print(\"You scored \" + str(points) + \" points\")</span>"
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "You can't join an integer to a string with +. What do you need to do to points first?",
+   "accept": [
+    "<span class=\"mono\">print(\"You scored\", points, \"points\")</span> in Python, which needs no cast."
+   ]
   }
  ],
  "2.2.3": [
@@ -1020,67 +1427,94 @@
     "b) Com",
     "c) COMPUTER"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Count every letter for the length. The slice starts at index 0 and stops before index 3.",
+   "reject": [
+    "b) \"Comp\". [0:3] stops before position 3, so only 3 characters are shown."
+   ]
   },
   {
    "marks": 3,
    "q": "A table called <span class=\"mono\">Results</span> has the fields <span class=\"mono\">name</span>, <span class=\"mono\">form</span> and <span class=\"mono\">score</span>. Write an SQL statement to show the name and score of every student with a score over 50.",
    "ms": [
-    "<span class=\"mono\">SELECT name, score</span>",
-    "<span class=\"mono\">FROM Results</span>",
-    "<span class=\"mono\">WHERE score &gt; 50</span>"
+    "SELECT name, score",
+    "FROM Results",
+    "WHERE score &gt; 50",
+    "Example:<pre class=\"code-ex\">SELECT name, score\nFROM Results\nWHERE score &gt; 50</pre>"
    ],
-   "guide": ""
+   "guide": "1 mark for each line.",
+   "hint": "SELECT the two fields, FROM the table, WHERE the condition. \"Over 50\" means &gt; 50.",
+   "reject": [
+    "WHERE score &gt;= 50. That includes a score of exactly 50."
+   ]
   },
   {
    "marks": 2,
-   "q": "Explain the difference between a function and a procedure.",
+   "q": "Look at this code. State whether <span class=\"mono\">check</span> is a function or a procedure, and give a reason.<pre class=\"code-ex\">def check(age):\n    return age &gt;= 18</pre>",
    "ms": [
-    "Both are named sub programs that carry out a task.",
-    "A function returns a value, a procedure does not."
+    "Function.",
+    "It returns a value (True or False)."
    ],
-   "guide": ""
+   "guide": "1 mark for function, 1 mark for the reason.",
+   "hint": "Look for the word return. What does a function do that a procedure doesn't?"
   },
   {
    "marks": 2,
-   "q": "State <b>two</b> benefits of using sub programs.",
+   "q": "A program works out the area of a rectangle in five different places. Explain why the programmer should write it as a function.",
    "ms": [
-    "Code can be reused without writing it again.",
-    "Programs are easier to read / maintain.",
-    "Each sub program can be tested separately.",
-    "Tasks can be split between programmers."
+    "The code is written once and called five times, so there is less code / no repeated code.",
+    "If there is a mistake it only needs fixing and testing in one place."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each point.",
+   "hint": "What would happen if the same lines were copied five times, and then you found a mistake in them?"
+  },
+  {
+   "marks": 4,
+   "q": "An array called <span class=\"mono\">temps</span> holds 7 temperatures, one for each day of the week. Write an algorithm that outputs the highest temperature.",
+   "ms": [
+    "Sets highest to the first item, temps[0].",
+    "Loops through the rest of the array.",
+    "Compares each item with highest and replaces highest if it is bigger.",
+    "Outputs highest after the loop.",
+    "Example:<pre class=\"code-ex\">highest = temps[0]\nfor i = 1 to 6\n    if temps[i] &gt; highest then\n        highest = temps[i]\n    endif\nnext i\nprint(highest)</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too. Just using max(temps) gets 1 mark, as it does not show the algorithm.",
+   "hint": "Keep the biggest value so far in a variable. Start it at temps[0], then check every other item against it.",
+   "accept": [
+    "Setting highest to a very low number first, e.g. -100, instead of temps[0].",
+    "Looping through all 7 items (0 to 6)."
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "State what this program outputs, and explain why.<pre class=\"code-ex\">procedure addOne()\n    count = 1\nendprocedure\n\ncount = 5\naddOne()\nprint(count)</pre>",
+   "ms": [
+    "5",
+    "The count inside the procedure is a local variable, so changing it does not change the count in the main program."
+   ],
+   "guide": "1 mark for the output, 1 mark for the reason.",
+   "hint": "Is the count inside the procedure the same variable as the count in the main program? Where was each one made?",
+   "reject": [
+    "1. The procedure only changes its own local count."
+   ]
   },
   {
    "marks": 3,
-   "q": "An array called <span class=\"mono\">scores</span> holds <span class=\"mono\">[12, 7, 19, 4]</span>. Write code to output the total of all the values.",
+   "q": "Write a program that picks a random whole number from 1 to 10. If the number is 7, it outputs <span class=\"mono\">Lucky!</span>. Otherwise it outputs the number.",
    "ms": [
-    "Sets a total to 0.",
-    "Loops through every item in the array.",
-    "Adds each item to the total and outputs the total after the loop.",
-    "Example:<pre class=\"code-ex\">total = 0\nfor s in scores:\n    total = total + s\nprint(total)</pre>"
+    "A random integer from 1 to 10, stored in a variable.",
+    "An if that checks whether it equals 7…",
+    "…and outputs Lucky! or the number.",
+    "Example:<pre class=\"code-ex\">num = random(1, 10)\nif num == 7 then\n    print(\"Lucky!\")\nelse\n    print(num)\nendif</pre>"
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Describe the difference between a local variable and a global variable.",
-   "ms": [
-    "A local variable can only be used inside the sub program where it is declared.",
-    "A global variable can be used anywhere in the program."
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Store the random number in a variable first, so you can check it and output it.",
+   "accept": [
+    "random.randint(1, 10) in Python."
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Write code that generates a random whole number from 1 to 6 and outputs it.",
-   "ms": [
-    "Generates a random integer in the correct range.",
-    "Outputs it.",
-    "Example:<pre class=\"code-ex\">import random\nroll = random.randint(1, 6)\nprint(roll)</pre>"
-   ],
-   "guide": ""
+   "reject": [
+    "Comparing with \"7\" in quotes. The random number is an integer, so it will never equal the string \"7\"."
+   ]
   }
  ],
  "2.3.1": [
@@ -1093,193 +1527,267 @@
     "Type check…",
     "…the age must be a whole number.",
     "Presence check…",
-    "…the age box must not be left empty."
+    "…the age box must not be left empty.",
+    "Example:<p>A range check makes sure the age entered is between 11 and 18, so an age such as 40 is rejected. A type check makes sure the age is a whole number, so text such as \"twelve\" is rejected.</p>"
    ],
-   "guide": "1 mark for each check, 1 for the description, max 4"
+   "guide": "For each check: 1 mark for naming it, 1 mark for describing it. Up to 4.",
+   "hint": "For each check, name it and then say what it checks about the age.",
+   "accept": [
+    "Length check, e.g. the age must be 1 or 2 digits long."
+   ],
+   "reject": [
+    "Verification / double entry. That checks the data was typed correctly, not that it is sensible.",
+    "Naming a check with no description."
+   ]
   },
   {
    "marks": 2,
-   "q": "Explain the purpose of authentication.",
+   "q": "A student enters their date of birth as 14/03/2010. Their real date of birth is 14/03/2011. Explain why validation would not stop this mistake.",
    "ms": [
-    "To check that a user is who they claim to be…",
-    "…e.g. with a username and password, before giving access."
+    "The date is in the right format and range, so it passes the validation checks.",
+    "Validation only checks that data is sensible / allowed, not that it is correct."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Is 14/03/2010 a sensible date of birth for a student? What does validation actually check?"
   },
   {
    "marks": 2,
-   "q": "Give <b>two</b> ways a programmer can make their code easier to maintain.",
+   "q": "A login system lets users try as many passwords as they like. Explain one problem with this, and how the programmer could fix it.",
    "ms": [
-    "Any two: comments, meaningful variable names, indentation, using sub programs."
+    "Someone could keep guessing (a brute force attack) until they get the password right.",
+    "Limit the number of attempts, e.g. lock the account after 3 wrong passwords."
    ],
-   "guide": "1 mark each"
+   "guide": "1 mark for the problem, 1 mark for the fix.",
+   "hint": "If there is no limit, what could an attacker do? How could the program stop that?",
+   "accept": [
+    "Add a wait after each wrong attempt, so guessing takes much longer."
+   ]
   },
   {
    "marks": 3,
-   "q": "Write an algorithm that asks the user to enter their age, and keeps asking until the age is between 11 and 18 inclusive.",
+   "q": "Write an algorithm that asks the user to create a password, and keeps asking until it is at least 8 characters long. Then it outputs <span class=\"mono\">Password saved</span>.",
    "ms": [
-    "Inputs the age.",
-    "Uses a loop with a correct condition (less than 11 OR more than 18).",
-    "Asks again inside the loop.",
-    "Example:<pre class=\"code-ex\">age = int(input(\"Age\"))\nwhile age &lt; 11 or age &gt; 18:\n    age = int(input(\"Must be 11 to 18\"))</pre>"
+    "Inputs the password.",
+    "A loop that repeats while the length is less than 8, asking again inside the loop.",
+    "Outputs Password saved after the loop.",
+    "Example:<pre class=\"code-ex\">password = input(\"Create a password\")\nwhile password.length &lt; 8\n    password = input(\"Too short. Use at least 8 characters\")\nendwhile\nprint(\"Password saved\")</pre>"
    ],
-   "guide": "Max 3"
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "This is a length check. Use .length (or len() in Python) in a while loop condition.",
+   "accept": [
+    "<span class=\"mono\">len(password) &lt; 8</span> (Python)."
+   ],
+   "reject": [
+    "<span class=\"mono\">if password.length &lt; 8</span> on its own. It only asks again once, not until it is long enough."
+   ]
   }
  ],
  "2.3.2": [
   {
    "marks": 2,
-   "q": "Explain the difference between iterative testing and final testing.",
+   "q": "State which type of testing is being used in each case.<ol type=\"a\"><li>A programmer tests the login procedure as soon as they finish writing it.</li><li>Before the app is released, the whole app is tested to check it meets all its requirements.</li></ol>",
    "ms": [
-    "Iterative testing happens during development, testing each part as it is written.",
-    "Final testing happens at the end, testing the whole finished program."
+    "a) Iterative testing",
+    "b) Final / terminal testing"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Is it during development on one part, or at the end on everything?"
   },
   {
    "marks": 4,
-   "q": "A program accepts whole numbers from 1 to 100. Give an example of each type of test data.<ol type=\"a\"><li>Normal</li><li>Boundary</li><li>Invalid</li><li>Erroneous</li></ol>",
+   "q": "A program should accept a test mark from 0 to 50. Complete the test plan by giving the type of test data and the expected result for each test.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>Test data</th><th>Type of test data</th><th>Expected result</th></tr><tr><td>25</td><td></td><td></td></tr><tr><td>0</td><td></td><td></td></tr><tr><td>75</td><td></td><td></td></tr><tr><td>\"abc\"</td><td></td><td></td></tr></table></figure>",
    "ms": [
-    "a) Normal: any whole number from 2 to 99, e.g. 50.",
-    "b) Boundary: 1 or 100 (accept 0 or 101).",
-    "c) Invalid: a number outside the range, e.g. 150 or -5.",
-    "d) Erroneous: wrong data type, e.g. \"ten\" or 4.5."
+    "25: Normal, accepted.",
+    "0: Boundary, accepted.",
+    "75: Invalid, rejected / error message.",
+    "\"abc\": Erroneous, rejected / error message."
    ],
-   "guide": ""
+   "guide": "1 mark for each row with both parts correct.",
+   "hint": "Is the value in the middle of 0 to 50, on the edge, outside it, or not a number at all? Then decide if it should be accepted.",
+   "reject": [
+    "75 as \"erroneous\". It is the right data type but outside the range, so it is invalid."
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "This code should output Pass for a score of 40 or more. It has one syntax error and one logic error. Identify each error and say how to fix it.<pre class=\"code-ex\">score = int(input(\"Score\"))\nif score &gt; 40 then\n    print(\"Pass\")\nelse\n    pritn(\"Fail\")\nendif</pre>",
+   "ms": [
+    "Syntax error: line 5, pritn…",
+    "…should be print.",
+    "Logic error: line 2, &gt; means a score of 40 fails…",
+    "…so it should be &gt;=."
+   ],
+   "guide": "1 mark for each error, 1 mark for each fix.",
+   "hint": "One line breaks the rules of the language. For the other, try a score of exactly 40. Does it pass?",
+   "accept": [
+    "No line numbers, as long as each error is clearly identified.",
+    "Logic fix: score > 39."
+   ],
+   "reject": [
+    "Saying the else or endif lines are wrong. Those lines are correct."
+   ]
   },
   {
    "marks": 2,
-   "q": "Describe the difference between a syntax error and a logic error.",
+   "q": "Explain why testing a program with only normal data is not enough.",
    "ms": [
-    "A syntax error breaks the rules of the language, so the program will not run.",
-    "A logic error lets the program run, but it gives an unexpected / wrong result."
+    "Errors often happen at the edges of the range, e.g. &lt; used instead of &lt;=, which only boundary data finds.",
+    "Invalid or erroneous data might not be rejected, or might make the program crash."
    ],
-   "guide": ""
-  },
-  {
-   "marks": 2,
-   "q": "Explain why programs are tested.",
-   "ms": [
-    "To find and fix errors / bugs.",
-    "To make sure the program meets its requirements / handles all inputs."
-   ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Normal data might all work fine. What could still go wrong with the edge values, or with silly inputs?"
   }
  ],
  "2.4.1": [
   {
-   "marks": 1,
-   "q": "State how many rows are needed in a truth table with 3 inputs.",
+   "marks": 3,
+   "q": "Identify the logic gate that matches each description.<ol type=\"a\"><li>It outputs 1 only when both inputs are 1.</li><li>It has only one input.</li><li>It outputs 0 only when both inputs are 0.</li></ol>",
    "ms": [
-    "8"
+    "a) AND",
+    "b) NOT",
+    "c) OR"
    ],
-   "guide": ""
+   "guide": "1 mark for each.",
+   "hint": "Picture the truth table for each gate. Which one needs both, which one flips, and which one needs at least one?"
   },
   {
    "marks": 4,
-   "q": "Complete the truth table for <span class=\"mono\">P = A AND NOT B</span>.<table class=\"tbl\" style=\"min-width:0;max-width:240px\"><tr><th>A</th><th>B</th><th>P</th></tr><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></table>",
+   "q": "Complete the truth table for <span class=\"mono\">P = (NOT A) OR (B AND C)</span>.<table class=\"tbl\" style=\"min-width:0;max-width:260px\"><tr><th>A</th><th>B</th><th>C</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>0</td><td>1</td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td>0</td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td>1</td><td></td></tr></table>",
    "ms": [
-    "0",
-    "0",
-    "1",
-    "0"
+    "P = 1, 1 for the first two rows (A = 0, B = 0).",
+    "P = 1, 1 for A = 0, B = 1.",
+    "P = 0, 0 for A = 1, B = 0.",
+    "P = 0, 1 for A = 1, B = 1."
    ],
-   "guide": "1 mark per row, in order"
-  },
-  {
-   "marks": 4,
-   "q": "Complete the truth table for <span class=\"mono\">P = NOT (A OR B)</span>, using the same four rows of A and B.",
-   "ms": [
-    "0, 0 → 1",
-    "0, 1 → 0",
-    "1, 0 → 0",
-    "1, 1 → 0"
-   ],
-   "guide": "1 mark per row"
+   "guide": "1 mark for each pair of rows.",
+   "hint": "Add middle columns for NOT A and for B AND C. P is 1 if either middle column is 1."
   },
   {
    "marks": 3,
-   "q": "An alarm (P) sounds when the door sensor (D) is triggered <b>and</b> the system is armed (S), <b>or</b> when the panic button (B) is pressed. Write a logic expression for P.",
+   "q": "Write the logic expression for this circuit.<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 340 140\" style=\"max-width:340px\" role=\"img\" aria-label=\"Logic circuit: A goes into a NOT gate. B and C go into an OR gate. Both outputs go into an AND gate, which gives P.\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><line x1=\"16\" y1=\"30\" x2=\"50\" y2=\"30\"/><path d=\"M95 30 H150 V55 H200\"/><line x1=\"16\" y1=\"85\" x2=\"57\" y2=\"85\"/><line x1=\"16\" y1=\"115\" x2=\"57\" y2=\"115\"/><path d=\"M127 100 H150 V85 H200\"/><line x1=\"265\" y1=\"70\" x2=\"320\" y2=\"70\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 15 L85 30 L50 45 Z\"/><circle cx=\"90\" cy=\"30\" r=\"5\"/><path d=\"M50 70 Q122 70 127 100 Q122 130 50 130 Q70 100 50 70 Z\"/><path d=\"M200 40 H235 A30 30 0 0 1 235 100 H200 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"35\">A</text><text x=\"2\" y=\"90\">B</text><text x=\"2\" y=\"120\">C</text><text x=\"326\" y=\"75\">P</text></g></svg></figure>",
    "ms": [
-    "D AND S",
-    "… OR B",
-    "Brackets used correctly: <span class=\"mono\">P = (D AND S) OR B</span>"
+    "NOT A…",
+    "…(B OR C)…",
+    "…joined with AND, so P = NOT A AND (B OR C)"
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Start at the inputs. What happens to A? Which gate do B and C go into? Which gate joins the two together?",
+   "accept": [
+    "<span class=\"mono\">P = (B OR C) AND NOT A</span>"
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "A drinks machine (D) gives a drink when either a coin (C) or a card (K) is used, but not when the machine is empty (E). Write a logic expression for D.",
+   "ms": [
+    "C OR K, in brackets / done first…",
+    "…AND NOT E",
+    "So D = (C OR K) AND NOT E"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "\"Either … or\" goes in brackets. \"But not\" means AND NOT.",
+   "accept": [
+    "<span class=\"mono\">D = NOT E AND (C OR K)</span>"
+   ],
+   "reject": [
+    "<span class=\"mono\">D = C OR (K AND NOT E)</span>. A coin would still give a drink when the machine is empty."
+   ]
   }
  ],
  "2.5.1": [
   {
-   "marks": 2,
-   "q": "Give <b>two</b> differences between high-level and low-level languages.",
+   "marks": 3,
+   "q": "State whether each statement describes a high-level or a low-level language.<ol type=\"a\"><li>One line can become many machine code instructions.</li><li>It only works on one type of CPU.</li><li>It uses English-like words such as print and if.</li></ol>",
    "ms": [
-    "High-level is easier for people to read and write.",
-    "High-level must be translated / low-level is closer to machine code.",
-    "Low-level is specific to one type of CPU, high-level is portable.",
-    "Low-level gives direct control of hardware / memory."
+    "a) High-level",
+    "b) Low-level",
+    "c) High-level"
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each.",
+   "hint": "Which one is close to the CPU's own instructions? Which one is close to English?"
   },
   {
    "marks": 2,
-   "q": "Explain why translators are needed.",
+   "q": "A programmer writes <span class=\"mono\">print(\"Hello\")</span> in Python. Explain what must happen before the CPU can run it.",
    "ms": [
-    "The CPU only understands machine code (binary).",
-    "Code written in a high-level language must be translated into machine code before it can run."
+    "It must be translated into machine code…",
+    "…by a translator (a compiler or an interpreter), because the CPU only understands machine code / binary."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "Python is a high-level language. What is the only language the CPU can run?"
   },
   {
    "marks": 4,
-   "q": "Compare a compiler and an interpreter.",
+   "q": "A student is writing and testing a new program. Their teacher says to use an interpreter now, and a compiler when the program is finished. Explain why.",
    "ms": [
-    "A compiler translates the whole program at once; an interpreter translates one line at a time.",
-    "A compiler produces an executable file; an interpreter does not.",
-    "A compiler reports all errors at the end; an interpreter stops at the first error.",
-    "Compiled programs run faster; interpreted code needs the interpreter every time it runs."
+    "Interpreter: it stops at the line with the error…",
+    "…so errors are easy to find and fix while testing.",
+    "Compiler: it makes an executable file that runs quickly / without the translator…",
+    "…and the source code stays hidden from users.",
+    "Example:<p>While the student is testing, an interpreter stops at the line where an error is, so they can find and fix errors straight away and test parts of the program quickly. When the program is finished, a compiler makes an executable file that runs quickly without a translator, and the source code stays hidden from users.</p>"
    ],
-   "guide": "Max 4. Must cover both."
+   "guide": "2 marks for the interpreter, 2 marks for the compiler.",
+   "hint": "What is most useful while you are still finding errors? What is most useful when you give the program to other people?",
+   "reject": [
+    "\"An interpreter is faster\" on its own. An interpreted program usually runs more slowly.",
+    "Only explaining one of the two translators."
+   ]
   },
   {
    "marks": 2,
-   "q": "A developer is selling a game they have written. Explain why they would compile it.",
+   "q": "Give one disadvantage of a compiler and one disadvantage of an interpreter.",
    "ms": [
-    "Users can run the executable without needing a translator.",
-    "The source code is hidden, so it cannot easily be copied or changed.",
-    "Compiled code runs faster."
+    "Compiler: errors are only shown after the whole program is translated / it must translate again after every change / the executable only runs on one type of computer.",
+    "Interpreter: the program runs slower / the interpreter is needed every time it runs / users get the source code, so it can be copied."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "1 mark for each.",
+   "hint": "Think about the downside of each one: when you see the errors, how fast it runs, and what users need."
   }
  ],
  "2.5.2": [
   {
-   "marks": 4,
-   "q": "Describe <b>two</b> features of an IDE that help a programmer find and fix errors.",
+   "marks": 3,
+   "q": "A program runs, but the total it outputs at the end is wrong. Describe how the programmer could use the IDE to find the error.",
    "ms": [
-    "Error diagnostics…",
-    "…highlight errors and show which line they are on.",
-    "Breakpoints…",
-    "…pause the program at a chosen line so variable values can be checked.",
-    "Stepping…",
-    "…run the program one line at a time."
+    "Set a breakpoint where the total is worked out, so the program pauses there…",
+    "…step through the code one line at a time…",
+    "…and watch the value of total to see where it goes wrong."
    ],
-   "guide": "1 mark for each feature, 1 for the description, max 4"
+   "guide": "1 mark for each point.",
+   "hint": "This is a logic error, so the program still runs. Which IDE tools let you pause and look at the variables?",
+   "accept": [
+    "Watch window / variable watch to see the value of total."
+   ],
+   "reject": [
+    "Error messages on their own. The program runs, so there is no syntax error to show."
+   ]
   },
   {
    "marks": 2,
    "q": "Describe how the editor in an IDE helps a programmer write code.",
    "ms": [
-    "Any two: line numbers, syntax highlighting / colour coding, auto-indent, auto-complete, bracket matching."
+    "Syntax highlighting: keywords are coloured, so typing mistakes stand out.",
+    "Auto-indent: code inside loops and ifs is lined up, so the structure is easy to see.",
+    "Auto-complete: suggests the rest of a command or variable name, so there are fewer typing mistakes.",
+    "Line numbers: help the programmer find the line that an error message points to.",
+    "Bracket matching: shows which brackets pair up, so missing ones are spotted."
    ],
-   "guide": "1 mark each, max 2"
+   "guide": "Any two. 1 mark for each feature described with how it helps.",
+   "hint": "Think about what you see while you type: numbers down the side, colours, and code it fills in for you.",
+   "reject": [
+    "Naming a feature with no description, e.g. just \"auto-complete\".",
+    "The debugger or translator. These are IDE tools, but not part of the editor."
+   ]
   },
   {
-   "marks": 1,
-   "q": "State the purpose of a run-time environment in an IDE.",
+   "marks": 2,
+   "q": "Explain why an IDE includes a translator.",
    "ms": [
-    "To let the programmer run and test the program inside the IDE."
+    "To turn the code into machine code…",
+    "…so it can be run and tested without leaving the IDE / needing a separate program."
    ],
-   "guide": ""
+   "guide": "1 mark for each point.",
+   "hint": "What must happen to code before the CPU can run it? Where does that happen if you never leave the IDE?"
   }
  ]
 }

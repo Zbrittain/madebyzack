@@ -43,6 +43,23 @@
   <p class="tryit">Try it</p>
   <p class="lead">Race the two searches. Try a bigger list each time.</p>
   <div class="sim" data-race></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose a search, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Linear search|Binary search" data-l1="Choose a search" data-ask="Which search algorithm should be used? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="anyorder">Works even if the list is not sorted</li>
+      <li data-r="simple">Simple to write, and quick enough for a short list</li>
+      <li data-r="sorted">The list is already sorted, so it can be used</li>
+      <li data-r="halves">Each check halves what is left, so it needs far fewer checks</li>
+      <li data-r="extra">Each item is checked once, so no data is missed</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Linear search" data-r="anyorder simple" data-model="Linear search, because the list is not sorted, and binary search only works on sorted data. The list is short, so checking every name is quick enough and simple to write.">Finding a guest's name in an unsorted list of 20 names.</li>
+      <li data-a="Binary search" data-r="sorted halves" data-model="Binary search, because the words are already sorted, so it can be used. Each check halves the words left, so it needs about 17 checks instead of up to 100,000.">Finding a word in a dictionary app with 100,000 words in alphabetical order.</li>
+      <li data-a="Binary search" data-r="sorted halves" data-model="Binary search, because the list is already sorted, so it can be used. Each check halves what is left, so it finds the barcode in about 16 checks.">Checking if a barcode is in a shop's sorted list of 50,000 products.</li>
+      <li data-a="Linear search" data-r="anyorder simple" data-model="Linear search, because the playlist is not sorted by name, so binary search can't be used. With only 30 songs, checking each one is quick enough and simple to write.">Finding a song in a playlist of 30 songs, kept in the order they were added.</li>
+    </ol>
+  </div>
 </section>
 
 <section class="ov" data-icon="bars"><h2>Bubble sort</h2>
@@ -85,4 +102,21 @@
     <li data-a="Linear search" data-why="Checking every item in turn is linear search. It works on unsorted data.">Checks every item in turn, from the start.</li>
     <li data-a="Insertion sort" data-why="Sliding each item into place in the sorted part is insertion sort.">Takes each item and slides it into place among the sorted items on its left.</li>
   </ul></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise an exam question. Choose a sort, then two reasons that fit.</p>
+  <div class="sim" data-justify data-opts="Insertion sort|Merge sort" data-l1="Choose a sort" data-ask="Which sorting algorithm should be used? Give two reasons.">
+    <ul class="jreasons">
+      <li data-r="fastlong">Much faster on long lists</li>
+      <li data-r="consistent">Takes about the same time however mixed up the list is</li>
+      <li data-r="nearly">Very quick when the list is short or nearly sorted</li>
+      <li data-r="nomem">Needs no extra memory</li>
+      <li data-r="simple">Simple to write</li>
+    </ul>
+    <ol class="jcases">
+      <li data-a="Merge sort" data-r="fastlong consistent" data-model="Merge sort, because it is much faster on long lists like 2 million records. It also takes about the same time however mixed up the records are. The server has plenty of memory for the extra lists it needs.">A bank sorting 2 million customer records on a powerful server.</li>
+      <li data-a="Insertion sort" data-r="nomem nearly simple" data-model="Insertion sort, because it needs no extra memory, which matters on a tiny sensor. With only 10 readings, the list is short, so it is very quick.">A tiny sensor with very little memory, sorting its last 10 readings.</li>
+      <li data-a="Insertion sort" data-r="nearly nomem" data-model="Insertion sort, because the list is nearly sorted, so only the new score has to slide into place. It also needs no extra memory.">Adding one new score to a leaderboard that is already in order.</li>
+      <li data-a="Merge sort" data-r="fastlong consistent" data-model="Merge sort, because it is much faster on a long list of 500,000 songs. It takes about the same time however mixed up the songs are.">Sorting every song in a music library of 500,000 songs.</li>
+    </ol>
+  </div>
 </section>

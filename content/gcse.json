@@ -132,7 +132,7 @@
        ],
        "note": "Also part of 1.1.2 and 1.2.1",
        "group": "",
-       "overview": "1.2.1:Cache"
+       "overview": "Inside the CPU"
       },
       {
        "slug": "fetch-execute-cycle",
@@ -1665,7 +1665,7 @@
        ],
        "note": "Also part of 2.2.1",
        "group": "",
-       "overview": "2.2.1:The three constructs"
+       "overview": "Pseudocode"
       },
       {
        "slug": "trace-tables",
@@ -1860,7 +1860,7 @@
        ],
        "note": "Includes MOD, DIV and ^",
        "group": "",
-       "overview": "Operators"
+       "overview": "Arithmetic operators"
       },
       {
        "slug": "sequence",
@@ -1886,7 +1886,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Operators"
+       "overview": "Comparison and Boolean operators"
       },
       {
        "slug": "selection",
@@ -1912,7 +1912,7 @@
        ],
        "note": "Also part of 2.4.1",
        "group": "",
-       "overview": "Operators"
+       "overview": "Comparison and Boolean operators"
       },
       {
        "shared": "algorithms/nesting"
@@ -1998,7 +1998,7 @@
        ],
        "note": "Joining and slicing",
        "group": "",
-       "overview": "Strings and files"
+       "overview": "Strings"
       },
       {
        "slug": "file-handling",
@@ -2012,7 +2012,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Strings and files"
+       "overview": "Files"
       },
       {
        "slug": "records",
@@ -2117,7 +2117,7 @@
        ],
        "note": "",
        "group": "",
-       "overview": "Sub programs"
+       "overview": "Random numbers"
       }
      ],
      "summary": "Strings, files, arrays, SQL, sub programs and random numbers."

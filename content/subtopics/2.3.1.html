@@ -12,6 +12,9 @@
 <section class="ov" data-icon="shieldcheck"><h2>Defensive design</h2>
   <p>Programs should be designed to cope with users who make mistakes or try to break them.</p>
   <figure class="fig"><div class="boxes"><div><icon name="warning"><b>Anticipating misuse</b><span>Think about what could go wrong, e.g. letters typed into a number box, or a box left empty.</span></div><div><icon name="key"><b>Authentication</b><span>Checking the user is who they say, e.g. a username and password.</span></div></div></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Try to log in. Then let a bot guess the password, with the lock on and then off.</p>
+  <div class="sim" data-login></div>
 </section>
 
 <section class="ov" data-icon="checkcircle"><h2>Input validation</h2>
@@ -27,9 +30,18 @@
 <pre class="code-ex">age = int(input("Age: "))
 while age &lt; 11 or age &gt; 18:
     age = int(input("Must be 11 to 18. Age: "))</pre>
+  <p class="tryit">Try it</p>
+  <p class="lead">Try to sneak bad data past the form. Then turn on one check at a time.</p>
+  <div class="sim" data-valid></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Which validation check is it?</p>
+  <div class="sorter" data-sort data-opts="Range|Type|Length|Presence|Format"><ul><li data-a="Presence" data-why="Something must be entered."><icon name="checkcircle" sm>The number of tickets can't be left blank</li><li data-a="Range" data-why="It must be between two limits."><icon name="ruler" sm>A test score must be from 0 to 100</li><li data-a="Length" data-why="It checks how many characters there are."><icon name="key" sm>A password must have at least 8 characters</li><li data-a="Format" data-why="It must match a pattern."><icon name="clock" sm>A date must be written like 05/11/2026</li><li data-a="Type" data-why="It must be the right data type."><icon name="calc" sm>A quantity must be a whole number, not text</li><li data-a="Length" data-why="It checks how many characters there are."><icon name="user" sm>A username can be no longer than 15 characters</li></ul></div>
 </section>
 
 <section class="ov" data-icon="code"><h2>Maintainable code</h2>
   <p>Code that is easy for others (and you, later) to understand and fix:</p>
   <figure class="fig"><div class="boxes"><div><icon name="puzzle"><b>Sub programs</b><span>Split code into clear, reusable parts.</span></div><div><icon name="tag"><b>Sensible names</b><span>e.g. <span class="mono">total_score</span> not <span class="mono">x</span>.</span></div><div><icon name="list"><b>Indentation</b><span>Shows which code is inside loops and ifs.</span></div><div><icon name="text"><b>Comments</b><span>Explain what parts of the code do.</span></div></div></figure>
+  <p class="tryit">Try it</p>
+  <p class="lead">Tick each improvement and watch the same program get easier to read.</p>
+  <div class="sim" data-maint></div>
 </section>

@@ -26,7 +26,8 @@
      "Keep guessing passwords (brute force).",
      "Enter code / symbols to try to break it."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark for each, up to 2.",
+    "hint": "Think about the boxes on a login screen. What could someone leave empty, type too much into, or keep trying?"
    },
    {
     "marks": 2,
@@ -35,7 +36,8 @@
      "Users will enter unexpected data / try to break the program…",
      "…so planning for it stops the program crashing / being hacked."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "What happens to a program if users type something it doesn't expect? What might people do on purpose?"
    }
   ],
   "x": ""
@@ -59,13 +61,17 @@
   "q": [
    {
     "marks": 3,
-    "q": "Suggest a suitable validation check for each input.<br>An age that must be 11 to 18<br>A username box that must not be empty<br>A password that must be at least 8 characters",
+    "q": "Suggest a suitable validation check for each input.<ol type=\"a\"><li>An age that must be 11 to 18</li><li>A username box that must not be empty</li><li>A password that must be at least 8 characters</li></ol>",
     "ms": [
-     "Range check",
-     "Presence check",
-     "Length check"
+     "a) Range check",
+     "b) Presence check",
+     "c) Length check"
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "Is each one about a number between limits, something being there at all, or how many characters there are?",
+    "reject": [
+     "a) \"Length check\". An age needs a range check."
+    ]
    },
    {
     "marks": 4,
@@ -77,7 +83,11 @@
      "Loop ends when valid.",
      "Example:<pre class=\"code-ex\">num = int(input(\"Enter 1 to 10\"))\nwhile num &lt; 1 OR num &gt; 10\n    num = int(input(\"Invalid. Enter 1 to 10\"))\nendwhile</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too.",
+    "hint": "Get the number first. Then use a while loop that keeps asking while the number is less than 1 OR more than 10.",
+    "reject": [
+     "<span class=\"mono\">while num &lt; 1 AND num &gt; 10</span>. No number can be both, so the loop never runs."
+    ]
    }
   ],
   "x": ""
@@ -107,7 +117,14 @@
      "Output Locked out after 3 wrong attempts.",
      "Example:<pre class=\"code-ex\">attempts = 0\ncorrect = false\nwhile attempts &lt; 3 AND correct == false\n    pw = input(\"Password\")\n    attempts = attempts + 1\n    if pw == \"Pa55word\" then\n        correct = true\n    endif\nendwhile\nif correct then\n    print(\"Access granted\")\nelse\n    print(\"Locked out\")\nendif</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too.",
+    "hint": "You need a count of attempts, a loop that stops after 3 tries or a correct password, and an if after the loop to pick the message.",
+    "accept": [
+     "A for loop that runs 3 times and stops early when the password is right."
+    ],
+    "reject": [
+     "Outputting Locked out after every wrong guess. It should only appear after the third wrong attempt."
+    ]
    },
    {
     "marks": 1,
@@ -115,7 +132,11 @@
     "ms": [
      "Checking / confirming the identity of a user."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "It is about who the user is, not about the data they type.",
+    "reject": [
+     "Checking the data entered is sensible. That is validation."
+    ]
    }
   ],
   "x": ""
@@ -146,9 +167,17 @@
      "Comments… explain what the code does.",
      "Meaningful names… show what each variable stores.",
      "Indentation… shows the structure / what is inside loops and ifs.",
-     "Sub programs… split code into parts that can be read / tested on their own."
+     "Sub programs… split code into parts that can be read / tested on their own.",
+     "Example:<p>Add comments that explain what each part of the code does, so another programmer can quickly understand it. Use meaningful variable names, such as totalScore instead of x, so it is clear what each variable stores.</p>"
     ],
-    "guide": "1 mark for each way, 1 mark for each explanation"
+    "guide": "For each way: 1 mark for the way, 1 mark for how it helps.",
+    "hint": "Pick two of: comments, sensible names, indentation, sub programs. For each one, say how it helps someone reading the code.",
+    "accept": [
+     "Constants for values that don't change, so they only need updating in one place."
+    ],
+    "reject": [
+     "Naming a way with no explanation."
+    ]
    },
    {
     "marks": 2,
@@ -159,7 +188,8 @@
      "Add comments.",
      "Add prompts to the inputs."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark for each, up to 2.",
+    "hint": "Would you know what a and b store? Can you see which lines are inside the if?"
    }
   ],
   "x": ""
@@ -186,7 +216,8 @@
      "To check it meets the requirements / does what it should.",
      "To make sure it doesn't crash with unexpected input."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark for each, up to 2.",
+    "hint": "Think about bugs, what the program is meant to do, and what happens if someone types something odd."
    }
   ],
   "x": ""
@@ -215,7 +246,8 @@
      "Iterative testing is done during development, on each part / after each change.",
      "Final testing is done at the end, on the whole program."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "When does each one happen, and how much of the program does it test?"
    },
    {
     "marks": 2,
@@ -224,7 +256,8 @@
      "Parts may work alone but not together…",
      "…so the whole program needs checking against the requirements."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "If every part works on its own, does that prove they all work together?"
    }
   ],
   "x": ""
@@ -255,16 +288,21 @@
      "A syntax error breaks the rules of the language / stops the program running.",
      "A logic error lets the program run but gives the wrong output."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "One of them is caught by the translator. The other one the computer can't spot. Why not?",
+    "reject": [
+     "\"A logic error crashes the program\". A logic error lets the program run but gives the wrong result."
+    ]
    },
    {
     "marks": 2,
-    "q": "State whether each line contains a syntax error or a logic error.<br>A: <span class=\"mono\">print(\"Hello\"</span><br>B: <span class=\"mono\">if score &gt; 50 then</span> (when 50 should count as a pass)",
+    "q": "State whether each line contains a syntax error or a logic error.<ol type=\"a\"><li><span class=\"mono\">print(\"Hello\"</span></li><li><span class=\"mono\">if score &gt; 50 then</span>, when a score of 50 should count as a pass</li></ol>",
     "ms": [
-     "A: syntax error",
-     "B: logic error"
+     "a) Syntax error (the closing bracket is missing).",
+     "b) Logic error (it should be &gt;=)."
     ],
-    "guide": ""
+    "guide": "1 mark for each.",
+    "hint": "Would line a run at all? Would line b run, but give the wrong result for 50?"
    }
   ],
   "x": ""
@@ -298,14 +336,18 @@
   "q": [
    {
     "marks": 4,
-    "q": "A program accepts a number of tickets from 1 to 8. Give an example of each type of test data.<br>Normal, Boundary, Invalid, Erroneous",
+    "q": "A program accepts a number of tickets from 1 to 8. Give an example of each type of test data.<ol type=\"a\"><li>Normal</li><li>Boundary</li><li>Invalid</li><li>Erroneous</li></ol>",
     "ms": [
-     "Normal: any of 2 to 7.",
-     "Boundary: 1 or 8.",
-     "Invalid: a number outside 1 to 8, e.g. 0 or 12.",
-     "Erroneous: not a number, e.g. \"two\" or 3.5."
+     "a) Normal: any whole number from 2 to 7.",
+     "b) Boundary: 1 or 8.",
+     "c) Invalid: a number outside 1 to 8, e.g. 0 or 12.",
+     "d) Erroneous: not a whole number, e.g. \"two\" or 3.5."
     ],
-    "guide": "Some mark schemes also accept the values just outside the range (0 or 9) as boundary data."
+    "guide": "1 mark for each.",
+    "hint": "Normal is safely inside the range and boundary is right on the edge. Invalid is the right type but out of range. Erroneous is the wrong type.",
+    "accept": [
+     "0 or 9 as boundary data. Some mark schemes count the values just outside the range too."
+    ]
    },
    {
     "marks": 1,
@@ -313,7 +355,8 @@
     "ms": [
      "Logic errors often happen at the edges, e.g. &lt; used instead of &lt;=."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Where do mistakes like &lt; instead of &lt;= show up?"
    }
   ],
   "x": ""
@@ -344,7 +387,14 @@
      "Boundary, e.g. 0 or 100: accepted.",
      "Erroneous, e.g. \"fifty\": rejected / error message."
     ],
-    "guide": ""
+    "guide": "1 mark for each row with the test data and expected result.",
+    "hint": "Choose a value for each type of test data. Then say whether the program should accept it or show an error.",
+    "accept": [
+     "Boundary data just outside the range, e.g. 101, if the expected result is rejected."
+    ],
+    "reject": [
+     "Erroneous: 150. That is the right data type but out of range, so it is invalid, not erroneous."
+    ]
    },
    {
     "marks": 1,
@@ -352,7 +402,11 @@
     "ms": [
      "The error is found and fixed, then the test is run again."
     ],
-    "guide": ""
+    "guide": "",
+    "hint": "Once you know there is an error, what do you do about it? And then what?",
+    "accept": [
+     "The algorithm is refined / debugged and retested."
+    ]
    }
   ],
   "x": "<p><b>Example:</b> a program accepts ages from 11 to 16.</p><figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>Test</th><th>What is tested</th><th>Test data</th><th>Type</th><th>Expected result</th></tr><tr><td>1</td><td>Age in range</td><td>13</td><td>Normal</td><td>Accepted</td></tr><tr><td>2</td><td>Lowest allowed age</td><td>11</td><td>Boundary</td><td>Accepted</td></tr><tr><td>3</td><td>Age too high</td><td>25</td><td>Invalid</td><td>Error message</td></tr><tr><td>4</td><td>Not a number</td><td>ten</td><td>Erroneous</td><td>Error message</td></tr></table></figure>"
@@ -380,7 +434,11 @@
      "Division only happens after valid input.",
      "Example:<pre class=\"code-ex\">bill = float(input(\"Total bill\"))\npeople = int(input(\"How many people?\"))\nwhile people &lt;= 0\n    people = int(input(\"Must be 1 or more\"))\nendwhile\nprint(bill / people)</pre>"
     ],
-    "guide": ""
+    "guide": "1 mark for each point. Python is fine too.",
+    "hint": "Add a while loop after the people input. Keep asking while people is 0 or less.",
+    "reject": [
+     "<span class=\"mono\">if people == 0</span> on its own. It only asks again once."
+    ]
    }
   ],
   "x": ""

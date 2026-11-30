@@ -31,17 +31,20 @@
      "Code works on many types of computer / portable.",
      "Quicker to write programs."
     ],
-    "guide": "1 mark each, max 2"
+    "guide": "1 mark for each, up to 2.",
+    "hint": "Think about reading the code, fixing it, and which computers it can run on."
    },
    {
     "marks": 2,
-    "q": "Give <b>one</b> reason a programmer might choose a low-level language.",
+    "q": "Explain one reason why a programmer might choose a low-level language.",
     "ms": [
-     "Direct control of hardware / memory.",
-     "Programs can run faster / use less memory.",
-     "Needed for hardware such as embedded systems or device drivers."
+     "Direct control of the hardware / memory…",
+     "…which is needed for things like device drivers.",
+     "Programs can run faster / use less memory…",
+     "…which is useful for small embedded systems with little memory."
     ],
-    "guide": "2 marks: 1 for the reason, 1 for expanding it"
+    "guide": "1 mark for the reason, 1 mark for explaining it.",
+    "hint": "What can low-level code control directly? Where would that be useful?"
    }
   ],
   "x": ""
@@ -67,7 +70,8 @@
      "The CPU / computer only understands machine code (binary)…",
      "…so the code must be converted before it can run."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "What is the only language the CPU understands?"
    }
   ],
   "x": ""
@@ -102,9 +106,14 @@
      "A compiler translates the whole program at once; an interpreter translates one line at a time.",
      "A compiler makes an executable file; an interpreter doesn't.",
      "A compiler reports all errors at the end; an interpreter stops at the first error.",
-     "Compiled code runs faster / doesn't need the translator to run; interpreted code needs the interpreter every time."
+     "Compiled code runs faster / doesn't need the translator to run; interpreted code needs the interpreter every time.",
+     "Example:<p>A compiler translates the whole program in one go, whereas an interpreter translates and runs it one line at a time. A compiler makes an executable file that can run without the compiler, whereas an interpreter makes no executable file, so the interpreter is needed every time the program runs.</p>"
     ],
-    "guide": "2 marks for each difference"
+    "guide": "For each difference: 1 mark for the compiler, 1 mark for the interpreter.",
+    "hint": "Think about how much is translated at a time, what file is made, how errors are shown, and what is needed to run it.",
+    "reject": [
+     "\"A compiler is faster\" on its own. Say what is faster: the compiled program runs faster."
+    ]
    },
    {
     "marks": 2,
@@ -113,7 +122,8 @@
      "It makes an executable that runs without the translator / runs fast.",
      "Users can't see / copy the source code."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "Think about the people buying the game. Do they have a translator? Should they see the code?"
    },
    {
     "marks": 2,
@@ -122,7 +132,11 @@
      "It stops at the line where the error is…",
      "…so errors are easy to find and fix / you can test parts quickly."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "What does an interpreter do when it reaches a line with an error?",
+    "reject": [
+     "\"It is faster\". Interpreted code runs more slowly. The benefit is finding errors."
+    ]
    }
   ],
   "x": ""
@@ -154,9 +168,17 @@
      "Breakpoints: pause the program to check variable values.",
      "Stepping: run one line at a time.",
      "Variable watch: shows values of variables as the program runs.",
-     "Syntax highlighting: colours make mistakes easier to spot."
+     "Syntax highlighting: colours make mistakes easier to spot.",
+     "Example:<p>Breakpoints let the programmer pause the program at a chosen line, so they can check the values of the variables at that point. Error diagnostics highlight the line where an error is and explain what is wrong, so the programmer knows where to look.</p>"
     ],
-    "guide": "1 mark for each tool, 1 mark for each description"
+    "guide": "For each tool: 1 mark for naming it, 1 mark for describing it.",
+    "hint": "Think about tools that show you where an error is, and tools that let you pause the program and look inside it.",
+    "accept": [
+     "Translator error messages, e.g. the compiler shows which line an error is on."
+    ],
+    "reject": [
+     "\"Debugger\" with no description of what it does."
+    ]
    },
    {
     "marks": 2,
@@ -165,7 +187,8 @@
      "Run the program inside the IDE…",
      "…and see the output / test it without a separate program."
     ],
-    "guide": ""
+    "guide": "1 mark for each point.",
+    "hint": "What does a programmer want to do straight after writing some code?"
    }
   ],
   "x": ""
