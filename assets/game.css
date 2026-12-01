@@ -197,3 +197,5 @@ main.playwide{max-width:1200px}
 .game .g-who-list .g-chip{margin-left:auto}
 .game .g-who-list .g-chip[aria-pressed="false"]{opacity:.75;text-decoration:line-through}
 .game .g-bigword.g-hidden{letter-spacing:.2em;color:var(--g-muted)}
+.game .g-pwords{max-height:360px;overflow:auto}
+.game .g-pw{display:inline-block;margin:3px 2px;padding:2px 10px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-bg);font-size:.9rem}
