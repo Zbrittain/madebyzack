@@ -958,6 +958,166 @@
    "A type of mouse",
    "A toaster",
    "Don't click on pop-ups you don't trust."
+  ],
+  [
+   "Is it safe to share your password with a best friend?",
+   "No, keep passwords to yourself",
+   "Yes, always",
+   "Only on Fridays",
+   "Only by email",
+   "Friendships change, and they could log in as you."
+  ],
+  [
+   "What should you do if a game asks for your home address?",
+   "Don't give it and ask an adult",
+   "Type it in",
+   "Make one up and share it",
+   "Send a photo of your house",
+   "Games don't need your address."
+  ],
+  [
+   "What is personal information?",
+   "Details that identify you, like your name and address",
+   "Your favourite film",
+   "The weather",
+   "A joke",
+   "Keep personal information private."
+  ],
+  [
+   "Who can see a public post?",
+   "Anyone",
+   "Only your family",
+   "Nobody",
+   "Only your teacher",
+   "Public means everyone can see it."
+  ],
+  [
+   "What should you do if you see something online that worries you?",
+   "Tell a trusted adult",
+   "Keep it secret",
+   "Share it",
+   "Reply angrily",
+   "Adults can help sort it out."
+  ],
+  [
+   "Why should you think before you post?",
+   "Posts can be hard to delete and others might copy them",
+   "Posts disappear instantly",
+   "Nobody reads posts",
+   "It doesn't matter",
+   "Your digital footprint lasts."
+  ],
+  [
+   "What does a strong password protect?",
+   "Your accounts",
+   "Your screen",
+   "Your keyboard",
+   "Your wifi signal",
+   "Strong passwords stop others getting in."
+  ],
+  [
+   "What is a stranger online?",
+   "Someone you have never met in real life",
+   "Your teacher",
+   "Your parent",
+   "Your best friend",
+   "People online aren't always who they say they are."
+  ],
+  [
+   "What should you do if someone you don't know sends a friend request?",
+   "Ignore or decline it",
+   "Accept it straight away",
+   "Send them your number",
+   "Meet them",
+   "Only add people you know in real life."
+  ],
+  [
+   "How can you tell if a website is trustworthy?",
+   "Check who made it and if other sites agree",
+   "It has lots of pop-ups",
+   "It promises free prizes",
+   "It has bright colours",
+   "Be careful of sites that seem too good to be true."
+  ],
+  [
+   "What should you do if a pop-up says you've won a prize?",
+   "Close it and don't click",
+   "Click to claim it",
+   "Enter your details",
+   "Tell everyone",
+   "It's almost always a scam."
+  ],
+  [
+   "What is a username?",
+   "The name you use to log in",
+   "Your real full name always",
+   "Your password",
+   "Your address",
+   "Choose one that doesn't give away who you are."
+  ],
+  [
+   "Which username is safest?",
+   "PixelFox42",
+   "JaneSmithLondon",
+   "Tom_Year7_StMarys",
+   "Ali2012Birthday",
+   "It shouldn't include your real name, school or age."
+  ],
+  [
+   "What is a trusted adult?",
+   "A grown-up you can talk to, like a parent or teacher",
+   "Anyone online",
+   "A celebrity",
+   "A stranger who seems nice",
+   "They can help if something goes wrong."
+  ],
+  [
+   "Why might too much screen time be bad?",
+   "It can affect sleep and health",
+   "It makes you taller",
+   "It charges your phone",
+   "It isn't",
+   "Take breaks and switch off before bed."
+  ],
+  [
+   "What does it mean to report something online?",
+   "Tell the app or website about it",
+   "Write a school report",
+   "Share it with friends",
+   "Delete your account",
+   "Reporting helps get harmful content removed."
+  ],
+  [
+   "What should you do if someone is being unkind to you in a game chat?",
+   "Block, report and tell an adult",
+   "Be unkind back",
+   "Give them your password",
+   "Keep playing and ignore it forever",
+   "You don't have to put up with it."
+  ],
+  [
+   "What is chat in a game?",
+   "Messages between players",
+   "A type of graphics",
+   "A game level",
+   "A password",
+   "Be careful what you share in chat."
+  ],
+  [
+   "Should you click on links in messages from people you don't know?",
+   "No",
+   "Yes",
+   "Only if it looks fun",
+   "Only at night",
+   "Links can lead to scams or viruses."
+  ],
+  [
+   "What does a virus do to a computer?",
+   "Damages files or steals information",
+   "Makes it cleaner",
+   "Makes it faster",
+   "Gives it more storage",
+   "Viruses are harmful programs."
   ]
  ],
  "Y7.5": [
@@ -1040,6 +1200,166 @@
    "Click the link",
    "Forward it to friends",
    "Real companies never ask for your password by email."
+  ],
+  [
+   "What is malware?",
+   "Software designed to cause harm",
+   "A type of mouse",
+   "A new game",
+   "A printer driver",
+   "Mal means bad."
+  ],
+  [
+   "Why should you never share your password?",
+   "Others could log in as you",
+   "It makes it stronger",
+   "It's polite",
+   "It doesn't matter",
+   "Your password proves who you are."
+  ],
+  [
+   "What should you do if a site asks for your password in an email?",
+   "Not reply and tell an adult",
+   "Send it straight away",
+   "Post it online",
+   "Write it in the subject",
+   "Real sites never ask for passwords by email."
+  ],
+  [
+   "What is a lock screen?",
+   "A screen that needs a PIN or password to unlock",
+   "A broken screen",
+   "A screensaver",
+   "A type of keyboard",
+   "It stops others using your device."
+  ],
+  [
+   "What is CCTV used for?",
+   "Watching an area with cameras",
+   "Typing",
+   "Printing",
+   "Sending email",
+   "CCTV is a type of physical security."
+  ],
+  [
+   "Which is the weakest password?",
+   "password",
+   "BlueTigerJumps7",
+   "Grape!Rocket!Lamp",
+   "SunnyRiverTrain42",
+   "Common words are guessed first."
+  ],
+  [
+   "What is spam email?",
+   "Unwanted email sent to lots of people",
+   "A tasty meal",
+   "An email from a friend",
+   "A strong password",
+   "Spam can contain scams."
+  ],
+  [
+   "What does a firewall stop?",
+   "Unwanted data coming into a network",
+   "Rain",
+   "Your screen getting dirty",
+   "Printing",
+   "It checks traffic in and out."
+  ],
+  [
+   "What should you do when your device asks to update?",
+   "Install it",
+   "Ignore it forever",
+   "Turn the device off",
+   "Delete it",
+   "Updates fix security problems."
+  ],
+  [
+   "What is a hacker trying to do?",
+   "Get into a system without permission",
+   "Fix your computer",
+   "Charge your phone",
+   "Sell you a game",
+   "Hacking is against the law."
+  ],
+  [
+   "What is a backup?",
+   "A spare copy of your files",
+   "A type of virus",
+   "A reverse gear",
+   "A password",
+   "Keep backups somewhere else, like the cloud."
+  ],
+  [
+   "Which is a good place to keep a backup?",
+   "The cloud or a separate drive",
+   "On the same computer only",
+   "On paper",
+   "Nowhere",
+   "If the computer breaks, the backup survives."
+  ],
+  [
+   "What does a virus scanner do when it finds a virus?",
+   "Removes or quarantines it",
+   "Shares it",
+   "Makes it stronger",
+   "Prints it",
+   "Quarantine stops it spreading."
+  ],
+  [
+   "What is two-factor authentication?",
+   "Two ways to prove who you are",
+   "Two passwords for two sites",
+   "Two users on one account",
+   "Logging in twice",
+   "For example a password and a code on your phone."
+  ],
+  [
+   "What should you do if your account is hacked?",
+   "Change your password and tell an adult",
+   "Do nothing",
+   "Make a new account and share it",
+   "Post about it",
+   "Act quickly to stop more damage."
+  ],
+  [
+   "What is a pop-up warning that says your computer has a virus and to call a number?",
+   "Probably a scam",
+   "Always true",
+   "A free update",
+   "A game",
+   "Real antivirus doesn't ask you to phone."
+  ],
+  [
+   "Why should passwords be long?",
+   "Longer passwords take much longer to guess",
+   "They look nice",
+   "They are easier to forget",
+   "They aren't better",
+   "Each extra character makes guessing far harder."
+  ],
+  [
+   "What does a padlock in the address bar show?",
+   "The connection is encrypted",
+   "The site is closed",
+   "You're banned",
+   "The site is fake",
+   "It means HTTPS."
+  ],
+  [
+   "What is phishing trying to steal?",
+   "Your passwords and personal details",
+   "Your fish",
+   "Your keyboard",
+   "Your printer ink",
+   "Phishing tricks you into giving details."
+  ],
+  [
+   "What does spyware do?",
+   "Secretly watches what you do",
+   "Protects your computer",
+   "Speeds up the internet",
+   "Plays music",
+   "It can record what you type."
   ]
  ],
  "Y7.6": [
@@ -1122,6 +1442,166 @@
    "Who made the file",
    "What colour the file is",
    "File size is measured in bytes, KB, MB or GB."
+  ],
+  [
+   "What is the smallest unit of data?",
+   "Bit",
+   "Byte",
+   "Kilobyte",
+   "Pixel",
+   "A bit is a single 0 or 1."
+  ],
+  [
+   "What are 1s and 0s in a computer like?",
+   "Switches that are on or off",
+   "Letters",
+   "Colours",
+   "Sounds",
+   "On is 1, off is 0."
+  ],
+  [
+   "Which is biggest?",
+   "Megabyte",
+   "Kilobyte",
+   "Byte",
+   "Bit",
+   "Bit, byte, kilobyte, megabyte."
+  ],
+  [
+   "Which would be about 3 megabytes?",
+   "A song",
+   "A single letter",
+   "A whole film",
+   "A hard drive",
+   "Songs and photos are a few MB."
+  ],
+  [
+   "Which would be several gigabytes?",
+   "A film",
+   "A text message",
+   "A short email",
+   "An icon",
+   "Films are big files."
+  ],
+  [
+   "What are digital photos made of?",
+   "Pixels",
+   "Paint",
+   "Ink dots on paper",
+   "Sound waves",
+   "Each pixel stores a colour."
+  ],
+  [
+   "How are letters stored in a computer?",
+   "As binary codes",
+   "As tiny pictures of letters",
+   "As ink",
+   "They aren't",
+   "Each character has its own code."
+  ],
+  [
+   "What does a USB stick store?",
+   "Files as binary",
+   "Electricity",
+   "Sound only",
+   "Nothing",
+   "All files are stored as 0s and 1s."
+  ],
+  [
+   "How many values can 1 bit have?",
+   "2",
+   "1",
+   "8",
+   "10",
+   "0 or 1."
+  ],
+  [
+   "What does an emoji count as to a computer?",
+   "A character with its own code",
+   "A photo",
+   "A sound",
+   "A virus",
+   "Emojis are stored like letters."
+  ],
+  [
+   "Why do bigger photos take up more storage?",
+   "They have more pixels",
+   "They are brighter",
+   "They are older",
+   "They don't",
+   "More pixels means more data."
+  ],
+  [
+   "What does 'storage full' mean?",
+   "There is no space for more files",
+   "The battery is empty",
+   "The wifi is off",
+   "The screen is broken",
+   "Delete or move files to free space."
+  ],
+  [
+   "What does MB stand for?",
+   "Megabyte",
+   "Many bytes",
+   "Mega bit",
+   "Memory bank",
+   "1 MB is about a million bytes."
+  ],
+  [
+   "What does GB stand for?",
+   "Gigabyte",
+   "Great byte",
+   "Giga bit",
+   "Game bank",
+   "1 GB is about 1,000 MB."
+  ],
+  [
+   "Which device holds the most data?",
+   "A 1 TB hard drive",
+   "A 16 GB USB stick",
+   "A 2 GB SD card",
+   "A 1 MB file",
+   "TB means terabyte, about 1,000 GB."
+  ],
+  [
+   "What does a music file store?",
+   "Sound as numbers",
+   "Tiny musicians",
+   "Pictures",
+   "Paper",
+   "Sound is sampled and stored as binary."
+  ],
+  [
+   "What is a grid of pixels?",
+   "An image",
+   "A sound",
+   "A song",
+   "A password",
+   "Zoom right in and you'll see the grid."
+  ],
+  [
+   "Which is a whole number in binary?",
+   "101",
+   "1.5",
+   "3/4",
+   "abc",
+   "Binary only uses 0s and 1s."
+  ],
+  [
+   "What is 1 in binary?",
+   "1",
+   "10",
+   "0",
+   "11",
+   "One is the same in binary."
+  ],
+  [
+   "What is 2 in binary?",
+   "10",
+   "2",
+   "11",
+   "1",
+   "In binary, 10 means one 2 and no 1s."
   ]
  ],
  "Y7.7": [
@@ -2340,6 +2820,166 @@
    "A photo of your house number",
    "Your passport",
    "Avoid clues about where you live or go."
+  ],
+  [
+   "What is a digital footprint made of?",
+   "Posts, likes, comments and searches",
+   "Muddy shoes",
+   "Only photos",
+   "Nothing",
+   "Everything you do online adds to it."
+  ],
+  [
+   "What is the safest privacy setting for social media?",
+   "Friends only",
+   "Public",
+   "Everyone near you",
+   "Anyone with the link",
+   "Friends only limits who can see your posts."
+  ],
+  [
+   "Why might someone fake their age online?",
+   "To trick young people",
+   "To win a prize",
+   "They never do",
+   "For a school project",
+   "People online may not be who they say."
+  ],
+  [
+   "What should you do if a friend shares an embarrassing photo of you?",
+   "Ask them to remove it and tell an adult if they won't",
+   "Share one of them back",
+   "Ignore it forever",
+   "Delete your phone",
+   "You can also report it to the app."
+  ],
+  [
+   "Why is posting your school uniform risky?",
+   "It shows which school you go to",
+   "It uses too much data",
+   "It is boring",
+   "It isn't risky",
+   "People could find where you are."
+  ],
+  [
+   "What is online grooming?",
+   "An adult befriending a young person to harm them",
+   "Brushing your hair online",
+   "Cleaning a computer",
+   "Making a profile",
+   "Tell a trusted adult straight away if something feels wrong."
+  ],
+  [
+   "What does a reliable website usually have?",
+   "A clear author and up-to-date information",
+   "Lots of spelling mistakes",
+   "Flashing adverts",
+   "No contact details",
+   "Check who wrote it and when."
+  ],
+  [
+   "What are cookies on a website?",
+   "Small files that remember what you did on a site",
+   "Snacks",
+   "Viruses",
+   "Passwords",
+   "Websites use cookies to remember you."
+  ],
+  [
+   "What does 'think before you share' mean?",
+   "Check if a post is true, kind and safe",
+   "Share everything quickly",
+   "Never use the internet",
+   "Only share photos",
+   "Ask: is it true? is it kind? is it safe?"
+  ],
+  [
+   "What is clickbait?",
+   "Headlines designed to make you click",
+   "Fishing bait",
+   "A type of mouse",
+   "A safe link",
+   "They often exaggerate to get views."
+  ],
+  [
+   "Why should you log out of shared computers?",
+   "So the next person can't use your account",
+   "To save electricity",
+   "To delete the internet",
+   "It doesn't matter",
+   "Others could post as you."
+  ],
+  [
+   "What is an online reputation?",
+   "What people think of you from what you post",
+   "Your score in a game",
+   "Your password strength",
+   "Your wifi speed",
+   "Colleges and employers may look you up."
+  ],
+  [
+   "How can you check if a news story is real?",
+   "Look for it on trusted news websites",
+   "Trust the first post you see",
+   "Check how many likes it has",
+   "Ask a stranger",
+   "Compare more than one reliable source."
+  ],
+  [
+   "What should you do before downloading a free game?",
+   "Check it is from a trusted store and ask an adult",
+   "Click the first link",
+   "Turn off antivirus",
+   "Give your password",
+   "Fake downloads can carry malware."
+  ],
+  [
+   "What is sexting?",
+   "Sending inappropriate images or messages",
+   "Sending lots of texts",
+   "A type of game",
+   "A song",
+   "It is risky and can be illegal for under-18s."
+  ],
+  [
+   "What is a group chat risk?",
+   "Messages and photos can be shared outside the group",
+   "It uses no data",
+   "It's always private",
+   "There are no risks",
+   "Anyone in the group can screenshot."
+  ],
+  [
+   "What is a hacked account?",
+   "An account someone else has got into",
+   "An account with a strong password",
+   "A new account",
+   "A deleted account",
+   "Change your password and tell an adult."
+  ],
+  [
+   "Why should apps only have the permissions they need?",
+   "To protect your privacy",
+   "To make them slower",
+   "To use more battery",
+   "It doesn't matter",
+   "Does a torch app need your contacts?"
+  ],
+  [
+   "What is the best thing to do if you feel pressured online?",
+   "Stop, block and talk to someone you trust",
+   "Do what they say",
+   "Keep it a secret",
+   "Send them money",
+   "Pressure is a warning sign."
+  ],
+  [
+   "What is online gaming safety?",
+   "Not sharing personal details and playing with people you know",
+   "Playing all night",
+   "Buying everything in the game",
+   "Giving out your password",
+   "Use privacy settings in games too."
   ]
  ],
  "Y8.5": [
@@ -2422,6 +3062,166 @@
    "A brand of laptop",
    "A web browser",
    "Viruses, worms, trojans and ransomware are malware."
+  ],
+  [
+   "How can a worm spread?",
+   "Across a network by itself",
+   "Only on paper",
+   "Only by post",
+   "It can't spread",
+   "Worms exploit security holes."
+  ],
+  [
+   "How does a trojan get onto a computer?",
+   "You install it thinking it's something useful",
+   "It flies in",
+   "It is in the monitor",
+   "It comes with updates from the OS",
+   "Download only from trusted sources."
+  ],
+  [
+   "What does ransomware ask for?",
+   "Payment to unlock your files",
+   "A password reset",
+   "A review",
+   "Nothing",
+   "Don't pay: restore from a backup."
+  ],
+  [
+   "Why should you cover the keypad when typing a PIN?",
+   "To stop shoulder surfing",
+   "To keep it warm",
+   "To clean it",
+   "To type faster",
+   "People could watch you type."
+  ],
+  [
+   "How can you defend against brute force attacks?",
+   "Long passwords and limiting login attempts",
+   "Short passwords",
+   "No passwords",
+   "Writing passwords down",
+   "Locking after a few wrong tries slows attackers."
+  ],
+  [
+   "Why do websites use CAPTCHA?",
+   "To block bots",
+   "To check spelling",
+   "To speed up the page",
+   "To show adverts",
+   "Bots can't easily solve them."
+  ],
+  [
+   "What does a firewall use to decide what to block?",
+   "A set of rules",
+   "The colour of the data",
+   "Random choice",
+   "The time of day only",
+   "Rules allow or block certain traffic."
+  ],
+  [
+   "What is a botnet?",
+   "A group of infected computers controlled by an attacker",
+   "A robot fishing net",
+   "A network of friends",
+   "A safe network",
+   "Botnets can be used for attacks."
+  ],
+  [
+   "What is encryption used for when shopping online?",
+   "Protecting card details as they're sent",
+   "Making pictures load",
+   "Choosing products",
+   "Adding to basket",
+   "HTTPS encrypts the data."
+  ],
+  [
+   "What is biometric security?",
+   "Using body features like fingerprints to prove who you are",
+   "Using a password",
+   "Using a key",
+   "Using a PIN",
+   "Faces and fingerprints are biometrics."
+  ],
+  [
+   "What is a keylogger?",
+   "Malware that records every key you press",
+   "A key holder",
+   "A type of keyboard",
+   "A backup",
+   "It can steal passwords."
+  ],
+  [
+   "Why are software updates important?",
+   "They patch security holes",
+   "They change your wallpaper",
+   "They delete your files",
+   "They aren't",
+   "Hackers look for unpatched software."
+  ],
+  [
+   "What should you do with a USB stick you found?",
+   "Hand it in, don't plug it in",
+   "Plug it in to see whose it is",
+   "Keep it",
+   "Give it to a friend",
+   "It could contain malware."
+  ],
+  [
+   "What is identity theft?",
+   "Using someone else's details to pretend to be them",
+   "Forgetting your name",
+   "Changing your username",
+   "Losing your bag",
+   "Thieves can take out loans in your name."
+  ],
+  [
+   "What is a suspicious link?",
+   "A link that may lead to a fake or harmful site",
+   "A link from your school",
+   "A link you typed yourself",
+   "A bookmark",
+   "Hover to check where it really goes."
+  ],
+  [
+   "How does anti-malware find threats?",
+   "It compares files to known malware and watches behaviour",
+   "It guesses",
+   "It deletes everything",
+   "It asks the user",
+   "It needs updates to know about new threats."
+  ],
+  [
+   "What is a security patch?",
+   "An update that fixes a security problem",
+   "A plaster",
+   "A sticker",
+   "A new password",
+   "Install patches as soon as possible."
+  ],
+  [
+   "What makes public computers risky?",
+   "Others may have installed keyloggers or not logged out",
+   "They're too slow",
+   "They have no keyboards",
+   "They're always safe",
+   "Avoid logging into important accounts."
+  ],
+  [
+   "Why is it bad to use the same password everywhere?",
+   "One leak opens all your accounts",
+   "It's too long",
+   "It's too short",
+   "It isn't bad",
+   "Use different passwords or a password manager."
+  ],
+  [
+   "What is the first thing to do if you click a phishing link?",
+   "Tell an adult or IT and change your password",
+   "Ignore it",
+   "Click it again",
+   "Turn off the screen and forget",
+   "Acting fast limits the damage."
   ]
  ],
  "Y8.6": [
@@ -2504,6 +3304,166 @@
    "1010",
    "8",
    "8 + 2 = 10."
+  ],
+  [
+   "What is the denary number 5 in binary?",
+   "101",
+   "110",
+   "111",
+   "100",
+   "4 + 1 = 5."
+  ],
+  [
+   "What is the denary number 8 in binary?",
+   "1000",
+   "111",
+   "1001",
+   "10000",
+   "8 = one 8, no 4s, 2s or 1s."
+  ],
+  [
+   "What is 1111 in denary?",
+   "15",
+   "4",
+   "11",
+   "16",
+   "8 + 4 + 2 + 1 = 15."
+  ],
+  [
+   "What is the biggest number 4 bits can store?",
+   "15",
+   "16",
+   "4",
+   "8",
+   "1111 is 15."
+  ],
+  [
+   "How many bits are in 2 bytes?",
+   "16",
+   "8",
+   "4",
+   "2",
+   "Each byte is 8 bits."
+  ],
+  [
+   "How many colours can a 1-bit image have?",
+   "2",
+   "1",
+   "4",
+   "256",
+   "Each pixel is 0 or 1, like black or white."
+  ],
+  [
+   "Why do photos usually look better at higher resolution?",
+   "More pixels show more detail",
+   "They use fewer bits",
+   "They are smaller files",
+   "They are vectors",
+   "More pixels mean finer detail."
+  ],
+  [
+   "What is a sample in sound?",
+   "A measurement of the sound wave at one moment",
+   "A free gift",
+   "A whole song",
+   "A speaker",
+   "Lots of samples make the sound."
+  ],
+  [
+   "What happens if you take more samples per second?",
+   "Better sound quality and a bigger file",
+   "Worse sound",
+   "Smaller file",
+   "No change",
+   "More samples capture the wave more accurately."
+  ],
+  [
+   "Which is better for a photo of a sunset?",
+   "Bitmap",
+   "Vector",
+   "Text file",
+   "Sound file",
+   "Photos have lots of detail and colours."
+  ],
+  [
+   "What does a colour palette in an image hold?",
+   "The colours the image can use",
+   "The image size",
+   "The file name",
+   "The sound",
+   "More colours need more bits per pixel."
+  ],
+  [
+   "What happens to a bitmap when you stretch it bigger?",
+   "It goes blurry or blocky",
+   "It stays sharp",
+   "It becomes a vector",
+   "It shrinks",
+   "There aren't enough pixels for the new size."
+  ],
+  [
+   "What is a zip file?",
+   "A compressed file or folder",
+   "A type of image",
+   "A sound",
+   "A virus",
+   "Zipping makes files smaller to send."
+  ],
+  [
+   "What is denary?",
+   "Normal base 10 numbers",
+   "Binary",
+   "Hexadecimal",
+   "Letters",
+   "We count in denary: 0 to 9."
+  ],
+  [
+   "What does a byte store enough of for?",
+   "One character",
+   "One whole page",
+   "One film",
+   "One photo",
+   "Each letter needs about a byte."
+  ],
+  [
+   "How many bytes is roughly 1 kilobyte?",
+   "1,000",
+   "100",
+   "10",
+   "1,000,000",
+   "Kilo means about a thousand."
+  ],
+  [
+   "What is 110 in binary as denary?",
+   "6",
+   "3",
+   "110",
+   "5",
+   "4 + 2 = 6."
+  ],
+  [
+   "Which needs more storage: a 1-minute song or a 1-minute video?",
+   "The video",
+   "The song",
+   "They're the same",
+   "Neither uses storage",
+   "Video has images and sound."
+  ],
+  [
+   "In a black and white image, what does 1 usually mean?",
+   "Black (or white, depending on the rule)",
+   "Red",
+   "Blue",
+   "Nothing",
+   "Each bit chooses one of two colours."
+  ],
+  [
+   "Why does compression help when sending files?",
+   "Smaller files send faster",
+   "It adds colour",
+   "It adds sound",
+   "It makes files safer",
+   "Less data to send means less time."
   ]
  ],
  "Y8.7": [
@@ -3722,6 +4682,166 @@
    "Click unsubscribe on every link",
    "Forward it",
    "Replying tells spammers your address is real."
+  ],
+  [
+   "What is a catfish?",
+   "Someone using a fake identity online",
+   "A fish that meows",
+   "A type of virus",
+   "A firewall",
+   "They pretend to be someone else to trick people."
+  ],
+  [
+   "What is sextortion?",
+   "Blackmail using intimate images",
+   "A type of game",
+   "A strong password",
+   "A sorting method",
+   "Tell a trusted adult or CEOP straight away."
+  ],
+  [
+   "Which organisation can young people report online abuse to?",
+   "CEOP",
+   "The Post Office",
+   "A games shop",
+   "The BBC weather",
+   "CEOP is part of the National Crime Agency."
+  ],
+  [
+   "What is spear phishing?",
+   "A phishing attack aimed at one person using their details",
+   "Fishing with a spear",
+   "A type of firewall",
+   "A spam email to everyone",
+   "It uses personal details to seem real."
+  ],
+  [
+   "Why do scammers say a message is urgent?",
+   "To stop you thinking carefully",
+   "Because it really is",
+   "To be polite",
+   "To save time",
+   "Pressure makes people click without checking."
+  ],
+  [
+   "What does a URL like paypa1.com suggest?",
+   "A fake website pretending to be real",
+   "A secure website",
+   "A government site",
+   "A school site",
+   "Look for small spelling tricks in addresses."
+  ],
+  [
+   "What is a password manager?",
+   "An app that stores strong passwords safely",
+   "A teacher who knows passwords",
+   "A paper list",
+   "A type of virus",
+   "It means you only need to remember one master password."
+  ],
+  [
+   "What is an authenticator app?",
+   "An app that makes codes for two-factor authentication",
+   "A game",
+   "A web browser",
+   "A photo app",
+   "Codes change every 30 seconds."
+  ],
+  [
+   "What is doxxing?",
+   "Posting someone's private details online",
+   "Sending documents",
+   "Making a backup",
+   "Deleting files",
+   "It is a form of harassment."
+  ],
+  [
+   "Why are free public wifi networks risky?",
+   "Others might intercept your data",
+   "They are too fast",
+   "They need passwords",
+   "They are illegal",
+   "Avoid logging in to banks on public wifi."
+  ],
+  [
+   "What is the risk of oversharing on social media?",
+   "Criminals can piece together details about you",
+   "You get more friends",
+   "Nothing",
+   "Your phone gets faster",
+   "Pet names and birthdays are common password clues."
+  ],
+  [
+   "What is cyberstalking?",
+   "Repeatedly following or harassing someone online",
+   "Following a band",
+   "Watching videos",
+   "Sharing a link",
+   "It is a crime."
+  ],
+  [
+   "Why is it hard to delete something once it's posted?",
+   "Others may have copied or screenshotted it",
+   "It's saved in your bin",
+   "It never posts",
+   "It's easy to delete",
+   "Assume posts are permanent."
+  ],
+  [
+   "What does a privacy policy tell you?",
+   "How a company uses your data",
+   "How to install an app",
+   "The price of an app",
+   "How to play a game",
+   "Most people never read them, but they matter."
+  ],
+  [
+   "What is a data breach?",
+   "When private data is leaked or stolen",
+   "A broken cable",
+   "A new update",
+   "A backup",
+   "Change passwords if a site you use is breached."
+  ],
+  [
+   "How can you tell a phishing email from a real one?",
+   "Check the sender address, spelling and links",
+   "It always has a logo",
+   "It's always long",
+   "You can't",
+   "Real companies use their own domain."
+  ],
+  [
+   "What is an online troll?",
+   "Someone who posts to upset people on purpose",
+   "A friendly helper",
+   "A game character",
+   "A moderator",
+   "Don't feed the trolls: block and report."
+  ],
+  [
+   "Why might an influencer post be misleading?",
+   "They might be paid to promote something",
+   "They are always honest",
+   "Brands don't pay them",
+   "It's always news",
+   "Look for #ad or 'paid partnership'."
+  ],
+  [
+   "What is the safest way to handle a message asking you to reset your password?",
+   "Go to the website yourself instead of clicking the link",
+   "Click the link",
+   "Reply with your password",
+   "Forward it",
+   "Typing the address yourself avoids fake links."
+  ],
+  [
+   "What is a vishing scam?",
+   "A scam phone call",
+   "A video game",
+   "A type of spam email",
+   "A webcam",
+   "Voice phishing tricks people over the phone."
   ]
  ],
  "Y9.5": [
@@ -3804,6 +4924,166 @@
    "The Copyright Act",
    "The Highway Code",
    "Getting into a computer without permission breaks the Computer Misuse Act."
+  ],
+  [
+   "What is a zero-day vulnerability?",
+   "A security hole nobody has fixed yet",
+   "A bug that lasts zero days",
+   "A new computer",
+   "A type of firewall",
+   "Attackers exploit it before a patch exists."
+  ],
+  [
+   "What is a DDoS attack?",
+   "Many computers flooding a server at once",
+   "One person typing fast",
+   "A broken cable",
+   "A backup",
+   "Distributed means it comes from lots of devices, often a botnet."
+  ],
+  [
+   "What is blagging?",
+   "Making up a story to trick someone into giving information",
+   "Bragging online",
+   "A type of blog",
+   "A firewall",
+   "It is a social engineering method."
+  ],
+  [
+   "What does input sanitisation do?",
+   "Removes dangerous characters from user input",
+   "Cleans the keyboard",
+   "Deletes users",
+   "Encrypts data",
+   "It helps stop SQL injection."
+  ],
+  [
+   "What is an acceptable use policy?",
+   "Rules about how users may use a network",
+   "A type of malware",
+   "A password",
+   "A firewall",
+   "Users must agree to follow it."
+  ],
+  [
+   "What is the principle of least privilege?",
+   "Giving users only the access they need",
+   "Giving everyone admin rights",
+   "Giving nobody access",
+   "Giving teachers no access",
+   "Less access means less damage if an account is hacked."
+  ],
+  [
+   "What is a honeypot?",
+   "A fake system set up to attract and study attackers",
+   "A sweet jar",
+   "A password store",
+   "A backup",
+   "It lets defenders watch attackers."
+  ],
+  [
+   "Why use an audit trail?",
+   "To record who did what and when",
+   "To speed up a network",
+   "To store photos",
+   "To make backups",
+   "Logs help investigate attacks."
+  ],
+  [
+   "What is a man-in-the-middle attack?",
+   "Intercepting data between two people",
+   "Standing between two computers",
+   "A firewall",
+   "A backup",
+   "Encryption protects against it."
+  ],
+  [
+   "What is a white hat hacker?",
+   "An ethical hacker who tests systems with permission",
+   "A criminal hacker",
+   "A chef",
+   "A firewall",
+   "They help organisations fix weaknesses."
+  ],
+  [
+   "Why should passwords be stored hashed?",
+   "So stolen password lists can't easily be read",
+   "To make them shorter",
+   "To show them on screen",
+   "To make them easier to guess",
+   "Hashing scrambles passwords one way."
+  ],
+  [
+   "What is a VPN?",
+   "A secure, encrypted connection over the internet",
+   "A type of virus",
+   "A web browser",
+   "A firewall rule",
+   "VPNs protect data on public wifi."
+  ],
+  [
+   "What is the purpose of network forensics?",
+   "Investigating attacks by analysing network traffic",
+   "Repairing cables",
+   "Selling computers",
+   "Writing websites",
+   "It helps find out what happened."
+  ],
+  [
+   "Which attack tries the most common passwords on many accounts?",
+   "Password spraying",
+   "Phishing",
+   "Pharming",
+   "Shoulder surfing",
+   "It avoids lockouts by trying few passwords per account."
+  ],
+  [
+   "What is a dictionary attack?",
+   "Trying common words as passwords",
+   "Reading a dictionary",
+   "Spell checking",
+   "A type of firewall",
+   "Random word combinations resist it better than single words."
+  ],
+  [
+   "What does a security policy include?",
+   "Rules on passwords, backups and access",
+   "Game scores",
+   "Lunch menus",
+   "Font choices",
+   "Organisations write policies to stay secure."
+  ],
+  [
+   "What is scareware?",
+   "Fake warnings that frighten you into paying or installing malware",
+   "A horror game",
+   "Antivirus",
+   "A firewall",
+   "It pretends your computer is infected."
+  ],
+  [
+   "How does a firewall protect a school network?",
+   "Blocks unauthorised traffic using rules",
+   "Speeds up downloads",
+   "Cleans viruses from files",
+   "Prints logs",
+   "It sits between the network and the internet."
+  ],
+  [
+   "What is the weakest part of most security systems?",
+   "People",
+   "Firewalls",
+   "Encryption",
+   "Servers",
+   "Training staff is an important defence."
+  ],
+  [
+   "What should a strong backup plan include?",
+   "Regular backups stored off-site or in the cloud",
+   "One backup on the same computer",
+   "No backups",
+   "Backups on paper",
+   "An off-site copy survives fire or ransomware."
   ]
  ],
  "Y9.6": [
@@ -3886,6 +5166,166 @@
    "Adds 1",
    "Deletes the number",
    "Moving bits left multiplies by 2."
+  ],
+  [
+   "What is binary 11111111 in denary?",
+   "255",
+   "256",
+   "128",
+   "8",
+   "128+64+32+16+8+4+2+1 = 255."
+  ],
+  [
+   "What is denary 200 in binary?",
+   "11001000",
+   "11000100",
+   "10101010",
+   "11110000",
+   "128 + 64 + 8 = 200."
+  ],
+  [
+   "What is the hex number A in denary?",
+   "10",
+   "11",
+   "1",
+   "16",
+   "A is 10, B is 11 ... F is 15."
+  ],
+  [
+   "What is binary 1010 in hexadecimal?",
+   "A",
+   "10",
+   "B",
+   "5",
+   "1010 is 10, which is A in hex."
+  ],
+  [
+   "What is hex 1F in denary?",
+   "31",
+   "16",
+   "25",
+   "115",
+   "1 x 16 + 15 = 31."
+  ],
+  [
+   "Why do programmers use hex?",
+   "It's shorter and easier to read than binary",
+   "Computers use it inside",
+   "It uses less electricity",
+   "It's more secure",
+   "Each hex digit is exactly 4 bits."
+  ],
+  [
+   "How many hex digits make one byte?",
+   "2",
+   "1",
+   "4",
+   "8",
+   "Two hex digits = 8 bits."
+  ],
+  [
+   "What does a right binary shift by 1 do?",
+   "Halves the number",
+   "Doubles the number",
+   "Adds 1",
+   "Removes the number",
+   "Moving bits right divides by 2."
+  ],
+  [
+   "What is 00000101 shifted left by 2?",
+   "00010100",
+   "00000001",
+   "00001010",
+   "01010000",
+   "5 x 4 = 20."
+  ],
+  [
+   "What is the binary sum of 0011 + 0001?",
+   "0100",
+   "0011",
+   "0010",
+   "1100",
+   "3 + 1 = 4."
+  ],
+  [
+   "What is overflow in binary addition?",
+   "The result needs more bits than are available",
+   "The answer is 0",
+   "There is no carry",
+   "The file is too small",
+   "For example 11111111 + 1 in 8 bits."
+  ],
+  [
+   "How many characters can extended ASCII represent?",
+   "256",
+   "128",
+   "1,000",
+   "26",
+   "It uses 8 bits."
+  ],
+  [
+   "How is image file size worked out?",
+   "Width x height x colour depth",
+   "Width + height",
+   "Number of colours only",
+   "Width x height only",
+   "This gives the size in bits."
+  ],
+  [
+   "What happens to file size if colour depth goes from 1 to 8 bits?",
+   "It becomes 8 times bigger",
+   "It halves",
+   "It stays the same",
+   "It doubles",
+   "Each pixel uses 8 bits instead of 1."
+  ],
+  [
+   "How is sound file size worked out?",
+   "Sample rate x bit depth x length in seconds",
+   "Length only",
+   "Volume x length",
+   "Sample rate only",
+   "This gives the size in bits."
+  ],
+  [
+   "What is bit depth in sound?",
+   "The number of bits per sample",
+   "How loud it is",
+   "How long it lasts",
+   "The number of speakers",
+   "More bits per sample means more accurate sound."
+  ],
+  [
+   "Which compression is used for MP3 music?",
+   "Lossy",
+   "Lossless",
+   "None",
+   "Encryption",
+   "Some sound we can't hear well is removed."
+  ],
+  [
+   "Why are character sets needed?",
+   "So computers agree which code means which character",
+   "To make text bigger",
+   "To add colour",
+   "To compress files",
+   "Otherwise text would be garbled between computers."
+  ],
+  [
+   "If A is 65 in ASCII, what is C?",
+   "67",
+   "66",
+   "68",
+   "99",
+   "Letters are in order."
+  ],
+  [
+   "How many bits are in a kibibyte?",
+   "8,192",
+   "1,000",
+   "1,024",
+   "8,000",
+   "1,024 bytes x 8 bits."
   ]
  ],
  "Y9.7": [
