@@ -183,16 +183,30 @@
     }, 250);
     tickClock(function () { var t = H.root.querySelector("#dtime"); if (t && cur.last) t.textContent = timeText(cur.last); });
   }
+  // The drawer's word is hidden, so people sitting nearby can't read it. A button shows it for a few seconds.
+  var shown = { on: false, t: null };
   function drawerUpdate(s, H) {
     var w = H.root.querySelector("#dword"), html;
     if (s.phase === "draw") {
-      html = '<p class="g-lbl">Your word to draw</p><p class="g-bigword">' + H.esc(s.word) + "</p>" +
-        '<p class="gm">Idea: ' + H.esc(s.tip) + '</p><p class="gm g-small">No letters or numbers. Draw it! You get points for everyone who guesses it.</p>';
+      html = '<p class="g-lbl">Your word to draw</p>' + (shown.on
+        ? '<p class="g-bigword">' + H.esc(s.word) + '</p><p class="gm">Idea: ' + H.esc(s.tip) + "</p>"
+        : '<p class="g-bigword g-hidden" aria-label="Hidden">\u2022 \u2022 \u2022 \u2022 \u2022</p>') +
+        '<div class="g-row"><button type="button" class="gbtn g-small" id="showword">' + (shown.on ? "Hide my word" : "Show my word") + "</button>" +
+        '<span class="gm g-small">It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! You get points for everyone who guesses it.</span></div>';
     } else {
       clearInterval(pen.flush);
       html = revealHTML(s, H);
     }
-    if (w.getAttribute("data-h") !== html) { w.innerHTML = html; w.setAttribute("data-h", html); }
+    if (w.getAttribute("data-h") !== html) {
+      w.innerHTML = html; w.setAttribute("data-h", html);
+      var sw = w.querySelector("#showword");
+      if (sw) sw.onclick = function () {
+        shown.on = !shown.on; clearTimeout(shown.t);
+        if (shown.on) shown.t = setTimeout(function () { shown.on = false; if (cur.last) drawerUpdate(cur.last, H); }, 5000);
+        drawerUpdate(cur.last || s, H);
+        var b = w.querySelector("#showword"); if (b) b.focus();
+      };
+    }
     var pass = H.root.querySelector("#pass"); if (pass) pass.hidden = !s.canPass || s.phase !== "draw";
     var tools = H.root.querySelector(".g-tools"); if (tools) tools.classList.toggle("g-off", s.phase !== "draw");
     setGot(H, s);
@@ -294,7 +308,9 @@
         '<div class="g-drawgrid g-hostdraw"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div></div>' +
         '<div class="g-tools"><div id="dhead"></div><p class="joincode tabnum" id="dtime" aria-label="Time left"></p>' +
         '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul><div id="dboard"></div>' +
-        '<div class="g-row" id="dbtns"></div></div></div>');
+        '<div class="g-row" id="dbtns"></div>' +
+        '<details class="gcard" id="dwho"><summary>Who has drawn</summary><div id="dwholist"></div></details></div></div>');
+      bindWho(H.root.querySelector("#dwholist"), H);
       cur.board = Board(H.root.querySelector("#board"));
       feed(s, false);
       tickClock(function () {
@@ -316,6 +332,8 @@
       var pk = head.querySelector("#peek"); if (pk) pk.onclick = function () { peek = !peek; head.setAttribute("data-h", ""); host(cur.last, H); };
     }
     setGot(H, s);
+    var wl = H.root.querySelector("#dwholist"), wh = whoHTML(s, H, true);
+    if (wl && wl.getAttribute("data-h") !== wh) { wl.innerHTML = wh; wl.setAttribute("data-h", wh); }
     var lb = H.root.querySelector("#dboard"), lbh = "";
     if (s.phase === "reveal" && s.settings.board) lbh = '<p class="g-lbl">Top scores</p><ol class="g-top">' + (s.top || []).slice(0, 5).map(function (t) {
       return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + t.points + "</span></li>"; }).join("") + "</ol>";
@@ -348,5 +366,21 @@
     H.root.querySelector("#new").onclick = function () { H.back(); };
   }
 
-  window.MBZ_DRAW = { student: student, host: host, art: art, reset: function () { cur.key = ""; clearInterval(clock); clearInterval(pen.flush); } };
+  // The teacher's list of who has drawn, with a switch for pupils who won't draw
+  function whoHTML(s, H, counts) {
+    return '<ul class="g-who-list">' + (s.names || []).slice().sort(function (a, b) { return (a.drew || 0) - (b.drew || 0) || (a.nick < b.nick ? -1 : 1); }).map(function (n) {
+      return "<li>" + H.nameHTML(n) + (counts ? '<span class="gm g-small tabnum">' + (n.drew ? "drew " + n.drew + (n.drew === 1 ? " time" : " times") : "not drawn yet") + "</span>" : "") +
+        '<button type="button" class="g-chip" data-nodraw="' + H.esc(n.pid) + '" aria-pressed="' + !n.nodraw + '">' + (n.nodraw ? "Won't draw" : "Can draw") + "</button></li>"; }).join("") + "</ul>";
+  }
+  function bindWho(el, H) {
+    if (!el) return;
+    el.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-nodraw]"); if (!b) return;
+      var on = b.getAttribute("aria-pressed") === "true";   // can draw now, so switch to won't draw
+      b.setAttribute("aria-pressed", String(!on)); b.textContent = on ? "Won't draw" : "Can draw";
+      H.act("/game/nodraw", { pid: b.getAttribute("data-nodraw"), on: on });
+    });
+  }
+
+  window.MBZ_DRAW = { who: whoHTML, bindWho: bindWho, student: student, host: host, art: art, reset: function () { cur.key = ""; clearInterval(clock); clearInterval(pen.flush); } };
 })();

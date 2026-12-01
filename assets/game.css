@@ -192,3 +192,8 @@ main.playwide{max-width:1200px}
 .game .g-gamebig .g-pencil,.game .g-gamebig .bug{width:120px}
 .game .g-gamebig:hover,.game .g-gamebig:focus-visible{border-color:var(--g-hi);box-shadow:0 0 0 2px var(--g-hi)}
 .game .g-chosen{justify-content:flex-start;gap:14px}
+.game .g-who-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.game .g-who-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.game .g-who-list .g-chip{margin-left:auto}
+.game .g-who-list .g-chip[aria-pressed="false"]{opacity:.75;text-decoration:line-through}
+.game .g-bigword.g-hidden{letter-spacing:.2em;color:var(--g-muted)}

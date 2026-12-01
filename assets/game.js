@@ -197,7 +197,7 @@
   // The other game modes (draw.js, tycoon.js) register themselves here
   function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON })[s.mode] : null;
   }
-  var DRAW_ERR = { need_two: "Draw the term needs at least 2 players." };
+  var DRAW_ERR = { need_two: "Draw the term needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
     var el = root.querySelector(".status");
     if (!el) { el = document.createElement("p"); el.className = "status pill"; el.setAttribute("role", "status"); root.appendChild(el); }
@@ -305,7 +305,10 @@
       var bugMini = s.practice ? '<div class="bugwrap">' + bugSVG("g-small") + hpBar(s.boss) + "</div>" : "";
       if (s.phase === "lobby") {
         draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) ? modeOf(s).art() : bugSVG()) +
-          '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p><p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p></div>");
+          '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p><p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>" +
+          (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : "") + "</div>");
+        var nd = document.getElementById("nodraw");
+        if (nd) nd.onchange = function () { call("/game/nodraw", { code: poll.code, on: nd.checked }); };
       } else if (s.phase === "question") {
         var answered = s.myChoice !== undefined;
         draw('<div class="spread"><span class="pill">Question ' + (s.qi + 1) + " of " + s.nq + "</span>" +
@@ -574,7 +577,7 @@
       if (s.phase === "question" && !autoShown[s.qi] && ((s.answered >= s.players && s.players > 0) || (tl != null && tl <= 0))) {
         autoShown[s.qi] = true; act("/game/next");
       }
-      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid; }).join()].join("|");
+      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + (n.nodraw ? "x" : ""); }).join()].join("|");
       if (key === lastKey) { var bar = root.querySelector(".timer i"), t = root.querySelector("#tleft");
         if (s.phase === "live" && t) t.textContent = mmss(tl);
         else if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }
@@ -593,7 +596,8 @@
           '<p class="g-big">Go to <b>' + esc(CFG.joinUrl || location.host + "/play") + "</b> and type</p>" +
           '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + "</p>" +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
-          (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") + "</div>" +
+          (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
+          (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap">' + (M ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Draw the term needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
@@ -601,7 +605,8 @@
           var p = b.getAttribute("data-pid");
           if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
           lastKey = ""; onState(s); }; });
-        document.getElementById("go").onclick = function () { act("/game/next"); };
+        document.getElementById("go").onclick = function () { act("/game/next").then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };
+        if (isDraw && M) M.bindWho(document.getElementById("dwholist"), helpers({ act: act }));
         document.getElementById("cancel").onclick = function () { act("/game/end").then(function () { put("mbz-hosting", null); setupScreen(); }); };
       } else if (s.phase === "live") {
         var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
