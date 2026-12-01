@@ -46,12 +46,18 @@ assert.equal(st.me.jumps, 7); assert.equal(st.me.right, 1); assert.equal(st.n, 2
 // Climbing: can't use more jumps than earned, or climb higher than the jumps could reach
 assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 100, y: 10, best: 10 })).error, "bad_move");
 assert.equal((await call("S0", "/game/climb", { code, used: 2, x: 100, y: 0, best: 3 * MAX_RISE })).error, "bad_move");
+// Bits: 5 give a free jump, but only as many as there could be on the way
+assert.equal((await call("S0", "/game/climb", { code, used: 0, x: 100, y: 0, best: 0, bits: 9 })).error, "bad_move");
 assert.equal((await call("S0", "/game/climb", { code, used: 3, x: 100, y: 120, best: 150 })).ok, true);
 // Falling keeps your best height
 assert.equal((await call("S0", "/game/climb", { code, used: 3, x: 80, y: 0, best: 0 })).ok, true);
 assert.equal((await call("S0", "/game/climb", { code, used: 2, x: 80, y: 0, best: 0 })).error, "bad_move", "can't get jumps back");
 st = await call("S0", "/game/state", { code });
 assert.equal(st.me.best, 150); assert.equal(st.me.y, 0); assert.equal(st.me.jumps, 4);
+assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 80, y: 0, best: 150, bits: 5 })).ok, true, "5 bits = 1 more jump");
+assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 80, y: 0, best: 150, bits: 2 })).ok, true, "bits never go down");
+st = await call("S0", "/game/state", { code });
+assert.equal(st.me.bits, 5); assert.equal(st.me.earned, 8); assert.equal(st.me.base, 7); assert.equal(st.me.jumps, 0);
 
 // The teacher sees everyone, highest first
 let h = await call("T", "/game/state", { code });
