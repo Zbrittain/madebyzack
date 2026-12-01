@@ -2856,9 +2856,9 @@ function mbzStepWire(box, draw) {
   });
 })();
 
-// Mist: a right-click anywhere on the page gently covers the whole page (so no activity or answer can be
-// looked up with Google Lens). Quiz parts marked data-mist (exam questions, Bug Hunt) are also covered when
-// someone copies from them or leaves the page while they are on screen. A tap brings everything back.
+// Mist: the page content is gently covered on a right-click, when the mouse heads up to the browser's own
+// buttons, or when someone leaves the page, so activities and answers can't be looked up with Google Lens.
+// Copying from quiz parts marked data-mist (exam questions, Bug Hunt) is blocked too. A tap brings it back.
 (function () {
   var main = document.getElementById("main");
   if (!main) return;
@@ -2874,7 +2874,7 @@ function mbzStepWire(box, draw) {
       card.setAttribute("role", "dialog");
       card.setAttribute("aria-label", "Page hidden for a moment");
       card.innerHTML = '<p class="mist-t">Resting for a moment</p>' +
-        '<p>The page hides when you right-click, copy or leave a quiz, so the answers are your own work.</p>' +
+        '<p>The page hides when you right-click, copy, or move off the page, so the answers are your own work.</p>' +
         '<button type="button" class="mist-go">Carry on</button>';
       card.querySelector(".mist-go").addEventListener("click", hide);
       document.body.appendChild(card);
@@ -2903,13 +2903,16 @@ function mbzStepWire(box, draw) {
     });
   });
   document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") show([main]); });
-  // leaving the page only matters if quiz parts are on screen (a screenshot could catch them)
-  function onScreen() {
-    return zones.filter(function (z) { var r = z.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-  }
-  function away() { var z = onScreen(); if (z.length) show(z); }
-  window.addEventListener("blur", away);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) away(); });
+  // Leaving the page (another tab or app, a screenshot tool, Google Lens) mists the whole page until a tap.
+  window.addEventListener("blur", function () { soft = false; show([main]); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { soft = false; show([main]); } });
+  // The mouse heading up off the page, towards the browser's own buttons (the three dots menu, the Lens
+  // button in the address bar), mists the page straight away. It clears by itself when the mouse comes back.
+  var soft = false;
+  document.addEventListener("mouseout", function (ev) {
+    if (!ev.relatedTarget && ev.clientY <= 4 && !misted.length) { soft = true; show([main]); }
+  });
+  document.addEventListener("mouseover", function () { if (soft) { soft = false; hide(); } });
   main.addEventListener("click", function (ev) { if (misted.length) { ev.preventDefault(); ev.stopPropagation(); hide(); } }, true);
   document.addEventListener("keydown", function (ev) { if (misted.length && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
 })();
