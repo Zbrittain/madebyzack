@@ -16,11 +16,11 @@
       ["Skin tone", "skin", "sw", P.skin], ["Eyes", "eyes", "tile", "eyes"], ["Mouth", "mouth", "tile", "mouth"],
       ["Hair style", "hair", "tile", "head"], ["Hair colour", "hairC", "sw", P.hairC],
       ["Glasses", "glasses", "tile", "eyes"], ["Extras (pick any)", "feat", "multi", "head"]] },
-    { k: "body", name: "Body", intro: "Your clothes. Every colour goes with every other, so you can't get it wrong.", view: "full", groups: [
-      ["Ready-made outfits", "outfit", "outfit", "body"], ["Top", "top", "tile", "body"], ["Top colour", "topC", "sw", P.topC], ["Bottoms", "bottom", "tile", "legs"], ["Bottoms colour", "botC", "sw", P.botC],
-      ["Shoes", "shoes", "tile", "legs"], ["Shoe colour", "shoeC", "sw", P.shoeC]] },
+    { k: "body", name: "Body", intro: "Your clothes. Each design comes in set colours that go together.", view: "full", groups: [
+      ["Ready-made outfits", "outfit", "outfit", "body"], ["Top", "top", "tile", "body"], ["Bottoms", "bottom", "tile", "legs"],
+      ["Shoes", "shoes", "tile", "legs"]] },
     { k: "acc", name: "Accessories", intro: "Hats, gadgets and pets you own. Get more in the Extras shop below.", view: "full", groups: [
-      ["Hats and head coverings", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Pet", "pet", "tile", "pet"], ["Accessory colour (hats, head coverings, gadgets)", "accC", "sw", P.accC]] }
+      ["Hats and head coverings", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Pet", "pet", "tile", "pet"]] }
   ];
   // Paid items live in the Extras shop until they are bought
   var SHOP = [["Clothes", "top", "body"], ["Hats", "hat", "head"], ["Gadgets", "gadget", "head"], ["Pets", "pet", "pet"]];
@@ -28,17 +28,23 @@
   function inSteps(key, it) { return it[3] === "staff" ? isTeacher() : !(it[2] > 0) || owns(key, it[0]); }
   // Ready-made outfits: only shown when you own every part
   var OUTFITS = [
-    ["School day", { top: "shirt", topC: 1, bottom: "trousers", botC: 1, shoes: "school", shoeC: 1 }],
-    ["PE kit", { top: "tee", topC: 3, bottom: "shorts", botC: 0, shoes: "trainers", shoeC: 0 }],
-    ["Cosy", { top: "hoodie", topC: 6, bottom: "trousers", botC: 2, shoes: "trainers", shoeC: 0 }],
-    ["Smart", { top: "blazer", topC: 1, bottom: "skirt", botC: 1, shoes: "school", shoeC: 1 }],
-    ["Weekend", { top: "jacket", topC: 5, bottom: "trousers", botC: 2, shoes: "boots", shoeC: 1 }],
-    ["Stripes", { top: "stripy", topC: 2, bottom: "shorts", botC: 3, shoes: "trainers", shoeC: 2 }],
-    ["Footballer", { top: "football", topC: 5, bottom: "shorts", botC: 1, shoes: "trainers", shoeC: 1 }],
-    ["Scientist", { top: "lab", topC: 0, bottom: "trousers", botC: 1, shoes: "school", shoeC: 1 }],
-    ["Superhero", { top: "cape", topC: 1, bottom: "trousers", botC: 1, shoes: "boots", shoeC: 2 }],
-    ["Boss mode", { top: "boss", topC: 6, bottom: "boss", botC: 1, shoes: "gold", shoeC: 1, hat: "boss", gadget: "goldshades", pet: "goose" }]
+    ["School day", { top: "shirt", bottom: "trousers", shoes: "school" }],
+    ["PE kit", { top: "tee", bottom: "shorts", shoes: "trainers" }],
+    ["Cosy", { top: "hoodie_purple", bottom: "joggers", shoes: "trainers" }],
+    ["Smart", { top: "blazer", bottom: "skirt", shoes: "school" }],
+    ["Weekend", { top: "jacket", bottom: "jeans", shoes: "boots" }],
+    ["Sporty", { top: "rugby", bottom: "shorts", shoes: "hightops" }],
+    ["Stripes", { top: "stripy_coral", bottom: "shorts_denim", shoes: "trainers_red" }],
+    ["Casual", { top: "polo_navy", bottom: "cargo", shoes: "trainers_black" }],
+    ["Rainy day", { top: "jacket_navy", bottom: "jeans", shoes: "wellies" }],
+    ["Footballer", { top: "football", bottom: "shorts", shoes: "trainers" }],
+    ["Scientist", { top: "lab", bottom: "trousers_grey", shoes: "school" }],
+    ["Explorer", { top: "puffer", bottom: "cargo", shoes: "boots" }],
+    ["Superhero", { top: "cape", bottom: "trousers", shoes: "boots_black" }],
+    ["Astronaut", { top: "space", bottom: "trousers_grey", shoes: "boots_black" }],
+    ["Boss mode", { top: "boss", bottom: "boss", shoes: "gold", hat: "boss", gadget: "goldshades", pet: "goose" }]
   ];
+
   function outfitOwned(o) { return Object.keys(o).every(function (k) { return typeof o[k] === "number" || owns(k, o[k]); }); }
   function outfitOn(o) { return Object.keys(o).every(function (k) { return look[k] === o[k]; }); }
   var FEATS = { freckles: "Freckles", cheeks: "Rosy cheeks", aid: "Hearing aid" };
