@@ -1374,7 +1374,7 @@
        "overview": "What utility software is"
       },
       {
-       "shared": "networks/encryption"
+       "shared": "networks/encryption", "overview": "Three utilities"
       },
       {
        "slug": "defragmentation",
@@ -1390,7 +1390,7 @@
        "overview": "How defragmentation works"
       },
       {
-       "shared": "memory-and-storage/lossless-compression"
+       "shared": "memory-and-storage/lossless-compression", "overview": "Three utilities"
       }
      ],
      "summary": "Encryption, defragmentation and compression tools."

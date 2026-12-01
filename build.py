@@ -330,13 +330,14 @@ def before_chips(c, topic_id, here):
     return '<p class="needs"><span>Before this:</span> ' + "".join(chips_) + "</p>"
 
 
-def section_extras(sid, keys):
+def section_extras(sid, keys, shared=()):
     """Key points and key words for the small pages under one section (shown openly),
-    plus that section's exam questions, which go together at the end of the page."""
-    if not keys:
+    plus that section's exam questions, which go together at the end of the page.
+    `shared` ideas belong to another page: their key points show here, their questions don't."""
+    if not keys and not shared:
         return "", []
     kp, kw, qs, seen = [], [], [], set()
-    for k in keys:
+    for k in list(keys) + [x for x in shared if x not in keys]:
         t, st, c = where[k]
         d = CONCEPTS.get(k, {})
         custom = os.path.join(PAGES, t["id"], c["slug"] + ".html")
@@ -346,12 +347,16 @@ def section_extras(sid, keys):
             inner = (d.get("vp") or '<ul class="keypoints">' + "".join(f"<li>{p}</li>" for p in d["p"]) + "</ul>") + d.get("x", "") + d.get("check", "")
         else:
             inner = f'<p class="muted">{e(c.get("note") or "Coming soon")}.</p>'
-        kp.append(f'<div class="kpc" id="c-{c["slug"]}"><h3>{e(c["title"])}</h3>{before_chips(c, t["id"], st["code"])}{inner}</div>')
+        if k not in keys:
+            kp.append(f'<div class="kpc"><h3>{e(c["title"])}</h3><p class="needs"><span>Taught in more depth on:</span> <a href="{url(k)}"><span class="nc">{e(st["code"])}</span>{e(PLAIN[st["code"]])}</a></p>{inner}</div>')
+        else:
+            kp.append(f'<div class="kpc" id="c-{c["slug"]}"><h3>{e(c["title"])}</h3>{before_chips(c, t["id"], st["code"])}{inner}</div>')
         for a, b in d.get("k", []):
             if a.lower() not in seen:
                 seen.add(a.lower())
                 kw.append((a, b))
-        qs += d.get("q", [])
+        if k in keys:
+            qs += d.get("q", [])
     words = ""
     if kw:
         cards = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{b}</span></button>' for a, b in kw)
@@ -651,6 +656,20 @@ def build_subtopic(i, t, st):
     by_sec = {}
     for k in owned:
         by_sec.setdefault(section_of(k), []).append(k)
+    # shared ideas taught on another page (e.g. cache, encryption): show their key points in the matching
+    # section here too, so every section has its key points. Their exam questions stay on their own page.
+    shared_sec = {}
+    for c in st["concepts"]:
+        k = c.get("shared")
+        if not k or k not in where:
+            continue
+        if c.get("overview") and slugify(c["overview"]) in dict(secs):
+            shared_sec.setdefault(slugify(c["overview"]), []).append(k)
+            continue
+        words = set(re.findall(r"[a-z]{4,}", where[k][2]["title"].lower()))
+        best = max(secs, key=lambda s: len(words & set(re.findall(r"[a-z]{4,}", s[1].lower()))), default=None)
+        if best and words & set(re.findall(r"[a-z]{4,}", best[1].lower())):
+            shared_sec.setdefault(best[0], []).append(k)
     # each section's key points and key words go just before the section ends; its exam questions go to the end
     parts = re.split(r'(<section class="ov" id="[^"]+">)', content)
     out, groups = [parts[0]], []
@@ -659,7 +678,7 @@ def build_subtopic(i, t, st):
         sid = re.search(r'id="([^"]+)"', parts[j]).group(1)
         body = parts[j + 1]
         cut = body.rfind("</section>")
-        more, qs = section_extras(sid, by_sec.get(sid, []))
+        more, qs = section_extras(sid, by_sec.get(sid, []), shared_sec.get(sid, []))
         out.append(parts[j] + body[:cut] + more + body[cut:])
         if qs:
             groups.append((names.get(sid, ""), qs))
