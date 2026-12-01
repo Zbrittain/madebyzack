@@ -1497,23 +1497,43 @@
         ],
         [
           "Y7.2",
-          "Input and output devices"
-        ],
-        [
-          "Y7.3",
-          "Staying safe online"
-        ],
-        [
-          "Y7.4",
-          "Algorithms and flowcharts"
-        ],
-        [
-          "Y7.5",
           "Software and operating systems"
         ],
         [
+          "Y7.3",
+          "Networks and the internet"
+        ],
+        [
+          "Y7.4",
+          "Online safety"
+        ],
+        [
+          "Y7.5",
+          "Cyber security"
+        ],
+        [
           "Y7.6",
-          "Search engines and the web"
+          "Data and binary"
+        ],
+        [
+          "Y7.7",
+          "Algorithms"
+        ],
+        [
+          "Y7.8",
+          "Programming"
+        ],
+        [
+          "Y7.9",
+          "Web pages and HTML"
+        ],
+        [
+          "Y7.10",
+          "Spreadsheets and databases"
+        ],
+        [
+          "Y7.11",
+          "Technology and society"
         ]
       ]
     },
@@ -1523,27 +1543,47 @@
       "subs": [
         [
           "Y8.1",
-          "Binary, images and sound"
+          "Computer hardware"
         ],
         [
           "Y8.2",
-          "Networks and the internet"
+          "Software and operating systems"
         ],
         [
           "Y8.3",
-          "Programming: Scratch and Python"
+          "Networks and the internet"
         ],
         [
           "Y8.4",
-          "Spreadsheets, databases and HTML"
+          "Online safety"
         ],
         [
           "Y8.5",
-          "Units of data, hex and text"
+          "Cyber security"
         ],
         [
           "Y8.6",
-          "Searching and sorting"
+          "Data and binary"
+        ],
+        [
+          "Y8.7",
+          "Algorithms"
+        ],
+        [
+          "Y8.8",
+          "Programming"
+        ],
+        [
+          "Y8.9",
+          "Web pages and HTML"
+        ],
+        [
+          "Y8.10",
+          "Spreadsheets and databases"
+        ],
+        [
+          "Y8.11",
+          "Technology and society"
         ]
       ]
     },
@@ -1553,27 +1593,47 @@
       "subs": [
         [
           "Y9.1",
-          "Malware and cyber security"
+          "Computer hardware"
         ],
         [
           "Y9.2",
-          "Logic gates and inside the CPU"
+          "Software and operating systems"
         ],
         [
           "Y9.3",
-          "AI and the impact of technology"
+          "Networks and the internet"
         ],
         [
           "Y9.4",
-          "Python: lists and procedures"
+          "Online safety"
         ],
         [
           "Y9.5",
-          "Phishing, footprints and cyberbullying"
+          "Cyber security"
         ],
         [
           "Y9.6",
-          "Building web pages (HTML)"
+          "Data and binary"
+        ],
+        [
+          "Y9.7",
+          "Algorithms"
+        ],
+        [
+          "Y9.8",
+          "Programming"
+        ],
+        [
+          "Y9.9",
+          "Web pages and HTML"
+        ],
+        [
+          "Y9.10",
+          "Spreadsheets and databases"
+        ],
+        [
+          "Y9.11",
+          "Technology and society"
         ]
       ]
     }
@@ -1598,110 +1658,6 @@
       "An output device that shows pictures from the computer."
     ],
     [
-      "CPU",
-      "processor|central processing unit|chip",
-      "A square chip with little pins all round the edge.",
-      "The brain of the computer: it runs the instructions."
-    ],
-    [
-      "motherboard",
-      "main board|circuit board",
-      "A flat green board covered in chips and lines.",
-      "The main board that joins all the parts of a computer together."
-    ],
-    [
-      "RAM",
-      "memory|ram stick",
-      "A ram (the animal) or a long thin memory stick.",
-      "Memory that holds the programs and files you're using right now."
-    ],
-    [
-      "hard drive",
-      "hard disk|hdd|ssd",
-      "A box with a spinning disc inside.",
-      "Storage that keeps your files when the computer is off."
-    ],
-    [
-      "fan",
-      "cooling fan",
-      "A round fan with blades and wind lines.",
-      "Keeps the computer cool so it doesn't overheat."
-    ],
-    [
-      "power supply",
-      "psu|power",
-      "A box with a plug and a lightning bolt.",
-      "Turns mains electricity into the power the computer needs."
-    ],
-    [
-      "plug",
-      "power plug|socket",
-      "A plug with three pins going into a wall socket.",
-      "Connects a device to mains electricity."
-    ],
-    [
-      "USB stick",
-      "usb|memory stick|flash drive|pen drive",
-      "A small stick with a metal plug on the end.",
-      "A small portable storage device."
-    ],
-    [
-      "tablet",
-      "ipad",
-      "A flat screen with no keyboard, and a finger touching it.",
-      "A portable computer you control with a touchscreen."
-    ],
-    [
-      "smartphone",
-      "phone|mobile|mobile phone",
-      "A phone with a big screen and app squares on it.",
-      "A pocket computer that can also make calls."
-    ],
-    [
-      "games console",
-      "console|xbox|playstation|switch",
-      "A box with a controller plugged in.",
-      "A computer made for playing games on a TV."
-    ],
-    [
-      "server",
-      "servers",
-      "A tall cabinet with blinking lights and lots of laptops linked to it.",
-      "A powerful computer that gives files or websites to other computers."
-    ],
-    [
-      "battery",
-      "batteries",
-      "A battery with + and - and a charge bar.",
-      "Stores electricity so a device works without a plug."
-    ],
-    [
-      "graphics card",
-      "gpu|video card",
-      "A card with a big fan on it, sending a picture to a screen.",
-      "Makes the pictures you see on the screen, fast enough for games."
-    ],
-    [
-      "smartwatch",
-      "smart watch|watch",
-      "A watch with a tiny screen showing a heart.",
-      "A small computer you wear on your wrist."
-    ],
-    [
-      "cable",
-      "wire|lead",
-      "A long wiggly wire with a plug on each end.",
-      "Connects devices so they can share power or data."
-    ],
-    [
-      "webcam",
-      "web cam|camera",
-      "A little camera clipped on top of a screen.",
-      "A camera that sends video into the computer."
-    ]
-  ],
-  "Y7.2": [
-    [
       "keyboard",
       "keyboards",
       "Rows of small square keys.",
@@ -1712,36 +1668,6 @@
       "mice|computer mouse",
       "A computer mouse with its cable like a tail.",
       "An input device for pointing and clicking."
-    ],
-    [
-      "microphone",
-      "mic|microphones",
-      "A microphone on a stand with sound lines going in.",
-      "An input device that records sound."
-    ],
-    [
-      "scanner",
-      "scanners",
-      "A flat box with a light bar moving across a page.",
-      "An input device that turns paper into a picture on the computer."
-    ],
-    [
-      "joystick",
-      "joy stick",
-      "A stick on a base with a red button on top.",
-      "An input device for moving in games or flying drones."
-    ],
-    [
-      "games controller",
-      "controller|gamepad|game pad",
-      "A controller with two handles and buttons.",
-      "An input device for playing games."
-    ],
-    [
-      "touchscreen",
-      "touch screen",
-      "A finger tapping a screen.",
-      "Both input and output: you touch it and it shows you things."
     ],
     [
       "printer",
@@ -1762,1165 +1688,79 @@
       "An output device for sound only you can hear."
     ],
     [
+      "microphone",
+      "mic|microphones",
+      "A microphone on a stand with sound lines going in.",
+      "An input device that records sound."
+    ],
+    [
+      "webcam",
+      "web cam|camera",
+      "A little camera clipped on top of a screen.",
+      "A camera that sends video into the computer."
+    ],
+    [
+      "tablet",
+      "ipad",
+      "A flat screen with no keyboard, and a finger touching it.",
+      "A portable computer you control with a touchscreen."
+    ],
+    [
+      "smartphone",
+      "phone|mobile|mobile phone",
+      "A phone with a big screen and app squares on it.",
+      "A pocket computer that can also make calls."
+    ],
+    [
+      "games console",
+      "console|xbox|playstation|switch",
+      "A box with a controller plugged in.",
+      "A computer made for playing games on a TV."
+    ],
+    [
+      "USB stick",
+      "usb|memory stick|flash drive|pen drive",
+      "A small stick with a metal plug on the end.",
+      "A small portable storage device."
+    ],
+    [
+      "plug",
+      "power plug|socket",
+      "A plug with three pins going into a wall socket.",
+      "Connects a device to mains electricity."
+    ],
+    [
+      "battery",
+      "batteries",
+      "A battery with + and - and a charge bar.",
+      "Stores electricity so a device works without a plug."
+    ],
+    [
+      "cable",
+      "wire|lead",
+      "A long wiggly wire with a plug on each end.",
+      "Connects devices so they can share power or data."
+    ],
+    [
+      "touchscreen",
+      "touch screen",
+      "A finger tapping a screen.",
+      "Both input and output: you touch it and it shows you things."
+    ],
+    [
       "projector",
       "projectors",
       "A box shining a beam of light onto a big screen.",
       "An output device that shows a big picture on a wall."
     ],
     [
-      "barcode scanner",
-      "barcode reader|barcode",
-      "Black stripes with a red laser line across them.",
-      "An input device that reads barcodes at the shop till."
-    ],
-    [
-      "3D printer",
-      "3d printer|3d printing",
-      "A machine building a small object layer by layer.",
-      "An output device that makes real objects from a design."
-    ],
-    [
-      "VR headset",
-      "virtual reality headset|vr|virtual reality",
-      "Goggles strapped to someone's face.",
-      "Shows a 3D world all around you."
-    ],
-    [
-      "graphics tablet",
-      "drawing tablet|pen tablet",
-      "A flat pad with a pen drawing on it.",
-      "An input device for drawing on the computer."
-    ],
-    [
-      "sensor",
-      "sensors",
-      "A small box with lines sensing heat or light.",
-      "An input device that measures the world, like light or temperature."
-    ],
-    [
-      "thermometer",
-      "temperature sensor",
-      "A thermometer with the red line going up.",
-      "Measures temperature: a sensor gives this as input to a computer."
-    ],
-    [
-      "traffic lights",
-      "traffic light",
-      "Red, amber and green lights in a tall box.",
-      "Output lights controlled by a computer."
-    ],
-    [
-      "robot arm",
-      "robotic arm",
-      "A metal arm with joints and a gripper.",
-      "An output: a computer moves it, like in a car factory."
-    ],
-    [
-      "braille keyboard",
-      "braille",
-      "A keyboard with raised dots on the keys.",
-      "An input device for people who are blind or partly sighted."
+      "games controller",
+      "controller|gamepad|game pad",
+      "A controller with two handles and buttons.",
+      "An input device for playing games."
     ]
   ],
-  "Y7.3": [
-    [
-      "password",
-      "passwords",
-      "A login box with stars where the letters go.",
-      "A secret that proves who you are. Make it long and hard to guess."
-    ],
-    [
-      "padlock",
-      "lock",
-      "A closed padlock.",
-      "Shows a website is secure, or that something is locked away."
-    ],
-    [
-      "cyberbullying",
-      "cyber bullying|bullying",
-      "A sad face behind a phone full of angry messages.",
-      "Being nasty to someone online. Tell a trusted adult."
-    ],
-    [
-      "stranger",
-      "strangers|stranger danger",
-      "A person in a hat and sunglasses behind a screen.",
-      "Someone you only know online may not be who they say they are."
-    ],
-    [
-      "privacy",
-      "private|privacy settings",
-      "A curtain closed over a window.",
-      "Keeping your personal information to yourself."
-    ],
-    [
-      "digital footprint",
-      "footprint",
-      "A footprint made of photos and messages.",
-      "The trail of everything you post and do online."
-    ],
-    [
-      "screen time",
-      "screentime",
-      "A clock on top of a phone.",
-      "How long you spend on screens. Breaks are good!"
-    ],
-    [
-      "block",
-      "block button",
-      "A hand held up saying stop, next to a profile.",
-      "Stops someone from contacting you."
-    ],
-    [
-      "report",
-      "report button",
-      "A flag being raised next to a message.",
-      "Tells the website or app about something that's not OK."
-    ],
-    [
-      "selfie",
-      "selfies",
-      "Someone holding a phone up to take their own photo.",
-      "A photo of yourself. Think before you post it."
-    ],
-    [
-      "chat",
-      "chat message|messaging|message",
-      "Two speech bubbles on a phone.",
-      "Talking to people with messages online."
-    ],
-    [
-      "fake news",
-      "misinformation|false news",
-      "A newspaper with a big X or a Pinocchio nose.",
-      "Stories online that aren't true. Check before you share."
-    ],
-    [
-      "social media",
-      "socials",
-      "Phone with hearts, likes and comments floating up.",
-      "Apps for sharing posts and messages with others."
-    ],
-    [
-      "profile picture",
-      "profile pic|avatar|pfp",
-      "A face inside a circle on a page.",
-      "The picture people see for your account. A cartoon is safer than a real photo."
-    ],
-    [
-      "location",
-      "location pin|gps|map pin",
-      "A map pin on a map.",
-      "Where you are. Turn off location sharing to stay safe."
-    ],
-    [
-      "trusted adult",
-      "adult|parent|teacher",
-      "A child talking to a grown-up, with a heart.",
-      "Someone you can tell if anything online worries you."
-    ],
-    [
-      "spam",
-      "junk mail",
-      "A tin of spam, or lots of envelopes in a bin.",
-      "Unwanted messages sent to lots of people."
-    ],
-    [
-      "pop-up",
-      "popup|pop up|advert",
-      "A box jumping out of a screen with an X button.",
-      "A window that appears by itself. Don't click if you're not sure."
-    ],
-    [
-      "age rating",
-      "pegi|age limit",
-      "A box with 12 or 18 in a coloured square.",
-      "Tells you who a game, film or app is suitable for."
-    ],
-    [
-      "virus",
-      "computer virus",
-      "A spiky germ on a computer screen.",
-      "A harmful program that spreads between files."
-    ]
-  ],
-  "Y7.4": [
-    [
-      "algorithm",
-      "algorithms|recipe",
-      "A list of steps, like a recipe card.",
-      "A set of steps to solve a problem."
-    ],
-    [
-      "flowchart",
-      "flow chart|flow diagram",
-      "Boxes and diamonds joined by arrows.",
-      "A diagram that shows the steps of an algorithm."
-    ],
-    [
-      "start",
-      "start stop|terminator|stop",
-      "A rounded oval with an arrow coming out.",
-      "The start and stop shape in a flowchart."
-    ],
-    [
-      "decision",
-      "decision box|diamond",
-      "A diamond with YES and NO arrows.",
-      "The flowchart shape where the path splits."
-    ],
-    [
-      "process",
-      "process box|rectangle",
-      "A plain rectangle box in a flowchart.",
-      "A flowchart box for one step of work."
-    ],
-    [
-      "input",
-      "input box|parallelogram|output",
-      "A slanted box with an arrow going in.",
-      "The flowchart shape for putting data in or out."
-    ],
-    [
-      "arrow",
-      "arrows",
-      "An arrow pointing from one box to the next.",
-      "Shows which step comes next in a flowchart."
-    ],
-    [
-      "loop",
-      "loops|repeat|iteration",
-      "An arrow going round in a circle.",
-      "Repeating steps again and again."
-    ],
-    [
-      "sequence",
-      "order|steps",
-      "Boxes labelled 1, 2, 3 in a line.",
-      "Doing steps one after another, in the right order."
-    ],
-    [
-      "sorting",
-      "sort|sorting algorithm",
-      "Bars of different heights being put in order.",
-      "Putting things in order, like smallest to biggest."
-    ],
-    [
-      "searching",
-      "search|search algorithm",
-      "A magnifying glass over a row of boxes.",
-      "Looking through data to find something."
-    ],
-    [
-      "maze",
-      "labyrinth",
-      "A maze with a path drawn through it.",
-      "Algorithms can find the way through a maze step by step."
-    ],
-    [
-      "robot",
-      "robots",
-      "A boxy robot following arrows.",
-      "Robots follow algorithms exactly as they are written."
-    ],
-    [
-      "instructions",
-      "directions|steps",
-      "A numbered list on a clipboard.",
-      "Clear steps that tell someone or something what to do."
-    ],
-    [
-      "map",
-      "maps|abstraction",
-      "A simple map with just lines and dots.",
-      "Leaving out detail to show only what matters (abstraction)."
-    ],
-    [
-      "decomposition",
-      "decompose|breaking down",
-      "A big box being cut into smaller pieces.",
-      "Breaking a big problem into smaller ones."
-    ],
-    [
-      "pattern",
-      "patterns|pattern recognition",
-      "Repeating shapes: circle, square, circle, square.",
-      "Spotting things that repeat, to solve problems faster."
-    ],
-    [
-      "bug",
-      "bugs",
-      "An insect on a line of code.",
-      "A mistake in a program or algorithm."
-    ],
-    [
-      "debugging",
-      "debug|debugger",
-      "A magnifying glass looking at a bug.",
-      "Finding and fixing mistakes."
-    ],
-    [
-      "jam sandwich",
-      "sandwich",
-      "Two slices of bread with jam in the middle.",
-      "A classic task: writing exact steps to make a sandwich."
-    ]
-  ],
-  "Y8.1": [
-    [
-      "binary",
-      "base 2|binary number",
-      "Lots of 0s and 1s, like rain on a screen.",
-      "Base 2: computers store everything as 0s and 1s."
-    ],
-    [
-      "bit",
-      "bits|binary digit",
-      "One box with a 0 or 1 in it.",
-      "A single 0 or 1. The smallest unit of data."
-    ],
-    [
-      "nibble",
-      "nibbles",
-      "Someone taking a tiny bite, then 4 boxes.",
-      "4 bits."
-    ],
-    [
-      "byte",
-      "bytes|bite",
-      "A big bite out of a sandwich, then 8 boxes.",
-      "8 bits."
-    ],
-    [
-      "pixel",
-      "pixels",
-      "One tiny square in a big grid.",
-      "The smallest dot of colour in an image."
-    ],
-    [
-      "bitmap",
-      "bitmap image|raster",
-      "A grid of squares, some coloured in to make a smiley.",
-      "An image made of a grid of pixels."
-    ],
-    [
-      "vector",
-      "vector image|vector graphic",
-      "Smooth circles, squares and lines.",
-      "An image made of shapes that stays sharp at any size."
-    ],
-    [
-      "resolution",
-      "high resolution|low resolution",
-      "A blocky picture next to a sharp one.",
-      "How many pixels an image has."
-    ],
-    [
-      "sound wave",
-      "soundwave|wave",
-      "A wavy line coming out of a speaker.",
-      "Sound as a wave, which the computer samples to store."
-    ],
-    [
-      "sample",
-      "sampling|sample rate",
-      "A wavy line with dots placed along it.",
-      "Measuring a sound wave at regular moments."
-    ],
-    [
-      "compression",
-      "compress|compressed",
-      "A big box being squashed into a small one.",
-      "Making a file smaller."
-    ],
-    [
-      "zip file",
-      "zip|zipped",
-      "A folder with a jacket zip down the middle.",
-      "A compressed file."
-    ],
-    [
-      "music note",
-      "music|note|mp3",
-      "A music note with sound lines.",
-      "Music is stored as sound samples in files like MP3."
-    ],
-    [
-      "photo",
-      "photograph|jpeg|picture",
-      "A photo of a mountain with a corner peeling.",
-      "A bitmap image, often saved as a JPEG."
-    ],
-    [
-      "colour palette",
-      "palette|colour depth|colors|colours",
-      "A painter's palette with blobs of colour.",
-      "The colours an image can use. More bits means more colours."
-    ],
-    [
-      "switch",
-      "on off switch|light switch",
-      "A light switch, on and off.",
-      "On and off, like 1 and 0 in binary."
-    ],
-    [
-      "kilobyte",
-      "kb|kilobytes",
-      "A small pile of 1000 tiny bites.",
-      "About 1000 bytes."
-    ],
-    [
-      "file",
-      "files|document",
-      "A sheet of paper with a folded corner.",
-      "Data stored with a name, like a document or picture."
-    ],
-    [
-      "storage",
-      "save|saving",
-      "Boxes stacked up on shelves.",
-      "Keeping data so it isn't lost when the power goes off."
-    ],
-    [
-      "grid",
-      "grids",
-      "A big square split into little squares.",
-      "Bitmap images are stored as a grid of pixels."
-    ]
-  ],
-  "Y8.2": [
-    [
-      "router",
-      "routers",
-      "A box with antennas and arrows going out.",
-      "Sends data between networks, like your home and the internet."
-    ],
-    [
-      "server",
-      "servers|web server",
-      "A tall cabinet with blinking lights.",
-      "A computer that gives websites or files to others."
-    ],
-    [
-      "network cable",
-      "ethernet|ethernet cable|cable",
-      "A thick cable with a square clip plug.",
-      "Connects computers to a network with wires."
-    ],
-    [
-      "wifi",
-      "wi-fi|wireless",
-      "The curved wifi signal lines over a laptop.",
-      "Connecting to a network using radio waves."
-    ],
-    [
-      "cloud",
-      "the cloud|cloud storage",
-      "A fluffy cloud with files inside.",
-      "Storage on servers you reach over the internet."
-    ],
-    [
-      "internet",
-      "the internet|world wide web",
-      "A globe with lines joining computers around it.",
-      "A huge network joining networks all over the world."
-    ],
-    [
-      "website",
-      "web site|web page",
-      "A page with a heading, picture and buttons.",
-      "Pages on the World Wide Web, viewed in a browser."
-    ],
-    [
-      "web browser",
-      "browser|chrome|edge",
-      "A window with an address bar and back button.",
-      "The app you use to look at websites."
-    ],
-    [
-      "email",
-      "e-mail|emails",
-      "An envelope with an @ sign.",
-      "A message sent over the internet."
-    ],
-    [
-      "packet",
-      "packets|data packet",
-      "An envelope split into numbered pieces.",
-      "A small piece of data sent across a network."
-    ],
-    [
-      "satellite",
-      "satellites",
-      "A satellite with solar panels above the Earth.",
-      "Sends signals, like internet and TV, around the world."
-    ],
-    [
-      "phone mast",
-      "mast|tower|4g|5g",
-      "A tall tower with signal lines.",
-      "Sends mobile data and calls to phones."
-    ],
-    [
-      "Bluetooth",
-      "bluetooth",
-      "A blue tooth! Then headphones and a phone.",
-      "Short range wireless for nearby devices."
-    ],
-    [
-      "search engine",
-      "google|search",
-      "A big magnifying glass over a search bar.",
-      "A website that finds other web pages for you."
-    ],
-    [
-      "hyperlink",
-      "link|links",
-      "Underlined words with a chain link.",
-      "Click it to go to another page."
-    ],
-    [
-      "download",
-      "downloading",
-      "A cloud with an arrow pointing down to a laptop.",
-      "Copying a file from the internet onto your device."
-    ],
-    [
-      "upload",
-      "uploading",
-      "A laptop with an arrow going up to a cloud.",
-      "Sending a file from your device to the internet."
-    ],
-    [
-      "streaming",
-      "stream|video streaming",
-      "A play button with a stream of water.",
-      "Watching or listening while it arrives over the internet."
-    ],
-    [
-      "star network",
-      "star|star topology",
-      "One box in the middle with lines out to computers like a star.",
-      "Every computer connects to one central device."
-    ],
-    [
-      "data centre",
-      "data center",
-      "A huge building full of server racks.",
-      "A building full of servers that run the internet and the cloud."
-    ]
-  ],
-  "Y8.3": [
-    [
-      "sprite",
-      "sprites|scratch cat",
-      "A cartoon cat character.",
-      "A character in Scratch that you give code to."
-    ],
-    [
-      "stage",
-      "backdrop",
-      "A theatre stage with curtains.",
-      "The area in Scratch where sprites move about."
-    ],
-    [
-      "green flag",
-      "flag",
-      "A green flag on a pole.",
-      "Click it to start a Scratch program."
-    ],
-    [
-      "code blocks",
-      "blocks|block",
-      "Jigsaw-like blocks snapping together.",
-      "Scratch code is made from blocks that snap together."
-    ],
-    [
-      "loop",
-      "loops|repeat|iteration",
-      "A block shaped like a C wrapped around other blocks.",
-      "Code that repeats."
-    ],
-    [
-      "forever",
-      "forever loop",
-      "An infinity sign around a block.",
-      "A loop that never stops."
-    ],
-    [
-      "if",
-      "if statement|selection|if else",
-      "A path splitting into two at a fork.",
-      "Choosing what to do depending on a condition."
-    ],
-    [
-      "variable",
-      "variables",
-      "A box with a label and a number inside.",
-      "A named place that stores a value which can change."
-    ],
-    [
-      "Python",
-      "python",
-      "A snake curled around a laptop.",
-      "A text programming language."
-    ],
-    [
-      "bug",
-      "bugs",
-      "An insect on lines of code.",
-      "A mistake in your code."
-    ],
-    [
-      "debugging",
-      "debug",
-      "A net catching a bug.",
-      "Finding and fixing mistakes in code."
-    ],
-    [
-      "costume",
-      "costumes",
-      "A sprite wearing different outfits.",
-      "Different looks a Scratch sprite can switch between."
-    ],
-    [
-      "broadcast",
-      "message|broadcast message",
-      "A megaphone with sound lines.",
-      "Sends a message to other sprites in Scratch."
-    ],
-    [
-      "event",
-      "events|when clicked",
-      "A mouse click with a burst of stars.",
-      "Something that starts code, like a click or key press."
-    ],
-    [
-      "random",
-      "random number|dice",
-      "A dice with a question mark.",
-      "A number picked by chance."
-    ],
-    [
-      "function",
-      "functions|procedure|subroutine",
-      "A machine: something goes in, something comes out.",
-      "A named block of code you can use again."
-    ],
-    [
-      "list",
-      "lists|array",
-      "A shopping list with numbered items.",
-      "Stores lots of values under one name."
-    ],
-    [
-      "sequence",
-      "order",
-      "Blocks stacked 1, 2, 3 going down.",
-      "Code runs in order from top to bottom."
-    ],
-    [
-      "input",
-      "ask|input box",
-      "A keyboard with an arrow going into a computer.",
-      "Getting data from the user."
-    ],
-    [
-      "indentation",
-      "indent|indents",
-      "Lines of text, some pushed in to the right.",
-      "Spaces in Python that show which code is inside a loop or if."
-    ]
-  ],
-  "Y8.4": [
-    [
-      "spreadsheet",
-      "excel|sheets|google sheets",
-      "A big grid with letters along the top and numbers down the side.",
-      "A grid of cells for numbers and calculations."
-    ],
-    [
-      "cell",
-      "cells",
-      "One box in a grid highlighted.",
-      "One box in a spreadsheet, like B3."
-    ],
-    [
-      "column",
-      "columns",
-      "One tall line of boxes going down.",
-      "Cells going up and down, named with letters."
-    ],
-    [
-      "row",
-      "rows",
-      "One long line of boxes going across.",
-      "Cells going across, named with numbers."
-    ],
-    [
-      "formula",
-      "formulas|formulae|sum",
-      "A box with = and a plus sign.",
-      "A calculation in a spreadsheet, starting with =."
-    ],
-    [
-      "bar chart",
-      "bar graph",
-      "Bars of different heights.",
-      "A chart that compares amounts."
-    ],
-    [
-      "pie chart",
-      "pie",
-      "A circle cut into slices.",
-      "A chart that shows parts of a whole."
-    ],
-    [
-      "line graph",
-      "line chart|graph",
-      "A line going up and down on axes.",
-      "A graph that shows change over time."
-    ],
-    [
-      "database",
-      "databases",
-      "A cylinder like a tin can with a table inside.",
-      "An organised store of records."
-    ],
-    [
-      "table",
-      "tables",
-      "A grid with headings across the top.",
-      "Where a database keeps its records."
-    ],
-    [
-      "record",
-      "records",
-      "One row of a table highlighted.",
-      "All the data about one thing, like one pupil."
-    ],
-    [
-      "field",
-      "fields",
-      "One column of a table highlighted.",
-      "One piece of data in each record, like Name or Age."
-    ],
-    [
-      "query",
-      "search|queries",
-      "A magnifying glass over a table.",
-      "A search of a database for matching records."
-    ],
-    [
-      "HTML",
-      "html code",
-      "Angle brackets with code inside.",
-      "The code used to make web pages."
-    ],
-    [
-      "web page",
-      "webpage|website",
-      "A browser window with a heading and picture.",
-      "A page made with HTML."
-    ],
-    [
-      "tag",
-      "tags|html tag",
-      "Two angle brackets like < and >.",
-      "HTML uses tags to mark headings, pictures and links."
-    ],
-    [
-      "heading",
-      "headings|title",
-      "A big bold line at the top of a page.",
-      "A title on a page, made with an h1 tag."
-    ],
-    [
-      "image",
-      "picture|img",
-      "A picture of a mountain in a frame.",
-      "A picture on a web page."
-    ],
-    [
-      "button",
-      "buttons",
-      "A rounded box being pressed by a finger.",
-      "Something you click on a web page or app."
-    ],
-    [
-      "menu",
-      "menus|nav bar|navigation",
-      "Three lines (a burger menu) or a row of links.",
-      "Links that help you move around a website."
-    ]
-  ],
-  "Y9.1": [
-    [
-      "virus",
-      "computer virus|viruses",
-      "A spiky germ on a computer screen.",
-      "Malware that attaches to files and spreads when they're opened."
-    ],
-    [
-      "worm",
-      "worms",
-      "A worm wriggling from one computer to the next.",
-      "Malware that spreads across networks on its own."
-    ],
-    [
-      "trojan horse",
-      "trojan",
-      "A big wooden horse with a laptop inside.",
-      "Malware hidden in something that looks useful."
-    ],
-    [
-      "ransomware",
-      "ransom",
-      "A locked computer with a money bag.",
-      "Malware that locks files and demands money."
-    ],
-    [
-      "spyware",
-      "keylogger",
-      "A spy with sunglasses watching someone type.",
-      "Malware that secretly records what you do."
-    ],
-    [
-      "adware",
-      "adverts|ads",
-      "A screen covered in adverts.",
-      "Malware that fills your screen with adverts."
-    ],
-    [
-      "phishing",
-      "fishing|phishing email",
-      "A fishing hook with an email on it.",
-      "A fake message that tricks you into giving away details."
-    ],
-    [
-      "hacker",
-      "hackers|hacking",
-      "Someone in a hoodie at a laptop.",
-      "Someone who gets into computers without permission."
-    ],
-    [
-      "firewall",
-      "fire wall|firewalls",
-      "A brick wall with flames.",
-      "Blocks unwanted traffic in and out of a network."
-    ],
-    [
-      "anti-malware",
-      "antivirus|anti virus|anti malware",
-      "A shield in front of a computer with a squashed bug.",
-      "Software that finds and removes malware."
-    ],
-    [
-      "encryption",
-      "encrypt|encrypted",
-      "A letter going into a locked box and coming out as squiggles.",
-      "Scrambling data so only someone with the key can read it."
-    ],
-    [
-      "two-factor authentication",
-      "2fa|two factor|two step verification",
-      "A password box plus a phone showing a code.",
-      "Logging in needs a second check, like a code on your phone."
-    ],
-    [
-      "shoulder surfing",
-      "shouldersurfing",
-      "Someone peeking over a shoulder at a PIN.",
-      "Watching someone type a password or PIN."
-    ],
-    [
-      "brute force attack",
-      "brute force",
-      "A big hammer smashing a padlock.",
-      "Trying every password until one works."
-    ],
-    [
-      "backup",
-      "back up|backups",
-      "A file with an arrow to a copy in a safe.",
-      "A copy of data in case the original is lost."
-    ],
-    [
-      "update",
-      "updates|software update",
-      "A circular arrow over an app.",
-      "Fixes security holes in software."
-    ],
-    [
-      "CAPTCHA",
-      "captcha|i am not a robot",
-      "A tick box saying 'I'm not a robot', with traffic lights.",
-      "A test to check you're a human, not a bot."
-    ],
-    [
-      "fingerprint scanner",
-      "fingerprint|biometrics",
-      "A fingerprint on a phone.",
-      "Logging in with part of your body."
-    ],
-    [
-      "hoodie hacker",
-      "cyber criminal|criminal",
-      "A masked figure with a bag marked $.",
-      "Someone who commits crime using computers."
-    ],
-    [
-      "SQL injection",
-      "sql|sqli",
-      "A syringe injecting code into a database.",
-      "Typing code into a box to attack a database."
-    ]
-  ],
-  "Y9.2": [
-    [
-      "AND gate",
-      "and",
-      "A D shape with two lines in and one out.",
-      "Outputs 1 only if both inputs are 1."
-    ],
-    [
-      "OR gate",
-      "or",
-      "A curved shield shape with two lines in and one out.",
-      "Outputs 1 if either input is 1."
-    ],
-    [
-      "NOT gate",
-      "not|inverter",
-      "A triangle with a small circle on the point.",
-      "Flips the input: 1 becomes 0, 0 becomes 1."
-    ],
-    [
-      "truth table",
-      "truth tables",
-      "A grid of 0s and 1s.",
-      "Shows the output for every possible input."
-    ],
-    [
-      "circuit",
-      "circuits|electric circuit",
-      "A battery, wires and a bulb in a loop.",
-      "A loop that electricity flows around."
-    ],
-    [
-      "switch",
-      "switches|light switch",
-      "A switch, open and closed.",
-      "Turns a circuit on (1) or off (0)."
-    ],
-    [
-      "light bulb",
-      "bulb|lamp",
-      "A light bulb shining.",
-      "An output that is on (1) or off (0)."
-    ],
-    [
-      "battery",
-      "batteries",
-      "A battery with + and -.",
-      "Gives a circuit electricity."
-    ],
-    [
-      "transistor",
-      "transistors",
-      "A tiny part with three legs.",
-      "A tiny switch. CPUs have billions."
-    ],
-    [
-      "CPU",
-      "processor|central processing unit",
-      "A square chip with pins.",
-      "Fetches, decodes and runs instructions."
-    ],
-    [
-      "fetch decode execute",
-      "fetch execute cycle|fde",
-      "Three boxes in a circle with arrows.",
-      "The cycle the CPU repeats for every instruction."
-    ],
-    [
-      "clock",
-      "clock speed",
-      "A clock with speed lines.",
-      "Sets how many instructions the CPU runs each second."
-    ],
-    [
-      "cache",
-      "cache memory",
-      "A tiny cupboard next to a chip.",
-      "Very fast memory inside the CPU."
-    ],
-    [
-      "register",
-      "registers",
-      "A tiny box with a number, inside a chip.",
-      "A tiny store inside the CPU."
-    ],
-    [
-      "RAM",
-      "memory",
-      "A ram (the animal) or a memory stick.",
-      "Holds programs that are running."
-    ],
-    [
-      "binary",
-      "0 and 1|ones and zeros",
-      "Lots of 0s and 1s.",
-      "Everything inside a computer is 0s and 1s."
-    ],
-    [
-      "wire",
-      "wires",
-      "A wiggly line joining two things.",
-      "Carries signals between parts."
-    ],
-    [
-      "logic diagram",
-      "logic circuit|logic gates",
-      "Gate shapes joined by lines.",
-      "A drawing of logic gates joined together."
-    ],
-    [
-      "motherboard",
-      "main board|circuit board",
-      "A flat board covered in chips and lines.",
-      "Joins the CPU, RAM and other parts."
-    ],
-    [
-      "heat sink",
-      "heatsink|cooler",
-      "Metal fins on top of a chip.",
-      "Takes heat away from the CPU."
-    ]
-  ],
-  "Y9.3": [
-    [
-      "artificial intelligence",
-      "ai|a.i.",
-      "A robot head with a glowing brain.",
-      "Computers doing things that seem to need human thinking."
-    ],
-    [
-      "robot",
-      "robots",
-      "A boxy robot with arms.",
-      "A machine that a computer controls to do jobs."
-    ],
-    [
-      "chatbot",
-      "chat bot|chatgpt|claude",
-      "A robot face in a speech bubble.",
-      "A program that chats with you in words."
-    ],
-    [
-      "self-driving car",
-      "driverless car|autonomous car",
-      "A car with nobody at the wheel and sensors on top.",
-      "A car that drives itself using AI and sensors."
-    ],
-    [
-      "drone",
-      "drones",
-      "A small flying machine with four propellers.",
-      "A flying robot, used for filming or deliveries."
-    ],
-    [
-      "facial recognition",
-      "face recognition|face id",
-      "A face with a square box and dots on it.",
-      "AI that recognises who someone is from their face."
-    ],
-    [
-      "smart speaker",
-      "alexa|echo|google home",
-      "A round speaker with a glowing ring.",
-      "A speaker you talk to, which answers using AI."
-    ],
-    [
-      "smart home",
-      "smart house",
-      "A house with wifi lines and a phone controlling it.",
-      "Lights and heating controlled by apps and AI."
-    ],
-    [
-      "automation",
-      "automated|factory robot",
-      "Robot arms on a factory line.",
-      "Machines doing jobs that people used to do."
-    ],
-    [
-      "virtual reality",
-      "vr|vr headset",
-      "Goggles with a 3D world around a person.",
-      "A computer world you feel you are inside."
-    ],
-    [
-      "augmented reality",
-      "ar",
-      "A phone showing a cartoon in the real room.",
-      "Computer images added on top of the real world."
-    ],
-    [
-      "deepfake",
-      "deep fake",
-      "A face with a mask being peeled off.",
-      "A fake video made with AI to look like a real person."
-    ],
-    [
-      "e-waste",
-      "ewaste|electronic waste",
-      "A pile of old phones in a bin.",
-      "Old electronics thrown away. They can harm the planet."
-    ],
-    [
-      "recycling",
-      "recycle",
-      "The three arrows in a triangle around a phone.",
-      "Reusing materials from old devices."
-    ],
-    [
-      "carbon footprint",
-      "footprint|carbon",
-      "A big footprint made of smoke.",
-      "Gases made by making and using technology."
-    ],
-    [
-      "digital divide",
-      "the digital divide",
-      "A gap with a laptop on one side and nothing on the other.",
-      "The gap between people who have technology and people who don't."
-    ],
-    [
-      "video call",
-      "zoom|facetime|teams",
-      "A screen split into faces.",
-      "Talking face to face over the internet."
-    ],
-    [
-      "online shopping",
-      "shopping|online shop",
-      "A shopping trolley on a laptop.",
-      "Buying things on the internet."
-    ],
-    [
-      "wearable tech",
-      "wearable|fitness tracker|smartwatch",
-      "A watch counting steps.",
-      "Small computers you wear, like smartwatches."
-    ],
-    [
-      "machine learning",
-      "ml",
-      "A robot looking at lots of cat pictures.",
-      "AI that learns from lots of examples."
-    ]
-  ],
-  "Y7.5": [
+  "Y7.2": [
     [
       "operating system",
       "os|windows|macos|linux",
@@ -3042,7 +1882,115 @@
       "Software that finds and removes harmful programs."
     ]
   ],
-  "Y7.6": [
+  "Y7.3": [
+    [
+      "wifi",
+      "wi-fi|wireless",
+      "Curved lines getting bigger above a dot.",
+      "Wireless internet using radio waves."
+    ],
+    [
+      "internet",
+      "the internet|world wide web",
+      "A globe with lines joining computers around it.",
+      "A huge network joining networks all over the world."
+    ],
+    [
+      "router",
+      "routers",
+      "A box with antennas and arrows going out.",
+      "Sends data between networks, like your home and the internet."
+    ],
+    [
+      "network cable",
+      "ethernet|ethernet cable|cable",
+      "A thick cable with a square clip plug.",
+      "Connects computers to a network with wires."
+    ],
+    [
+      "cloud",
+      "the cloud|cloud storage",
+      "A fluffy cloud with files inside.",
+      "Storage on servers you reach over the internet."
+    ],
+    [
+      "email",
+      "e-mail|emails",
+      "An envelope with an @ sign.",
+      "A message sent over the internet."
+    ],
+    [
+      "website",
+      "site",
+      "Lots of web pages joined together by arrows.",
+      "A group of web pages under one address."
+    ],
+    [
+      "web browser",
+      "browser|chrome",
+      "A window with tabs along the top and an address bar.",
+      "The app you use to look at websites."
+    ],
+    [
+      "download",
+      "downloading",
+      "An arrow pointing down into a tray.",
+      "Copying a file from the internet onto your device."
+    ],
+    [
+      "upload",
+      "uploading",
+      "A laptop with an arrow going up to a cloud.",
+      "Sending a file from your device to the internet."
+    ],
+    [
+      "Bluetooth",
+      "bluetooth",
+      "A blue tooth! Then headphones and a phone.",
+      "Short range wireless for nearby devices."
+    ],
+    [
+      "satellite",
+      "satellites",
+      "A satellite with solar panels above the Earth.",
+      "Sends signals, like internet and TV, around the world."
+    ],
+    [
+      "phone mast",
+      "mast|tower|4g|5g",
+      "A tall tower with signal lines.",
+      "Sends mobile data and calls to phones."
+    ],
+    [
+      "server",
+      "servers",
+      "A tall cabinet with blinking lights and lots of laptops linked to it.",
+      "A powerful computer that gives files or websites to other computers."
+    ],
+    [
+      "streaming",
+      "stream|video streaming",
+      "A play button with a stream of water.",
+      "Watching or listening while it arrives over the internet."
+    ],
+    [
+      "video call",
+      "zoom|facetime|teams",
+      "A screen split into faces.",
+      "Talking face to face over the internet."
+    ],
+    [
+      "laptop",
+      "notebook|laptop computer",
+      "A thin screen on a hinge joined to a keyboard.",
+      "A portable computer with the screen, keyboard and battery built in."
+    ],
+    [
+      "smartphone",
+      "phone|mobile|mobile phone",
+      "A phone with a big screen and app squares on it.",
+      "A pocket computer that can also make calls."
+    ],
     [
       "search engine",
       "google|bing|search",
@@ -3050,29 +1998,623 @@
       "A website that finds web pages that match the words you type."
     ],
     [
-      "search bar",
-      "search box",
-      "A long rounded box with a magnifying glass in it.",
-      "Where you type what you want to find."
+      "hyperlink",
+      "link|links",
+      "Underlined words with a chain link.",
+      "Click it to go to another page."
+    ]
+  ],
+  "Y7.4": [
+    [
+      "password",
+      "passwords",
+      "A login box with stars where the letters go.",
+      "A secret that proves who you are. Make it long and hard to guess."
     ],
     [
-      "magnifying glass",
-      "magnifier",
-      "A circle with a handle.",
-      "The symbol for searching."
+      "padlock",
+      "lock",
+      "A closed padlock.",
+      "Shows a website is secure, or that something is locked away."
     ],
     [
-      "keyword",
-      "keywords|search terms",
-      "A search box with one big word in it, with a key next to it.",
-      "The important words you type to search."
+      "cyberbullying",
+      "cyber bullying|bullying",
+      "A sad face behind a phone full of angry messages.",
+      "Being nasty to someone online. Tell a trusted adult."
     ],
     [
-      "results",
-      "search results",
-      "A list of blue underlined titles, one under another.",
-      "The list of pages a search engine finds for you."
+      "stranger",
+      "strangers|stranger danger",
+      "A person in a hat and sunglasses behind a screen.",
+      "Someone you only know online may not be who they say they are."
     ],
+    [
+      "privacy",
+      "private|privacy settings",
+      "A curtain closed over a window.",
+      "Keeping your personal information to yourself."
+    ],
+    [
+      "digital footprint",
+      "footprint",
+      "A footprint made of photos and messages.",
+      "The trail of everything you post and do online."
+    ],
+    [
+      "screen time",
+      "screentime",
+      "A clock on top of a phone.",
+      "How long you spend on screens. Breaks are good!"
+    ],
+    [
+      "block",
+      "block button",
+      "A hand held up saying stop, next to a profile.",
+      "Stops someone from contacting you."
+    ],
+    [
+      "report",
+      "report button",
+      "A flag being raised next to a message.",
+      "Tells the website or app about something that's not OK."
+    ],
+    [
+      "selfie",
+      "selfies",
+      "Someone holding a phone up to take their own photo.",
+      "A photo of yourself. Think before you post it."
+    ],
+    [
+      "chat",
+      "chat message|messaging|message",
+      "Two speech bubbles on a phone.",
+      "Talking to people with messages online."
+    ],
+    [
+      "fake news",
+      "misinformation|false news",
+      "A newspaper with a big X or a Pinocchio nose.",
+      "Stories online that aren't true. Check before you share."
+    ],
+    [
+      "social media",
+      "socials",
+      "Phone with hearts, likes and comments floating up.",
+      "Apps for sharing posts and messages with others."
+    ],
+    [
+      "profile picture",
+      "profile pic|avatar|pfp",
+      "A face inside a circle on a page.",
+      "The picture people see for your account. A cartoon is safer than a real photo."
+    ],
+    [
+      "location",
+      "location pin|gps|map pin",
+      "A map pin on a map.",
+      "Where you are. Turn off location sharing to stay safe."
+    ],
+    [
+      "trusted adult",
+      "adult|parent|teacher",
+      "A child talking to a grown-up, with a heart.",
+      "Someone you can tell if anything online worries you."
+    ],
+    [
+      "spam",
+      "junk mail",
+      "A tin of spam, or lots of envelopes in a bin.",
+      "Unwanted messages sent to lots of people."
+    ],
+    [
+      "pop-up",
+      "popup|pop up|advert",
+      "A box jumping out of a screen with an X button.",
+      "A window that appears by itself. Don't click if you're not sure."
+    ],
+    [
+      "age rating",
+      "pegi|age limit",
+      "A box with 12 or 18 in a coloured square.",
+      "Tells you who a game, film or app is suitable for."
+    ],
+    [
+      "virus",
+      "computer virus",
+      "A spiky germ on a computer screen.",
+      "A harmful program that spreads between files."
+    ]
+  ],
+  "Y7.5": [
+    [
+      "virus",
+      "computer virus",
+      "A spiky germ on a computer screen.",
+      "A harmful program that spreads between files."
+    ],
+    [
+      "password",
+      "passwords",
+      "A login box with stars where the letters go.",
+      "A secret that proves who you are. Make it long and hard to guess."
+    ],
+    [
+      "padlock",
+      "lock",
+      "A closed padlock.",
+      "Shows a website is secure, or that something is locked away."
+    ],
+    [
+      "hacker",
+      "hackers|hacking",
+      "Someone in a hoodie at a laptop.",
+      "Someone who gets into computers without permission."
+    ],
+    [
+      "virus scanner",
+      "antivirus|anti-malware",
+      "A magnifying glass over a computer with a bug in it.",
+      "Software that finds and removes harmful programs."
+    ],
+    [
+      "spam",
+      "junk mail",
+      "A tin of spam, or lots of envelopes in a bin.",
+      "Unwanted messages sent to lots of people."
+    ],
+    [
+      "pop-up",
+      "popup|pop up|advert",
+      "A box jumping out of a screen with an X button.",
+      "A window that appears by itself. Don't click if you're not sure."
+    ],
+    [
+      "update",
+      "updates|software update",
+      "A circle of two arrows with a download arrow in the middle.",
+      "A new version of software that fixes problems and adds features."
+    ],
+    [
+      "backup",
+      "back up|backups",
+      "A file with an arrow to a copy in a safe.",
+      "A copy of data in case the original is lost."
+    ],
+    [
+      "fingerprint scanner",
+      "fingerprint|biometrics",
+      "A fingerprint on a phone.",
+      "Logging in with part of your body."
+    ],
+    [
+      "firewall",
+      "fire wall|firewalls",
+      "A brick wall with flames.",
+      "Blocks unwanted traffic in and out of a network."
+    ],
+    [
+      "scam",
+      "scams|con",
+      "A treasure chest that is actually a trap.",
+      "A trick to steal money or details."
+    ],
+    [
+      "fake email",
+      "scam email",
+      "An envelope with a hook or a red warning triangle.",
+      "An email pretending to be from someone you trust."
+    ],
+    [
+      "CCTV",
+      "camera|security camera",
+      "A camera on a wall pointing down.",
+      "Physical security to watch who comes in."
+    ],
+    [
+      "two-factor authentication",
+      "2fa|two factor|two step verification",
+      "A password box plus a phone showing a code.",
+      "Logging in needs a second check, like a code on your phone."
+    ],
+    [
+      "login screen",
+      "log in|sign in|login",
+      "A box with a name, a password with stars and a button.",
+      "Where you type your username and password to use the computer."
+    ],
+    [
+      "lock screen",
+      "locked screen|lock",
+      "A phone screen with a padlock and the time.",
+      "Locks your device so nobody else can use it."
+    ],
+    [
+      "phishing",
+      "fishing|phishing email",
+      "A fishing hook with an email on it.",
+      "A fake message that tricks you into giving away details."
+    ],
+    [
+      "spyware",
+      "keylogger",
+      "A spy with sunglasses watching someone type.",
+      "Malware that secretly records what you do."
+    ],
+    [
+      "strong password",
+      "good password",
+      "A long password with stars and a flexing arm.",
+      "A long password that's hard to guess, like three random words."
+    ]
+  ],
+  "Y7.6": [
+    [
+      "binary",
+      "base 2|binary number",
+      "Lots of 0s and 1s, like rain on a screen.",
+      "Base 2: computers store everything as 0s and 1s."
+    ],
+    [
+      "bit",
+      "bits|binary digit",
+      "One box with a 0 or 1 in it.",
+      "A single 0 or 1. The smallest unit of data."
+    ],
+    [
+      "byte",
+      "bytes|bite",
+      "A big bite out of a sandwich, then 8 boxes.",
+      "8 bits."
+    ],
+    [
+      "on off switch",
+      "switch|light switch",
+      "A switch with ON and OFF.",
+      "A bit is like a switch: on is 1, off is 0."
+    ],
+    [
+      "pixel",
+      "pixels",
+      "One tiny square in a big grid.",
+      "The smallest dot of colour in an image."
+    ],
+    [
+      "photo",
+      "photograph|jpeg|picture",
+      "A photo of a mountain with a corner peeling.",
+      "A bitmap image, often saved as a JPEG."
+    ],
+    [
+      "music note",
+      "music|note|mp3",
+      "A music note with sound lines.",
+      "Music is stored as sound samples in files like MP3."
+    ],
+    [
+      "file",
+      "files|document",
+      "A sheet of paper with the corner folded over.",
+      "Saved data with a name, like a picture or an essay."
+    ],
+    [
+      "storage",
+      "save|saving",
+      "Boxes stacked up on shelves.",
+      "Keeping data so it isn't lost when the power goes off."
+    ],
+    [
+      "USB stick",
+      "usb|memory stick|flash drive|pen drive",
+      "A small stick with a metal plug on the end.",
+      "A small portable storage device."
+    ],
+    [
+      "SD card",
+      "memory card|sd",
+      "A small card with one corner cut off.",
+      "A tiny storage card for cameras and phones."
+    ],
+    [
+      "kilobyte",
+      "kb|kilobytes",
+      "A small pile of 1000 tiny bites.",
+      "About 1000 bytes."
+    ],
+    [
+      "megabyte",
+      "mb|megabytes",
+      "A photo with MB on it.",
+      "About 1,000 kilobytes. A photo or a song."
+    ],
+    [
+      "gigabyte",
+      "gb|gigabytes",
+      "A film reel with GB on it.",
+      "About 1,000 megabytes. A film."
+    ],
+    [
+      "keyboard",
+      "keyboards",
+      "Rows of small square keys.",
+      "An input device for typing letters and numbers."
+    ],
+    [
+      "character",
+      "characters|letter",
+      "One big letter A in a box.",
+      "A single letter, number, symbol or space."
+    ],
+    [
+      "emoji",
+      "emojis|smiley",
+      "A smiley face.",
+      "Emojis are characters too. Unicode gives each one a number."
+    ],
+    [
+      "grid",
+      "grids",
+      "A big square split into little squares.",
+      "Bitmap images are stored as a grid of pixels."
+    ],
+    [
+      "colour palette",
+      "palette|colour depth|colors|colours",
+      "A painter's palette with blobs of colour.",
+      "The colours an image can use. More bits means more colours."
+    ],
+    [
+      "file size",
+      "size",
+      "A file with a weighing scale under it.",
+      "How much storage a file uses, in bytes, KB, MB or GB."
+    ]
+  ],
+  "Y7.7": [
+    [
+      "algorithm",
+      "algorithms|recipe",
+      "A list of steps, like a recipe card.",
+      "A set of steps to solve a problem."
+    ],
+    [
+      "flowchart",
+      "flow chart|flow diagram",
+      "Boxes and diamonds joined by arrows.",
+      "A diagram that shows the steps of an algorithm."
+    ],
+    [
+      "start",
+      "start stop|terminator|stop",
+      "A rounded oval with an arrow coming out.",
+      "The start and stop shape in a flowchart."
+    ],
+    [
+      "decision",
+      "decision box|diamond",
+      "A diamond with YES and NO arrows.",
+      "The flowchart shape where the path splits."
+    ],
+    [
+      "process",
+      "process box|rectangle",
+      "A plain rectangle box in a flowchart.",
+      "A flowchart box for one step of work."
+    ],
+    [
+      "input",
+      "input box|parallelogram|output",
+      "A slanted box with an arrow going in.",
+      "The flowchart shape for putting data in or out."
+    ],
+    [
+      "arrow",
+      "arrows",
+      "An arrow pointing from one box to the next.",
+      "Shows which step comes next in a flowchart."
+    ],
+    [
+      "loop",
+      "loops|repeat|iteration",
+      "An arrow going round in a circle.",
+      "Repeating steps again and again."
+    ],
+    [
+      "sequence",
+      "order|steps",
+      "Boxes labelled 1, 2, 3 in a line.",
+      "Doing steps one after another, in the right order."
+    ],
+    [
+      "sorting",
+      "sort|sorting algorithm",
+      "Bars of different heights being put in order.",
+      "Putting things in order, like smallest to biggest."
+    ],
+    [
+      "searching",
+      "search|search algorithm",
+      "A magnifying glass over a row of boxes.",
+      "Looking through data to find something."
+    ],
+    [
+      "maze",
+      "labyrinth",
+      "A maze with a path drawn through it.",
+      "Algorithms can find the way through a maze step by step."
+    ],
+    [
+      "robot",
+      "robots",
+      "A boxy robot following arrows.",
+      "Robots follow algorithms exactly as they are written."
+    ],
+    [
+      "instructions",
+      "directions|steps",
+      "A numbered list on a clipboard.",
+      "Clear steps that tell someone or something what to do."
+    ],
+    [
+      "map",
+      "maps|abstraction",
+      "A simple map with just lines and dots.",
+      "Leaving out detail to show only what matters (abstraction)."
+    ],
+    [
+      "decomposition",
+      "decompose|breaking down",
+      "A big box being cut into smaller pieces.",
+      "Breaking a big problem into smaller ones."
+    ],
+    [
+      "pattern",
+      "patterns|pattern recognition",
+      "Repeating shapes: circle, square, circle, square.",
+      "Spotting things that repeat, to solve problems faster."
+    ],
+    [
+      "bug",
+      "bugs",
+      "An insect on a line of code.",
+      "A mistake in a program or algorithm."
+    ],
+    [
+      "debugging",
+      "debug|debugger",
+      "A magnifying glass looking at a bug.",
+      "Finding and fixing mistakes."
+    ],
+    [
+      "jam sandwich",
+      "sandwich",
+      "Two slices of bread with jam in the middle.",
+      "A classic task: writing exact steps to make a sandwich."
+    ]
+  ],
+  "Y7.8": [
+    [
+      "sprite",
+      "sprites|scratch cat",
+      "A cartoon cat character.",
+      "A character in Scratch that you give code to."
+    ],
+    [
+      "stage",
+      "backdrop",
+      "A theatre stage with curtains.",
+      "The area in Scratch where sprites move about."
+    ],
+    [
+      "green flag",
+      "flag",
+      "A green flag on a pole.",
+      "Click it to start a Scratch program."
+    ],
+    [
+      "code blocks",
+      "blocks|block",
+      "Jigsaw-like blocks snapping together.",
+      "Scratch code is made from blocks that snap together."
+    ],
+    [
+      "loop",
+      "loops|repeat|iteration",
+      "An arrow going round in a circle.",
+      "Repeating steps again and again."
+    ],
+    [
+      "forever",
+      "forever loop",
+      "An infinity sign around a block.",
+      "A loop that never stops."
+    ],
+    [
+      "if",
+      "if statement|selection|if else",
+      "A path splitting into two at a fork.",
+      "Choosing what to do depending on a condition."
+    ],
+    [
+      "costume",
+      "costumes",
+      "A sprite wearing different outfits.",
+      "Different looks a Scratch sprite can switch between."
+    ],
+    [
+      "broadcast",
+      "message|broadcast message",
+      "A megaphone with sound lines.",
+      "Sends a message to other sprites in Scratch."
+    ],
+    [
+      "event",
+      "events|when clicked",
+      "A mouse click with a burst of stars.",
+      "Something that starts code, like a click or key press."
+    ],
+    [
+      "random",
+      "random number|dice",
+      "A dice with a question mark.",
+      "A number picked by chance."
+    ],
+    [
+      "sequence",
+      "order|steps",
+      "Boxes labelled 1, 2, 3 in a line.",
+      "Doing steps one after another, in the right order."
+    ],
+    [
+      "bug",
+      "bugs",
+      "An insect on a line of code.",
+      "A mistake in a program or algorithm."
+    ],
+    [
+      "debugging",
+      "debug|debugger",
+      "A magnifying glass looking at a bug.",
+      "Finding and fixing mistakes."
+    ],
+    [
+      "variable",
+      "variables",
+      "A box with a label and a number inside.",
+      "A named place that stores a value which can change."
+    ],
+    [
+      "input",
+      "input box|parallelogram|output",
+      "A slanted box with an arrow going in.",
+      "The flowchart shape for putting data in or out."
+    ],
+    [
+      "instructions",
+      "directions|steps",
+      "A numbered list on a clipboard.",
+      "Clear steps that tell someone or something what to do."
+    ],
+    [
+      "say block",
+      "say",
+      "A Scratch cat with a speech bubble saying Hello.",
+      "A Scratch block that makes a sprite say something."
+    ],
+    [
+      "move block",
+      "move|move 10 steps",
+      "A Scratch cat with an arrow and '10 steps'.",
+      "A Scratch block that moves a sprite."
+    ],
+    [
+      "stop button",
+      "stop",
+      "A red square button.",
+      "Stops a running program."
+    ]
+  ],
+  "Y7.9": [
     [
       "web page",
       "webpage|page",
@@ -3086,10 +2628,58 @@
       "A group of web pages under one address."
     ],
     [
+      "web browser",
+      "browser|chrome",
+      "A window with tabs along the top and an address bar.",
+      "The app you use to look at websites."
+    ],
+    [
       "link",
       "hyperlink|links",
       "Blue underlined words with a hand pointer on them.",
       "Click it to go to another page."
+    ],
+    [
+      "image",
+      "picture|img",
+      "A picture of a mountain in a frame.",
+      "A picture on a web page."
+    ],
+    [
+      "button",
+      "buttons",
+      "A rounded box being pressed by a finger.",
+      "Something you click on a web page or app."
+    ],
+    [
+      "menu",
+      "menus|nav bar|navigation",
+      "Three lines (a burger menu) or a row of links.",
+      "Links that help you move around a website."
+    ],
+    [
+      "heading",
+      "headings|title",
+      "A big bold line at the top of a page.",
+      "A title on a page, made with an h1 tag."
+    ],
+    [
+      "video",
+      "videos",
+      "A rectangle with a play triangle in it.",
+      "A clip you can play on the page."
+    ],
+    [
+      "colour",
+      "color",
+      "A paint palette.",
+      "CSS can change the colour of text and backgrounds."
+    ],
+    [
+      "font",
+      "fonts",
+      "The letter A drawn in three different styles.",
+      "The style of the letters."
     ],
     [
       "URL",
@@ -3116,16 +2706,10 @@
       "Takes you to the page you were on before."
     ],
     [
-      "spider",
-      "web crawler|crawler",
-      "A spider crawling along lines between pages.",
-      "A program that visits web pages to add them to the search engine's index."
-    ],
-    [
-      "web",
-      "world wide web|www",
-      "A spider's web with little pages at the joins.",
-      "All the web pages on the internet, linked together."
+      "search bar",
+      "search box",
+      "A long rounded box with a magnifying glass in it.",
+      "Where you type what you want to find."
     ],
     [
       "download",
@@ -3134,28 +2718,16 @@
       "Copying a file from the internet onto your device."
     ],
     [
-      "fake news",
-      "false news",
-      "A newspaper with a big red cross or a clown on it.",
-      "Made-up stories made to look like real news."
-    ],
-    [
       "advert",
       "ad|advertisement|sponsored",
       "A box with AD written in the corner.",
       "A paid message trying to sell you something. Sponsored results are adverts."
     ],
     [
-      "image search",
-      "images",
-      "A search box with a picture of a mountain and sun next to it.",
-      "Searching for pictures instead of pages."
-    ],
-    [
-      "reliable source",
-      "trusted source",
-      "A web page with a big green tick and a book.",
-      "A website you can trust, like an expert or official site."
+      "icon",
+      "icons",
+      "A tiny picture of a folder or a bin on a screen.",
+      "A small picture you click to open a program or file."
     ],
     [
       "wifi",
@@ -3164,114 +2736,358 @@
       "Wireless internet using radio waves."
     ]
   ],
-  "Y8.5": [
+  "Y7.10": [
     [
-      "bit",
-      "bits|binary digit",
-      "A single 0 or 1 in a tiny box.",
-      "One binary digit: 0 or 1. The smallest unit of data."
+      "spreadsheet",
+      "excel|sheets|google sheets",
+      "A big grid with letters along the top and numbers down the side.",
+      "A grid of cells for numbers and calculations."
     ],
     [
-      "nibble",
-      "nibbles|4 bits",
-      "Four boxes in a row with 0s and 1s, and a mouth taking a small bite.",
-      "4 bits."
+      "cell",
+      "cells",
+      "One box in a grid highlighted.",
+      "One box in a spreadsheet, like B3."
     ],
     [
-      "byte",
-      "bytes|8 bits",
-      "Eight boxes in a row with 0s and 1s.",
-      "8 bits. Enough to store one character."
+      "column",
+      "columns",
+      "One tall line of boxes going down.",
+      "Cells going up and down, named with letters."
     ],
     [
-      "kilobyte",
-      "kb|kilobytes",
-      "A small text file with KB on it.",
-      "About 1,000 bytes. A short text file."
+      "row",
+      "rows",
+      "One long line of boxes going across.",
+      "Cells going across, named with numbers."
     ],
     [
-      "megabyte",
-      "mb|megabytes",
-      "A photo with MB on it.",
-      "About 1,000 kilobytes. A photo or a song."
+      "bar chart",
+      "bar graph",
+      "Bars of different heights.",
+      "A chart that compares amounts."
     ],
     [
-      "gigabyte",
-      "gb|gigabytes",
-      "A film reel with GB on it.",
-      "About 1,000 megabytes. A film."
+      "pie chart",
+      "pie",
+      "A circle cut into slices.",
+      "A chart that shows parts of a whole."
     ],
     [
-      "terabyte",
-      "tb|terabytes",
-      "A big hard drive with TB on it.",
-      "About 1,000 gigabytes. A whole hard drive."
+      "line graph",
+      "line chart|graph",
+      "A line going up and down on axes.",
+      "A graph that shows change over time."
     ],
     [
-      "storage",
-      "data storage",
-      "A box being filled up with files.",
-      "Where data is kept, measured in bytes."
+      "table",
+      "tables",
+      "A grid with headings across the top.",
+      "Where a database keeps its records."
     ],
     [
-      "hexadecimal",
-      "hex|base 16",
-      "The numbers 0 to 9 then the letters A to F in a row.",
-      "Base 16. Uses 0-9 and A-F. Each hex digit stands for 4 bits."
+      "calculator",
+      "calculator app",
+      "A rectangle with a small screen and a grid of number buttons.",
+      "A simple app that does sums."
     ],
     [
-      "colour code",
-      "hex colour|colour picker",
-      "A colour square with #FF0000 under it.",
-      "Colours on web pages are often written in hex, like #FF0000 for red."
+      "grid",
+      "grids",
+      "A big square split into little squares.",
+      "Bitmap images are stored as a grid of pixels."
     ],
     [
-      "ASCII",
-      "ascii code|character set",
-      "The letter A with an arrow to 65 and to 01000001.",
-      "A code that gives every character a number. A is 65."
+      "formula",
+      "formulas|formulae|sum",
+      "A box with = and a plus sign.",
+      "A calculation in a spreadsheet, starting with =."
     ],
     [
-      "character",
-      "characters|letter",
-      "One big letter A in a box.",
-      "A single letter, number, symbol or space."
+      "list",
+      "lists|array",
+      "A shopping list with numbered items.",
+      "Stores lots of values under one name."
     ],
     [
-      "character set",
-      "charset|unicode",
-      "A table of letters with a number next to each one.",
-      "The list of characters a computer can use and the number for each."
+      "alphabetical order",
+      "a to z|alphabetical",
+      "The letters A, B, C, D in a row.",
+      "Sorted by the alphabet."
     ],
     [
-      "emoji",
-      "emojis|smiley",
-      "A smiley face.",
-      "Emojis are characters too. Unicode gives each one a number."
+      "smallest to largest",
+      "ascending",
+      "Bars getting taller from left to right.",
+      "Ascending order: going up."
+    ],
+    [
+      "file",
+      "files|document",
+      "A sheet of paper with the corner folded over.",
+      "Saved data with a name, like a picture or an essay."
+    ],
+    [
+      "save",
+      "save button|floppy disk",
+      "A floppy disk: a square with a smaller square and a label.",
+      "Keeping your work so you can open it again later."
+    ],
+    [
+      "word processor",
+      "word|google docs",
+      "A page of lines of text with a B, I and U at the top.",
+      "An app for typing and formatting writing."
+    ],
+    [
+      "folder",
+      "folders|directory",
+      "A yellow folder with a tab on top.",
+      "A place to keep files together, like a drawer."
+    ],
+    [
+      "printer",
+      "printers",
+      "A box with paper coming out the front.",
+      "An output device that puts things onto paper."
     ],
     [
       "keyboard",
       "keyboards",
       "Rows of small square keys.",
-      "Each key press sends the code for a character."
+      "An input device for typing letters and numbers."
+    ]
+  ],
+  "Y7.11": [
+    [
+      "robot",
+      "robots",
+      "A boxy robot following arrows.",
+      "Robots follow algorithms exactly as they are written."
     ],
     [
-      "binary",
-      "base 2",
-      "Lots of 0s and 1s.",
-      "Computers store everything, even text, as 0s and 1s."
+      "smartphone",
+      "phone|mobile|mobile phone",
+      "A phone with a big screen and app squares on it.",
+      "A pocket computer that can also make calls."
     ],
     [
-      "on off switch",
-      "switch|light switch",
-      "A switch with ON and OFF.",
-      "A bit is like a switch: on is 1, off is 0."
+      "video call",
+      "zoom|facetime|teams",
+      "A screen split into faces.",
+      "Talking face to face over the internet."
     ],
     [
-      "USB stick",
-      "usb|memory stick|pen drive",
-      "A small stick with a metal plug at one end.",
-      "Portable storage, measured in gigabytes."
+      "online shopping",
+      "shopping|online shop",
+      "A shopping trolley on a laptop.",
+      "Buying things on the internet."
+    ],
+    [
+      "games console",
+      "console|xbox|playstation|switch",
+      "A box with a controller plugged in.",
+      "A computer made for playing games on a TV."
+    ],
+    [
+      "smart speaker",
+      "alexa|echo|google home",
+      "A round speaker with a glowing ring.",
+      "A speaker you talk to, which answers using AI."
+    ],
+    [
+      "smartwatch",
+      "smart watch|watch",
+      "A watch with a tiny screen showing a heart.",
+      "A small computer you wear on your wrist."
+    ],
+    [
+      "recycling",
+      "recycle",
+      "The three arrows in a triangle around a phone.",
+      "Reusing materials from old devices."
+    ],
+    [
+      "e-waste",
+      "ewaste|electronic waste",
+      "A pile of old phones in a bin.",
+      "Old electronics thrown away. They can harm the planet."
+    ],
+    [
+      "screen time",
+      "screentime",
+      "A clock on top of a phone.",
+      "How long you spend on screens. Breaks are good!"
+    ],
+    [
+      "drone",
+      "drones",
+      "A small flying machine with four propellers.",
+      "A flying robot, used for filming or deliveries."
+    ],
+    [
+      "social media",
+      "socials",
+      "Phone with hearts, likes and comments floating up.",
+      "Apps for sharing posts and messages with others."
+    ],
+    [
+      "streaming",
+      "stream|video streaming",
+      "A play button with a stream of water.",
+      "Watching or listening while it arrives over the internet."
+    ],
+    [
+      "self-driving car",
+      "driverless car|autonomous car",
+      "A car with nobody at the wheel and sensors on top.",
+      "A car that drives itself using AI and sensors."
+    ],
+    [
+      "virtual reality",
+      "vr|vr headset",
+      "Goggles with a 3D world around a person.",
+      "A computer world you feel you are inside."
+    ],
+    [
+      "3D printer",
+      "3d printer|3d printing",
+      "A machine building a small object layer by layer.",
+      "An output device that makes real objects from a design."
+    ],
+    [
+      "robot arm",
+      "robotic arm",
+      "A metal arm with joints and a gripper.",
+      "An output: a computer moves it, like in a car factory."
+    ],
+    [
+      "traffic lights",
+      "traffic light",
+      "Red, amber and green lights in a tall box.",
+      "Output lights controlled by a computer."
+    ],
+    [
+      "solar panel",
+      "solar|renewable energy",
+      "A panel tilted towards a sun.",
+      "Renewable energy can cut technology's carbon footprint."
+    ],
+    [
+      "artificial intelligence",
+      "ai|a.i.",
+      "A robot head with a glowing brain.",
+      "Computers doing things that seem to need human thinking."
+    ]
+  ],
+  "Y8.1": [
+    [
+      "CPU",
+      "processor|central processing unit|chip",
+      "A square chip with little pins all round the edge.",
+      "The brain of the computer: it runs the instructions."
+    ],
+    [
+      "motherboard",
+      "main board|circuit board",
+      "A flat green board covered in chips and lines.",
+      "The main board that joins all the parts of a computer together."
+    ],
+    [
+      "RAM",
+      "memory|ram stick",
+      "A ram (the animal) or a long thin memory stick.",
+      "Memory that holds the programs and files you're using right now."
+    ],
+    [
+      "hard drive",
+      "hard disk|hdd|ssd",
+      "A box with a spinning disc inside.",
+      "Storage that keeps your files when the computer is off."
+    ],
+    [
+      "fan",
+      "cooling fan",
+      "A round fan with blades and wind lines.",
+      "Keeps the computer cool so it doesn't overheat."
+    ],
+    [
+      "power supply",
+      "psu|power",
+      "A box with a plug and a lightning bolt.",
+      "Turns mains electricity into the power the computer needs."
+    ],
+    [
+      "graphics card",
+      "gpu|video card",
+      "A card with a big fan on it, sending a picture to a screen.",
+      "Makes the pictures you see on the screen, fast enough for games."
+    ],
+    [
+      "scanner",
+      "scanners",
+      "A flat box with a light bar moving across a page.",
+      "An input device that turns paper into a picture on the computer."
+    ],
+    [
+      "joystick",
+      "joy stick",
+      "A stick on a base with a red button on top.",
+      "An input device for moving in games or flying drones."
+    ],
+    [
+      "barcode scanner",
+      "barcode reader|barcode",
+      "Black stripes with a red laser line across them.",
+      "An input device that reads barcodes at the shop till."
+    ],
+    [
+      "3D printer",
+      "3d printer|3d printing",
+      "A machine building a small object layer by layer.",
+      "An output device that makes real objects from a design."
+    ],
+    [
+      "VR headset",
+      "virtual reality headset|vr|virtual reality",
+      "Goggles strapped to someone's face.",
+      "Shows a 3D world all around you."
+    ],
+    [
+      "graphics tablet",
+      "drawing tablet|pen tablet",
+      "A flat pad with a pen drawing on it.",
+      "An input device for drawing on the computer."
+    ],
+    [
+      "sensor",
+      "sensors",
+      "A small box with lines sensing heat or light.",
+      "An input device that measures the world, like light or temperature."
+    ],
+    [
+      "thermometer",
+      "temperature sensor",
+      "A thermometer with the red line going up.",
+      "Measures temperature: a sensor gives this as input to a computer."
+    ],
+    [
+      "smartwatch",
+      "smart watch|watch",
+      "A watch with a tiny screen showing a heart.",
+      "A small computer you wear on your wrist."
+    ],
+    [
+      "server",
+      "servers",
+      "A tall cabinet with blinking lights and lots of laptops linked to it.",
+      "A powerful computer that gives files or websites to other computers."
+    ],
+    [
+      "SSD",
+      "solid state drive|solid state|flash storage",
+      "A flat rectangle with chips on it and no moving parts.",
+      "Solid state storage: fast, quiet and tough because it has no moving parts."
     ],
     [
       "SD card",
@@ -3280,13 +3096,623 @@
       "A tiny storage card for cameras and phones."
     ],
     [
-      "file size",
-      "size",
-      "A file with a weighing scale under it.",
-      "How much storage a file uses, in bytes, KB, MB or GB."
+      "braille keyboard",
+      "braille",
+      "A keyboard with raised dots on the keys.",
+      "An input device for people who are blind or partly sighted."
+    ]
+  ],
+  "Y8.2": [
+    [
+      "operating system",
+      "os|windows|macos|linux",
+      "A computer screen with a big circle in the middle and arrows to the keyboard, printer and apps.",
+      "The main software that runs the computer and lets you use apps and devices."
+    ],
+    [
+      "app",
+      "apps|application",
+      "A phone screen with a grid of little rounded squares.",
+      "A program that does a job for you, like a game or a calculator."
+    ],
+    [
+      "update",
+      "updates|software update",
+      "A circle of two arrows with a download arrow in the middle.",
+      "A new version of software that fixes problems and adds features."
+    ],
+    [
+      "file",
+      "files|document",
+      "A sheet of paper with the corner folded over.",
+      "Saved data with a name, like a picture or an essay."
+    ],
+    [
+      "folder",
+      "folders|directory",
+      "A yellow folder with a tab on top.",
+      "A place to keep files together, like a drawer."
+    ],
+    [
+      "settings",
+      "gear|cog",
+      "A gear wheel.",
+      "Where you change how the computer or app works."
+    ],
+    [
+      "login screen",
+      "log in|sign in|login",
+      "A box with a name, a password with stars and a button.",
+      "Where you type your username and password to use the computer."
+    ],
+    [
+      "web browser",
+      "browser|chrome",
+      "A window with tabs along the top and an address bar.",
+      "The app you use to look at websites."
+    ],
+    [
+      "word processor",
+      "word|google docs",
+      "A page of lines of text with a B, I and U at the top.",
+      "An app for typing and formatting writing."
+    ],
+    [
+      "spreadsheet",
+      "excel|sheets|google sheets",
+      "A big grid with letters along the top and numbers down the side.",
+      "A grid of cells for numbers and calculations."
+    ],
+    [
+      "virus scanner",
+      "antivirus|anti-malware",
+      "A magnifying glass over a computer with a bug in it.",
+      "Software that finds and removes harmful programs."
+    ],
+    [
+      "games",
+      "game|video game",
+      "A games controller and a screen with a little character jumping.",
+      "Software made for fun and play."
+    ],
+    [
+      "app store",
+      "play store|store",
+      "A shopping bag with an A or a play triangle on it.",
+      "Where you download new apps."
+    ],
+    [
+      "recycle bin",
+      "bin|trash|wastebasket",
+      "A bin with paper going into it on a computer screen.",
+      "Where deleted files go before they are gone for good."
+    ],
+    [
+      "icon",
+      "icons",
+      "A tiny picture of a folder or a bin on a screen.",
+      "A small picture you click to open a program or file."
+    ],
+    [
+      "window",
+      "windows",
+      "A rectangle on a screen with a bar at the top and three small buttons in the corner.",
+      "A box on the screen that shows one program. You can move, resize and close it."
+    ],
+    [
+      "GUI",
+      "graphical user interface|user interface|windows",
+      "A screen with windows, icons and a mouse pointer.",
+      "Graphical User Interface: windows, icons, menus and a pointer."
+    ],
+    [
+      "multitasking",
+      "multi-tasking|multi tasking",
+      "A person juggling lots of programs.",
+      "The operating system lets several programs run at once by sharing the CPU and memory."
+    ],
+    [
+      "backup",
+      "back up|backups",
+      "A file with an arrow to a copy in a safe.",
+      "A copy of data in case the original is lost."
+    ],
+    [
+      "compression",
+      "compress|compressed",
+      "A big box being squashed into a small one.",
+      "Making a file smaller."
+    ]
+  ],
+  "Y8.3": [
+    [
+      "router",
+      "routers",
+      "A box with antennas and arrows going out.",
+      "Sends data between networks, like your home and the internet."
+    ],
+    [
+      "server",
+      "servers",
+      "A tall cabinet with blinking lights and lots of laptops linked to it.",
+      "A powerful computer that gives files or websites to other computers."
+    ],
+    [
+      "network cable",
+      "ethernet|ethernet cable|cable",
+      "A thick cable with a square clip plug.",
+      "Connects computers to a network with wires."
+    ],
+    [
+      "wifi",
+      "wi-fi|wireless",
+      "Curved lines getting bigger above a dot.",
+      "Wireless internet using radio waves."
+    ],
+    [
+      "cloud",
+      "the cloud|cloud storage",
+      "A fluffy cloud with files inside.",
+      "Storage on servers you reach over the internet."
+    ],
+    [
+      "internet",
+      "the internet|world wide web",
+      "A globe with lines joining computers around it.",
+      "A huge network joining networks all over the world."
+    ],
+    [
+      "website",
+      "site",
+      "Lots of web pages joined together by arrows.",
+      "A group of web pages under one address."
+    ],
+    [
+      "web browser",
+      "browser|chrome",
+      "A window with tabs along the top and an address bar.",
+      "The app you use to look at websites."
+    ],
+    [
+      "email",
+      "e-mail|emails",
+      "An envelope with an @ sign.",
+      "A message sent over the internet."
+    ],
+    [
+      "packet",
+      "packets|data packet",
+      "An envelope split into numbered pieces.",
+      "A small piece of data sent across a network."
+    ],
+    [
+      "satellite",
+      "satellites",
+      "A satellite with solar panels above the Earth.",
+      "Sends signals, like internet and TV, around the world."
+    ],
+    [
+      "phone mast",
+      "mast|tower|4g|5g",
+      "A tall tower with signal lines.",
+      "Sends mobile data and calls to phones."
+    ],
+    [
+      "Bluetooth",
+      "bluetooth",
+      "A blue tooth! Then headphones and a phone.",
+      "Short range wireless for nearby devices."
+    ],
+    [
+      "search engine",
+      "google|bing|search",
+      "A long box with a magnifying glass at the end.",
+      "A website that finds web pages that match the words you type."
+    ],
+    [
+      "hyperlink",
+      "link|links",
+      "Underlined words with a chain link.",
+      "Click it to go to another page."
+    ],
+    [
+      "download",
+      "downloading",
+      "An arrow pointing down into a tray.",
+      "Copying a file from the internet onto your device."
+    ],
+    [
+      "upload",
+      "uploading",
+      "A laptop with an arrow going up to a cloud.",
+      "Sending a file from your device to the internet."
+    ],
+    [
+      "streaming",
+      "stream|video streaming",
+      "A play button with a stream of water.",
+      "Watching or listening while it arrives over the internet."
+    ],
+    [
+      "star network",
+      "star|star topology",
+      "One box in the middle with lines out to computers like a star.",
+      "Every computer connects to one central device."
+    ],
+    [
+      "data centre",
+      "data center",
+      "A huge building full of server racks.",
+      "A building full of servers that run the internet and the cloud."
+    ]
+  ],
+  "Y8.4": [
+    [
+      "password",
+      "passwords",
+      "A login box with stars where the letters go.",
+      "A secret that proves who you are. Make it long and hard to guess."
+    ],
+    [
+      "padlock",
+      "lock",
+      "A closed padlock.",
+      "Shows a website is secure, or that something is locked away."
+    ],
+    [
+      "privacy settings",
+      "privacy",
+      "A padlock on a profile picture.",
+      "Settings that control who can see your posts."
+    ],
+    [
+      "location sharing",
+      "location|map pin",
+      "A map with a red pin on it.",
+      "Showing where you are. It can tell strangers where you live."
+    ],
+    [
+      "digital footprint",
+      "footprint",
+      "A footprint made of photos and messages.",
+      "The trail of everything you post and do online."
+    ],
+    [
+      "social media",
+      "socials",
+      "Phone with hearts, likes and comments floating up.",
+      "Apps for sharing posts and messages with others."
+    ],
+    [
+      "selfie",
+      "selfies",
+      "Someone holding a phone up to take their own photo.",
+      "A photo of yourself. Think before you post it."
+    ],
+    [
+      "cyberbullying",
+      "cyber bullying|bullying",
+      "A sad face behind a phone full of angry messages.",
+      "Being nasty to someone online. Tell a trusted adult."
+    ],
+    [
+      "block",
+      "block button",
+      "A hand held up saying stop, next to a profile.",
+      "Stops someone from contacting you."
+    ],
+    [
+      "report",
+      "report button",
+      "A flag being raised next to a message.",
+      "Tells the website or app about something that's not OK."
+    ],
+    [
+      "screenshot",
+      "screen shot",
+      "A phone screen with a camera flash.",
+      "A picture of your screen. Keep it as evidence."
+    ],
+    [
+      "trusted adult",
+      "adult|parent|teacher",
+      "A child talking to a grown-up, with a heart.",
+      "Someone you can tell if anything online worries you."
+    ],
+    [
+      "fake news",
+      "misinformation|false news",
+      "A newspaper with a big X or a Pinocchio nose.",
+      "Stories online that aren't true. Check before you share."
+    ],
+    [
+      "spam",
+      "junk mail",
+      "A tin of spam, or lots of envelopes in a bin.",
+      "Unwanted messages sent to lots of people."
+    ],
+    [
+      "pop-up",
+      "popup|pop up|advert",
+      "A box jumping out of a screen with an X button.",
+      "A window that appears by itself. Don't click if you're not sure."
+    ],
+    [
+      "stranger",
+      "strangers|stranger danger",
+      "A person in a hat and sunglasses behind a screen.",
+      "Someone you only know online may not be who they say they are."
+    ],
+    [
+      "age rating",
+      "pegi|age limit",
+      "A box with 12 or 18 in a coloured square.",
+      "Tells you who a game, film or app is suitable for."
+    ],
+    [
+      "screen time",
+      "screentime",
+      "A clock on top of a phone.",
+      "How long you spend on screens. Breaks are good!"
+    ],
+    [
+      "scam",
+      "scams|con",
+      "A treasure chest that is actually a trap.",
+      "A trick to steal money or details."
+    ],
+    [
+      "profile picture",
+      "profile pic|avatar|pfp",
+      "A face inside a circle on a page.",
+      "The picture people see for your account. A cartoon is safer than a real photo."
+    ]
+  ],
+  "Y8.5": [
+    [
+      "virus",
+      "computer virus",
+      "A spiky germ on a computer screen.",
+      "A harmful program that spreads between files."
+    ],
+    [
+      "worm",
+      "worms",
+      "A worm wriggling from one computer to the next.",
+      "Malware that spreads across networks on its own."
+    ],
+    [
+      "trojan horse",
+      "trojan",
+      "A big wooden horse with a laptop inside.",
+      "Malware hidden in something that looks useful."
+    ],
+    [
+      "ransomware",
+      "ransom",
+      "A locked computer with a money bag.",
+      "Malware that locks files and demands money."
+    ],
+    [
+      "spyware",
+      "keylogger",
+      "A spy with sunglasses watching someone type.",
+      "Malware that secretly records what you do."
+    ],
+    [
+      "adware",
+      "adverts|ads",
+      "A screen covered in adverts.",
+      "Malware that fills your screen with adverts."
+    ],
+    [
+      "phishing",
+      "fishing|phishing email",
+      "A fishing hook with an email on it.",
+      "A fake message that tricks you into giving away details."
+    ],
+    [
+      "hacker",
+      "hackers|hacking",
+      "Someone in a hoodie at a laptop.",
+      "Someone who gets into computers without permission."
+    ],
+    [
+      "firewall",
+      "fire wall|firewalls",
+      "A brick wall with flames.",
+      "Blocks unwanted traffic in and out of a network."
+    ],
+    [
+      "anti-malware",
+      "antivirus|anti virus|anti malware",
+      "A shield in front of a computer with a squashed bug.",
+      "Software that finds and removes malware."
+    ],
+    [
+      "encryption",
+      "encrypt|encrypted",
+      "A letter going into a locked box and coming out as squiggles.",
+      "Scrambling data so only someone with the key can read it."
+    ],
+    [
+      "two-factor authentication",
+      "2fa|two factor|two step verification",
+      "A password box plus a phone showing a code.",
+      "Logging in needs a second check, like a code on your phone."
+    ],
+    [
+      "shoulder surfing",
+      "shouldersurfing",
+      "Someone peeking over a shoulder at a PIN.",
+      "Watching someone type a password or PIN."
+    ],
+    [
+      "brute force attack",
+      "brute force",
+      "A big hammer smashing a padlock.",
+      "Trying every password until one works."
+    ],
+    [
+      "backup",
+      "back up|backups",
+      "A file with an arrow to a copy in a safe.",
+      "A copy of data in case the original is lost."
+    ],
+    [
+      "update",
+      "updates|software update",
+      "A circle of two arrows with a download arrow in the middle.",
+      "A new version of software that fixes problems and adds features."
+    ],
+    [
+      "CAPTCHA",
+      "captcha|i am not a robot",
+      "A tick box saying 'I'm not a robot', with traffic lights.",
+      "A test to check you're a human, not a bot."
+    ],
+    [
+      "fingerprint scanner",
+      "fingerprint|biometrics",
+      "A fingerprint on a phone.",
+      "Logging in with part of your body."
+    ],
+    [
+      "identity theft",
+      "stolen identity",
+      "A thief running off with an ID card.",
+      "Someone pretending to be you using your stolen details."
+    ],
+    [
+      "suspicious link",
+      "bad link|dodgy link",
+      "A link with a red warning sign next to it.",
+      "A link that might take you to a fake or harmful site."
     ]
   ],
   "Y8.6": [
+    [
+      "binary",
+      "base 2|binary number",
+      "Lots of 0s and 1s, like rain on a screen.",
+      "Base 2: computers store everything as 0s and 1s."
+    ],
+    [
+      "bit",
+      "bits|binary digit",
+      "One box with a 0 or 1 in it.",
+      "A single 0 or 1. The smallest unit of data."
+    ],
+    [
+      "nibble",
+      "nibbles",
+      "Someone taking a tiny bite, then 4 boxes.",
+      "4 bits."
+    ],
+    [
+      "byte",
+      "bytes|bite",
+      "A big bite out of a sandwich, then 8 boxes.",
+      "8 bits."
+    ],
+    [
+      "pixel",
+      "pixels",
+      "One tiny square in a big grid.",
+      "The smallest dot of colour in an image."
+    ],
+    [
+      "bitmap",
+      "bitmap image|raster",
+      "A grid of squares, some coloured in to make a smiley.",
+      "An image made of a grid of pixels."
+    ],
+    [
+      "vector",
+      "vector image|vector graphic",
+      "Smooth circles, squares and lines.",
+      "An image made of shapes that stays sharp at any size."
+    ],
+    [
+      "resolution",
+      "high resolution|low resolution",
+      "A blocky picture next to a sharp one.",
+      "How many pixels an image has."
+    ],
+    [
+      "sound wave",
+      "soundwave|wave",
+      "A wavy line coming out of a speaker.",
+      "Sound as a wave, which the computer samples to store."
+    ],
+    [
+      "sample",
+      "sampling|sample rate",
+      "A wavy line with dots placed along it.",
+      "Measuring a sound wave at regular moments."
+    ],
+    [
+      "compression",
+      "compress|compressed",
+      "A big box being squashed into a small one.",
+      "Making a file smaller."
+    ],
+    [
+      "zip file",
+      "zip|zipped",
+      "A folder with a jacket zip down the middle.",
+      "A compressed file."
+    ],
+    [
+      "music note",
+      "music|note|mp3",
+      "A music note with sound lines.",
+      "Music is stored as sound samples in files like MP3."
+    ],
+    [
+      "photo",
+      "photograph|jpeg|picture",
+      "A photo of a mountain with a corner peeling.",
+      "A bitmap image, often saved as a JPEG."
+    ],
+    [
+      "colour palette",
+      "palette|colour depth|colors|colours",
+      "A painter's palette with blobs of colour.",
+      "The colours an image can use. More bits means more colours."
+    ],
+    [
+      "switch",
+      "on off switch|light switch",
+      "A light switch, on and off.",
+      "On and off, like 1 and 0 in binary."
+    ],
+    [
+      "kilobyte",
+      "kb|kilobytes",
+      "A small pile of 1000 tiny bites.",
+      "About 1000 bytes."
+    ],
+    [
+      "file",
+      "files|document",
+      "A sheet of paper with the corner folded over.",
+      "Saved data with a name, like a picture or an essay."
+    ],
+    [
+      "storage",
+      "save|saving",
+      "Boxes stacked up on shelves.",
+      "Keeping data so it isn't lost when the power goes off."
+    ],
+    [
+      "grid",
+      "grids",
+      "A big square split into little squares.",
+      "Bitmap images are stored as a grid of pixels."
+    ]
+  ],
+  "Y8.7": [
     [
       "linear search",
       "sequential search",
@@ -3397,23 +3823,1365 @@
     ],
     [
       "list",
-      "lists",
-      "A list of items with bullet points.",
-      "A collection of items in order."
+      "lists|array",
+      "A shopping list with numbered items.",
+      "Stores lots of values under one name."
     ],
     [
       "algorithm",
-      "algorithms",
-      "A list of numbered steps.",
+      "algorithms|recipe",
+      "A list of steps, like a recipe card.",
       "A set of steps to solve a problem."
+    ]
+  ],
+  "Y8.8": [
+    [
+      "sprite",
+      "sprites|scratch cat",
+      "A cartoon cat character.",
+      "A character in Scratch that you give code to."
+    ],
+    [
+      "stage",
+      "backdrop",
+      "A theatre stage with curtains.",
+      "The area in Scratch where sprites move about."
+    ],
+    [
+      "green flag",
+      "flag",
+      "A green flag on a pole.",
+      "Click it to start a Scratch program."
+    ],
+    [
+      "code blocks",
+      "blocks|block",
+      "Jigsaw-like blocks snapping together.",
+      "Scratch code is made from blocks that snap together."
+    ],
+    [
+      "loop",
+      "loops|repeat|iteration",
+      "An arrow going round in a circle.",
+      "Repeating steps again and again."
+    ],
+    [
+      "forever",
+      "forever loop",
+      "An infinity sign around a block.",
+      "A loop that never stops."
+    ],
+    [
+      "if",
+      "if statement|selection|if else",
+      "A path splitting into two at a fork.",
+      "Choosing what to do depending on a condition."
+    ],
+    [
+      "variable",
+      "variables",
+      "A box with a label and a number inside.",
+      "A named place that stores a value which can change."
+    ],
+    [
+      "Python",
+      "python",
+      "A snake curled around a laptop.",
+      "A text programming language."
+    ],
+    [
+      "bug",
+      "bugs",
+      "An insect on a line of code.",
+      "A mistake in a program or algorithm."
+    ],
+    [
+      "debugging",
+      "debug|debugger",
+      "A magnifying glass looking at a bug.",
+      "Finding and fixing mistakes."
+    ],
+    [
+      "costume",
+      "costumes",
+      "A sprite wearing different outfits.",
+      "Different looks a Scratch sprite can switch between."
+    ],
+    [
+      "broadcast",
+      "message|broadcast message",
+      "A megaphone with sound lines.",
+      "Sends a message to other sprites in Scratch."
+    ],
+    [
+      "event",
+      "events|when clicked",
+      "A mouse click with a burst of stars.",
+      "Something that starts code, like a click or key press."
+    ],
+    [
+      "random",
+      "random number|dice",
+      "A dice with a question mark.",
+      "A number picked by chance."
+    ],
+    [
+      "function",
+      "functions|procedure|subroutine",
+      "A machine: something goes in, something comes out.",
+      "A named block of code you can use again."
+    ],
+    [
+      "list",
+      "lists|array",
+      "A shopping list with numbered items.",
+      "Stores lots of values under one name."
+    ],
+    [
+      "sequence",
+      "order|steps",
+      "Boxes labelled 1, 2, 3 in a line.",
+      "Doing steps one after another, in the right order."
+    ],
+    [
+      "input",
+      "input box|parallelogram|output",
+      "A slanted box with an arrow going in.",
+      "The flowchart shape for putting data in or out."
+    ],
+    [
+      "indentation",
+      "indent|indents",
+      "Lines of text, some pushed in to the right.",
+      "Spaces in Python that show which code is inside a loop or if."
+    ]
+  ],
+  "Y8.9": [
+    [
+      "HTML",
+      "html code",
+      "Angle brackets with code inside.",
+      "The code used to make web pages."
+    ],
+    [
+      "tag",
+      "tags|html tag",
+      "Two angle brackets like < and >.",
+      "HTML uses tags to mark headings, pictures and links."
+    ],
+    [
+      "heading",
+      "headings|title",
+      "A big bold line at the top of a page.",
+      "A title on a page, made with an h1 tag."
+    ],
+    [
+      "paragraph",
+      "p tag",
+      "A block of lines of text.",
+      "<p> holds a paragraph of text."
+    ],
+    [
+      "image",
+      "picture|img",
+      "A picture of a mountain in a frame.",
+      "A picture on a web page."
+    ],
+    [
+      "link",
+      "hyperlink|links",
+      "Blue underlined words with a hand pointer on them.",
+      "Click it to go to another page."
+    ],
+    [
+      "button",
+      "buttons",
+      "A rounded box being pressed by a finger.",
+      "Something you click on a web page or app."
+    ],
+    [
+      "list",
+      "lists|array",
+      "A shopping list with numbered items.",
+      "Stores lots of values under one name."
+    ],
+    [
+      "table",
+      "tables",
+      "A grid with headings across the top.",
+      "Where a database keeps its records."
+    ],
+    [
+      "web page",
+      "webpage|page",
+      "A rectangle with a title at the top, a picture and lines of text.",
+      "One page on a website."
+    ],
+    [
+      "website",
+      "site",
+      "Lots of web pages joined together by arrows.",
+      "A group of web pages under one address."
+    ],
+    [
+      "web browser",
+      "browser|chrome",
+      "A window with tabs along the top and an address bar.",
+      "The app you use to look at websites."
+    ],
+    [
+      "menu",
+      "menus|nav bar|navigation",
+      "Three lines (a burger menu) or a row of links.",
+      "Links that help you move around a website."
+    ],
+    [
+      "form",
+      "forms",
+      "A box with lines to fill in and a Submit button.",
+      "Lets visitors type in information."
+    ],
+    [
+      "video",
+      "videos",
+      "A rectangle with a play triangle in it.",
+      "A clip you can play on the page."
+    ],
+    [
+      "colour",
+      "color",
+      "A paint palette.",
+      "CSS can change the colour of text and backgrounds."
+    ],
+    [
+      "font",
+      "fonts",
+      "The letter A drawn in three different styles.",
+      "The style of the letters."
+    ],
+    [
+      "code editor",
+      "editor",
+      "A window with coloured lines of code.",
+      "Where you type your HTML."
+    ],
+    [
+      "URL",
+      "web address|address|address bar",
+      "A box at the top of a browser with www. in it.",
+      "The address of a web page, like madebyzack.co.uk."
+    ],
+    [
+      "search engine",
+      "google|bing|search",
+      "A long box with a magnifying glass at the end.",
+      "A website that finds web pages that match the words you type."
+    ]
+  ],
+  "Y8.10": [
+    [
+      "spreadsheet",
+      "excel|sheets|google sheets",
+      "A big grid with letters along the top and numbers down the side.",
+      "A grid of cells for numbers and calculations."
+    ],
+    [
+      "cell",
+      "cells",
+      "One box in a grid highlighted.",
+      "One box in a spreadsheet, like B3."
+    ],
+    [
+      "column",
+      "columns",
+      "One tall line of boxes going down.",
+      "Cells going up and down, named with letters."
+    ],
+    [
+      "row",
+      "rows",
+      "One long line of boxes going across.",
+      "Cells going across, named with numbers."
+    ],
+    [
+      "formula",
+      "formulas|formulae|sum",
+      "A box with = and a plus sign.",
+      "A calculation in a spreadsheet, starting with =."
+    ],
+    [
+      "bar chart",
+      "bar graph",
+      "Bars of different heights.",
+      "A chart that compares amounts."
+    ],
+    [
+      "pie chart",
+      "pie",
+      "A circle cut into slices.",
+      "A chart that shows parts of a whole."
+    ],
+    [
+      "line graph",
+      "line chart|graph",
+      "A line going up and down on axes.",
+      "A graph that shows change over time."
+    ],
+    [
+      "database",
+      "databases",
+      "A cylinder like a tin can with a table inside.",
+      "An organised store of records."
+    ],
+    [
+      "table",
+      "tables",
+      "A grid with headings across the top.",
+      "Where a database keeps its records."
+    ],
+    [
+      "record",
+      "records",
+      "One row of a table highlighted.",
+      "All the data about one thing, like one pupil."
+    ],
+    [
+      "field",
+      "fields",
+      "One column of a table highlighted.",
+      "One piece of data in each record, like Name or Age."
+    ],
+    [
+      "query",
+      "search|queries",
+      "A magnifying glass over a table.",
+      "A search of a database for matching records."
+    ],
+    [
+      "SUM function",
+      "sum|=sum",
+      "A column of numbers with =SUM at the bottom.",
+      "A spreadsheet function that adds up a range of cells."
+    ],
+    [
+      "average",
+      "mean",
+      "A row of bars with a line across the middle.",
+      "Adding the numbers and dividing by how many there are."
+    ],
+    [
+      "filter",
+      "filtering",
+      "A funnel letting only some rows through.",
+      "Shows only the rows you want in a spreadsheet or database."
+    ],
+    [
+      "sorted list",
+      "sorted|in order",
+      "Boxes in a row with 1, 2, 3, 4, 5.",
+      "Items in order, smallest to biggest or A to Z."
+    ],
+    [
+      "search bar",
+      "search box",
+      "A long rounded box with a magnifying glass in it.",
+      "Where you type what you want to find."
+    ],
+    [
+      "magnifying glass",
+      "magnifier",
+      "A circle with a handle.",
+      "The symbol for searching."
+    ],
+    [
+      "data centre",
+      "data center",
+      "A huge building full of server racks.",
+      "A building full of servers that run the internet and the cloud."
+    ]
+  ],
+  "Y8.11": [
+    [
+      "artificial intelligence",
+      "ai|a.i.",
+      "A robot head with a glowing brain.",
+      "Computers doing things that seem to need human thinking."
+    ],
+    [
+      "chatbot",
+      "chat bot|chatgpt|claude",
+      "A robot face in a speech bubble.",
+      "A program that chats with you in words."
+    ],
+    [
+      "facial recognition",
+      "face recognition|face id",
+      "A face with a square box and dots on it.",
+      "AI that recognises who someone is from their face."
+    ],
+    [
+      "smart home",
+      "smart house",
+      "A house with wifi lines and a phone controlling it.",
+      "Lights and heating controlled by apps and AI."
+    ],
+    [
+      "automation",
+      "automated|factory robot",
+      "Robot arms on a factory line.",
+      "Machines doing jobs that people used to do."
+    ],
+    [
+      "augmented reality",
+      "ar",
+      "A phone showing a cartoon in the real room.",
+      "Computer images added on top of the real world."
+    ],
+    [
+      "virtual reality",
+      "vr|vr headset",
+      "Goggles with a 3D world around a person.",
+      "A computer world you feel you are inside."
+    ],
+    [
+      "deepfake",
+      "deep fake",
+      "A face with a mask being peeled off.",
+      "A fake video made with AI to look like a real person."
+    ],
+    [
+      "carbon footprint",
+      "footprint|carbon",
+      "A big footprint made of smoke.",
+      "Gases made by making and using technology."
+    ],
+    [
+      "digital divide",
+      "the digital divide",
+      "A gap with a laptop on one side and nothing on the other.",
+      "The gap between people who have technology and people who don't."
+    ],
+    [
+      "wearable tech",
+      "wearable|fitness tracker|smartwatch",
+      "A watch counting steps.",
+      "Small computers you wear, like smartwatches."
+    ],
+    [
+      "online shopping",
+      "shopping|online shop",
+      "A shopping trolley on a laptop.",
+      "Buying things on the internet."
+    ],
+    [
+      "video call",
+      "zoom|facetime|teams",
+      "A screen split into faces.",
+      "Talking face to face over the internet."
+    ],
+    [
+      "e-waste",
+      "ewaste|electronic waste",
+      "A pile of old phones in a bin.",
+      "Old electronics thrown away. They can harm the planet."
+    ],
+    [
+      "recycling",
+      "recycle",
+      "The three arrows in a triangle around a phone.",
+      "Reusing materials from old devices."
+    ],
+    [
+      "drone",
+      "drones",
+      "A small flying machine with four propellers.",
+      "A flying robot, used for filming or deliveries."
+    ],
+    [
+      "CCTV camera",
+      "cctv|surveillance",
+      "A camera on a pole watching people.",
+      "Raises privacy questions about being watched."
+    ],
+    [
+      "mobile phone",
+      "phone|smartphone",
+      "A rectangle phone with a screen.",
+      "Tech that changed how we live, but adds screen time and e-waste."
+    ],
+    [
+      "energy use",
+      "electricity|power use",
+      "A plug with a lightning bolt and a pound sign.",
+      "Data centres and devices use a lot of energy."
+    ],
+    [
+      "data centre",
+      "data center",
+      "A huge building full of server racks.",
+      "A building full of servers that run the internet and the cloud."
+    ]
+  ],
+  "Y9.1": [
+    [
+      "CPU",
+      "processor|central processing unit|chip",
+      "A square chip with little pins all round the edge.",
+      "The brain of the computer: it runs the instructions."
+    ],
+    [
+      "fetch decode execute",
+      "fetch execute cycle|fde",
+      "Three boxes in a circle with arrows.",
+      "The cycle the CPU repeats for every instruction."
+    ],
+    [
+      "clock",
+      "clock speed",
+      "A clock with speed lines.",
+      "Sets how many instructions the CPU runs each second."
+    ],
+    [
+      "cache",
+      "cache memory",
+      "A tiny cupboard next to a chip.",
+      "Very fast memory inside the CPU."
+    ],
+    [
+      "register",
+      "registers",
+      "A tiny box with a number, inside a chip.",
+      "A tiny store inside the CPU."
+    ],
+    [
+      "ALU",
+      "arithmetic logic unit",
+      "A box doing a sum, like 2 + 3, with a calculator inside.",
+      "Arithmetic Logic Unit: does the calculations and logic comparisons."
+    ],
+    [
+      "control unit",
+      "cu",
+      "A traffic police officer directing arrows around the CPU.",
+      "Decodes instructions and sends control signals to the rest of the CPU."
+    ],
+    [
+      "RAM",
+      "memory|ram stick",
+      "A ram (the animal) or a long thin memory stick.",
+      "Memory that holds the programs and files you're using right now."
+    ],
+    [
+      "ROM",
+      "read only memory",
+      "A chip with a padlock on it.",
+      "Read Only Memory: holds the start-up instructions (BIOS). Non-volatile, so it keeps them with no power."
+    ],
+    [
+      "heat sink",
+      "heatsink|cooler",
+      "Metal fins on top of a chip.",
+      "Takes heat away from the CPU."
+    ],
+    [
+      "embedded system",
+      "embedded systems|embedded|embedded computer",
+      "A washing machine or microwave with a tiny chip drawn inside it.",
+      "A computer built into a bigger device to do one job, like a microwave or a car's engine control."
+    ],
+    [
+      "washing machine",
+      "washer",
+      "A box with a round door and bubbles inside.",
+      "An everyday device with an embedded system controlling it."
+    ],
+    [
+      "motherboard",
+      "main board|circuit board",
+      "A flat green board covered in chips and lines.",
+      "The main board that joins all the parts of a computer together."
+    ],
+    [
+      "AND gate",
+      "and",
+      "A D shape with two lines in and one out.",
+      "Outputs 1 only if both inputs are 1."
+    ],
+    [
+      "OR gate",
+      "or",
+      "A curved shield shape with two lines in and one out.",
+      "Outputs 1 if either input is 1."
+    ],
+    [
+      "NOT gate",
+      "not|inverter",
+      "A triangle with a small circle on the point.",
+      "Flips the input: 1 becomes 0, 0 becomes 1."
+    ],
+    [
+      "truth table",
+      "truth tables",
+      "A grid of 0s and 1s.",
+      "Shows the output for every possible input."
+    ],
+    [
+      "transistor",
+      "transistors",
+      "A tiny part with three legs.",
+      "A tiny switch. CPUs have billions."
+    ],
+    [
+      "logic diagram",
+      "logic circuit|logic gates",
+      "Gate shapes joined by lines.",
+      "A drawing of logic gates joined together."
+    ],
+    [
+      "quad core",
+      "multi core|multicore",
+      "A chip split into four squares.",
+      "A CPU with four cores that can work on four things at once."
+    ]
+  ],
+  "Y9.2": [
+    [
+      "operating system",
+      "os|windows|macos|linux",
+      "A computer screen with a big circle in the middle and arrows to the keyboard, printer and apps.",
+      "The main software that runs the computer and lets you use apps and devices."
+    ],
+    [
+      "GUI",
+      "graphical user interface|user interface|windows",
+      "A screen with windows, icons and a mouse pointer.",
+      "Graphical User Interface: windows, icons, menus and a pointer."
+    ],
+    [
+      "command line",
+      "cli|terminal",
+      "A black window with a > and blinking cursor.",
+      "A text interface where you type commands."
+    ],
+    [
+      "device driver",
+      "driver|drivers|device drivers",
+      "A person in a car driving a printer.",
+      "Software that lets the operating system talk to a piece of hardware."
+    ],
+    [
+      "multitasking",
+      "multi-tasking|multi tasking",
+      "A person juggling lots of programs.",
+      "The operating system lets several programs run at once by sharing the CPU and memory."
+    ],
+    [
+      "memory management",
+      "",
+      "A RAM stick split into coloured blocks for different programs.",
+      "The OS shares out memory between programs."
+    ],
+    [
+      "user management",
+      "user accounts|user account|logins",
+      "Several people, each with their own key to the computer.",
+      "The operating system gives each user an account, a password and access rights."
+    ],
+    [
+      "file management",
+      "folders|folder|file manager",
+      "Folders inside folders, like a family tree.",
+      "The operating system organises files into folders and lets you move, copy and delete them."
+    ],
+    [
+      "peripheral",
+      "peripherals",
+      "A computer with a printer, mouse and webcam around it.",
+      "A device connected to the computer, like a printer."
+    ],
+    [
+      "utility software",
+      "utility|utilities|utility program",
+      "A toolbox with a spanner and screwdriver, next to a computer.",
+      "Small programs that look after the computer, like compression, defrag and encryption."
+    ],
+    [
+      "defragmentation",
+      "defrag|defragment|defragmenting",
+      "Jigsaw pieces scattered around, then put back in a row.",
+      "Moves the parts of files on a hard disk back together so they load faster."
+    ],
+    [
+      "backup",
+      "back up|backups",
+      "A file with an arrow to a copy in a safe.",
+      "A copy of data in case the original is lost."
+    ],
+    [
+      "encryption software",
+      "encryption",
+      "A padlock on a file.",
+      "Utility software that scrambles files to keep them safe."
+    ],
+    [
+      "antivirus",
+      "anti-malware|virus scanner",
+      "A shield with a bug crossed out.",
+      "Utility software that finds and removes malware."
+    ],
+    [
+      "compiler",
+      "compilers|compile|compiling",
+      "A whole book of code going into a machine and coming out as one .exe file.",
+      "Translates all the code at once into machine code before it runs."
+    ],
+    [
+      "interpreter",
+      "interpreters|interpret",
+      "A person translating one line at a time between two people.",
+      "Translates and runs code one line at a time, stopping at the first error."
+    ],
+    [
+      "open source",
+      "open source software|opensource",
+      "An open box with code spilling out and people adding to it.",
+      "Software whose source code anyone can see and change, often free."
+    ],
+    [
+      "copyright",
+      "copyright law|copyright designs and patents act",
+      "A big C in a circle on a book.",
+      "The law that protects people's work, like music, films and software, from being copied."
+    ],
+    [
+      "update",
+      "updates|software update",
+      "A circle of two arrows with a download arrow in the middle.",
+      "A new version of software that fixes problems and adds features."
+    ],
+    [
+      "username",
+      "user account",
+      "A person icon with a name under it.",
+      "Each user has their own account and files."
+    ]
+  ],
+  "Y9.3": [
+    [
+      "router",
+      "routers",
+      "A box with antennas and arrows going out.",
+      "Sends data between networks, like your home and the internet."
+    ],
+    [
+      "switch",
+      "on off switch|light switch",
+      "A light switch, on and off.",
+      "On and off, like 1 and 0 in binary."
+    ],
+    [
+      "server",
+      "servers",
+      "A tall cabinet with blinking lights and lots of laptops linked to it.",
+      "A powerful computer that gives files or websites to other computers."
+    ],
+    [
+      "star topology",
+      "star|star network",
+      "One box in the middle with lines going out to computers, like a star.",
+      "Every device connects to one central switch. If one cable breaks, only that device is affected."
+    ],
+    [
+      "mesh topology",
+      "mesh|mesh network",
+      "Computers with lines joining every one to every other one.",
+      "Devices connect to each other, so data has many routes. If one link fails, it goes another way."
+    ],
+    [
+      "LAN",
+      "local area network",
+      "A few computers joined together inside one building.",
+      "Local Area Network: covers a small area like a school, using its own cables."
+    ],
+    [
+      "WAN",
+      "wide area network|internet",
+      "A globe with computers in different countries joined by lines.",
+      "Wide Area Network: covers a large area, often using cables owned by others. The internet is the biggest."
+    ],
+    [
+      "packet",
+      "packets|data packet",
+      "An envelope split into numbered pieces.",
+      "A small piece of data sent across a network."
+    ],
+    [
+      "IP address",
+      "ip",
+      "A house with a number like 192.168.0.1 on the door.",
+      "A unique address for a device on a network."
+    ],
+    [
+      "MAC address",
+      "mac",
+      "A network card with a long code stamped on it.",
+      "A permanent address built into each network card."
+    ],
+    [
+      "DNS",
+      "domain name system",
+      "A phone book turning a web name into numbers.",
+      "Turns web addresses like bbc.co.uk into IP addresses."
+    ],
+    [
+      "protocol",
+      "protocols",
+      "Two computers shaking hands with a rule book between them.",
+      "A set of rules for how data is sent."
+    ],
+    [
+      "HTTPS",
+      "https|secure website",
+      "A padlock next to a web address.",
+      "Secure HTTP: web pages sent encrypted."
+    ],
+    [
+      "encryption",
+      "encrypt|encrypted",
+      "A letter going into a locked box and coming out as squiggles.",
+      "Scrambling data so only someone with the key can read it."
+    ],
+    [
+      "NIC",
+      "network interface card|network card",
+      "A card with a network socket on the end.",
+      "Network Interface Card: lets a device connect to a network."
+    ],
+    [
+      "WAP",
+      "wireless access point|access point",
+      "A box on a ceiling with wifi lines coming out.",
+      "Wireless Access Point: lets wireless devices join a wired network."
+    ],
+    [
+      "client",
+      "clients",
+      "A laptop asking a big server for something.",
+      "A device that asks a server for data or services."
+    ],
+    [
+      "peer to peer",
+      "p2p|peer-to-peer",
+      "Several computers all joined to each other, with no server.",
+      "A network where every device is equal and shares with the others."
+    ],
+    [
+      "bandwidth",
+      "",
+      "A pipe with lots of data arrows flowing through it.",
+      "How much data can be sent each second."
+    ],
+    [
+      "ethernet cable",
+      "ethernet|network cable",
+      "A cable with a square plug that clicks.",
+      "A wired network cable."
     ]
   ],
   "Y9.4": [
     [
+      "phishing",
+      "fishing|phishing email",
+      "A fishing hook with an email on it.",
+      "A fake message that tricks you into giving away details."
+    ],
+    [
+      "fake email",
+      "scam email",
+      "An envelope with a hook or a red warning triangle.",
+      "An email pretending to be from someone you trust."
+    ],
+    [
+      "suspicious link",
+      "bad link|dodgy link",
+      "A link with a red warning sign next to it.",
+      "A link that might take you to a fake or harmful site."
+    ],
+    [
+      "digital footprint",
+      "footprint",
+      "A footprint made of photos and messages.",
+      "The trail of everything you post and do online."
+    ],
+    [
+      "social media",
+      "socials",
+      "Phone with hearts, likes and comments floating up.",
+      "Apps for sharing posts and messages with others."
+    ],
+    [
+      "selfie",
+      "selfies",
+      "Someone holding a phone up to take their own photo.",
+      "A photo of yourself. Think before you post it."
+    ],
+    [
+      "location sharing",
+      "location|map pin",
+      "A map with a red pin on it.",
+      "Showing where you are. It can tell strangers where you live."
+    ],
+    [
+      "privacy settings",
+      "privacy",
+      "A padlock on a profile picture.",
+      "Settings that control who can see your posts."
+    ],
+    [
+      "cyberbullying",
+      "cyber bullying|bullying",
+      "A sad face behind a phone full of angry messages.",
+      "Being nasty to someone online. Tell a trusted adult."
+    ],
+    [
+      "block",
+      "block button",
+      "A hand held up saying stop, next to a profile.",
+      "Stops someone from contacting you."
+    ],
+    [
+      "report",
+      "report button",
+      "A flag being raised next to a message.",
+      "Tells the website or app about something that's not OK."
+    ],
+    [
+      "screenshot",
+      "screen shot",
+      "A phone screen with a camera flash.",
+      "A picture of your screen. Keep it as evidence."
+    ],
+    [
+      "trusted adult",
+      "adult|parent|teacher",
+      "A child talking to a grown-up, with a heart.",
+      "Someone you can tell if anything online worries you."
+    ],
+    [
+      "password",
+      "passwords",
+      "A login box with stars where the letters go.",
+      "A secret that proves who you are. Make it long and hard to guess."
+    ],
+    [
+      "two-factor authentication",
+      "2fa|two factor|two step verification",
+      "A password box plus a phone showing a code.",
+      "Logging in needs a second check, like a code on your phone."
+    ],
+    [
+      "hacker",
+      "hackers|hacking",
+      "Someone in a hoodie at a laptop.",
+      "Someone who gets into computers without permission."
+    ],
+    [
+      "identity theft",
+      "stolen identity",
+      "A thief running off with an ID card.",
+      "Someone pretending to be you using your stolen details."
+    ],
+    [
+      "scam",
+      "scams|con",
+      "A treasure chest that is actually a trap.",
+      "A trick to steal money or details."
+    ],
+    [
+      "spam",
+      "junk mail",
+      "A tin of spam, or lots of envelopes in a bin.",
+      "Unwanted messages sent to lots of people."
+    ],
+    [
+      "padlock",
+      "lock",
+      "A closed padlock.",
+      "Shows a website is secure, or that something is locked away."
+    ]
+  ],
+  "Y9.5": [
+    [
+      "ransomware",
+      "ransom",
+      "A locked computer with a money bag.",
+      "Malware that locks files and demands money."
+    ],
+    [
+      "trojan horse",
+      "trojan",
+      "A big wooden horse with a laptop inside.",
+      "Malware hidden in something that looks useful."
+    ],
+    [
+      "worm",
+      "worms",
+      "A worm wriggling from one computer to the next.",
+      "Malware that spreads across networks on its own."
+    ],
+    [
+      "spyware",
+      "keylogger",
+      "A spy with sunglasses watching someone type.",
+      "Malware that secretly records what you do."
+    ],
+    [
+      "phishing",
+      "fishing|phishing email",
+      "A fishing hook with an email on it.",
+      "A fake message that tricks you into giving away details."
+    ],
+    [
+      "pharming",
+      "",
+      "A fake website copy of a bank, with a redirect arrow.",
+      "Sending people to a fake website even when they type the right address."
+    ],
+    [
+      "denial of service",
+      "dos|ddos",
+      "A website crowded by thousands of arrows until it falls over.",
+      "Flooding a server with requests so it stops working."
+    ],
+    [
+      "social engineering",
+      "blagging",
+      "A person on the phone pretending to be the bank.",
+      "Tricking people into giving away information."
+    ],
+    [
+      "data interception",
+      "interception|eavesdropping",
+      "A hand grabbing a packet as it travels down a wire.",
+      "Stealing data while it is being sent."
+    ],
+    [
+      "SQL injection",
+      "sql|sqli",
+      "A syringe injecting code into a database.",
+      "Typing code into a box to attack a database."
+    ],
+    [
+      "brute force attack",
+      "brute force",
+      "A big hammer smashing a padlock.",
+      "Trying every password until one works."
+    ],
+    [
+      "shoulder surfing",
+      "shouldersurfing",
+      "Someone peeking over a shoulder at a PIN.",
+      "Watching someone type a password or PIN."
+    ],
+    [
+      "firewall",
+      "fire wall|firewalls",
+      "A brick wall with flames.",
+      "Blocks unwanted traffic in and out of a network."
+    ],
+    [
+      "encryption",
+      "encrypt|encrypted",
+      "A letter going into a locked box and coming out as squiggles.",
+      "Scrambling data so only someone with the key can read it."
+    ],
+    [
+      "penetration testing",
+      "pen testing|pentesting|pen test",
+      "A person in a 'good guy' hat trying to break into a computer.",
+      "Hiring experts to attack your own system to find weak spots before criminals do."
+    ],
+    [
+      "user access levels",
+      "access levels|permissions",
+      "A ladder of keys, some locked doors and some open.",
+      "Different users can do different things on a network."
+    ],
+    [
+      "physical security",
+      "locks|cctv|lock",
+      "A locked door with a camera above it.",
+      "Stopping people getting to the hardware, with locks, cameras and guards."
+    ],
+    [
+      "CAPTCHA",
+      "captcha|i am not a robot",
+      "A tick box saying 'I'm not a robot', with traffic lights.",
+      "A test to check you're a human, not a bot."
+    ],
+    [
+      "two-factor authentication",
+      "2fa|two factor|two step verification",
+      "A password box plus a phone showing a code.",
+      "Logging in needs a second check, like a code on your phone."
+    ],
+    [
+      "anti-malware",
+      "antivirus|anti virus|anti malware",
+      "A shield in front of a computer with a squashed bug.",
+      "Software that finds and removes malware."
+    ]
+  ],
+  "Y9.6": [
+    [
+      "binary",
+      "base 2|binary number",
+      "Lots of 0s and 1s, like rain on a screen.",
+      "Base 2: computers store everything as 0s and 1s."
+    ],
+    [
+      "nibble",
+      "nibbles",
+      "Someone taking a tiny bite, then 4 boxes.",
+      "4 bits."
+    ],
+    [
+      "byte",
+      "bytes|bite",
+      "A big bite out of a sandwich, then 8 boxes.",
+      "8 bits."
+    ],
+    [
+      "terabyte",
+      "tb|terabytes",
+      "A big hard drive with TB on it.",
+      "About 1,000 gigabytes. A whole hard drive."
+    ],
+    [
+      "hexadecimal",
+      "hex|base 16",
+      "The numbers 0 to 9 then the letters A to F in a row.",
+      "Base 16. Uses 0-9 and A-F. Each hex digit stands for 4 bits."
+    ],
+    [
+      "colour code",
+      "hex colour|colour picker",
+      "A colour square with #FF0000 under it.",
+      "Colours on web pages are often written in hex, like #FF0000 for red."
+    ],
+    [
+      "ASCII",
+      "ascii code|character set",
+      "The letter A with an arrow to 65 and to 01000001.",
+      "A code that gives every character a number. A is 65."
+    ],
+    [
+      "character set",
+      "charset|unicode",
+      "A table of letters with a number next to each one.",
+      "The list of characters a computer can use and the number for each."
+    ],
+    [
+      "binary shift",
+      "shift|logical shift|left shift|right shift",
+      "A row of 0s and 1s with arrows showing them all sliding left.",
+      "Moving bits left (multiplies) or right (divides) by powers of 2."
+    ],
+    [
+      "overflow",
+      "overflow error",
+      "A glass of water spilling over the top.",
+      "When a result needs more bits than there are, so the extra bit is lost."
+    ],
+    [
+      "sample",
+      "sampling|sample rate",
+      "A wavy line with dots placed along it.",
+      "Measuring a sound wave at regular moments."
+    ],
+    [
+      "sound wave",
+      "soundwave|wave",
+      "A wavy line coming out of a speaker.",
+      "Sound as a wave, which the computer samples to store."
+    ],
+    [
+      "resolution",
+      "high resolution|low resolution",
+      "A blocky picture next to a sharp one.",
+      "How many pixels an image has."
+    ],
+    [
+      "bitmap",
+      "bitmap image|raster",
+      "A grid of squares, some coloured in to make a smiley.",
+      "An image made of a grid of pixels."
+    ],
+    [
+      "vector",
+      "vector image|vector graphic",
+      "Smooth circles, squares and lines.",
+      "An image made of shapes that stays sharp at any size."
+    ],
+    [
+      "compression",
+      "compress|compressed",
+      "A big box being squashed into a small one.",
+      "Making a file smaller."
+    ],
+    [
+      "zip file",
+      "zip|zipped",
+      "A folder with a jacket zip down the middle.",
+      "A compressed file."
+    ],
+    [
+      "metadata",
+      "file details",
+      "A photo with a tag listing date, size and place.",
+      "Data about data, like when and where a photo was taken."
+    ],
+    [
+      "colour depth",
+      "bit depth",
+      "Two pictures: one with 2 colours, one with lots.",
+      "How many bits are used for each pixel's colour. More bits, more colours."
+    ],
+    [
+      "sample rate",
+      "sampling rate|sample frequency",
+      "A sound wave with lots of dots along it.",
+      "How many sound samples are taken each second."
+    ]
+  ],
+  "Y9.7": [
+    [
+      "algorithm",
+      "algorithms|recipe",
+      "A list of steps, like a recipe card.",
+      "A set of steps to solve a problem."
+    ],
+    [
+      "abstraction",
+      "abstract",
+      "A real messy town, then a simple map of it with just lines and dots.",
+      "Removing unnecessary detail to focus on what matters, like a tube map."
+    ],
+    [
+      "decomposition",
+      "decompose|breaking down",
+      "A big box being cut into smaller pieces.",
+      "Breaking a big problem into smaller ones."
+    ],
+    [
+      "flowchart",
+      "flow chart|flow diagram",
+      "Boxes and diamonds joined by arrows.",
+      "A diagram that shows the steps of an algorithm."
+    ],
+    [
+      "pseudocode",
+      "pseudo code",
+      "Lines of code-like English on a notepad.",
+      "Writing an algorithm in plain English that looks like code."
+    ],
+    [
+      "trace table",
+      "tracetable|trace",
+      "A table with column headings and numbers filled in row by row.",
+      "A table used to follow an algorithm step by step and check the values of variables."
+    ],
+    [
+      "structure diagram",
+      "structure chart|hierarchy chart|top down design",
+      "One box at the top with lines down to smaller boxes, like a family tree.",
+      "Shows a problem broken down into smaller parts."
+    ],
+    [
+      "linear search",
+      "sequential search",
+      "An arrow pointing at each box in a row, one by one.",
+      "Check each item in turn from the start until you find it."
+    ],
+    [
+      "binary search",
+      "",
+      "A row of boxes cut in half, then half again.",
+      "Look at the middle of a sorted list and throw away the half it can't be in. Repeat."
+    ],
+    [
+      "bubble sort",
+      "bubblesort",
+      "Bubbles with numbers in, swapping places in a row.",
+      "Compare pairs next to each other and swap them if they are in the wrong order. Repeat."
+    ],
+    [
+      "merge sort",
+      "mergesort",
+      "A row of numbers split into single boxes, then joined back up in order.",
+      "Split the list into single items, then merge them back together in order."
+    ],
+    [
+      "insertion sort",
+      "insertionsort",
+      "Playing cards, with one card being slotted into the right place.",
+      "Takes each item in turn and inserts it into the right place in the sorted part."
+    ],
+    [
+      "sorted list",
+      "sorted|in order",
+      "Boxes in a row with 1, 2, 3, 4, 5.",
+      "Items in order, smallest to biggest or A to Z."
+    ],
+    [
+      "swap",
+      "swapping",
+      "Two boxes with curved arrows going between them.",
+      "Two items changing places."
+    ],
+    [
+      "compare",
+      "comparison",
+      "Two numbers with a greater than sign between them.",
+      "Checking which of two items is bigger or should come first."
+    ],
+    [
+      "start and stop",
+      "terminator|start|stop",
+      "An oval with START in it.",
+      "The rounded shape at the start and end of a flowchart."
+    ],
+    [
+      "process box",
+      "process",
+      "A plain rectangle.",
+      "The flowchart shape for a step or calculation."
+    ],
+    [
+      "input output box",
+      "input|output",
+      "A slanted parallelogram shape.",
+      "The flowchart shape for input and output."
+    ],
+    [
+      "decision",
+      "decision box|diamond",
+      "A diamond with YES and NO arrows.",
+      "The flowchart shape where the path splits."
+    ],
+    [
+      "pattern",
+      "patterns|pattern recognition",
+      "Repeating shapes: circle, square, circle, square.",
+      "Spotting things that repeat, to solve problems faster."
+    ]
+  ],
+  "Y9.8": [
+    [
       "Python",
-      "python language",
-      "A snake around a computer screen.",
-      "A popular text-based programming language."
+      "python",
+      "A snake curled around a laptop.",
+      "A text programming language."
     ],
     [
       "print",
@@ -3423,21 +5191,21 @@
     ],
     [
       "input",
-      "input statement",
-      "A keyboard with an arrow going into the computer.",
-      "input() asks the user to type something."
+      "input box|parallelogram|output",
+      "A slanted box with an arrow going in.",
+      "The flowchart shape for putting data in or out."
     ],
     [
       "variable",
       "variables",
       "A box with a label and a number inside.",
-      "A named place in memory that holds a value."
+      "A named place that stores a value which can change."
     ],
     [
       "list",
       "lists|array",
-      "A row of boxes with 0, 1, 2, 3 underneath.",
-      "Holds lots of items under one name, each with an index."
+      "A shopping list with numbered items.",
+      "Stores lots of values under one name."
     ],
     [
       "index",
@@ -3477,9 +5245,9 @@
     ],
     [
       "function",
-      "functions",
-      "A machine with an input going in and an answer coming out.",
-      "Like a procedure, but it gives back a value with return."
+      "functions|procedure|subroutine",
+      "A machine: something goes in, something comes out.",
+      "A named block of code you can use again."
     ],
     [
       "parameter",
@@ -3495,9 +5263,9 @@
     ],
     [
       "indentation",
-      "indent",
-      "Lines of code with some pushed in to the right.",
-      "Spaces at the start of a line. Python uses them to group code."
+      "indent|indents",
+      "Lines of text, some pushed in to the right.",
+      "Spaces in Python that show which code is inside a loop or if."
     ],
     [
       "comment",
@@ -3526,150 +5294,28 @@
     [
       "random",
       "random number|dice",
-      "A pair of dice.",
-      "random makes the program pick an unpredictable number."
+      "A dice with a question mark.",
+      "A number picked by chance."
     ]
   ],
-  "Y9.5": [
-    [
-      "phishing",
-      "phishing email",
-      "A fishing rod with a hook catching an email or a password.",
-      "Fake messages that try to trick you into giving away details."
-    ],
-    [
-      "fake email",
-      "scam email",
-      "An envelope with a hook or a red warning triangle.",
-      "An email pretending to be from someone you trust."
-    ],
-    [
-      "suspicious link",
-      "bad link|dodgy link",
-      "A link with a red warning sign next to it.",
-      "A link that might take you to a fake or harmful site."
-    ],
-    [
-      "digital footprint",
-      "footprint|online footprint",
-      "Footprints walking across a computer screen.",
-      "Everything you leave online that others can find."
-    ],
-    [
-      "social media",
-      "social network",
-      "A phone with heart, comment and share icons.",
-      "Apps for sharing posts with others."
-    ],
-    [
-      "selfie",
-      "selfies",
-      "A person holding a phone up to take a photo of themself.",
-      "A photo you take of yourself. Think before you post."
-    ],
-    [
-      "location sharing",
-      "location|map pin",
-      "A map with a red pin on it.",
-      "Showing where you are. It can tell strangers where you live."
-    ],
-    [
-      "privacy settings",
-      "privacy",
-      "A padlock on a profile picture.",
-      "Settings that control who can see your posts."
-    ],
-    [
-      "cyberbullying",
-      "online bullying|bullying",
-      "A phone with angry messages and a sad face.",
-      "Bullying using phones, games or the internet."
-    ],
-    [
-      "block",
-      "block button|blocking",
-      "A circle with a line through it next to a person.",
-      "Stops someone contacting you."
-    ],
-    [
-      "report",
-      "report button",
-      "A flag next to a message.",
-      "Tells the app or a trusted adult about something harmful."
-    ],
-    [
-      "screenshot",
-      "screen shot",
-      "A phone screen with a camera flash.",
-      "A picture of your screen. Keep it as evidence."
-    ],
-    [
-      "trusted adult",
-      "adult",
-      "A grown-up with a speech bubble and a heart.",
-      "Someone you can talk to, like a parent or teacher."
-    ],
-    [
-      "password",
-      "passwords",
-      "A login box with stars.",
-      "A secret that proves who you are."
-    ],
-    [
-      "two-factor authentication",
-      "2fa|two factor",
-      "A password box and a phone with a code on it.",
-      "Proving it's you in two ways, like a password and a code."
-    ],
-    [
-      "hacker",
-      "hackers",
-      "A person in a hoodie at a laptop.",
-      "Someone who tries to get into systems without permission."
-    ],
-    [
-      "identity theft",
-      "stolen identity",
-      "A thief running off with an ID card.",
-      "Someone pretending to be you using your stolen details."
-    ],
-    [
-      "scam",
-      "scams|con",
-      "A treasure chest that is actually a trap.",
-      "A trick to steal money or details."
-    ],
-    [
-      "spam",
-      "junk mail",
-      "A pile of envelopes falling out of an inbox.",
-      "Unwanted messages sent to lots of people."
-    ],
-    [
-      "padlock",
-      "lock|secure",
-      "A closed padlock next to a web address.",
-      "Shows a website uses a secure connection."
-    ]
-  ],
-  "Y9.6": [
+  "Y9.9": [
     [
       "HTML",
       "html code",
-      "<html> written in big angle brackets.",
-      "The language used to build web pages."
+      "Angle brackets with code inside.",
+      "The code used to make web pages."
     ],
     [
       "tag",
       "tags|html tag",
-      "A word inside angle brackets, like <p>.",
-      "Labels that tell the browser what each part of the page is."
+      "Two angle brackets like < and >.",
+      "HTML uses tags to mark headings, pictures and links."
     ],
     [
       "heading",
-      "h1|title",
-      "A big bold line of text at the top of a page.",
-      "<h1> makes a big heading."
+      "headings|title",
+      "A big bold line at the top of a page.",
+      "A title on a page, made with an h1 tag."
     ],
     [
       "paragraph",
@@ -3679,51 +5325,51 @@
     ],
     [
       "image",
-      "img|picture",
-      "A rectangle with a mountain and a sun.",
-      "<img> puts a picture on the page."
+      "picture|img",
+      "A picture of a mountain in a frame.",
+      "A picture on a web page."
     ],
     [
       "link",
-      "hyperlink|a tag",
-      "Blue underlined words with a pointing hand.",
-      "<a> makes a link to another page."
+      "hyperlink|links",
+      "Blue underlined words with a hand pointer on them.",
+      "Click it to go to another page."
     ],
     [
       "button",
       "buttons",
-      "A rounded rectangle with Click me on it.",
-      "Something you click to make something happen."
+      "A rounded box being pressed by a finger.",
+      "Something you click on a web page or app."
     ],
     [
       "list",
-      "bullet points|bulleted list",
-      "Three lines each with a dot in front.",
-      "<ul> and <li> make a list."
+      "lists|array",
+      "A shopping list with numbered items.",
+      "Stores lots of values under one name."
     ],
     [
       "table",
       "tables",
-      "A grid of rows and columns.",
-      "<table> shows data in rows and columns."
+      "A grid with headings across the top.",
+      "Where a database keeps its records."
     ],
     [
       "web browser",
-      "browser",
-      "A window with tabs and an address bar.",
-      "Reads the HTML and shows the page."
+      "browser|chrome",
+      "A window with tabs along the top and an address bar.",
+      "The app you use to look at websites."
     ],
     [
       "web page",
-      "webpage",
-      "A rectangle with a heading, picture and text.",
-      "One page made with HTML."
+      "webpage|page",
+      "A rectangle with a title at the top, a picture and lines of text.",
+      "One page on a website."
     ],
     [
       "website",
       "site",
-      "Lots of web pages joined by arrows.",
-      "A group of web pages."
+      "Lots of web pages joined together by arrows.",
+      "A group of web pages under one address."
     ],
     [
       "CSS",
@@ -3745,9 +5391,9 @@
     ],
     [
       "menu",
-      "navigation|nav bar",
-      "A row of buttons across the top of a page.",
-      "Links to the main parts of a website."
+      "menus|nav bar|navigation",
+      "Three lines (a burger menu) or a row of links.",
+      "Links that help you move around a website."
     ],
     [
       "form",
@@ -3772,6 +5418,250 @@
       "server",
       "A tall box with lights, sending a page to a laptop.",
       "A computer that sends web pages to your browser."
+    ]
+  ],
+  "Y9.10": [
+    [
+      "database",
+      "databases",
+      "A cylinder like a tin can with a table inside.",
+      "An organised store of records."
+    ],
+    [
+      "table",
+      "tables",
+      "A grid with headings across the top.",
+      "Where a database keeps its records."
+    ],
+    [
+      "record",
+      "records",
+      "One row of a table highlighted.",
+      "All the data about one thing, like one pupil."
+    ],
+    [
+      "field",
+      "fields",
+      "One column of a table highlighted.",
+      "One piece of data in each record, like Name or Age."
+    ],
+    [
+      "query",
+      "search|queries",
+      "A magnifying glass over a table.",
+      "A search of a database for matching records."
+    ],
+    [
+      "SQL",
+      "sql query",
+      "A database table with SELECT written above it.",
+      "A language for searching databases."
+    ],
+    [
+      "primary key",
+      "key field|key",
+      "A table with a key next to the ID column.",
+      "A field with a unique value for every record, like a student number."
+    ],
+    [
+      "spreadsheet",
+      "excel|sheets|google sheets",
+      "A big grid with letters along the top and numbers down the side.",
+      "A grid of cells for numbers and calculations."
+    ],
+    [
+      "formula",
+      "formulas|formulae|sum",
+      "A box with = and a plus sign.",
+      "A calculation in a spreadsheet, starting with =."
+    ],
+    [
+      "bar chart",
+      "bar graph",
+      "Bars of different heights.",
+      "A chart that compares amounts."
+    ],
+    [
+      "filter",
+      "filtering",
+      "A funnel letting only some rows through.",
+      "Shows only the rows you want in a spreadsheet or database."
+    ],
+    [
+      "validation",
+      "validate|validation check|range check|presence check",
+      "A form with a green tick next to one box and a red cross by another.",
+      "Checking input is sensible and allowed, like a range or length check."
+    ],
+    [
+      "range check",
+      "range",
+      "A number line with a green zone and red zones at each end.",
+      "Checks a value is between a lowest and highest value."
+    ],
+    [
+      "presence check",
+      "required field",
+      "An empty box with a red star and a warning.",
+      "Checks something has been typed in."
+    ],
+    [
+      "length check",
+      "length",
+      "A ruler next to a text box.",
+      "Checks the input has the right number of characters."
+    ],
+    [
+      "data protection",
+      "data protection act|gdpr",
+      "A folder of personal data with a shield on it.",
+      "The law that says how personal data must be kept safe."
+    ],
+    [
+      "backup",
+      "back up|backups",
+      "A file with an arrow to a copy in a safe.",
+      "A copy of data in case the original is lost."
+    ],
+    [
+      "cloud backup",
+      "",
+      "A cloud with files going up into it.",
+      "Backing up data to online storage."
+    ],
+    [
+      "server",
+      "servers",
+      "A tall cabinet with blinking lights and lots of laptops linked to it.",
+      "A powerful computer that gives files or websites to other computers."
+    ],
+    [
+      "data centre",
+      "data center",
+      "A huge building full of server racks.",
+      "A building full of servers that run the internet and the cloud."
+    ]
+  ],
+  "Y9.11": [
+    [
+      "artificial intelligence",
+      "ai|a.i.",
+      "A robot head with a glowing brain.",
+      "Computers doing things that seem to need human thinking."
+    ],
+    [
+      "machine learning",
+      "ml",
+      "A robot looking at lots of cat pictures.",
+      "AI that learns from lots of examples."
+    ],
+    [
+      "chatbot",
+      "chat bot|chatgpt|claude",
+      "A robot face in a speech bubble.",
+      "A program that chats with you in words."
+    ],
+    [
+      "deepfake",
+      "deep fake",
+      "A face with a mask being peeled off.",
+      "A fake video made with AI to look like a real person."
+    ],
+    [
+      "facial recognition",
+      "face recognition|face id",
+      "A face with a square box and dots on it.",
+      "AI that recognises who someone is from their face."
+    ],
+    [
+      "self-driving car",
+      "driverless car|autonomous car",
+      "A car with nobody at the wheel and sensors on top.",
+      "A car that drives itself using AI and sensors."
+    ],
+    [
+      "automation",
+      "automated|factory robot",
+      "Robot arms on a factory line.",
+      "Machines doing jobs that people used to do."
+    ],
+    [
+      "robot",
+      "robots",
+      "A boxy robot following arrows.",
+      "Robots follow algorithms exactly as they are written."
+    ],
+    [
+      "e-waste",
+      "ewaste|electronic waste",
+      "A pile of old phones in a bin.",
+      "Old electronics thrown away. They can harm the planet."
+    ],
+    [
+      "carbon footprint",
+      "footprint|carbon",
+      "A big footprint made of smoke.",
+      "Gases made by making and using technology."
+    ],
+    [
+      "digital divide",
+      "the digital divide",
+      "A gap with a laptop on one side and nothing on the other.",
+      "The gap between people who have technology and people who don't."
+    ],
+    [
+      "copyright",
+      "copyright law|copyright designs and patents act",
+      "A big C in a circle on a book.",
+      "The law that protects people's work, like music, films and software, from being copied."
+    ],
+    [
+      "piracy",
+      "illegal download",
+      "A pirate flag on a music file.",
+      "Copying software, music or films without permission breaks copyright."
+    ],
+    [
+      "data protection",
+      "data protection act|gdpr",
+      "A folder of personal data with a shield on it.",
+      "The law that says how personal data must be kept safe."
+    ],
+    [
+      "hacking",
+      "hacker|computer misuse act",
+      "A person in a hoodie getting into a locked computer.",
+      "Unauthorised access is illegal under the Computer Misuse Act."
+    ],
+    [
+      "open source",
+      "open source software|opensource",
+      "An open box with code spilling out and people adding to it.",
+      "Software whose source code anyone can see and change, often free."
+    ],
+    [
+      "privacy",
+      "private|privacy settings",
+      "A curtain closed over a window.",
+      "Keeping your personal information to yourself."
+    ],
+    [
+      "CCTV camera",
+      "cctv|surveillance",
+      "A camera on a pole watching people.",
+      "Raises privacy questions about being watched."
+    ],
+    [
+      "energy use",
+      "electricity|power use",
+      "A plug with a lightning bolt and a pound sign.",
+      "Data centres and devices use a lot of energy."
+    ],
+    [
+      "solar panel",
+      "solar|renewable energy",
+      "A panel tilted towards a sun.",
+      "Renewable energy can cut technology's carbon footprint."
     ]
   ]
 }
