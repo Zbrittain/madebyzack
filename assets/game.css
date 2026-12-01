@@ -259,3 +259,41 @@ main.playwide{max-width:1200px}
 .game .c-who{position:absolute;transform:translate(-50%,0);transition:bottom 1s ease;margin-bottom:4px}
 .game .c-who .av{width:34px;height:34px;display:block;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .game .c-who .av svg{width:100%;height:100%;display:block}
+/* The topic picker, shared by every game's setup screen: sections, topic cards with icons, big tick rows */
+.game .tp-wrap{display:flex;flex-direction:column;gap:12px}
+.game .tp-sum{border:2px dashed var(--g-line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.game .tp-sum p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0}
+.game .tp-sum .gbtn{margin-left:auto}
+.game .tp-picked{display:flex;flex-wrap:wrap;gap:6px}
+.game .tp-picked .g-chip{font-size:.85rem}
+.game .tp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--g-bg);border:2px solid var(--g-line);border-radius:14px;padding:4px}
+.game .tp-tab{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 8px;background:transparent;color:var(--g-fg);cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px}
+.game .tp-tab[aria-selected="true"]{background:var(--g-hi);color:var(--g-hi-ink)}
+.game .tp-badge{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--g-fg);color:var(--g-bg);font-size:.8rem;line-height:1.6}
+.game .tp-years{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.game .tp-list{display:flex;flex-direction:column;gap:8px}
+.game .tp-card{border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg);overflow:hidden}
+.game .tp-card.tp-some{border-color:var(--g-hi)}
+.game .tp-head{display:flex;align-items:stretch}
+.game .tp-open{font:inherit;flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:0;color:var(--g-fg);padding:10px 12px;cursor:pointer;min-height:56px}
+.game .tp-open:hover{background:var(--g-bg2)}
+.game .tp-ib{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--g-bg2);color:var(--g-hi);border:2px solid var(--g-line)}
+.game .tp-ib .ico{width:22px;height:22px}
+.game .tp-name{display:flex;flex-direction:column;min-width:0}
+.game .tp-name b{font-weight:600;line-height:1.25}
+.game .tp-chev{margin-left:auto;width:20px;height:20px;transition:transform .15s}
+.game .tp-open[aria-expanded="true"] .tp-chev{transform:rotate(180deg)}
+.game .tp-all{font:inherit;font-weight:600;display:flex;align-items:center;gap:8px;border:0;border-left:2px solid var(--g-line);background:transparent;color:var(--g-fg);padding:0 14px;cursor:pointer;min-height:44px}
+.game .tp-years .tp-all{border:2px solid var(--g-line);border-radius:999px;padding:4px 14px 4px 8px}
+.game .tp-all:hover,.game .tp-row:hover{background:var(--g-bg2)}
+.game .tp-body{display:flex;flex-direction:column;border-top:2px solid var(--g-line);padding:6px}
+.game .tp-row{font:inherit;display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:transparent;border:0;border-radius:10px;color:var(--g-fg);padding:8px 10px;cursor:pointer;min-height:48px}
+.game .tp-row[aria-pressed="true"]{background:color-mix(in srgb,var(--g-hi) 16%,transparent)}
+.game .tp-rname{flex:1;min-width:0}
+.game .tp-n{color:var(--g-muted);font-size:.85rem;white-space:nowrap}
+.game .tp-si{width:20px;height:20px;color:var(--g-muted)}
+.game .tp-box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--g-line);display:grid;place-items:center;background:var(--g-bg2)}
+.game .tp-tick{width:18px;height:18px;fill:none;stroke:var(--g-hi-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.game [aria-pressed="true"]>.tp-box{background:var(--g-hi);border-color:var(--g-hi)}
+.game [aria-pressed="true"]>.tp-box .tp-tick{opacity:1}
+@media (max-width:520px){.game .tp-all{padding:0 10px}.game .tp-ib{width:34px;height:34px}.game .tp-tab{font-size:.9rem}}

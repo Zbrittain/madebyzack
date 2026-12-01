@@ -47,6 +47,14 @@ SUB_ICON = {"1.1.1": "cpu", "1.1.2": "gauge", "1.1.3": "washer", "1.2.1": "memor
             "2.5.1": "translate", "2.5.2": "terminal"}
 TOPIC_ICON = {"1.1": "cpu", "1.2": "hdd", "1.3": "network", "1.4": "shield", "1.5": "window", "1.6": "scales",
               "2.1": "flowchart", "2.2": "code", "2.3": "checklist", "2.4": "gate", "2.5": "translate"}
+# KS3 topics (the same 11 in each year): Y7.1 .. Y7.11
+KS3_ICON = {1: "cpu", 2: "window", 3: "network", 4: "eye", 5: "lock", 6: "binary", 7: "flowchart", 8: "code", 9: "globe", 10: "database", 11: "users"}
+def game_icons():
+    """Icon drawings for the games' topic picker, so it looks like the topic pages."""
+    out = {c: ICON_SET[n] for c, n in {**SUB_ICON, **TOPIC_ICON}.items() if n in ICON_SET}
+    out.update({f"ks3.{i}": ICON_SET[n] for i, n in KS3_ICON.items()})
+    out["chev"] = ICON_SET["chevdown"]
+    return out
 def sicon(m):
     """<sicon name="x" x="10" y="20" s="28"> inside a diagram: the icon drawn at that spot and size."""
     a = dict(re.findall(r'([a-z]+)="([^"]*)"', m.group(1)))
@@ -873,7 +881,7 @@ def build_games():
         draw_topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in terms]})
         subs.update({c: {"name": n, "short": n, "url": ""} for c, n in t["subs"]})
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
-                      "joinUrl": "MadeByZack.co.uk/play"})
+                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons()})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>

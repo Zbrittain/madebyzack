@@ -527,16 +527,100 @@
       return '<div class="gcard"><div class="opt"><span><b>Let students type names</b><br><span class="gm g-small">Off: they build a name from friendly words. On: they can type one, it\'s checked for rude words, and you OK it in the lobby.</span></span>' +
         '<button type="button" class="g-chip" data-tog="typed" aria-pressed="' + !!setup.typed + '">' + (setup.typed ? "On" : "Off") + "</button></div></div>";
     }
+    // The topic picker, the same for every game. Two sections (GCSE and KS3), each a list of topic
+    // cards with icons like the topic pages. Open a card to tick its sub topics one by one, or press
+    // "All". Picks from both sections are listed at the top, with how many questions they give.
+    // New games should use topicsCard() and mountTopics() so the picker stays the same everywhere.
+    var tpOpen = {}, tpCounts = {};   // counts: tpCounts.q (questions) and tpCounts.w (Pixel Pictures words)
+    function topicsCard() { return '<div class="gcard tp-wrap"><p class="g-lbl">1. Topics</p><div id="tpick"></div></div>'; }
+    function tpIco(k, cls) { var d = (CFG.ico || {})[k]; return d ? '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>" : ""; }
+    var TICK = '<svg class="tp-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function mountTopics(TOPICS, isDraw, changed) {
+      var el = document.getElementById("tpick"); if (!el) return;
+      var kind = isDraw ? "w" : "q", counts = tpCounts[kind] || {};
+      var has = function (c) { return setup.subs.indexOf(c) >= 0; };
+      var gc = TOPICS.filter(function (t) { return !/^Y/.test(t.code); }), ks = TOPICS.filter(function (t) { return /^Y/.test(t.code); });
+      // KS3: the same 11 topics in Year 7, 8 and 9, shown as one card per topic with a tick for each year
+      var krows = [];
+      ks.forEach(function (t) { t.subs.forEach(function (c) {
+        var n = +c.split(".")[1], r = krows[n] || (krows[n] = { n: n, name: (CFG.subs[c] || {}).name || c, cells: [] });
+        r.cells.push({ code: c, yr: t.name }); }); });
+      krows = krows.filter(Boolean);
+      var inGc = setup.subs.filter(function (c) { return !/^Y/.test(c); }).length, inKs = setup.subs.length - inGc;
+      var tab = setup.tab === "ks3" && ks.length ? "ks3" : setup.tab === "gcse" || !ks.length ? "gcse" : inKs && !inGc ? "ks3" : "gcse";
+      var cnt = function (c) { return counts[c] == null ? "" : counts[c] + (isDraw ? " words" : " Qs"); };
+      var row = function (code, ico, label) {
+        return '<button type="button" class="tp-row" data-sub="' + esc(code) + '" aria-pressed="' + has(code) + '">' +
+          '<span class="tp-box">' + TICK + "</span>" + (ico ? tpIco(ico, "tp-si") : "") + '<span class="tp-rname">' + label + "</span>" +
+          '<span class="tp-n tabnum" data-n="' + esc(code) + '">' + cnt(code) + "</span></button>"; };
+      var card = function (key, ico, title, codes, rows, what) {
+        var on = codes.filter(has).length, all = codes.length && on === codes.length, open = !!tpOpen[key];
+        return '<section class="tp-card' + (on ? " tp-some" : "") + '"><div class="tp-head">' +
+          '<button type="button" class="tp-open" data-open="' + esc(key) + '" aria-expanded="' + open + '">' +
+          '<span class="tp-ib">' + tpIco(ico) + '</span><span class="tp-name"><b>' + title + '</b><span class="gm g-small">' +
+          (on ? on + " of " + codes.length + " picked" : what) + "</span></span>" + tpIco("chev", "tp-chev") + "</button>" +
+          '<button type="button" class="tp-all" data-many="' + esc(codes.join(" ")) + '" aria-pressed="' + all + '" aria-label="All of ' + title + '">' +
+          '<span class="tp-box">' + TICK + "</span>All</button></div>" +
+          (open ? '<div class="tp-body">' + rows + "</div>" : "") + "</section>"; };
+      var label = function (c) { var s = CFG.subs[c] || {}; return /^Y/.test(c) ? esc(c.split(".")[0].replace("Y", "Year ") + ": " + (s.name || c)) : esc(c + " " + (s.short || s.name || "")); };
+      var order = []; TOPICS.forEach(function (t) { order = order.concat(t.subs); });
+      var picked = setup.subs.filter(function (c) { return order.indexOf(c) >= 0; }).sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+      var total = picked.reduce(function (a, c) { return a + (+counts[c] || 0); }, 0), word = isDraw ? " words" : " questions";
+      // The list of what's picked: a whole topic (or whole year) shows as one chip
+      function chips() {
+        var done = {}, out = "";
+        var x = function (attr, v, text) { return '<button type="button" class="g-chip" ' + attr + '="' + esc(v) + '" aria-pressed="true" aria-label="Remove ' + text + '">' + text + ' <span aria-hidden="true">&times;</span></button>'; };
+        TOPICS.forEach(function (t) {
+          if (t.subs.length > 1 && t.subs.every(has)) { t.subs.forEach(function (c) { done[c] = 1; }); out += x("data-many", t.subs.join(" "), esc((/^Y/.test(t.code) ? "" : t.code + " ") + t.name + ": all")); }
+          else t.subs.forEach(function (c) { if (has(c) && !done[c]) { done[c] = 1; out += x("data-sub", c, label(c)); } });
+        });
+        return out;
+      }
+      var html = '<div class="tp-sum" aria-live="polite">' +
+        (picked.length ? '<p><span><b>' + picked.length + (picked.length === 1 ? " sub topic" : " sub topics") + " picked</b>" + (tpCounts[kind] ? ", " + total + word : "") + "</span>" +
+          '<button type="button" class="gbtn g-ghost g-small" id="tpclear">Clear</button></p>' +
+          '<div class="tp-picked">' + chips() + "</div>"
+          : '<p class="gm">Nothing picked yet. Open a topic below and tick what you want to cover.</p>') + "</div>";
+      if (ks.length) html += '<div class="tp-tabs" role="tablist" aria-label="Course">' +
+        [["gcse", "GCSE (J277)", inGc], ["ks3", "KS3 (Years 7 to 9)", inKs]].map(function (t) {
+          return '<button type="button" role="tab" class="tp-tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] +
+            (t[2] ? ' <span class="tp-badge tabnum">' + t[2] + "</span>" : "") + "</button>"; }).join("") + "</div>";
+      if (tab === "gcse") html += '<div class="tp-list">' + gc.map(function (t) {
+        return card(t.code, t.code, esc(t.code + " " + t.name), t.subs, t.subs.map(function (c) { return row(c, c, label(c)); }).join(""), t.subs.length + (t.subs.length === 1 ? " sub topic" : " sub topics")); }).join("") + "</div>";
+      else html += '<div class="tp-years"><span class="gm g-small">Whole year:</span>' + ks.map(function (t) {
+          var all = t.subs.length && t.subs.every(has);
+          return '<button type="button" class="tp-all" data-many="' + esc(t.subs.join(" ")) + '" aria-pressed="' + all + '"><span class="tp-box">' + TICK + "</span>" + esc(t.name) + "</button>"; }).join("") + "</div>" +
+        '<div class="tp-list">' + krows.map(function (r) {
+          return card("ks3." + r.n, "ks3." + r.n, esc(r.name), r.cells.map(function (x) { return x.code; }),
+            r.cells.map(function (x) { return row(x.code, "", esc(x.yr)); }).join(""), r.cells.map(function (x) { return x.yr.replace("Year ", ""); }).join(", ").replace(/, (\w+)$/, " and $1").replace(/^/, "Year ")); }).join("") + "</div>";
+      el.innerHTML = html;
+      function redraw(focus) {
+        put("mbz-host-setup", setup); mountTopics(TOPICS, isDraw, changed); changed();
+        var f = focus && el.querySelector(focus); if (f) f.focus();
+      }
+      var sel = function (attr, v) { return "[" + attr + '="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]'; };
+      el.querySelectorAll(".tp-row[data-sub],.tp-picked [data-sub]").forEach(function (b) { b.onclick = function () {
+        var c = b.getAttribute("data-sub"), i = setup.subs.indexOf(c), inList = !!b.closest(".tp-picked");
+        if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(c);
+        redraw(inList ? "#tpclear" : ".tp-row" + sel("data-sub", c)); }; });
+      el.querySelectorAll("[data-many]").forEach(function (b) { b.onclick = function () {
+        var v = b.getAttribute("data-many"), cs = v.split(" "), all = cs.every(has);
+        setup.subs = setup.subs.filter(function (c) { return cs.indexOf(c) < 0; });
+        if (!all) setup.subs = setup.subs.concat(cs);
+        redraw(sel("data-many", v)); }; });
+      el.querySelectorAll("[data-open]").forEach(function (b) { b.onclick = function () {
+        var k = b.getAttribute("data-open"); tpOpen[k] = !tpOpen[k]; redraw(sel("data-open", k)); }; });
+      el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { setup.tab = b.getAttribute("data-tab"); redraw(sel("data-tab", setup.tab)); }; });
+      var cl = el.querySelector("#tpclear"); if (cl) cl.onclick = function () { setup.subs = []; redraw(".tp-tab[aria-selected=true]"); };
+      // Question (or word) counts arrive once the bank has loaded
+      if (!tpCounts[kind]) (isDraw ? drawWords() : bank()).then(function (b) {
+        var c = tpCounts[kind] = {}; Object.keys(b).forEach(function (k) { if (Array.isArray(b[k])) c[k] = b[k].length; });
+        if (document.getElementById("tpick") === el) mountTopics(TOPICS, isDraw, changed);
+      });
+    }
     function setupScreen(msg) {
       stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : "circuit", calm: setup.calm } });
       var TOPICS = setup.game === "draw" ? (CFG.drawTopics || CFG.topics || []) : (CFG.topics || []);
-      var groups = TOPICS.map(function (t) {
-        var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
-        return '<div class="g-tgroup"><h3><button type="button" class="g-chip" data-topic="' + esc(t.code) + '" aria-pressed="' + all + '">' + esc(t.code + " " + t.name) + "</button></h3>" +
-          '<div class="chips">' + t.subs.map(function (s) {
-            return '<button type="button" class="g-chip" data-sub="' + s + '" aria-pressed="' + (setup.subs.indexOf(s) >= 0) + '">' + esc(s + " " + ((CFG.subs[s] || {}).short || "")) + "</button>";
-          }).join("") + "</div></div>";
-      }).join("");
       // Quick buttons for the game length, plus a box to type any number of minutes
       function minutesPicker() {
         return seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) +
@@ -554,7 +638,7 @@
       if (isDraw) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Each round one pupil draws a keyword from the topics you pick and everyone else types guesses. Quicker guesses score more, and the drawer scores for everyone who gets it. Spelling doesn\'t need to be perfect.</p>' +
-          '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+          '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Rounds</p>' + seg("rounds", [[5, "5"], [8, "8"], [10, "10"], [15, "15"], [20, "20"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
           '<details class="gcard" id="preview"' + (previewOpen ? " open" : "") + '><summary><b>Preview the words</b> in the topics you picked</summary><div id="pwords" class="g-pwords"></div></details>' +
@@ -568,7 +652,7 @@
         var per = setup.per || 3;
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace to earn jumps, then climb a huge world of ledges up to the cloud as their own character. Walking is free, but every jump (and every double jump) uses one. Every 5 bits they collect gives a free jump. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
-          '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+          '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
           '<div class="gcard"><p class="g-lbl">3. Jumps for each right answer</p>' + seg("per", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]]) +
@@ -584,7 +668,7 @@
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace. Each right answer earns bytes, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
-          '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+          '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
@@ -594,7 +678,7 @@
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
         '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns coins (3 in a row earns a bonus). Spend coins on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
           : "The whole class fights one giant bug together. Each right answer zaps it, and 3 in a row is a power zap.") + "</p>" +
-        '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+        '<div class="setup">' + topicsCard() +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
         '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
         '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the coins they earn."
@@ -607,11 +691,14 @@
         '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
         typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
-      (isDraw ? drawWords() : bank()).then(function (b) {
-        var n = setup.subs.reduce(function (a, s) { return a + (b[s] || []).length; }, 0);
-        var el = document.getElementById("avail");
-        if (el) el.textContent = setup.subs.length ? n + (isDraw ? " words" : " questions") + " in the topics you picked." : "Pick at least one topic.";
-      });
+      function avail() {
+        (isDraw ? drawWords() : bank()).then(function (b) {
+          var n = setup.subs.reduce(function (a, s) { return a + (b[s] || []).length; }, 0);
+          var el = document.getElementById("avail");
+          if (el) el.textContent = setup.subs.length ? n + (isDraw ? " words" : " questions") + " in the topics you picked." : "Pick at least one topic.";
+        });
+      }
+      avail();
       document.getElementById("pickgame").onclick = function () { pickScreen(); };
       // Pixel Pictures: show the teacher every word in the topics they picked
       var pv = document.getElementById("preview");
@@ -629,15 +716,8 @@
         pv.addEventListener("toggle", function () { previewOpen = pv.open; if (pv.open) fill(); });
         if (pv.open) fill();
       }
+      mountTopics(TOPICS, isDraw, function () { avail(); if (pv && pv.open) fill(); });
       function save() { put("mbz-host-setup", setup); setupScreen(); }
-      root.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
-        var s = b.getAttribute("data-sub"), i = setup.subs.indexOf(s);
-        if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(s); save(); }; });
-      root.querySelectorAll("[data-topic]").forEach(function (b) { b.onclick = function () {
-        var t = TOPICS.filter(function (x) { return x.code === b.getAttribute("data-topic"); })[0];
-        var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
-        setup.subs = setup.subs.filter(function (s) { return t.subs.indexOf(s) < 0; });
-        if (!all) setup.subs = setup.subs.concat(t.subs); save(); }; });
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
         var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
@@ -723,7 +803,9 @@
       if (err) { put("mbz-hosting", null); hostPhase = null; setupScreen(errText(err)); return; }
       theme(s);
       hostPhase = s.phase;
-      var isDraw = s.mode === "draw", M = modeOf(s);
+      var isDraw = s.mode === "draw", isClimb = s.mode === "climb", M = modeOf(s);
+      // Cloud Climb can be started with no pupils: the teacher joins and plays it on their own
+      var solo = isClimb && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
       var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
@@ -767,7 +849,9 @@
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
-          '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
+          '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
+          (solo ? '<p class="gm g-small">No one has joined yet. You can start now and climb on your own, or wait for pupils.</p>' : "") +
+          (isClimb && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
@@ -781,7 +865,9 @@
         };
         root.querySelectorAll("[data-okname],[data-noname]").forEach(function (b) { b.onclick = function () {
           b.disabled = true; act("/game/okname", { pid: b.getAttribute("data-okname") || b.getAttribute("data-noname"), ok: b.hasAttribute("data-okname") }); }; });
-        document.getElementById("go").onclick = function () { act("/game/next").then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };
+        var jm = document.getElementById("joinme");
+        if (jm) jm.onclick = function () { jm.disabled = true; act("/game/join").then(function () { lastKey = ""; refresh(onState); }); };
+        document.getElementById("go").onclick = function () { (solo ? act("/game/join") : Promise.resolve({ _status: 200 })).then(function (j) { return j._status === 200 ? act("/game/next") : j; }).then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };
         if (isDraw && M) M.bindWho(document.getElementById("dwholist"), helpers({ act: act }));
         document.getElementById("cancel").onclick = function () { act("/game/end").then(function () { put("mbz-hosting", null); setupScreen(); }); };
       } else if (s.phase === "live") {
