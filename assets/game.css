@@ -200,7 +200,7 @@ main.playwide{max-width:1200px}
 .game .g-pwords{max-height:360px;overflow:auto}
 .game .g-pw{display:inline-block;margin:3px 2px;padding:2px 10px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-bg);font-size:.9rem}
 .game .joincode .g-half{margin-left:.35em}
-.game .g-url{display:inline-block;align-self:flex-start;font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:800;letter-spacing:.01em;line-height:1.1;background:var(--g-hi);color:var(--g-hi-ink);border-radius:14px;padding:8px 18px;word-break:break-word}
+.game .g-url{font-family:inherit;border:0;cursor:pointer;display:inline-block;align-self:flex-start;font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:800;letter-spacing:.01em;line-height:1.1;background:var(--g-hi);color:var(--g-hi-ink);border-radius:14px;padding:8px 18px;word-break:break-word}
 .game .g-namepick{display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
 .game .g-namebig{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;margin:0;color:var(--g-hi)}
 .game .g-names{display:flex;flex-wrap:wrap;gap:8px}
@@ -227,3 +227,5 @@ main.playwide{max-width:1200px}
 .game .g-mate.b-frozen .av{border-color:#8fd3ff;filter:saturate(.3) brightness(1.1)}
 .game li.b-frozen{opacity:.8}
 @media (prefers-reduced-motion:no-preference){.game .b-ice{animation:b-in .3s ease-out}@keyframes b-in{from{transform:scale(.95);opacity:0}}}
+.game .g-login{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:600;padding:3px 10px;border-radius:999px;border:2px solid var(--g-hi);color:var(--g-hi)}
+.game .g-login.g-need{border-color:var(--g-warn);color:var(--g-warn)}
