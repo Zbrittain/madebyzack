@@ -228,7 +228,7 @@
     function joinScreen(msg) {
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
-      draw('<div class="spread"><h1>Quiz games</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
+      draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
         '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Draw the term or Server Tycoon.</p>' +
         (API ? (signedIn
           ? '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
