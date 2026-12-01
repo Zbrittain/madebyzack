@@ -47,7 +47,7 @@
     {"id": "try", "group": "Topics", "name": "Defender", "glyph": "try", "colour": "#4f8f5a", "how": "Read every page in 2.3", "rule": ["topic", "2.3"]},
     {"id": "and", "group": "Topics", "name": "Gatekeeper", "glyph": "AND", "colour": "#3f8f4a", "how": "Read every page in 2.4", "rule": ["topic", "2.4"], "unlock": "Unlocks the Logic gate tee"},
     {"id": "ide", "group": "Topics", "name": "Translator", "glyph": "IDE", "colour": "#2f7d74", "how": "Read every page in 2.5", "rule": ["topic", "2.5"]},
-    {"id": "squash", "group": "Games", "name": "Bug Squasher", "glyph": "x1", "colour": "#4f8f5a", "how": "Finish a Bug Hunt game", "rule": ["games", 1]},
+    {"id": "squash", "group": "Games", "name": "Bug Squasher", "glyph": "x1", "colour": "#4f8f5a", "how": "Finish a quiz game", "rule": ["games", 1]},
     {"id": "debug", "group": "Games", "name": "Debugger", "glyph": "x10", "colour": "#3f8f4a", "how": "Finish 10 Bug Hunt games", "rule": ["games", 10]},
     {"id": "zero", "group": "Games", "name": "Zero Bugs", "glyph": "0", "colour": "#2c4a7a", "how": "Get every answer right in a game", "rule": ["perfect", 1], "unlock": "Unlocks the Bug pet for free"},
     {"id": "team", "group": "Games", "name": "Team Player", "glyph": "ALL", "colour": "#e07a5f", "how": "Squash the bug with your class", "rule": ["teamwin", 1]},
