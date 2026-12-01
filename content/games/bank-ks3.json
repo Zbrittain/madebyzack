@@ -1,441 +1,2861 @@
 {
-  "_about": "Sample KS3 question sets for the games (KS3 pages are parked). Each question: [question, right answer, wrong, wrong, wrong, reason]. Drafts for Zack to check.",
-  "_topics": [
-    {
-      "code": "KS3",
-      "name": "KS3 samples",
-      "subs": [
-        [
-          "KS3.1",
-          "Vector and bitmap images"
-        ],
-        [
-          "KS3.2",
-          "Input and output devices"
-        ],
-        [
-          "KS3.3",
-          "Malware"
-        ],
-        [
-          "KS3.4",
-          "Cyber security"
-        ],
-        [
-          "KS3.5",
-          "Staying safe online"
-        ]
-      ]
-    }
-  ],
-  "KS3.1": [
+ "_about": "KS3 quiz questions: the same 11 topics in Years 7, 8 and 9, harder each year. Each entry: [question, right answer, wrong, wrong, wrong, why]. Drafts for Zack to check.",
+ "_topics": [
+  {
+   "code": "Y7",
+   "name": "Year 7",
+   "subs": [
     [
-      "What is a bitmap image made of?",
-      "A grid of pixels",
-      "Shapes and lines",
-      "Sound samples",
-      "Letters only",
-      "A bitmap is a grid of pixels, each one stored as a colour."
+     "Y7.1",
+     "Computer hardware"
     ],
     [
-      "What is a vector image made of?",
-      "Shapes, lines and curves",
-      "A grid of pixels",
-      "Lots of photos",
-      "Binary sound waves",
-      "Vectors store instructions for shapes, like 'circle, radius 5, red'."
+     "Y7.2",
+     "Software and operating systems"
     ],
     [
-      "What happens when you zoom right in on a bitmap image?",
-      "It goes blocky (pixelated)",
-      "It stays perfectly smooth",
-      "It turns into a vector",
-      "It gets more colours",
-      "Bitmaps have a fixed number of pixels, so stretching them shows the squares."
+     "Y7.3",
+     "Networks and the internet"
     ],
     [
-      "What happens when you make a vector image much bigger?",
-      "It stays sharp",
-      "It goes blocky",
-      "It loses its colours",
-      "The file gets much bigger",
-      "Vector shapes are redrawn at any size, so they stay sharp."
+     "Y7.4",
+     "Online safety"
     ],
     [
-      "Which type of image is best for a photo?",
-      "Bitmap",
-      "Vector",
-      "Neither",
-      "Text file",
-      "Photos have lots of tiny colour changes, which pixels store well."
+     "Y7.5",
+     "Cyber security"
     ],
     [
-      "Which type of image is best for a logo that goes on a pen and a bus?",
-      "Vector",
-      "Bitmap",
-      "A low resolution bitmap",
-      "A sound file",
-      "A vector logo can be scaled to any size without going blurry."
+     "Y7.6",
+     "Data and binary"
     ],
     [
-      "What is a pixel?",
-      "One tiny dot of colour in an image",
-      "A type of vector shape",
-      "A unit of sound",
-      "A kind of printer",
-      "Pixel is short for picture element: the smallest dot in a bitmap."
+     "Y7.7",
+     "Algorithms"
     ],
     [
-      "What does resolution mean for a bitmap image?",
-      "How many pixels it has",
-      "How many colours a vector has",
-      "How fast it loads",
-      "How bright the screen is",
-      "More pixels means higher resolution and more detail."
+     "Y7.8",
+     "Programming"
     ],
     [
-      "Which of these is usually a vector file?",
-      "An SVG drawing",
-      "A JPEG photo",
-      "A PNG screenshot",
-      "A BMP image",
-      "SVG stands for Scalable Vector Graphics."
+     "Y7.9",
+     "Web pages and HTML"
     ],
     [
-      "Which of these is a bitmap file type?",
-      "JPEG",
-      "SVG",
-      "MP3",
-      "TXT",
-      "JPEG, PNG, GIF and BMP are bitmap formats."
+     "Y7.10",
+     "Spreadsheets and databases"
     ],
     [
-      "Why might a high resolution photo have a large file size?",
-      "It has lots of pixels to store",
-      "It has lots of shapes",
-      "It has sound inside",
-      "It is a vector",
-      "Every pixel needs storing, so more pixels means a bigger file."
-    ],
-    [
-      "Which program would you use to make a vector drawing?",
-      "A drawing program like Inkscape",
-      "A photo editor for pixels only",
-      "A spreadsheet",
-      "A sound recorder",
-      "Vector programs let you draw and edit shapes."
+     "Y7.11",
+     "Technology and society"
     ]
-  ],
-  "KS3.2": [
+   ]
+  },
+  {
+   "code": "Y8",
+   "name": "Year 8",
+   "subs": [
     [
-      "Which of these is an input device?",
-      "Keyboard",
-      "Monitor",
-      "Printer",
-      "Speaker",
-      "Input devices put data into the computer."
+     "Y8.1",
+     "Computer hardware"
     ],
     [
-      "Which of these is an output device?",
-      "Speaker",
-      "Mouse",
-      "Microphone",
-      "Scanner",
-      "Output devices give out information, like sound or pictures."
+     "Y8.2",
+     "Software and operating systems"
     ],
     [
-      "What does a microphone do?",
-      "Inputs sound",
-      "Outputs sound",
-      "Prints pictures",
-      "Stores files",
-      "A microphone turns sound into data for the computer."
+     "Y8.3",
+     "Networks and the internet"
     ],
     [
-      "What does a printer do?",
-      "Outputs onto paper",
-      "Inputs text",
-      "Inputs sound",
-      "Stores programs",
-      "A printer puts the computer's output onto paper."
+     "Y8.4",
+     "Online safety"
     ],
     [
-      "A touchscreen is both input and output. Why?",
-      "You touch it to input and it shows the output",
-      "It only shows pictures",
-      "It only takes touches",
-      "It stores data",
-      "It shows things (output) and senses your finger (input)."
+     "Y8.5",
+     "Cyber security"
     ],
     [
-      "Which device would you use to take a picture into the computer?",
-      "Webcam",
-      "Speaker",
-      "Printer",
-      "Monitor",
-      "A webcam inputs pictures and video."
+     "Y8.6",
+     "Data and binary"
     ],
     [
-      "Which device shows pictures from the computer?",
-      "Monitor",
-      "Keyboard",
-      "Mouse",
-      "Microphone",
-      "A monitor outputs pictures."
+     "Y8.7",
+     "Algorithms"
     ],
     [
-      "What kind of device is a sensor, like a thermometer?",
-      "Input",
-      "Output",
-      "Storage",
-      "Processor",
-      "Sensors measure the world and input the data."
+     "Y8.8",
+     "Programming"
     ],
     [
-      "Which of these is an output device in a car?",
-      "The dashboard display",
-      "The steering wheel sensor",
-      "The microphone",
-      "The camera",
-      "The display gives information out to the driver."
+     "Y8.9",
+     "Web pages and HTML"
     ],
     [
-      "A games controller with rumble is...",
-      "Both input and output",
-      "Only input",
-      "Only output",
-      "Storage",
-      "Buttons input and the rumble motor outputs."
+     "Y8.10",
+     "Spreadsheets and databases"
+    ],
+    [
+     "Y8.11",
+     "Technology and society"
     ]
-  ],
-  "KS3.3": [
+   ]
+  },
+  {
+   "code": "Y9",
+   "name": "Year 9",
+   "subs": [
     [
-      "What is malware?",
-      "Software made to harm a computer or its user",
-      "Any program that is slow",
-      "A type of hardware",
-      "A strong password",
-      "Malware is short for malicious software."
+     "Y9.1",
+     "Computer hardware"
     ],
     [
-      "A virus spreads by...",
-      "Attaching itself to files that get opened",
-      "Travelling through the power cable",
-      "Being typed in by the user",
-      "Only working on phones",
-      "A virus copies itself into files, and spreads when they are run or shared."
+     "Y9.2",
+     "Software and operating systems"
     ],
     [
-      "What makes a worm different from a virus?",
-      "It spreads across networks on its own",
-      "It only deletes pictures",
-      "It can't copy itself",
-      "It is always harmless",
-      "A worm doesn't need a file to attach to: it copies itself across a network."
+     "Y9.3",
+     "Networks and the internet"
     ],
     [
-      "What is a trojan?",
-      "Malware hidden inside something that looks useful",
-      "A virus that only attacks horses",
-      "A firewall",
-      "A backup copy",
-      "Like the wooden horse story, it tricks you into letting it in."
+     "Y9.4",
+     "Online safety"
     ],
     [
-      "What does ransomware do?",
-      "Locks your files and demands money",
-      "Speeds your computer up",
-      "Sends you free games",
-      "Cleans your hard drive",
-      "Ransomware encrypts files and asks for payment to unlock them."
+     "Y9.5",
+     "Cyber security"
     ],
     [
-      "What does spyware do?",
-      "Secretly watches what you do and sends it to someone",
-      "Protects you from spies",
-      "Shows adverts only",
-      "Fixes spelling",
-      "Spyware can record keys pressed, websites visited and passwords."
+     "Y9.6",
+     "Data and binary"
     ],
     [
-      "What is adware?",
-      "Software that fills your screen with unwanted adverts",
-      "A safe advert blocker",
-      "A type of keyboard",
-      "A strong password",
-      "Adware shows adverts, and some also tracks you."
+     "Y9.7",
+     "Algorithms"
     ],
     [
-      "Which of these could be a sign of malware?",
-      "Your computer suddenly runs very slowly and shows pop-ups",
-      "Your battery charges",
-      "The screen is bright",
-      "Your files open normally",
-      "Unexpected slowness, pop-ups and strange messages can be signs of malware."
+     "Y9.8",
+     "Programming"
     ],
     [
-      "What is the best way to protect against malware?",
-      "Keep anti-malware software and updates switched on",
-      "Never turn your computer off",
-      "Use the same password everywhere",
-      "Click every link to check it",
-      "Anti-malware finds threats, and updates fix weak spots."
+     "Y9.9",
+     "Web pages and HTML"
     ],
     [
-      "Why should you not open an attachment from someone you don't know?",
-      "It could contain malware",
-      "It will use up your battery",
-      "It's always a virus",
-      "It deletes your email account",
-      "Attachments are a common way malware gets in."
+     "Y9.10",
+     "Spreadsheets and databases"
+    ],
+    [
+     "Y9.11",
+     "Technology and society"
     ]
+   ]
+  }
+ ],
+ "Y7.1": [
+  [
+   "Which of these is an input device?",
+   "Keyboard",
+   "Monitor",
+   "Printer",
+   "Speaker",
+   "A keyboard sends data into the computer, so it is an input device."
   ],
-  "KS3.4": [
-    [
-      "What is phishing?",
-      "A fake message that tries to trick you into giving away details",
-      "A way of catching fish online",
-      "A type of firewall",
-      "A strong password",
-      "Phishing emails pretend to be from banks, shops or schools to steal details."
-    ],
-    [
-      "Which password is the strongest?",
-      "Purple!Tiger7Jumps",
-      "password123",
-      "12345678",
-      "yourname",
-      "Long passwords with a mix of words, numbers and symbols are hardest to guess."
-    ],
-    [
-      "Why shouldn't you use the same password for every account?",
-      "If one is stolen, all your accounts can be opened",
-      "It is harder to remember",
-      "Websites don't allow it",
-      "It makes the internet slower",
-      "Reusing passwords means one leak unlocks everything."
-    ],
-    [
-      "What is two-factor authentication?",
-      "Needing a second check, like a code on your phone, to log in",
-      "Having two passwords written down",
-      "Logging in twice",
-      "Two people sharing an account",
-      "Even if someone knows your password, they also need the code."
-    ],
-    [
-      "What does a firewall do?",
-      "Blocks unwanted traffic coming into or out of a network",
-      "Puts out fires in the computer",
-      "Speeds up the internet",
-      "Stores your passwords",
-      "A firewall checks data going in and out and blocks anything not allowed."
-    ],
-    [
-      "What is a hacker who breaks in without permission doing?",
-      "Breaking the law",
-      "Just testing, so it's fine",
-      "Fixing the computer",
-      "Using a firewall",
-      "The Computer Misuse Act makes getting into a computer without permission illegal."
-    ],
-    [
-      "What is shoulder surfing?",
-      "Watching someone type their PIN or password",
-      "Using a laptop at the beach",
-      "A type of malware",
-      "Surfing the web fast",
-      "Cover your keypad and watch who is near you."
-    ],
-    [
-      "What is a software update often for?",
-      "Fixing security holes",
-      "Changing the wallpaper",
-      "Deleting your files",
-      "Using up storage",
-      "Updates patch weak spots that attackers could use."
-    ],
-    [
-      "What is social engineering?",
-      "Tricking people into giving away information",
-      "Building social media apps",
-      "Engineering a computer",
-      "A type of cable",
-      "Criminals often trick people rather than hacking computers."
-    ],
-    [
-      "Which is the best sign an email is phishing?",
-      "It asks you to click a link urgently and log in",
-      "It comes from your friend's normal address about homework",
-      "It has no links",
-      "It says hello by your name",
-      "Urgency, odd links and requests for details are warning signs."
-    ]
+  [
+   "Which of these is an output device?",
+   "Printer",
+   "Mouse",
+   "Microphone",
+   "Webcam",
+   "A printer puts information out onto paper, so it is an output device."
   ],
-  "KS3.5": [
-    [
-      "What should you do if someone online makes you feel uncomfortable?",
-      "Tell a trusted adult and block or report them",
-      "Keep it secret",
-      "Reply with something mean",
-      "Send them your address",
-      "Telling an adult and reporting helps keep you safe."
-    ],
-    [
-      "Which of these is personal information you should keep private?",
-      "Your home address",
-      "Your favourite colour",
-      "The name of your favourite game",
-      "The weather today",
-      "Addresses, phone numbers and school names can help strangers find you."
-    ],
-    [
-      "What is a digital footprint?",
-      "The trail of things you post and do online",
-      "A picture of a shoe",
-      "Your computer's power cable",
-      "A type of virus",
-      "What you post can stay online for a long time."
-    ],
-    [
-      "Before you post a photo, you should think...",
-      "Would I be happy for anyone to see this, forever?",
-      "Will it get lots of likes?",
-      "Is it a big file?",
-      "Is it in colour?",
-      "Posts can be copied and shared, even after you delete them."
-    ],
-    [
-      "What is cyberbullying?",
-      "Being nasty to someone using phones, games or the internet",
-      "A type of malware",
-      "Playing online games",
-      "Using a strong password",
-      "Cyberbullying is bullying online. Save the evidence and tell an adult."
-    ],
-    [
-      "Why should you check privacy settings?",
-      "To control who can see your posts and information",
-      "To make your phone faster",
-      "To get more followers",
-      "To turn on adverts",
-      "Privacy settings let you choose who sees what."
-    ],
-    [
-      "Someone you only know online asks to meet. What should you do?",
-      "Tell a trusted adult and don't go alone",
-      "Go and meet them alone",
-      "Send them your school name",
-      "Keep it secret",
-      "People online may not be who they say they are."
-    ],
-    [
-      "Why can't you always trust what you read online?",
-      "Anyone can post things, even if they aren't true",
-      "Websites are always checked by the government",
-      "Only teachers can post",
-      "Everything online is true",
-      "Check facts on trusted sites before believing or sharing."
-    ]
+  [
+   "What does a microphone do?",
+   "Records sound into the computer",
+   "Plays music out loud",
+   "Shows pictures",
+   "Prints pages",
+   "A microphone is an input device that turns sound into data."
+  ],
+  [
+   "Which device shows pictures from the computer?",
+   "Monitor",
+   "Keyboard",
+   "Mouse",
+   "Scanner",
+   "A monitor is an output device that displays images."
+  ],
+  [
+   "What do headphones do?",
+   "Output sound",
+   "Input sound",
+   "Store files",
+   "Take photos",
+   "Headphones are an output device: they play sound."
+  ],
+  [
+   "What does a webcam do?",
+   "Captures video",
+   "Prints photos",
+   "Plays sound",
+   "Stores games",
+   "A webcam is an input device that films video."
+  ],
+  [
+   "Which is a portable device for storing files?",
+   "USB stick",
+   "Monitor",
+   "Speaker",
+   "Keyboard",
+   "A USB stick is small storage you can carry around."
+  ],
+  [
+   "What is a touchscreen?",
+   "Both an input and an output device",
+   "Only an input device",
+   "Only an output device",
+   "A type of storage",
+   "You touch it (input) and it shows things (output)."
+  ],
+  [
+   "Which device would you use to move a pointer on the screen?",
+   "Mouse",
+   "Speaker",
+   "Printer",
+   "Projector",
+   "Moving the mouse moves the pointer."
+  ],
+  [
+   "What does a projector do?",
+   "Shows the screen on a wall",
+   "Records sound",
+   "Types letters",
+   "Stores data",
+   "A projector is an output device that makes the picture big."
   ]
+ ],
+ "Y7.2": [
+  [
+   "What is an operating system?",
+   "Software that runs the computer and its apps",
+   "A game",
+   "A type of cable",
+   "A keyboard shortcut",
+   "Windows, macOS and Android are operating systems."
+  ],
+  [
+   "Which of these is an operating system?",
+   "Windows",
+   "Google",
+   "YouTube",
+   "Minecraft",
+   "Windows runs the computer; the others are apps or websites."
+  ],
+  [
+   "What is an app?",
+   "A program that does a job for you",
+   "A part inside the computer",
+   "A type of cable",
+   "A wifi signal",
+   "Apps like calculators and games are programs."
+  ],
+  [
+   "What is an icon?",
+   "A small picture you click to open something",
+   "A type of virus",
+   "A cable",
+   "A password",
+   "Icons are shortcuts shown as little pictures."
+  ],
+  [
+   "What is a folder used for?",
+   "Keeping files organised together",
+   "Making the computer faster",
+   "Printing",
+   "Charging the battery",
+   "Folders group files, like drawers."
+  ],
+  [
+   "What happens to a file you delete?",
+   "It usually goes to the recycle bin first",
+   "It is printed",
+   "It goes to the internet",
+   "It becomes a folder",
+   "The bin lets you get it back before it's gone for good."
+  ],
+  [
+   "Why should you install updates?",
+   "They fix problems and security holes",
+   "They delete your files",
+   "They slow the computer",
+   "They change your password",
+   "Updates keep software safe and working."
+  ],
+  [
+   "What does saving a file do?",
+   "Keeps your work so you can open it later",
+   "Deletes it",
+   "Sends it to a friend",
+   "Prints it",
+   "Saving stores the file in storage."
+  ],
+  [
+   "What is a web browser?",
+   "An app for looking at websites",
+   "A search engine",
+   "A type of virus",
+   "An operating system",
+   "Chrome, Edge and Safari are web browsers."
+  ],
+  [
+   "What is a word processor used for?",
+   "Typing and formatting writing",
+   "Drawing graphs only",
+   "Browsing the web",
+   "Playing music",
+   "Word and Google Docs are word processors."
+  ]
+ ],
+ "Y7.3": [
+  [
+   "What is the internet?",
+   "A huge network of networks around the world",
+   "A single computer",
+   "A web browser",
+   "An app",
+   "The internet joins millions of networks together."
+  ],
+  [
+   "What does wifi let you do?",
+   "Connect to a network without cables",
+   "Print without paper",
+   "Charge your phone",
+   "Type faster",
+   "Wifi uses radio waves."
+  ],
+  [
+   "What does a router do?",
+   "Sends data between your home and the internet",
+   "Prints pages",
+   "Stores photos",
+   "Cleans viruses",
+   "A router directs data between networks."
+  ],
+  [
+   "What is email?",
+   "Messages sent over the internet",
+   "A type of printer",
+   "A search engine",
+   "A phone charger",
+   "Email lets you send messages and files."
+  ],
+  [
+   "What does downloading mean?",
+   "Copying a file from the internet to your device",
+   "Deleting a file",
+   "Printing a file",
+   "Sending a file to a friend",
+   "Download is from the internet to you; upload is from you."
+  ],
+  [
+   "What does uploading mean?",
+   "Sending a file from your device to the internet",
+   "Copying a file from the internet",
+   "Deleting a file",
+   "Turning wifi on",
+   "Posting a photo online is uploading."
+  ],
+  [
+   "What does Bluetooth do?",
+   "Connects devices close by without wires",
+   "Connects to space",
+   "Prints photos",
+   "Cleans the screen",
+   "Bluetooth links things like headphones to phones."
+  ],
+  [
+   "What is streaming?",
+   "Watching or listening while it downloads",
+   "Deleting music",
+   "Printing a video",
+   "Copying a CD",
+   "You don't have to wait for the whole file."
+  ],
+  [
+   "What is the cloud?",
+   "Storing files on servers over the internet",
+   "A weather report",
+   "A type of keyboard",
+   "Rain on your computer",
+   "Cloud storage keeps your files online."
+  ],
+  [
+   "What is a server?",
+   "A computer that provides files or services to others",
+   "A small mouse",
+   "A type of cable",
+   "A website address",
+   "Servers send web pages, games and files to other computers."
+  ]
+ ],
+ "Y7.4": [
+  [
+   "Which is the best password?",
+   "Three random words, like PurpleTrainBanana",
+   "Your name",
+   "123456",
+   "password",
+   "Long passwords made of random words are hard to guess."
+  ],
+  [
+   "Who should you tell if something online upsets you?",
+   "A trusted adult",
+   "Nobody",
+   "The person who upset you",
+   "A stranger online",
+   "Parents, carers and teachers can help."
+  ],
+  [
+   "What is a digital footprint?",
+   "Everything you leave online that others can find",
+   "A muddy footprint on a keyboard",
+   "A type of virus",
+   "Your username",
+   "Posts, photos and comments all add to your footprint."
+  ],
+  [
+   "What is cyberbullying?",
+   "Bullying using phones, games or the internet",
+   "A computer virus",
+   "A strong password",
+   "A fast internet connection",
+   "It is still bullying, and you should report it."
+  ],
+  [
+   "What should you do if a stranger online asks to meet you?",
+   "Say no and tell a trusted adult",
+   "Go and meet them",
+   "Send them your address",
+   "Keep it secret",
+   "Never meet someone you only know online without a trusted adult."
+  ],
+  [
+   "What does the block button do?",
+   "Stops someone contacting you",
+   "Makes your phone faster",
+   "Deletes your account",
+   "Sends a message",
+   "Blocking keeps people away from you."
+  ],
+  [
+   "What is spam?",
+   "Unwanted messages sent to lots of people",
+   "A strong password",
+   "A type of game",
+   "A safe website",
+   "Don't click links in spam."
+  ],
+  [
+   "Why do apps have age ratings?",
+   "To show who the app is suitable for",
+   "To make them cost more",
+   "To make them load faster",
+   "They don't",
+   "Age ratings help keep younger users safe."
+  ],
+  [
+   "What should you keep private online?",
+   "Your home address",
+   "Your favourite colour",
+   "The name of a film you like",
+   "A joke",
+   "Personal details like your address can put you in danger."
+  ],
+  [
+   "What is a pop-up?",
+   "A window that appears suddenly, often an advert",
+   "A virus scanner",
+   "A type of mouse",
+   "A toaster",
+   "Don't click on pop-ups you don't trust."
+  ]
+ ],
+ "Y7.5": [
+  [
+   "What is a computer virus?",
+   "A harmful program that spreads to other files",
+   "A cold you catch from a keyboard",
+   "A type of mouse",
+   "A fast CPU",
+   "Viruses can damage files or steal data."
+  ],
+  [
+   "Why should you lock your screen when you walk away?",
+   "So nobody else can use your account",
+   "To save ink",
+   "To make it faster",
+   "To update it",
+   "Locking keeps your work and accounts safe."
+  ],
+  [
+   "What does antivirus software do?",
+   "Finds and removes harmful programs",
+   "Makes the screen brighter",
+   "Prints documents",
+   "Speeds up wifi",
+   "It is also called anti-malware."
+  ],
+  [
+   "What is a hacker?",
+   "Someone who gets into systems without permission",
+   "A teacher",
+   "A web browser",
+   "A type of keyboard",
+   "Hacking without permission is illegal."
+  ],
+  [
+   "What is a firewall?",
+   "Something that blocks unwanted data from a network",
+   "A wall that is on fire",
+   "A type of virus",
+   "A printer",
+   "Firewalls check data coming in and out."
+  ],
+  [
+   "Why should you make backups?",
+   "So you can get files back if they're lost",
+   "To make files bigger",
+   "To slow down hackers",
+   "To delete viruses",
+   "Backups protect against loss and ransomware."
+  ],
+  [
+   "What does a fingerprint scanner do?",
+   "Checks who you are using your fingerprint",
+   "Prints your fingerprint",
+   "Cleans the screen",
+   "Makes passwords",
+   "It is a type of biometric security."
+  ],
+  [
+   "Which of these is a strong password?",
+   "Three random words with a number",
+   "Your pet's name",
+   "qwerty",
+   "abc123",
+   "Strong passwords are long and hard to guess."
+  ],
+  [
+   "What is spyware?",
+   "Software that secretly watches what you do",
+   "A spy film",
+   "A webcam cover",
+   "A type of mouse",
+   "Spyware can record keys you type."
+  ],
+  [
+   "What should you do with an email from someone you don't know asking for your password?",
+   "Delete it and tell an adult",
+   "Reply with your password",
+   "Click the link",
+   "Forward it to friends",
+   "Real companies never ask for your password by email."
+  ]
+ ],
+ "Y7.6": [
+  [
+   "What does binary use?",
+   "Only 0s and 1s",
+   "The numbers 0 to 9",
+   "Letters A to Z",
+   "Colours",
+   "Computers store everything as 0s and 1s."
+  ],
+  [
+   "What is a bit?",
+   "A single 0 or 1",
+   "8 numbers",
+   "A whole file",
+   "A pixel",
+   "Bit is short for binary digit."
+  ],
+  [
+   "How many bits are in a byte?",
+   "8",
+   "4",
+   "10",
+   "2",
+   "One byte is 8 bits."
+  ],
+  [
+   "What is a pixel?",
+   "A tiny dot of colour in an image",
+   "A type of virus",
+   "A sound",
+   "A cable",
+   "Images are made of lots of pixels."
+  ],
+  [
+   "Which is bigger?",
+   "A gigabyte",
+   "A kilobyte",
+   "A megabyte",
+   "A byte",
+   "Byte, kilobyte, megabyte, gigabyte: each is about 1,000 times bigger."
+  ],
+  [
+   "Which would most likely be about 1 kilobyte?",
+   "A short text file",
+   "A film",
+   "A video game",
+   "A whole hard drive",
+   "Text files are small."
+  ],
+  [
+   "Why do computers use binary?",
+   "Their circuits are either on or off",
+   "It's easier to read",
+   "It uses less paper",
+   "It's quicker to type",
+   "On is 1 and off is 0."
+  ],
+  [
+   "What is a character?",
+   "A letter, number, symbol or space",
+   "A picture",
+   "A sound",
+   "A program",
+   "Each character is stored as a binary code."
+  ],
+  [
+   "Which device could store lots of photos and fit in your pocket?",
+   "SD card",
+   "Monitor",
+   "Printer",
+   "Router",
+   "SD cards are small and hold gigabytes."
+  ],
+  [
+   "What does file size tell you?",
+   "How much storage the file uses",
+   "How old the file is",
+   "Who made the file",
+   "What colour the file is",
+   "File size is measured in bytes, KB, MB or GB."
+  ]
+ ],
+ "Y7.7": [
+  [
+   "What is an algorithm?",
+   "A set of steps to solve a problem",
+   "A type of computer",
+   "A coding language",
+   "A virus",
+   "A recipe is a kind of algorithm."
+  ],
+  [
+   "What is decomposition?",
+   "Breaking a problem into smaller parts",
+   "Rotting food",
+   "Deleting files",
+   "Sorting numbers",
+   "Smaller problems are easier to solve."
+  ],
+  [
+   "In a flowchart, which shape is used for a decision?",
+   "Diamond",
+   "Oval",
+   "Rectangle",
+   "Circle",
+   "A diamond has Yes and No arrows coming out."
+  ],
+  [
+   "In a flowchart, which shape is used for start and stop?",
+   "Oval",
+   "Diamond",
+   "Rectangle",
+   "Triangle",
+   "Rounded ovals mark the start and the end."
+  ],
+  [
+   "What is a sequence?",
+   "Steps done in order, one after another",
+   "A loop",
+   "A type of graph",
+   "A random choice",
+   "Changing the order can change the result."
+  ],
+  [
+   "What is a loop in an algorithm?",
+   "Repeating steps",
+   "Stopping the program",
+   "Deleting a step",
+   "Drawing a circle",
+   "Loops save writing the same steps again."
+  ],
+  [
+   "What is a bug?",
+   "A mistake in an algorithm or program",
+   "An insect in the computer",
+   "A fast CPU",
+   "A type of loop",
+   "Finding and fixing bugs is debugging."
+  ],
+  [
+   "What is debugging?",
+   "Finding and fixing mistakes",
+   "Adding more bugs",
+   "Deleting the program",
+   "Writing a new algorithm",
+   "Test your algorithm to find bugs."
+  ],
+  [
+   "What is pattern recognition?",
+   "Spotting things that are the same",
+   "Drawing patterns",
+   "Colouring in",
+   "Deleting repeats",
+   "Patterns help you reuse solutions."
+  ],
+  [
+   "Why must instructions for a computer be precise?",
+   "Computers do exactly what they are told",
+   "Computers can guess what you mean",
+   "To use less ink",
+   "They don't need to be",
+   "Like the jam sandwich task, vague instructions go wrong."
+  ]
+ ],
+ "Y7.8": [
+  [
+   "In Scratch, what is a sprite?",
+   "A character or object you can program",
+   "The background",
+   "A sound",
+   "A loop",
+   "The Scratch cat is a sprite."
+  ],
+  [
+   "What does clicking the green flag do in Scratch?",
+   "Starts the program",
+   "Deletes the sprite",
+   "Saves the project",
+   "Stops the program",
+   "Scripts that begin 'when green flag clicked' run."
+  ],
+  [
+   "What does a forever block do?",
+   "Repeats the code inside it forever",
+   "Runs code once",
+   "Stops the program",
+   "Deletes the sprite",
+   "It loops until the program stops."
+  ],
+  [
+   "What is a costume in Scratch?",
+   "A different look for a sprite",
+   "A sound",
+   "The stage",
+   "A variable",
+   "Switching costumes makes animations."
+  ],
+  [
+   "What is the stage in Scratch?",
+   "The background area where sprites appear",
+   "A sprite",
+   "A loop",
+   "A sound",
+   "The stage can have its own backdrops."
+  ],
+  [
+   "What does an if block do?",
+   "Runs code only if something is true",
+   "Repeats code forever",
+   "Plays a sound",
+   "Moves the sprite",
+   "It is selection: the program chooses."
+  ],
+  [
+   "What is a variable?",
+   "A named store for a value that can change",
+   "A sprite",
+   "A costume",
+   "A loop",
+   "A score is often a variable."
+  ],
+  [
+   "What does a broadcast do in Scratch?",
+   "Sends a message to other sprites",
+   "Plays music",
+   "Deletes a sprite",
+   "Changes the backdrop colour",
+   "Other sprites can react when they receive it."
+  ],
+  [
+   "What does the 'move 10 steps' block do?",
+   "Moves the sprite forward",
+   "Makes the sprite talk",
+   "Changes the costume",
+   "Stops the program",
+   "It changes the sprite's position."
+  ],
+  [
+   "What is an event in programming?",
+   "Something that triggers code, like a key press",
+   "A party",
+   "A loop",
+   "A variable",
+   "'When space key pressed' is an event."
+  ]
+ ],
+ "Y7.9": [
+  [
+   "What is a web page?",
+   "A single page on a website",
+   "A web browser",
+   "A router",
+   "A search engine",
+   "Websites are made of many web pages."
+  ],
+  [
+   "What is a URL?",
+   "The address of a web page",
+   "A type of virus",
+   "A web browser",
+   "A cable",
+   "madebyzack.co.uk is part of a URL."
+  ],
+  [
+   "What happens when you click a link?",
+   "You go to another page",
+   "The computer turns off",
+   "The page is printed",
+   "The page is deleted",
+   "Links join pages together."
+  ],
+  [
+   "What is a bookmark?",
+   "A saved link to a page you want to find again",
+   "A paper bookmark",
+   "A type of virus",
+   "An advert",
+   "Bookmarks save time."
+  ],
+  [
+   "What does the back button do?",
+   "Takes you to the previous page",
+   "Closes the browser",
+   "Deletes history",
+   "Prints the page",
+   "It goes back one page."
+  ],
+  [
+   "What are tabs in a web browser?",
+   "A way to have several pages open",
+   "A type of keyboard",
+   "Adverts",
+   "Passwords",
+   "You can switch between tabs."
+  ],
+  [
+   "What is usually at the top of a web page?",
+   "A heading and menu",
+   "The footer",
+   "Nothing",
+   "The router",
+   "Headings tell you what the page is about."
+  ],
+  [
+   "What is an advert on a website?",
+   "A paid message trying to sell something",
+   "A news story",
+   "A link to your files",
+   "A password box",
+   "Some search results are adverts too."
+  ],
+  [
+   "How can you tell if a website might be reliable?",
+   "It's from a trusted source and other sites agree",
+   "It has lots of adverts",
+   "It is very colourful",
+   "It is new",
+   "Check who wrote it and compare sources."
+  ],
+  [
+   "What does a search bar do?",
+   "Lets you type what you want to find",
+   "Prints the page",
+   "Plays videos",
+   "Changes the font",
+   "Type keywords into it."
+  ]
+ ],
+ "Y7.10": [
+  [
+   "What is a spreadsheet?",
+   "A grid of cells for numbers and calculations",
+   "A word processor",
+   "A web page",
+   "A database of photos",
+   "Excel and Google Sheets are spreadsheets."
+  ],
+  [
+   "What is a cell?",
+   "One box in a spreadsheet",
+   "A whole column",
+   "A chart",
+   "A file",
+   "Each cell has an address like B3."
+  ],
+  [
+   "Which is a cell reference?",
+   "B3",
+   "3B",
+   "B-three",
+   "Row 3",
+   "Column letter, then row number."
+  ],
+  [
+   "What goes across a spreadsheet?",
+   "Rows are numbered, columns are lettered",
+   "Columns are numbered",
+   "Both are lettered",
+   "Neither has labels",
+   "Columns go down and are lettered A, B, C."
+  ],
+  [
+   "What does a formula start with?",
+   "=",
+   "+",
+   "#",
+   "?",
+   "=A1+A2 adds two cells."
+  ],
+  [
+   "What is a chart used for?",
+   "Showing data as a picture",
+   "Typing essays",
+   "Browsing the web",
+   "Saving files",
+   "Bar and pie charts make data easier to understand."
+  ],
+  [
+   "Which chart shows parts of a whole?",
+   "Pie chart",
+   "Line graph",
+   "Bar chart",
+   "Table",
+   "Each slice is a share of the total."
+  ],
+  [
+   "Which chart is best for showing change over time?",
+   "Line graph",
+   "Pie chart",
+   "Table",
+   "Word cloud",
+   "Line graphs show trends."
+  ],
+  [
+   "What does sorting a column do?",
+   "Puts it in order",
+   "Deletes it",
+   "Colours it",
+   "Prints it",
+   "Sort A to Z or smallest to largest."
+  ],
+  [
+   "Why use a spreadsheet instead of a calculator?",
+   "It recalculates automatically when numbers change",
+   "It is louder",
+   "It can't do maths",
+   "It uses less power",
+   "Change one cell and every formula updates."
+  ]
+ ],
+ "Y7.11": [
+  [
+   "What is a robot?",
+   "A machine that can be programmed to do tasks",
+   "A type of virus",
+   "A website",
+   "A password",
+   "Robots build cars and clean floors."
+  ],
+  [
+   "What is artificial intelligence?",
+   "Computers doing things that seem to need thinking",
+   "A fake computer",
+   "A broken robot",
+   "A type of cable",
+   "AI powers voice assistants and recommendations."
+  ],
+  [
+   "What is e-waste?",
+   "Thrown away electronic devices",
+   "Email spam",
+   "Deleted files",
+   "A website",
+   "E-waste can contain harmful chemicals."
+  ],
+  [
+   "Why should old phones be recycled?",
+   "To reuse materials and stop pollution",
+   "To make new viruses",
+   "They can't be",
+   "To slow the internet",
+   "Phones contain valuable metals."
+  ],
+  [
+   "What does a smart speaker do?",
+   "Answers voice commands",
+   "Prints photos",
+   "Charges phones",
+   "Cools computers",
+   "Like Alexa or Google Home."
+  ],
+  [
+   "What is a drone?",
+   "A flying machine controlled remotely or by computer",
+   "A loud noise",
+   "A type of keyboard",
+   "A website",
+   "Drones deliver parcels and film videos."
+  ],
+  [
+   "How has technology changed shopping?",
+   "People can shop online",
+   "Shops have all closed",
+   "You can't buy food",
+   "It hasn't",
+   "Online shopping delivers to your door."
+  ],
+  [
+   "What is virtual reality?",
+   "A computer-made world you can look around in",
+   "A real place",
+   "A video call",
+   "A type of printer",
+   "VR headsets cover your eyes."
+  ],
+  [
+   "What is a video call?",
+   "Talking to someone with video over the internet",
+   "A phone call with no sound",
+   "A TV show",
+   "A recorded message",
+   "Video calls let people talk from anywhere."
+  ],
+  [
+   "What is a self-driving car?",
+   "A car that uses computers and sensors to drive itself",
+   "A car with no wheels",
+   "A car that only reverses",
+   "A toy car",
+   "It uses cameras and AI to see the road."
+  ]
+ ],
+ "Y8.1": [
+  [
+   "What does CPU stand for?",
+   "Central Processing Unit",
+   "Computer Power Unit",
+   "Central Program Utility",
+   "Core Processing Use",
+   "The CPU is the part that processes instructions."
+  ],
+  [
+   "What is the job of the CPU?",
+   "To process instructions",
+   "To store files forever",
+   "To show pictures",
+   "To connect to wifi",
+   "The CPU fetches, decodes and runs instructions."
+  ],
+  [
+   "What happens to data in RAM when the power goes off?",
+   "It is lost",
+   "It is saved forever",
+   "It moves to the printer",
+   "It doubles",
+   "RAM is volatile: it needs power to keep data."
+  ],
+  [
+   "What does RAM hold?",
+   "Programs and data in use right now",
+   "Only photos",
+   "The power supply",
+   "Old files you have deleted",
+   "RAM is the main memory for what is running."
+  ],
+  [
+   "Which part connects all the other parts together?",
+   "Motherboard",
+   "Fan",
+   "Monitor",
+   "Keyboard",
+   "Everything plugs into the motherboard."
+  ],
+  [
+   "Why does a computer need a fan?",
+   "To stop it overheating",
+   "To make it faster at maths",
+   "To store files",
+   "To connect to the internet",
+   "Parts like the CPU get hot, and the fan cools them."
+  ],
+  [
+   "What does a hard drive do?",
+   "Stores files when the computer is off",
+   "Shows pictures",
+   "Processes instructions",
+   "Prints documents",
+   "A hard drive is secondary storage that keeps data without power."
+  ],
+  [
+   "Which device turns a paper document into a digital image?",
+   "Scanner",
+   "Printer",
+   "Speaker",
+   "Projector",
+   "A scanner is an input device that copies paper into the computer."
+  ],
+  [
+   "What does a sensor do?",
+   "Measures something like heat or light",
+   "Prints pages",
+   "Plays sound",
+   "Shows video",
+   "Sensors are input devices that measure the world around them."
+  ],
+  [
+   "What does a graphics card do?",
+   "Creates the images shown on screen",
+   "Stores music",
+   "Cools the CPU",
+   "Connects to wifi",
+   "The graphics card (GPU) processes images and video."
+  ]
+ ],
+ "Y8.2": [
+  [
+   "Which of these is an example of utility software?",
+   "Antivirus",
+   "A web browser game",
+   "A keyboard",
+   "A monitor",
+   "Utility software helps look after the computer."
+  ],
+  [
+   "What does GUI stand for?",
+   "Graphical User Interface",
+   "General Use Internet",
+   "Great Useful Icons",
+   "Graphic Universal Input",
+   "A GUI uses windows, icons, menus and a pointer."
+  ],
+  [
+   "What is multitasking?",
+   "Running more than one program at once",
+   "Typing very fast",
+   "Using two monitors",
+   "Printing two copies",
+   "The operating system shares the CPU between programs."
+  ],
+  [
+   "What is a backup?",
+   "A copy of your files in case they are lost",
+   "A faster CPU",
+   "A type of virus",
+   "A printer setting",
+   "Backups let you get files back if something goes wrong."
+  ],
+  [
+   "What does compression do to a file?",
+   "Makes it smaller",
+   "Makes it louder",
+   "Deletes it",
+   "Prints it",
+   "Compressed files use less storage and send faster."
+  ],
+  [
+   "Where do you download new apps on a phone?",
+   "An app store",
+   "A printer",
+   "The recycle bin",
+   "The settings fan",
+   "App stores let you find and install apps."
+  ],
+  [
+   "What is a login screen for?",
+   "Checking who is using the computer",
+   "Making files smaller",
+   "Turning up the volume",
+   "Printing work",
+   "You prove who you are with a username and password."
+  ],
+  [
+   "Which is NOT an operating system?",
+   "Microsoft Word",
+   "Windows",
+   "Linux",
+   "Android",
+   "Word is an app that runs on an operating system."
+  ],
+  [
+   "What does a virus scanner do?",
+   "Finds and removes harmful programs",
+   "Makes games run faster",
+   "Prints documents",
+   "Stores photos",
+   "It is utility software that protects the computer."
+  ],
+  [
+   "What does the operating system do when you plug in a printer?",
+   "Lets the computer talk to it",
+   "Deletes your files",
+   "Turns the wifi off",
+   "Nothing at all",
+   "The OS manages devices, often using a driver."
+  ]
+ ],
+ "Y8.3": [
+  [
+   "What is a packet?",
+   "A small chunk of data sent over a network",
+   "A parcel in the post",
+   "A type of cable",
+   "A virus",
+   "Data is split into packets to travel across networks."
+  ],
+  [
+   "What is a search engine?",
+   "A website that finds web pages for you",
+   "An app store",
+   "A router",
+   "A printer",
+   "Google and Bing are search engines."
+  ],
+  [
+   "What is a hyperlink?",
+   "Text or an image you click to go to another page",
+   "A cable",
+   "A password",
+   "A type of virus",
+   "Links join web pages together."
+  ],
+  [
+   "What is a data centre?",
+   "A building full of servers",
+   "A library",
+   "A games shop",
+   "A school office",
+   "Big websites run on servers in data centres."
+  ],
+  [
+   "In a star network, what is in the middle?",
+   "A switch or hub",
+   "A printer",
+   "A phone",
+   "A satellite",
+   "All devices connect to the central device."
+  ],
+  [
+   "How does a phone get internet without wifi?",
+   "Through a phone mast",
+   "Through Bluetooth only",
+   "Through the printer",
+   "It can't",
+   "Mobile data uses phone masts."
+  ],
+  [
+   "Why might a website be slow?",
+   "Too many people using it at once",
+   "The keyboard is broken",
+   "The screen is too bright",
+   "The mouse is wireless",
+   "Busy servers and networks slow things down."
+  ],
+  [
+   "What does a web browser do?",
+   "Shows web pages",
+   "Sends packets to space",
+   "Makes the computer cooler",
+   "Stores the internet",
+   "The browser asks for pages and displays them."
+  ],
+  [
+   "What do satellites help with?",
+   "Sending data and signals around the world",
+   "Printing pages",
+   "Typing letters",
+   "Cooling computers",
+   "Satellites carry TV, GPS and internet signals."
+  ],
+  [
+   "Which connection is usually fastest and most reliable?",
+   "A network cable",
+   "Wifi through walls",
+   "Bluetooth",
+   "A satellite",
+   "Wired connections suffer less interference."
+  ]
+ ],
+ "Y8.4": [
+  [
+   "What do privacy settings let you choose?",
+   "Who can see your posts",
+   "How fast your phone is",
+   "Your screen colour",
+   "Your wifi password",
+   "Set your accounts so only friends can see them."
+  ],
+  [
+   "Why is sharing your location risky?",
+   "Strangers could find out where you are",
+   "It uses too much ink",
+   "It changes your password",
+   "It's not risky at all",
+   "Location shows where you live or go."
+  ],
+  [
+   "Why should you take a screenshot of cyberbullying?",
+   "To keep evidence",
+   "To share it widely",
+   "To make a meme",
+   "To delete it",
+   "Evidence helps adults deal with it."
+  ],
+  [
+   "What is fake news?",
+   "Made-up stories made to look real",
+   "News from yesterday",
+   "News about computers",
+   "A news website",
+   "Check stories with trusted sources."
+  ],
+  [
+   "What is a scam?",
+   "A trick to steal money or details",
+   "A type of game",
+   "A safe website",
+   "An update",
+   "Scams often promise prizes or say it's urgent."
+  ],
+  [
+   "Before posting a photo, what should you think about?",
+   "Who might see it and if it could upset anyone",
+   "How many colours it has",
+   "What file type it is",
+   "Nothing",
+   "Once it's posted, you can't fully take it back."
+  ],
+  [
+   "What does the report button do?",
+   "Tells the app about harmful content",
+   "Deletes your account",
+   "Blocks the internet",
+   "Makes a backup",
+   "Reporting helps keep everyone safe."
+  ],
+  [
+   "What is a sensible amount of screen time?",
+   "Balanced with sleep, exercise and seeing people",
+   "As much as possible",
+   "None at all ever",
+   "Only at night",
+   "Too much screen time can affect sleep and health."
+  ],
+  [
+   "A friend posts a mean comment about someone. What should you do?",
+   "Not join in, and tell a trusted adult",
+   "Like it",
+   "Share it",
+   "Add your own comment",
+   "Bystanders can help stop cyberbullying."
+  ],
+  [
+   "What makes a profile picture safe?",
+   "One that doesn't show your school or address",
+   "A photo of your school badge",
+   "A photo of your house number",
+   "Your passport",
+   "Avoid clues about where you live or go."
+  ]
+ ],
+ "Y8.5": [
+  [
+   "What is ransomware?",
+   "Malware that locks your files and demands payment",
+   "A type of antivirus",
+   "A ransom note on paper",
+   "A strong password",
+   "Backups mean you can get files back without paying."
+  ],
+  [
+   "What is a worm?",
+   "Malware that spreads across networks by itself",
+   "A slow computer",
+   "A small cable",
+   "A web browser",
+   "Worms copy themselves without you opening anything."
+  ],
+  [
+   "What is a trojan?",
+   "Malware disguised as a useful program",
+   "A type of firewall",
+   "A wooden horse toy",
+   "A search engine",
+   "Like the Trojan horse story, it hides inside something you want."
+  ],
+  [
+   "What is shoulder surfing?",
+   "Watching someone type their password",
+   "Surfing at the beach",
+   "Browsing quickly",
+   "A type of virus",
+   "Cover the keypad when entering a PIN."
+  ],
+  [
+   "What is a brute force attack?",
+   "Trying every possible password until one works",
+   "Hitting a computer",
+   "A strong firewall",
+   "A type of backup",
+   "Long passwords take far too long to brute force."
+  ],
+  [
+   "What is a CAPTCHA for?",
+   "Checking you are a human, not a bot",
+   "Making passwords",
+   "Speeding up websites",
+   "Storing photos",
+   "Bots struggle to solve the puzzles."
+  ],
+  [
+   "What is adware?",
+   "Software that shows unwanted adverts",
+   "An advert for software",
+   "A virus scanner",
+   "A printer driver",
+   "Adware can slow your device and track you."
+  ],
+  [
+   "What does encryption do?",
+   "Scrambles data so only the right people can read it",
+   "Deletes data",
+   "Makes data bigger",
+   "Prints data",
+   "Encrypted data is useless without the key."
+  ],
+  [
+   "How does an update help security?",
+   "It fixes holes hackers could use",
+   "It changes your password",
+   "It deletes viruses already there",
+   "It doesn't",
+   "Updates often patch security problems."
+  ],
+  [
+   "What is malware?",
+   "Any software made to cause harm",
+   "Software for email",
+   "A brand of laptop",
+   "A web browser",
+   "Viruses, worms, trojans and ransomware are malware."
+  ]
+ ],
+ "Y8.6": [
+  [
+   "What is a bitmap image made of?",
+   "A grid of pixels",
+   "Shapes and lines",
+   "Sound samples",
+   "Letters only",
+   "Each pixel is stored as a colour."
+  ],
+  [
+   "What is a vector image made of?",
+   "Shapes and lines stored as instructions",
+   "Pixels",
+   "Sound waves",
+   "Letters only",
+   "Vectors can be resized without going blurry."
+  ],
+  [
+   "What happens when you zoom right in on a bitmap?",
+   "It looks blocky",
+   "It stays perfectly sharp",
+   "It turns into a vector",
+   "It plays a sound",
+   "You start to see the individual pixels."
+  ],
+  [
+   "What does resolution mean for an image?",
+   "How many pixels it has",
+   "How bright it is",
+   "How old it is",
+   "What file type it is",
+   "More pixels means more detail and a bigger file."
+  ],
+  [
+   "How is sound stored?",
+   "By taking samples of the sound wave",
+   "By drawing pixels",
+   "As vectors",
+   "It can't be stored",
+   "Each sample is stored as a binary number."
+  ],
+  [
+   "What is a nibble?",
+   "4 bits",
+   "8 bits",
+   "1 bit",
+   "1,000 bytes",
+   "Half a byte is a nibble."
+  ],
+  [
+   "Which image type is best for a logo that must be resized?",
+   "Vector",
+   "Bitmap",
+   "Sound file",
+   "Text file",
+   "Vectors stay sharp at any size."
+  ],
+  [
+   "What does compression do?",
+   "Makes a file smaller",
+   "Makes a file louder",
+   "Adds pixels",
+   "Changes the colour",
+   "Smaller files use less space and send faster."
+  ],
+  [
+   "Which is the binary for 3?",
+   "11",
+   "10",
+   "3",
+   "111",
+   "2 + 1 = 3, so 11."
+  ],
+  [
+   "What is 1010 in binary as a normal number?",
+   "10",
+   "2",
+   "1010",
+   "8",
+   "8 + 2 = 10."
+  ]
+ ],
+ "Y8.7": [
+  [
+   "How does a linear search work?",
+   "Checks each item in turn from the start",
+   "Splits the list in half each time",
+   "Sorts the list first",
+   "Picks items at random",
+   "Linear search works on unsorted lists."
+  ],
+  [
+   "What must be true for a binary search to work?",
+   "The list must be sorted",
+   "The list must be short",
+   "The list must be numbers",
+   "The list must be in binary",
+   "Binary search needs a sorted list."
+  ],
+  [
+   "How does binary search start?",
+   "By looking at the middle item",
+   "By looking at the first item",
+   "By sorting the list",
+   "By looking at the last item",
+   "It then throws away the half that can't contain the item."
+  ],
+  [
+   "How does bubble sort work?",
+   "Compares pairs next to each other and swaps them if needed",
+   "Splits the list into single items",
+   "Picks the middle item",
+   "Searches for one item",
+   "It repeats passes until no swaps are made."
+  ],
+  [
+   "How does merge sort work?",
+   "Splits the list into single items then merges them back in order",
+   "Swaps pairs next to each other",
+   "Checks every item from the start",
+   "Picks items at random",
+   "Merge sort is fast on big lists."
+  ],
+  [
+   "Searching a list of 1,000 sorted names, which is usually fastest?",
+   "Binary search",
+   "Linear search",
+   "Bubble sort",
+   "Reading every name aloud",
+   "Binary search halves the list each time."
+  ],
+  [
+   "What does ascending order mean?",
+   "Smallest to largest",
+   "Largest to smallest",
+   "Random order",
+   "Alphabetical backwards",
+   "Ascending means going up."
+  ],
+  [
+   "Which list is sorted in descending order?",
+   "9, 7, 4, 2",
+   "2, 4, 7, 9",
+   "4, 9, 2, 7",
+   "7, 2, 9, 4",
+   "Descending means going down."
+  ],
+  [
+   "In a bubble sort of 5, 3, what happens first?",
+   "They swap to 3, 5",
+   "Nothing",
+   "5 is deleted",
+   "They are added",
+   "5 is bigger than 3, so they swap."
+  ],
+  [
+   "Why is a dictionary easy to search?",
+   "It's in alphabetical order",
+   "It has pictures",
+   "It is small",
+   "It has no words",
+   "Sorted data can be searched quickly."
+  ]
+ ],
+ "Y8.8": [
+  [
+   "What is Python?",
+   "A text-based programming language",
+   "A Scratch sprite",
+   "A snake game only",
+   "A web browser",
+   "Python code is typed, not dragged as blocks."
+  ],
+  [
+   "What does indentation do in Python?",
+   "Groups code inside loops and ifs",
+   "Makes text bigger",
+   "Adds comments",
+   "Deletes code",
+   "Python uses spaces at the start of lines."
+  ],
+  [
+   "What is a function?",
+   "A named block of code that does a job",
+   "A type of variable",
+   "A sprite",
+   "An error",
+   "Functions let you reuse code."
+  ],
+  [
+   "What is a list?",
+   "Lots of items stored under one name",
+   "A single number",
+   "A loop",
+   "A costume",
+   "A shopping list is a good example."
+  ],
+  [
+   "What does random do in a program?",
+   "Picks an unpredictable value",
+   "Repeats code",
+   "Stops the program",
+   "Saves a file",
+   "Games use random for dice rolls."
+  ],
+  [
+   "What is the difference between Scratch and Python?",
+   "Scratch uses blocks, Python uses typed text",
+   "Python is only for games",
+   "Scratch is a snake",
+   "There is no difference",
+   "Both use sequence, selection and iteration."
+  ],
+  [
+   "What does input() do in Python?",
+   "Asks the user to type something",
+   "Prints text",
+   "Makes a loop",
+   "Deletes a variable",
+   "The program waits for the user."
+  ],
+  [
+   "Which is an example of iteration?",
+   "A loop that repeats",
+   "An if statement",
+   "A variable",
+   "A comment",
+   "Iteration means repeating."
+  ],
+  [
+   "What is selection?",
+   "Choosing which code to run with if",
+   "Repeating code",
+   "Storing a value",
+   "Printing text",
+   "The program picks a path."
+  ],
+  [
+   "What happens if you misspell print in Python?",
+   "You get a syntax error",
+   "It still works",
+   "It prints in red",
+   "It deletes the file",
+   "Python only understands correct keywords."
+  ]
+ ],
+ "Y8.9": [
+  [
+   "What does HTML stand for?",
+   "HyperText Markup Language",
+   "High Tech Modern Language",
+   "Home Tool Markup Language",
+   "Hyperlink Text Making Language",
+   "HTML is used to build web pages."
+  ],
+  [
+   "What is an HTML tag?",
+   "A label in angle brackets, like <p>",
+   "A price tag",
+   "A hashtag",
+   "A password",
+   "Tags tell the browser what each part is."
+  ],
+  [
+   "Which tag makes the biggest heading?",
+   "<h1>",
+   "<h6>",
+   "<p>",
+   "<big>",
+   "h1 is the main heading."
+  ],
+  [
+   "Which tag is for a paragraph?",
+   "<p>",
+   "<para>",
+   "<h1>",
+   "<a>",
+   "<p> holds a paragraph of text."
+  ],
+  [
+   "Which tag adds an image?",
+   "<img>",
+   "<pic>",
+   "<image>",
+   "<a>",
+   "<img src=\"cat.png\"> shows a picture."
+  ],
+  [
+   "Which tag makes a link?",
+   "<a>",
+   "<link>",
+   "<href>",
+   "<p>",
+   "<a href=\"...\"> makes a hyperlink."
+  ],
+  [
+   "Most HTML tags come in pairs. How does the closing tag start?",
+   "</",
+   "<<",
+   "<!",
+   ">>",
+   "For example </p> closes <p>."
+  ],
+  [
+   "What reads HTML and shows the page?",
+   "A web browser",
+   "A router",
+   "A printer",
+   "A keyboard",
+   "Browsers turn HTML into the page you see."
+  ],
+  [
+   "Which tags make a bulleted list?",
+   "<ul> and <li>",
+   "<list> and <item>",
+   "<ol> and <p>",
+   "<b> and <i>",
+   "ul is an unordered list, li is a list item."
+  ],
+  [
+   "What is a form on a web page for?",
+   "Letting visitors type in information",
+   "Showing videos",
+   "Making headings",
+   "Changing fonts",
+   "Forms have boxes and a submit button."
+  ]
+ ],
+ "Y8.10": [
+  [
+   "What does =SUM(A1:A5) do?",
+   "Adds up cells A1 to A5",
+   "Multiplies A1 by A5",
+   "Counts the cells",
+   "Finds the biggest",
+   "SUM adds a range."
+  ],
+  [
+   "What does =AVERAGE(B1:B4) do?",
+   "Finds the mean of B1 to B4",
+   "Adds B1 and B4",
+   "Finds the largest",
+   "Sorts the cells",
+   "Average adds them and divides by how many."
+  ],
+  [
+   "What is a database?",
+   "An organised store of data you can search",
+   "A spreadsheet chart",
+   "A web browser",
+   "A type of virus",
+   "Schools keep pupil details in databases."
+  ],
+  [
+   "In a database, what is a record?",
+   "All the data about one thing, like one pupil",
+   "One piece of data",
+   "A whole table",
+   "A chart",
+   "Records are usually rows."
+  ],
+  [
+   "In a database, what is a field?",
+   "One piece of information, like Surname",
+   "A whole row",
+   "The whole database",
+   "A chart",
+   "Fields are usually columns."
+  ],
+  [
+   "What is a query?",
+   "A search for data that matches some rules",
+   "A type of chart",
+   "A field",
+   "A spreadsheet",
+   "For example, find all pupils in Year 8."
+  ],
+  [
+   "What does a filter do?",
+   "Shows only the rows you want",
+   "Deletes data",
+   "Makes a chart",
+   "Adds a column",
+   "Filters hide rows that don't match."
+  ],
+  [
+   "What is the range A1:A3?",
+   "Cells A1, A2 and A3",
+   "Only A1 and A3",
+   "A whole column",
+   "Three sheets",
+   "The colon means 'to'."
+  ],
+  [
+   "What is the advantage of a database over paper records?",
+   "Fast to search and sort",
+   "Uses more paper",
+   "Harder to update",
+   "Can't be backed up",
+   "Computers search thousands of records instantly."
+  ],
+  [
+   "Which function finds the biggest value?",
+   "MAX",
+   "BIG",
+   "TOP",
+   "SUM",
+   "=MAX(A1:A10) finds the largest."
+  ]
+ ],
+ "Y8.11": [
+  [
+   "What is a chatbot?",
+   "A program that chats with people",
+   "A robot that cleans",
+   "A type of virus",
+   "A phone",
+   "Many websites use chatbots to answer questions."
+  ],
+  [
+   "What is facial recognition?",
+   "Technology that identifies people from their face",
+   "Drawing faces",
+   "A camera filter",
+   "A type of password",
+   "Phones use it to unlock."
+  ],
+  [
+   "What is augmented reality?",
+   "Adding computer images to the real world",
+   "A fully computer-made world",
+   "A video call",
+   "A type of chart",
+   "Games like Pokemon Go use AR."
+  ],
+  [
+   "What is a deepfake?",
+   "A fake video made with AI to look real",
+   "A deep swimming pool",
+   "A strong password",
+   "A firewall",
+   "Deepfakes can spread lies."
+  ],
+  [
+   "What is the digital divide?",
+   "The gap between people with and without access to technology",
+   "A broken screen",
+   "A type of network",
+   "A large file",
+   "Cost and location can cause the divide."
+  ],
+  [
+   "What is a carbon footprint?",
+   "The amount of greenhouse gas something produces",
+   "A muddy shoe print",
+   "A type of virus",
+   "A digital footprint",
+   "Data centres and devices add to carbon footprints."
+  ],
+  [
+   "What is automation?",
+   "Machines doing jobs that people used to do",
+   "Driving a car yourself",
+   "Writing by hand",
+   "Deleting files",
+   "Automation can change which jobs exist."
+  ],
+  [
+   "What is wearable tech?",
+   "Devices you wear, like smartwatches",
+   "Clothes from a shop",
+   "A laptop bag",
+   "A type of cable",
+   "Fitness trackers are wearable tech."
+  ],
+  [
+   "Why are data centres bad for the environment?",
+   "They use lots of electricity",
+   "They are too small",
+   "They use paper",
+   "They aren't",
+   "Running and cooling servers takes a lot of energy."
+  ],
+  [
+   "Why might CCTV worry some people?",
+   "It affects privacy",
+   "It makes things too bright",
+   "It uses too much ink",
+   "It doesn't",
+   "Being watched raises privacy questions."
+  ]
+ ],
+ "Y9.1": [
+  [
+   "What are the three steps the CPU repeats?",
+   "Fetch, decode, execute",
+   "Save, load, print",
+   "Input, store, delete",
+   "Start, stop, pause",
+   "The CPU fetches an instruction, decodes it and executes it, over and over."
+  ],
+  [
+   "What does the clock speed of a CPU measure?",
+   "How many cycles it does each second",
+   "How hot it gets",
+   "How much it can store",
+   "How big the screen is",
+   "Clock speed is measured in GHz: billions of cycles per second."
+  ],
+  [
+   "What is cache?",
+   "Very fast memory inside the CPU",
+   "A type of printer",
+   "A backup on the cloud",
+   "A slow hard drive",
+   "Cache holds data the CPU uses a lot, so it gets it quickly."
+  ],
+  [
+   "What does the ALU do?",
+   "Arithmetic and logic calculations",
+   "Controls the fan",
+   "Stores files",
+   "Displays images",
+   "The Arithmetic Logic Unit does sums and comparisons."
+  ],
+  [
+   "What is ROM used for?",
+   "Holding the start-up instructions",
+   "Holding the programs open now",
+   "Cooling the CPU",
+   "Printing",
+   "Read Only Memory keeps the boot-up instructions, even without power."
+  ],
+  [
+   "What is an embedded system?",
+   "A computer built into a device to do one job",
+   "A very large server",
+   "A type of monitor",
+   "A game console controller",
+   "Washing machines and microwaves have embedded systems."
+  ],
+  [
+   "What does an AND gate output when both inputs are 1?",
+   "1",
+   "0",
+   "2",
+   "Nothing",
+   "AND only outputs 1 when both inputs are 1."
+  ],
+  [
+   "What does a NOT gate do?",
+   "Flips the input",
+   "Adds two inputs",
+   "Outputs 1 always",
+   "Stores a bit",
+   "NOT turns 1 into 0 and 0 into 1."
+  ],
+  [
+   "What does an OR gate output if either input is 1?",
+   "1",
+   "0",
+   "It depends on the clock",
+   "Nothing",
+   "OR outputs 1 if at least one input is 1."
+  ],
+  [
+   "Why does a quad core CPU help?",
+   "It can work on four things at once",
+   "It uses no power",
+   "It stores more photos",
+   "It never gets hot",
+   "Each core can process its own instructions."
+  ]
+ ],
+ "Y9.2": [
+  [
+   "What is a device driver?",
+   "Software that lets the OS talk to a device",
+   "A person who fixes printers",
+   "A type of cable",
+   "A game controller",
+   "Each device needs a driver so the OS can control it."
+  ],
+  [
+   "What does the OS do in memory management?",
+   "Shares out RAM between programs",
+   "Cleans the screen",
+   "Makes passwords",
+   "Prints work",
+   "It decides which program uses which part of memory."
+  ],
+  [
+   "What is a command line interface?",
+   "A text interface where you type commands",
+   "A touchscreen menu",
+   "A type of mouse",
+   "A printer",
+   "You type commands instead of clicking icons."
+  ],
+  [
+   "What does defragmentation do?",
+   "Puts parts of files on a hard disk back together",
+   "Deletes viruses",
+   "Adds more RAM",
+   "Encrypts files",
+   "It makes files on a hard disk load faster."
+  ],
+  [
+   "What is open source software?",
+   "Software whose code anyone can see and change",
+   "Software you must pay for",
+   "Software that only runs on phones",
+   "A type of virus",
+   "Open source code is shared freely."
+  ],
+  [
+   "What is user management?",
+   "Controlling who can log in and what they can do",
+   "Making the screen brighter",
+   "Choosing a wallpaper",
+   "Turning off updates",
+   "The OS gives each user an account and permissions."
+  ],
+  [
+   "What does a compiler do?",
+   "Translates all the code into machine code at once",
+   "Runs a program one line at a time",
+   "Draws graphics",
+   "Backs up files",
+   "A compiler makes a program file you can run."
+  ],
+  [
+   "What does an interpreter do?",
+   "Translates and runs code one line at a time",
+   "Makes a backup",
+   "Encrypts files",
+   "Deletes old programs",
+   "An interpreter stops when it finds an error."
+  ],
+  [
+   "What is a peripheral?",
+   "A device connected to the computer",
+   "The CPU",
+   "An app",
+   "A password",
+   "Printers, mice and webcams are peripherals."
+  ],
+  [
+   "Why would you encrypt a file?",
+   "So only people with the key can read it",
+   "To make it bigger",
+   "To print it faster",
+   "To change its colour",
+   "Encryption scrambles the data."
+  ]
+ ],
+ "Y9.3": [
+  [
+   "What does LAN stand for?",
+   "Local Area Network",
+   "Large Area Network",
+   "Long Access Node",
+   "Local Access Number",
+   "A LAN covers a small area like a school."
+  ],
+  [
+   "What does WAN stand for?",
+   "Wide Area Network",
+   "Wireless Access Network",
+   "World Area Node",
+   "Web Access Number",
+   "A WAN covers a large area. The internet is a WAN."
+  ],
+  [
+   "What is an IP address?",
+   "An address that identifies a device on a network",
+   "A home address",
+   "An email address",
+   "A password",
+   "Data is sent to the right device using its IP address."
+  ],
+  [
+   "What does DNS do?",
+   "Turns web addresses into IP addresses",
+   "Encrypts passwords",
+   "Prints web pages",
+   "Speeds up the CPU",
+   "DNS is like the internet's phone book."
+  ],
+  [
+   "What is a protocol?",
+   "A set of rules for sending data",
+   "A type of cable",
+   "A virus",
+   "A web browser",
+   "Protocols like HTTP let devices understand each other."
+  ],
+  [
+   "What does the S in HTTPS mean?",
+   "Secure",
+   "Speed",
+   "Server",
+   "Simple",
+   "HTTPS encrypts data between you and the website."
+  ],
+  [
+   "In a mesh network, how are devices connected?",
+   "Each device connects to many others",
+   "All to one central switch",
+   "In a single line",
+   "They aren't connected",
+   "If one link fails, data can go another way."
+  ],
+  [
+   "What is a MAC address?",
+   "A permanent address built into a network card",
+   "An Apple computer",
+   "A Wi-Fi password",
+   "A website",
+   "Every network card has its own MAC address."
+  ],
+  [
+   "What is bandwidth?",
+   "How much data can be sent each second",
+   "The width of a cable",
+   "The number of websites",
+   "The size of a screen",
+   "More bandwidth means faster transfers."
+  ],
+  [
+   "What does a switch do in a LAN?",
+   "Sends data to the right device on the network",
+   "Connects to space",
+   "Turns the network off",
+   "Stores websites",
+   "A switch uses MAC addresses to send data to the right device."
+  ]
+ ],
+ "Y9.4": [
+  [
+   "What is phishing?",
+   "Fake messages trying to trick you into giving details",
+   "Catching fish online",
+   "A fast type of wifi",
+   "A computer game",
+   "Phishing emails pretend to be from banks or companies."
+  ],
+  [
+   "Which is a sign of a phishing email?",
+   "It says it's urgent and asks you to click a link",
+   "It's from a friend you were expecting",
+   "It has no links",
+   "It is spelled perfectly",
+   "Urgency and odd links are warning signs."
+  ],
+  [
+   "What is identity theft?",
+   "Someone pretending to be you using your stolen details",
+   "Forgetting your password",
+   "Changing your username",
+   "Losing your phone",
+   "Thieves can open accounts in your name."
+  ],
+  [
+   "What is two-factor authentication?",
+   "Proving it's you in two ways, like a password and a code",
+   "Having two passwords",
+   "Two people sharing an account",
+   "Logging in twice",
+   "Even if your password is stolen, they also need the code."
+  ],
+  [
+   "Why is reusing passwords risky?",
+   "If one site is hacked, all your accounts are at risk",
+   "It uses too much memory",
+   "It's illegal",
+   "It isn't risky",
+   "Use a different password for each account."
+  ],
+  [
+   "What does the padlock next to a web address mean?",
+   "The connection is encrypted",
+   "The site is always safe and honest",
+   "The site is closed",
+   "You are banned",
+   "It means HTTPS, but scam sites can have one too."
+  ],
+  [
+   "What should you do with a suspicious link?",
+   "Not click it, and report it",
+   "Click it to check",
+   "Forward it to friends",
+   "Reply to the sender",
+   "Hover over links to see where they really go."
+  ],
+  [
+   "How long does your digital footprint last?",
+   "It can last for years",
+   "It disappears after a day",
+   "Only while you are online",
+   "It doesn't exist",
+   "Employers and colleges may see what you post."
+  ],
+  [
+   "What is a bystander in cyberbullying?",
+   "Someone who sees it happen",
+   "The bully",
+   "The victim",
+   "The app",
+   "Bystanders can help by reporting and supporting."
+  ],
+  [
+   "What is the safest way to deal with spam?",
+   "Delete it without replying",
+   "Reply and ask them to stop",
+   "Click unsubscribe on every link",
+   "Forward it",
+   "Replying tells spammers your address is real."
+  ]
+ ],
+ "Y9.5": [
+  [
+   "What is social engineering?",
+   "Tricking people into giving away information",
+   "Building bridges",
+   "Making a social media app",
+   "A firewall setting",
+   "People are often the weakest link in security."
+  ],
+  [
+   "What is pharming?",
+   "Sending people to a fake website even if they type the right address",
+   "Growing crops online",
+   "A type of firewall",
+   "A phishing email",
+   "Pharming redirects you to a fake site."
+  ],
+  [
+   "What is a denial of service attack?",
+   "Flooding a server so it stops working",
+   "Refusing to update",
+   "Deleting a password",
+   "Blocking a friend",
+   "DoS attacks overload websites with requests."
+  ],
+  [
+   "What is SQL injection?",
+   "Typing database code into a form to attack a website",
+   "A medical injection",
+   "A way to speed up databases",
+   "A type of firewall",
+   "Input sanitisation stops SQL injection."
+  ],
+  [
+   "What is penetration testing?",
+   "Paying experts to try to break in and find weaknesses",
+   "Testing pens",
+   "Breaking a screen",
+   "Installing antivirus",
+   "Pen testers find holes before criminals do."
+  ],
+  [
+   "What do user access levels do?",
+   "Limit what each user can see and change",
+   "Make users type faster",
+   "Turn off the internet",
+   "Speed up the CPU",
+   "Pupils and teachers have different access."
+  ],
+  [
+   "What is data interception?",
+   "Stealing data while it is being sent",
+   "Saving data",
+   "Backing up data",
+   "Deleting old data",
+   "Encryption stops intercepted data being read."
+  ],
+  [
+   "What is physical security?",
+   "Protecting the hardware, like locked rooms and CCTV",
+   "Using strong passwords",
+   "Installing updates",
+   "Encrypting files",
+   "Locks and cameras stop people stealing equipment."
+  ],
+  [
+   "What is the best defence against ransomware?",
+   "Regular backups",
+   "Turning the screen off",
+   "Using a bigger monitor",
+   "Deleting the internet",
+   "With a backup you can restore your files."
+  ],
+  [
+   "Which law makes hacking illegal in the UK?",
+   "The Computer Misuse Act",
+   "The Data Protection Act",
+   "The Copyright Act",
+   "The Highway Code",
+   "Getting into a computer without permission breaks the Computer Misuse Act."
+  ]
+ ],
+ "Y9.6": [
+  [
+   "How many different values can one byte store?",
+   "256",
+   "8",
+   "100",
+   "1,000",
+   "2 to the power 8 is 256."
+  ],
+  [
+   "What is hexadecimal?",
+   "Base 16, using 0-9 and A-F",
+   "Base 2",
+   "Base 10",
+   "A type of image",
+   "Each hex digit stands for 4 bits."
+  ],
+  [
+   "What is F in hexadecimal as a normal number?",
+   "15",
+   "16",
+   "6",
+   "10",
+   "A is 10 and F is 15."
+  ],
+  [
+   "What is ASCII?",
+   "A code that gives each character a number",
+   "A type of image",
+   "A virus",
+   "A hard drive",
+   "In ASCII, capital A is 65."
+  ],
+  [
+   "Why was Unicode created?",
+   "To store characters from every language, and emoji",
+   "To make images smaller",
+   "To speed up wifi",
+   "To replace binary",
+   "ASCII only has 128 characters."
+  ],
+  [
+   "What does colour depth mean?",
+   "The number of bits used for each pixel's colour",
+   "How dark an image is",
+   "The image width",
+   "How many images there are",
+   "More bits means more colours."
+  ],
+  [
+   "What does sample rate mean?",
+   "How many sound samples are taken each second",
+   "How loud a sound is",
+   "How long a song is",
+   "The number of speakers",
+   "Higher sample rate gives better quality and bigger files."
+  ],
+  [
+   "What is overflow?",
+   "When a number is too big for the bits available",
+   "When a file is deleted",
+   "When a cup spills on a keyboard",
+   "A type of compression",
+   "For example, adding two 8-bit numbers that make more than 255."
+  ],
+  [
+   "What is metadata?",
+   "Data about data, like a photo's date and size",
+   "A very large file",
+   "A type of virus",
+   "Deleted data",
+   "Metadata can include where a photo was taken."
+  ],
+  [
+   "What does a left binary shift by 1 do?",
+   "Doubles the number",
+   "Halves the number",
+   "Adds 1",
+   "Deletes the number",
+   "Moving bits left multiplies by 2."
+  ]
+ ],
+ "Y9.7": [
+  [
+   "What is abstraction?",
+   "Removing unnecessary detail",
+   "Adding more detail",
+   "Drawing a picture",
+   "Breaking a problem down",
+   "A tube map is an abstraction of real tracks."
+  ],
+  [
+   "What is pseudocode?",
+   "Algorithm steps written in code-like English",
+   "A real programming language",
+   "A type of flowchart",
+   "A secret code",
+   "It doesn't need exact syntax."
+  ],
+  [
+   "What is a trace table used for?",
+   "Following an algorithm step by step to check it",
+   "Drawing graphs",
+   "Storing passwords",
+   "Sorting lists",
+   "It records variable values as the algorithm runs."
+  ],
+  [
+   "How does insertion sort work?",
+   "Takes each item and puts it in the right place in the sorted part",
+   "Splits the list in half",
+   "Swaps pairs until no swaps",
+   "Picks the middle item",
+   "Like sorting playing cards in your hand."
+  ],
+  [
+   "What is a structure diagram?",
+   "A diagram that breaks a problem into smaller parts",
+   "A building plan",
+   "A flowchart",
+   "A graph",
+   "It shows decomposition as a tree."
+  ],
+  [
+   "In a flowchart, what shape is used for input and output?",
+   "Parallelogram",
+   "Diamond",
+   "Oval",
+   "Rectangle",
+   "The slanted box is for input and output."
+  ],
+  [
+   "How many checks does binary search need at most for 8 sorted items?",
+   "4",
+   "8",
+   "1",
+   "16",
+   "8 to 4 to 2 to 1: at most 4 checks."
+  ],
+  [
+   "Which sort is usually best for a very large list?",
+   "Merge sort",
+   "Bubble sort",
+   "Insertion sort",
+   "Linear sort",
+   "Merge sort is more efficient on big lists."
+  ],
+  [
+   "What does a linear search do if the item isn't there?",
+   "Checks every item then reports not found",
+   "Stops at the middle",
+   "Sorts the list",
+   "Crashes",
+   "It has to check all items to be sure."
+  ],
+  [
+   "What is computational thinking?",
+   "Solving problems with decomposition, abstraction and algorithms",
+   "Doing maths in your head",
+   "Using a calculator",
+   "Typing fast",
+   "These skills are used to plan programs."
+  ]
+ ],
+ "Y9.8": [
+  [
+   "What does print(\"Hello\") do?",
+   "Shows Hello on the screen",
+   "Prints on paper",
+   "Saves a file",
+   "Asks for input",
+   "print() outputs text."
+  ],
+  [
+   "In Python, what is the index of the first item in a list?",
+   "0",
+   "1",
+   "-1",
+   "It has no index",
+   "Python counts from 0."
+  ],
+  [
+   "What does append do to a list?",
+   "Adds an item to the end",
+   "Deletes the list",
+   "Sorts the list",
+   "Prints the list",
+   "names.append(\"Sam\") adds Sam."
+  ],
+  [
+   "What is a for loop?",
+   "A loop that repeats a set number of times",
+   "A loop that never stops",
+   "An if statement",
+   "A comment",
+   "for i in range(5) repeats 5 times."
+  ],
+  [
+   "What is a while loop?",
+   "A loop that repeats while a condition is true",
+   "A loop that runs once",
+   "A list",
+   "A variable",
+   "It checks the condition each time round."
+  ],
+  [
+   "What is a procedure?",
+   "A named block of code you call by its name",
+   "A list of numbers",
+   "A type of error",
+   "A comment",
+   "def greet(): makes a procedure."
+  ],
+  [
+   "How is a function different from a procedure?",
+   "A function returns a value",
+   "A function cannot be called",
+   "A procedure returns a value",
+   "They are both errors",
+   "return sends a value back."
+  ],
+  [
+   "What is a parameter?",
+   "A value passed into a subroutine",
+   "The name of a list",
+   "A comment",
+   "An error",
+   "def greet(name): has a parameter called name."
+  ],
+  [
+   "What does # do in Python?",
+   "Starts a comment",
+   "Starts a loop",
+   "Makes a list",
+   "Ends the program",
+   "Comments are notes the computer ignores."
+  ],
+  [
+   "What data type is 42?",
+   "Integer",
+   "String",
+   "Boolean",
+   "List",
+   "Integers are whole numbers."
+  ]
+ ],
+ "Y9.9": [
+  [
+   "What does CSS do?",
+   "Sets the colours, fonts and layout of a page",
+   "Adds the words to a page",
+   "Connects to wifi",
+   "Stores passwords",
+   "HTML is the content; CSS is the style."
+  ],
+  [
+   "Which CSS changes text colour to red?",
+   "color: red;",
+   "text: red;",
+   "font: red;",
+   "red: text;",
+   "CSS uses property: value; pairs."
+  ],
+  [
+   "What does a web server do?",
+   "Sends web pages to browsers",
+   "Displays web pages",
+   "Prints web pages",
+   "Types HTML",
+   "Your browser asks the server for each page."
+  ],
+  [
+   "What is the <head> part of an HTML page for?",
+   "Information about the page, like the title",
+   "The main heading",
+   "The footer",
+   "Images only",
+   "Content shown on the page goes in <body>."
+  ],
+  [
+   "Where is the visible content of a page put?",
+   "<body>",
+   "<head>",
+   "<title>",
+   "<meta>",
+   "Everything you see on the page is in body."
+  ],
+  [
+   "What does the alt text on an image do?",
+   "Describes it for people who can't see it",
+   "Makes it bigger",
+   "Adds a border",
+   "Links to another page",
+   "Screen readers read alt text aloud."
+  ],
+  [
+   "What is a table used for in HTML?",
+   "Showing data in rows and columns",
+   "Laying out paragraphs",
+   "Making links",
+   "Adding videos",
+   "<tr> is a row and <td> is a cell."
+  ],
+  [
+   "Why do websites need to work on phones?",
+   "Lots of people browse on phones",
+   "Phones can't show HTML",
+   "To make them slower",
+   "They don't need to",
+   "Responsive design changes the layout to fit the screen."
+  ],
+  [
+   "What is a code editor?",
+   "A program for writing code",
+   "A web browser",
+   "A printer",
+   "An image",
+   "Many highlight HTML in colours."
+  ],
+  [
+   "Which tag adds a title to the browser tab?",
+   "<title>",
+   "<h1>",
+   "<tab>",
+   "<head1>",
+   "The title appears in the browser tab and in search results."
+  ]
+ ],
+ "Y9.10": [
+  [
+   "What is a primary key?",
+   "A field that is unique for every record",
+   "The first field typed",
+   "The password",
+   "A spreadsheet cell",
+   "For example, a student ID number."
+  ],
+  [
+   "What does SQL stand for?",
+   "Structured Query Language",
+   "Simple Question Language",
+   "Spreadsheet Query List",
+   "Secure Quick Link",
+   "SQL is used to search databases."
+  ],
+  [
+   "What does SELECT * FROM Pupils do?",
+   "Gets all fields from the Pupils table",
+   "Deletes the Pupils table",
+   "Adds a pupil",
+   "Sorts pupils",
+   "* means all fields."
+  ],
+  [
+   "What does WHERE do in SQL?",
+   "Filters to records that match a condition",
+   "Chooses the table",
+   "Deletes records",
+   "Sorts records",
+   "WHERE Year = 9 finds Year 9 pupils."
+  ],
+  [
+   "What is validation?",
+   "Checking data is sensible before it is stored",
+   "Checking spelling",
+   "Backing up data",
+   "Encrypting data",
+   "Validation stops silly data like an age of 200."
+  ],
+  [
+   "What is a range check?",
+   "Checks a value is between a lowest and highest value",
+   "Checks the spelling",
+   "Checks the length",
+   "Checks it is not empty",
+   "An age between 11 and 18, for example."
+  ],
+  [
+   "What is a presence check?",
+   "Checks something has been entered",
+   "Checks it's a number",
+   "Checks the length",
+   "Checks the date",
+   "It stops required boxes being left blank."
+  ],
+  [
+   "Which law controls how personal data is stored?",
+   "Data Protection Act",
+   "Computer Misuse Act",
+   "Copyright Act",
+   "Highway Code",
+   "Data must be kept safe, accurate and only used fairly."
+  ],
+  [
+   "Why keep a backup of a database?",
+   "So data can be restored if it is lost",
+   "To make it faster",
+   "To change the primary key",
+   "To delete records",
+   "Lost data can be put back."
+  ],
+  [
+   "Which is the best primary key for pupils?",
+   "Pupil ID number",
+   "First name",
+   "Year group",
+   "Favourite colour",
+   "Names and years are not unique."
+  ]
+ ],
+ "Y9.11": [
+  [
+   "What is machine learning?",
+   "AI that learns from data instead of being told every rule",
+   "Learning to use a machine",
+   "Typing lessons",
+   "A type of hardware",
+   "It finds patterns in lots of examples."
+  ],
+  [
+   "What can make an AI system biased?",
+   "Being trained on unfair or unbalanced data",
+   "Using a big screen",
+   "Running on a fast CPU",
+   "Being turned off",
+   "Biased data leads to unfair results."
+  ],
+  [
+   "Which law protects people's personal data?",
+   "Data Protection Act",
+   "Computer Misuse Act",
+   "Copyright Act",
+   "Highway Code",
+   "It says how organisations must keep data safe."
+  ],
+  [
+   "What does copyright protect?",
+   "People's creative work, like music and software",
+   "Passwords",
+   "Computers",
+   "Websites only",
+   "Copying it without permission is illegal."
+  ],
+  [
+   "What is piracy?",
+   "Copying software, films or music illegally",
+   "Sailing a ship",
+   "Hacking a bank",
+   "Buying games",
+   "It breaks copyright law."
+  ],
+  [
+   "What is open source software?",
+   "Software whose code is free to see and change",
+   "Software that is always paid",
+   "Software that is illegal",
+   "A type of virus",
+   "Linux and Firefox are open source."
+  ],
+  [
+   "Who might be to blame if a self-driving car crashes?",
+   "This is an ethical question with no simple answer",
+   "Nobody, ever",
+   "Only the passenger",
+   "The radio",
+   "It could be the maker, the owner or the programmer."
+  ],
+  [
+   "Why might automation be a problem for workers?",
+   "Some jobs may be replaced by machines",
+   "It makes jobs easier",
+   "It creates no change",
+   "It increases holidays",
+   "New jobs are created too, but people may need retraining."
+  ],
+  [
+   "How can technology help the environment?",
+   "Smart meters and video calls can cut energy and travel",
+   "By using more electricity",
+   "By making more e-waste",
+   "It can't",
+   "Technology can reduce waste too."
+  ],
+  [
+   "Which is an example of a legal issue in computing?",
+   "Hacking into someone's account",
+   "Choosing a wallpaper",
+   "Buying a laptop",
+   "Turning on a printer",
+   "Breaking the Computer Misuse Act is a crime."
+  ]
+ ]
 }
