@@ -210,3 +210,20 @@ main.playwide{max-width:1200px}
 .g-dialog{border:0;border-radius:18px;padding:24px;max-width:min(460px,calc(100vw - 32px));background:var(--g-bg,#fff);color:var(--g-fg,#13201d);font:inherit}
 .g-dialog::backdrop{background:rgba(0,0,0,.5)}
 .g-dialog .g-big{font-size:1.4rem;font-weight:800;margin:0 0 6px}
+/* Bug Hunt power-ups (bounty.js) */
+.game .b-coin{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
+.game .b-coins{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.game .b-pow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--g-bg2);border:2px solid var(--g-line);border-radius:14px;padding:10px 12px}
+.game .b-pow.b-on{border-color:var(--g-hi)}
+.game .b-pow .gbtn{gap:5px}
+.game .b-streak{display:inline-flex;gap:4px;margin-right:8px;vertical-align:middle}
+.game .b-streak i{width:12px;height:12px;border-radius:50%;border:2px solid var(--g-hi);display:block}
+.game .b-streak i.on{background:var(--g-hi)}
+.game .b-ice{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 16px;border-radius:18px;background:rgba(140,210,255,.16);border:2px solid #8fd3ff}
+.game .b-flake{width:72px;height:72px;color:#8fd3ff}
+.game .b-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.game .b-feed li{display:flex;align-items:center;gap:10px;background:rgba(140,210,255,.16);border:1px solid #8fd3ff;border-radius:12px;padding:6px 12px}
+.game .b-feed .t-ico{width:30px;height:30px;color:#8fd3ff;background:none}
+.game .g-mate.b-frozen .av{border-color:#8fd3ff;filter:saturate(.3) brightness(1.1)}
+.game li.b-frozen{opacity:.8}
+@media (prefers-reduced-motion:no-preference){.game .b-ice{animation:b-in .3s ease-out}@keyframes b-in{from{transform:scale(.95);opacity:0}}}
