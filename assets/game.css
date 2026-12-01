@@ -178,3 +178,5 @@ main.playwide{max-width:1200px}
 .game .t-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,209,102,.15);color:var(--g-hi)}
 .game .t-ico svg{width:24px;height:24px}
 .game .t-buy{min-width:72px}
+.game .g-mins{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.95rem;color:var(--g-muted)}
+.game .g-mins input{font:inherit;width:5.5em;padding:6px 10px;border-radius:10px;border:2px solid var(--g-line);background:var(--g-bg);color:var(--g-fg)}

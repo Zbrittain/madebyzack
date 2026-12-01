@@ -30,7 +30,8 @@ import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 export const GAME_HOURS = 12;
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
-const MINUTES = [3, 5, 8, 10, 15];
+// Any whole number of minutes from 1 to 60 (the teacher can type their own)
+const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 
 class GameProblem extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 const fail = (status, code) => { throw new GameProblem(status, code); };
@@ -54,7 +55,7 @@ function cleanSettings(s) {
   const timer = TIMERS.includes(Number(s.timer)) ? Number(s.timer) : 30;
   const calm = !!s.calm;
   const pace = s.pace === "self" ? "self" : "teacher";
-  const minutes = MINUTES.includes(Number(s.minutes)) ? Number(s.minutes) : 8;
+  const minutes = cleanMinutes(s.minutes);
   // Each game mode has its own look; calm mode swaps it for calm colours
   return { pace, minutes, timer: calm || pace === "self" ? 0 : timer, calm, board: calm ? false : !!s.board,
            theme: calm ? "calm" : "circuit", title: str(s.title, 80) };

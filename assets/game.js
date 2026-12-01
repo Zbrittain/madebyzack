@@ -392,7 +392,9 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: false, pace: "teacher", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true }, get("mbz-host-setup") || {});
+    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: false, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true }, get("mbz-host-setup") || {});
+    // Students at their own pace is the default now (teachers can still pick teacher led)
+    if (!setup.v2) { setup.pace = "self"; setup.v2 = true; }
     var zapsBefore = {}, askKick = null, autoShown = {}, lastHp = null;
 
     function blocked(msg, link) {
@@ -419,6 +421,11 @@
             return '<button type="button" class="g-chip" data-sub="' + s + '" aria-pressed="' + (setup.subs.indexOf(s) >= 0) + '">' + esc(s + " " + ((CFG.subs[s] || {}).short || "")) + "</button>";
           }).join("") + "</div></div>";
       }).join("");
+      // Quick buttons for the game length, plus a box to type any number of minutes
+      function minutesPicker() {
+        return seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) +
+          '<label class="g-mins">or type minutes <input type="number" id="mins" min="1" max="60" step="1" inputmode="numeric" value="' + (setup.minutes || 8) + '"></label>';
+      }
       function seg(key, opts) {
         return '<div class="g-seg">' + opts.map(function (o) {
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
@@ -446,7 +453,7 @@
           '<p class="gm">Everyone answers questions at their own pace. Each right answer earns bytes, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
           '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
-          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
@@ -455,10 +462,10 @@
         '<p class="gm">The whole class fights one bug. Each right answer zaps it, and 3 in a row is a power zap. If fewer than half get a question right, the bug heals a little.</p>' +
         '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
-        '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["teacher", "Teacher led"], ["self", "Students at their own pace"]]) +
+        '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
         '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out. Every right answer zaps the bug."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
-        (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
+        (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
           : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
@@ -491,6 +498,11 @@
           return call("/game/create", { mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
         });
       }
+      var mins = document.getElementById("mins");
+      if (mins) mins.onchange = function () {
+        var m = Math.round(+mins.value);
+        if (m >= 1 && m <= 60) { setup.minutes = m; save(); } else mins.value = setup.minutes || 8;
+      };
       root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = !setup[k]; save(); }; });
       document.getElementById("create").onclick = function () {
         if (!setup.subs.length) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
@@ -498,7 +510,7 @@
         (isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy ? 40 : setup.n);
           if (isTy) return call("/game/create", { mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
-          return call("/game/create", { questions: qs, settings: { pace: setup.pace || "teacher", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
+          return call("/game/create", { questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
