@@ -310,7 +310,7 @@ function dynamoGames(doc, C) {
         return true;
       } catch (e) { if (isCondFail(e)) return false; throw e; }
     },
-    // Draw the term: each piece of drawing is its own small item, so each check only reads the new pieces
+    // Pixel Pictures: each piece of drawing is its own small item, so each check only reads the new pieces
     addStroke: async (code, r, seq, d, expires) => {
       try {
         await doc.send(new C.PutCommand({ TableName, Item: { pk: "g#" + code, sk: strokeKey(r, seq), seq, d, expires },

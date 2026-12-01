@@ -127,7 +127,7 @@ main.playwide{max-width:1200px}
 .game .g-squad .g-mate.g-lit .av{animation:gpop .5s}
 @keyframes gpop{50%{transform:scale(1.2)}}
 
-/* Draw the term: a sketchbook look */
+/* Pixel Pictures: a sketchbook look */
 .game[data-g="sketch"]{--g-bg:#fbf6ea;--g-bg2:#ffffff;--g-fg:#26303b;--g-muted:#5d6672;--g-line:#d8cdb4;--g-hi:#2d6fd6;--g-hi-ink:#ffffff;--g-warn:#9a5b00;--g-bad:#c0392b;--g-bug:#e76f51;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 39.5h40' stroke='%2386a8d8' stroke-opacity='.25'/%3E%3C/svg%3E")}
 .game .g-pencil{width:min(100%,200px);height:auto;color:var(--g-fg)}
