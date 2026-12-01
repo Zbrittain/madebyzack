@@ -43,6 +43,16 @@
     return cls ? '<span class="' + cls + '">' + inner + "</span>" : inner;
   }
   function nameHTML(p) { return '<span class="g-who">' + face(p) + '<span' + (p.gold ? ' class="g-gold"' : "") + ">" + esc(p.nick) + "</span></span>"; }
+  // A leaderboard: rank, character, name, a bar against the leader, zaps and right answers
+  function boardHTML(list, n, title) {
+    list = (list || []).slice(0, n);
+    if (!list.length) return "";
+    var best = Math.max(1, list[0].zaps || 0);
+    return '<div class="gcard"><p class="g-lbl">' + (title || "Leaderboard") + '</p><ol class="g-lb">' + list.map(function (t, i) {
+      return '<li><span class="g-rank tabnum">' + (i + 1) + "</span>" + nameHTML(t) +
+        '<span class="g-bar"><i style="width:' + Math.round(100 * (t.zaps || 0) / best) + '%"></i></span>' +
+        '<span class="tabnum g-lbn">' + (t.zaps || 0) + (t.zaps === 1 ? " zap" : " zaps") + (t.right != null ? " · " + t.right + " right" : "") + "</span></li>"; }).join("") + "</ol></div>";
+  }
   function avColour(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return AV[h % AV.length]; }
 
   function bugSVG(cls) {
@@ -399,9 +409,10 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: false, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true }, get("mbz-host-setup") || {});
+    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true }, get("mbz-host-setup") || {});
     // Students at their own pace is the default now (teachers can still pick teacher led)
     if (!setup.v2) { setup.pace = "self"; setup.v2 = true; }
+    if (!setup.v3) { setup.board = true; setup.v3 = true; }   // the leaderboard is on unless the teacher switches it off
     var zapsBefore = {}, askKick = null, autoShown = {}, lastHp = null;
 
     function blocked(msg, link) {
@@ -477,7 +488,7 @@
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
-        '<div class="opt"><span><b>Show top zappers</b><br><span class="gm g-small">' + (self ? "The top 5 on the board while playing, and at the end." : "The 3 players with the most zaps, at the end.") + '</span></span>' +
+        '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
         '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       (isDraw ? drawWords() : bank()).then(function (b) {
@@ -584,14 +595,13 @@
         var squad = (s.top || []).slice().sort(function (a, b) { return a.nick < b.nick ? -1 : 1; }).map(function (t) {
           var lit = zapsBefore[t.pid] != null && t.zaps > zapsBefore[t.pid]; zapsBefore[t.pid] = t.zaps;
           return '<span class="g-mate' + (lit ? " g-lit" : "") + '" title="' + esc(t.nick) + '">' + face(t) + "</span>"; }).join("");
-        var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) {
-          return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") : "";
+        var leaders = s.settings.board ? boardHTML(s.top, 8) : "";
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
           '<p class="g-big">Answer as many questions as you can!</p>' +
           '<p class="joincode tabnum" id="tleft" aria-label="Time left">' + mmss(tl) + "</p>" +
           '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
           '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.boss.zaps + '</div><div class="gm">zaps</div></div></div>' +
-          (leaders ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+          leaders +
           '<div class="g-squad" aria-hidden="true">' + squad + "</div>" +
           '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
           '<div class="bugwrap">' + bugSVG(hit ? "g-hit" : "") + hpBar(s.boss) + "</div></div>");
@@ -608,7 +618,8 @@
           (tl != null ? '<span class="pill tabnum" id="tleft">' + Math.ceil(tl) + "s</span>" : "") + "</div>" +
           (tl != null ? '<div class="timer" aria-hidden="true"><i style="width:' + (100 * tl / s.settings.timer) + '%"></i></div>' : "") +
           '<p class="g-big">' + esc(s.q.q) + "</p>" +
-          (rev ? answersHTML(s.q, { right: s.q.c, counts: s.counts, total: s.answered }) + '<p class="g-fb g-ok">' + esc(s.q.why) + "</p>" + heal
+          (rev ? answersHTML(s.q, { right: s.q.c, counts: s.counts, total: s.answered }) + '<p class="g-fb g-ok">' + esc(s.q.why) + "</p>" + heal +
+                 (s.settings.board ? boardHTML(s.top, 8) : "")
                : answersHTML(s.q, {}) + '<div class="g-squad" aria-label="Who has answered">' + (s.names || []).map(function (n) {
                    return '<span class="g-mate' + (n.done ? " g-done" : " g-wait") + '" title="' + esc(n.nick) + '">' + face(n) + "</span>"; }).join("") + "</div>") +
           '<div class="g-row"><button type="button" class="gbtn" id="nx">' + (rev ? (s.boss.hp <= 0 || s.qi >= s.nq - 1 ? "See the results" : "Next question") : "Show the answer") + "</button>" +
@@ -630,13 +641,12 @@
           return '<div class="qrow' + (pc < 60 ? " low" : "") + '"><span>' + esc(q.q) + ' <span class="gm g-small">' + subLink(q.t) + "</span></span>" +
             '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>";
         }).join("");
-        var showTop = s.settings.board ? (s.top || []).slice(0, 3) : [];
+        var showTop = s.settings.board ? (s.top || []).slice(0, 5) : [];
         var all = (s.top || []).map(function (t) { return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.right + " right · " + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
           '<h2 class="g-big">' + (s.win ? "The class squashed the bug!" : "The bug got away this time.") + "</h2>" +
           '<p class="gm">' + s.boss.zaps + " zaps from " + s.players + " player" + (s.players === 1 ? "" : "s") + ".</p>" +
-          (showTop.length ? '<div class="gcard"><p class="g-lbl">Top zappers</p><ol class="g-top">' + showTop.map(function (t) {
-            return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("") + "</ol></div>" : "") +
+          boardHTML(showTop, 5, "Top zappers") +
           '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
           '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' +
           '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + all + "</ol></details>" +
