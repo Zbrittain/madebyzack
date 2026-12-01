@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
-const { START_JUMPS, MAX_RISE } = await import("./climb.mjs");
+const { START_ENERGY, JUMP_COST, BIT_ENERGY, MAX_RISE } = await import("./climb.mjs");
 
 let now = 1_000_000_000_000; Date.now = () => now;
 const keys = api.deriveKeys("test-secret");
@@ -20,44 +20,45 @@ const call = async (who, path, body) => {
 };
 const Q = Array.from({ length: 12 }, (_, i) => ({ q: "Question " + i, a: ["A", "B", "C", "D"], c: i % 4, why: "Because " + i, t: "1.1.1" }));
 
-// The teacher's jumps per right answer is kept (and kept sensible)
-let r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, per: 99 } });
+// The teacher's energy per right answer is kept (and kept sensible)
+let r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, energy: 9999 } });
 assert.equal(r.status, 200);
-r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, per: 4 } });
+r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, energy: 40 } });
 const code = r.code;
 for (let i = 0; i < 2; i++) await call("S" + i, "/game/join", { code });
 let st = await call("S0", "/game/state", { code });
-assert.equal(st.mode, "climb"); assert.equal(st.settings.per, 4); assert.equal(st.settings.nets, true); assert.equal(st.settings.theme, "climb");
+assert.equal(st.mode, "climb"); assert.equal(st.settings.energy, 40); assert.equal(st.settings.nets, true); assert.equal(st.settings.theme, "climb");
 assert.equal((await call("S0", "/game/climb", { code, used: 0, x: 10, y: 0, best: 0 })).error, "too_late");
 await call("T", "/game/next", { code });
 
 st = await call("S0", "/game/state", { code });
-assert.equal(st.me.jumps, START_JUMPS); assert.equal(st.others.length, 1);
+assert.equal(st.me.energy, START_ENERGY); assert.equal(st.others.length, 1);
 async function answer(who, right) {
   const s = await call(who, "/game/state", { code });
   const qi = Q.findIndex((q) => q.q === s.q.q), c = Q[qi].c;
   return call(who, "/game/answer", { code, n: s.n, choice: right ? c : (c + 1) % 4 });
 }
-r = await answer("S0", true); assert.equal(r.right, true); assert.equal(r.got, 4); assert.equal(r.earned, START_JUMPS + 4);
+r = await answer("S0", true); assert.equal(r.right, true); assert.equal(r.got, 40); assert.equal(r.earned, START_ENERGY + 40);
 r = await answer("S0", false); assert.equal(r.right, false); assert.equal(r.got, 0);
 st = await call("S0", "/game/state", { code });
-assert.equal(st.me.jumps, 7); assert.equal(st.me.right, 1); assert.equal(st.n, 2);
+const E = START_ENERGY + 40;
+assert.equal(st.me.energy, E); assert.equal(st.me.right, 1); assert.equal(st.n, 2);
 
-// Climbing: can't use more jumps than earned, or climb higher than the jumps could reach
-assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 100, y: 10, best: 10 })).error, "bad_move");
-assert.equal((await call("S0", "/game/climb", { code, used: 2, x: 100, y: 0, best: 2 * MAX_RISE + 250 })).error, "bad_move");
-// Bits: 5 give a free jump, but only as many as there could be on the way
+// Climbing: can't use more energy than earned, or climb higher than the jumps it pays for could reach
+assert.equal((await call("S0", "/game/climb", { code, used: E + 1, x: 100, y: 10, best: 10 })).error, "bad_move");
+assert.equal((await call("S0", "/game/climb", { code, used: 2 * JUMP_COST, x: 100, y: 0, best: 3 * MAX_RISE + 250 })).error, "bad_move");
+// Bits: each gives energy, but only as many as there could be on the way
 assert.equal((await call("S0", "/game/climb", { code, used: 0, x: 100, y: 0, best: 0, bits: 9 })).error, "bad_move");
-assert.equal((await call("S0", "/game/climb", { code, used: 3, x: 100, y: 120, best: 150 })).ok, true);
+assert.equal((await call("S0", "/game/climb", { code, used: 30, x: 100, y: 120, best: 150 })).ok, true);
 // Falling keeps your best height
-assert.equal((await call("S0", "/game/climb", { code, used: 3, x: 80, y: 0, best: 0 })).ok, true);
-assert.equal((await call("S0", "/game/climb", { code, used: 2, x: 80, y: 0, best: 0 })).error, "bad_move", "can't get jumps back");
+assert.equal((await call("S0", "/game/climb", { code, used: 30, x: 80, y: 0, best: 0 })).ok, true);
+assert.equal((await call("S0", "/game/climb", { code, used: 20, x: 80, y: 0, best: 0 })).error, "bad_move", "can't get energy back");
 st = await call("S0", "/game/state", { code });
-assert.equal(st.me.best, 150); assert.equal(st.me.y, 0); assert.equal(st.me.jumps, 4);
-assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 80, y: 0, best: 150, bits: 5 })).ok, true, "5 bits = 1 more jump");
-assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 80, y: 0, best: 150, bits: 2 })).ok, true, "bits never go down");
+assert.equal(st.me.best, 150); assert.equal(st.me.y, 0); assert.equal(st.me.energy, E - 30);
+assert.equal((await call("S0", "/game/climb", { code, used: E + 2 * BIT_ENERGY, x: 80, y: 0, best: 150, bits: 2 })).ok, true, "bits give energy");
+assert.equal((await call("S0", "/game/climb", { code, used: E + 2 * BIT_ENERGY, x: 80, y: 0, best: 150, bits: 1 })).ok, true, "bits never go down");
 st = await call("S0", "/game/state", { code });
-assert.equal(st.me.bits, 5); assert.equal(st.me.earned, 8); assert.equal(st.me.base, 7); assert.equal(st.me.jumps, 0);
+assert.equal(st.me.bits, 2); assert.equal(st.me.earned, E + 2 * BIT_ENERGY); assert.equal(st.me.base, E); assert.equal(st.me.energy, 0);
 
 // The teacher sees everyone, highest first
 let h = await call("T", "/game/state", { code });

@@ -1,13 +1,14 @@
-/* Cloud Climb: answer questions to earn jumps, then climb a wide world up to the cloud.
+/* Cloud Climb: answer questions to earn energy, then climb a wide world up to the cloud.
    game.js runs joining, the lobby and polling, then hands each state to
    MBZ_CLIMB.student(s, H) or MBZ_CLIMB.host(s, H).
    Every pupil climbs the same world (made from the game code). Walking is free, each jump
    (and each double jump in the air) uses one jump. Every 5 bits collected gives a free jump. The browser runs the climbing and tells the server where you are;
-   the server checks you never use more jumps than you earned. */
+   the server checks you never use more energy than you earned. */
 (function () {
   // ---- the world ------------------------------------------------------------------
   // A wide world (2400 units across, 10 units = 1 metre) that scrolls sideways and up. The route
   // winds across it: runs of ledges, then a climb at the edge, then back the other way.
+  var JUMP_COST = 5, WALK_COST = 20, BIT_ENERGY = 3, LOW = 15;   // energy: the server (climb.mjs) uses the same numbers
   var WW = 2400, VW = 420, G = 1300, JV = Math.sqrt(2 * G * 78), JV2 = JV * 0.86, SPRING = JV * 1.55, WALK = 165, PW = 18, SW = 24, SH = 36;
   // Areas of the world, every 100 m (1000 units). After the Cloud comes space, forever.
   var ZONES = [
@@ -161,6 +162,7 @@
   var ICO = {
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     jump: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l7-7 7 7"/><path d="M5 20h14"/></svg>'
   };
   var m = function (y) { return Math.max(0, Math.floor(y / 10)); };
@@ -174,7 +176,7 @@
     var me = s.me || {}, code = s.seed || s.code, got = {};
     try { got = JSON.parse(localStorage.getItem("mbz-climb-" + code) || "{}"); } catch (e) {}
     C = { H: H, code: code, world: World(code, s.settings.nets), base: me.base || 0, bits: me.bits || 0, got: got, others: {},
-          me: { x: me.x != null ? me.x : WW / 2, y: me.y || 0, vx: 0, vy: 0, ground: true, on: null, used: me.used || 0, best: me.best || 0,
+          me: { x: me.x != null ? me.x : WW / 2, y: me.y || 0, vx: 0, vy: 0, ground: true, on: null, spent: me.used || 0, best: me.best || 0,
                 fallFrom: null, dbl: false, coyote: 0, face: 1, squash: 0 },
           cx: 0, cy: Math.max(0, (me.y || 0) - 150), sent: "", sending: false, sentAt: 0, msg: "", msgUntil: 0, raf: 0, t0: 0, last: 0, time: 0,
           buffer: 0, dust: [], seenCheck: {}, sprite: spriteFor(me) };
@@ -182,14 +184,27 @@
     C.world.upTo(C.me.y + 1500);
     C.raf = requestAnimationFrame(frame);
   }
-  function earned() { return C.base + Math.floor(C.bits / 5); }
-  function jumpsLeft() { return C ? Math.max(0, earned() - C.me.used) : 0; }
+  // Energy: every right answer and every bit gives some. Any movement uses it: walking 1 for every
+  // WALK_COST units, and a jump (or double jump) JUMP_COST. The server checks the total used.
+  function earned() { return C.base + C.bits * BIT_ENERGY; }
+  function energy() { return C ? Math.max(0, earned() - C.me.spent) : 0; }
+  function used() { return Math.min(earned(), Math.ceil(C.me.spent - 1e-6)); }
+  function spend(n) {
+    var before = energy();
+    C.me.spent = Math.min(earned(), C.me.spent + n);
+    var now = energy();
+    if (now <= 0 && before > 0) empty();
+    else if (now < LOW && before >= LOW) say("Energy low. Answer a question soon!", 1800);
+    if (Math.ceil(now) !== Math.ceil(before)) hud();
+  }
+  // Out of energy: say so straight away (not when the next jump fails), and point at the question
+  function empty() { C.emptyAt = C.time; nudge(); hud(); }
   function say(text, ms) { if (!C) return; C.msg = text; C.msgUntil = Date.now() + (ms || 1800); }
   // Space or the Jump button: a jump from the ground (or just after leaving a ledge), or a double jump in the air
   function jump() {
     if (!C) return;
     var p = C.me;
-    if (jumpsLeft() <= 0) { say("No jumps left. Answer a question to earn more!"); nudge(); return; }
+    if (energy() <= 0) { empty(); return; }
     if (p.ground || p.coyote > 0) doJump(false);
     else if (!p.dbl) doJump(true);
     else C.buffer = 0.14;   // pressed just before landing: jump as soon as you land
@@ -199,7 +214,8 @@
     p.vy = second ? JV2 : spring ? SPRING : JV;
     if (second) p.dbl = true;
     if (p.fallFrom == null || !second) p.fallFrom = null;
-    p.ground = false; p.on = null; p.coyote = 0; p.used++; C.buffer = 0;
+    p.ground = false; p.on = null; p.coyote = 0; C.buffer = 0;
+    spend(Math.min(JUMP_COST, energy()));
     puff(p.x, p.y, second ? 8 : 5, second ? "#ffffff" : "#d0d8e0");
     if (spring) say("Boing!", 900);
     hud();
@@ -213,7 +229,8 @@
     var near = C.world.near(p.y - 260, p.y + 260);
     near.forEach(function (q) { placeAt(q, t); });
     // Walking: speed up and slow down quickly, a little slower to turn in the air
-    var want = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * WALK, acc = (p.ground ? 1900 : 1200) * dt;
+    var want = energy() > 0 ? ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * WALK : 0, acc = (p.ground ? 1900 : 1200) * dt;
+    if ((keys.l || keys.r) && !want && C.time - (C.emptyAt || -9) > 3) { C.emptyAt = C.time; empty(); }
     p.vx = p.vx < want ? Math.min(want, p.vx + acc) : Math.max(want, p.vx - acc);
     if (want) p.face = want > 0 ? 1 : -1;
     var carry = 0;
@@ -224,7 +241,10 @@
       if (q.kind === "crumble") { if (!q.touch) q.touch = now; if (now - q.touch > 750) { q.goneUntil = now + 3000; q.touch = 0; } }
     }
     near.forEach(function (q) { q.lastX = q.cx; });
-    p.x = Math.max(PW / 2, Math.min(WW - PW / 2, p.x + p.vx * dt + carry));
+    var x0 = p.x;
+    p.x = Math.max(PW / 2, Math.min(WW - PW / 2, p.x + p.vx * dt));
+    if (want && p.x !== x0) spend(Math.abs(p.x - x0) / WALK_COST);   // only your own walking uses energy, not being carried
+    p.x = Math.max(PW / 2, Math.min(WW - PW / 2, p.x + carry));
     // Still standing on something?
     if (p.ground && p.on && (!solid(p.on, now) || p.x + PW / 2 <= p.on.cx || p.x - PW / 2 >= p.on.cx + p.on.w)) { p.ground = false; p.on = null; p.vy = 0; p.coyote = 0.1; }
     if (!p.ground) {
@@ -251,7 +271,7 @@
         C.got[b.id] = 1; C.bits++;
         try { localStorage.setItem("mbz-climb-" + C.code, JSON.stringify(C.got)); } catch (e) {}
         puff(b.x, b.y, 6, "#ffd166");
-        say(C.bits % 5 ? "Bit " + (C.bits % 5) + " of 5" : "5 bits: +1 jump!", 900);
+        say("+" + BIT_ENERGY + " energy", 900);
         hud();
       }
     });
@@ -283,7 +303,7 @@
   function send() {
     var p = C.me; C.sentAt = Date.now();
     if (!p.ground || C.sending) return;
-    var body = { code: C.H.poll.code, used: p.used, x: Math.round(p.x), y: Math.round(p.y), best: Math.round(p.best), bits: C.bits };
+    var body = { code: C.H.poll.code, used: used(), x: Math.round(p.x), y: Math.round(p.y), best: Math.round(p.best), bits: C.bits };
     var key = [body.used, body.x, body.y, body.best, body.bits].join();
     if (key === C.sent) return;
     C.sending = true;
@@ -291,7 +311,7 @@
       if (!C) return;
       C.sending = false;
       if (r._status === 200) C.sent = key;
-      else if (r.error === "bad_move" && C.H.poll.last && C.H.poll.last.me) { var me = C.H.poll.last.me; C.me.used = Math.max(C.me.used, me.used); C.base = me.base; C.bits = Math.max(me.bits || 0, Math.min(C.bits, me.bits || 0)); }
+      else if (r.error === "bad_move" && C.H.poll.last && C.H.poll.last.me) { var me = C.H.poll.last.me; C.me.spent = Math.max(C.me.spent, me.used); C.base = me.base; C.bits = Math.max(me.bits || 0, Math.min(C.bits, me.bits || 0)); }
     }).catch(function () { if (C) C.sending = false; });
   }
 
@@ -585,14 +605,23 @@
     x.restore();
   }
 
-  // Jumps, bits, height and best, above the game
+  // Energy (a bar and a number), bits, height and best, above the game. Built once, then updated in place
+  // so it can change while walking. The out of energy warning sits over the game.
   function hud() {
     if (!C) return;
     var el = C.H.root.querySelector("#c-hud"); if (!el) return;
-    var j = jumpsLeft();
-    el.innerHTML = '<span class="c-jumps tabnum' + (j ? "" : " c-zero") + '">' + ICO.jump + j + " jump" + (j === 1 ? "" : "s") + "</span>" +
-      '<span class="pill tabnum c-bits"><i aria-hidden="true">1</i>' + (C.bits % 5) + " of 5 bits</span>" +
-      '<span class="pill tabnum">Height ' + m(C.me.y) + " m</span>" + '<span class="pill tabnum">Best ' + m(C.me.best) + " m</span>";
+    if (!el.querySelector(".c-energy")) el.innerHTML = '<span class="c-energy"><span class="c-en tabnum">' + ICO.bolt + '<b></b></span><span class="c-bar" aria-hidden="true"><i></i></span></span>' +
+      '<span class="pill tabnum c-bits"><i aria-hidden="true">1</i><b></b></span><span class="pill tabnum c-h"></span><span class="pill tabnum c-b"></span>';
+    var e = Math.ceil(energy()), full = Math.max(C.fullAt || 0, e);
+    C.fullAt = full;
+    el.querySelector(".c-en b").textContent = e + " energy";
+    el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < LOW ? " c-low" : "");
+    el.querySelector(".c-bar i").style.width = (full ? 100 * e / full : 0) + "%";
+    el.querySelector(".c-bits b").textContent = C.bits + (C.bits === 1 ? " bit" : " bits");
+    el.querySelector(".c-h").textContent = "Height " + m(C.me.y) + " m";
+    el.querySelector(".c-b").textContent = "Best " + m(C.me.best) + " m";
+    var w = C.H.root.querySelector("#c-empty");
+    if (w) w.hidden = e > 0;
   }
 
   // ---- keys and buttons ------------------------------------------------------------
@@ -627,12 +656,12 @@
       shownN = -1;
       // The teacher playing along gets their usual top bar, and a button back to the class board
       H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="c-watch">Show the class board</button></div>' : "") +
-        '<div class="spread"><div id="c-hud" class="g-row c-hud" aria-live="polite"></div><span class="pill tabnum" id="tleft"></span></div>' +
-        '<div class="c-grid"><div class="c-play"><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
+        '<div class="spread"><div id="c-hud" class="g-row c-hud"></div><span class="pill tabnum" id="tleft"></span></div>' +
+        '<div class="c-grid"><div class="c-play"><div class="c-empty" id="c-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep moving.</div><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="c-l" aria-label="Walk left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="c-j" aria-label="Jump">' + ICO.jump + "Jump</button>" +
         '<button type="button" class="gbtn g-ghost" id="c-r" aria-label="Walk right">' + ICO.right + "</button></div>" +
-        '<p class="gm g-small c-help">Arrow keys (or A and D) to walk. Space to jump, and Space again in the air to double jump. Walking is free, each jump uses one. Collect 5 bits for a free jump.</p></div>' +
+        '<p class="gm g-small c-help">Arrow keys (or A and D) to walk. Space to jump, and Space again in the air to double jump. Moving uses energy: walking uses a little, each jump uses ' + JUMP_COST + '. Bits give ' + BIT_ENERGY + ' energy each.</p></div>' +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
@@ -659,22 +688,22 @@
     if (busy || s.n === shownN) return;
     shownN = s.n;
     var box = H.root.querySelector("#c-q");
-    box.innerHTML = '<p class="g-lbl">Answer to earn jumps</p><p class="g-big c-qtext">' + H.esc(s.q.q) + "</p>" +
+    box.innerHTML = '<p class="g-lbl">Answer to earn energy</p><p class="g-big c-qtext">' + H.esc(s.q.q) + "</p>" +
       '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
       H.answersHTML(s.q, { buttons: true }) + '<div id="cfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Each right answer gives you ' +
-      s.settings.per + " jump" + (s.settings.per === 1 ? "" : "s") + ".</p>";
+      s.settings.energy + " energy.</p>";
     box.querySelector("#say").onclick = function () { H.speak(s.q); };
     box.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () {
       if (busy) return; busy = true;
       var i = +b.getAttribute("data-i");
       H.call("/game/answer", { code: H.poll.code, n: s.n, choice: i }).then(function (r) {
         if (r._status !== 200) { busy = false; shownN = -1; H.refresh(); return; }
-        if (C) { C.base = Math.max(C.base, r.base); hud(); }
+        if (C) { C.base = Math.max(C.base, r.base); if (r.right) C.fullAt = 0; hud(); }
         box.querySelector(".ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
         box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
-          (r.right ? "Right! +" + r.got + " jump" + (r.got === 1 ? "" : "s") : "Not this time.") + "</b>" +
+          (r.right ? "Right! +" + r.got + " energy" : "Not this time.") + "</b>" +
           (r.right ? "" : H.esc(r.why) + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
-        if (r.right) say("+" + r.got + " jump" + (r.got === 1 ? "" : "s") + "!", 1200);
+        if (r.right) say("+" + r.got + " energy!", 1200);
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
         function next() { busy = false; shownN = -1; H.refresh(); }
         var nx = box.querySelector("#nx");
@@ -729,10 +758,10 @@
       var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) {
         return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + m(t.best) + " m</span></li>"; }).join("") : "";
       H.draw(H.hostTop(s) + '<div class="hostq c-host"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-        '<p class="g-big">Answer questions to earn jumps. Climb to the cloud!</p>' +
+        '<p class="g-big">Answer questions to earn energy. Climb to the cloud!</p>' +
         '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
         '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
-        '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.settings.per + '</div><div class="gm">jumps per right answer</div></div></div>' +
+        '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.settings.energy + '</div><div class="gm">energy per right answer</div></div></div>' +
         (leaders ? '<div class="gcard"><p class="g-lbl">Top climbers (best height)</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
         (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my climb</button>' : "") + "</div></div>" +

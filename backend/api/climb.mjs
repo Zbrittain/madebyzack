@@ -1,16 +1,16 @@
-// Cloud Climb: answer questions to earn jumps, then climb a wide world of platforms up to the cloud.
+// Cloud Climb: answer questions to earn energy, then climb a wide world of platforms up to the cloud.
 //
 // Pupils answer at their own pace until the time runs out. Each right answer gives
-// the number of jumps the teacher picked (settings.per). Walking along a platform is
-// free, but every jump (and every double jump in the air) uses one. Every 5 bits
-// collected on the way gives a free jump. Miss a ledge and you fall, maybe a long
+// the energy the teacher picked (settings.energy). Any movement uses energy: walking
+// uses 1 for every 2 m, and each jump (or double jump in the air) uses 5. Each bit
+// collected on the way gives 3 energy. Miss a ledge and you fall, maybe a long
 // way. The highest point you reached is your score.
 //
 // Answers are kept in order in the player's ans map (question * 4 + choice), so the
-// jumps earned are worked out from them each time. The browser runs the climbing and
+// energy earned is worked out from them each time. The browser runs the climbing and
 // sends its position every second or so (/game/climb). The server checks it never
-// uses more jumps than it earned, or climbs higher than those jumps could reach
-// (a spring jump or a lift can go a bit higher than a normal jump, so the limit is generous).
+// uses more energy than it earned, or climbs higher than the jumps that energy pays for could reach
+// (a spring or a lift can go a bit higher than a normal jump, so the limit is generous).
 //
 // Routes (games.mjs passes these on when the game's mode is "climb"):
 //   /game/state {code}
@@ -19,19 +19,21 @@
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 import { selfQi } from "./games.mjs";
 
-export const START_JUMPS = 3;
+export const START_ENERGY = 60;  // everyone starts with this much
+export const JUMP_COST = 5;      // energy for each jump (walking costs 1 for every 20 units)
+export const BIT_ENERGY = 3;     // energy for each bit collected
 export const MAX_RISE = 200;    // the most one jump can climb (with a lift), in units (10 units = 1 metre); springs bounce for free, so there's extra room
 export const WORLD_W = 2400;    // the world's width in units
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
-const cleanPer = (n) => { n = Math.round(Number(n)); return n >= 1 && n <= 20 ? n : 3; };
+const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 300 ? n : 60; };
 
 export function cleanClimbSettings(s) {
   s = s || {};
-  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, per: cleanPer(s.per),
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy),
            nets: s.nets !== false, theme: "climb", calm: false, timer: 0 };
 }
 
-// Replays one player's answers: how many jumps they've earned
+// Replays one player's answers: how much energy they've earned
 export function play(meta, p) {
   const st = { right: 0, answered: 0, wrong: [], got: [] };
   const ev = p.ans || {}, n = Object.keys(ev).length;
@@ -43,11 +45,11 @@ export function play(meta, p) {
   }
   st.n = n;
   const pos = p.pos || {};
-  st.base = START_JUMPS + st.right * meta.settings.per;   // jumps from answers
+  st.base = START_ENERGY + st.right * meta.settings.energy;   // energy from answers
   st.bits = pos.bits || 0;
-  st.earned = st.base + Math.floor(st.bits / 5);
+  st.earned = st.base + st.bits * BIT_ENERGY;
   st.used = pos.used || 0; st.x = pos.x == null ? WORLD_W / 2 : pos.x; st.y = pos.y || 0; st.best = pos.best || 0;
-  st.jumps = Math.max(0, st.earned - st.used);
+  st.energy = Math.max(0, st.earned - st.used);
   return st;
 }
 const num = (v) => { v = Number(v); return Number.isFinite(v) ? v : NaN; };
@@ -73,7 +75,7 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
-    const got = right ? meta.settings.per : 0;
+    const got = right ? meta.settings.energy : 0;
     return { ok: true, right, c: q.c, why: q.why, got, base: st.base + got, earned: st.earned + got };
   }
   if (path === "/game/climb") {
@@ -88,9 +90,10 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     // Bits only go up, and there are only so many on the way up
     bits = Math.max(st.bits, bits);
     if (bits > Math.floor(best / 40) + 3) fail(409, "bad_move");
-    // Never more jumps than earned, never fewer than already used, and no higher than those jumps reach
-    if (used < st.used || used > st.base + Math.floor(bits / 5)) fail(409, "bad_move");
-    if (best > used * MAX_RISE + 200 || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
+    // Never more energy than earned, never less than already used, and no higher than the jumps it pays for reach
+    // (the last jump can cost less than JUMP_COST when energy runs low, hence the + 1)
+    if (used < st.used || used > st.base + bits * BIT_ENERGY) fail(409, "bad_move");
+    if (best > (Math.floor(used / JUMP_COST) + 1) * MAX_RISE + 200 || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
     await games.setPos(code, pid, { used, x, y, best, bits });
     return { ok: true };
   }
@@ -125,7 +128,7 @@ export function climbView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               base: st.base, bits: st.bits, earned: st.earned, used: st.used, jumps: st.jumps, x: st.x, y: st.y, best: st.best };
+               base: st.base, bits: st.bits, earned: st.earned, used: st.used, energy: st.energy, x: st.x, y: st.y, best: st.best };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.best - a.st.best).map(pub);
