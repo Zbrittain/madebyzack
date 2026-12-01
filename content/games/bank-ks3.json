@@ -1684,6 +1684,166 @@
    "To use less ink",
    "They don't need to be",
    "Like the jam sandwich task, vague instructions go wrong."
+  ],
+  [
+   "Which of these is an algorithm?",
+   "A recipe for a cake",
+   "A laptop",
+   "A cake",
+   "A kitchen",
+   "A recipe is a list of steps."
+  ],
+  [
+   "What is an input in an algorithm?",
+   "Data that goes in",
+   "The answer that comes out",
+   "A mistake",
+   "The last step",
+   "For example, typing your age."
+  ],
+  [
+   "What is an output?",
+   "The result that comes out",
+   "Data going in",
+   "A loop",
+   "A decision",
+   "For example, showing a message on screen."
+  ],
+  [
+   "In a flowchart, what shape is a process?",
+   "Rectangle",
+   "Diamond",
+   "Oval",
+   "Circle",
+   "Rectangles are for actions or calculations."
+  ],
+  [
+   "What do arrows show in a flowchart?",
+   "The order of the steps",
+   "Decisions",
+   "Data",
+   "Errors",
+   "Follow the arrows from start to end."
+  ],
+  [
+   "What is a decision in an algorithm?",
+   "A question with different paths, like yes or no",
+   "A loop",
+   "An input",
+   "An output",
+   "Diamonds show decisions."
+  ],
+  [
+   "Why do we test algorithms?",
+   "To find mistakes",
+   "To make them longer",
+   "To print them",
+   "We don't",
+   "Testing finds bugs before they cause problems."
+  ],
+  [
+   "What would happen if steps in a recipe were in the wrong order?",
+   "The result might go wrong",
+   "Nothing",
+   "It would be faster",
+   "It always works",
+   "Order matters in a sequence."
+  ],
+  [
+   "Which is an example of a loop in real life?",
+   "Brushing each tooth until all are clean",
+   "Opening a door once",
+   "Eating one apple",
+   "Turning on a light",
+   "Repeating a step is a loop."
+  ],
+  [
+   "What does 'repeat 4 times' mean?",
+   "Do the steps 4 times",
+   "Do them once",
+   "Do them forever",
+   "Skip them",
+   "It is a count-controlled loop."
+  ],
+  [
+   "What is a maze algorithm?",
+   "Steps to find your way through a maze",
+   "A type of maze game console",
+   "A drawing",
+   "A password",
+   "For example: keep your hand on the left wall."
+  ],
+  [
+   "What does sorting mean?",
+   "Putting things in order",
+   "Finding one thing",
+   "Deleting things",
+   "Drawing things",
+   "Sorting by size or A to Z."
+  ],
+  [
+   "What does searching mean?",
+   "Finding a particular item",
+   "Putting items in order",
+   "Deleting items",
+   "Drawing a graph",
+   "You search for a name in a list."
+  ],
+  [
+   "What does a robot need to follow?",
+   "Precise instructions",
+   "Guesses",
+   "Feelings",
+   "Nothing",
+   "Robots follow algorithms exactly."
+  ],
+  [
+   "Which of these is decomposition?",
+   "Breaking 'make breakfast' into toast, juice and cereal",
+   "Eating breakfast",
+   "Skipping breakfast",
+   "Buying a toaster",
+   "It splits a big task into small ones."
+  ],
+  [
+   "What is an abstraction of a school?",
+   "A simple map showing only the buildings",
+   "A photo of every brick",
+   "A list of every pupil",
+   "A video tour",
+   "Abstraction leaves out unneeded detail."
+  ],
+  [
+   "Which is a good algorithm for crossing a road?",
+   "Stop, look, listen, cross when clear",
+   "Run across",
+   "Close your eyes and go",
+   "Cross anywhere",
+   "Good algorithms are clear and safe."
+  ],
+  [
+   "What does an algorithm need to end with?",
+   "A stop or end step",
+   "A loop that never ends",
+   "A question",
+   "An error",
+   "Algorithms must finish."
+  ],
+  [
+   "What is a pattern in maths and computing?",
+   "Something that repeats or is similar",
+   "A drawing",
+   "A mistake",
+   "A type of loop",
+   "Spotting patterns saves time."
+  ],
+  [
+   "What is the main job of a computer programmer?",
+   "Turn algorithms into code",
+   "Fix printers",
+   "Sell computers",
+   "Build desks",
+   "Code tells the computer what to do."
   ]
  ],
  "Y7.8": [
@@ -1766,6 +1926,166 @@
    "A loop",
    "A variable",
    "'When space key pressed' is an event."
+  ],
+  [
+   "What does the 'repeat 10' block do in Scratch?",
+   "Runs the code inside 10 times",
+   "Runs it forever",
+   "Runs it once",
+   "Stops it",
+   "It is a count-controlled loop."
+  ],
+  [
+   "What does the 'say' block do?",
+   "Shows a speech bubble",
+   "Plays a sound",
+   "Moves the sprite",
+   "Changes the backdrop",
+   "The sprite says the text you type."
+  ],
+  [
+   "What is a script in Scratch?",
+   "A group of joined blocks",
+   "A sprite",
+   "A sound",
+   "A costume",
+   "Scripts run from top to bottom."
+  ],
+  [
+   "What happens when blocks are in the wrong order?",
+   "The program may do the wrong thing",
+   "Nothing changes",
+   "It always works",
+   "Scratch fixes it",
+   "Sequence matters."
+  ],
+  [
+   "What does 'when this sprite clicked' do?",
+   "Runs code when you click the sprite",
+   "Deletes the sprite",
+   "Makes a new sprite",
+   "Stops the program",
+   "It's an event block."
+  ],
+  [
+   "What does a 'wait 1 seconds' block do?",
+   "Pauses for 1 second",
+   "Speeds up the program",
+   "Repeats once",
+   "Stops forever",
+   "Waits are useful in animations."
+  ],
+  [
+   "How do you make a sprite change its look?",
+   "Switch its costume",
+   "Change the stage",
+   "Delete it",
+   "Add a sound",
+   "Costumes are different looks."
+  ],
+  [
+   "What is a backdrop?",
+   "The background on the stage",
+   "A sprite",
+   "A variable",
+   "A loop",
+   "You can switch backdrops for new scenes."
+  ],
+  [
+   "How do you make a score in Scratch?",
+   "Make a variable called score",
+   "Draw a number",
+   "Add a costume",
+   "Use a sound",
+   "Variables store values like scores."
+  ],
+  [
+   "What does 'change score by 1' do?",
+   "Adds 1 to the score",
+   "Sets the score to 1",
+   "Deletes the score",
+   "Shows the score",
+   "It increases the variable."
+  ],
+  [
+   "What is a sensing block for?",
+   "Checking things like touching another sprite",
+   "Playing music",
+   "Changing colour",
+   "Saving",
+   "'touching edge?' is a sensing block."
+  ],
+  [
+   "What does 'if touching edge, bounce' do?",
+   "Turns the sprite around at the edge",
+   "Deletes the sprite",
+   "Plays a sound",
+   "Makes a new sprite",
+   "It keeps sprites on the stage."
+  ],
+  [
+   "What does 'ask and wait' do?",
+   "Asks the user a question and waits for an answer",
+   "Pauses forever",
+   "Plays a sound",
+   "Moves the sprite",
+   "The answer is stored in 'answer'."
+  ],
+  [
+   "What happens when you click the red stop sign?",
+   "Everything stops",
+   "The project is saved",
+   "A sprite is added",
+   "The program starts",
+   "It stops all scripts."
+  ],
+  [
+   "What is debugging in Scratch?",
+   "Finding and fixing mistakes in your blocks",
+   "Removing sprites",
+   "Adding sounds",
+   "Drawing costumes",
+   "Test and change your scripts."
+  ],
+  [
+   "What does 'go to x: 0 y: 0' do?",
+   "Moves the sprite to the middle of the stage",
+   "Hides the sprite",
+   "Rotates the sprite",
+   "Deletes the sprite",
+   "x and y are coordinates."
+  ],
+  [
+   "What does 'pick random 1 to 6' give?",
+   "A random number from 1 to 6",
+   "Always 6",
+   "Always 1",
+   "A colour",
+   "Good for a dice game."
+  ],
+  [
+   "What does a hat block do?",
+   "Starts a script",
+   "Ends a script",
+   "Loops",
+   "Makes a variable",
+   "It has a curved top, like 'when green flag clicked'."
+  ],
+  [
+   "Which block would make a sprite keep moving?",
+   "forever with move inside",
+   "say Hello",
+   "switch costume once",
+   "wait 1 second",
+   "The forever loop keeps it moving."
+  ],
+  [
+   "What is a program?",
+   "A set of instructions a computer runs",
+   "A TV show",
+   "A sprite",
+   "A backdrop",
+   "Scripts make a program."
   ]
  ],
  "Y7.9": [
@@ -1848,6 +2168,166 @@
    "Plays videos",
    "Changes the font",
    "Type keywords into it."
+  ],
+  [
+   "What does www stand for?",
+   "World Wide Web",
+   "Wide Web World",
+   "Web World Wide",
+   "World Web Window",
+   "It is the web of linked pages."
+  ],
+  [
+   "What is a home page?",
+   "The main page of a website",
+   "Your house on a map",
+   "The last page",
+   "A settings page",
+   "It's usually the first page you see."
+  ],
+  [
+   "What shape does the mouse pointer usually turn into over a link?",
+   "A pointing hand",
+   "A circle",
+   "A square",
+   "A clock",
+   "It shows you can click."
+  ],
+  [
+   "What is a download button for?",
+   "Copying a file to your device",
+   "Printing",
+   "Closing the page",
+   "Muting",
+   "Only download from trusted sites."
+  ],
+  [
+   "How do you go to a website directly?",
+   "Type its address into the address bar",
+   "Shout its name",
+   "Click the bin",
+   "Turn on the printer",
+   "For example madebyzack.co.uk."
+  ],
+  [
+   "What is a menu on a website?",
+   "A list of links to the main parts of the site",
+   "Food choices",
+   "A pop-up",
+   "An advert",
+   "Menus help you find your way around."
+  ],
+  [
+   "Why do websites have images?",
+   "To make them clearer and more interesting",
+   "To slow them down",
+   "To hide text",
+   "They don't",
+   "Pictures help explain things."
+  ],
+  [
+   "What is a video on a website?",
+   "A clip you can play",
+   "A printed picture",
+   "A link",
+   "A heading",
+   "Press play to watch."
+  ],
+  [
+   "What is a font?",
+   "The style of the letters",
+   "A colour",
+   "A picture",
+   "A link",
+   "Some fonts are easier to read."
+  ],
+  [
+   "What is a reliable website?",
+   "One with accurate information from a trusted source",
+   "One with lots of adverts",
+   "One that is very new",
+   "One that has flashing text",
+   "Check facts on more than one site."
+  ],
+  [
+   "What does the address of a secure site start with?",
+   "https",
+   "http",
+   "www.safe",
+   "secure://",
+   "The s means secure."
+  ],
+  [
+   "What is a web browser history?",
+   "A list of pages you have visited",
+   "A history lesson",
+   "Your files",
+   "A type of virus",
+   "You can clear your history."
+  ],
+  [
+   "How can you find a word on a long web page?",
+   "Use Ctrl+F",
+   "Read every word",
+   "Print it",
+   "Close it",
+   "Ctrl+F searches the page."
+  ],
+  [
+   "What does refreshing a page do?",
+   "Loads it again",
+   "Closes it",
+   "Prints it",
+   "Bookmarks it",
+   "Useful if a page doesn't load properly."
+  ],
+  [
+   "Why should you check the date on a web page?",
+   "Information might be out of date",
+   "Old pages are illegal",
+   "New pages are always wrong",
+   "Dates don't matter",
+   "Facts can change over time."
+  ],
+  [
+   "What does a search engine show first?",
+   "The results it thinks match best, and sometimes adverts",
+   "Only adverts",
+   "Random pages",
+   "Your files",
+   "Sponsored results are adverts."
+  ],
+  [
+   "What is an icon on a web page?",
+   "A small picture that stands for something",
+   "A video",
+   "A heading",
+   "A paragraph",
+   "For example a magnifying glass for search."
+  ],
+  [
+   "What is wifi needed for on a laptop?",
+   "Connecting to the internet without a cable",
+   "Printing",
+   "Typing",
+   "Charging",
+   "Most web browsing uses wifi."
+  ],
+  [
+   "What happens when you open a link in a new tab?",
+   "The page opens without closing the one you're on",
+   "The computer restarts",
+   "The page is deleted",
+   "It prints",
+   "Tabs let you keep several pages open."
+  ],
+  [
+   "Which part of a web page tells you what it is about?",
+   "The heading",
+   "The footer",
+   "The scrollbar",
+   "The cursor",
+   "Headings are big and at the top."
   ]
  ],
  "Y7.10": [
@@ -3546,6 +4026,166 @@
    "It is small",
    "It has no words",
    "Sorted data can be searched quickly."
+  ],
+  [
+   "In a linear search for 7 in 3, 7, 1, 9, how many items are checked?",
+   "2",
+   "1",
+   "4",
+   "3",
+   "It checks 3, then finds 7."
+  ],
+  [
+   "Why is binary search usually faster than linear search?",
+   "It halves the list each time",
+   "It checks every item",
+   "It sorts the list",
+   "It never stops",
+   "It skips half the remaining items each step."
+  ],
+  [
+   "What is one pass of bubble sort?",
+   "Going through the list once, comparing pairs",
+   "Sorting the whole list",
+   "Splitting the list",
+   "Checking the middle",
+   "Several passes may be needed."
+  ],
+  [
+   "When does bubble sort stop?",
+   "When a pass makes no swaps",
+   "After one pass",
+   "When it finds the middle",
+   "Never",
+   "No swaps means it's sorted."
+  ],
+  [
+   "After one pass of bubble sort on 4, 2, 3, 1 what's at the end?",
+   "4",
+   "1",
+   "2",
+   "3",
+   "The biggest bubbles to the end."
+  ],
+  [
+   "What is the first step of merge sort on 8 items?",
+   "Split them into smaller lists",
+   "Compare the first two",
+   "Find the middle item",
+   "Swap the ends",
+   "It keeps splitting until each list has one item."
+  ],
+  [
+   "Which needs a sorted list?",
+   "Binary search",
+   "Linear search",
+   "Bubble sort",
+   "All searches",
+   "Linear search works on any list."
+  ],
+  [
+   "Which is quicker for a list of 5 items?",
+   "Either: the list is so small it barely matters",
+   "Only binary search",
+   "Only merge sort",
+   "Only bubble sort",
+   "Efficiency matters most on big lists."
+  ],
+  [
+   "What does a search return if the item isn't found?",
+   "A not-found message or value",
+   "The first item",
+   "The last item",
+   "A sorted list",
+   "Good algorithms handle missing items."
+  ],
+  [
+   "Sort B, D, A, C alphabetically.",
+   "A, B, C, D",
+   "D, C, B, A",
+   "B, A, D, C",
+   "C, A, B, D",
+   "A to Z order."
+  ],
+  [
+   "What is a comparison in sorting?",
+   "Checking which of two items should come first",
+   "Deleting an item",
+   "Printing the list",
+   "Adding items",
+   "Sorts compare and swap."
+  ],
+  [
+   "Which real-life task is like binary search?",
+   "Finding a word in a dictionary by opening the middle",
+   "Reading a book from the start",
+   "Counting sheep",
+   "Washing up",
+   "You go left or right depending on the word."
+  ],
+  [
+   "Which sort is like sorting cards in your hand one at a time?",
+   "Insertion sort",
+   "Bubble sort",
+   "Merge sort",
+   "Linear sort",
+   "Each new card is put in the right place."
+  ],
+  [
+   "For binary search on 1, 3, 5, 7, 9, which item is checked first?",
+   "5",
+   "1",
+   "9",
+   "3",
+   "5 is in the middle."
+  ],
+  [
+   "What is a target in searching?",
+   "The item you are looking for",
+   "The first item",
+   "The list",
+   "The answer to a sum",
+   "You compare each item to the target."
+  ],
+  [
+   "Which list is NOT sorted?",
+   "3, 1, 2",
+   "1, 2, 3",
+   "A, B, C",
+   "10, 20, 30",
+   "3 comes before 1."
+  ],
+  [
+   "What does efficiency mean for an algorithm?",
+   "How quickly it finishes or how few steps it needs",
+   "How pretty it is",
+   "How long the code is",
+   "How old it is",
+   "Efficient algorithms save time."
+  ],
+  [
+   "In merge sort, what happens when two sorted lists merge?",
+   "The smallest front items are taken in turn",
+   "They are swapped",
+   "They are deleted",
+   "They are reversed",
+   "This creates one sorted list."
+  ],
+  [
+   "Which algorithm compares neighbours and swaps them?",
+   "Bubble sort",
+   "Merge sort",
+   "Binary search",
+   "Linear search",
+   "Larger values bubble to the end."
+  ],
+  [
+   "Why sort data at all?",
+   "It makes searching and reading easier",
+   "It makes it bigger",
+   "It deletes mistakes",
+   "It doesn't help",
+   "Sorted data is easier to use."
   ]
  ],
  "Y8.8": [
@@ -3628,6 +4268,166 @@
    "It prints in red",
    "It deletes the file",
    "Python only understands correct keywords."
+  ],
+  [
+   "What is a syntax error?",
+   "A mistake in the rules of the language",
+   "A mistake in the logic",
+   "A slow computer",
+   "A missing file",
+   "Like a spelling or punctuation mistake in code."
+  ],
+  [
+   "What is a logic error?",
+   "The program runs but gives the wrong result",
+   "It won't run at all",
+   "A typing speed problem",
+   "A virus",
+   "For example using + instead of -."
+  ],
+  [
+   "What does name = \"Sam\" do?",
+   "Stores Sam in a variable called name",
+   "Prints Sam",
+   "Asks for a name",
+   "Deletes Sam",
+   "= assigns a value."
+  ],
+  [
+   "What does print(\"Hi \" + name) show if name is Sam?",
+   "Hi Sam",
+   "Hi name",
+   "name Sam",
+   "Hi + Sam",
+   "+ joins strings together."
+  ],
+  [
+   "Which data type is \"hello\"?",
+   "String",
+   "Integer",
+   "Boolean",
+   "Float",
+   "Text in quotes is a string."
+  ],
+  [
+   "Which data type is True?",
+   "Boolean",
+   "String",
+   "Integer",
+   "List",
+   "Booleans are True or False."
+  ],
+  [
+   "What does int(\"5\") do?",
+   "Turns the string \"5\" into the number 5",
+   "Prints 5",
+   "Makes a list",
+   "Adds 5",
+   "This is called casting."
+  ],
+  [
+   "What does == mean in Python?",
+   "Is equal to",
+   "Set to",
+   "Not equal",
+   "Add",
+   "= sets a value, == compares."
+  ],
+  [
+   "What does != mean?",
+   "Not equal to",
+   "Equal to",
+   "Greater than",
+   "Add",
+   "5 != 3 is True."
+  ],
+  [
+   "What will if 5 > 3: print(\"yes\") show?",
+   "yes",
+   "no",
+   "5",
+   "Nothing",
+   "5 is greater than 3."
+  ],
+  [
+   "What does else do?",
+   "Runs if the if condition is false",
+   "Runs every time",
+   "Starts a loop",
+   "Ends the program",
+   "if/else picks one of two paths."
+  ],
+  [
+   "What does elif mean?",
+   "Else if: checks another condition",
+   "End loop",
+   "Error",
+   "A list",
+   "It lets you check several conditions in turn."
+  ],
+  [
+   "How many times does for i in range(3) repeat?",
+   "3",
+   "2",
+   "4",
+   "Forever",
+   "It goes 0, 1, 2."
+  ],
+  [
+   "What is a variable name that follows Python rules?",
+   "player_score",
+   "player score",
+   "2score",
+   "score!",
+   "No spaces or symbols, and don't start with a number."
+  ],
+  [
+   "What does input() always give back?",
+   "A string",
+   "An integer",
+   "A list",
+   "A Boolean",
+   "Cast it with int() for numbers."
+  ],
+  [
+   "What is a comment in Python?",
+   "A note after # that Python ignores",
+   "A print statement",
+   "An error",
+   "A loop",
+   "Comments explain code."
+  ],
+  [
+   "What is a bug in Python?",
+   "A mistake in the code",
+   "An insect",
+   "A list",
+   "A loop",
+   "Debugging finds and fixes bugs."
+  ],
+  [
+   "Why use functions?",
+   "To reuse code and keep programs organised",
+   "To make code longer",
+   "To slow programs",
+   "To add errors",
+   "Write once, use many times."
+  ],
+  [
+   "What is x after x = 10 then x = x - 3?",
+   "7",
+   "10",
+   "3",
+   "13",
+   "10 - 3 = 7."
+  ],
+  [
+   "Which line is correctly indented inside an if?",
+   "A line with 4 spaces at the start",
+   "A line with no spaces",
+   "A line ending in ;",
+   "A line in capitals",
+   "Indentation shows the code belongs to the if."
   ]
  ],
  "Y8.9": [
@@ -3710,6 +4510,166 @@
    "Making headings",
    "Changing fonts",
    "Forms have boxes and a submit button."
+  ],
+  [
+   "What does <br> do?",
+   "Adds a line break",
+   "Makes text bold",
+   "Adds a border",
+   "Starts a list",
+   "It moves text to a new line."
+  ],
+  [
+   "What does <b> do?",
+   "Makes text bold",
+   "Makes a button",
+   "Adds a break",
+   "Makes a box",
+   "<strong> is often used instead."
+  ],
+  [
+   "Which tag makes text italic?",
+   "<i>",
+   "<it>",
+   "<b>",
+   "<p>",
+   "Italic text leans to the right."
+  ],
+  [
+   "What is the href in <a href=\"page.html\">?",
+   "The address the link goes to",
+   "The link text",
+   "The font",
+   "The colour",
+   "href means hypertext reference."
+  ],
+  [
+   "What is the src in <img src=\"cat.png\">?",
+   "The image file to show",
+   "The image size",
+   "The text",
+   "The link",
+   "src means source."
+  ],
+  [
+   "What tag goes around the whole page?",
+   "<html>",
+   "<page>",
+   "<body>",
+   "<web>",
+   "Everything sits inside html."
+  ],
+  [
+   "What is the <title> tag for?",
+   "The text shown in the browser tab",
+   "The biggest heading",
+   "A paragraph",
+   "An image",
+   "It appears in search results too."
+  ],
+  [
+   "Which tags make a numbered list?",
+   "<ol> and <li>",
+   "<ul> and <li>",
+   "<nl> and <n>",
+   "<list>",
+   "ol is an ordered list."
+  ],
+  [
+   "What does a <button> tag make?",
+   "A clickable button",
+   "A link",
+   "An image",
+   "A heading",
+   "Buttons often start actions with JavaScript."
+  ],
+  [
+   "Which tag makes a table row?",
+   "<tr>",
+   "<td>",
+   "<row>",
+   "<th>",
+   "tr is table row; td is a cell."
+  ],
+  [
+   "What is a website made of?",
+   "HTML files, images and other files",
+   "Only images",
+   "Only videos",
+   "Paper",
+   "The server sends them to your browser."
+  ],
+  [
+   "What is wrong with <p>Hello</b>?",
+   "The closing tag doesn't match the opening tag",
+   "Nothing",
+   "It needs capitals",
+   "It needs a number",
+   "Tags must open and close in pairs."
+  ],
+  [
+   "What does a web page's text editor save HTML as?",
+   "A .html file",
+   "A .exe file",
+   "A .mp3 file",
+   "A .jpg file",
+   "Browsers open .html files."
+  ],
+  [
+   "What does <h2> make?",
+   "A smaller heading than <h1>",
+   "A bigger heading than <h1>",
+   "A paragraph",
+   "A picture",
+   "Headings go from h1 (biggest) to h6."
+  ],
+  [
+   "What is an attribute in HTML?",
+   "Extra information inside a tag, like href",
+   "A closing tag",
+   "A heading",
+   "An image",
+   "Attributes are written as name=\"value\"."
+  ],
+  [
+   "What does alt=\"A cat\" add to an image?",
+   "Text describing the image",
+   "A caption under it",
+   "A border",
+   "A link",
+   "Screen readers read alt text."
+  ],
+  [
+   "What is a web form's submit button for?",
+   "Sending the form's data",
+   "Clearing the page",
+   "Printing",
+   "Opening a menu",
+   "The data goes to the server."
+  ],
+  [
+   "Which part of a URL is the domain?",
+   "bbc.co.uk in https://www.bbc.co.uk/news",
+   "https",
+   "/news",
+   "www",
+   "The domain is the website's name."
+  ],
+  [
+   "What does a code editor help with?",
+   "Writing and checking HTML",
+   "Browsing",
+   "Printing",
+   "Charging",
+   "Many colour-code your tags."
+  ],
+  [
+   "Why test a web page in different browsers?",
+   "It might look different in each",
+   "It's the law",
+   "It makes it faster",
+   "To delete it",
+   "Browsers can show pages slightly differently."
   ]
  ],
  "Y8.10": [
@@ -5408,6 +6368,166 @@
    "Using a calculator",
    "Typing fast",
    "These skills are used to plan programs."
+  ],
+  [
+   "What is the output of this pseudocode: x = 3; x = x + 2; print(x)?",
+   "5",
+   "3",
+   "2",
+   "x",
+   "x becomes 3 + 2."
+  ],
+  [
+   "In a trace table, what do the columns show?",
+   "Variable values and outputs",
+   "The flowchart shapes",
+   "Errors only",
+   "The time",
+   "Each row is a step."
+  ],
+  [
+   "How many passes might bubble sort need for a list of n items?",
+   "Up to n - 1",
+   "Always 1",
+   "Exactly n x n",
+   "0",
+   "Each pass puts at least one item in place."
+  ],
+  [
+   "Which is more efficient on large lists: bubble sort or merge sort?",
+   "Merge sort",
+   "Bubble sort",
+   "They are the same",
+   "Neither works",
+   "Merge sort scales much better."
+  ],
+  [
+   "What is a disadvantage of merge sort?",
+   "It needs extra memory",
+   "It can't sort numbers",
+   "It's slow on big lists",
+   "It only sorts letters",
+   "It creates new lists while merging."
+  ],
+  [
+   "What is an advantage of bubble sort?",
+   "It's simple to write",
+   "It's the fastest",
+   "It uses lots of memory",
+   "It only sorts 2 items",
+   "It's fine for small lists."
+  ],
+  [
+   "In binary search, what happens if the target is less than the middle item?",
+   "Search the left half",
+   "Search the right half",
+   "Stop",
+   "Start again",
+   "Throw away the right half."
+  ],
+  [
+   "How many comparisons might a linear search need for 100 items in the worst case?",
+   "100",
+   "7",
+   "1",
+   "50",
+   "It might have to check every item."
+  ],
+  [
+   "Roughly how many comparisons does binary search need for 1,000 sorted items?",
+   "About 10",
+   "About 1,000",
+   "About 500",
+   "About 100",
+   "2 to the power 10 is 1,024."
+  ],
+  [
+   "What is a selection in pseudocode?",
+   "An IF statement",
+   "A loop",
+   "A variable",
+   "A comment",
+   "Selection chooses a path."
+  ],
+  [
+   "What is iteration in pseudocode?",
+   "A loop like FOR or WHILE",
+   "An IF",
+   "An output",
+   "A procedure name",
+   "Iteration repeats code."
+  ],
+  [
+   "What does a structure diagram show?",
+   "How a problem breaks down into sub-problems",
+   "The order of loops",
+   "Data in a table",
+   "A network",
+   "It looks like a family tree."
+  ],
+  [
+   "What is the difference between abstraction and decomposition?",
+   "Abstraction removes detail; decomposition splits into parts",
+   "They are the same",
+   "Decomposition removes detail",
+   "Abstraction splits into parts",
+   "Both are computational thinking skills."
+  ],
+  [
+   "What does a flowchart diamond always have coming out?",
+   "Two or more paths",
+   "Exactly one arrow",
+   "No arrows",
+   "An input",
+   "Usually Yes and No."
+  ],
+  [
+   "What is a sub-program in a structure diagram?",
+   "A smaller part that solves one piece of the problem",
+   "An error",
+   "A loop",
+   "A variable",
+   "Each can be written separately."
+  ],
+  [
+   "Which is a valid reason to use a trace table?",
+   "To find a logic error",
+   "To make the code run faster",
+   "To compile code",
+   "To draw a picture",
+   "Tracing shows where values go wrong."
+  ],
+  [
+   "What is the time complexity idea about?",
+   "How an algorithm's speed grows as data grows",
+   "How long you take to code it",
+   "The clock speed",
+   "The size of the screen",
+   "Big lists show the difference between algorithms."
+  ],
+  [
+   "What does a terminator shape in a flowchart mean?",
+   "Start or end",
+   "A decision",
+   "A process",
+   "An input",
+   "It's the oval shape."
+  ],
+  [
+   "Which algorithm would you use to find a name in an unsorted list?",
+   "Linear search",
+   "Binary search",
+   "Merge sort",
+   "Bubble sort",
+   "Binary search needs a sorted list."
+  ],
+  [
+   "What is 'pseudo' in pseudocode?",
+   "Not real code",
+   "Very fast code",
+   "Secure code",
+   "Python code",
+   "It's English-like and isn't run by a computer."
   ]
  ],
  "Y9.8": [
@@ -5490,6 +6610,166 @@
    "Boolean",
    "List",
    "Integers are whole numbers."
+  ],
+  [
+   "What does len([\"a\", \"b\", \"c\"]) return?",
+   "3",
+   "2",
+   "abc",
+   "4",
+   "len counts the items."
+  ],
+  [
+   "What is scores[1] if scores = [5, 8, 2]?",
+   "8",
+   "5",
+   "2",
+   "1",
+   "Index 1 is the second item."
+  ],
+  [
+   "What does scores[-1] give for [5, 8, 2]?",
+   "2",
+   "5",
+   "8",
+   "An error",
+   "-1 means the last item."
+  ],
+  [
+   "What does a while loop need to stop?",
+   "Its condition to become False",
+   "A print",
+   "A list",
+   "Nothing, it always stops",
+   "Otherwise it loops forever."
+  ],
+  [
+   "What is an infinite loop?",
+   "A loop that never ends",
+   "A loop that runs once",
+   "A list",
+   "An error message",
+   "while True: with no break loops forever."
+  ],
+  [
+   "What does return do in a function?",
+   "Sends a value back to where it was called",
+   "Prints a value",
+   "Ends Python",
+   "Starts a loop",
+   "The caller can use the returned value."
+  ],
+  [
+   "What is a local variable?",
+   "A variable that only exists inside a subroutine",
+   "A variable used everywhere",
+   "A list",
+   "A constant",
+   "Local variables keep subroutines separate."
+  ],
+  [
+   "What is a global variable?",
+   "A variable that can be used anywhere in the program",
+   "A variable inside a function only",
+   "A list",
+   "A comment",
+   "Too many globals make code hard to follow."
+  ],
+  [
+   "What is the output: for i in range(1, 4): print(i)?",
+   "1 2 3",
+   "0 1 2 3",
+   "1 2 3 4",
+   "4",
+   "range(1, 4) stops before 4."
+  ],
+  [
+   "What does \"Hi\" * 3 give in Python?",
+   "HiHiHi",
+   "Hi3",
+   "3Hi",
+   "An error",
+   "Strings can be repeated with *."
+  ],
+  [
+   "What does str(7) do?",
+   "Turns 7 into the string \"7\"",
+   "Prints 7",
+   "Adds 7",
+   "Deletes 7",
+   "Useful when joining numbers to text."
+  ],
+  [
+   "What does random.randint(1, 10) give?",
+   "A random whole number from 1 to 10",
+   "Always 10",
+   "A decimal",
+   "A list",
+   "You must import random first."
+  ],
+  [
+   "What is a 2D list?",
+   "A list of lists, like a grid",
+   "A list with 2 items",
+   "A drawing",
+   "A long string",
+   "grid[row][column] picks an item."
+  ],
+  [
+   "What is a constant?",
+   "A value that doesn't change while the program runs",
+   "A variable that changes",
+   "A loop",
+   "A comment",
+   "For example VAT = 0.2."
+  ],
+  [
+   "Why give subroutines meaningful names?",
+   "To make code easier to read and maintain",
+   "To make it faster",
+   "To hide it",
+   "Names don't matter",
+   "calculate_total is clearer than f1."
+  ],
+  [
+   "What does names.remove(\"Sam\") do?",
+   "Removes Sam from the list",
+   "Adds Sam",
+   "Prints Sam",
+   "Sorts the list",
+   "It deletes the first matching item."
+  ],
+  [
+   "What is the result of 7 // 2 in Python?",
+   "3",
+   "3.5",
+   "1",
+   "4",
+   "// is integer division."
+  ],
+  [
+   "What is the result of 7 % 2?",
+   "1",
+   "3",
+   "3.5",
+   "0",
+   "% gives the remainder (MOD)."
+  ],
+  [
+   "What is a runtime error?",
+   "An error that happens while the program is running",
+   "A spelling mistake found before running",
+   "A slow computer",
+   "A comment",
+   "For example dividing by zero."
+  ],
+  [
+   "Which loop is best for repeating until the user types 'quit'?",
+   "while loop",
+   "for loop over range(10)",
+   "if statement",
+   "No loop",
+   "You don't know how many times in advance."
   ]
  ],
  "Y9.9": [
@@ -5572,6 +6852,166 @@
    "<tab>",
    "<head1>",
    "The title appears in the browser tab and in search results."
+  ],
+  [
+   "How do you link a CSS file to an HTML page?",
+   "<link rel=\"stylesheet\" href=\"style.css\">",
+   "<css src=\"style.css\">",
+   "<style href=\"style.css\">",
+   "<a href=\"style.css\">",
+   "The link tag goes in the head."
+  ],
+  [
+   "What does this CSS do: h1 { font-size: 40px; }?",
+   "Makes h1 headings 40 pixels tall",
+   "Makes everything 40px",
+   "Adds 40 headings",
+   "Moves h1 40px",
+   "Selectors pick which elements to style."
+  ],
+  [
+   "What is a CSS class?",
+   "A label to style a group of elements",
+   "A school class",
+   "A type of tag",
+   "A link",
+   "Written as .classname in CSS."
+  ],
+  [
+   "How do you apply a class in HTML?",
+   "<p class=\"note\">",
+   "<p .note>",
+   "<p style=note>",
+   "<note p>",
+   "Then style it with .note in CSS."
+  ],
+  [
+   "What is an id used for in HTML?",
+   "Naming one unique element",
+   "Styling every element",
+   "A link",
+   "A comment",
+   "Each id should be used once per page."
+  ],
+  [
+   "What does background-color change?",
+   "The colour behind an element",
+   "The text colour",
+   "The font",
+   "The border",
+   "For example background-color: yellow;"
+  ],
+  [
+   "What does margin do in CSS?",
+   "Adds space outside an element",
+   "Adds space inside an element",
+   "Changes the colour",
+   "Makes text bold",
+   "Padding is space inside."
+  ],
+  [
+   "What is JavaScript used for on web pages?",
+   "Making pages interactive",
+   "Setting colours only",
+   "Writing the content",
+   "Hosting the site",
+   "It can react to clicks and change the page."
+  ],
+  [
+   "What is a client-side script?",
+   "Code that runs in the browser",
+   "Code that runs on the server",
+   "A CSS file",
+   "An image",
+   "JavaScript usually runs on the client."
+  ],
+  [
+   "What is a server-side script?",
+   "Code that runs on the web server",
+   "Code that runs in the browser",
+   "An HTML tag",
+   "A font",
+   "It can read databases before sending the page."
+  ],
+  [
+   "What does responsive design mean?",
+   "The page adapts to different screen sizes",
+   "The page responds to voice",
+   "The page loads instantly",
+   "The page has no images",
+   "It works on phones and computers."
+  ],
+  [
+   "What does <meta name=\"viewport\"> help with?",
+   "Making pages display properly on phones",
+   "Adding a title",
+   "Linking CSS",
+   "Adding a picture",
+   "It's important for responsive pages."
+  ],
+  [
+   "What is the DOM?",
+   "The browser's model of the page that scripts can change",
+   "A type of server",
+   "A CSS rule",
+   "A file type",
+   "Document Object Model."
+  ],
+  [
+   "Why should you validate HTML?",
+   "To find mistakes that might break the page",
+   "To make it secure from viruses",
+   "To make it bigger",
+   "To add images",
+   "Validators check for errors."
+  ],
+  [
+   "What is accessibility on the web?",
+   "Making sites usable by everyone, including disabled people",
+   "Making sites fast",
+   "Making sites colourful",
+   "Charging for access",
+   "Alt text and good contrast help."
+  ],
+  [
+   "Why is good colour contrast important?",
+   "So text is easy to read",
+   "To make it slower",
+   "To use less data",
+   "It isn't",
+   "Low contrast is hard for many people to read."
+  ],
+  [
+   "What is a hyperlink to another part of the same page called?",
+   "An anchor link",
+   "A broken link",
+   "A dead link",
+   "A backlink",
+   "It uses href=\"#section\"."
+  ],
+  [
+   "What does a 404 error mean?",
+   "The page wasn't found",
+   "The server is too fast",
+   "You're banned",
+   "The page loaded fine",
+   "The link might be broken."
+  ],
+  [
+   "What does a web host provide?",
+   "Space on a server to store your website",
+   "A web browser",
+   "A domain name only",
+   "An HTML editor",
+   "Hosting makes your site available online."
+  ],
+  [
+   "Why compress images for a website?",
+   "So pages load faster",
+   "To make them bigger",
+   "To add colour",
+   "To add sound",
+   "Smaller files download quicker."
   ]
  ],
  "Y9.10": [
