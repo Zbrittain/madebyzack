@@ -207,3 +207,6 @@ main.playwide{max-width:1200px}
 .game .g-namechip{font-size:1.05rem;padding:8px 16px}
 .game .g-okl .g-chip+.g-chip{margin-left:0}
 .game .g-chip.g-ghost{border-style:dashed}
+.g-dialog{border:0;border-radius:18px;padding:24px;max-width:min(460px,calc(100vw - 32px));background:var(--g-bg,#fff);color:var(--g-fg,#13201d);font:inherit}
+.g-dialog::backdrop{background:rgba(0,0,0,.5)}
+.g-dialog .g-big{font-size:1.4rem;font-weight:800;margin:0 0 6px}
