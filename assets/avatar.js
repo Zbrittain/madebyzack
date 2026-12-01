@@ -25,10 +25,24 @@
   const HEAD=[[3,3,11,20],[4,4,9,22],[5,15,8,23],[16,16,9,22],[17,17,11,20]];
   const SHORT=[[1,1,10,21],[2,2,8,23],[3,5,7,24],[6,9,7,8],[6,9,23,24],[6,6,10,13]];
   
-  function draw(s){
+  // Clothes and accessories come in set colours. An item id is "base" or "base_colour".
+  const CL={teal:"#2f7d74",navy:"#2c4a7a",sky:"#5d9fd0",green:"#4f8f5a",mustard:"#d9a93a",coral:"#e07a5f",purple:"#7b5ea7",grey:"#5a616b",red:"#c2443a",
+   black:"#30333a",rose:"#d97aa6",sand:"#c9b28a",khaki:"#8a7f55",denim:"#4a6fa5",brown:"#7a4a2c",white:"#f1eee6",charcoal:"#3a3f47",dark:"#2c3a55",ink:"#24262b"};
+  const DEF={top:{tee:"teal",stripy:"sky",hoodie:"teal",jumper:"navy",shirt:"navy",blazer:"navy",jacket:"coral",football:"red",lab:"teal",cape:"navy",goldcape:"navy",
+    circuit:"charcoal",gatetee:"navy",polo:"green",rugby:"navy",puffer:"mustard",space:"white"},
+   bottom:{trousers:"dark",shorts:"charcoal",skirt:"navy",jeans:"denim",cargo:"khaki",joggers:"grey"},
+   shoes:{trainers:"white",school:"ink",boots:"brown",hightops:"red",wellies:"green"},
+   hat:{hijab:"navy",beanie:"coral",cap:"navy",wizard:"purple",party:"coral",propeller:"mustard",cowboy:"red",crown:"red",bucket:"sand",beret:"red",headband:"sky"},
+   gadget:{visor:"teal",phones:"red"}};
+  function part(key,id){const i=String(id||"").indexOf("_"),base=i<0?id:id.slice(0,i),c=i<0?(DEF[key]||{})[base]:id.slice(i+1);return [base,CL[c]||CL.teal]}
+  function draw(s0){
    G=Array.from({length:H},()=>Array(W).fill(null));
-   const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC], tc=s.top==="boss"?"#6a3d9a":TOPC[s.topC], bc=BOTC[s.botC], shc=SHOEC[s.shoeC], ac=TOPC[s.accC];
-   const con=s.top==="goldcape"?"#e6b23c":(s.topC===4?TOPC[1]:TOPC[4]); // contrast for ties, badges, numbers
+   const s=Object.assign({},s0);let tc,bc,shc,hatc,gadc;
+   [s.top,tc]=part("top",s.top);[s.bottom,bc]=part("bottom",s.bottom);[s.shoes,shc]=part("shoes",s.shoes);[s.hat,hatc]=part("hat",s.hat);[s.gadget,gadc]=part("gadget",s.gadget);
+   if(s.top==="boss")tc="#6a3d9a";
+   let ac=hatc;
+   const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC];
+   const con=s.top==="goldcape"?"#e6b23c":s.top==="cape"?CL.red:(tc===CL.mustard?CL.navy:CL.mustard); // contrast for ties, badges, numbers
    const hij=s.hat==="hijab", t=s.top==="goldcape"?"cape":(s.top==="circuit"||s.top==="gatetee")?"tee":s.top;
    /* back layers */
    if(t==="cape") rows([[19,19,9,22],[20,30,8,23]],shade(con,-25));
@@ -38,17 +52,23 @@
    /* legs and shoes */
    if(s.bottom==="trousers"){rect(11,27,4,3,bc);rect(17,27,4,3,bc);rect(15,27,2,1,bc)}
    if(s.bottom==="shorts"){rect(11,27,10,2,bc);rect(15,28,2,1,null);rect(11,29,4,1,sk);rect(17,29,4,1,sk);G[28+OFF][15]=null;G[28+OFF][16]=null}
+   if(["jeans","cargo","joggers"].includes(s.bottom)){rect(11,27,4,3,bc);rect(17,27,4,3,bc);rect(15,27,2,1,bc)}
+   if(s.bottom==="jeans"){pts([[12,28],[19,28],[13,27],[18,27]],shade(bc,40));rect(11,27,10,1,shade(bc,-25))}
+   if(s.bottom==="cargo"){rect(11,28,2,1,shade(bc,-30));rect(19,28,2,1,shade(bc,-30))}
+   if(s.bottom==="joggers"){for(let y=27;y<=28;y++){px(11,y,WHITE);px(20,y,WHITE)}rect(11,29,4,1,shade(bc,-30));rect(17,29,4,1,shade(bc,-30))}
    if(s.bottom==="skirt"){rows([[27,28,9,22]],bc);rect(11,29,4,1,sk);rect(17,29,4,1,sk)}
    if(s.bottom==="boss"){const P2="#4e2a78";rect(11,27,4,3,P2);rect(17,27,4,3,P2);rect(15,27,2,1,P2);for(let y=27;y<=29;y++){px(11,y,"#e6b23c");px(20,y,"#e6b23c")}}
    const feet=c=>{rect(10,30,5,2,c);rect(17,30,5,2,c)};
    const sole=c=>{rect(10,31,5,1,c);rect(17,31,5,1,c)};
-   if(s.shoes==="trainers"){feet(shc);sole(shc===SHOEC[0]?"#c9c4b8":WHITE)}
+   if(s.shoes==="trainers"){feet(shc);sole(shc===CL.white?"#c9c4b8":WHITE)}
+   if(s.shoes==="hightops"){rect(11,29,4,1,shc);rect(17,29,4,1,shc);feet(shc);sole(WHITE);pts([[10,30],[17,30],[12,29],[19,29]],WHITE)}
+   if(s.shoes==="wellies"){rect(11,28,4,2,shc);rect(17,28,4,2,shc);feet(shc);sole(shade(shc,-40));pts([[11,28],[17,28]],shade(shc,45))}
    if(s.shoes==="school"){feet(shc);sole(shade(shc,-35));pts([[11,30],[18,30]],shade(shc,70))}
    if(s.shoes==="boots"){rect(11,29,4,1,shc);rect(17,29,4,1,shc);feet(shc);sole(shade(shc,-45))}
    if(s.shoes==="gold"){feet("#e6b23c");sole("#b5841c");pts([[11,30],[18,30]],"#fff3c4")}
    /* arms */
    const shirtC=t==="shirt"?WHITE:t==="lab"?WHITE:tc;
-   const longArm=["hoodie","jumper","shirt","blazer","jacket","lab","cape","boss"].includes(t);
+   const longArm=["hoodie","jumper","shirt","blazer","jacket","lab","cape","boss","puffer","space"].includes(t);
    if(longArm){rect(7,20,3,6,shirtC);rect(22,20,3,6,shirtC);if(!["lab","shirt"].includes(t)){rect(7,25,3,1,shade(tc,-30));rect(22,25,3,1,shade(tc,-30))}}
    else{rect(7,20,3,2,tc);rect(22,20,3,2,tc);rect(7,22,3,4,sk);rect(22,22,3,4,sk)}
    rect(7,26,3,1,sk);rect(22,26,3,1,sk);
@@ -58,6 +78,10 @@
    rows([[19,19,11,20],[20,26,10,21]],t==="shirt"?WHITE:tc);
    const collar=()=>rows([[19,19,14,17],[20,20,15,16]],sk);
    if(t==="tee"||t==="stripy"||t==="football") collar();
+   if(t==="polo"){rect(13,19,6,1,shade(tc,45));pts([[15,20],[16,20]],shade(tc,-35));pts([[15,21],[15,23]],WHITE)}
+   if(t==="rugby"){rect(10,21,12,2,con);rect(10,24,12,2,con);rect(14,19,4,1,WHITE);rect(7,21,3,1,con);rect(22,21,3,1,con)}
+   if(t==="puffer"){rect(12,18,8,1,tc);for(const y of [21,23,25])rect(10,y,12,1,shade(tc,-28));for(const y of [22,24]){rect(7,y,3,1,shade(tc,-28));rect(22,y,3,1,shade(tc,-28))}for(let y=18;y<=26;y++)px(16,y,shade(tc,-55))}
+   if(t==="space"){collar();rect(11,21,3,2,CL.red);px(12,21,CL.sky);rect(16,21,4,3,"#8b95a1");pts([[17,22],[19,22]],"#7fe0d0");rect(10,25,12,1,"#8b95a1")}
    if(s.top==="circuit"){const g="#9be0a6";rect(11,21,4,1,g);rect(14,22,1,2,g);rect(14,23,5,1,g);rect(18,24,1,2,g);rect(12,25,4,1,g);pts([[11,22],[18,21],[20,25],[12,24]],"#e6b23c")}
    if(s.top==="gatetee"){const w=WHITE;rect(13,21,3,1,w);rect(13,25,3,1,w);rect(13,22,1,3,w);pts([[16,21],[17,22],[17,23],[17,24],[16,25]],w);rect(11,22,2,1,w);rect(11,24,2,1,w);rect(18,23,2,1,w)}
    if(t==="stripy") for(const y of [21,23,25]) for(let x=10;x<=21;x++) px(x,y,WHITE);
@@ -109,6 +133,10 @@
    const frame=(x,round)=>{for(let i=0;i<4;i++)for(let j=0;j<5;j++){const edge=i===0||j===0||i===3||j===4;const corner=(i===0||i===3)&&(j===0||j===4);if(edge&&!(round&&corner))px(x+i,9+j,s.glasses==="gold"?"#e6b23c":D)}};
    if(s.glasses!=="none"){const r=s.glasses!=="square";frame(10,r);frame(18,r);rect(14,10,4,1,s.glasses==="gold"?"#e6b23c":D)}
    /* gadgets and hats */
+   ac=gadc;
+   if(s.gadget==="scarf"){rows([[18,19,10,21]],CL.red);rect(12,18,1,2,WHITE);rect(17,18,1,2,WHITE);rect(18,20,2,4,CL.red);rect(18,22,2,1,WHITE)}
+   if(s.gadget==="bowtie"){pts([[13,19],[14,19],[17,19],[18,19],[13,20],[18,20]],CL.red);rect(15,19,2,1,shade(CL.red,-40))}
+   if(s.gadget==="pencil"){px(27,2,"#e07a95");pts([[26,3],[25,4],[24,5]],"#f2cf4a");px(23,6,"#e8c39e")}
    if(s.gadget==="shades"){rect(10,10,4,3,"#30303c");rect(18,10,4,3,"#30303c");rect(14,10,4,1,D);pts([[11,10],[19,10]],"#7a7a92")}
    if(s.gadget==="tache"){rows([[13,13,12,19]],"#3a2a22");pts([[11,12],[20,12]],"#3a2a22")}
    if(s.gadget==="monocle"){for(let i=0;i<4;i++)for(let j=0;j<5;j++){if((i===0||i===3||j===0||j===4)&&!((i===0||i===3)&&(j===0||j===4)))px(18+i,9+j,"#e6b23c")}pts([[21,14],[22,15],[22,16],[22,17]],"#e6b23c")}
@@ -116,7 +144,11 @@
    if(s.gadget==="halo"){rows([[-3,-3,11,20],[-1,-1,11,20]],"#e6b23c");pts([[10,-2],[21,-2]],"#e6b23c")}
    if(s.gadget==="visor"){rect(9,9,14,4,ac);pts([[11,10],[13,10],[18,10],[20,10]],shade(ac,95))}
    if(s.gadget==="phones"){const b=shade(ac,-45);rect(10,0,12,1,b);pts([[8,1],[9,1],[22,1],[23,1]],b);rect(7,2,1,6,b);rect(24,2,1,6,b);rect(5,8,3,6,ac);rect(24,8,3,6,ac)}
-   ({beanie:()=>{rows([[-1,-1,12,19],[0,0,10,21],[1,4,8,23]],ac);rect(7,5,18,1,shade(ac,-35));rect(15,-3,2,2,WHITE);for(let x=10;x<=22;x+=2)px(x,3,shade(ac,-18))},
+   ac=hatc;
+   ({bucket:()=>{rows([[0,0,11,20],[1,3,9,22]],ac);rect(9,3,14,1,shade(ac,-40));rect(7,4,18,1,shade(ac,-18))},
+    beret:()=>{rows([[0,0,10,19],[1,2,8,22],[3,3,9,23]],ac);px(14,-1,ac);rect(9,3,14,1,shade(ac,-30))},
+    headband:()=>{rect(7,4,18,1,ac);pts([[12,4],[19,4]],WHITE)},
+    beanie:()=>{rows([[-1,-1,12,19],[0,0,10,21],[1,4,8,23]],ac);rect(7,5,18,1,shade(ac,-35));rect(15,-3,2,2,WHITE);for(let x=10;x<=22;x+=2)px(x,3,shade(ac,-18))},
     cap:()=>{rows([[0,0,11,20],[1,1,9,22],[2,4,8,23]],ac);rect(8,5,21,1,shade(ac,-35));px(15,0,shade(ac,-35))},
     grad:()=>{rect(9,2,14,3,"#2b2f36");rows([[0,0,7,24],[1,1,5,26]],"#3a404a");pts([[16,0],[26,2],[26,3],[26,4],[26,5]],"#e6b23c")},
     wizard:()=>{rows([[-3,-3,17,18],[-2,-2,16,18],[-1,-1,15,19],[0,0,14,20],[1,1,12,21],[2,2,11,22],[3,4,9,23]],ac);rect(6,5,20,1,shade(ac,-35));pts([[16,0],[15,1],[16,1],[17,1],[16,2]],"#e6b23c")},
@@ -133,7 +165,7 @@
    })[s.hat]?.();
    const body=paintOut(true);
    G=Array.from({length:H},()=>Array(W).fill(null));
-   drawPet(s.pet,ac);
+   drawPet(s.pet,CL.teal);
    const pet=paintOut(false);
    return body+(pet?'<g class="pet'+(PET_ANIM[s.pet]?" pa-"+PET_ANIM[s.pet]:"")+'">'+pet+"</g>":"");
   }
