@@ -181,7 +181,10 @@
   // Helpers for Draw the term (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
-                           stopPolling: stopPolling, subLink: subLink }, extra);
+                           stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO }, extra);
+  }
+  // The other game modes (draw.js, tycoon.js) register themselves here
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON })[s.mode] : null;
   }
   var DRAW_ERR = { need_two: "Draw the term needs at least 2 players." };
   function setStatus(msg) {
@@ -226,7 +229,7 @@
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       draw('<div class="spread"><h1>Quiz games</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
-        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt or Draw the term.</p>' +
+        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Draw the term or Server Tycoon.</p>' +
         (API ? (signedIn
           ? '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
@@ -270,8 +273,9 @@
     function onState(s, prev, err) {
       if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
       theme(s);
-      if (s.mode === "draw" && s.phase !== "lobby" && window.MBZ_DRAW) {
-        window.MBZ_DRAW.student(s, helpers({ refresh: function () { refresh(onState); }, back: function () { window.MBZ_DRAW.reset(); joinScreen(); } }));
+      var M = modeOf(s);
+      if (M && s.phase !== "lobby") {
+        M.student(s, helpers({ refresh: function () { refresh(onState); }, back: function () { M.reset(); joinScreen(); } }));
         return;
       }
       if (s.pace === "self" && s.phase === "live") { selfPaced(s); return; }
@@ -283,7 +287,7 @@
       var mine = s.me || {};
       var bugMini = s.practice ? '<div class="bugwrap">' + bugSVG("g-small") + hpBar(s.boss) + "</div>" : "";
       if (s.phase === "lobby") {
-        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (s.mode === "draw" && window.MBZ_DRAW ? window.MBZ_DRAW.art() : bugSVG()) +
+        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) ? modeOf(s).art() : bugSVG()) +
           '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p><p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p></div>");
       } else if (s.phase === "question") {
         var answered = s.myChoice !== undefined;
@@ -420,10 +424,11 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon";
       var picker = '<div class="g-games" role="group" aria-label="Game">' +
-        '<button type="button" class="g-game" data-game="bughunt" aria-pressed="' + !isDraw + '">' + bugSVG("g-tiny") + '<span><b>Bug Hunt</b><br><span class="gm g-small">Answer questions to zap a giant bug together.</span></span></button>' +
-        '<button type="button" class="g-game" data-game="draw" aria-pressed="' + isDraw + '">' + (window.MBZ_DRAW ? window.MBZ_DRAW.art() : "") + '<span><b>Draw the term</b><br><span class="gm g-small">One pupil draws a keyword, everyone else guesses it.</span></span></button></div>';
+        '<button type="button" class="g-game" data-game="bughunt" aria-pressed="' + (!isDraw && !isTy) + '">' + bugSVG("g-tiny") + '<span><b>Bug Hunt</b><br><span class="gm g-small">Answer questions to zap a giant bug together.</span></span></button>' +
+        '<button type="button" class="g-game" data-game="draw" aria-pressed="' + isDraw + '">' + (window.MBZ_DRAW ? window.MBZ_DRAW.art() : "") + '<span><b>Draw the term</b><br><span class="gm g-small">One pupil draws a keyword, everyone else guesses it.</span></span></button>' +
+        '<button type="button" class="g-game" data-game="tycoon" aria-pressed="' + isTy + '">' + (window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "") + '<span><b>Server Tycoon</b><br><span class="gm g-small">Answer to earn bytes, then spend them on upgrades.</span></span></button></div>';
       if (isDraw) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Each round one pupil draws a keyword from the topics you pick and everyone else types guesses. Quicker guesses score more, and the drawer scores for everyone who gets it. Spelling doesn\'t need to be perfect.</p>' +
@@ -434,6 +439,15 @@
           '<div class="gcard"><div class="opt"><span><b>Letter hints</b><br><span class="gm g-small">Show a letter of the word at half time, and another near the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board between drawings, and the top 3 at the end.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isTy) {
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Everyone answers questions at their own pace. Each right answer earns bytes, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
+          '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
@@ -482,7 +496,8 @@
         if (!setup.subs.length) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         (isDraw ? drawGame() : bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.pace === "self" ? 40 : setup.n);
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy ? 40 : setup.n);
+          if (isTy) return call("/game/create", { mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           return call("/game/create", { questions: qs, settings: { pace: setup.pace || "teacher", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
@@ -500,15 +515,15 @@
     function onState(s, prev, err) {
       if (err) { put("mbz-hosting", null); setupScreen(errText(err)); return; }
       theme(s);
-      var isDraw = s.mode === "draw";
-      if (isDraw) s.boss = { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + (isDraw ? "Draw the term" : "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var isDraw = s.mode === "draw", M = modeOf(s);
+      if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Draw the term", tycoon: "Server Tycoon" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
-      if (isDraw && s.phase !== "lobby" && window.MBZ_DRAW) {
-        window.MBZ_DRAW.host(s, helpers({ act: act, hostTop: function () { return top; },
-          again: function () { window.MBZ_DRAW.reset(); setupScreen(); document.getElementById("create").click(); },
-          back: function () { window.MBZ_DRAW.reset(); setupScreen(); } }));
+      if (M && s.phase !== "lobby") {
+        M.host(s, helpers({ act: act, hostTop: function () { return top; },
+          again: function () { M.reset(); setupScreen(); document.getElementById("create").click(); },
+          back: function () { M.reset(); setupScreen(); } }));
         fullScreenBtn(); return;
       }
       var tl = timeLeft(s);
@@ -536,7 +551,7 @@
           '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + "</p>" +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") + "</div>" +
-          '<div class="bugwrap">' + (isDraw && window.MBZ_DRAW ? window.MBZ_DRAW.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
+          '<div class="bugwrap">' + (M ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Draw the term needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
