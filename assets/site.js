@@ -3139,3 +3139,18 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
   document.querySelectorAll(".trcode code").forEach(paint);
   window.mbzColourCode = paint;
 })();
+
+// Teachers: the Play buttons in the menus go straight to hosting a game
+(function () {
+  var u = null;
+  try { u = JSON.parse(localStorage.getItem("mbz-user") || "null"); } catch (e) {}
+  if (!u || u.role !== "teacher") return;
+  // Landing on the pupils' Play page (no code in the link) goes on to hosting
+  if (location.pathname === "/play/" && !location.search && !location.hash) { location.replace("/play/host/"); return; }
+  document.querySelectorAll('header a[href="/play/"], footer a[href="/play/"], nav a[href="/play/"], .menu a[href="/play/"]').forEach(function (a) {
+    if (a.closest(".crumbs, .breadcrumbs, [aria-label='Breadcrumb']")) return;
+    a.setAttribute("href", "/play/host/");
+    var sp = a.querySelector("span") || a;
+    if (/^\s*Play\s*$/.test(sp.textContent)) sp.textContent = "Host";
+  });
+})();

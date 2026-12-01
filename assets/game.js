@@ -244,7 +244,7 @@
         (API ? (true
           ? (signedIn ? "" : '<p class="gcard gm g-small">You can join without signing in for now. You\'ll get a random nickname. <a href="/account/">Sign in</a> to keep your Brittcoins.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
-            '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
+            '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
             '<button class="gbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p></form>"
           : '<div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">Sign in to join your class</p>' +
             '<p class="gm">Use your school account. Nobody sees your real name, only your nickname.</p><a class="gbtn" href="/account/">Sign in</a></div>')
@@ -612,8 +612,10 @@
             (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
-          '<p class="g-big">Go to <b>' + esc(CFG.joinUrl || location.host + "/play") + "</b> and type</p>" +
-          '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + "</p>" +
+          '<p class="g-big">Go to</p><p class="g-url">' + esc(CFG.joinUrl || location.host + "/play") + "</p>" +
+          '<p class="g-big">and type the code</p>' +
+          // Two halves with a gap made by CSS, so copying the code gives 6 digits with no space
+          '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '"><span>' + esc(s.code.slice(0, 3)) + '</span><span class="g-half">' + esc(s.code.slice(3)) + "</span></p>" +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
