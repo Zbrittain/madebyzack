@@ -196,10 +196,10 @@
   // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
-                           stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO }, extra);
+                           stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY })[s.mode] : null;
   }
   var DRAW_ERR = { need_two: "Pixel Pictures needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
@@ -363,7 +363,7 @@
       var mine = s.me || {};
       var bugMini = s.practice ? '<div class="bugwrap">' + bugSVG("g-small") + hpBar(s.boss) + "</div>" : "";
       if (s.phase === "lobby") {
-        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) ? modeOf(s).art() : bugSVG()) +
+        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) && modeOf(s).art() ? modeOf(s).art() : bugSVG()) +
           '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p>" + (mine.want ? '<p class="gcard gm" role="status">Your teacher is checking the name <b>' + esc(mine.want) + "</b>. Until then you're " + esc(mine.nick) + ".</p>" : "") + "<p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>" +
           (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : "") + "</div>");
         var nd = document.getElementById("nodraw");
@@ -501,7 +501,7 @@
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
         '<div class="g-games g-pick">' +
-        card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "The class answers questions to zap a giant bug. Teacher led or at their own pace.") +
+        card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.") +
         card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
         "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
@@ -561,16 +561,17 @@
           typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-        '<p class="gm">The whole class fights one bug. Each right answer zaps it, and 3 in a row is a power zap. If fewer than half get a question right, the bug heals a little.</p>' +
+        '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns coins (3 in a row earns a bonus). Spend coins on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
+          : "The whole class fights one giant bug together. Each right answer zaps it, and 3 in a row is a power zap.") + "</p>" +
         '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
         '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
-        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out. Every right answer zaps the bug."
+        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the coins they earn."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
         (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
           : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
-        '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
+        '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">' + (self ? "No freezing, no leaderboard, calm colours." : "No timer, no shaking, calm colours, no top zappers.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
         '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
@@ -628,6 +629,7 @@
         (isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy ? 40 : setup.n);
           if (isTy) return call("/game/create", { typedNames: !!setup.typed, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { typedNames: !!setup.typed, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
           return call("/game/create", { typedNames: !!setup.typed, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
@@ -685,7 +687,7 @@
       hostPhase = s.phase;
       var isDraw = s.mode === "draw", M = modeOf(s);
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -726,7 +728,7 @@
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
-          '<div class="bugwrap">' + (M ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
+          '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {

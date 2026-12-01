@@ -1,0 +1,162 @@
+/* Bug Hunt at your own pace: squash bugs by answering, earn coins, spend them on power-ups
+   (double zap, shield, freeze the player just ahead). game.js runs joining, the lobby and polling,
+   then hands each state to MBZ_BOUNTY.student(s, H) or MBZ_BOUNTY.host(s, H). The server keeps the score. */
+(function () {
+  var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  var ICONS = [
+    '<svg ' + S + '><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    '<svg ' + S + '><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+    '<svg ' + S + '><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>'
+  ];
+  var COIN = '<svg class="b-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd166" stroke="#c9971c" stroke-width="2"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4" stroke="#8a6212" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  function art(H) { return H && H.bug ? H.bug() : '<svg class="g-pencil" viewBox="0 0 24 24" aria-hidden="true"></svg>'; }
+  var clock = null, lastKey = "", busy = false, prev = {}, hostKey = "";
+  function tick(fn) { clearInterval(clock); clock = setInterval(fn, 250); }
+  function left(s) { return Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000); }
+  function clientNow(s) { return Date.now() + (s.offset || 0); }
+  function coins(n) { return '<span class="b-coins tabnum">' + COIN + (n || 0) + "</span>"; }
+
+  // ---- power-ups ---------------------------------------------------------------------
+  function powersHTML(s, H) {
+    var me = s.me;
+    return s.powers.map(function (p, k) {
+      if (k === 2 && s.settings.calm) return "";
+      var note = p.what, ok = me.coins >= p.cost;
+      if (k === 0 && me.dbl) note = "Active: " + me.dbl + " double answer" + (me.dbl === 1 ? "" : "s") + " left. Buy again to add 3 more.";
+      if (k === 1 && me.shield) note = "Active: " + me.shield + " shield" + (me.shield === 1 ? "" : "s") + " ready.";
+      if (k === 2) {
+        if (!me.rival) { note = "Nobody to freeze yet."; ok = false; }
+        else if (me.rivalSafe) { note = H.esc(me.rival) + " was just frozen, so they're safe for a few seconds."; ok = false; }
+        else note = "Freeze <b>" + H.esc(me.rival) + "</b> for 10 seconds.";
+      } else note = H.esc(note);
+      return '<div class="b-pow' + ((k === 0 && me.dbl) || (k === 1 && me.shield) ? " b-on" : "") + '"><span class="t-ico">' + ICONS[k] + "</span><div><b>" + H.esc(p.name) + '</b><br><span class="gm g-small">' + note + "</span></div>" +
+        '<button type="button" class="gbtn g-small b-buy" data-k="' + k + '"' + (ok ? "" : " disabled") + ' aria-label="Buy ' + H.esc(p.name) + " for " + p.cost + ' coins">' + COIN + p.cost + "</button></div>";
+    }).join("");
+  }
+  function streakHTML(run) {
+    var n = run % 3;
+    return '<span class="b-streak" aria-label="' + n + ' of 3 in a row">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < n ? "on" : "") + '"></i>'; }).join("") + "</span>";
+  }
+
+  // ---- pupils ---------------------------------------------------------------------
+  function student(s, H) {
+    if (s.phase === "done") return studentDone(s, H);
+    var me = s.me || {};
+    var frozen = me.frozenUntil && me.frozenUntil > clientNow(s);
+    var key = [s.n, me.coins, me.rival, me.rivalSafe, frozen].join("|");
+    if (busy || key === lastKey) return;
+    lastKey = key;
+    var main = frozen
+      ? '<div class="b-ice" role="status"><svg ' + S + ' class="b-flake">' + ICONS[2].slice(ICONS[2].indexOf(">") + 1) +
+        '<p class="g-big">Frozen!</p><p>' + (me.frozenBy ? H.esc(me.frozenBy) + " froze you. " : "") + 'You can answer again in <b id="thaw" class="tabnum"></b>.</p>' +
+        '<p class="gm g-small">Tip: get ahead of them, or save up for a shield and a double zap.</p></div>'
+      : '<p class="g-big">' + H.esc(s.q.q) + "</p>" +
+        '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
+        H.answersHTML(s.q, { buttons: true }) + '<div id="tfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Three in a row earns a bonus.</p>';
+    H.draw('<div class="spread"><span class="t-bytes" aria-live="polite">' + H.face(me) + coins(me.coins) + " coins</span>" +
+      '<span class="pill tabnum">' + streakHTML(me.run || 0) + (me.right || 0) + " squashed</span>" +
+      '<span class="pill tabnum" id="tleft"></span></div>' +
+      '<div class="t-grid"><div class="t-q">' + main + "</div>" +
+      '<div class="t-shop"><p class="g-lbl">Power-ups</p>' + powersHTML(s, H) + "</div></div>");
+    tick(function () {
+      var t = H.root.querySelector("#tleft"), last = H.poll.last || s;
+      if (t) t.textContent = H.mmss(left(last)) + " left";
+      var th = H.root.querySelector("#thaw");
+      if (th) { var sec = Math.ceil((me.frozenUntil - clientNow(last)) / 1000); th.textContent = Math.max(0, sec) + "s"; if (sec <= 0) { lastKey = ""; H.refresh(); } }
+    });
+    var say = H.root.querySelector("#say"); if (say) say.onclick = function () { H.speak(s.q); };
+    H.root.querySelectorAll(".b-buy").forEach(function (b) { b.onclick = function () {
+      if (busy) return; busy = true; b.disabled = true;
+      H.call("/game/buy", { code: H.poll.code, n: s.n, item: +b.getAttribute("data-k") }).then(function (r) {
+        busy = false; lastKey = "";
+        if (r.froze) { var fb = H.root.querySelector("#tfb"); if (fb) fb.innerHTML = '<div class="g-fb g-ok" role="status"><b>You froze ' + H.esc(r.froze) + "!</b></div>"; setTimeout(H.refresh, 900); }
+        else H.refresh();
+      }).catch(function () { busy = false; });
+    }; });
+    H.root.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () {
+      if (busy) return; busy = true;
+      var i = +b.getAttribute("data-i");
+      H.call("/game/answer", { code: H.poll.code, n: s.n, choice: i }).then(function (r) {
+        if (r._status !== 200) { busy = false; lastKey = ""; H.refresh(); return; }
+        H.root.querySelector(".t-q .ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
+        var fb = H.root.querySelector("#tfb");
+        fb.innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
+          (r.right ? "Squashed! +" + r.coins + " coins" + (r.streak ? " (3 in a row bonus)" : "") + (r.doubled ? " (double zap)" : "")
+                   : r.shielded ? "Not this time, but your shield saved your streak." : "Not this time. The bug got away.") + "</b>" +
+          (r.right ? "" : H.esc(r.why) + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
+        function next() { busy = false; lastKey = ""; H.refresh(); }
+        var nx = H.root.querySelector("#nx");
+        if (nx) { nx.onclick = next; nx.focus(); } else setTimeout(next, 700);
+      }).catch(function () { busy = false; });
+    }; });
+  }
+  function studentDone(s, H) {
+    clearInterval(clock); lastKey = "";
+    H.put("mbz-game", null); H.stopPolling();
+    var me = s.me || {};
+    try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: me.right || 0, total: me.n || 0, win: false, practice: false } })); } catch (e) {}
+    var top = (s.top || []).map(function (t) { return "<li>" + H.nameHTML(t) + coins(t.coins) + "</li>"; }).join("");
+    var review = (s.review || []).map(function (r) {
+      return '<li class="gcard"><b>' + H.esc(r.q) + "</b><br>Answer: " + H.esc(r.a) + '<br><span class="gm">' + H.esc(r.why) + "</span><br>" + H.subLink(r.t) + "</li>"; }).join("");
+    H.draw('<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px"><div class="bugwrap">' + H.bug("g-dead g-small") + '</div><h2 class="g-big">Time\'s up!</h2></div>' +
+      '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big">' + coins(me.coins) + '</div><div class="gm">coins</div></div>' +
+      '<div><div class="g-big tabnum">' + (me.right || 0) + " of " + (me.n || 0) + '</div><div class="gm">bugs squashed</div></div>' +
+      (s.settings.board && s.rank ? '<div><div class="g-big tabnum">#' + s.rank + '</div><div class="gm">in the class</div></div>' : "") + "</div>" +
+      (top ? '<div class="gcard"><p class="g-lbl">Top bug hunters</p><ol class="g-top">' + top + "</ol></div>" : "") +
+      (review ? '<div><p class="g-lbl">Go over these</p><ul class="review">' + review + "</ul></div>" : "") +
+      '<div><button class="gbtn" id="again" type="button">Back to start</button></div>');
+    H.root.querySelector("#again").onclick = function () { H.back(); };
+  }
+
+  // ---- the teacher's board --------------------------------------------------------------
+  function host(s, H) {
+    if (s.phase === "done") return hostDone(s, H);
+    var feed = (s.feed || []).map(function (f) { return f.from + f.to + f.t; }).join();
+    var key = [s.answered, s.players, feed, (s.top || []).map(function (t) { return t.coins + (t.frozen ? "f" : ""); }).join()].join("|");
+    if (key !== hostKey) {
+      hostKey = key;
+      var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
+      var squad = (s.top || []).slice().sort(function (a, b) { return a.nick < b.nick ? -1 : 1; }).map(function (t) {
+        var lit = prev[t.pid] != null && t.coins > prev[t.pid]; prev[t.pid] = t.coins;
+        return '<span class="g-mate' + (lit ? " g-lit" : "") + (t.frozen ? " b-frozen" : "") + '" title="' + H.esc(t.nick) + '">' + H.face(t) + "</span>"; }).join("");
+      var leaders = s.settings.board ? (s.top || []).slice(0, 8).map(function (t) {
+        return '<li' + (t.frozen ? ' class="b-frozen"' : "") + ">" + H.nameHTML(t) + (t.frozen ? '<span class="pill g-small">Frozen</span>' : "") + coins(t.coins) + "</li>"; }).join("") : "";
+      var news = (s.feed || []).map(function (f) { return '<li><span class="t-ico">' + ICONS[2] + "</span><span><b>" + H.esc(f.from) + "</b> froze <b>" + H.esc(f.to) + "</b>!</span></li>"; }).join("");
+      H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+        '<p class="g-big">Squash bugs, earn coins, use power-ups!</p>' +
+        '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
+        '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.right + '</div><div class="gm">bugs squashed</div></div>' +
+        '<div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div><div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div></div>' +
+        (news ? '<ul class="b-feed" aria-live="polite">' + news + "</ul>" : "") +
+        (leaders ? '<div class="gcard"><p class="g-lbl">Top bug hunters</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+        '<div class="g-squad" aria-hidden="true">' + squad + "</div>" +
+        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
+        '<div class="bugwrap">' + H.bug() + "</div></div>");
+      var end = H.root.querySelector("#end");
+      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; } };
+    }
+    tick(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); });
+  }
+  function hostDone(s, H) {
+    clearInterval(clock); hostKey = "";
+    H.put("mbz-hosting", null); H.stopPolling();
+    var row = function (t) { return "<li>" + H.nameHTML(t) + coins(t.coins) + '<span class="tabnum gm g-small">' + t.right + " of " + t.n + " right</span></li>"; };
+    var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
+    var rows = (s.perQ || []).filter(function (q) { return q.answered; }).map(function (q) {
+      var pc = Math.round(100 * q.right / q.answered);
+      return '<div class="qrow' + (pc < 60 ? " low" : "") + '"><span>' + H.esc(q.q) + ' <span class="gm g-small">' + H.subLink(q.t) + "</span></span>" +
+        '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>"; }).join("");
+    H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+      '<h2 class="g-big">Time\'s up! The class squashed ' + (s.right || 0) + " bugs.</h2>" +
+      (show.length ? '<div class="gcard"><p class="g-lbl">Top bug hunters</p><ol class="g-top">' + show.map(row).join("") + "</ol></div>" : "") +
+      (rows ? '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
+        '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' : "") +
+      '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + (s.top || []).map(row).join("") + "</ol></details>" +
+      '<div class="g-row"><button type="button" class="gbtn" id="again">Play again</button><button type="button" class="gbtn g-ghost" id="new">Change topics</button></div></div>' +
+      '<div class="bugwrap">' + H.bug("g-dead") + "</div></div>");
+    H.root.querySelector("#again").onclick = function () { H.again(); };
+    H.root.querySelector("#new").onclick = function () { H.back(); };
+  }
+
+  window.MBZ_BOUNTY = { student: student, host: host, art: function () { return ""; }, reset: function () { clearInterval(clock); lastKey = ""; hostKey = ""; busy = false; prev = {}; } };
+})();
