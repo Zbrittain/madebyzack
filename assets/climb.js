@@ -509,7 +509,9 @@
     if (!C || !H.root.querySelector("#c-cv")) {
       if (C) cancelAnimationFrame(C.raf);
       shownN = -1;
-      H.draw('<div class="spread"><div id="c-hud" class="g-row c-hud" aria-live="polite"></div><span class="pill tabnum" id="tleft"></span></div>' +
+      // The teacher playing along gets their usual top bar, and a button back to the class board
+      H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="c-watch">Show the class board</button></div>' : "") +
+        '<div class="spread"><div id="c-hud" class="g-row c-hud" aria-live="polite"></div><span class="pill tabnum" id="tleft"></span></div>' +
         '<div class="c-grid"><div class="c-play"><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="c-l" aria-label="Walk left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="c-j" aria-label="Jump">' + ICO.jump + "Jump</button>" +
@@ -518,6 +520,8 @@
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+      var wb = H.root.querySelector("#c-watch");
+      if (wb) wb.onclick = function () { view = "watch"; stop(); hostKey = ""; H.refresh(); };
       holdBtn(H.root.querySelector("#c-l"), function () { keys.l = true; }, function () { keys.l = false; });
       holdBtn(H.root.querySelector("#c-r"), function () { keys.r = true; }, function () { keys.r = false; });
       H.root.querySelector("#c-j").addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });
@@ -597,8 +601,11 @@
     }).join("");
     return '<div class="c-tower" aria-label="Everyone on the tower">' + bands + faces + "</div>";
   }
+  var view = "play";   // a teacher playing along: "play" shows their own game, "watch" the class board
   function host(s, H) {
     if (s.phase === "done") return hostDone(s, H);
+    if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
+    if (C) stop();
     var key = [s.answered, s.players, (s.top || []).map(function (t) { return t.pid + t.y + "," + t.best; }).join()].join("|");
     if (key !== hostKey) {
       hostKey = key;
@@ -611,8 +618,11 @@
         '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
         '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.settings.per + '</div><div class="gm">jumps per right answer</div></div></div>' +
         (leaders ? '<div class="gcard"><p class="g-lbl">Top climbers (best height)</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
-        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button></div></div>' +
+        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
+        (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my climb</button>' : "") + "</div></div>" +
         towerHTML(s, H) + "</div>");
+      var mb = H.root.querySelector("#c-me");
+      if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
       var end = H.root.querySelector("#end");
       end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; } };
     }
@@ -620,7 +630,7 @@
     clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
   }
   function hostDone(s, H) {
-    clearInterval(clock); hostKey = "";
+    stop(); clearInterval(clock); hostKey = ""; view = "play";
     H.put("mbz-hosting", null); H.stopPolling();
     var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + m(t.best) + " m · " + t.right + " of " + t.n + " right</span></li>"; };
     var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
@@ -641,5 +651,5 @@
     H.root.querySelector("#new").onclick = function () { H.back(); };
   }
 
-  window.MBZ_CLIMB = { student: student, host: host, art: art, World: World, peek: function () { return C; }, reset: function () { stop(); clearInterval(clock); hostKey = ""; } };
+  window.MBZ_CLIMB = { student: student, host: host, art: art, World: World, peek: function () { return C; }, reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; } };
 })();
