@@ -26,6 +26,7 @@
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
+import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
 import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { NAME_FIRST, NAME_SECOND, builtName, cleanTyped, isRude, unique } from "./names.mjs";
 
@@ -34,6 +35,8 @@ export const GAME_HOURS = 12;
 // make a game name, and show with a grey guest face. Teachers always sign in to host.
 export const GUEST_PLAY = true;
 export const isGuest = (uid) => String(uid || "").startsWith("guest:");
+// Games that need pupils to sign in (they keep progress on the account). Everything else is open to guests.
+export const NEEDS_LOGIN = ["climb"];
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
@@ -130,12 +133,13 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const questions = draw ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
+    const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
-    const settings = draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : climb ? cleanClimbSettings(body.settings) : cleanSettings(body.settings);
+    const settings = draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : tycoon ? "tycoon" : climb ? "climb" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, typedNames: !!body.typedNames, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
       if (await games.createMeta(item)) return { code: c };
@@ -150,6 +154,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   const pid = playerId(keys, code, uid);
 
   // Before joining: the word lists for building a name, and whether this game lets pupils type one
+  if ((path === "/game/names" || path === "/game/join") && isGuest(uid) && NEEDS_LOGIN.includes(meta.mode) && !isHost) fail(403, "sign_in_first");
   if (path === "/game/names") return { first: NAME_FIRST, second: NAME_SECOND, typed: !!meta.typedNames, phase: meta.phase };
 
   if (path === "/game/join") {
@@ -193,6 +198,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   if (meta.mode === "draw") return drawRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "tycoon") return tycoonRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "bounty") return bountyRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "climb") return climbRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {

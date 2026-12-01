@@ -196,11 +196,13 @@
   // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
-                           stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO }, extra);
+                           stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, climb: window.MBZ_CLIMB })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB })[s.mode] : null;
   }
+  // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
+  var NEEDS_LOGIN = { climb: true };
   var DRAW_ERR = { need_two: "Pixel Pictures needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
     var el = root.querySelector(".status");
@@ -228,7 +230,7 @@
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
     signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Use the teacher sign-in.",
-    no_players: "Wait for at least one player to join.", sign_in_first: "Please sign in to join a game.", no_questions: "Pick at least one topic.",
+    no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     rude_name: "That name isn't allowed. Try another one, or build a name instead.", bad_name: "Names use letters and numbers, 2 to 16 long.",
     typed_off: "This game uses built names. Pick two words."
   };
@@ -242,6 +244,7 @@
     var user = get("mbz-user");
     var signedIn = !!(token() && user);
 
+    var urlCodeUsed = false;
     function joinScreen(msg) {
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
@@ -275,10 +278,14 @@
             return call("/game/names", { code: code });
           }).then(function (r) {
             if (r._status === 200) nameScreen(code, r);
+            else if (r.error === "sign_in_first") signInFirst(code);
             else document.getElementById("joinmsg").textContent = errText(r.error);
           }).catch(function () { document.getElementById("joinmsg").textContent = "Can't reach the game server. Check the internet connection."; });
         });
         inp.focus();
+        // A join link from the board (/play/?code=123456) fills the code in and goes straight on
+        var fromLink = !urlCodeUsed && /^\d{6}$/.test(new URLSearchParams(location.search).get("code") || "");
+        if (fromLink) { urlCodeUsed = true; inp.value = new URLSearchParams(location.search).get("code"); history.replaceState(null, "", location.pathname); jf.requestSubmit(); }
       }
       document.getElementById("practice").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -289,6 +296,10 @@
           refreshLocal();
         });
       });
+    }
+    function signInFirst(code) {
+      var m = document.getElementById("joinmsg");
+      m.innerHTML = esc(errText("sign_in_first")) + '<br><a class="gbtn" style="margin-top:10px" href="/account/?back=' + encodeURIComponent("/play/?code=" + code) + '">Sign in, then join</a>';
     }
     // Pick a game name: one word from each list (8 shown at a time), or type one if the teacher allows it
     function nameScreen(code, L) {
@@ -363,7 +374,7 @@
       var mine = s.me || {};
       var bugMini = s.practice ? '<div class="bugwrap">' + bugSVG("g-small") + hpBar(s.boss) + "</div>" : "";
       if (s.phase === "lobby") {
-        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) ? modeOf(s).art() : bugSVG()) +
+        draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) && modeOf(s).art() ? modeOf(s).art() : bugSVG()) +
           '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p>" + (mine.want ? '<p class="gcard gm" role="status">Your teacher is checking the name <b>' + esc(mine.want) + "</b>. Until then you're " + esc(mine.nick) + ".</p>" : "") + "<p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>" +
           (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : "") + "</div>");
         var nd = document.getElementById("nodraw");
@@ -462,7 +473,8 @@
     });
     // Back into a game after a page refresh
     var saved = get("mbz-game");
-    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000) startPolling(saved.code, onState);
+    var linkCode = new URLSearchParams(location.search).get("code");
+    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000 && (!linkCode || linkCode === saved.code)) { history.replaceState(null, "", location.pathname); startPolling(saved.code, onState); }
     else joinScreen();
   }
 
@@ -497,11 +509,12 @@
     function pickScreen() {
       stopPolling(); theme(null);
       var card = function (id, pic, name, what) {
-        return '<button type="button" class="g-game g-gamebig" data-game="' + id + '">' + pic + '<span><b class="g-big">' + name + '</b><br><span class="gm">' + what + "</span></span></button>"; };
+        var login = NEEDS_LOGIN[id] ? '<span class="g-login g-need">Login needed</span>' : '<span class="g-login">No login needed</span>';
+        return '<button type="button" class="g-game g-gamebig" data-game="' + id + '">' + pic + '<span><b class="g-big">' + name + '</b><br><span class="gm">' + what + "</span><br>" + login + "</span></button>"; };
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
         '<div class="g-games g-pick">' +
-        card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "The class answers questions to zap a giant bug. Teacher led or at their own pace.") +
+        card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.") +
         card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
         card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn jumps, then climb a tower up to the cloud as your own character. Don't look down!") +
@@ -577,16 +590,17 @@
           typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-        '<p class="gm">The whole class fights one bug. Each right answer zaps it, and 3 in a row is a power zap. If fewer than half get a question right, the bug heals a little.</p>' +
+        '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns coins (3 in a row earns a bonus). Spend coins on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
+          : "The whole class fights one giant bug together. Each right answer zaps it, and 3 in a row is a power zap.") + "</p>" +
         '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
         '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
-        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out. Every right answer zaps the bug."
+        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the coins they earn."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
         (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
           : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
-        '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">No timer, no shaking, calm colours, no top zappers.</span></span>' +
+        '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">' + (self ? "No freezing, no leaderboard, calm colours." : "No timer, no shaking, calm colours, no top zappers.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
         '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
@@ -650,6 +664,7 @@
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl ? 40 : setup.n);
           if (isCl) return call("/game/create", { typedNames: !!setup.typed, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, per: setup.per || 3, nets: !setup.nonets } });
           if (isTy) return call("/game/create", { typedNames: !!setup.typed, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { typedNames: !!setup.typed, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
           return call("/game/create", { typedNames: !!setup.typed, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
@@ -707,7 +722,7 @@
       hostPhase = s.phase;
       var isDraw = s.mode === "draw", M = modeOf(s);
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", climb: "Cloud Climb" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -737,7 +752,8 @@
             (n.look === "guest" ? '<span class="g-pin">Guest</span>' : "") + (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
-          '<p class="g-big">Go to</p><p class="g-url">' + esc(CFG.joinUrl || location.host + "/play") + "</p>" +
+          '<p class="g-big">Go to</p><p><button type="button" class="g-url" id="copyjoin" title="Copy a join link with the code in it">' + esc(CFG.joinUrl || location.host + "/play") + "</button></p>" +
+          '<p class="gm g-small" id="copied" role="status">Click the address to copy a join link with the code already in it.</p>' +
           '<p class="g-big">and type the code</p>' +
           // Two halves with a gap made by CSS, so copying the code gives 6 digits with no space
           '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '"><span>' + esc(s.code.slice(0, 3)) + '</span><span class="g-half">' + esc(s.code.slice(3)) + "</span></p>" +
@@ -748,13 +764,18 @@
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
-          '<div class="bugwrap">' + (M ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
+          '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
           var p = b.getAttribute("data-pid");
           if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
           lastKey = ""; onState(s); }; });
+        document.getElementById("copyjoin").onclick = function () {
+          var link = location.origin + "/play/?code=" + s.code, msg = document.getElementById("copied");
+          var done = function () { msg.textContent = "Join link copied: " + link; };
+          (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(done, function () { msg.textContent = "Copy this join link: " + link; });
+        };
         root.querySelectorAll("[data-okname],[data-noname]").forEach(function (b) { b.onclick = function () {
           b.disabled = true; act("/game/okname", { pid: b.getAttribute("data-okname") || b.getAttribute("data-noname"), ok: b.hasAttribute("data-okname") }); }; });
         document.getElementById("go").onclick = function () { act("/game/next").then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };
