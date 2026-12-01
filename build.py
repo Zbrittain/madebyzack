@@ -861,6 +861,11 @@ def build_games():
         json.dump(terms, fh, ensure_ascii=False, separators=(",", ":"))
     subs = {st["code"]: {"name": st["name"], "short": PLAIN.get(st["code"], st["name"]).split(":")[0], "url": sub_url(st["code"])} for t, st in SUBS}
     topics = [{"code": t["code"], "name": t["name"], "subs": [st["code"] for st in t["subtopics"] if st["code"] in bank]} for t in DATA["topics"]]
+    # Sample KS3 question sets (no pages yet): content/games/bank-ks3.json "_topics"
+    ks3 = json.load(open(os.path.join(ROOT, "content", "games", "bank-ks3.json"), encoding="utf-8")).get("_topics", [])
+    for t in ks3:
+        topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in bank]})
+        subs.update({c: {"name": n, "short": n, "url": ""} for c, n in t["subs"]})
     cfg = json.dumps({"api": AUTH.get("api", ""), "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "madebyzack.co.uk/play"})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'

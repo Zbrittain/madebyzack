@@ -1,180 +1,863 @@
 {
   "_about": "Draw the term keywords, one list per sub topic. Only terms you can actually draw. Each entry: [word, other accepted answers separated by |, drawing tip for the drawer, what it means (shown to everyone after the round)]. Drafts for Zack to check.",
   "1.1.1": [
-    ["CPU", "processor|central processing unit|cpus", "A square chip with little pins sticking out of every side.", "The Central Processing Unit fetches, decodes and executes instructions."],
-    ["clock", "system clock", "A clock face, with a pulse line going up and down beside it.", "Sends out a steady pulse. Each tick lets the CPU do the next step."],
-    ["fetch decode execute cycle", "fetch execute cycle|fde cycle|fetch decode execute", "Three boxes joined in a circle with arrows going round.", "The CPU repeats it over and over: get an instruction, work out what it means, then do it."],
-    ["bus", "buses|data bus|address bus", "Draw a real bus. Then wires joining the CPU to memory.", "A set of wires that carries data, addresses or control signals around the computer."],
-    ["register", "registers", "A tiny box with a number inside, sitting inside a chip.", "A very small, very fast store inside the CPU, such as the PC, MAR, MDR or accumulator."]
+    [
+      "CPU",
+      "processor|central processing unit|cpus",
+      "A square chip with little pins sticking out of every side.",
+      "The Central Processing Unit fetches, decodes and executes instructions."
+    ],
+    [
+      "clock",
+      "system clock",
+      "A clock face, with a pulse line going up and down beside it.",
+      "Sends out a steady pulse. Each tick lets the CPU do the next step."
+    ],
+    [
+      "fetch decode execute cycle",
+      "fetch execute cycle|fde cycle|fetch decode execute",
+      "Three boxes joined in a circle with arrows going round.",
+      "The CPU repeats it over and over: get an instruction, work out what it means, then do it."
+    ],
+    [
+      "bus",
+      "buses|data bus|address bus",
+      "Draw a real bus. Then wires joining the CPU to memory.",
+      "A set of wires that carries data, addresses or control signals around the computer."
+    ],
+    [
+      "register",
+      "registers",
+      "A tiny box with a number inside, sitting inside a chip.",
+      "A very small, very fast store inside the CPU, such as the PC, MAR, MDR or accumulator."
+    ]
   ],
   "1.1.2": [
-    ["clock speed", "clockspeed", "A clock with speed lines, like it's running fast.", "How many fetch decode execute cycles happen each second, measured in GHz."],
-    ["cache", "cache memory", "A tiny cupboard right next to a chip, full of things you use a lot.", "Small, very fast memory in the CPU for data and instructions used often."],
-    ["core", "cores|multi core|quad core|dual core", "An apple core. Or one chip split into 4 squares.", "A processing unit. More cores can do more instructions at the same time."]
+    [
+      "clock speed",
+      "clockspeed",
+      "A clock with speed lines, like it's running fast.",
+      "How many fetch decode execute cycles happen each second, measured in GHz."
+    ],
+    [
+      "cache",
+      "cache memory",
+      "A tiny cupboard right next to a chip, full of things you use a lot.",
+      "Small, very fast memory in the CPU for data and instructions used often."
+    ],
+    [
+      "core",
+      "cores|multi core|quad core|dual core",
+      "An apple core. Or one chip split into 4 squares.",
+      "A processing unit. More cores can do more instructions at the same time."
+    ]
   ],
   "1.1.3": [
-    ["embedded system", "embedded systems|embedded|embedded computer", "A washing machine or microwave with a tiny chip drawn inside it.", "A computer built into a bigger device to do one job, like a microwave or a car's engine control."],
-    ["washing machine", "washer", "A box with a round door and bubbles inside.", "An everyday device with an embedded system controlling it."],
-    ["traffic lights", "traffic light", "Red, amber and green lights in a tall box.", "Controlled by an embedded system that changes the lights in order."]
+    [
+      "embedded system",
+      "embedded systems|embedded|embedded computer",
+      "A washing machine or microwave with a tiny chip drawn inside it.",
+      "A computer built into a bigger device to do one job, like a microwave or a car's engine control."
+    ],
+    [
+      "washing machine",
+      "washer",
+      "A box with a round door and bubbles inside.",
+      "An everyday device with an embedded system controlling it."
+    ],
+    [
+      "traffic lights",
+      "traffic light",
+      "Red, amber and green lights in a tall box.",
+      "Controlled by an embedded system that changes the lights in order."
+    ]
   ],
   "1.2.1": [
-    ["RAM", "random access memory", "A ram (the animal with curly horns). Or a long memory stick.", "Random Access Memory: holds the programs and data in use. Volatile, so it is lost when the power goes off."],
-    ["ROM", "read only memory", "A chip with a padlock on it.", "Read Only Memory: holds the start-up instructions (BIOS). Non-volatile, so it keeps them with no power."],
-    ["virtual memory", "virtual ram", "A hard drive with an arrow to a full RAM stick.", "Part of secondary storage used as extra RAM when RAM is full. It is much slower."],
-    ["boot", "booting|boot up|bootup", "A boot! Then a computer turning on.", "Starting the computer. The start-up instructions in ROM load the operating system."]
+    [
+      "RAM",
+      "random access memory",
+      "A ram (the animal with curly horns). Or a long memory stick.",
+      "Random Access Memory: holds the programs and data in use. Volatile, so it is lost when the power goes off."
+    ],
+    [
+      "ROM",
+      "read only memory",
+      "A chip with a padlock on it.",
+      "Read Only Memory: holds the start-up instructions (BIOS). Non-volatile, so it keeps them with no power."
+    ],
+    [
+      "virtual memory",
+      "virtual ram",
+      "A hard drive with an arrow to a full RAM stick.",
+      "Part of secondary storage used as extra RAM when RAM is full. It is much slower."
+    ],
+    [
+      "boot",
+      "booting|boot up|bootup",
+      "A boot! Then a computer turning on.",
+      "Starting the computer. The start-up instructions in ROM load the operating system."
+    ]
   ],
   "1.2.2": [
-    ["hard disk", "hard drive|hdd|hard disk drive|magnetic storage", "A box with a spinning disc and an arm on top, like a record player.", "Magnetic storage: cheap and lots of space, but has moving parts."],
-    ["SSD", "solid state drive|solid state|flash storage", "A flat rectangle with chips on it and no moving parts.", "Solid state storage: fast, quiet and tough because it has no moving parts."],
-    ["USB stick", "usb|memory stick|flash drive|pen drive|usb drive", "A small stick with a metal plug on the end.", "Portable solid state (flash) storage."],
-    ["CD", "cd|dvd|optical disc|disc|disk|compact disc|blu-ray|bluray", "A shiny disc with a hole in the middle and a laser beam.", "Optical storage read by a laser. Cheap but easy to scratch."],
-    ["SD card", "memory card|sd|micro sd", "A small card with a cut corner, going into a camera.", "Small portable flash storage used in cameras and phones."]
+    [
+      "hard disk",
+      "hard drive|hdd|hard disk drive|magnetic storage",
+      "A box with a spinning disc and an arm on top, like a record player.",
+      "Magnetic storage: cheap and lots of space, but has moving parts."
+    ],
+    [
+      "SSD",
+      "solid state drive|solid state|flash storage",
+      "A flat rectangle with chips on it and no moving parts.",
+      "Solid state storage: fast, quiet and tough because it has no moving parts."
+    ],
+    [
+      "USB stick",
+      "usb|memory stick|flash drive|pen drive|usb drive",
+      "A small stick with a metal plug on the end.",
+      "Portable solid state (flash) storage."
+    ],
+    [
+      "CD",
+      "cd|dvd|optical disc|disc|disk|compact disc|blu-ray|bluray",
+      "A shiny disc with a hole in the middle and a laser beam.",
+      "Optical storage read by a laser. Cheap but easy to scratch."
+    ],
+    [
+      "SD card",
+      "memory card|sd|micro sd",
+      "A small card with a cut corner, going into a camera.",
+      "Small portable flash storage used in cameras and phones."
+    ]
   ],
   "1.2.3": [
-    ["bit", "bits|binary digit", "A single 0 or 1 in a tiny box.", "A single binary digit, 0 or 1. The smallest unit of data."],
-    ["nibble", "nibbles", "Someone taking a small bite, then 4 boxes.", "4 bits."],
-    ["byte", "bytes|bite", "A big bite out of a sandwich, then 8 boxes.", "8 bits."]
+    [
+      "bit",
+      "bits|binary digit",
+      "A single 0 or 1 in a tiny box.",
+      "A single binary digit, 0 or 1. The smallest unit of data."
+    ],
+    [
+      "nibble",
+      "nibbles",
+      "Someone taking a small bite, then 4 boxes.",
+      "4 bits."
+    ],
+    [
+      "byte",
+      "bytes|bite",
+      "A big bite out of a sandwich, then 8 boxes.",
+      "8 bits."
+    ]
   ],
   "1.2.4": [
-    ["binary", "base 2|binary number", "Lots of 0s and 1s, like rain on a screen.", "Base 2. Computers store everything as 0s and 1s."],
-    ["pixel", "pixels", "A grid of squares. Colour some in to make a smiley face.", "The smallest dot of colour in a bitmap image."],
-    ["overflow", "overflow error", "A glass of water spilling over the top.", "When a result needs more bits than there are, so the extra bit is lost."],
-    ["sound wave", "soundwave|wave|analogue sound", "A wavy line coming out of a speaker.", "Analogue sound, which is sampled to store it in binary."],
-    ["sample", "sampling|sample rate|sampling rate", "A wavy line with dots placed along it at steady gaps.", "Measuring the height of a sound wave at set times. Sample rate is how many times a second."],
-    ["binary shift", "shift|logical shift|left shift|right shift", "A row of 0s and 1s with arrows showing them all sliding left.", "Moving bits left (multiplies) or right (divides) by powers of 2."]
+    [
+      "binary",
+      "base 2|binary number",
+      "Lots of 0s and 1s, like rain on a screen.",
+      "Base 2. Computers store everything as 0s and 1s."
+    ],
+    [
+      "pixel",
+      "pixels",
+      "A grid of squares. Colour some in to make a smiley face.",
+      "The smallest dot of colour in a bitmap image."
+    ],
+    [
+      "overflow",
+      "overflow error",
+      "A glass of water spilling over the top.",
+      "When a result needs more bits than there are, so the extra bit is lost."
+    ],
+    [
+      "sound wave",
+      "soundwave|wave|analogue sound",
+      "A wavy line coming out of a speaker.",
+      "Analogue sound, which is sampled to store it in binary."
+    ],
+    [
+      "sample",
+      "sampling|sample rate|sampling rate",
+      "A wavy line with dots placed along it at steady gaps.",
+      "Measuring the height of a sound wave at set times. Sample rate is how many times a second."
+    ],
+    [
+      "binary shift",
+      "shift|logical shift|left shift|right shift",
+      "A row of 0s and 1s with arrows showing them all sliding left.",
+      "Moving bits left (multiplies) or right (divides) by powers of 2."
+    ]
   ],
   "1.2.5": [
-    ["compression", "compress|compressed|file compression", "A big box being squashed into a small box.", "Making a file smaller so it uses less storage and sends faster."],
-    ["zip file", "zip|zipped file|zip folder", "A folder with a zip (like on a jacket) down the middle.", "A compressed file. Lossless, so nothing is lost when it is unzipped."]
+    [
+      "compression",
+      "compress|compressed|file compression",
+      "A big box being squashed into a small box.",
+      "Making a file smaller so it uses less storage and sends faster."
+    ],
+    [
+      "zip file",
+      "zip|zipped file|zip folder",
+      "A folder with a zip (like on a jacket) down the middle.",
+      "A compressed file. Lossless, so nothing is lost when it is unzipped."
+    ]
   ],
   "1.3.1": [
-    ["router", "routers|wireless router", "A box with antennas and arrows going to other networks.", "Sends data packets between networks, such as your home and the internet."],
-    ["switch", "network switch|switches", "A box with lots of cables plugged into it, each going to a computer.", "Connects devices on a LAN and sends each frame only to the device it is for."],
-    ["server", "servers|web server|file server", "A tall cabinet with blinking lights, with laptops asking it for things.", "A computer that provides a service, like files or web pages, to clients."],
-    ["star topology", "star|star network", "One box in the middle with lines going out to computers, like a star.", "Every device connects to one central switch. If one cable breaks, only that device is affected."],
-    ["mesh topology", "mesh|mesh network", "Computers with lines joining every one to every other one.", "Devices connect to each other, so data has many routes. If one link fails, it goes another way."],
-    ["cloud", "the cloud|cloud storage|cloud computing", "A fluffy cloud with files and computers inside it.", "Storage or services on remote servers that you reach over the internet."],
-    ["LAN", "local area network", "A few computers joined together inside one building.", "Local Area Network: covers a small area like a school, using its own cables."],
-    ["WAN", "wide area network|internet", "A globe with computers in different countries joined by lines.", "Wide Area Network: covers a large area, often using cables owned by others. The internet is the biggest."]
+    [
+      "router",
+      "routers|wireless router",
+      "A box with antennas and arrows going to other networks.",
+      "Sends data packets between networks, such as your home and the internet."
+    ],
+    [
+      "switch",
+      "network switch|switches",
+      "A box with lots of cables plugged into it, each going to a computer.",
+      "Connects devices on a LAN and sends each frame only to the device it is for."
+    ],
+    [
+      "server",
+      "servers|web server|file server",
+      "A tall cabinet with blinking lights, with laptops asking it for things.",
+      "A computer that provides a service, like files or web pages, to clients."
+    ],
+    [
+      "star topology",
+      "star|star network",
+      "One box in the middle with lines going out to computers, like a star.",
+      "Every device connects to one central switch. If one cable breaks, only that device is affected."
+    ],
+    [
+      "mesh topology",
+      "mesh|mesh network",
+      "Computers with lines joining every one to every other one.",
+      "Devices connect to each other, so data has many routes. If one link fails, it goes another way."
+    ],
+    [
+      "cloud",
+      "the cloud|cloud storage|cloud computing",
+      "A fluffy cloud with files and computers inside it.",
+      "Storage or services on remote servers that you reach over the internet."
+    ],
+    [
+      "LAN",
+      "local area network",
+      "A few computers joined together inside one building.",
+      "Local Area Network: covers a small area like a school, using its own cables."
+    ],
+    [
+      "WAN",
+      "wide area network|internet",
+      "A globe with computers in different countries joined by lines.",
+      "Wide Area Network: covers a large area, often using cables owned by others. The internet is the biggest."
+    ]
   ],
   "1.3.2": [
-    ["wifi", "wi-fi|wireless|wlan", "A laptop with the curved wifi signal lines above it.", "Wireless networking using radio waves."],
-    ["Bluetooth", "bluetooth|blue tooth", "A blue tooth! Then headphones and a phone.", "Short range wireless for connecting nearby devices, like headphones."],
-    ["encryption", "encrypt|encrypted|encryption key", "A letter going into a box with a lock and coming out as squiggles.", "Scrambling data with a key so only someone with the key can read it."],
-    ["packet", "packets|data packet|packet switching", "An envelope split into numbered pieces, each going a different way.", "A small piece of a file sent across a network, with a header and the data."],
-    ["layers", "layer|protocol layers|tcp/ip layers|tcpip", "A cake with 4 layers.", "Networking is split into layers. Each does one job and only talks to the layer above or below."],
-    ["email", "e-mail|emails|smtp", "An envelope with an @ sign.", "Sent with the SMTP protocol and collected with IMAP or POP."]
+    [
+      "wifi",
+      "wi-fi|wireless|wlan",
+      "A laptop with the curved wifi signal lines above it.",
+      "Wireless networking using radio waves."
+    ],
+    [
+      "Bluetooth",
+      "bluetooth|blue tooth",
+      "A blue tooth! Then headphones and a phone.",
+      "Short range wireless for connecting nearby devices, like headphones."
+    ],
+    [
+      "encryption",
+      "encrypt|encrypted|encryption key",
+      "A letter going into a box with a lock and coming out as squiggles.",
+      "Scrambling data with a key so only someone with the key can read it."
+    ],
+    [
+      "packet",
+      "packets|data packet|packet switching",
+      "An envelope split into numbered pieces, each going a different way.",
+      "A small piece of a file sent across a network, with a header and the data."
+    ],
+    [
+      "layers",
+      "layer|protocol layers|tcp/ip layers|tcpip",
+      "A cake with 4 layers.",
+      "Networking is split into layers. Each does one job and only talks to the layer above or below."
+    ],
+    [
+      "email",
+      "e-mail|emails|smtp",
+      "An envelope with an @ sign.",
+      "Sent with the SMTP protocol and collected with IMAP or POP."
+    ]
   ],
   "1.4.1": [
-    ["virus", "computer virus|viruses", "A spiky germ on a computer screen, copying itself into files.", "Malware that attaches to a file and spreads when the file is run."],
-    ["worm", "worms|computer worm", "A worm wriggling from one computer to the next along a cable.", "Malware that copies itself across a network on its own, with no file needed."],
-    ["trojan", "trojan horse|trojans", "A big wooden horse with a laptop inside.", "Malware hidden inside software that looks useful."],
-    ["phishing", "phishing email|fishing", "A fishing hook with an email on it.", "A fake message that tricks people into giving away passwords or bank details."],
-    ["spyware", "spy ware|keylogger", "A spy with sunglasses watching someone type.", "Malware that secretly records what you do, such as the keys you press."],
-    ["ransomware", "ransom", "A locked computer with a money bag beside it.", "Malware that locks your files and demands payment to unlock them."],
-    ["brute force attack", "brute force|brute-force", "A big hammer smashing a padlock.", "Trying every possible password until one works."],
-    ["shoulder surfing", "shouldersurfing", "Someone peeking over a person's shoulder at a cash machine.", "Watching someone enter a PIN or password to steal it."],
-    ["SQL injection", "sql|sqli|sql attack", "A syringe injecting code into a database (a cylinder).", "Typing SQL code into an input box to get at or change a database."],
-    ["hacker", "hackers|hacking|cyber criminal", "Someone in a hoodie at a laptop.", "Someone who gets into computer systems without permission."]
+    [
+      "virus",
+      "computer virus|viruses",
+      "A spiky germ on a computer screen, copying itself into files.",
+      "Malware that attaches to a file and spreads when the file is run."
+    ],
+    [
+      "worm",
+      "worms|computer worm",
+      "A worm wriggling from one computer to the next along a cable.",
+      "Malware that copies itself across a network on its own, with no file needed."
+    ],
+    [
+      "trojan",
+      "trojan horse|trojans",
+      "A big wooden horse with a laptop inside.",
+      "Malware hidden inside software that looks useful."
+    ],
+    [
+      "phishing",
+      "phishing email|fishing",
+      "A fishing hook with an email on it.",
+      "A fake message that tricks people into giving away passwords or bank details."
+    ],
+    [
+      "spyware",
+      "spy ware|keylogger",
+      "A spy with sunglasses watching someone type.",
+      "Malware that secretly records what you do, such as the keys you press."
+    ],
+    [
+      "ransomware",
+      "ransom",
+      "A locked computer with a money bag beside it.",
+      "Malware that locks your files and demands payment to unlock them."
+    ],
+    [
+      "brute force attack",
+      "brute force|brute-force",
+      "A big hammer smashing a padlock.",
+      "Trying every possible password until one works."
+    ],
+    [
+      "shoulder surfing",
+      "shouldersurfing",
+      "Someone peeking over a person's shoulder at a cash machine.",
+      "Watching someone enter a PIN or password to steal it."
+    ],
+    [
+      "SQL injection",
+      "sql|sqli|sql attack",
+      "A syringe injecting code into a database (a cylinder).",
+      "Typing SQL code into an input box to get at or change a database."
+    ],
+    [
+      "hacker",
+      "hackers|hacking|cyber criminal",
+      "Someone in a hoodie at a laptop.",
+      "Someone who gets into computer systems without permission."
+    ]
   ],
   "1.4.2": [
-    ["firewall", "firewalls|fire wall", "A brick wall with flames, stopping arrows from the internet.", "Checks data coming in and out of a network and blocks anything not allowed."],
-    ["password", "passwords|strong password", "A login box with stars where the password goes.", "A secret used to prove who you are. Strong ones are long and mixed."],
-    ["anti-malware", "antivirus|anti virus|anti malware|antimalware", "A shield in front of a computer, with a squashed bug.", "Software that finds and removes malware."],
-    ["physical security", "locks|cctv|lock", "A locked door with a camera above it.", "Stopping people getting to the hardware, with locks, cameras and guards."],
-    ["penetration testing", "pen testing|pentesting|pen test", "A person in a 'good guy' hat trying to break into a computer.", "Hiring experts to attack your own system to find weak spots before criminals do."]
+    [
+      "firewall",
+      "firewalls|fire wall",
+      "A brick wall with flames, stopping arrows from the internet.",
+      "Checks data coming in and out of a network and blocks anything not allowed."
+    ],
+    [
+      "password",
+      "passwords|strong password",
+      "A login box with stars where the password goes.",
+      "A secret used to prove who you are. Strong ones are long and mixed."
+    ],
+    [
+      "anti-malware",
+      "antivirus|anti virus|anti malware|antimalware",
+      "A shield in front of a computer, with a squashed bug.",
+      "Software that finds and removes malware."
+    ],
+    [
+      "physical security",
+      "locks|cctv|lock",
+      "A locked door with a camera above it.",
+      "Stopping people getting to the hardware, with locks, cameras and guards."
+    ],
+    [
+      "penetration testing",
+      "pen testing|pentesting|pen test",
+      "A person in a 'good guy' hat trying to break into a computer.",
+      "Hiring experts to attack your own system to find weak spots before criminals do."
+    ]
   ],
   "1.5.1": [
-    ["GUI", "graphical user interface|user interface|windows", "A screen with windows, icons and a mouse pointer.", "Graphical User Interface: windows, icons, menus and a pointer."],
-    ["multitasking", "multi-tasking|multi tasking", "A person juggling lots of programs.", "The operating system lets several programs run at once by sharing the CPU and memory."],
-    ["device driver", "driver|drivers|device drivers", "A person in a car driving a printer.", "Software that lets the operating system talk to a piece of hardware."],
-    ["file management", "folders|folder|file manager", "Folders inside folders, like a family tree.", "The operating system organises files into folders and lets you move, copy and delete them."],
-    ["user management", "user accounts|user account|logins", "Several people, each with their own key to the computer.", "The operating system gives each user an account, a password and access rights."]
+    [
+      "GUI",
+      "graphical user interface|user interface|windows",
+      "A screen with windows, icons and a mouse pointer.",
+      "Graphical User Interface: windows, icons, menus and a pointer."
+    ],
+    [
+      "multitasking",
+      "multi-tasking|multi tasking",
+      "A person juggling lots of programs.",
+      "The operating system lets several programs run at once by sharing the CPU and memory."
+    ],
+    [
+      "device driver",
+      "driver|drivers|device drivers",
+      "A person in a car driving a printer.",
+      "Software that lets the operating system talk to a piece of hardware."
+    ],
+    [
+      "file management",
+      "folders|folder|file manager",
+      "Folders inside folders, like a family tree.",
+      "The operating system organises files into folders and lets you move, copy and delete them."
+    ],
+    [
+      "user management",
+      "user accounts|user account|logins",
+      "Several people, each with their own key to the computer.",
+      "The operating system gives each user an account, a password and access rights."
+    ]
   ],
   "1.5.2": [
-    ["defragmentation", "defrag|defragment|defragmenting", "Jigsaw pieces scattered around, then put back in a row.", "Moves the parts of files on a hard disk back together so they load faster."],
-    ["backup", "back up|backups|full backup|incremental backup", "Files with an arrow to a second copy in a safe.", "A copy of data kept somewhere else, in case the original is lost."],
-    ["utility software", "utility|utilities|utility program", "A toolbox with a spanner and screwdriver, next to a computer.", "Small programs that look after the computer, like compression, defrag and encryption."]
+    [
+      "defragmentation",
+      "defrag|defragment|defragmenting",
+      "Jigsaw pieces scattered around, then put back in a row.",
+      "Moves the parts of files on a hard disk back together so they load faster."
+    ],
+    [
+      "backup",
+      "back up|backups|full backup|incremental backup",
+      "Files with an arrow to a second copy in a safe.",
+      "A copy of data kept somewhere else, in case the original is lost."
+    ],
+    [
+      "utility software",
+      "utility|utilities|utility program",
+      "A toolbox with a spanner and screwdriver, next to a computer.",
+      "Small programs that look after the computer, like compression, defrag and encryption."
+    ]
   ],
   "1.6.1": [
-    ["e-waste", "ewaste|electronic waste|e waste", "A pile of old phones and laptops in a bin.", "Thrown away electronics. They contain toxic and precious materials."],
-    ["digital divide", "the digital divide", "A big gap, with people with laptops on one side and none on the other.", "The gap between people who have good access to technology and people who don't."],
-    ["copyright", "copyright law|copyright designs and patents act", "A big C in a circle on a book.", "The law that protects people's work, like music, films and software, from being copied."],
-    ["privacy", "data privacy|personal data", "Curtains closed over a window, or a person hiding their screen.", "Keeping personal data safe. The Data Protection Act controls how it is used."],
-    ["open source", "open source software|opensource", "An open box with code spilling out and people adding to it.", "Software whose source code anyone can see and change, often free."],
-    ["carbon footprint", "footprint|carbon", "A big footprint made of smoke, next to a data centre.", "The greenhouse gases made by making and running technology."],
-    ["recycling", "recycle|recycled", "The three arrows in a triangle, around a phone.", "Reusing the materials from old devices instead of throwing them away."]
+    [
+      "e-waste",
+      "ewaste|electronic waste|e waste",
+      "A pile of old phones and laptops in a bin.",
+      "Thrown away electronics. They contain toxic and precious materials."
+    ],
+    [
+      "digital divide",
+      "the digital divide",
+      "A big gap, with people with laptops on one side and none on the other.",
+      "The gap between people who have good access to technology and people who don't."
+    ],
+    [
+      "copyright",
+      "copyright law|copyright designs and patents act",
+      "A big C in a circle on a book.",
+      "The law that protects people's work, like music, films and software, from being copied."
+    ],
+    [
+      "privacy",
+      "data privacy|personal data",
+      "Curtains closed over a window, or a person hiding their screen.",
+      "Keeping personal data safe. The Data Protection Act controls how it is used."
+    ],
+    [
+      "open source",
+      "open source software|opensource",
+      "An open box with code spilling out and people adding to it.",
+      "Software whose source code anyone can see and change, often free."
+    ],
+    [
+      "carbon footprint",
+      "footprint|carbon",
+      "A big footprint made of smoke, next to a data centre.",
+      "The greenhouse gases made by making and running technology."
+    ],
+    [
+      "recycling",
+      "recycle|recycled",
+      "The three arrows in a triangle, around a phone.",
+      "Reusing the materials from old devices instead of throwing them away."
+    ]
   ],
   "2.1.1": [
-    ["abstraction", "abstract", "A real messy town, then a simple map of it with just lines and dots.", "Removing unnecessary detail to focus on what matters, like a tube map."],
-    ["decomposition", "decompose|decomposing", "One big box broken into smaller boxes.", "Breaking a big problem into smaller problems that are easier to solve."],
-    ["algorithm", "algorithms", "A list of numbered steps, like a recipe.", "A set of steps to solve a problem."]
+    [
+      "abstraction",
+      "abstract",
+      "A real messy town, then a simple map of it with just lines and dots.",
+      "Removing unnecessary detail to focus on what matters, like a tube map."
+    ],
+    [
+      "decomposition",
+      "decompose|decomposing",
+      "One big box broken into smaller boxes.",
+      "Breaking a big problem into smaller problems that are easier to solve."
+    ],
+    [
+      "algorithm",
+      "algorithms",
+      "A list of numbered steps, like a recipe.",
+      "A set of steps to solve a problem."
+    ]
   ],
   "2.1.2": [
-    ["flowchart", "flow chart|flow diagram", "An oval, then a box, then a diamond with two arrows coming out.", "A diagram of an algorithm using set shapes joined by arrows."],
-    ["trace table", "tracetable|trace", "A table with column headings and numbers filled in row by row.", "A table used to follow an algorithm step by step and check the values of variables."],
-    ["structure diagram", "structure chart|hierarchy chart|top down design", "One box at the top with lines down to smaller boxes, like a family tree.", "Shows a problem broken down into smaller parts."],
-    ["decision", "decision box|condition", "A diamond with YES and NO arrows coming out.", "The diamond in a flowchart, where the path splits depending on a condition."]
+    [
+      "flowchart",
+      "flow chart|flow diagram",
+      "An oval, then a box, then a diamond with two arrows coming out.",
+      "A diagram of an algorithm using set shapes joined by arrows."
+    ],
+    [
+      "trace table",
+      "tracetable|trace",
+      "A table with column headings and numbers filled in row by row.",
+      "A table used to follow an algorithm step by step and check the values of variables."
+    ],
+    [
+      "structure diagram",
+      "structure chart|hierarchy chart|top down design",
+      "One box at the top with lines down to smaller boxes, like a family tree.",
+      "Shows a problem broken down into smaller parts."
+    ],
+    [
+      "decision",
+      "decision box|condition",
+      "A diamond with YES and NO arrows coming out.",
+      "The diamond in a flowchart, where the path splits depending on a condition."
+    ]
   ],
   "2.1.3": [
-    ["bubble sort", "bubblesort", "Bubbles with numbers in, swapping places in a row.", "Compares each pair next to each other and swaps them if they are in the wrong order. Repeats until no swaps."],
-    ["merge sort", "mergesort", "A list split in half again and again, then joined back together in order.", "Splits the list into single items, then merges them back together in order."],
-    ["insertion sort", "insertionsort", "Playing cards, with one card being slotted into the right place.", "Takes each item in turn and inserts it into the right place in the sorted part."],
-    ["linear search", "linear|sequential search", "A magnifying glass moving along a row of boxes, one at a time.", "Checks every item in order until it finds the one it wants. Works on unsorted lists."],
-    ["binary search", "binary chop", "A row of boxes cut in half, then half again.", "Checks the middle item of a sorted list and throws away the half it can't be in. Repeats."]
+    [
+      "bubble sort",
+      "bubblesort",
+      "Bubbles with numbers in, swapping places in a row.",
+      "Compares each pair next to each other and swaps them if they are in the wrong order. Repeats until no swaps."
+    ],
+    [
+      "merge sort",
+      "mergesort",
+      "A list split in half again and again, then joined back together in order.",
+      "Splits the list into single items, then merges them back together in order."
+    ],
+    [
+      "insertion sort",
+      "insertionsort",
+      "Playing cards, with one card being slotted into the right place.",
+      "Takes each item in turn and inserts it into the right place in the sorted part."
+    ],
+    [
+      "linear search",
+      "linear|sequential search",
+      "A magnifying glass moving along a row of boxes, one at a time.",
+      "Checks every item in order until it finds the one it wants. Works on unsorted lists."
+    ],
+    [
+      "binary search",
+      "binary chop",
+      "A row of boxes cut in half, then half again.",
+      "Checks the middle item of a sorted list and throws away the half it can't be in. Repeats."
+    ]
   ],
   "2.2.1": [
-    ["variable", "variables", "A box with a label on it and a number inside.", "A named place in memory that holds a value that can change."],
-    ["constant", "constants", "A box with a padlock on it and a number inside.", "A named value that can't change while the program runs, like PI."],
-    ["iteration", "loop|loops|repetition|for loop|while loop", "An arrow going round and round in a circle.", "Repeating code, using a for loop (count) or a while loop (condition)."],
-    ["selection", "if statement|if|branching|if else", "A path that splits into two at a fork in the road.", "Choosing which code to run depending on a condition, using IF."],
-    ["sequence", "sequencing", "Steps 1, 2, 3 in boxes going down with arrows.", "Running instructions one after another in order."]
+    [
+      "variable",
+      "variables",
+      "A box with a label on it and a number inside.",
+      "A named place in memory that holds a value that can change."
+    ],
+    [
+      "constant",
+      "constants",
+      "A box with a padlock on it and a number inside.",
+      "A named value that can't change while the program runs, like PI."
+    ],
+    [
+      "iteration",
+      "loop|loops|repetition|for loop|while loop",
+      "An arrow going round and round in a circle.",
+      "Repeating code, using a for loop (count) or a while loop (condition)."
+    ],
+    [
+      "selection",
+      "if statement|if|branching|if else",
+      "A path that splits into two at a fork in the road.",
+      "Choosing which code to run depending on a condition, using IF."
+    ],
+    [
+      "sequence",
+      "sequencing",
+      "Steps 1, 2, 3 in boxes going down with arrows.",
+      "Running instructions one after another in order."
+    ]
   ],
   "2.2.2": [
-    ["string", "strings|str", "A piece of string with letters threaded on it like beads.", "A data type for text: letters, numbers and symbols in quotes."],
-    ["Boolean", "boolean|bool", "A light switch: on and off.", "A data type with only two values: True or False."],
-    ["real", "float|floats|real number|decimal", "A float in a swimming pool, with 3.14 on it.", "A data type for numbers with a decimal point, like 2.5. Also called float."],
-    ["integer", "int|integers|whole number", "Whole numbers on blocks: 1, 2, 3, with no dots.", "A data type for whole numbers."],
-    ["casting", "cast|type casting|typecasting|type conversion", "A fishing rod casting a line. Or an arm in a plaster cast.", "Changing data from one type to another, like str(5) or int(\"7\")."]
+    [
+      "string",
+      "strings|str",
+      "A piece of string with letters threaded on it like beads.",
+      "A data type for text: letters, numbers and symbols in quotes."
+    ],
+    [
+      "Boolean",
+      "boolean|bool",
+      "A light switch: on and off.",
+      "A data type with only two values: True or False."
+    ],
+    [
+      "real",
+      "float|floats|real number|decimal",
+      "A float in a swimming pool, with 3.14 on it.",
+      "A data type for numbers with a decimal point, like 2.5. Also called float."
+    ],
+    [
+      "integer",
+      "int|integers|whole number",
+      "Whole numbers on blocks: 1, 2, 3, with no dots.",
+      "A data type for whole numbers."
+    ],
+    [
+      "casting",
+      "cast|type casting|typecasting|type conversion",
+      "A fishing rod casting a line. Or an arm in a plaster cast.",
+      "Changing data from one type to another, like str(5) or int(\"7\")."
+    ]
   ],
   "2.2.3": [
-    ["array", "arrays|list|1d array", "A row of boxes, each with a number underneath (0, 1, 2...).", "A data structure holding many items of the same type under one name, each with an index."],
-    ["2D array", "2d array|two dimensional array|2 dimensional array|2d", "A grid of boxes, like a spreadsheet.", "An array with rows and columns, like a table."],
-    ["random number", "random|random numbers|random integer", "A dice, with a question mark.", "A number the program picks by chance, like random.randint(1, 6)."],
-    ["database", "databases", "A cylinder (like a tin can), with a table inside.", "Stores records in tables. Searched with SQL."],
-    ["record", "records", "One row of a table highlighted.", "All the data about one thing, such as one student, in a table."],
-    ["function", "functions|subroutine|subprogram|procedure", "A machine: something goes in one side and an answer comes out the other.", "A subroutine that returns a value. A procedure doesn't return one."]
+    [
+      "array",
+      "arrays|list|1d array",
+      "A row of boxes, each with a number underneath (0, 1, 2...).",
+      "A data structure holding many items of the same type under one name, each with an index."
+    ],
+    [
+      "2D array",
+      "2d array|two dimensional array|2 dimensional array|2d",
+      "A grid of boxes, like a spreadsheet.",
+      "An array with rows and columns, like a table."
+    ],
+    [
+      "random number",
+      "random|random numbers|random integer",
+      "A dice, with a question mark.",
+      "A number the program picks by chance, like random.randint(1, 6)."
+    ],
+    [
+      "database",
+      "databases",
+      "A cylinder (like a tin can), with a table inside.",
+      "Stores records in tables. Searched with SQL."
+    ],
+    [
+      "record",
+      "records",
+      "One row of a table highlighted.",
+      "All the data about one thing, such as one student, in a table."
+    ],
+    [
+      "function",
+      "functions|subroutine|subprogram|procedure",
+      "A machine: something goes in one side and an answer comes out the other.",
+      "A subroutine that returns a value. A procedure doesn't return one."
+    ]
   ],
   "2.3.1": [
-    ["validation", "validate|validation check|range check|presence check", "A form with a green tick next to one box and a red cross by another.", "Checking input is sensible and allowed, like a range or length check."],
-    ["authentication", "authenticate|login|log in", "A person showing an ID card to a computer with a padlock.", "Checking who a user is, usually with a username and password."],
-    ["input sanitisation", "sanitisation|sanitization|input sanitization|sanitise", "Soap and bubbles cleaning text going into a box.", "Cleaning up input, such as removing symbols, so it can't harm the program."],
-    ["comments", "comment|commenting", "Code with little speech bubbles beside it.", "Notes in code for humans, ignored by the computer. They make code easier to maintain."],
-    ["indentation", "indent|indents|indenting", "Lines of text, some pushed in to the right.", "Spaces at the start of lines to show which code belongs inside a loop or IF."]
+    [
+      "validation",
+      "validate|validation check|range check|presence check",
+      "A form with a green tick next to one box and a red cross by another.",
+      "Checking input is sensible and allowed, like a range or length check."
+    ],
+    [
+      "authentication",
+      "authenticate|login|log in",
+      "A person showing an ID card to a computer with a padlock.",
+      "Checking who a user is, usually with a username and password."
+    ],
+    [
+      "input sanitisation",
+      "sanitisation|sanitization|input sanitization|sanitise",
+      "Soap and bubbles cleaning text going into a box.",
+      "Cleaning up input, such as removing symbols, so it can't harm the program."
+    ],
+    [
+      "comments",
+      "comment|commenting",
+      "Code with little speech bubbles beside it.",
+      "Notes in code for humans, ignored by the computer. They make code easier to maintain."
+    ],
+    [
+      "indentation",
+      "indent|indents|indenting",
+      "Lines of text, some pushed in to the right.",
+      "Spaces at the start of lines to show which code belongs inside a loop or IF."
+    ]
   ],
   "2.3.2": [
-    ["bug", "bugs", "An insect sitting on lines of code.", "A mistake in a program that makes it go wrong."],
-    ["syntax error", "syntax|syntax errors", "A line of code with a red squiggly underline and a missing bracket.", "Breaking the rules of the language, like a missing bracket. The program won't run."],
-    ["logic error", "logic|logic errors|logical error", "A sat nav sending a car the wrong way.", "The program runs but gives the wrong result."],
-    ["test data", "normal data|boundary data|erroneous data|invalid data", "A form with 3 numbers going in: one normal, one on the edge, one silly.", "Data chosen to test a program: normal, boundary, invalid and erroneous."],
-    ["test plan", "testing|test table", "A clipboard with a table of ticks and crosses.", "A list of tests, the data to use and what should happen."]
+    [
+      "bug",
+      "bugs",
+      "An insect sitting on lines of code.",
+      "A mistake in a program that makes it go wrong."
+    ],
+    [
+      "syntax error",
+      "syntax|syntax errors",
+      "A line of code with a red squiggly underline and a missing bracket.",
+      "Breaking the rules of the language, like a missing bracket. The program won't run."
+    ],
+    [
+      "logic error",
+      "logic|logic errors|logical error",
+      "A sat nav sending a car the wrong way.",
+      "The program runs but gives the wrong result."
+    ],
+    [
+      "test data",
+      "normal data|boundary data|erroneous data|invalid data",
+      "A form with 3 numbers going in: one normal, one on the edge, one silly.",
+      "Data chosen to test a program: normal, boundary, invalid and erroneous."
+    ],
+    [
+      "test plan",
+      "testing|test table",
+      "A clipboard with a table of ticks and crosses.",
+      "A list of tests, the data to use and what should happen."
+    ]
   ],
   "2.4.1": [
-    ["AND gate", "and|and gate", "A shape like a capital D with two lines in and one out.", "Outputs 1 only if both inputs are 1."],
-    ["OR gate", "or|or gate", "A curved shield shape with two lines in and one out.", "Outputs 1 if either input is 1."],
-    ["NOT gate", "not|not gate|inverter", "A triangle with a small circle on the point.", "Flips the input: 1 becomes 0 and 0 becomes 1."],
-    ["truth table", "truth tables", "A grid of 0s and 1s with columns A, B and Q.", "Shows the output of a logic circuit for every possible input."]
+    [
+      "AND gate",
+      "and|and gate",
+      "A shape like a capital D with two lines in and one out.",
+      "Outputs 1 only if both inputs are 1."
+    ],
+    [
+      "OR gate",
+      "or|or gate",
+      "A curved shield shape with two lines in and one out.",
+      "Outputs 1 if either input is 1."
+    ],
+    [
+      "NOT gate",
+      "not|not gate|inverter",
+      "A triangle with a small circle on the point.",
+      "Flips the input: 1 becomes 0 and 0 becomes 1."
+    ],
+    [
+      "truth table",
+      "truth tables",
+      "A grid of 0s and 1s with columns A, B and Q.",
+      "Shows the output of a logic circuit for every possible input."
+    ]
   ],
   "2.5.1": [
-    ["compiler", "compilers|compile|compiling", "A whole book of code going into a machine and coming out as one .exe file.", "Translates all the code at once into machine code before it runs."],
-    ["interpreter", "interpreters|interpret", "A person translating one line at a time between two people.", "Translates and runs code one line at a time, stopping at the first error."],
-    ["machine code", "binary code|machine language|low level language", "Rows of 0s and 1s going straight into a chip.", "Instructions in binary that the CPU can run directly."],
-    ["translator", "translators", "Two speech bubbles in different languages with an arrow between.", "Turns code into machine code. Compilers, interpreters and assemblers are translators."]
+    [
+      "compiler",
+      "compilers|compile|compiling",
+      "A whole book of code going into a machine and coming out as one .exe file.",
+      "Translates all the code at once into machine code before it runs."
+    ],
+    [
+      "interpreter",
+      "interpreters|interpret",
+      "A person translating one line at a time between two people.",
+      "Translates and runs code one line at a time, stopping at the first error."
+    ],
+    [
+      "machine code",
+      "binary code|machine language|low level language",
+      "Rows of 0s and 1s going straight into a chip.",
+      "Instructions in binary that the CPU can run directly."
+    ],
+    [
+      "translator",
+      "translators",
+      "Two speech bubbles in different languages with an arrow between.",
+      "Turns code into machine code. Compilers, interpreters and assemblers are translators."
+    ]
   ],
   "2.5.2": [
-    ["IDE", "integrated development environment", "A window with code, a run button and an error box at the bottom.", "Integrated Development Environment: a program with tools for writing and testing code."],
-    ["debugger", "debugging|debug|debugging tools", "A net catching a bug.", "Lets you step through code and watch variables to find errors."],
-    ["breakpoint", "breakpoints|break point", "A red stop sign next to a line of code.", "A point where the program pauses so you can check the values of variables."],
-    ["run button", "run|play button|execute", "A green triangle, like a play button.", "Runs the program inside the IDE, often with a run-time environment."]
+    [
+      "IDE",
+      "integrated development environment",
+      "A window with code, a run button and an error box at the bottom.",
+      "Integrated Development Environment: a program with tools for writing and testing code."
+    ],
+    [
+      "debugger",
+      "debugging|debug|debugging tools",
+      "A net catching a bug.",
+      "Lets you step through code and watch variables to find errors."
+    ],
+    [
+      "breakpoint",
+      "breakpoints|break point",
+      "A red stop sign next to a line of code.",
+      "A point where the program pauses so you can check the values of variables."
+    ],
+    [
+      "run button",
+      "run|play button|execute",
+      "A green triangle, like a play button.",
+      "Runs the program inside the IDE, often with a run-time environment."
+    ]
+  ],
+  "KS3.1": [
+    [
+      "bitmap",
+      "bitmap image|raster|raster image",
+      "A grid of squares with some coloured in.",
+      "An image made of a grid of pixels."
+    ],
+    [
+      "vector",
+      "vector image|vector graphic|vectors",
+      "A circle, a square and a line, all smooth.",
+      "An image made of shapes, lines and curves, which stays sharp at any size."
+    ],
+    [
+      "pixel",
+      "pixels",
+      "One tiny square in a big grid.",
+      "The smallest dot of colour in a bitmap image."
+    ]
+  ],
+  "KS3.2": [
+    [
+      "keyboard",
+      "keyboards",
+      "Rows of little square keys.",
+      "An input device for typing."
+    ],
+    [
+      "mouse",
+      "mice|computer mouse",
+      "A computer mouse with its cable tail.",
+      "An input device for pointing and clicking."
+    ],
+    [
+      "printer",
+      "printers",
+      "A box with paper coming out.",
+      "An output device that puts things onto paper."
+    ],
+    [
+      "speaker",
+      "speakers|headphones",
+      "A speaker with sound waves coming out.",
+      "An output device for sound."
+    ],
+    [
+      "microphone",
+      "mic|microphones",
+      "A microphone on a stand.",
+      "An input device for sound."
+    ],
+    [
+      "webcam",
+      "web cam|camera",
+      "A little camera on top of a screen.",
+      "An input device for pictures and video."
+    ]
   ]
 }

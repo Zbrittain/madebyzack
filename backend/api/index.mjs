@@ -26,7 +26,7 @@
 // The record is built to grow: later fields such as xp, items (pets, clothes,
 // accessories) and avatar sit on the same record. They hold no personal data.
 import crypto from "node:crypto";
-import { gameRoute, GameProblem, strokeKey } from "./games.mjs";
+import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
 import * as R from "./rewards.mjs";
 
 const DAY = 86400;
@@ -211,6 +211,11 @@ export function makeHandler(deps) {
         const badges = R.checkBadges(item);
         await deps.db.put(item);
         return reply(200, { user: publicUser(item), gained, badges, opened });
+      }
+      if (path === "/game/guest" && method === "POST" && deps.games) {   // playing without signing in (see GUEST_PLAY)
+        if (!GUEST_PLAY) throw new Problem(403, "guests_off");
+        const nick = newNick();
+        return reply(200, { token: makeSession(keys, `guest:${crypto.randomBytes(9).toString("base64url")}:${nick}`), nick });
       }
       if (path.startsWith("/game/") && deps.games) {   // live quiz games, see games.mjs
         const uid = readSession(keys, auth);

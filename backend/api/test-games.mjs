@@ -160,3 +160,17 @@ console.log("All game API tests passed");
   const s1 = await call("S1", "/game/state", { code: c }); assert.equal(s1.review.length <= 1, true);
   console.log("Own pace games: ok");
 }
+
+// Guests (temporary): a pupil can get a guest token, join and answer, but not host
+{
+  const g = await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/guest", body: "{}", headers: {} });
+  const gj = JSON.parse(g.body); assert.equal(g.statusCode, 200); assert.ok(gj.token && gj.nick);
+  const gcall = async (path, body) => { const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + gj.token } }); return { status: r.statusCode, ...JSON.parse(r.body) }; };
+  assert.equal((await gcall("/game/create", { questions: Q(3) })).status, 403, "guests can't host");
+  const made = await call("T", "/game/create", { questions: Q(3), settings: { pace: "self", minutes: 3 } });
+  assert.equal((await gcall("/game/join", { code: made.code })).status, 200);
+  const gs = await call("T", "/game/state", { code: made.code }); assert.equal(gs.names[0].nick, gj.nick);
+  const me = await handler({ requestContext: { http: { method: "GET" } }, rawPath: "/me", headers: { authorization: "Bearer " + gj.token } });
+  assert.equal(me.statusCode, 401, "a guest token isn't a sign-in");
+  console.log("Guest play tests passed");
+}

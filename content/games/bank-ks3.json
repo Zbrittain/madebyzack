@@ -1,0 +1,30 @@
+{
+  "_about": "Sample KS3 question sets for the games (KS3 pages are parked). Each question: [question, right answer, wrong, wrong, wrong, reason]. Drafts for Zack to check.",
+  "_topics": [{"code": "KS3", "name": "KS3 samples", "subs": [["KS3.1", "Vector and bitmap images"], ["KS3.2", "Input and output devices"]]}],
+  "KS3.1": [
+    ["What is a bitmap image made of?", "A grid of pixels", "Shapes and lines", "Sound samples", "Letters only", "A bitmap is a grid of pixels, each one stored as a colour."],
+    ["What is a vector image made of?", "Shapes, lines and curves", "A grid of pixels", "Lots of photos", "Binary sound waves", "Vectors store instructions for shapes, like 'circle, radius 5, red'."],
+    ["What happens when you zoom right in on a bitmap image?", "It goes blocky (pixelated)", "It stays perfectly smooth", "It turns into a vector", "It gets more colours", "Bitmaps have a fixed number of pixels, so stretching them shows the squares."],
+    ["What happens when you make a vector image much bigger?", "It stays sharp", "It goes blocky", "It loses its colours", "The file gets much bigger", "Vector shapes are redrawn at any size, so they stay sharp."],
+    ["Which type of image is best for a photo?", "Bitmap", "Vector", "Neither", "Text file", "Photos have lots of tiny colour changes, which pixels store well."],
+    ["Which type of image is best for a logo that goes on a pen and a bus?", "Vector", "Bitmap", "A low resolution bitmap", "A sound file", "A vector logo can be scaled to any size without going blurry."],
+    ["What is a pixel?", "One tiny dot of colour in an image", "A type of vector shape", "A unit of sound", "A kind of printer", "Pixel is short for picture element: the smallest dot in a bitmap."],
+    ["What does resolution mean for a bitmap image?", "How many pixels it has", "How many colours a vector has", "How fast it loads", "How bright the screen is", "More pixels means higher resolution and more detail."],
+    ["Which of these is usually a vector file?", "An SVG drawing", "A JPEG photo", "A PNG screenshot", "A BMP image", "SVG stands for Scalable Vector Graphics."],
+    ["Which of these is a bitmap file type?", "JPEG", "SVG", "MP3", "TXT", "JPEG, PNG, GIF and BMP are bitmap formats."],
+    ["Why might a high resolution photo have a large file size?", "It has lots of pixels to store", "It has lots of shapes", "It has sound inside", "It is a vector", "Every pixel needs storing, so more pixels means a bigger file."],
+    ["Which program would you use to make a vector drawing?", "A drawing program like Inkscape", "A photo editor for pixels only", "A spreadsheet", "A sound recorder", "Vector programs let you draw and edit shapes."]
+  ],
+  "KS3.2": [
+    ["Which of these is an input device?", "Keyboard", "Monitor", "Printer", "Speaker", "Input devices put data into the computer."],
+    ["Which of these is an output device?", "Speaker", "Mouse", "Microphone", "Scanner", "Output devices give out information, like sound or pictures."],
+    ["What does a microphone do?", "Inputs sound", "Outputs sound", "Prints pictures", "Stores files", "A microphone turns sound into data for the computer."],
+    ["What does a printer do?", "Outputs onto paper", "Inputs text", "Inputs sound", "Stores programs", "A printer puts the computer's output onto paper."],
+    ["A touchscreen is both input and output. Why?", "You touch it to input and it shows the output", "It only shows pictures", "It only takes touches", "It stores data", "It shows things (output) and senses your finger (input)."],
+    ["Which device would you use to take a picture into the computer?", "Webcam", "Speaker", "Printer", "Monitor", "A webcam inputs pictures and video."],
+    ["Which device shows pictures from the computer?", "Monitor", "Keyboard", "Mouse", "Microphone", "A monitor outputs pictures."],
+    ["What kind of device is a sensor, like a thermometer?", "Input", "Output", "Storage", "Processor", "Sensors measure the world and input the data."],
+    ["Which of these is an output device in a car?", "The dashboard display", "The steering wheel sensor", "The microphone", "The camera", "The display gives information out to the driver."],
+    ["A games controller with rumble is...", "Both input and output", "Only input", "Only output", "Storage", "Buttons input and the rumble motor outputs."]
+  ]
+}
