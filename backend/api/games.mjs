@@ -28,6 +28,11 @@ import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 
 export const GAME_HOURS = 12;
+// TEMPORARY (Zack, 2026-12-01, for testing): pupils can join games without signing in.
+// They get a random nickname for that browser. Set to false to need sign-in again.
+// Teachers always need to sign in to host.
+export const GUEST_PLAY = true;
+export const isGuest = (uid) => String(uid || "").startsWith("guest:");
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
@@ -115,7 +120,7 @@ export const bossMaxSelf = (players, minutes) => Math.max(10, Math.round(players
 //              players(code), getPlayer(code, pid), putPlayer(item), setAnswer(code, pid, qi, choice, ms), removePlayer(code, pid)}
 export async function gameRoute({ method, path, body, uid, keys, users, games }) {
   if (method !== "POST") fail(404, "not_found");
-  const user = await users.get(uid);
+  const user = isGuest(uid) ? (GUEST_PLAY ? { uid, nick: uid.split(":").slice(2).join(":"), role: "student" } : null) : await users.get(uid);
   if (!user) fail(401, "signed_out");
   const code = str(body.code, 6);
 

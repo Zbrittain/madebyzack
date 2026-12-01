@@ -14,7 +14,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function put(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function token() { return get("mbz-session"); }
+  // Pupils who aren't signed in play with a guest token for this browser (only while the server allows it)
+  function token() { return get("mbz-session") || (ROLE !== "host" ? get("mbz-guest") : null); }
   function call(path, body, method) {
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
@@ -84,7 +85,7 @@
   }
   function subLink(code) {
     var s = (CFG.subs || {})[code];
-    return s ? '<a href="' + esc(s.url) + '">' + esc(code + " " + s.name) + "</a>" : esc(code);
+    return s && s.url ? '<a href="' + esc(s.url) + '">' + esc(code + " " + s.name) + "</a>" : esc(s ? code + " " + s.name : code);
   }
 
   // ---- the question bank -------------------------------------------------------
@@ -213,7 +214,7 @@
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
     signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Use the teacher sign-in.",
-    no_players: "Wait for at least one player to join.", no_questions: "Pick at least one topic."
+    no_players: "Wait for at least one player to join.", sign_in_first: "Please sign in to join a game.", no_questions: "Pick at least one topic."
   };
   function errText(e) { return ERR[e] || DRAW_ERR[e] || "Something went wrong. Try again."; }
 
@@ -230,8 +231,8 @@
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
         '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Draw the term or Server Tycoon.</p>' +
-        (API ? (signedIn
-          ? '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
+        (API ? (true
+          ? (signedIn ? "" : '<p class="gcard gm g-small">You can join without signing in for now. You\'ll get a random nickname. <a href="/account/">Sign in</a> to keep your Brittcoins.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
             '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
             '<button class="gbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p></form>"
@@ -250,7 +251,13 @@
           ev.preventDefault();
           var code = inp.value;
           document.getElementById("joinmsg").textContent = "Joining...";
-          call("/game/join", { code: code }).then(function (r) {
+          (token() ? Promise.resolve({ _status: 200 }) : call("/game/guest", {}).then(function (g) {
+            if (g._status === 200) put("mbz-guest", g.token);
+            return g;
+          })).then(function (g) {
+            if (g._status !== 200) return { _status: 401, error: g.error === "guests_off" ? "sign_in_first" : g.error };
+            return call("/game/join", { code: code });
+          }).then(function (r) {
             if (r._status === 200) { put("mbz-game", { code: code, at: Date.now() }); startPolling(code, onState); }
             else document.getElementById("joinmsg").textContent = errText(r.error);
           }).catch(function () { document.getElementById("joinmsg").textContent = "Can't reach the game server. Check the internet connection."; });
@@ -383,7 +390,7 @@
     });
     // Back into a game after a page refresh
     var saved = get("mbz-game");
-    if (signedIn && saved && Date.now() - saved.at < 3 * 3600 * 1000) startPolling(saved.code, onState);
+    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000) startPolling(saved.code, onState);
     else joinScreen();
   }
 
