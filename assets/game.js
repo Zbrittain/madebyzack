@@ -578,6 +578,8 @@
           '<button type="button" class="g-chip" data-tog="nonets" aria-pressed="' + !setup.nonets + '">' + (setup.nonets ? "Off" : "On") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You climb too, as your own character, and can switch to the class board at any time." : "You see the class board: everyone on the map, the time and the top climbers.") + "</p></div>" +
           typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
@@ -669,7 +671,8 @@
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
-          startPolling(r.code, onState);
+          // Cloud Climb: the teacher can play along as a player too
+          (isCl && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
         }).catch(function () { document.getElementById("setmsg").textContent = "Can't reach the game server."; });
       };
     }
@@ -726,7 +729,7 @@
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
-        M.host(s, helpers({ act: act, hostTop: function () { return top; },
+        M.host(s, helpers({ act: act, hostTop: function () { return top; }, refresh: function () { refresh(onState); },
           again: function () { M.reset(); setupScreen(); document.getElementById("create").click(); },
           back: function () { M.reset(); setupScreen(); } }));
         fullScreenBtn(); return;
@@ -854,7 +857,7 @@
     }
     // Clickers and keyboards: Space, Enter, Page Down or the right arrow press the main button
     document.addEventListener("keydown", function (ev) {
-      if (ev.target.closest("input,select,textarea,button")) return;
+      if (ev.defaultPrevented || ev.target.closest("input,select,textarea,button")) return;
       if ([" ", "Enter", "PageDown", "ArrowRight"].indexOf(ev.key) >= 0) {
         var b = document.getElementById("nx") || document.getElementById("go");
         if (b && !b.disabled) { ev.preventDefault(); b.click(); }
