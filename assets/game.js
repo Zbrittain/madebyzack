@@ -517,7 +517,7 @@
         card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.") +
         card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
-        card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn jumps, then climb a tower up to the cloud as your own character. Don't look down!") +
+        card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn jumps, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!") +
         "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
@@ -567,7 +567,7 @@
       } else if (isCl) {
         var per = setup.per || 3;
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-          '<p class="gm">Everyone answers questions at their own pace to earn jumps, then climbs a tower of ledges up to the cloud as their own character. Walking is free, but every jump uses one. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
+          '<p class="gm">Everyone answers questions at their own pace to earn jumps, then climb a huge world of ledges up to the cloud as their own character. Walking is free, but every jump (and every double jump) uses one. Every 5 bits they collect gives a free jump. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
           '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +

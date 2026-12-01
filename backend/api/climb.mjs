@@ -1,25 +1,27 @@
-// Cloud Climb: answer questions to earn jumps, then climb a tower of platforms up to the cloud.
+// Cloud Climb: answer questions to earn jumps, then climb a wide world of platforms up to the cloud.
 //
 // Pupils answer at their own pace until the time runs out. Each right answer gives
 // the number of jumps the teacher picked (settings.per). Walking along a platform is
-// free, but every jump uses one. Miss a ledge and you fall, maybe a long way. The
-// highest point you reached is your score.
+// free, but every jump (and every double jump in the air) uses one. Every 5 bits
+// collected on the way gives a free jump. Miss a ledge and you fall, maybe a long
+// way. The highest point you reached is your score.
 //
 // Answers are kept in order in the player's ans map (question * 4 + choice), so the
 // jumps earned are worked out from them each time. The browser runs the climbing and
 // sends its position every second or so (/game/climb). The server checks it never
-// uses more jumps than it earned, or climbs higher than those jumps could reach.
+// uses more jumps than it earned, or climbs higher than those jumps could reach
+// (a spring jump or a lift can go a bit higher than a normal jump, so the limit is generous).
 //
 // Routes (games.mjs passes these on when the game's mode is "climb"):
 //   /game/state {code}
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
-//   /game/climb {code, used, x, y, best} where the player is now
+//   /game/climb {code, used, x, y, best, bits} where the player is now
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 import { selfQi } from "./games.mjs";
 
 export const START_JUMPS = 3;
-export const MAX_RISE = 80;     // the most a jump can climb, in tower units (10 units = 1 metre)
-export const TOWER_W = 360;     // the tower's width in units
+export const MAX_RISE = 200;    // the most one jump can climb (with a spring or a lift), in units (10 units = 1 metre)
+export const WORLD_W = 2400;    // the world's width in units
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 const cleanPer = (n) => { n = Math.round(Number(n)); return n >= 1 && n <= 20 ? n : 3; };
 
@@ -40,9 +42,11 @@ export function play(meta, p) {
     if (v % 4 === q.c) { st.right++; st.got.push(qi); } else st.wrong.push(qi);
   }
   st.n = n;
-  st.earned = START_JUMPS + st.right * meta.settings.per;
   const pos = p.pos || {};
-  st.used = pos.used || 0; st.x = pos.x == null ? TOWER_W / 2 : pos.x; st.y = pos.y || 0; st.best = pos.best || 0;
+  st.base = START_JUMPS + st.right * meta.settings.per;   // jumps from answers
+  st.bits = pos.bits || 0;
+  st.earned = st.base + Math.floor(st.bits / 5);
+  st.used = pos.used || 0; st.x = pos.x == null ? WORLD_W / 2 : pos.x; st.y = pos.y || 0; st.best = pos.best || 0;
   st.jumps = Math.max(0, st.earned - st.used);
   return st;
 }
@@ -69,7 +73,8 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
-    return { ok: true, right, c: q.c, why: q.why, got: right ? meta.settings.per : 0, earned: st.earned + (right ? meta.settings.per : 0) };
+    const got = right ? meta.settings.per : 0;
+    return { ok: true, right, c: q.c, why: q.why, got, base: st.base + got, earned: st.earned + got };
   }
   if (path === "/game/climb") {
     if (!live()) fail(409, "too_late");
@@ -77,13 +82,16 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     if (!p) fail(403, "not_joined");
     const st = play(meta, p);
     const used = Math.round(num(body.used)), x = Math.round(num(body.x)), y = Math.round(num(body.y));
-    let best = Math.round(num(body.best));
-    if (![used, x, y, best].every(Number.isFinite)) fail(400, "bad_move");
-    // Never more jumps than earned, never fewer than already used, and no higher than those jumps reach
-    if (used < st.used || used > st.earned) fail(409, "bad_move");
+    let best = Math.round(num(body.best)), bits = body.bits == null ? st.bits : Math.round(num(body.bits));
+    if (![used, x, y, best, bits].every(Number.isFinite)) fail(400, "bad_move");
     best = Math.max(st.best, best);
-    if (best > used * MAX_RISE + 20 || y > best || y < 0 || x < 0 || x > TOWER_W) fail(409, "bad_move");
-    await games.setPos(code, pid, { used, x, y, best });
+    // Bits only go up, and there are only so many on the way up
+    bits = Math.max(st.bits, bits);
+    if (bits > Math.floor(best / 40) + 3) fail(409, "bad_move");
+    // Never more jumps than earned, never fewer than already used, and no higher than those jumps reach
+    if (used < st.used || used > st.base + Math.floor(bits / 5)) fail(409, "bad_move");
+    if (best > used * MAX_RISE + 20 || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
+    await games.setPos(code, pid, { used, x, y, best, bits });
     return { ok: true };
   }
   if (!isHost) fail(403, "host_only");
@@ -112,12 +120,12 @@ export function climbView(meta, players, { isHost, pid }) {
   const mine = rows.find((r) => r.p.sk === "p#" + pid);
   const out = { code: meta.pk.slice(2), mode: "climb", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: Date.now(), boss: { max: 0, hp: 0, zaps: 0 }, seed: meta.pk.slice(2) };
-  const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, best: r.st.best, y: r.st.y, right: r.st.right, n: r.st.answered });
+  const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, best: r.st.best, x: r.st.x, y: r.st.y, right: r.st.right, n: r.st.answered });
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined }));
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               earned: st.earned, used: st.used, jumps: st.jumps, x: st.x, y: st.y, best: st.best };
+               base: st.base, bits: st.bits, earned: st.earned, used: st.used, jumps: st.jumps, x: st.x, y: st.y, best: st.best };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.best - a.st.best).map(pub);
