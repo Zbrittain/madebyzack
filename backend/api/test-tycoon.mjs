@@ -60,4 +60,6 @@ st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.rank, 1); assert.equal(st.review.length, 2);
 st = await call("T", "/game/state", { code }); assert.equal(st.perQ.length, 12);
 assert.equal(SHOP.length, 3);
+r = await call("T", "/game/create", { mode: "tycoon", questions: Q, settings: { minutes: 7 } }); st = await call("T", "/game/state", { code: r.code }); assert.equal(st.settings.minutes, 7, "typed minutes");
+r = await call("T", "/game/create", { mode: "tycoon", questions: Q, settings: { minutes: 500 } }); st = await call("T", "/game/state", { code: r.code }); assert.equal(st.settings.minutes, 8, "silly minutes fall back to 8");
 console.log("Server Tycoon tests passed");

@@ -21,11 +21,12 @@ export const SHOP = [
   { id: "cores", name: "More cores", levels: [1, 1.5, 2, 3, 5, 8], cost: [50, 300, 2000, 10000, 60000] },
   { id: "backup", name: "Backups", levels: [1, 0.5, 0.25, 0], cost: [30, 300, 3000] },
 ];
-const MINUTES = [3, 5, 8, 10, 15];
+// Any whole number of minutes from 1 to 60 (the teacher can type their own)
+const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 
 export function cleanTycoonSettings(s) {
   s = s || {};
-  return { pace: "self", minutes: MINUTES.includes(Number(s.minutes)) ? Number(s.minutes) : 8, board: !!s.board,
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board,
            theme: "tycoon", calm: false, timer: 0 };
 }
 
