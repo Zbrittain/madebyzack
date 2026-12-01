@@ -14,7 +14,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function put(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  // Pupils who aren't signed in play with a guest token for this browser (only while the server allows it)
+  // Pupils who aren't signed in play as guests, with a guest token for this browser
   function token() { return get("mbz-session") || (ROLE !== "host" ? get("mbz-guest") : null); }
   function call(path, body, method) {
     var h = { "content-type": "application/json" }, t = token();
@@ -37,8 +37,12 @@
   };
   var AV = ["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c", "#90be6d", "#f15bb5", "#00bbf9", "#e9c46a"];
   // A player's pixel character (assets/avatar.js), or a coloured dot if they haven't made one
+  // Guests (not signed in) get this grey visitor face, so everyone can see they're a guest
+  var GUEST_FACE = '<span class="av av-px av-guest" title="Guest"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" fill="#c9d3d1"/>' +
+    '<path fill="#7d8b88" d="M5 3h6v1h1v5h-1v1h-1v1H6v-1H5V9H4V4h1z"/><path fill="#7d8b88" d="M3 13h1v-1h2v-1h4v1h2v1h1v3H3z"/>' +
+    '<path fill="#fff" d="M7 4h2v1h1v2H9v1H8v1H7V7h1V6h1V5H7zM7 10h1v1H7z"/></svg></span>';
   function face(p, cls) {
-    var inner = window.MBZA && p && p.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, p.look) + "</span>"
+    var inner = p && p.look === "guest" ? GUEST_FACE : window.MBZA && p && p.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, p.look) + "</span>"
                                           : '<span class="av" style="background:' + avColour((p && p.nick) || "") + '"></span>';
     return cls ? '<span class="' + cls + '">' + inner + "</span>" : inner;
   }
@@ -244,7 +248,7 @@
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
         '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures or Server Tycoon.</p>' +
         (API ? (true
-          ? (signedIn ? "" : '<p class="gcard gm g-small">You can join without signing in for now. You\'ll get a random nickname. <a href="/account/">Sign in</a> to keep your Brittcoins.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
+          ? (signedIn ? "" : '<p class="gcard gm g-small">No need to sign in: you\'ll play as a guest with a name you make. <a href="/account/">Sign in</a> if you want to earn Brittcoins and badges.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
             '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
             '<button class="gbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p></form>"
@@ -667,10 +671,10 @@
       if (s.phase === "lobby") {
         var names = (s.names || []).map(function (n) {
           return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '">'+
-            (window.MBZA && n.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, n.look) + "</span>"
+            (n.look === "guest" ? GUEST_FACE : window.MBZA && n.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, n.look) + "</span>"
                          : '<span class="av" style="background:' + avColour(n.nick) + '"></span>') +
             '<span' + (n.gold ? ' class="g-gold"' : "") + ">" + esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</span>" +
-            (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
+            (n.look === "guest" ? '<span class="g-pin">Guest</span>' : "") + (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
           '<p class="g-big">Go to</p><p class="g-url">' + esc(CFG.joinUrl || location.host + "/play") + "</p>" +
