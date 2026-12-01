@@ -1,0 +1,20 @@
+{
+  "_about": "Model answers for Code Bot levels (not put on the site). backend/api/test-codebot.mjs runs each one on every board and checks it fits within par.",
+  "b1": {"py": "right()\nright()\nright()\nright()", "ocr": "right()\nright()\nright()\nright()"},
+  "b2": {"py": "right()\nright()\nright()\ndown()\ndown()\ndown()", "ocr": "right()\nright()\nright()\ndown()\ndown()\ndown()"},
+  "b3": {"py": "right()\nright()\nright()\ndown()\ndown()\nleft()\nleft()\nleft()", "ocr": "right()\nright()\nright()\ndown()\ndown()\nleft()\nleft()\nleft()"},
+  "b4": {"py": "right()\nup()\nright()\nup()\nright()\nup()", "ocr": "right()\nup()\nright()\nup()\nright()\nup()"},
+  "b5": {"py": "for i in range(9):\n    right()", "ocr": "for i = 1 to 9\n    right()\nnext i"},
+  "b6": {"py": "for i in range(5):\n    right()\n    down()", "ocr": "for i = 1 to 5\n    right()\n    down()\nnext i"},
+  "b7": {"py": "for i in range(6):\n    right()\nfor i in range(4):\n    down()", "ocr": "for i = 1 to 6\n    right()\nnext i\nfor i = 1 to 4\n    down()\nnext i"},
+  "i1": {"py": "while can_move(\"right\"):\n    right()", "ocr": "while can_move(\"right\")\n    right()\nendwhile"},
+  "i2": {"py": "while can_move(\"down\"):\n    down()\nwhile can_move(\"right\"):\n    right()", "ocr": "while can_move(\"down\")\n    down()\nendwhile\nwhile can_move(\"right\")\n    right()\nendwhile"},
+  "i3": {"py": "if can_move(\"up\"):\n    up()\n    up()\nelse:\n    down()\n    down()", "ocr": "if can_move(\"up\") then\n    up()\n    up()\nelse\n    down()\n    down()\nendif"},
+  "i4": {"py": "while not at_goal():\n    if can_move(\"right\"):\n        right()\n    else:\n        down()", "ocr": "while not at_goal()\n    if can_move(\"right\") then\n        right()\n    else\n        down()\n    endif\nendwhile"},
+  "i5": {"py": "while not at_goal():\n    if colour() == \"green\":\n        right()\n    elif colour() == \"blue\":\n        down()\n    else:\n        up()", "ocr": "while NOT at_goal()\n    if colour() == \"green\" then\n        right()\n    elseif colour() == \"blue\" then\n        down()\n    else\n        up()\n    endif\nendwhile"},
+  "a1": {"py": "n = read_sign()\nfor i in range(n):\n    right()", "ocr": "n = read_sign()\nfor i = 1 to n\n    right()\nnext i"},
+  "a2": {"py": "steps = 0\nwhile can_move(\"right\"):\n    right()\n    steps = steps + 1\nprint(steps)", "ocr": "steps = 0\nwhile can_move(\"right\")\n    right()\n    steps = steps + 1\nendwhile\nprint(steps)"},
+  "a3": {"py": "for s in range(3):\n    for i in range(3):\n        right()\n    for i in range(2):\n        down()", "ocr": "for s = 1 to 3\n    for i = 1 to 3\n        right()\n    next i\n    for i = 1 to 2\n        down()\n    next i\nnext s"},
+  "a4": {"py": "def hop():\n    up()\n    right()\n    right()\n    down()\nright()\nhop()\nright()\nright()\nhop()\nright()\nhop()", "ocr": "procedure hop()\n    up()\n    right()\n    right()\n    down()\nendprocedure\nright()\nhop()\nright()\nright()\nhop()\nright()\nhop()"},
+  "a5": {"py": "def walk(d, n):\n    for i in range(n):\n        move(d)\nwalk(\"right\", 6)\nwalk(\"down\", 6)\nwalk(\"left\", 6)\nwalk(\"up\", 4)\nwalk(\"right\", 4)\nwalk(\"down\", 2)\nwalk(\"left\", 2)", "ocr": "procedure walk(d, n)\n    for i = 1 to n\n        move(d)\n    next i\nendprocedure\nwalk(\"right\", 6)\nwalk(\"down\", 6)\nwalk(\"left\", 6)\nwalk(\"up\", 4)\nwalk(\"right\", 4)\nwalk(\"down\", 2)\nwalk(\"left\", 2)"}
+}
