@@ -2906,32 +2906,6 @@ function mbzStepWire(box, draw) {
   document.addEventListener("keydown", function (ev) { if (on && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
 })();
 
-// Header drop-downs: the arrow next to Study or Play opens a list of more detailed links.
-(function () {
-  var btns = Array.prototype.slice.call(document.querySelectorAll(".navdd"));
-  if (!btns.length) return;
-  function panel(b) { return document.getElementById(b.getAttribute("aria-controls")); }
-  function close(except) { btns.forEach(function (b) { if (b !== except) { b.setAttribute("aria-expanded", "false"); panel(b).hidden = true; } }); }
-  btns.forEach(function (b) {
-    b.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      var open = b.getAttribute("aria-expanded") !== "true";
-      close(b);
-      b.setAttribute("aria-expanded", open ? "true" : "false");
-      panel(b).hidden = !open;
-    });
-    panel(b).addEventListener("keydown", function (ev) {
-      var links = Array.prototype.slice.call(panel(b).querySelectorAll("a")), i = links.indexOf(document.activeElement);
-      if (ev.key === "ArrowDown") { ev.preventDefault(); (links[i + 1] || links[0]).focus(); }
-      else if (ev.key === "ArrowUp") { ev.preventDefault(); (i > 0 ? links[i - 1] : links[links.length - 1]).focus(); }
-      else if (ev.key === "Escape") { ev.preventDefault(); close(); b.focus(); }
-    });
-    b.addEventListener("keydown", function (ev) { if (ev.key === "ArrowDown" && b.getAttribute("aria-expanded") === "true") { ev.preventDefault(); var a = panel(b).querySelector("a"); if (a) a.focus(); } });
-  });
-  document.addEventListener("click", function (ev) { if (!ev.target.closest || !ev.target.closest(".ddpanel")) close(); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
-})();
-
 // Motorway: lanes are cores, the speed limit is the clock speed, cars are jobs. Separate cars can use every lane,
 // but a convoy (work that can't be split up) has to stay in one lane, so extra lanes don't help it.
 document.querySelectorAll("[data-motorway]").forEach(function (box, n) {

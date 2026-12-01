@@ -1392,44 +1392,6 @@ h1{overflow-wrap:break-word}
 .mist-go{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 26px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 [data-mist] input,[data-mist] textarea{-webkit-user-select:text;user-select:text}
 
-/* header drop-downs: the small arrow next to Topics and Quiz games opens more detailed links */
-.navi{display:flex;align-items:center;position:relative}
-.navdd{display:inline-flex;align-items:center;justify-content:center;width:28px;height:36px;margin-left:-6px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;padding:0}
-.navdd .ico{width:1rem;height:1rem;transition:transform .15s}
-.navdd:hover,.navdd[aria-expanded="true"]{background:var(--chip);color:var(--accent)}
-.navdd[aria-expanded="true"] .ico{transform:rotate(180deg)}
-.ddpanel{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:10px}
-.ddpanel[hidden]{display:none}
-.dd-play{width:min(340px,calc(100vw - 24px))}
-.mainnav .ddpanel a.ddi{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;border:0;border-radius:10px;background:transparent;color:var(--fg);font-weight:400;text-decoration:none;white-space:normal;text-align:left;line-height:1.35;min-height:0;flex-direction:row;font-size:.95rem;justify-content:flex-start}
-.mainnav .ddpanel a.ddi:hover,.mainnav .ddpanel a.ddi:focus{background:var(--accent-soft);outline:none}
-.mainnav .ddpanel a.ddi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.mainnav .ddpanel a.ddall{font-weight:600;color:var(--accent);align-items:center}
-.ddcols{display:grid;grid-template-columns:repeat(2,minmax(240px,1fr));gap:4px 14px;margin-top:4px}
-.ddh{margin:8px 10px 2px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-.ddg{margin-bottom:4px}
-.mainnav .ddpanel a.ddt{font-weight:600;align-items:center}
-.mainnav .ddpanel a.ddp{padding:5px 10px 5px 48px;font-size:.88rem;color:var(--muted)}
-.mainnav .ddpanel a.ddp:hover,.mainnav .ddpanel a.ddp:focus{color:var(--fg)}
-.ddi .code{font-family:var(--f-mono);font-weight:500;color:var(--accent);margin-right:.25em}
-.ddx span span{display:block;font-size:.86rem;color:var(--muted)}
-.ddi .ib{width:2rem;height:2rem;border-radius:9px;flex:0 0 auto}
-.ddi > .ico{width:1.15rem;height:1.15rem;flex:0 0 auto}
-/* on phones the links are a row of buttons: the arrow sits inside the button, and the list spans the header */
-.top.compact .mainnav .navi{position:static;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
-.top.compact .mainnav .navi > a{flex:1;border:0;background:transparent;min-width:0}
-.top.compact .mainnav .navi:has(> a[aria-current="page"]){border-color:var(--accent);background:var(--accent-soft)}
-.top.compact .navdd{margin:0 2px 0 -8px;width:26px;flex:0 0 auto}
-.top.compact .ddpanel{left:12px;right:12px;width:auto;max-width:none;top:calc(100% + 4px)}
-@media (max-width:959px){
-.top .mainnav .navi{position:static;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
-.top .mainnav .navi > a{flex:1;border:0;background:transparent;min-width:0}
-.top .mainnav .navi:has(> a[aria-current="page"]){border-color:var(--accent);background:var(--accent-soft)}
-.top .navdd{margin:0 2px 0 -8px;width:26px;flex:0 0 auto}
-.top .ddpanel{left:12px;right:12px;width:auto;max-width:none;top:calc(100% + 4px)}
-}
-@media (max-width:640px){.ddcols{grid-template-columns:1fr}}
-
 /* Teacher only: one gold style for everything students can't use (hosting games, teacher gifts, the boss outfit,
    teacher sign-in, change notes). .tonly is the small gold label; .tzone is a gold-edged box around a teacher area. */
 .tonly{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);font-size:.78rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;vertical-align:middle;line-height:1.5}
@@ -1437,10 +1399,7 @@ h1{overflow-wrap:break-word}
 .tzone{border:2px solid var(--gold-line)!important;background:var(--gold-soft)!important;border-radius:14px}
 p.tzone{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;margin:14px 0}
 p.tzone a{color:var(--gold);font-weight:600}
-.mainnav .ddpanel a.ddi.tdd .ib{background:var(--gold-soft);color:var(--gold)}
-.mainnav .ddpanel a.ddi.tdd b{color:var(--gold)}
 .cc-unl.tonly{color:var(--gold);font-size:.72rem;padding:1px 8px}
-.ddx span span.tonly{display:inline-flex;margin:3px 0 2px;color:var(--gold);font-size:.74rem}
 /* motorway (1.1.2): lanes = cores, speed limit = clock speed */
 .mwroad{display:block;width:100%;height:auto;margin:10px 0 12px}
 .mwtar{fill:var(--chip);stroke:var(--line)}
