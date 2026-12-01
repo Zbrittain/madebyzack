@@ -201,6 +201,8 @@
   // The other game modes (draw.js, tycoon.js) register themselves here
   function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY })[s.mode] : null;
   }
+  // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
+  var NEEDS_LOGIN = { climb: true };
   var DRAW_ERR = { need_two: "Pixel Pictures needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
     var el = root.querySelector(".status");
@@ -228,7 +230,7 @@
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
     signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Use the teacher sign-in.",
-    no_players: "Wait for at least one player to join.", sign_in_first: "Please sign in to join a game.", no_questions: "Pick at least one topic.",
+    no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     rude_name: "That name isn't allowed. Try another one, or build a name instead.", bad_name: "Names use letters and numbers, 2 to 16 long.",
     typed_off: "This game uses built names. Pick two words."
   };
@@ -242,6 +244,7 @@
     var user = get("mbz-user");
     var signedIn = !!(token() && user);
 
+    var urlCodeUsed = false;
     function joinScreen(msg) {
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
@@ -275,10 +278,14 @@
             return call("/game/names", { code: code });
           }).then(function (r) {
             if (r._status === 200) nameScreen(code, r);
+            else if (r.error === "sign_in_first") signInFirst(code);
             else document.getElementById("joinmsg").textContent = errText(r.error);
           }).catch(function () { document.getElementById("joinmsg").textContent = "Can't reach the game server. Check the internet connection."; });
         });
         inp.focus();
+        // A join link from the board (/play/?code=123456) fills the code in and goes straight on
+        var fromLink = !urlCodeUsed && /^\d{6}$/.test(new URLSearchParams(location.search).get("code") || "");
+        if (fromLink) { urlCodeUsed = true; inp.value = new URLSearchParams(location.search).get("code"); history.replaceState(null, "", location.pathname); jf.requestSubmit(); }
       }
       document.getElementById("practice").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -289,6 +296,10 @@
           refreshLocal();
         });
       });
+    }
+    function signInFirst(code) {
+      var m = document.getElementById("joinmsg");
+      m.innerHTML = esc(errText("sign_in_first")) + '<br><a class="gbtn" style="margin-top:10px" href="/account/?back=' + encodeURIComponent("/play/?code=" + code) + '">Sign in, then join</a>';
     }
     // Pick a game name: one word from each list (8 shown at a time), or type one if the teacher allows it
     function nameScreen(code, L) {
@@ -462,7 +473,8 @@
     });
     // Back into a game after a page refresh
     var saved = get("mbz-game");
-    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000) startPolling(saved.code, onState);
+    var linkCode = new URLSearchParams(location.search).get("code");
+    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000 && (!linkCode || linkCode === saved.code)) { history.replaceState(null, "", location.pathname); startPolling(saved.code, onState); }
     else joinScreen();
   }
 
@@ -497,7 +509,8 @@
     function pickScreen() {
       stopPolling(); theme(null);
       var card = function (id, pic, name, what) {
-        return '<button type="button" class="g-game g-gamebig" data-game="' + id + '">' + pic + '<span><b class="g-big">' + name + '</b><br><span class="gm">' + what + "</span></span></button>"; };
+        var login = NEEDS_LOGIN[id] ? '<span class="g-login g-need">Login needed</span>' : '<span class="g-login">No login needed</span>';
+        return '<button type="button" class="g-game g-gamebig" data-game="' + id + '">' + pic + '<span><b class="g-big">' + name + '</b><br><span class="gm">' + what + "</span><br>" + login + "</span></button>"; };
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
         '<div class="g-games g-pick">' +
@@ -717,7 +730,8 @@
             (n.look === "guest" ? '<span class="g-pin">Guest</span>' : "") + (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
-          '<p class="g-big">Go to</p><p class="g-url">' + esc(CFG.joinUrl || location.host + "/play") + "</p>" +
+          '<p class="g-big">Go to</p><p><button type="button" class="g-url" id="copyjoin" title="Copy a join link with the code in it">' + esc(CFG.joinUrl || location.host + "/play") + "</button></p>" +
+          '<p class="gm g-small" id="copied" role="status">Click the address to copy a join link with the code already in it.</p>' +
           '<p class="g-big">and type the code</p>' +
           // Two halves with a gap made by CSS, so copying the code gives 6 digits with no space
           '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '"><span>' + esc(s.code.slice(0, 3)) + '</span><span class="g-half">' + esc(s.code.slice(3)) + "</span></p>" +
@@ -735,6 +749,11 @@
           var p = b.getAttribute("data-pid");
           if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
           lastKey = ""; onState(s); }; });
+        document.getElementById("copyjoin").onclick = function () {
+          var link = location.origin + "/play/?code=" + s.code, msg = document.getElementById("copied");
+          var done = function () { msg.textContent = "Join link copied: " + link; };
+          (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(done, function () { msg.textContent = "Copy this join link: " + link; });
+        };
         root.querySelectorAll("[data-okname],[data-noname]").forEach(function (b) { b.onclick = function () {
           b.disabled = true; act("/game/okname", { pid: b.getAttribute("data-okname") || b.getAttribute("data-noname"), ok: b.hasAttribute("data-okname") }); }; });
         document.getElementById("go").onclick = function () { act("/game/next").then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };

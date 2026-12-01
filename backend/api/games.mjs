@@ -34,6 +34,8 @@ export const GAME_HOURS = 12;
 // make a game name, and show with a grey guest face. Teachers always sign in to host.
 export const GUEST_PLAY = true;
 export const isGuest = (uid) => String(uid || "").startsWith("guest:");
+// Games that need pupils to sign in (they keep progress on the account). Everything else is open to guests.
+export const NEEDS_LOGIN = ["climb"];
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
@@ -150,6 +152,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   const pid = playerId(keys, code, uid);
 
   // Before joining: the word lists for building a name, and whether this game lets pupils type one
+  if ((path === "/game/names" || path === "/game/join") && isGuest(uid) && NEEDS_LOGIN.includes(meta.mode) && !isHost) fail(403, "sign_in_first");
   if (path === "/game/names") return { first: NAME_FIRST, second: NAME_SECOND, typed: !!meta.typedNames, phase: meta.phase };
 
   if (path === "/game/join") {

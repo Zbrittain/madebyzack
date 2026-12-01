@@ -74,7 +74,8 @@
     var p = b.getAttribute("data-provider");
     if (!IDS[p]) { b.hidden = true; return; }
     b.addEventListener("click", function () {
-      var pending = { provider: p, state: rand(), nonce: rand(), teacher: teacherView };
+      var back = new URLSearchParams(location.search).get("back") || "";
+      var pending = { provider: p, state: rand(), nonce: rand(), teacher: teacherView, back: /^\/[^\/\\]/.test(back) ? back : "" };
       set(sessionStorage, KEY_PENDING, pending);
       var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: teacherView ? "openid email" : "openid",
         nonce: pending.nonce, state: pending.state, prompt: "select_account" });
@@ -103,6 +104,7 @@
       if (!r.token) { signedOut(FRIENDLY[r.error] || "Sign-in didn't work. Please try again."); return; }
       set(localStorage, KEY_TOKEN, r.token);
       signedIn(r.user);
+      if (pending.back) { location.replace(pending.back); return; }   // e.g. back to the game they were joining
       var hi = document.getElementById("acc-new"); if (hi) hi.hidden = !r.isNew;
     }, function () { signedOut("Couldn't reach the sign-in service. Check your internet and try again."); });
   } else if (get(localStorage, KEY_TOKEN)) {
