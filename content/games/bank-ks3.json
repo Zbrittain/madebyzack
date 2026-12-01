@@ -2410,6 +2410,166 @@
    "It can't do maths",
    "It uses less power",
    "Change one cell and every formula updates."
+  ],
+  [
+   "What is a column in a spreadsheet?",
+   "Cells going down, labelled with a letter",
+   "Cells going across",
+   "One cell",
+   "A chart",
+   "Column A, B, C..."
+  ],
+  [
+   "What is a row in a spreadsheet?",
+   "Cells going across, labelled with a number",
+   "Cells going down",
+   "One cell",
+   "A chart",
+   "Row 1, 2, 3..."
+  ],
+  [
+   "Which cell is in column C, row 5?",
+   "C5",
+   "5C",
+   "C-5",
+   "R5C",
+   "Letter first, then number."
+  ],
+  [
+   "What does =A1+B1 do?",
+   "Adds the values in A1 and B1",
+   "Writes A1+B1 as text",
+   "Deletes A1",
+   "Copies B1",
+   "Formulas start with =."
+  ],
+  [
+   "What does =A1*2 do?",
+   "Doubles the value in A1",
+   "Adds 2 to A1",
+   "Divides A1 by 2",
+   "Deletes A1",
+   "* means multiply."
+  ],
+  [
+   "Which symbol means divide in a spreadsheet?",
+   "/",
+   "x",
+   "÷",
+   "%",
+   "=A1/2 halves A1."
+  ],
+  [
+   "What is a bar chart?",
+   "A chart with bars of different heights",
+   "A pie split into slices",
+   "A line joining points",
+   "A table",
+   "Good for comparing groups."
+  ],
+  [
+   "What does a spreadsheet do when you change a number?",
+   "Updates any formulas that use it",
+   "Deletes the formula",
+   "Turns off",
+   "Nothing",
+   "That's why spreadsheets are so useful."
+  ],
+  [
+   "Which would you use a spreadsheet for?",
+   "Working out a budget",
+   "Writing a story",
+   "Drawing a picture",
+   "Making a phone call",
+   "Spreadsheets are great for numbers."
+  ],
+  [
+   "What is a table?",
+   "Data organised in rows and columns",
+   "A piece of furniture only",
+   "A chart",
+   "A picture",
+   "Tables make data easy to read."
+  ],
+  [
+   "What is data?",
+   "Facts and figures",
+   "Only pictures",
+   "A type of computer",
+   "A cable",
+   "Numbers, words and dates are data."
+  ],
+  [
+   "What is a chart title for?",
+   "Saying what the chart shows",
+   "Decoration",
+   "Making it bigger",
+   "Nothing",
+   "Always label charts clearly."
+  ],
+  [
+   "What is a label on a chart axis?",
+   "Text saying what the axis measures",
+   "A sticker",
+   "A link",
+   "A colour",
+   "For example 'Number of pupils'."
+  ],
+  [
+   "What is a cell's contents?",
+   "The value or formula inside it",
+   "Its colour only",
+   "Its size only",
+   "Its border",
+   "A cell can hold text, numbers or formulas."
+  ],
+  [
+   "Why make text bold in a spreadsheet?",
+   "To make headings stand out",
+   "To change the numbers",
+   "To delete it",
+   "To make a chart",
+   "Formatting helps people read it."
+  ],
+  [
+   "How would you sort names A to Z?",
+   "Use the sort A to Z button",
+   "Retype them",
+   "Delete them",
+   "Print them",
+   "Sorting is quick in a spreadsheet."
+  ],
+  [
+   "What does it mean if a cell shows ####?",
+   "The column is too narrow",
+   "There's a virus",
+   "The data is lost",
+   "The number is wrong",
+   "Make the column wider."
+  ],
+  [
+   "What is a pie chart good for?",
+   "Showing parts of a whole",
+   "Showing change over time",
+   "Listing names",
+   "Sorting data",
+   "Each slice is a share."
+  ],
+  [
+   "What does a calculator do that a spreadsheet can also do?",
+   "Sums",
+   "Browse the web",
+   "Take photos",
+   "Play music",
+   "Spreadsheets can do lots of sums at once."
+  ],
+  [
+   "Which is a number, not text?",
+   "42",
+   "Forty-two",
+   "Dog",
+   "Hello",
+   "Numbers can be used in formulas."
   ]
  ],
  "Y7.11": [
@@ -2492,6 +2652,166 @@
    "A car that only reverses",
    "A toy car",
    "It uses cameras and AI to see the road."
+  ],
+  [
+   "What is a smart home?",
+   "A home with devices you can control by app or voice",
+   "A home made of computers",
+   "A clever house that thinks",
+   "A school",
+   "Lights and heating can be smart."
+  ],
+  [
+   "What are some benefits of technology in hospitals?",
+   "Faster tests and better record keeping",
+   "More paper",
+   "Longer waits",
+   "None",
+   "Scanners and computers help doctors."
+  ],
+  [
+   "What is one problem with too much technology?",
+   "Less time being active or with people",
+   "Too much exercise",
+   "More sleep",
+   "Nothing",
+   "Balance is important."
+  ],
+  [
+   "How do robots help in factories?",
+   "They do repetitive jobs quickly and safely",
+   "They eat lunch",
+   "They drive buses",
+   "They don't",
+   "Robots build cars on assembly lines."
+  ],
+  [
+   "What does a 3D printer make?",
+   "Solid objects",
+   "Paper pages",
+   "Sounds",
+   "Videos",
+   "It builds layer by layer."
+  ],
+  [
+   "What is a smartwatch?",
+   "A watch that is also a small computer",
+   "A normal watch",
+   "A clock on a wall",
+   "A phone case",
+   "It can track steps and show messages."
+  ],
+  [
+   "What is online learning?",
+   "Learning using the internet",
+   "Learning in a field",
+   "Learning without books",
+   "Learning to type",
+   "Websites like MadeByZack help you revise."
+  ],
+  [
+   "What happens to e-waste if not recycled properly?",
+   "It can pollute the land and water",
+   "It turns into new phones",
+   "It disappears",
+   "Nothing",
+   "Electronics contain harmful chemicals."
+  ],
+  [
+   "How can you reduce e-waste?",
+   "Repair, reuse and recycle devices",
+   "Buy a new phone every month",
+   "Throw devices in the bin",
+   "Leave them outside",
+   "Use devices for longer."
+  ],
+  [
+   "What is streaming TV?",
+   "Watching shows over the internet",
+   "Watching a river",
+   "Recording on tape",
+   "Buying a TV",
+   "Services like iPlayer stream shows."
+  ],
+  [
+   "What is a robot arm?",
+   "A machine arm controlled by a computer",
+   "A real arm",
+   "A toy only",
+   "A type of keyboard",
+   "Used in factories and surgery."
+  ],
+  [
+   "What is an online shop?",
+   "A website where you can buy things",
+   "A shop with lots of wifi",
+   "A market stall",
+   "A bank",
+   "You order and it's delivered."
+  ],
+  [
+   "What is a traffic light system an example of?",
+   "A computer control system",
+   "A game",
+   "A website",
+   "A spreadsheet",
+   "Sensors and timers control the lights."
+  ],
+  [
+   "What is AI used for on your phone?",
+   "Things like voice assistants and photo sorting",
+   "Charging",
+   "Making calls only",
+   "Nothing",
+   "AI recognises speech and faces."
+  ],
+  [
+   "Why might a drone be useful?",
+   "Delivering items or filming from the air",
+   "Washing dishes",
+   "Writing essays",
+   "Printing",
+   "Drones can reach hard places."
+  ],
+  [
+   "What does a games console need to play online?",
+   "An internet connection",
+   "A printer",
+   "A scanner",
+   "A webcam",
+   "Online play connects to other players."
+  ],
+  [
+   "How can technology help disabled people?",
+   "Screen readers, voice control and adapted devices",
+   "It can't",
+   "By making things harder",
+   "By removing keyboards",
+   "Assistive technology helps everyone take part."
+  ],
+  [
+   "What is a self-driving car's main sensor?",
+   "Cameras and radar",
+   "A steering wheel",
+   "A radio",
+   "A seat",
+   "It needs to 'see' the road."
+  ],
+  [
+   "What does a smart speaker need to work?",
+   "A microphone and an internet connection",
+   "A printer",
+   "A keyboard",
+   "A monitor",
+   "It listens for commands."
+  ],
+  [
+   "What is screen time?",
+   "Time spent using screens",
+   "A TV show",
+   "A clock",
+   "A type of app",
+   "Too much can affect sleep."
   ]
  ],
  "Y8.1": [
@@ -4752,6 +5072,166 @@
    "TOP",
    "SUM",
    "=MAX(A1:A10) finds the largest."
+  ],
+  [
+   "What does =MIN(A1:A10) find?",
+   "The smallest value",
+   "The biggest value",
+   "The total",
+   "The average",
+   "MIN is minimum."
+  ],
+  [
+   "What does =COUNT(A1:A10) do?",
+   "Counts how many cells contain numbers",
+   "Adds them up",
+   "Finds the biggest",
+   "Sorts them",
+   "Useful for counting entries."
+  ],
+  [
+   "What is an absolute cell reference?",
+   "A reference that doesn't change when copied, like $A$1",
+   "Any cell",
+   "A chart",
+   "A blank cell",
+   "The $ locks it."
+  ],
+  [
+   "What happens to =A1+B1 when copied down one row?",
+   "It becomes =A2+B2",
+   "It stays =A1+B1",
+   "It becomes =B1+C1",
+   "It disappears",
+   "References are relative by default."
+  ],
+  [
+   "What is conditional formatting?",
+   "Changing a cell's look based on its value",
+   "Typing in bold",
+   "Making a chart",
+   "Sorting data",
+   "For example, marks below 40 turn red."
+  ],
+  [
+   "What does =IF(A1>=50,\"Pass\",\"Fail\") show if A1 is 60?",
+   "Pass",
+   "Fail",
+   "60",
+   "50",
+   "60 is at least 50."
+  ],
+  [
+   "What is a database table?",
+   "A set of records about one type of thing",
+   "A chart",
+   "A spreadsheet formula",
+   "A web page",
+   "For example a table of pupils."
+  ],
+  [
+   "What is a flat file database?",
+   "All the data in one table",
+   "Many linked tables",
+   "A spreadsheet chart",
+   "A paper list",
+   "Simple, but can repeat data."
+  ],
+  [
+   "What is a data type in a database?",
+   "The kind of data a field holds, like text or number",
+   "The font",
+   "A colour",
+   "A record",
+   "Dates, numbers and text are types."
+  ],
+  [
+   "Which data type would you use for a date of birth?",
+   "Date",
+   "Text",
+   "Boolean",
+   "Number",
+   "Using Date allows date searches."
+  ],
+  [
+   "Which data type would you use for 'Has paid? yes/no'?",
+   "Boolean",
+   "Date",
+   "Text",
+   "Number",
+   "Booleans store True/False."
+  ],
+  [
+   "What is sorting in a database?",
+   "Putting records in order by a field",
+   "Deleting records",
+   "Adding a field",
+   "Making a chart",
+   "For example by surname."
+  ],
+  [
+   "Why search a database rather than read every record?",
+   "It's much faster",
+   "It's more fun",
+   "It uses more paper",
+   "It's illegal not to",
+   "Queries find matches instantly."
+  ],
+  [
+   "How many records are there in a table of 30 pupils?",
+   "30",
+   "1",
+   "3",
+   "0",
+   "Each pupil is one record."
+  ],
+  [
+   "What is a data entry form?",
+   "A screen for typing in new records",
+   "A chart",
+   "A query",
+   "A report",
+   "Forms make entering data easier."
+  ],
+  [
+   "What is a report in a database?",
+   "A printable summary of data",
+   "A school report only",
+   "A field",
+   "A record",
+   "Reports present query results neatly."
+  ],
+  [
+   "What is an error in data called?",
+   "Inaccurate data",
+   "A record",
+   "A field",
+   "A key",
+   "Wrong data gives wrong results."
+  ],
+  [
+   "What does 'garbage in, garbage out' mean?",
+   "Bad data gives bad results",
+   "Throw away old computers",
+   "Delete spam",
+   "Clean your desk",
+   "Accurate input matters."
+  ],
+  [
+   "Which chart is best to compare test scores of 5 pupils?",
+   "Bar chart",
+   "Pie chart",
+   "Line graph",
+   "Scatter graph",
+   "Each pupil gets a bar."
+  ],
+  [
+   "What is a cell range?",
+   "A group of cells like B2:B8",
+   "One cell",
+   "A whole spreadsheet",
+   "A chart",
+   "Ranges are used in functions."
   ]
  ],
  "Y8.11": [
@@ -4834,6 +5314,166 @@
    "It uses too much ink",
    "It doesn't",
    "Being watched raises privacy questions."
+  ],
+  [
+   "What is a benefit of AI chatbots?",
+   "They can answer questions any time",
+   "They are always right",
+   "They never make mistakes",
+   "They replace teachers completely",
+   "But they can make things up, so check answers."
+  ],
+  [
+   "Why should you check what an AI chatbot tells you?",
+   "It can give wrong answers",
+   "It is always right",
+   "It is illegal not to",
+   "It doesn't matter",
+   "AI can 'hallucinate' facts."
+  ],
+  [
+   "What is a smart home device risk?",
+   "It could be hacked or collect private data",
+   "It's too cheap",
+   "It's too simple",
+   "There are none",
+   "Change default passwords on smart devices."
+  ],
+  [
+   "Who is most likely to be affected by the digital divide?",
+   "People who can't afford devices or live where internet is poor",
+   "People with the newest phones",
+   "Software companies",
+   "Nobody",
+   "Cost and location are big causes."
+  ],
+  [
+   "How can the digital divide be reduced?",
+   "Cheaper devices and better internet access for all",
+   "Making devices more expensive",
+   "Closing libraries",
+   "It can't",
+   "Schools and libraries help."
+  ],
+  [
+   "What is a deepfake risk?",
+   "People may believe fake videos",
+   "Videos get shorter",
+   "Phones get slower",
+   "None",
+   "Deepfakes can spread lies about people."
+  ],
+  [
+   "What is automation in a supermarket?",
+   "Self-checkout machines",
+   "A shop assistant",
+   "A shopping bag",
+   "A price label",
+   "Machines do tasks people used to do."
+  ],
+  [
+   "What is a benefit of video calls?",
+   "Less travel, which saves time and reduces pollution",
+   "More traffic",
+   "More paper",
+   "None",
+   "Meetings can happen from anywhere."
+  ],
+  [
+   "What is a downside of online shopping?",
+   "Fewer high street shops and jobs",
+   "Cheaper prices",
+   "More choice",
+   "Delivery to your door",
+   "It changes how towns look."
+  ],
+  [
+   "What is wearable tech used for?",
+   "Tracking health and fitness",
+   "Cooking",
+   "Printing",
+   "Building houses",
+   "Smartwatches count steps and heartbeats."
+  ],
+  [
+   "What is augmented reality used for?",
+   "Showing digital things over the real world",
+   "Making a fully virtual world",
+   "Phone calls",
+   "Printing",
+   "For example, seeing furniture in your room before buying."
+  ],
+  [
+   "What is virtual reality used for in training?",
+   "Practising safely, like pilots in simulators",
+   "Making real planes",
+   "Printing",
+   "Charging",
+   "VR lets people practise without danger."
+  ],
+  [
+   "Why do data centres use so much energy?",
+   "Thousands of servers run and need cooling all day",
+   "They are lit up",
+   "They are tiny",
+   "They don't",
+   "Some use renewable energy to help."
+  ],
+  [
+   "How can facial recognition be helpful?",
+   "Unlocking phones and finding missing people",
+   "Reading books",
+   "Driving cars",
+   "Cooking food",
+   "It also raises privacy concerns."
+  ],
+  [
+   "What is a concern about facial recognition?",
+   "It can be used to track people without permission",
+   "It is too slow",
+   "It is too fun",
+   "There are none",
+   "Privacy is a big ethical issue."
+  ],
+  [
+   "What does a carbon footprint include for technology?",
+   "Energy to make, use and dispose of devices",
+   "Only the plastic",
+   "Only the box",
+   "Nothing",
+   "Making a phone uses lots of energy."
+  ],
+  [
+   "What is an ethical question in computing?",
+   "Whether something is right or wrong to do",
+   "A question about prices",
+   "A maths question",
+   "A spelling question",
+   "For example, should AI make decisions about people?"
+  ],
+  [
+   "Why might older people find technology harder?",
+   "They didn't grow up with it",
+   "They can't learn",
+   "They don't need it",
+   "They always find it easy",
+   "Help and training can close the gap."
+  ],
+  [
+   "What does a fitness tracker collect?",
+   "Steps, heart rate and sleep data",
+   "Recipes",
+   "Photos of food",
+   "Your homework",
+   "This is personal data and should be protected."
+  ],
+  [
+   "How has technology changed how we listen to music?",
+   "Streaming instead of buying CDs",
+   "Only radio now",
+   "Only vinyl now",
+   "It hasn't",
+   "Most people stream music."
   ]
  ],
  "Y9.1": [
@@ -7094,6 +7734,166 @@
    "Year group",
    "Favourite colour",
    "Names and years are not unique."
+  ],
+  [
+   "What is a relational database?",
+   "A database with linked tables",
+   "A single table",
+   "A spreadsheet",
+   "A web page",
+   "Linking tables avoids repeating data."
+  ],
+  [
+   "What is a foreign key?",
+   "A field that links to the primary key in another table",
+   "A key from another country",
+   "The first field",
+   "A password",
+   "It joins tables together."
+  ],
+  [
+   "Why avoid storing the same data twice?",
+   "It can become inconsistent",
+   "It's faster",
+   "It uses less space",
+   "It doesn't matter",
+   "Updating one copy but not the other causes errors."
+  ],
+  [
+   "What does ORDER BY do in SQL?",
+   "Sorts the results",
+   "Filters them",
+   "Deletes them",
+   "Adds them",
+   "ORDER BY Surname sorts by surname."
+  ],
+  [
+   "Which SQL finds pupils older than 13?",
+   "SELECT * FROM Pupils WHERE Age > 13",
+   "SELECT Pupils > 13",
+   "FIND Age 13",
+   "GET * Age > 13",
+   "WHERE filters records."
+  ],
+  [
+   "What does AND do in a SQL WHERE clause?",
+   "Both conditions must be true",
+   "Either condition can be true",
+   "Deletes records",
+   "Sorts records",
+   "WHERE Year = 9 AND Form = 'B'."
+  ],
+  [
+   "What does LIKE \"S%\" match in SQL?",
+   "Values starting with S",
+   "Values ending in S",
+   "Only S",
+   "Nothing",
+   "% is a wildcard."
+  ],
+  [
+   "What is a length check?",
+   "Checks the number of characters",
+   "Checks a value is in range",
+   "Checks it's present",
+   "Checks the type",
+   "For example a postcode must be 6-8 characters."
+  ],
+  [
+   "What is a type check?",
+   "Checks data is the right type, like a number",
+   "Checks the length",
+   "Checks it's present",
+   "Checks spelling",
+   "Letters in an age box would fail."
+  ],
+  [
+   "What is a format check?",
+   "Checks data matches a pattern",
+   "Checks it's a number",
+   "Checks it's present",
+   "Checks the font",
+   "For example dd/mm/yyyy."
+  ],
+  [
+   "What is verification?",
+   "Checking data has been entered correctly",
+   "Checking data is sensible",
+   "Encrypting data",
+   "Deleting data",
+   "Double entry, like typing a password twice."
+  ],
+  [
+   "What is the difference between validation and verification?",
+   "Validation checks data is sensible; verification checks it was copied correctly",
+   "They are the same",
+   "Verification checks it's sensible",
+   "Validation encrypts data",
+   "Both reduce errors."
+  ],
+  [
+   "What does the Data Protection Act say about keeping data?",
+   "Don't keep it longer than needed",
+   "Keep it forever",
+   "Share it freely",
+   "Sell it",
+   "Data must be kept only as long as necessary."
+  ],
+  [
+   "What right do people have under data protection law?",
+   "To see the data held about them",
+   "To delete any company",
+   "To see other people's data",
+   "None",
+   "It's called a subject access request."
+  ],
+  [
+   "What is big data?",
+   "Very large sets of data analysed by computers",
+   "A big spreadsheet cell",
+   "A large font",
+   "A big monitor",
+   "Supermarkets analyse big data about shopping."
+  ],
+  [
+   "Why should a database be backed up?",
+   "To restore it if it's lost or damaged",
+   "To make it faster",
+   "To change it",
+   "To share it publicly",
+   "Backups protect against failure and attacks."
+  ],
+  [
+   "What does COUNT(*) do in SQL?",
+   "Counts the records returned",
+   "Adds up a field",
+   "Finds the biggest",
+   "Deletes records",
+   "SELECT COUNT(*) FROM Pupils."
+  ],
+  [
+   "What is a VLOOKUP?",
+   "A spreadsheet function that finds a value in a table",
+   "A virus",
+   "A chart",
+   "A database key",
+   "It looks up a value and returns matching data."
+  ],
+  [
+   "What is a pivot table?",
+   "A summary table that groups and totals data",
+   "A rotating table",
+   "A chart title",
+   "A cell",
+   "It summarises large data sets quickly."
+  ],
+  [
+   "What makes data accurate?",
+   "It is correct and up to date",
+   "It is long",
+   "It is in capitals",
+   "It is in a chart",
+   "Validation and verification help."
   ]
  ],
  "Y9.11": [
@@ -7176,6 +7976,166 @@
    "Buying a laptop",
    "Turning on a printer",
    "Breaking the Computer Misuse Act is a crime."
+  ],
+  [
+   "What is algorithmic bias?",
+   "When an algorithm gives unfair results for some groups",
+   "A fast algorithm",
+   "A sorting method",
+   "A bug in hardware",
+   "Often caused by biased training data."
+  ],
+  [
+   "What is an environmental benefit of technology?",
+   "Video calls reduce travel",
+   "More e-waste",
+   "More energy use",
+   "More paper",
+   "Technology can also help monitor climate change."
+  ],
+  [
+   "What is planned obsolescence?",
+   "Making products that need replacing soon",
+   "Products that last forever",
+   "Recycling",
+   "A type of update",
+   "It adds to e-waste."
+  ],
+  [
+   "Which law covers using someone's software without paying?",
+   "Copyright, Designs and Patents Act",
+   "Data Protection Act",
+   "Computer Misuse Act",
+   "Highway Code",
+   "Software is protected by copyright."
+  ],
+  [
+   "What is a Creative Commons licence?",
+   "A licence that lets others use work under certain conditions",
+   "A driving licence",
+   "A virus",
+   "A password",
+   "Creators choose how their work can be shared."
+  ],
+  [
+   "What is a cultural issue in computing?",
+   "How technology changes the way people live and communicate",
+   "The price of a laptop",
+   "The speed of a CPU",
+   "The size of a hard drive",
+   "Social media changed how we talk to each other."
+  ],
+  [
+   "What is a privacy concern with smart speakers?",
+   "They might record conversations",
+   "They are too loud",
+   "They are too small",
+   "There is none",
+   "They listen for their wake word."
+  ],
+  [
+   "What is surveillance?",
+   "Monitoring people's activity",
+   "A type of printer",
+   "A database",
+   "A virus",
+   "CCTV and tracking online are surveillance."
+  ],
+  [
+   "What does the Computer Misuse Act make illegal?",
+   "Unauthorised access to computers",
+   "Buying a computer",
+   "Using a computer at school",
+   "Playing games",
+   "It also covers spreading malware."
+  ],
+  [
+   "What is a stakeholder?",
+   "Anyone affected by a technology",
+   "A type of hacker",
+   "A cooking tool",
+   "A storage device",
+   "Users, companies and governments are stakeholders."
+  ],
+  [
+   "Why might a company want your data?",
+   "To target adverts and improve products",
+   "To give it away free",
+   "They never want it",
+   "To delete it",
+   "Your data has value."
+  ],
+  [
+   "What is the right to be forgotten?",
+   "Asking for personal data to be deleted",
+   "Forgetting your password",
+   "Deleting a game",
+   "Losing your phone",
+   "It is part of UK data protection law."
+  ],
+  [
+   "What is an ethical issue with self-driving cars?",
+   "How they should decide in an unavoidable crash",
+   "Their colour",
+   "Their price",
+   "Their radio",
+   "Programmers must decide how they behave."
+  ],
+  [
+   "What is a benefit of AI in medicine?",
+   "Spotting diseases early in scans",
+   "Replacing all doctors",
+   "Making medicine cheaper to print",
+   "None",
+   "AI can find patterns humans miss."
+  ],
+  [
+   "What is a risk of AI in jobs?",
+   "Some jobs may disappear",
+   "Every job becomes easier",
+   "No jobs change",
+   "More people get paid more",
+   "New jobs appear too, so skills matter."
+  ],
+  [
+   "What is net neutrality?",
+   "Treating all internet traffic equally",
+   "A neutral colour scheme",
+   "A type of network",
+   "A firewall setting",
+   "Providers shouldn't favour some sites."
+  ],
+  [
+   "What is cyber warfare?",
+   "Countries attacking each other's computer systems",
+   "A video game",
+   "A type of virus scan",
+   "A firewall",
+   "It can target power grids and hospitals."
+  ],
+  [
+   "What is a social impact of mobile phones?",
+   "People can stay in touch anywhere",
+   "Fewer people use phones",
+   "Letters became more popular",
+   "No impact",
+   "They have changed how we communicate."
+  ],
+  [
+   "What is the best way to dispose of an old laptop?",
+   "Wipe the data and recycle it properly",
+   "Bin it",
+   "Burn it",
+   "Leave it in a park",
+   "Wiping protects your data."
+  ],
+  [
+   "What should a company do before collecting personal data?",
+   "Tell people why and get permission where needed",
+   "Collect as much as possible",
+   "Sell it first",
+   "Nothing",
+   "Transparency is part of data protection law."
   ]
  ]
 }
