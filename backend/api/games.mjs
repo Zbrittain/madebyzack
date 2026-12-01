@@ -29,9 +29,8 @@ import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 import { NAME_FIRST, NAME_SECOND, builtName, cleanTyped, isRude, unique } from "./names.mjs";
 
 export const GAME_HOURS = 12;
-// TEMPORARY (Zack, 2026-12-01, for testing): pupils can join games without signing in.
-// They get a random nickname for that browser. Set to false to need sign-in again.
-// Teachers always need to sign in to host.
+// Pupils never need to sign in to play (Zack, 2026-12-01): without signing in they're a guest,
+// make a game name, and show with a grey guest face. Teachers always sign in to host.
 export const GUEST_PLAY = true;
 export const isGuest = (uid) => String(uid || "").startsWith("guest:");
 const MAX_Q = 40, MAX_PLAYERS = 60;
@@ -170,7 +169,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
       }
       const nick = unique(builtName(body.name) || user.nick, all.map((p) => p.nick));
       // The player's pixel character, pinned badge and gold name (rewards.mjs) show in the host's lobby.
-      const look = user.look || null, badges = user.badges || {};
+      const look = isGuest(uid) ? "guest" : user.look || null, badges = user.badges || {};
       const item = { pk: "g#" + code, sk: "p#" + pid, nick, look, pin: user.pin || null, gold: !!badges.star,
                      ans: {}, joined: nowMs(), expires: meta.expires };
       if (want) { item.want = want; item.pending = true; }
