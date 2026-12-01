@@ -2856,23 +2856,25 @@ function mbzStepWire(box, draw) {
   });
 })();
 
-// Mist: anything marked data-mist (exam questions, quiz games) is gently covered when someone
-// right-clicks, copies, or leaves the page (Google Lens, screenshots, other tabs). A tap brings it back.
+// Mist: a right-click anywhere on the page gently covers the whole page (so no activity or answer can be
+// looked up with Google Lens). Quiz parts marked data-mist (exam questions, Bug Hunt) are also covered when
+// someone copies from them or leaves the page while they are on screen. A tap brings everything back.
 (function () {
-  var zones = document.querySelectorAll("[data-mist]");
-  if (!zones.length) return;
-  var card = null, on = false;
-  function show() {
-    if (on) return;
-    on = true;
-    Array.prototype.forEach.call(zones, function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
+  var main = document.getElementById("main");
+  if (!main) return;
+  var zones = Array.prototype.slice.call(document.querySelectorAll("[data-mist]"));
+  var card = null, misted = [];
+  function show(list) {
+    if (misted.length) return;
+    misted = list;
+    misted.forEach(function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
     if (!card) {
       card = document.createElement("div");
       card.className = "mist-card";
       card.setAttribute("role", "dialog");
-      card.setAttribute("aria-label", "Questions hidden");
-      card.innerHTML = '<p class="mist-t">The questions are resting</p>' +
-        '<p>They hide when you right-click, copy or leave the page, so the answers are your own work.</p>' +
+      card.setAttribute("aria-label", "Page hidden for a moment");
+      card.innerHTML = '<p class="mist-t">Resting for a moment</p>' +
+        '<p>The page hides when you right-click, copy or leave a quiz, so the answers are your own work.</p>' +
         '<button type="button" class="mist-go">Carry on</button>';
       card.querySelector(".mist-go").addEventListener("click", hide);
       document.body.appendChild(card);
@@ -2880,30 +2882,36 @@ function mbzStepWire(box, draw) {
     card.hidden = false;
   }
   function hide() {
-    if (!on) return;
-    on = false;
-    Array.prototype.forEach.call(zones, function (z) { z.classList.remove("misted"); z.removeAttribute("aria-hidden"); });
+    if (!misted.length) return;
+    misted.forEach(function (z) { z.classList.remove("misted"); z.removeAttribute("aria-hidden"); });
+    misted = [];
     if (card) card.hidden = true;
   }
   function inZone(t) { for (var i = 0; i < zones.length; i++) if (zones[i].contains(t)) return true; return false; }
-  document.addEventListener("contextmenu", function (ev) { if (inZone(ev.target)) { ev.preventDefault(); show(); } });
+  function isField(t) { return t && t.closest && t.closest("input, textarea, select, [contenteditable]"); }
+  document.addEventListener("contextmenu", function (ev) {
+    if (card && card.contains(ev.target)) { ev.preventDefault(); return; }
+    if (isField(ev.target) && !inZone(ev.target)) return; // typing boxes keep their normal menu (paste)
+    ev.preventDefault();
+    show([main]);
+  });
   ["copy", "cut", "dragstart"].forEach(function (k) {
     document.addEventListener(k, function (ev) {
       var sel = window.getSelection && window.getSelection();
       var node = sel && sel.anchorNode;
-      if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show(); }
+      if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show([main]); }
     });
   });
-  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") show(); });
-  // leaving the page only matters if questions are on screen (a screenshot could catch them)
+  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") show([main]); });
+  // leaving the page only matters if quiz parts are on screen (a screenshot could catch them)
   function onScreen() {
-    for (var i = 0; i < zones.length; i++) { var r = zones[i].getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) return true; }
-    return false;
+    return zones.filter(function (z) { var r = z.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
   }
-  window.addEventListener("blur", function () { if (onScreen()) show(); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden && onScreen()) show(); });
-  Array.prototype.forEach.call(zones, function (z) { z.addEventListener("click", function () { if (on) hide(); }); });
-  document.addEventListener("keydown", function (ev) { if (on && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
+  function away() { var z = onScreen(); if (z.length) show(z); }
+  window.addEventListener("blur", away);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) away(); });
+  main.addEventListener("click", function (ev) { if (misted.length) { ev.preventDefault(); ev.stopPropagation(); hide(); } }, true);
+  document.addEventListener("keydown", function (ev) { if (misted.length && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
 })();
 
 // Motorway: lanes are cores, the speed limit is the clock speed, cars are jobs. Separate cars can use every lane,
