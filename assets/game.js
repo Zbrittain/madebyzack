@@ -199,7 +199,7 @@
                            stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, climb: window.MBZ_CLIMB })[s.mode] : null;
   }
   var DRAW_ERR = { need_two: "Pixel Pictures needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
@@ -246,7 +246,7 @@
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
-        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures or Server Tycoon.</p>' +
+        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures, Server Tycoon or Cloud Climb.</p>' +
         (API ? (true
           ? (signedIn ? "" : '<p class="gcard gm g-small">No need to sign in: you\'ll play as a guest with a name you make. <a href="/account/">Sign in</a> if you want to earn Brittcoins and badges.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
@@ -504,6 +504,7 @@
         card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "The class answers questions to zap a giant bug. Teacher led or at their own pace.") +
         card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
+        card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn jumps, then climb a tower up to the cloud as your own character. Don't look down!") +
         "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
@@ -533,8 +534,8 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon";
-      var gname = isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : "Bug Hunt";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb";
+      var gname = isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : "Bug Hunt";
       var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
       if (isDraw) {
@@ -548,6 +549,21 @@
           '<div class="gcard"><div class="opt"><span><b>Letter hints</b><br><span class="gm g-small">Show a letter of the word at half time, and another near the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board between drawings, and the top 3 at the end.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isCl) {
+        var per = setup.per || 3;
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Everyone answers questions at their own pace to earn jumps, then climbs a tower of ledges up to the cloud as their own character. Walking is free, but every jump uses one. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
+          '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Jumps for each right answer</p>' + seg("per", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="per" min="1" max="20" step="1" inputmode="numeric" value="' + per + '"></label>' +
+          '<p class="gm g-small" style="margin-top:8px">Fewer jumps means more questions to reach the top. Everyone starts with 3 jumps.</p></div>' +
+          '<div class="gcard"><div class="opt"><span><b>Safety floors</b><br><span class="gm g-small">On: a floor every 50 m catches anyone who falls. Off: one slip can send them right back down.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="nonets" aria-pressed="' + !setup.nonets + '">' + (setup.nonets ? "Off" : "On") + "</button></div>" +
+          '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
@@ -616,6 +632,11 @@
           return call("/game/create", { typedNames: !!setup.typed, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
         });
       }
+      var perIn = document.getElementById("per");
+      if (perIn) perIn.onchange = function () {
+        var v = Math.round(+perIn.value);
+        if (v >= 1 && v <= 20) { setup.per = v; save(); } else perIn.value = setup.per || 3;
+      };
       var mins = document.getElementById("mins");
       if (mins) mins.onchange = function () {
         var m = Math.round(+mins.value);
@@ -626,7 +647,8 @@
         if (!setup.subs.length) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         (isDraw ? drawGame() : bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy ? 40 : setup.n);
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl ? 40 : setup.n);
+          if (isCl) return call("/game/create", { typedNames: !!setup.typed, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, per: setup.per || 3, nets: !setup.nonets } });
           if (isTy) return call("/game/create", { typedNames: !!setup.typed, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           return call("/game/create", { typedNames: !!setup.typed, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
@@ -685,7 +707,7 @@
       hostPhase = s.phase;
       var isDraw = s.mode === "draw", M = modeOf(s);
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", climb: "Cloud Climb" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {

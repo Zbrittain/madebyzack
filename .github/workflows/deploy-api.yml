@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Test the API code
-        run: node backend/api/test.mjs && node backend/api/test-games.mjs && node backend/api/test-draw.mjs && node backend/api/test-tycoon.mjs && node backend/api/test-rewards.mjs
+        run: node backend/api/test.mjs && node backend/api/test-games.mjs && node backend/api/test-draw.mjs && node backend/api/test-tycoon.mjs && node backend/api/test-climb.mjs && node backend/api/test-rewards.mjs
 
       - name: Sign in to AWS
         uses: aws-actions/configure-aws-credentials@v4
@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload the API code
         run: |
-          cd backend/api && zip -q ../api.zip index.mjs games.mjs names.mjs draw.mjs tycoon.mjs rewards.mjs catalog.json && cd ../..
+          cd backend/api && zip -q ../api.zip index.mjs games.mjs names.mjs draw.mjs tycoon.mjs climb.mjs rewards.mjs catalog.json && cd ../..
           aws lambda update-function-code --function-name madebyzack-api --zip-file fileb://backend/api.zip >/dev/null
           aws lambda wait function-updated --function-name madebyzack-api
 
