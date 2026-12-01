@@ -154,6 +154,166 @@
  ],
  "Y7.1": [
   [
+   "Which of these is a storage device?",
+   "USB stick",
+   "Mouse",
+   "Speaker",
+   "Webcam",
+   "Storage devices keep files."
+  ],
+  [
+   "Which device would you use to play a game on a TV?",
+   "Games console",
+   "Printer",
+   "Scanner",
+   "Router",
+   "Consoles plug into TVs."
+  ],
+  [
+   "What is a laptop?",
+   "A portable computer with a built-in screen and keyboard",
+   "A desk lamp",
+   "A type of printer",
+   "A phone charger",
+   "Laptops run on batteries."
+  ],
+  [
+   "Which device lets you hear sound from a computer?",
+   "Speaker",
+   "Keyboard",
+   "Mouse",
+   "Microphone",
+   "Speakers are output devices that send sound out."
+  ],
+  [
+   "Which device sends clicks into the computer?",
+   "Mouse",
+   "Monitor",
+   "Speaker",
+   "Printer",
+   "A mouse is an input device."
+  ],
+  [
+   "What does a battery do in a laptop?",
+   "Powers it without a plug",
+   "Stores photos",
+   "Shows pictures",
+   "Connects to wifi",
+   "Batteries store electricity."
+  ],
+  [
+   "What is a tablet?",
+   "A portable touchscreen computer",
+   "A medicine",
+   "A keyboard",
+   "A printer",
+   "Tablets are controlled by touch."
+  ],
+  [
+   "What does a games controller do?",
+   "Lets you control a game",
+   "Prints the game",
+   "Stores the game",
+   "Shows the game",
+   "It is an input device."
+  ],
+  [
+   "Which part of a computer would you plug headphones into?",
+   "An audio socket",
+   "The monitor screen",
+   "The keyboard keys",
+   "The printer tray",
+   "Some headphones use Bluetooth instead."
+  ],
+  [
+   "What does a printer need to work?",
+   "Paper and ink",
+   "A microphone",
+   "A webcam",
+   "A USB stick",
+   "Printers put the output on paper."
+  ],
+  [
+   "Why do computers need cables?",
+   "To carry power and data",
+   "To look nice",
+   "To stop them moving",
+   "They don't",
+   "Cables connect power and devices."
+  ],
+  [
+   "What is a smartphone?",
+   "A phone that is also a small computer",
+   "A phone with only buttons",
+   "A landline",
+   "A calculator",
+   "Smartphones run apps."
+  ],
+  [
+   "What does a monitor do?",
+   "Displays the output",
+   "Types letters",
+   "Moves the pointer",
+   "Records sound",
+   "Monitors are output devices."
+  ],
+  [
+   "Which device would a teacher use to show the class their screen?",
+   "Projector",
+   "Microphone",
+   "Scanner",
+   "Mouse",
+   "Projectors make the screen big."
+  ],
+  [
+   "What does a plug connect the computer to?",
+   "Mains electricity",
+   "The internet",
+   "A printer",
+   "A mouse",
+   "Computers need power to run."
+  ],
+  [
+   "What do you use a webcam for?",
+   "Video calls",
+   "Printing",
+   "Storing files",
+   "Typing",
+   "Webcams film you so others can see you."
+  ],
+  [
+   "Which device lets you speak to a computer?",
+   "Microphone",
+   "Speaker",
+   "Monitor",
+   "Printer",
+   "Voice assistants listen through a microphone."
+  ],
+  [
+   "What does a keyboard have on it?",
+   "Keys for letters, numbers and symbols",
+   "A screen",
+   "A camera",
+   "A speaker",
+   "You type with it."
+  ],
+  [
+   "Which of these devices is both input and output?",
+   "Touchscreen",
+   "Mouse",
+   "Printer",
+   "Speaker",
+   "You touch it and it shows things."
+  ],
+  [
+   "What is a computer?",
+   "A machine that takes input, processes it and gives output",
+   "A type of TV",
+   "A calculator only",
+   "A phone charger",
+   "Input, process, output, storage."
+  ],
+  [
    "Which of these is an input device?",
    "Keyboard",
    "Monitor",
@@ -236,6 +396,166 @@
  ],
  "Y7.2": [
   [
+   "What does the operating system do when you turn on the computer?",
+   "Loads and lets you use it",
+   "Prints a page",
+   "Deletes files",
+   "Turns off wifi",
+   "It starts up and shows the desktop."
+  ],
+  [
+   "What is the desktop?",
+   "The main screen with icons and a taskbar",
+   "A table",
+   "A type of app",
+   "A game",
+   "You see it after you log in."
+  ],
+  [
+   "What is a window on a computer?",
+   "A box that shows a program",
+   "A glass pane",
+   "A virus",
+   "A cable",
+   "You can move, resize and close windows."
+  ],
+  [
+   "What does the recycle bin hold?",
+   "Deleted files you can still get back",
+   "New apps",
+   "Updates",
+   "Passwords",
+   "Empty it to delete files for good."
+  ],
+  [
+   "What does a loading bar show?",
+   "How much of a job is done",
+   "The battery",
+   "The volume",
+   "The time",
+   "It fills up as the task finishes."
+  ],
+  [
+   "Where can you change things like volume and brightness?",
+   "Settings",
+   "The recycle bin",
+   "A folder",
+   "A web page",
+   "Settings control how the computer works."
+  ],
+  [
+   "What is a file?",
+   "Saved data with a name",
+   "A metal tool",
+   "A type of hardware",
+   "A cable",
+   "Files can be photos, documents or music."
+  ],
+  [
+   "Which of these is an app?",
+   "Calculator",
+   "Monitor",
+   "Keyboard",
+   "Router",
+   "Apps are programs."
+  ],
+  [
+   "What does the mouse pointer do?",
+   "Shows where you are pointing on screen",
+   "Types letters",
+   "Prints pages",
+   "Plays music",
+   "Move the mouse to move the pointer."
+  ],
+  [
+   "Why do you log in to a school computer?",
+   "So it knows who you are and shows your files",
+   "To make it faster",
+   "To print",
+   "To charge it",
+   "Your account keeps your work private."
+  ],
+  [
+   "Which of these is a game?",
+   "Minecraft",
+   "Windows",
+   "Chrome",
+   "Word",
+   "Games are software made for fun."
+  ],
+  [
+   "What is software?",
+   "Programs that run on a computer",
+   "The physical parts",
+   "Cables",
+   "The screen",
+   "Hardware is what you can touch; software isn't."
+  ],
+  [
+   "What is hardware?",
+   "The physical parts you can touch",
+   "Programs",
+   "Apps",
+   "Updates",
+   "Keyboards and monitors are hardware."
+  ],
+  [
+   "Which is hardware?",
+   "Mouse",
+   "Windows",
+   "Chrome",
+   "Calculator app",
+   "You can touch a mouse."
+  ],
+  [
+   "Which is software?",
+   "Web browser",
+   "Keyboard",
+   "Monitor",
+   "Printer",
+   "You can't touch a browser."
+  ],
+  [
+   "How do you open an app?",
+   "Click or tap its icon",
+   "Shake the computer",
+   "Turn the screen off",
+   "Unplug the mouse",
+   "Icons are shortcuts to apps."
+  ],
+  [
+   "What does closing a window do?",
+   "Shuts that program or page",
+   "Deletes the computer",
+   "Turns off wifi",
+   "Saves all files",
+   "The X in the corner closes it."
+  ],
+  [
+   "What does an update often add?",
+   "Fixes and new features",
+   "Viruses",
+   "Adverts",
+   "Nothing",
+   "Install updates to stay safe."
+  ],
+  [
+   "What is the app store for?",
+   "Finding and installing apps",
+   "Buying computers",
+   "Charging phones",
+   "Printing photos",
+   "Phones and tablets have app stores."
+  ],
+  [
+   "What does a calculator app do?",
+   "Does sums",
+   "Browses the web",
+   "Sends email",
+   "Takes photos",
+   "It is a simple app."
+  ],
+  [
    "What is an operating system?",
    "Software that runs the computer and its apps",
    "A game",
@@ -317,6 +637,166 @@
   ]
  ],
  "Y7.3": [
+  [
+   "What is a network?",
+   "Computers connected together to share data",
+   "A single computer",
+   "A type of virus",
+   "A printer",
+   "Networks let devices share files and internet."
+  ],
+  [
+   "What is a website?",
+   "A collection of web pages",
+   "A web browser",
+   "A router",
+   "A cable",
+   "Websites are stored on servers."
+  ],
+  [
+   "Which device gives a home its internet connection?",
+   "Router",
+   "Monitor",
+   "Mouse",
+   "Keyboard",
+   "The router connects your home to the internet."
+  ],
+  [
+   "What do you need to send an email?",
+   "An email address",
+   "A printer",
+   "A webcam",
+   "A USB stick",
+   "For example name@example.com."
+  ],
+  [
+   "What does a network cable do?",
+   "Connects a device to a network with a wire",
+   "Charges a phone",
+   "Plays music",
+   "Prints",
+   "Wired connections are usually faster."
+  ],
+  [
+   "What is a satellite used for?",
+   "Sending signals around the world",
+   "Printing",
+   "Typing",
+   "Storing files on a desk",
+   "Satellites are in space."
+  ],
+  [
+   "Which is faster to connect to the internet: a cable or wifi far from the router?",
+   "A cable",
+   "Wifi far away",
+   "They are always the same",
+   "Neither works",
+   "Walls and distance slow wifi down."
+  ],
+  [
+   "What is a phone mast?",
+   "A tower that sends mobile signals",
+   "A type of phone",
+   "A wifi password",
+   "A satellite",
+   "Masts give phones signal."
+  ],
+  [
+   "What is a video call?",
+   "Talking and seeing someone over the internet",
+   "A TV show",
+   "A text message",
+   "A phone with no screen",
+   "It needs a camera and an internet connection."
+  ],
+  [
+   "What is a search engine for?",
+   "Finding web pages",
+   "Sending email",
+   "Printing",
+   "Storing photos",
+   "Google and Bing are search engines."
+  ],
+  [
+   "Why might your wifi be slow?",
+   "Lots of people are using it at once",
+   "The keyboard is dusty",
+   "The monitor is too big",
+   "The printer is on",
+   "Sharing bandwidth slows everyone."
+  ],
+  [
+   "What is online gaming?",
+   "Playing games with others over the internet",
+   "Playing on paper",
+   "A board game",
+   "A video",
+   "Online games use networks to connect players."
+  ],
+  [
+   "What happens if the router breaks?",
+   "Devices can't reach the internet",
+   "The computer turns off",
+   "The screen goes blank",
+   "Files are deleted",
+   "The router is the gateway to the internet."
+  ],
+  [
+   "What is a hyperlink?",
+   "A link you click to go to another page",
+   "A very fast cable",
+   "A type of virus",
+   "A password",
+   "Links connect pages together."
+  ],
+  [
+   "What do you need to connect to a wifi network?",
+   "Its name and password",
+   "A printer",
+   "A cable",
+   "A CD",
+   "Wifi is often protected by a password."
+  ],
+  [
+   "What is the World Wide Web?",
+   "All the web pages on the internet",
+   "The internet itself",
+   "A spider",
+   "A type of cable",
+   "The web is one thing that uses the internet."
+  ],
+  [
+   "Which of these uses the internet?",
+   "Sending a message on a phone app",
+   "Using a calculator",
+   "Typing in a word processor offline",
+   "Turning on a lamp",
+   "Messages travel over the internet."
+  ],
+  [
+   "What is the cloud good for?",
+   "Getting to your files from any device",
+   "Making it rain",
+   "Speeding up your keyboard",
+   "Printing in colour",
+   "Your files are stored online."
+  ],
+  [
+   "What is Bluetooth often used for?",
+   "Wireless headphones",
+   "Connecting to space",
+   "Printing on paper",
+   "Charging",
+   "Bluetooth works over short distances."
+  ],
+  [
+   "What is streaming music?",
+   "Listening over the internet without downloading the whole song first",
+   "Buying a CD",
+   "Singing",
+   "Recording a song",
+   "Spotify streams music."
+  ],
   [
    "What is the internet?",
    "A huge network of networks around the world",
@@ -1056,6 +1536,166 @@
  ],
  "Y8.1": [
   [
+   "What is a 3D printer?",
+   "A printer that builds solid objects layer by layer",
+   "A printer for photos",
+   "A type of scanner",
+   "A monitor",
+   "It is an output device."
+  ],
+  [
+   "What is a barcode scanner?",
+   "An input device that reads barcodes",
+   "A printer for barcodes",
+   "A type of monitor",
+   "A speaker",
+   "Shops use them at the till."
+  ],
+  [
+   "What does a VR headset do?",
+   "Shows a 3D world around you",
+   "Prints in 3D",
+   "Stores games",
+   "Charges a phone",
+   "It is an output device, with motion sensors as input."
+  ],
+  [
+   "What does a power supply do?",
+   "Turns mains electricity into the right power for parts",
+   "Cools the CPU",
+   "Stores files",
+   "Connects to wifi",
+   "It sits inside the computer case."
+  ],
+  [
+   "What is an SSD?",
+   "Storage with no moving parts",
+   "A type of monitor",
+   "A sound card",
+   "A keyboard",
+   "Solid State Drives are fast and tough."
+  ],
+  [
+   "Why are SSDs faster than hard drives?",
+   "They have no moving parts",
+   "They are bigger",
+   "They are colder",
+   "They use paper",
+   "Hard disks have to spin and move an arm."
+  ],
+  [
+   "What is a graphics tablet?",
+   "A pad and pen for drawing on the computer",
+   "A tablet computer",
+   "A type of monitor",
+   "A printer",
+   "It is an input device for artists."
+  ],
+  [
+   "What does a thermometer sensor measure?",
+   "Temperature",
+   "Light",
+   "Sound",
+   "Speed",
+   "Sensors send readings into a computer."
+  ],
+  [
+   "What does a braille keyboard help with?",
+   "Lets blind people type and read",
+   "Makes typing faster for everyone",
+   "Plays music",
+   "Prints in colour",
+   "Assistive technology helps everyone use computers."
+  ],
+  [
+   "What is a server?",
+   "A powerful computer that provides services to others",
+   "A small laptop",
+   "A type of mouse",
+   "A games controller",
+   "Websites run on servers."
+  ],
+  [
+   "What does a joystick control?",
+   "Movement in games or machines",
+   "Printing",
+   "Volume only",
+   "Storage",
+   "Joysticks are input devices."
+  ],
+  [
+   "What does the motherboard hold?",
+   "The CPU, RAM and connections between parts",
+   "The screen",
+   "The keyboard",
+   "The printer",
+   "It is the main circuit board."
+  ],
+  [
+   "Which is primary storage?",
+   "RAM",
+   "USB stick",
+   "SD card",
+   "Hard drive",
+   "Primary storage is directly used by the CPU."
+  ],
+  [
+   "Which is secondary storage?",
+   "Hard drive",
+   "RAM",
+   "Cache",
+   "Register",
+   "Secondary storage keeps data when the power is off."
+  ],
+  [
+   "What does a smartwatch do?",
+   "Tracks things like steps and shows messages",
+   "Prints photos",
+   "Is a type of monitor",
+   "Connects to a projector",
+   "It's a small wearable computer."
+  ],
+  [
+   "What does an SD card store?",
+   "Photos, videos and files",
+   "Electricity",
+   "Wifi passwords only",
+   "Nothing",
+   "SD cards go in cameras and some phones."
+  ],
+  [
+   "Which needs more RAM?",
+   "Running lots of programs at once",
+   "Turning on the monitor",
+   "Printing one page",
+   "Unplugging a mouse",
+   "More RAM means more programs can be open."
+  ],
+  [
+   "Why do computers get slow when RAM is full?",
+   "They have to use slower storage instead",
+   "The fan stops",
+   "The screen gets dim",
+   "The keyboard breaks",
+   "This is called virtual memory."
+  ],
+  [
+   "Which part does the sums and logic in a computer?",
+   "CPU",
+   "Monitor",
+   "Keyboard",
+   "Speaker",
+   "The CPU is the brain of the computer."
+  ],
+  [
+   "What does a scanner turn paper into?",
+   "A digital image",
+   "Ink",
+   "Sound",
+   "Electricity",
+   "Scanners are input devices."
+  ],
+  [
    "What does CPU stand for?",
    "Central Processing Unit",
    "Computer Power Unit",
@@ -1138,6 +1778,166 @@
  ],
  "Y8.2": [
   [
+   "What does an operating system do with files?",
+   "Organises them into folders",
+   "Prints them all",
+   "Deletes them all",
+   "Encrypts them all",
+   "File management is a job of the OS."
+  ],
+  [
+   "What is utility software?",
+   "Software that helps maintain the computer",
+   "Games",
+   "Web pages",
+   "Printers",
+   "Antivirus and backup tools are utilities."
+  ],
+  [
+   "What does the taskbar show?",
+   "Open apps and shortcuts",
+   "Your files only",
+   "The internet",
+   "The printer queue",
+   "It sits along the bottom of the screen."
+  ],
+  [
+   "Which is an example of system software?",
+   "Operating system",
+   "Word processor",
+   "Game",
+   "Web browser",
+   "System software runs the computer itself."
+  ],
+  [
+   "Which is application software?",
+   "Spreadsheet",
+   "Operating system",
+   "Device driver",
+   "Defragmenter",
+   "Applications do jobs for the user."
+  ],
+  [
+   "What happens if you don't save your work before the computer crashes?",
+   "You may lose it",
+   "It is always saved",
+   "It is printed",
+   "It is sent to your teacher",
+   "Save often!"
+  ],
+  [
+   "What is a file extension?",
+   "Letters after the dot that show the file type",
+   "A longer file name",
+   "A folder",
+   "A virus",
+   ".jpg is an image, .mp3 is sound."
+  ],
+  [
+   "Which file extension is usually a picture?",
+   ".jpg",
+   ".mp3",
+   ".docx",
+   ".exe",
+   "JPEG is a common image format."
+  ],
+  [
+   "What does an installer do?",
+   "Puts a new program on the computer",
+   "Deletes viruses",
+   "Prints",
+   "Saves files",
+   "You run it to install apps."
+  ],
+  [
+   "Why should you only download apps from trusted stores?",
+   "Other sources may contain malware",
+   "They are more expensive",
+   "They are slower",
+   "It doesn't matter",
+   "App stores check apps for safety."
+  ],
+  [
+   "What is a spreadsheet program?",
+   "An app for working with numbers in a grid",
+   "An operating system",
+   "A web browser",
+   "A game",
+   "Excel is a spreadsheet program."
+  ],
+  [
+   "What does a backup utility do?",
+   "Copies files so they can be restored",
+   "Deletes old files",
+   "Speeds up wifi",
+   "Prints files",
+   "Backups protect your work."
+  ],
+  [
+   "Which is the operating system on most iPhones?",
+   "iOS",
+   "Windows",
+   "Android",
+   "Linux",
+   "Apple phones run iOS."
+  ],
+  [
+   "Which is a phone operating system?",
+   "Android",
+   "Word",
+   "Chrome",
+   "Scratch",
+   "Android runs on many phones."
+  ],
+  [
+   "What is a shortcut?",
+   "A quick way to open something, like an icon or key combination",
+   "A short cable",
+   "A type of virus",
+   "A small file",
+   "Ctrl+C is a shortcut for copy."
+  ],
+  [
+   "What does Ctrl+Z usually do?",
+   "Undo",
+   "Save",
+   "Print",
+   "Close",
+   "It reverses your last action."
+  ],
+  [
+   "What is the OS doing when it shows a 'not responding' message?",
+   "A program has frozen",
+   "It is updating",
+   "It is printing",
+   "It is turning off",
+   "You may need to close the program."
+  ],
+  [
+   "How does the OS make multitasking possible?",
+   "By switching the CPU between programs very quickly",
+   "By using two keyboards",
+   "By printing twice",
+   "By turning programs off",
+   "It shares CPU time between programs."
+  ],
+  [
+   "What does compressing a folder into a zip file do?",
+   "Makes it smaller and puts it in one file",
+   "Encrypts it",
+   "Deletes it",
+   "Prints it",
+   "Zip files are easy to send."
+  ],
+  [
+   "What happens if you uninstall an app?",
+   "It is removed from the computer",
+   "It is updated",
+   "It is copied",
+   "It is printed",
+   "Uninstalling frees up space."
+  ],
+  [
    "Which of these is an example of utility software?",
    "Antivirus",
    "A web browser game",
@@ -1219,6 +2019,166 @@
   ]
  ],
  "Y8.3": [
+  [
+   "What is a star network?",
+   "All devices connect to one central device",
+   "Devices join in a line",
+   "Devices connect at random",
+   "There is no network",
+   "If one cable breaks, only that device is affected."
+  ],
+  [
+   "Why is data split into packets?",
+   "So it can travel efficiently and be resent if lost",
+   "To make it bigger",
+   "To delete it",
+   "To print it",
+   "Packets can take different routes."
+  ],
+  [
+   "What does each packet carry?",
+   "Part of the data and where it is going",
+   "A whole file always",
+   "Electricity",
+   "Nothing",
+   "Packets have an address so they reach the right place."
+  ],
+  [
+   "Which is an example of a server?",
+   "A computer that hosts a website",
+   "A mouse",
+   "A printer cable",
+   "A games controller",
+   "Servers provide services to clients."
+  ],
+  [
+   "What is upload speed?",
+   "How fast data is sent from your device",
+   "How fast you type",
+   "How fast data comes to you",
+   "The size of the screen",
+   "Download speed is usually faster."
+  ],
+  [
+   "What does a web browser ask the server for?",
+   "The web page",
+   "A password",
+   "Electricity",
+   "A printer",
+   "The server sends back the page."
+  ],
+  [
+   "What is wifi?",
+   "A wireless network using radio waves",
+   "A cable",
+   "A type of virus",
+   "A website",
+   "Wifi connects devices without wires."
+  ],
+  [
+   "Why do data centres need cooling?",
+   "Lots of servers make lots of heat",
+   "They are in deserts",
+   "To store ice",
+   "They don't",
+   "Overheating can break servers."
+  ],
+  [
+   "Which is the internet: a network of networks, or one big computer?",
+   "A network of networks",
+   "One big computer",
+   "A single cable",
+   "A website",
+   "Networks all over the world are joined."
+  ],
+  [
+   "What is email made of when sent?",
+   "Packets of data",
+   "Paper",
+   "Electricity only",
+   "Sound waves",
+   "Every message is split into packets."
+  ],
+  [
+   "Why might streaming video buffer?",
+   "The connection isn't fast enough",
+   "The screen is too small",
+   "The keyboard is broken",
+   "The video is too short",
+   "Buffering means waiting for more data."
+  ],
+  [
+   "What is a wired network?",
+   "Devices connected with cables",
+   "Devices with no connection",
+   "A wifi network",
+   "A Bluetooth link",
+   "Cables give a stable connection."
+  ],
+  [
+   "What is a wireless network?",
+   "Devices connected by radio waves",
+   "Devices connected by cables",
+   "Devices not connected",
+   "A printed network",
+   "Wifi is wireless."
+  ],
+  [
+   "What is a home network?",
+   "The devices in a house connected through a router",
+   "A school network",
+   "The whole internet",
+   "A single phone",
+   "Phones, laptops and TVs share the router."
+  ],
+  [
+   "What does a search engine use to find pages?",
+   "Keywords you type",
+   "Your fingerprint",
+   "Your webcam",
+   "A printer",
+   "It matches your keywords to pages."
+  ],
+  [
+   "What is a domain name?",
+   "The name part of a web address, like bbc.co.uk",
+   "A computer's owner",
+   "A type of cable",
+   "A password",
+   "It's easier to remember than numbers."
+  ],
+  [
+   "What does .co.uk at the end of an address show?",
+   "A UK website",
+   "A secure site",
+   "A school",
+   "A virus",
+   ".co.uk is the UK version of .com."
+  ],
+  [
+   "What is a client?",
+   "A device that asks a server for data",
+   "A type of cable",
+   "A router",
+   "A website",
+   "Your laptop is a client."
+  ],
+  [
+   "Why can a phone mast's signal be weak?",
+   "Distance and buildings block it",
+   "The phone is too new",
+   "The battery is full",
+   "It's raining code",
+   "Signals weaken over distance."
+  ],
+  [
+   "What carries internet data under the sea between countries?",
+   "Fibre optic cables",
+   "Ships",
+   "Satellites only",
+   "Bluetooth",
+   "Most internet data crosses oceans in cables."
+  ],
   [
    "What is a packet?",
    "A small chunk of data sent over a network",
@@ -1958,6 +2918,166 @@
  ],
  "Y9.1": [
   [
+   "What is a register?",
+   "A tiny store inside the CPU",
+   "A list of pupils",
+   "A type of RAM stick",
+   "A hard drive",
+   "Registers hold values the CPU is using right now."
+  ],
+  [
+   "What does the control unit do?",
+   "Decodes instructions and controls the other parts",
+   "Does sums",
+   "Stores files",
+   "Cools the CPU",
+   "It sends signals to make things happen."
+  ],
+  [
+   "What is the program counter?",
+   "A register holding the address of the next instruction",
+   "A counter of programs installed",
+   "A clock",
+   "A type of cache",
+   "It goes up by one each cycle."
+  ],
+  [
+   "What is Von Neumann architecture?",
+   "Data and instructions stored together in memory",
+   "A building design",
+   "A type of network",
+   "A sorting algorithm",
+   "Most computers use it."
+  ],
+  [
+   "What does a heat sink do?",
+   "Draws heat away from the CPU",
+   "Stores heat for later",
+   "Speeds up the clock",
+   "Holds data",
+   "Metal fins spread the heat out."
+  ],
+  [
+   "Which would make a CPU faster?",
+   "More cores",
+   "A bigger monitor",
+   "A louder speaker",
+   "A longer cable",
+   "More cores can process more at once."
+  ],
+  [
+   "What does 3 GHz mean?",
+   "3 billion cycles per second",
+   "3 million bytes",
+   "3 cores",
+   "3 programs",
+   "G means giga, a billion."
+  ],
+  [
+   "Why is cache faster than RAM?",
+   "It is inside the CPU",
+   "It is bigger",
+   "It is cheaper",
+   "It is on the hard drive",
+   "Being close means less travel time for data."
+  ],
+  [
+   "Which is an example of an embedded system?",
+   "A microwave oven controller",
+   "A gaming PC",
+   "A laptop",
+   "A tablet",
+   "It does one dedicated job."
+  ],
+  [
+   "Which logic gate outputs 1 only when both inputs are 1?",
+   "AND",
+   "OR",
+   "NOT",
+   "XOR",
+   "Both must be on."
+  ],
+  [
+   "What does NOT 1 equal?",
+   "0",
+   "1",
+   "2",
+   "10",
+   "NOT flips the bit."
+  ],
+  [
+   "What does 1 OR 0 equal?",
+   "1",
+   "0",
+   "10",
+   "2",
+   "OR needs at least one 1."
+  ],
+  [
+   "What does 0 AND 1 equal?",
+   "0",
+   "1",
+   "2",
+   "01",
+   "AND needs both to be 1."
+  ],
+  [
+   "What is a truth table?",
+   "A table showing the output for every input",
+   "A list of facts",
+   "A type of database",
+   "A school timetable",
+   "It lists all input combinations."
+  ],
+  [
+   "How many rows does a truth table for 2 inputs have?",
+   "4",
+   "2",
+   "3",
+   "8",
+   "00, 01, 10, 11."
+  ],
+  [
+   "What are logic gates made from?",
+   "Transistors",
+   "Paper",
+   "Wires only",
+   "Light bulbs",
+   "Billions of tiny transistors are in a CPU."
+  ],
+  [
+   "What happens in the fetch stage?",
+   "The next instruction is copied from memory",
+   "The instruction is run",
+   "The result is printed",
+   "The CPU turns off",
+   "Fetch, then decode, then execute."
+  ],
+  [
+   "What happens in the execute stage?",
+   "The instruction is carried out",
+   "It is copied from memory",
+   "It is deleted",
+   "It is decoded",
+   "The ALU might do a calculation here."
+  ],
+  [
+   "What is ROM?",
+   "Memory that keeps data without power and isn't normally changed",
+   "Fast temporary memory",
+   "A hard drive",
+   "A type of cache",
+   "It holds the boot instructions."
+  ],
+  [
+   "Why does a phone use an SSD rather than a hard disk?",
+   "It is small, light and has no moving parts",
+   "It is cheaper per GB",
+   "It spins faster",
+   "It needs more power",
+   "Moving parts break if dropped."
+  ],
+  [
    "What are the three steps the CPU repeats?",
    "Fetch, decode, execute",
    "Save, load, print",
@@ -2040,6 +3160,166 @@
  ],
  "Y9.2": [
   [
+   "What is the kernel of an operating system?",
+   "The core part that controls the hardware",
+   "A type of popcorn",
+   "A web browser",
+   "A virus",
+   "It manages memory, processes and devices."
+  ],
+  [
+   "What does the OS do in processor scheduling?",
+   "Decides which program gets the CPU and when",
+   "Prints programs",
+   "Deletes programs",
+   "Encrypts programs",
+   "This makes multitasking possible."
+  ],
+  [
+   "What is virtual memory?",
+   "Using part of storage as extra RAM",
+   "Memory in the cloud",
+   "Imaginary memory",
+   "Cache",
+   "It is slower than real RAM."
+  ],
+  [
+   "What is a full backup?",
+   "A copy of all the data",
+   "A copy of only changed data",
+   "A deleted copy",
+   "A compressed photo",
+   "Full backups take longest."
+  ],
+  [
+   "What is an incremental backup?",
+   "A copy of only what changed since the last backup",
+   "A copy of everything",
+   "A deleted backup",
+   "A printed backup",
+   "It is faster and uses less space."
+  ],
+  [
+   "Why does defragmenting an SSD not help?",
+   "SSDs have no moving parts, so file order doesn't slow them",
+   "SSDs are too small",
+   "SSDs can't store files",
+   "It deletes files",
+   "It can even shorten an SSD's life."
+  ],
+  [
+   "What is lossless compression?",
+   "Making a file smaller without losing any data",
+   "Losing half the file",
+   "Deleting a file",
+   "Making a file bigger",
+   "The original can be rebuilt exactly."
+  ],
+  [
+   "What is lossy compression?",
+   "Making a file smaller by removing some data",
+   "Making a file bigger",
+   "Keeping all the data",
+   "Encrypting a file",
+   "JPEG and MP3 use lossy compression."
+  ],
+  [
+   "Which would you use to compress a text document?",
+   "Lossless",
+   "Lossy",
+   "Either works the same",
+   "Neither",
+   "Losing data in text would change the words."
+  ],
+  [
+   "What is proprietary software?",
+   "Software you can't see or change the code of",
+   "Free software",
+   "Open source software",
+   "A type of virus",
+   "Microsoft Office is proprietary."
+  ],
+  [
+   "What is a high-level language?",
+   "A language that is easy for people to read",
+   "Machine code",
+   "Binary only",
+   "A type of hardware",
+   "Python is a high-level language."
+  ],
+  [
+   "What is machine code?",
+   "Binary instructions the CPU can run",
+   "Python code",
+   "HTML",
+   "A type of password",
+   "All code must be translated to machine code."
+  ],
+  [
+   "What is an IDE?",
+   "A program with tools for writing and testing code",
+   "A web browser",
+   "A type of CPU",
+   "A file",
+   "IDEs have editors, debuggers and run buttons."
+  ],
+  [
+   "What does a translator do?",
+   "Changes code into machine code",
+   "Speaks other languages",
+   "Prints code",
+   "Deletes errors",
+   "Compilers, interpreters and assemblers are translators."
+  ],
+  [
+   "Which shows all errors at the end?",
+   "Compiler",
+   "Interpreter",
+   "Assembler",
+   "Debugger",
+   "An interpreter stops at the first error."
+  ],
+  [
+   "What does a GUI need more of than a command line?",
+   "Memory and processing power",
+   "Typing skill",
+   "Paper",
+   "Nothing",
+   "Graphics need more resources."
+  ],
+  [
+   "Why might an expert prefer a command line?",
+   "It can be faster and more powerful",
+   "It has pictures",
+   "It needs a mouse",
+   "It is prettier",
+   "Commands can be combined and automated."
+  ],
+  [
+   "What is an access right?",
+   "Permission to read or change a file",
+   "A type of password",
+   "A key on the keyboard",
+   "A website",
+   "The OS controls access rights."
+  ],
+  [
+   "Why do businesses use proprietary software?",
+   "It comes with support and is well tested",
+   "It is always free",
+   "You can change the code",
+   "It has no updates",
+   "You pay for support and reliability."
+  ],
+  [
+   "What does a firewall program do?",
+   "Filters network traffic in and out",
+   "Speeds up the CPU",
+   "Defragments the disk",
+   "Prints",
+   "It is security software."
+  ],
+  [
    "What is a device driver?",
    "Software that lets the OS talk to a device",
    "A person who fixes printers",
@@ -2121,6 +3401,166 @@
   ]
  ],
  "Y9.3": [
+  [
+   "What is a NIC?",
+   "Network Interface Card that connects a device to a network",
+   "A type of virus",
+   "A web browser",
+   "A password",
+   "Every networked device needs one."
+  ],
+  [
+   "What is a WAP?",
+   "Wireless Access Point that lets wireless devices join a wired network",
+   "A type of web page",
+   "A firewall",
+   "A password",
+   "Schools have WAPs on ceilings."
+  ],
+  [
+   "What is peer to peer?",
+   "A network where devices share with each other with no server",
+   "A network with one server",
+   "A single computer",
+   "A type of cable",
+   "Each device is equal."
+  ],
+  [
+   "What is client-server?",
+   "Clients request data and a server provides it",
+   "Every device is equal",
+   "No devices connect",
+   "A type of virus",
+   "Most websites work this way."
+  ],
+  [
+   "What is TCP/IP?",
+   "The protocols the internet uses to send packets",
+   "A type of cable",
+   "A web browser",
+   "A virus",
+   "They split, address and rebuild data."
+  ],
+  [
+   "What does HTTP do?",
+   "Sends web pages between servers and browsers",
+   "Encrypts email",
+   "Prints web pages",
+   "Stores passwords",
+   "HTTPS is the secure version."
+  ],
+  [
+   "Which protocol is used to send email?",
+   "SMTP",
+   "HTTP",
+   "FTP",
+   "DNS",
+   "Simple Mail Transfer Protocol sends email."
+  ],
+  [
+   "What is a benefit of a mesh network?",
+   "If one link fails, data can take another route",
+   "It is cheap to wire",
+   "It needs no devices",
+   "It is slower",
+   "Mesh is reliable."
+  ],
+  [
+   "What is a disadvantage of a star network?",
+   "If the central switch fails, the whole network fails",
+   "It is slow",
+   "It can't use cables",
+   "Too reliable",
+   "The central device is a single point of failure."
+  ],
+  [
+   "What is the cloud?",
+   "Storage and services on remote servers over the internet",
+   "A weather system",
+   "A local hard drive",
+   "A type of cable",
+   "Cloud services are run in data centres."
+  ],
+  [
+   "What is a disadvantage of cloud storage?",
+   "You need an internet connection to reach it",
+   "It is always free",
+   "It can't hold photos",
+   "It is slower than paper",
+   "No internet, no access."
+  ],
+  [
+   "What is latency?",
+   "The delay before data arrives",
+   "The speed of a CPU",
+   "The size of a file",
+   "The number of users",
+   "Low latency matters for online games."
+  ],
+  [
+   "Why is fibre optic cable fast?",
+   "It sends data as light",
+   "It is thick",
+   "It is copper",
+   "It is wireless",
+   "Light travels very fast with little loss."
+  ],
+  [
+   "What does encryption do on a network?",
+   "Scrambles data so interceptors can't read it",
+   "Speeds it up",
+   "Makes it bigger",
+   "Deletes it",
+   "Only the receiver with the key can read it."
+  ],
+  [
+   "What is a hosting service?",
+   "A company that stores websites on its servers",
+   "A party",
+   "A web browser",
+   "A router",
+   "Hosting makes a website reachable."
+  ],
+  [
+   "What is an IP address made of in IPv4?",
+   "Four numbers separated by dots",
+   "Letters only",
+   "A name",
+   "One long word",
+   "For example 192.168.1.10."
+  ],
+  [
+   "Why was IPv6 created?",
+   "IPv4 was running out of addresses",
+   "IPv4 was too fast",
+   "To add colours",
+   "To replace wifi",
+   "IPv6 has a huge number of addresses."
+  ],
+  [
+   "What is a layer in networking?",
+   "A group of protocols that do one part of the job",
+   "A coat",
+   "A cable",
+   "A server",
+   "Layers make networks easier to design."
+  ],
+  [
+   "How does a router decide where to send a packet?",
+   "Using its destination IP address",
+   "Using the packet colour",
+   "At random",
+   "Using the file name",
+   "Routers read the address on each packet."
+  ],
+  [
+   "What is bandwidth measured in?",
+   "Bits per second",
+   "Metres",
+   "Watts",
+   "Pixels",
+   "For example, 100 Mbps."
+  ],
   [
    "What does LAN stand for?",
    "Local Area Network",
