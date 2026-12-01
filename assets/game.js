@@ -483,7 +483,7 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true }, get("mbz-host-setup") || {});
+    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true, energy: 60 }, get("mbz-host-setup") || {});
     // Students at their own pace is the default now (teachers can still pick teacher led)
     if (!setup.v2) { setup.pace = "self"; setup.v2 = true; }
     if (!setup.v3) { setup.board = true; setup.v3 = true; }   // the leaderboard is on unless the teacher switches it off
@@ -517,7 +517,7 @@
         card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.") +
         card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
-        card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn jumps, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!") +
+        card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!") +
         "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
@@ -649,15 +649,15 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isCl) {
-        var per = setup.per || 3;
+        var energy = setup.energy || 60;
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-          '<p class="gm">Everyone answers questions at their own pace to earn jumps, then climb a huge world of ledges up to the cloud as their own character. Walking is free, but every jump (and every double jump) uses one. Every 5 bits they collect gives a free jump. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
+          '<p class="gm">Everyone answers questions at their own pace to earn energy, then climb a huge world of ledges up to the cloud as their own character. Any movement uses energy: walking uses a little, and every jump (or double jump) uses 5. Bits they collect on the way give a little more. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Jumps for each right answer</p>' + seg("per", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="per" min="1" max="20" step="1" inputmode="numeric" value="' + per + '"></label>' +
-          '<p class="gm g-small" style="margin-top:8px">Fewer jumps means more questions to reach the top. Everyone starts with 3 jumps.</p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[20, "20"], [40, "40"], [60, "60"], [100, "100"], [150, "150"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="300" step="1" inputmode="numeric" value="' + energy + '"></label>' +
+          '<p class="gm g-small" style="margin-top:8px">Less energy means more questions to reach the top. 60 is about 3 or 4 ledges. Everyone starts with 60.</p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Safety floors</b><br><span class="gm g-small">On: a floor every 50 m catches anyone who falls. Off: one slip can send them right back down.</span></span>' +
           '<button type="button" class="g-chip" data-tog="nonets" aria-pressed="' + !setup.nonets + '">' + (setup.nonets ? "Off" : "On") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
@@ -728,10 +728,10 @@
           return call("/game/create", { typedNames: !!setup.typed, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
         });
       }
-      var perIn = document.getElementById("per");
-      if (perIn) perIn.onchange = function () {
-        var v = Math.round(+perIn.value);
-        if (v >= 1 && v <= 20) { setup.per = v; save(); } else perIn.value = setup.per || 3;
+      var enIn = document.getElementById("energy");
+      if (enIn) enIn.onchange = function () {
+        var v = Math.round(+enIn.value);
+        if (v >= 5 && v <= 300) { setup.energy = v; save(); } else enIn.value = setup.energy || 60;
       };
       var mins = document.getElementById("mins");
       if (mins) mins.onchange = function () {
@@ -744,7 +744,7 @@
         document.getElementById("setmsg").textContent = "Setting up...";
         (isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl ? 40 : setup.n);
-          if (isCl) return call("/game/create", { typedNames: !!setup.typed, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, per: setup.per || 3, nets: !setup.nonets } });
+          if (isCl) return call("/game/create", { typedNames: !!setup.typed, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
           if (isTy) return call("/game/create", { typedNames: !!setup.typed, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           if ((setup.pace || "self") === "self") return call("/game/create", { typedNames: !!setup.typed, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
           return call("/game/create", { typedNames: !!setup.typed, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
@@ -944,6 +944,8 @@
     // Clickers and keyboards: Space, Enter, Page Down or the right arrow press the main button
     document.addEventListener("keydown", function (ev) {
       if (ev.defaultPrevented || ev.target.closest("input,select,textarea,button")) return;
+      // Playing along in Cloud Climb: 1 to 4 answer the question, like they do for pupils
+      if (/^[1-4]$/.test(ev.key)) { var a = root.querySelector('#c-q .ans button[data-i="' + (ev.key - 1) + '"]'); if (a) { a.click(); return; } }
       if ([" ", "Enter", "PageDown", "ArrowRight"].indexOf(ev.key) >= 0) {
         var b = document.getElementById("nx") || document.getElementById("go");
         if (b && !b.disabled) { ev.preventDefault(); b.click(); }

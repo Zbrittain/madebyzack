@@ -234,9 +234,6 @@ main.playwide{max-width:1200px}
 .game[data-g="climb"]{--g-bg:#0f2233;--g-bg2:#173148;--g-fg:#eef6ff;--g-muted:#a9bfd6;--g-line:#2b4a66;--g-hi:#7fd4ff;--g-hi-ink:#06243a;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='8' y='40' width='30' height='5' rx='2' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E")}
 .game .c-hud{gap:8px;flex-wrap:wrap;align-items:center}
-.game .c-jumps{display:inline-flex;align-items:center;gap:6px;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;color:var(--g-hi)}
-.game .c-jumps svg{width:1.1em;height:1.1em}
-.game .c-jumps.c-zero{color:var(--g-warn)}
 .game .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:18px;align-items:start}
 @media (max-width:820px){.game .c-grid{grid-template-columns:1fr}.game .c-cv{height:clamp(260px,48vh,420px)}}
 .game .c-play{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -297,3 +294,14 @@ main.playwide{max-width:1200px}
 .game [aria-pressed="true"]>.tp-box{background:var(--g-hi);border-color:var(--g-hi)}
 .game [aria-pressed="true"]>.tp-box .tp-tick{opacity:1}
 @media (max-width:520px){.game .tp-all{padding:0 10px}.game .tp-ib{width:34px;height:34px}.game .tp-tab{font-size:.9rem}}
+/* Cloud Climb energy: a number and a bar, amber when low, red when empty, plus a warning over the game */
+.game .c-energy{display:inline-flex;align-items:center;gap:10px;color:var(--g-hi)}
+.game .c-en{display:inline-flex;align-items:center;gap:6px;font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:800;white-space:nowrap}
+.game .c-en svg{width:1.1em;height:1.1em}
+.game .c-bar{width:clamp(70px,14vw,150px);height:14px;border-radius:999px;border:2px solid currentColor;overflow:hidden}
+.game .c-bar i{display:block;height:100%;background:currentColor;transition:width .2s}
+.game .c-energy.c-low{color:var(--g-warn)}
+.game .c-energy.c-zero{color:var(--g-bad)}
+.game .c-play{position:relative}
+.game .c-empty{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 24px);background:var(--g-bad);color:#2a0606;border-radius:14px;padding:10px 16px;font-size:1.05rem;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.game .c-empty[hidden]{display:none}
