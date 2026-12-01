@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload the API code
         run: |
-          cd backend/api && zip -q ../api.zip index.mjs games.mjs draw.mjs tycoon.mjs rewards.mjs catalog.json && cd ../..
+          cd backend/api && zip -q ../api.zip index.mjs games.mjs names.mjs draw.mjs tycoon.mjs rewards.mjs catalog.json && cd ../..
           aws lambda update-function-code --function-name madebyzack-api --zip-file fileb://backend/api.zip >/dev/null
           aws lambda wait function-updated --function-name madebyzack-api
 

@@ -119,10 +119,10 @@ export function tycoonView(meta, players, { isHost, pid }) {
   const out = { code: meta.pk.slice(2), mode: "tycoon", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: Date.now(), boss: { max: 0, hp: 0, zaps: 0 } };
   const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, bytes: r.st.bytes, right: r.st.right, n: r.st.answered });
-  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold }));
+  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined }));
   if (mine) {
     const st = mine.st;
-    out.me = { nick: mine.p.nick, look: mine.p.look || null, bytes: st.bytes, earned: st.earned, right: st.right, n: st.answered, run: st.run,
+    out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, bytes: st.bytes, earned: st.earned, right: st.right, n: st.answered, run: st.run,
                lv: st.lv, perRight: perRight(st.lv), loss: lossFor(st.lv) };
     out.n = st.n;
   }

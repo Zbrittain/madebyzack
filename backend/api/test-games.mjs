@@ -174,3 +174,32 @@ console.log("All game API tests passed");
   assert.equal(me.statusCode, 401, "a guest token isn't a sign-in");
   console.log("Guest play tests passed");
 }
+
+// Names: built from the word lists; typed names only when the teacher allows, checked, then OK'd by the teacher
+{
+  const users2 = ["N1", "N2", "N3"]; users2.forEach((u) => users.set(u, { uid: u, nick: "Acct " + u }));
+  let g = await call("T", "/game/create", { questions: Q(3) });
+  let nm = await call("N1", "/game/names", { code: g.code });
+  assert.equal(nm.typed, false); assert.ok(nm.first.length >= 40 && nm.second.length >= 40);
+  assert.equal((await call("N1", "/game/join", { code: g.code, typed: "Sam" })).status, 403, "typed names off");
+  assert.equal((await call("N1", "/game/join", { code: g.code, name: [0, 1] })).status, 200);
+  assert.equal((await call("N2", "/game/join", { code: g.code, name: [0, 1] })).status, 200);
+  let s = await call("T", "/game/state", { code: g.code });
+  assert.deepEqual(s.names.map((n) => n.nick).sort(), ["Turbo Byte", "Turbo Byte 2"]);
+  g = await call("T", "/game/create", { questions: Q(3), typedNames: true });
+  assert.equal((await call("N1", "/game/names", { code: g.code })).typed, true);
+  assert.equal((await call("N1", "/game/join", { code: g.code, typed: "Sh1t head", name: [1, 2] })).error, "rude_name");
+  assert.equal((await call("N1", "/game/join", { code: g.code, typed: "Sam <b>", name: [1, 2] })).status, 200);
+  const me = await call("N1", "/game/state", { code: g.code });
+  assert.equal(me.me.nick, "Pixel Bit"); assert.equal(me.me.want, "Sam b");
+  s = await call("N2", "/game/state", { code: g.code });
+  assert.ok(!JSON.stringify(s).includes("Sam b"), "others don't see a typed name before the teacher OKs it");
+  s = await call("T", "/game/state", { code: g.code });
+  const n1 = s.names.find((n) => n.want === "Sam b"); assert.ok(n1);
+  assert.equal((await call("N1", "/game/okname", { code: g.code, pid: n1.pid, ok: true })).status, 403);
+  await call("T", "/game/okname", { code: g.code, pid: n1.pid, ok: true });
+  s = await call("N2", "/game/state", { code: g.code });
+  assert.ok(s.names.some((n) => n.nick === "Sam b"));
+  assert.equal((await call("N1", "/game/state", { code: g.code })).me.want, undefined);
+  console.log("names ok");
+}

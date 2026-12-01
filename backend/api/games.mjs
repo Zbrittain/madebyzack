@@ -26,6 +26,7 @@
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
+import { NAME_FIRST, NAME_SECOND, builtName, cleanTyped, isRude, unique } from "./names.mjs";
 
 export const GAME_HOURS = 12;
 // TEMPORARY (Zack, 2026-12-01, for testing): pupils can join games without signing in.
@@ -134,7 +135,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
       const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : tycoon ? "tycoon" : "bughunt", settings, questions, phase: "lobby", qi: -1,
-                     qStart: 0, heals: [], bossMax: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+                     qStart: 0, heals: [], bossMax: 0, typedNames: !!body.typedNames, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
       if (await games.createMeta(item)) return { code: c };
     }
@@ -147,6 +148,9 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   const isHost = meta.host === uid;
   const pid = playerId(keys, code, uid);
 
+  // Before joining: the word lists for building a name, and whether this game lets pupils type one
+  if (path === "/game/names") return { first: NAME_FIRST, second: NAME_SECOND, typed: !!meta.typedNames, phase: meta.phase };
+
   if (path === "/game/join") {
     if (meta.phase === "done") fail(409, "game_over");
     if ((meta.kicked || []).includes(pid)) fail(403, "removed");
@@ -154,12 +158,36 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (!existing) {
       const all = await games.players(code);
       if (all.length >= MAX_PLAYERS) fail(409, "full");
+      // A built name ("Turbo Pixel"), or their account nickname if they didn't build one.
+      // A typed name (only if the teacher allowed it) is checked, then waits for the teacher to OK it:
+      // until then everyone sees the built name.
+      let want = null;
+      if (body.typed != null) {
+        if (!meta.typedNames) fail(403, "typed_off");
+        want = cleanTyped(body.typed);
+        if (!want) fail(400, "bad_name");
+        if (isRude(want)) fail(400, "rude_name");
+      }
+      const nick = unique(builtName(body.name) || user.nick, all.map((p) => p.nick));
       // The player's pixel character, pinned badge and gold name (rewards.mjs) show in the host's lobby.
       const look = user.look || null, badges = user.badges || {};
-      await games.putPlayer({ pk: "g#" + code, sk: "p#" + pid, nick: user.nick, look, pin: user.pin || null, gold: !!badges.star,
-                              ans: {}, joined: nowMs(), expires: meta.expires });
+      const item = { pk: "g#" + code, sk: "p#" + pid, nick, look, pin: user.pin || null, gold: !!badges.star,
+                     ans: {}, joined: nowMs(), expires: meta.expires };
+      if (want) { item.want = want; item.pending = true; }
+      await games.putPlayer(item);
     }
     return { ok: true, pid };
+  }
+
+  // Host: OK a typed name (ok true) or keep the built one (ok false)
+  if (path === "/game/okname") {
+    if (!isHost) fail(403, "host_only");
+    const p = await games.getPlayer(code, str(body.pid, 12));
+    if (!p || !p.pending) return { ok: true };
+    if (body.ok) { const all = await games.players(code); p.nick = unique(p.want, all.filter((x) => x.sk !== p.sk).map((x) => x.nick)); }
+    delete p.want; delete p.pending;
+    await games.putPlayer(p);
+    return { ok: true };
   }
 
   if (meta.mode === "draw") return drawRoute({ path, body, code, meta, pid, isHost, games, fail });
@@ -261,9 +289,9 @@ export function view(meta, players, { isHost, pid }) {
     joined: !!mine, players: players.length, now: nowMs(),
     boss: { max: meta.bossMax, hp: s.hp, healed: s.healed, zaps: s.zaps },
   };
-  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold,
+  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined,
     done: meta.phase === "question" && !isSelf(meta) ? !!(p.ans && p.ans[meta.qi] !== undefined) : undefined }));
-  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick, n: me.n, look: mine.look || null };
+  if (me) out.me = { right: me.right, zaps: me.zaps, run: me.run, nick: mine.nick, n: me.n, look: mine.look || null, want: mine.pending ? mine.want : undefined };
   if (isSelf(meta)) {
     out.pace = "self";
     if (meta.phase === "live") {
