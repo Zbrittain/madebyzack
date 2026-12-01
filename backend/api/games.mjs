@@ -22,11 +22,12 @@
 //   POST /game/next   {code}                  host only     -> moves lobby > question > answer shown > ... > results
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
-//   Pixel Pictures (mode "draw") and Server Tycoon (mode "tycoon") have their own routes: see draw.mjs and tycoon.mjs
+//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon") and Cloud Climb (mode "climb") have their own routes: see draw.mjs, tycoon.mjs and climb.mjs
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
+import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { NAME_FIRST, NAME_SECOND, builtName, cleanTyped, isRude, unique } from "./names.mjs";
 
 export const GAME_HOURS = 12;
@@ -120,7 +121,7 @@ export const bossMaxSelf = (players, minutes) => Math.max(10, Math.round(players
 
 // ---- routes -------------------------------------------------------------------
 // deps.games: {getMeta(code), createMeta(item) (fails if code taken), updateMeta(code, fields, ifPhase, ifQi),
-//              players(code), getPlayer(code, pid), putPlayer(item), setAnswer(code, pid, qi, choice, ms), removePlayer(code, pid)}
+//              players(code), getPlayer(code, pid), putPlayer(item), setAnswer(code, pid, qi, choice, ms), setPos(code, pid, pos), removePlayer(code, pid)}
 export async function gameRoute({ method, path, body, uid, keys, users, games }) {
   if (method !== "POST") fail(404, "not_found");
   const user = isGuest(uid) ? (GUEST_PLAY ? { uid, nick: uid.split(":").slice(2).join(":"), role: "student" } : null) : await users.get(uid);
@@ -133,11 +134,12 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const questions = draw ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
     const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
-    const settings = draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : cleanSettings(body.settings);
+    const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
+    const settings = draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, typedNames: !!body.typedNames, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
       if (await games.createMeta(item)) return { code: c };
@@ -197,6 +199,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   if (meta.mode === "draw") return drawRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "tycoon") return tycoonRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "bounty") return bountyRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "climb") return climbRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");
@@ -363,6 +366,7 @@ export function memoryGames() {
       if (!it || it.ans[qi] !== undefined) return false;
       it.ans[qi] = choice; return true;
     },
+    setPos: async (code, pid, pos) => { const it = m.get(key(code, "p#" + pid)); if (it) it.pos = copy(pos); },
     addStroke: async (code, r, seq, d) => { m.set(key(code, strokeKey(r, seq)), { seq, d }); },
     strokes: async (code, r, since) => [...m.entries()].filter(([k]) => k > key(code, strokeKey(r, since)) || k === key(code, strokeKey(r, since)))
       .filter(([k]) => k <= key(code, strokeKey(r, 99999))).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, v]) => copy(v)),

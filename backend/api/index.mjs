@@ -310,6 +310,14 @@ function dynamoGames(doc, C) {
         return true;
       } catch (e) { if (isCondFail(e)) return false; throw e; }
     },
+    // Cloud Climb: where a player is on the tower (only if they're still in the game)
+    setPos: async (code, pid, pos) => {
+      try {
+        await doc.send(new C.UpdateCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid },
+          UpdateExpression: "SET #p = :p", ConditionExpression: "attribute_exists(sk)",
+          ExpressionAttributeNames: { "#p": "pos" }, ExpressionAttributeValues: { ":p": pos } }));
+      } catch (e) { if (!isCondFail(e)) throw e; }
+    },
     // Pixel Pictures: each piece of drawing is its own small item, so each check only reads the new pieces
     addStroke: async (code, r, seq, d, expires) => {
       try {
