@@ -238,9 +238,9 @@ main.playwide{max-width:1200px}
 .game .c-jumps svg{width:1.1em;height:1.1em}
 .game .c-jumps.c-zero{color:var(--g-warn)}
 .game .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:18px;align-items:start}
-@media (max-width:820px){.game .c-grid{grid-template-columns:1fr}}
+@media (max-width:820px){.game .c-grid{grid-template-columns:1fr}.game .c-cv{height:clamp(260px,48vh,420px)}}
 .game .c-play{display:flex;flex-direction:column;gap:10px;min-width:0}
-.game .c-cv{display:block;width:100%;height:clamp(340px,64vh,620px);border-radius:16px;border:3px solid var(--g-line);background:#0f3b2c;touch-action:none}
+.game .c-cv{display:block;width:100%;height:clamp(320px,56vh,600px);border-radius:16px;border:3px solid var(--g-line);background:#0f3b2c;touch-action:none}
 .game .c-pad{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;user-select:none;-webkit-user-select:none}
 .game .c-pad .gbtn{justify-content:center;min-height:56px;touch-action:none}
 .game .c-pad svg{width:28px;height:28px}
@@ -255,4 +255,5 @@ main.playwide{max-width:1200px}
 .game .c-band{position:absolute;left:0;right:0}
 .game .c-band span{position:absolute;top:6px;right:10px;font-weight:800;font-size:.85rem}
 .game .c-who{position:absolute;transform:translate(-50%,0);transition:bottom 1s ease;margin-bottom:4px}
-.game .c-who .av{width:34px;height:34px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.game .c-who .av{width:34px;height:34px;display:block;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.game .c-who .av svg{width:100%;height:100%;display:block}

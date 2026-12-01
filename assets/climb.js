@@ -276,6 +276,7 @@
         '<p class="gm g-small c-help">Arrow keys (or A and D) to walk. Space or Up to jump. Walking is free, each jump uses one.</p></div>' +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
+      try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
       holdBtn(H.root.querySelector("#c-l"), function () { keys.l = true; }, function () { keys.l = false; });
       holdBtn(H.root.querySelector("#c-r"), function () { keys.r = true; }, function () { keys.r = false; });
       H.root.querySelector("#c-j").addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });
@@ -350,7 +351,7 @@
       bands += '<div class="c-band" style="bottom:' + b0 + "%;height:" + (b1 - b0) + "%;background:linear-gradient(0deg," + Z.bg + "," + Z.bg2 + ');color:' + Z.plat + '"><span>' + (z ? z * 100 + " m · " : "") + Z.name + "</span></div>";
     }
     var faces = list.map(function (t, i) {
-      var lane = 6 + ((i * 37) % 88);
+      var lane = 12 + ((i * 37) % 77);
       return '<span class="c-who" style="bottom:' + (100 * t.y / hi) + "%;left:" + lane + '%" title="' + H.esc(t.nick) + " · " + m(t.y) + ' m">' + H.face(t) + "</span>";
     }).join("");
     return '<div class="c-tower" aria-label="Everyone on the tower">' + bands + faces + "</div>";
@@ -399,5 +400,5 @@
     H.root.querySelector("#new").onclick = function () { H.back(); };
   }
 
-  window.MBZ_CLIMB = { student: student, host: host, art: art, Tower: Tower, reset: function () { stop(); clearInterval(clock); hostKey = ""; } };
+  window.MBZ_CLIMB = { student: student, host: host, art: art, Tower: Tower, peek: function () { return C; }, reset: function () { stop(); clearInterval(clock); hostKey = ""; } };
 })();
