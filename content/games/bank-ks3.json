@@ -1,30 +1,441 @@
 {
   "_about": "Sample KS3 question sets for the games (KS3 pages are parked). Each question: [question, right answer, wrong, wrong, wrong, reason]. Drafts for Zack to check.",
-  "_topics": [{"code": "KS3", "name": "KS3 samples", "subs": [["KS3.1", "Vector and bitmap images"], ["KS3.2", "Input and output devices"]]}],
+  "_topics": [
+    {
+      "code": "KS3",
+      "name": "KS3 samples",
+      "subs": [
+        [
+          "KS3.1",
+          "Vector and bitmap images"
+        ],
+        [
+          "KS3.2",
+          "Input and output devices"
+        ],
+        [
+          "KS3.3",
+          "Malware"
+        ],
+        [
+          "KS3.4",
+          "Cyber security"
+        ],
+        [
+          "KS3.5",
+          "Staying safe online"
+        ]
+      ]
+    }
+  ],
   "KS3.1": [
-    ["What is a bitmap image made of?", "A grid of pixels", "Shapes and lines", "Sound samples", "Letters only", "A bitmap is a grid of pixels, each one stored as a colour."],
-    ["What is a vector image made of?", "Shapes, lines and curves", "A grid of pixels", "Lots of photos", "Binary sound waves", "Vectors store instructions for shapes, like 'circle, radius 5, red'."],
-    ["What happens when you zoom right in on a bitmap image?", "It goes blocky (pixelated)", "It stays perfectly smooth", "It turns into a vector", "It gets more colours", "Bitmaps have a fixed number of pixels, so stretching them shows the squares."],
-    ["What happens when you make a vector image much bigger?", "It stays sharp", "It goes blocky", "It loses its colours", "The file gets much bigger", "Vector shapes are redrawn at any size, so they stay sharp."],
-    ["Which type of image is best for a photo?", "Bitmap", "Vector", "Neither", "Text file", "Photos have lots of tiny colour changes, which pixels store well."],
-    ["Which type of image is best for a logo that goes on a pen and a bus?", "Vector", "Bitmap", "A low resolution bitmap", "A sound file", "A vector logo can be scaled to any size without going blurry."],
-    ["What is a pixel?", "One tiny dot of colour in an image", "A type of vector shape", "A unit of sound", "A kind of printer", "Pixel is short for picture element: the smallest dot in a bitmap."],
-    ["What does resolution mean for a bitmap image?", "How many pixels it has", "How many colours a vector has", "How fast it loads", "How bright the screen is", "More pixels means higher resolution and more detail."],
-    ["Which of these is usually a vector file?", "An SVG drawing", "A JPEG photo", "A PNG screenshot", "A BMP image", "SVG stands for Scalable Vector Graphics."],
-    ["Which of these is a bitmap file type?", "JPEG", "SVG", "MP3", "TXT", "JPEG, PNG, GIF and BMP are bitmap formats."],
-    ["Why might a high resolution photo have a large file size?", "It has lots of pixels to store", "It has lots of shapes", "It has sound inside", "It is a vector", "Every pixel needs storing, so more pixels means a bigger file."],
-    ["Which program would you use to make a vector drawing?", "A drawing program like Inkscape", "A photo editor for pixels only", "A spreadsheet", "A sound recorder", "Vector programs let you draw and edit shapes."]
+    [
+      "What is a bitmap image made of?",
+      "A grid of pixels",
+      "Shapes and lines",
+      "Sound samples",
+      "Letters only",
+      "A bitmap is a grid of pixels, each one stored as a colour."
+    ],
+    [
+      "What is a vector image made of?",
+      "Shapes, lines and curves",
+      "A grid of pixels",
+      "Lots of photos",
+      "Binary sound waves",
+      "Vectors store instructions for shapes, like 'circle, radius 5, red'."
+    ],
+    [
+      "What happens when you zoom right in on a bitmap image?",
+      "It goes blocky (pixelated)",
+      "It stays perfectly smooth",
+      "It turns into a vector",
+      "It gets more colours",
+      "Bitmaps have a fixed number of pixels, so stretching them shows the squares."
+    ],
+    [
+      "What happens when you make a vector image much bigger?",
+      "It stays sharp",
+      "It goes blocky",
+      "It loses its colours",
+      "The file gets much bigger",
+      "Vector shapes are redrawn at any size, so they stay sharp."
+    ],
+    [
+      "Which type of image is best for a photo?",
+      "Bitmap",
+      "Vector",
+      "Neither",
+      "Text file",
+      "Photos have lots of tiny colour changes, which pixels store well."
+    ],
+    [
+      "Which type of image is best for a logo that goes on a pen and a bus?",
+      "Vector",
+      "Bitmap",
+      "A low resolution bitmap",
+      "A sound file",
+      "A vector logo can be scaled to any size without going blurry."
+    ],
+    [
+      "What is a pixel?",
+      "One tiny dot of colour in an image",
+      "A type of vector shape",
+      "A unit of sound",
+      "A kind of printer",
+      "Pixel is short for picture element: the smallest dot in a bitmap."
+    ],
+    [
+      "What does resolution mean for a bitmap image?",
+      "How many pixels it has",
+      "How many colours a vector has",
+      "How fast it loads",
+      "How bright the screen is",
+      "More pixels means higher resolution and more detail."
+    ],
+    [
+      "Which of these is usually a vector file?",
+      "An SVG drawing",
+      "A JPEG photo",
+      "A PNG screenshot",
+      "A BMP image",
+      "SVG stands for Scalable Vector Graphics."
+    ],
+    [
+      "Which of these is a bitmap file type?",
+      "JPEG",
+      "SVG",
+      "MP3",
+      "TXT",
+      "JPEG, PNG, GIF and BMP are bitmap formats."
+    ],
+    [
+      "Why might a high resolution photo have a large file size?",
+      "It has lots of pixels to store",
+      "It has lots of shapes",
+      "It has sound inside",
+      "It is a vector",
+      "Every pixel needs storing, so more pixels means a bigger file."
+    ],
+    [
+      "Which program would you use to make a vector drawing?",
+      "A drawing program like Inkscape",
+      "A photo editor for pixels only",
+      "A spreadsheet",
+      "A sound recorder",
+      "Vector programs let you draw and edit shapes."
+    ]
   ],
   "KS3.2": [
-    ["Which of these is an input device?", "Keyboard", "Monitor", "Printer", "Speaker", "Input devices put data into the computer."],
-    ["Which of these is an output device?", "Speaker", "Mouse", "Microphone", "Scanner", "Output devices give out information, like sound or pictures."],
-    ["What does a microphone do?", "Inputs sound", "Outputs sound", "Prints pictures", "Stores files", "A microphone turns sound into data for the computer."],
-    ["What does a printer do?", "Outputs onto paper", "Inputs text", "Inputs sound", "Stores programs", "A printer puts the computer's output onto paper."],
-    ["A touchscreen is both input and output. Why?", "You touch it to input and it shows the output", "It only shows pictures", "It only takes touches", "It stores data", "It shows things (output) and senses your finger (input)."],
-    ["Which device would you use to take a picture into the computer?", "Webcam", "Speaker", "Printer", "Monitor", "A webcam inputs pictures and video."],
-    ["Which device shows pictures from the computer?", "Monitor", "Keyboard", "Mouse", "Microphone", "A monitor outputs pictures."],
-    ["What kind of device is a sensor, like a thermometer?", "Input", "Output", "Storage", "Processor", "Sensors measure the world and input the data."],
-    ["Which of these is an output device in a car?", "The dashboard display", "The steering wheel sensor", "The microphone", "The camera", "The display gives information out to the driver."],
-    ["A games controller with rumble is...", "Both input and output", "Only input", "Only output", "Storage", "Buttons input and the rumble motor outputs."]
+    [
+      "Which of these is an input device?",
+      "Keyboard",
+      "Monitor",
+      "Printer",
+      "Speaker",
+      "Input devices put data into the computer."
+    ],
+    [
+      "Which of these is an output device?",
+      "Speaker",
+      "Mouse",
+      "Microphone",
+      "Scanner",
+      "Output devices give out information, like sound or pictures."
+    ],
+    [
+      "What does a microphone do?",
+      "Inputs sound",
+      "Outputs sound",
+      "Prints pictures",
+      "Stores files",
+      "A microphone turns sound into data for the computer."
+    ],
+    [
+      "What does a printer do?",
+      "Outputs onto paper",
+      "Inputs text",
+      "Inputs sound",
+      "Stores programs",
+      "A printer puts the computer's output onto paper."
+    ],
+    [
+      "A touchscreen is both input and output. Why?",
+      "You touch it to input and it shows the output",
+      "It only shows pictures",
+      "It only takes touches",
+      "It stores data",
+      "It shows things (output) and senses your finger (input)."
+    ],
+    [
+      "Which device would you use to take a picture into the computer?",
+      "Webcam",
+      "Speaker",
+      "Printer",
+      "Monitor",
+      "A webcam inputs pictures and video."
+    ],
+    [
+      "Which device shows pictures from the computer?",
+      "Monitor",
+      "Keyboard",
+      "Mouse",
+      "Microphone",
+      "A monitor outputs pictures."
+    ],
+    [
+      "What kind of device is a sensor, like a thermometer?",
+      "Input",
+      "Output",
+      "Storage",
+      "Processor",
+      "Sensors measure the world and input the data."
+    ],
+    [
+      "Which of these is an output device in a car?",
+      "The dashboard display",
+      "The steering wheel sensor",
+      "The microphone",
+      "The camera",
+      "The display gives information out to the driver."
+    ],
+    [
+      "A games controller with rumble is...",
+      "Both input and output",
+      "Only input",
+      "Only output",
+      "Storage",
+      "Buttons input and the rumble motor outputs."
+    ]
+  ],
+  "KS3.3": [
+    [
+      "What is malware?",
+      "Software made to harm a computer or its user",
+      "Any program that is slow",
+      "A type of hardware",
+      "A strong password",
+      "Malware is short for malicious software."
+    ],
+    [
+      "A virus spreads by...",
+      "Attaching itself to files that get opened",
+      "Travelling through the power cable",
+      "Being typed in by the user",
+      "Only working on phones",
+      "A virus copies itself into files, and spreads when they are run or shared."
+    ],
+    [
+      "What makes a worm different from a virus?",
+      "It spreads across networks on its own",
+      "It only deletes pictures",
+      "It can't copy itself",
+      "It is always harmless",
+      "A worm doesn't need a file to attach to: it copies itself across a network."
+    ],
+    [
+      "What is a trojan?",
+      "Malware hidden inside something that looks useful",
+      "A virus that only attacks horses",
+      "A firewall",
+      "A backup copy",
+      "Like the wooden horse story, it tricks you into letting it in."
+    ],
+    [
+      "What does ransomware do?",
+      "Locks your files and demands money",
+      "Speeds your computer up",
+      "Sends you free games",
+      "Cleans your hard drive",
+      "Ransomware encrypts files and asks for payment to unlock them."
+    ],
+    [
+      "What does spyware do?",
+      "Secretly watches what you do and sends it to someone",
+      "Protects you from spies",
+      "Shows adverts only",
+      "Fixes spelling",
+      "Spyware can record keys pressed, websites visited and passwords."
+    ],
+    [
+      "What is adware?",
+      "Software that fills your screen with unwanted adverts",
+      "A safe advert blocker",
+      "A type of keyboard",
+      "A strong password",
+      "Adware shows adverts, and some also tracks you."
+    ],
+    [
+      "Which of these could be a sign of malware?",
+      "Your computer suddenly runs very slowly and shows pop-ups",
+      "Your battery charges",
+      "The screen is bright",
+      "Your files open normally",
+      "Unexpected slowness, pop-ups and strange messages can be signs of malware."
+    ],
+    [
+      "What is the best way to protect against malware?",
+      "Keep anti-malware software and updates switched on",
+      "Never turn your computer off",
+      "Use the same password everywhere",
+      "Click every link to check it",
+      "Anti-malware finds threats, and updates fix weak spots."
+    ],
+    [
+      "Why should you not open an attachment from someone you don't know?",
+      "It could contain malware",
+      "It will use up your battery",
+      "It's always a virus",
+      "It deletes your email account",
+      "Attachments are a common way malware gets in."
+    ]
+  ],
+  "KS3.4": [
+    [
+      "What is phishing?",
+      "A fake message that tries to trick you into giving away details",
+      "A way of catching fish online",
+      "A type of firewall",
+      "A strong password",
+      "Phishing emails pretend to be from banks, shops or schools to steal details."
+    ],
+    [
+      "Which password is the strongest?",
+      "Purple!Tiger7Jumps",
+      "password123",
+      "12345678",
+      "yourname",
+      "Long passwords with a mix of words, numbers and symbols are hardest to guess."
+    ],
+    [
+      "Why shouldn't you use the same password for every account?",
+      "If one is stolen, all your accounts can be opened",
+      "It is harder to remember",
+      "Websites don't allow it",
+      "It makes the internet slower",
+      "Reusing passwords means one leak unlocks everything."
+    ],
+    [
+      "What is two-factor authentication?",
+      "Needing a second check, like a code on your phone, to log in",
+      "Having two passwords written down",
+      "Logging in twice",
+      "Two people sharing an account",
+      "Even if someone knows your password, they also need the code."
+    ],
+    [
+      "What does a firewall do?",
+      "Blocks unwanted traffic coming into or out of a network",
+      "Puts out fires in the computer",
+      "Speeds up the internet",
+      "Stores your passwords",
+      "A firewall checks data going in and out and blocks anything not allowed."
+    ],
+    [
+      "What is a hacker who breaks in without permission doing?",
+      "Breaking the law",
+      "Just testing, so it's fine",
+      "Fixing the computer",
+      "Using a firewall",
+      "The Computer Misuse Act makes getting into a computer without permission illegal."
+    ],
+    [
+      "What is shoulder surfing?",
+      "Watching someone type their PIN or password",
+      "Using a laptop at the beach",
+      "A type of malware",
+      "Surfing the web fast",
+      "Cover your keypad and watch who is near you."
+    ],
+    [
+      "What is a software update often for?",
+      "Fixing security holes",
+      "Changing the wallpaper",
+      "Deleting your files",
+      "Using up storage",
+      "Updates patch weak spots that attackers could use."
+    ],
+    [
+      "What is social engineering?",
+      "Tricking people into giving away information",
+      "Building social media apps",
+      "Engineering a computer",
+      "A type of cable",
+      "Criminals often trick people rather than hacking computers."
+    ],
+    [
+      "Which is the best sign an email is phishing?",
+      "It asks you to click a link urgently and log in",
+      "It comes from your friend's normal address about homework",
+      "It has no links",
+      "It says hello by your name",
+      "Urgency, odd links and requests for details are warning signs."
+    ]
+  ],
+  "KS3.5": [
+    [
+      "What should you do if someone online makes you feel uncomfortable?",
+      "Tell a trusted adult and block or report them",
+      "Keep it secret",
+      "Reply with something mean",
+      "Send them your address",
+      "Telling an adult and reporting helps keep you safe."
+    ],
+    [
+      "Which of these is personal information you should keep private?",
+      "Your home address",
+      "Your favourite colour",
+      "The name of your favourite game",
+      "The weather today",
+      "Addresses, phone numbers and school names can help strangers find you."
+    ],
+    [
+      "What is a digital footprint?",
+      "The trail of things you post and do online",
+      "A picture of a shoe",
+      "Your computer's power cable",
+      "A type of virus",
+      "What you post can stay online for a long time."
+    ],
+    [
+      "Before you post a photo, you should think...",
+      "Would I be happy for anyone to see this, forever?",
+      "Will it get lots of likes?",
+      "Is it a big file?",
+      "Is it in colour?",
+      "Posts can be copied and shared, even after you delete them."
+    ],
+    [
+      "What is cyberbullying?",
+      "Being nasty to someone using phones, games or the internet",
+      "A type of malware",
+      "Playing online games",
+      "Using a strong password",
+      "Cyberbullying is bullying online. Save the evidence and tell an adult."
+    ],
+    [
+      "Why should you check privacy settings?",
+      "To control who can see your posts and information",
+      "To make your phone faster",
+      "To get more followers",
+      "To turn on adverts",
+      "Privacy settings let you choose who sees what."
+    ],
+    [
+      "Someone you only know online asks to meet. What should you do?",
+      "Tell a trusted adult and don't go alone",
+      "Go and meet them alone",
+      "Send them your school name",
+      "Keep it secret",
+      "People online may not be who they say they are."
+    ],
+    [
+      "Why can't you always trust what you read online?",
+      "Anyone can post things, even if they aren't true",
+      "Websites are always checked by the government",
+      "Only teachers can post",
+      "Everything online is true",
+      "Check facts on trusted sites before believing or sharing."
+    ]
   ]
 }

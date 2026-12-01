@@ -287,6 +287,9 @@ export function view(meta, players, { isHost, pid }) {
       out.heal = (meta.heals || [])[meta.qi] || 0;
     }
   }
+  // The teacher's leaderboard during a teacher-led game (only shown if they switch it on)
+  if (isHost && !isSelf(meta) && (meta.phase === "question" || meta.phase === "reveal"))
+    out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).map((r) => ({ pid: r.pid, nick: r.nick, look: r.look, gold: r.gold, zaps: r.zaps, right: r.right }));
   if (meta.phase === "done") {
     out.win = s.hp <= 0;
     if (isHost) out.perQ = meta.questions.map((q, i) => ({ q: q.q, t: q.t, answered: s.perQ[i].answered, right: s.perQ[i].right }));

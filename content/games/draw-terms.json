@@ -859,5 +859,59 @@
       "A little camera on top of a screen.",
       "An input device for pictures and video."
     ]
+  ],
+  "KS3.3": [
+    [
+      "virus",
+      "computer virus",
+      "A spiky germ on a computer screen.",
+      "Malware that attaches to files and spreads when they are opened."
+    ],
+    [
+      "trojan horse",
+      "trojan",
+      "A big wooden horse with a laptop inside.",
+      "Malware hidden inside something that looks useful."
+    ],
+    [
+      "ransomware",
+      "ransom",
+      "A locked computer with a money bag.",
+      "Malware that locks your files and demands money."
+    ]
+  ],
+  "KS3.4": [
+    [
+      "phishing",
+      "fishing",
+      "A fishing hook with an email on it.",
+      "A fake message that tricks you into giving away details."
+    ],
+    [
+      "firewall",
+      "fire wall",
+      "A brick wall with flames.",
+      "Blocks unwanted traffic in and out of a network."
+    ],
+    [
+      "password",
+      "passwords",
+      "A login box with stars.",
+      "A secret that proves who you are."
+    ]
+  ],
+  "KS3.5": [
+    [
+      "digital footprint",
+      "footprint",
+      "A footprint made of tiny phones and photos.",
+      "The trail of everything you post and do online."
+    ],
+    [
+      "privacy",
+      "private",
+      "A closed curtain over a window.",
+      "Keeping your personal information to yourself."
+    ]
   ]
 }

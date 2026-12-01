@@ -180,3 +180,10 @@ main.playwide{max-width:1200px}
 .game .t-buy{min-width:72px}
 .game .g-mins{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.95rem;color:var(--g-muted)}
 .game .g-mins input{font:inherit;width:5.5em;padding:6px 10px;border-radius:10px;border:2px solid var(--g-line);background:var(--g-bg);color:var(--g-fg)}
+.game .g-lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.game .g-lb li{display:grid;grid-template-columns:2em minmax(0,auto) minmax(60px,1fr) auto;gap:10px;align-items:center}
+.game .g-lb .g-rank{font-weight:700;text-align:center;color:var(--g-muted)}
+.game .g-lb li:first-child .g-rank{color:var(--g-warn)}
+.game .g-lb .g-bar{height:10px;border-radius:5px;background:var(--g-bg);overflow:hidden;border:1px solid var(--g-line)}
+.game .g-lb .g-bar i{display:block;height:100%;background:var(--g-hi)}
+.game .g-lbn{font-size:.9rem}
