@@ -427,9 +427,23 @@
       if (user.role !== "teacher") { blocked("This account isn't set up as a teacher. Sign out, then use the teacher sign-in.", true); return; }
       var saved = get("mbz-hosting");
       if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
-      else setupScreen();
+      else pickScreen();
     }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
 
+    // Step 1: choose the game, with big clear cards
+    function pickScreen() {
+      stopPolling(); theme(null);
+      var card = function (id, pic, name, what) {
+        return '<button type="button" class="g-game g-gamebig" data-game="' + id + '">' + pic + '<span><b class="g-big">' + name + '</b><br><span class="gm">' + what + "</span></span></button>"; };
+      draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
+        '<p class="g-big">Which game do you want to play?</p>' +
+        '<div class="g-games g-pick">' +
+        card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "The class answers questions to zap a giant bug. Teacher led or at their own pace.") +
+        card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Draw the term", "One pupil draws a keyword, everyone else types guesses.") +
+        card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
+        "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
+      root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
+    }
     function setupScreen(msg) {
       stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : "circuit", calm: setup.calm } });
       var groups = (CFG.topics || []).map(function (t) {
@@ -450,10 +464,9 @@
         }).join("") + "</div>";
       }
       var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon";
-      var picker = '<div class="g-games" role="group" aria-label="Game">' +
-        '<button type="button" class="g-game" data-game="bughunt" aria-pressed="' + (!isDraw && !isTy) + '">' + bugSVG("g-tiny") + '<span><b>Bug Hunt</b><br><span class="gm g-small">Answer questions to zap a giant bug together.</span></span></button>' +
-        '<button type="button" class="g-game" data-game="draw" aria-pressed="' + isDraw + '">' + (window.MBZ_DRAW ? window.MBZ_DRAW.art() : "") + '<span><b>Draw the term</b><br><span class="gm g-small">One pupil draws a keyword, everyone else guesses it.</span></span></button>' +
-        '<button type="button" class="g-game" data-game="tycoon" aria-pressed="' + isTy + '">' + (window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "") + '<span><b>Server Tycoon</b><br><span class="gm g-small">Answer to earn bytes, then spend them on upgrades.</span></span></button></div>';
+      var gname = isDraw ? "Draw the term" : isTy ? "Server Tycoon" : "Bug Hunt";
+      var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
+        '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
       if (isDraw) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Each round one pupil draws a keyword from the topics you pick and everyone else types guesses. Quicker guesses score more, and the drawer scores for everyone who gets it. Spelling doesn\'t need to be perfect.</p>' +
@@ -496,7 +509,7 @@
         var el = document.getElementById("avail");
         if (el) el.textContent = setup.subs.length ? n + (isDraw ? " words" : " questions") + " in the topics you picked." : "Pick at least one topic.";
       });
-      root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); save(); }; });
+      document.getElementById("pickgame").onclick = function () { pickScreen(); };
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
         var s = b.getAttribute("data-sub"), i = setup.subs.indexOf(s);

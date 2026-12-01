@@ -187,3 +187,8 @@ main.playwide{max-width:1200px}
 .game .g-lb .g-bar{height:10px;border-radius:5px;background:var(--g-bg);overflow:hidden;border:1px solid var(--g-line)}
 .game .g-lb .g-bar i{display:block;height:100%;background:var(--g-hi)}
 .game .g-lbn{font-size:.9rem}
+.game .g-pick{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.game .g-gamebig{flex-direction:column;text-align:center;padding:22px 18px;gap:14px;min-height:240px;justify-content:center}
+.game .g-gamebig .g-pencil,.game .g-gamebig .bug{width:120px}
+.game .g-gamebig:hover,.game .g-gamebig:focus-visible{border-color:var(--g-hi);box-shadow:0 0 0 2px var(--g-hi)}
+.game .g-chosen{justify-content:flex-start;gap:14px}
