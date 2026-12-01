@@ -1,8 +1,8 @@
 /* Cloud Climb: answer questions to earn energy, then climb a wide world up to the cloud.
    game.js runs joining, the lobby and polling, then hands each state to
    MBZ_CLIMB.student(s, H) or MBZ_CLIMB.host(s, H).
-   Every pupil climbs the same world (made from the game code). Walking is free, each jump
-   (and each double jump in the air) uses one jump. Every 5 bits collected gives a free jump. The browser runs the climbing and tells the server where you are;
+   Every pupil climbs the same world (made from the game code). Any movement uses energy: walking
+   a little, each jump (and double jump) more. Bits give a little energy back. The browser runs the climbing and tells the server where you are;
    the server checks you never use more energy than you earned. */
 (function () {
   // ---- the world ------------------------------------------------------------------

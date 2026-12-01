@@ -1,0 +1,596 @@
+/* Data Fishing: answer questions to earn energy, then sail out and cast into a sea of data.
+   game.js runs joining, the lobby and polling, then hands each state to
+   MBZ_FISH.student(s, H) or MBZ_FISH.host(s, H).
+   The server (backend/api/fish.mjs) rolls every catch, keeps the bag and the score, and sends
+   the list of fish, zones and unlocks (s.dex). This file draws the sea, the boat (with the
+   pupil's own character in it), the fish and the cards, and sends casts and sales.
+   Sizes are in kilobytes, and 1 MB = 1000 KB. */
+(function () {
+  var WW = 3000, DOCK = 170, SPEEDS = [150, 210, 280];
+  // Where each zone starts, left to right (the dock is at the far left)
+  var ZX = [DOCK, 1150, 2150];
+  var ZCOL = [{ top: "#29c5d6", deep: "#0d7d92", bed: "#f0d9a0" }, { top: "#1e7fd0", deep: "#0b3f80", bed: "#7a8aa8" }, { top: "#123f78", deep: "#050d24", bed: "#2a2f45" }];
+  var TIER_COL = ["#cfd8dc", "#7ee081", "#4cc9f0", "#c79bff", "#ff5fd2", "#ffd166"];
+
+  function fmt(kb) {
+    var u = ["KB", "MB", "GB", "TB", "PB"], i = 0;
+    while (kb >= 1000 && i < 4) { kb /= 1000; i++; }
+    var v = kb >= 100 || Math.abs(kb - Math.round(kb)) < 0.05 ? String(Math.round(kb)) : kb.toFixed(1);
+    return v + " " + u[i];
+  }
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { var a = hash(seed); return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function zoneOf(x) { return x < ZX[1] ? 0 : x < ZX[2] ? 1 : 2; }
+
+  // ---- drawing fish (each kind has its own shape and colours) --------------------------------
+  // Drawn facing right, centred on 0,0, about 40 units long
+  function ell(x, cx, cy, rx, ry, c) { x.fillStyle = c; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 7); x.fill(); }
+  function tail(x, bx, h, c) { x.fillStyle = c; x.beginPath(); x.moveTo(bx + 2, 0); x.lineTo(bx - 9, -h); x.lineTo(bx - 9, h); x.closePath(); x.fill(); }
+  function eye(x, ex, ey, r) { ell(x, ex, ey, r, r, "#fff"); ell(x, ex + r * 0.25, ey, r * 0.55, r * 0.55, "#111"); }
+  function fishShape(x, body, belly, l, h) {
+    tail(x, -l, h * 0.9, body); ell(x, 0, 0, l, h, body); x.save(); x.beginPath(); x.ellipse(0, 0, l, h, 0, 0, 7); x.clip(); ell(x, 0, h * 0.7, l, h * 0.6, belly); x.restore();
+  }
+  function drawFish(x, id, cx, cy, s, dir, t) {
+    t = t || 0;
+    x.save(); x.translate(cx, cy); x.scale(s * (dir || 1), s);
+    var wob = Math.sin(t * 6) * 0.06;
+    x.rotate(wob);
+    if (id === 0) {   // shrimp: a pink curl with feelers
+      x.strokeStyle = "#ff8fa3"; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.arc(0, 0, 11, Math.PI * 0.15, Math.PI * 1.3); x.stroke();
+      x.strokeStyle = "#ffc2cd"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(9, -6); x.quadraticCurveTo(22, -16, 26, -4); x.stroke(); eye(x, 8, -5, 2);
+    } else if (id === 1) { fishShape(x, "#9fb3c8", "#e6eef5", 16, 4.5); eye(x, 11, -1, 2); }
+    else if (id === 2) { fishShape(x, "#3d6fa8", "#d7e3ef", 16, 6); x.fillStyle = "#2a4f7a"; for (var i = -8; i < 10; i += 5) x.fillRect(i, -4, 2, 2); eye(x, 11, -1.5, 2.2); }
+    else if (id === 3) {   // crab
+      x.strokeStyle = "#c8442b"; x.lineWidth = 2.5; x.lineCap = "round";
+      for (var j = -1; j <= 1; j += 2) for (var k = 0; k < 3; k++) { x.beginPath(); x.moveTo(j * 8, 3); x.lineTo(j * (15 + k * 2), 8 + k * 3); x.stroke(); }
+      for (j = -1; j <= 1; j += 2) { x.beginPath(); x.moveTo(j * 9, -3); x.lineTo(j * 16, -10); x.stroke(); ell(x, j * 17, -12, 4.5, 3.5, "#e85d3f"); }
+      ell(x, 0, 0, 13, 8, "#e85d3f"); eye(x, -4, -8, 2); eye(x, 4, -8, 2);
+    } else if (id === 4) {   // jellyfish
+      x.strokeStyle = "rgba(220,170,255,.8)"; x.lineWidth = 1.6;
+      for (j = -8; j <= 8; j += 4) { x.beginPath(); x.moveTo(j, 2); x.quadraticCurveTo(j + Math.sin(t * 4 + j) * 4, 12, j, 22); x.stroke(); }
+      x.fillStyle = "rgba(199,155,255,.85)"; x.beginPath(); x.arc(0, 2, 13, Math.PI, 0); x.closePath(); x.fill(); eye(x, -4, -3, 1.8); eye(x, 4, -3, 1.8);
+    } else if (id === 5) { fishShape(x, "#2f9e8f", "#e8f4ef", 18, 6); x.strokeStyle = "#1c5f56"; x.lineWidth = 1.5; for (i = -10; i < 8; i += 4) { x.beginPath(); x.moveTo(i, -6); x.lineTo(i + 3, -1); x.stroke(); } eye(x, 12, -1.5, 2.2); }
+    else if (id === 6) {   // clownfish: orange with white bands
+      fishShape(x, "#ff8c1a", "#ffa94d", 15, 8);
+      x.save(); x.beginPath(); x.ellipse(0, 0, 15, 8, 0, 0, 7); x.clip();
+      [[-7, 3], [3, 3.5]].forEach(function (b) { x.fillStyle = "#222"; x.fillRect(b[0] - 1, -9, b[1] + 2, 18); x.fillStyle = "#fff"; x.fillRect(b[0], -9, b[1], 18); });
+      x.restore(); eye(x, 10, -2, 2.4);
+    } else if (id === 7) {   // pufferfish: round and spiky
+      x.strokeStyle = "#c9a227"; x.lineWidth = 1.8;
+      for (i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2; x.beginPath(); x.moveTo(Math.cos(a) * 11, Math.sin(a) * 11); x.lineTo(Math.cos(a) * 16, Math.sin(a) * 16); x.stroke(); }
+      tail(x, -11, 5, "#e8c547"); ell(x, 0, 0, 12, 12, "#ffd84d"); ell(x, 0, 5, 9, 5, "#fff2b3"); eye(x, 5, -3, 2.6);
+    } else if (id === 8) {   // octopus
+      x.strokeStyle = "#a45cc8"; x.lineWidth = 4; x.lineCap = "round";
+      for (j = -9; j <= 9; j += 6) { x.beginPath(); x.moveTo(j * 0.7, 4); x.quadraticCurveTo(j * 1.4 + Math.sin(t * 3 + j) * 3, 14, j * 1.2, 20); x.stroke(); }
+      ell(x, 0, -3, 12, 11, "#b86ddc"); eye(x, -4, -2, 2.4); eye(x, 4, -2, 2.4);
+    } else if (id === 9) {   // turtle
+      ell(x, 14, 0, 5, 4, "#7cc46a"); ["#7cc46a"].forEach(function (c) { ell(x, 6, 8, 6, 3, c); ell(x, -7, 8, 5, 3, c); ell(x, 6, -8, 6, 3, c); });
+      ell(x, 0, 0, 13, 9, "#4a8a3c"); x.strokeStyle = "#2f5e26"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(-8, 0); x.lineTo(8, 0); x.moveTo(0, -8); x.lineTo(0, 8); x.stroke(); eye(x, 16, -1, 1.6);
+    } else if (id === 10) { fishShape(x, "#2b5fae", "#c9daf2", 18, 5.5); x.fillStyle = "#2b5fae"; x.beginPath(); x.moveTo(16, -1.5); x.lineTo(34, 0); x.lineTo(16, 1.5); x.fill(); x.beginPath(); x.moveTo(-2, -5); x.lineTo(4, -14); x.lineTo(8, -4); x.fill(); eye(x, 12, -1.5, 2); }
+    else if (id === 11) {   // manta ray
+      x.fillStyle = "#2f3f5c"; x.beginPath(); x.moveTo(14, 0); x.quadraticCurveTo(0, -24, -10, -20); x.quadraticCurveTo(-4, -4, -14, 0); x.quadraticCurveTo(-4, 4, -10, 20); x.quadraticCurveTo(0, 24, 14, 0); x.fill();
+      x.strokeStyle = "#2f3f5c"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(-14, 0); x.lineTo(-30, 2); x.stroke(); ell(x, 2, 0, 6, 4, "#5a6d91"); eye(x, 10, -3, 1.6);
+    } else if (id === 12) {   // shark
+      fishShape(x, "#7d8fa3", "#eef2f6", 20, 7);
+      x.fillStyle = "#7d8fa3"; x.beginPath(); x.moveTo(-4, -6); x.lineTo(2, -17); x.lineTo(6, -6); x.fill();
+      x.strokeStyle = "#4a5866"; x.lineWidth = 1; for (i = 0; i < 3; i++) { x.beginPath(); x.moveTo(8 + i * 2, -3); x.lineTo(8 + i * 2, 2); x.stroke(); }
+      eye(x, 14, -2, 1.7);
+    } else if (id === 13) {   // anglerfish with a glowing lure
+      x.strokeStyle = "#5c4a3a"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(4, -10); x.quadraticCurveTo(14, -22, 20, -12); x.stroke();
+      ell(x, 20, -11, 3.5 + Math.sin(t * 5), 3.5 + Math.sin(t * 5), "#ffe066");
+      tail(x, -12, 7, "#3b2f28"); ell(x, 0, 0, 14, 11, "#4a3b30");
+      x.fillStyle = "#1a1210"; x.beginPath(); x.moveTo(14, 0); x.lineTo(4, 3); x.lineTo(14, 7); x.fill();
+      x.fillStyle = "#fff"; for (i = 0; i < 3; i++) { x.beginPath(); x.moveTo(6 + i * 3, 3); x.lineTo(7.5 + i * 3, 6); x.lineTo(9 + i * 3, 3); x.fill(); }
+      eye(x, 6, -5, 2.6);
+    } else if (id === 14) {   // glitch fish: a fish made of shifted blocks
+      var cols = ["#ff5fd2", "#2de2e6", "#ffffff", "#7a00ff"];
+      for (i = -14; i < 14; i += 4) for (j = -8; j < 8; j += 4) {
+        if ((i * i) / 196 + (j * j) / 64 > 1) continue;
+        var off = Math.floor(Math.sin(t * 9 + j) * 2);
+        x.fillStyle = cols[(i + j + 40 + Math.floor(t * 4)) % 4]; x.fillRect(i + off, j, 4, 4);
+      }
+      x.fillStyle = "#2de2e6"; x.fillRect(-20, -5, 5, 10); x.fillStyle = "#111"; x.fillRect(8, -3, 2.5, 2.5);
+    } else if (id === 15) {   // orca
+      fishShape(x, "#16181d", "#f4f6f8", 24, 9);
+      x.fillStyle = "#16181d"; x.beginPath(); x.moveTo(-4, -8); x.lineTo(-1, -24); x.lineTo(6, -8); x.fill();
+      ell(x, 13, -3.5, 4.5, 2.2, "#f4f6f8"); ell(x, 16, -2, 1.4, 1.4, "#111");
+    }
+    x.restore();
+  }
+  // A small picture of a fish, as an <canvas> data URL (for the catch card and the fish book)
+  var picCache = {};
+  function fishPic(id, hidden) {
+    var key = id + (hidden ? "h" : "");
+    if (picCache[key]) return picCache[key];
+    var c = document.createElement("canvas"); c.width = 120; c.height = 90;
+    var x = c.getContext("2d");
+    drawFish(x, id, 62, 45, 2, 1, 0.3);
+    if (hidden) { x.globalCompositeOperation = "source-in"; x.fillStyle = "rgba(160,180,200,.55)"; x.fillRect(0, 0, 120, 90); }
+    return (picCache[key] = c.toDataURL());
+  }
+
+  // ---- people ------------------------------------------------------------------------
+  var imgs = {};
+  var GUEST = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#c9d3d1"/><path fill="#7d8b88" d="M5 3h6v1h1v5h-1v1h-1v1H6v-1H5V9H4V4h1z"/></svg>';
+  function plain(c) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" rx="3" fill="' + c + '"/><path fill="#111" d="M5 6h2v2H5zM9 6h2v2H9zM6 11h4v1H6z"/></svg>'; }
+  // The player's profile picture (the head from the character creator, drawn by the shared avatar.js)
+  function spriteFor(p) {
+    var key = p.look === "guest" ? "guest" : p.look ? JSON.stringify(p.look) : "c" + (p.nick || "");
+    if (imgs[key]) return imgs[key];
+    var A = window.MBZA, svg = p.look && p.look !== "guest" && A ? A.svg(A.CROP.head, p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+      : p.look === "guest" ? GUEST : plain(["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c"][hash(p.nick || "") % 6]);
+    var im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    return (imgs[key] = im);
+  }
+  function art() {
+    return '<svg class="g-pencil" viewBox="0 0 200 160" role="img" aria-label="A boat on the sea with a fishing line and a fish below">' +
+      '<rect x="0" y="70" width="200" height="90" rx="10" fill="#1e7fd0"/><path d="M0 74q25-10 50 0t50 0 50 0 50 0" fill="none" stroke="#e8f5ff" stroke-width="4"/>' +
+      '<path d="M40 60h70l-10 18H52z" fill="#c8813b" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' +
+      '<g shape-rendering="crispEdges"><rect x="66" y="36" width="16" height="14" fill="#f2c9a0"/><rect x="64" y="32" width="20" height="6" fill="#5a3b22"/><rect x="70" y="42" width="2" height="2" fill="#111"/><rect x="76" y="42" width="2" height="2" fill="#111"/><rect x="64" y="50" width="20" height="10" fill="#ff6b6b"/></g>' +
+      '<path d="M84 50l50-30" stroke="#5a3b22" stroke-width="3"/><path d="M134 20v100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<g transform="translate(126 128)"><path d="M14 0l-9-7v14z" fill="#ff8c1a"/><ellipse cx="0" cy="0" rx="14" ry="8" fill="#ff8c1a"/><rect x="-5" y="-8" width="4" height="16" fill="#fff"/><circle cx="-10" cy="-2" r="2" fill="#111"/></g></svg>';
+  }
+  var ICO = {
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L18 4"/><path d="M18 4v12"/><circle cx="18" cy="18" r="2"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+  };
+  function left(s) { return Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000); }
+
+  // ---- the fishing game itself (one per page) ------------------------------------------
+  var F = null, keys = { l: false, r: false }, view = "play";
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function start(s, H) {
+    var me = s.me || {};
+    F = { H: H, dex: s.dex, me: { x: Math.max(DOCK - 2, me.x == null ? DOCK : me.x), face: 1, vx: 0 }, gear: me.gear || { bag: 64000, rod: 0, boat: 0, zone: 0 },
+          energy: me.energy || 0, bag: me.bag || 0, sold: me.sold || 0, casts: me.casts || 0, book: me.book || {}, sprite: spriteFor(me),
+          others: {}, line: null, msg: "", msgUntil: 0, busy: false, raf: 0, last: 0, time: 0, seenNews: {}, selling: false, sentX: null, fishes: [] };
+    // Fish swimming in the sea, just for show
+    var R = rng("sea");
+    for (var i = 0; i < 26; i++) { var z = i % 3; F.fishes.push({ x: ZX[z] + R() * (WW - ZX[z]) * (z === 2 ? 1 : 0.5) + (z === 1 ? 300 : 0), d: 0.35 + R() * 0.55, v: (R() < 0.5 ? -1 : 1) * (14 + R() * 20), id: pickDeco(z, R) }); }
+    F.raf = requestAnimationFrame(frame);
+  }
+  function pickDeco(z, R) { var l = [[0, 1, 2, 3, 4, 6], [2, 4, 5, 6, 7, 8, 9], [8, 10, 11, 12, 13]][z]; return l[Math.floor(R() * l.length)]; }
+  function say(t, ms) { if (F) { F.msg = t; F.msgUntil = Date.now() + (ms || 2000); } }
+  function stop() { clearInterval(stClock); if (F) cancelAnimationFrame(F.raf); F = null; keys.l = keys.r = false; busy = false; shownN = -1; }
+  function lim() { return DOCK + 25; }
+  function zones() { return (F && F.dex && F.dex.zones) || [{ name: "Coral reef", cost: 4, need: 0 }, { name: "Open sea", cost: 8, need: 0 }, { name: "Deep trench", cost: 14, need: 0 }]; }
+
+  function frame(ts) {
+    if (!F) return;
+    var dt = Math.min(1 / 30, F.last ? (ts - F.last) / 1000 : 0); F.last = ts; F.time += dt;
+    var cv = F.H.root.querySelector("#f-cv");
+    if (cv) { step(dt); paint(cv); }
+    F.raf = requestAnimationFrame(frame);
+  }
+  function step(dt) {
+    var p = F.me, lim = DOCK + 25, maxX = (F.gear.zone >= 2 ? WW : ZX[F.gear.zone + 1]) - 40;
+    var want = F.line ? 0 : ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * SPEEDS[F.gear.boat || 0];
+    p.vx += (want - p.vx) * Math.min(1, dt * 6);
+    if (want) p.face = want > 0 ? 1 : -1;
+    var nx = Math.max(DOCK - 2, Math.min(maxX, p.x + p.vx * dt));   // the boat stops beside the dock
+    if (nx >= maxX && want > 0 && !F.lockSaid) { F.lockSaid = true; var z = zones()[F.gear.zone + 1]; if (z) say("Locked: sell " + fmt(z.need) + " in total to unlock " + z.name + ".", 2600); }
+    if (nx < maxX - 30) F.lockSaid = false;
+    p.x = nx;
+    // At the dock: sell everything in the bag
+    if (p.x < lim && F.bag > 0 && !F.selling) sell();
+    F.fishes.forEach(function (f) { f.x += f.v * dt; if (f.x < DOCK + 40 || f.x > WW - 20) f.v = -f.v; });
+    if (F.line) { F.line.t += dt; }
+  }
+
+  // Cast (Space or the Cast button): uses energy, the server picks the fish
+  function cast() {
+    if (!F || F.busy || F.line) return;
+    var p = F.me;
+    if (p.x < lim()) { say("Sail out a little to fish. This is the dock, where you sell.", 1800); return; }
+    var z = zoneOf(p.x), Z = zones()[z];
+    if (F.energy < Z.cost) { empty(Z); return; }
+    if (F.bag >= F.gear.bag) { say("Your bag is full! Sail back to the dock to sell.", 2400); return; }
+    F.busy = true; F.line = { t: 0, z: z, got: null };
+    hideCard();
+    F.H.call("/game/cast", { code: F.H.poll.code, n: F.casts, zone: z, x: Math.round(p.x) }).then(function (r) {
+      if (!F) return;
+      if (r._status !== 200) {
+        F.busy = false; F.line = null;
+        if (r.error === "no_energy") empty(Z);
+        else if (r.error === "locked") say("That zone is still locked.");
+        else if (r.error === "already_cast" && F.H.poll.last && F.H.poll.last.me) { F.casts = F.H.poll.last.me.casts; say("Try that again."); }
+        else if (r.error === "too_late") say("Time's up!");
+        return;
+      }
+      F.casts = r.casts; F.energy = r.energy; F.bag = r.bag; F.sold = r.sold; F.sentX = p.x;
+      F.book[r.f] = Math.max(F.book[r.f] || 0, r.size);
+      // Let the bobber sit a moment, then the fish comes up
+      var wait = Math.max(0, (calm ? 0.2 : 0.9) - F.line.t);
+      setTimeout(function () { if (!F) return; F.line.got = r; F.line.t = 0; setTimeout(function () { if (!F) return; F.line = null; F.busy = false; showCard(r); hud(); }, calm ? 100 : 650); }, wait * 1000);
+      hud();
+    }).catch(function () { if (F) { F.busy = false; F.line = null; } });
+  }
+  function empty(Z) {
+    if (F.energy <= 0) { hud(); nudge(); return; }
+    say("Not enough energy to cast here (" + Z.cost + " needed). Answer a question, or fish nearer the dock.", 2600); nudge();
+  }
+  function sell() {
+    F.selling = true;
+    var was = F.bag;
+    F.H.call("/game/sell", { code: F.H.poll.code, x: Math.round(F.me.x) }).then(function (r) {
+      if (!F) return;
+      F.selling = false;
+      if (r._status !== 200) return;
+      F.bag = 0; F.sold = r.total;
+      say("Sold " + fmt(r.sold || was) + "!", 1800);
+      if (r.unlocked && r.unlocked.length) unlocked(r.unlocked);
+      hud();
+    }).catch(function () { if (F) F.selling = false; });
+  }
+  function unlocked(list) {
+    var el = F.H.root.querySelector("#f-toast"); if (!el) return;
+    el.innerHTML = "<b>Unlocked!</b> " + list.map(F.H.esc).join(", ");
+    el.hidden = false; clearTimeout(F.toastT); F.toastT = setTimeout(function () { if (el) el.hidden = true; }, 4500);
+    // Gear comes from how much has been sold: work it out again from the list
+    var u = (F.dex && F.dex.unlocks) || [];
+    u.forEach(function (x) { if (F.sold >= x.need) { if (x.kind === "bag") F.gear.bag = x.size; if (x.kind === "rod") F.gear.rod = x.level; if (x.kind === "boat") F.gear.boat = x.level; if (x.kind === "zone") F.gear.zone = Math.max(F.gear.zone, x.zone); } });
+  }
+  function nudge() { var q = F && F.H.root.querySelector(".c-q"); if (q) { q.classList.remove("c-nudge"); void q.offsetWidth; q.classList.add("c-nudge"); } }
+
+  // The card for each catch, over the sea
+  function showCard(r) {
+    var el = F.H.root.querySelector("#f-card"); if (!el) return;
+    var tiers = (F.dex && F.dex.tiers) || [], note = { bag: "Added to your bag.", sold: "Too big for any bag, so it's sold straight away!",
+      too_big: "Too big for your " + fmt(F.gear.bag) + " bag, so it got away! Sell more to unlock a bigger bag.",
+      bag_full: "Not enough space left in your bag, so it got away! Sail back to the dock to sell." }[r.kept];
+    el.className = "f-card f-t" + r.tier + (r.kept === "too_big" || r.kept === "bag_full" ? " f-lost" : "");
+    el.innerHTML = '<img src="' + fishPic(r.f) + '" alt="">' + '<div><span class="f-tier" style="color:' + TIER_COL[r.tier] + '">' + F.H.esc(tiers[r.tier] || "") + "</span>" +
+      '<b class="g-big">' + F.H.esc(r.name) + '</b><b class="f-size tabnum">' + fmt(r.size) + '</b><span class="gm g-small">' + note + "</span></div>";
+    el.hidden = false;
+    clearTimeout(F.cardT); F.cardT = setTimeout(hideCard, r.tier >= 3 ? 4200 : 2600);
+  }
+  function hideCard() { var el = F && F.H.root.querySelector("#f-card"); if (el) el.hidden = true; }
+
+  // ---- drawing the sea ---------------------------------------------------------------------
+  function paint(cv) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+    var vw = Math.min(520, Math.max(300, cw * 0.7)), k = cw / vw, vh = ch / k, x = cv.getContext("2d"), p = F.me, t = F.time, now = Date.now();
+    var cx = Math.max(0, Math.min(WW - vw, p.x - vw / 2));
+    F.cx = F.cx == null ? cx : F.cx + (cx - F.cx) * 0.12; cx = F.cx;
+    var sea = vh * 0.34;   // the water line, from the top
+    x.setTransform(dpr * k, 0, 0, dpr * k, -dpr * k * cx, 0);
+    // Sky
+    var g = x.createLinearGradient(0, 0, 0, sea); g.addColorStop(0, "#8fd3ff"); g.addColorStop(1, "#d9f2ff");
+    x.fillStyle = g; x.fillRect(cx, 0, vw, sea);
+    x.fillStyle = "rgba(255,255,255,.85)";
+    for (var c = Math.floor(cx * 0.4 / 260) - 1; c < (cx * 0.4 + vw) / 260 + 1; c++) { var R = rng("c" + c), ccx = c * 260 + R() * 120 + cx * 0.6, ccy = 10 + R() * sea * 0.4;
+      [[0, 0, 12], [14, 3, 15], [30, 0, 11]].forEach(function (b) { x.beginPath(); x.arc(ccx + b[0], ccy + b[1], b[2], 0, 7); x.fill(); }); }
+    // Water: each zone darker and deeper than the one before
+    for (var z = 0; z < 3; z++) {
+      var x0 = z === 0 ? 0 : ZX[z], x1 = z === 2 ? WW : ZX[z + 1];
+      if (x1 < cx || x0 > cx + vw) continue;
+      var wg = x.createLinearGradient(0, sea, 0, vh); wg.addColorStop(0, ZCOL[z].top); wg.addColorStop(1, ZCOL[z].deep);
+      x.fillStyle = wg; x.fillRect(x0, sea, x1 - x0, vh - sea);
+      if (z > F.gear.zone) { x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(x0, sea, x1 - x0, vh - sea); }
+    }
+    // Sea bed, deeper further out
+    x.fillStyle = ZCOL[0].bed; x.beginPath(); x.moveTo(cx - 10, vh + 2);
+    for (var bx = Math.floor(cx / 20) * 20 - 20; bx <= cx + vw + 20; bx += 20) x.lineTo(bx, bedY(bx, sea, vh));
+    x.lineTo(cx + vw + 10, vh + 2); x.closePath();
+    var bg = x.createLinearGradient(cx, 0, cx + vw, 0); bg.addColorStop(0, ZCOL[zoneOf(cx)].bed); bg.addColorStop(1, ZCOL[zoneOf(cx + vw)].bed);
+    x.fillStyle = bg; x.fill();
+    // Coral and weed on the reef
+    for (var q = Math.floor(cx / 70); q < (cx + vw) / 70 + 1; q++) {
+      var qx = q * 70 + rng("q" + q)() * 40; if (qx < DOCK || qx > ZX[1]) continue;
+      var qy = bedY(qx, sea, vh), col = ["#ff7aa2", "#ffb347", "#9b6bff", "#43d18b"][q % 4];
+      x.strokeStyle = col; x.lineWidth = 4; x.lineCap = "round";
+      x.beginPath(); x.moveTo(qx, qy); x.lineTo(qx, qy - 22); x.moveTo(qx, qy - 10); x.lineTo(qx - 8, qy - 20); x.moveTo(qx, qy - 14); x.lineTo(qx + 7, qy - 26); x.stroke();
+    }
+    // Fish swimming about
+    F.fishes.forEach(function (f) {
+      if (f.x < cx - 40 || f.x > cx + vw + 40) return;
+      var fy = sea + (bedY(f.x, sea, vh) - sea) * f.d;
+      x.globalAlpha = 0.55; drawFish(x, f.id, f.x, fy, 0.75, f.v > 0 ? 1 : -1, t + f.d * 9); x.globalAlpha = 1;
+    });
+    // Zone signs and locked buoys
+    zones().forEach(function (Z, i) {
+      var zx = ZX[i]; if (zx < cx - 120 || zx > cx + vw + 40) return;
+      if (i > F.gear.zone) {
+        x.strokeStyle = "#ff6b6b"; x.setLineDash([6, 6]); x.lineWidth = 2; x.beginPath(); x.moveTo(zx, sea); x.lineTo(zx, vh); x.stroke(); x.setLineDash([]);
+        for (var by = 0; by < 1; by++) { x.fillStyle = "#ff6b6b"; x.beginPath(); x.arc(zx, sea - 2, 7, 0, 7); x.fill(); x.fillStyle = "#fff"; x.fillRect(zx - 7, sea - 4, 14, 3); }
+      }
+      x.fillStyle = "rgba(10,20,40,.55)"; var label = Z.name + (i > F.gear.zone ? " (locked: sell " + fmt(Z.need) + ")" : " · " + Z.cost + " energy a cast");
+      x.font = "600 11px Lexend, system-ui, sans-serif"; var tw = x.measureText(label).width + 14;
+      rr(x, zx + 6, sea + 8, tw, 20, 8); x.fill(); x.fillStyle = "#fff"; x.fillText(label, zx + 13, sea + 22);
+    });
+    // The dock, with its sell hut
+    if (cx < DOCK + 20) {
+      x.fillStyle = "#8a5a2b"; x.fillRect(0, sea - 8, DOCK - 30, 8);
+      for (var pi = 10; pi < DOCK - 30; pi += 34) { x.fillStyle = "#6b4420"; x.fillRect(pi, sea, 6, 40); }
+      x.fillStyle = "#ffd166"; rr(x, 14, sea - 52, 70, 44, 6); x.fill(); x.fillStyle = "#c8813b"; x.beginPath(); x.moveTo(8, sea - 50); x.lineTo(49, sea - 72); x.lineTo(90, sea - 50); x.fill();
+      x.fillStyle = "#2a1e00"; x.font = "800 12px Lexend, system-ui, sans-serif"; x.fillText("SELL", 34, sea - 25);
+    }
+    // Waves along the top of the water
+    x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 2; x.beginPath();
+    for (var wx = Math.floor(cx / 24) * 24; wx < cx + vw + 24; wx += 24) { var wy = sea + Math.sin(wx / 30 + t * 2) * 1.5; if (wx === Math.floor(cx / 24) * 24) x.moveTo(wx, wy); else x.lineTo(wx, wy); }
+    x.stroke();
+    // Classmates' boats (faded)
+    Object.keys(F.others).forEach(function (id) {
+      var o = F.others[id]; o.dx = o.dx == null ? o.x : o.dx + (o.x - o.dx) * 0.05;
+      if (o.dx < cx - 60 || o.dx > cx + vw + 60) return;
+      x.globalAlpha = 0.45; boat(x, o.dx, sea, o.boat || 0, 1, o.img, t + o.dx); x.globalAlpha = 1;
+    });
+    // You, with the line if you've cast
+    boat(x, p.x, sea, F.gear.boat || 0, p.face, F.sprite, t);
+    if (F.line) {
+      var tipX = p.x + p.face * 30, tipY = sea - 46, depth = sea + (bedY(p.x + p.face * 40, sea, vh) - sea) * 0.7;
+      var L = F.line, hookY = L.got ? depth - (depth - sea + 10) * Math.min(1, L.t / 0.6) : sea + (depth - sea) * Math.min(1, L.t / 0.5);
+      var hx = p.x + p.face * 40;
+      x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(tipX, tipY); x.lineTo(hx, sea); x.lineTo(hx, hookY); x.stroke();
+      x.fillStyle = "#ff6b6b"; x.beginPath(); x.arc(hx, sea - 1 + (L.got ? 0 : Math.sin(t * 8) * 1.5), 3.5, 0, 7); x.fill();
+      if (L.got) drawFish(x, L.got.f, hx, hookY + 8, 0.9, p.face, t);
+    }
+    // Messages at the top: yours first, then big catches by anyone
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var msg = F.msg && now < F.msgUntil ? F.msg : "";
+    if (!msg && F.news && F.news.until > now) msg = F.news.text;
+    if (msg) {
+      x.font = "600 15px Lexend, system-ui, sans-serif"; x.textAlign = "center";
+      var mw = Math.min(cw - 20, x.measureText(msg).width + 28);
+      x.fillStyle = "rgba(10,20,40,.85)"; rr(x, cw / 2 - mw / 2, 12, mw, 32, 12); x.fill();
+      x.fillStyle = "#fff"; x.fillText(msg, cw / 2, 33, cw - 36); x.textAlign = "left";
+    }
+    // Where you are on the whole sea: a strip along the bottom
+    var sw = Math.min(cw - 24, 260), sx = cw - sw - 12, sy = ch - 18;
+    x.fillStyle = "rgba(10,20,40,.55)"; rr(x, sx - 4, sy - 6, sw + 8, 14, 7); x.fill();
+    for (z = 0; z < 3; z++) { var a = (z === 0 ? 0 : ZX[z]) / WW * sw, b = (z === 2 ? WW : ZX[z + 1]) / WW * sw; x.fillStyle = z > F.gear.zone ? "#555" : ZCOL[z].top; x.fillRect(sx + a, sy - 2, b - a, 6); }
+    x.fillStyle = "#ffd166"; x.fillRect(sx, sy - 2, DOCK / WW * sw, 6);
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(sx + p.x / WW * sw, sy + 1, 4, 0, 7); x.fill();
+  }
+  function bedY(xx, sea, vh) {
+    var d = xx < DOCK ? 0.35 : xx < ZX[1] ? 0.45 + 0.1 * Math.sin(xx / 90) * 0.5 : xx < ZX[2] ? 0.7 : 0.93;
+    if (xx >= ZX[1] - 120 && xx < ZX[1]) d = 0.45 + (0.25 * (xx - ZX[1] + 120) / 120);
+    if (xx >= ZX[2] - 120 && xx < ZX[2]) d = 0.7 + (0.23 * (xx - ZX[2] + 120) / 120);
+    return sea + (vh - sea) * d + Math.sin(xx / 37) * 3;
+  }
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  // A boat with the player's face in it. level: 0 rowing boat, 1 speedboat, 2 hover boat
+  function boat(x, bx, sea, level, face, img, t) {
+    var bob = calm ? 0 : Math.sin(t * 2.2) * 1.5, y = sea + bob;
+    x.save(); x.translate(bx, y);
+    if (img && img.complete && img.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(img, -14, -44, 28, 28); x.imageSmoothingEnabled = true; }
+    else { x.fillStyle = "#ffd166"; x.fillRect(-12, -42, 24, 24); }
+    // The rod
+    x.strokeStyle = level >= 2 ? "#7fd4ff" : level >= 1 ? "#ffd166" : "#6b4420"; x.lineWidth = 2.5;
+    x.beginPath(); x.moveTo(face * 8, -22); x.lineTo(face * 30, -46); x.stroke();
+    var hull = ["#c8813b", "#e9eef5", "#5a6cff"][level] || "#c8813b", trim = ["#8a5a2b", "#ff6b6b", "#2de2e6"][level] || "#8a5a2b";
+    x.fillStyle = hull; x.beginPath();
+    if (level === 1) { x.moveTo(-30 * face, -14); x.lineTo(34 * face, -14); x.lineTo(22 * face, 4); x.lineTo(-26 * face, 4); }
+    else if (level === 2) { x.moveTo(-30, -16); x.lineTo(30, -16); x.quadraticCurveTo(36, -4, 26, 2); x.lineTo(-26, 2); x.quadraticCurveTo(-36, -4, -30, -16); }
+    else { x.moveTo(-28, -14); x.lineTo(28, -14); x.lineTo(20, 4); x.lineTo(-20, 4); }
+    x.closePath(); x.fill(); x.fillStyle = trim; x.fillRect(-26, -15, 52, 3);
+    if (level === 2) { x.fillStyle = "rgba(45,226,230,.5)"; x.fillRect(-24, 3, 48, 3); }
+    x.restore();
+  }
+
+  // ---- energy, bag and score above the game --------------------------------------------------
+  function hud() {
+    if (!F) return;
+    var el = F.H.root.querySelector("#f-hud"); if (!el) return;
+    if (!el.querySelector(".c-energy")) el.innerHTML = '<span class="c-energy"><span class="c-en tabnum">' + ICO.bolt + '<b></b></span><span class="c-bar" aria-hidden="true"><i></i></span></span>' +
+      '<span class="pill tabnum f-bag"><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span><b></b></span><span class="pill tabnum f-sold"></span>';
+    var e = F.energy, full = Math.max(F.fullAt || 0, e); F.fullAt = full;
+    el.querySelector(".c-en b").textContent = e + " energy";
+    el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < 8 ? " c-low" : "");
+    el.querySelector(".c-energy .c-bar i").style.width = (full ? 100 * e / full : 0) + "%";
+    el.querySelector(".f-bag b").textContent = "Bag " + fmt(F.bag) + " of " + fmt(F.gear.bag);
+    el.querySelector(".f-bagbar i").style.width = Math.min(100, 100 * F.bag / F.gear.bag) + "%";
+    el.querySelector(".f-sold").textContent = "Sold " + fmt(F.sold);
+    var w = F.H.root.querySelector("#f-empty"); if (w) w.hidden = e > 0;
+    var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + " of " + ((F.dex && F.dex.fish.length) || 16);
+    var pn = F.H.root.querySelector("#f-panel"); if (pn && !pn.hidden) panel(pn.getAttribute("data-show"));
+  }
+  // The fish book and the unlocks list
+  function panel(which) {
+    var el = F.H.root.querySelector("#f-panel"), esc = F.H.esc, dex = F.dex || { fish: [], unlocks: [], tiers: [] };
+    el.setAttribute("data-show", which);
+    if (which === "book") el.innerHTML = '<p class="g-lbl">Fish book: every kind you\'ve caught, and your biggest</p><div class="f-book">' + dex.fish.map(function (f) {
+      var got = F.book[f[0]] != null;
+      return '<div class="f-page' + (got ? "" : " f-unknown") + '"><img src="' + fishPic(f[0], !got) + '" alt=""><b>' + (got ? esc(f[1]) : "???") + "</b>" +
+        '<span class="gm g-small" style="color:' + TIER_COL[f[2]] + '">' + esc(dex.tiers[f[2]] || "") + "</span>" +
+        '<span class="gm g-small tabnum">' + (got ? "Best " + fmt(F.book[f[0]]) : fmt(f[3]) + " to " + fmt(f[4])) + "</span></div>"; }).join("") + "</div>";
+    else el.innerHTML = '<p class="g-lbl">Unlocks: sell more data to get them</p><ul class="f-unlocks">' + dex.unlocks.filter(function (u) { return u.need > 0; }).map(function (u) {
+      var got = F.sold >= u.need;
+      return '<li class="' + (got ? "f-got" : "") + '"><span>' + (got ? "&#10003; " : ICO.lock) + "<b>" + esc(u.name) + "</b> " + '<span class="gm g-small">' +
+        ({ bag: "holds more data", rod: "rarer fish bite more", boat: "sails faster", zone: "a new place to fish" })[u.kind] + "</span></span>" +
+        '<span class="tabnum gm g-small">' + (got ? "Unlocked" : "at " + fmt(u.need) + " sold") + "</span></li>"; }).join("") + "</ul>";
+    el.hidden = false;
+  }
+
+  // ---- keys and buttons ---------------------------------------------------------------------
+  function typing(ev) { return ev.target && ev.target.closest && ev.target.closest("input,select,textarea"); }
+  document.addEventListener("keydown", function (ev) {
+    if (!F || typing(ev)) return;
+    var k = ev.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") { keys.l = true; ev.preventDefault(); }
+    else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; ev.preventDefault(); }
+    else if (k === " " || k === "ArrowDown" || k === "s" || k === "S") { ev.preventDefault(); if (!ev.repeat) cast(); }
+  }, true);
+  document.addEventListener("keyup", function (ev) {
+    var k = ev.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") keys.l = false;
+    if (k === "ArrowRight" || k === "d" || k === "D") keys.r = false;
+    if (F && k === " ") ev.preventDefault();
+  }, true);
+  window.addEventListener("blur", function () { keys.l = keys.r = false; });
+  function holdBtn(b, on, off) {
+    b.addEventListener("pointerdown", function (e) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} on(); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { b.addEventListener(n, off); });
+    b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+
+  // ---- pupils (and the teacher playing along) -------------------------------------------------
+  var busy = false, shownN = -1, stClock = null;
+  function student(s, H) {
+    if (s.phase === "done") return studentDone(s, H);
+    var me = s.me || {};
+    if (!F || !H.root.querySelector("#f-cv")) {
+      if (F) cancelAnimationFrame(F.raf);
+      shownN = -1;
+      H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-watch">Show the class board</button></div>' : "") +
+        '<div class="spread"><div id="f-hud" class="g-row c-hud"></div><span class="pill tabnum" id="tleft"></span></div>' +
+        '<div class="c-grid"><div class="c-play"><div class="c-empty" id="f-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep fishing.</div>' +
+        '<div class="f-toast" id="f-toast" role="status" hidden></div>' +
+        '<canvas id="f-cv" class="c-cv f-cv" role="img" aria-label="The sea. Use the arrow keys or the buttons to sail, and Space or Cast to fish."></canvas>' +
+        '<div class="f-card" id="f-card" role="status" hidden></div>' +
+        '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="f-l" aria-label="Sail left">' + ICO.left + "</button>" +
+        '<button type="button" class="gbtn" id="f-c">' + ICO.cast + "Cast</button>" +
+        '<button type="button" class="gbtn g-ghost" id="f-r" aria-label="Sail right">' + ICO.right + "</button></div>" +
+        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-book">' + ICO.book + "Fish book <b></b></button>" +
+        '<button type="button" class="gbtn g-ghost g-small" id="f-gear">' + ICO.lock + "Unlocks</button></div>" +
+        '<div class="gcard f-panel" id="f-panel" hidden></div>' +
+        '<p class="gm g-small c-help">Arrow keys (or A and D) to sail. Space to cast. Each cast uses energy: more in deeper water. Sail back to the dock on the left to sell your catch. Selling more unlocks bigger bags, better rods, faster boats and new places to fish.</p></div>' +
+        '<div class="c-q" id="c-q"></div></div>');
+      start(s, H);
+      try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+      var wb = H.root.querySelector("#f-watch");
+      if (wb) wb.onclick = function () { view = "watch"; stop(); hostKey = ""; H.refresh(); };
+      holdBtn(H.root.querySelector("#f-l"), function () { keys.l = true; }, function () { keys.l = false; });
+      holdBtn(H.root.querySelector("#f-r"), function () { keys.r = true; }, function () { keys.r = false; });
+      H.root.querySelector("#f-c").addEventListener("pointerdown", function (e) { e.preventDefault(); cast(); });
+      var toggle = function (which) { var pn = H.root.querySelector("#f-panel"); if (!pn.hidden && pn.getAttribute("data-show") === which) pn.hidden = true; else panel(which); };
+      H.root.querySelector("#f-book").onclick = function () { toggle("book"); };
+      H.root.querySelector("#f-gear").onclick = function () { toggle("gear"); };
+      clearInterval(stClock);
+      stClock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last && H.poll.last.phase === "live") t.textContent = H.mmss(left(H.poll.last)) + " left"; }, 250);
+    }
+    F.H = H;
+    if (s.dex) F.dex = s.dex;
+    // The server's numbers win when nothing is on the way
+    if (!F.busy && !F.selling) {
+      F.energy = me.energy != null ? me.energy : F.energy; F.bag = me.bag != null ? me.bag : F.bag; F.sold = Math.max(F.sold, me.sold || 0);
+      if (me.gear) F.gear = me.gear; if (me.casts != null) F.casts = Math.max(F.casts, me.casts);
+    }
+    var seen = {};
+    (s.others || []).forEach(function (o) {
+      seen[o.pid] = 1;
+      var c = F.others[o.pid] || (F.others[o.pid] = { img: spriteFor(o) });
+      c.x = o.x; c.boat = o.boat;
+    });
+    Object.keys(F.others).forEach(function (id) { if (!seen[id]) delete F.others[id]; });
+    // Big catches by anyone in the class
+    (s.news || []).forEach(function (n) {
+      var key = n.nick + n.at; if (F.seenNews[key]) return; F.seenNews[key] = 1;
+      var f = (F.dex && F.dex.fish[n.f]) || [0, "fish"];
+      F.news = { text: (n.f === 15 ? "LEGENDARY! " : "") + n.nick + " caught a " + fmt(n.size) + " " + f[1] + "!", until: Date.now() + (n.f === 15 ? 6000 : 3500) };
+    });
+    hud();
+    if (busy || s.n === shownN) return;
+    shownN = s.n;
+    var box = H.root.querySelector("#c-q");
+    box.innerHTML = '<p class="g-lbl">Answer to earn energy</p><p class="g-big c-qtext">' + H.esc(s.q.q) + "</p>" +
+      '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
+      H.answersHTML(s.q, { buttons: true }) + '<div id="cfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Each right answer gives you ' +
+      s.settings.energy + " energy.</p>";
+    box.querySelector("#say").onclick = function () { H.speak(s.q); };
+    box.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () {
+      if (busy) return; busy = true;
+      var i = +b.getAttribute("data-i");
+      H.call("/game/answer", { code: H.poll.code, n: s.n, choice: i }).then(function (r) {
+        if (r._status !== 200) { busy = false; shownN = -1; H.refresh(); return; }
+        if (F && r.right) { F.energy += r.got; F.fullAt = 0; hud(); say("+" + r.got + " energy!", 1200); }
+        box.querySelector(".ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
+        box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
+          (r.right ? "Right! +" + r.got + " energy" : "Not this time.") + "</b>" +
+          (r.right ? "" : H.esc(r.why) + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        function next() { busy = false; shownN = -1; H.refresh(); }
+        var nx = box.querySelector("#nx");
+        if (nx) nx.onclick = next; else setTimeout(next, 700);
+      }).catch(function () { busy = false; });
+    }; });
+  }
+  function studentDone(s, H) {
+    stop();
+    H.put("mbz-game", null); H.stopPolling();
+    var me = s.me || {}, book = me.book || {}, best = null;
+    Object.keys(book).forEach(function (k) { if (!best || book[k] > book[best]) best = k; });
+    try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: me.right || 0, total: me.n || 0, win: s.rank === 1, practice: false } })); } catch (e) {}
+    var top = (s.top || []).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.sold) + "</span></li>"; }).join("");
+    var review = (s.review || []).map(function (r) {
+      return '<li class="gcard"><b>' + H.esc(r.q) + "</b><br>Answer: " + H.esc(r.a) + '<br><span class="gm">' + H.esc(r.why) + "</span><br>" + H.subLink(r.t) + "</li>"; }).join("");
+    H.draw('<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">' + art() + '<h2 class="g-big">Time\'s up!</h2>' +
+      '<p class="gm">You sold ' + fmt(me.sold || 0) + " of data" + (me.caught ? ", from " + me.caught + " catches" : "") + ".</p></div>" +
+      '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + fmt(me.sold || 0) + '</div><div class="gm">sold</div></div>' +
+      '<div><div class="g-big tabnum">' + Object.keys(book).length + '</div><div class="gm">kinds of fish</div></div>' +
+      '<div><div class="g-big tabnum">' + (me.right || 0) + " of " + (me.n || 0) + '</div><div class="gm">right</div></div>' +
+      (s.settings.board && s.rank ? '<div><div class="g-big tabnum">#' + s.rank + '</div><div class="gm">in the class</div></div>' : "") + "</div>" +
+      (best != null ? '<div class="gcard g-row" style="justify-content:center;gap:14px"><img src="' + fishPic(+best) + '" alt="" width="96" height="72"><span>Your biggest catch: <b>' + fmt(book[best]) + "</b></span></div>" : "") +
+      (top ? '<div class="gcard"><p class="g-lbl">Top fishers</p><ol class="g-top">' + top + "</ol></div>" : "") +
+      (review ? '<div><p class="g-lbl">Go over these</p><ul class="review">' + review + "</ul></div>" : "") +
+      '<div><button class="gbtn" id="again" type="button">Back to start</button></div>');
+    H.root.querySelector("#again").onclick = function () { H.back(); };
+  }
+
+  // ---- the teacher's board: every boat on the sea --------------------------------------------
+  var hostKey = "", clock = null;
+  function seaHTML(s, H) {
+    var bands = [0, 1, 2].map(function (z) {
+      var a = (z === 0 ? DOCK : ZX[z]) / WW * 100, b = (z === 2 ? WW : ZX[z + 1]) / WW * 100;
+      return '<div class="f-zone" style="left:' + a + "%;width:" + (b - a) + "%;background:linear-gradient(" + ZCOL[z].top + "," + ZCOL[z].deep + ')"><span>' + ["Coral reef", "Open sea", "Deep trench"][z] + "</span></div>"; }).join("");
+    var boats = (s.boats || []).map(function (b) {
+      return '<span class="f-who" style="left:' + (2 + 96 * Math.min(1, b.x / WW)) + '%" title="' + H.esc(b.nick) + '">' + H.face(b) + "</span>"; }).join("");
+    return '<div class="f-sea"><div class="f-dock"><span>Dock</span></div>' + bands + boats + "</div>";
+  }
+  function host(s, H) {
+    if (s.phase === "done") return hostDone(s, H);
+    if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
+    if (F) stop();
+    var key = [s.answered, s.players, s.total, (s.boats || []).map(function (b) { return b.pid + Math.round(b.x / 30); }).join(), (s.news || []).length].join("|");
+    if (key !== hostKey) {
+      hostKey = key;
+      var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
+      var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.sold) + "</span></li>"; }).join("") : "";
+      var news = (s.news || []).slice(-3).map(function (n) { return "<li><b>" + H.esc(n.nick) + "</b> caught a <b>" + fmt(n.size) + "</b> " + H.esc(((s.dex && s.dex.fish[n.f]) || [0, "fish"])[1]) + "!</li>"; }).join("");
+      H.draw(H.hostTop(s) + '<div class="hostq c-host"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+        '<p class="g-big">Answer questions to earn energy. Cast into the sea of data!</p>' +
+        '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
+        '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
+        '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + fmt(s.total || 0) + '</div><div class="gm">caught by the class</div></div></div>' +
+        (news ? '<div class="gcard"><p class="g-lbl">Big catches</p><ul class="f-news">' + news + "</ul></div>" : "") +
+        (leaders ? '<div class="gcard"><p class="g-lbl">Top fishers (data sold)</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
+        (s.joined ? '<button type="button" class="gbtn g-small" id="f-me">Back to my fishing</button>' : "") + "</div></div>" +
+        seaHTML(s, H) + "</div>");
+      var mb = H.root.querySelector("#f-me");
+      if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
+      var end = H.root.querySelector("#end");
+      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; } };
+    }
+    clearInterval(clock);
+    clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
+  }
+  function hostDone(s, H) {
+    stop(); clearInterval(clock); hostKey = ""; view = "play";
+    H.put("mbz-hosting", null); H.stopPolling();
+    var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.sold) + " · " + t.right + " of " + t.n + " right</span></li>"; };
+    var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
+    var rows = (s.perQ || []).filter(function (q) { return q.answered; }).map(function (q) {
+      var pc = Math.round(100 * q.right / q.answered);
+      return '<div class="qrow' + (pc < 60 ? " low" : "") + '"><span>' + H.esc(q.q) + ' <span class="gm g-small">' + H.subLink(q.t) + "</span></span>" +
+        '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>"; }).join("");
+    H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+      '<h2 class="g-big">Time\'s up! The class caught ' + fmt(s.total || 0) + " of data.</h2>" +
+      (show.length ? '<div class="gcard"><p class="g-lbl">Top fishers</p><ol class="g-top">' + show.map(row).join("") + "</ol></div>" : "") +
+      (rows ? '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
+        '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' : "") +
+      '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + (s.top || []).map(row).join("") + "</ol></details>" +
+      '<div class="g-row"><button type="button" class="gbtn" id="again">Play again</button><button type="button" class="gbtn g-ghost" id="new">Change topics</button></div></div>' +
+      '<div style="display:grid;place-items:center">' + art() + "</div></div>");
+    H.root.querySelector("#again").onclick = function () { H.again(); };
+    H.root.querySelector("#new").onclick = function () { H.back(); };
+  }
+
+  window.MBZ_FISH = { student: student, host: host, art: art, fmt: fmt, drawFish: drawFish, peek: function () { return F; },
+                      reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; } };
+})();

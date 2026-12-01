@@ -199,7 +199,7 @@
                            stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH })[s.mode] : null;
   }
   // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
   var NEEDS_LOGIN = { climb: true };
@@ -249,7 +249,7 @@
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
-        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures, Server Tycoon or Cloud Climb.</p>' +
+        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb or Data Fishing.</p>' +
         (API ? (true
           ? (signedIn ? "" : '<p class="gcard gm g-small">No need to sign in: you\'ll play as a guest with a name you make. <a href="/account/">Sign in</a> if you want to earn Brittcoins and badges.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
@@ -483,7 +483,7 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true, energy: 60 }, get("mbz-host-setup") || {});
+    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true, energy: 60, fenergy: 20 }, get("mbz-host-setup") || {});
     // Students at their own pace is the default now (teachers can still pick teacher led)
     if (!setup.v2) { setup.pace = "self"; setup.v2 = true; }
     if (!setup.v3) { setup.board = true; setup.v3 = true; }   // the leaderboard is on unless the teacher switches it off
@@ -518,6 +518,7 @@
         card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
         card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!") +
+        card("fish", window.MBZ_FISH ? window.MBZ_FISH.art() : "", "Data Fishing", "Answer to earn energy, then cast into a sea of data. Catch fish from kilobytes up to a petabyte orca, fill your bag and sell it to unlock bigger boats and deeper water.") +
         "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
@@ -631,8 +632,8 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb";
-      var gname = isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : "Bug Hunt";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish";
+      var gname = isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
       var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
       if (isDraw) {
@@ -664,6 +665,20 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You climb too, as your own character, and can switch to the class board at any time." : "You see the class board: everyone on the map, the time and the top climbers.") + "</p></div>" +
+          typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isFi) {
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare petabyte orca, and two fish of the same kind can be different sizes. Catches fill a bag that pupils sell at the dock, and selling more unlocks bigger bags, better rods, faster boats and deeper water. Most data sold wins.</p>' +
+          '<div class="setup">' + topicsCard() +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("fenergy", [[10, "10"], [15, "15"], [20, "20"], [30, "30"], [50, "50"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="fenergy" min="5" max="100" step="1" inputmode="numeric" value="' + (setup.fenergy || 20) + '"></label>' +
+          '<p class="gm g-small" style="margin-top:8px">A cast uses 4 energy at the reef, 8 in the open sea and 14 in the deep trench. Everyone starts with 20.</p></div>' +
+          '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You fish too, as your own character, and can switch to the class board at any time." : "You see the class board: every boat on the sea, the time, big catches and the top fishers.") + "</p></div>" +
           typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
@@ -733,6 +748,11 @@
         var v = Math.round(+enIn.value);
         if (v >= 5 && v <= 300) { setup.energy = v; save(); } else enIn.value = setup.energy || 60;
       };
+      var feIn = document.getElementById("fenergy");
+      if (feIn) feIn.onchange = function () {
+        var v = Math.round(+feIn.value);
+        if (v >= 5 && v <= 100) { setup.fenergy = v; save(); } else feIn.value = setup.fenergy || 20;
+      };
       var mins = document.getElementById("mins");
       if (mins) mins.onchange = function () {
         var m = Math.round(+mins.value);
@@ -743,16 +763,17 @@
         if (!setup.subs.length) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         (isDraw ? drawGame() : bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl ? 40 : setup.n);
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi ? 40 : setup.n);
           if (isCl) return call("/game/create", { typedNames: !!setup.typed, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
+          if (isFi) return call("/game/create", { typedNames: !!setup.typed, mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
           if (isTy) return call("/game/create", { typedNames: !!setup.typed, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           if ((setup.pace || "self") === "self") return call("/game/create", { typedNames: !!setup.typed, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
           return call("/game/create", { typedNames: !!setup.typed, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
-          // Cloud Climb: the teacher can play along as a player too
-          (isCl && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
+          // Cloud Climb and Data Fishing: the teacher can play along as a player too
+          ((isCl || isFi) && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
         }).catch(function () { document.getElementById("setmsg").textContent = "Can't reach the game server."; });
       };
     }
@@ -803,11 +824,11 @@
       if (err) { put("mbz-hosting", null); hostPhase = null; setupScreen(errText(err)); return; }
       theme(s);
       hostPhase = s.phase;
-      var isDraw = s.mode === "draw", isClimb = s.mode === "climb", M = modeOf(s);
-      // Cloud Climb can be started with no pupils: the teacher joins and plays it on their own
+      var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish", M = modeOf(s);
+      // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own
       var solo = isClimb && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -850,7 +871,7 @@
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
-          (solo ? '<p class="gm g-small">No one has joined yet. You can start now and climb on your own, or wait for pupils.</p>' : "") +
+          (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +
           (isClimb && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
