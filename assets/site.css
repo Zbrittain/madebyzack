@@ -1423,3 +1423,35 @@ p.tzone a{color:var(--gold);font-weight:600}
 @keyframes pa-sway{0%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes pa-ring{0%{transform:none}80%{transform:rotate(6deg)}84%{transform:rotate(-6deg)}88%{transform:rotate(6deg)}92%{transform:rotate(-6deg)}96%{transform:none}}
 @media (prefers-reduced-motion:reduce){.pet{animation:none!important}}
+
+/* ---- Step meter on click-throughs ("Step 2 of 5" plus dots) ------------- */
+.stepprog{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.stepprog[hidden]{display:none}
+.stepprog .stepcount{font-weight:700;color:var(--fg);font-size:.95rem}
+.stepmeter{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.stepmeter.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--k-quiz);background:transparent;box-sizing:border-box;transition:transform .2s,background .2s}
+.stepmeter.dots i.done{background:var(--k-quiz)}
+.stepmeter.dots i.now{background:var(--k-quiz);transform:scale(1.45)}
+.stepmeter.bar{width:min(160px,40vw);height:8px;border-radius:99px;background:var(--k-quiz-soft);overflow:hidden;justify-content:flex-start}
+.stepmeter.bar i{display:block;height:100%;background:var(--k-quiz);border-radius:99px;transition:width .2s}
+.trace .stepprog,.lwalkbar .stepprog,.abar .stepprog{order:-1;flex-basis:100%}
+@media (max-width:360px){.stepbar .stepprog{order:-1;flex-basis:100%}}
+:root[data-motion="reduce"] .stepmeter i{transition:none}
+
+/* ---- Code: IDLE-style colours on a dark background ---------------------- */
+pre.code-ex,.trcode{background:#121417;color:#f2f2f2;border:1px solid #2b3036}
+pre.code-ex.numbered .ln::before,.trcode li::before{color:#9aa3ad;opacity:1}
+.c-kw{color:#ff9f43}       /* keywords: orange, like IDLE */
+.c-bi{color:#e29bff}       /* built-in functions: purple */
+.c-str{color:#7ee07e}      /* strings: green */
+.c-com{color:#ff7b7b}      /* comments: red */
+.c-def{color:#74b9ff}      /* names after def: blue */
+.c-num{color:#f2f2f2}
+.trcode li.cur{background:rgba(116,185,255,.22);border-left-color:#74b9ff}
+.trcode li.cur::before{color:#a9d3ff}
+[data-bug] .ln.pick:hover{background:rgba(255,255,255,.1)}
+[data-bug] .ln.yes{background:rgba(126,224,126,.22);outline:2px solid #7ee07e}
+[data-bug] .ln.no{background:rgba(255,123,123,.25)}
+pre.code-ex .ln.xlcur{background:rgba(116,185,255,.25)}
+pre.code-ex .ln.xlerr{background:rgba(255,123,123,.25);color:#ffd0d0;text-decoration:underline wavy #ff7b7b}
+:root[data-contrast="high"] pre.code-ex,:root[data-contrast="high"] .trcode{background:#000;color:#fff;border-color:#888}

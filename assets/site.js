@@ -2988,3 +2988,143 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
   });
   reset();
 });
+
+// Step meter: every "Step 2 of 5" counter on a click-through also shows a row of dots (or a bar for long ones),
+// so students can see where they are and how many steps are left.
+(function () {
+  function meter(count) {
+    if (count.mbzMeter) return;
+    var wrap = document.createElement("span"), m = document.createElement("span");
+    wrap.className = "stepprog"; m.className = "stepmeter"; m.setAttribute("aria-hidden", "true");
+    count.parentNode.insertBefore(wrap, count);
+    wrap.appendChild(count); wrap.appendChild(m);
+    count.mbzMeter = m;
+    var last = "";
+    function draw() {
+      var t = count.textContent, x = t.match(/(\d+)\s+of\s+(\d+)/);
+      wrap.hidden = !t.trim();
+      if (!x) { if (last) { m.innerHTML = ""; last = ""; } return; }
+      var cur = +x[1], n = +x[2], key = cur + "/" + n;
+      if (key === last || n < 2) return;
+      last = key;
+      if (n <= 12) {
+        var h = "";
+        for (var i = 1; i <= n; i++) h += '<i class="' + (i < cur ? "done" : i === cur ? "now" : "") + '"></i>';
+        m.className = "stepmeter dots"; m.innerHTML = h;
+      } else {
+        m.className = "stepmeter bar"; m.innerHTML = '<i style="width:' + Math.round(100 * cur / n) + '%"></i>';
+      }
+    }
+    draw();
+    if (window.MutationObserver) new MutationObserver(draw).observe(count, { childList: true, characterData: true, subtree: true });
+  }
+  document.querySelectorAll(".stepcount").forEach(meter);
+  window.mbzStepMeter = meter;
+})();
+
+// Flowcharts and binary addition: add the same "Step X of Y" counter.
+(function () {
+  document.querySelectorAll("[data-flow]").forEach(function (box) {
+    var f; try { f = JSON.parse(box.querySelector("script").textContent); } catch (e) { return; }
+    var bar = box.querySelector(".stepbar"), btn = box.querySelector(".fnext");
+    if (!bar || !btn) return;
+    var count = document.createElement("span");
+    count.className = "stepcount"; count.setAttribute("aria-live", "polite");
+    bar.insertBefore(count, btn);
+    var v = box.getAttribute("data-var") || "x";
+    function test(q, val) {
+      var m = q.match(/^\s*(\w+)\s*(<=|>=|<|>|==|!=)\s*(\S+)\s*$/), x = +val, y = +m[3];
+      return { "<": x < y, ">": x > y, "<=": x <= y, ">=": x >= y, "==": x === y, "!=": x !== y }[m[2]];
+    }
+    function route(val) {
+      var at = f.start, p = [at], guard = 0;
+      while (guard++ < 200) {
+        var nd = f.nodes[at]; if (!nd) break;
+        var nx = nd.q ? (test(nd.q, val) ? nd.yes : nd.no) : nd.next;
+        if (!nx) break;
+        p.push(nx); at = nx;
+      }
+      return p;
+    }
+    function update() {
+      var picked = box.querySelector(".seg input:checked"), val = picked ? picked.value : (box.getAttribute("data-inputs") || "").split("|")[0];
+      var lit = box.querySelectorAll("svg [data-node].on, svg [data-node].been").length;
+      var total = route(val).length;
+      count.textContent = "Step " + Math.max(1, Math.min(lit, total)) + " of " + total;
+    }
+    if (window.MutationObserver) new MutationObserver(update).observe(box.querySelector("svg"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+    box.addEventListener("change", function () { setTimeout(update, 0); });
+    update();
+    window.mbzStepMeter(count);
+  });
+  document.querySelectorAll("[data-badd]").forEach(function (box) {
+    var bar = box.querySelector(".stepbar"), go = box.querySelector(".baddgo"), grid = box.querySelector(".badd");
+    if (!bar || !go || !grid) return;
+    var count = document.createElement("span");
+    count.className = "stepcount"; count.setAttribute("aria-live", "polite");
+    bar.insertBefore(count, go);
+    function update() {
+      var done = grid.querySelectorAll(".br-r span:not(.bo):not(.bd)");
+      var n = 0; done.forEach(function (s) { if (s.textContent !== "") n++; });
+      count.textContent = n ? "Column " + n + " of 8" : "8 columns to add";
+    }
+    if (window.MutationObserver) new MutationObserver(update).observe(grid, { childList: true });
+    update();
+    window.mbzStepMeter(count);
+  });
+})();
+
+// Code colours, like Python's IDLE editor, on a dark background. Works for Python and OCR's exam reference language.
+(function () {
+  var KW = ("and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield " +
+    "then endif endwhile next to step do until switch case default endswitch function endfunction procedure endprocedure array const elseif " +
+    "AND OR NOT MOD DIV True False None true false SELECT FROM WHERE LIKE ORDER BY").split(" ");
+  var BI = ("print input int str float len range round open bool list abs max min sum sorted chr ord type random randint " +
+    "substring left right upper lower length readLine writeLine close endOfFile openRead openWrite asc").split(" ");
+  var kw = {}, bi = {};
+  KW.forEach(function (w) { kw[w] = 1; }); BI.forEach(function (w) { bi[w] = 1; });
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var TOK = /(#.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/gm;
+  function colour(text) {
+    var out = "", i = 0, m, prevDef = false;
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(text))) {
+      out += esc(text.slice(i, m.index));
+      var s = m[0], cls = "";
+      if (m[1]) cls = "c-com";
+      else if (m[2]) cls = "c-str";
+      else if (m[3]) cls = "c-num";
+      else if (m[4]) {
+        if (prevDef) cls = "c-def";
+        else if (kw[s]) cls = "c-kw";
+        else if (bi[s] && /^\s*\(/.test(text.slice(TOK.lastIndex))) cls = "c-bi";
+      }
+      prevDef = !!m[4] && /^(def|function|procedure|class)$/.test(s);
+      out += cls ? '<span class="' + cls + '">' + esc(s) + "</span>" : esc(s);
+      i = TOK.lastIndex;
+    }
+    return out + esc(text.slice(i));
+  }
+  function paint(el) {
+    if (el.mbzPainted) return;
+    el.mbzPainted = true;
+    // only colour plain text, so any bold or marked parts inside are kept
+    Array.prototype.slice.call(el.childNodes).forEach(function (nd) {
+      if (nd.nodeType === 3) {
+        if (!/\S/.test(nd.textContent)) return;
+        var sp = document.createElement("span");
+        sp.innerHTML = colour(nd.textContent);
+        while (sp.firstChild) el.insertBefore(sp.firstChild, nd);
+        el.removeChild(nd);
+      } else if (nd.nodeType === 1 && !nd.classList.contains("ln") && !/^(SCRIPT|svg)$/i.test(nd.tagName)) {
+        paint(nd);
+      }
+    });
+  }
+  document.querySelectorAll("pre.code-ex").forEach(function (pre) {
+    var lines = pre.querySelectorAll(".ln");
+    if (lines.length) lines.forEach(paint); else paint(pre);
+  });
+  document.querySelectorAll(".trcode code").forEach(paint);
+  window.mbzColourCode = paint;
+})();
