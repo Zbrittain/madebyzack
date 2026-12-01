@@ -1378,11 +1378,11 @@ h1{overflow-wrap:break-word}
 .mbz-xpd{color:#b7791f}
 @media (prefers-reduced-motion:reduce){.mbz-toast{transition:none}}
 
-/* Mist over exam questions (see data-mist in site.js) */
+/* Mist: covers the page on right-click, and quiz parts (data-mist) on copy or leaving the page (site.js) */
 [data-mist]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-[data-mist] > *{transition:filter .35s ease,opacity .35s ease}
-[data-mist].misted > *{filter:blur(12px);opacity:.55;pointer-events:none}
-[data-mist].misted{cursor:pointer}
+#main > *,[data-mist] > *{transition:filter .35s ease,opacity .35s ease}
+.misted > *{filter:blur(14px);opacity:.5;pointer-events:none}
+.misted{cursor:pointer}
 .mist-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(420px,calc(100vw - 32px));
   background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-align:center;
   box-shadow:0 12px 40px rgba(0,0,0,.18)}
