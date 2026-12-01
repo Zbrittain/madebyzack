@@ -115,3 +115,25 @@ assert.equal((await call("S3", "/game/join", { code })).error, "game_over");
 // Bug Hunt still needs questions
 assert.equal((await call("T", "/game/create", { words })).status, 400);
 console.log("Draw the term tests passed");
+
+// Choosing who draws: pupils can opt out, the teacher can too, and the host sees who has drawn
+{
+  const r2 = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5 } }); const c2 = r2.code;
+  for (let i = 0; i < 3; i++) await call("S" + i, "/game/join", { code: c2 });
+  assert.equal((await call("S0", "/game/nodraw", { code: c2, on: true })).status, 200);
+  let h = await call("T", "/game/state", { code: c2 });
+  const s1 = h.names.find((n) => n.nick === "Pixel Fox 21").pid;
+  assert.equal(h.names.find((n) => n.nick === "Pixel Fox 20").nodraw, true);
+  await call("T", "/game/nodraw", { code: c2, pid: s1, on: true });
+  await call("T", "/game/nodraw", { code: c2, pid: h.names.find((n) => n.nick === "Pixel Fox 22").pid, on: true });
+  assert.equal((await call("T", "/game/next", { code: c2 })).error, "no_drawers");
+  await call("T", "/game/nodraw", { code: c2, pid: h.names.find((n) => n.nick === "Pixel Fox 22").pid, on: false });
+  for (let round = 0; round < 3; round++) {
+    if (round === 0) await call("T", "/game/next", { code: c2 }); else { await call("T", "/game/next", { code: c2 }); await call("T", "/game/next", { code: c2 }); }
+    h = await call("T", "/game/state", { code: c2 });
+    assert.equal(h.drawer.nick, "Pixel Fox 22", "only the willing pupil draws");
+  }
+  assert.equal(h.names.find((n) => n.nick === "Pixel Fox 22").drew, 3);
+  assert.equal(h.names.find((n) => n.nick === "Pixel Fox 20").drew, 0);
+  console.log("Choosing drawers tests passed");
+}
