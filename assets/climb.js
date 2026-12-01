@@ -87,11 +87,13 @@
     };
     // At the edge of the world: zigzag up, then head back the other way
     function turn() {
+      var n0 = P.length;
       for (var i = 0, k = 3 + (r() * 3 | 0); i < k; i++) {
         var d = i % 2 ? dir : -dir;
         add(beside(R(70, 110), R(42, 56), R(-34, 6), d));
       }
       add(beside(R(150, 200), R(30, 46), R(-60, -10), -dir));
+      if (P[n0]) P[n0].sign = 2;   // "up" here
       dir = -dir;
     }
     function checkpoint() {
@@ -108,8 +110,9 @@
       if (L > 0.05) pool.push("crumble", "split");
       if (L > 0.15) pool.push("double", "pillars", "mover");
       if (L > 0.4) pool.push("double", "crumble", "pillars");
-      var y0 = last.y;
+      var y0 = last.y, n0 = P.length;
       S[pool[(r() * pool.length) | 0]]();
+      if (P[n0] && P[n0].kind !== "check") P[n0].sign = dir;   // a signpost shows which way the route goes
       if (last.y <= y0 - 40) S.stairs();   // never drift downwards for long
     }
     add({ x: 0, y: 0, w: WW, kind: "ground" }, true);
@@ -133,13 +136,14 @@
 
   // ---- pictures of the players ------------------------------------------------------
   var imgs = {};
-  var GUEST = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 18" shape-rendering="crispEdges"><path fill="#7d8b88" d="M3 1h6v6H3zM2 8h8v6H2zM3 14h2v4H3zM7 14h2v4H7z"/><path fill="#c9d3d1" d="M4 3h1v1H4zM7 3h1v1H7z"/></svg>';
-  function plain(c) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 18" shape-rendering="crispEdges"><path fill="' + c + '" d="M3 1h6v6H3zM2 8h8v6H2zM3 14h2v4H3zM7 14h2v4H7z"/><path fill="#111" d="M4 3h1v1H4zM7 3h1v1H7z"/></svg>'; }
+  var GUEST = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#c9d3d1"/><path fill="#7d8b88" d="M5 3h6v1h1v5h-1v1h-1v1H6v-1H5V9H4V4h1z"/></svg>';
+  function plain(c) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" rx="3" fill="' + c + '"/><path fill="#111" d="M5 6h2v2H5zM9 6h2v2H9zM6 11h4v1H6z"/></svg>'; }
   function spriteFor(p) {
     var key = p.look === "guest" ? "guest" : p.look ? JSON.stringify(p.look) : "c" + (p.nick || "");
     if (imgs[key]) return imgs[key];
-    var svg = p.look === "guest" ? GUEST : p.look && window.MBZA ? window.MBZA.svg("4 0 24 36", p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
-      : plain(["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c"][hash(p.nick || "") % 6]);
+    // Their profile picture (the head from the character creator, drawn by the shared avatar.js), so changes there show here too
+    var A = window.MBZA, svg = p.look && p.look !== "guest" && A ? A.svg(A.CROP.head, p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+      : p.look === "guest" ? GUEST : plain(["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c"][hash(p.nick || "") % 6]);
     var im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     imgs[key] = im; return im;
   }
@@ -264,6 +268,8 @@
     if (Math.floor(p.best / 1000) > Math.floor(before / 1000)) say("You reached " + zoneAt(p.best).name + "!", 2600);
     else if (q.kind === "check" && !C.seenCheck[q.id] && q.y > before) { C.seenCheck[q.id] = 1; say("Checkpoint: " + m(q.y) + " m", 1600); }
     p.fallFrom = null;
+    // Springs bounce you up straight away, without using a jump
+    if (q.kind === "spring") { p.vy = SPRING; p.ground = false; p.on = null; q.boing = Date.now(); say("Boing!", 900); puff(p.x, q.cy, 8, "#ff6b6b"); }
     hud();
   }
   function frame(ts) {
@@ -311,30 +317,10 @@
     // Tracks for moving platforms
     if (q.kind === "move") { x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(Math.min(q.ax, q.bx) + w / 2, Y - 6); x.lineTo(Math.max(q.ax, q.bx) + w / 2, Y - 6); x.stroke(); x.setLineDash([]); }
     if (q.kind === "lift") { x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(X + w / 2, q.y - 6); x.lineTo(X + w / 2, q.y + q.ly); x.stroke(); x.setLineDash([]); }
-    if (Z === 0) {          // a chip on a circuit board
-      x.fillStyle = "#c7d0cc"; for (var px = X + 5; px < X + w - 4; px += 8) x.fillRect(px, Y - h - 4, 3, 4);
-      x.fillStyle = "#2c3e37"; rr(x, X, Y - h, w, h, 2); x.fill();
-      x.fillStyle = "#3ee6a8"; x.fillRect(X, Y - 3, w, 3);
-      x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.arc(X + 6, Y - h + 4, 1.6, 0, 7); x.fill();
-    } else if (Z === 1) {   // the top of a server rack, with blinking lights
-      x.fillStyle = "#39456a"; rr(x, X, Y - h - 2, w, h + 2, 2); x.fill();
-      x.fillStyle = "#7aa2ff"; x.fillRect(X, Y - 2, w, 2);
-      for (var lx = X + 6, i = 0; lx < X + w - 4; lx += 10, i++) { x.fillStyle = ((t * 2 + i + q.seed * 9) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(lx, Y - 9, 3, 3); }
-    } else if (Z === 2) {   // a cable tray
-      x.fillStyle = "#2b1840"; rr(x, X, Y - h, w, h, 3); x.fill();
-      ["#ff6b6b", "#ffd166", "#4cc9f0"].forEach(function (c, i) { x.fillStyle = c; x.fillRect(X + 3, Y - 4 - i * 3, w - 6, 2); });
-      x.fillStyle = "#c79bff"; x.fillRect(X, Y - 1, w, 1); x.fillRect(X, Y - h, 2, h); x.fillRect(X + w - 2, Y - h, 2, h);
-    } else if (Z === 3 || Z === 4) {   // clouds
-      x.fillStyle = Z === 3 ? "#ffffff" : "#d6ebff";
-      var bumps = Math.max(2, Math.round(w / 22));
-      for (var b = 0; b < bumps; b++) { x.beginPath(); x.arc(X + (b + 0.5) * w / bumps, Y - 7, 8 + ((b * 7 + q.id) % 3) * 2, 0, 7); x.fill(); }
-      x.fillRect(X + 2, Y - 10, w - 4, 10);
-      x.fillStyle = Z === 3 ? "#cfe4f6" : "#a9cfee"; x.fillRect(X + 4, Y - 3, w - 8, 3);
-    } else {                // a solar panel in space
-      x.fillStyle = "#1b2a6b"; x.fillRect(X, Y - h, w, h);
-      x.strokeStyle = "#ffd166"; x.lineWidth = 1; x.strokeRect(X + 0.5, Y - h + 0.5, w - 1, h - 1);
-      for (var gx2 = X + 10; gx2 < X + w; gx2 += 10) { x.beginPath(); x.moveTo(gx2, Y - h); x.lineTo(gx2, Y); x.stroke(); }
-    }
+    if (q.sign && q.kind === "solid") signpost(x, X + Math.min(w - 8, Math.max(8, w * 0.8)), Y, q.sign);
+    drawStyle(x, Z, Math.floor(q.seed * 4), X, Y, w, h, t, q);
+    // The next ledge on the route glows gently, so it's clear where to go
+    if (C.hint === q) { x.strokeStyle = "rgba(255,209,102," + (0.45 + 0.35 * Math.sin(t * 5)) + ")"; x.lineWidth = 2; x.setLineDash([5, 4]); rr(x, X - 3, Y - 16, w + 6, 20, 6); x.stroke(); x.setLineDash([]); }
     if (q.kind === "move" || q.kind === "lift") {   // chevrons show it moves
       x.fillStyle = "rgba(255,255,255,.85)";
       var cxm = X + w / 2;
@@ -342,12 +328,134 @@
     }
     if (q.kind === "crumble") { x.strokeStyle = "rgba(0,0,0,.6)"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(X + w * 0.3, Y); x.lineTo(X + w * 0.38, Y - 6); x.lineTo(X + w * 0.32, Y - h); x.moveTo(X + w * 0.7, Y); x.lineTo(X + w * 0.62, Y - 7); x.stroke(); }
     if (q.kind === "spring") {
-      var on = C.me.on === q, sq = on ? 4 : 0;
+      var on = q.boing && Date.now() - q.boing < 200, sq = on ? 4 : 0;
       x.strokeStyle = "#d0d8e0"; x.lineWidth = 2; x.beginPath();
       for (var k = 0; k < 4; k++) { x.moveTo(X + 12, Y + k * (5 - sq / 4)); x.lineTo(X + w - 12, Y + (k + 0.5) * (5 - sq / 4)); }
       x.stroke();
       x.fillStyle = "#ff6b6b"; rr(x, X + 6, Y + 18 - sq - 4, w - 12, 5, 2); x.fill();
     }
+  }
+  // Each area has four kinds of ledge, so the climb doesn't look the same all the way up.
+  // Y is the top (where you stand); everything else hangs below it (y goes up).
+  function drawStyle(x, Z, v, X, Y, w, h, t, q) {
+    var i, c;
+    if (Z === 0) {
+      if (v === 0) {        // a chip with pins
+        x.fillStyle = "#c7d0cc"; for (i = X + 5; i < X + w - 4; i += 8) x.fillRect(i, Y - h - 4, 3, 4);
+        x.fillStyle = "#2c3e37"; rr(x, X, Y - h, w, h, 2); x.fill();
+        x.fillStyle = "#3ee6a8"; x.fillRect(X, Y - 3, w, 3);
+        x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.arc(X + 6, Y - h + 4, 1.6, 0, 7); x.fill();
+      } else if (v === 1) { // a memory stick: green board, black chips, gold contacts
+        x.fillStyle = "#1f7a4d"; rr(x, X, Y - 18, w, 18, 2); x.fill();
+        x.fillStyle = "#e6b23c"; for (i = X + 3; i < X + w - 3; i += 5) x.fillRect(i, Y - 18, 3, 4);
+        x.fillStyle = "#14181c"; for (i = X + 5; i < X + w - 14; i += 16) x.fillRect(i, Y - 12, 12, 8);
+        x.fillStyle = "#3ee6a8"; x.fillRect(X, Y - 2, w, 2);
+      } else if (v === 2) { // a metal plate on capacitors
+        var n = Math.max(2, Math.round(w / 24));
+        for (i = 0; i < n; i++) { c = X + (i + 0.5) * w / n; x.fillStyle = i % 2 ? "#2f6fd6" : "#8a3fd1"; x.fillRect(c - 6, Y - 24, 12, 20); x.fillStyle = "#c7d0cc"; x.fillRect(c - 6, Y - 26, 12, 3); }
+        x.fillStyle = "#c7d0cc"; rr(x, X, Y - 5, w, 5, 2); x.fill();
+        x.fillStyle = "#ffffff"; x.fillRect(X, Y - 1.5, w, 1.5);
+      } else {              // a processor with a heatsink
+        x.fillStyle = "#7d8892"; for (i = X + 3; i < X + w - 2; i += 6) x.fillRect(i, Y - 24, 3, 14);
+        x.fillStyle = "#aab4bf"; rr(x, X, Y - 11, w, 11, 2); x.fill();
+        x.fillStyle = "#e9eef2"; x.fillRect(X, Y - 2, w, 2);
+        x.fillStyle = "#596570"; x.fillRect(X + w / 2 - 6, Y - 9, 12, 5);
+      }
+    } else if (Z === 1) {
+      if (v === 0) {        // the top of a server rack, with blinking lights
+        x.fillStyle = "#39456a"; rr(x, X, Y - h - 2, w, h + 2, 2); x.fill();
+        x.fillStyle = "#7aa2ff"; x.fillRect(X, Y - 2, w, 2);
+        for (i = X + 6, c = 0; i < X + w - 4; i += 10, c++) { x.fillStyle = ((t * 2 + c + q.seed * 9) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(i, Y - 9, 3, 3); }
+      } else if (v === 1) { // a hard drive
+        x.fillStyle = "#c9d1da"; rr(x, X, Y - 14, w, 14, 3); x.fill();
+        x.fillStyle = "#8d98a5"; x.beginPath(); x.arc(X + Math.min(14, w / 3), Y - 7, 5, 0, 7); x.fill();
+        x.fillStyle = "#56606c"; x.fillRect(X + Math.min(14, w / 3) + 3, Y - 8, Math.max(6, w * 0.35), 2);
+        x.fillStyle = "#ffffff"; x.fillRect(X, Y - 2, w, 2);
+      } else if (v === 2) { // a cooling fan
+        x.fillStyle = "#222a3f"; rr(x, X, Y - 16, w, 16, 3); x.fill();
+        var fc = X + w / 2, a0 = t * 8;
+        x.strokeStyle = "#7aa2ff"; x.lineWidth = 2;
+        for (i = 0; i < 4; i++) { var a = a0 + i * Math.PI / 2; x.beginPath(); x.moveTo(fc, Y - 8); x.lineTo(fc + Math.cos(a) * 6, Y - 8 + Math.sin(a) * 6); x.stroke(); }
+        x.fillStyle = "#7aa2ff"; x.fillRect(X, Y - 2, w, 2);
+      } else {              // a thick bundle of cables
+        x.fillStyle = "#1c2440"; rr(x, X, Y - 12, w, 12, 6); x.fill();
+        ["#ff6b6b", "#ffd166", "#4cc9f0", "#3ee6a8"].forEach(function (col, k) { x.fillStyle = col; for (var s = X + 4 + k * 4; s < X + w - 6; s += 16) { x.beginPath(); x.moveTo(s, Y - 12); x.lineTo(s + 4, Y - 12); x.lineTo(s + 8, Y); x.lineTo(s + 4, Y); x.fill(); } });
+      }
+    } else if (Z === 2) {
+      if (v === 0) {        // a cable tray
+        x.fillStyle = "#2b1840"; rr(x, X, Y - h, w, h, 3); x.fill();
+        ["#ff6b6b", "#ffd166", "#4cc9f0"].forEach(function (col, k) { x.fillStyle = col; x.fillRect(X + 3, Y - 4 - k * 3, w - 6, 2); });
+        x.fillStyle = "#c79bff"; x.fillRect(X, Y - 1, w, 1); x.fillRect(X, Y - h, 2, h); x.fillRect(X + w - 2, Y - h, 2, h);
+      } else if (v === 1) { // a router with aerials
+        x.strokeStyle = "#e8e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(X + 6, Y); x.lineTo(X + 2, Y + 12); x.moveTo(X + w - 6, Y); x.lineTo(X + w - 2, Y + 12); x.stroke();
+        x.fillStyle = "#e8e8f0"; rr(x, X, Y - 12, w, 12, 4); x.fill();
+        for (i = X + 8, c = 0; i < X + w - 6; i += 8, c++) { x.fillStyle = ((t * 3 + c) | 0) % 2 ? "#3ee6a8" : "#4cc9f0"; x.fillRect(i, Y - 8, 3, 3); }
+      } else if (v === 2) { // a network switch full of ports
+        x.fillStyle = "#15121f"; rr(x, X, Y - 12, w, 12, 2); x.fill();
+        for (i = X + 4, c = 0; i < X + w - 7; i += 9, c++) { x.fillStyle = "#3d3550"; x.fillRect(i, Y - 10, 7, 6); x.fillStyle = ((t * 4 + c * 1.7) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(i + 1, Y - 3, 2, 1.5); }
+        x.fillStyle = "#c79bff"; x.fillRect(X, Y - 1.5, w, 1.5);
+      } else {              // a glowing fibre-optic bundle with light pulses
+        x.fillStyle = "#3a1f58"; rr(x, X, Y - 10, w, 10, 5); x.fill();
+        x.fillStyle = "#c79bff"; x.fillRect(X + 3, Y - 6, w - 6, 2);
+        x.fillStyle = "#ffffff"; for (i = 0; i < 2; i++) { var px2 = X + 4 + ((t * 70 + i * w / 2 + q.seed * 100) % (w - 8)); x.fillRect(px2, Y - 7, 4, 4); }
+      }
+    } else if (Z === 3) {
+      if (v === 0 || v === 3) cloud(x, X, Y, w, "#ffffff", "#cfe4f6", q);
+      else if (v === 1) {   // a drone
+        x.fillStyle = "#2b3440"; rr(x, X, Y - 10, w, 10, 4); x.fill();
+        x.fillStyle = "#ff6b6b"; x.fillRect(X + w / 2 - 3, Y - 8, 6, 4);
+        x.strokeStyle = "#2b3440"; x.lineWidth = 2;
+        [X + 6, X + w - 6].forEach(function (cx) { x.beginPath(); x.moveTo(cx, Y); x.lineTo(cx, Y + 5); x.stroke(); var sp = Math.abs(Math.sin(t * 20)) * 10 + 4; x.beginPath(); x.moveTo(cx - sp, Y + 6); x.lineTo(cx + sp, Y + 6); x.stroke(); });
+      } else {              // a glider wing
+        x.fillStyle = "#ff9f1c"; x.beginPath(); x.moveTo(X, Y - 2); x.lineTo(X + w, Y - 2); x.lineTo(X + w - 10, Y - 9); x.lineTo(X + 10, Y - 9); x.fill();
+        x.fillStyle = "#ffffff"; x.fillRect(X, Y - 3, w, 3);
+      }
+    } else if (Z === 4) {
+      if (v === 0 || v === 3) cloud(x, X, Y, w, "#d6ebff", "#a9cfee", q);
+      else if (v === 1) {   // a folder
+        x.fillStyle = "#e6b23c"; rr(x, X, Y - 14, w, 14, 3); x.fill(); rr(x, X, Y - 2, Math.min(28, w * 0.4), 5, 2); x.fill();
+        x.fillStyle = "#ffd166"; rr(x, X, Y - 12, w, 10, 3); x.fill();
+      } else {              // an upload button floating in the cloud
+        x.fillStyle = "#2f7fd0"; rr(x, X, Y - 14, w, 14, 7); x.fill();
+        x.fillStyle = "#ffffff"; var ux = X + w / 2; x.beginPath(); x.moveTo(ux, Y - 2); x.lineTo(ux - 5, Y - 7); x.lineTo(ux + 5, Y - 7); x.fill(); x.fillRect(ux - 1.5, Y - 12, 3, 6);
+      }
+    } else {
+      if (v === 0) {        // a solar panel
+        x.fillStyle = "#1b2a6b"; x.fillRect(X, Y - h, w, h);
+        x.strokeStyle = "#ffd166"; x.lineWidth = 1; x.strokeRect(X + 0.5, Y - h + 0.5, w - 1, h - 1);
+        for (i = X + 10; i < X + w; i += 10) { x.beginPath(); x.moveTo(i, Y - h); x.lineTo(i, Y); x.stroke(); }
+      } else if (v === 1) { // an asteroid
+        x.fillStyle = "#6b6f7a"; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + w, Y);
+        x.lineTo(X + w - 4, Y - 10); x.lineTo(X + w * 0.7, Y - 18); x.lineTo(X + w * 0.35, Y - 16); x.lineTo(X + 5, Y - 9); x.fill();
+        x.fillStyle = "#555963"; x.beginPath(); x.arc(X + w * 0.4, Y - 9, 3, 0, 7); x.arc(X + w * 0.7, Y - 8, 2, 0, 7); x.fill();
+        x.fillStyle = "#9aa0ab"; x.fillRect(X, Y - 2, w, 2);
+      } else if (v === 2) { // a satellite
+        var b = Math.min(26, w * 0.4);
+        x.fillStyle = "#1b2a6b"; x.fillRect(X, Y - 9, (w - b) / 2 - 2, 8); x.fillRect(X + (w + b) / 2 + 2, Y - 9, (w - b) / 2 - 2, 8);
+        x.fillStyle = "#d9d9d9"; rr(x, X + (w - b) / 2, Y - 14, b, 14, 2); x.fill();
+        x.fillStyle = "#ffd166"; x.fillRect(X, Y - 2, w, 2);
+      } else {              // a metal girder
+        x.fillStyle = "#8d98a5"; x.fillRect(X, Y - 3, w, 3); x.fillRect(X, Y - 14, w, 3);
+        x.strokeStyle = "#8d98a5"; x.lineWidth = 2; x.beginPath();
+        for (i = X; i < X + w - 8; i += 10) { x.moveTo(i, Y - 3); x.lineTo(i + 5, Y - 12); x.lineTo(i + 10, Y - 3); }
+        x.stroke();
+      }
+    }
+  }
+  // A signpost with an arrow: d = 1 right, -1 left, 2 up
+  function signpost(x, sx, Y, d) {
+    x.fillStyle = "#8a6a43"; x.fillRect(sx - 1, Y, 2, 20);
+    x.fillStyle = "#f5efe2"; rr(x, sx - 11, Y + 16, 22, 13, 3); x.fill();
+    x.fillStyle = "#2a1e00"; x.beginPath();
+    if (d === 2) { x.moveTo(sx, Y + 27); x.lineTo(sx - 5, Y + 21); x.lineTo(sx + 5, Y + 21); x.fill(); x.fillRect(sx - 1.5, Y + 18, 3, 4); }
+    else { x.moveTo(sx + d * 8, Y + 22.5); x.lineTo(sx + d * 2, Y + 27); x.lineTo(sx + d * 2, Y + 18); x.fill(); x.fillRect(d > 0 ? sx - 7 : sx - 2, Y + 21, 9, 3); }
+  }
+  function cloud(x, X, Y, w, col, shade, q) {
+    x.fillStyle = col;
+    var bumps = Math.max(2, Math.round(w / 22));
+    for (var b = 0; b < bumps; b++) { x.beginPath(); x.arc(X + (b + 0.5) * w / bumps, Y - 7, 8 + ((b * 7 + q.id) % 3) * 2, 0, 7); x.fill(); }
+    x.fillRect(X + 2, Y - 10, w - 4, 10);
+    x.fillStyle = shade; x.fillRect(X + 4, Y - 3, w - 8, 3);
   }
   function tri(x, cx, cy, dx, dy) {
     x.beginPath();
@@ -355,11 +463,17 @@
     else { x.moveTo(cx, cy + 5); x.lineTo(cx - 4, cy - 1); x.lineTo(cx + 4, cy - 1); }
     x.fill();
   }
-  function sprite(x, im, px, py, face, squash) {
+  // A player: their profile picture with two little feet that walk
+  var HW = 32, HH = 31;
+  function sprite(x, im, px, py, face, squash, walk, air) {
     x.save(); x.translate(px, py); x.scale(face < 0 ? -1 : 1, -1);
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
-    if (im && im.complete && im.naturalWidth) x.drawImage(im, -SW / 2, -SH, SW, SH);
-    else { x.fillStyle = "#ccc"; x.fillRect(-PW / 2, -SH, PW, SH); }
+    var a = air ? 2 : walk ? Math.round(Math.sin(walk * 16) * 2) : 0;
+    x.fillStyle = "#24262b";
+    x.fillRect(-8, -6 + Math.min(0, a), 6, 6 - Math.min(0, a)); x.fillRect(2, -6 - Math.max(0, a), 6, 6 + Math.max(0, a));
+    x.fillRect(-9, -2 + Math.min(0, a), 7, 2); x.fillRect(2, -2 - Math.max(0, a), 7, 2);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, -HW / 2, -SH, HW, HH);
+    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -SH, HW, HH); }
     x.restore();
   }
   function paint(cv, dt) {
@@ -393,6 +507,7 @@
     x.setTransform(dpr * k, 0, 0, -dpr * k, -dpr * k * cx, dpr * (ch + cy * k));
     x.imageSmoothingEnabled = false;
     var vis = C.world.near(cy - 40, cy + vh + 40);
+    C.hint = p.ground && p.on ? C.world.P[p.on.id + 1] : null;
     vis.forEach(function (q) { if (q.cx + q.w >= cx - 20 && q.cx <= cx + vw + 20) platform(x, q, t, now); });
     // Checkpoint flags
     C.world.F.forEach(function (f) {
@@ -413,13 +528,14 @@
       var o = C.others[id];
       o.dx += (o.x - o.dx) * Math.min(1, dt * 4); o.dy += (o.y - o.dy) * Math.min(1, dt * 4);
       if (o.dy < cy - 40 || o.dy > cy + vh || o.dx < cx - 30 || o.dx > cx + vw + 30) return;
-      x.globalAlpha = 0.4; sprite(x, o.img, o.dx, o.dy, 1, 0); x.globalAlpha = 1;
+      x.globalAlpha = 0.45; sprite(x, o.img, o.dx, o.dy, 1, 0, 0, false); x.globalAlpha = 1;
     });
     // Dust
     C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; x.fillRect(d.x - 1.5, d.y - 1.5, 3, 3); });
     x.globalAlpha = 1;
     // You, with a marker above
-    sprite(x, C.sprite, p.x, p.y, p.face, p.squash);
+    if (p.vx && p.ground) C.walk = (C.walk || 0) + dt; else C.walk = 0;
+    sprite(x, C.sprite, p.x, p.y, p.face, p.squash, C.walk, !p.ground);
     x.fillStyle = "#ffd166"; x.beginPath(); x.moveTo(p.x - 5, p.y + SH + 10); x.lineTo(p.x + 5, p.y + SH + 10); x.lineTo(p.x, p.y + SH + 4); x.fill();
     // Screen overlays: height marks, the map, the way to the next checkpoint, messages
     x.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -20,7 +20,7 @@
 import { selfQi } from "./games.mjs";
 
 export const START_JUMPS = 3;
-export const MAX_RISE = 200;    // the most one jump can climb (with a spring or a lift), in units (10 units = 1 metre)
+export const MAX_RISE = 200;    // the most one jump can climb (with a lift), in units (10 units = 1 metre); springs bounce for free, so there's extra room
 export const WORLD_W = 2400;    // the world's width in units
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 const cleanPer = (n) => { n = Math.round(Number(n)); return n >= 1 && n <= 20 ? n : 3; };
@@ -90,7 +90,7 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     if (bits > Math.floor(best / 40) + 3) fail(409, "bad_move");
     // Never more jumps than earned, never fewer than already used, and no higher than those jumps reach
     if (used < st.used || used > st.base + Math.floor(bits / 5)) fail(409, "bad_move");
-    if (best > used * MAX_RISE + 20 || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
+    if (best > used * MAX_RISE + 200 || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
     await games.setPos(code, pid, { used, x, y, best, bits });
     return { ok: true };
   }

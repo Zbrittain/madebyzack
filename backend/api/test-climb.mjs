@@ -45,7 +45,7 @@ assert.equal(st.me.jumps, 7); assert.equal(st.me.right, 1); assert.equal(st.n, 2
 
 // Climbing: can't use more jumps than earned, or climb higher than the jumps could reach
 assert.equal((await call("S0", "/game/climb", { code, used: 8, x: 100, y: 10, best: 10 })).error, "bad_move");
-assert.equal((await call("S0", "/game/climb", { code, used: 2, x: 100, y: 0, best: 3 * MAX_RISE })).error, "bad_move");
+assert.equal((await call("S0", "/game/climb", { code, used: 2, x: 100, y: 0, best: 2 * MAX_RISE + 250 })).error, "bad_move");
 // Bits: 5 give a free jump, but only as many as there could be on the way
 assert.equal((await call("S0", "/game/climb", { code, used: 0, x: 100, y: 0, best: 0, bits: 9 })).error, "bad_move");
 assert.equal((await call("S0", "/game/climb", { code, used: 3, x: 100, y: 120, best: 150 })).ok, true);
