@@ -642,9 +642,47 @@
       return call(path, b);
     }
     var lastKey = "";
+
+    // Leaving the host page. Before the game starts (choosing, setup, lobby) any menu link just goes,
+    // and an open lobby is closed so pupils aren't left waiting. Once the game is running, the teacher
+    // is asked first; ending it then goes where they clicked.
+    var hostPhase = null;
+    function running() { return !!(poll.code && get("mbz-hosting") && hostPhase && hostPhase !== "lobby" && hostPhase !== "done"); }
+    function endNow(keep) {
+      var c = poll.code, t = token(); put("mbz-hosting", null); hostPhase = null; stopPolling();
+      if (!c) return Promise.resolve();
+      return fetch(API + "/game/end", { method: "POST", keepalive: !!keep, headers: { "content-type": "application/json", authorization: "Bearer " + t }, body: JSON.stringify({ code: c }) }).catch(function () {});
+    }
+    function askEnd(go) {
+      var d = document.createElement("dialog");
+      d.className = "g-dialog";
+      d.innerHTML = '<p class="g-big">End the game?</p><p class="gm">The game is still running. If you end it now, it stops for everyone.</p>' +
+        '<div class="g-row" style="gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="gbtn" data-keep>Keep playing</button>' +
+        '<button type="button" class="gbtn g-ghost" data-end>End the game and leave</button></div>';
+      // Outside the game area (which is redrawn every second) but with its colours
+      var w = document.createElement("div");
+      w.className = "game"; w.style.display = "contents"; if (root.getAttribute("data-g")) w.setAttribute("data-g", root.getAttribute("data-g"));
+      w.appendChild(d); document.body.appendChild(w);
+      var close = function () { d.close(); w.remove(); };
+      d.querySelector("[data-keep]").onclick = close;
+      d.querySelector("[data-end]").onclick = function () { d.querySelector("[data-end]").disabled = true; endNow(false).then(function () { close(); go(); }); };
+      d.addEventListener("cancel", function () { w.remove(); });
+      d.showModal();
+      d.querySelector("[data-keep]").focus();
+    }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[href]");
+      if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || a.target === "_blank") return;
+      if (a.origin !== location.origin || (a.pathname === location.pathname && a.hash && a.search === location.search)) return;
+      if (!poll.code || !get("mbz-hosting")) return;
+      if (running()) { ev.preventDefault(); askEnd(function () { location.href = a.href; }); return; }
+      if (hostPhase === "lobby") endNow(true);   // close the empty lobby, then go
+    }, true);
+    window.addEventListener("beforeunload", function (ev) { if (running()) { ev.preventDefault(); ev.returnValue = ""; } });
     function onState(s, prev, err) {
-      if (err) { put("mbz-hosting", null); setupScreen(errText(err)); return; }
+      if (err) { put("mbz-hosting", null); hostPhase = null; setupScreen(errText(err)); return; }
       theme(s);
+      hostPhase = s.phase;
       var isDraw = s.mode === "draw", M = modeOf(s);
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
       var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
