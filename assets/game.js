@@ -189,7 +189,7 @@
     call("/game/state", Object.assign({ code: poll.code }, poll.extra ? poll.extra() : {})).then(function (st) {
       if (st._status === 200) { st.offset = st.now - Date.now(); poll.last = st; onState(st); } });
   }
-  // Helpers for Draw the term (draw.js)
+  // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
                            stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO }, extra);
@@ -197,7 +197,7 @@
   // The other game modes (draw.js, tycoon.js) register themselves here
   function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON })[s.mode] : null;
   }
-  var DRAW_ERR = { need_two: "Draw the term needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
+  var DRAW_ERR = { need_two: "Pixel Pictures needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
     var el = root.querySelector(".status");
     if (!el) { el = document.createElement("p"); el.className = "status pill"; el.setAttribute("role", "status"); root.appendChild(el); }
@@ -240,7 +240,7 @@
       stopPolling(); game = null; theme(null);
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
-        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Draw the term or Server Tycoon.</p>' +
+        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures or Server Tycoon.</p>' +
         (API ? (true
           ? (signedIn ? "" : '<p class="gcard gm g-small">You can join without signing in for now. You\'ll get a random nickname. <a href="/account/">Sign in</a> to keep your Brittcoins.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
@@ -442,14 +442,15 @@
         '<p class="g-big">Which game do you want to play?</p>' +
         '<div class="g-games g-pick">' +
         card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "The class answers questions to zap a giant bug. Teacher led or at their own pace.") +
-        card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Draw the term", "One pupil draws a keyword, everyone else types guesses.") +
+        card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
         card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
         "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
     function setupScreen(msg) {
       stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : "circuit", calm: setup.calm } });
-      var groups = (CFG.topics || []).map(function (t) {
+      var TOPICS = setup.game === "draw" ? (CFG.drawTopics || CFG.topics || []) : (CFG.topics || []);
+      var groups = TOPICS.map(function (t) {
         var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
         return '<div class="g-tgroup"><h3><button type="button" class="g-chip" data-topic="' + esc(t.code) + '" aria-pressed="' + all + '">' + esc(t.code + " " + t.name) + "</button></h3>" +
           '<div class="chips">' + t.subs.map(function (s) {
@@ -467,7 +468,7 @@
         }).join("") + "</div>";
       }
       var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon";
-      var gname = isDraw ? "Draw the term" : isTy ? "Server Tycoon" : "Bug Hunt";
+      var gname = isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : "Bug Hunt";
       var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
       if (isDraw) {
@@ -518,13 +519,13 @@
         var s = b.getAttribute("data-sub"), i = setup.subs.indexOf(s);
         if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(s); save(); }; });
       root.querySelectorAll("[data-topic]").forEach(function (b) { b.onclick = function () {
-        var t = (CFG.topics || []).filter(function (x) { return x.code === b.getAttribute("data-topic"); })[0];
+        var t = TOPICS.filter(function (x) { return x.code === b.getAttribute("data-topic"); })[0];
         var all = t.subs.every(function (s) { return setup.subs.indexOf(s) >= 0; });
         setup.subs = setup.subs.filter(function (s) { return t.subs.indexOf(s) < 0; });
         if (!all) setup.subs = setup.subs.concat(t.subs); save(); }; });
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
         var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" ? v : +v; save(); }; });
-      // The words for Draw the term, spread across the topics picked
+      // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
           var words = [];
@@ -563,7 +564,7 @@
       theme(s);
       var isDraw = s.mode === "draw", M = modeOf(s);
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Draw the term", tycoon: "Server Tycoon" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -599,7 +600,7 @@
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap">' + (M ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) ? "" : " disabled") + ">" + ICO.play + "Start the game</button>" +
-          (isDraw && s.players < 2 ? '<p class="gm g-small">Draw the term needs at least 2 players.</p>' : "") +
+          (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
           var p = b.getAttribute("data-pid");

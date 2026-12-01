@@ -22,7 +22,7 @@
 //   POST /game/next   {code}                  host only     -> moves lobby > question > answer shown > ... > results
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
-//   Draw the term (mode "draw") and Server Tycoon (mode "tycoon") have their own routes: see draw.mjs and tycoon.mjs
+//   Pixel Pictures (mode "draw") and Server Tycoon (mode "tycoon") have their own routes: see draw.mjs and tycoon.mjs
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
@@ -126,7 +126,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   if (path === "/game/create") {
     if (user.role !== "teacher") fail(403, "teacher_only");
-    const draw = body.mode === "draw";   // Draw the term (draw.mjs) gets a list of words instead of questions
+    const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const questions = draw ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
     const settings = draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : cleanSettings(body.settings);

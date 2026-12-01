@@ -1,4 +1,4 @@
-// Draw the term: a live drawing game, served with the other games (games.mjs).
+// Pixel Pictures: a live drawing game, served with the other games (games.mjs).
 //
 // Each round one player draws a computer science keyword on their screen and
 // everyone else types guesses. A right guess scores more the quicker it is, and

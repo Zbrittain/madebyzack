@@ -1,4 +1,4 @@
-/* Draw the term: one pupil draws a computer science keyword, everyone else guesses.
+/* Pixel Pictures: one pupil draws a computer science keyword, everyone else guesses.
    game.js runs the joining, lobby and polling, and hands each game state to
    MBZ_DRAW.student(s, H) or MBZ_DRAW.host(s, H), where H holds game.js's helpers.
    The drawing is sent in small pieces: [[colour, size, x, y, x, y, ...], ...] on an 800 x 600 board,
@@ -356,7 +356,7 @@
     var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + t.points + " points · " + t.got + " guessed</span></li>"; };
     var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
     H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-      '<h2 class="g-big">That\'s the end of Draw the term!</h2>' +
+      '<h2 class="g-big">That\'s the end of Pixel Pictures!</h2>' +
       (show.length ? '<div class="gcard"><p class="g-lbl">Top scores</p><ol class="g-top">' + show.map(row).join("") + "</ol></div>" : "") +
       wordsHTML(s, H) +
       '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + (s.top || []).map(row).join("") + "</ol></details>" +
