@@ -407,14 +407,15 @@ def crumb_nav(crumbs):
 # header (a row of buttons under the bar on phones) and in the footer. Add a card for it in build_home too.
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
-       ("gcse", "/gcse/", "Topics", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions.")]
+       ("gcse", "/gcse/", "Study", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions."),
+       ("revise", "/revise/", "Revise", "pen", "Build your own set of exam questions. Coming soon.")]
 if HAS_GAMES:
-    NAV.append(("play", "/play/", "Quiz games", "play", "Bug Hunt: play live with your class, or practise on your own."))
+    NAV.append(("play", "/play/", "Play", "play", "Bug Hunt: play live with your class, or practise on your own."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 _NAV_SUB = {}
 def nav_sub(key):
-    """The drop-down under a header button: every topic and its pages under Topics, the ways to play under Quiz games."""
+    """The drop-down under a header button: every topic and its pages under Study, the ways to play under Play."""
     if key in _NAV_SUB:
         return _NAV_SUB[key]
     out = ""
@@ -618,6 +619,13 @@ def build_search():
 <ol class="results" id="search-results"></ol>"""
     write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search"))
 
+def build_revise():
+    # Placeholder: this will become the custom exam question builder.
+    body = f'''<section class="hero"><h1>Revise</h1>
+<p class="lede">Coming soon: pick topics and build your own set of exam questions, with hints and mark schemes.</p>
+<p><a class="gobtn" href="/gcse/">Study the topics for now</a></p></section>'''
+    write("/revise/", page("Revise", body, [("Home", "/"), ("Revise", None)], nav="revise"))
+
 def build_home():
     n_over = len(SUBS)
     n_q = sum(len(v) for v in QUESTIONS.values()) + sum(len(c.get("q", [])) for c in CONCEPTS.values())
@@ -628,10 +636,11 @@ def build_home():
              ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
     how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
     # What's on this site: one card per feature, so students and teachers can see where everything is.
-    feats = [("gcse", "/gcse/", "book", "Topics", f"All {n_over} GCSE pages, in OCR order. Pictures, things to tap and sort, key words and key points.", "Open topics")]
+    feats = [("gcse", "/gcse/", "book", "Study", f"All {n_over} GCSE pages, in OCR order. Pictures, things to tap and sort, key words and key points.", "Start studying")]
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
-        feats.append(("play", "/play/", "play", "Quiz games", "Bug Hunt: join your class's live game with a code, or practise on your own.", "Play"))
+        feats.append(("play", "/play/", "play", "Play", "Quiz games. Bug Hunt: join your class's live game with a code, or practise on your own.", "Play"))
+    feats.insert(2, ("revise", "/revise/", "pen", "Revise", "Build your own set of exam questions to revise from. Coming soon.", "Have a look"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, dark mode, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
@@ -873,10 +882,10 @@ def build_games():
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>
 <p class="tzone">{TONLY}<a href="/play/host/">Host a game for your class</a></p>{js}"""
-    write("/play/", page("Quiz games", student, [("Home", "/"), ("Quiz games", None)], nav="play", head=head, main_cls="playwide",
+    write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>madebyzack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
-    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Quiz games", "/play/"), ("Host", None)], nav="play", head=head,
+    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
                               main_cls="playwide", desc="Host a live quiz game for your class: Bug Hunt, Draw the term or Server Tycoon."))
 
 
@@ -898,6 +907,7 @@ def main():
     shutil.copy(os.path.join(ROOT, "CNAME"), OUT)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
+    build_revise()
     build_course()
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)

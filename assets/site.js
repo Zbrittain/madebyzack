@@ -571,7 +571,7 @@ function mbzShow(t) {
 })();
 
 // Header: if the links, search box and buttons don't fit on one line (small screen, big text or wide spacing),
-// move Home, Topics and Quiz games to a row of buttons under the bar, then turn the search box into a button.
+// move Home, Study, Revise and Play to a row of buttons under the bar, then turn the search box into a button.
 (function () {
   var top = document.querySelector(".top"), bar = top && top.querySelector(".topbar");
   if (!bar) return;
@@ -2906,7 +2906,7 @@ function mbzStepWire(box, draw) {
   document.addEventListener("keydown", function (ev) { if (on && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
 })();
 
-// Header drop-downs: the arrow next to Topics or Quiz games opens a list of more detailed links.
+// Header drop-downs: the arrow next to Study or Play opens a list of more detailed links.
 (function () {
   var btns = Array.prototype.slice.call(document.querySelectorAll(".navdd"));
   if (!btns.length) return;
