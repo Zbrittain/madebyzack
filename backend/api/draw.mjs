@@ -232,10 +232,10 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
   const out = { code: meta.pk.slice(2), mode: "draw", phase: meta.phase, qi: r, round: r + 1, rounds: meta.settings.rounds,
                 settings: meta.settings, isHost, joined: !!mine, players: players.length, now: t };
   // Names, how many times each has drawn, and who won't draw (the teacher's list)
-  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold,
+  if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined,
     drew: isHost ? (meta.drawers || []).slice(0, meta.phase === "lobby" ? 0 : r + 1).filter((d) => d === p.sk.slice(2)).length : undefined,
     nodraw: isHost ? !willDraw(meta, p) : undefined }));
-  if (me) out.me = { nick: mine.nick, look: mine.look || null, points: me.points, got: me.got, nodraw: !!mine.nodraw };
+  if (me) out.me = { nick: mine.nick, look: mine.look || null, points: me.points, got: me.got, nodraw: !!mine.nodraw, want: mine.pending ? mine.want : undefined };
   if (meta.phase === "draw" || meta.phase === "reveal") {
     const term = meta.words[meta.terms[r]], drawer = meta.drawers[r], dp = players.find((p) => p.sk === "p#" + drawer);
     out.drawer = { pid: drawer, nick: dp ? dp.nick : "Someone", look: dp ? dp.look || null : null };
