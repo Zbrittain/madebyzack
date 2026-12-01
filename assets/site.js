@@ -2864,8 +2864,13 @@ function mbzStepWire(box, draw) {
   if (!main) return;
   var zones = Array.prototype.slice.call(document.querySelectorAll("[data-mist]"));
   var card = null, misted = [];
+  // Teachers (signed in from the teacher list) never see the mist, and can right-click and copy as normal.
+  function teacher() {
+    try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); return !!(u && u.role === "teacher"); } catch (e) { return false; }
+  }
+  if (teacher()) document.documentElement.classList.add("is-teacher");
   function show(list) {
-    if (misted.length) return;
+    if (misted.length || teacher()) return;
     misted = list;
     misted.forEach(function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
     if (!card) {
@@ -2890,6 +2895,7 @@ function mbzStepWire(box, draw) {
   function inZone(t) { for (var i = 0; i < zones.length; i++) if (zones[i].contains(t)) return true; return false; }
   function isField(t) { return t && t.closest && t.closest("input, textarea, select, [contenteditable]"); }
   document.addEventListener("contextmenu", function (ev) {
+    if (teacher()) return;
     if (card && card.contains(ev.target)) { ev.preventDefault(); return; }
     if (isField(ev.target) && !inZone(ev.target)) return; // typing boxes keep their normal menu (paste)
     ev.preventDefault();
@@ -2897,6 +2903,7 @@ function mbzStepWire(box, draw) {
   });
   ["copy", "cut", "dragstart"].forEach(function (k) {
     document.addEventListener(k, function (ev) {
+      if (teacher()) return;
       var sel = window.getSelection && window.getSelection();
       var node = sel && sel.anchorNode;
       if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show([main]); }

@@ -1455,3 +1455,4 @@ pre.code-ex.numbered .ln::before,.trcode li::before{color:#9aa3ad;opacity:1}
 pre.code-ex .ln.xlcur{background:rgba(116,185,255,.25)}
 pre.code-ex .ln.xlerr{background:rgba(255,123,123,.25);color:#ffd0d0;text-decoration:underline wavy #ff7b7b}
 :root[data-contrast="high"] pre.code-ex,:root[data-contrast="high"] .trcode{background:#000;color:#fff;border-color:#888}
+.is-teacher [data-mist]{-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
