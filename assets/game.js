@@ -434,6 +434,7 @@
     }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
 
     // Step 1: choose the game, with big clear cards
+    var previewOpen = false;
     function pickScreen() {
       stopPolling(); theme(null);
       var card = function (id, pic, name, what) {
@@ -477,6 +478,7 @@
           '<div class="setup"><div class="gcard"><p class="g-lbl">1. Topics</p><div style="display:flex;flex-direction:column;gap:12px">' + groups + "</div></div>" +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Rounds</p>' + seg("rounds", [[5, "5"], [8, "8"], [10, "10"], [15, "15"], [20, "20"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<details class="gcard" id="preview"' + (previewOpen ? " open" : "") + '><summary><b>Preview the words</b> in the topics you picked</summary><div id="pwords" class="g-pwords"></div></details>' +
           '<div class="gcard"><p class="g-lbl">3. Time to draw</p>' + seg("secs", [[45, "45s"], [60, "60s"], [80, "80s"], [100, "100s"]]) + "</div>" +
           '<div class="gcard"><div class="opt"><span><b>Letter hints</b><br><span class="gm g-small">Show a letter of the word at half time, and another near the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
@@ -514,6 +516,22 @@
         if (el) el.textContent = setup.subs.length ? n + (isDraw ? " words" : " questions") + " in the topics you picked." : "Pick at least one topic.";
       });
       document.getElementById("pickgame").onclick = function () { pickScreen(); };
+      // Pixel Pictures: show the teacher every word in the topics they picked
+      var pv = document.getElementById("preview");
+      if (pv) {
+        var fill = function () {
+          drawWords().then(function (b) {
+            var el = document.getElementById("pwords"); if (!el) return;
+            el.innerHTML = setup.subs.filter(function (x) { return b[x]; }).map(function (x) {
+              var sb = CFG.subs[x] || {};
+              return '<p class="g-lbl" style="margin-top:10px">' + esc(x + " " + (sb.short || sb.name || "")) + " (" + b[x].length + ")</p><p>" +
+                b[x].map(function (w) { return '<span class="g-pw" title="' + esc(w[3]) + '">' + esc(w[0]) + "</span>"; }).join(" ") + "</p>";
+            }).join("") || '<p class="gm">Pick a topic first.</p>';
+          });
+        };
+        pv.addEventListener("toggle", function () { previewOpen = pv.open; if (pv.open) fill(); });
+        if (pv.open) fill();
+      }
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
         var s = b.getAttribute("data-sub"), i = setup.subs.indexOf(s);
