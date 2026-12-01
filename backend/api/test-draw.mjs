@@ -1,0 +1,117 @@
+// Local test for Draw the term: node backend/api/test-draw.mjs  (no AWS needed)
+import assert from "node:assert/strict";
+process.env.TEACHER_EMAILS = "zack@school.org";
+const api = await import("./index.mjs");
+const { memoryGames } = await import("./games.mjs");
+const { checkGuess, mask, guessPoints, READY_MS, REVEAL_MS } = await import("./draw.mjs");
+
+// Guess checking: exact, other names, plurals, small slips, close
+const T = { w: "bubble sort", alt: ["bubblesort"] }, R = { w: "RAM", alt: ["random access memory"] };
+assert.equal(checkGuess(T, "Bubble Sort"), "right");
+assert.equal(checkGuess(T, "bubble-sort!"), "right");
+assert.equal(checkGuess(T, "buble sort"), "right", "one letter out is fine");
+assert.equal(checkGuess(T, "bubbel sorrt"), "close");
+assert.equal(checkGuess(T, "merge sort"), "no");
+assert.equal(checkGuess(R, "rams"), "right");
+assert.equal(checkGuess(R, "rom"), "no", "short words must be exact");
+assert.equal(checkGuess(R, "random acess memory"), "right");
+assert.equal(checkGuess(R, ""), "no");
+assert.equal(mask("SQL injection", 0, true), "___ _________");
+assert.equal(mask("SQL injection", 0.6, true).replace(/[_ ]/g, "").length, 1);
+assert.equal(mask("SQL injection", 0.8, true).replace(/[_ ]/g, "").length, 2);
+assert.equal(mask("SQL injection", 0.8, false), "___ _________");
+assert.equal(guessPoints(0, 80), 100); assert.equal(guessPoints(80000, 80), 40);
+
+let now = 1_000_000_000_000; Date.now = () => now;
+const keys = api.deriveKeys("test-secret");
+const users = new Map([["T", { uid: "T", nick: "Logic Owl 11", role: "teacher" }]]);
+for (let i = 0; i < 4; i++) users.set("S" + i, { uid: "S" + i, nick: "Pixel Fox " + (20 + i) });
+const handler = api.makeHandler({
+  keys: async () => keys, fetchJson: async () => ({ keys: [] }),
+  db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) },
+  games: memoryGames(),
+});
+const call = async (who, path, body) => {
+  const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + api.makeSession(keys, who) } });
+  return { status: r.statusCode, ...JSON.parse(r.body) };
+};
+const words = [{ w: "router", alt: ["routers"], tip: "A box with antennas", why: "Sends packets between networks", t: "1.3.1" },
+               { w: "firewall", alt: [], tip: "A wall", why: "Blocks traffic", t: "1.4.2" },
+               { w: "binary", alt: [], tip: "0s and 1s", why: "Base 2", t: "1.2.4" }];
+
+let r = await call("S0", "/game/create", { mode: "draw", words }); assert.equal(r.status, 403);
+r = await call("T", "/game/create", { mode: "draw", words: [] }); assert.equal(r.status, 400);
+r = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5, secs: 60 } });
+assert.equal(r.status, 200); const code = r.code;
+for (let i = 0; i < 3; i++) assert.equal((await call("S" + i, "/game/join", { code })).status, 200);
+let st = await call("S0", "/game/state", { code });
+assert.equal(st.mode, "draw"); assert.equal(st.phase, "lobby"); assert.equal(st.settings.theme, "sketch"); assert.equal(st.rounds, 5);
+
+// Start: one drawer, who alone sees the word
+assert.equal((await call("S0", "/game/next", { code })).status, 403);
+assert.equal((await call("T", "/game/next", { code })).status, 200);
+const states = {}; for (let i = 0; i < 3; i++) states["S" + i] = await call("S" + i, "/game/state", { code });
+const drawer = Object.keys(states).find((k) => states[k].amDrawer);
+const guessers = Object.keys(states).filter((k) => k !== drawer);
+assert.ok(drawer); assert.equal(guessers.length, 2);
+const word = states[drawer].word; assert.ok(word && states[drawer].tip);
+guessers.forEach((g) => { assert.equal(states[g].word, undefined, "guessers can't see the word"); assert.ok(!JSON.stringify(states[g]).toLowerCase().includes(word.toLowerCase())); });
+assert.equal(states[guessers[0]].mask, word.replace(/[a-z]/gi, "_"));
+const hostSt = await call("T", "/game/state", { code }); assert.equal(hostSt.word, word, "teacher can peek");
+
+// Drawing: only the drawer, only good data, and guessers get the new pieces
+assert.equal((await call(guessers[0], "/game/stroke", { code, r: 0, seq: 0, d: "[[0,1,10,10,20,20]]" })).status, 409);
+assert.equal((await call(drawer, "/game/stroke", { code, r: 0, seq: 0, d: "<script>" })).status, 400);
+assert.equal((await call(drawer, "/game/stroke", { code, r: 0, seq: 0, d: "[[0,1,10,10,20,20]]" })).status, 200);
+assert.equal((await call(drawer, "/game/stroke", { code, r: 0, seq: 1, d: "[[2,0,30,30,40,40]]" })).status, 200);
+assert.equal((await call(drawer, "/game/stroke", { code, r: 0, seq: 2, d: "C" })).status, 200);
+st = await call(guessers[0], "/game/state", { code, since: 0 }); assert.equal(st.pieces.length, 3);
+st = await call(guessers[0], "/game/state", { code, since: 2 }); assert.deepEqual(st.pieces.map((p) => p.seq), [2]);
+
+// Guessing
+assert.equal((await call(drawer, "/game/guess", { code, text: word })).status, 409, "drawer can't guess");
+r = await call(guessers[0], "/game/guess", { code, text: "printer" }); assert.equal(r.right, false);
+now += READY_MS + 30000;   // half way through the drawing time
+r = await call(guessers[0], "/game/guess", { code, text: word.toUpperCase() }); assert.equal(r.right, true); assert.equal(r.points, 70);
+r = await call(guessers[0], "/game/guess", { code, text: word }); assert.equal(r.already, true);
+st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, word, "you see the word once you've got it"); assert.equal(st.me.points, 70);
+st = await call(guessers[1], "/game/state", { code }); assert.equal(st.word, undefined); assert.equal(st.gotIt.length, 1);
+assert.equal(st.mask.replace(/[_ ]/g, "").length, word.length > 2 ? 1 : 0, "a letter hint at half time");
+st = await call(drawer, "/game/state", { code }); assert.equal(st.me.points, 25, "the drawer scores when someone gets it");
+
+// Everyone has it, so the round ends and shows the word
+await call(guessers[1], "/game/guess", { code, text: word });
+st = await call(guessers[1], "/game/state", { code });
+assert.equal(st.phase, "reveal"); assert.equal(st.word, word); assert.ok(st.why);
+assert.equal((await call(guessers[1], "/game/guess", { code, text: word })).status, 409);
+
+// After the reveal the next round starts by itself with a different drawer and word
+now += REVEAL_MS + 100;
+st = await call("S0", "/game/state", { code });
+assert.equal(st.phase, "draw"); assert.equal(st.round, 2); assert.notEqual(st.drawer.pid, states[drawer].drawer.pid);
+const host2 = await call("T", "/game/state", { code }); assert.notEqual(host2.word, word, "a new word");
+// The drawer can swap the word once
+const who2 = (await Promise.all(["S0", "S1", "S2"].map((k) => call(k, "/game/state", { code })))).findIndex((s) => s.amDrawer);
+assert.equal((await call("S" + who2, "/game/pass", { code })).status, 200);
+assert.equal((await call("S" + who2, "/game/pass", { code })).error, "passed");
+// Time runs out
+now += READY_MS + 61000;
+st = await call("S0", "/game/state", { code }); assert.equal(st.phase, "reveal");
+// Teacher can skip, move on and end
+now += 1000;
+assert.equal((await call("T", "/game/next", { code })).status, 200);
+st = await call("S0", "/game/state", { code }); assert.equal(st.phase, "draw"); assert.equal(st.round, 3);
+assert.equal((await call("T", "/game/skip", { code })).status, 200);
+st = await call("S0", "/game/state", { code }); assert.equal(st.phase, "reveal"); assert.equal(st.skipped, true);
+await call("T", "/game/next", { code }); await call("T", "/game/next", { code });   // round 4
+await call("T", "/game/next", { code }); await call("T", "/game/next", { code });   // round 5
+st = await call("S0", "/game/state", { code }); assert.equal(st.round, 5);
+await call("T", "/game/next", { code }); await call("T", "/game/next", { code });
+st = await call("S0", "/game/state", { code });
+assert.equal(st.phase, "done"); assert.equal(st.words.length, 5); assert.equal(st.top, undefined, "no leaderboard unless switched on");
+st = await call("T", "/game/state", { code }); assert.equal(st.top.length, 3); assert.equal(st.top[0].points, 70);
+assert.equal((await call("S3", "/game/join", { code })).error, "game_over");
+
+// Bug Hunt still needs questions
+assert.equal((await call("T", "/game/create", { words })).status, 400);
+console.log("Draw the term tests passed");

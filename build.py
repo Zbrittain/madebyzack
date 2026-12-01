@@ -835,7 +835,7 @@ def build_privacy():
 <li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
-<p>If you join a live game such as Bug Hunt, your nickname and answers are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>
+<p>If you join a live game such as Bug Hunt, your nickname, answers, guesses that were right and any drawings are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>
 <p>Later, things you do on the site (such as quiz scores or progress) may be saved with your nickname. These are never sold, shared or used for adverts.</p>
 <h2>Where it is kept</h2>
 <p>On Amazon Web Services in London, UK, encrypted. Your browser keeps a sign-in token so you stay signed in for up to 30 days, and your settings (like text size) stay on your device.</p>
@@ -861,19 +861,23 @@ def build_games():
     os.makedirs(os.path.join(OUT, "assets", "games"), exist_ok=True)
     with open(os.path.join(OUT, "assets", "games", "bank.json"), "w", encoding="utf-8") as fh:
         json.dump(bank, fh, ensure_ascii=False, separators=(",", ":"))
+    # Draw the term keywords: {sub topic: [[word, other answers, drawing tip, meaning], ...]}
+    terms = {k: v for k, v in json.load(open(os.path.join(ROOT, "content", "games", "draw-terms.json"), encoding="utf-8")).items() if not k.startswith("_")}
+    with open(os.path.join(OUT, "assets", "games", "draw.json"), "w", encoding="utf-8") as fh:
+        json.dump(terms, fh, ensure_ascii=False, separators=(",", ":"))
     subs = {st["code"]: {"name": st["name"], "short": PLAIN.get(st["code"], st["name"]).split(":")[0], "url": sub_url(st["code"])} for t, st in SUBS}
     topics = [{"code": t["code"], "name": t["name"], "subs": [st["code"] for st in t["subtopics"] if st["code"] in bank]} for t in DATA["topics"]]
-    cfg = json.dumps({"api": AUTH.get("api", ""), "bank": f"/assets/games/bank.json?v={BUILD}", "subs": subs, "topics": topics,
+    cfg = json.dumps({"api": AUTH.get("api", ""), "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "madebyzack.co.uk/play"})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/game.js?v={BUILD}" defer></script>'
-    student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading Bug Hunt...</p></div>
-<p class="tzone">{TONLY}<a href="/play/host/">Host a Bug Hunt game for your class</a></p>{js}"""
-    write("/play/", page("Bug Hunt", student, [("Home", "/"), ("Quiz games", None)], nav="play", head=head,
-                         desc="Join your class's Bug Hunt quiz, or practise on your own."))
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>
+<p class="tzone">{TONLY}<a href="/play/host/">Host a game for your class</a></p>{js}"""
+    write("/play/", page("Quiz games", student, [("Home", "/"), ("Quiz games", None)], nav="play", head=head, main_cls="playwide",
+                         desc="Join your class's quiz game (Bug Hunt or Draw the term), or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>madebyzack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
-    write("/play/host/", page("Host Bug Hunt", hosting, [("Home", "/"), ("Quiz games", "/play/"), ("Host", None)], nav="play", head=head,
-                              main_cls="playwide", desc="Host a live Bug Hunt quiz for your class."))
+    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Quiz games", "/play/"), ("Host", None)], nav="play", head=head,
+                              main_cls="playwide", desc="Host a live Bug Hunt or Draw the term game for your class."))
 
 
 def build_redirects():

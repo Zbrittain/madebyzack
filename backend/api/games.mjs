@@ -22,7 +22,9 @@
 //   POST /game/next   {code}                  host only     -> moves lobby > question > answer shown > ... > results
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
+//   Draw the term games (mode "draw") have their own routes: see draw.mjs
 import crypto from "node:crypto";
+import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 
 export const GAME_HOURS = 12;
 const MAX_Q = 40, MAX_PLAYERS = 60;
@@ -117,12 +119,15 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   if (path === "/game/create") {
     if (user.role !== "teacher") fail(403, "teacher_only");
-    const questions = cleanQuestions(body.questions);
-    const settings = cleanSettings(body.settings);
+    const draw = body.mode === "draw";   // Draw the term (draw.mjs) gets a list of words instead of questions
+    const questions = draw ? [] : cleanQuestions(body.questions);
+    const settings = draw ? cleanDrawSettings(body.settings) : cleanSettings(body.settings);
+    const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+      if (draw) item.words = words;
       if (await games.createMeta(item)) return { code: c };
     }
     fail(500, "server");
@@ -148,6 +153,8 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     }
     return { ok: true, pid };
   }
+
+  if (meta.mode === "draw") return drawRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");
@@ -287,6 +294,8 @@ export function view(meta, players, { isHost, pid }) {
 }
 
 export { GameProblem };
+// Drawing pieces sort in order: d#<round>#<piece number>
+export const strokeKey = (r, seq) => `d#${String(r).padStart(3, "0")}#${String(seq).padStart(5, "0")}`;
 
 // In-memory storage with the same behaviour as the DynamoDB one (used by the tests).
 export function memoryGames() {
@@ -309,5 +318,8 @@ export function memoryGames() {
       if (!it || it.ans[qi] !== undefined) return false;
       it.ans[qi] = choice; return true;
     },
+    addStroke: async (code, r, seq, d) => { m.set(key(code, strokeKey(r, seq)), { seq, d }); },
+    strokes: async (code, r, since) => [...m.entries()].filter(([k]) => k > key(code, strokeKey(r, since)) || k === key(code, strokeKey(r, since)))
+      .filter(([k]) => k <= key(code, strokeKey(r, 99999))).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, v]) => copy(v)),
   };
 }

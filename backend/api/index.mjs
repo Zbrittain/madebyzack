@@ -26,7 +26,7 @@
 // The record is built to grow: later fields such as xp, items (pets, clothes,
 // accessories) and avatar sit on the same record. They hold no personal data.
 import crypto from "node:crypto";
-import { gameRoute, GameProblem } from "./games.mjs";
+import { gameRoute, GameProblem, strokeKey } from "./games.mjs";
 import * as R from "./rewards.mjs";
 
 const DAY = 86400;
@@ -304,6 +304,22 @@ function dynamoGames(doc, C) {
           ExpressionAttributeNames: { "#q": String(qi) }, ExpressionAttributeValues: { ":c": choice } }));
         return true;
       } catch (e) { if (isCondFail(e)) return false; throw e; }
+    },
+    // Draw the term: each piece of drawing is its own small item, so each check only reads the new pieces
+    addStroke: async (code, r, seq, d, expires) => {
+      try {
+        await doc.send(new C.PutCommand({ TableName, Item: { pk: "g#" + code, sk: strokeKey(r, seq), seq, d, expires },
+          ConditionExpression: "attribute_not_exists(sk)" }));
+      } catch (e) { if (!isCondFail(e)) throw e; }   // already got it (a resend): fine
+    },
+    strokes: async (code, r, since) => {
+      const out = []; let start;
+      do {
+        const q = await doc.send(new C.QueryCommand({ TableName, KeyConditionExpression: "pk = :pk AND sk BETWEEN :a AND :b",
+          ExpressionAttributeValues: { ":pk": "g#" + code, ":a": strokeKey(r, since), ":b": strokeKey(r, 99999) }, ExclusiveStartKey: start, ConsistentRead: true }));
+        out.push(...q.Items.map((x) => ({ seq: x.seq, d: x.d }))); start = q.LastEvaluatedKey;
+      } while (start && out.length < 400);
+      return out;
     },
   };
 }
