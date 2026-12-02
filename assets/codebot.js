@@ -227,19 +227,33 @@
     return list;
   }
   function samePath(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  // Conditions the blocks can show as a picker. Anything else shows as code.
+  var CONDS = [];
+  DIRS.forEach(function (d) { CONDS.push(["can|" + d + "|0", "the way " + d + " is open"], ["can|" + d + "|1", "the way " + d + " is blocked"]); });
+  CONDS.push(["goal|1", "not at the CPU yet"], ["goal|0", "at the CPU"]);
+  ["green", "blue", "red"].forEach(function (c) { CONDS.push(["col|" + c, "on a " + c + " square"]); });
+  function condKey(c) {
+    var neg = c.k === "not", e = neg ? c.a : c;
+    if (e.k === "call" && e.name === "can_move" && e.args[0] && e.args[0].k === "val" && DIRS.indexOf(e.args[0].v) >= 0) return "can|" + e.args[0].v + "|" + (neg ? 1 : 0);
+    if (e.k === "call" && e.name === "at_goal") return "goal|" + (neg ? 1 : 0);
+    if (!neg && e.k === "bin" && e.op === "==" && e.a.k === "call" && /^colou?r$/.test(e.a.name) && e.b.k === "val") return "col|" + e.b.v;
+    return null;
+  }
+  function condFrom(key) {
+    var p = key.split("|");
+    if (p[0] === "can") { var c = { k: "call", name: "can_move", args: [{ k: "val", v: p[1] }] }; return p[2] === "1" ? { k: "not", a: c } : c; }
+    if (p[0] === "goal") { var g = { k: "call", name: "at_goal", args: [] }; return p[1] === "1" ? { k: "not", a: g } : g; }
+    return { k: "bin", op: "==", a: { k: "call", name: "colour", args: [] }, b: { k: "val", v: p[1] } };
+  }
   function condHTML(c, path) {
-    // can_move("x") / not can_move("x") / not at_goal() get friendly pickers; anything else shows as code
-    var neg = c.k === "not", inner = neg ? c.a : c;
-    if (inner.k === "call" && inner.name === "can_move" && inner.args[0] && inner.args[0].k === "val") {
-      return '<select class="cb-csel" data-cond="' + esc(JSON.stringify(path)) + '" aria-label="Condition">' +
-        DIRS.map(function (d) {
-          return '<option value="' + d + '|0"' + (!neg && inner.args[0].v === d ? " selected" : "") + ">the way " + d + " is open</option>" +
-                 '<option value="' + d + '|1"' + (neg && inner.args[0].v === d ? " selected" : "") + ">the way " + d + " is blocked</option>";
-        }).join("") + "</select>";
-    }
-    if (neg && inner.k === "call" && inner.name === "at_goal") return "<b>not at the CPU yet</b>";
-    if (inner.k === "call" && inner.name === "at_goal") return "<b>at the CPU</b>";
-    return "<code>" + esc(CB.printProg([{ k: "cmd", e: c }], "py")) + "</code>";
+    var key = condKey(c), cm = lv.cmds || [];
+    if (!key) return "<code>" + esc(CB.printProg([{ k: "cmd", e: c }], "py")) + "</code>";
+    var opts = CONDS.filter(function (o) {
+      var kind = o[0].split("|")[0];
+      return o[0] === key || (kind === "can" ? cm.indexOf("can_move") >= 0 || cm.indexOf("if") >= 0 || cm.indexOf("while") >= 0 : kind === "goal" ? cm.indexOf("at_goal") >= 0 : cm.indexOf("colour") >= 0);
+    });
+    return '<select class="cb-csel" data-cond="' + esc(JSON.stringify(path)) + '" aria-label="Condition">' +
+      opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === key ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>";
   }
   function slot(path) {
     var on = samePath(path, target);
@@ -308,7 +322,7 @@
     box.querySelectorAll("[data-cond]").forEach(function (sel) {
       sel.onchange = function () {
         var p = JSON.parse(sel.dataset.cond), ci = p.indexOf("cond"), sp = p.slice(0, ci), s = getList(sp.slice(0, -1))[sp[sp.length - 1]];
-        var v = sel.value.split("|"), call = { k: "call", name: "can_move", args: [{ k: "val", v: v[0] }] }, c = v[1] === "1" ? { k: "not", a: call } : call;
+        var c = condFrom(sel.value);
         if (s.k === "if") s.branches[p[ci + 1]].cond = c; else s.cond = c;
         changed();
       };
@@ -330,7 +344,7 @@
     var list = getList(target), node, into = null;
     if (DIRS.indexOf(kind) >= 0) node = { k: "cmd", e: { k: "call", name: kind, args: [] } };
     else if (kind === "for") { node = { k: "for", v: "ijkmn"[depth(target)] || "x", from: { k: "val", v: 0 }, to: { k: "val", v: 3 }, step: null, incl: false, body: [] }; into = "body"; }
-    else if (kind === "while") { node = { k: "while", cond: { k: "call", name: "can_move", args: [{ k: "val", v: "right" }] }, body: [] }; into = "body"; }
+    else if (kind === "while") { node = { k: "while", cond: condFrom((lv.cmds || []).indexOf("at_goal") >= 0 ? "goal|1" : "can|right|0"), body: [] }; into = "body"; }
     else if (kind === "if") { node = { k: "if", branches: [{ cond: { k: "call", name: "can_move", args: [{ k: "val", v: "up" }] }, body: [] }], els: { body: [] } }; into = 0; }
     var real = list.filter(function (s) { return s.k !== "pass"; });
     list.length = 0; real.forEach(function (s) { list.push(s); });
@@ -350,6 +364,11 @@
   // The pad under the code: arrows, plus loop and if buttons as the levels bring them in
   function drawPad() {
     var c = lv.cmds || [], arrows = S.view === "arrows";
+    if (arrows && c.some(function (k) { return ["def", "var", "print", "read_sign", "move"].indexOf(k) >= 0; })) {
+      $("cbpad").innerHTML = '<div class="cb-msg good">This level needs typed code. <button type="button" class="gbtn cb-sm" id="cbtotype">Switch to Python</button></div>';
+      $("cbtotype").onclick = function () { switchView("py"); };
+      return;
+    }
     if (arrows) {
       var dirs = DIRS.filter(function (d) { return c.indexOf(d) >= 0 || c.indexOf("move") >= 0; });
       var pad = '<div class="cb-pad" aria-label="Arrow pad">' + ["up", "left", "down", "right"].map(function (d) {
@@ -630,10 +649,6 @@
       if (ev.k === "print") { $("cbout").hidden = false; $("cboutp").textContent += ev.text + "\n"; $("cboutp").scrollTop = 1e9; continue; }
     }
   }
-  function friendly(m) {   // the engine talks about Byte and the charger; this game has a packet and a CPU
-    return String(m).replace(/Byte/g, "The packet").replace(/the charger/g, "the CPU").replace(/chips?\b/g, function (w) { return w === "chip" ? "bit" : "bits"; })
-      .replace(/hit a wall/g, "hit a firewall").replace(/nearly rolled off the edge/g, "nearly fell off the circuit");
-  }
   function finishBoard(res) {
     var me = run;
     if (!me) return;
@@ -641,7 +656,7 @@
     if (!res.ok) {
       stopRun();
       var many = lv.boards.length > 1 ? " (board " + (bi + 1) + ")" : "";
-      msg(friendly(res.html ? res.msg : esc(res.msg)) + many + ' <span class="cb-try">Change your program and press Run to try again.</span>', "bad");
+      msg((res.html ? res.msg : esc(res.msg)) + many + ' <span class="cb-try">Change your program and press Run to try again.</span>', "bad");
       return;
     }
     mark(0);

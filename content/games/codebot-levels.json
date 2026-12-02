@@ -1,114 +1,1036 @@
 {
-  "_about": "Code Bot levels. Board letters: . floor, # wall, space = gap, B Byte, G charger, c chip, r/g/b coloured floor, 1-9 number sign. A board can be {rows, bot:[x,y]} to put Byte on a special tile. par = lines for 3 stars (OCR end lines don't count). out = what Byte must print on each board. ban = commands switched off. Answers are in codebot-solutions.json (not shipped) and checked by backend/api/test-codebot.mjs.",
-  "tiers": [
-    {"id": "beginner", "name": "Beginner", "say": "Commands and for loops"},
-    {"id": "intermediate", "name": "Intermediate", "say": "While loops and if"},
-    {"id": "advanced", "name": "Advanced", "say": "Variables, nested loops and functions"}
-  ],
-  "levels": [
-    {"id": "b1", "tier": "beginner", "unit": "Commands", "name": "First steps",
-     "goal": "Get Byte to the charger.",
-     "learn": {"say": "Each command moves Byte one square. Put each command on its own line. The code runs from the top down.", "py": "right()\nright()", "ocr": "right()\nright()"},
-     "boards": [["B...G"]], "par": 4, "cmds": ["right"],
-     "start": {"py": "right()\n", "ocr": "right()\n"},
-     "hints": ["Count the squares between Byte and the charger.", "The charger is 4 squares away, so you need right() 4 times."]},
-
-    {"id": "b2", "tier": "beginner", "unit": "Commands", "name": "Round the corner",
-     "goal": "Go right, then down to the charger.",
-     "learn": {"say": "down() moves Byte one square down the screen.", "py": "right()\ndown()", "ocr": "right()\ndown()"},
-     "boards": [["B...", "   .", "   .", "   G"]], "par": 6, "cmds": ["right", "down"],
-     "hints": ["First count how far right Byte needs to go, then how far down.", "3 right, then 3 down."]},
-
-    {"id": "b3", "tier": "beginner", "unit": "Commands", "name": "Grab the chips",
-     "goal": "Collect both chips, then reach the charger.",
-     "learn": {"say": "Byte picks up a chip just by rolling over it. left() moves one square left.", "py": "left()", "ocr": "left()"},
-     "boards": [["Bc..", "###.", "Gc.."]], "par": 8, "cmds": ["right", "down", "left"],
-     "hints": ["Trace the path with your finger first. Where does it turn?", "Right 3, down 2, left 3."]},
-
-    {"id": "b4", "tier": "beginner", "unit": "Commands", "name": "Up the stairs",
-     "goal": "Climb the stairs to the charger.",
-     "learn": {"say": "up() moves Byte one square up the screen.", "py": "up()", "ocr": "up()"},
-     "boards": [["   G", "  c.", " c. ", "B.  "]], "par": 6, "cmds": ["up", "down", "left", "right"],
-     "hints": ["Each stair is one step right and one step up.", "Right, up, right, up, right, up."]},
-
-    {"id": "b5", "tier": "beginner", "unit": "For loops", "name": "Loop it",
-     "goal": "Reach the charger using only 2 lines of code.",
-     "learn": {"say": "A for loop repeats the indented lines underneath it.", "py_say": "range(9) means 9 times. The lines to repeat are indented (pushed in) with 4 spaces.", "ocr_say": "for i = 1 to 9 counts 1, 2, 3 ... 9, so it repeats 9 times. next i marks the end of the loop.", "py": "for i in range(9):\n    right()", "ocr": "for i = 1 to 9\n    right()\nnext i"},
-     "boards": [["B........G"]], "par": 2, "cmds": ["right", "for"],
-     "hints": ["Count the squares to the charger. That's how many times to repeat.", {"py": "for i in range(9):\n    right()", "ocr": "for i = 1 to 9\n    right()\nnext i"}]},
-
-    {"id": "b6", "tier": "beginner", "unit": "For loops", "name": "Loop the stairs",
-     "goal": "Go down the stairs, collecting every chip.",
-     "learn": {"say": "A loop can repeat more than one line. Indent every line you want repeated.", "py": "for i in range(3):\n    right()\n    down()", "ocr": "for i = 1 to 3\n    right()\n    down()\nnext i"},
-     "boards": [["B.    ", " c.   ", "  c.  ", "   c. ", "    c.", "     G"]], "par": 3, "cmds": ["right", "down", "for"],
-     "hints": ["One stair is right() then down(). How many stairs are there?", "There are 5 stairs, so repeat right() and down() 5 times."]},
-
-    {"id": "b7", "tier": "beginner", "unit": "For loops", "name": "Two loops",
-     "goal": "Collect the chips and reach the charger.",
-     "learn": {"say": "When a loop ends, the code carries on with the next line that isn't indented.", "py": "for i in range(4):\n    right()\nfor i in range(2):\n    down()", "ocr": "for i = 1 to 4\n    right()\nnext i\nfor i = 1 to 2\n    down()\nnext i"},
-     "boards": [["B..c...", "      .", "      c", "      .", "      G"]], "par": 4, "cmds": ["right", "down", "for"],
-     "hints": ["Use one loop for going right and another loop for going down.", "6 right, then 4 down."]},
-
-    {"id": "i1", "tier": "intermediate", "unit": "While loops", "name": "Any length",
-     "goal": "Your code must work on all 3 boards. Each corridor is a different length.",
-     "learn": {"say": "A while loop keeps going as long as its question is true. can_move(\"right\") is true if Byte can move right.", "py": "while can_move(\"right\"):\n    right()", "ocr": "while can_move(\"right\")\n    right()\nendwhile"},
-     "boards": [["B..G"], ["B.....G"], ["B........G"]], "par": 2, "cmds": ["right", "while", "can_move"],
-     "hints": ["A for loop counts a fixed number of times, but each board is a different length.", "Keep going right while Byte can move right."]},
-
-    {"id": "i2", "tier": "intermediate", "unit": "While loops", "name": "Down, then along",
-     "goal": "Go down as far as you can, then right as far as you can. Works on all 3 boards.",
-     "learn": {"say": "You can use more than one while loop, one after the other.", "py": "while can_move(\"down\"):\n    down()", "ocr": "while can_move(\"down\")\n    down()\nendwhile"},
-     "boards": [["B   ", ".   ", "...G"], ["B     ", ".     ", ".     ", ".     ", ".....G"], ["B  ", "..G"]], "par": 4, "cmds": ["down", "right", "while", "can_move"],
-     "hints": ["Two while loops: one for down, one for right.", "Loop 1: while Byte can move down, go down. Loop 2: the same for right."]},
-
-    {"id": "i3", "tier": "intermediate", "unit": "If and else", "name": "Which way?",
-     "goal": "The charger is 2 squares up or 2 squares down. Check which way is open.",
-     "learn": {"say": "if runs some lines only when its question is true. else runs when it's false.", "py": "if can_move(\"up\"):\n    up()\nelse:\n    down()", "ocr": "if can_move(\"up\") then\n    up()\nelse\n    down()\nendif"},
-     "boards": [[".", "G", ".", "B"], ["B", ".", "G", "."]], "par": 6, "cmds": ["up", "down", "if", "can_move"], "ban": ["at_goal"],
-     "hints": ["Ask: can Byte move up? If yes, go up twice. If not, go down twice.", {"py": "if can_move(\"up\"):\n    up()\n    up()\nelse:\n    ...", "ocr": "if can_move(\"up\") then\n    up()\n    up()\nelse\n    ...\nendif"}]},
-
-    {"id": "i4", "tier": "intermediate", "unit": "If and else", "name": "Step down when blocked",
-     "goal": "Go right. When a wall is in the way, step down. Works on all 3 boards.",
-     "learn": {"say": "Put an if inside a while loop to make a choice on every step. at_goal() is true when Byte is on the charger. not flips true and false.", "py": "while not at_goal():\n    right()", "ocr": "while not at_goal()\n    right()\nendwhile"},
-     "boards": [["B.#", " ..#", "  ...G"], ["B...#", "   ...G"], ["B#", ".#", "..#", " ..G"]], "par": 5, "cmds": ["right", "down", "while", "if", "can_move", "at_goal"],
-     "hints": ["Keep looping until Byte is on the charger.", "Inside the loop: if Byte can move right, go right. Otherwise (else) go down."]},
-
-    {"id": "i5", "tier": "intermediate", "unit": "If and else", "name": "Follow the colours",
-     "goal": "Green means go right, blue means go down, red means go up. Works on all 3 boards.",
-     "learn": {"say": "colour() tells you the colour Byte is standing on. Use elif to check another question when the first one is false.", "ocr_say": "colour() tells you the colour Byte is standing on. Use elseif to check another question when the first one is false.", "py": "if colour() == \"green\":\n    right()\nelif colour() == \"blue\":\n    down()", "ocr": "if colour() == \"green\" then\n    right()\nelseif colour() == \"blue\" then\n    down()\nendif"},
-     "boards": [{"rows": ["ggb  ", "  gb ", "   gG"], "bot": [0, 0]}, {"rows": ["    gG", "ggbgr ", "  gr  "], "bot": [0, 1]}, {"rows": ["gggb ", "   gG"], "bot": [0, 0]}],
-     "par": 7, "cmds": ["right", "down", "up", "while", "if", "colour", "at_goal"],
-     "hints": ["Loop until Byte reaches the charger. Inside the loop, check the colour.", {"py": "Three choices: if green, elif blue, else (it must be red).", "ocr": "Three choices: if green, elseif blue, else (it must be red)."}]},
-
-    {"id": "a1", "tier": "advanced", "unit": "Variables", "name": "Read the sign",
-     "goal": "Byte starts on a sign. The number says how far right the charger is. Works on all 3 boards.",
-     "learn": {"say": "A variable stores a value so you can use it later. read_sign() gives the number on Byte's square.", "py": "n = read_sign()\nfor i in range(n):\n    right()", "ocr": "n = read_sign()\nfor i = 1 to n\n    right()\nnext i"},
-     "boards": [{"rows": ["3..G...."], "bot": [0, 0]}, {"rows": ["5....G.."], "bot": [0, 0]}, {"rows": ["2.G....."], "bot": [0, 0]}],
-     "par": 3, "cmds": ["right", "for", "read_sign", "var"], "ban": ["at_goal"],
-     "hints": ["The corridor keeps going past the charger, so you need to stop at the right place.", "Store read_sign() in a variable, then loop that many times."]},
-
-    {"id": "a2", "tier": "advanced", "unit": "Variables", "name": "Count the steps",
-     "goal": "Drive to the end of the corridor and print how many squares Byte moved. Works on all 3 boards.",
-     "learn": {"say": "A counter is a variable that goes up by 1 each time round a loop. print() shows a value.", "py": "steps = 0\nsteps = steps + 1\nprint(steps)", "ocr": "steps = 0\nsteps = steps + 1\nprint(steps)"},
-     "boards": [["B...."], ["B......."], ["B.."]], "out": ["4", "7", "2"], "par": 5, "cmds": ["right", "while", "can_move", "var", "print"],
-     "hints": ["Start a counter at 0 before the loop.", "Each time Byte moves right, add 1 to the counter. After the loop, print it."]},
-
-    {"id": "a3", "tier": "advanced", "unit": "Nested loops", "name": "Big stairs",
-     "goal": "Each big stair is 3 right and 2 down. Collect all the chips.",
-     "learn": {"say": "You can put a loop inside another loop. The inside loop runs fully, every time the outside loop goes round once.", "py": "for s in range(2):\n    for i in range(3):\n        right()", "ocr": "for s = 1 to 2\n    for i = 1 to 3\n        right()\n    next i\nnext s"},
-     "boards": [["B..c      ", "   .      ", "   ..c.   ", "      .   ", "      ..c.", "         .", "         G"]], "par": 5, "cmds": ["right", "down", "for"],
-     "hints": ["One big stair is a loop of 3 right, then a loop of 2 down.", "Put both of those loops inside an outer loop that repeats 3 times."]},
-
-    {"id": "a4", "tier": "advanced", "unit": "Functions", "name": "Hop over",
-     "goal": "Make your own hop command to jump the walls, and collect the chips on top.",
-     "learn": {"say": "You can make your own command. Write the steps once, then use it as many times as you like.", "py_say": "def makes a new command (a function). Indent the steps inside it.", "ocr_say": "procedure makes a new command. endprocedure marks the end.", "py": "def hop():\n    up()\n    right()\n\nhop()", "ocr": "procedure hop()\n    up()\n    right()\nendprocedure\n\nhop()"},
-     "boards": [[" .c. .c..c.", "B.#...#..#G"]], "par": 12, "cmds": ["up", "down", "right", "def"],
-     "hints": ["A hop over one wall is up, right, right, down.", "Make hop once at the top. Then walk: right, hop, right, right, hop, right, hop."]},
-
-    {"id": "a5", "tier": "advanced", "unit": "Functions", "name": "Spiral",
-     "goal": "Spiral in to the charger. Make a command that takes a direction and a number of squares.",
-     "learn": {"say": "Functions can take inputs (parameters). move(\"right\") is another way to say right().", "py": "def walk(d, n):\n    for i in range(n):\n        move(d)\n\nwalk(\"right\", 3)", "ocr": "procedure walk(d, n)\n    for i = 1 to n\n        move(d)\n    next i\nendprocedure\n\nwalk(\"right\", 3)"},
-     "boards": [["B..c...", "      .", "..c.. .", ".   . .", ". G.. c", ".     .", "...c..."]], "par": 10, "cmds": ["move", "def", "for"],
-     "hints": ["The spiral goes right 6, down 6, left 6, up 4, right 4, down 2, left 2.", "Make walk(d, n) with a loop that does move(d) n times. Then call walk 7 times."]}
-  ]
+ "_about": "Code Bot levels, in order. Board letters: . wire, # firewall, x malware, space = nothing, B packet, G CPU, c bit, r/g/b coloured squares, 1-9 number sign. A board can be {rows, bot:[x,y]} to start the packet on a special square. par = blocks/lines for 3 stars (else with nothing in it, pass and OCR end lines don't count). out = what must be printed on each board. ban = commands switched off. cmds = the buttons on the pad. Answers are in codebot-solutions.json (not put on the site) and checked by backend/api/test-codebot.mjs.",
+ "tiers": [
+  {
+   "id": "moves",
+   "name": "Arrows",
+   "say": "Move the packet one step at a time"
+  },
+  {
+   "id": "if",
+   "name": "If",
+   "say": "Check the board and make a choice"
+  },
+  {
+   "id": "for",
+   "name": "For loops",
+   "say": "Repeat steps a set number of times"
+  },
+  {
+   "id": "while",
+   "name": "While loops",
+   "say": "Repeat until something changes"
+  },
+  {
+   "id": "extra",
+   "name": "Extra",
+   "say": "Variables and your own commands"
+  }
+ ],
+ "levels": [
+  {
+   "id": "m1",
+   "tier": "moves",
+   "name": "Power on",
+   "goal": "Send the packet along the wire to the CPU.",
+   "boards": [
+    [
+     "B..G"
+    ]
+   ],
+   "par": 3,
+   "cmds": [
+    "right"
+   ],
+   "hints": [
+    "Count the squares between the packet and the CPU.",
+    "You need right 3 times."
+   ],
+   "learn": {
+    "say": "Each arrow moves the packet one square. The program runs from the top down. Tap the right arrow, or press the right arrow key.",
+    "py": "right()\nright()",
+    "ocr": "right()\nright()"
+   }
+  },
+  {
+   "id": "m2",
+   "tier": "moves",
+   "name": "Down the wire",
+   "goal": "Get the packet down to the CPU.",
+   "boards": [
+    [
+     "B",
+     ".",
+     ".",
+     ".",
+     "G"
+    ]
+   ],
+   "par": 4,
+   "cmds": [
+    "down"
+   ],
+   "hints": [
+    "How many squares down is the CPU?",
+    "down 4 times."
+   ],
+   "learn": {
+    "say": "down() moves the packet one square down the screen.",
+    "py": "down()",
+    "ocr": "down()"
+   }
+  },
+  {
+   "id": "m3",
+   "tier": "moves",
+   "name": "Round the corner",
+   "goal": "Go right, then down.",
+   "boards": [
+    [
+     "B..",
+     "  .",
+     "  G"
+    ]
+   ],
+   "par": 4,
+   "cmds": [
+    "right",
+    "down"
+   ],
+   "hints": [
+    "Trace the path with your finger first.",
+    "Right 2, then down 2."
+   ],
+   "learn": {
+    "say": "Use more than one kind of arrow. The order matters.",
+    "py": "right()\ndown()",
+    "ocr": "right()\ndown()"
+   }
+  },
+  {
+   "id": "m4",
+   "tier": "moves",
+   "name": "Grab a bit",
+   "goal": "Collect the bit, then reach the CPU.",
+   "boards": [
+    [
+     "Bc.",
+     "  .",
+     "G.."
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "right",
+    "down",
+    "left"
+   ],
+   "hints": [
+    "The path goes right, down, then back left.",
+    "Right 2, down 2, left 2."
+   ],
+   "learn": {
+    "say": "The packet picks up a bit just by moving onto it. You must collect every bit. left() moves one square left.",
+    "py": "left()",
+    "ocr": "left()"
+   }
+  },
+  {
+   "id": "m5",
+   "tier": "moves",
+   "name": "Up to the CPU",
+   "goal": "Climb up to the CPU, collecting the bits.",
+   "boards": [
+    [
+     "   G",
+     "  c.",
+     " c. ",
+     "B.  "
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "hints": [
+    "Each stair is one step right and one step up.",
+    "Right, up, right, up, right, up."
+   ],
+   "learn": {
+    "say": "up() moves the packet one square up the screen.",
+    "py": "up()",
+    "ocr": "up()"
+   }
+  },
+  {
+   "id": "m6",
+   "tier": "moves",
+   "name": "Firewall!",
+   "goal": "A firewall blocks the wire. Go round it.",
+   "boards": [
+    [
+     " ...",
+     "B.#.G"
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "hints": [
+    "Go up and over the firewall.",
+    "Right, up, right, right, down, right."
+   ],
+   "learn": {
+    "say": "Firewalls block the way. If the packet moves into one, the program stops."
+   }
+  },
+  {
+   "id": "m7",
+   "tier": "moves",
+   "name": "Malware ahead",
+   "goal": "Don't touch the malware. Find a safe way round.",
+   "boards": [
+    [
+     "B.x.G",
+     " ... "
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "hints": [
+    "Go underneath the malware.",
+    "Right, down, right, right, up, right."
+   ],
+   "learn": {
+    "say": "Malware squares are dangerous. Moving onto one stops the program."
+   }
+  },
+  {
+   "id": "m8",
+   "tier": "moves",
+   "name": "Bit collector",
+   "goal": "Collect both bits on the way to the CPU.",
+   "boards": [
+    [
+     "Bc..",
+     "###.",
+     "Gc.."
+    ]
+   ],
+   "par": 8,
+   "cmds": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "hints": [
+    "The path is a big C shape.",
+    "Right 3, down 2, left 3."
+   ]
+  },
+  {
+   "id": "c1",
+   "tier": "if",
+   "name": "Which way?",
+   "goal": "The CPU is 2 squares up or 2 squares down. Your program must work on both boards.",
+   "boards": [
+    [
+     ".",
+     "G",
+     ".",
+     "B"
+    ],
+    [
+     "B",
+     ".",
+     "G",
+     "."
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "up",
+    "down",
+    "if"
+   ],
+   "hints": [
+    "Look at both boards. What's different?",
+    "If the way up is open, go up twice. Else go down twice."
+   ],
+   "learn": {
+    "say": "if runs some steps only when its question is true. else runs when it's false. can_move(\"up\") is true when the way up is open.",
+    "py": "if can_move(\"up\"):\n    up()\nelse:\n    down()",
+    "ocr": "if can_move(\"up\") then\n    up()\nelse\n    down()\nendif"
+   },
+   "ban": [
+    "at_goal"
+   ]
+  },
+  {
+   "id": "c2",
+   "tier": "if",
+   "name": "Firewall check",
+   "goal": "Sometimes a firewall is in the way. Works on both boards.",
+   "boards": [
+    [
+     "B.G"
+    ],
+    [
+     "B#",
+     ".G"
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "right",
+    "down",
+    "if"
+   ],
+   "hints": [
+    "Ask: is the way right open?",
+    "If it is, go right twice. Else go down, then right."
+   ],
+   "ban": [
+    "at_goal"
+   ]
+  },
+  {
+   "id": "c3",
+   "tier": "if",
+   "name": "Blocked?",
+   "goal": "If the way right is blocked, go up instead. Works on both boards.",
+   "boards": [
+    [
+     "G ",
+     ". ",
+     "B#"
+    ],
+    [
+     "B.G"
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "right",
+    "up",
+    "if"
+   ],
+   "hints": [
+    "Check the way right first.",
+    "If it's blocked, go up twice. Else go right twice."
+   ],
+   "learn": {
+    "say": "not flips a question: not can_move(\"right\") is true when the way right is blocked. In the arrows view, pick \"the way right is blocked\".",
+    "py": "if not can_move(\"right\"):\n    up()",
+    "ocr": "if NOT can_move(\"right\") then\n    up()\nendif"
+   },
+   "ban": [
+    "at_goal"
+   ]
+  },
+  {
+   "id": "c4",
+   "tier": "if",
+   "name": "Two choices",
+   "goal": "There are two places to choose. Works on both boards.",
+   "boards": [
+    [
+     "...",
+     "B G",
+     "   "
+    ],
+    [
+     "   ",
+     "B G",
+     "..."
+    ]
+   ],
+   "par": 10,
+   "cmds": [
+    "up",
+    "down",
+    "right",
+    "if"
+   ],
+   "hints": [
+    "First choose up or down. Then go right twice. Then choose again.",
+    "Use two if blocks, one after the other."
+   ],
+   "ban": [
+    "at_goal"
+   ]
+  },
+  {
+   "id": "c5",
+   "tier": "if",
+   "name": "Three ways",
+   "goal": "The way on could be right, down or up. Works on all 3 boards.",
+   "boards": [
+    [
+     "BG"
+    ],
+    [
+     "Bx",
+     ".G"
+    ],
+    [
+     ".G",
+     "B#"
+    ]
+   ],
+   "par": 9,
+   "cmds": [
+    "right",
+    "down",
+    "up",
+    "if"
+   ],
+   "hints": [
+    "Check right first. If that's blocked, check down. If that's blocked too, it must be up.",
+    "Malware counts as blocked, so can_move says no."
+   ],
+   "learn": {
+    "say": "To check a second question, put another if inside the else. In Python you can write elif, and in OCR elseif.",
+    "py": "if can_move(\"right\"):\n    right()\nelif can_move(\"down\"):\n    down()",
+    "ocr": "if can_move(\"right\") then\n    right()\nelseif can_move(\"down\") then\n    down()\nendif"
+   },
+   "ban": [
+    "at_goal"
+   ]
+  },
+  {
+   "id": "r1",
+   "tier": "for",
+   "name": "Loop it",
+   "goal": "Reach the CPU using only 2 blocks.",
+   "boards": [
+    [
+     "B........G"
+    ]
+   ],
+   "par": 2,
+   "cmds": [
+    "right",
+    "for"
+   ],
+   "hints": [
+    "Count the squares to the CPU. That's how many times to repeat.",
+    "Repeat right 9 times."
+   ],
+   "learn": {
+    "say": "A loop repeats the steps inside it. In the arrows view, tap Repeat, then set the number.",
+    "py_say": "range(9) means 9 times. The steps to repeat are indented (pushed in) with 4 spaces.",
+    "ocr_say": "for i = 1 to 9 counts 1, 2, 3 ... 9, so it repeats 9 times. next i marks the end.",
+    "py": "for i in range(9):\n    right()",
+    "ocr": "for i = 1 to 9\n    right()\nnext i"
+   }
+  },
+  {
+   "id": "r2",
+   "tier": "for",
+   "name": "Long drop",
+   "goal": "Loop down to the CPU, collecting the bits.",
+   "boards": [
+    [
+     "B",
+     ".",
+     "c",
+     ".",
+     "c",
+     ".",
+     "G"
+    ]
+   ],
+   "par": 2,
+   "cmds": [
+    "down",
+    "for"
+   ],
+   "hints": [
+    "How many squares down?",
+    "Repeat down 6 times."
+   ]
+  },
+  {
+   "id": "r3",
+   "tier": "for",
+   "name": "Loop the stairs",
+   "goal": "Go down the stairs, collecting every bit.",
+   "boards": [
+    [
+     "B.    ",
+     " c.   ",
+     "  c.  ",
+     "   c. ",
+     "    c.",
+     "     G"
+    ]
+   ],
+   "par": 3,
+   "cmds": [
+    "right",
+    "down",
+    "for"
+   ],
+   "hints": [
+    "One stair is right then down. How many stairs are there?",
+    "Repeat right and down 5 times."
+   ],
+   "learn": {
+    "say": "A loop can repeat more than one step. Put all of them inside the loop."
+   }
+  },
+  {
+   "id": "r4",
+   "tier": "for",
+   "name": "Two loops",
+   "goal": "Collect the bits and reach the CPU.",
+   "boards": [
+    [
+     "B..c...",
+     "      .",
+     "      c",
+     "      .",
+     "      G"
+    ]
+   ],
+   "par": 4,
+   "cmds": [
+    "right",
+    "down",
+    "for"
+   ],
+   "hints": [
+    "One loop for right, then another loop for down.",
+    "6 right, then 4 down."
+   ],
+   "learn": {
+    "say": "When a loop finishes, the program carries on with the next step after the loop. In the arrows view, tap the lower \"Add here\" to add a step after the loop."
+   }
+  },
+  {
+   "id": "r5",
+   "tier": "for",
+   "name": "U-turn",
+   "goal": "Go right, down, then back left to the CPU.",
+   "boards": [
+    [
+     "B..c.",
+     "    .",
+     "    c",
+     "    .",
+     "G.c.."
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "right",
+    "down",
+    "left",
+    "for"
+   ],
+   "hints": [
+    "Three loops, one for each direction.",
+    "4 right, 4 down, 4 left."
+   ]
+  },
+  {
+   "id": "r6",
+   "tier": "for",
+   "name": "Zig-zag",
+   "goal": "Each zig is 2 right and 2 down. Collect all the bits.",
+   "boards": [
+    [
+     "B.c  ",
+     "  .  ",
+     "  ..c",
+     "    .",
+     "    ..c",
+     "      .",
+     "      G"
+    ]
+   ],
+   "par": 5,
+   "cmds": [
+    "right",
+    "down",
+    "for"
+   ],
+   "hints": [
+    "What's the pattern that repeats?",
+    "Repeat 3 times: right, right, down, down."
+   ]
+  },
+  {
+   "id": "r7",
+   "tier": "for",
+   "name": "Firewall hop",
+   "goal": "Hop over each firewall and collect the bits on top.",
+   "boards": [
+    [
+     ".c.c.c.",
+     "B#.#.#G"
+    ]
+   ],
+   "par": 5,
+   "cmds": [
+    "up",
+    "down",
+    "right",
+    "for"
+   ],
+   "hints": [
+    "One hop is up, right, right, down.",
+    "Repeat the hop 3 times."
+   ]
+  },
+  {
+   "id": "r8",
+   "tier": "for",
+   "name": "Big stairs",
+   "goal": "Each big stair is 3 right and 2 down. Collect all the bits.",
+   "boards": [
+    [
+     "B..c      ",
+     "   .      ",
+     "   ..c.   ",
+     "      .   ",
+     "      ..c.",
+     "         .",
+     "         G"
+    ]
+   ],
+   "par": 5,
+   "cmds": [
+    "right",
+    "down",
+    "for"
+   ],
+   "hints": [
+    "One big stair is a loop of 3 right, then a loop of 2 down.",
+    "Put both loops inside an outer loop that repeats 3 times."
+   ],
+   "learn": {
+    "say": "You can put loops inside a loop. The inside loops run fully, every time the outside loop goes round once.",
+    "py": "for s in range(2):\n    for i in range(3):\n        right()",
+    "ocr": "for s = 1 to 2\n    for i = 1 to 3\n        right()\n    next i\nnext s"
+   }
+  },
+  {
+   "id": "w1",
+   "tier": "while",
+   "name": "Any length",
+   "goal": "Each wire is a different length. Your program must work on all 3 boards.",
+   "boards": [
+    [
+     "B..G"
+    ],
+    [
+     "B.....G"
+    ],
+    [
+     "B........G"
+    ]
+   ],
+   "par": 2,
+   "cmds": [
+    "right",
+    "while"
+   ],
+   "hints": [
+    "Keep going right while the way right is open."
+   ],
+   "learn": {
+    "say": "A while loop keeps repeating as long as its question is true. A for loop can't help here, because every board is a different length.",
+    "py": "while can_move(\"right\"):\n    right()",
+    "ocr": "while can_move(\"right\")\n    right()\nendwhile"
+   }
+  },
+  {
+   "id": "w2",
+   "tier": "while",
+   "name": "Down, then along",
+   "goal": "Go down as far as you can, then right as far as you can. Works on all 3 boards.",
+   "boards": [
+    [
+     "B   ",
+     ".   ",
+     "...G"
+    ],
+    [
+     "B     ",
+     ".     ",
+     ".     ",
+     ".     ",
+     ".....G"
+    ],
+    [
+     "B  ",
+     "..G"
+    ]
+   ],
+   "par": 4,
+   "cmds": [
+    "down",
+    "right",
+    "while"
+   ],
+   "hints": [
+    "Use two while loops, one after the other.",
+    "First: while the way down is open, go down. Then the same for right."
+   ]
+  },
+  {
+   "id": "w3",
+   "tier": "while",
+   "name": "Stop at the CPU",
+   "goal": "The wire carries on past the CPU. Stop when you reach it. Works on all 3 boards.",
+   "boards": [
+    [
+     "B..G..."
+    ],
+    [
+     "B.....G."
+    ],
+    [
+     "BG....."
+    ]
+   ],
+   "par": 2,
+   "cmds": [
+    "right",
+    "while",
+    "at_goal"
+   ],
+   "hints": [
+    "Repeat while the packet is not at the CPU yet."
+   ],
+   "learn": {
+    "say": "at_goal() is true when the packet is on the CPU. Repeat while it is not at the CPU yet.",
+    "py": "while not at_goal():\n    right()",
+    "ocr": "while NOT at_goal()\n    right()\nendwhile"
+   }
+  },
+  {
+   "id": "w4",
+   "tier": "while",
+   "name": "Step down when blocked",
+   "goal": "Go right. When something blocks the way, step down. Works on all 3 boards.",
+   "boards": [
+    [
+     "B.#",
+     " ..#",
+     "  ...G"
+    ],
+    [
+     "B...#",
+     "   ...G"
+    ],
+    [
+     "B#",
+     ".#",
+     "..#",
+     " ..G"
+    ]
+   ],
+   "par": 5,
+   "cmds": [
+    "right",
+    "down",
+    "while",
+    "if",
+    "at_goal"
+   ],
+   "hints": [
+    "Loop until the packet reaches the CPU.",
+    "Inside the loop: if the way right is open, go right. Else go down."
+   ],
+   "learn": {
+    "say": "Put an if inside a while loop to make a choice on every step."
+   }
+  },
+  {
+   "id": "w5",
+   "tier": "while",
+   "name": "Dodge the malware",
+   "goal": "Go right. When malware or a firewall is ahead, step up. Works on both boards.",
+   "boards": [
+    [
+     " ...G",
+     "B.x  "
+    ],
+    [
+     "  ...G",
+     "B..x  "
+    ]
+   ],
+   "par": 5,
+   "cmds": [
+    "right",
+    "up",
+    "while",
+    "if",
+    "at_goal"
+   ],
+   "hints": [
+    "Same idea as the last level, but step up instead of down."
+   ]
+  },
+  {
+   "id": "w6",
+   "tier": "while",
+   "name": "Round the edge",
+   "goal": "Go right, then down, then left, as far as you can each time. Works on both boards.",
+   "boards": [
+    [
+     "B...",
+     "   .",
+     "G..."
+    ],
+    [
+     "B.....",
+     "     .",
+     "     .",
+     "G....."
+    ]
+   ],
+   "par": 6,
+   "cmds": [
+    "right",
+    "down",
+    "left",
+    "while"
+   ],
+   "hints": [
+    "Three while loops, one for each direction."
+   ]
+  },
+  {
+   "id": "w7",
+   "tier": "while",
+   "name": "Follow the colours",
+   "goal": "Green means go right, blue means go down, red means go up. Works on all 3 boards.",
+   "boards": [
+    {
+     "rows": [
+      "ggb  ",
+      "  gb ",
+      "   gG"
+     ],
+     "bot": [
+      0,
+      0
+     ]
+    },
+    {
+     "rows": [
+      "    gG",
+      "ggbgr ",
+      "  gr  "
+     ],
+     "bot": [
+      0,
+      1
+     ]
+    },
+    {
+     "rows": [
+      "gggb ",
+      "   gG"
+     ],
+     "bot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "par": 8,
+   "cmds": [
+    "right",
+    "down",
+    "up",
+    "while",
+    "if",
+    "colour",
+    "at_goal"
+   ],
+   "hints": [
+    "Loop until the CPU. Inside, check the colour.",
+    "Three choices: green, else if blue, else (it must be red)."
+   ],
+   "learn": {
+    "say": "colour() tells you the colour of the square the packet is on. Each colour also has its own shape: green circle, blue square, red triangle.",
+    "py": "if colour() == \"green\":\n    right()",
+    "ocr": "if colour() == \"green\" then\n    right()\nendif"
+   }
+  },
+  {
+   "id": "e1",
+   "tier": "extra",
+   "name": "Read the sign",
+   "goal": "The packet starts on a sign. The number says how far right the CPU is. Works on all 3 boards.",
+   "boards": [
+    {
+     "rows": [
+      "3..G...."
+     ],
+     "bot": [
+      0,
+      0
+     ]
+    },
+    {
+     "rows": [
+      "5....G.."
+     ],
+     "bot": [
+      0,
+      0
+     ]
+    },
+    {
+     "rows": [
+      "2.G....."
+     ],
+     "bot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "par": 3,
+   "cmds": [
+    "right",
+    "for",
+    "read_sign",
+    "var"
+   ],
+   "hints": [
+    "The wire keeps going past the CPU, so you need to stop in the right place.",
+    "Store read_sign() in a variable, then loop that many times."
+   ],
+   "learn": {
+    "say": "A variable stores a value so you can use it later. read_sign() gives the number on the packet's square. This level needs the Python or OCR view.",
+    "py": "n = read_sign()\nfor i in range(n):\n    right()",
+    "ocr": "n = read_sign()\nfor i = 1 to n\n    right()\nnext i"
+   },
+   "ban": [
+    "at_goal"
+   ]
+  },
+  {
+   "id": "e2",
+   "tier": "extra",
+   "name": "Count the steps",
+   "goal": "Move to the end of the wire and print how many squares the packet moved. Works on all 3 boards.",
+   "boards": [
+    [
+     "B...."
+    ],
+    [
+     "B......."
+    ],
+    [
+     "B.."
+    ]
+   ],
+   "par": 5,
+   "cmds": [
+    "right",
+    "while",
+    "can_move",
+    "var",
+    "print"
+   ],
+   "hints": [
+    "Start a counter at 0 before the loop.",
+    "Each time the packet moves right, add 1 to the counter. After the loop, print it."
+   ],
+   "learn": {
+    "say": "A counter is a variable that goes up by 1 each time round a loop. print() shows a value.",
+    "py": "steps = 0\nsteps = steps + 1\nprint(steps)",
+    "ocr": "steps = 0\nsteps = steps + 1\nprint(steps)"
+   },
+   "out": [
+    "4",
+    "7",
+    "2"
+   ]
+  },
+  {
+   "id": "e3",
+   "tier": "extra",
+   "name": "Make a hop",
+   "goal": "Make your own hop command to jump the firewalls, and collect the bits on top.",
+   "boards": [
+    [
+     " .c. .c..c.",
+     "B.#...#..#G"
+    ]
+   ],
+   "par": 12,
+   "cmds": [
+    "up",
+    "down",
+    "right",
+    "def"
+   ],
+   "hints": [
+    "A hop over one firewall is up, right, right, down.",
+    "Make hop once at the top. Then: right, hop, right, right, hop, right, hop."
+   ],
+   "learn": {
+    "say": "You can make your own command. Write the steps once, then use it as many times as you like.",
+    "py_say": "def makes a new command (a function). Indent the steps inside it.",
+    "ocr_say": "procedure makes a new command. endprocedure marks the end.",
+    "py": "def hop():\n    up()\n    right()\n\nhop()",
+    "ocr": "procedure hop()\n    up()\n    right()\nendprocedure\n\nhop()"
+   }
+  },
+  {
+   "id": "e4",
+   "tier": "extra",
+   "name": "Spiral",
+   "goal": "Spiral in to the CPU. Make a command that takes a direction and a number of squares.",
+   "boards": [
+    [
+     "B..c...",
+     "      .",
+     "..c.. .",
+     ".   . .",
+     ". G.. c",
+     ".     .",
+     "...c..."
+    ]
+   ],
+   "par": 10,
+   "cmds": [
+    "move",
+    "def",
+    "for"
+   ],
+   "hints": [
+    "The spiral goes right 6, down 6, left 6, up 4, right 4, down 2, left 2.",
+    "Make walk(d, n) with a loop that does move(d) n times. Then use walk 7 times."
+   ],
+   "learn": {
+    "say": "Commands can take inputs (parameters). move(\"right\") is another way to write right().",
+    "py": "def walk(d, n):\n    for i in range(n):\n        move(d)\n\nwalk(\"right\", 3)",
+    "ocr": "procedure walk(d, n)\n    for i = 1 to n\n        move(d)\n    next i\nendprocedure\n\nwalk(\"right\", 3)"
+   }
+  }
+ ]
 }

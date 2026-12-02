@@ -35,15 +35,15 @@ for (const lv of L.levels) {
     r.results.forEach((x, i) => assert.ok(x.ok, `${lv.id} ${lang} board ${i + 1}: ${x.msg}`));
     assert.ok(r.lines <= lv.par, `${lv.id} ${lang}: ${r.lines} lines, par ${lv.par}`);
     // the code shown in "New idea" must at least read without errors
-    if (lv.learn[lang]) assert.ok(!CB.compile(lv.learn[lang], lang).error, `${lv.id} ${lang} learn code: ${JSON.stringify(CB.compile(lv.learn[lang], lang).error)}`);
+    if (lv.learn && lv.learn[lang]) assert.ok(!CB.compile(lv.learn[lang], lang).error, `${lv.id} ${lang} learn code: ${JSON.stringify(CB.compile(lv.learn[lang], lang).error)}`);
   }
 }
 // a fixed-length answer must fail on the other boards
-const i1 = L.levels.find((l) => l.id === "i1");
+const i1 = L.levels.find((l) => l.id === "w1");
 assert.deepEqual(play(i1, "for i in range(3):\n    right()", "py").results.map((x) => x.ok), [true, false, false]);
 // a wall bump stops the run
-const b3 = L.levels.find((l) => l.id === "b3");
-assert.match(play(b3, "down()", "py").results[0].msg, /wall/);
+const b3 = L.levels.find((l) => l.id === "m8");
+assert.match(play(b3, "down()", "py").results[0].msg, /firewall/);
 // friendly errors
 const err = (src, lang = "py") => CB.compile(src, lang).error.msg;
 assert.match(err("rigth()"), /Did you mean right\(\)/);

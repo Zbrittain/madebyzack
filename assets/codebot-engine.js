@@ -269,7 +269,7 @@
     }
     if (k >= hd.length) fail(L.no, "The brackets after the name need closing with ).");
     var name = hd[0].v;
-    if (COMMANDS[name]) fail(L.no, name + " is already one of Byte's commands. Choose a different name.");
+    if (COMMANDS[name]) fail(L.no, name + " is already one of the built-in commands. Choose a different name.");
     return { k: "def", line: L.no, name: name, params: params, body: getBody() };
   }
 
@@ -389,14 +389,32 @@
   // ---- compile ----------------------------------------------------------------------------------
   var CLOSERS = /^(endif|endwhile|next|endprocedure|endfunction|do)$/i;
   // Lines that count towards the stars: not blank, not comments, and not lines that only close a block in OCR.
+  // Each instruction counts once: if / elif / else headers, loops and commands. "pass", an empty else
+  // and lines that only close a block (OCR next, endif ...) don't count, so both languages score the same.
   function countLines(src, lang) {
-    var n = 0;
+    var lines;
+    try { lines = splitLines(src, lang); } catch (e) { return null; }
     try {
-      splitLines(src, lang).forEach(function (L) {
-        if (lang === "ocr" && L.toks[0].t === "name" && CLOSERS.test(L.toks[0].v) && (L.toks.length === 1 || /^next$/i.test(L.toks[0].v))) return;
-        n++;
-      });
-    } catch (e) { return null; }
+      var prog = lang === "py" ? parsePy(lines) : parseOcr(lines);
+      return countStmts(prog);
+    } catch (e) {   // code that doesn't read yet: count the lines roughly
+      return lines.filter(function (L) { return !(L.toks[0].t === "name" && (CLOSERS.test(L.toks[0].v) && (L.toks.length === 1 || /^next$/i.test(L.toks[0].v)) || L.toks[0].v === "pass")); }).length;
+    }
+  }
+  function countStmts(list) {
+    var n = 0;
+    list.forEach(function (s) {
+      switch (s.k) {
+        case "pass": break;
+        case "if":
+          s.branches.forEach(function (b) { n += 1 + countStmts(b.body); });
+          if (s.els && countStmts(s.els.body)) n += 1 + countStmts(s.els.body);
+          break;
+        case "for": case "while": case "def": n += 1 + countStmts(s.body); break;
+        case "until": n += 1 + countStmts(s.body); break;
+        default: n++;
+      }
+    });
     return n;
   }
 
@@ -464,7 +482,7 @@
     this.chipCount = Object.keys(this.chips).length;
   }
   World.prototype.at = function (x, y) { return x < 0 || y < 0 || x >= this.w || y >= this.h ? " " : this.cells[y * this.w + x]; };
-  World.prototype.open = function (x, y) { var c = this.at(x, y); return c !== " " && c !== "#"; };
+  World.prototype.open = function (x, y) { var c = this.at(x, y); return c !== " " && c !== "#" && c !== "x"; };   // x = malware
   World.prototype.chipsLeft = function () { return Object.keys(this.chips).length; };
 
   // ---- running --------------------------------------------------------------------------------
@@ -489,7 +507,7 @@
       if (++lines > MAX_LINES) throw new Stop("Your code ran for a very long time, so I stopped it. Is there a loop that never ends?", "loop");
       // lots of lines with Byte standing still usually means a loop that will never finish
       if (world.moves !== lastMoves) { lastMoves = world.moves; idle = 0; }
-      else if (++idle > MAX_IDLE) throw new Stop("Byte stood still while your code kept running, so I stopped it. Is there a loop that never ends? Check what makes the loop stop.", "loop");
+      else if (++idle > MAX_IDLE) throw new Stop("The packet stood still while your code kept running, so I stopped it. Is there a loop that never ends? Check what makes the loop stop.", "loop");
       yield { k: "line", line: line };
     }
     function get(fr, name, line) {
@@ -597,10 +615,11 @@
     }
     function* step(dir, line) {
       var d = DIRS[dir], b = world.bot, nx = b.x + d[0], ny = b.y + d[1];
-      if (++world.moves > MAX_MOVES) throw new Stop("Byte has moved a very long way, so I stopped. Is there a loop that never ends?", "loop");
+      if (++world.moves > MAX_MOVES) throw new Stop("The packet has moved a very long way, so I stopped. Is there a loop that never ends?", "loop");
       if (!world.open(nx, ny)) {
         yield { k: "bump", dir: dir, wall: world.at(nx, ny) === "#", line: line };
-        throw new Stop(world.at(nx, ny) === "#" ? "Bump! Byte hit a wall going " + dir + " on line " + line + "." : "Whoa! Byte nearly rolled off the edge going " + dir + " on line " + line + ".", "bump");
+        if (world.at(nx, ny) === "x") throw new Stop("Danger! The packet ran into malware going " + dir + " on line " + line + ".", "bump");
+        throw new Stop(world.at(nx, ny) === "#" ? "Bump! The packet hit a firewall going " + dir + " on line " + line + "." : "Whoa! The packet nearly fell off the circuit going " + dir + " on line " + line + ".", "bump");
       }
       b.x = nx; b.y = ny;
       var key = nx + "," + ny, got = !!world.chips[key];
@@ -706,14 +725,14 @@
     var want = level.out ? level.out[bi] : null;
     if (world.chipsLeft()) {
       var n = world.chipsLeft();
-      return { ok: false, msg: "Byte missed " + n + " chip" + (n === 1 ? "" : "s") + ". Collect every chip." };
+      return { ok: false, msg: "The packet missed " + n + " bit" + (n === 1 ? "" : "s") + ". Collect every bit." };
     }
     if (want != null) {
       var got = world.out.length ? world.out[world.out.length - 1] : null;
-      if (got === null) return { ok: false, msg: "Byte needs to print the answer. Use print()." };
-      if (String(got).trim() !== String(want)) return { ok: false, msg: "Byte printed " + got + ", but the answer here is " + want + "." };
+      if (got === null) return { ok: false, msg: "The packet needs to print the answer. Use print()." };
+      if (String(got).trim() !== String(want)) return { ok: false, msg: "The packet printed " + got + ", but the answer here is " + want + "." };
     }
-    if (world.goal && !(world.bot.x === world.goal.x && world.bot.y === world.goal.y)) return { ok: false, msg: "The code finished, but Byte isn't on the charger yet." };
+    if (world.goal && !(world.bot.x === world.goal.x && world.bot.y === world.goal.y)) return { ok: false, msg: "The code finished, but the packet hasn't reached the CPU yet." };
     return { ok: true };
   }
 
