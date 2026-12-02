@@ -70,3 +70,18 @@ assert.equal(out("function dbl(n)\n    return n * 2\nendfunction\nprint(dbl(4))"
 assert.equal(CB.countLines("for i = 1 to 3\n  right()\nnext i\n// note\n", "ocr"), 2);
 assert.equal(CB.stars(3, 3), 3); assert.equal(CB.stars(5, 3), 2); assert.equal(CB.stars(9, 3), 1);
 console.log("Code Bot: " + L.levels.length + " levels pass in Python and OCR");
+// Every model answer survives being turned into the other language and back, and still solves its level
+for (const lv of L.levels) {
+  for (const [a, b] of [["py", "ocr"], ["ocr", "py"]]) {
+    const other = CB.translate(S[lv.id][a], a, b);
+    assert.ok(other, lv.id + " " + a + " to " + b);
+    const r = play(lv, other, b);
+    assert.ok(!r.error, `${lv.id} ${a}>${b}: ${r.error && r.error.msg}\n${other}`);
+    r.results.forEach((x, i) => assert.ok(x.ok, `${lv.id} ${a}>${b} board ${i + 1}: ${x.msg}\n${other}`));
+    assert.equal(CB.translate(other, b, a) !== null, true);
+  }
+}
+assert.equal(CB.translate("for i in range(3):\n    right()", "py", "ocr"), "for i = 1 to 3\n    right()\nnext i");
+assert.equal(CB.translate("for i = 1 to 3\n  right()\nnext i", "ocr", "py"), "for i in range(3):\n    right()");
+assert.equal(CB.translate("for i in range(n):\n    print(i)", "py", "ocr"), "for i = 0 to n - 1\n    print(i)\nnext i");
+console.log("Code Bot: Python and OCR convert both ways");

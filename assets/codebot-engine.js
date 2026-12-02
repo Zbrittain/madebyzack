@@ -746,7 +746,118 @@
     return out;
   }
 
-  var CB = { compile: compile, run: run, World: World, check: check, stars: stars, countLines: countLines, colourLine: colourLine, show: show, Stop: Stop, CBError: CBError, COMMANDS: COMMANDS };
+
+  // ---- printing a program back out as Python or OCR (so the same program can be shown either way) ----------
+  var PREC = { or: 1, and: 2, not: 3, "==": 4, "!=": 4, "<": 4, "<=": 4, ">": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, div: 6, mod: 6, neg: 7, "**": 8 };
+  function pexpr(e, lang, outer) {
+    var s, p;
+    switch (e.k) {
+      case "val":
+        if (typeof e.v === "string") return '"' + e.v + '"';
+        if (e.v === true || e.v === false) return lang === "py" ? (e.v ? "True" : "False") : String(e.v);
+        if (e.v === null) return lang === "py" ? "None" : "null";
+        return String(e.v);
+      case "var": return e.name;
+      case "call": return e.name + "(" + e.args.map(function (a) { return pexpr(a, lang, 0); }).join(", ") + ")";
+      case "not": p = PREC.not; s = (lang === "py" ? "not " : "NOT ") + pexpr(e.a, lang, p); break;
+      case "neg": p = PREC.neg; s = "-" + pexpr(e.a, lang, p); break;
+      case "bin": {
+        p = PREC[e.op];
+        var op = lang === "py" ? ({ mod: "%", div: "//" }[e.op] || e.op) : ({ and: "AND", or: "OR", mod: "MOD", div: "DIV", "**": "^" }[e.op] || e.op);
+        var right = e.op === "**";
+        s = pexpr(e.a, lang, right ? p + 1 : p) + " " + op + " " + pexpr(e.b, lang, right ? p : p + 1);
+        break;
+      }
+      default: return "?";
+    }
+    return p < (outer || 0) ? "(" + s + ")" : s;
+  }
+  function uses(node, name) {
+    if (!node || typeof node !== "object") return false;
+    if (Array.isArray(node)) return node.some(function (n) { return uses(n, name); });
+    if (node.k === "var" && node.name === name) return true;
+    return Object.keys(node).some(function (k) { return k !== "k" && uses(node[k], name); });
+  }
+  function lit(e) { return e && e.k === "val" && typeof e.v === "number" ? e.v : null; }
+  function plus(e, n, lang) {   // e + n, tidied when e is a number
+    var v = lit(e);
+    if (v !== null) return String(v + n);
+    return pexpr(e, lang, 5) + (n < 0 ? " - " + (-n) : " + " + n);
+  }
+  function printProg(prog, lang) {
+    var out = [];
+    function line(ind, t) { out.push(new Array(ind + 1).join("    ") + t); }
+    function body(list, ind) {
+      var real = list.filter(function (s) { return s.k !== "pass"; });
+      if (!real.length) { if (lang === "py") line(ind, "pass"); return; }
+      real.forEach(function (s) { st(s, ind); });
+    }
+    function st(s, ind) {
+      var E = function (e) { return pexpr(e, lang, 0); };
+      switch (s.k) {
+        case "cmd": line(ind, E(s.e)); break;
+        case "set": line(ind, s.name + " " + s.op + " " + E(s.e)); break;
+        case "pass": line(ind, "pass"); break;
+        case "break": line(ind, "break"); break;
+        case "ret": line(ind, "return" + (s.e ? " " + E(s.e) : "")); break;
+        case "if":
+          s.branches.forEach(function (b, i) {
+            line(ind, lang === "py" ? (i ? "elif " : "if ") + E(b.cond) + ":" : (i ? "elseif " : "if ") + E(b.cond) + " then");
+            body(b.body, ind + 1);
+          });
+          if (s.els) { line(ind, lang === "py" ? "else:" : "else"); body(s.els.body, ind + 1); }
+          if (lang === "ocr") line(ind, "endif");
+          break;
+        case "while":
+          line(ind, lang === "py" ? "while " + E(s.cond) + ":" : "while " + E(s.cond));
+          body(s.body, ind + 1);
+          if (lang === "ocr") line(ind, "endwhile");
+          break;
+        case "until":
+          if (lang === "ocr") { line(ind, "do"); body(s.body, ind + 1); line(ind, "until " + E(s.cond)); }
+          else { line(ind, "while True:"); body(s.body, ind + 1); line(ind + 1, "if " + E(s.cond) + ":"); line(ind + 2, "break"); }
+          break;
+        case "for": {
+          var used = uses(s.body, s.v), a = lit(s.from), stp = s.step ? E(s.step) : null;
+          if (lang === "py") {
+            var end = s.incl ? plus(s.to, 1, lang) : E(s.to), range;
+            if (s.incl && !used && !stp && a === 1) range = E(s.to);
+            else if (!stp && a === 0) range = end;
+            else range = E(s.from) + ", " + end + (stp ? ", " + stp : "");
+            line(ind, "for " + s.v + " in range(" + range + "):");
+          } else {
+            var from, to;
+            if (s.incl) { from = E(s.from); to = E(s.to); }
+            else if (!used && !stp && a === 0) { from = "1"; to = E(s.to); }
+            else { from = E(s.from); to = plus(s.to, -1, lang); }
+            line(ind, "for " + s.v + " = " + from + " to " + to + (stp ? " step " + stp : ""));
+          }
+          body(s.body, ind + 1);
+          if (lang === "ocr") line(ind, "next " + s.v);
+          break;
+        }
+        case "def": {
+          var returns = (function has(n) { if (!n || typeof n !== "object") return false; if (Array.isArray(n)) return n.some(has); if (n.k === "ret" && n.e) return true; return Object.keys(n).some(function (k) { return k !== "k" && has(n[k]); }); })(s.body);
+          var kw = lang === "py" ? "def" : returns ? "function" : "procedure";
+          line(ind, kw + " " + s.name + "(" + s.params.join(", ") + ")" + (lang === "py" ? ":" : ""));
+          body(s.body, ind + 1);
+          if (lang === "ocr") line(ind, "end" + kw);
+          break;
+        }
+      }
+    }
+    prog.forEach(function (s) { st(s, 0); });
+    return out.join("\n");
+  }
+  // Turn code written in one language into the other (null if it can't be read)
+  function translate(src, from, to) {
+    if (from === to) return src;
+    var c = compile(src, from);
+    if (c.error) return null;
+    return printProg(c.prog, to);
+  }
+
+  var CB = { printProg: printProg, translate: translate, compile: compile, run: run, World: World, check: check, stars: stars, countLines: countLines, colourLine: colourLine, show: show, Stop: Stop, CBError: CBError, COMMANDS: COMMANDS };
   if (typeof module !== "undefined" && module.exports) module.exports = CB;
   else root.CodeBot = CB;
 })(this);
