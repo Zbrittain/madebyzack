@@ -532,7 +532,7 @@
     // cards with icons like the topic pages. Open a card to tick its sub topics one by one, or press
     // "All". Picks from both sections are listed at the top, with how many questions they give.
     // New games should use topicsCard() and mountTopics() so the picker stays the same everywhere.
-    var tpOpen = {}, tpCounts = {};   // counts: tpCounts.q (questions) and tpCounts.w (Pixel Pictures words)
+    var tpCounts = {};   // counts: tpCounts.q (questions) and tpCounts.w (Pixel Pictures words)
     function topicsCard() { return '<div class="gcard tp-wrap"><p class="g-lbl">1. Topics</p><div id="tpick"></div></div>'; }
     function tpIco(k, cls) { var d = (CFG.ico || {})[k]; return d ? '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>" : ""; }
     var TICK = '<svg class="tp-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -554,15 +554,16 @@
         return '<button type="button" class="tp-row" data-sub="' + esc(code) + '" aria-pressed="' + has(code) + '">' +
           '<span class="tp-box">' + TICK + "</span>" + (ico ? tpIco(ico, "tp-si") : "") + '<span class="tp-rname">' + label + "</span>" +
           '<span class="tp-n tabnum" data-n="' + esc(code) + '">' + cnt(code) + "</span></button>"; };
+      // Every topic card is always open: its ticks show straight away, no dropdowns
       var card = function (key, ico, title, codes, rows, what) {
-        var on = codes.filter(has).length, all = codes.length && on === codes.length, open = !!tpOpen[key];
+        var on = codes.filter(has).length, all = codes.length && on === codes.length;
         return '<section class="tp-card' + (on ? " tp-some" : "") + '"><div class="tp-head">' +
-          '<button type="button" class="tp-open" data-open="' + esc(key) + '" aria-expanded="' + open + '">' +
+          '<div class="tp-open">' +
           '<span class="tp-ib">' + tpIco(ico) + '</span><span class="tp-name"><b>' + title + '</b><span class="gm g-small">' +
-          (on ? on + " of " + codes.length + " picked" : what) + "</span></span>" + tpIco("chev", "tp-chev") + "</button>" +
+          (on ? on + " of " + codes.length + " picked" : what) + "</span></span></div>" +
           '<button type="button" class="tp-all" data-many="' + esc(codes.join(" ")) + '" aria-pressed="' + all + '" aria-label="All of ' + title + '">' +
           '<span class="tp-box">' + TICK + "</span>All</button></div>" +
-          (open ? '<div class="tp-body">' + rows + "</div>" : "") + "</section>"; };
+          '<div class="tp-body">' + rows + "</div></section>"; };
       var label = function (c) { var s = CFG.subs[c] || {}; return /^Y/.test(c) ? esc(c.split(".")[0].replace("Y", "Year ") + ": " + (s.name || c)) : esc(c + " " + (s.short || s.name || "")); };
       var order = []; TOPICS.forEach(function (t) { order = order.concat(t.subs); });
       var picked = setup.subs.filter(function (c) { return order.indexOf(c) >= 0; }).sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
@@ -581,36 +582,42 @@
         (picked.length ? '<p><span><b>' + picked.length + (picked.length === 1 ? " sub topic" : " sub topics") + " picked</b>" + (tpCounts[kind] ? ", " + total + word : "") + "</span>" +
           '<button type="button" class="gbtn g-ghost g-small" id="tpclear">Clear</button></p>' +
           '<div class="tp-picked">' + chips() + "</div>"
-          : '<p class="gm">Nothing picked yet. Open a topic below and tick what you want to cover.</p>') + "</div>";
+          : '<p class="gm">Nothing picked yet. Tick what you want to cover below.</p>') + "</div>";
       if (ks.length) html += '<div class="tp-tabs" role="tablist" aria-label="Course">' +
         [["gcse", "GCSE (J277)", inGc], ["ks3", "KS3 (Years 7 to 9)", inKs]].map(function (t) {
           return '<button type="button" role="tab" class="tp-tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] +
             (t[2] ? ' <span class="tp-badge tabnum">' + t[2] + "</span>" : "") + "</button>"; }).join("") + "</div>";
       if (tab === "gcse") html += '<div class="tp-list">' + gc.map(function (t) {
         return card(t.code, t.code, esc(t.code + " " + t.name), t.subs, t.subs.map(function (c) { return row(c, c, label(c)); }).join(""), t.subs.length + (t.subs.length === 1 ? " sub topic" : " sub topics")); }).join("") + "</div>";
-      else html += '<div class="tp-years"><span class="gm g-small">Whole year:</span>' + ks.map(function (t) {
-          var all = t.subs.length && t.subs.every(has);
-          return '<button type="button" class="tp-all" data-many="' + esc(t.subs.join(" ")) + '" aria-pressed="' + all + '"><span class="tp-box">' + TICK + "</span>" + esc(t.name) + "</button>"; }).join("") + "</div>" +
-        '<div class="tp-list">' + krows.map(function (r) {
-          return card("ks3." + r.n, "ks3." + r.n, esc(r.name), r.cells.map(function (x) { return x.code; }),
-            r.cells.map(function (x) { return row(x.code, "", esc(x.yr)); }).join(""), r.cells.map(function (x) { return x.yr.replace("Year ", ""); }).join(", ").replace(/, (\w+)$/, " and $1").replace(/^/, "Year ")); }).join("") + "</div>";
+      else {
+        // KS3 as one table: a row per topic, a column per year. The column heads tick a whole year, "All" ticks a whole topic.
+        var box = function (attr, v, on, text, aria) {
+          return '<button type="button" class="tp-cell" ' + attr + '="' + esc(v) + '" aria-pressed="' + on + '"' + (aria ? ' aria-label="' + aria + '"' : "") + '>' +
+            '<span class="tp-box">' + TICK + "</span>" + (text ? '<span class="tp-ct">' + text + "</span>" : "") + "</button>"; };
+        html += '<div class="tp-ktab" role="group" aria-label="KS3 topics by year"><div class="tp-kr tp-kh"><span class="gm g-small">Tick a whole year, or single topics</span>' +
+          ks.map(function (t) { return box("data-many", t.subs.join(" "), t.subs.length && t.subs.every(has), esc(t.name), "All of " + esc(t.name)); }).join("") +
+          '<span class="tp-kall gm g-small">All years</span></div>' +
+          krows.map(function (r) {
+            var codes = r.cells.map(function (x) { return x.code; }), on = codes.filter(has).length;
+            return '<div class="tp-kr' + (on ? " tp-some" : "") + '"><span class="tp-kname"><span class="tp-ib">' + tpIco("ks3." + r.n) + "</span><b>" + esc(r.name) + "</b></span>" +
+              r.cells.map(function (x) { return box("data-sub", x.code, has(x.code), '<span class="tp-n tabnum" data-n="' + esc(x.code) + '">' + cnt(x.code) + "</span>", esc(x.yr + ": " + r.name)); }).join("") +
+              box("data-many", codes.join(" "), on === codes.length, "", "All years of " + esc(r.name)) + "</div>"; }).join("") + "</div>";
+      }
       el.innerHTML = html;
       function redraw(focus) {
         put("mbz-host-setup", setup); mountTopics(TOPICS, isDraw, changed); changed();
         var f = focus && el.querySelector(focus); if (f) f.focus();
       }
       var sel = function (attr, v) { return "[" + attr + '="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]'; };
-      el.querySelectorAll(".tp-row[data-sub],.tp-picked [data-sub]").forEach(function (b) { b.onclick = function () {
+      el.querySelectorAll(".tp-row[data-sub],.tp-cell[data-sub],.tp-picked [data-sub]").forEach(function (b) { b.onclick = function () {
         var c = b.getAttribute("data-sub"), i = setup.subs.indexOf(c), inList = !!b.closest(".tp-picked");
         if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(c);
-        redraw(inList ? "#tpclear" : ".tp-row" + sel("data-sub", c)); }; });
+        redraw(inList ? "#tpclear" : sel("data-sub", c)); }; });
       el.querySelectorAll("[data-many]").forEach(function (b) { b.onclick = function () {
         var v = b.getAttribute("data-many"), cs = v.split(" "), all = cs.every(has);
         setup.subs = setup.subs.filter(function (c) { return cs.indexOf(c) < 0; });
         if (!all) setup.subs = setup.subs.concat(cs);
         redraw(sel("data-many", v)); }; });
-      el.querySelectorAll("[data-open]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-open"); tpOpen[k] = !tpOpen[k]; redraw(sel("data-open", k)); }; });
       el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { setup.tab = b.getAttribute("data-tab"); redraw(sel("data-tab", setup.tab)); }; });
       var cl = el.querySelector("#tpclear"); if (cl) cl.onclick = function () { setup.subs = []; redraw(".tp-tab[aria-selected=true]"); };
       // Question (or word) counts arrive once the bank has loaded

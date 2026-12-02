@@ -276,24 +276,19 @@ main.playwide{max-width:1200px}
 .game .tp-tab[aria-selected="true"]{background:var(--g-hi);color:var(--g-hi-ink)}
 .game .tp-badge{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--g-fg);color:var(--g-bg);font-size:.8rem;line-height:1.6}
 .game .tp-years{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.game .tp-list{display:flex;flex-direction:column;gap:8px}
+.game .tp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;align-items:start}
 .game .tp-card{border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg);overflow:hidden}
 .game .tp-card.tp-some{border-color:var(--g-hi)}
 .game .tp-head{display:flex;align-items:stretch}
-.game .tp-open{font:inherit;flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:0;color:var(--g-fg);padding:10px 12px;cursor:pointer;min-height:56px}
-.game .tp-open:hover{background:var(--g-bg2)}
+.game .tp-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:var(--g-fg);padding:10px 12px;min-height:56px}
 .game .tp-ib{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--g-bg2);color:var(--g-hi);border:2px solid var(--g-line)}
 .game .tp-ib .ico{width:22px;height:22px}
 .game .tp-name{display:flex;flex-direction:column;min-width:0}
 .game .tp-name b{font-weight:600;line-height:1.25}
-.game .tp-chev{margin-left:auto;width:20px;height:20px;transition:transform .15s}
-.game .tp-open[aria-expanded="true"] .tp-chev{transform:rotate(180deg)}
 .game .tp-all{font:inherit;font-weight:600;display:flex;align-items:center;gap:8px;border:0;border-left:2px solid var(--g-line);background:transparent;color:var(--g-fg);padding:0 14px;cursor:pointer;min-height:44px}
 .game .tp-years .tp-all{border:2px solid var(--g-line);border-radius:999px;padding:4px 14px 4px 8px}
 .game .tp-all:hover,.game .tp-row:hover{background:var(--g-bg2)}
 .game .tp-body{display:flex;flex-direction:column;border-top:2px solid var(--g-line);padding:6px}
-.game .tp-row{font:inherit;display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:transparent;border:0;border-radius:10px;color:var(--g-fg);padding:8px 10px;cursor:pointer;min-height:48px}
-.game .tp-row[aria-pressed="true"]{background:color-mix(in srgb,var(--g-hi) 16%,transparent)}
 .game .tp-rname{flex:1;min-width:0}
 .game .tp-n{color:var(--g-muted);font-size:.85rem;white-space:nowrap}
 .game .tp-si{width:20px;height:20px;color:var(--g-muted)}
@@ -301,6 +296,19 @@ main.playwide{max-width:1200px}
 .game .tp-tick{width:18px;height:18px;fill:none;stroke:var(--g-hi-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .game [aria-pressed="true"]>.tp-box{background:var(--g-hi);border-color:var(--g-hi)}
 .game [aria-pressed="true"]>.tp-box .tp-tick{opacity:1}
+.game .tp-ktab{display:flex;flex-direction:column;gap:6px}
+.game .tp-kr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(64px,88px)) 56px;align-items:center;gap:4px;border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg);padding:4px 4px 4px 8px}
+.game .tp-kr.tp-some{border-color:var(--g-hi)}
+.game .tp-kh{border:0;background:transparent;padding-top:0;padding-bottom:0}
+.game .tp-kall{text-align:center;line-height:1.1}
+.game .tp-kname{display:flex;align-items:center;gap:10px;min-width:0}
+.game .tp-kname b{font-weight:600;line-height:1.25}
+.game .tp-kname .tp-ib{width:34px;height:34px}
+.game .tp-cell{font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:10px;background:transparent;color:var(--g-fg);padding:6px 2px;cursor:pointer;min-height:48px}
+.game .tp-cell:hover{background:var(--g-bg2)}
+.game .tp-kr .tp-cell[aria-pressed="true"]{background:color-mix(in srgb,var(--g-hi) 16%,transparent)}
+.game .tp-ct{font-size:.85rem;line-height:1.1;text-align:center}
+@media (max-width:520px){.game .tp-kr{grid-template-columns:minmax(0,1fr) repeat(3,40px) 40px;gap:2px;padding-left:8px}.game .tp-kh>.gm:first-child{visibility:hidden}.game .tp-kname .tp-ib,.game .tp-cell .tp-n{display:none}.game .tp-kname b{font-size:.9rem;overflow-wrap:anywhere}.game .tp-ct,.game .tp-kall{font-size:.75rem}}
 @media (max-width:520px){.game .tp-all{padding:0 10px}.game .tp-ib{width:34px;height:34px}.game .tp-tab{font-size:.9rem}}
 /* Cloud Climb energy: a number and a bar, amber when low, red when empty, plus a warning over the game */
 .game .c-energy{display:inline-flex;align-items:center;gap:10px;color:var(--g-hi)}
