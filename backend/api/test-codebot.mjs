@@ -59,7 +59,8 @@ assert.match(err("def hop():\n    up()", "ocr"), /procedure/);
 assert.match(err("right(3)"), /doesn't take anything/);
 // a loop that never ends is stopped
 const loop = play(i1, "while True:\n    pass", "py");
-assert.match(loop.results[0].msg, /long time/);
+assert.match(loop.results[0].msg, /never ends/);
+assert.match(play(i1, "while True:\n    print(\"help\")", "py").results[0].msg, /printed a lot/);
 // OCR do ... until, MOD, DIV and str()
 const out = (src, lang) => { const w = new CB.World(["B"]); const g = CB.run(CB.compile(src, lang).prog, w, lang); for (let r = g.next(); !r.done; r = g.next()); return w.out.join("|"); };
 assert.equal(out("x = 0\ndo\n    x = x + 3\nuntil x > 10\nprint(x MOD 4, x DIV 4)", "ocr"), "0 3");
