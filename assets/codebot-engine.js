@@ -269,7 +269,7 @@
     }
     if (k >= hd.length) fail(L.no, "The brackets after the name need closing with ).");
     var name = hd[0].v;
-    if (COMMANDS[name]) fail(L.no, name + " is already one of Byte's commands. Choose a different name.");
+    if (COMMANDS[name]) fail(L.no, name + " is already one of the built-in commands. Choose a different name.");
     return { k: "def", line: L.no, name: name, params: params, body: getBody() };
   }
 
@@ -389,14 +389,32 @@
   // ---- compile ----------------------------------------------------------------------------------
   var CLOSERS = /^(endif|endwhile|next|endprocedure|endfunction|do)$/i;
   // Lines that count towards the stars: not blank, not comments, and not lines that only close a block in OCR.
+  // Each instruction counts once: if / elif / else headers, loops and commands. "pass", an empty else
+  // and lines that only close a block (OCR next, endif ...) don't count, so both languages score the same.
   function countLines(src, lang) {
-    var n = 0;
+    var lines;
+    try { lines = splitLines(src, lang); } catch (e) { return null; }
     try {
-      splitLines(src, lang).forEach(function (L) {
-        if (lang === "ocr" && L.toks[0].t === "name" && CLOSERS.test(L.toks[0].v) && (L.toks.length === 1 || /^next$/i.test(L.toks[0].v))) return;
-        n++;
-      });
-    } catch (e) { return null; }
+      var prog = lang === "py" ? parsePy(lines) : parseOcr(lines);
+      return countStmts(prog);
+    } catch (e) {   // code that doesn't read yet: count the lines roughly
+      return lines.filter(function (L) { return !(L.toks[0].t === "name" && (CLOSERS.test(L.toks[0].v) && (L.toks.length === 1 || /^next$/i.test(L.toks[0].v)) || L.toks[0].v === "pass")); }).length;
+    }
+  }
+  function countStmts(list) {
+    var n = 0;
+    list.forEach(function (s) {
+      switch (s.k) {
+        case "pass": break;
+        case "if":
+          s.branches.forEach(function (b) { n += 1 + countStmts(b.body); });
+          if (s.els && countStmts(s.els.body)) n += 1 + countStmts(s.els.body);
+          break;
+        case "for": case "while": case "def": n += 1 + countStmts(s.body); break;
+        case "until": n += 1 + countStmts(s.body); break;
+        default: n++;
+      }
+    });
     return n;
   }
 
@@ -464,7 +482,7 @@
     this.chipCount = Object.keys(this.chips).length;
   }
   World.prototype.at = function (x, y) { return x < 0 || y < 0 || x >= this.w || y >= this.h ? " " : this.cells[y * this.w + x]; };
-  World.prototype.open = function (x, y) { var c = this.at(x, y); return c !== " " && c !== "#"; };
+  World.prototype.open = function (x, y) { var c = this.at(x, y); return c !== " " && c !== "#" && c !== "x"; };   // x = malware
   World.prototype.chipsLeft = function () { return Object.keys(this.chips).length; };
 
   // ---- running --------------------------------------------------------------------------------
@@ -489,7 +507,7 @@
       if (++lines > MAX_LINES) throw new Stop("Your code ran for a very long time, so I stopped it. Is there a loop that never ends?", "loop");
       // lots of lines with Byte standing still usually means a loop that will never finish
       if (world.moves !== lastMoves) { lastMoves = world.moves; idle = 0; }
-      else if (++idle > MAX_IDLE) throw new Stop("Byte stood still while your code kept running, so I stopped it. Is there a loop that never ends? Check what makes the loop stop.", "loop");
+      else if (++idle > MAX_IDLE) throw new Stop("The packet stood still while your code kept running, so I stopped it. Is there a loop that never ends? Check what makes the loop stop.", "loop");
       yield { k: "line", line: line };
     }
     function get(fr, name, line) {
@@ -597,10 +615,11 @@
     }
     function* step(dir, line) {
       var d = DIRS[dir], b = world.bot, nx = b.x + d[0], ny = b.y + d[1];
-      if (++world.moves > MAX_MOVES) throw new Stop("Byte has moved a very long way, so I stopped. Is there a loop that never ends?", "loop");
+      if (++world.moves > MAX_MOVES) throw new Stop("The packet has moved a very long way, so I stopped. Is there a loop that never ends?", "loop");
       if (!world.open(nx, ny)) {
         yield { k: "bump", dir: dir, wall: world.at(nx, ny) === "#", line: line };
-        throw new Stop(world.at(nx, ny) === "#" ? "Bump! Byte hit a wall going " + dir + " on line " + line + "." : "Whoa! Byte nearly rolled off the edge going " + dir + " on line " + line + ".", "bump");
+        if (world.at(nx, ny) === "x") throw new Stop("Danger! The packet ran into malware going " + dir + " on line " + line + ".", "bump");
+        throw new Stop(world.at(nx, ny) === "#" ? "Bump! The packet hit a firewall going " + dir + " on line " + line + "." : "Whoa! The packet nearly fell off the circuit going " + dir + " on line " + line + ".", "bump");
       }
       b.x = nx; b.y = ny;
       var key = nx + "," + ny, got = !!world.chips[key];
@@ -706,14 +725,14 @@
     var want = level.out ? level.out[bi] : null;
     if (world.chipsLeft()) {
       var n = world.chipsLeft();
-      return { ok: false, msg: "Byte missed " + n + " chip" + (n === 1 ? "" : "s") + ". Collect every chip." };
+      return { ok: false, msg: "The packet missed " + n + " bit" + (n === 1 ? "" : "s") + ". Collect every bit." };
     }
     if (want != null) {
       var got = world.out.length ? world.out[world.out.length - 1] : null;
-      if (got === null) return { ok: false, msg: "Byte needs to print the answer. Use print()." };
-      if (String(got).trim() !== String(want)) return { ok: false, msg: "Byte printed " + got + ", but the answer here is " + want + "." };
+      if (got === null) return { ok: false, msg: "The packet needs to print the answer. Use print()." };
+      if (String(got).trim() !== String(want)) return { ok: false, msg: "The packet printed " + got + ", but the answer here is " + want + "." };
     }
-    if (world.goal && !(world.bot.x === world.goal.x && world.bot.y === world.goal.y)) return { ok: false, msg: "The code finished, but Byte isn't on the charger yet." };
+    if (world.goal && !(world.bot.x === world.goal.x && world.bot.y === world.goal.y)) return { ok: false, msg: "The code finished, but the packet hasn't reached the CPU yet." };
     return { ok: true };
   }
 
@@ -746,7 +765,118 @@
     return out;
   }
 
-  var CB = { compile: compile, run: run, World: World, check: check, stars: stars, countLines: countLines, colourLine: colourLine, show: show, Stop: Stop, CBError: CBError, COMMANDS: COMMANDS };
+
+  // ---- printing a program back out as Python or OCR (so the same program can be shown either way) ----------
+  var PREC = { or: 1, and: 2, not: 3, "==": 4, "!=": 4, "<": 4, "<=": 4, ">": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, div: 6, mod: 6, neg: 7, "**": 8 };
+  function pexpr(e, lang, outer) {
+    var s, p;
+    switch (e.k) {
+      case "val":
+        if (typeof e.v === "string") return '"' + e.v + '"';
+        if (e.v === true || e.v === false) return lang === "py" ? (e.v ? "True" : "False") : String(e.v);
+        if (e.v === null) return lang === "py" ? "None" : "null";
+        return String(e.v);
+      case "var": return e.name;
+      case "call": return e.name + "(" + e.args.map(function (a) { return pexpr(a, lang, 0); }).join(", ") + ")";
+      case "not": p = PREC.not; s = (lang === "py" ? "not " : "NOT ") + pexpr(e.a, lang, p); break;
+      case "neg": p = PREC.neg; s = "-" + pexpr(e.a, lang, p); break;
+      case "bin": {
+        p = PREC[e.op];
+        var op = lang === "py" ? ({ mod: "%", div: "//" }[e.op] || e.op) : ({ and: "AND", or: "OR", mod: "MOD", div: "DIV", "**": "^" }[e.op] || e.op);
+        var right = e.op === "**";
+        s = pexpr(e.a, lang, right ? p + 1 : p) + " " + op + " " + pexpr(e.b, lang, right ? p : p + 1);
+        break;
+      }
+      default: return "?";
+    }
+    return p < (outer || 0) ? "(" + s + ")" : s;
+  }
+  function uses(node, name) {
+    if (!node || typeof node !== "object") return false;
+    if (Array.isArray(node)) return node.some(function (n) { return uses(n, name); });
+    if (node.k === "var" && node.name === name) return true;
+    return Object.keys(node).some(function (k) { return k !== "k" && uses(node[k], name); });
+  }
+  function lit(e) { return e && e.k === "val" && typeof e.v === "number" ? e.v : null; }
+  function plus(e, n, lang) {   // e + n, tidied when e is a number
+    var v = lit(e);
+    if (v !== null) return String(v + n);
+    return pexpr(e, lang, 5) + (n < 0 ? " - " + (-n) : " + " + n);
+  }
+  function printProg(prog, lang) {
+    var out = [];
+    function line(ind, t) { out.push(new Array(ind + 1).join("    ") + t); }
+    function body(list, ind) {
+      var real = list.filter(function (s) { return s.k !== "pass"; });
+      if (!real.length) { if (lang === "py") line(ind, "pass"); return; }
+      real.forEach(function (s) { st(s, ind); });
+    }
+    function st(s, ind) {
+      var E = function (e) { return pexpr(e, lang, 0); };
+      switch (s.k) {
+        case "cmd": line(ind, E(s.e)); break;
+        case "set": line(ind, s.name + " " + s.op + " " + E(s.e)); break;
+        case "pass": line(ind, "pass"); break;
+        case "break": line(ind, "break"); break;
+        case "ret": line(ind, "return" + (s.e ? " " + E(s.e) : "")); break;
+        case "if":
+          s.branches.forEach(function (b, i) {
+            line(ind, lang === "py" ? (i ? "elif " : "if ") + E(b.cond) + ":" : (i ? "elseif " : "if ") + E(b.cond) + " then");
+            body(b.body, ind + 1);
+          });
+          if (s.els) { line(ind, lang === "py" ? "else:" : "else"); body(s.els.body, ind + 1); }
+          if (lang === "ocr") line(ind, "endif");
+          break;
+        case "while":
+          line(ind, lang === "py" ? "while " + E(s.cond) + ":" : "while " + E(s.cond));
+          body(s.body, ind + 1);
+          if (lang === "ocr") line(ind, "endwhile");
+          break;
+        case "until":
+          if (lang === "ocr") { line(ind, "do"); body(s.body, ind + 1); line(ind, "until " + E(s.cond)); }
+          else { line(ind, "while True:"); body(s.body, ind + 1); line(ind + 1, "if " + E(s.cond) + ":"); line(ind + 2, "break"); }
+          break;
+        case "for": {
+          var used = uses(s.body, s.v), a = lit(s.from), stp = s.step ? E(s.step) : null;
+          if (lang === "py") {
+            var end = s.incl ? plus(s.to, 1, lang) : E(s.to), range;
+            if (s.incl && !used && !stp && a === 1) range = E(s.to);
+            else if (!stp && a === 0) range = end;
+            else range = E(s.from) + ", " + end + (stp ? ", " + stp : "");
+            line(ind, "for " + s.v + " in range(" + range + "):");
+          } else {
+            var from, to;
+            if (s.incl) { from = E(s.from); to = E(s.to); }
+            else if (!used && !stp && a === 0) { from = "1"; to = E(s.to); }
+            else { from = E(s.from); to = plus(s.to, -1, lang); }
+            line(ind, "for " + s.v + " = " + from + " to " + to + (stp ? " step " + stp : ""));
+          }
+          body(s.body, ind + 1);
+          if (lang === "ocr") line(ind, "next " + s.v);
+          break;
+        }
+        case "def": {
+          var returns = (function has(n) { if (!n || typeof n !== "object") return false; if (Array.isArray(n)) return n.some(has); if (n.k === "ret" && n.e) return true; return Object.keys(n).some(function (k) { return k !== "k" && has(n[k]); }); })(s.body);
+          var kw = lang === "py" ? "def" : returns ? "function" : "procedure";
+          line(ind, kw + " " + s.name + "(" + s.params.join(", ") + ")" + (lang === "py" ? ":" : ""));
+          body(s.body, ind + 1);
+          if (lang === "ocr") line(ind, "end" + kw);
+          break;
+        }
+      }
+    }
+    prog.forEach(function (s) { st(s, 0); });
+    return out.join("\n");
+  }
+  // Turn code written in one language into the other (null if it can't be read)
+  function translate(src, from, to) {
+    if (from === to) return src;
+    var c = compile(src, from);
+    if (c.error) return null;
+    return printProg(c.prog, to);
+  }
+
+  var CB = { printProg: printProg, translate: translate, compile: compile, run: run, World: World, check: check, stars: stars, countLines: countLines, colourLine: colourLine, show: show, Stop: Stop, CBError: CBError, COMMANDS: COMMANDS };
   if (typeof module !== "undefined" && module.exports) module.exports = CB;
   else root.CodeBot = CB;
 })(this);

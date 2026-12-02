@@ -900,8 +900,8 @@ def build_codebot():
     backend/api/test-codebot.mjs checks every level can be solved in Python and in OCR Exam Reference Language."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
     data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    head = f'\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
-    body = f"""<div id="cb" class="cb"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
+    head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
+    body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Play", "/play/"), ("Code Bot", None)], nav="play", head=head, main_cls="playwide",
                                   desc="Code Bot: type Python or OCR Exam Reference Language to guide a robot through coding puzzles, from beginner to advanced."))
