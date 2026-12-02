@@ -1,0 +1,90 @@
+// Local test for Data Fishing: node backend/api/test-fish.mjs  (no AWS needed)
+import assert from "node:assert/strict";
+process.env.TEACHER_EMAILS = "zack@school.org";
+const api = await import("./index.mjs");
+const { memoryGames } = await import("./games.mjs");
+const { START_ENERGY, ZONES, FISH, UNLOCKS, NICE, gear, roll } = await import("./fish.mjs");
+
+let now = 1_000_000_000_000; Date.now = () => now;
+const keys = api.deriveKeys("test-secret");
+const users = new Map([["T", { uid: "T", nick: "Logic Owl 11", role: "teacher" }]]);
+for (let i = 0; i < 3; i++) users.set("S" + i, { uid: "S" + i, nick: "Pixel Fox " + (20 + i) });
+const handler = api.makeHandler({
+  keys: async () => keys, fetchJson: async () => ({ keys: [] }),
+  db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) },
+  games: memoryGames(),
+});
+const call = async (who, path, body) => {
+  const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + api.makeSession(keys, who) } });
+  return { status: r.statusCode, ...JSON.parse(r.body) };
+};
+const Q = Array.from({ length: 12 }, (_, i) => ({ q: "Question " + i, a: ["A", "B", "C", "D"], c: i % 4, why: "Because " + i, t: "1.1.1" }));
+
+// Fish sizes: nice sizes (1, 2, 4 ... 512 of a unit) inside each fish's range, and the ranges overlap (a clownfish and a pufferfish can both be 64 GB)
+for (let i = 0; i < 3000; i++) {
+  const z = i % 3, r = roll(z, i % 3), f = FISH[r.f];
+  assert.ok(r.size >= f[3] && r.size <= f[4], f[1] + " size in range");
+  assert.ok(NICE.includes(r.size), "a nice size like 64 GB");
+}
+assert.equal(FISH[6][4], FISH[7][4], "clownfish and pufferfish both reach 64 GB");
+assert.equal(gear(0).zone, 0); assert.equal(gear(ZONES[1].need).zone, 1); assert.equal(gear(1e15).zone, 2);
+assert.ok(UNLOCKS.every((u, i) => i === 0 || u.need >= UNLOCKS[i - 1].need), "unlocks in order");
+
+let r = await call("T", "/game/create", { mode: "fish", questions: Q, settings: { minutes: 5, energy: 999 } });
+assert.equal(r.status, 200);
+r = await call("T", "/game/create", { mode: "fish", questions: Q, settings: { minutes: 5, energy: 30 } });
+const code = r.code;
+for (let i = 0; i < 2; i++) await call("S" + i, "/game/join", { code });
+let st = await call("S0", "/game/state", { code });
+assert.equal(st.mode, "fish"); assert.equal(st.settings.energy, 30); assert.equal(st.settings.theme, "fish");
+assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 0 })).error, "too_late");
+await call("T", "/game/next", { code });
+
+st = await call("S0", "/game/state", { code });
+assert.equal(st.me.energy, START_ENERGY); assert.equal(st.me.gear.bag, 64000); assert.equal(st.others.length, 1);
+async function answer(who, right) {
+  const s = await call(who, "/game/state", { code });
+  const qi = Q.findIndex((q) => q.q === s.q.q), c = Q[qi].c;
+  return call(who, "/game/answer", { code, n: s.n, choice: right ? c : (c + 1) % 4 });
+}
+r = await answer("S0", true); assert.equal(r.right, true); assert.equal(r.got, 30); assert.equal(r.earned, START_ENERGY + 30);
+r = await answer("S0", false); assert.equal(r.got, 0);
+
+// Casting: the server picks the fish, uses energy, and won't cast twice for one press or in a locked zone
+assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 1 })).error, "locked");
+r = await call("S0", "/game/cast", { code, n: 0, zone: 0, x: 300 });
+assert.equal(r.ok, true); assert.ok(FISH[r.f]); assert.equal(r.energy, START_ENERGY + 30 - ZONES[0].cost); assert.equal(r.casts, 1);
+assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 0 })).error, "already_cast");
+let casts = 1, energy = r.energy;
+while (energy >= ZONES[0].cost) { r = await call("S0", "/game/cast", { code, n: casts, zone: 0 }); assert.equal(r.ok, true); casts++; energy = r.energy;
+  assert.ok(r.bag <= 64000, "never more in the bag than fits"); }
+assert.equal((await call("S0", "/game/cast", { code, n: casts, zone: 0 })).error, "no_energy");
+st = await call("S0", "/game/state", { code });
+assert.equal(st.me.casts, casts); assert.ok(Object.keys(st.me.book).length >= 1); assert.equal(st.me.x, 300);
+const inBag = st.me.bag, soldBefore = st.me.sold;
+r = await call("S0", "/game/sell", { code, x: 20 });
+assert.equal(r.sold, inBag); assert.equal(r.total, soldBefore + inBag);
+st = await call("S0", "/game/state", { code });
+assert.equal(st.me.bag, 0); assert.equal(st.me.x, 20);
+
+// The teacher sees everyone, most data first, and the boats
+let h = await call("T", "/game/state", { code });
+assert.equal(h.top.length, 2); assert.ok(h.top[0].sold >= h.top[1].sold); assert.equal(h.boats.length, 2);
+// Other pupils never see the answer
+const s1 = await call("S1", "/game/state", { code });
+assert.equal(s1.q.c, undefined);
+
+now += 5 * 60000 + 4000;
+assert.equal((await call("S1", "/game/cast", { code, n: 0, zone: 0 })).error, "too_late");
+st = await call("S0", "/game/state", { code });
+assert.equal(st.phase, "done"); assert.equal(st.rank, st.me.sold > 0 ? 1 : st.rank); assert.equal(st.review.length, 1);
+h = await call("T", "/game/state", { code });
+assert.equal(h.perQ.reduce((a, q) => a + q.answered, 0), 2);
+// Guests can play Data Fishing (no sign-in needed)
+{
+  const g = JSON.parse((await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/guest", body: "{}", headers: {} })).body);
+  const made = await call("T", "/game/create", { mode: "fish", questions: Q, settings: {} });
+  const j = await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/join", body: JSON.stringify({ code: made.code }), headers: { authorization: "Bearer " + g.token } });
+  assert.equal(j.statusCode, 200);
+}
+console.log("Data Fishing tests passed");

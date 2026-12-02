@@ -305,6 +305,42 @@ main.playwide{max-width:1200px}
 .game .c-play{position:relative}
 .game .c-empty{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 24px);background:var(--g-bad);color:#2a0606;border-radius:14px;padding:10px 16px;font-size:1.05rem;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .game .c-empty[hidden]{display:none}
+/* Data Fishing: sea colours, the catch card over the game, the fish book and the class board's sea */
+.game[data-g="fish"]{--g-bg:#0b2a44;--g-bg2:#113a5c;--g-fg:#eef8ff;--g-muted:#a9c8e0;--g-line:#24557d;--g-hi:#4fd1ff;--g-hi-ink:#04243a;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a}
+.game .f-cv{background:#29c5d6}
+.game .f-card{position:absolute;left:50%;top:clamp(70px,22%,140px);transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);
+  background:var(--g-bg);border:3px solid var(--g-hi);border-radius:18px;padding:10px 16px 10px 8px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:f-pop .35s ease-out}
+.game .f-card[hidden]{display:none}
+.game .f-card img{width:96px;height:72px;flex:0 0 auto}
+.game .f-card>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.game .f-card .f-size{font-size:clamp(1.4rem,3.4vw,2rem);color:var(--g-hi)}
+.game .f-card .f-tier{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.game .f-card.f-t3{border-color:#c79bff}.game .f-card.f-t4{border-color:#ff5fd2}.game .f-card.f-t5{border-color:#ffd166;box-shadow:0 0 0 6px rgba(255,209,102,.35),0 10px 30px rgba(0,0,0,.4)}
+.game .f-card.f-lost{border-color:var(--g-warn)}.game .f-card.f-lost .f-size{color:var(--g-warn)}
+@keyframes f-pop{from{transform:translate(-50%,10px) scale(.9);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.game .f-card{animation:none}}
+.game .f-toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);z-index:3;background:var(--g-hi);color:var(--g-hi-ink);border-radius:14px;padding:10px 16px;font-size:1.05rem;width:max-content;max-width:calc(100% - 24px);text-align:center}
+.game .f-toast[hidden]{display:none}
+.game .f-bag{display:inline-flex;align-items:center;gap:8px}
+.game .f-bagbar{width:60px;height:10px;color:var(--g-hi)}
+.game .c-play .g-row .gbtn svg{width:20px;height:20px}
+.game .f-book{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.game .f-page{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--g-bg);border:2px solid var(--g-line);border-radius:12px;padding:6px}
+.game .f-page img{width:90px;height:68px}
+.game .f-page.f-unknown{opacity:.75}
+.game .f-unlocks{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.game .f-unlocks li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--g-line);border-radius:12px}
+.game .f-unlocks li svg{width:16px;height:16px;vertical-align:-2px;margin-right:4px}
+.game .f-unlocks li.f-got{border-color:var(--g-hi)}
+.game .f-news{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.game .f-sea{position:relative;min-height:300px;height:100%;border-radius:16px;overflow:hidden;border:3px solid var(--g-line);background:linear-gradient(#8fd3ff 0 22%,transparent 22%)}
+.game .f-zone{position:absolute;top:22%;bottom:0}
+.game .f-zone span,.game .f-dock span{position:absolute;bottom:8px;left:8px;font-weight:800;font-size:.85rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.game .f-dock{position:absolute;left:0;top:22%;bottom:0;width:5.67%;background:#8a5a2b}
+.game .f-dock span{transform:rotate(-90deg);transform-origin:left bottom;left:24px;bottom:12px}
+.game .f-who{position:absolute;top:calc(22% - 40px);transform:translateX(-50%);transition:left 1s ease}
+.game .f-who .av{width:34px;height:34px;display:block;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.game .f-who .av svg{width:100%;height:100%;display:block}
 /* Code Bot link card on /play/ and /play/host/ */
 .cbcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--k-flash);border-radius:16px;padding:14px 16px;margin:0 0 18px;color:var(--fg);text-decoration:none}
 .cbcard:hover{border-color:var(--k-flash)}
