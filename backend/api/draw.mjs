@@ -224,6 +224,7 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
 }
 
 // What each person sees. Only the drawer (and the teacher, behind a button) sees the word while drawing.
+// Pupils who have guessed it aren't sent the word either, so it can't be copied from their screen.
 export function drawView(meta, players, { isHost, pid, pieces, since }) {
   const r = meta.qi, t = Date.now();
   const rows = drawScore(meta, players);
@@ -250,7 +251,6 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     out.pieces = pieces || []; out.since = since || 0;
     if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.canPass = meta.passed !== r; }
     if (isHost && meta.phase === "draw") out.word = term.w;
-    if (out.myGot !== undefined) out.word = term.w;
     if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); }
   }
   if (isHost || meta.settings.board || meta.phase === "done") {

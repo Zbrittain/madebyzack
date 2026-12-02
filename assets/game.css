@@ -145,7 +145,7 @@ main.playwide{max-width:1200px}
 .game .g-ready{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1.3rem,3vw,2.2rem);font-weight:700;color:#26303b;background:rgba(255,255,255,.8);border-radius:14px;text-align:center;padding:12px}
 .game .g-ready[hidden]{display:none}
 .game .g-tools{display:flex;flex-direction:column;gap:12px}
-.game .g-tools.g-off .g-swatches,.game .g-tools.g-off .g-sizes,.game .g-tools.g-off #wipe{opacity:.35;pointer-events:none}
+.game .g-tools.g-off .g-pal,.game .g-tools.g-off .g-penrow,.game .g-tools.g-off .g-sizes,.game .g-tools.g-off #wipe{opacity:.35;pointer-events:none}
 .game .g-swatches,.game .g-sizes{display:flex;flex-wrap:wrap;gap:8px}
 .game .g-sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--g-line);background:var(--sw);cursor:pointer}
 .game .g-sw.g-rub{background:#fff repeating-linear-gradient(45deg,#fff 0 5px,#e7e7e7 5px 10px)}
@@ -154,9 +154,17 @@ main.playwide{max-width:1200px}
 .game .g-sz i{display:block;border-radius:50%;background:var(--g-fg);max-width:32px;max-height:32px}
 .game .g-drawtop{display:flex;flex-direction:column;gap:6px}
 .game .g-bigword{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;line-height:1.1;color:var(--g-hi)}
-.game .g-mask{display:flex;flex-wrap:wrap;gap:6px;font-size:clamp(1.4rem,3.4vw,2.3rem);font-weight:700}
-.game .g-mask span{min-width:1.1em;text-align:center;border-bottom:4px solid var(--g-fg);line-height:1.2}
-.game .g-mask span.sp{border:0;min-width:.6em}
+.game .g-mask{container-type:inline-size;margin:0;font-weight:700;overflow:hidden}
+.game .g-mask .g-mw{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:.2em;font-size:clamp(1.4rem,3.4vw,2.3rem);font-size:min(clamp(1.4rem,3.4vw,2.3rem),calc(100cqw / var(--w,10)))}
+.game .g-mask .g-mw span{flex:none;min-width:1.1em;text-align:center;border-bottom:.15em solid var(--g-fg);line-height:1.2}
+.game .g-mask .g-mw span.sp{border:0;min-width:.6em}
+.game .g-gotit{color:#1f7a45}
+.game .g-penrow{display:flex;align-items:center;gap:10px}
+.game .g-now{width:40px;height:40px;border-radius:10px;border:3px solid var(--g-line);flex:none}
+.game .g-pal{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;max-width:340px}
+.game .g-pal button{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:3px;background:var(--sw);cursor:pointer}
+.game .g-pal button[aria-pressed="true"]{outline:3px solid var(--g-fg);outline-offset:1px;box-shadow:0 0 0 5px #fff;position:relative;z-index:1}
+.game .g-pal button:focus-visible{outline:3px solid var(--g-hi);outline-offset:1px}
 .game .g-who-draws{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
 .game .g-got{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .game .g-got li.g-lbl{margin:0}

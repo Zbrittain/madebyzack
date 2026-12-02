@@ -74,7 +74,7 @@ r = await call(guessers[0], "/game/guess", { code, text: "printer" }); assert.eq
 now += READY_MS + 30000;   // half way through the drawing time
 r = await call(guessers[0], "/game/guess", { code, text: word.toUpperCase() }); assert.equal(r.right, true); assert.equal(r.points, 70);
 r = await call(guessers[0], "/game/guess", { code, text: word }); assert.equal(r.already, true);
-st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, word, "you see the word once you've got it"); assert.equal(st.me.points, 70);
+st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, undefined, "the word stays hidden once you have got it, so nobody nearby can copy it"); assert.equal(st.me.points, 70);
 st = await call(guessers[1], "/game/state", { code }); assert.equal(st.word, undefined); assert.equal(st.gotIt.length, 1);
 assert.equal(st.mask.replace(/[_ ]/g, "").length, word.length > 2 ? 1 : 0, "a letter hint at half time");
 st = await call(drawer, "/game/state", { code }); assert.equal(st.me.points, 25, "the drawer scores when someone gets it");
