@@ -411,7 +411,7 @@
         continue;
       }
       if (ev.k === "print") {
-        $("cbout").hidden = false; $("cboutp").textContent += ev.text + "\n";
+        $("cbout").hidden = false; $("cboutp").textContent += ev.text + "\n"; $("cboutp").scrollTop = 1e9;
         continue;
       }
     }

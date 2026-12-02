@@ -468,7 +468,7 @@
   World.prototype.chipsLeft = function () { return Object.keys(this.chips).length; };
 
   // ---- running --------------------------------------------------------------------------------
-  var MAX_LINES = 5000, MAX_MOVES = 400, MAX_DEPTH = 60;
+  var MAX_LINES = 1500, MAX_MOVES = 400, MAX_DEPTH = 60, MAX_IDLE = 150, MAX_PRINTS = 40;
   function Stop(msg, kind) { this.msg = msg; this.kind = kind; }
 
   function show(v, lang) {
@@ -482,11 +482,14 @@
   // Runs the program on a world. A generator: it yields {k:"line", line} before each line runs,
   // and {k:"move"|"bump"|"print"|"chip"} for things the screen should show.
   function* run(prog, world, lang) {
-    var funcs = {}, glob = {}, lines = 0, depth = 0;
+    var funcs = {}, glob = {}, lines = 0, depth = 0, idle = 0, lastMoves = 0;
     var frame0 = { vars: glob, local: false };
 
     function* L(line) {
       if (++lines > MAX_LINES) throw new Stop("Your code ran for a very long time, so I stopped it. Is there a loop that never ends?", "loop");
+      // lots of lines with Byte standing still usually means a loop that will never finish
+      if (world.moves !== lastMoves) { lastMoves = world.moves; idle = 0; }
+      else if (++idle > MAX_IDLE) throw new Stop("Byte stood still while your code kept running, so I stopped it. Is there a loop that never ends? Check what makes the loop stop.", "loop");
       yield { k: "line", line: line };
     }
     function get(fr, name, line) {
@@ -575,6 +578,7 @@
         case "read_sign": { var c = world.at(world.bot.x, world.bot.y); return /[0-9]/.test(c) ? +c : 0; }
         case "print": {
           var text = args.map(function (a) { return show(a, lang); }).join(" ");
+          if (world.out.length >= MAX_PRINTS) throw new Stop("Your code printed a lot of times, so I stopped it. Is print() inside a loop that never ends?", "loop");
           world.out.push(text);
           yield { k: "print", text: text, line: line };
           return null;

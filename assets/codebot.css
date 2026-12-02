@@ -133,7 +133,7 @@ main.playwide{max-width:1200px}
 .cb-note{font-size:.9em}
 .cb-out{background:#121417;color:#f2f2f2;border-radius:12px;padding:8px 12px;margin-bottom:10px}
 .cb-out b{color:#97aaad;font-size:.85em}
-.cb-out pre{margin:4px 0 0;font-family:var(--f-mono)}
+.cb-out pre{margin:4px 0 0;font-family:var(--f-mono);max-height:12em;overflow:auto}
 .cb-hints{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-bottom:12px}
 .cb-hint{background:var(--warn-soft);border-radius:12px;padding:10px 14px;width:100%;box-sizing:border-box}
 .cb-hint p{margin:4px 0 0}
