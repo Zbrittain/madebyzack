@@ -5,7 +5,24 @@
    or "C" to wipe the board. */
 (function () {
   var W = 800, HGT = 600;
-  var COLOURS = [["#1d1d1f", "Black"], ["#e63946", "Red"], ["#1d6fe0", "Blue"], ["#2a9d4b", "Green"], ["#f08c00", "Orange"], ["#8e44ad", "Purple"], ["#8b5a2b", "Brown"], ["#ffffff", "Rubber"]];
+  // 128 colours: 15 colour columns and a grey column, each from light (top) to dark (bottom).
+  // The rubber (white) comes last. A piece of drawing stores the colour's number in this list.
+  var HUES = [[0, "Red"], [20, "Orange red"], [35, "Orange"], [48, "Gold"], [58, "Yellow"], [80, "Lime"], [115, "Green"], [145, "Emerald"],
+    [170, "Teal"], [190, "Cyan"], [205, "Sky blue"], [222, "Blue"], [250, "Indigo"], [280, "Purple"], [320, "Pink"]];
+  var LIGHT = [88, 78, 67, 56, 46, 37, 28, 18];
+  function hex(h, sat, l) {
+    sat /= 100; l /= 100;
+    var a = sat * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); };
+    return "#" + f(0) + f(8) + f(4);
+  }
+  var COLOURS = [];
+  LIGHT.forEach(function (l, row) {
+    HUES.forEach(function (h) { COLOURS.push([hex(h[0], row < 2 ? 85 : 75, l), h[1] + ", shade " + (row + 1) + " of 8"]); });
+    var g = [96, 85, 72, 58, 44, 30, 16, 0][row];
+    COLOURS.push([hex(0, 0, g), g === 0 ? "Black" : "Grey, shade " + (row + 1) + " of 8"]);
+  });
+  var RUB = COLOURS.length, BLACK = RUB - 1;
+  COLOURS.push(["#ffffff", "Rubber"]);
   var SIZES = [3, 7, 16, 32];
   var PEN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>';
   var BIN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
@@ -68,9 +85,11 @@
     return t < s.roundStart ? null : Math.max(0, Math.ceil((s.endsAt - t) / 1000));
   }
   function readyIn(s) { return s.phase === "draw" ? Math.max(0, Math.ceil((s.roundStart - now(s)) / 1000)) : 0; }
+  // The blanks always stay on one line: --w is roughly how many letters wide it is, and the CSS shrinks the letters to fit
   function maskHTML(m) {
-    return '<p class="g-mask" aria-label="' + m.replace(/_/g, "blank ").replace(/ {2}/g, " gap ") + '">' + m.split("").map(function (c) {
-      return c === " " ? '<span class="sp"></span>' : "<span>" + (c === "_" ? "&nbsp;" : c) + "</span>"; }).join("") + "</p>";
+    var w = m.split("").reduce(function (n, c) { return n + (c === " " ? 0.9 : 1.35); }, 0);
+    return '<p class="g-mask" aria-label="' + m.replace(/_/g, "blank ").replace(/ {2}/g, " gap ") + '"><span class="g-mw" style="--w:' + w.toFixed(1) + '">' + m.split("").map(function (c) {
+      return c === " " ? '<span class="sp"></span>' : "<span>" + (c === "_" ? "&nbsp;" : c) + "</span>"; }).join("") + "</span></p>";
   }
   function gotList(H, s) {
     return (s.gotIt || []).map(function (p) { return '<li>' + H.nameHTML(p) + "</li>"; }).join("");
@@ -92,7 +111,7 @@
   // =====================================================================================
   // PUPIL
   // =====================================================================================
-  var pen = { c: 0, w: 1, down: false, cur: null, pending: [], seq: 0, sending: false };
+  var pen = { c: BLACK, w: 1, down: false, cur: null, pending: [], seq: 0, sending: false };
 
   function student(s, H) {
     cur.offset = s.offset || 0;
@@ -128,8 +147,10 @@
       '<div class="g-drawtop" id="dword"></div>' +
       '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "Your drawing") + "</div>" +
       '<div class="g-tools" role="toolbar" aria-label="Drawing tools">' +
-      '<div class="g-swatches">' + COLOURS.map(function (c, i) {
-        return '<button type="button" class="g-sw' + (i === 7 ? " g-rub" : "") + '" data-c="' + i + '" aria-label="' + c[1] + '" aria-pressed="' + (pen.c === i) + '" style="--sw:' + c[0] + '"></button>'; }).join("") + "</div>" +
+      '<div class="g-penrow"><span class="g-now" id="pnow" aria-hidden="true"></span>' +
+      '<button type="button" class="g-sw g-rub" data-c="' + RUB + '" aria-label="Rubber" aria-pressed="' + (pen.c === RUB) + '"></button><span class="gm g-small">Rubber</span></div>' +
+      '<div class="g-pal" role="group" aria-label="Colours">' + COLOURS.slice(0, RUB).map(function (c, i) {
+        return '<button type="button" data-c="' + i + '" aria-label="' + c[1] + '" aria-pressed="' + (pen.c === i) + '" style="--sw:' + c[0] + '"></button>'; }).join("") + "</div>" +
       '<div class="g-sizes">' + SIZES.map(function (w, i) {
         return '<button type="button" class="g-sz" data-w="' + i + '" aria-label="Size ' + (i + 1) + '" aria-pressed="' + (pen.w === i) + '"><i style="width:' + Math.min(32, w + 4) + "px;height:" + Math.min(32, w + 4) + 'px"></i></button>'; }).join("") + "</div>" +
       '<button type="button" class="gbtn g-ghost g-small" id="wipe">' + BIN + "Clear</button>" +
@@ -137,9 +158,24 @@
       '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div></div>');
     var cv = H.root.querySelector("#board");
     H.root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
-      pen.c = +b.getAttribute("data-c"); H.root.querySelectorAll("[data-c]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }; });
+      pen.c = +b.getAttribute("data-c"); H.root.querySelectorAll("[data-c]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setCursor(); }; });
     H.root.querySelectorAll("[data-w]").forEach(function (b) { b.onclick = function () {
-      pen.w = +b.getAttribute("data-w"); H.root.querySelectorAll("[data-w]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }; });
+      pen.w = +b.getAttribute("data-w"); H.root.querySelectorAll("[data-w]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setCursor(); }; });
+    // A big round cursor the size and colour of the pen, with a black and white ring so it shows on any colour
+    function setCursor() {
+      var now = H.root.querySelector("#pnow"); if (now) now.style.background = COLOURS[pen.c][0];
+      var r = cv.getBoundingClientRect(), scale = r.width ? r.width / W : 1;
+      var d = Math.max(12, Math.min(60, Math.round(SIZES[pen.w] * scale))), sz = d + 10, c = sz / 2;
+      var fill = pen.c === RUB ? "#ffffff" : COLOURS[pen.c][0];
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '">' +
+        '<circle cx="' + c + '" cy="' + c + '" r="' + (d / 2 + 2) + '" fill="none" stroke="#fff" stroke-width="4"/>' +
+        '<circle cx="' + c + '" cy="' + c + '" r="' + (d / 2 + 2) + '" fill="none" stroke="#000" stroke-width="2"/>' +
+        '<circle cx="' + c + '" cy="' + c + '" r="' + (d / 2) + '" fill="' + fill + '" fill-opacity="' + (pen.c === RUB ? ".7" : ".55") + '"/>' +
+        '<circle cx="' + c + '" cy="' + c + '" r="1.5" fill="#000"/></svg>';
+      cv.style.cursor = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") ' + Math.round(c) + " " + Math.round(c) + ", crosshair";
+    }
+    setCursor();
+    cv.addEventListener("pointerenter", setCursor);
     H.root.querySelector("#wipe").onclick = function () { cur.board.wipe(); endLine(); pen.pending.push("C"); };
     H.root.querySelector("#pass").onclick = function () {
       var b = this; b.disabled = true;
@@ -240,8 +276,9 @@
   function guesserUpdate(s, H) {
     var head = H.root.querySelector("#dhead"), html;
     if (s.phase === "draw") {
+      // Once you've got it the word stays hidden, so people sitting nearby can't copy it from your screen
       html = '<p class="g-who-draws">' + H.nameHTML(s.drawer) + " is drawing</p>" + (s.myGot !== undefined
-        ? '<p class="g-bigword">' + H.esc(s.word) + "</p>" : maskHTML(s.mask));
+        ? '<p class="g-bigword g-gotit">You got it! Keep it secret.</p>' : maskHTML(s.mask));
     } else html = revealHTML(s, H);
     if (head.getAttribute("data-h") !== html) { head.innerHTML = html; head.setAttribute("data-h", html); }
     // The guess box is only rebuilt when it needs to be, so typing isn't lost
@@ -249,7 +286,7 @@
     if (g.getAttribute("data-s") !== state) {
       g.setAttribute("data-s", state);
       if (s.phase !== "draw") g.innerHTML = '<p class="gm">' + (s.myGot !== undefined ? "You got it!" : "Next drawing in a few seconds.") + "</p>";
-      else if (s.myGot !== undefined) g.innerHTML = '<div class="g-fb g-ok" role="status"><b>You got it!</b>Wait for the others.</div>';
+      else if (s.myGot !== undefined) g.innerHTML = '<div class="g-fb g-ok" role="status"><b>You got it!</b>The word is hidden so nobody can copy it. Wait for the others.</div>';
       else {
         g.innerHTML = '<form id="gform" class="g-guess"><label for="gin" class="g-lbl">Your guess</label>' +
           '<div class="g-row"><input id="gin" autocomplete="off" maxlength="40" spellcheck="false"><button class="gbtn" type="submit">Guess</button></div>' +
@@ -261,7 +298,7 @@
           fb.last = Date.now();
           H.call("/game/guess", { code: H.poll.code, text: text }).then(function (r) {
             var out = g.querySelector("#gfb"); if (!out) return;
-            if (r.right) { out.textContent = "You got it! +" + (r.points || 0); out.className = "g-gfb g-ok"; H.refresh(); }
+            if (r.right) { out.textContent = "You got it! +" + (r.points || 0); out.className = "g-gfb g-ok"; inp.value = ""; H.refresh(); }
             else if (r.close) { out.textContent = "So close! “" + text + "” is nearly it."; out.className = "g-gfb g-warn"; inp.select(); }
             else if (r._status === 200) { out.textContent = "“" + text + "” isn't it. Keep guessing."; out.className = "g-gfb"; inp.value = ""; }
           });
