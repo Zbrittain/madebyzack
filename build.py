@@ -423,7 +423,7 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("gcse", "/gcse/", "Study", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions."),
        ("revise", "/revise/", "Revise", "pen", "Build your own set of exam questions. Coming soon.")]
 if HAS_GAMES:
-    NAV.append(("play", "/play/", "Play", "play", "Bug Hunt: play live with your class, or practise on your own."))
+    NAV.append(("play", "/play/", "Play", "play", "Quiz games with your class, and Code Bot coding puzzles to practise on your own."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
@@ -618,7 +618,7 @@ def build_home():
     feats = [("gcse", "/gcse/", "book", "Study", f"All {n_over} GCSE pages, in OCR order. Pictures, things to tap and sort, key words and key points.", "Start studying")]
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
-        feats.append(("play", "/play/", "play", "Play", "Quiz games. Bug Hunt: join your class's live game with a code, or practise on your own.", "Play"))
+        feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code. Code Bot: type real code to guide a robot through puzzles.", "Play"))
     feats.insert(2, ("revise", "/revise/", "pen", "Revise", "Build your own set of exam questions to revise from. Coming soon.", "Have a look"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
@@ -884,13 +884,27 @@ def build_games():
                       "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons()})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
-    student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>
+    codebot = f"""<a class="cbcard" href="/play/code-bot/"><span class="ib">{svg("code")}</span><span class="cbtxt"><b>Code Bot</b><span>Coding puzzles to play on your own. Type Python or OCR Reference Language to guide Byte the robot. Beginner to Advanced levels.</span></span><span class="gobtn">Play Code Bot</span></a>"""
+    student = f"""{codebot}<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>
 <p class="tzone">{TONLY}<a href="/play/host/">Host a game for your class</a></p>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
-    hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
+    hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{codebot.replace('class="cbcard"', 'class="cbcard cbafter"')}{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
                               main_cls="playwide", desc="Host a live quiz game for your class: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb or Data Fishing."))
+
+
+def build_codebot():
+    """Code Bot: solo coding puzzles at /play/code-bot/ (assets/codebot-engine.js + codebot.js).
+    Levels: content/games/codebot-levels.json. Model answers (codebot-solutions.json) stay off the site;
+    backend/api/test-codebot.mjs checks every level can be solved in Python and in OCR Exam Reference Language."""
+    lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
+    data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    head = f'\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
+    body = f"""<div id="cb" class="cb"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
+<script>window.MBZ_CODEBOT={data}</script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
+    write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Play", "/play/"), ("Code Bot", None)], nav="play", head=head, main_cls="playwide",
+                                  desc="Code Bot: type Python or OCR Exam Reference Language to guide a robot through coding puzzles, from beginner to advanced."))
 
 
 def build_redirects():
@@ -922,6 +936,7 @@ def main():
     build_privacy()
     build_search()
     build_games()
+    build_codebot()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
 

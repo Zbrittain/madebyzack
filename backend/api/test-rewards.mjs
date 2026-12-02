@@ -88,3 +88,15 @@ assert.deepEqual(r.opened, ["star"]); assert.ok(r.user.badges.includes("star"));
 const saved = [...store.values()].find((i) => i.nick === stuNick);
 assert.ok(!JSON.stringify(saved).includes("student1"));
 console.log("All rewards tests passed");
+
+// Code Bot stars: Brittcoins only for new stars, best stars kept
+{
+  const r = {};
+  assert.equal(R.award(r, { kind: "code", ref: "b1", stars: 2 }), 6);
+  assert.equal(R.award(r, { kind: "code", ref: "b1", stars: 1 }), 0);
+  assert.equal(R.award(r, { kind: "code", ref: "b1", stars: 3 }), 3);
+  assert.equal(r.code.b1, 3);
+  assert.throws(() => R.award(r, { kind: "code", ref: "x", stars: 3 }));
+  assert.deepEqual(R.profile(r).progress.code, { b1: 3 });
+  console.log("Code Bot stars OK");
+}
