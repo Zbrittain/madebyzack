@@ -3161,3 +3161,133 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
     if (/^\s*Play\s*$/.test(sp.textContent)) sp.textContent = "Host";
   });
 })();
+
+// Teachers: Present mode for exam questions. A gold "Present" button on the Exam practice section (and one on
+// each question) shows the questions one at a time, full screen, in big text for the projector. The hint and
+// mark scheme stay hidden until the teacher shows them. Keys: left/right (or space) to move, H hint, M mark scheme, Esc to close.
+(function () {
+  var u = null;
+  try { u = JSON.parse(localStorage.getItem("mbz-user") || "null"); } catch (e) {}
+  if (!u || u.role !== "teacher") return;
+  var sec = document.getElementById("exam-practice");
+  if (!sec) return;
+  var qs = Array.prototype.slice.call(sec.querySelectorAll(".eq"));
+  if (!qs.length) return;
+  var SCREEN = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>';
+  var CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
+  var KEY = '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M14 9l2 2"/>';
+  // the section heading each question sits under
+  var groups = qs.map(function (q) {
+    var el = q.previousElementSibling;
+    while (el && !el.classList.contains("eqg")) el = el.previousElementSibling;
+    return el ? el.textContent : "";
+  });
+
+  var bar = document.createElement("p");
+  bar.className = "tzone prbar";
+  bar.innerHTML = '<span class="tonly">' + mbzIcon(KEY) + 'Teacher only</span><span>Show these questions one at a time, full screen, for the class.</span>' +
+    '<button type="button" class="stepbtn main prgo">' + mbzIcon(SCREEN) + '<span>Present</span></button>';
+  var intro = sec.querySelector(":scope > p.muted") || sec.querySelector("h2");
+  intro.parentNode.insertBefore(bar, intro.nextSibling);
+  bar.querySelector(".prgo").addEventListener("click", function () { open(0); });
+  qs.forEach(function (q, i) {
+    var acts = q.querySelector(".eq-acts");
+    if (!acts) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "prone";
+    b.innerHTML = mbzIcon(SCREEN) + "<span>Present</span>";
+    b.setAttribute("aria-label", "Present question " + (i + 1) + " full screen");
+    b.addEventListener("click", function () { open(i); });
+    acts.appendChild(b);
+  });
+
+  var box = null, cur = 0, last = null;
+  function build() {
+    box = document.createElement("div");
+    box.className = "present";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Exam question, full screen");
+    box.innerHTML =
+      '<div class="pr-top"><span class="pr-grp"></span><span class="stepcount pr-count" aria-live="polite"></span>' +
+      '<button type="button" class="stepbtn pr-x" aria-label="Close">' + mbzIcon(CLOSE) + '<span>Close</span></button></div>' +
+      '<div class="pr-body"><div class="pr-head"><span class="pr-n"></span><span class="pr-m"></span></div>' +
+      '<div class="pr-q eq-q"></div><div class="pr-hint" hidden></div><div class="pr-ms" hidden></div></div>' +
+      '<div class="pr-bar">' +
+      '<button type="button" class="stepbtn pr-prev">' + mbzIcon(MBZ_LEFT) + '<span>Back</span></button>' +
+      '<button type="button" class="stepbtn pr-h" aria-pressed="false"><span>Show hint</span></button>' +
+      '<button type="button" class="stepbtn pr-s" aria-pressed="false"><span>Show mark scheme</span></button>' +
+      '<button type="button" class="stepbtn main pr-next"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + '</button></div>';
+    document.body.appendChild(box);
+    box.querySelector(".pr-x").addEventListener("click", close);
+    box.querySelector(".pr-prev").addEventListener("click", function () { go(cur - 1); });
+    box.querySelector(".pr-next").addEventListener("click", function () { go(cur + 1); });
+    box.querySelector(".pr-h").addEventListener("click", function () { toggle("h"); });
+    box.querySelector(".pr-s").addEventListener("click", function () { toggle("s"); });
+    document.addEventListener("keydown", function (ev) {
+      if (!box || box.hidden) return;
+      var k = ev.key;
+      if (k === "Escape") { if (!document.fullscreenElement) close(); return; }
+      if (k === "ArrowRight" || k === "PageDown" || (k === " " && !ev.target.closest("button"))) { ev.preventDefault(); go(cur + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); go(cur - 1); }
+      else if (k === "h" || k === "H") toggle("h");
+      else if (k === "m" || k === "M") toggle("s");
+    });
+    // Leaving full screen with the Esc key closes Present mode too
+    document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && box && !box.hidden && box.getAttribute("data-fs")) close(); });
+  }
+  function toggle(w) {
+    var panel = box.querySelector(w === "h" ? ".pr-hint" : ".pr-ms"), btn = box.querySelector(w === "h" ? ".pr-h" : ".pr-s");
+    if (btn.hidden) return;
+    panel.hidden = !panel.hidden;
+    btn.setAttribute("aria-pressed", panel.hidden ? "false" : "true");
+    btn.querySelector("span").textContent = (panel.hidden ? "Show " : "Hide ") + (w === "h" ? "hint" : "mark scheme");
+    if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
+  }
+  function fill(sel, src) {
+    var el = box.querySelector(sel);
+    el.innerHTML = "";
+    if (src) Array.prototype.forEach.call(src.childNodes, function (n) { if (n.nodeName !== "SUMMARY") el.appendChild(n.cloneNode(true)); });
+    return el;
+  }
+  function go(i) {
+    if (i < 0 || i >= qs.length) return;
+    cur = i;
+    var q = qs[i];
+    box.querySelector(".pr-grp").textContent = groups[i];
+    var c = box.querySelector(".pr-count");
+    c.textContent = "Question " + (i + 1) + " of " + qs.length;
+    box.querySelector(".pr-n").textContent = "Question " + (i + 1);
+    box.querySelector(".pr-m").textContent = (q.querySelector(".eq-m") || {}).textContent || "";
+    fill(".pr-q", q.querySelector(".eq-q"));
+    var hint = q.querySelector(".eq-hint .hintb"), ms = q.querySelector(".eq-ms");
+    fill(".pr-hint", hint).hidden = true;
+    fill(".pr-ms", ms).hidden = true;
+    var hb = box.querySelector(".pr-h"), sb = box.querySelector(".pr-s");
+    hb.hidden = !hint; hb.setAttribute("aria-pressed", "false"); hb.querySelector("span").textContent = "Show hint";
+    sb.hidden = !ms; sb.setAttribute("aria-pressed", "false"); sb.querySelector("span").textContent = "Show mark scheme";
+    box.querySelector(".pr-prev").disabled = i === 0;
+    box.querySelector(".pr-next").disabled = i === qs.length - 1;
+    box.querySelector(".pr-body").scrollTop = 0;
+    if (window.mbzStepMeter && !c.getAttribute("data-meter")) { c.setAttribute("data-meter", "1"); window.mbzStepMeter(c); }
+  }
+  function open(i) {
+    last = document.activeElement;
+    if (!box) build();
+    box.hidden = false;
+    document.documentElement.classList.add("presenting");
+    go(i);
+    var fs = box.requestFullscreen || box.webkitRequestFullscreen;
+    box.removeAttribute("data-fs");
+    if (fs) { try { var p = fs.call(box); if (p && p.then) p.then(function () { box.setAttribute("data-fs", "1"); }, function () {}); else box.setAttribute("data-fs", "1"); } catch (e) {} }
+    box.querySelector(".pr-next").focus();
+  }
+  function close() {
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    document.documentElement.classList.remove("presenting");
+    if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
+    if (qs[cur]) qs[cur].scrollIntoView({ block: "center" });
+    if (last && last.focus) last.focus();
+  }
+})();
