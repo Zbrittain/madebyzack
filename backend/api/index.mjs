@@ -28,6 +28,7 @@
 import crypto from "node:crypto";
 import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
 import * as R from "./rewards.mjs";
+import { reportRoute, ReportProblem } from "./reports.mjs";
 
 const DAY = 86400;
 export const KEEP_DAYS = 365;          // a record unused for a year deletes itself
@@ -217,13 +218,17 @@ export function makeHandler(deps) {
         const nick = newNick();
         return reply(200, { token: makeSession(keys, `guest:${crypto.randomBytes(9).toString("base64url")}:${nick}`), nick });
       }
+      if (path.startsWith("/reports/") && method === "POST" && deps.reports) {   // teacher bug and idea reports, see reports.mjs
+        const user = await deps.db.get(readSession(keys, auth));
+        return reply(200, await reportRoute({ path, body, user, store: deps.reports }));
+      }
       if (path.startsWith("/game/") && deps.games) {   // live quiz games, see games.mjs
         const uid = readSession(keys, auth);
         return reply(200, await gameRoute({ method, path, body, uid, keys, users: deps.db, games: deps.games }));
       }
       throw new Problem(404, "not_found");
     } catch (err) {
-      if (err instanceof Problem || err instanceof GameProblem || err instanceof R.RewardProblem) return reply(err.status, { error: err.code });
+      if (err instanceof Problem || err instanceof ReportProblem || err instanceof GameProblem || err instanceof R.RewardProblem) return reply(err.status, { error: err.code });
       console.error("error", err && err.name, err && err.message);   // never log tokens or bodies
       return reply(500, { error: "server" });
     }
@@ -263,9 +268,38 @@ export async function handler(event) {
         },
       },
       games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
+      reports: dynamoReports(doc, { UpdateCommand, QueryCommand, PutCommand, DeleteCommand }),
     });
   }
   return realHandler(event);
+}
+
+// Teacher reports live in the games table under pk "reports" (no "expires", so they stay until deleted).
+function dynamoReports(doc, C) {
+  const TableName = process.env.GAMES_TABLE;
+  const strip = ({ pk, sk, ...rest }) => ({ id: sk, ...rest });
+  return {
+    add: async (item) => { const { id, ...rest } = item; await doc.send(new C.PutCommand({ TableName, Item: { pk: "reports", sk: id, ...rest } })); },
+    list: async () => {
+      const out = []; let start;
+      do {
+        const r = await doc.send(new C.QueryCommand({ TableName, KeyConditionExpression: "pk = :pk",
+          ExpressionAttributeValues: { ":pk": "reports" }, ExclusiveStartKey: start, ConsistentRead: true }));
+        out.push(...r.Items.map(strip)); start = r.LastEvaluatedKey;
+      } while (start);
+      return out;
+    },
+    update: async (id, fields) => {
+      const names = {}, values = {}, sets = [];
+      Object.entries(fields).forEach(([k, v], i) => { names["#f" + i] = k; values[":v" + i] = v; sets.push(`#f${i} = :v${i}`); });
+      try {
+        await doc.send(new C.UpdateCommand({ TableName, Key: { pk: "reports", sk: id }, UpdateExpression: "SET " + sets.join(", "),
+          ConditionExpression: "attribute_exists(sk)", ExpressionAttributeNames: names, ExpressionAttributeValues: values }));
+        return true;
+      } catch (e) { if (e && e.name === "ConditionalCheckFailedException") return false; throw e; }
+    },
+    remove: async (id) => { await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "reports", sk: id } })); },
+  };
 }
 
 // Game storage: table madebyzack-games, one "meta" item per game plus one item per player.

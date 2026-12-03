@@ -1,0 +1,79 @@
+/* /reports/: every teacher report (bugs and additions), newest first, with a tick to mark each one done.
+   Uses window.mbzReports from assets/reports.js. */
+(function () {
+  var box = document.getElementById("rpl");
+  if (!box) return;
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  var u = load("mbz-user");
+  if (!u || u.role !== "teacher" || !load("mbz-session") || !window.mbzReports) {
+    box.innerHTML = '<p class="rpl-empty">This page is for teachers. <a href="/account/?teacher">Sign in as a teacher</a> to see the reports.</p>';
+    return;
+  }
+  var ico = window.mbzReportIcon, call = window.mbzReports;
+  var all = [], show = { kind: "all", state: "todo" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function when(ms) {
+    var d = new Date(ms);
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
+      d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
+  function count(kind, state) {
+    return all.filter(function (r) { return (kind === "all" || r.kind === kind) && (state === "all" || (state === "done") === !!r.done); }).length;
+  }
+  function filters() {
+    var k = [["all", "All"], ["bug", "Bugs"], ["idea", "Additions"]], s = [["todo", "To do"], ["done", "Done"], ["all", "Everything"]];
+    return '<div class="rpl-bar" role="group" aria-label="Show">' + k.map(function (x) {
+      return '<button type="button" class="rpl-f" data-k="' + x[0] + '" aria-pressed="' + (show.kind === x[0]) + '">' +
+        (x[0] !== "all" ? ico(x[0]) : "") + x[1] + ' <span class="n">' + count(x[0], show.state) + "</span></button>";
+    }).join("") + "</div>" +
+      '<div class="rpl-bar" role="group" aria-label="Which ones">' + s.map(function (x) {
+        return '<button type="button" class="rpl-f" data-s="' + x[0] + '" aria-pressed="' + (show.state === x[0]) + '">' + x[1] +
+          ' <span class="n">' + count(show.kind, x[0]) + "</span></button>";
+      }).join("") + "</div>";
+  }
+  function row(r) {
+    var label = r.kind === "bug" ? "Bug" : "Addition";
+    return '<li data-id="' + esc(r.id) + '"' + (r.done ? ' class="done"' : "") + ">" +
+      '<button type="button" class="rpl-tick" aria-pressed="' + !!r.done + '" aria-label="' + (r.done ? "Done. Tap to mark as not done" : "Mark as done") + '">' + ico("tick") + "</button>" +
+      "<div>" +
+      '<div class="rpl-meta"><span class="rpl-kind ' + esc(r.kind) + '">' + ico(r.kind) + label + "</span>" +
+      '<a class="rpl-page" href="' + esc(r.page || "/") + '">' + esc(r.title || r.page || "Home") + "</a>" +
+      (r.section ? "<span>" + esc(r.section) + "</span>" : "") + "</div>" +
+      '<p class="rpl-text">' + esc(r.text) + "</p>" +
+      (r.quote ? '<p class="rpl-q">' + esc(r.quote) + "</p>" : "") +
+      '<div class="rpl-meta"><span>' + esc(when(r.at)) + (r.by ? " by " + esc(r.by) : "") + "</span>" +
+      (r.done && r.doneAt ? "<span>Done " + esc(when(r.doneAt)) + "</span>" : "") +
+      '<button type="button" class="rpl-del">Delete</button></div></div></li>';
+  }
+  function paint() {
+    var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
+    box.innerHTML = filters() + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
+      '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. Press the gold Report button at the bottom of any page to add one.") + "</p>");
+  }
+  function find(id) { for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; }
+  box.addEventListener("click", function (e) {
+    var f = e.target.closest(".rpl-f");
+    if (f) { if (f.dataset.k) show.kind = f.dataset.k; if (f.dataset.s) show.state = f.dataset.s; paint(); return; }
+    var li = e.target.closest("li[data-id]"); if (!li) return;
+    var r = find(li.getAttribute("data-id")); if (!r) return;
+    if (e.target.closest(".rpl-tick")) {
+      var to = !r.done;
+      r.done = to ? 1 : 0; r.doneAt = to ? Date.now() : 0; paint();
+      call("/reports/done", { id: r.id, done: to }).then(function (j) { if (j._status !== 200) { r.done = to ? 0 : 1; paint(); msg("That didn't save. Please try again."); } });
+      return;
+    }
+    var del = e.target.closest(".rpl-del");
+    if (del) {
+      if (del.getAttribute("data-sure") !== "1") { del.setAttribute("data-sure", "1"); del.textContent = "Tap again to delete for good"; return; }
+      all = all.filter(function (x) { return x !== r; }); paint();
+      call("/reports/delete", { id: r.id }).then(function (j) { if (j._status !== 200) { msg("That didn't delete. Please refresh the page."); } });
+    }
+  });
+  function msg(t) { var m = document.getElementById("rpl-msg"); if (m) { m.textContent = t; m.hidden = false; } }
+  box.innerHTML = '<p class="rpl-empty">Loading reports...</p>';
+  call("/reports/list").then(function (j) {
+    if (j._status === 200) { all = j.reports || []; paint(); }
+    else if (j._status === 401) box.innerHTML = '<p class="rpl-empty">You\'ve been signed out. <a href="/account/?teacher">Sign in as a teacher</a> again.</p>';
+    else box.innerHTML = '<p class="rpl-empty">Reports could not be loaded. Please refresh the page.</p>';
+  }, function () { box.innerHTML = '<p class="rpl-empty">Reports could not be loaded. Check the internet connection and refresh.</p>'; });
+})();

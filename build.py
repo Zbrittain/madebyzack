@@ -452,7 +452,8 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
         acc_js = f'\n<script src="/assets/account.js?v={BUILD}"></script>'
         if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
             acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
-                       f'\n<script src="/assets/avatar.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>')
+                       f'\n<script src="/assets/avatar.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>'
+                       f'\n<script src="/assets/reports.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>')
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -597,6 +598,17 @@ def build_search():
 <div class="tries" id="search-tries"><span class="muted small">Try:</span>{tries}</div>
 <ol class="results" id="search-results"></ol>"""
     write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search"))
+
+def build_reports():
+    """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
+    body = f'''<h1>Reports {TONLY}</h1>
+<p class="lede">Bugs and additions saved with the gold <b>Report</b> button at the bottom of each page. Tick one when it's sorted.</p>
+<p class="rpl-empty" id="rpl-msg" role="status" hidden></p>
+<div id="rpl"></div>
+<script src="/assets/reports-list.js?v={BUILD}" defer></script>'''
+    write("/reports/", page("Reports", body, [("Home", "/"), ("Reports", None)], nav="account",
+                            head='\n<meta name="robots" content="noindex">', desc="Teacher only list of bug and idea reports."))
+
 
 def build_revise():
     # Placeholder: this will become the custom exam question builder.
@@ -926,6 +938,7 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_revise()
+    build_reports()
     build_course()
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
