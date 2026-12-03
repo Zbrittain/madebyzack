@@ -141,3 +141,11 @@ PR #84: `.stepcount` ("Step X of Y") gets dots via window.mbzStepMeter; code in 
 `data-stepper`, `data-explore`, `data-sort`, `.reveal`, `data-speed`, `data-topo`, `data-cpu`, `data-units`, `data-fsize`, `data-pixels`, `data-sound`, `data-lossy`, `data-crack`, `data-sqli`, `data-caesar`, `data-trace` (via tracer.py), `data-logic`, `data-ttfill`, `data-algo`, `data-race`, `data-flow`, `data-bug`, `data-ops`, `data-cond`, `data-cast`, `data-str`, `data-arr`, `data-sql`, `data-dice`, `data-order`, `data-xlate`, `data-justify`, `data-storlab`, `data-vmem`, `data-badd`, `data-chars`, `data-access`. Example page: content/subtopics/1.3.1.html.
 
 GOTCHA: Settings > Pages > Source must stay "GitHub Actions".
+
+## To do (Zack's reports, 2026-12-03)
+
+Planned order: quick fixes thread, then Cloud Climb thread, then results-by-topic thread.
+
+- Quick fixes: 1.1.3 embedded house wrong picks red not green; Report button moves left on /character/ (hidden behind coins); "Surprise me" confirmation; "On this page" menus shorter so no scroll bar (all pages); coins "float up" on /character/ (clarify with Zack).
+- Cloud Climb: down key scrolls page; full screen button; levels get harder going up (not random); moving platforms only where needed (double jump makes many pointless); clouds hard to see near the top; more consistent platform styles; checkpoints every 100 m; crumbling platforms good, Zack brainstorming more ideas before changes.
+- All games: end-of-game results grouped by topic where possible.
