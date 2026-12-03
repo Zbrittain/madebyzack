@@ -15,6 +15,12 @@ DATA = json.load(open(os.path.join(ROOT, "content", "gcse.json"), encoding="utf-
 PAGES = os.path.join(ROOT, "content", "pages")
 ACTS = DATA["activities"]
 QUESTIONS = json.load(open(os.path.join(ROOT, "content", "questions.json"), encoding="utf-8"))
+# Cloudflare Web Analytics (cookie-free visitor counts). The site token lives in the GitHub
+# variable CF_ANALYTICS_TOKEN (Settings > Secrets and variables > Actions > Variables), so no code
+# edit is needed. When the variable is empty, no analytics code is added.
+CF_TOKEN = re.sub(r"[^0-9a-fA-F]", "", os.environ.get("CF_ANALYTICS_TOKEN", ""))
+CF_JS = ('\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+         f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>") if CF_TOKEN else ""
 AUTH = json.load(open(os.path.join(ROOT, "content", "auth.json"), encoding="utf-8"))   # sign-in settings (public IDs)
 THEMES = DATA.get("themes", [])   # old theme pages, now only redirected
 CONCEPTS = {}
@@ -467,7 +473,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={BUILD}">{head}
-{HEAD_JS}
+{HEAD_JS}{CF_JS}
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
