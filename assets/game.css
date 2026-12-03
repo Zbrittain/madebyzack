@@ -380,7 +380,7 @@ main.playwide{max-width:1200px}
 .game .g-mask .g-mw span.g-lt.g-wait{opacity:.5}
 .game .g-fsb{padding:6px 10px}
 .game .g-place{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--g-bg2);border:1px solid var(--g-line)}
-.game .g-splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--g-bg);background-image:var(--g-pattern);padding:20px;animation:g-pop .25s ease-out}
+.game .g-splash{position:absolute;inset:0;z-index:60;border-radius:inherit;display:grid;place-items:center;background:var(--g-bg);background-image:var(--g-pattern);padding:20px;animation:g-pop .25s ease-out}
 .game .g-splash-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:32rem}
 .game .g-splash .g-big{font-size:clamp(2rem,6vw,3.4rem);margin:0}
 .game .g-splash-face .av,.game .g-splash-face svg{width:120px!important;height:120px!important}
@@ -413,3 +413,4 @@ main.playwide{max-width:1200px}
 .game .g-tool{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:2px solid var(--g-line);background:transparent;color:var(--g-fg);cursor:pointer}
 .game .g-tool[aria-pressed="true"]{background:var(--g-hi);border-color:var(--g-hi);color:var(--g-hi-ink)}
 .game .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.game:fullscreen .g-splash{position:fixed}
