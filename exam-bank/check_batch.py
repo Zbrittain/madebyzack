@@ -10,7 +10,7 @@ import difflib, json, re, sys
 from collections import Counter
 
 REQ = ["id", "spec", "concepts", "paper", "type", "command", "marks", "difficulty", "question", "ms",
-       "model_answer", "guide", "source", "status"]
+       "model_answer", "guide", "hint", "source", "status"]
 TYPES = {"mcq", "mcq_multi", "one_word", "calc", "short", "extended", "table", "truth_table", "trace_table",
          "logic_diagram", "code_write", "code_complete", "match", "order"}
 NEEDS_DATA = TYPES - {"short", "extended"}
@@ -56,6 +56,16 @@ def main(path, existing=None):
             problems.append(f"{qid}: fewer mark scheme points ({len(q['ms'])}) than marks ({q['marks']})")
         if q["source"] != "ai-generated" or q["status"] != "draft":
             problems.append(f"{qid}: source/status should be ai-generated/draft")
+        # the hint is a nudge: it mustn't give the answer away
+        hint = str(q.get("hint", "")).lower()
+        short_ans = [str(x).lower() for x in (q.get("data") or {}).get("accept", [])]
+        if q.get("type") in ("mcq", "mcq_multi"):
+            d = q.get("data") or {}
+            short_ans += [str(d["options"][k]).lower() for k in ([d["answer"]] if "answer" in d else d.get("answers", [])) if isinstance(k, int) and k < len(d.get("options", []))]
+        if hint and any(len(x) > 2 and re.search(r"\b" + re.escape(x) + r"\b", hint) for x in short_ans):
+            problems.append(f"{qid}: the hint gives the answer away")
+        if hint and len(hint.split()) > 35:
+            problems.append(f"{qid}: hint is long ({len(hint.split())} words), keep it under 30")
         if q["type"] == "extended" and not (q.get("levels") and q.get("indicative")):
             problems.append(f"{qid}: extended question needs levels and indicative")
         d = q.get("data", {})

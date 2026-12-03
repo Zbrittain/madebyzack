@@ -25,6 +25,7 @@
   ],
   "model_answer": "Running the instructions in a program.",
   "guide": "The CPU processes data and runs instructions. Storing files is the job of secondary storage.",
+  "hint": "Think about what the CPU does with a program, rather than where things are kept.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -53,6 +54,7 @@
   ],
   "model_answer": "The student is wrong because the CPU only processes data and runs instructions. Saved files are kept in secondary storage, such as a hard disk drive or an SSD.",
   "guide": "Do not just say the CPU is the brain. Say what it does (processes data) and where files really live (secondary storage).",
+  "hint": "What does the CPU actually do? Where do files stay when the computer is switched off?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -82,6 +84,7 @@
   ],
   "model_answer": "Von Neumann architecture.",
   "guide": "Von Neumann means one shared memory for both instructions and data.",
+  "hint": "This architecture is named after the person who described it in the 1940s.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -107,6 +110,7 @@
   ],
   "model_answer": "No. A Von Neumann computer stores instructions and data in the same memory, but this computer keeps them in two separate memories.",
   "guide": "Give a clear yes or no first, then back it up with a reason.",
+  "hint": "What is the key idea of Von Neumann architecture? Does this computer follow it?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -129,6 +133,7 @@
   ],
   "model_answer": "This is possible because instructions and data are stored in the same memory. The MDR holds whatever is copied from the address in the MAR, so it can be an instruction one time and data the next.",
   "guide": "Link the MDR to the shared memory: it holds whatever was fetched, instruction or data.",
+  "hint": "Think about where instructions and data are both kept in a Von Neumann computer.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -197,6 +202,7 @@
   "ms_note": "1 mark per correct row",
   "model_answer": "Control unit: CPU. Instructions of the running program: RAM. Accumulator: CPU. Data used by the running program: RAM.",
   "guide": "Registers and the control unit are inside the CPU. The program's instructions and data are held together in RAM.",
+  "hint": "Parts that process or hold values for a moment are inside the CPU. The program itself waits in main memory.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -231,6 +237,7 @@
   "ms_note": "Max 2",
   "model_answer": "The ALU and the control unit.",
   "guide": "The CPU contains the ALU, the control unit, registers and cache. RAM and storage are separate from the CPU.",
+  "hint": "Which of these do the processing work, and which store things outside the CPU?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -289,6 +296,7 @@
   "ms_note": "1 mark per correct match",
   "model_answer": "ALU: calculations and logical comparisons. Control unit: decodes instructions and sends control signals. Cache: holds frequently used instructions and data. Register: tiny storage location in the CPU for data being used.",
   "guide": "Cache holds lots of frequently used items. A register holds just one small item that is being used right now.",
+  "hint": "One part does maths, one gives orders, one is a small fast memory, and one holds a single value.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -318,6 +326,7 @@
   ],
   "model_answer": "The arithmetic logic unit (ALU).",
   "guide": "Calculations and comparisons such as greater than or equal to are done by the ALU.",
+  "hint": "Comparing two numbers is a logical operation. Which part does maths and logic?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -343,6 +352,7 @@
   "ms_note": "Max 4. Each mark needs both the ALU and the CU to be mentioned.",
   "model_answer": "The ALU does calculations and logical comparisons, whereas the control unit decodes instructions and sends signals to the other parts of the CPU. Both are parts of the CPU and both are used in the fetch-execute cycle. The control unit tells the ALU what to do.",
   "guide": "A compare answer must mention both parts. Say what the ALU does AND what the control unit does.",
+  "hint": "Say what each part does, and use a word like 'whereas' so every point mentions both.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -364,6 +374,7 @@
   ],
   "model_answer": "The ALU only carries out the operation it is told to do. The control unit decodes the instruction and sends a control signal to the ALU to tell it which operation to carry out.",
   "guide": "The ALU does the work, but the control unit gives the orders.",
+  "hint": "How does the ALU know which operation to carry out next?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -393,6 +404,7 @@
   ],
   "model_answer": "A tiny, very fast storage location inside the CPU.",
   "guide": "Registers are very small and very fast. They sit inside the CPU and hold values the CPU is using right now.",
+  "hint": "Registers are very small. Think about how fast they are and where they are.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -417,6 +429,7 @@
   ],
   "model_answer": "Registers are inside the CPU so the data can be reached extremely quickly. The CPU uses these values in every cycle, so it would be slowed down if it had to wait for RAM.",
   "guide": "Think about speed. The closer the storage is to the CPU, the faster it can be used.",
+  "hint": "How often does the CPU use the values in its registers? How long would it wait for RAM?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -483,6 +496,7 @@
   "ms_note": "1 mark per correct row",
   "model_answer": "MAR holds 12. MDR holds the instruction. PC holds 13. ACC holds 9.",
   "guide": "MAR holds an address and MDR holds what was found at that address. The PC always points to the next instruction.",
+  "hint": "One register holds an address being used now, one holds the next address, one holds what came from memory, one holds results.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -552,6 +566,7 @@
   ],
   "model_answer": "After LOAD 7: PC 1, MAR 0, MDR LOAD 7, ACC 7. After ADD 3: PC 2, MAR 1, MDR ADD 3, ACC 10.",
   "guide": "The MAR holds the address that was just fetched from, so it is one less than the PC after the fetch.",
+  "hint": "Do the fetch first (PC, MAR, MDR), then think about what the instruction does to the accumulator.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -581,6 +596,7 @@
   ],
   "model_answer": "The memory address register (MAR).",
   "guide": "The register that holds an address for memory is the MAR.",
+  "hint": "Which register holds addresses?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -610,6 +626,7 @@
   ],
   "model_answer": "The memory data register (MDR).",
   "guide": "The register that holds data going to or from memory is the MDR.",
+  "hint": "Which register holds data going to or from memory?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -634,6 +651,7 @@
   ],
   "model_answer": "The number 42 in the MDR is copied into memory at the address held in the MAR, which is location 100.",
   "guide": "This is a write, not a fetch. Data goes from the MDR into the memory location named by the MAR.",
+  "hint": "The address and the data are both ready in their registers. What has to happen to the data?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -658,6 +676,7 @@
   "ms_note": "Max 3",
   "model_answer": "The ten instructions that keep repeating are stored in the cache. Cache is faster to access than RAM, so the CPU does not have to wait to fetch them from RAM each time.",
   "guide": "Use the scenario. Say that the repeated instructions are kept in cache, then say why that saves time.",
+  "hint": "Think about how fast cache is compared with RAM, and what is kept in it.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -692,6 +711,7 @@
   "ms_note": "Max 2",
   "model_answer": "Cache stores instructions and data that are used often, and it is faster to access than RAM.",
   "guide": "Cache is small and fast. It does not keep its data when the power is off, and it is smaller than RAM.",
+  "hint": "Cache is small and fast, and it loses its contents when the power goes off.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -724,6 +744,7 @@
   "ms_note": "1 mark for each step in the correct place",
   "model_answer": "PC address copied to MAR, then instruction fetched into MDR, then control unit decodes it, then it is executed.",
   "guide": "Fetch comes first, then decode, then execute.",
+  "hint": "The CPU has to know where the instruction is before it can fetch it.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -773,6 +794,7 @@
   "ms_note": "1 mark per correct match",
   "model_answer": "Fetch: the next instruction is copied from memory. Decode: the control unit works out what it means. Execute: the instruction is carried out.",
   "guide": "Fetch gets it, decode understands it, execute does it.",
+  "hint": "Fetch gets it, decode understands it, execute does it.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -838,6 +860,7 @@
   "ms_note": "1 mark per correct row",
   "model_answer": "Cycle 1: 0 then 1. Cycle 2: 1 then 2. Cycle 3: 2 then 3.",
   "guide": "The PC goes up by one in every fetch, so the end value of one cycle is the start value of the next.",
+  "hint": "The PC goes up by one each time an instruction is fetched.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -863,6 +886,7 @@
   "ms_note": "Max 3",
   "model_answer": "The control unit decodes the instruction and tells the ALU what to do. The ALU adds 5 to the number in the accumulator, and the result is stored back in the accumulator.",
   "guide": "Name the part that does each job: control unit decodes, ALU calculates, accumulator holds the result.",
+  "hint": "Two parts of the CPU are involved: one works out the instruction, the other does the sum. Where does the answer go?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -887,6 +911,7 @@
   ],
   "model_answer": "The fetch-execute cycle repeats. The CPU carries it out again for every instruction until the program has finished.",
   "guide": "The word 'cycle' is the clue. The CPU keeps going round it.",
+  "hint": "A program has many instructions. What happens after one has been executed?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -908,6 +933,7 @@
   ],
   "model_answer": "The instruction has to be decoded first so the CPU knows what it means. The CPU cannot execute an instruction it does not understand.",
   "guide": "Decode means working out what the instruction is asking for. You cannot do a job until you know what it is.",
+  "hint": "Could the CPU carry out an instruction if it didn't know what the instruction meant?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -930,6 +956,7 @@
   ],
   "model_answer": "It is the wrong way round. The address of the next instruction is held in the program counter and is copied into the MAR, so that the instruction at that address can be fetched from memory.",
   "guide": "The fetch starts with the PC. It gives the address to the MAR, not the other way round.",
+  "hint": "Which register holds the address of the next instruction at the start of the cycle?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -961,6 +988,7 @@
   "ms_note": "Award 2 marks for the correct answer with no working.",
   "model_answer": "4 x 10 = 40, then 40 + 2 = 42 cycles.",
   "guide": "Do not forget the 2 instructions before the loop.",
+  "hint": "Work out the loop first (instructions x repeats), then don't forget the ones before the loop.",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -1029,6 +1057,7 @@
   "ms_note": "1 mark per correct row",
   "model_answer": "False, True, False, True.",
   "guide": "The PC holds an address, not an instruction. It points to the NEXT instruction to fetch.",
+  "hint": "Check each one carefully. What does the PC really hold? Is cache faster or slower than RAM?",
   "source": "ai-generated",
   "status": "draft"
  },
@@ -1091,6 +1120,7 @@
   ],
   "model_answer": "The cycle starts with the fetch stage. The address in the program counter is copied to the memory address register. The instruction at that address is copied from memory into the memory data register, and the program counter is increased by one so it points to the next instruction. In the decode stage, the control unit works out what the instruction means and sends control signals to the other parts of the CPU. In the execute stage, the instruction is carried out. For example, the ALU might add two numbers and the result is stored in the accumulator. The cycle then repeats for the next instruction.",
   "guide": "Name the stages in order and say what happens in each one. Use the names of the registers and parts of the CPU, not just 'the CPU does it'.",
+  "hint": "Plan it as fetch, decode, execute. Name a register or CPU part in each stage and say what it does.",
   "source": "ai-generated",
   "status": "draft"
  }

@@ -52,6 +52,10 @@ Keep the command word and the marks consistent: never "state" for 4 marks, never
 - For 6 to 8 mark questions use **levels** (Level 3: 7 to 8 marks, Level 2: 4 to 6, Level 1: 1 to 3, 0 for nothing worthy of credit) with OCR-style descriptors, plus a list of indicative content.
 - Every question has a **model_answer**: a full-mark answer written the way a strong Year 11 student would write it.
 - `guide` is one short examiner-style tip or common mistake, written to the student.
+- `hint` is a nudge a student can open **before** answering. It points them the right way without giving the answer: ask a guiding question or remind them of the idea to use. Never name the answer, the correct option, or a mark scheme point. One or two short sentences, under 30 words, plain words a Year 10 student with SEN can follow.
+  - Good: "Which register holds addresses?" / "Work out the loop first, then don't forget the instructions before it."
+  - Bad (gives it away): "The MAR holds the address." / "The answer is the ALU."
+  - The website adds its own tip about the command word and marks (e.g. "Explain means...", "2 marks: make 2 points"), so don't repeat that.
 
 ## The file format
 
@@ -80,6 +84,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
 | `indicative` | `extended` only | List of indicative content points. |
 | `model_answer` | yes | Full-mark example answer. For tables, write the completed table in words or leave a short note. |
 | `guide` | yes | One short tip or common mistake. |
+| `hint` | yes | A nudge shown before answering, under 30 words. Must not give the answer away (see the mark scheme style section). |
 | `source` | yes | Always `"ai-generated"`. |
 | `status` | yes | Always `"draft"`. The teacher approves questions before students see them. |
 
@@ -120,6 +125,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
     "ms": ["45"],
     "model_answer": "45",
     "guide": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 above the bits, then add the ones with a 1 under them.",
+    "hint": "Each bit has a place value, doubling from the right. Which place values have a 1 under them?",
     "source": "ai-generated",
     "status": "draft"
   },
@@ -142,6 +148,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
     "reject": ["More pixels (that is resolution, not colour depth)"],
     "model_answer": "The file size gets bigger because each pixel needs more bits to store its colour.",
     "guide": "Colour depth is bits per pixel. Resolution is the number of pixels. Don't mix them up.",
+    "hint": "More colours means more bits for each pixel. What does that do to the total?",
     "source": "ai-generated",
     "status": "draft"
   },
@@ -165,6 +172,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
     "ms_note": "Max 2",
     "model_answer": "P is 1 only when A = 1 and B = 0.",
     "guide": "Work out NOT B first in your head, then AND it with A.",
+    "hint": "Work out NOT B for each row first, then think about when AND gives 1.",
     "source": "ai-generated",
     "status": "draft"
   }
@@ -181,6 +189,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
 - [ ] MCQ distractors are plausible, and only one option is correct (or exactly the stated number for `mcq_multi`).
 - [ ] Nothing is copied from real OCR papers, and nothing is outside the J277 spec.
 - [ ] `extended` questions have `levels` (3, 2, 1, 0) and `indicative`.
+- [ ] Every question has a `hint`, and no hint gives away the answer.
 - [ ] Wording is short and clear, in UK English.
 - [ ] No two questions in the batch test the same thing in the same way.
 - [ ] No question repeats one from the uploaded `existing-<sub topic>.json` file or an earlier batch.
