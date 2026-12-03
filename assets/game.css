@@ -140,8 +140,10 @@ main.playwide{max-width:1200px}
 @media (max-width:760px){.game .g-drawgrid{grid-template-columns:1fr}}
 .game .g-boardwrap{position:relative}
 .game .g-board{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#fff;border:3px solid var(--g-line);border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 3px 0 rgba(0,0,0,.08)}
-.game .g-board{width:min(100%,calc(56vh * 4 / 3))}
-.game .g-hostdraw .g-board{width:min(100%,calc(64vh * 4 / 3))}
+/* The wrapper is exactly as wide as the board, so the "get ready" cover and the scores sit on the board, not beside it */
+.game .g-boardwrap{width:min(100%,calc(56vh * 4 / 3))}
+.game .g-hostdraw .g-boardwrap{width:min(100%,calc(64vh * 4 / 3))}
+.game .g-boardwrap .g-board{width:100%}
 .game .g-ready{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1.3rem,3vw,2.2rem);font-weight:700;color:#26303b;background:rgba(255,255,255,.8);border-radius:14px;text-align:center;padding:12px}
 .game .g-ready[hidden]{display:none}
 .game .g-tools{display:flex;flex-direction:column;gap:12px}
@@ -364,3 +366,41 @@ main.playwide{max-width:1200px}
 .cbcard .cbtxt{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}
 .cbcard .cbtxt span{color:var(--muted)}
 .cbcard .gobtn{flex:none}
+
+/* Pixel Pictures: hold-to-see buttons, teacher letter blanks, round splash, scores grid, drawing order */
+.game .g-hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.game .g-hold[aria-pressed="true"]{background:var(--g-hi);color:var(--g-hi-ink);border-color:var(--g-hi)}
+.game .g-mask .g-mw span.g-lt{cursor:pointer;border-radius:6px 6px 0 0}
+.game .g-mask .g-mw span.g-lt:hover,.game .g-mask .g-mw span.g-lt:focus-visible{background:var(--g-bg2);outline:2px solid var(--g-hi);outline-offset:1px}
+.game .g-mask .g-mw span.g-lt.g-wait{opacity:.5}
+.game .g-fsb{padding:6px 10px}
+.game .g-place{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--g-bg2);border:1px solid var(--g-line)}
+.game .g-splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--g-bg);background-image:var(--g-pattern);padding:20px;animation:g-pop .25s ease-out}
+.game .g-splash-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:32rem}
+.game .g-splash .g-big{font-size:clamp(2rem,6vw,3.4rem);margin:0}
+.game .g-splash-face .av,.game .g-splash-face svg{width:120px!important;height:120px!important}
+@keyframes g-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.game .g-splash{animation:none}}
+.game .g-standwrap{position:absolute;inset:0;overflow:auto;background:var(--g-bg);border:3px solid var(--g-line);border-radius:14px;padding:14px}
+.game .g-standwrap[hidden]{display:none}
+.game .g-stand{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.game .g-stand li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 8px;min-width:0;background:var(--g-bg2);border:1px solid var(--g-line);border-radius:12px;padding:6px 10px}
+.game .g-stand .g-who{grid-column:1/-1;grid-row:2}
+.game .g-stand .g-pts{justify-self:end}
+.game .g-stand .g-who,.game .g-order .g-who{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.game .g-stand .g-who>span:last-child,.game .g-order .g-who>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game .g-stand .g-pl{font-weight:700;min-width:2.4em;color:var(--g-muted)}
+.game .g-stand .g-pts{font-weight:700;color:var(--g-hi)}
+.game .g-stand li.g-p1,.game .g-stand li.g-p2,.game .g-stand li.g-p3{border-color:var(--g-hi)}
+.game .g-stand li.g-p1 .g-pl{color:var(--g-hi)}
+.game .g-order{counter-reset:none}
+.game .g-ord{min-width:1.6em;font-weight:700;color:var(--g-muted)}
+.game .g-moves{display:inline-flex;gap:4px;margin-left:auto}
+.game .g-mv{padding:2px 6px;line-height:0}
+.game .g-mv:disabled{opacity:.3;cursor:default}
+.game .g-who-list .g-moves .g-chip,.game .g-order .g-moves~.g-chip{margin-left:0}
+.game #dwholist{max-height:50vh;overflow:auto}
+.game .g-order li{flex-wrap:nowrap;gap:6px}
+.game .g-order .g-drew{font-size:.8rem;color:var(--g-muted);white-space:nowrap}
+.game .g-chip.g-mv[aria-pressed="true"]{background:transparent;color:var(--g-fg);border-color:var(--g-line)}
+.game .g-order .g-who>:first-child{display:none}
