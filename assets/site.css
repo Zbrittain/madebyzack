@@ -1456,3 +1456,31 @@ pre.code-ex .ln.xlcur{background:rgba(116,185,255,.25)}
 pre.code-ex .ln.xlerr{background:rgba(255,123,123,.25);color:#ffd0d0;text-decoration:underline wavy #ff7b7b}
 :root[data-contrast="high"] pre.code-ex,:root[data-contrast="high"] .trcode{background:#000;color:#fff;border-color:#888}
 .is-teacher [data-mist]{-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+/* Teacher Present mode: exam questions one at a time, full screen, big text for the projector */
+.prbar .prgo{margin-left:auto}
+.prone{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:500;font-size:.92rem;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:5px 14px;cursor:pointer;margin-left:auto}
+.prone .ico{width:1em;height:1em}
+.eq-acts details[open] ~ .prone{margin-left:0}
+html.presenting{overflow:hidden}
+.present{position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:clamp(1.15rem,2.3vw,2.1rem);line-height:1.45}
+.present[hidden]{display:none}
+.pr-top{display:flex;align-items:center;gap:16px;padding:14px clamp(16px,4vw,56px);border-bottom:1px solid var(--line);font-size:1rem}
+.pr-grp{font-weight:600;color:var(--k-exam);flex:1 1 auto;min-width:0}
+.pr-top .stepprog{font-size:1rem;flex:0 0 auto}
+.pr-body{flex:1 1 auto;overflow:auto;padding:clamp(20px,4vh,48px) clamp(16px,6vw,96px)}
+.pr-body > *{max-width:1200px;margin-left:auto;margin-right:auto}
+.pr-head{display:flex;justify-content:space-between;gap:16px;font-weight:700;margin-bottom:.5em}
+.pr-n{color:var(--k-exam)}
+.pr-m{font-family:var(--f-mono);color:var(--muted);font-weight:500}
+.pr-q{font-size:1em}
+.pr-q pre,.pr-ms pre{font-size:.8em}
+.pr-hint,.pr-ms{margin-top:1em;border-radius:16px;padding:.7em 1em;font-size:.85em}
+.pr-hint{background:var(--k-quiz-soft);border-left:6px solid var(--k-quiz)}
+.pr-ms{background:var(--k-exam-soft);border-left:6px solid var(--k-exam)}
+.pr-ms ul{margin:.3em 0;padding-left:1.3em}.pr-ms li{margin:.25em 0}
+.pr-hint p,.pr-ms p{margin:.35em 0}
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px clamp(16px,4vw,56px);border-top:1px solid var(--line)}
+.pr-bar .stepbtn{font-size:1.05rem;min-height:52px;padding:0 22px}
+.pr-bar .stepbtn[aria-pressed="true"]{border-color:var(--k-exam);background:var(--k-exam-soft);color:var(--k-exam)}
+.pr-bar .stepbtn:disabled{opacity:.45;cursor:default}
+@media (max-width:600px){.pr-bar .stepbtn{flex:1 1 40%;justify-content:center;padding:0 10px}.pr-x span{display:none}}
