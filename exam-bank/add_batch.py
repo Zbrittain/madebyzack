@@ -6,7 +6,7 @@ Each batch question (see question-writer-instructions.md) becomes {marks, q, ms,
 Answer types that need a layout (mcq, table, match, order) are drawn as print-friendly HTML.
 Questions already added (same src id) are skipped, so running it twice is safe.
 """
-import json, os, random, sys
+import json, os, random, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QFILE = os.path.join(ROOT, "content", "questions.json")
@@ -19,6 +19,72 @@ def table(cols, rows):
     return f'<table class="tbl" style="min-width:0"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
 
 
+def parse_logic(expr):
+    """'(A AND B) OR NOT C' -> nested tuples: ("OR", ("AND", "A", "B"), ("NOT", "C"))."""
+    toks = re.findall(r"\(|\)|AND|OR|NOT|[A-Za-z]\w*", expr)
+    pos = [0]
+    def peek():
+        return toks[pos[0]] if pos[0] < len(toks) else None
+    def take():
+        pos[0] += 1
+        return toks[pos[0] - 1]
+    def atom():
+        t = take()
+        if t == "NOT":
+            return ("NOT", atom())
+        if t == "(":
+            e = binary()
+            take()
+            return e
+        return t
+    def binary():
+        left = atom()
+        while peek() in ("AND", "OR"):
+            op = take()
+            left = (op, left, atom())
+        return left
+    return binary()
+
+
+def logic_svg(expr, out="P"):
+    """A logic circuit drawing in the same style as the site's own circuit questions."""
+    tree, rows, wires, gates, labels = parse_logic(expr), [], [], [], []
+    def height(n):
+        return 0 if isinstance(n, str) else 1 + max(height(c) for c in n[1:])
+    def place(n):
+        """Returns (output x, output y)."""
+        if isinstance(n, str):
+            y = 22 + 36 * len(rows)
+            rows.append(n)
+            labels.append(f'<text x="2" y="{y + 5}">{n}</text>')
+            return 18, y
+        kids = [place(c) for c in n[1:]]
+        x = 50 + (height(n) - 1) * 95
+        y = sum(k[1] for k in kids) / len(kids)
+        if n[0] == "NOT":
+            (kx, ky), = kids
+            y = ky
+            wires.append(f'<path d="M{kx} {ky} H{x}"/>')
+            gates.append(f'<path d="M{x} {y - 12} L{x + 28} {y} L{x} {y + 12} Z"/><circle cx="{x + 33}" cy="{y}" r="5"/>')
+            return x + 38, y
+        pins = [y - 10, y + 10]
+        for (kx, ky), py in zip(sorted(kids, key=lambda k: k[1]), pins):
+            mid = x - 14 if kx < x - 14 else (kx + x) / 2
+            wires.append(f'<path d="M{kx} {ky} H{mid} V{py} H{x + (6 if n[0] == "OR" else 0)}"/>')
+        if n[0] == "AND":
+            gates.append(f'<path d="M{x} {y - 16} H{x + 18} A16 16 0 0 1 {x + 18} {y + 16} H{x} Z"/>')
+            return x + 34, y
+        gates.append(f'<path d="M{x} {y - 16} Q{x + 38} {y - 16} {x + 46} {y} Q{x + 38} {y + 16} {x} {y + 16} Q{x + 12} {y} {x} {y - 16} Z"/>')
+        return x + 46, y
+    ox, oy = place(tree)
+    wires.append(f'<path d="M{ox} {oy} H{ox + 30}"/>')
+    labels.append(f'<text x="{ox + 36}" y="{oy + 5}">{out}</text>')
+    w, h = ox + 52, 36 * len(rows) + 8
+    return (f'<figure class="fig"><svg class="dia" viewBox="0 0 {w:.0f} {h}" style="max-width:{w:.0f}px" role="img" aria-label="Logic circuit for {out} = {expr}">'
+            f'<g stroke="currentColor" stroke-width="2" fill="none">{"".join(wires)}</g><g class="acc" stroke-width="2">{"".join(gates)}</g>'
+            f'<g font-size="13" class="mut">{"".join(labels)}</g></svg></figure>')
+
+
 def convert(b):
     d, t = b.get("data") or {}, b["type"]
     q = (f'{b["context"]}<br>' if b.get("context") else "") + b["question"]
@@ -28,6 +94,15 @@ def convert(b):
         q += f'<br>Tick <b>{"one" if n == 1 else n}</b> box{"" if n == 1 else "es"}.<ul class="qopts" style="list-style:none;padding-left:0">' + "".join(f"<li>&#9744; {o}</li>" for o in d["options"]) + "</ul>"
     elif t in ("table", "truth_table", "trace_table"):
         q += table(d["columns"], d["rows"])
+        if d.get("answer"):
+            ms.append("Example:" + table(d["columns"], d["answer"]))
+    elif t == "logic_diagram":
+        pic = logic_svg(d["expression"], d.get("output", "P"))
+        if d.get("task") == "expression":
+            q += pic
+            ms.insert(0, f'Answer: {d.get("output", "P")} = {d["expression"]}')
+        else:
+            ms.append("Example:" + pic)
     elif t == "match":
         q += "<br>Write the letter of the right job next to each one." + table(["", "Letter"], [[x, None] for x in d["left"]])
         q += '<ul class="qopts" style="list-style:none;padding-left:0">' + "".join(f"<li><b>{L[i]}</b> {r}</li>" for i, r in enumerate(d["right"])) + "</ul>"
