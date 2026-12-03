@@ -15,10 +15,9 @@ DATA = json.load(open(os.path.join(ROOT, "content", "gcse.json"), encoding="utf-
 PAGES = os.path.join(ROOT, "content", "pages")
 ACTS = DATA["activities"]
 QUESTIONS = json.load(open(os.path.join(ROOT, "content", "questions.json"), encoding="utf-8"))
-# Cloudflare Web Analytics (cookie-free visitor counts). The site token lives in the GitHub
-# variable CF_ANALYTICS_TOKEN (Settings > Secrets and variables > Actions > Variables), so no code
-# edit is needed. When the variable is empty, no analytics code is added.
-CF_TOKEN = re.sub(r"[^0-9a-fA-F]", "", os.environ.get("CF_ANALYTICS_TOKEN", ""))
+# Cloudflare Web Analytics (cookie-free visitor counts). The token is public (it is in every
+# page's HTML). The GitHub variable CF_ANALYTICS_TOKEN can override it; set it to "off" to switch off.
+CF_TOKEN = re.sub(r"[^0-9a-fA-F]", "", os.environ.get("CF_ANALYTICS_TOKEN") or "b838c0d69ea84a5ca4e0c67a8b5b4ed1")
 CF_JS = ('\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
          f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>") if CF_TOKEN else ""
 AUTH = json.load(open(os.path.join(ROOT, "content", "auth.json"), encoding="utf-8"))   # sign-in settings (public IDs)
