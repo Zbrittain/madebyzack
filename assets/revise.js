@@ -11,7 +11,9 @@
   var ORDER = [], SUBNAME = {};
   (CFG.topics || []).forEach(function (t) { t.subs.forEach(function (s) { ORDER.push(s.code); SUBNAME[s.code] = s.name; }); });
   var BANK = null;
-  var st = { subs: [], total: 40, picked: [], view: "paper", title: "" };
+  var st = { mode: "auto", subs: [], total: 40, picked: [], view: "paper", title: "", band: "all" };
+  var BANDS = [["all", "Any marks"], ["1", "1 mark"], ["2", "2 marks"], ["3", "3 to 4 marks"], ["5", "5 marks or more"]];
+  function inBand(m) { return st.band === "all" || (st.band === "1" && m === 1) || (st.band === "2" && m === 2) || (st.band === "3" && m >= 3 && m <= 4) || (st.band === "5" && m >= 5); }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function has(c) { return st.subs.indexOf(c) >= 0; }
@@ -24,7 +26,7 @@
 
   // ---- remember the paper in the address and on this device ----
   function save() {
-    var h = "t=" + st.total + "&s=" + st.subs.join(",") + (st.picked.length ? "&q=" + st.picked.join(",") : "") + (st.title ? "&n=" + encodeURIComponent(st.title) : "");
+    var h = (st.mode === "choose" ? "m=c&" : "") + "t=" + st.total + "&s=" + st.subs.join(",") + (st.picked.length ? "&q=" + st.picked.join(",") : "") + (st.title ? "&n=" + encodeURIComponent(st.title) : "");
     try { history.replaceState(null, "", "#" + h); } catch (e) {}
     try { localStorage.setItem("mbz-revise", h); } catch (e) {}
   }
@@ -33,6 +35,7 @@
     if (!h) { try { h = localStorage.getItem("mbz-revise") || ""; } catch (e) {} }
     h.split("&").forEach(function (kv) {
       var i = kv.indexOf("="), k = kv.slice(0, i), v = kv.slice(i + 1);
+      if (k === "m" && v === "c") st.mode = "choose";
       if (k === "t" && +v > 0) st.total = Math.min(120, +v);
       if (k === "s") st.subs = v.split(",").filter(function (c) { return ORDER.indexOf(c) >= 0; });
       if (k === "q") st.picked = v.split(",").filter(function (id) { return /^[\d.]+-\d+$/.test(id); });
@@ -58,7 +61,7 @@
     st.picked = out.sort(bySpec);
   }
   function swap(id) {
-    var old = q(id), sub = id.split("-")[0], room = st.total - marks(st.picked) + old.m;
+    var old = q(id), sub = id.split("-")[0], room = st.mode === "choose" ? 99 : st.total - marks(st.picked) + old.m;
     var free = function (c) { return ((BANK || {})[c] || []).map(function (x, i) { return c + "-" + i; }).filter(function (x) { return st.picked.indexOf(x) < 0 && x !== id; }); };
     var same = free(sub), all = [];
     st.subs.forEach(function (c) { all = all.concat(free(c)); });
@@ -91,16 +94,42 @@
     var on = codes.length && codes.every(has);
     return '<button type="button" class="rv-chip" data-many="' + codes.join(" ") + '" aria-pressed="' + on + '"><span class="rv-box">' + TICK + "</span>All of Paper " + n + "</button>";
   }
+  function modeCard(key, ico, title, text) {
+    return '<button type="button" class="rv-mode" data-mode="' + key + '" aria-pressed="' + (st.mode === key) + '"><span class="ib">' + (ICO[ico] || "") + "</span>" +
+      '<span class="rv-mt"><b>' + title + "</b><span>" + text + '</span></span><span class="rv-box">' + TICK + "</span></button>";
+  }
+  function chooser() {
+    if (!st.subs.length) return '<p class="muted">Tick some topics above to see their questions.</p>';
+    var bands = '<div class="rv-quick" role="group" aria-label="Show questions worth">' + BANDS.map(function (b) {
+      return '<button type="button" class="rv-chip rv-band" data-band="' + b[0] + '" aria-pressed="' + (st.band === b[0]) + '">' + b[1] + "</button>"; }).join("") + "</div>";
+    var subs = ORDER.filter(has).map(function (c) {
+      var cards = ((BANK || {})[c] || []).map(function (x, i) {
+        var id = c + "-" + i, on = st.picked.indexOf(id) >= 0;
+        if (!inBand(x.m) && !on) return "";
+        return '<div class="rv-pick' + (on ? " rv-on" : "") + '"><div class="rv-qtop"><span class="rv-qm2">' + x.m + " mark" + (x.m === 1 ? "" : "s") + "</span>" +
+          '<button type="button" class="rv-add" data-add="' + id + '" aria-pressed="' + on + '"><span class="rv-box">' + TICK + "</span>" + (on ? "Added" : "Add") + "</button></div>" +
+          '<div class="rv-qq">' + x.q + "</div></div>";
+      }).join("");
+      return cards ? '<h3 class="rv-subh"><span class="rv-code">' + c + "</span> " + esc(SUBNAME[c] || "") + "</h3>" + cards : "";
+    }).join("");
+    return bands + (subs || '<p class="muted">No questions worth that many marks in these topics.</p>');
+  }
   function setup() {
-    var avail = poolMarks();
-    return '<div class="rv-step"><h2><span class="rv-num">1</span>Pick the topics</h2>' +
+    var avail = poolMarks(), n = st.picked.length, sum = marks(st.picked);
+    var step2 = st.mode === "choose"
+      ? '<div class="rv-step"><h2><span class="rv-num">3</span>Choose the questions</h2>' + chooser() + "</div>" +
+        (n ? '<div class="rv-bar" role="status"><span><b>' + n + (n === 1 ? " question" : " questions") + ", " + sum + " marks</b> · about " + minutes(sum) + ' min</span><button type="button" class="rv-btn rv-main" data-see>' + (ICO.pen || "") + "See my exam</button></div>" : "")
+      : '<div class="rv-step"><h2><span class="rv-num">3</span>How many marks?</h2><div class="rv-quick" role="group" aria-label="Total marks">' +
+        TOTALS.map(function (n) { return '<button type="button" class="rv-chip rv-tot" data-total="' + n + '" aria-pressed="' + (st.total === n) + '"><b>' + n + ' marks</b><span>about ' + minutes(n) + " min</span></button>"; }).join("") +
+        "</div>" + (st.total === 80 ? '<p class="muted small">80 marks in 90 minutes is the same size as a real J277 paper.</p>' : "") + "</div>" +
+        '<div class="rv-go"><button type="button" class="gobtn rv-make" data-make' + (st.subs.length ? "" : " disabled") + ">" + (ICO.dice || "") + "Make my exam</button></div>";
+    return '<div class="rv-step"><h2><span class="rv-num">1</span>How do you want to build it?</h2><div class="rv-modes">' +
+      modeCard("auto", "dice", "Build it for me", "Tick topics and a mark total. The questions are picked for you.") +
+      modeCard("choose", "checklist", "Choose the questions", "Tick topics, then read the questions and add the ones you want.") + "</div></div>" +
+      '<div class="rv-step"><h2><span class="rv-num">2</span>Pick the topics</h2>' +
       '<div class="rv-quick">' + paperBtn(1) + paperBtn(2) + (st.subs.length ? '<button type="button" class="rv-chip rv-clear" data-clear>Clear</button>' : "") + "</div>" +
       '<p class="muted small" aria-live="polite">' + (st.subs.length ? st.subs.length + (st.subs.length === 1 ? " sub topic" : " sub topics") + " picked, " + avail + " marks of questions to choose from." : "Nothing picked yet. Tick a whole topic or single parts of it.") + "</p>" +
-      '<div class="rv-list">' + (CFG.topics || []).map(topicCard).join("") + "</div></div>" +
-      '<div class="rv-step"><h2><span class="rv-num">2</span>How many marks?</h2><div class="rv-quick" role="group" aria-label="Total marks">' +
-      TOTALS.map(function (n) { return '<button type="button" class="rv-chip rv-tot" data-total="' + n + '" aria-pressed="' + (st.total === n) + '"><b>' + n + ' marks</b><span>about ' + minutes(n) + " min</span></button>"; }).join("") +
-      "</div>" + (st.total === 80 ? '<p class="muted small">80 marks in 90 minutes is the same size as a real J277 paper.</p>' : "") + "</div>" +
-      '<div class="rv-go"><button type="button" class="gobtn rv-make" data-make' + (st.subs.length ? "" : " disabled") + ">" + (ICO.dice || "") + "Make my exam</button></div>";
+      '<div class="rv-list">' + (CFG.topics || []).map(topicCard).join("") + "</div></div>" + step2;
   }
   function lines(m, html) {
     var n = /<table|<pre/.test(html) ? Math.min(m * 2, 8) : Math.min(1 + m * 2, 14);
@@ -117,7 +146,7 @@
       return '<div class="rv-q"><div class="rv-qtop"><span class="rv-qn">' + (i + 1) + '</span><span class="rv-qm">[' + mk + "]</span></div>" +
         '<div class="rv-qq">' + x.q + "</div>" + lines(x.m, x.q) +
         (forPrint ? "" : '<div class="rv-qfoot"><a class="rv-from" href="' + esc((CFG.urls || {})[id.split("-")[0]] || "/gcse/") + '">' + id.split("-")[0] + " " + esc(SUBNAME[id.split("-")[0]] || "") + "</a>" +
-          '<button type="button" class="rv-swap" data-swap="' + id + '">' + (ICO.cycle || "") + "Swap</button></div>") + "</div>";
+          (st.mode === "choose" ? '<button type="button" class="rv-swap" data-add="' + id + '">Remove</button>' : '<button type="button" class="rv-swap" data-swap="' + id + '">' + (ICO.cycle || "") + "Swap</button>") + "</div>") + "</div>";
     }).join("");
     return '<article class="rv-sheet">' + head + body + '<p class="rv-end">End of questions</p></article>';
   }
@@ -139,12 +168,12 @@
   }
   function result() {
     if (!st.picked.length) return "";
-    var sum = marks(st.picked), short = sum < st.total;
-    return '<div class="rv-step rv-result" id="rv-result"><h2><span class="rv-num">3</span>Your exam</h2>' +
+    var sum = marks(st.picked), short = st.mode === "auto" && sum < st.total;
+    return '<div class="rv-step rv-result" id="rv-result"><h2><span class="rv-num">4</span>Your exam</h2>' +
       '<p class="rv-sumline"><b>' + st.picked.length + " questions, " + sum + " marks</b>" +
       (short ? '<span class="muted small"> (' + (poolMarks() < st.total ? "these topics only have " + poolMarks() + " marks of questions" : "the closest fit to " + st.total) + ")</span>" : "") + "</p>" +
       '<label class="rv-title">Title on the paper <input type="text" maxlength="80" id="rv-title" value="' + esc(st.title) + '" placeholder="Computer Science practice paper"></label>' +
-      '<div class="rv-acts"><button type="button" class="rv-btn" data-make>' + (ICO.dice || "") + "Pick again</button>" +
+      '<div class="rv-acts">' + (st.mode === "auto" ? '<button type="button" class="rv-btn" data-make>' + (ICO.dice || "") + "Pick again</button>" : "") +
       '<button type="button" class="rv-btn rv-main" data-print="paper">' + (ICO.printer || "") + "Print the paper</button>" +
       '<button type="button" class="rv-btn rv-main" data-print="scheme">' + (ICO.printer || "") + "Print the mark scheme</button>" +
       '<button type="button" class="rv-btn" data-copy>' + (ICO.link || "") + "Copy link</button></div>" +
@@ -181,6 +210,14 @@
       draw(true);
     }
     else if (b.hasAttribute("data-clear")) { st.subs = []; draw(true); }
+    else if (b.hasAttribute("data-mode")) { var md = b.getAttribute("data-mode"); if (md !== st.mode) { st.mode = md; st.picked = []; } draw(true); }
+    else if (b.hasAttribute("data-band")) { st.band = b.getAttribute("data-band"); draw(true); }
+    else if (b.hasAttribute("data-add")) {
+      var aid = b.getAttribute("data-add"), at = st.picked.indexOf(aid);
+      if (at >= 0) st.picked.splice(at, 1); else { st.picked.push(aid); st.picked.sort(bySpec); }
+      draw(true);
+    }
+    else if (b.hasAttribute("data-see")) { var rr = document.getElementById("rv-result"); if (rr) rr.scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (b.hasAttribute("data-total")) { st.total = +b.getAttribute("data-total"); draw(true); }
     else if (b.hasAttribute("data-make")) {
       if (!st.subs.length) return;
