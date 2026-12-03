@@ -1,0 +1,1505 @@
+[
+ {
+  "id": "2.4.1-b1-001",
+  "spec": "2.4.1",
+  "concepts": [
+   "and-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Which statement describes the output of an <b>AND</b> gate?",
+  "data": {
+   "options": [
+    "Output is 1 only when both inputs are 1",
+    "Output is 1 when at least one input is 1",
+    "Output is always the opposite of the input",
+    "Output is 1 only when both inputs are 0"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Output is 1 only when both inputs are 1"
+  ],
+  "model_answer": "Output is 1 only when both inputs are 1.",
+  "guide": "AND needs every input to be 1. One 0 is enough to make the output 0.",
+  "hint": "Think about the word AND. Must one input be 1, or all of them?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-002",
+  "spec": "2.4.1",
+  "concepts": [
+   "or-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "An <b>OR</b> gate has inputs A = 0 and B = 1. What is the output?",
+  "data": {
+   "options": [
+    "0",
+    "1",
+    "Either 0 or 1",
+    "There is no output"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "1"
+  ],
+  "model_answer": "The output is 1, because at least one input is 1.",
+  "guide": "OR gives 1 if at least one input is 1.",
+  "hint": "How many inputs need to be 1 for an OR gate to give 1?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-003",
+  "spec": "2.4.1",
+  "concepts": [
+   "not-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "State the name of the logic gate that has <b>one</b> input and gives the opposite value as its output.",
+  "data": {
+   "accept": [
+    "not",
+    "not gate"
+   ]
+  },
+  "ms": [
+   "NOT (gate)"
+  ],
+  "model_answer": "NOT",
+  "guide": "AND and OR have two inputs. Only one gate flips a single input.",
+  "hint": "Which gate has just one input and reverses it?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-004",
+  "spec": "2.4.1",
+  "concepts": [
+   "boolean-operators",
+   "and-gate",
+   "or-gate",
+   "not-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each logic gate to its description. Draw a line from each gate to <b>one</b> description.",
+  "data": {
+   "left": [
+    "AND",
+    "OR",
+    "NOT"
+   ],
+   "right": [
+    "Output is 1 if at least one input is 1",
+    "Output is 1 only if both inputs are 1",
+    "Output is the opposite of the input"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "ms": [
+   "AND matches 'Output is 1 only if both inputs are 1' (1)",
+   "OR matches 'Output is 1 if at least one input is 1' (1)",
+   "NOT matches 'Output is the opposite of the input' (1)"
+  ],
+  "ms_note": "1 mark for each correct match",
+  "model_answer": "AND: both inputs must be 1. OR: at least one input is 1. NOT: flips the input.",
+  "guide": "Learn all three gates by what turns the output ON.",
+  "hint": "Start with the gate that has only one input.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-005",
+  "spec": "2.4.1",
+  "concepts": [
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Which one of these is <b>not</b> a Boolean operator used in logic gates?",
+  "data": {
+   "options": [
+    "AND",
+    "OR",
+    "NOT",
+    "ADD"
+   ],
+   "answer": 3
+  },
+  "ms": [
+   "ADD"
+  ],
+  "model_answer": "ADD",
+  "guide": "The three Boolean operators in this course are AND, OR and NOT.",
+  "hint": "Three of these are used to build logic circuits. Which one belongs in maths instead?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-006",
+  "spec": "2.4.1",
+  "concepts": [
+   "and-gate",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Complete the truth table for <code>P = A AND B</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "P is 1 only when A and B are both 1.",
+  "guide": "Check each row: is every input a 1?",
+  "hint": "For AND, how many inputs must be 1 to get a 1?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-007",
+  "spec": "2.4.1",
+  "concepts": [
+   "or-gate",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Complete the truth table for <code>P = A OR B</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "P is 0 only when A and B are both 0. In every other row P is 1.",
+  "guide": "OR gives 0 only when every input is 0.",
+  "hint": "For OR, when is the output 0?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-008",
+  "spec": "2.4.1",
+  "concepts": [
+   "not-gate",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Complete the truth table for <code>P = NOT A</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     null
+    ],
+    [
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "All rows correct"
+  ],
+  "ms_note": "1 mark for all rows correct",
+  "model_answer": "P is the opposite of A: 0 gives 1 and 1 gives 0.",
+  "guide": "A NOT gate always flips the input.",
+  "hint": "What does a NOT gate do to the value that goes in?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-009",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "question": "Complete the truth table for <code>P = (A AND B) OR C</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     0,
+     1,
+     null
+    ],
+    [
+     0,
+     1,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     0,
+     null
+    ],
+    [
+     1,
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct",
+   "Rows 5 to 6 correct",
+   "Rows 7 to 8 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "First work out A AND B. P is 1 when A AND B is 1, or when C is 1.",
+  "guide": "Work out the brackets first, then use OR with C.",
+  "hint": "Do the bracket first in each row. Then what does OR do with C?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-010",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Complete the truth table for <code>P = NOT (A OR B)</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "A OR B is worked out first, then flipped. P is 1 only when A and B are both 0.",
+  "guide": "Do the bracket first, then flip the answer.",
+  "hint": "Work out A OR B for each row. What does NOT do to it?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-011",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Complete the truth table for <code>P = (NOT A) OR B</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "P is 0 only when A is 1 and B is 0.",
+  "guide": "Work out NOT A in a spare column if it helps.",
+  "hint": "Flip A first. Then use OR with B.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-012",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "Complete the truth table for <code>P = (A OR B) AND (NOT C)</code>.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "P"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     0,
+     1,
+     null
+    ],
+    [
+     0,
+     1,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     0,
+     null
+    ],
+    [
+     1,
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct",
+   "Rows 5 to 6 correct",
+   "Rows 7 to 8 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "P is 1 when at least one of A or B is 1 and C is 0.",
+  "guide": "Work out both brackets before the AND. Do not skip the NOT.",
+  "hint": "Do each bracket separately for every row. Then join them with AND.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-013",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "logic_diagram",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Write the Boolean expression for the logic diagram.",
+  "data": {
+   "task": "expression",
+   "inputs": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output": "P",
+   "expression": "(A OR B) AND C"
+  },
+  "ms": [
+   "A OR B (1)",
+   "…combined using AND with C, with A OR B in brackets (1)"
+  ],
+  "allow": [
+   "C AND (A OR B)"
+  ],
+  "reject": [
+   "A OR B AND C (no brackets)"
+  ],
+  "model_answer": "(A OR B) AND C",
+  "guide": "Write the expression from left to right, following the gates.",
+  "hint": "Which gate do A and B meet at first? What does its output meet next?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-014",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "logic_diagram",
+  "command": "draw",
+  "marks": 3,
+  "difficulty": 3,
+  "question": "Draw a logic diagram for <code>P = (A AND B) OR (NOT C)</code>.",
+  "data": {
+   "task": "draw",
+   "inputs": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output": "P",
+   "expression": "(A AND B) OR (NOT C)"
+  },
+  "ms": [
+   "AND gate with inputs A and B (1)",
+   "NOT gate with input C (1)",
+   "OR gate joining the AND output and the NOT output, with output P (1)"
+  ],
+  "model_answer": "A and B go into an AND gate. C goes into a NOT gate. Both outputs go into an OR gate, whose output is P.",
+  "guide": "Use the correct gate shapes and label every input and the output.",
+  "hint": "There are three gates. Which two come first, and which gate joins them?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-015",
+  "spec": "2.4.1",
+  "concepts": [
+   "and-gate",
+   "not-gate",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "logic_diagram",
+  "command": "draw",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Draw a logic diagram for <code>P = A AND (NOT B)</code>.",
+  "data": {
+   "task": "draw",
+   "inputs": [
+    "A",
+    "B"
+   ],
+   "output": "P",
+   "expression": "A AND (NOT B)"
+  },
+  "ms": [
+   "NOT gate with input B (1)",
+   "AND gate with inputs A and the output of the NOT gate, with output P (1)"
+  ],
+  "model_answer": "B goes into a NOT gate. The NOT output and A go into an AND gate. The AND output is P.",
+  "guide": "Draw the brackets part first, then add the last gate.",
+  "hint": "Which input needs a NOT gate? Where does that output go next?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-016",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "logic_diagram",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 3,
+  "question": "Write the Boolean expression for the logic diagram.",
+  "data": {
+   "task": "expression",
+   "inputs": [
+    "A",
+    "B"
+   ],
+   "output": "P",
+   "expression": "(NOT A) AND (NOT B)"
+  },
+  "ms": [
+   "NOT A and NOT B (1)",
+   "…combined with AND (1)"
+  ],
+  "allow": [
+   "NOT A AND NOT B"
+  ],
+  "model_answer": "(NOT A) AND (NOT B)",
+  "guide": "Each NOT gate gives its own bracket.",
+  "hint": "Which inputs go through a NOT gate? What joins the two results?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-017",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "logic_diagram",
+  "command": "draw",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "Draw a logic diagram for <code>P = ((A AND B) OR (NOT C)) AND D</code>.",
+  "data": {
+   "task": "draw",
+   "inputs": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "output": "P",
+   "expression": "((A AND B) OR (NOT C)) AND D"
+  },
+  "ms": [
+   "AND gate with inputs A and B (1)",
+   "NOT gate with input C (1)",
+   "OR gate joining the AND output and the NOT output (1)",
+   "Final AND gate joining the OR output and D, with output P (1)"
+  ],
+  "model_answer": "A and B go into an AND gate. C goes into a NOT gate. Those two outputs go into an OR gate. The OR output and D go into a final AND gate, whose output is P.",
+  "guide": "Work from the innermost brackets outwards.",
+  "hint": "Start with the innermost brackets. Build the circuit one gate at a time.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-018",
+  "spec": "2.4.1",
+  "concepts": [
+   "and-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Describe what an <b>AND</b> gate does.",
+  "ms": [
+   "It has two (or more) inputs / takes inputs",
+   "The output is 1 only when all inputs are 1 / both inputs are 1",
+   "Otherwise the output is 0"
+  ],
+  "ms_note": "Max 2",
+  "model_answer": "An AND gate has two inputs. It gives an output of 1 only when both inputs are 1. In all other cases the output is 0.",
+  "guide": "Say when the output is 1 and when it is 0.",
+  "hint": "When is the output 1? What happens the rest of the time?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-019",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Describe the purpose of a truth table.",
+  "ms": [
+   "It shows every possible combination of inputs",
+   "…and the output for each combination"
+  ],
+  "model_answer": "A truth table lists every possible combination of inputs for a logic circuit and shows the output for each one.",
+  "guide": "Mention both the inputs and the outputs.",
+  "hint": "What does a truth table list on the left, and what on the right?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-020",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Explain why the truth table for a circuit with <b>three</b> inputs has eight rows.",
+  "ms": [
+   "Each input can be 0 or 1 (two possible values)",
+   "So there are 2 × 2 × 2 = 8 / 2³ different combinations (one row for each)"
+  ],
+  "model_answer": "Each input can be either 0 or 1. With three inputs there are 2 × 2 × 2 = 8 different combinations, and each needs its own row.",
+  "guide": "Give the reason as well as the number.",
+  "hint": "How many values can one input have? Then what happens with three inputs?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-021",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "calc",
+  "command": "calculate",
+  "marks": 1,
+  "difficulty": 2,
+  "question": "A logic circuit has <b>four</b> inputs. Calculate the number of rows in its truth table.",
+  "data": {
+   "answer": "16",
+   "accept": [
+    "16"
+   ],
+   "unit": "",
+   "working": "2 × 2 × 2 × 2 = 16"
+  },
+  "ms": [
+   "16"
+  ],
+  "model_answer": "16",
+  "guide": "Each extra input doubles the number of rows.",
+  "hint": "Each input has two values. Multiply them together.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-022",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq_multi",
+  "command": "identify",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "<b>Tick two</b> boxes. A circuit is <code>P = (A AND B) OR C</code>. Which <b>two</b> sets of inputs give P = 1?",
+  "data": {
+   "options": [
+    "A = 1, B = 1, C = 0",
+    "A = 1, B = 0, C = 0",
+    "A = 0, B = 1, C = 0",
+    "A = 0, B = 0, C = 1"
+   ],
+   "answers": [
+    0,
+    3
+   ]
+  },
+  "ms": [
+   "A = 1, B = 1, C = 0 (1)",
+   "A = 0, B = 0, C = 1 (1)"
+  ],
+  "model_answer": "A = 1, B = 1, C = 0 and A = 0, B = 0, C = 1.",
+  "guide": "Try each option in the expression. Do the bracket first.",
+  "hint": "Work out the bracket for each option first. Then use OR with C.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-023",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A circuit is <code>P = (A AND B) OR C</code>. A = 0, B = 1 and C = 1. State the value of P.",
+  "data": {
+   "accept": [
+    "1"
+   ]
+  },
+  "ms": [
+   "1"
+  ],
+  "model_answer": "1",
+  "guide": "Work out the bracket first.",
+  "hint": "Do the bracket first. Then use OR with C.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-024",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "not-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "calc",
+  "command": "calculate",
+  "marks": 1,
+  "difficulty": 2,
+  "question": "A circuit is <code>Q = NOT (A OR B)</code>. A = 0 and B = 0. Work out the value of Q.",
+  "data": {
+   "answer": "1",
+   "accept": [
+    "1"
+   ],
+   "unit": "",
+   "working": "0 OR 0 = 0, NOT 0 = 1"
+  },
+  "ms": [
+   "1"
+  ],
+  "model_answer": "A OR B is 0, and NOT 0 is 1, so Q = 1.",
+  "guide": "Do the bracket first, then apply NOT.",
+  "hint": "Work out the bracket. Then flip the result.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-025",
+  "spec": "2.4.1",
+  "concepts": [
+   "and-gate",
+   "or-gate",
+   "not-gate",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "Complete the table to show the output of each gate for the inputs given.",
+  "data": {
+   "columns": [
+    "Gate",
+    "Inputs",
+    "Output"
+   ],
+   "rows": [
+    [
+     "AND",
+     "A = 1, B = 0",
+     null
+    ],
+    [
+     "OR",
+     "A = 1, B = 0",
+     null
+    ],
+    [
+     "NOT",
+     "A = 1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "AND",
+     "A = 1, B = 0",
+     "0"
+    ],
+    [
+     "OR",
+     "A = 1, B = 0",
+     "1"
+    ],
+    [
+     "NOT",
+     "A = 1",
+     "0"
+    ]
+   ]
+  },
+  "ms": [
+   "AND gives 0 (1)",
+   "OR gives 1 (1)",
+   "NOT gives 0 (1)"
+  ],
+  "ms_note": "1 mark for each correct row",
+  "model_answer": "AND gives 0, OR gives 1, NOT gives 0.",
+  "guide": "Use the rule for each gate. Do not guess.",
+  "hint": "Check each gate rule. How many 1s does AND need?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-026",
+  "spec": "2.4.1",
+  "concepts": [
+   "logic-problems",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A safe alarm (S) rings when the safe door is open (D) <b>AND</b> the code has <b>NOT</b> been entered (C). Write a Boolean expression for S.",
+  "ms": [
+   "D AND … / uses AND to join the two conditions (1)",
+   "NOT C / C is inverted (1)"
+  ],
+  "allow": [
+   "D AND NOT C",
+   "(NOT C) AND D",
+   "NOT C AND D"
+  ],
+  "model_answer": "S = D AND (NOT C)",
+  "guide": "Pick out the key words AND and NOT in the sentence.",
+  "hint": "Which condition is turned around by NOT? Which word joins the two?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-027",
+  "spec": "2.4.1",
+  "concepts": [
+   "logic-problems",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A garden light (L) switches on when it is dark (D) <b>OR</b> movement is detected (M), but only if the switch (S) is on.",
+  "group": "2.4.1-b1-g1",
+  "question": "Write a Boolean expression for L.",
+  "ms": [
+   "D OR M (in brackets) (1)",
+   "…AND S (1)"
+  ],
+  "allow": [
+   "S AND (D OR M)"
+  ],
+  "reject": [
+   "D OR M AND S (no brackets)"
+  ],
+  "model_answer": "L = (D OR M) AND S",
+  "guide": "The brackets matter. D OR M must be worked out first.",
+  "hint": "Which two conditions are joined by OR? What must also be true?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-028",
+  "spec": "2.4.1",
+  "concepts": [
+   "logic-problems",
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "truth_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A garden light (L) switches on when it is dark (D) <b>OR</b> movement is detected (M), but only if the switch (S) is on.",
+  "group": "2.4.1-b1-g1",
+  "question": "Complete the truth table for <code>L = (D OR M) AND S</code>.",
+  "data": {
+   "columns": [
+    "D",
+    "M",
+    "S",
+    "L"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     0,
+     null
+    ],
+    [
+     0,
+     0,
+     1,
+     null
+    ],
+    [
+     0,
+     1,
+     0,
+     null
+    ],
+    [
+     0,
+     1,
+     1,
+     null
+    ],
+    [
+     1,
+     0,
+     0,
+     null
+    ],
+    [
+     1,
+     0,
+     1,
+     null
+    ],
+    [
+     1,
+     1,
+     0,
+     null
+    ],
+    [
+     1,
+     1,
+     1,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 to 2 correct",
+   "Rows 3 to 4 correct",
+   "Rows 5 to 6 correct",
+   "Rows 7 to 8 correct"
+  ],
+  "ms_note": "1 mark for each 2 correct rows",
+  "model_answer": "L is 1 only when S is 1 and at least one of D or M is 1.",
+  "guide": "If S is 0 the light is always off.",
+  "hint": "What happens to L when S is 0? Use that to save time.",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-029",
+  "spec": "2.4.1",
+  "concepts": [
+   "logic-problems",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "logic_diagram",
+  "command": "draw",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A garden light (L) switches on when it is dark (D) <b>OR</b> movement is detected (M), but only if the switch (S) is on.",
+  "group": "2.4.1-b1-g1",
+  "question": "Draw a logic diagram for the garden light, <code>L = (D OR M) AND S</code>.",
+  "data": {
+   "task": "draw",
+   "inputs": [
+    "D",
+    "M",
+    "S"
+   ],
+   "output": "L",
+   "expression": "(D OR M) AND S"
+  },
+  "ms": [
+   "OR gate with inputs D and M (1)",
+   "AND gate joining the OR output and S (1)",
+   "Output labelled L, all inputs labelled (1)"
+  ],
+  "model_answer": "D and M go into an OR gate. The OR output and S go into an AND gate. The AND output is L.",
+  "guide": "Label every input and the output.",
+  "hint": "Which two inputs meet first? What joins that output to the last input?",
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b1-030",
+  "spec": "2.4.1",
+  "concepts": [
+   "and-gate",
+   "or-gate"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "compare",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Compare an <b>AND</b> gate with an <b>OR</b> gate.",
+  "ms": [
+   "AND needs both inputs to be 1 for an output of 1, but OR only needs one input to be 1",
+   "With inputs 1 and 0, AND gives 0 but OR gives 1",
+   "Both gates have two inputs and one output / both give 0 when both inputs are 0"
+  ],
+  "ms_note": "Max 2",
+  "model_answer": "An AND gate gives 1 only when both inputs are 1, but an OR gate gives 1 when at least one input is 1. Both have two inputs and one output.",
+  "guide": "Name both gates in each point.",
+  "hint": "Think about inputs 1 and 0. What does each gate give?",
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]
