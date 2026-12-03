@@ -1,0 +1,34 @@
+// Local test for teacher reports: node backend/api/test-reports.mjs  (no AWS needed)
+import assert from "node:assert/strict";
+const api = await import("./index.mjs");
+const { memoryReports } = await import("./reports.mjs");
+const keys = api.deriveKeys("test-secret");
+const users = new Map([["T", { uid: "T", nick: "Logic Owl 11", role: "teacher" }], ["S", { uid: "S", nick: "Pixel Fox 2" }]]);
+const handler = api.makeHandler({
+  keys: async () => keys, fetchJson: async () => ({ keys: [] }),
+  db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) },
+  reports: memoryReports(),
+});
+const call = async (who, path, body) => {
+  const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: who ? { authorization: "Bearer " + api.makeSession(keys, who) } : {} });
+  return { status: r.statusCode, ...JSON.parse(r.body) };
+};
+let r = await call(null, "/reports/add", { kind: "bug", text: "x" }); assert.equal(r.status, 401);
+r = await call("S", "/reports/add", { kind: "bug", text: "x" }); assert.equal(r.status, 403);
+r = await call("S", "/reports/list"); assert.equal(r.status, 403);
+r = await call("T", "/reports/add", { kind: "nope", text: "x" }); assert.equal(r.status, 400);
+r = await call("T", "/reports/add", { kind: "bug", text: "   " }); assert.equal(r.status, 400);
+r = await call("T", "/reports/add", { kind: "bug", text: "Typo in RAM", page: "/gcse/1/1.2.1/", title: "Memory", section: "RAM", quote: "Ram is" });
+assert.equal(r.status, 200); const first = r.report.id;
+assert.equal(r.report.by, "Logic Owl 11");
+await new Promise((ok) => setTimeout(ok, 3));
+r = await call("T", "/reports/add", { kind: "idea", text: "Add a RAM game", page: "javascript:alert(1)" });
+assert.equal(r.report.page, "/");
+r = await call("T", "/reports/list"); assert.equal(r.reports.length, 2); assert.equal(r.reports[0].kind, "idea");
+r = await call("T", "/reports/done", { id: first, done: true }); assert.equal(r.status, 200);
+r = await call("T", "/reports/list"); assert.equal(r.reports[1].id, first); assert.equal(r.reports[1].done, 1);
+r = await call("T", "/reports/done", { id: "r#0000000000000#abcdefg", done: true }); assert.equal(r.status, 404);
+r = await call("T", "/reports/done", { id: "bad" }); assert.equal(r.status, 400);
+r = await call("T", "/reports/delete", { id: first }); assert.equal(r.status, 200);
+r = await call("T", "/reports/list"); assert.equal(r.reports.length, 1);
+console.log("reports: all good");
