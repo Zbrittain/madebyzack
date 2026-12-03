@@ -1,0 +1,143 @@
+# MadeByZack: project handoff notes
+
+Everything Claude has learnt so far while building madebyzack.co.uk, combined from the project memory on 3 December 2026. Dates are when each note was written; some details may have moved on since, so check the code before relying on file names or PR numbers. Technical detail: README.md, backend/README.md, exam-bank/README.md.
+
+Note: paths under `/mnt/project-files/` belonged to an older Claude project and are not available in new sessions; use the repo copies (e.g. `exam-bank/`).
+
+## Summary (main index)
+
+- STANDING RULE (2026-11-30): Zack said "changes should be pushed unless i explicitly say". Threads merge PRs and put changes live themselves, without asking, unless he says not to.
+- THREADS (2026-12-01): to save credits, start small focused threads per area (e.g. topic pages content, site navigation/layout, exam questions review, characters, quiz games) rather than one big thread.
+- Idea parked (2026-12-03): "Snowball Fight", a new own-pace PvP quiz game (not computer-themed; right answers make snowballs to throw at classmates' avatars, knocking their points; forts block; reuse Server Tycoon's server code; aim for Pixel Pictures-level fun). Zack not settled on it yet.
+- Zack is non-technical; explain plainly. Has GitHub (free) and pays for AWS.
+- Site: madebyzack.co.uk, built from this repo, deployed via GitHub Actions to GitHub Pages. On game screens, write it as "MadeByZack.co.uk".
+- Requirements: must fit what he teaches but stay adjustable (curriculum, scheme of work or school may change). Teach from it on a projector; students revise from it. Gimkit-style games.
+- Structure (2026-11-29): KS4 J277 only for now (KS3 parked for pages). ONE list in OCR spec order with plain-English names + icons. ONE page per sub topic (small pages folded in as sections), with "On this page" nav, prerequisites as clickable buttons, exam questions with mark schemes. Teaching playlists planned for later.
+- Content depth: must go to exam depth, not just top-level spec (e.g. virus vs worm vs trojan).
+- Style: visual and interactive, not text in boxes ("kids will drop off"). One consistent line-icon style. Hates the → arrow character. SEN friendly, calm, not slide/PowerPoint-like. Settings gear: 5 text sizes, light/dark, tints, easy-read font etc. Top nav: Home, Study, Revise, Play, Code Bot. Revise = exam builder ("Build it for me" / "Choose the questions"; Save not built yet). No nickname top right (Brittcoins + avatar there instead).
+- Logins: anonymous Google sign-in ONLY, live. Teachers = emails in TEACHER_EMAILS GitHub variable; students anonymous.
+- RULE (2026-12-01): sign-in not required by default. Guests choose a username and get a guest avatar. Exception: some games need login (e.g. Cloud Climb); the host game picker shows which.
+- Characters (2026-11-30, PR 61): pixel art, big heads, limited matched colours; XP, 35 comp-sci badges, teacher gifts.
+- Question bank: Zack generates extra questions in ChatGPT/Claude using exam-bank/question-writer-instructions.md plus existing-<subtopic>.json files; uploads batch JSON, which gets checked and added. Done: 1.1.1 batch1 (28), 2.4.1 batch1 (28). Real OCR papers: link, don't copy (copyright).
+- Analytics (2026-12-03): Cloudflare Web Analytics, cookie-free, no banner.
+- Live quiz games: Bug Hunt (own-pace "bounty" has Freeze attack), Pixel Pictures (kids' favourite), Server Tycoon, Cloud Climb, Data Fishing; teacher-led or own-pace; each mode has its own look.
+- Games should feel like one family (2026-12-02: consistent look, "not like miniclip"). Host topic picker has no dropdowns.
+- Standing order (2026-11-29): after each batch, review pages for mistakes; focus on exam questions, hints, mark schemes. See Standing work orders.
+- Navigation (PR #58): one NAV list in build.py drives header, phone Menu, footer and home cards.
+- Teacher Report button (PR #122): gold Report pop-up on every page, list at /reports/ with done ticks. Teacher Present mode for exam questions live.
+
+## Analytics
+
+2026-12-03: Cloudflare Web Analytics (free, no cookies, students under 18). Live since PR #131: public site token is the default in build.py (CF_TOKEN). GitHub variable CF_ANALYTICS_TOKEN can override it. Zack views stats in his Cloudflare dashboard. No time on page.
+
+## Anti-copy mist
+
+- 2026-11-30: calm blur "mist" (card "The questions are resting", Carry on button) in assets/site.js + site.css. Elements with `data-mist`: every page's Exam practice section and the Bug Hunt student screen (not the host screen). Triggers: right-click/copy inside, page losing focus/tab hidden. Can't stop phone photos.
+- PR 83: right-click anywhere mists all of #main (typing boxes outside quiz zones keep normal menu).
+- PR 88: mouse leaving the top of the page mists #main (clears on return); window blur / tab hidden mists #main until tap. Websites can't block browser menus.
+- PR 91: teachers (localStorage mbz-user role teacher) never get the mist.
+
+## Character creator
+
+- Pixel art, chunky big heads, one face shape, curated options that always match (lesson: fewer matched options beat lots of free mixing). Steps: face, hair, clothes, extras, pets. Inclusive free options (hearing aid, glasses, hijab, many skin tones).
+- Built PR #61: /character/ (assets/character.js+css), drawing in assets/avatar.js (also top-bar face + XP). XP hooks: page read 85% scroll + 20s, mark scheme open, mbz:game event, secret 404 + 5 clicks on footer text. API rules backend/api/rewards.mjs, catalog backend/api/catalog.json.
+- Badges: 33 in groups (XP goals named after data units Bit..Gigabyte, streaks as loops, learning, topics, games, from your teacher, secret). Some unlock badge-only items. Teacher gifts appear as "Open it" box. Students pin one badge next to their lobby name.
+- PR #66: XP +5 per new-day visit, pages 10, games, 3-day streak 15, teacher gifts 25; mark schemes 0 XP. Teachers topped up to 999,999. No XP leaderboard (if added, exclude teachers). Original meme-style pets (never copies of real meme characters).
+- PR #70: more pets; teacher-only items (badge "staff"); Ready-made outfits; character page "On this page" menu. John Pork pet 10,000 XP.
+- XP shown as "Brittcoins" (pixel gold B coin, MBZA.coin()). Code still says xp/coins. Character page: steps + Save until first save, then tabs + auto-save.
+- 2026-12-01: clothes/accessories have FIXED colours; only skin and hair colour pickers.
+
+## Cloud Climb
+
+- 2026-12-01: 2D climbing platformer, pupils play as their own avatar head (MBZA.CROP.head + drawn feet). Mode "climb", login needed (NEEDS_LOGIN in games.mjs + game.js). Server backend/api/climb.mjs, tests test-climb.mjs; client assets/climb.js.
+- v2 (PR #103): world 2400 units wide, winding route, themed zones every 100 m (Motherboard, Server room, Network cables, Open sky, The Cloud, Space), move/lift/crumble/spring platforms, checkpoints, bits, mini map, DOUBLE JUMP. Safety floors option every 50 m.
+- PR #104: teacher "Watch the class / Play along"; springs auto-bounce; 4 ledge styles per zone, signposts, glow on next route ledge.
+- PR #111: teacher "Start on my own" solo start.
+- PR #112: ENERGY replaces jumps (walk 1 per 20 units, jump 5, bits +3, start 60; teacher sets 5-300). Server constants START_ENERGY, JUMP_COST, BIT_ENERGY in climb.mjs (same in climb.js). Red banner at 0.
+
+## Code Bot
+
+- Solo coding puzzle game (Compute-It genre, original), /play/code-bot/, robot "Byte". Must not resemble Rapid Router.
+- Own interpreter assets/codebot-engine.js; UI assets/codebot.js + codebot.css; build_codebot() in build.py. Reached only from its top menu button.
+- Levels content/games/codebot-levels.json; model answers codebot-solutions.json (not shipped); backend/api/test-codebot.mjs checks every level (deploy runs it).
+- Stars: 3 if lines <= par, 2 if <= par+2. Progress localStorage "mbz-codebot". Signed in: 3 Brittcoins per new star, 60/day cap.
+- Redesign PR #119: Arrows view default (pad + keyboard arrows build blocks: Repeat, If/Else, Repeat while), Python/OCR views of same program. Packet on circuit board to CPU, firewalls, malware, shared .game frame. 32 levels: moves/if/for/while/extra. Avoid class .top (site.css clash).
+
+## Content depth
+
+2026-11-29: content must go to exam depth (what OCR questions actually ask), while staying visual, chunked, SEN friendly. 1.4 Network security was the depth sample (PR #15).
+
+## Data Fishing
+
+- PR #113 (live 2026-12-02): mode "fish", backend/api/fish.mjs (server rolls catches), assets/fish.js, test-fish.mjs. Right answers give energy; deeper casts cost more. Fish worth KB up to a rare PB orca; overlapping size ranges per species; zones reef/open sea/deep trench; bag, dock, Fish book, unlocks. 1 GB = 1000 MB. No login needed.
+
+## Design looks
+
+- One calm column, soft tint, Lexend, big text. No projector view for whole pages (but teacher Present mode for exam questions exists, PR #120).
+- Content in rounded chunks; reading progress bar; "On this page" (sticky side list wide, chips on phones), colour coded by kind (learn green, exam amber, quiz blue, flash cards purple).
+- Back button + breadcrumb (.locbar); search /search/; settings gear saved in localStorage mbz-settings.
+- One icon set in icons.py (24px grid, 2px round strokes, `.ib` tile). Content uses `<icon name="x">`. Keep new visuals in this style.
+- Never the → character (build.py swaps it for the line-icon arrow).
+- Wants genuinely visual, interactive content with minimal text.
+
+## Exam builder (Revise)
+
+- PR #127/#128: tick topics, pick mark total, auto-pick or "Choose the questions"; Swap, Pick again; print paper and mark scheme separately; Copy link (paper in URL hash). Save to accounts NOT built.
+- build_revise() writes /assets/revise-bank.json; UI assets/revise.js; CSS .rv-* at end of site.css.
+- Batches: `python3 exam-bank/check_batch.py <batch> <existing-file>` (requires a hint per question), then `python3 exam-bank/add_batch.py <batch> --skip <repeat ids>`, then re-run export_existing.py.
+
+## Game topic picker
+
+PR #111: every game setup uses game.js topicsCard() + mountTopics(). GCSE and KS3 tabs, topic cards with icons, no dropdowns, picked list with Clear. New games must use it.
+
+## GCSE topic map
+
+Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequisites shown with "from 1.x.x" flags. Python assumed for coding.
+
+## Live quiz games
+
+- Students play on classroom desktops (keys 1-4 answer). Own modes, names and art only (no copies of Blooket/Kahoot/Gimkit).
+- Backend: /game/* routes in the sign-in Lambda (backend/api/games.mjs), polling once a second, table madebyzack-games (12h TTL). Banks content/games/bank-1.json, bank-2.json, bank-ks3.json (33 sets x 30). Game CSS uses g- prefix (site.css clashes).
+- Teacher-led vs own pace (default own pace). Leaderboard on by default.
+- Pixel Pictures (mode "draw"), Server Tycoon (tycoon.mjs/tycoon.js), Bug Hunt own pace = mode "bounty" (power-ups Double zap, Shield, Freeze).
+- Guest play permanent (GUEST_PLAY true). Built game names from word lists (names.mjs); typed names optional, rude-filtered + teacher OK.
+- Host page: leaving dialog once running; board address button copies /play/?code=XXXXXX.
+- KS3: same 11 topics in Y7/Y8/Y9 (codes Yy.1-Yy.11).
+
+## Login
+
+- /account/ + assets/account.js: Google OIDC, scope "openid" only for students. Lambda backend/api/index.mjs (London eu-west-2), DynamoDB madebyzack-users stores HMAC uid, nick, optional role, TTL. Secret in SSM /madebyzack/secret: never change it.
+- Teachers: /account/?teacher asks for email, checked against TEACHER_EMAILS variable (never stored). After editing the variable, re-run "Deploy sign-in API".
+- Deploy: backend/aws-setup.yaml (one-time), repo variable AWS_ROLE_ARN, .github/workflows/deploy-api.yml.
+- Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
+
+## Pixel Pictures
+
+- 128 colours, right guesses hidden ("Keep it secret"), words suit the year (Year 7 concrete, mostly one word).
+- PR #123: hold-to-see word, teacher reveals letters, splash, scores during reveal, teacher drawing order, speed points, spelling tolerance. Hints and pictures per word parked.
+
+## Site navigation
+
+- One NAV list in build.py. Items: Home, Study, Revise, Play, Code Bot. NO drop-downs. Nickname not in top bar.
+- Header search shows best 6 matches in place. site.js adds .compact / .tiny when the header overflows.
+
+## Standing work orders
+
+- Keep reviewing pages: content accuracy, exam questions (hints, fuller mark schemes with accept/reject notes), typos. Small PRs per topic.
+- Question fields: `hint`, `accept`, `reject`, `guide`. Review DONE for every topic (PRs #22-#56); every page has at least one interactive. Left: 1-mark recall questions, more 6-mark programming questions.
+- After squash merges, reset work branch to origin/main before new work.
+
+## Step meter and code colours
+
+PR #84: `.stepcount` ("Step X of Y") gets dots via window.mbzStepMeter; code in `pre.code-ex` / `.trcode` coloured IDLE-style via window.mbzColourCode. Reuse both.
+
+## Teacher notes tool and reports
+
+- Older: ?teachernotes=on highlight tool opens issues in private repo Zbrittain/madebyzack-notes (PR #52).
+- PR #122: gold Report button (teachers only, assets/reports.js), /reports/ list, API backend/api/reports.mjs (stored in madebyzack-games pk "reports"). Claude can't read them directly: Zack presses "Copy this list for Claude" on /reports/ and pastes it.
+
+## Interactives (assets/site.js)
+
+`data-stepper`, `data-explore`, `data-sort`, `.reveal`, `data-speed`, `data-topo`, `data-cpu`, `data-units`, `data-fsize`, `data-pixels`, `data-sound`, `data-lossy`, `data-crack`, `data-sqli`, `data-caesar`, `data-trace` (via tracer.py), `data-logic`, `data-ttfill`, `data-algo`, `data-race`, `data-flow`, `data-bug`, `data-ops`, `data-cond`, `data-cast`, `data-str`, `data-arr`, `data-sql`, `data-dice`, `data-order`, `data-xlate`, `data-justify`, `data-storlab`, `data-vmem`, `data-badd`, `data-chars`, `data-access`. Example page: content/subtopics/1.3.1.html.
+
+GOTCHA: Settings > Pages > Source must stay "GitHub Actions".
