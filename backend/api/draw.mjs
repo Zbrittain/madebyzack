@@ -17,10 +17,12 @@
 //   /game/pass   {code}             drawer only, once a round: a different word
 //   /game/next   {code}             host: start, or move on to the next round
 //   /game/skip   {code}             host: end this drawing now (e.g. someone isn't drawing)
+//   /game/letter {code, i}          host: show the letter at place i of the word to everyone
+//   /game/order  {code, order}      host: who draws next, in order (a list of player ids)
 //   /game/kick, /game/end           host
 import crypto from "node:crypto";
 
-export const READY_MS = 5000, REVEAL_MS = 8000;
+export const READY_MS = 5000, REVEAL_MS = 12000;
 const ROUNDS = [5, 8, 10, 15, 20], SECS = [45, 60, 80, 100];
 const MAX_TERMS = 120, MAX_PIECES = 1500;
 
@@ -31,7 +33,8 @@ export function cleanDrawTerms(list, fail) {
     const w = str(x && x.w, 40).trim();
     if (!w || !norm(w)) fail(400, "bad_question");
     const alt = (Array.isArray(x.alt) ? x.alt : []).slice(0, 12).map((a) => str(a, 40)).filter((a) => norm(a));
-    return { w, alt, tip: str(x.tip, 200), why: str(x.why, 300), t: str(x.t, 10) };
+    const no = (Array.isArray(x.no) ? x.no : []).slice(0, 12).map((a) => norm(str(a, 40))).filter(Boolean);
+    return { w, alt, no, tip: str(x.tip, 200), why: str(x.why, 300), t: str(x.t, 10) };
   });
 }
 export function cleanDrawSettings(s) {
@@ -44,34 +47,46 @@ export function cleanDrawSettings(s) {
 export const norm = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 function dist(a, b) {
   if (Math.abs(a.length - b.length) > 3) return 9;
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i), pp = prev;
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
-    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    prev = cur;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      // two letters swapped round ("teh") is one slip
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], pp[j - 2] + 1);
+    }
+    pp = prev; prev = cur;
   }
   return prev[b.length];
 }
-// "right" (small spelling slips are fine), "close", or "no"
+// How many slips a word of this length is allowed
+const slips = (n) => (n >= 9 ? 2 : n >= 4 ? 1 : 0);
+// "right" (small spelling slips are fine), "close", or "no".
+// Only the word itself counts (and its plural or full name). A guess that is, or is nearer to,
+// a different keyword (term.no, e.g. "decryption" for "encryption") is never right.
 export function checkGuess(term, text) {
   const g = norm(text);
   if (!g) return "no";
+  const forms = [term.w, ...term.alt].map(norm).filter(Boolean);
+  for (const a of forms) if (g === a || g === a + "s" || g + "s" === a || g === a + "es") return "right";
+  const no = term.no || [];
+  if (no.includes(g)) return "no";
+  const nearestOther = Math.min(9, ...no.map((o) => dist(g, o)));
   let close = false;
-  for (const a of [term.w, ...term.alt].map(norm)) {
-    if (!a) continue;
-    if (g === a || g === a + "s" || g + "s" === a) return "right";
-    const d = dist(g, a), ok = a.length >= 10 ? 2 : a.length >= 5 ? 1 : 0;
-    if (d <= ok) return "right";
+  for (const a of forms) {
+    const d = dist(g, a), ok = slips(a.length);
+    if (d <= ok && d < nearestOther) return "right";
     if (d <= ok + 2 && a.length >= 4) close = true;
   }
   return close ? "close" : "no";
 }
 
-// The word as blanks, with a letter shown at half time and another at three quarters
-export function mask(word, frac, hints) {
+// The word as blanks, with a letter shown at half time and another at three quarters,
+// plus any letters the teacher has clicked to show (extra: places in the word)
+export function mask(word, frac, hints, extra) {
   const chars = [...word], spots = [];
   chars.forEach((c, i) => { if (/[a-z0-9]/i.test(c)) spots.push(i); });
-  const show = new Set(), want = !hints ? 0 : frac >= 0.75 ? 2 : frac >= 0.5 ? 1 : 0;
+  const show = new Set(extra || []), want = !hints ? 0 : frac >= 0.75 ? 2 : frac >= 0.5 ? 1 : 0;
   let h = 0; for (const c of word) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   for (let k = 0; k < want && k < spots.length - 1; k++) show.add(spots[(h + k * 7) % spots.length]);
   return chars.map((c, i) => (/[a-z0-9]/i.test(c) ? (show.has(i) ? c.toUpperCase() : "_") : c)).join("");
@@ -79,19 +94,25 @@ export function mask(word, frac, hints) {
 
 // ---- points (worked out from the guesses each time) ---------------------------------
 // A player's ans[r] is how many milliseconds into round r they guessed it.
-export const guessPoints = (ms, secs) => Math.max(40, Math.round(100 - 60 * Math.min(1, ms / (secs * 1000))));
+// Quick guesses score far more than slow ones (150 straight away, 10 at the very end),
+// and the first three to get it earn a bonus, so scores spread out.
+export const PLACE_BONUS = [50, 30, 15], DRAWER_EACH = 15;
+export const guessPoints = (ms, secs, place) => {
+  const left = 1 - Math.min(1, ms / (secs * 1000));
+  return Math.round(10 + 140 * left * left) + (PLACE_BONUS[place] || 0);
+};
 export function drawScore(meta, players) {
   const pts = {}, got = {};
   players.forEach((p) => { pts[p.sk.slice(2)] = 0; got[p.sk.slice(2)] = 0; });
   const upto = meta.phase === "lobby" ? -1 : meta.qi;
   for (let r = 0; r <= upto; r++) {
     const drawer = (meta.drawers || [])[r];
-    players.forEach((p) => {
-      const ms = p.ans ? p.ans[r] : undefined, id = p.sk.slice(2);
-      if (ms === undefined || id === drawer) return;
-      pts[id] += guessPoints(ms, meta.settings.secs); got[id]++;
-      if (drawer in pts) pts[drawer] += 25;
-    });
+    players.filter((p) => p.ans && p.ans[r] !== undefined && p.sk.slice(2) !== drawer)
+      .sort((a, b) => a.ans[r] - b.ans[r]).forEach((p, place) => {
+        const id = p.sk.slice(2);
+        pts[id] += guessPoints(p.ans[r], meta.settings.secs, place); got[id]++;
+        if (drawer in pts) pts[drawer] += DRAWER_EACH;
+      });
   }
   return players.map((p) => { const id = p.sk.slice(2); return { pid: id, nick: p.nick, look: p.look || null, gold: !!p.gold, points: pts[id], got: got[id] }; });
 }
@@ -99,17 +120,21 @@ export function drawScore(meta, players) {
 // ---- moving the game on ---------------------------------------------------------------
 // Pupils who'd rather not draw (they ticked it, or the teacher did) are skipped
 export const willDraw = (meta, p) => !p.nodraw && !(meta.noDraw || []).includes(p.sk.slice(2));
-function pickDrawer(meta, players) {
-  const counts = {};
-  const willing = players.filter((p) => willDraw(meta, p));
-  (willing.length ? willing : players).forEach((p) => { counts[p.sk.slice(2)] = 0; });
+// Who draws next, in order: the teacher's list (meta.order) first, then everyone else who
+// will draw, fewest drawings first, in a mixed-up order that stays the same for the game.
+export function upcoming(meta, players) {
+  const willing = players.filter((p) => willDraw(meta, p)).map((p) => p.sk.slice(2));
+  const ids = willing.length ? willing : players.map((p) => p.sk.slice(2));
+  const counts = {}; ids.forEach((i) => { counts[i] = 0; });
   (meta.drawers || []).forEach((d) => { if (d in counts) counts[d]++; });
-  const last = (meta.drawers || []).slice(-1)[0];
-  const ids = Object.keys(counts);
-  const fewest = Math.min(...ids.map((i) => counts[i]));
-  let pool = ids.filter((i) => counts[i] === fewest && i !== last);
-  if (!pool.length) pool = ids;
-  return pool[crypto.randomInt(pool.length)];
+  const mix = (i) => crypto.createHash("sha1").update(meta.pk + i).digest().readUInt32BE(0);
+  const set = (meta.order || []).filter((i, k, a) => i in counts && a.indexOf(i) === k);
+  const rest = ids.filter((i) => !set.includes(i)).sort((a, b) => counts[a] - counts[b] || mix(a) - mix(b));
+  return set.concat(rest);
+}
+function pickDrawer(meta, players) {
+  const list = upcoming(meta, players), last = (meta.drawers || []).slice(-1)[0];
+  return list.find((i) => i !== last) || list[0];
 }
 function pickTerm(meta, avoid) {
   const used = new Set(meta.terms || []); if (avoid != null) used.add(avoid);
@@ -122,8 +147,9 @@ function roundFields(meta, players, r, t) {
   const drawers = (meta.drawers || []).slice(0, r), terms = (meta.terms || []).slice(0, r);
   const m = { ...meta, drawers, terms };
   drawers[r] = pickDrawer(m, players); terms[r] = pickTerm(m);
+  const order = (meta.order || []).filter((i) => i !== drawers[r]);
   const start = t + READY_MS;
-  return { phase: "draw", qi: r, drawers, terms, roundStart: start, endsAt: start + meta.settings.secs * 1000 };
+  return { phase: "draw", qi: r, drawers, terms, order, letters: [], roundStart: start, endsAt: start + meta.settings.secs * 1000 };
 }
 // Called on every state check: ends a round when time is up or everyone has it,
 // and starts the next one after the reveal. Returns true if it changed anything.
@@ -171,7 +197,8 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     if (res !== "right") return { right: false, close: res === "close" };
     const ms = Math.max(0, t - meta.roundStart);
     await games.setAnswer(code, pid, r, ms);
-    return { right: true, word: term.w, points: guessPoints(ms, meta.settings.secs) };
+    const place = (await games.players(code)).filter((q) => q.sk !== p.sk && q.sk.slice(2) !== meta.drawers[r] && q.ans && q.ans[r] !== undefined && q.ans[r] <= ms).length;
+    return { right: true, word: term.w, points: guessPoints(ms, meta.settings.secs, place) };
   }
   if (path === "/game/pass") {
     const r = meta.qi;
@@ -206,6 +233,19 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     } else await advance(code, meta, players, games, true);
     return { ok: true };
   }
+  if (path === "/game/letter") {   // the teacher clicks a blank to show that letter
+    const i = Math.floor(Number(body.i)), word = meta.phase === "draw" ? [...meta.words[meta.terms[meta.qi]].w] : [];
+    if (!(i >= 0 && i < word.length && /[a-z0-9]/i.test(word[i]))) fail(400, "bad_letter");
+    const letters = (meta.letters || []).filter((x) => x !== i).concat(i);
+    if (letters.length >= word.filter((c) => /[a-z0-9]/i.test(c)).length) fail(409, "last_letter");
+    await games.updateMeta(code, { letters }, "draw", meta.qi);
+    return { ok: true };
+  }
+  if (path === "/game/order") {   // the teacher sets who draws next
+    const order = (Array.isArray(body.order) ? body.order : []).slice(0, 200).map((x) => String(x).slice(0, 12));
+    await games.updateMeta(code, { order });
+    return { ok: true };
+  }
   if (path === "/game/skip") {
     if (meta.phase === "draw") await games.updateMeta(code, { phase: "reveal", revealAt: Date.now(), skipped: [...(meta.skipped || []), meta.qi] }, "draw", meta.qi);
     return { ok: true };
@@ -236,7 +276,11 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined,
     drew: isHost ? (meta.drawers || []).slice(0, meta.phase === "lobby" ? 0 : r + 1).filter((d) => d === p.sk.slice(2)).length : undefined,
     nodraw: isHost ? !willDraw(meta, p) : undefined }));
-  if (me) out.me = { nick: mine.nick, look: mine.look || null, points: me.points, got: me.got, nodraw: !!mine.nodraw, want: mine.pending ? mine.want : undefined };
+  if (isHost && meta.phase !== "done") out.order = upcoming(meta, players);
+  if (me) {
+    const place = 1 + rows.filter((x) => x.points > me.points).length;
+    out.me = { nick: mine.nick, look: mine.look || null, points: me.points, got: me.got, place, of: rows.length, nodraw: !!mine.nodraw, want: mine.pending ? mine.want : undefined };
+  }
   if (meta.phase === "draw" || meta.phase === "reveal") {
     const term = meta.words[meta.terms[r]], drawer = meta.drawers[r], dp = players.find((p) => p.sk === "p#" + drawer);
     out.drawer = { pid: drawer, nick: dp ? dp.nick : "Someone", look: dp ? dp.look || null : null };
@@ -247,7 +291,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     out.guessers = players.filter((p) => p.sk.slice(2) !== drawer).length;
     if (mine && mine.ans && mine.ans[r] !== undefined) out.myGot = mine.ans[r];
     const frac = Math.max(0, Math.min(1, (t - meta.roundStart) / (meta.endsAt - meta.roundStart)));
-    out.mask = mask(term.w, frac, meta.settings.hints);
+    out.mask = mask(term.w, frac, meta.settings.hints, meta.letters);
     out.pieces = pieces || []; out.since = since || 0;
     if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.canPass = meta.passed !== r; }
     if (isHost && meta.phase === "draw") out.word = term.w;

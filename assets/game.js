@@ -746,7 +746,7 @@
       function drawGame() {
         return drawWords().then(function (b) {
           var words = [];
-          setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], tip: x[2], why: x[3], t: sub }); }); });
+          setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], t: sub }); }); });
           return call("/game/create", { typedNames: !!setup.typed, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
         });
       }
@@ -849,7 +849,7 @@
       if (s.phase === "question" && !autoShown[s.qi] && ((s.answered >= s.players && s.players > 0) || (tl != null && tl <= 0))) {
         autoShown[s.qi] = true; act("/game/next");
       }
-      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + n.nick + (n.nodraw ? "x" : "") + (n.want || ""); }).join()].join("|");
+      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + n.nick + (n.nodraw ? "x" : "") + (n.want || ""); }).join(), (s.order || []).join()].join("|");
       if (key === lastKey) { var bar = root.querySelector(".timer i"), t = root.querySelector("#tleft");
         if (s.phase === "live" && t) t.textContent = mmss(tl);
         else if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }

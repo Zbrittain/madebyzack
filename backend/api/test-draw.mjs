@@ -10,7 +10,15 @@ const T = { w: "bubble sort", alt: ["bubblesort"] }, R = { w: "RAM", alt: ["rand
 assert.equal(checkGuess(T, "Bubble Sort"), "right");
 assert.equal(checkGuess(T, "bubble-sort!"), "right");
 assert.equal(checkGuess(T, "buble sort"), "right", "one letter out is fine");
-assert.equal(checkGuess(T, "bubbel sorrt"), "close");
+assert.equal(checkGuess(T, "bubbel sorrt"), "right", "two slips in a long word are fine");
+assert.equal(checkGuess(T, "bubbel sorrrt"), "close");
+// A different keyword spelt nearly the same never counts, even inside the slips allowed
+const E = { w: "encryption", alt: [], no: ["decryption"] };
+assert.equal(checkGuess(E, "encrytpion"), "right", "letters swapped round count as one slip");
+assert.equal(checkGuess(E, "decryption"), "no");
+assert.equal(checkGuess(E, "encrypton"), "right");
+assert.equal(checkGuess(E, "dencryption"), "close", "as near to another keyword: not right");
+assert.equal(checkGuess({ w: "port", alt: [] }, "prot"), "right", "four letter words allow one slip");
 assert.equal(checkGuess(T, "merge sort"), "no");
 assert.equal(checkGuess(R, "rams"), "right");
 assert.equal(checkGuess(R, "rom"), "no", "short words must be exact");
@@ -20,7 +28,9 @@ assert.equal(mask("SQL injection", 0, true), "___ _________");
 assert.equal(mask("SQL injection", 0.6, true).replace(/[_ ]/g, "").length, 1);
 assert.equal(mask("SQL injection", 0.8, true).replace(/[_ ]/g, "").length, 2);
 assert.equal(mask("SQL injection", 0.8, false), "___ _________");
-assert.equal(guessPoints(0, 80), 100); assert.equal(guessPoints(80000, 80), 40);
+assert.equal(guessPoints(0, 80, 0), 200); assert.equal(guessPoints(0, 80, 5), 150); assert.equal(guessPoints(80000, 80, 9), 10);
+assert.equal(guessPoints(40000, 80, 1), 75, "half way, second to get it");
+assert.equal(mask("SQL injection", 0, true, [0, 4]), "S__ I________", "letters the teacher shows");
 
 let now = 1_000_000_000_000; Date.now = () => now;
 const keys = api.deriveKeys("test-secret");
@@ -72,12 +82,18 @@ st = await call(guessers[0], "/game/state", { code, since: 2 }); assert.deepEqua
 assert.equal((await call(drawer, "/game/guess", { code, text: word })).status, 409, "drawer can't guess");
 r = await call(guessers[0], "/game/guess", { code, text: "printer" }); assert.equal(r.right, false);
 now += READY_MS + 30000;   // half way through the drawing time
-r = await call(guessers[0], "/game/guess", { code, text: word.toUpperCase() }); assert.equal(r.right, true); assert.equal(r.points, 70);
+r = await call(guessers[0], "/game/guess", { code, text: word.toUpperCase() }); assert.equal(r.right, true); assert.equal(r.points, 95);
 r = await call(guessers[0], "/game/guess", { code, text: word }); assert.equal(r.already, true);
-st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, undefined, "the word stays hidden once you have got it, so nobody nearby can copy it"); assert.equal(st.me.points, 70);
+st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, undefined, "the word stays hidden once you have got it, so nobody nearby can copy it"); assert.equal(st.me.points, 95);
 st = await call(guessers[1], "/game/state", { code }); assert.equal(st.word, undefined); assert.equal(st.gotIt.length, 1);
 assert.equal(st.mask.replace(/[_ ]/g, "").length, word.length > 2 ? 1 : 0, "a letter hint at half time");
-st = await call(drawer, "/game/state", { code }); assert.equal(st.me.points, 25, "the drawer scores when someone gets it");
+st = await call(drawer, "/game/state", { code }); assert.equal(st.me.points, 15, "the drawer scores when someone gets it");
+// The teacher clicks a blank to show a letter
+const before = (await call(guessers[1], "/game/state", { code })).mask;
+const blank = [...before].findIndex((c) => c === "_");
+assert.equal((await call(guessers[1], "/game/letter", { code, i: blank })).status, 403);
+assert.equal((await call("T", "/game/letter", { code, i: blank })).status, 200);
+st = await call(guessers[1], "/game/state", { code }); assert.equal(st.mask[blank], word[blank].toUpperCase());
 
 // Everyone has it, so the round ends and shows the word
 await call(guessers[1], "/game/guess", { code, text: word });
@@ -109,7 +125,7 @@ st = await call("S0", "/game/state", { code }); assert.equal(st.round, 5);
 await call("T", "/game/next", { code }); await call("T", "/game/next", { code });
 st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.words.length, 5); assert.equal(st.top, undefined, "no leaderboard unless switched on");
-st = await call("T", "/game/state", { code }); assert.equal(st.top.length, 3); assert.equal(st.top[0].points, 70);
+st = await call("T", "/game/state", { code }); assert.equal(st.top.length, 3); assert.equal(st.top[0].points, 95);
 assert.equal((await call("S3", "/game/join", { code })).error, "game_over");
 
 // Bug Hunt still needs questions
@@ -136,4 +152,22 @@ console.log("Draw the term tests passed");
   assert.equal(h.names.find((n) => n.nick === "Pixel Fox 22").drew, 3);
   assert.equal(h.names.find((n) => n.nick === "Pixel Fox 20").drew, 0);
   console.log("Choosing drawers tests passed");
+}
+// The teacher sees and changes who draws next
+{
+  const r3 = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5 } }); const c3 = r3.code;
+  for (let i = 0; i < 4; i++) await call("S" + i, "/game/join", { code: c3 });
+  let h = await call("T", "/game/state", { code: c3 });
+  assert.equal(h.order.length, 4, "everyone is in the order");
+  const want = h.order.slice().reverse();
+  assert.equal((await call("S0", "/game/order", { code: c3, order: want })).status, 403);
+  await call("T", "/game/order", { code: c3, order: want });
+  h = await call("T", "/game/state", { code: c3 }); assert.deepEqual(h.order, want);
+  for (let round = 0; round < 4; round++) {
+    if (round) { await call("T", "/game/next", { code: c3 }); }
+    await call("T", "/game/next", { code: c3 });
+    h = await call("T", "/game/state", { code: c3 });
+    assert.equal(h.drawer.pid, want[round], "drawers go in the teacher's order");
+  }
+  console.log("Drawing order tests passed");
 }

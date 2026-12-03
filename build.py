@@ -877,6 +877,25 @@ def build_games():
         json.dump(bank, fh, ensure_ascii=False, separators=(",", ":"))
     # Pixel Pictures keywords: {sub topic: [[word, other answers, drawing tip, meaning], ...]}
     terms = {k: v for k, v in json.load(open(os.path.join(ROOT, "content", "games", "draw-terms.json"), encoding="utf-8")).items() if not k.startswith("_")}
+    # Each word also gets the other keywords spelt nearly the same (encryption / decryption), so a
+    # small spelling slip is allowed but a different keyword never counts as right
+    dnorm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower().replace("&", "and"))
+    def ddist(a, b):
+        if abs(len(a) - len(b)) > 3: return 9
+        prev = list(range(len(b) + 1))
+        for i in range(1, len(a) + 1):
+            cur = [i]
+            for j in range(1, len(b) + 1): cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1])))
+            prev = cur
+        return prev[-1]
+    forms = lambda t: {dnorm(x) for x in [t[0]] + (t[1].split("|") if t[1] else []) if dnorm(x)}
+    every = set().union(*[forms(t) for v in terms.values() for t in v])
+    for v in terms.values():
+        for t in v:
+            mine = forms(t)
+            gap = {o: min(ddist(m, o) for m in mine) for o in every - mine}
+            near = sorted((o for o in gap if any(len(m) >= 4 and ddist(m, o) <= (2 if len(m) >= 9 else 1) + 1 for m in mine)), key=lambda o: (gap[o], o))
+            t[4:] = ["|".join(near[:12])]
     with open(os.path.join(OUT, "assets", "games", "draw.json"), "w", encoding="utf-8") as fh:
         json.dump(terms, fh, ensure_ascii=False, separators=(",", ":"))
     subs = {st["code"]: {"name": st["name"], "short": PLAIN.get(st["code"], st["name"]).split(":")[0], "url": sub_url(st["code"])} for t, st in SUBS}
