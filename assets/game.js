@@ -202,7 +202,7 @@
   function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH })[s.mode] : null;
   }
   // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
-  var NEEDS_LOGIN = { climb: true };
+  var NEEDS_LOGIN = {}; // e.g. { climb: true } to force sign-in again
   var DRAW_ERR = { need_two: "Pixel Pictures needs at least 2 players.", no_drawers: "Nobody is set to draw. Switch at least one player to Can draw." };
   function setStatus(msg) {
     var el = root.querySelector(".status");

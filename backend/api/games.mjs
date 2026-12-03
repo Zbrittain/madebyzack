@@ -37,7 +37,8 @@ export const GAME_HOURS = 12;
 export const GUEST_PLAY = true;
 export const isGuest = (uid) => String(uid || "").startsWith("guest:");
 // Games that need pupils to sign in (they keep progress on the account). Everything else is open to guests.
-export const NEEDS_LOGIN = ["climb"];
+// Games pupils must sign in for. Empty for now (Zack, 2026-12-03); add a mode, e.g. "climb", to force sign-in again.
+export const NEEDS_LOGIN = [];
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
