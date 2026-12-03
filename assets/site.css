@@ -1533,3 +1533,4 @@ html.presenting{overflow:hidden}
 .rpl-page{font-weight:600}
 .rpl-del{font:inherit;font-size:.85rem;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:2px 0;margin-left:auto}
 .rpl-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+.rpl-copyrow{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.rpl-copied{color:var(--good);font-weight:500}

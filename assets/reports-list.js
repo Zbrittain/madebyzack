@@ -47,11 +47,12 @@
   }
   function paint() {
     var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
-    box.innerHTML = filters() + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
+    box.innerHTML = filters() + (list.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("list") + 'Copy this list for Claude</button> <span class="rpl-copied" role="status" aria-live="polite"></span></p>' : "") + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
       '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. Press the gold Report button at the bottom of any page to add one.") + "</p>");
   }
   function find(id) { for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; }
   box.addEventListener("click", function (e) {
+    if (e.target.closest(".rpl-copy")) { copyList(); return; }
     var f = e.target.closest(".rpl-f");
     if (f) { if (f.dataset.k) show.kind = f.dataset.k; if (f.dataset.s) show.state = f.dataset.s; paint(); return; }
     var li = e.target.closest("li[data-id]"); if (!li) return;
@@ -69,6 +70,19 @@
       call("/reports/delete", { id: r.id }).then(function (j) { if (j._status !== 200) { msg("That didn't delete. Please refresh the page."); } });
     }
   });
+  // plain text of the reports on show, with full page links, to paste into a Claude chat
+  function copyList() {
+    var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
+    var txt = "MadeByZack teacher reports (" + list.length + ")\n\n" + list.map(function (r, i) {
+      return (i + 1) + ". " + (r.kind === "bug" ? "BUG" : "ADDITION") + (r.done ? " (done)" : "") + "\n   Page: " + (r.title || "") + " " + location.origin + (r.page || "/") +
+        (r.section ? "\n   Part of page: " + r.section : "") + (r.quote ? "\n   Highlighted: \"" + r.quote.replace(/\s+/g, " ") + "\"" : "") +
+        "\n   " + r.text.replace(/\n/g, "\n   ") + "\n   Reported: " + when(r.at);
+    }).join("\n\n");
+    var out = box.querySelector(".rpl-copied");
+    function done(ok) { if (out) out.textContent = ok ? "Copied. Paste it into the chat." : "Couldn't copy. Select the list and copy it instead."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+    else { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { done(document.execCommand("copy")); } catch (e) { done(false); } t.remove(); }
+  }
   function msg(t) { var m = document.getElementById("rpl-msg"); if (m) { m.textContent = t; m.hidden = false; } }
   box.innerHTML = '<p class="rpl-empty">Loading reports...</p>';
   call("/reports/list").then(function (j) {
