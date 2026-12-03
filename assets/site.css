@@ -1406,6 +1406,7 @@ p.tzone a{color:var(--gold);font-weight:600}
 .mwdash{stroke:var(--surface);stroke-width:3;stroke-dasharray:18 14}
 .mwfin{stroke:var(--fg);stroke-width:3;stroke-dasharray:4 4;opacity:.5}
 .mwwin{fill:var(--surface);opacity:.75}
+.mwn{fill:#fff;font:700 12px/1 Lexend,system-ui,sans-serif;text-anchor:middle}
 .mwkey{margin:4px 0 0}
 .mwlog{margin:8px 0 0;padding-left:1.3em;font-size:.9rem;color:var(--muted)}
 .mwlog li{margin:2px 0}.mwlog b{color:var(--fg)}

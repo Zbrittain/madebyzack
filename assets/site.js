@@ -2927,7 +2927,7 @@ function mbzStepWire(box, draw) {
 // Motorway: lanes are cores, the speed limit is the clock speed, cars are jobs. Separate cars can use every lane,
 // but a convoy (work that can't be split up) has to stay in one lane, so extra lanes don't help it.
 document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
-  var id = "mw" + n, N = 12;
+  var id = "mw" + n, N = 12, MWRUN = 552;
   var LANES = [[1, "1 lane"], [2, "2 lanes"], [4, "4 lanes"]], SPEED = [[1, "Slow (1 GHz)"], [2, "Medium (2 GHz)"], [4, "Fast (4 GHz)"]];
   var TRAF = [[0, "Separate cars"], [1, "One convoy"]];
   var COL = ["var(--accent)", "var(--k-quiz)", "var(--k-flash)", "var(--k-exam)"];
@@ -2945,7 +2945,8 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
   function road(L) {
     var h = L * 34, top = 12, out = '<rect x="0" y="' + (top - 6) + '" width="600" height="' + (h + 12) + '" rx="10" class="mwtar"/>';
     for (var i = 1; i < L; i++) out += '<line x1="8" x2="592" y1="' + (top + i * 34) + '" y2="' + (top + i * 34) + '" class="mwdash"/>';
-    out += '<line x1="560" x2="560" y1="' + (top - 6) + '" y2="' + (top + h + 6) + '" class="mwfin"/>';
+    out += '<line x1="50" x2="50" y1="' + (top - 6) + '" y2="' + (top + h + 6) + '" class="mwfin"/>';
+    out += '<line x1="550" x2="550" y1="' + (top - 6) + '" y2="' + (top + h + 6) + '" class="mwfin"/>';
     svg.setAttribute("viewBox", "0 0 600 " + (h + top * 2));
     svg.innerHTML = out + '<g class="mwcars"></g>';
     return top;
@@ -2960,17 +2961,23 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
     var last = Math.max.apply(null, list.map(function (c) { return c.start; }));
     return { list: list, tt: tt, total: last + tt };
   }
+  // Cars wait in a queue behind the start line, drive across, then park past the finish line.
+  // A number on a queue or car park shows how many cars are stacked there.
+  function car(x, y, col, n) {
+    return '<g transform="translate(' + x.toFixed(1) + "," + y + ')"><rect width="40" height="20" rx="6" style="fill:' + col + '"/><rect x="26" y="4" width="9" height="12" rx="2" class="mwwin"/>' +
+      (n > 1 ? '<text x="13" y="14.5" class="mwn">' + n + "</text>" : "") + "</g>";
+  }
   function draw(top, plan, t) {
-    var g = svg.querySelector(".mwcars"), html = "";
+    var g = svg.querySelector(".mwcars"), html = "", stacks = "", wait = {}, done = {};
     plan.list.forEach(function (c) {
-      var p = (t - c.start) / plan.tt;
-      if (p < 0) return;
-      if (p >= 1) return;   // past the finish line
-      var x = -44 + p * 600;
-      var y = top + c.lane * 34 + 7;
-      html += '<g transform="translate(' + x.toFixed(1) + "," + y + ')"><rect width="40" height="20" rx="6" style="fill:' + c.col + '"/><rect x="26" y="4" width="9" height="12" rx="2" class="mwwin"/></g>';
+      var p = (t - c.start) / plan.tt, y = top + c.lane * 34 + 7;
+      if (p < 0) { (wait[c.lane] = wait[c.lane] || { y: y, col: c.col, n: 0 }).n++; return; }
+      if (p >= 1) { (done[c.lane] = done[c.lane] || { y: y, col: c.col, n: 0 }).n++; return; }
+      html += car(4 + p * MWRUN, y, c.col, 1);
     });
-    g.innerHTML = html;
+    Object.keys(wait).forEach(function (k) { var w = wait[k]; stacks += car(4, w.y, w.col, w.n); });
+    Object.keys(done).forEach(function (k) { var d = done[k]; stacks += car(4 + MWRUN, d.y, d.col, d.n); });
+    g.innerHTML = stacks + html;
   }
   function fmt(x) { return (Math.round(x * 10) / 10) + " s"; }
   function why(o, plan) {
@@ -2994,7 +3001,7 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
       runs = runs.slice(0, 5);
       box.querySelector(".mwlog").innerHTML = runs.map(function (r) { return "<li>" + r + "</li>"; }).join("");
     }
-    if (MBZ_STILL) { finish(); return; }
+    // Always animate: the student pressed Send to watch the cars, so this motion is wanted even with reduced motion on.
     function step(ts) {
       if (t0 === null) t0 = ts;
       var t = (ts - t0) / scale;
