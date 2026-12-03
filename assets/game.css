@@ -165,7 +165,12 @@ main.playwide{max-width:1200px}
 .game .g-now{width:40px;height:40px;border-radius:10px;border:3px solid var(--g-line);flex:none}
 .game .g-pal{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;max-width:340px}
 .game .g-pal button{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:3px;background:var(--sw);cursor:pointer}
-.game .g-pal button[aria-pressed="true"]{outline:3px solid var(--g-fg);outline-offset:1px;box-shadow:0 0 0 5px #fff;position:relative;z-index:1}
+/* The chosen colour pops out: bigger, with a white then black ring so it shows on any colour */
+.game .g-pal button{transition:transform .1s}
+.game .g-pal button[aria-pressed="true"]{transform:scale(1.7);border-radius:5px;outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #000,0 2px 6px 4px rgba(0,0,0,.35);position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.game .g-pal button{transition:none}}
+.game .g-now{width:48px;height:48px;border-radius:50%;border:3px solid #000;box-shadow:0 0 0 2px #fff}
+.game .g-nowname{font-weight:600}
 .game .g-pal button:focus-visible{outline:3px solid var(--g-hi);outline-offset:1px}
 .game .g-who-draws{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
 .game .g-got{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -404,3 +409,7 @@ main.playwide{max-width:1200px}
 .game .g-order .g-drew{font-size:.8rem;color:var(--g-muted);white-space:nowrap}
 .game .g-chip.g-mv[aria-pressed="true"]{background:transparent;color:var(--g-fg);border-color:var(--g-line)}
 .game .g-order .g-who>:first-child{display:none}
+.game .g-rubwrap{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.game .g-tool{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:2px solid var(--g-line);background:transparent;color:var(--g-fg);cursor:pointer}
+.game .g-tool[aria-pressed="true"]{background:var(--g-hi);border-color:var(--g-hi);color:var(--g-hi-ink)}
+.game .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

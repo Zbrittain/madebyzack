@@ -25,6 +25,7 @@
   COLOURS.push(["#ffffff", "Rubber"]);
   var SIZES = [3, 7, 16, 32];
   var PEN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>';
+  var RUBBER = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12M5 15l9-9 5 5-8 8H8z"/><path d="M10 10l5 5"/></svg>';
   var BIN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
   var SWAP = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>';
   var UP = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
@@ -160,7 +161,7 @@
   // =====================================================================================
   // PUPIL
   // =====================================================================================
-  var pen = { c: BLACK, w: 1, down: false, cur: null, pending: [], seq: 0, sending: false };
+  var pen = { c: BLACK, last: BLACK, w: 1, down: false, cur: null, pending: [], seq: 0, sending: false };
 
   function student(s, H) {
     cur.offset = s.offset || 0;
@@ -198,8 +199,9 @@
       '<div class="g-drawtop" id="dword"></div>' +
       '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "Your drawing") + "</div>" +
       '<div class="g-tools" role="toolbar" aria-label="Drawing tools">' +
-      '<div class="g-penrow"><span class="g-now" id="pnow" aria-hidden="true"></span>' +
-      '<button type="button" class="g-sw g-rub" data-c="' + RUB + '" aria-label="Rubber" aria-pressed="' + (pen.c === RUB) + '"></button><span class="gm g-small">Rubber</span></div>' +
+      '<div class="g-penrow"><span class="g-now" id="pnow" aria-hidden="true"></span><span class="sr-only" id="pname" aria-live="polite"></span>' +
+      '<span class="g-rubwrap"><button type="button" class="g-tool" id="tpen" aria-pressed="' + (pen.c !== RUB) + '">' + PEN + "Pen</button>" +
+      '<button type="button" class="g-tool" data-c="' + RUB + '" aria-pressed="' + (pen.c === RUB) + '">' + RUBBER + "Rubber</button></span></div>" +
       '<div class="g-pal" role="group" aria-label="Colours">' + COLOURS.slice(0, RUB).map(function (c, i) {
         return '<button type="button" data-c="' + i + '" aria-label="' + c[1] + '" aria-pressed="' + (pen.c === i) + '" style="--sw:' + c[0] + '"></button>'; }).join("") + "</div>" +
       '<div class="g-sizes">' + SIZES.map(function (w, i) {
@@ -209,12 +211,21 @@
       '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div></div>');
     var cv = H.root.querySelector("#board");
     H.root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
-      pen.c = +b.getAttribute("data-c"); H.root.querySelectorAll("[data-c]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setCursor(); }; });
+      pick(+b.getAttribute("data-c")); }; });
+    // Pen and Rubber are tools: the one in use is highlighted. Pen goes back to the last colour used.
+    function pick(c) {
+      pen.c = c; if (c !== RUB) pen.last = c;
+      H.root.querySelectorAll("[data-c]").forEach(function (x) { x.setAttribute("aria-pressed", +x.getAttribute("data-c") === c); });
+      var tp = H.root.querySelector("#tpen"); if (tp) tp.setAttribute("aria-pressed", c !== RUB);
+      setCursor();
+    }
+    H.root.querySelector("#tpen").onclick = function () { pick(pen.last); };
     H.root.querySelectorAll("[data-w]").forEach(function (b) { b.onclick = function () {
       pen.w = +b.getAttribute("data-w"); H.root.querySelectorAll("[data-w]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setCursor(); }; });
     // A big round cursor the size and colour of the pen, with a black and white ring so it shows on any colour
     function setCursor() {
-      var now = H.root.querySelector("#pnow"); if (now) now.style.background = COLOURS[pen.c][0];
+      var now = H.root.querySelector("#pnow"); if (now) now.style.background = pen.c === RUB ? "#fff repeating-linear-gradient(45deg,#fff 0 5px,#e7e7e7 5px 10px)" : COLOURS[pen.c][0];
+      var nm = H.root.querySelector("#pname"); if (nm) nm.textContent = pen.c === RUB ? "Rubber" : "Pen: " + COLOURS[pen.c][1].replace(/, shade (\d) of 8/, " (shade $1)");
       var r = cv.getBoundingClientRect(), scale = r.width ? r.width / W : 1;
       var d = Math.max(12, Math.min(60, Math.round(SIZES[pen.w] * scale))), sz = d + 10, c = sz / 2;
       var fill = pen.c === RUB ? "#ffffff" : COLOURS[pen.c][0];
