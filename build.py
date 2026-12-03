@@ -651,7 +651,7 @@ def build_revise():
                      ensure_ascii=False).replace("</", "<\\/")
     n_q = sum(len(v) for v in out.values())
     body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Build an exam</h1></div>
-<p class="lede">Tick the topics, choose how many marks, and the site picks the questions for you from the {n_q} on the topic pages. Print the paper, then print the mark scheme separately.</p>
+<p class="lede">Make your own exam from the {n_q} questions on the topic pages: let the site pick them, or choose them yourself. Print the paper, then print the mark scheme separately.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
