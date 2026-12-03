@@ -421,7 +421,7 @@ def crumb_nav(crumbs):
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
        ("gcse", "/gcse/", "Study", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions."),
-       ("revise", "/revise/", "Revise", "pen", "Build your own set of exam questions. Coming soon.")]
+       ("revise", "/revise/", "Revise", "pen", "Build your own exam paper, with a separate mark scheme.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
     NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: guide a data packet with arrows, Python or OCR Reference Language."))
@@ -611,12 +611,52 @@ def build_reports():
                             head='\n<meta name="robots" content="noindex">', desc="Teacher only list of bug and idea reports."))
 
 
+def rich(h):
+    """Question or mark scheme HTML for the exam builder: icons drawn, code shown plain with line numbers."""
+    return no_arrow_chars(render_icons(code_blocks(h.replace('<pre class="code-ex"', '<pre class="code-ex" data-static'))))
+
 def build_revise():
-    # Placeholder: this will become the custom exam question builder.
-    body = f'''<section class="hero"><h1>Revise</h1>
-<p class="lede">Coming soon: pick topics and build your own set of exam questions, with hints and mark schemes.</p>
-<p><a class="gobtn" href="/gcse/">Study the topics for now</a></p></section>'''
-    write("/revise/", page("Revise", body, [("Home", "/"), ("Revise", None)], nav="revise"))
+    """/revise/: the exam builder (assets/revise.js). Tick topics and a mark total, the site picks questions
+    from the topic pages' exam questions, then prints an exam paper and a separate mark scheme."""
+    bank = {}
+    for k in order:
+        bank.setdefault(where[k][1]["code"], []).extend(CONCEPTS.get(k, {}).get("q", []))
+    for code, qs in QUESTIONS.items():
+        bank.setdefault(code, []).extend(qs)
+    out = {}
+    for code, qs in bank.items():
+        rows = []
+        for q in qs:
+            # a question that leans on the one before it ("the array above") can't stand alone on a paper
+            if re.search(r"\b(array|table|code|algorithm|program) above\b", q["q"]) and not re.search(r"<pre|<table", q["q"]):
+                continue
+            points = [m for m in q["ms"] if not m.startswith("Example:")]
+            row = {"m": q["marks"], "q": rich(q["q"]), "ms": [rich(m) for m in points]}
+            ex = [rich(m[len("Example:"):]) for m in q["ms"] if m.startswith("Example:")]
+            line = marking_line(q, points)
+            for key, val in (("ex", ex), ("g", line), ("a", [rich(a) for a in q.get("accept", [])]), ("r", [rich(r) for r in q.get("reject", [])])):
+                if val:
+                    row[key] = val
+            rows.append(row)
+        out[code] = rows
+    with open(os.path.join(OUT, "assets", "revise-bank.json"), "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+    ico = lambda n: f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICON_SET[n]}</svg>' if n in ICON_SET else ""
+    topics = [{"code": t["code"], "name": t["name"], "paper": t["paper"], "ico": ico(TOPIC_ICON.get(t["code"], "")),
+               "subs": [{"code": st["code"], "name": PLAIN.get(st["code"], st["name"]), "ico": ico(SUB_ICON.get(st["code"], "")),
+                         "n": len(out.get(st["code"], [])), "marks": sum(q["m"] for q in out.get(st["code"], []))}
+                        for st in t["subtopics"] if out.get(st["code"])]} for t in DATA["topics"]]
+    cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "topics": topics, "urls": {st["code"]: sub_url(st["code"]) for t, st in SUBS},
+                      "ico": {n: ico(n) for n in ("dice", "printer", "cycle", "checklist", "pen", "clock", "link")}},
+                     ensure_ascii=False).replace("</", "<\\/")
+    n_q = sum(len(v) for v in out.values())
+    body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Build an exam</h1></div>
+<p class="lede">Tick the topics, choose how many marks, and the site picks the questions for you from the {n_q} on the topic pages. Print the paper, then print the mark scheme separately.</p>
+<div id="rv" class="rv"><p>Loading...</p></div>
+<p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
+<script>window.MBZ_REVISE={cfg}</script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
+    write("/revise/", page("Build an exam", body, [("Home", "/"), ("Revise", None)], nav="revise",
+                           desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
 
 def build_home():
     n_over = len(SUBS)
@@ -632,7 +672,7 @@ def build_home():
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
-    feats.insert(2, ("revise", "/revise/", "pen", "Revise", "Build your own set of exam questions to revise from. Coming soon.", "Have a look"))
+    feats.insert(2, ("revise", "/revise/", "pen", "Revise", "Tick topics and a mark total, and get an exam paper with its own mark scheme to print.", "Build an exam"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, dark mode, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
