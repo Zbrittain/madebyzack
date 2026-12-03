@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
-const { memoryGames } = await import("./games.mjs");
+const { memoryGames, NEEDS_LOGIN } = await import("./games.mjs");
 const { START_ENERGY, JUMP_COST, BIT_ENERGY, MAX_RISE } = await import("./climb.mjs");
 
 let now = 1_000_000_000_000; Date.now = () => now;
@@ -73,12 +73,16 @@ st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.rank, 1); assert.equal(st.review.length, 1);
 h = await call("T", "/game/state", { code });
 assert.equal(h.perQ.reduce((a, q) => a + q.answered, 0), 2);
-// Cloud Climb needs pupils to sign in: guests are asked to sign in first
+// Guests can join Cloud Climb; if it is added to NEEDS_LOGIN, guests are asked to sign in first
 {
   const g = JSON.parse((await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/guest", body: "{}", headers: {} })).body);
   const gcall = async (path, body) => { const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + g.token } }); return { status: r.statusCode, ...JSON.parse(r.body) }; };
+  const open = await call("T", "/game/create", { mode: "climb", questions: Q, settings: {} });
+  assert.equal((await gcall("/game/join", { code: open.code })).status, 200);
+  NEEDS_LOGIN.push("climb");
   const made = await call("T", "/game/create", { mode: "climb", questions: Q, settings: {} });
   assert.equal((await gcall("/game/join", { code: made.code })).error, "sign_in_first");
+  NEEDS_LOGIN.pop();
   assert.equal((await call("S2", "/game/join", { code: made.code })).status, 200);
 }
 console.log("Cloud Climb tests passed");

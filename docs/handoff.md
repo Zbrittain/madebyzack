@@ -49,7 +49,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 ## Cloud Climb
 
-- 2026-12-01: 2D climbing platformer, pupils play as their own avatar head (MBZA.CROP.head + drawn feet). Mode "climb", login needed (NEEDS_LOGIN in games.mjs + game.js). Server backend/api/climb.mjs, tests test-climb.mjs; client assets/climb.js.
+- 2026-12-01: 2D climbing platformer, pupils play as their own avatar head (MBZA.CROP.head + drawn feet). Mode "climb", no login since 2026-12-03 (to force sign-in again add "climb" to NEEDS_LOGIN in games.mjs + game.js). Server backend/api/climb.mjs, tests test-climb.mjs; client assets/climb.js.
 - v2 (PR #103): world 2400 units wide, winding route, themed zones every 100 m (Motherboard, Server room, Network cables, Open sky, The Cloud, Space), move/lift/crumble/spring platforms, checkpoints, bits, mini map, DOUBLE JUMP. Safety floors option every 50 m.
 - PR #104: teacher "Watch the class / Play along"; springs auto-bounce; 4 ledge styles per zone, signposts, glow on next route ledge.
 - PR #111: teacher "Start on my own" solo start.
