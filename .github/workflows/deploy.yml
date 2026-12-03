@@ -24,6 +24,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build site
+        env:
+          CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
         run: node backend/api/test-codebot.mjs && python3 build.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
