@@ -1309,7 +1309,7 @@ h1{overflow-wrap:break-word}
    become a row of buttons under the header bar) and then .tiny (the search box becomes a button that opens a
    search row). The media queries do the same before the script runs, so the header doesn't jump on a phone. */
 .top.compact .topbar{flex-wrap:wrap;row-gap:8px;position:relative}
-.top.compact .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.top.compact .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-items:stretch}
 .top.compact .mainnav a{justify-content:center;padding:8px 6px;min-height:42px;border:1px solid var(--line);background:var(--bg);white-space:normal;text-align:center;line-height:1.2}
 .top.compact .mainnav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
 .top.compact .hsearch{flex:1 1 0;position:static}
@@ -1321,7 +1321,7 @@ h1{overflow-wrap:break-word}
 .top.tiny.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
 @media (max-width:959px){
 .top .topbar{flex-wrap:wrap;row-gap:8px;position:relative}
-.top .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.top .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-items:stretch}
 .top .mainnav a{justify-content:center;padding:8px 6px;min-height:42px;border:1px solid var(--line);background:var(--bg);white-space:normal;text-align:center;line-height:1.2}
 .top .mainnav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
 .top .hsearch{flex:1 1 0;position:static}
