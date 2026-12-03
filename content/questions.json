@@ -71,6 +71,337 @@
     "\"The instruction is fetched from memory\". That is the fetch stage, not decode or execute.",
     "\"The CPU does the instruction\" with no detail. Say what carries it out, e.g. the ALU does a calculation."
    ]
+  },
+  {
+   "marks": 2,
+   "q": "A student says: <i>\"The CPU is where all my files are saved.\"</i><br>Explain why the student is wrong.",
+   "ms": [
+    "The CPU processes data / runs instructions (it does not store files)",
+    "Files are saved in secondary storage / on a hard disk drive / on an SSD"
+   ],
+   "hint": "What does the CPU actually do? Where do files stay when the computer is switched off?",
+   "accept": [
+    "The CPU only holds data for a short time while it works on it"
+   ],
+   "reject": [
+    "The CPU is the brain of the computer",
+    "Files are saved in RAM"
+   ],
+   "src": "1.1.1-b1-002"
+  },
+  {
+   "marks": 1,
+   "q": "A computer stores a game's instructions and the player's score in the same memory.<br>Name the architecture that stores instructions and data together in this way.",
+   "ms": [
+    "Von Neumann (architecture)"
+   ],
+   "hint": "This architecture is named after the person who described it in the 1940s.",
+   "src": "1.1.1-b1-003"
+  },
+  {
+   "marks": 2,
+   "q": "A designer builds a computer with two separate memories. One memory stores only instructions. The other stores only data.<br>Does this computer use Von Neumann architecture? Explain your answer.",
+   "ms": [
+    "No (it does not use Von Neumann architecture)",
+    "Because Von Neumann architecture stores instructions and data together in the same memory"
+   ],
+   "hint": "What is the key idea of Von Neumann architecture? Does this computer follow it?",
+   "guide": "The reason mark can only be given if the answer is No.",
+   "reject": [
+    "Yes"
+   ],
+   "src": "1.1.1-b1-004"
+  },
+  {
+   "marks": 2,
+   "q": "In a Von Neumann computer, the memory data register (MDR) can hold an instruction at one moment and a piece of data at another.<br>Explain why this is possible.",
+   "ms": [
+    "Instructions and data are stored together in the same memory",
+    "The MDR holds whatever has been copied from the memory address in the MAR, so it can be an instruction or data"
+   ],
+   "hint": "Think about where instructions and data are both kept in a Von Neumann computer.",
+   "src": "1.1.1-b1-005"
+  },
+  {
+   "marks": 4,
+   "q": "Write <b>CPU</b> or <b>RAM</b> next to each item to show where it is found while a program is running.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>Item</th><th>Where is it found?</th></tr></thead><tbody><tr><td>Control unit</td><td></td></tr><tr><td>Instructions of the running program</td><td></td></tr><tr><td>Accumulator</td><td></td></tr><tr><td>Data used by the running program</td><td></td></tr></tbody></table>",
+   "ms": [
+    "Control unit - CPU",
+    "Instructions of the running program - RAM",
+    "Accumulator - CPU",
+    "Data used by the running program - RAM"
+   ],
+   "hint": "Parts that process or hold values for a moment are inside the CPU. The program itself waits in main memory.",
+   "guide": "1 mark per correct row",
+   "src": "1.1.1-b1-006"
+  },
+  {
+   "marks": 2,
+   "q": "Tick <b>two</b> components that are inside the CPU.<br>Tick <b>2</b> boxes.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Arithmetic logic unit (ALU)</li><li>&#9744; Hard disk drive</li><li>&#9744; Control unit (CU)</li><li>&#9744; RAM</li></ul>",
+   "ms": [
+    "Arithmetic logic unit (ALU)",
+    "Control unit (CU)"
+   ],
+   "hint": "Which of these do the processing work, and which store things outside the CPU?",
+   "guide": "Max 2",
+   "src": "1.1.1-b1-007"
+  },
+  {
+   "marks": 4,
+   "q": "Match each part of the CPU to its job.<br>Write the letter of the right job next to each one.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th></th><th>Letter</th></tr></thead><tbody><tr><td>ALU</td><td></td></tr><tr><td>Control unit</td><td></td></tr><tr><td>Cache</td><td></td></tr><tr><td>Register</td><td></td></tr></tbody></table><ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li><b>A</b> Decodes instructions and sends control signals</li><li><b>B</b> A tiny storage location inside the CPU that holds data while it is being used</li><li><b>C</b> Carries out calculations and logical comparisons</li><li><b>D</b> Fast memory that holds frequently used instructions and data so the CPU does not wait for RAM</li></ul>",
+   "ms": [
+    "ALU: C (Carries out calculations and logical comparisons)",
+    "Control unit: A (Decodes instructions and sends control signals)",
+    "Cache: D (Fast memory that holds frequently used instructions and data so the CPU does not wait for RAM)",
+    "Register: B (A tiny storage location inside the CPU that holds data while it is being used)"
+   ],
+   "hint": "One part does maths, one gives orders, one is a small fast memory, and one holds a single value.",
+   "guide": "1 mark per correct match",
+   "src": "1.1.1-b1-008"
+  },
+  {
+   "marks": 1,
+   "q": "A game checks whether the player's score is greater than the high score.<br>Which part of the CPU makes this comparison?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Arithmetic logic unit (ALU)</li><li>&#9744; Control unit</li><li>&#9744; Memory address register (MAR)</li><li>&#9744; Cache</li></ul>",
+   "ms": [
+    "Arithmetic logic unit (ALU)"
+   ],
+   "hint": "Comparing two numbers is a logical operation. Which part does maths and logic?",
+   "src": "1.1.1-b1-009"
+  },
+  {
+   "marks": 4,
+   "q": "Compare the roles of the arithmetic logic unit (ALU) and the control unit (CU).",
+   "ms": [
+    "The ALU carries out calculations / arithmetic, whereas the CU decodes instructions",
+    "The ALU carries out logic operations / comparisons, whereas the CU sends control signals to other parts of the CPU",
+    "The ALU processes data, whereas the CU manages / coordinates the fetch-execute cycle",
+    "Both are parts of the CPU / both are used in the fetch-execute cycle",
+    "The CU tells the ALU what to do / the ALU does the operation the CU signals",
+    "Example:<p>The ALU does calculations and logical comparisons, whereas the control unit decodes instructions and sends signals to the other parts of the CPU. Both are parts of the CPU and both are used in the fetch-execute cycle. The control unit tells the ALU what to do.</p>"
+   ],
+   "hint": "Say what each part does, and use a word like 'whereas' so every point mentions both.",
+   "guide": "Max 4. Each mark needs both the ALU and the CU to be mentioned.",
+   "src": "1.1.1-b1-010"
+  },
+  {
+   "marks": 2,
+   "q": "Explain why the ALU cannot work without the control unit.",
+   "ms": [
+    "The ALU does not know which operation to carry out by itself / it cannot decode instructions",
+    "The control unit decodes the instruction and sends a control signal to tell the ALU what to do (and when)"
+   ],
+   "hint": "How does the ALU know which operation to carry out next?",
+   "src": "1.1.1-b1-011"
+  },
+  {
+   "marks": 1,
+   "q": "Which statement describes a register?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; A tiny, very fast storage location inside the CPU</li><li>&#9744; A large storage area on a hard disk drive</li><li>&#9744; The part of the CPU that decodes instructions</li><li>&#9744; A list of the programs installed on a computer</li></ul>",
+   "ms": [
+    "A tiny, very fast storage location inside the CPU"
+   ],
+   "hint": "Registers are very small. Think about how fast they are and where they are.",
+   "src": "1.1.1-b1-012"
+  },
+  {
+   "marks": 2,
+   "q": "Explain why registers are built into the CPU instead of being part of RAM.",
+   "ms": [
+    "So data can be accessed extremely quickly / there is no delay getting the data",
+    "Because the CPU needs to use these values (e.g. addresses, instructions, results) in every cycle, so it would be slowed down if it had to wait for RAM"
+   ],
+   "hint": "How often does the CPU use the values in its registers? How long would it wait for RAM?",
+   "reject": [
+    "Because registers are bigger than RAM"
+   ],
+   "src": "1.1.1-b1-013"
+  },
+  {
+   "marks": 4,
+   "q": "The CPU has just fetched an instruction from memory address 12. The program counter has already been incremented.<br>Write <b>PC</b>, <b>MAR</b>, <b>MDR</b> or <b>ACC</b> next to each item to show which register holds it. Use each register once.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>Item</th><th>Register</th></tr></thead><tbody><tr><td>The number 12 (the address the instruction was fetched from)</td><td></td></tr><tr><td>The instruction that was fetched from address 12</td><td></td></tr><tr><td>The number 13 (the address of the next instruction)</td><td></td></tr><tr><td>The number 9 (the result of a calculation done earlier by the ALU)</td><td></td></tr></tbody></table>",
+   "ms": [
+    "The number 12 - MAR",
+    "The instruction fetched from address 12 - MDR",
+    "The number 13 - PC",
+    "The number 9 (an earlier result from the ALU) - ACC"
+   ],
+   "hint": "One register holds an address being used now, one holds the next address, one holds what came from memory, one holds results.",
+   "guide": "1 mark per correct row",
+   "src": "1.1.1-b1-014"
+  },
+  {
+   "marks": 4,
+   "q": "A program is stored in memory like this:<br><pre>Address   Instruction\n0         LOAD 7\n1         ADD 3</pre><code>LOAD 7</code> puts the number 7 into the accumulator (ACC).<br><code>ADD 3</code> adds 3 to the number in the accumulator.<br>The program counter starts at 0. The CPU completes one full fetch-execute cycle for each instruction.<br>Complete the table to show what each register holds <b>after</b> each instruction has been fetched and executed.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>After this instruction</th><th>PC</th><th>MAR</th><th>MDR</th><th>ACC</th></tr></thead><tbody><tr><td>LOAD 7</td><td></td><td></td><td></td><td></td></tr><tr><td>ADD 3</td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+   "ms": [
+    "After LOAD 7: PC = 1 and MAR = 0 (both correct)",
+    "After LOAD 7: MDR = LOAD 7 and ACC = 7 (both correct)",
+    "After ADD 3: PC = 2 and MAR = 1 (both correct)",
+    "After ADD 3: MDR = ADD 3 and ACC = 10 (both correct)"
+   ],
+   "hint": "Do the fetch first (PC, MAR, MDR), then think about what the instruction does to the accumulator.",
+   "guide": "1 mark per correct pair of cells",
+   "accept": [
+    "MDR may be written as the instruction in any clear form, e.g. LOAD 7"
+   ],
+   "src": "1.1.1-b1-015"
+  },
+  {
+   "marks": 1,
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Name the register that holds the address 100.",
+   "ms": [
+    "Memory address register / MAR"
+   ],
+   "hint": "Which register holds addresses?",
+   "src": "1.1.1-b1-016"
+  },
+  {
+   "marks": 1,
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Name the register that holds the number 42.",
+   "ms": [
+    "Memory data register / MDR"
+   ],
+   "hint": "Which register holds data going to or from memory?",
+   "src": "1.1.1-b1-017"
+  },
+  {
+   "marks": 2,
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Describe what happens next so that 42 is saved in memory.",
+   "ms": [
+    "The number 42 in the MDR is copied / written into memory",
+    "At the memory location whose address is in the MAR / at address 100"
+   ],
+   "hint": "The address and the data are both ready in their registers. What has to happen to the data?",
+   "src": "1.1.1-b1-018"
+  },
+  {
+   "marks": 2,
+   "q": "Tick <b>two</b> statements that are true about cache.<br>Tick <b>2</b> boxes.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Cache stores instructions and data that are used often</li><li>&#9744; Cache is faster to access than RAM</li><li>&#9744; Cache keeps its data when the power is turned off</li><li>&#9744; Cache is usually larger than RAM</li></ul>",
+   "ms": [
+    "Cache stores instructions and data that are used often",
+    "Cache is faster to access than RAM"
+   ],
+   "hint": "Cache is small and fast, and it loses its contents when the power goes off.",
+   "guide": "Max 2",
+   "src": "1.1.1-b1-020"
+  },
+  {
+   "marks": 4,
+   "q": "These steps describe how the CPU fetches and then runs one instruction.<br>Put the steps in the correct order.<br>Number the steps 1 to 4.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>Step</th><th>Order</th></tr></thead><tbody><tr><td>The instruction is executed</td><td></td></tr><tr><td>The address in the program counter is copied to the MAR</td><td></td></tr><tr><td>The control unit decodes the instruction</td><td></td></tr><tr><td>The instruction at that address is fetched from memory and placed in the MDR</td><td></td></tr></tbody></table>",
+   "ms": [
+    "1st: The address in the program counter is copied to the MAR",
+    "2nd: The instruction at that address is fetched from memory and placed in the MDR",
+    "3rd: The control unit decodes the instruction",
+    "4th: The instruction is executed"
+   ],
+   "hint": "The CPU has to know where the instruction is before it can fetch it.",
+   "guide": "1 mark for each step in the correct place",
+   "src": "1.1.1-b1-021"
+  },
+  {
+   "marks": 3,
+   "q": "Match each stage of the fetch-execute cycle to what happens in it.<br>Write the letter of the right job next to each one.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th></th><th>Letter</th></tr></thead><tbody><tr><td>Fetch</td><td></td></tr><tr><td>Decode</td><td></td></tr><tr><td>Execute</td><td></td></tr></tbody></table><ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li><b>A</b> The control unit works out what the instruction means</li><li><b>B</b> The instruction is carried out, for example the ALU adds two numbers</li><li><b>C</b> The next instruction is copied from memory into the CPU</li></ul>",
+   "ms": [
+    "Fetch: C (The next instruction is copied from memory into the CPU)",
+    "Decode: A (The control unit works out what the instruction means)",
+    "Execute: B (The instruction is carried out, for example the ALU adds two numbers)"
+   ],
+   "hint": "Fetch gets it, decode understands it, execute does it.",
+   "guide": "1 mark per correct match",
+   "src": "1.1.1-b1-022"
+  },
+  {
+   "marks": 3,
+   "q": "A program has three instructions. They are stored at addresses 0, 1 and 2. The program counter (PC) starts at 0. Each cycle fetches one instruction.<br>Complete the table.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>Cycle</th><th>PC at the start of the cycle</th><th>PC when the fetch is complete</th></tr></thead><tbody><tr><td>1</td><td>0</td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr></tbody></table>",
+   "ms": [
+    "Cycle 1: PC is 1 when the fetch is complete",
+    "Cycle 2: PC is 1 at the start and 2 when the fetch is complete (both correct)",
+    "Cycle 3: PC is 2 at the start and 3 when the fetch is complete (both correct)"
+   ],
+   "hint": "The PC goes up by one each time an instruction is fetched.",
+   "guide": "1 mark per correct row",
+   "src": "1.1.1-b1-023"
+  },
+  {
+   "marks": 3,
+   "q": "The instruction <code>ADD 5</code> has been fetched. It adds 5 to the number in the accumulator.<br>Describe how the CPU carries out this instruction.",
+   "ms": [
+    "The control unit decodes the instruction / sends control signals to the ALU",
+    "The ALU adds 5 to the number held in the accumulator",
+    "The result is stored in the accumulator"
+   ],
+   "hint": "Two parts of the CPU are involved: one works out the instruction, the other does the sum. Where does the answer go?",
+   "guide": "Max 3",
+   "src": "1.1.1-b1-024"
+  },
+  {
+   "marks": 2,
+   "q": "A student says: <i>\"The CPU fetches, decodes and executes one instruction and then stops.\"</i><br>Explain what is wrong with this statement.",
+   "ms": [
+    "The cycle repeats / the CPU keeps running the fetch-execute cycle",
+    "For every instruction in the program / until the program has finished"
+   ],
+   "hint": "A program has many instructions. What happens after one has been executed?",
+   "reject": [
+    "The CPU only stops when the user turns it off (with no mention of repeating for each instruction)"
+   ],
+   "src": "1.1.1-b1-025"
+  },
+  {
+   "marks": 2,
+   "q": "A student writes the stages of the fetch-execute cycle as: fetch, execute, decode.<br>Explain why the decode stage must come before the execute stage.",
+   "ms": [
+    "The instruction must be decoded first so that the CPU knows what it means / what to do",
+    "Because the CPU cannot carry out an instruction it does not understand / the control unit must tell the other parts what to do"
+   ],
+   "hint": "Could the CPU carry out an instruction if it didn't know what the instruction meant?",
+   "src": "1.1.1-b1-026"
+  },
+  {
+   "marks": 2,
+   "q": "A student writes: <i>\"During the fetch stage, the address in the MAR is copied to the program counter.\"</i><br>Explain what is wrong with this statement.",
+   "ms": [
+    "It is the wrong way round / the address is copied from the PC to the MAR",
+    "Because the PC holds the address of the next instruction, and the MAR needs that address so the instruction can be fetched from memory"
+   ],
+   "hint": "Which register holds the address of the next instruction at the start of the cycle?",
+   "src": "1.1.1-b1-027"
+  },
+  {
+   "marks": 2,
+   "q": "A program has 2 instructions before a loop. The loop contains 4 instructions and repeats 10 times. Each instruction needs one fetch-execute cycle.<br>Calculate the total number of fetch-execute cycles needed to run the program.",
+   "ms": [
+    "1 mark for correct method, e.g. 4 x 10 (+ 2)",
+    "1 mark for correct answer: 42"
+   ],
+   "hint": "Work out the loop first (instructions x repeats), then don't forget the ones before the loop.",
+   "guide": "Award 2 marks for the correct answer with no working.",
+   "src": "1.1.1-b1-028"
+  },
+  {
+   "marks": 4,
+   "q": "Write <b>True</b> or <b>False</b> next to each statement.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>Statement</th><th>True or False</th></tr></thead><tbody><tr><td>The program counter holds the instruction that is currently being run.</td><td></td></tr><tr><td>The ALU can compare two numbers.</td><td></td></tr><tr><td>Cache is slower to access than RAM.</td><td></td></tr><tr><td>Registers are found inside the CPU.</td><td></td></tr></tbody></table>",
+   "ms": [
+    "The program counter holds the instruction that is currently being run - False",
+    "The ALU can compare two numbers - True",
+    "Cache is slower to access than RAM - False",
+    "Registers are found inside the CPU - True"
+   ],
+   "hint": "Check each one carefully. What does the PC really hold? Is cache faster or slower than RAM?",
+   "guide": "1 mark per correct row",
+   "src": "1.1.1-b1-029"
+  },
+  {
+   "marks": 6,
+   "q": "Explain how the CPU uses the fetch-execute cycle to run one instruction from a program.<br>In your answer, refer to the registers and the parts of the CPU that are used.",
+   "ms": [
+    "Indicative content: Fetch: the address in the program counter is copied to the MAR; The instruction at that address is copied from memory into the MDR; The program counter is incremented so it points to the next instruction; Decode: the control unit works out what the instruction means; The control unit sends control signals to the other parts of the CPU; Execute: the instruction is carried out, for example the ALU does a calculation; The result may be stored in the accumulator or written back to memory; The cycle then repeats for the next instruction",
+    "Level 3 (5-6 marks): A detailed and accurate explanation of fetch, decode and execute. At least three registers or CPU parts (such as PC, MAR, MDR, control unit, ALU) are named and their roles are linked correctly to the stages. The answer is in a sensible order and uses technical terms correctly.",
+    "Level 2 (3-4 marks): A clear explanation of at least two stages, with some correct use of registers or CPU parts. There may be small gaps or errors in the order or in the detail.",
+    "Level 1 (1-2 marks): Some correct points about the cycle or the CPU, but with little detail. Stages may be named without saying what happens, or registers may be mentioned without being linked to the cycle.",
+    "Level 0 (0 marks): Nothing worthy of credit.",
+    "Example:<p>The cycle starts with the fetch stage. The address in the program counter is copied to the memory address register. The instruction at that address is copied from memory into the memory data register, and the program counter is increased by one so it points to the next instruction. In the decode stage, the control unit works out what the instruction means and sends control signals to the other parts of the CPU. In the execute stage, the instruction is carried out. For example, the ALU might add two numbers and the result is stored in the accumulator. The cycle then repeats for the next instruction.</p>"
+   ],
+   "hint": "Plan it as fetch, decode, execute. Name a register or CPU part in each stage and say what it does.",
+   "src": "1.1.1-b1-030"
   }
  ],
  "1.1.2": [
