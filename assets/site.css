@@ -332,10 +332,13 @@ svg.dia .mut{fill:var(--muted)}
 .toc a:hover{background:var(--accent-soft);color:var(--accent)}
 .toc a[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
 @media (min-width:1320px){
-  .toc{position:fixed;top:110px;left:calc(50% - 380px - 260px);width:230px;max-height:calc(100vh - 140px);overflow:auto;margin:0;padding:14px 12px}
+  .toc{position:fixed;top:96px;left:calc(50% - 380px - 260px);width:230px;max-height:calc(100vh - 112px);overflow:auto;margin:0;padding:10px 10px}
   .toc-h{padding-left:10px}
   .toc ol{flex-direction:column;gap:2px}
-  .toc a{background:none;border-radius:0 8px 8px 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.9rem}
+  .toc a{background:none;border-radius:0 8px 8px 0;padding:3px 10px;border-left:3px solid var(--line);font-size:.84rem;line-height:1.25}
+  .toc ol{gap:1px}
+  .toc.tight a{padding:1px 8px;font-size:.78rem}
+  .toc.tight .toc-key{display:none}
   .toc a[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:500}
 }
 
@@ -566,12 +569,16 @@ svg.dia .hs.sel .wire,svg.dia .hs.sel .radio{stroke:var(--accent);stroke-width:4
 svg.dia .hs:focus-visible .wire{stroke:var(--accent)}
 svg.dia .tapdot{fill:var(--k-quiz);stroke:var(--surface);stroke-width:2}
 svg.dia .hs.seen .tapdot{fill:var(--good)}
+svg.dia .hs.no.seen .tapdot{fill:var(--bad)}
+svg.dia .hs.no.sel .nbox{fill:var(--bad-soft);stroke:var(--bad)}
 svg.dia .nicchip{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
 svg.dia .nicpin{stroke:var(--muted);stroke-width:1.5}
 svg.dia .hs.sel .nicchip{fill:var(--accent);stroke:var(--accent)}
 svg.dia .hs.sel .nicpin{stroke:var(--accent)}
 .hstally{text-align:center;margin:6px 0 0}
 .hsinfo{display:flex;align-items:flex-start;gap:14px;margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);border:1px solid transparent}
+.hsinfo.no{background:var(--bad-soft)}
+.hsinfo.no .ib,.hsinfo.no h3{color:var(--bad)}
 .hsinfo h3{margin:2px 0 4px;font-size:1.1rem}
 .hsinfo p{margin:0}
 .hsinfo.start{background:var(--chip);align-items:center}
@@ -1486,7 +1493,7 @@ html.presenting{overflow:hidden}
 .pr-bar .stepbtn:disabled{opacity:.45;cursor:default}
 @media (max-width:600px){.pr-bar .stepbtn{flex:1 1 40%;justify-content:center;padding:0 10px}.pr-x span{display:none}}
 /* Teacher reports (assets/reports.js): gold Report button, pop-up, and the /reports/ list */
-.rp-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:2px solid var(--gold-line);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.rp-fab{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:2px solid var(--gold-line);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .rp-fab:hover,.rp-fab:focus-visible{filter:brightness(1.05);outline:3px solid var(--gold-line);outline-offset:2px}
 @media print{.rp-fab{display:none}}
 .rp-wrap{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}

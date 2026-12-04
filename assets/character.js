@@ -201,7 +201,7 @@
       h += "</div>";
     });
     $("cc-panel").innerHTML = h;
-    $("cc-rand").onclick = surprise;
+    $("cc-rand").onclick = function () { if (window.confirm("Surprise me: swap this step for a random look? You can press Surprise me again, or change it back yourself.")) surprise(); };
     $("cc-panel").querySelectorAll("[data-o]").forEach(function (b) {
       b.onclick = function () { var o = OUTFITS.filter(function (x) { return x[0] === b.getAttribute("data-o"); })[0]; Object.assign(look, o[1]); zoomIn = false; all(); };
     });

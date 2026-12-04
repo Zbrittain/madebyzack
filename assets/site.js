@@ -672,12 +672,14 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
 
 // Tap to explore: <div data-explore> svg parts <g class="hs" data-key="switch" aria-label="Switch">,
 // and panels <div class="hsinfo" data-for="switch">. data-for="" is shown before anything is picked.
+// Add data-no to a part that is a wrong answer (e.g. "not embedded"): it shows red instead of green.
 (function () {
   document.querySelectorAll("[data-explore]").forEach(function (box) {
     var parts = box.querySelectorAll(".hs"), seen = {}, total = 0;
     var keys = {};
-    parts.forEach(function (g) { keys[g.getAttribute("data-key")] = 1; g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); });
+    parts.forEach(function (g) { keys[g.getAttribute("data-key")] = 1; if (g.hasAttribute("data-no")) g.classList.add("no"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); });
     total = Object.keys(keys).length;
+    box.querySelectorAll(".hs.no").forEach(function (g) { var p = box.querySelector('.hsinfo[data-for="' + g.getAttribute("data-key") + '"]'); if (p) p.classList.add("no"); });
     var tally = box.querySelector(".hstally");
     function pick(k) {
       parts.forEach(function (g) { var on = g.getAttribute("data-key") === k; g.classList.toggle("sel", on); g.setAttribute("aria-pressed", on ? "true" : "false"); });
@@ -3297,4 +3299,12 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
     if (qs[cur]) qs[cur].scrollIntoView({ block: "center" });
     if (last && last.focus) last.focus();
   }
+})();
+
+// "On this page" side menu: if it still doesn't fit the window, squeeze it so it never needs a scroll bar.
+(function () {
+  var t = document.querySelector(".toc"); if (!t) return;
+  function fit() { t.classList.remove("tight"); if (getComputedStyle(t).position === "fixed" && t.scrollHeight > t.clientHeight + 1) t.classList.add("tight"); }
+  fit(); window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
