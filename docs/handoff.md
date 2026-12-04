@@ -146,6 +146,6 @@ GOTCHA: Settings > Pages > Source must stay "GitHub Actions".
 
 Planned order: quick fixes thread, then Cloud Climb thread, then results-by-topic thread.
 
-- Quick fixes: 1.1.3 embedded house wrong picks red not green; Report button moves left on /character/ (hidden behind coins); "Surprise me" confirmation; "On this page" menus shorter so no scroll bar (all pages); coins "float up" on /character/ (clarify with Zack).
+- DONE 2026-12-04 (PR after #134): embedded house red wrong picks (data-no on .hs), Report button bottom left, Surprise me confirm, compact "On this page" (auto .tight), results by topic (game.js resultsCard), host picker kinds+filters (KINDS/GAMES in game.js pickScreen), Revise renamed Exam builder (URL still /revise/). Still to do: coins "float up" on /character/ (clarify with Zack).
 - Cloud Climb: down key scrolls page; full screen button; levels get harder going up (not random); moving platforms only where needed (double jump makes many pointless); clouds hard to see near the top; more consistent platform styles; checkpoints every 100 m; crumbling platforms good, Zack brainstorming more ideas before changes.
-- All games: end-of-game results grouped by topic where possible.
+

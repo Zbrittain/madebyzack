@@ -97,6 +97,13 @@
 .game .qrow .g-bar i{display:block;height:100%;background:var(--g-hi)}
 .game .qrow.low .g-bar i{background:var(--g-bad)}
 .game .qrow.low .g-pc{color:var(--g-bad);font-weight:700}
+.game .g-topic{border-top:1px solid var(--g-line);padding-top:6px}
+.game .g-topic:first-child{border-top:0;padding-top:0}
+.game .g-topic>summary{cursor:pointer;list-style:none}
+.game .g-topic>summary::-webkit-details-marker{display:none}
+.game .g-topic[open]>summary{margin-bottom:6px}
+.game .g-topic .qrow:not(.g-topicrow){padding-left:14px;font-size:.92em}
+.game .g-topicrow .g-bar{height:16px}
 .game .g-top{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .game .g-top li{display:flex;justify-content:space-between;gap:10px}
 .game .status{position:absolute;top:10px;right:14px;font-size:.85rem}
@@ -407,3 +414,10 @@ main.playwide{max-width:1200px}
 .game .g-tool[aria-pressed="true"]{background:var(--g-hi);border-color:var(--g-hi);color:var(--g-hi-ink)}
 .game .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .game:fullscreen .g-splash{position:fixed}
+/* Game kinds on the host picker: colour + filter (Battle, Party, Race, Adventure) */
+.game .g-k-battle{--gk:#e5484d}.game .g-k-party{--gk:#8e4ec6}.game .g-k-race{--gk:#d99a00}.game .g-k-adventure{--gk:#0e9fb8}
+.game .g-gamebig[data-kind]{border-left:8px solid var(--gk)}
+.game .g-gamebig[hidden]{display:none}
+.game .g-kind{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--gk);padding:2px 9px;border-radius:999px}
+.game .g-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.game .g-dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;background:var(--gk);margin-right:6px;vertical-align:-.05em}

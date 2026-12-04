@@ -779,16 +779,12 @@
     H.put("mbz-hosting", null); H.stopPolling();
     var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + m(t.best) + " m · " + t.right + " of " + t.n + " right</span></li>"; };
     var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
-    var rows = (s.perQ || []).filter(function (q) { return q.answered; }).map(function (q) {
-      var pc = Math.round(100 * q.right / q.answered);
-      return '<div class="qrow' + (pc < 60 ? " low" : "") + '"><span>' + H.esc(q.q) + ' <span class="gm g-small">' + H.subLink(q.t) + "</span></span>" +
-        '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>"; }).join("");
+    var rows = H.resultsCard(s.perQ);
     var best = (s.top || [])[0];
     H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
       '<h2 class="g-big">Time\'s up!' + (best && show.length ? " The highest climber reached " + m(best.best) + " m." : "") + "</h2>" +
       (show.length ? '<div class="gcard"><p class="g-lbl">Top climbers</p><ol class="g-top">' + show.map(row).join("") + "</ol></div>" : "") +
-      (rows ? '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
-        '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' : "") +
+      rows +
       '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + (s.top || []).map(row).join("") + "</ol></details>" +
       '<div class="g-row"><button type="button" class="gbtn" id="again">Play again</button><button type="button" class="gbtn g-ghost" id="new">Change topics</button></div></div>' +
       '<div style="display:grid;place-items:center">' + art() + "</div></div>");

@@ -426,7 +426,7 @@ def crumb_nav(crumbs):
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
        ("gcse", "/gcse/", "Study", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions."),
-       ("revise", "/revise/", "Revise", "pen", "Build your own exam paper, with a separate mark scheme.")]
+       ("revise", "/revise/", "Exam builder", "pen", "Build your own exam paper, with a separate mark scheme.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
     NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: guide a data packet with arrows, Python or OCR Reference Language."))
@@ -660,7 +660,7 @@ def build_revise():
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
-    write("/revise/", page("Build an exam", body, [("Home", "/"), ("Revise", None)], nav="revise",
+    write("/revise/", page("Exam builder", body, [("Home", "/"), ("Exam builder", None)], nav="revise",
                            desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
 
 def build_home():
@@ -677,7 +677,7 @@ def build_home():
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
-    feats.insert(2, ("revise", "/revise/", "pen", "Revise", "Tick topics and a mark total, and get an exam paper with its own mark scheme to print.", "Build an exam"))
+    feats.insert(2, ("revise", "/revise/", "pen", "Exam builder", "Tick topics and a mark total, and get an exam paper with its own mark scheme to print.", "Build an exam"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, dark mode, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''

@@ -102,6 +102,31 @@
     return s && s.url ? '<a href="' + esc(s.url) + '">' + esc(code + " " + s.name) + "</a>" : esc(s ? code + " " + s.name : code);
   }
 
+  // End-of-game results for the teacher, grouped by topic (weakest first), questions inside each.
+  function resultsCard(perQ) {
+    var groups = [], by = {};
+    (perQ || []).forEach(function (q) {
+      if (!q.answered) return;
+      var k = q.t || "";
+      if (!by[k]) { by[k] = { t: k, right: 0, answered: 0, qs: [] }; groups.push(by[k]); }
+      by[k].right += q.right; by[k].answered += q.answered; by[k].qs.push(q);
+    });
+    if (!groups.length) return "";
+    function bar(r, a) { var pc = Math.round(100 * r / a); return '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span>"; }
+    groups.sort(function (a, b) { return a.right / a.answered - b.right / b.answered; });
+    var html = groups.map(function (g) {
+      var low = g.right / g.answered < 0.6;
+      var qs = g.qs.map(function (q) {
+        return '<div class="qrow' + (q.right / q.answered < 0.6 ? " low" : "") + '"><span>' + esc(q.q) + "</span>" + bar(q.right, q.answered) + "</div>";
+      }).join("");
+      var name = g.t ? subLink(g.t) : "Other questions";
+      if (groups.length === 1) return '<div class="qrow g-topicrow' + (low ? " low" : "") + '"><span><b>' + name + "</b></span>" + bar(g.right, g.answered) + "</div>" + qs;
+      return '<details class="g-topic"><summary class="qrow g-topicrow' + (low ? " low" : "") + '"><span><b>' + name + '</b> <span class="gm g-small">' + g.qs.length + " question" + (g.qs.length === 1 ? "" : "s") + "</span></span>" + bar(g.right, g.answered) + "</summary>" + qs + "</details>";
+    }).join("");
+    return '<div class="gcard"><p class="g-lbl">How the class did, by topic</p><div class="g-bars">' + html + "</div>" +
+      '<p class="gm g-small" style="margin-top:8px">Weakest topics first. Red means fewer than 60% got it right: worth going over. Tap a topic to see its questions.</p></div>';
+  }
+
   // ---- the question bank -------------------------------------------------------
   var bankP = null;
   function bank() {
@@ -196,7 +221,7 @@
   // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
-                           stopPolling: stopPolling, subLink: subLink, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
+                           stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
   function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH })[s.mode] : null;
@@ -508,18 +533,45 @@
     var previewOpen = false;
     function pickScreen() {
       stopPolling(); theme(null);
-      var card = function (id, pic, name, what) {
+      // Each game has a kind (colour + filter). Add new games to GAMES and new kinds to KINDS.
+      var KINDS = {
+        battle: { name: "Battle", tip: "Players can attack each other (PvP)" },
+        party: { name: "Party", tip: "Whole class plays together" },
+        race: { name: "Race", tip: "Earn the most, no attacks" },
+        adventure: { name: "Adventure", tip: "Explore a world at your own pace" }
+      };
+      var GAMES = [
+        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.", "battle"],
+        ["draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.", "party"],
+        ["tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.", "race"],
+        ["climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!", "adventure"],
+        ["fish", window.MBZ_FISH ? window.MBZ_FISH.art() : "", "Data Fishing", "Answer to earn energy, then cast into a sea of data. Catch fish from kilobytes up to a petabyte orca, fill your bag and sell it to unlock bigger boats and deeper water.", "adventure"]
+      ];
+      var card = function (g) {
+        var id = g[0], k = KINDS[g[4]];
         var login = NEEDS_LOGIN[id] ? '<span class="g-login g-need">Login needed</span>' : '<span class="g-login">No login needed</span>';
-        return '<button type="button" class="g-game g-gamebig" data-game="' + id + '">' + pic + '<span><b class="g-big">' + name + '</b><br><span class="gm">' + what + "</span><br>" + login + "</span></button>"; };
+        return '<button type="button" class="g-game g-gamebig g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' + g[1] +
+          '<span><span class="g-kind">' + k.name + '</span><br><b class="g-big">' + g[2] + '</b><br><span class="gm">' + g[3] + "</span><br>" + login + "</span></button>"; };
+      var used = {}; GAMES.forEach(function (g) { used[g[4]] = 1; });
+      var chips = '<button type="button" class="g-chip" data-f="" aria-pressed="true">All games</button>' +
+        Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) {
+          return '<button type="button" class="g-chip g-k-' + k + '" data-f="' + k + '" aria-pressed="false" title="' + KINDS[k].tip + '"><i class="g-dot"></i>' + KINDS[k].name + (k === "battle" ? " (PvP)" : "") + "</button>"; }).join("") +
+        '<button type="button" class="g-chip" data-f="nologin" aria-pressed="false">No login needed</button>';
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
-        '<div class="g-games g-pick">' +
-        card("bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.") +
-        card("draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.") +
-        card("tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.") +
-        card("climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!") +
-        card("fish", window.MBZ_FISH ? window.MBZ_FISH.art() : "", "Data Fishing", "Answer to earn energy, then cast into a sea of data. Catch fish from kilobytes up to a petabyte orca, fill your bag and sell it to unlock bigger boats and deeper water.") +
-        "</div><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
+        '<div class="g-filters" role="group" aria-label="Show games">' + chips + "</div>" +
+        '<div class="g-games g-pick">' + GAMES.map(card).join("") + "</div>" +
+        '<p class="gm g-small g-none" hidden>No games match. Press All games.</p>' +
+        "<p class=\"gm g-small\">" + Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) { return '<span class="g-k-' + k + '"><i class="g-dot"></i><b>' + KINDS[k].name + "</b>: " + KINDS[k].tip + "</span>"; }).join(" &nbsp; ") +
+        "</p><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
+      root.querySelectorAll("[data-f]").forEach(function (c) { c.onclick = function () {
+        var f = c.getAttribute("data-f"), n = 0;
+        root.querySelectorAll("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        root.querySelectorAll("[data-game]").forEach(function (b) {
+          var ok = !f || (f === "nologin" ? b.getAttribute("data-login") === "0" : b.getAttribute("data-kind") === f);
+          b.hidden = !ok; if (ok) n++; });
+        root.querySelector(".g-none").hidden = n > 0;
+      }; });
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
     // Pupils normally build a name from two lists of friendly words. The teacher can let them type their own:
@@ -944,19 +996,14 @@
       } else if (s.phase === "done") {
         put("mbz-hosting", null);
         stopPolling();
-        var rows = (s.perQ || []).filter(function (q) { return q.answered; }).map(function (q) {
-          var pc = Math.round(100 * q.right / q.answered);
-          return '<div class="qrow' + (pc < 60 ? " low" : "") + '"><span>' + esc(q.q) + ' <span class="gm g-small">' + subLink(q.t) + "</span></span>" +
-            '<span class="g-bar"><i style="width:' + pc + '%"></i></span><span class="g-pc tabnum">' + pc + "%</span></div>";
-        }).join("");
+        var rows = resultsCard(s.perQ);
         var showTop = s.settings.board ? (s.top || []).slice(0, 5) : [];
         var all = (s.top || []).map(function (t) { return "<li>" + nameHTML(t) + '<span class="tabnum">' + t.right + " right · " + t.zaps + (t.zaps === 1 ? " zap" : " zaps") + "</span></li>"; }).join("");
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
           '<h2 class="g-big">' + (s.win ? "The class squashed the bug!" : "The bug got away this time.") + "</h2>" +
           '<p class="gm">' + s.boss.zaps + " zaps from " + s.players + " player" + (s.players === 1 ? "" : "s") + ".</p>" +
           boardHTML(showTop, 5, "Top zappers") +
-          '<div class="gcard"><p class="g-lbl">How the class did on each question</p><div class="g-bars">' + rows + "</div>" +
-          '<p class="gm g-small" style="margin-top:8px">Red means fewer than 60% got it right: worth going over.</p></div>' +
+          rows +
           '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + all + "</ol></details>" +
           '<div class="g-row"><button type="button" class="gbtn" id="again">Play again</button><button type="button" class="gbtn g-ghost" id="new">Change topics</button></div></div>' +
           '<div class="bugwrap">' + bugSVG(s.win ? "g-dead" : "") + hpBar(s.boss) + "</div></div>");
