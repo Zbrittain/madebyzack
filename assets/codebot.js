@@ -103,7 +103,7 @@
       '<p class="cb-prog"><b>' + done + "</b> of " + LEVELS.length + " levels · <b>" + got + "</b> of " + total + " stars</p>" +
       (nu ? '<a class="gbtn" href="#' + nu.id + '">' + I.play + (done ? "Carry on" : "Start") + "</a>" : '<p>You have finished every level. Can you get 3 stars on all of them?</p>') +
       "</div></div>" + tiers +
-      '<p class="gm cb-foot">Progress is saved on this computer' + (account() ? " and on your account." : ". Sign in to earn Brittcoins for your stars.") + "</p>";
+      '<p class="gm cb-foot">Progress is saved on this computer' + (account() ? " and on your account." : window.MBZ_SIGNIN === false ? "." : ". Sign in to earn Brittcoins for your stars.") + "</p>";
     document.title = "Code Bot · MadeByZack";
   }
 
