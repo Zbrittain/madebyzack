@@ -276,7 +276,7 @@
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
         '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb or Data Fishing.</p>' +
         (API ? (true
-          ? (signedIn ? "" : '<p class="gcard gm g-small">No need to sign in: you\'ll play as a guest with a name you make. <a href="/account/">Sign in</a> if you want to earn Brittcoins and badges.</p>') + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
+          ? (signedIn ? "" : '<p class="gcard gm g-small">No need to sign in: you\'ll play as a guest with a name you make.' + (window.MBZ_SIGNIN === false ? "" : ' <a href="/account/">Sign in</a> if you want to earn Brittcoins and badges.') + "</p>") + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
             '<label for="code" class="g-big">Type the code on the board</label>' +
             '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
             '<button class="gbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p></form>"

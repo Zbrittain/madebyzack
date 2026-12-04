@@ -21,6 +21,9 @@ CF_TOKEN = re.sub(r"[^0-9a-fA-F]", "", os.environ.get("CF_ANALYTICS_TOKEN") or "
 CF_JS = ('\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
          f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>") if CF_TOKEN else ""
 AUTH = json.load(open(os.path.join(ROOT, "content", "auth.json"), encoding="utf-8"))   # sign-in settings (public IDs)
+# ONE SWITCH: student sign-in (content/auth.json "student_sign_in"). Off since 2026-12-04 (Zack: GDPR).
+# Off = no Sign in button, students signed out on their device, games as guests only. Teachers still sign in at /account/?teacher.
+STUDENT_SIGNIN = bool(AUTH.get("student_sign_in", True))
 THEMES = DATA.get("themes", [])   # old theme pages, now only redirected
 CONCEPTS = {}
 _cdir = os.path.join(ROOT, "content", "concepts")
@@ -454,8 +457,9 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
     acc_btn = acc_js = ""
     if AUTH.get("api") or nav == "account":   # sign-in only shows once it has been set up
         acur = ' aria-current="page"' if nav == "account" else ""
-        acc_btn = f'<a class="tool acctool" id="acctool" href="/account/"{acur}>{svg("user")}<span class="lbl">Sign in</span></a>' if AUTH.get("api") else ""
-        acc_js = f'\n<script src="/assets/account.js?v={BUILD}"></script>'
+        hid = "" if STUDENT_SIGNIN else " hidden"   # account.js shows it again for a signed-in teacher
+        acc_btn = f'<a class="tool acctool" id="acctool" href="/account/"{acur}{hid}>{svg("user")}<span class="lbl">Sign in</span></a>' if AUTH.get("api") else ""
+        acc_js = ("" if STUDENT_SIGNIN else "\n<script>window.MBZ_SIGNIN=false</script>") + f'\n<script src="/assets/account.js?v={BUILD}"></script>'
         if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
             acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
                        f'\n<script src="/assets/avatar.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>'
@@ -808,7 +812,7 @@ GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path
 def build_account():
     """Sign-in page. Everything is drawn here; assets/account.js switches between the states.
     /account/?teacher shows the teacher sign-in (Google email checked against TEACHER_EMAILS)."""
-    cfg = json.dumps({k: AUTH.get(k, "") for k in ("api", "google_client_id")})
+    cfg = json.dumps({**{k: AUTH.get(k, "") for k in ("api", "google_client_id")}, "student_sign_in": STUDENT_SIGNIN})
     keep = [("eyeoff", "No name, no email", "We never ask Google for your name, email or photo."),
             ("idcard", "A scrambled ID", "Your account becomes a code that can't be turned back into who you are."),
             ("clock", "Gone after a year", "If you don't sign in for a year, everything is deleted.")]
@@ -818,6 +822,10 @@ def build_account():
 <section class="acard" data-state="soon">
   <h1>Sign in</h1>
   <p>Signing in is coming soon. Everything on the site works without it.</p>
+</section>
+<section class="acard" data-state="off" hidden>
+  <h1>Signing in is switched off</h1>
+  <p>You don't need an account. Every page works without one, and in games you play as a guest with a name you make. Nothing about you is saved.</p>
 </section>
 <section class="acard" data-state="busy" hidden><h1>Signing you in</h1><p>One moment.</p></section>
 <section class="acard" data-state="out" hidden>
@@ -905,7 +913,9 @@ def build_privacy():
 <p>Settings such as text size are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
-<p class="muted">Last updated 29 November 2026.</p>"""
+<p class="muted">Last updated 4 December 2026.</p>"""
+    if not STUDENT_SIGNIN:
+        body = body.replace("<h2>If you sign in</h2>", "<h2>Signing in is switched off</h2>\n<p>At the moment students can't sign in. Pupils use the site and its games as guests, and no account is made for them. Only teachers sign in, to host games. The notes below say what would be kept if student sign-in is switched on again.</p>\n<h2>If you sign in</h2>")
     write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))
 
 

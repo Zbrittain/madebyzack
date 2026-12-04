@@ -109,6 +109,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - /account/ + assets/account.js: Google OIDC, scope "openid" only for students. Lambda backend/api/index.mjs (London eu-west-2), DynamoDB madebyzack-users stores HMAC uid, nick, optional role, TTL. Secret in SSM /madebyzack/secret: never change it.
 - Teachers: /account/?teacher asks for email, checked against TEACHER_EMAILS variable (never stored). After editing the variable, re-run "Deploy sign-in API".
 - Deploy: backend/aws-setup.yaml (one-time), repo variable AWS_ROLE_ARN, .github/workflows/deploy-api.yml.
+- 2026-12-04 (Zack, GDPR): student sign-in switched OFF with one switch, content/auth.json "student_sign_in": false (STUDENT_SIGNIN in build.py, window.MBZ_SIGNIN in JS). No Sign in button; students signed out on their device; games guest-only. Teachers still sign in at /account/?teacher (host games, Report, Present). Set true to bring it back.
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
 
 ## Pixel Pictures

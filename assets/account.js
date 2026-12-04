@@ -7,6 +7,13 @@
   var KEY_TOKEN = "mbz-session", KEY_USER = "mbz-user", KEY_PENDING = "mbz-signin";
   function get(store, k) { try { return JSON.parse(store.getItem(k) || "null"); } catch (e) { return null; } }
   function set(store, k, v) { try { v == null ? store.removeItem(k) : store.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // Student sign-in switched off (content/auth.json "student_sign_in"): sign students out on this
+  // device. A signed-in teacher stays signed in (hosting games, Report button, Present mode).
+  var OFF = window.MBZ_SIGNIN === false || CFG.student_sign_in === false;
+  if (OFF) {
+    var u0 = get(localStorage, KEY_USER);
+    if (!(u0 && u0.role === "teacher")) { set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null); }
+  }
   function rand() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
 
   // ---- toolbar: show the nickname once signed in (every page) -----------------
@@ -18,6 +25,7 @@
     if (lbl) lbl.textContent = signed ? "Your account" : "Sign in";
     el.title = signed ? "Your account" : "Sign in";
     el.classList.toggle("in", signed);
+    if (OFF) el.hidden = !signed;
     var who = document.getElementById("whoami"), nick = document.getElementById("whoami-nick");
     if (who && nick) { who.hidden = !signed; nick.textContent = signed ? u.nick : ""; }
     if (window.MBZA) window.MBZA.paint();   // character face + XP (avatar.js)
@@ -65,6 +73,7 @@
   // Teacher sign-in lives at /account/?teacher: it also asks Google for the
   // email, which the API checks against the teacher list and then forgets.
   var teacherView = /[?&]teacher\b/.test(location.search);
+  if (OFF && !teacherView && !get(localStorage, KEY_TOKEN) && !/(^#|&)(id_token|error)=/.test(location.hash)) { show("off"); return; }
   root.querySelectorAll("[data-view]").forEach(function (el) { el.hidden = el.getAttribute("data-view") !== (teacherView ? "teacher" : "student"); });
   var URLS = {
     google: "https://accounts.google.com/o/oauth2/v2/auth"
