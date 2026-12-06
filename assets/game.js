@@ -575,13 +575,18 @@
         put(GUEST_KEY, g.token); begin();
       }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
     }
-    if (!get("mbz-session")) { asGuest(); return; }
-    call("/me", null, "GET").then(function (r) {
-      if (r._status === 200 && r.user && r.user.role === "teacher") { user = r.user; put("mbz-user", r.user); begin(); return; }
-      if (r._status === 401) put("mbz-session", null);   // old sign-in that no longer works
-      if (r._status === 200) { user = r.user; put("mbz-user", r.user); }
-      asGuest();
-    }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
+    // boot() runs at the very END of this host code (search "boot();"), so every value and handler set up
+    // further down (topic counts, tick marks, auto start, keyboard keys) is ready before the first screen.
+    // It used to run here with a return, which skipped all of that for hosts who aren't signed in.
+    function boot() {
+      if (!get("mbz-session")) { asGuest(); return; }
+      call("/me", null, "GET").then(function (r) {
+        if (r._status === 200 && r.user && r.user.role === "teacher") { user = r.user; put("mbz-user", r.user); begin(); return; }
+        if (r._status === 401) put("mbz-session", null);   // old sign-in that no longer works
+        if (r._status === 200) { user = r.user; put("mbz-user", r.user); }
+        asGuest();
+      }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
+    }
 
     // Step 1: choose the game, with big clear cards
     var previewOpen = false;
@@ -1157,6 +1162,7 @@
         if (b && !b.disabled) { ev.preventDefault(); b.click(); }
       }
     });
+    boot();
   }
 
   // A way out that always works (Zack, 2026-12-06: got stuck in a Pin Point game). Sits above the game, outside
