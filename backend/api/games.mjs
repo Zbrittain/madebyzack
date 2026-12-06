@@ -22,13 +22,14 @@
 //   POST /game/next   {code}                  host only     -> moves lobby > question > answer shown > ... > results
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
-//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb") and Data Fishing (mode "fish") have their own routes: see draw.mjs, tycoon.mjs, climb.mjs and fish.mjs
+//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") have their own routes: see draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
 import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
+import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { NAME_FIRST, NAME_SECOND, builtName, cleanTyped, isRude, unique } from "./names.mjs";
 
 export const GAME_HOURS = 12;
@@ -133,18 +134,21 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   if (path === "/game/create") {
     if (user.role !== "teacher") fail(403, "teacher_only");
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
-    const questions = draw ? [] : cleanQuestions(body.questions);
+    const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
+    const questions = draw || geo ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
     const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
-    const settings = draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const settings = geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
+    const places = geo ? cleanPlaces(body.places, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, typedNames: !!body.typedNames, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
+      if (geo) item.places = places;
       if (await games.createMeta(item)) return { code: c };
     }
     fail(500, "server");
@@ -203,6 +207,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   if (meta.mode === "tycoon") return tycoonRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "bounty") return bountyRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "climb") return climbRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "geo") return geoRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {

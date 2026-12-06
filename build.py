@@ -17,6 +17,9 @@ ACTS = DATA["activities"]
 QUESTIONS = json.load(open(os.path.join(ROOT, "content", "questions.json"), encoding="utf-8"))
 # Cloudflare Web Analytics (cookie-free visitor counts). The token is public (it is in every
 # page's HTML). The GitHub variable CF_ANALYTICS_TOKEN can override it.
+# Pin Point (assets/pinpoint.js) needs a Google Maps browser key: the GitHub variable GOOGLE_MAPS_KEY.
+# Browser keys are seen by every visitor anyway; it only works because Google Cloud limits it to madebyzack.co.uk.
+MAPS_KEY = re.sub(r"[^A-Za-z0-9_-]", "", os.environ.get("GOOGLE_MAPS_KEY") or "")
 CF_TOKEN = re.sub(r"[^0-9a-fA-F]", "", os.environ.get("CF_ANALYTICS_TOKEN") or "b838c0d69ea84a5ca4e0c67a8b5b4ed1")
 CF_JS = ('\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
          f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>") if CF_TOKEN else ""
@@ -1103,16 +1106,16 @@ def build_games():
         draw_topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in terms]})
         subs.update({c: {"name": n, "short": n, "url": ""} for c, n in t["subs"]})
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
-                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons()})
+                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>
 <p class="tzone">{TONLY}<a href="/play/host/">Host a game for your class</a></p>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
-                              main_cls="playwide", desc="Host a live quiz game for your class: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb or Data Fishing."))
+                              main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb, Data Fishing or Pin Point."))
 
 
 def build_codebot():

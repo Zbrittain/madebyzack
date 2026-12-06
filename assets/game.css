@@ -427,3 +427,49 @@ main.playwide{max-width:1200px}
 .game .g-kind{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--gk);padding:2px 9px;border-radius:999px}
 .game .g-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .game .g-dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;background:var(--gk);margin-right:6px;vertical-align:-.05em}
+
+/* Pin Point (assets/pinpoint.js): Street View with a pin map in the corner */
+.game[data-g="geo"]{--g-bg:#1b2440;--g-bg2:#253158;--g-fg:#f4f6ff;--g-muted:#b8c2e6;--g-line:#3a4a80;--g-hi:#ffbe3d;--g-hi-ink:#2b1a00;--g-warn:#ffd166;--g-bad:#ff8fa3;--g-bug:#ff8fa3;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M0 40h80M40 0v80' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E")}
+.game .pp-art{width:clamp(120px,22vw,200px);height:auto;color:var(--g-fg)}
+.game .pp-stage{position:relative;width:100%;height:max(340px,calc(100vh - 140px));border-radius:16px;overflow:hidden;background:#0d1326;border:2px solid var(--g-line)}
+.game .pp-sv{position:absolute;inset:0}
+.game .pp-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--g-muted);margin:0;pointer-events:none}
+.game .pp-loading[hidden]{display:none}
+/* The pin map: small in the corner, bigger while the mouse is over it (or with Bigger map) */
+.game .pp-mapbox{position:absolute;right:12px;bottom:12px;z-index:2;width:min(300px,42%);display:flex;flex-direction:column;gap:6px;transition:width .25s ease}
+.game .pp-map{height:200px;border-radius:12px;overflow:hidden;border:3px solid var(--g-hi);box-shadow:0 8px 24px rgba(0,0,0,.45);transition:height .25s ease;opacity:.85}
+.game .pp-mapbox:hover,.game .pp-mapbox:focus-within,.game .pp-stage.pp-bigmap .pp-mapbox{width:min(640px,70%)}
+.game .pp-mapbox:hover .pp-map,.game .pp-mapbox:focus-within .pp-map,.game .pp-stage.pp-bigmap .pp-map{height:min(440px,52vh);opacity:1}
+.game .pp-mapbtns{display:flex;gap:6px;align-items:stretch}
+.game .pp-go{flex:1;font-size:1rem;padding:10px 12px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.game .pp-bigbtn{background:var(--g-bg)!important;flex:none;padding:6px 10px}
+.game .pp-home{position:absolute;left:12px;top:12px;z-index:2;background:var(--g-bg);color:var(--g-fg);border:2px solid var(--g-line)}
+.game .pp-card{position:absolute;left:12px;bottom:12px;z-index:3;max-width:min(360px,calc(100% - 24px));display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.game .pp-card[hidden]{display:none}
+.game .pp-card .g-stand{margin:0}
+.game .pp-where{font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;color:var(--g-hi);line-height:1.25}
+.game .pp-pts{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:700;color:var(--g-hi);line-height:1}
+.game .pp-stage.pp-locked .pp-mapbox{opacity:.75}
+/* Round over: the map fills the stage */
+.game .pp-stage.pp-reveal .pp-sv,.game .pp-stage.pp-reveal .pp-home{visibility:hidden}
+.game .pp-stage.pp-reveal .pp-mapbtns{display:none}
+.game .pp-stage.pp-reveal .pp-mapbox{inset:0;width:auto!important}
+.game .pp-stage.pp-reveal .pp-map{height:100%!important;border:0;border-radius:0;opacity:1}
+.game .pp-stage.pp-reveal .pp-card{top:12px;bottom:auto}
+/* The teacher's board doesn't guess: no pin map until the round is over */
+.game .pp-stage.pp-host:not(.pp-reveal) .pp-mapbox{display:none}
+.game .pp-hostgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:18px;align-items:start}
+@media (max-width:860px){.game .pp-hostgrid{grid-template-columns:1fr}}
+.game .pp-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.game .pp-bigtime{font-size:clamp(2.2rem,5vw,4.2rem);white-space:nowrap}
+.game:fullscreen .pp-stage{height:calc(100vh - 120px)}
+.game .pp-list{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.game .pp-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between}
+.game .pp-list a{color:var(--g-muted);display:inline-flex;gap:4px;align-items:center}
+.game .pp-side a .ico,.game .pp-list a .ico{width:1em;height:1em}
+@media (max-width:560px){.game .pp-mapbox,.game .pp-mapbox:hover{width:calc(100% - 24px)}.game .pp-map{height:150px}}
+@media (prefers-reduced-motion:reduce){.game .pp-mapbox,.game .pp-map{transition:none}}
+.game .pp-maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.game .pp-mapchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:12px;padding:10px 14px;white-space:normal}
+.game .pp-mapchip[aria-pressed="true"]{background:var(--g-hi);color:var(--g-hi-ink);border-color:var(--g-hi)}.game .pp-mapchip[aria-pressed="true"] .gm{color:var(--g-hi-ink)}
