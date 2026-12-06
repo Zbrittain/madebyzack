@@ -263,6 +263,7 @@ main.playwide{max-width:1200px}
 .game .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:18px;align-items:start}
 @media (max-width:820px){.game .c-grid{grid-template-columns:1fr}.game .c-cv{height:clamp(260px,48vh,420px)}}
 .game .c-play{display:flex;flex-direction:column;gap:10px;min-width:0}
+.game:fullscreen .c-cv{height:calc(100vh - 230px);min-height:280px}
 .game .c-cv{display:block;width:100%;height:clamp(320px,56vh,600px);border-radius:16px;border:3px solid var(--g-line);background:#0f3b2c;touch-action:none}
 .game .c-pad{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;user-select:none;-webkit-user-select:none}
 .game .c-pad .gbtn{justify-content:center;min-height:56px;touch-action:none}

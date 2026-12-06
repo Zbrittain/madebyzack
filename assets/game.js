@@ -765,7 +765,7 @@
           '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[20, "20"], [40, "40"], [60, "60"], [100, "100"], [150, "150"]]) +
           '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="300" step="1" inputmode="numeric" value="' + energy + '"></label>' +
           '<p class="gm g-small" style="margin-top:8px">Less energy means more questions to reach the top. 60 is about 3 or 4 ledges. Everyone starts with 60.</p></div>' +
-          '<div class="gcard"><div class="opt"><span><b>Safety floors</b><br><span class="gm g-small">On: a floor every 50 m catches anyone who falls. Off: one slip can send them right back down.</span></span>' +
+          '<div class="gcard"><div class="opt"><span><b>Safety floors</b><br><span class="gm g-small">On: a floor every 100 m catches anyone who falls. Off: one slip can send them right back down.</span></span>' +
           '<button type="button" class="g-chip" data-tog="nonets" aria-pressed="' + !setup.nonets + '">' + (setup.nonets ? "Off" : "On") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +

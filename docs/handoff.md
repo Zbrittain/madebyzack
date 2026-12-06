@@ -59,6 +59,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - PR #104: teacher "Watch the class / Play along"; springs auto-bounce; 4 ledge styles per zone, signposts, glow on next route ledge.
 - PR #111: teacher "Start on my own" solo start.
 - PR #112: ENERGY replaces jumps (walk 1 per 20 units, jump 5, bits +3, start 60; teacher sets 5-300). Server constants START_ENERGY, JUMP_COST, BIT_ENERGY in climb.mjs (same in climb.js). Red banner at 0.
+- 2026-12-06: Zack's fixes. Down/Page keys no longer scroll the page. Full screen button (fullscreens the .game root, question panel included). Difficulty ramps by area (POOLS in World(): Motherboard only runs/stairs/springs; new things arrive one area at a time) and sizes use E(easy, hard) by height with small wobble. Movers only where the gap beats a double jump (~21 m), lifts rise ~18-20 m (double jump max ~13.6 m), never a mover straight after a safety floor. Checkpoints every 100 m (CHECK). One ledge style per area; crumble = cracked orange, move/lift = dark pad with yellow stripe, spring = grey base and red top, in every area. Cloud ledges have a dark outline. Test: backend/api/test-climb-world.mjs (runs in deploy.yml) checks this against the jump physics.
 
 ## Code Bot
 
@@ -173,5 +174,5 @@ GOTCHA: Settings > Pages > Source must stay "GitHub Actions".
 Planned order: quick fixes thread, then Cloud Climb thread, then results-by-topic thread.
 
 - DONE 2026-12-04 (PR after #134): embedded house red wrong picks (data-no on .hs), Report button bottom left, Surprise me confirm, compact "On this page" (auto .tight), results by topic (game.js resultsCard), host picker kinds+filters (KINDS/GAMES in game.js pickScreen), Revise renamed Exam builder (URL still /revise/). Still to do: coins "float up" on /character/ (clarify with Zack).
-- Cloud Climb: down key scrolls page; full screen button; levels get harder going up (not random); moving platforms only where needed (double jump makes many pointless); clouds hard to see near the top; more consistent platform styles; checkpoints every 100 m; crumbling platforms good, Zack brainstorming more ideas before changes.
+- DONE 2026-12-06 (see Cloud Climb section): Cloud Climb: down key scrolls page; full screen button; levels get harder going up (not random); moving platforms only where needed (double jump makes many pointless); clouds hard to see near the top; more consistent platform styles; checkpoints every 100 m; crumbling platforms good, Zack brainstorming more ideas before changes.
 
