@@ -366,6 +366,36 @@ svg.dia .mut{fill:var(--muted)}
   .toc a[aria-current="true"]{background:var(--ks,var(--accent-soft));color:var(--k,var(--accent))}
   .toc-key{padding-left:10px}
 }
+/* ---- topic pages: numbered "On this page" (.toc-n), Zack 2026-12-06 ---- */
+.toc-n .toc-pos{text-transform:none;letter-spacing:0}
+.toc.toc-n a{background:var(--chip);color:var(--fg);gap:8px;padding:3px 12px 3px 4px}
+.toc.toc-n a:hover{background:var(--accent-soft);color:var(--fg)}
+.toc-n .tn{width:1.7em;height:1.7em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.78em;flex:0 0 auto;background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.toc-n a.seen .tn{background:color-mix(in srgb,var(--accent) 28%,var(--surface));color:var(--accent);border-color:transparent}
+.toc-n a.seen .tt{color:var(--muted)}
+.toc.toc-n a[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.toc-n a[aria-current="true"] .tn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.toc.toc-n .toc-exam{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 10px;border-radius:8px;text-decoration:none;background:var(--k-exam-soft);color:var(--k-exam);font-size:.88rem}
+.toc-n .toc-exam .ico{color:inherit}
+.toc.toc-n .toc-exam[aria-current="true"]{background:var(--k-exam);color:#fff}
+.toc-sub{display:none}
+@media (min-width:1320px){
+  .toc.toc-n{padding:12px 10px}
+  .toc.toc-n ol{gap:2px}
+  .toc.toc-n a{background:none;border:0;border-radius:8px;padding:5px 8px;font-size:.86rem;line-height:1.25}
+  .toc.toc-n a:hover{background:var(--chip)}
+  .toc.toc-n a[aria-current="true"]{background:var(--accent);color:var(--accent-ink);padding:7px 8px}
+  .toc-n.has-sub a[aria-current="true"]{border-radius:8px 8px 0 0}
+  .toc-sub{display:block;list-style:none;margin:0 0 4px;padding:4px 0;border:2px solid var(--accent);border-top:0;border-radius:0 0 8px 8px}
+  .toc.toc-n .toc-sub a{padding:4px 8px 4px 34px;font-size:.8rem;color:var(--muted);border-radius:0}
+  .toc.toc-n .toc-sub a.done{color:var(--muted)}
+  .toc.toc-n .toc-sub a.on{background:var(--accent-soft);color:var(--accent)}
+  .toc-n .toc-sub .ico{color:inherit}
+  .toc.toc-n .toc-exam{margin:10px 0 0;padding:6px 10px;background:var(--k-exam-soft);color:var(--k-exam)}
+  .toc.toc-n .toc-exam[aria-current="true"]{background:var(--k-exam);color:#fff}
+  .toc.toc-n.tight a{padding:2px 8px;font-size:.8rem}
+  .toc.toc-n.tight .toc-sub a{padding:2px 8px 2px 34px;font-size:.76rem}
+}
 .jump.k-exam{background:var(--k-exam-soft);color:var(--k-exam);display:inline-flex;align-items:center;gap:4px;font-weight:500}
 
 /* ---- exam practice ---- */

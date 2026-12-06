@@ -151,17 +151,21 @@ def icon(kind):
     return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS.get(kind, ICONS["sub"])}</svg>'
 
 def toc(items, label="On this page"):
-    """items: (id, name) or (id, name, kind). Kinds are colour coded with an icon."""
-    rows, kinds = [], []
+    """items: (id, name) or (id, name, kind). Numbered list; the section you're reading is a solid block that
+    opens to show its parts (filled in by site.js). Sections you've already read keep their number, in a soft
+    filled circle. Exam practice sits on its own at the bottom (Zack, 2026-12-06: design 1 + layout 3)."""
+    rows, exam, n = [], "", 0
     for it in items:
-        i, n, k = (it + ("sub",))[:3]
-        if k in KIND_NAMES and k not in kinds:
-            kinds.append(k)
-        rows.append(f'<li><a class="k-{k}" href="#{i}">{icon(k)}<span>{e(n)}</span></a></li>')
-    key = ""
-    if len(kinds) > 1:
-        key = '<p class="toc-key">' + "".join(f'<span class="k-{k}">{icon(k)}{KIND_NAMES[k]}</span>' for k in kinds) + "</p>"
-    return f'<nav class="toc" aria-label="{e(label)}"><p class="toc-h">{e(label)}</p><ol>{"".join(rows)}</ol>{key}</nav>'
+        i, nm, k = (it + ("sub",))[:3]
+        if k == "exam":
+            exam = f'<a class="toc-exam" href="#{i}">{icon("exam")}<span>{e(nm)}</span></a>'
+            continue
+        n += 1
+        nm = re.sub(r"^[^:]{2,20}:\s+", "", nm)   # "Numbers: binary" reads as "Binary" in the menu
+        nm = nm[:1].upper() + nm[1:]
+        rows.append(f'<li><a href="#{i}"><span class="tn">{n}</span><span class="tt">{e(nm)}</span></a></li>')
+    return (f'<nav class="toc toc-n" aria-label="{e(label)}"><p class="toc-h">{e(label)}<span class="toc-pos"></span></p>'
+            f'<ol>{"".join(rows)}</ol>{exam}</nav>')
 
 # What each OCR command word asks for, in plain words. Used for every question's hint.
 CMD = {
