@@ -258,6 +258,7 @@
     var t = G.H.root.querySelector("#pp-time"), bar = G.H.root.querySelector("#pp-bar i"), tl = timeLeft(s);
     if (s.phase !== "guess") return;
     if (t) t.textContent = tl == null ? "No time limit" : G.H.mmss(tl) + (G.role === "host" ? "" : " left");
+    if (t && t.classList.contains("pp-bigtime")) t.classList.toggle("pp-notime", tl == null);
     if (bar && tl != null) bar.style.width = (100 * tl / s.settings.secs) + "%";
     // Time's nearly up: a pin that's been dropped but not sent goes in anyway
     if ((G.role === "student" || s.joined) && tl != null && tl < 1.2 && G.mine && !s.myGuess) sendGuess();
