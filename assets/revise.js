@@ -135,11 +135,27 @@
     var n = /<table|<pre/.test(html) ? Math.min(m * 2, 8) : Math.min(1 + m * 2, 14);
     return '<div class="rv-lines" aria-hidden="true">' + new Array(n + 1).join("<span></span>") + "</div>";
   }
+  // branded front page: logo, title, name boxes, rules, and a marks grid for the teacher
+  function brand() {
+    return '<div class="rv-brand"><img src="/assets/images/icon-180.png" alt="" width="44" height="44"><span><b>MadeByZack</b><small>madebyzack.co.uk</small></span></div>';
+  }
+  function cover(title, sum) {
+    var subs = []; st.picked.forEach(function (id) { var c = id.split("-")[0]; if (subs.indexOf(c) < 0) subs.push(c); });
+    subs.sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
+    var grid = st.picked.map(function (id, i) { var x = q(id); return "<li><small>Q" + (i + 1) + "</small><span></span><small>/" + (x ? x.m : "") + "</small></li>"; }).join("");
+    return '<header class="rv-cover">' + brand() +
+      '<p class="rv-cq">GCSE Computer Science · OCR J277</p><h2 class="rv-ct">' + title + "</h2>" +
+      '<div class="rv-ctiles"><span><small>Time allowed</small><b>' + minutes(sum) + ' minutes</b></span><span><small>Total marks</small><b>' + sum + "</b></span><span><small>Questions</small><b>" + st.picked.length + "</b></span></div>" +
+      '<div class="rv-cboxes"><label><small>Name</small><span></span></label><label><small>Class</small><span></span></label><label><small>Date</small><span></span></label></div>' +
+      '<div class="rv-ccols"><div><h3>Instructions</h3><ul class="rv-instr"><li>Use black ink.</li><li>Answer <b>all</b> the questions.</li><li>Write your answers in the spaces given.</li><li>You may not use a calculator.</li></ul>' +
+      "<h3>Information</h3><ul class=\"rv-instr\"><li>The marks for each question are shown in brackets [ ].</li><li>Read each question carefully before you start your answer.</li></ul>" +
+      '<h3>Topics in this paper</h3>' + (subs.length > 6 ? '<p class="rv-ctops">' + subs.join(", ") + "</p>" : '<ul class="rv-ctop">' + subs.map(function (c) { return "<li><b>" + c + "</b> " + esc(SUBNAME[c] || "") + "</li>"; }).join("") + "</ul>") + "</div>" +
+      '<div><h3>For teacher use</h3><ol class="rv-grid">' + grid + '</ol><p class="rv-gtot"><b>Total</b><span></span><b>/' + sum + "</b></p></div></div>" +
+      '<p class="rv-cfoot">Made with the exam builder at madebyzack.co.uk</p></header>';
+  }
   function paper(forPrint) {
     var sum = marks(st.picked), title = esc(st.title || "Computer Science practice paper");
-    var head = '<header class="rv-ph"><p class="rv-pt">' + title + '</p><p class="rv-pmeta">GCSE Computer Science (OCR J277) · ' + sum + " marks · about " + minutes(sum) + " minutes</p>" +
-      '<div class="rv-namebox"><span>Name</span><span>Class</span></div>' +
-      '<ul class="rv-instr"><li>Answer <b>all</b> the questions.</li><li>Write your answers in the spaces given.</li><li>The marks for each question are shown in brackets [ ].</li></ul></header>';
+    var head = cover(title, sum);
     var body = st.picked.map(function (id, i) {
       var x = q(id); if (!x) return "";
       var mk = x.m + " mark" + (x.m === 1 ? "" : "s");
@@ -163,7 +179,7 @@
         (x.ex || []).map(function (e) { return '<p class="rv-exh">Example answer</p>' + e; }).join("") +
         (x.g ? '<p class="rv-guide">' + esc(x.g) + "</p>" : "") + "</div>";
     }).join("");
-    return '<article class="rv-sheet rv-scheme"><header class="rv-ph"><p class="rv-pt">Mark scheme: ' + esc(st.title || "Computer Science practice paper") + "</p>" +
+    return '<article class="rv-sheet rv-scheme"><header class="rv-ph">' + brand() + '<p class="rv-pt">Mark scheme: ' + esc(st.title || "Computer Science practice paper") + "</p>" +
       '<p class="rv-pmeta">' + sum + " marks in total</p></header>" + body + "</article>";
   }
   function result() {

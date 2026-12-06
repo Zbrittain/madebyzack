@@ -100,6 +100,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 - PR #127/#128: tick topics, pick mark total, auto-pick or "Choose the questions"; Swap, Pick again; print paper and mark scheme separately; Copy link (paper in URL hash). Save to accounts NOT built.
 - build_revise() writes /assets/revise-bank.json; UI assets/revise.js; CSS .rv-* at end of site.css.
+- 2026-12-06: printed paper starts with a branded front page (cover() in revise.js, .rv-cover CSS): MBZ logo, title, time/marks/question tiles, Name/Class/Date boxes, instructions, topics (codes only if more than 6), and a "For teacher use" marks grid; questions start on page 2. Mark scheme gets the logo strip too.
 - Batches: `python3 exam-bank/check_batch.py <batch> <existing-file>` (requires a hint per question), then `python3 exam-bank/add_batch.py <batch> --skip <repeat ids>`, then re-run export_existing.py.
 
 ## Game topic picker
