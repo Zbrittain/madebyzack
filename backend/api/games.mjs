@@ -233,6 +233,8 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   if (path === "/game/kick" && isHost) { const p = await games.getPlayer(code, str(body.pid, 12)); if (p && p.crew != null) await games.release(code, p.crew, p.sk.slice(2)); }
 
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
+  // Every state says whether this browser is the host, so a host page can drop a saved game that isn't its own
+  if (path === "/game/state" && out) out.amHost = isHost;
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
   if (path === "/game/state" && out && out.phase === "lobby") {
     const taken = await games.claims(code);

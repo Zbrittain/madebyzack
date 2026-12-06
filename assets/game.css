@@ -539,3 +539,13 @@ main.playwide{max-width:1200px}
 .g-escape[hidden]{display:none}
 .g-escbtn{border:0;cursor:pointer;font-family:inherit}
 .g-escnote{font-size:.85rem;color:var(--muted)}
+
+/* While a game is open (html.g-focus, set in game.js): the game fills the window, nothing else on the page */
+html.g-focus .top,html.g-focus .foot,html.g-focus .locbar,html.g-focus .tzone,html.g-focus .progress{display:none!important}
+html.g-focus body{overflow:hidden}
+html.g-focus main.playwide{max-width:none;padding:8px 12px;min-height:0}
+html.g-focus .g-escape{margin:0 0 8px;min-height:36px}
+html.g-focus .game{height:calc(100dvh - 60px);overflow:auto;box-sizing:border-box;padding:clamp(10px,1.6vw,20px)}
+html.g-focus .game .pp-stage{height:calc(100dvh - 150px);min-height:300px}
+html.g-focus .game:fullscreen{height:100dvh}
+html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}

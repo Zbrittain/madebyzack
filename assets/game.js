@@ -262,7 +262,7 @@
   function mmss(t) { t = Math.ceil(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
-    game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
+    game_over: "That game has finished.", host_only: "Only the person who made this game can do that.", removed: "Your teacher removed you from this game.", full: "That game is full.",
     signed_out: "Please sign in again.", teacher_only: "Can't host from here. Refresh the page and try again.",
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
@@ -927,7 +927,9 @@
 
     function act(path, extra) {
       var b = Object.assign({ code: poll.code }, extra || {});
-      return call(path, b);
+      // If a button's request fails, say so (it used to do nothing, which looked frozen)
+      return call(path, b).then(function (r) { if (r._status !== 200) setStatus(errText(r.error) || "That didn't work. Try again."); return r; },
+        function (e) { setStatus("Can't reach the game server. Check the internet connection."); throw e; });
     }
     var lastKey = "";
 
@@ -998,6 +1000,8 @@
     }
     function onState(s, prev, err) {
       if (err) { put("mbz-hosting", null); hostPhase = null; setupScreen(errText(err)); return; }
+      // A saved game this browser isn't the host of (e.g. made with an older pass): forget it, back to the game menu
+      if (s.amHost === false) { put("mbz-hosting", null); hostPhase = null; stopPolling(); pickScreen(); return; }
       theme(s);
       hostPhase = s.phase;
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish", M = modeOf(s);
@@ -1166,7 +1170,14 @@
       var done = function () { location.href = location.pathname; };
       if (ROLE === "host" && c) call("/game/end", { code: c }).then(done, done); else done();
     };
-    setInterval(function () { bar.hidden = !poll.code; }, 700);
+    // While a game is open, the page becomes the game: no site header or footer, and the game fits the window
+    // exactly, so nothing scrolls (scrolling over a map would zoom it instead). Zack, 2026-12-06.
+    var focusOn = false;
+    setInterval(function () {
+      bar.hidden = !poll.code;
+      var want = !!poll.code;
+      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); }
+    }, 500);
   })();
 
   if (ROLE === "host") host(); else student();
