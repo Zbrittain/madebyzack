@@ -14,8 +14,10 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function put(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  // Anyone who isn't signed in (pupils, and teachers hosting since 2026-12-06) uses a guest token for this browser
-  function token() { return get("mbz-session") || get("mbz-guest"); }
+  // Anyone who isn't signed in uses a guest token for this browser. The host page keeps its OWN guest token
+  // (mbz-host-guest), so a pupil tab in the same browser is a different person, not the host (Zack, 2026-12-06).
+  var GUEST_KEY = ROLE === "host" ? "mbz-host-guest" : "mbz-guest";
+  function token() { return get("mbz-session") || get(GUEST_KEY); }
   function call(path, body, method) {
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
@@ -558,10 +560,10 @@
     }
     function asGuest() {
       user = { nick: "Host", role: "guest" };
-      if (get("mbz-guest")) { begin(); return; }
+      if (get(GUEST_KEY)) { begin(); return; }
       call("/game/guest", {}).then(function (g) {
         if (g._status !== 200) { blocked("Can't start a game right now. Try again in a minute."); return; }
-        put("mbz-guest", g.token); begin();
+        put(GUEST_KEY, g.token); begin();
       }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
     }
     if (!get("mbz-session")) { asGuest(); return; }
