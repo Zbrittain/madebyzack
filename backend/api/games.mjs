@@ -57,7 +57,11 @@ export const cleanPickSecs = (v) => { v = Math.round(Number(v)); return v === 0 
 // Characters: everyone not yet holding one gets a free one at random (when the game starts, or on a late join)
 async function giveCrew(games, code, p) {
   if (p.crew != null) return p;
-  const taken = await games.claims(code), free = CREW.map((_, i) => i).filter((i) => taken[i] == null);
+  const taken = await games.claims(code), pid = p.sk.slice(2);
+  // Already holds one (the claim is the truth, even if this copy of the player is behind): use it
+  const held = Object.keys(taken).find((k) => taken[k] === pid);
+  if (held != null) { p.crew = Number(held); p.look = CREW[p.crew]; return p; }
+  const free = CREW.map((_, i) => i).filter((i) => taken[i] == null);
   for (let k = free.length - 1; k > 0; k--) { const j = crypto.randomInt(k + 1); [free[k], free[j]] = [free[j], free[k]]; }
   for (const c of free) if (await games.claim(code, c, p.sk.slice(2), p.expires)) { p.crew = c; p.look = CREW[c]; return p; }
   return p;   // more players than characters: they keep a plain dot
@@ -212,9 +216,11 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (!Number.isInteger(c) || !CREW[c]) fail(400, "bad_pick");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
-    if (p.crew === c) return { ok: true, c };
     if (!(await games.claim(code, c, pid, meta.expires))) fail(409, "taken");
-    if (p.crew != null) await games.release(code, p.crew, pid);
+    // Let go of every other character this player holds. Uses the claims, not p.crew, so a quick
+    // double swap can never leave a character locked with nobody on it.
+    const taken = await games.claims(code);
+    for (const k of Object.keys(taken)) if (taken[k] === pid && Number(k) !== c) await games.release(code, Number(k), pid);
     p.crew = c; p.look = CREW[c];
     await games.putPlayer(p);
     return { ok: true, c };
