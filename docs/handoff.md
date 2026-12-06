@@ -83,6 +83,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 ## Exam question help buttons
 
 - 2026-12-06: each question has Exam technique (command word + marks tip), Hint (own `hint`), Sentence starter (optional `starter` field, else made by build.py sentence_starter from the command word) and Mark scheme. Present mode has the same four buttons (keys T, H, S, M).
+- 2026-12-06: buttons must never move when clicked (Zack). Help buttons are now real buttons in a fixed row (.eq-btns, .eq-b, data-p) with their boxes underneath (not <details>); site.js eqHelp toggles them and fires mbz:eqopen (avatar.js uses it for mark scheme coins). Rule for all buttons: pressed/open state changes colour only, never size, boldness, text or position.
 
 ## Exam builder (Revise)
 

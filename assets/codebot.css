@@ -137,7 +137,7 @@ main.playwide{max-width:1200px}
 .cb-pad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
 .cb-ak{border:2px solid var(--g-line);background:var(--g-bg2);color:var(--g-hi);border-radius:14px;cursor:pointer;display:grid;place-items:center}
 .cb-ak:hover:not(:disabled){border-color:var(--g-hi);background:#174d3b}
-.cb-ak:active:not(:disabled){transform:scale(.95)}
+.cb-ak:active:not(:disabled){filter:brightness(.9)}
 .cb-ak:disabled{opacity:.25;cursor:default}
 .cb-ak .cb-arr{width:30px;height:30px}
 .cb-ak.k-up{grid-column:2;grid-row:1}.cb-ak.k-left{grid-column:1;grid-row:2}.cb-ak.k-down{grid-column:2;grid-row:2}.cb-ak.k-right{grid-column:3;grid-row:2}

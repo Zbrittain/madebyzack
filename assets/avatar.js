@@ -298,12 +298,12 @@
     window.addEventListener("scroll", check, { passive: true });
     setInterval(check, 5000);
     // Opening an exam question's mark scheme
-    document.addEventListener("toggle", function (ev) {
+    document.addEventListener("mbz:eqopen", function (ev) {
       var d = ev.target;
-      if (!d || !d.classList || !d.classList.contains("eq-ms") || !d.open) return;
-      var all = Array.prototype.slice.call(document.querySelectorAll("details.eq-ms"));
+      if (!d || !d.classList || !d.classList.contains("eq-ms")) return;
+      var all = Array.prototype.slice.call(document.querySelectorAll(".eq .eq-ms"));
       earn({ kind: "exam", ref: pageCode + "#" + all.indexOf(d) });
-    }, true);
+    });
   }
   // Finishing a Bug Hunt game (game.js sends this)
   var lastGame = 0;

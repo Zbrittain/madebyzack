@@ -3171,6 +3171,19 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
   });
 })();
 
+// Exam question help buttons (eqHelp): Exam technique, Hint, Sentence starter, Mark scheme sit in a fixed row
+// and open their box underneath, so the buttons themselves never move when one is pressed.
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest && ev.target.closest(".eq-b");
+  if (!b) return;
+  var acts = b.closest(".eq-acts"), box = acts && acts.querySelector(':scope > [data-p="' + b.getAttribute("data-p") + '"]');
+  if (!box) return;
+  var open = box.hidden;
+  box.hidden = !open;
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) box.dispatchEvent(new CustomEvent("mbz:eqopen", { bubbles: true }));
+});
+
 // Teachers: Present mode for exam questions. A gold "Present" button on the Exam practice section (and one on
 // each question) shows the questions one at a time, full screen, in big text for the projector. The hint and
 // mark scheme stay hidden until the teacher shows them. Keys: left/right (or space) to move, H hint, M mark scheme, Esc to close.
@@ -3200,7 +3213,7 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
   intro.parentNode.insertBefore(bar, intro.nextSibling);
   bar.querySelector(".prgo").addEventListener("click", function () { open(0); });
   qs.forEach(function (q, i) {
-    var acts = q.querySelector(".eq-acts");
+    var acts = q.querySelector(".eq-btns");
     if (!acts) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "prone";
