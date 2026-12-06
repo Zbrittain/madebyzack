@@ -88,6 +88,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - One icon set in icons.py (24px grid, 2px round strokes, `.ib` tile). Content uses `<icon name="x">`. Keep new visuals in this style.
 - Never the → character (build.py swaps it for the line-icon arrow).
 - 2026-12-06: theme changed from green to plum "circuit board" (Zack picked option 2 of 3). Light: bg #f5f2f9, accent #6a3fb0; dark: bg #17131f, accent #b892f0; teal pop #0f8a7e / #4fd1c0. Learn = accent purple, flash cards now teal (was purple). Circuit line under the home hero (.hero::after, --circuit-svg). Games default theme now plum with teal highlight. Logo icon.png recoloured purple.
+- 2026-12-06: "Higher contrast" setting (site.css, [data-contrast="high"]) recoloured from old green to plum/teal: light accent #4a2386, flash #08534d; dark black bg, accent #d4bbff, flash #7ff0e0. All text pairs 7:1+.
 - Wants genuinely visual, interactive content with minimal text.
 
 ## Exam question help buttons
