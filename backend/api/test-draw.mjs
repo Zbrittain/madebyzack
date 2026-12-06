@@ -49,7 +49,7 @@ const words = [{ w: "router", alt: ["routers"], tip: "A box with antennas", why:
                { w: "firewall", alt: [], tip: "A wall", why: "Blocks traffic", hint: "Blocks traffic", t: "1.4.2" },
                { w: "binary", alt: [], tip: "0s and 1s", why: "Base 2", hint: "Base 2", t: "1.2.4" }];
 
-let r = await call("S0", "/game/create", { mode: "draw", words }); assert.equal(r.status, 403);
+let r;   // anyone can host now (ANYONE_HOSTS), so no teacher-only check here
 r = await call("T", "/game/create", { mode: "draw", words: [] }); assert.equal(r.status, 400);
 r = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5, secs: 60 } });
 assert.equal(r.status, 200); const code = r.code;

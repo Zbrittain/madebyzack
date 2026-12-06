@@ -14,8 +14,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function put(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  // Pupils who aren't signed in play as guests, with a guest token for this browser
-  function token() { return get("mbz-session") || (ROLE !== "host" ? get("mbz-guest") : null); }
+  // Anyone who isn't signed in (pupils, and teachers hosting since 2026-12-06) uses a guest token for this browser
+  function token() { return get("mbz-session") || get("mbz-guest"); }
   function call(path, body, method) {
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
@@ -261,7 +261,7 @@
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", removed: "Your teacher removed you from this game.", full: "That game is full.",
-    signed_out: "Please sign in again.", teacher_only: "Only teachers can host games. Use the teacher sign-in.",
+    signed_out: "Please sign in again.", teacher_only: "Can't host from here. Refresh the page and try again.",
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
     maps_auth: "Google Maps turned down the key. Check the key's settings in Google Cloud.", maps_none: "Couldn't find enough Street View places. Try again, or pick another map.",
@@ -540,14 +540,27 @@
         (link ? '<a class="gbtn" href="/account/?teacher">Teacher sign-in</a>' : "") + "</div>");
     }
     if (!API) { blocked("Live games need the sign-in server, which isn't switched on yet."); return; }
-    if (!token()) { blocked("Sign in as a teacher first.", true); return; }
-    call("/me", null, "GET").then(function (r) {
-      if (r._status !== 200) { blocked("Please sign in again.", true); return; }
-      user = r.user; put("mbz-user", r.user);
-      if (user.role !== "teacher") { blocked("This account isn't set up as a teacher. Sign out, then use the teacher sign-in.", true); return; }
+    // No sign-in needed to host (Zack, 2026-12-06). A signed-in teacher still hosts as themselves;
+    // everyone else hosts with this browser's guest token.
+    function begin() {
       var saved = get("mbz-hosting");
       if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
       else pickScreen();
+    }
+    function asGuest() {
+      user = { nick: "Host", role: "guest" };
+      if (get("mbz-guest")) { begin(); return; }
+      call("/game/guest", {}).then(function (g) {
+        if (g._status !== 200) { blocked("Can't start a game right now. Try again in a minute."); return; }
+        put("mbz-guest", g.token); begin();
+      }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
+    }
+    if (!get("mbz-session")) { asGuest(); return; }
+    call("/me", null, "GET").then(function (r) {
+      if (r._status === 200 && r.user && r.user.role === "teacher") { user = r.user; put("mbz-user", r.user); begin(); return; }
+      if (r._status === 401) put("mbz-session", null);   // old sign-in that no longer works
+      if (r._status === 200) { user = r.user; put("mbz-user", r.user); }
+      asGuest();
     }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
 
     // Step 1: choose the game, with big clear cards
