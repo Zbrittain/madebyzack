@@ -36,7 +36,7 @@ assert.equal(cleanGeoSettings({ map: "uk" }).km, 90);
 
 const P = [
   { lat: 51.5074, lng: -0.1278, pano: "panoLondon1", h: 90, name: "London, UK" },
-  { lat: 48.8566, lng: 2.3522, pano: "panoParis22", h: 10, name: "Paris, France" },
+  { lat: 48.8566, lng: 2.3522, pano: "panoParis22", h: 10, name: "Paris, France", hint: "France" },
   { lat: 40.7128, lng: -74.006, pano: "panoNewYork", h: 400, name: "New York, USA" },
   { lat: 35.6762, lng: 139.6503, pano: "panoTokyo00", name: "Tokyo, Japan" },
 ];
@@ -87,11 +87,18 @@ assert.ok(st.mine.km > 300 && st.mine.km < 400); assert.ok(st.top.length >= 2, "
 await call("T", "/game/next", { code });
 st = await call("S0", "/game/state", { code });
 assert.equal(st.round, 2); assert.equal(st.place.pano, "panoParis22");
+host = await call("T", "/game/state", { code });
+assert.equal(host.canHint, true); assert.equal(st.hint, undefined, "no hint until the teacher gives one");
+assert.equal((await call("S0", "/game/hint", { code })).error, "host_only");
+assert.equal((await call("T", "/game/hint", { code })).status, 200);
+assert.equal((await call("S1", "/game/state", { code })).hint, "France");
 assert.equal((await call("S0", "/game/guess", { code, r: 1, lat: 0, lng: 0 })).status, 200);
 assert.equal((await call("S0", "/game/swap", { code })).error, "host_only");
 assert.equal((await call("T", "/game/swap", { code })).status, 200);
 st = await call("S0", "/game/state", { code });
 assert.equal(st.place.pano, "panoNewYork"); assert.equal(st.myGuess, undefined, "pins on the old place don't count");
+assert.equal(st.hint, undefined, "a swapped place has no hint yet");
+assert.equal((await call("T", "/game/hint", { code })).error, "no_hint");
 assert.equal(st.place.h, 40);
 for (let i = 0; i < 3; i++) await call("S" + i, "/game/guess", { code, r: 1, lat: 40.7, lng: -74 });
 st = await call("S0", "/game/state", { code });

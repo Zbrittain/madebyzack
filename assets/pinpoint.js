@@ -91,10 +91,11 @@
     for (var i = 0; i < m.boxes.length; i++) { x -= m.boxes[i][4]; if (x <= 0) { box = m.boxes[i]; break; } }
     return { loc: { lat: box[0] + Math.random() * (box[2] - box[0]), lng: box[1] + Math.random() * (box[3] - box[1]) }, radius: m.radius };
   }
-  // "Kendal, England" or "Austin, Texas, United States". false: outside the map's countries (e.g. Mexico on the USA map).
+  // { name: "Kendal, England", hint: "Cumbria, England" }. The hint is the country, or the county (UK map) or
+  // state (USA map), shown if the teacher presses Give a hint. false: outside the map's countries (e.g. Mexico on the USA map).
   var geoOff = false;
   function nameOf(gm, geocoder, p, id) {
-    if (!geocoder || geoOff) return Promise.resolve("");
+    if (!geocoder || geoOff) return Promise.resolve({ name: "", hint: "" });
     return geocoder.geocode({ location: { lat: p.lat, lng: p.lng } }).then(function (r) {
       var comps = {};
       (r.results || []).forEach(function (res) { (res.address_components || []).forEach(function (c) { c.types.forEach(function (t) { if (!comps[t]) comps[t] = c; }); }); });
@@ -105,8 +106,11 @@
       if (town) parts.push(town.long_name);
       if (region && ["US", "GB", "CA", "AU"].indexOf(cc) >= 0) parts.push(region.long_name);
       if (country && cc !== "GB") parts.push(country.long_name);
-      return parts.filter(function (x, i) { return parts.indexOf(x) === i; }).join(", ");
-    }).catch(function (e) { if (e && /DENIED/.test(String(e.code || e.message || e))) geoOff = true; return ""; });
+      var hint = country ? country.long_name : "";
+      if (id === "usa" && region) hint = region.long_name;
+      if (id === "uk" && cc === "GB" && region) hint = (comps.administrative_area_level_2 ? comps.administrative_area_level_2.long_name + ", " : "") + region.long_name;
+      return { name: parts.filter(function (x, i) { return parts.indexOf(x) === i; }).join(", "), hint: hint };
+    }).catch(function (e) { if (e && /DENIED/.test(String(e.code || e.message || e))) geoOff = true; return { name: "", hint: "" }; });
   }
   // A few more places than rounds, so the teacher can swap one that's no good
   function findPlaces(id, rounds, progress) {
@@ -136,7 +140,8 @@
             if (tooNear(p)) return;
             return nameOf(gm, geocoder, p, id).then(function (n) {
               if (n === false || tooNear(p) || got.length >= want) return;
-              if (n) p.name = n;
+              if (n.name) p.name = n.name;
+              p.hint = n.hint || "";
               got.push(p);
               if (progress) progress("Finding places in " + m.name + ": " + Math.min(got.length, rounds) + " of " + rounds);
             });
@@ -155,7 +160,7 @@
   var FLAG_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="46" viewBox="0 0 40 46"><path d="M8 44V4" stroke="#1b2440" stroke-width="4" stroke-linecap="round"/><path d="M8 5h26l-6 8 6 8H8z" fill="#2fbf71" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg>');
   function ICON(name) {
     var p = { home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>', big: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', pin: '<path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-              swap: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>', link: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>' }[name];
+              swap: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>', bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', link: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>' }[name];
     return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
   }
   function stageEl() {
@@ -168,6 +173,7 @@
       '<button type="button" class="gbtn g-ghost g-small pp-bigbtn" aria-pressed="false" aria-label="Bigger map" title="Bigger map">' + ICON("big") + "</button></div></div>" +
       '<button type="button" class="gbtn g-small pp-home">' + ICON("home") + "Back to start</button>" +
       '<div class="pp-card gcard" role="status" hidden></div>' +
+      '<div class="pp-hint" role="status" aria-live="polite" hidden></div>' +
       '<p class="pp-loading">Loading Street View...</p>';
     G.stage = d;
     d.querySelector(".pp-bigbtn").onclick = function () { var on = d.classList.toggle("pp-bigmap"); this.setAttribute("aria-pressed", on ? "true" : "false"); };
@@ -188,7 +194,7 @@
       }
       if (!G.map) {
         G.map = new gm.Map(st.querySelector(".pp-map"), { center: { lat: 20, lng: 10 }, zoom: 1, minZoom: 1, streetViewControl: false, mapTypeControl: false,
-          fullscreenControl: false, clickableIcons: false, gestureHandling: "greedy", draggableCursor: "crosshair" });
+          fullscreenControl: false, clickableIcons: false, gestureHandling: "greedy", draggableCursor: "crosshair", draggingCursor: "grabbing" });
         G.map.addListener("click", function (ev) { dropPin(ev.latLng); });
       }
       return gm;
@@ -218,7 +224,7 @@
   function dropPin(ll) {
     var s = G.s;
     if (!s || (G.role !== "student" && !s.joined) || s.phase !== "guess" || G.sent[s.qi + ":" + s.place.slot] || s.myGuess) return;
-    if (!G.mine) G.mine = new G.gm.Marker({ map: G.map, position: ll, icon: { url: PIN_SVG("#ff9f1c"), scaledSize: new G.gm.Size(30, 40), anchor: new G.gm.Point(15, 39) }, title: "Your pin" });
+    if (!G.mine) G.mine = new G.gm.Marker({ map: G.map, position: ll, icon: { url: PIN_SVG("#ff9f1c"), scaledSize: new G.gm.Size(30, 40), anchor: new G.gm.Point(15, 39) }, title: "Your pin", clickable: false, cursor: "crosshair" });
     else G.mine.setPosition(ll);
     var go = G.stage.querySelector(".pp-go");
     go.disabled = false; go.innerHTML = ICON("pin") + "Guess";
@@ -257,7 +263,24 @@
     if ((G.role === "student" || s.joined) && tl != null && tl < 1.2 && G.mine && !s.myGuess) sendGuess();
   }
   // Scroll so the whole game (top bar and Street View) fits on the screen, below the site's menu
-  function fit(H) { try { var r = H.root.getBoundingClientRect(); if (Math.abs(r.top) > 4) window.scrollBy({ top: r.top - 4, behavior: "auto" }); } catch (e) {} }
+  function fit(H) { try { var r = H.root.getBoundingClientRect(); if (document.fullscreenElement) H.root.scrollTop = 0; else if (Math.abs(r.top) > 4) window.scrollBy({ top: r.top - 4, behavior: "auto" }); } catch (e) {} size(); }
+  // The stage fills what's left of the screen below the bars above it (they differ for pupils, the board and full screen)
+  function size() {
+    var st = G.stage; if (!st || !st.isConnected) return;
+    var top = Math.max(0, st.getBoundingClientRect().top), below = G.role === "host" ? 24 : 56;
+    st.style.height = Math.max(320, Math.round(window.innerHeight - top - below)) + "px";
+  }
+  window.addEventListener("resize", size);
+  document.addEventListener("fullscreenchange", function () { setTimeout(function () { if (G.H) fit(G.H); }, 60); });
+  // The teacher's hint pops up over Street View, then stays as a small label for the rest of the round
+  function showHint(s, H) {
+    var el = G.stage.querySelector(".pp-hint"), k = s.place && s.place.slot + ":" + s.hint;
+    if (!s.hint || s.phase !== "guess") { el.hidden = true; G.hintKey = ""; return; }
+    if (G.hintKey === k) return;
+    G.hintKey = k; el.hidden = false;
+    el.innerHTML = '<span class="pp-hint-lbl">' + ICON("bulb") + "Hint</span>This place is in <b>" + H.esc(s.hint) + "</b>";
+    el.classList.remove("pp-hint-pop"); void el.offsetWidth; el.classList.add("pp-hint-pop");
+  }
   function startClock() { clearInterval(G.clock); G.clock = setInterval(tick, 250); tick(); }
   function art() {
     return '<svg class="pp-art" viewBox="0 0 200 160" role="img" aria-label="A globe with a map pin">' +
@@ -271,7 +294,8 @@
     var me = s.me || {};
     return '<div class="spread"><span class="pill">Round ' + s.round + " of " + s.rounds + " · " + H.esc(s.settings.mapName) + "</span>" +
       '<span class="pill tabnum" id="pp-time"></span>' +
-      (me.nick ? '<span class="pill tabnum">' + H.face(me) + pts(me.points) + "</span>" : "") + "</div>" +
+      '<span class="g-row" style="gap:8px">' + (me.nick ? '<span class="pill tabnum">' + H.face(me) + pts(me.points) + "</span>" : "") +
+      (H.root.requestFullscreen ? '<button type="button" class="gbtn g-ghost g-small" id="pp-fs">' + (H.ICO && H.ICO.full ? H.ICO.full : "") + "Full screen</button>" : "") + "</span></div>" +
       (s.settings.secs && s.phase === "guess" ? '<div class="timer" id="pp-bar" aria-hidden="true"><i></i></div>' : "");
   }
   function pts(n) { return num(n) + (n === 1 ? " point" : " points"); }
@@ -324,10 +348,13 @@
         '<p class="gm g-small" id="pp-help">' + (s.phase === "guess" ? (s.settings.move !== false ? "Drag to look around and click the arrows to move. " : "Drag to look around (moving is off for this game). ") +
           "Then click the map where you think this is, and press Guess. Closer pins score more." : "Look at the board. Your teacher will start the next round.") + "</p>");
     }
+    var fs = H.root.querySelector("#pp-fs");
+    if (fs) fs.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else H.root.requestFullscreen().catch(function () {}); };
     var st = stageEl();
     mount(H, "#pp-slot").then(function () {
       if (G.s !== s) return;
       var c = st.querySelector(".pp-card");
+      size();
       if (s.phase === "guess") {
         if (fresh) {
           st.classList.remove("pp-reveal", "pp-locked", "pp-host"); st.classList.add("pp-play");
@@ -338,9 +365,10 @@
           fit(H);
         }
         if (s.myGuess) waitCard(s);
+        showHint(s, H);
         startClock();
       } else if (s.phase === "reveal" && fresh) {
-        clearInterval(G.clock);
+        clearInterval(G.clock); showHint(s, H);
         st.classList.remove("pp-play", "pp-locked", "pp-host"); st.classList.add("pp-reveal");
         var t = H.root.querySelector("#pp-time"); if (t) t.textContent = "Round over";
         revealMap(s, false);
@@ -399,6 +427,7 @@
           } else st.classList.add("pp-watch");
         } else if (s.phase === "reveal") { clearInterval(G.clock); st.classList.add("pp-reveal"); revealMap(s, true); }
       }
+      showHint(s, H); size();
       if (s.phase === "guess" && !play) livePins(s);
       if (s.phase === "guess" && play && s.myGuess) waitCard(s);
     }).catch(function () {});
@@ -419,7 +448,7 @@
   function side(s, H, fresh) {
     var el = H.root.querySelector("#pp-side"); if (!el) return;
     var names = s.names || [];
-    var k = [s.phase, s.qi, s.guessed, s.players, s.spare, G.liveOn, s.joined, names.map(function (n) { return n.pid + (n.done ? 1 : 0); }).join()].join("|");
+    var k = [s.phase, s.qi, s.guessed, s.players, s.spare, G.liveOn, s.joined, s.hint, s.canHint, names.map(function (n) { return n.pid + (n.done ? 1 : 0); }).join()].join("|");
     if (!fresh && k === sideKey) return;
     sideKey = k;
     if (s.phase === "guess") {
@@ -430,6 +459,8 @@
         '<div class="g-squad" aria-label="Who has dropped a pin">' + names.map(function (n) {
           return '<span class="g-mate' + (n.done ? " g-done" : " g-wait") + '" title="' + H.esc(n.nick) + '">' + H.face(n) + "</span>"; }).join("") + "</div>" +
         (s.joined ? "" : '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="pp-live" aria-pressed="' + G.liveOn + '">' + ICON("pin") + (G.liveOn ? "Hide the live map" : "Show the live map") + "</button></div>") +
+        (s.hint ? '<p class="gcard pp-hintgiven">' + ICON("bulb") + " Hint given: <b>" + H.esc(s.hint) + "</b></p>"
+          : '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="pp-hintbtn"' + (s.canHint ? "" : " disabled") + ">" + ICON("bulb") + (s.canHint ? "Give a hint (the country)" : "No hint for this place") + "</button></div>") +
         '<div class="g-row"><button type="button" class="gbtn" id="pp-next">End this round now</button></div>' +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="pp-swap"' + (s.spare ? "" : " disabled") + ">" + ICON("swap") + "Different place</button>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pp-end">End game</button></div>' +
@@ -451,6 +482,8 @@
     if (nx) nx.onclick = function () { nx.disabled = true; H.act("/game/next").then(function () { H.refresh(); }); };
     var lv = el.querySelector("#pp-live");
     if (lv) lv.onclick = function () { G.liveOn = !G.liveOn; try { localStorage.setItem("mbz-pp-live", G.liveOn ? "1" : "0"); } catch (e) {} side(s, H, true); livePins(s); };
+    var hb = el.querySelector("#pp-hintbtn");
+    if (hb) hb.onclick = function () { hb.disabled = true; H.act("/game/hint").then(function () { H.refresh(); }); };
     var sw = el.querySelector("#pp-swap");
     if (sw) sw.onclick = function () { sw.disabled = true; H.act("/game/swap").then(function () { H.refresh(); }); };
     var end = el.querySelector("#pp-end");

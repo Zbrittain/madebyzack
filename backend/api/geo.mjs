@@ -16,6 +16,7 @@
 //   /game/guess  {code, r, lat, lng}   once a round
 //   /game/next   {code}                host: start, end this round now, or go to the next round
 //   /game/swap   {code}                host: a different place for this round (e.g. a dark tunnel)
+//   /game/hint   {code}                host: show everyone the country (or county / state) for this round
 //   /game/kick, /game/end              host
 // The teacher can play along (they join as a player, and then get no live pins) or watch (live pins).
 
@@ -47,7 +48,7 @@ export function cleanPlaces(list, fail) {
     const lat = Number(x && x.lat), lng = Number(x && x.lng), h = Number(x && x.h) || 0;
     const pano = String((x && x.pano) || "");
     if (!(lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) || !/^[\w-]{4,200}$/.test(pano)) fail(400, "bad_place");
-    out.push({ lat: +lat.toFixed(6), lng: +lng.toFixed(6), pano, h: Math.round(((h % 360) + 360) % 360), name: String((x && x.name) || "").slice(0, 80) });
+    out.push({ lat: +lat.toFixed(6), lng: +lng.toFixed(6), pano, h: Math.round(((h % 360) + 360) % 360), name: String((x && x.name) || "").slice(0, 80), hint: String((x && x.hint) || "").slice(0, 60) });
   }
   return out;
 }
@@ -138,6 +139,12 @@ export async function geoRoute({ path, body, code, meta, pid, isHost, games, fai
     await games.updateMeta(code, { ...roundFields(meta, meta.qi, slot, Date.now()), swapped }, "guess", meta.qi);
     return { ok: true };
   }
+  if (path === "/game/hint") {
+    if (meta.phase !== "guess") fail(409, "too_late");
+    if (!meta.places[meta.slots[meta.qi]].hint) fail(409, "no_hint");
+    await games.updateMeta(code, { hinted: meta.slots[meta.qi] });
+    return { ok: true };
+  }
   if (path === "/game/kick") {
     const who = String(body.pid || "").slice(0, 12);
     await games.removePlayer(code, who);
@@ -169,6 +176,8 @@ export function geoView(meta, players, { isHost, pid }) {
   }
   if ((meta.phase === "guess" || meta.phase === "reveal") && place) {
     out.place = { pano: place.pano, h: place.h, slot };
+    if (meta.hinted === slot) out.hint = place.hint;
+    if (isHost) out.canHint = !!place.hint;
     out.roundStart = meta.roundStart; out.endsAt = meta.endsAt;
     out.guessed = players.filter((p) => guessOf(p, slot)).length;
     const g = mine && guessOf(mine, slot);

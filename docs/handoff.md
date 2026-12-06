@@ -135,6 +135,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Can't be fully checked from cloud sessions (Google blocked); tested with a pretend Google Maps in Playwright.
 - 2026-12-06: teacher "4. You": Watch the class (board shows Street View next to a live map; pins appear as pupils drop them, names on hover; "Hide the live map" for projectors, remembered in localStorage mbz-pp-live) or Play along (teacher joins as a player, guesses like a pupil, gets no live pins). Server sends `live` only to a host who hasn't joined.
 - Fixed in game.js: joinScreen resets lastKey, so a pupil joining a second game with the same name no longer sticks on "Joining...".
+- 2026-12-06: teacher "Give a hint" button (/game/hint) shows everyone a popup for that round: the country, or county + nation on the UK map, or state on the USA map (worked out by the Geocoder when places are found; places without one say "No hint"). Pupils now have a Full screen button. The stage sizes itself to the space left below the bars (size() in pinpoint.js), because the "You are..." bar pushed it off screen. Pins aren't clickable (no hand cursor).
 
 ## Pixel Pictures
 
