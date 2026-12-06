@@ -1130,6 +1130,148 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
   });
 })();
 
+// Hear it: <div data-hear data-src="song.mp3" data-credit="..."></div>. Play music at different bit depths and
+// sample rates. With no data-src it plays a made-up rave loop. "Play your own song" reads a file on this computer only.
+(function () {
+  var RATES = [[44100, "44,100 Hz"], [22050, "22,050 Hz"], [11025, "11,025 Hz"], [5000, "5,000 Hz"], [2000, "2,000 Hz"]];
+  var DEPTHS = [[16, "16 bits"], [8, "8 bits"], [4, "4 bits"], [2, "2 bits"], [1, "1 bit"]];
+  var PLAY = '<path d="M8 5l11 7-11 7z"/>', STOP = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
+  var ctx = null, current = null;
+  function audio() {
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; ctx = AC ? new AC() : null; }
+    return ctx;
+  }
+  function norm(d) {
+    var p = 0; for (var i = 0; i < d.length; i++) p = Math.max(p, Math.abs(d[i]));
+    if (p > 0) for (i = 0; i < d.length; i++) d[i] = d[i] / p * 0.95;
+    return d;
+  }
+  function midi(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  function tune(sr) {   // our own little rave loop: kick, hi-hat, bass and a bleepy tune. About 7.5 seconds.
+    var beat = 60 / 128, n8 = beat / 2, len = Math.round(beat * 16 * sr), d = new Float32Array(len), seed = 7;
+    var chords = [[69, 72, 76], [65, 69, 72], [72, 76, 79], [67, 71, 74]], bass = [45, 41, 48, 43], pat = [0, 1, 2, 1, 0, 2, 1, 2];
+    for (var i = 0; i < len; i++) {
+      var t = i / sr, b = Math.floor(t / beat), tk = t - b * beat, bar = Math.floor(b / 4) % 4;
+      var e8 = Math.floor(t / n8), t8 = t - e8 * n8, v = 0;
+      v += 0.9 * Math.exp(-tk * 9) * Math.sin(2 * Math.PI * (50 * tk + 100 * (1 - Math.exp(-30 * tk)) / 30));
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      if (e8 % 2) {
+        v += 0.12 * Math.exp(-t8 * 70) * (seed / 0x3fffffff - 1);
+        var f = midi(bass[bar]), ph = (f * t) % 1;
+        v += 0.35 * Math.min(1, t8 * 200) * Math.exp(-t8 * 5) * (2 * ph - 1);
+      }
+      var note = chords[bar][pat[e8 % 8]] + (e8 % 16 === 15 ? 12 : 0), fl = midi(note);
+      v += 0.22 * Math.min(1, t8 * 300) * Math.exp(-t8 * 7) * ((fl * t) % 1 < 0.5 ? 1 : -1);
+      d[i] = v;
+    }
+    return norm(d);
+  }
+  function squash(src, sr, rate, bits) {   // keep one sample in every (sr / rate), round each to 2^bits levels
+    var out = new Float32Array(src.length), step = sr / rate, L = Math.pow(2, bits) - 1, hold = 0, next = 0;
+    for (var i = 0; i < src.length; i++) {
+      if (i >= next) { hold = Math.round((src[i] + 1) / 2 * L) / L * 2 - 1; next += step; }
+      out[i] = hold;
+    }
+    return out;
+  }
+  document.querySelectorAll("[data-hear]").forEach(function (box, n) {
+    var id = "hr" + n, credit = box.getAttribute("data-credit") || "";
+    box.innerHTML = '<div class="hearbar"><button type="button" class="btn hearplay" aria-pressed="false">' + mbzIcon(PLAY) + "<span>Play</span></button>" +
+      '<label class="btn ghost hearown">Play your own song<input type="file" accept="audio/*" hidden></label></div>' +
+      '<p class="muted small hearname"></p>' +
+      '<div class="spdrow"><span class="spdl">Bit depth</span>' + mbzSeg(id + "b", DEPTHS, 0) + "</div>" +
+      '<div class="spdrow"><span class="spdl">Sample rate</span>' + mbzSeg(id + "r", RATES, 0) + "</div>" +
+      '<div class="spdout" aria-live="polite"><div class="sndpic heardraw"></div><ol class="usteps hearsize"></ol></div>';
+    var btn = box.querySelector(".hearplay"), name = box.querySelector(".hearname"), raw = null, sr = 44100;
+    var me = { node: null, startedAt: 0, data: null };
+    function settings() { return [RATES[mbzPick(box, id + "r")][0], DEPTHS[mbzPick(box, id + "b")][0]]; }
+    function setBtn(on) {
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.innerHTML = mbzIcon(on ? STOP : PLAY) + "<span>" + (on ? "Stop" : "Play") + "</span>";
+    }
+    function stop(keepBtn) {
+      if (me.node) { try { me.node.stop(); } catch (err) {} me.node.disconnect(); me.node = null; }
+      if (current === me) current = null;
+      if (!keepBtn) setBtn(false);
+    }
+    me.stop = stop;
+    function start(offset) {
+      var c = audio(); if (!c || !raw) return;
+      if (current && current !== me) current.stop();
+      stop(true);
+      var s = settings(), d = squash(raw, sr, s[0], s[1]), b = c.createBuffer(1, d.length, sr), g = c.createGain();
+      b.getChannelData(0).set(d);
+      g.gain.value = 0.35;
+      me.node = c.createBufferSource(); me.node.buffer = b; me.node.loop = true;
+      me.node.connect(g); g.connect(c.destination);
+      offset = (offset || 0) % b.duration;
+      me.node.start(0, offset); me.startedAt = c.currentTime - offset; current = me;
+      setBtn(true);
+    }
+    function draw() {
+      var s = settings(), rate = s[0], bits = s[1];
+      if (raw) {   // a close-up of 5 milliseconds of the music
+        var W = 320, H = 130, len = Math.round(sr * 0.005), from = 0, best = 0;
+        for (var i = 0; i + len < Math.min(raw.length, sr * 2); i += 97) { var a = Math.abs(raw[i]); if (a > best) { best = a; from = i; } }
+        from = Math.max(0, from - (len >> 1));
+        var part = raw.subarray(from, from + len), q = squash(part, sr, rate, bits);
+        var y = function (v) { return 10 + (1 - (v + 1) / 2) * (H - 20); }, po = "", pr = "";
+        for (i = 0; i < len; i++) {
+          var x = (i / (len - 1) * W).toFixed(1);
+          po += (i ? " L" : "M") + x + " " + y(part[i]).toFixed(1);
+          pr += (i ? " L" + x + " " + y(q[i - 1]).toFixed(1) + " L" : "M") + x + " " + y(q[i]).toFixed(1);
+        }
+        box.querySelector(".heardraw").innerHTML = '<svg class="dia" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="A close-up of 5 milliseconds of the music, stored with ' + bits + " bits at " + rate + ' samples a second"><path class="orig" d="' + po + '"/><path class="rec" d="' + pr + '"/></svg>' +
+          '<p class="sndkey muted small"><span class="ko"></span>Real sound <span class="kr"></span>What gets stored (close-up of 5 milliseconds)</p>';
+      }
+      var bitsMin = rate * 60 * bits;
+      box.querySelector(".hearsize").innerHTML = "<li>1 minute of sound: " + rate.toLocaleString("en-GB") + " × 60 × " + bits + " = <b>" + bitsMin.toLocaleString("en-GB") + " bits</b></li>" +
+        "<li>÷ 8 = " + (bitsMin / 8).toLocaleString("en-GB") + " bytes = <b>" + (bitsMin / 8e6).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " MB</b></li>";
+    }
+    function ready(data, label) {
+      raw = norm(data); name.innerHTML = label; draw();
+    }
+    function loadTune() {
+      var c = audio(); sr = c ? c.sampleRate : 44100;
+      var src = box.getAttribute("data-src");
+      if (src && c && window.fetch) {
+        name.textContent = "Loading the song…";
+        fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (ab) { return decode(ab); })
+          .then(function (d) { ready(d, credit); }, function () { ready(tune(sr), "A made-up rave tune (the song would not load)."); });
+      } else ready(tune(sr), credit || "A made-up rave tune, made by this page.");
+    }
+    function decode(ab) {
+      var c = audio();
+      return new Promise(function (ok, bad) {
+        c.decodeAudioData(ab, function (b) {
+          var len = Math.min(b.length, b.sampleRate * 60), d = new Float32Array(len);
+          for (var ch = 0; ch < b.numberOfChannels; ch++) { var cd = b.getChannelData(ch); for (var i = 0; i < len; i++) d[i] += cd[i] / b.numberOfChannels; }
+          ok(d);
+        }, bad);
+      });
+    }
+    if (!audio()) { btn.disabled = true; name.textContent = "This browser can't play sound here."; }
+    loadTune();
+    btn.addEventListener("click", function () {
+      var c = audio(); if (!c) return;
+      if (c.state === "suspended") c.resume();
+      if (me.node) stop(); else start(0);
+    });
+    box.querySelector(".hearown input").addEventListener("change", function () {
+      var f = this.files && this.files[0]; if (!f || !audio()) return;
+      stop(); name.textContent = "Loading your song…";
+      f.arrayBuffer().then(decode).then(function (d) {
+        ready(d, "Playing: " + f.name.replace(/[<>&]/g, "") + " (first minute). It stays on this computer; nothing is uploaded.");
+      }, function () { name.textContent = "Sorry, that file would not play. Try an MP3."; });
+    });
+    box.addEventListener("change", function (ev) {
+      if (ev.target.type !== "radio") return;
+      draw();
+      if (me.node) start(audio().currentTime - me.startedAt);
+    });
+  });
+})();
+
 // Lossy squash: <div data-lossy></div>. Slide to compress a picture more; it gets smaller and blockier.
 (function () {
   var W = 24, H = 16;

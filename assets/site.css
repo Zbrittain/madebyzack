@@ -825,6 +825,10 @@ html[data-motion="reduce"] .kpc.flash{animation:none}
 .sw.on{border-color:var(--accent);background:var(--accent-soft)}
 .pxrow code{font-family:var(--f-mono);font-size:.95rem;word-spacing:4px}
 .sndpic svg.dia{max-width:460px;margin:0 auto}
+.hearbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.hearbar .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.hearbar .ico{width:20px;height:20px;fill:currentColor;stroke:none}
+.hearname{margin:0 0 12px}
 svg.dia .lvl{stroke:var(--line);stroke-width:1}
 svg.dia .orig{fill:none;stroke:var(--muted);stroke-width:2;stroke-opacity:.6}
 svg.dia .rec{fill:none;stroke:var(--accent);stroke-width:2.5}
