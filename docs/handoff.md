@@ -131,6 +131,8 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Google key: browser key in GitHub variable GOOGLE_MAPS_KEY (build.py puts it in MBZ_GAME.mapsKey). Needs Maps JavaScript API + Geocoding API, restricted to madebyzack.co.uk. Without it the game card shows "Not switched on yet".
 - Cost: Google bills per Street View viewer made, not per place, so each browser makes ONE viewer and ONE map and reuses them (keep it that way). About 30 loads a class game; free allowance is 5,000 Street View + 10,000 map loads a month. AWS: same polling as other games, pennies.
 - Can't be fully checked from cloud sessions (Google blocked); tested with a pretend Google Maps in Playwright.
+- 2026-12-06: teacher "4. You": Watch the class (board shows Street View next to a live map; pins appear as pupils drop them, names on hover; "Hide the live map" for projectors, remembered in localStorage mbz-pp-live) or Play along (teacher joins as a player, guesses like a pupil, gets no live pins). Server sends `live` only to a host who hasn't joined.
+- Fixed in game.js: joinScreen resets lastKey, so a pupil joining a second game with the same name no longer sticks on "Joining...".
 
 ## Pixel Pictures
 

@@ -17,6 +17,7 @@
 //   /game/next   {code}                host: start, end this round now, or go to the next round
 //   /game/swap   {code}                host: a different place for this round (e.g. a dark tunnel)
 //   /game/kick, /game/end              host
+// The teacher can play along (they join as a player, and then get no live pins) or watch (live pins).
 
 // The maps a teacher can pick. km sets how quickly points drop with distance:
 // a pin km away from the right place scores 5000 x e^(-distance / km).
@@ -172,6 +173,9 @@ export function geoView(meta, players, { isHost, pid }) {
     out.guessed = players.filter((p) => guessOf(p, slot)).length;
     const g = mine && guessOf(mine, slot);
     if (g) out.myGuess = { lat: g.lat, lng: g.lng };
+    // The teacher watching (not playing) sees pins on a live map as they're dropped
+    if (isHost && !mine && meta.phase === "guess")
+      out.live = players.map((p) => { const pg = guessOf(p, slot); return pg && { nick: p.nick, lat: pg.lat, lng: pg.lng }; }).filter(Boolean);
     if (meta.phase === "reveal") {
       out.place.lat = place.lat; out.place.lng = place.lng; out.place.name = place.name;
       out.revealAt = meta.revealAt;
