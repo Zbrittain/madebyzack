@@ -533,3 +533,9 @@ main.playwide{max-width:1200px}
 .game .g-practice{width:min(100%,460px)}
 .game .g-practice summary{cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--g-muted);list-style:none}
 .game .g-practice summary::-webkit-details-marker{display:none}
+
+/* Always-there way out of a game (outside .game, so plain site colours) */
+.g-escape{display:flex;justify-content:center;margin:10px 0 0}
+.g-escape[hidden]{display:none}
+.g-escbtn{font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 14px;cursor:pointer}
+.g-escbtn:hover{color:var(--fg);border-color:var(--accent)}
