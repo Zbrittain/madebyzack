@@ -1131,7 +1131,7 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
 })();
 
 // Hear it: <div data-hear data-src="song.mp3" data-credit="..."></div>. Play music at different bit depths and
-// sample rates. With no data-src it plays a made-up rave loop. "Play your own song" reads a file on this computer only.
+// sample rates. "Play your own song" reads a file on this computer only; nothing is uploaded.
 (function () {
   var RATES = [[44100, "44,100 Hz"], [22050, "22,050 Hz"], [11025, "11,025 Hz"], [5000, "5,000 Hz"], [2000, "2,000 Hz"]];
   var DEPTHS = [[16, "16 bits"], [8, "8 bits"], [4, "4 bits"], [2, "2 bits"], [1, "1 bit"]];
@@ -1145,26 +1145,6 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
     var p = 0; for (var i = 0; i < d.length; i++) p = Math.max(p, Math.abs(d[i]));
     if (p > 0) for (i = 0; i < d.length; i++) d[i] = d[i] / p * 0.95;
     return d;
-  }
-  function midi(n) { return 440 * Math.pow(2, (n - 69) / 12); }
-  function tune(sr) {   // our own little rave loop: kick, hi-hat, bass and a bleepy tune. About 7.5 seconds.
-    var beat = 60 / 128, n8 = beat / 2, len = Math.round(beat * 16 * sr), d = new Float32Array(len), seed = 7;
-    var chords = [[69, 72, 76], [65, 69, 72], [72, 76, 79], [67, 71, 74]], bass = [45, 41, 48, 43], pat = [0, 1, 2, 1, 0, 2, 1, 2];
-    for (var i = 0; i < len; i++) {
-      var t = i / sr, b = Math.floor(t / beat), tk = t - b * beat, bar = Math.floor(b / 4) % 4;
-      var e8 = Math.floor(t / n8), t8 = t - e8 * n8, v = 0;
-      v += 0.9 * Math.exp(-tk * 9) * Math.sin(2 * Math.PI * (50 * tk + 100 * (1 - Math.exp(-30 * tk)) / 30));
-      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-      if (e8 % 2) {
-        v += 0.12 * Math.exp(-t8 * 70) * (seed / 0x3fffffff - 1);
-        var f = midi(bass[bar]), ph = (f * t) % 1;
-        v += 0.35 * Math.min(1, t8 * 200) * Math.exp(-t8 * 5) * (2 * ph - 1);
-      }
-      var note = chords[bar][pat[e8 % 8]] + (e8 % 16 === 15 ? 12 : 0), fl = midi(note);
-      v += 0.22 * Math.min(1, t8 * 300) * Math.exp(-t8 * 7) * ((fl * t) % 1 < 0.5 ? 1 : -1);
-      d[i] = v;
-    }
-    return norm(d);
   }
   function squash(src, sr, rate, bits) {   // keep one sample in every (sr / rate), round each to 2^bits levels
     var out = new Float32Array(src.length), step = sr / rate, L = Math.pow(2, bits) - 1, hold = 0, next = 0;
@@ -1232,16 +1212,14 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
       raw = norm(data); name.innerHTML = label; draw();
     }
     function loadTune() {
-      var c = audio(); sr = c ? c.sampleRate : 44100;
-      var src = box.getAttribute("data-src");
-      if (src && c && window.fetch) {
-        name.textContent = "Loading the song…";
-        fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (ab) { return decode(ab); })
-          .then(function (d) { ready(d, credit); }, function () { ready(tune(sr), "A made-up rave tune (the song would not load)."); });
-      } else ready(tune(sr), credit || "A made-up rave tune, made by this page.");
+      var c = audio(), src = box.getAttribute("data-src");
+      if (!c || !src || !window.fetch) return;
+      sr = c.sampleRate; btn.disabled = true; name.textContent = "Loading the song…";
+      fetch(src).then(function (r) { return r.arrayBuffer(); }).then(decode)
+        .then(function (d) { btn.disabled = false; ready(d, credit); }, function () { name.textContent = "The song would not load. Try Play your own song."; });
     }
     function decode(ab) {
-      var c = audio();
+      var c = audio(); sr = c.sampleRate;
       return new Promise(function (ok, bad) {
         c.decodeAudioData(ab, function (b) {
           var len = Math.min(b.length, b.sampleRate * 60), d = new Float32Array(len);
@@ -1261,6 +1239,7 @@ var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: red
       var f = this.files && this.files[0]; if (!f || !audio()) return;
       stop(); name.textContent = "Loading your song…";
       f.arrayBuffer().then(decode).then(function (d) {
+        btn.disabled = false;
         ready(d, "Playing: " + f.name.replace(/[<>&]/g, "") + " (first minute). It stays on this computer; nothing is uploaded.");
       }, function () { name.textContent = "Sorry, that file would not play. Try an MP3."; });
     });
