@@ -148,7 +148,7 @@
   }
 
   // ---- the stage: one Street View viewer and one map, kept for the whole visit -------------------
-  var G = { key: "", stage: null, sv: null, map: null, gm: null, marks: [], lines: [], mine: null, sent: {}, clock: null, s: null, H: null, role: "", startPano: null, offset: 0 };
+  var G = { liveOn: (function () { try { return localStorage.getItem("mbz-pp-live") !== "0"; } catch (e) { return true; } })(), liveSeen: {}, key: "", stage: null, sv: null, map: null, gm: null, marks: [], lines: [], mine: null, sent: {}, clock: null, s: null, H: null, role: "", startPano: null, offset: 0 };
   var PIN_SVG = function (fill) {
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="46" viewBox="0 0 34 46"><path d="M17 44C17 44 3 27 3 16a14 14 0 0 1 28 0c0 11-14 28-14 28z" fill="' + fill + '" stroke="#ffffff" stroke-width="3"/><circle cx="17" cy="16" r="5.5" fill="#ffffff"/></svg>');
   };
@@ -200,7 +200,7 @@
   }
   function clearMarks() {
     G.marks.forEach(function (m) { m.setMap(null); }); G.lines.forEach(function (l) { l.setMap(null); });
-    G.marks = []; G.lines = [];
+    G.marks = []; G.lines = []; G.liveSeen = {};
     if (G.mine) { G.mine.setMap(null); G.mine = null; }
   }
   function resetView() {
@@ -217,7 +217,7 @@
   // Pupils: click the map to drop (or move) the pin, then press Guess
   function dropPin(ll) {
     var s = G.s;
-    if (!s || G.role !== "student" || s.phase !== "guess" || G.sent[s.qi + ":" + s.place.slot] || s.myGuess) return;
+    if (!s || (G.role !== "student" && !s.joined) || s.phase !== "guess" || G.sent[s.qi + ":" + s.place.slot] || s.myGuess) return;
     if (!G.mine) G.mine = new G.gm.Marker({ map: G.map, position: ll, icon: { url: PIN_SVG("#ff9f1c"), scaledSize: new G.gm.Size(30, 40), anchor: new G.gm.Point(15, 39) }, title: "Your pin" });
     else G.mine.setPosition(ll);
     var go = G.stage.querySelector(".pp-go");
@@ -254,7 +254,7 @@
     if (t) t.textContent = tl == null ? "No time limit" : G.H.mmss(tl) + (G.role === "host" ? "" : " left");
     if (bar && tl != null) bar.style.width = (100 * tl / s.settings.secs) + "%";
     // Time's nearly up: a pin that's been dropped but not sent goes in anyway
-    if (G.role === "student" && tl != null && tl < 1.2 && G.mine && !s.myGuess) sendGuess();
+    if ((G.role === "student" || s.joined) && tl != null && tl < 1.2 && G.mine && !s.myGuess) sendGuess();
   }
   // Scroll so the whole game (top bar and Street View) fits on the screen, below the site's menu
   function fit(H) { try { var r = H.root.getBoundingClientRect(); if (Math.abs(r.top) > 4) window.scrollBy({ top: r.top - 4, behavior: "auto" }); } catch (e) {} }
@@ -383,20 +383,43 @@
       H.draw(H.hostTop(s) + '<div class="pp-hostgrid"><div><div id="pp-slot"></div></div><aside class="pp-side" id="pp-side"></aside></div>');
     }
     side(s, H, fresh);
-    var st = stageEl();
+    var st = stageEl(), play = !!s.joined;
     mount(H, "#pp-slot").then(function () {
-      if (G.s !== s || !fresh) return;
-      st.classList.remove("pp-play", "pp-locked", "pp-reveal"); st.classList.add("pp-host");
-      st.querySelector(".pp-card").hidden = true;
-      if (s.phase === "guess") { clearMarks(); resetView(); showPlace(s); startClock(); fit(H); }
-      else if (s.phase === "reveal") { clearInterval(G.clock); st.classList.add("pp-reveal"); revealMap(s, true); }
+      if (G.s !== s) return;
+      if (fresh) {
+        st.classList.remove("pp-play", "pp-locked", "pp-reveal", "pp-watch", "pp-nolive"); st.classList.add("pp-host");
+        st.querySelector(".pp-card").hidden = true;
+        if (s.phase === "guess") {
+          clearMarks(); resetView(); showPlace(s); startClock(); fit(H);
+          // Playing along: the same small pin map as pupils. Watching: Street View next to a live map.
+          if (play) {
+            st.classList.add("pp-play");
+            var go = st.querySelector(".pp-go"); go.disabled = true; go.innerHTML = ICON("pin") + "Click the map first";
+            if (s.myGuess) { st.classList.add("pp-locked"); go.textContent = "Pin locked in"; }
+          } else st.classList.add("pp-watch");
+        } else if (s.phase === "reveal") { clearInterval(G.clock); st.classList.add("pp-reveal"); revealMap(s, true); }
+      }
+      if (s.phase === "guess" && !play) livePins(s);
+      if (s.phase === "guess" && play && s.myGuess) waitCard(s);
     }).catch(function () {});
+  }
+  // Watching: each pin appears on the live map as it's dropped (names show on hover). "Hide pins" hides the
+  // whole map, so pupils looking at the projector can't copy.
+  function livePins(s) {
+    G.stage.classList.toggle("pp-nolive", !G.liveOn);
+    (s.live || []).forEach(function (p) {
+      var k = p.nick + "|" + p.lat + "|" + p.lng;
+      if (G.liveSeen[k]) return;
+      G.liveSeen[k] = 1;
+      G.marks.push(new G.gm.Marker({ map: G.map, position: { lat: p.lat, lng: p.lng }, title: p.nick,
+        icon: { path: G.gm.SymbolPath.CIRCLE, scale: 7, fillColor: "#4f7cff", fillOpacity: 1, strokeColor: "#ffffff", strokeWeight: 2 } }));
+    });
   }
   var sideKey = "";
   function side(s, H, fresh) {
     var el = H.root.querySelector("#pp-side"); if (!el) return;
     var names = s.names || [];
-    var k = [s.phase, s.qi, s.guessed, s.players, s.spare, names.map(function (n) { return n.pid + (n.done ? 1 : 0); }).join()].join("|");
+    var k = [s.phase, s.qi, s.guessed, s.players, s.spare, G.liveOn, s.joined, names.map(function (n) { return n.pid + (n.done ? 1 : 0); }).join()].join("|");
     if (!fresh && k === sideKey) return;
     sideKey = k;
     if (s.phase === "guess") {
@@ -406,6 +429,7 @@
         '<p class="g-big tabnum">' + (s.guessed || 0) + " of " + s.players + " pinned</p>" +
         '<div class="g-squad" aria-label="Who has dropped a pin">' + names.map(function (n) {
           return '<span class="g-mate' + (n.done ? " g-done" : " g-wait") + '" title="' + H.esc(n.nick) + '">' + H.face(n) + "</span>"; }).join("") + "</div>" +
+        (s.joined ? "" : '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="pp-live" aria-pressed="' + G.liveOn + '">' + ICON("pin") + (G.liveOn ? "Hide the live map" : "Show the live map") + "</button></div>") +
         '<div class="g-row"><button type="button" class="gbtn" id="pp-next">End this round now</button></div>' +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="pp-swap"' + (s.spare ? "" : " disabled") + ">" + ICON("swap") + "Different place</button>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pp-end">End game</button></div>' +
@@ -425,6 +449,8 @@
     }
     var nx = el.querySelector("#pp-next");
     if (nx) nx.onclick = function () { nx.disabled = true; H.act("/game/next").then(function () { H.refresh(); }); };
+    var lv = el.querySelector("#pp-live");
+    if (lv) lv.onclick = function () { G.liveOn = !G.liveOn; try { localStorage.setItem("mbz-pp-live", G.liveOn ? "1" : "0"); } catch (e) {} side(s, H, true); livePins(s); };
     var sw = el.querySelector("#pp-swap");
     if (sw) sw.onclick = function () { sw.disabled = true; H.act("/game/swap").then(function () { H.refresh(); }); };
     var end = el.querySelector("#pp-end");

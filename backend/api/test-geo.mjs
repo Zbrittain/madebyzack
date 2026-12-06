@@ -68,6 +68,8 @@ st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "guess"); assert.equal(st.myGuess.lat, 51.5); assert.equal(st.me.points, 0, "no points shown until the round ends");
 let host = await call("T", "/game/state", { code });
 assert.equal(host.guessed, 2); assert.equal(host.names.filter((n) => n.done).length, 2);
+assert.equal(host.live.length, 2, "a watching teacher sees live pins"); assert.equal(host.live[0].lat, 51.5);
+assert.equal(st.live, undefined, "pupils never get live pins");
 
 // Time runs out: the round ends on its own
 now += 60000;
@@ -99,6 +101,18 @@ assert.equal(st.places.length, 2); assert.equal(st.places[1].name, "New York, US
 assert.ok(st.me.points > 9000); assert.equal(st.me.place, 1);
 host = await call("T", "/game/state", { code });
 assert.equal(host.top.length, 3); assert.equal(host.top[0].nick, "Pixel Fox 20");
+
+// The teacher plays along: they join, guess like a pupil, and don't see live pins
+r = await call("T", "/game/create", { mode: "geo", places: P, settings: { rounds: 1, secs: 60 } });
+const c3 = r.code;
+await call("T", "/game/join", { code: c3 }); await call("S0", "/game/join", { code: c3 });
+await call("T", "/game/next", { code: c3 });
+await call("S0", "/game/guess", { code: c3, r: 0, lat: 10, lng: 10 });
+host = await call("T", "/game/state", { code: c3 });
+assert.equal(host.live, undefined, "no live pins when the teacher is playing"); assert.equal(host.place.lat, undefined);
+assert.equal((await call("T", "/game/guess", { code: c3, r: 0, lat: 51.5, lng: -0.12 })).status, 200);
+host = await call("T", "/game/state", { code: c3 });
+assert.equal(host.phase, "reveal"); assert.ok(host.mine.pts > 4900); assert.equal(host.top[0].nick, "Logic Owl 11");
 
 // No time limit: the round waits until the teacher ends it
 r = await call("T", "/game/create", { mode: "geo", places: P, settings: { rounds: 3, secs: 0 } });

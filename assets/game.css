@@ -458,7 +458,13 @@ main.playwide{max-width:1200px}
 .game .pp-stage.pp-reveal .pp-map{height:100%!important;border:0;border-radius:0;opacity:1}
 .game .pp-stage.pp-reveal .pp-card{top:12px;bottom:auto}
 /* The teacher's board doesn't guess: no pin map until the round is over */
-.game .pp-stage.pp-host:not(.pp-reveal) .pp-mapbox{display:none}
+/* The teacher watching: Street View on the left, the live map of pins on the right ("Hide the live map" hides it) */
+.game .pp-stage.pp-watch:not(.pp-reveal) .pp-sv{right:50%}
+.game .pp-stage.pp-watch:not(.pp-reveal) .pp-mapbox{top:0;bottom:0;right:0;left:50%;width:auto!important}
+.game .pp-stage.pp-watch:not(.pp-reveal) .pp-map{height:100%!important;border:0;border-left:3px solid var(--g-hi);border-radius:0;opacity:1;box-shadow:none}
+.game .pp-stage.pp-watch .pp-mapbtns{display:none}
+.game .pp-stage.pp-watch.pp-nolive:not(.pp-reveal) .pp-sv{right:0}
+.game .pp-stage.pp-watch.pp-nolive:not(.pp-reveal) .pp-mapbox{display:none}
 .game .pp-hostgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:18px;align-items:start}
 @media (max-width:860px){.game .pp-hostgrid{grid-template-columns:1fr}}
 .game .pp-side{display:flex;flex-direction:column;gap:12px;min-width:0}

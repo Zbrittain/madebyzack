@@ -273,7 +273,7 @@
 
     var urlCodeUsed = false;
     function joinScreen(msg) {
-      stopPolling(); game = null; theme(null);
+      stopPolling(); game = null; theme(null); lastKey = "";   // so a second game's lobby always shows, even with the same name
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
         '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb, Data Fishing or Pin Point.</p>' +
@@ -717,6 +717,8 @@
           '<button type="button" class="g-chip" data-tog="geoMove" aria-pressed="' + (setup.geoMove !== false) + '">' + (setup.geoMove !== false ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 after each round, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You guess too, like a pupil, and you don't see anyone's pins until the round ends." : "Your board shows the Street View next to a live map, with everyone's pins appearing as they drop them. You can hide the pins if the board is on the projector.") + "</p></div>" +
           typedOpt() + '<button type="button" class="gbtn" id="create"' + (P.hasKey() ? "" : " disabled") + '>Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isDraw) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
@@ -872,7 +874,7 @@
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
           // Cloud Climb and Data Fishing: the teacher can play along as a player too
-          ((isCl || isFi) && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
+          ((isCl || isFi || isGeo) && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
         }).catch(function () { document.getElementById("setmsg").textContent = "Can't reach the game server."; });
       };
     }
@@ -925,7 +927,8 @@
       hostPhase = s.phase;
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish", M = modeOf(s);
       // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own
-      var solo = isClimb && !s.players;
+      var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
+      var solo = canPlay && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
       var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
@@ -971,7 +974,7 @@
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
           (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +
-          (isClimb && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
+          (canPlay && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
