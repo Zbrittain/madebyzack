@@ -28,10 +28,15 @@
   var GUEST_KEY = ROLE === "host" ? "mbz-host-guest" : "mbz-guest";
   function token() { return get("mbz-session") || get(GUEST_KEY); }
   function call(path, body, method) {
+    if (path === "/game/create") { body = body || {}; body.hostPass = hostPass(); }   // the server checks the host PIN too
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
     return fetch(API + path, { method: method || "POST", headers: h, body: method === "GET" ? undefined : JSON.stringify(body || {}) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        j._status = r.status;
+        if (j.error === "pin_needed" && ROLE === "host") { setPass(null); pinScreen("Please type the host PIN again."); }
+        return j;
+      }); });
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var SHAPE = {
@@ -1195,24 +1200,22 @@
     }, 500);
   })();
 
-  // Host PIN screen (Zack, 2026-12-06): the host page asks for an 8 digit PIN first. Only a SHA-256 hash of the
-  // PIN is kept here (this repo is public). Once right, it is remembered for this tab (sessionStorage), so a
-  // reload mid-game doesn't ask again. To change the PIN, put the hash of "mbz-host:<new pin>" in PIN_HASH.
-  var PIN_HASH = "c85dfeeb129e8411c82bb31d368f9281c66a5d84960f48a0d082ed6e4a8006fa", PIN_LEN = 8;
-  function pinOk() { try { return sessionStorage.getItem("mbz-host-pin") === PIN_HASH; } catch (e) { return false; } }
-  function sha(s) {
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (b) {
-      return [].map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
-    });
-  }
-  function pinScreen() {
+  // Host PIN screen (Zack, 2026-12-06): the host page asks for an 8 digit PIN first. The PIN is checked by the
+  // game server (/game/hostpin), never in this public code. The server gives back a "host pass", kept for this
+  // tab (sessionStorage), which /game/create needs, so a reload mid-game doesn't ask again.
+  var PIN_LEN = 8;
+  function hostPass() { try { return sessionStorage.getItem("mbz-host-pass") || ""; } catch (e) { return ""; } }
+  function setPass(v) { try { v == null ? sessionStorage.removeItem("mbz-host-pass") : sessionStorage.setItem("mbz-host-pass", v); } catch (e) {} }
+  function pinOk() { return !API || !!hostPass(); }
+  function pinScreen(first) {
+    stopPolling();
     var boxes = ""; for (var i = 0; i < PIN_LEN; i++) boxes += '<span class="g-cbox"></span>';
     var lock = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     draw('<div class="g-play"><form class="gcard g-joincard g-pincard" id="pinform">' +
       '<div class="g-joinico">' + lock + "</div>" +
       '<label for="hostpin" class="g-big">Type the host PIN</label>' +
       '<div class="g-code">' + boxes + '<input id="hostpin" type="password" inputmode="numeric" autocomplete="off" maxlength="' + PIN_LEN + '" required aria-describedby="pinmsg"></div>' +
-      '<button class="gbtn g-joinbtn" type="submit">Continue</button><p id="pinmsg" role="status"></p>' +
+      '<button class="gbtn g-joinbtn" type="submit">Continue</button><p id="pinmsg" role="status">' + esc(first || "") + '</p>' +
       '<div class="g-hostrow"><a class="gbtn g-ghost" href="/play/">Student? Join a game</a></div></form></div>');
     var f = document.getElementById("pinform"), inp = document.getElementById("hostpin"), cb = f.querySelectorAll(".g-cbox"), msg = document.getElementById("pinmsg");
     function show() {
@@ -1222,10 +1225,15 @@
     inp.addEventListener("input", function () { msg.textContent = ""; show(); }); inp.addEventListener("focus", show); inp.addEventListener("blur", show);
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      sha("mbz-host:" + inp.value).then(function (h) {
-        if (h === PIN_HASH) { try { sessionStorage.setItem("mbz-host-pin", h); } catch (e) {} host(); return; }
-        msg.textContent = "That PIN isn't right. Try again."; inp.value = ""; show(); inp.focus();
-      });
+      var btn = f.querySelector(".g-joinbtn"); btn.disabled = true; msg.textContent = "Checking...";
+      fetch(API + "/game/hostpin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: inp.value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); })
+        .then(function (j) {
+          btn.disabled = false;
+          if (j._status === 200) { setPass(j.pass || "ok"); host(); return; }
+          msg.textContent = j.error === "bad_pin" ? "That PIN isn't right. Try again." : "Couldn't check the PIN. Try again.";
+          inp.value = ""; show(); inp.focus();
+        }, function () { btn.disabled = false; msg.textContent = "Couldn't reach the game server. Try again."; });
     });
     inp.focus();
   }
