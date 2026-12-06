@@ -303,7 +303,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     const frac = Math.max(0, Math.min(1, (t - meta.roundStart) / (meta.endsAt - meta.roundStart)));
     out.mask = mask(term.w, frac, meta.settings.hints, meta.letters);
     out.pieces = pieces || []; out.since = since || 0;
-    if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.canPass = meta.passed !== r; }
+    if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.why = term.why; out.canPass = meta.passed !== r; }
     if (isHost && meta.phase === "draw") { out.word = term.w; out.hasHint = !!term.hint; }
     if (meta.phase === "draw" && meta.hinted === r && term.hint) out.hint = term.hint;
     if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); }
