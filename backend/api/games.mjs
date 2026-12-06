@@ -20,6 +20,9 @@
 //   POST /game/state  {code}                                -> what this person should see now
 //   POST /game/answer {code, qi, choice}                    -> {ok}
 //   POST /game/next   {code}                  host only     -> moves lobby > question > answer shown > ... > results
+//   POST /game/names  {code}                                -> the characters to pick from (crew.mjs)
+//   POST /game/pick   {code, c}                             -> claim character c in the lobby (one of each per game)
+//   POST /game/picktime {code, add}           host only     -> more time on the lobby's pick timer
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
 //   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") have their own routes: see draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
@@ -30,7 +33,8 @@ import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
 import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
-import { NAME_FIRST, NAME_SECOND, builtName, cleanTyped, isRude, unique } from "./names.mjs";
+import { randomName } from "./names.mjs";
+import { CREW } from "./crew.mjs";
 
 export const GAME_HOURS = 12;
 // Pupils never need to sign in to play (Zack, 2026-12-01): without signing in they're a guest,
@@ -44,6 +48,18 @@ const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
+// Lobby pick timer: seconds pupils have to pick a character, counted from when the first pupil joins.
+// 0 = no timer (the teacher starts the game). When it runs out the teacher's screen starts the game.
+export const cleanPickSecs = (v) => { v = Math.round(Number(v)); return v === 0 ? 0 : v >= 10 && v <= 600 ? v : 60; };
+
+// Characters: everyone not yet holding one gets a free one at random (when the game starts, or on a late join)
+async function giveCrew(games, code, p) {
+  if (p.crew != null) return p;
+  const taken = await games.claims(code), free = CREW.map((_, i) => i).filter((i) => taken[i] == null);
+  for (let k = free.length - 1; k > 0; k--) { const j = crypto.randomInt(k + 1); [free[k], free[j]] = [free[j], free[k]]; }
+  for (const c of free) if (await games.claim(code, c, p.sk.slice(2), p.expires)) { p.crew = c; p.look = CREW[c]; return p; }
+  return p;   // more players than characters: they keep a plain dot
+}
 
 class GameProblem extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 const fail = (status, code) => { throw new GameProblem(status, code); };
@@ -124,7 +140,8 @@ export const bossMaxSelf = (players, minutes) => Math.max(10, Math.round(players
 
 // ---- routes -------------------------------------------------------------------
 // deps.games: {getMeta(code), createMeta(item) (fails if code taken), updateMeta(code, fields, ifPhase, ifQi),
-//              players(code), getPlayer(code, pid), putPlayer(item), setAnswer(code, pid, qi, choice, ms), setPos(code, pid, pos), removePlayer(code, pid)}
+//              players(code), getPlayer(code, pid), putPlayer(item), setAnswer(code, pid, qi, choice, ms), setPos(code, pid, pos), removePlayer(code, pid),
+//              claim(code, c, pid, expires) (false if someone else holds character c), release(code, c, pid), claims(code) -> {c: pid}}
 export async function gameRoute({ method, path, body, uid, keys, users, games }) {
   if (method !== "POST") fail(404, "not_found");
   const user = isGuest(uid) ? (GUEST_PLAY ? { uid, nick: uid.split(":").slice(2).join(":"), role: "student" } : null) : await users.get(uid);
@@ -146,7 +163,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
       const item = { pk: "g#" + c, sk: "meta", host: uid, mode: geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
-                     qStart: 0, heals: [], bossMax: 0, typedNames: !!body.typedNames, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+                     qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
       if (geo) item.places = places;
       if (await games.createMeta(item)) return { code: c };
@@ -160,9 +177,9 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   const isHost = meta.host === uid;
   const pid = playerId(keys, code, uid);
 
-  // Before joining: the word lists for building a name, and whether this game lets pupils type one
+  // Before joining: the characters to pick from
   if ((path === "/game/names" || path === "/game/join") && isGuest(uid) && NEEDS_LOGIN.includes(meta.mode) && !isHost) fail(403, "sign_in_first");
-  if (path === "/game/names") return { first: NAME_FIRST, second: NAME_SECOND, typed: !!meta.typedNames, phase: meta.phase };
+  if (path === "/game/names") return { crew: CREW, phase: meta.phase };
 
   if (path === "/game/join") {
     if (meta.phase === "done") fail(409, "game_over");
@@ -171,38 +188,61 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (!existing) {
       const all = await games.players(code);
       if (all.length >= MAX_PLAYERS) fail(409, "full");
-      // A built name ("Turbo Pixel"), or their account nickname if they didn't build one.
-      // A typed name (only if the teacher allowed it) is checked, then waits for the teacher to OK it:
-      // until then everyone sees the built name.
-      let want = null;
-      if (body.typed != null) {
-        if (!meta.typedNames) fail(403, "typed_off");
-        want = cleanTyped(body.typed);
-        if (!want) fail(400, "bad_name");
-        if (isRude(want)) fail(400, "rude_name");
-      }
-      const nick = unique(builtName(body.name) || user.nick, all.map((p) => p.nick));
-      // The player's pixel character, pinned badge and gold name (rewards.mjs) show in the host's lobby.
-      const look = isGuest(uid) ? "guest" : user.look || null, badges = user.badges || {};
-      const item = { pk: "g#" + code, sk: "p#" + pid, nick, look, pin: user.pin || null, gold: !!badges.star,
-                     ans: {}, joined: nowMs(), expires: meta.expires };
-      if (want) { item.want = want; item.pending = true; }
+      // Pupils get a random friendly name ("Turbo Pixel") and pick a character in the lobby (crew.mjs).
+      // A teacher playing along keeps their own name and pixel character.
+      const nick = isHost ? user.nick : randomName(all.map((p) => p.nick));
+      const badges = user.badges || {};
+      let item = { pk: "g#" + code, sk: "p#" + pid, nick, look: isHost ? user.look || null : null, crew: null, pin: user.pin || null, gold: !!badges.star,
+                   ans: {}, joined: nowMs(), expires: meta.expires };
+      if (!isHost && meta.phase !== "lobby") item = await giveCrew(games, code, item);   // joined late: no time to pick
       await games.putPlayer(item);
+      // The pick timer starts when the first pupil arrives
+      if (!isHost && meta.phase === "lobby" && meta.pickSecs && !meta.pickEnds)
+        await games.updateMeta(code, { pickEnds: nowMs() + meta.pickSecs * 1000 }, "lobby", meta.qi);
     }
     return { ok: true, pid };
   }
 
-  // Host: OK a typed name (ok true) or keep the built one (ok false)
-  if (path === "/game/okname") {
-    if (!isHost) fail(403, "host_only");
-    const p = await games.getPlayer(code, str(body.pid, 12));
-    if (!p || !p.pending) return { ok: true };
-    if (body.ok) { const all = await games.players(code); p.nick = unique(p.want, all.filter((x) => x.sk !== p.sk).map((x) => x.nick)); }
-    delete p.want; delete p.pending;
+  // Lobby: pick a character. Each one can only be held by one player; picking another lets the old one go.
+  if (path === "/game/pick") {
+    if (meta.phase !== "lobby") fail(409, "too_late");
+    const c = Number(body.c);
+    if (!Number.isInteger(c) || !CREW[c]) fail(400, "bad_pick");
+    const p = await games.getPlayer(code, pid);
+    if (!p) fail(403, "not_joined");
+    if (p.crew === c) return { ok: true, c };
+    if (!(await games.claim(code, c, pid, meta.expires))) fail(409, "taken");
+    if (p.crew != null) await games.release(code, p.crew, pid);
+    p.crew = c; p.look = CREW[c];
     await games.putPlayer(p);
-    return { ok: true };
+    return { ok: true, c };
   }
 
+  if (path === "/game/picktime") {
+    if (!isHost) fail(403, "host_only");
+    if (meta.phase !== "lobby") return { ok: true };
+    const add = Math.max(10, Math.min(300, Math.round(Number(body.add)) || 30));
+    await games.updateMeta(code, { pickEnds: Math.max(meta.pickEnds || 0, nowMs()) + add * 1000 }, "lobby", meta.qi);
+    return { ok: true };
+  }
+  // Starting the game: anyone who hasn't picked a character gets a free one
+  if (path === "/game/next" && isHost && meta.phase === "lobby")
+    for (const p of await games.players(code)) if (p.crew == null && p.sk !== "p#" + playerId(keys, code, meta.host)) await games.putPlayer(await giveCrew(games, code, p));
+  if (path === "/game/kick" && isHost) { const p = await games.getPlayer(code, str(body.pid, 12)); if (p && p.crew != null) await games.release(code, p.crew, p.sk.slice(2)); }
+
+  const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
+  // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
+  if (path === "/game/state" && out && out.phase === "lobby") {
+    const taken = await games.claims(code);
+    const mine = Object.keys(taken).find((k) => taken[k] === pid);
+    out.crew = { taken: Object.keys(taken).map(Number), mine: mine == null ? null : Number(mine),
+                 ends: meta.pickEnds || 0, secs: meta.pickSecs || 0, unpicked: isHost ? (out.names || []).filter((n) => !n.look).length : undefined };
+  }
+  return out;
+}
+
+// Each game's own routes; Bug Hunt (teacher led or the older own-pace version) is below
+async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "draw") return drawRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "tycoon") return tycoonRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "bounty") return bountyRoute({ path, body, code, meta, pid, isHost, games, fail });
@@ -376,6 +416,9 @@ export function memoryGames() {
       it.ans[qi] = choice; return true;
     },
     setPos: async (code, pid, pos) => { const it = m.get(key(code, "p#" + pid)); if (it) it.pos = copy(pos); },
+    claim: async (code, c, pid) => { const k = key(code, "c#" + c), it = m.get(k); if (it && it.owner !== pid) return false; m.set(k, { owner: pid }); return true; },
+    release: async (code, c, pid) => { const k = key(code, "c#" + c), it = m.get(k); if (it && it.owner === pid) m.delete(k); },
+    claims: async (code) => Object.fromEntries([...m.entries()].filter(([k]) => k.startsWith(`g#${code}|c#`)).map(([k, v]) => [k.split("|c#")[1], v.owner])),
     addStroke: async (code, r, seq, d) => { m.set(key(code, strokeKey(r, seq)), { seq, d }); },
     strokes: async (code, r, since) => [...m.entries()].filter(([k]) => k > key(code, strokeKey(r, since)) || k === key(code, strokeKey(r, since)))
       .filter(([k]) => k <= key(code, strokeKey(r, 99999))).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, v]) => copy(v)),

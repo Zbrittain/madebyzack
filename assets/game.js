@@ -46,7 +46,13 @@
                                           : '<span class="av" style="background:' + avColour((p && p.nick) || "") + '"></span>';
     return cls ? '<span class="' + cls + '">' + inner + "</span>" : inner;
   }
-  function nameHTML(p) { return '<span class="g-who">' + face(p) + '<span' + (p.gold ? ' class="g-gold"' : "") + ">" + esc(p.nick) + "</span></span>"; }
+  // On a pupil's screen their own name is marked "You" wherever it shows (ME is set from the game state)
+  var ME = null;
+  function nameHTML(p) { var me = ME && p && p.nick === ME;
+    return '<span class="g-who' + (me ? " g-me" : "") + '">' + face(p) + '<span' + (p.gold ? ' class="g-gold"' : "") + ">" + esc(p.nick) + "</span>" + (me ? '<span class="g-youchip">You</span>' : "") + "</span>"; }
+  // A character drawn whole (head and body), for the pick screen and the You bar
+  function bodySVG(look) { return window.MBZA ? window.MBZA.svg("3 -1 26 38", look) : ""; }
+  var LOCK = '<svg class="g-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   // A leaderboard: rank, character, name, a bar against the leader, zaps and right answers
   function boardHTML(list, n, title) {
     list = (list || []).slice(0, n);
@@ -240,9 +246,10 @@
     root.classList.toggle("calm", !!(s && s.settings && s.settings.calm));
   }
   function draw(html) {
-    var st = root.querySelector(".status");
+    var st = root.querySelector(".status"), you = root.querySelector(".g-you");
     root.innerHTML = html;
     if (st) root.appendChild(st);
+    if (you) root.insertBefore(you, root.firstChild);
   }
   function timeLeft(s) {
     if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
@@ -258,8 +265,7 @@
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
     maps_auth: "Google Maps turned down the key. Check the key's settings in Google Cloud.", maps_none: "Couldn't find enough Street View places. Try again, or pick another map.",
-    rude_name: "That name isn't allowed. Try another one, or build a name instead.", bad_name: "Names use letters and numbers, 2 to 16 long.",
-    typed_off: "This game uses built names. Pick two words."
+    taken: "Someone just picked that one. Pick another.", bad_pick: "Pick one of the characters."
   };
   function errText(e) { return ERR[e] || DRAW_ERR[e] || "Something went wrong. Try again."; }
 
@@ -304,7 +310,11 @@
             if (g._status !== 200) return { _status: 401, error: g.error === "guests_off" ? "sign_in_first" : g.error };
             return call("/game/names", { code: code });
           }).then(function (r) {
-            if (r._status === 200) nameScreen(code, r);
+            if (r._status !== 200) return r;
+            CREW = r.crew || [];
+            return call("/game/join", { code: code });
+          }).then(function (r) {
+            if (r._status === 200) { put("mbz-game", { code: code, at: Date.now() }); lastKey = ""; startPolling(code, onState); }
             else if (r.error === "sign_in_first") signInFirst(code);
             else document.getElementById("joinmsg").textContent = errText(r.error);
           }).catch(function () { document.getElementById("joinmsg").textContent = "Can't reach the game server. Check the internet connection."; });
@@ -328,58 +338,60 @@
       var m = document.getElementById("joinmsg");
       m.innerHTML = esc(errText("sign_in_first")) + '<br><a class="gbtn" style="margin-top:10px" href="/account/?back=' + encodeURIComponent("/play/?code=" + code) + '">Sign in, then join</a>';
     }
-    // Pick a game name: one word from each list (8 shown at a time), or type one if the teacher allows it
-    function nameScreen(code, L) {
-      var saved = get("mbz-name") || {}, pickA = L.first.indexOf(saved.a), pickB = L.second.indexOf(saved.b), msg = "";
-      function some(list, keep) {
-        var idx = list.map(function (_, i) { return i; }).filter(function (i) { return i !== keep; });
-        for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
-        idx = idx.slice(0, keep >= 0 ? 7 : 8); if (keep >= 0) idx.unshift(keep); return idx;
-      }
-      var showA = some(L.first, pickA), showB = some(L.second, pickB);
-      if (pickA < 0) pickA = showA[0]; if (pickB < 0 || L.second[pickB] === L.first[pickA]) pickB = showB[L.second[showB[0]] === L.first[pickA] ? 1 : 0];
-      function chips(list, show, picked, side) {
-        return '<div class="g-names" role="group">' + show.map(function (i) {
-          return '<button type="button" class="g-chip g-namechip" data-side="' + side + '" data-i="' + i + '" aria-pressed="' + (i === picked) + '">' + esc(list[i]) + "</button>"; }).join("") +
-          '<button type="button" class="g-chip g-ghost" data-more="' + side + '">More words</button></div>';
-      }
-      function paint() {
-        var name = L.first[pickA] + " " + L.second[pickB];
-        draw('<div class="gcard g-namepick"><p class="g-lbl">Make your game name</p>' +
-          '<p class="g-namebig" aria-live="polite">' + esc(name) + "</p>" +
-          '<p class="gm g-small">Pick a first word</p>' + chips(L.first, showA, pickA, "a") +
-          '<p class="gm g-small">Pick a second word</p>' + chips(L.second, showB, pickB, "b") +
-          '<div class="g-row" style="gap:10px;flex-wrap:wrap"><button type="button" class="gbtn" id="joinbuilt">' + ICO.play + "Join as " + esc(name) + "</button>" +
-          '<button type="button" class="gbtn g-ghost" id="surprise">Surprise me</button></div>' +
-          (L.typed ? '<details class="gcard" id="typedbox"><summary><b>Or type your own name</b></summary>' +
-            '<p class="gm g-small">Your teacher checks it before anyone sees it. Until then you\'ll be ' + esc(name) + '.</p>' +
-            '<form id="typedform" class="g-row" style="gap:10px;flex-wrap:wrap"><label class="g-hidden" for="typedin">Your name</label><input id="typedin" maxlength="16" autocomplete="off" style="font:inherit;padding:8px;border-radius:10px">' +
-            '<button class="gbtn" type="submit">Join with this name</button></form></details>' : "") +
-          '<p role="status" id="namemsg">' + esc(msg) + "</p></div>");
-        root.querySelectorAll("[data-side]").forEach(function (b) { b.onclick = function () {
-          var i = +b.getAttribute("data-i");
-          if (b.getAttribute("data-side") === "a") { if (L.first[i] === L.second[pickB]) return; pickA = i; } else { if (L.second[i] === L.first[pickA]) return; pickB = i; }
-          paint(); }; });
-        root.querySelectorAll("[data-more]").forEach(function (b) { b.onclick = function () {
-          if (b.getAttribute("data-more") === "a") showA = some(L.first, pickA); else showB = some(L.second, pickB); paint(); }; });
-        document.getElementById("surprise").onclick = function () {
-          pickA = Math.floor(Math.random() * L.first.length);
-          do { pickB = Math.floor(Math.random() * L.second.length); } while (L.second[pickB] === L.first[pickA]);
-          showA = some(L.first, pickA); showB = some(L.second, pickB); paint(); };
-        document.getElementById("joinbuilt").onclick = function () { join({}); };
-        var tf = document.getElementById("typedform");
-        if (tf) tf.onsubmit = function (ev) { ev.preventDefault(); var v = document.getElementById("typedin").value.trim(); if (v) join({ typed: v }); };
-      }
-      function join(extra) {
-        put("mbz-name", { a: L.first[pickA], b: L.second[pickB] });
-        document.getElementById("namemsg").textContent = "Joining...";
-        call("/game/join", Object.assign({ code: code, name: [pickA, pickB] }, extra)).then(function (r) {
-          if (r._status === 200) { put("mbz-game", { code: code, at: Date.now() }); startPolling(code, onState); }
-          else if (/name|typed/.test(r.error || "")) { msg = errText(r.error); paint(); var d = document.getElementById("typedbox"); if (d) d.open = true; }
-          else joinScreen(errText(r.error));
-        }).catch(function () { document.getElementById("namemsg").textContent = "Can't reach the game server. Check the internet connection."; });
-      }
-      paint();
+    // The characters to pick from (the server's list, backend/api/crew.mjs), fetched once per game
+    var CREW = null, crewP = null;
+    function needCrew(code, then) {
+      if (CREW) return then();
+      if (!crewP) crewP = call("/game/names", { code: code }).then(function (r) { if (r._status === 200) CREW = r.crew || []; crewP = null; then(); }, function () { crewP = null; });
+    }
+    // The You bar: your character and name, kept at the top of every game screen so you know who you are
+    function youBar(s) {
+      var el = root.querySelector(".g-you"), me = s && s.me;
+      if (!me || !me.nick || s.phase === "lobby" || s.practice) { if (el) el.remove(); return; }
+      var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>";
+      if (!el) { el = document.createElement("p"); el.className = "g-you"; root.insertBefore(el, root.firstChild); }
+      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); }
+    }
+    // Lobby: pick a character. One of each per game; ones other players have are locked.
+    var picking = false, pickMsg = "";
+    function pickLeft(s) { var c = s.crew || {}; return c.ends ? Math.max(0, (c.ends - (Date.now() + (s.offset || 0))) / 1000) : null; }
+    function pickTick(s) {
+      var t = pickLeft(s), c = s.crew || {}, bar = root.querySelector(".g-picktime .timer i"), txt = root.querySelector("#picktl");
+      if (t == null || !txt) return;
+      if (bar) bar.style.width = Math.min(100, 100 * t / Math.max(1, c.secs || 60)) + "%";
+      txt.innerHTML = t > 0 ? (c.mine == null ? "Pick before the time runs out: <b class=\"tabnum\">" : "The game starts in <b class=\"tabnum\">") + mmss(t) + "</b>"
+        : c.mine == null ? "Time's up! You'll get a character now." : "Time's up! Starting...";
+    }
+    function pickScreen(s) {
+      if (!CREW) { needCrew(poll.code, function () { lastKey = ""; if (poll.last) onState(poll.last); }); draw('<p class="gm">Loading the characters...</p>'); return; }
+      var c = s.crew || { taken: [], mine: null }, mine = s.me || {}, taken = {};
+      (c.taken || []).forEach(function (i) { taken[i] = 1; });
+      var t = pickLeft(s);
+      var grid = CREW.map(function (look, i) {
+        var mineHere = c.mine === i, lock = taken[i] && !mineHere;
+        return '<button type="button" class="g-crew" data-c="' + i + '" aria-pressed="' + mineHere + '"' + (lock ? " disabled" : "") +
+          ' aria-label="Character ' + (i + 1) + (mineHere ? ", yours" : lock ? ", taken" : "") + '">' + bodySVG(look) + (lock ? LOCK : "") + "</button>";
+      }).join("");
+      draw('<div class="g-pickhead gcard">' +
+          '<span class="g-pickme">' + (c.mine != null ? bodySVG(CREW[c.mine]) : '<span class="g-q" aria-hidden="true">?</span>') + "</span>" +
+          '<div><p class="g-lbl">You are</p><p class="g-namebig">' + esc(mine.nick || "") + "</p>" +
+          '<p class="gm g-small">' + (c.mine != null ? "Good pick! You can swap until the game starts." : "Pick your character below.") + "</p></div></div>" +
+        (t != null ? '<div class="g-picktime"><div class="timer" aria-hidden="true"><i></i></div><p class="gm" id="picktl" role="status"></p></div>'
+                   : '<p class="gm">Look at the board. Your teacher starts the game soon. ' + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>") +
+        '<p role="status" class="g-pickmsg">' + esc(pickMsg) + "</p>" +
+        '<div class="g-crewgrid" role="group" aria-label="Characters">' + grid + "</div>" +
+        (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : ""));
+      pickTick(s);
+      root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
+        var i = +b.getAttribute("data-c");
+        if (picking || i === c.mine) return;
+        picking = true; pickMsg = "";
+        call("/game/pick", { code: poll.code, c: i }).then(function (r) {
+          picking = false; pickMsg = r._status === 200 ? "" : errText(r.error); lastKey = ""; refresh(onState);
+        }, function () { picking = false; pickMsg = "Can't reach the game server. Try again."; lastKey = ""; if (poll.last) onState(poll.last); });
+      }; });
+      var nd = document.getElementById("nodraw");
+      if (nd) nd.onchange = function () { call("/game/nodraw", { code: poll.code, on: nd.checked }); };
     }
     function refreshLocal() { game.state().then(function (s) { onState(s); }); }
 
@@ -387,14 +399,21 @@
     function onState(s, prev, err) {
       if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
       theme(s);
+      ME = s.me && !s.practice ? s.me.nick : null;
+      youBar(s);
       var M = modeOf(s);
+      if (s.phase === "lobby" && !s.practice) {
+        var pk = ["lobby", (s.crew && s.crew.taken || []).slice().sort().join(), s.crew && s.crew.mine, s.crew && s.crew.ends, s.players, s.me && s.me.nick, s.me && s.me.nodraw, pickMsg, !!CREW].join("|");
+        if (pk !== lastKey) { lastKey = pk; pickScreen(s); } else pickTick(s);
+        return;
+      }
       if (M && s.phase !== "lobby") {
         M.student(s, helpers({ refresh: function () { refresh(onState); }, back: function () { M.reset(); joinScreen(); } }));
         return;
       }
       if (s.pace === "self" && s.phase === "live") { selfPaced(s); return; }
       // Only redraw when something changed, so buttons don't flicker
-      var key = [s.phase, s.qi, s.myChoice, s.phase === "lobby" ? s.players + (s.me ? s.me.nick + (s.me.want || "") : "") : "", s.boss && s.boss.hp].join("|");
+      var key = [s.phase, s.qi, s.myChoice, s.phase === "lobby" ? s.players + (s.me ? s.me.nick : "") : "", s.boss && s.boss.hp].join("|");
       var tl = timeLeft(s);
       if (key === lastKey && !s.practice) { tickTimer(s); return; }
       lastKey = key;
@@ -402,7 +421,7 @@
       var bugMini = s.practice ? '<div class="bugwrap">' + bugSVG("g-small") + hpBar(s.boss) + "</div>" : "";
       if (s.phase === "lobby") {
         draw('<div class="bugwrap" style="margin:auto;text-align:center;gap:14px">' + (modeOf(s) && modeOf(s).art() ? modeOf(s).art() : bugSVG()) +
-          '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p>" + (mine.want ? '<p class="gcard gm" role="status">Your teacher is checking the name <b>' + esc(mine.want) + "</b>. Until then you're " + esc(mine.nick) + ".</p>" : "") + "<p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>" +
+          '<p class="g-big">You\'re in, ' + esc(mine.nick || "") + "!</p>" + "<p class=\"gm\">Look at the board. The game starts soon. " + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>" +
           (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : "") + "</div>");
         var nd = document.getElementById("nodraw");
         if (nd) nd.onchange = function () { call("/game/nodraw", { code: poll.code, on: nd.checked }); };
@@ -510,7 +529,7 @@
   // =================================================================================
   function host() {
     var user = get("mbz-user");
-    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true, energy: 60, fenergy: 20, geoMap: "world", geoRounds: 5, geoSecs: 90, geoMove: true }, get("mbz-host-setup") || {});
+    var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true, energy: 60, fenergy: 20, geoMap: "world", geoRounds: 5, geoSecs: 90, geoMove: true, pickSecs: 60 }, get("mbz-host-setup") || {});
     // Students at their own pace is the default now (teachers can still pick teacher led)
     if (!setup.v2) { setup.pace = "self"; setup.v2 = true; }
     if (!setup.v3) { setup.board = true; setup.v3 = true; }   // the leaderboard is on unless the teacher switches it off
@@ -577,11 +596,14 @@
       }; });
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
-    // Pupils normally build a name from two lists of friendly words. The teacher can let them type their own:
-    // the server checks it for rude words and the teacher OKs it in the lobby.
-    function typedOpt() {
-      return '<div class="gcard"><div class="opt"><span><b>Let students type names</b><br><span class="gm g-small">Off: they build a name from friendly words. On: they can type one, it\'s checked for rude words, and you OK it in the lobby.</span></span>' +
-        '<button type="button" class="g-chip" data-tog="typed" aria-pressed="' + !!setup.typed + '">' + (setup.typed ? "On" : "Off") + "</button></div></div>";
+    // Pupils pick a character in the lobby (one of each). The pick timer starts when the first pupil joins;
+    // when it runs out, anyone who hasn't picked gets one and the game starts by itself.
+    function pickOpt() {
+      var v = setup.pickSecs == null ? 60 : +setup.pickSecs;
+      return '<div class="gcard"><p class="g-lbl">Time to pick a character</p><div class="g-seg">' + [[0, "No timer"], [30, "30s"], [60, "1 min"], [90, "90s"], [120, "2 min"], [180, "3 min"]].map(function (o) {
+        return '<button type="button" class="g-chip" data-set="pickSecs" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
+        '<p class="gm g-small" style="margin-top:8px">' + (v ? "Starts when the first pupil joins. When it runs out, anyone who hasn't picked gets a character and the game starts by itself. You can add time in the lobby."
+          : "Pupils pick a character while they wait, and you start the game when you're ready.") + " Everyone gets a random name.</p></div>";
     }
     // The topic picker, the same for every game. Two sections (GCSE and KS3), each a list of topic
     // cards with icons like the topic pages. Open a card to tick its sub topics one by one, or press
@@ -719,7 +741,7 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You guess too, like a pupil, and you don't see anyone's pins until the round ends." : "Your board shows the Street View next to a live map, with everyone's pins appearing as they drop them. You can hide the pins if the board is on the projector.") + "</p></div>" +
-          typedOpt() + '<button type="button" class="gbtn" id="create"' + (P.hasKey() ? "" : " disabled") + '>Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+          pickOpt() + '<button type="button" class="gbtn" id="create"' + (P.hasKey() ? "" : " disabled") + '>Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isDraw) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Each round one pupil draws a keyword from the topics you pick and everyone else types guesses. Quicker guesses score more, and the drawer scores for everyone who gets it. Spelling doesn\'t need to be perfect.</p>' +
@@ -732,7 +754,7 @@
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board between drawings, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
-          typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isCl) {
         var energy = setup.energy || 60;
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
@@ -749,7 +771,7 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You climb too, as your own character, and can switch to the class board at any time." : "You see the class board: everyone on the map, the time and the top climbers.") + "</p></div>" +
-          typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFi) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare petabyte orca, and two fish of the same kind can be different sizes. Catches fill a bag that pupils sell at the dock, and selling more unlocks bigger bags, better rods, faster boats and deeper water. Most data sold wins.</p>' +
@@ -763,7 +785,7 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You fish too, as your own character, and can switch to the class board at any time." : "You see the class board: every boat on the sea, the time, big catches and the top fishers.") + "</p></div>" +
-          typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace. Each right answer earns bytes, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
@@ -772,7 +794,7 @@
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
-          typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
         '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns coins (3 in a row earns a bonus). Spend coins on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
@@ -789,7 +811,7 @@
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
         '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
-        typedOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+        pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       function avail() {
         (isDraw ? drawWords() : bank()).then(function (b) {
           var n = setup.subs.reduce(function (a, s) { return a + (b[s] || []).length; }, 0);
@@ -824,7 +846,7 @@
         return drawWords().then(function (b) {
           var words = [];
           setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], hint: x[5] || "", t: sub }); }); });
-          return call("/game/create", { typedNames: !!setup.typed, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
         });
       }
       var enIn = document.getElementById("energy");
@@ -857,7 +879,7 @@
       function geoGame() {
         var rounds = setup.geoRounds || 5, msgEl = document.getElementById("setmsg");
         return window.MBZ_PIN.findPlaces(setup.geoMap || "world", rounds, function (t) { if (msgEl) msgEl.textContent = t; }).then(function (places) {
-          return call("/game/create", { typedNames: !!setup.typed, mode: "geo", places: places, settings: { rounds: rounds, secs: setup.geoSecs == null ? 90 : setup.geoSecs, map: setup.geoMap || "world", move: setup.geoMove !== false, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "geo", places: places, settings: { rounds: rounds, secs: setup.geoSecs == null ? 90 : setup.geoSecs, map: setup.geoMap || "world", move: setup.geoMove !== false, board: setup.board } });
         }, function (e) { return { _status: 0, error: (e && e.message) || "maps_load" }; });
       }
       document.getElementById("create").onclick = function () {
@@ -865,11 +887,11 @@
         document.getElementById("setmsg").textContent = "Setting up...";
         (isGeo ? geoGame() : isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi ? 40 : setup.n);
-          if (isCl) return call("/game/create", { typedNames: !!setup.typed, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
-          if (isFi) return call("/game/create", { typedNames: !!setup.typed, mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
-          if (isTy) return call("/game/create", { typedNames: !!setup.typed, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
-          if ((setup.pace || "self") === "self") return call("/game/create", { typedNames: !!setup.typed, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
-          return call("/game/create", { typedNames: !!setup.typed, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
+          if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
+          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
+          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
@@ -921,6 +943,35 @@
       if (hostPhase === "lobby") endNow(true);   // close the empty lobby, then go
     }, true);
     window.addEventListener("beforeunload", function (ev) { if (running()) { ev.preventDefault(); ev.returnValue = ""; } });
+    // The lobby's pick timer on the board, with a button for more time
+    function hostLeft(s) { var c = s.crew || {}; return c.ends ? Math.max(0, (c.ends - (Date.now() + (s.offset || 0))) / 1000) : null; }
+    function hostPick(s) {
+      var c = s.crew || {};
+      if (!c.secs) return (c.unpicked ? '<p class="gm g-small">' + c.unpicked + " still picking a character.</p>" : "");
+      return '<div class="gcard g-picktime"><p class="g-lbl">Time to pick a character</p><div class="timer" aria-hidden="true"><i></i></div>' +
+        '<p class="g-row" style="gap:10px;flex-wrap:wrap;margin-top:8px"><span id="hpicktl" class="g-big tabnum"></span>' +
+        (c.ends ? '<button type="button" class="gbtn g-ghost g-small" id="addtime">Add 30 seconds</button>' : "") + "</p>" +
+        '<p class="gm g-small" id="hpickinfo"></p></div>';
+    }
+    function hostPickTick(s) {
+      var c = s.crew || {}, t = hostLeft(s), el = document.getElementById("hpicktl"), info = document.getElementById("hpickinfo"), bar = root.querySelector(".g-picktime .timer i");
+      if (!el) return;
+      if (bar) bar.style.width = (t == null ? 100 : Math.min(100, 100 * t / Math.max(1, c.secs))) + "%";
+      el.textContent = t == null ? mmss(c.secs) : mmss(t);
+      info.textContent = t == null ? "The timer starts when the first pupil joins." : (c.unpicked ? c.unpicked + " still picking. " : "Everyone has picked. ") +
+        (t > 0 ? "The game starts by itself when the time runs out." : "Starting...");
+    }
+    // When the pick timer runs out, start the game (once), just as if the Start button was pressed
+    var autoDone = {};
+    function autoStart(s) {
+      var t = hostLeft(s);
+      if (t == null || t > 0 || autoDone[s.code] || !s.players) return;
+      autoDone[s.code] = true;
+      act("/game/next").then(function (r) {
+        if (r._status !== 200) { var g = document.getElementById("hpickinfo"); if (g) g.textContent = errText(r.error) + " Press Start the game when you're ready."; }
+        refresh(onState);
+      });
+    }
     function onState(s, prev, err) {
       if (err) { put("mbz-hosting", null); hostPhase = null; setupScreen(errText(err)); return; }
       theme(s);
@@ -944,7 +995,9 @@
       if (s.phase === "question" && !autoShown[s.qi] && ((s.answered >= s.players && s.players > 0) || (tl != null && tl <= 0))) {
         autoShown[s.qi] = true; act("/game/next");
       }
-      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + n.nick + (n.nodraw ? "x" : "") + (n.want || ""); }).join(), (s.order || []).join()].join("|");
+      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + n.nick + (n.nodraw ? "x" : "") + (n.look ? "+" : ""); }).join(), (s.order || []).join(), s.crew && s.crew.ends].join("|");
+      if (s.phase === "lobby") autoStart(s);
+      if (key === lastKey && s.phase === "lobby") { hostPickTick(s); return; }
       if (key === lastKey) { var bar = root.querySelector(".timer i"), t = root.querySelector("#tleft");
         if (s.phase === "live" && t) t.textContent = mmss(tl);
         else if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }
@@ -955,7 +1008,7 @@
         var names = (s.names || []).map(function (n) {
           return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '">'+
             (n.look === "guest" ? GUEST_FACE : window.MBZA && n.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, n.look) + "</span>"
-                         : '<span class="av" style="background:' + avColour(n.nick) + '"></span>') +
+                         : '<span class="av g-q" aria-label="still picking">?</span>') +
             '<span' + (n.gold ? ' class="g-gold"' : "") + ">" + esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</span>" +
             (n.look === "guest" ? '<span class="g-pin">Guest</span>' : "") + (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
@@ -965,10 +1018,7 @@
           '<p class="g-big">and type the code</p>' +
           // Two halves with a gap made by CSS, so copying the code gives 6 digits with no space
           '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '"><span>' + esc(s.code.slice(0, 3)) + '</span><span class="g-half">' + esc(s.code.slice(3)) + "</span></p>" +
-          ((s.names || []).some(function (n) { return n.want; }) ? '<div class="gcard"><p class="g-lbl">Names to check</p><ul class="g-who-list g-okl">' +
-            s.names.filter(function (n) { return n.want; }).map(function (n) {
-              return '<li><span><b>' + esc(n.want) + '</b> <span class="gm g-small">(for now ' + esc(n.nick) + ')</span></span>' +
-                '<button type="button" class="g-chip" data-okname="' + esc(n.pid) + '">OK</button><button type="button" class="g-chip" data-noname="' + esc(n.pid) + '">Keep ' + esc(n.nick) + "</button></li>"; }).join("") + "</ul></div>" : "") +
+          hostPick(s) +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
@@ -986,8 +1036,9 @@
           var done = function () { msg.textContent = "Join link copied: " + link; };
           (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(done, function () { msg.textContent = "Copy this join link: " + link; });
         };
-        root.querySelectorAll("[data-okname],[data-noname]").forEach(function (b) { b.onclick = function () {
-          b.disabled = true; act("/game/okname", { pid: b.getAttribute("data-okname") || b.getAttribute("data-noname"), ok: b.hasAttribute("data-okname") }); }; });
+        var addt = document.getElementById("addtime");
+        if (addt) addt.onclick = function () { addt.disabled = true; act("/game/picktime", { add: 30 }).then(function () { refresh(onState); }); };
+        hostPickTick(s);
         var jm = document.getElementById("joinme");
         if (jm) jm.onclick = function () { jm.disabled = true; act("/game/join").then(function () { lastKey = ""; refresh(onState); }); };
         document.getElementById("go").onclick = function () { (solo ? act("/game/join") : Promise.resolve({ _status: 200 })).then(function (j) { return j._status === 200 ? act("/game/next") : j; }).then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };

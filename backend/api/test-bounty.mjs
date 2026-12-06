@@ -30,6 +30,8 @@ const buy = async (who, code, item) => { const s = await call(who, "/game/state"
 let r = await call("T", "/game/create", { mode: "bounty", questions: Q, settings: { minutes: 5, board: true } });
 assert.equal(r.status, 200); const code = r.code;
 for (let i = 0; i < 3; i++) await call("S" + i, "/game/join", { code });
+// Pupils get random names, so look each one up
+const NK = {}; for (const w of ["S0", "S1", "S2"]) NK[w] = (await call(w, "/game/state", { code: code })).me.nick;
 let st = await call("S0", "/game/state", { code });
 assert.equal(st.mode, "bounty"); assert.equal(st.phase, "lobby");
 await call("T", "/game/next", { code });
@@ -56,20 +58,20 @@ st = await call("S0", "/game/state", { code }); assert.equal(st.me.coins, 50); a
 for (let i = 0; i < 4; i++) await answer("S1", code);   // 10+10+20+10 = 50
 st = await call("S1", "/game/state", { code }); assert.equal(st.me.coins, 50);
 await answer("S0", code);   // S0 pulls ahead (+20 doubled)
-st = await call("S1", "/game/state", { code }); assert.equal(st.me.rival, "Pixel Fox 20");
-r = await buy("S1", code, 2); assert.equal(r.status, 200); assert.equal(r.froze, "Pixel Fox 20");
+st = await call("S1", "/game/state", { code }); assert.equal(st.me.rival, NK.S0);
+r = await buy("S1", code, 2); assert.equal(r.status, 200); assert.equal(r.froze, NK.S0);
 assert.equal((await answer("S0", code)).error, "frozen");
 st = await call("S0", "/game/state", { code }); assert.equal(st.me.frozenUntil, now + 10000);
 let host = await call("T", "/game/state", { code });
-assert.equal(host.feed[0].from, "Pixel Fox 21"); assert.equal(host.feed[0].to, "Pixel Fox 20");
-assert.ok(host.top.find((t) => t.nick === "Pixel Fox 20").frozen);
+assert.equal(host.feed[0].from, NK.S1); assert.equal(host.feed[0].to, NK.S0);
+assert.ok(host.top.find((t) => t.nick === NK.S0).frozen);
 // Can't freeze them again straight after (they're safe for a while)
 for (let i = 0; i < 4; i++) await answer("S2", code);
 st = await call("S2", "/game/state", { code });
 now += 11000;
 assert.equal((await answer("S0", code)).status, 200, "thawed after 10 seconds");
 st = await call("S2", "/game/state", { code });
-assert.equal(st.me.rival, "Pixel Fox 20"); assert.ok(st.me.rivalSafe);
+assert.equal(st.me.rival, NK.S0); assert.ok(st.me.rivalSafe);
 assert.equal((await buy("S2", code, 2)).error, "rival_safe");
 now += 20000;
 assert.equal((await buy("S2", code, 2)).status, 200);
