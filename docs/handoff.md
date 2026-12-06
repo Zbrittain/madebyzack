@@ -21,6 +21,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - Question bank: Zack generates extra questions in ChatGPT/Claude using exam-bank/question-writer-instructions.md plus existing-<subtopic>.json files; uploads batch JSON, which gets checked and added. Done: 1.1.1 batch1 (28), 2.4.1 batch1 (28). Real OCR papers: link, don't copy (copyright).
 - Analytics (2026-12-03): Cloudflare Web Analytics, cookie-free, no banner.
 - Live quiz games: Bug Hunt (own-pace "bounty" has Freeze attack), Pixel Pictures (kids' favourite), Server Tycoon, Cloud Climb, Data Fishing; teacher-led or own-pace; each mode has its own look.
+- Pin Point (2026-12-06): no-questions Street View "where in the world?" game, mode "geo". Needs GitHub variable GOOGLE_MAPS_KEY. See the Pin Point section.
 - Games should feel like one family (2026-12-02: consistent look, "not like miniclip"). Host topic picker has no dropdowns.
 - Standing order (2026-11-29): after each batch, review pages for mistakes; focus on exam questions, hints, mark schemes. See Standing work orders.
 - Navigation (PR #58): one NAV list in build.py drives header, phone Menu, footer and home cards.
@@ -115,6 +116,15 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Deploy: backend/aws-setup.yaml (one-time), repo variable AWS_ROLE_ARN, .github/workflows/deploy-api.yml.
 - 2026-12-04 (Zack, GDPR): student sign-in switched OFF with one switch, content/auth.json "student_sign_in": false (STUDENT_SIGNIN in build.py, window.MBZ_SIGNIN in JS). No Sign in button; students signed out on their device; games guest-only. Teachers still sign in at /account/?teacher (host games, Report, Present). Set true to bring it back.
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
+
+## Pin Point
+
+- 2026-12-06: Zack's own GeoGuessr-style game (own name and look, no quiz questions). Server backend/api/geo.mjs (tests test-geo.mjs), client assets/pinpoint.js, CSS pp-* at the end of game.css, theme "geo". Kind "party" in the host picker.
+- Teacher picks a map (The world, Europe, UK and Ireland, USA, Big cities), rounds (1 to 20), seconds per round (10 to 600, or 0 = no limit), Allow moving, Show top scores. Round ends when time is up or everyone has pinned; the teacher presses Next after each reveal. "Different place" swaps a bad spot (3 spares).
+- Random places: the TEACHER's browser finds them when the game is made (StreetViewService, official Google imagery only, boxes per map in pinpoint.js MAPS) and names them with the Geocoder; the server only sends pupils the Street View id until the reveal. Points: 5000 x e^(-km / map km), km per map in geo.mjs MAPS.
+- Google key: browser key in GitHub variable GOOGLE_MAPS_KEY (build.py puts it in MBZ_GAME.mapsKey). Needs Maps JavaScript API + Geocoding API, restricted to madebyzack.co.uk. Without it the game card shows "Not switched on yet".
+- Cost: Google bills per Street View viewer made, not per place, so each browser makes ONE viewer and ONE map and reuses them (keep it that way). About 30 loads a class game; free allowance is 5,000 Street View + 10,000 map loads a month. AWS: same polling as other games, pennies.
+- Can't be fully checked from cloud sessions (Google blocked); tested with a pretend Google Maps in Playwright.
 
 ## Pixel Pictures
 
