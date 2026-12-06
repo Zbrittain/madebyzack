@@ -30,6 +30,10 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 2026-12-03: Cloudflare Web Analytics (free, no cookies, students under 18). Live since PR #131: public site token is the default in build.py (CF_TOKEN). GitHub variable CF_ANALYTICS_TOKEN can override it. Zack views stats in his Cloudflare dashboard. No time on page.
 
+## SEO (search engines)
+
+- 2026-12-06: site not yet showing in web search. build.py now writes robots.txt + sitemap.xml (write_seo_files; SITEMAP filled by write()), canonical + Open Graph tags on every page (page(): full_title for the search title, index=False for noindex). Topic titles "code name · OCR GCSE Computer Science". Noindex: search, account, character, reports, 404, old redirect pages. Logo shrunk: icon-64.png (favicon + header, was the 500 KB icon.png), icon-180 (apple), icon-512 (link previews). Zack still to add the site to Google Search Console and submit the sitemap.
+
 ## Anti-copy mist
 
 - 2026-11-30: calm blur "mist" (card "The questions are resting", Carry on button) in assets/site.js + site.css. Elements with `data-mist`: every page's Exam practice section and the Bug Hunt student screen (not the host screen). Triggers: right-click/copy inside, page losing focus/tab hidden. Can't stop phone photos.

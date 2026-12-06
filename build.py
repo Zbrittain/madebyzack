@@ -387,7 +387,7 @@ def old_url(key):
 def redirect(path, target, title):
     write(path, f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>{e(title)} · MadeByZack</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{target}">
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{target.split('#')[0]}">
 <meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace({json.dumps(target)})</script></head>
 <body><p>This has moved to <a href="{target}">{e(title)}</a>.</p></body></html>""")
@@ -511,8 +511,21 @@ if HAS_GAMES:
     NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: guide a data packet with arrows, Python or OCR Reference Language."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
-def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
-    """crumbs: [(name, link)], the last one is this page (link None)."""
+def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
+    """crumbs: [(name, link)], the last one is this page (link None).
+    full_title: the whole <title> for search results (default "title · MadeByZack").
+    index=False keeps the page out of Google and the sitemap."""
+    doc_title = full_title or f"{title} · MadeByZack"
+    desc = desc or DEFAULT_DESC
+    seo = (f'\n<link rel="canonical" href="{SITE}__PATH__">'
+           f'\n<meta property="og:type" content="website"><meta property="og:site_name" content="MadeByZack">'
+           f'\n<meta property="og:title" content="{e(doc_title)}"><meta property="og:description" content="{e(desc)}">'
+           f'\n<meta property="og:url" content="{SITE}__PATH__"><meta property="og:image" content="{SITE}/assets/images/icon-512.png">'
+           f'\n<meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary">'
+           '\n<link rel="apple-touch-icon" href="/assets/images/icon-180.png">')
+    if not index:
+        seo += '\n<meta name="robots" content="noindex">'
+    head = seo + head
     crumb_html = ""
     if crumbs:
         parent = [u for n, u in crumbs if u][-1]
@@ -545,9 +558,9 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} · MadeByZack</title>
-<meta name="description" content="{e(desc or 'Computer Science for OCR GCSE (J277).')}">
-<link rel="icon" href="/assets/images/icon.png">
+<title>{e(doc_title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="icon" href="/assets/images/icon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -558,7 +571,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls=""):
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="inner topbar">
-  <a class="brand" href="/"><img src="/assets/images/icon.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
+  <a class="brand" href="/"><img src="/assets/images/icon-64.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
   <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
@@ -625,9 +638,27 @@ def code_blocks(text):
         return f'<div class="trace" data-trace><script type="application/json">{data}</script><pre class="code-ex numbered">{nums}</pre></div>'
     return re.sub(r'<pre class="code-ex"([^>]*)>(.*?)</pre>', one, text, flags=re.S)
 
+SITE = "https://madebyzack.co.uk"
+DEFAULT_DESC = "Free OCR GCSE Computer Science (J277) revision: visual notes, interactives, exam questions with mark schemes, and live quiz games for the classroom."
+SITEMAP = []   # pages Google should find, filled in by write()
+
+
+def write_seo_files():
+    """robots.txt and sitemap.xml, so search engines can find every page."""
+    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in sorted(SITEMAP))
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+
 def write(path, text):
     full = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    if "__PATH__" in text:   # page(): fill in this page's own address (canonical, og:url)
+        text = text.replace("__PATH__", "/" + path.lstrip("/"))
+        if 'name="robots" content="noindex"' not in text:
+            SITEMAP.append(path)
     with open(full, "w", encoding="utf-8") as f:
         f.write(no_arrow_chars(render_icons(try_blocks(code_blocks(text)))))
 
@@ -683,7 +714,7 @@ def build_search():
 <p class="muted small" id="search-status" aria-live="polite">Type a word to find topics, pages and key points.</p>
 <div class="tries" id="search-tries"><span class="muted small">Try:</span>{tries}</div>
 <ol class="results" id="search-results"></ol>"""
-    write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search"))
+    write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search", index=False, desc="Search MadeByZack."))
 
 def build_reports():
     """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
@@ -693,7 +724,7 @@ def build_reports():
 <div id="rpl"></div>
 <script src="/assets/reports-list.js?v={BUILD}" defer></script>'''
     write("/reports/", page("Reports", body, [("Home", "/"), ("Reports", None)], nav="account",
-                            head='\n<meta name="robots" content="noindex">', desc="Teacher only list of bug and idea reports."))
+                            index=False, desc="Teacher only list of bug and idea reports."))
 
 
 def rich(h):
@@ -742,6 +773,11 @@ def build_revise():
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
     write("/revise/", page("Exam builder", body, [("Home", "/"), ("Exam builder", None)], nav="revise",
                            desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
+
+HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
+    "@context": "https://schema.org", "@type": "WebSite", "name": "MadeByZack", "url": SITE + "/",
+    "description": "OCR GCSE Computer Science (J277) revision and classroom quiz games."}) + "</script>")
+
 
 def build_home():
     n_over = len(SUBS)
@@ -793,7 +829,8 @@ def build_home():
   <ol class="how">{how}</ol>
   <p class="hometip">{GEAR} Text too small, or the colours hard to read? Use the settings button at the top of every page.</p>
 </section>"""
-    write("/", page("Home", body, nav="home"))
+    write("/", page("Home", body, nav="home", full_title="MadeByZack: OCR GCSE Computer Science (J277) revision and quiz games",
+                     head=HOME_LD))
 
 def build_subtopic(i, t, st):
     code = st["code"]
@@ -854,7 +891,8 @@ def build_subtopic(i, t, st):
 {exam}</div>
 <nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
     write(sub_url(code), page(f'{code} {PLAIN[code]}', body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/#{t["id"]}'), (code, None)],
-                              desc=f'{code} {st["name"]}: {st.get("summary", "")}'))
+                              full_title=f'{code} {PLAIN[code]} · OCR GCSE Computer Science',
+                              desc=f'{code} {st["name"]}: {st.get("summary", "")} OCR GCSE Computer Science (J277) notes, interactives and exam questions with mark schemes.'))
 
 
 def sub_card(t, st):
@@ -878,7 +916,8 @@ def build_course():
 <p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
 {"".join(parts)}"""
-    write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("GCSE", None)]))
+    write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("GCSE", None)], full_title="OCR GCSE Computer Science (J277): every topic · MadeByZack",
+                          desc="Every OCR GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
 GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/>'
@@ -942,7 +981,7 @@ def build_account():
   </div>
 </section>
 </div>"""
-    write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account",
+    write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account", index=False,
                             desc="Sign in to MadeByZack. No name or email is kept."))
 
 
@@ -961,7 +1000,7 @@ def build_character():
     head = f'\n<link rel="stylesheet" href="/assets/character.css?v={BUILD}">'
     body = f"""<div id="cc" class="cc"><p>Loading your character...</p></div>
 <script>window.MBZ_CAT={cat}</script><script src="/assets/character.js?v={BUILD}" defer></script>"""
-    write("/character/", page("Your character", body, [("Home", "/"), ("Your character", None)], nav="account", head=head, main_cls="playwide",
+    write("/character/", page("Your character", body, [("Home", "/"), ("Your character", None)], nav="account", head=head, main_cls="playwide", index=False,
                               desc="Make your pixel character, earn Brittcoins and collect badges."))
 
 
@@ -1120,7 +1159,8 @@ def main():
     build_search()
     build_games()
     build_codebot()
-    write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>'))
+    write_seo_files()
+    write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
 
 if __name__ == "__main__":
