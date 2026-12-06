@@ -1144,19 +1144,21 @@
     });
   }
 
-  // A way out that always works (Zack, 2026-12-06: got stuck in a Pin Point game). Sits under the game, outside
+  // A way out that always works (Zack, 2026-12-06: got stuck in a Pin Point game). Sits above the game, outside
   // the part that is redrawn every second, and shows whenever a game is open. Click twice: a host ends the game
   // for everyone; a pupil just leaves. Either way the saved game is forgotten and the page starts fresh.
   (function () {
     var bar = document.createElement("div");
     bar.className = "g-escape"; bar.hidden = true;
-    bar.innerHTML = '<button type="button" class="g-escbtn"></button>';
-    root.parentNode.insertBefore(bar, root.nextSibling);
-    var btn = bar.firstChild, sure = false, label = ROLE === "host" ? "End this game and go back" : "Leave this game";
-    function reset() { sure = false; btn.textContent = label; }
+    bar.innerHTML = '<button type="button" class="backbtn g-escbtn"></button><span class="g-escnote"></span>';
+    root.parentNode.insertBefore(bar, root);   // above the game, like the site's Back button
+    var btn = bar.firstChild, note = bar.lastChild, sure = false;
+    var arrow = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+    var label = ROLE === "host" ? "Back to the game menu" : "Leave this game";
+    function reset() { sure = false; btn.innerHTML = arrow + "<span>" + label + "</span>"; note.textContent = ROLE === "host" ? "This ends the game for everyone." : ""; }
     reset();
     btn.onclick = function () {
-      if (!sure) { sure = true; btn.textContent = ROLE === "host" ? "Click again: ends it for everyone" : "Click again to leave"; setTimeout(reset, 4000); return; }
+      if (!sure) { sure = true; btn.innerHTML = arrow + "<span>" + (ROLE === "host" ? "Click again to end the game" : "Click again to leave") + "</span>"; setTimeout(reset, 4000); return; }
       var c = poll.code;
       put(ROLE === "host" ? "mbz-hosting" : "mbz-game", null); stopPolling();
       var done = function () { location.href = location.pathname; };
