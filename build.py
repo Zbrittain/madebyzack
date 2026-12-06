@@ -341,15 +341,21 @@ def q_items(qs, start=1):
             word, what = CMD[cw]
             tip = marks_tip(cw, q["marks"])
             how = f'<p class="cwtip"><b>{word}</b> means {what}</p>' + (f'<p class="cwtip">{tip}</p>' if tip else "")
-        def panel(kind, label, body):
-            return f'<details class="eq-hint eq-{kind}"><summary>{label}</summary><div class="hintb">{body}</div></details>' if body else ""
+        # A fixed row of help buttons, with the boxes they open underneath, so the buttons never move (site.js eqHelp)
+        btns, boxes = [], []
+        def panel(kind, label, body, cls=None):
+            if not body:
+                return
+            btns.append(f'<button type="button" class="eq-b eq-b-{kind}" data-p="{kind}" aria-expanded="false">{label}</button>')
+            boxes.append(f'<div class="{cls or "eq-hint eq-" + kind}" data-p="{kind}" hidden>{body}</div>')
         start = sentence_starter(q, cw)
-        hint = (panel("tech", "Exam technique", how)
-                + panel("clue", "Hint", f'<p>{q["hint"]}</p>' if q.get("hint") else "")
-                + panel("start", "Sentence starter", f'<p class="starter">{start}</p>' if start else ""))
+        panel("tech", "Exam technique", f'<div class="hintb">{how}</div>' if how else "")
+        panel("clue", "Hint", f'<div class="hintb"><p>{q["hint"]}</p></div>' if q.get("hint") else "")
+        panel("start", "Sentence starter", f'<div class="hintb"><p class="starter">{start}</p></div>' if start else "")
+        panel("ms", "Mark scheme", f'<ul>{ms}</ul>{acc}{rej}' + ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static') + guide, "eq-ms")
         out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}</span><span class="eq-m">[{mk}]</span></div>
 <div class="eq-q">{q["q"].replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}</div>
-<div class="eq-acts">{hint}<details class="eq-ms"><summary>Mark scheme</summary><ul>{ms}</ul>{acc}{rej}{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div></div>''')
+<div class="eq-acts"><div class="eq-btns">{"".join(btns)}</div>{"".join(boxes)}</div></div>''')
     return "".join(out)
 
 def exam_practice(groups):
