@@ -525,6 +525,10 @@ main.playwide{max-width:1200px}
 .game .g-code{position:relative;display:flex;gap:8px;justify-content:center}
 .game .g-cbox{width:clamp(40px,11vw,56px);height:clamp(52px,14vw,70px);border:3px solid var(--g-line);border-radius:12px;background:var(--g-bg);display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;color:var(--g-fg)}
 .game .g-cbox.on{border-color:var(--g-hi)}
+/* Host PIN screen: 8 boxes, a bit smaller so they fit on one line (2026-12-06) */
+.game .g-pincard{width:min(100%,520px)}
+.game .g-pincard .g-code{gap:6px}
+.game .g-pincard .g-cbox{width:clamp(30px,9vw,50px);height:clamp(44px,12vw,62px)}
 .game .g-code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text;border:0}
 .game .g-joinbtn{width:100%;font-size:1.15rem;padding:14px}
 .game #joinmsg{margin:0;min-height:1.2em}

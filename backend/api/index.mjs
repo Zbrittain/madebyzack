@@ -26,7 +26,7 @@
 // The record is built to grow: later fields such as xp, items (pets, clothes,
 // accessories) and avatar sit on the same record. They hold no personal data.
 import crypto from "node:crypto";
-import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
+import { gameRoute, GameProblem, strokeKey, GUEST_PLAY, makeHostPass, pinMatches } from "./games.mjs";
 import * as R from "./rewards.mjs";
 import { reportRoute, ReportProblem } from "./reports.mjs";
 
@@ -217,6 +217,11 @@ export function makeHandler(deps) {
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");
         const nick = newNick();
         return reply(200, { token: makeSession(keys, `guest:${crypto.randomBytes(9).toString("base64url")}:${nick}`), nick });
+      }
+      if (path === "/game/hostpin" && method === "POST" && deps.games) {   // host PIN screen, see games.mjs
+        if (!process.env.HOST_PIN) return reply(200, { pass: "" });   // no PIN set up: nothing to check
+        if (!pinMatches(body.pin)) { await new Promise((ok) => setTimeout(ok, 1500)); throw new Problem(403, "bad_pin"); }
+        return reply(200, { pass: makeHostPass(keys) });
       }
       if (path.startsWith("/reports/") && method === "POST" && deps.reports) {   // teacher bug and idea reports, see reports.mjs
         const user = await deps.db.get(readSession(keys, auth));
