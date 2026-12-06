@@ -281,24 +281,33 @@
     function joinScreen(msg) {
       stopPolling(); game = null; theme(null); lastKey = "";   // so a second game's lobby always shows, even with the same name
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
-      draw('<div class="spread"><h1>Play</h1>' + (signedIn ? '<span class="pill">' + esc(user.nick) + "</span>" : "") + "</div>" +
-        '<p class="gm">Join your class\'s game with the code on the board: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb, Data Fishing or Pin Point.</p>' +
-        (API ? (true
-          ? (signedIn ? "" : '<p class="gcard gm g-small">No need to sign in: you\'ll play as a guest with a name you make.' + (window.MBZ_SIGNIN === false ? "" : ' <a href="/account/">Sign in</a> if you want to earn Brittcoins and badges.') + "</p>") + '<form class="gcard" id="joinform" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">' +
-            '<label for="code" class="g-big">Type the code on the board</label>' +
-            '<input id="code" class="codein tabnum" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{6}" required aria-describedby="joinmsg">' +
-            '<button class="gbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p></form>"
-          : '<div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">Sign in to join your class</p>' +
-            '<p class="gm">Use your school account. Nobody sees your real name, only your nickname.</p><a class="gbtn" href="/account/">Sign in</a></div>')
+      // Play screen (Zack, 2026-12-06, idea 1): one big code box in the middle, Host button under it, practice below.
+      // The six boxes are drawn from one real input laid over them, so typing, pasting and phones all just work.
+      var boxes = ""; for (var bi = 0; bi < 6; bi++) boxes += '<span class="g-cbox"></span>';
+      var pad = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 11h.01"/></svg>';
+      var board = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
+      draw('<div class="g-play">' +
+        (API ? '<form class="gcard g-joincard" id="joinform">' +
+            '<div class="g-joinico">' + pad + "</div>" +
+            '<label for="code" class="g-big">Type your game code</label>' +
+            '<div class="g-code">' + boxes + '<input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg"></div>' +
+            '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
+            '<div class="g-hostrow"><a class="gbtn g-ghost" href="/play/host/">' + board + "Teacher? Host a game</a></div></form>"
           : "") +
-        '<form class="gcard" id="practice" style="display:flex;flex-direction:column;gap:10px"><h2>Practise Bug Hunt on your own</h2>' +
+        '<details class="gcard g-practice"><summary>' + ICO.play + "Practise Bug Hunt on your own</summary>" +
+        '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
         '<p class="gm">Fight the bug on your own with 10 questions. Nothing is saved.</p>' +
         '<label for="ptopic">Topic</label><select id="ptopic" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"><option value="all">All topics</option>' + topics + "</select>" +
-        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form>");
+        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form></details></div>");
       var jf = document.getElementById("joinform");
       if (jf) {
         var inp = document.getElementById("code");
-        inp.addEventListener("input", function () { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); });
+        var cb = jf.querySelectorAll(".g-cbox");
+        function showCode() {
+          inp.value = inp.value.replace(/\D/g, "").slice(0, 6);
+          [].forEach.call(cb, function (x, i) { x.textContent = inp.value[i] || ""; x.classList.toggle("on", i === Math.min(inp.value.length, 5) && document.activeElement === inp); });
+        }
+        inp.addEventListener("input", showCode); inp.addEventListener("focus", showCode); inp.addEventListener("blur", showCode);
         jf.addEventListener("submit", function (ev) {
           ev.preventDefault();
           var code = inp.value;
@@ -322,7 +331,7 @@
         inp.focus();
         // A join link from the board (/play/?code=123456) fills the code in and goes straight on
         var fromLink = !urlCodeUsed && /^\d{6}$/.test(new URLSearchParams(location.search).get("code") || "");
-        if (fromLink) { urlCodeUsed = true; inp.value = new URLSearchParams(location.search).get("code"); history.replaceState(null, "", location.pathname); jf.requestSubmit(); }
+        if (fromLink) { urlCodeUsed = true; inp.value = new URLSearchParams(location.search).get("code"); showCode(); history.replaceState(null, "", location.pathname); jf.requestSubmit(); }
       }
       document.getElementById("practice").addEventListener("submit", function (ev) {
         ev.preventDefault();
