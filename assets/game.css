@@ -438,7 +438,8 @@ main.playwide{max-width:1200px}
 .game .pp-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--g-muted);margin:0;pointer-events:none}
 .game .pp-loading[hidden]{display:none}
 /* The pin map: small in the corner, bigger while the mouse is over it (or with Bigger map) */
-.game .pp-mapbox{position:absolute;right:12px;bottom:12px;z-index:2;width:min(300px,42%);display:flex;flex-direction:column;gap:6px;transition:width .25s ease}
+.game .pp-mapbox{position:absolute;right:12px;bottom:12px;z-index:2;width:min(300px,42%);max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:6px;transition:width .25s ease}
+.game .pp-mapbox .pp-map{flex:0 1 auto;min-height:110px}
 .game .pp-map{height:200px;border-radius:12px;overflow:hidden;border:3px solid var(--g-hi);box-shadow:0 8px 24px rgba(0,0,0,.45);transition:height .25s ease;opacity:.85}
 .game .pp-mapbox:hover,.game .pp-mapbox:focus-within,.game .pp-stage.pp-bigmap .pp-mapbox{width:min(640px,70%)}
 .game .pp-mapbox:hover .pp-map,.game .pp-mapbox:focus-within .pp-map,.game .pp-stage.pp-bigmap .pp-map{height:min(440px,52vh);opacity:1}
@@ -504,3 +505,14 @@ main.playwide{max-width:1200px}
 .game .g-youface svg,.game .g-youface .av{width:100%;height:100%;display:block}
 .game .g-who.g-me{background:var(--g-hi);color:var(--g-hi-ink);border-radius:10px;padding:2px 8px 2px 2px}
 .game .g-youchip{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:0 7px}
+.game .pp-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;max-width:calc(100% - 200px);
+  padding:10px 18px;border-radius:999px;background:var(--g-hi);color:var(--g-hi-ink);font-size:clamp(1rem,2vw,1.25rem);box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
+.game .pp-hint[hidden]{display:none}
+.game .pp-hint-lbl{display:inline-flex;align-items:center;gap:4px;font-weight:700;text-transform:uppercase;font-size:.75em;letter-spacing:.06em;padding-right:10px;border-right:2px solid currentColor}
+.game .pp-hint .ico{width:1.1em;height:1.1em}
+.game .pp-hint-pop{animation:pp-pop .5s ease-out}
+@keyframes pp-pop{0%{transform:translateX(-50%) scale(.6);opacity:0}70%{transform:translateX(-50%) scale(1.08);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.game .pp-hint-pop{animation:none}}
+@media (max-width:560px){.game .pp-hint{max-width:calc(100% - 24px);top:60px}}
+.game .pp-hintgiven{display:flex;align-items:center;gap:6px;margin:0}
+.game .pp-hintgiven .ico{width:1.1em;height:1.1em;color:var(--g-hi)}
