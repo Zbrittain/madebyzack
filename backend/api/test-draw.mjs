@@ -142,21 +142,23 @@ console.log("Draw the term tests passed");
 {
   const r2 = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5 } }); const c2 = r2.code;
   for (let i = 0; i < 3; i++) await call("S" + i, "/game/join", { code: c2 });
+  // Pupils get random names, so look each one up
+  const NK = {}; for (const w of ["S0", "S1", "S2"]) NK[w] = (await call(w, "/game/state", { code: c2 })).me.nick;
   assert.equal((await call("S0", "/game/nodraw", { code: c2, on: true })).status, 200);
   let h = await call("T", "/game/state", { code: c2 });
-  const s1 = h.names.find((n) => n.nick === "Pixel Fox 21").pid;
-  assert.equal(h.names.find((n) => n.nick === "Pixel Fox 20").nodraw, true);
+  const s1 = h.names.find((n) => n.nick === NK.S1).pid;
+  assert.equal(h.names.find((n) => n.nick === NK.S0).nodraw, true);
   await call("T", "/game/nodraw", { code: c2, pid: s1, on: true });
-  await call("T", "/game/nodraw", { code: c2, pid: h.names.find((n) => n.nick === "Pixel Fox 22").pid, on: true });
+  await call("T", "/game/nodraw", { code: c2, pid: h.names.find((n) => n.nick === NK.S2).pid, on: true });
   assert.equal((await call("T", "/game/next", { code: c2 })).error, "no_drawers");
-  await call("T", "/game/nodraw", { code: c2, pid: h.names.find((n) => n.nick === "Pixel Fox 22").pid, on: false });
+  await call("T", "/game/nodraw", { code: c2, pid: h.names.find((n) => n.nick === NK.S2).pid, on: false });
   for (let round = 0; round < 3; round++) {
     if (round === 0) await call("T", "/game/next", { code: c2 }); else { await call("T", "/game/next", { code: c2 }); await call("T", "/game/next", { code: c2 }); }
     h = await call("T", "/game/state", { code: c2 });
-    assert.equal(h.drawer.nick, "Pixel Fox 22", "only the willing pupil draws");
+    assert.equal(h.drawer.nick, NK.S2, "only the willing pupil draws");
   }
-  assert.equal(h.names.find((n) => n.nick === "Pixel Fox 22").drew, 3);
-  assert.equal(h.names.find((n) => n.nick === "Pixel Fox 20").drew, 0);
+  assert.equal(h.names.find((n) => n.nick === NK.S2).drew, 3);
+  assert.equal(h.names.find((n) => n.nick === NK.S0).drew, 0);
   console.log("Choosing drawers tests passed");
 }
 // The teacher sees and changes who draws next

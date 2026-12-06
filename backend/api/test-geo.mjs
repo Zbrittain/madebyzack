@@ -47,6 +47,8 @@ let r = await call("T", "/game/create", { mode: "geo", places: P, settings: { ro
 assert.equal(r.status, 200);
 const code = r.code;
 for (let i = 0; i < 3; i++) assert.equal((await call("S" + i, "/game/join", { code })).status, 200);
+// Pupils get random names, so look each one up
+const NK = {}; for (const w of ["S0", "S1", "S2"]) NK[w] = (await call(w, "/game/state", { code: code })).me.nick;
 
 let st = await call("S0", "/game/state", { code });
 assert.equal(st.mode, "geo"); assert.equal(st.phase, "lobby"); assert.equal(st.settings.theme, "geo"); assert.equal(st.rounds, 2);
@@ -76,7 +78,7 @@ now += 60000;
 st = await call("S2", "/game/state", { code });
 assert.equal(st.phase, "reveal");
 assert.equal(st.place.name, "London, UK"); assert.equal(st.place.lat, 51.5074);
-assert.equal(st.pins.length, 2); assert.equal(st.pins[0].nick, "Pixel Fox 20"); assert.ok(st.pins[0].pts > 4900);
+assert.equal(st.pins.length, 2); assert.equal(st.pins[0].nick, NK.S0); assert.ok(st.pins[0].pts > 4900);
 assert.equal(st.mine.pts, 0); assert.equal(st.mine.km, null);
 st = await call("S1", "/game/state", { code });
 assert.ok(st.mine.km > 300 && st.mine.km < 400); assert.ok(st.top.length >= 2, "top scores shown with the board on");
@@ -100,7 +102,7 @@ assert.equal(st.phase, "done");
 assert.equal(st.places.length, 2); assert.equal(st.places[1].name, "New York, USA");
 assert.ok(st.me.points > 9000); assert.equal(st.me.place, 1);
 host = await call("T", "/game/state", { code });
-assert.equal(host.top.length, 3); assert.equal(host.top[0].nick, "Pixel Fox 20");
+assert.equal(host.top.length, 3); assert.equal(host.top[0].nick, NK.S0);
 
 // The teacher plays along: they join, guess like a pupil, and don't see live pins
 r = await call("T", "/game/create", { mode: "geo", places: P, settings: { rounds: 1, secs: 60 } });

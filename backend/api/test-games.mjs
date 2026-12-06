@@ -30,7 +30,8 @@ const code = r.code;
 // Students join; bad codes are refused
 r = await call("S0", "/game/join", { code: "12" }); assert.equal(r.status, 400);
 r = await call("S0", "/game/join", { code: code === "999999" ? "999998" : "999999" }); assert.equal(r.status, 404);
-for (let i = 0; i < 4; i++) { r = await call("S" + i, "/game/join", { code }); assert.equal(r.status, 200); }
+const pids = [];
+for (let i = 0; i < 4; i++) { r = await call("S" + i, "/game/join", { code }); assert.equal(r.status, 200); pids.push(r.pid); }
 r = await call("S0", "/game/join", { code }); assert.equal(r.status, 200);   // joining twice is fine
 let st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "lobby"); assert.equal(st.players, 4); assert.equal(st.names.length, 4); assert.equal(st.settings.theme, "circuit");
@@ -38,7 +39,7 @@ assert.ok(!JSON.stringify(st).includes('"S1"'), "no scrambled IDs shown to playe
 
 // Host removes one player, who can't rejoin
 const host = await call("T", "/game/state", { code });
-const kickPid = host.names.find((n) => n.nick === "Pixel Fox 23").pid;
+const kickPid = pids[3];
 r = await call("S0", "/game/kick", { code, pid: kickPid }); assert.equal(r.status, 403);
 r = await call("T", "/game/kick", { code, pid: kickPid }); assert.equal(r.status, 200);
 r = await call("S3", "/game/join", { code }); assert.equal(r.error, "removed");
@@ -169,37 +170,69 @@ console.log("All game API tests passed");
   assert.equal((await gcall("/game/create", { questions: Q(3) })).status, 403, "guests can't host");
   const made = await call("T", "/game/create", { questions: Q(3), settings: { pace: "self", minutes: 3 } });
   assert.equal((await gcall("/game/join", { code: made.code })).status, 200);
-  const gs = await call("T", "/game/state", { code: made.code }); assert.equal(gs.names[0].nick, gj.nick);
+  const gs = await call("T", "/game/state", { code: made.code }); assert.equal(gs.names.length, 1); assert.ok(gs.names[0].nick);
   const me = await handler({ requestContext: { http: { method: "GET" } }, rawPath: "/me", headers: { authorization: "Bearer " + gj.token } });
   assert.equal(me.statusCode, 401, "a guest token isn't a sign-in");
   console.log("Guest play tests passed");
 }
 
-// Names: built from the word lists; typed names only when the teacher allows, checked, then OK'd by the teacher
+// Names and characters: random names; one of each character per game; the pick timer; late joiners and starting fill the gaps
 {
-  const users2 = ["N1", "N2", "N3"]; users2.forEach((u) => users.set(u, { uid: u, nick: "Acct " + u }));
-  let g = await call("T", "/game/create", { questions: Q(3) });
-  let nm = await call("N1", "/game/names", { code: g.code });
-  assert.equal(nm.typed, false); assert.ok(nm.first.length >= 40 && nm.second.length >= 40);
-  assert.equal((await call("N1", "/game/join", { code: g.code, typed: "Sam" })).status, 403, "typed names off");
-  assert.equal((await call("N1", "/game/join", { code: g.code, name: [0, 1] })).status, 200);
-  assert.equal((await call("N2", "/game/join", { code: g.code, name: [0, 1] })).status, 200);
+  const users2 = ["N1", "N2", "N3", "N4"]; users2.forEach((u) => users.set(u, { uid: u, nick: "Acct " + u }));
+  const g = await call("T", "/game/create", { questions: Q(3), pickSecs: 45 });
+  const nm = await call("N1", "/game/names", { code: g.code });
+  assert.ok(nm.crew.length >= 60, "60 characters to pick from");
+  assert.equal(new Set(nm.crew.map((c) => JSON.stringify(c))).size, nm.crew.length, "every character is different");
   let s = await call("T", "/game/state", { code: g.code });
-  assert.deepEqual(s.names.map((n) => n.nick).sort(), ["Turbo Byte", "Turbo Byte 2"]);
-  g = await call("T", "/game/create", { questions: Q(3), typedNames: true });
-  assert.equal((await call("N1", "/game/names", { code: g.code })).typed, true);
-  assert.equal((await call("N1", "/game/join", { code: g.code, typed: "Sh1t head", name: [1, 2] })).error, "rude_name");
-  assert.equal((await call("N1", "/game/join", { code: g.code, typed: "Sam <b>", name: [1, 2] })).status, 200);
-  const me = await call("N1", "/game/state", { code: g.code });
-  assert.equal(me.me.nick, "Pixel Bit"); assert.equal(me.me.want, "Sam b");
-  s = await call("N2", "/game/state", { code: g.code });
-  assert.ok(!JSON.stringify(s).includes("Sam b"), "others don't see a typed name before the teacher OKs it");
+  assert.equal(s.crew.ends, 0, "the pick timer waits for the first pupil"); assert.equal(s.crew.secs, 45);
+  const j1 = await call("N1", "/game/join", { code: g.code, name: [0, 1], typed: "Sam" });
+  assert.equal(j1.status, 200);
+  await call("N2", "/game/join", { code: g.code }); await call("N3", "/game/join", { code: g.code });
   s = await call("T", "/game/state", { code: g.code });
-  const n1 = s.names.find((n) => n.want === "Sam b"); assert.ok(n1);
-  assert.equal((await call("N1", "/game/okname", { code: g.code, pid: n1.pid, ok: true })).status, 403);
-  await call("T", "/game/okname", { code: g.code, pid: n1.pid, ok: true });
-  s = await call("N2", "/game/state", { code: g.code });
-  assert.ok(s.names.some((n) => n.nick === "Sam b"));
-  assert.equal((await call("N1", "/game/state", { code: g.code })).me.want, undefined);
-  console.log("names ok");
+  const nicks = s.names.map((n) => n.nick);
+  assert.equal(new Set(nicks).size, 3, "names are all different"); assert.ok(nicks.every((n) => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(n)), "random two-word names");
+  assert.ok(!nicks.includes("Sam") && !nicks.includes("Acct N1"), "typed and account names aren't used");
+  assert.ok(s.crew.ends > Date.now() + 40000 && s.crew.ends <= Date.now() + 45000, "timer started at the first join");
+  assert.equal(s.crew.unpicked, 3); assert.ok(s.names.every((n) => !n.look));
+  // Picking: one of each
+  assert.equal((await call("N1", "/game/pick", { code: g.code, c: 5 })).status, 200);
+  assert.equal((await call("N2", "/game/pick", { code: g.code, c: 5 })).error, "taken");
+  assert.equal((await call("N2", "/game/pick", { code: g.code, c: 999 })).error, "bad_pick");
+  assert.equal((await call("N2", "/game/pick", { code: g.code, c: 6 })).status, 200);
+  let n2 = await call("N2", "/game/state", { code: g.code });
+  assert.equal(n2.crew.mine, 6); assert.deepEqual(n2.crew.taken.sort(), [5, 6]); assert.deepEqual(n2.me.look, nm.crew[6]);
+  // Changing your mind frees the old one
+  assert.equal((await call("N2", "/game/pick", { code: g.code, c: 7 })).status, 200);
+  assert.equal((await call("N3", "/game/pick", { code: g.code, c: 6 })).status, 200, "the old one is free again");
+  assert.equal((await call("N1", "/game/pick", { code: g.code, c: 6 })).error, "taken");
+  // Teacher adds time; only the teacher can
+  const before = (await call("T", "/game/state", { code: g.code })).crew.ends;
+  assert.equal((await call("N1", "/game/picktime", { code: g.code, add: 30 })).status, 403);
+  await call("T", "/game/picktime", { code: g.code, add: 30 });
+  assert.equal((await call("T", "/game/state", { code: g.code })).crew.ends, before + 30000);
+  // Removing a player frees their character
+  await call("N4", "/game/join", { code: g.code });
+  const p4 = (await call("N4", "/game/state", { code: g.code }));
+  await call("N4", "/game/pick", { code: g.code, c: 9 });
+  s = await call("T", "/game/state", { code: g.code });
+  await call("T", "/game/kick", { code: g.code, pid: s.names.find((n) => n.nick === p4.me.nick).pid });
+  assert.ok(!(await call("T", "/game/state", { code: g.code })).crew.taken.includes(9));
+  // Starting gives anyone without a character a free one (here everyone has one, so add someone who hasn't)
+  users.set("N5", { uid: "N5", nick: "Acct N5" }); await call("N5", "/game/join", { code: g.code });
+  await call("T", "/game/next", { code: g.code });
+  s = await call("T", "/game/state", { code: g.code });
+  assert.equal(s.phase, "question"); assert.equal(s.crew, undefined, "no pick info once playing");
+  assert.ok(s.names.every((n) => n.look && typeof n.look === "object"), "everyone has a character when the game starts");
+  const looks = s.names.map((n) => JSON.stringify(n.look)); assert.equal(new Set(looks).size, looks.length, "all different");
+  assert.equal((await call("N1", "/game/pick", { code: g.code, c: 20 })).error, "too_late");
+  // Joining late: a random free character straight away
+  users.set("N6", { uid: "N6", nick: "Acct N6" });
+  await call("N6", "/game/join", { code: g.code });
+  const late = await call("N6", "/game/state", { code: g.code });
+  assert.ok(late.me.look && !looks.includes(JSON.stringify(late.me.look)), "late joiner gets a free character");
+  // No timer: off when the teacher says so
+  const g2 = await call("T", "/game/create", { questions: Q(3), pickSecs: 0 });
+  await call("N1", "/game/join", { code: g2.code });
+  assert.equal((await call("T", "/game/state", { code: g2.code })).crew.ends, 0);
+  console.log("names and characters ok");
 }

@@ -479,3 +479,27 @@ main.playwide{max-width:1200px}
 .game .pp-maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .game .pp-mapchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:12px;padding:10px 14px;white-space:normal}
 .game .pp-mapchip[aria-pressed="true"]{background:var(--g-hi);color:var(--g-hi-ink);border-color:var(--g-hi)}.game .pp-mapchip[aria-pressed="true"] .gm{color:var(--g-hi-ink)}
+
+/* ---- Lobby: pick a character (one of each per game), and the You bar during games ---- */
+.game .g-pickhead{display:flex;align-items:center;gap:16px}
+.game .g-pickme{width:72px;height:104px;flex:none;border-radius:14px;background:#efe9f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.game .g-pickme svg{width:100%;height:100%;display:block}
+.game .g-q{font-weight:700;font-size:2rem;color:#6a3fb0;display:inline-flex;align-items:center;justify-content:center}
+.game .pl .av.g-q{font-size:1.1rem;background:#efe9f8;border-radius:10px;width:40px;height:40px}
+.game .g-picktime{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}
+.game .g-pickmsg{min-height:1.4em;margin:6px 0;color:var(--g-warn)}
+.game .g-crewgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.game .g-crew{position:relative;font:inherit;padding:6px 4px 2px;border-radius:14px;border:3px solid var(--g-line);background:#efe9f8;cursor:pointer;aspect-ratio:26/38;display:flex;align-items:center;justify-content:center}
+.game .g-crew svg{width:100%;height:100%;display:block}
+.game .g-crew:hover:not(:disabled){border-color:var(--g-hi)}
+.game .g-crew[aria-pressed="true"]{border-color:var(--g-hi);background:var(--g-hi)}
+.game .g-crew:disabled{cursor:not-allowed;background:#4a405e;border-color:transparent}
+.game .g-crew:disabled svg:not(.g-lock){filter:grayscale(1);opacity:.35}
+.game .g-crew .g-lock{position:absolute;inset:auto;width:34%;height:auto;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.game[data-g="calm"] .g-crew:disabled{background:#d5dbe2}
+.game[data-g="calm"] .g-crew .g-lock{color:#1f2a36;filter:none}
+.game .g-you{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--g-bg2);border:2px solid var(--g-hi);width:max-content;max-width:100%;font-size:1.05rem}
+.game .g-youface{width:44px;height:44px;border-radius:50%;background:#efe9f8;overflow:hidden;flex:none}
+.game .g-youface svg,.game .g-youface .av{width:100%;height:100%;display:block}
+.game .g-who.g-me{background:var(--g-hi);color:var(--g-hi-ink);border-radius:10px;padding:2px 8px 2px 2px}
+.game .g-youchip{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:0 7px}

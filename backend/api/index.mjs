@@ -352,6 +352,29 @@ function dynamoGames(doc, C) {
           ExpressionAttributeNames: { "#p": "pos" }, ExpressionAttributeValues: { ":p": pos } }));
       } catch (e) { if (!isCondFail(e)) throw e; }
     },
+    // Lobby characters (crew.mjs): one item per character held, "c#<number>", so two pupils can't take the same one
+    claim: async (code, c, pid, expires) => {
+      try {
+        await doc.send(new C.PutCommand({ TableName, Item: { pk: "g#" + code, sk: "c#" + c, owner: pid, expires },
+          ConditionExpression: "attribute_not_exists(sk) OR #o = :o", ExpressionAttributeNames: { "#o": "owner" }, ExpressionAttributeValues: { ":o": pid } }));
+        return true;
+      } catch (e) { if (isCondFail(e)) return false; throw e; }
+    },
+    release: async (code, c, pid) => {
+      try {
+        await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "g#" + code, sk: "c#" + c },
+          ConditionExpression: "#o = :o", ExpressionAttributeNames: { "#o": "owner" }, ExpressionAttributeValues: { ":o": pid } }));
+      } catch (e) { if (!isCondFail(e)) throw e; }
+    },
+    claims: async (code) => {
+      const out = {}; let start;
+      do {
+        const r = await doc.send(new C.QueryCommand({ TableName, KeyConditionExpression: "pk = :pk AND begins_with(sk, :c)",
+          ExpressionAttributeValues: { ":pk": "g#" + code, ":c": "c#" }, ExclusiveStartKey: start, ConsistentRead: true }));
+        r.Items.forEach((x) => { out[x.sk.slice(2)] = x.owner; }); start = r.LastEvaluatedKey;
+      } while (start);
+      return out;
+    },
     // Pixel Pictures: each piece of drawing is its own small item, so each check only reads the new pieces
     addStroke: async (code, r, seq, d, expires) => {
       try {

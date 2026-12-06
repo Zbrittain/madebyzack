@@ -1,0 +1,36 @@
+// The game characters pupils pick from in a game lobby (like Blooket): one of each per game, so
+// everyone can tell who is who. Each is a ready-made pixel character drawn by assets/avatar.js.
+// Only free and bought items are used, never badge-only or teacher-only ones.
+// The order matters: a character's number is stored on the player, so add new ones at the end.
+
+const SKINS = 8, EYES = ["bright", "round", "happy", "calm"], MOUTHS = ["smile", "big", "smile", "calm", "oh"];
+const TOPS = ["hoodie", "tee_coral", "jumper", "stripy", "polo", "hoodie_purple", "jacket", "tee_mustard", "rugby", "jumper_green", "shirt", "hoodie_red"];
+const BOTTOMS = ["trousers", "jeans", "joggers", "shorts", "cargo", "skirt"];
+
+// [hat or "", hair style, hair colour (0-7), gadget or "", glasses or ""]
+const HEADS = [
+  ["wizard_purple", "long", 5, "", ""], ["wizard_teal", "short", 0, "", "round"], ["chef", "curly", 1, "tache", ""],
+  ["cowboy", "short", 3, "", ""], ["cowboy_navy", "long", 4, "scarf", ""], ["viking", "braids", 3, "", ""],
+  ["propeller", "spiky", 6, "", ""], ["propeller_teal", "curly", 0, "", "square"], ["crown", "long", 4, "", ""],
+  ["crown_teal", "short", 1, "bowtie", ""], ["party", "curly", 0, "", ""], ["party_sky", "short", 7, "", ""],
+  ["party_green", "bun", 0, "", "round"], ["cone", "spiky", 0, "", ""], ["grad", "long", 1, "", "square"],
+  ["beret", "long", 0, "", ""], ["beret_navy", "short", 4, "tache", ""], ["beret_mustard", "curly", 1, "", ""],
+  ["bucket", "short", 3, "shades", ""], ["bucket_green", "long", 6, "", ""], ["beanie", "long", 4, "", ""],
+  ["beanie_navy", "short", 0, "phones", ""], ["beanie_mustard", "curly", 3, "", "round"], ["beanie_purple", "short", 1, "", ""],
+  ["cap", "short", 0, "", ""], ["cap_red", "pony", 4, "", ""], ["cap_green", "curly", 1, "pencil", ""],
+  ["cap_mustard", "short", 3, "", "square"], ["headband", "long", 3, "", ""], ["headband_red", "curly", 0, "", ""],
+  ["hijab", "short", 0, "", ""], ["hijab_rose", "short", 0, "", "round"], ["hijab_teal", "short", 0, "", ""],
+  ["hijab_sand", "short", 0, "pencil", ""], ["hijab_black", "short", 0, "", "square"], ["hijab_purple", "short", 0, "scarf", ""],
+  ["", "spiky", 6, "", ""], ["", "spiky", 3, "phones", ""], ["", "curly", 0, "", ""], ["", "curly", 1, "", "round"],
+  ["", "long", 4, "", ""], ["", "long", 7, "", ""], ["", "pony", 1, "", ""], ["", "pony", 6, "visor", ""],
+  ["", "bun", 5, "", "round"], ["", "bun", 0, "", ""], ["", "braids", 0, "", ""], ["", "braids", 3, "", "square"],
+  ["", "buzz", 0, "", ""], ["", "short", 4, "shades", ""], ["", "short", 0, "tache", ""], ["", "short", 5, "monocle", ""],
+  ["", "long", 0, "phones", ""], ["", "curly", 3, "visor_purple", ""], ["", "spiky", 7, "phones_navy", ""], ["", "short", 1, "", "square"],
+  ["", "buzz", 5, "bowtie", ""], ["", "pony", 4, "visor", ""], ["", "long", 6, "", "round"], ["", "spiky", 1, "", ""],
+];
+
+export const CREW = HEADS.map(([hat, hair, hairC, gadget, glasses], i) => ({
+  skin: (i * 3) % SKINS, eyes: EYES[i % EYES.length], mouth: MOUTHS[(i * 2) % MOUTHS.length], feat: i % 5 === 1 ? ["cheeks"] : i % 7 === 3 ? ["freckles"] : [],
+  glasses: glasses || "none", hair, hairC, top: TOPS[i % TOPS.length], bottom: BOTTOMS[(i * 5) % BOTTOMS.length], shoes: "trainers",
+  hat: hat || "none", gadget: gadget || "none", pet: "none",
+}));
