@@ -3058,9 +3058,11 @@ function mbzStepWire(box, draw) {
 // Mist: the page content is gently covered on a right-click, when the mouse heads up to the browser's own
 // buttons, or when someone leaves the page, so activities and answers can't be looked up with Google Lens.
 // Copying from quiz parts marked data-mist (exam questions, Bug Hunt) is blocked too. A tap brings it back.
+// Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back.
+var MIST_ON = false;
 (function () {
   var main = document.getElementById("main");
-  if (!main) return;
+  if (!main || !MIST_ON) return;
   var zones = Array.prototype.slice.call(document.querySelectorAll("[data-mist]"));
   var card = null, misted = [];
   // Teachers (signed in from the teacher list) never see the mist, and can right-click and copy as normal.
