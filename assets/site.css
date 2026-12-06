@@ -1686,3 +1686,85 @@ html.presenting{overflow:hidden}
 @media (prefers-color-scheme: dark){:root:not([data-mode]){--circuit-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='16'%3E%3Cpath d='M0 10H120l7-7h80l7 7H320' fill='none' stroke='%234a3d63' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='127' cy='3' r='2.6' fill='%234fd1c0'/%3E%3Ccircle cx='167' cy='3' r='3.2' fill='%23b892f0'/%3E%3Ccircle cx='260' cy='10' r='2.6' fill='%234fd1c0'/%3E%3C/svg%3E")}}
 .hero::after{content:"";display:block;height:16px;margin-top:24px;
   background:var(--circuit-svg) left center/320px 16px no-repeat,linear-gradient(var(--circuit),var(--circuit)) 320px 9px/calc(100% - 320px) 2px no-repeat}
+
+/* exam builder: branded front page (2026-12-06) */
+.rv-cover{border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:10px}
+.rv-brand{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:3px solid var(--accent);margin-bottom:14px}
+.rv-brand img{border-radius:10px}
+.rv-brand span{display:flex;flex-direction:column;line-height:1.2}
+.rv-brand b{font-size:1.15rem;color:var(--accent)}
+.rv-brand small{color:var(--muted);font-size:.85rem}
+.rv-cq{margin:0;color:var(--muted);font-weight:600}
+.rv-ct{font-size:1.8rem;margin:2px 0 14px}
+.rv-ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.rv-ctiles span{border:2px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.rv-ctiles small,.rv-cboxes small{color:var(--muted);font-size:.85rem}
+.rv-ctiles b{font-size:1.25rem}
+.rv-cboxes{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:0 0 16px}
+.rv-cboxes label{display:flex;flex-direction:column;gap:4px}
+.rv-cboxes span{display:block;height:2.6em;border:2px solid var(--line);border-radius:10px}
+.rv-ccols{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+.rv-ccols h3{font-size:1rem;margin:10px 0 4px}
+.rv-ctop{margin:0;padding-left:1.2em;font-size:.92rem}
+.rv-ctops{margin:0;font-size:.92rem;line-height:1.6}
+.rv-gtot{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding-top:8px;border-top:2px solid var(--line)}
+.rv-gtot span{display:block;width:3.4em;height:2.2em;border:2px solid var(--line);border-radius:6px}
+.rv-cfoot{text-align:center;color:var(--muted);font-size:.85rem;margin:14px 0 0}
+.rv-scheme .rv-brand{margin-bottom:8px}
+@media (max-width:600px){.rv-ccols{grid-template-columns:1fr}.rv-cboxes{grid-template-columns:1fr}}
+@media print{
+  #rv-print .rv-cover{break-after:page;border:0}
+  #rv-print .rv-brand{border-color:#6a3fb0}
+  #rv-print .rv-brand b{color:#6a3fb0}
+  #rv-print .rv-brand img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #rv-print .rv-ctiles span,#rv-print .rv-cboxes span,#rv-print .rv-gtot span,#rv-print .rv-gtot,#rv-print .rv-mbox span{border-color:#000}
+  #rv-print .rv-mbox{display:inline-flex}
+  #rv-print .rv-qm{margin-left:auto}
+  #rv-print .rv-sec{border-color:#000;background:none}
+  #rv-print .rv-qrbox{break-inside:avoid;border-color:#000}
+  #rv-print .rv-secb{break-before:page}
+  #rv-print .rv-sec,#rv-print .rv-qtop,#rv-print .rv-sech{break-after:avoid}
+  .rv-break{break-before:page}
+  #rv-print .rv-tip,#rv-print .rv-ctiles small,#rv-print .rv-cboxes small,#rv-print .rv-cq,#rv-print .rv-cfoot,#rv-print .rv-brand small{color:#333}
+  #rv-print .rv-ccols{grid-template-columns:3fr 2fr}
+  #rv-print .rv-cboxes{grid-template-columns:2fr 1fr 1fr}
+  #rv-print .rv-grid{break-inside:avoid}
+}
+/* exam builder: marking, sections, QR, options, on screen (2026-12-06) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-mbox{display:none;align-items:center;gap:4px;font-weight:600}
+.rv-mbox span{display:inline-block;width:2.4em;height:1.9em;border:1.5px solid var(--line);border-radius:6px}
+.rv-gtot{margin:6px 0 0;padding-top:6px;border-top:0}
+.rv-gtot b:first-child{min-width:6em}
+.rv-gbig{margin-top:10px;padding-top:10px;border-top:2px solid var(--line)}
+.rv-gbig span{width:4em;height:2.6em}
+.rv-tip{margin:0 0 6px}
+.rv-sec{border:2px solid var(--line);border-radius:12px;padding:8px 14px;margin:14px 0 8px;background:var(--accent-soft)}
+.rv-sec h3,.rv-sech{margin:0;font-size:1.1rem}
+.rv-sec p{margin:2px 0 0;font-size:.92rem}
+.rv-sech{margin:16px 0 6px}
+.rv-qrbox{display:flex;align-items:center;gap:14px;margin:12px auto 6px;max-width:340px;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.rv-qr{width:96px;height:96px;flex:none}
+.rv-qrbox p{margin:0;font-size:.9rem}
+.rv-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0}
+.rv-ol{font-weight:600;font-size:.92rem;margin-right:4px;align-self:center}
+.rv-sitbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}
+.rv-sitbox .rv-mt{min-width:220px}
+.rv-sittop{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:8px;border-radius:14px;background:var(--surface);border:2px solid var(--line)}
+.rv-timer{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#rv-clock{font-weight:600;font-variant-numeric:tabular-nums;padding:0 6px}
+.rv-thid #rv-clock{visibility:hidden}
+.rv-ans textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);resize:vertical;margin-top:8px}
+.rv-ans textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+.rv-yl{font-weight:600;font-size:.92rem;margin:10px 0 4px;color:var(--muted)}
+.rv-yours{white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.rv-gotrow{margin-top:10px}
+.rv-got{min-width:44px;justify-content:center;padding:6px 10px;font-weight:600}
+.rv-markq.rv-marked{border-left:4px solid var(--k-learn);padding-left:12px}
+.rv-score h2{margin-top:0}
+.rv-bysub{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.rv-bysub li{display:grid;grid-template-columns:1fr 120px auto;align-items:center;gap:10px}
+.rv-meter{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.rv-meter span{display:block;height:100%;background:var(--accent)}
+.rv-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.rv-got[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}

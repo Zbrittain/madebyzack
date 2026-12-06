@@ -100,6 +100,9 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 - PR #127/#128: tick topics, pick mark total, auto-pick or "Choose the questions"; Swap, Pick again; print paper and mark scheme separately; Copy link (paper in URL hash). Save to accounts NOT built.
 - build_revise() writes /assets/revise-bank.json; UI assets/revise.js; CSS .rv-* at end of site.css.
+- 2026-12-06: printed paper starts with a branded front page (cover() in revise.js, .rv-cover CSS): MBZ logo, title, time/marks/question tiles, Name/Class/Date boxes, instructions, topics (codes only if more than 6), "For teacher use" totals (Section A/B + Total only; Zack said a per-question grid is pointless). Each printed question has its own mark box (.rv-mbox, print only). Questions start on page 2.
+- 2026-12-06: "Like a real paper" mode (m=r&p=1|2): 80 marks/90 min. Paper 1 ends with one 6-8 mark long answer. Paper 2 = Section A (rest) + Section B (30 marks of 2.1-2.3 questions starting Write/Rewrite/Refine/Improve/Complete/Design/Create, isB()); Section B starts a new printed page. Options: answer lines Full/Fewer/None (l=), QR code to the mark scheme on the last page (assets/qr.js, own encoder, tested with OpenCV; x=0 turns off), Print both. QR/student links use a short key k= (3 chars per question: sub topic index + question index, base64).
+- 2026-12-06: "Do it on screen" (v=e): textareas, calm timer (pause/hide), then self-mark with 0..m buttons, score and topics weakest first with links. Answers in localStorage mbz-revise-ans:<key> only (Zack: no accounts for now). "Copy link for students" opens straight into it.
 - Batches: `python3 exam-bank/check_batch.py <batch> <existing-file>` (requires a hint per question), then `python3 exam-bank/add_batch.py <batch> --skip <repeat ids>`, then re-run export_existing.py.
 
 ## Game topic picker
