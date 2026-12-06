@@ -42,7 +42,6 @@ const P = [
 ];
 assert.equal((await call("T", "/game/create", { mode: "geo", places: [], settings: {} })).error, "no_places");
 assert.equal((await call("T", "/game/create", { mode: "geo", places: [{ lat: 99, lng: 0, pano: "abcd" }] })).error, "bad_place");
-assert.equal((await call("S0", "/game/create", { mode: "geo", places: P })).error, "teacher_only");
 let r = await call("T", "/game/create", { mode: "geo", places: P, settings: { rounds: 2, secs: 60, map: "world", board: true } });
 assert.equal(r.status, 200);
 const code = r.code;
