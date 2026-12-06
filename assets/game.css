@@ -516,3 +516,20 @@ main.playwide{max-width:1200px}
 @media (max-width:560px){.game .pp-hint{max-width:calc(100% - 24px);top:60px}}
 .game .pp-hintgiven{display:flex;align-items:center;gap:6px;margin:0}
 .game .pp-hintgiven .ico{width:1.1em;height:1.1em;color:var(--g-hi)}
+
+/* Play screen: big code box (Zack, 2026-12-06) */
+.game .g-play{display:flex;flex-direction:column;gap:14px;align-items:center;padding:clamp(8px,4vh,40px) 0}
+.game .g-joincard{width:min(100%,460px);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding:24px 20px}
+.game .g-joinico .ico{width:52px;height:52px;color:var(--g-hi)}
+.game .g-code{position:relative;display:flex;gap:8px;justify-content:center}
+.game .g-cbox{width:clamp(40px,11vw,56px);height:clamp(52px,14vw,70px);border:3px solid var(--g-line);border-radius:12px;background:var(--g-bg);display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;color:var(--g-fg)}
+.game .g-cbox.on{border-color:var(--g-hi)}
+.game .g-code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text;border:0}
+.game .g-joinbtn{width:100%;font-size:1.15rem;padding:14px}
+.game #joinmsg{margin:0;min-height:1.2em}
+.game .g-hostrow{width:100%;border-top:1px solid var(--g-line);padding-top:14px}
+.game .g-ghost{width:100%;background:transparent;color:var(--g-fg);border:2px solid var(--g-line);text-decoration:none}
+.game .g-ghost:hover{border-color:var(--g-hi)}
+.game .g-practice{width:min(100%,460px)}
+.game .g-practice summary{cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--g-muted);list-style:none}
+.game .g-practice summary::-webkit-details-marker{display:none}
