@@ -29,7 +29,7 @@
 
   // ---- remember the paper in the address and on this device ----
   function save() {
-    var h = (st.mode === "choose" ? "m=c&" : st.mode === "real" ? "m=r&p=" + st.real + "&" : "") + "t=" + st.total + "&s=" + st.subs.join(",") + (st.picked.length ? "&q=" + st.picked.join(",") : "") + (st.title ? "&n=" + encodeURIComponent(st.title) : "") +
+    var h = (st.mode === "choose" ? "m=c&" : st.mode === "real" ? "m=r&p=" + st.real + "&" : "") + "t=" + st.total + (st.subs.length ? "&u=" + mask(st.subs) : "") + (st.picked.length ? "&c=" + pack(st.picked) : "") + (st.title ? "&n=" + encodeURIComponent(st.title) : "") +
       (st.lines !== "full" ? "&l=" + st.lines : "") + (st.qr ? "" : "&x=0") + (st.sit ? "&v=e" : "");
     try { history.replaceState(null, "", "#" + h); } catch (e) {}
     try { localStorage.setItem("mbz-revise", h); } catch (e) {}
@@ -41,8 +41,62 @@
     for (var i = 0; i + 2 < k.length; i += 3) { var c = ORDER[B64.indexOf(k[i])]; if (c) out.push(c + "-" + (B64.indexOf(k[i + 1]) * 64 + B64.indexOf(k[i + 2]))); }
     return out;
   }
+  // shorter form (c=): the picked questions as a sorted set, packed into bits.
+  // 3 bits: Rice size r. Then per question (sorted by sub topic, then number):
+  // sub topic step (Elias gamma of step+1) and question gap (Rice code, r low bits).
+  function pack(ids) {
+    var list = ids.map(function (id) { var p = id.split("-"); return [ORDER.indexOf(p[0]), +p[1]]; })
+      .filter(function (x) { return x[0] >= 0; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var best = null;
+    for (var r = 0; r < 8; r++) {
+      var bits = [], ps = -1, pq = -1;
+      var put = function (v, n) { for (var i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+      put(r, 3);
+      list.forEach(function (x) {
+        var d = x[0] - ps + (ps < 0 ? 0 : 1), g = x[0] === ps ? x[1] - pq - 1 : x[1], L = 0;
+        while ((d >> (L + 1)) > 0) L++;
+        put(0, L); put(d, L + 1);
+        for (var u = g >> r; u > 0; u--) bits.push(1);
+        bits.push(0); put(g, r);
+        ps = x[0]; pq = x[1];
+      });
+      if (!best || bits.length < best.length) best = bits;
+    }
+    var out = "";
+    for (var i = 0; i < best.length; i += 6) { var v = 0; for (var j = 0; j < 6; j++) v = v * 2 + (best[i + j] || 0); out += B64[v]; }
+    return out;
+  }
+  function unpack(t) {
+    var bits = [], i = 0, out = [];
+    t.split("").forEach(function (ch) { var v = B64.indexOf(ch); for (var j = 5; j >= 0; j--) bits.push(v < 0 ? 0 : (v >> j) & 1); });
+    function get(n) { if (i + n > bits.length) throw 0; var v = 0; while (n--) v = v * 2 + bits[i++]; return v; }
+    try {
+      var r = get(3), ps = -1, pq = -1;
+      for (;;) {
+        var L = 0; while (get(1) === 0) L++;
+        var d = (1 << L) + get(L), u = 0;
+        while (get(1) === 1) u++;
+        var g = u * (1 << r) + get(r);
+        var sb = ps < 0 ? d - 1 : ps + d - 1, qn = sb === ps ? pq + 1 + g : g;
+        if (!ORDER[sb]) break;
+        out.push(ORDER[sb] + "-" + qn); ps = sb; pq = qn;
+      }
+    } catch (e) {}
+    return out;
+  }
+  // ticked sub topics as a bit mask, 6 per letter
+  function mask(subs) {
+    var out = "";
+    for (var i = 0; i < ORDER.length; i += 6) { var v = 0; for (var j = 0; j < 6; j++) v = v * 2 + (has(ORDER[i + j]) ? 1 : 0); out += B64[v]; }
+    return out;
+  }
+  function unmask(t) {
+    var out = [];
+    ORDER.forEach(function (c, i) { var v = B64.indexOf(t[Math.floor(i / 6)] || "A"); if (v >= 0 && (v >> (5 - i % 6)) & 1) out.push(c); });
+    return out;
+  }
   function linkFor(extra) {
-    return location.origin + "/revise/#" + (st.mode === "real" ? "m=r&p=" + st.real + "&" : "") + "k=" + key(st.picked) + (st.title ? "&n=" + encodeURIComponent(st.title) : "") + extra;
+    return location.origin + "/revise/#" + (st.mode === "real" ? "m=r&p=" + st.real + "&" : "") + "c=" + pack(st.picked) + (st.title ? "&n=" + encodeURIComponent(st.title) : "") + extra;
   }
   function load() {
     var h = location.hash.slice(1);
@@ -56,6 +110,8 @@
       if (k === "x") st.qr = false;
       if (k === "v" && v === "s") { st.view = "scheme"; GO_RESULT = true; }
       if (k === "v" && v === "e") st.sit = "exam";
+      if (k === "c") { st.picked = unpack(v); if (!st.subs.length) st.picked.forEach(function (id) { var c = id.split("-")[0]; if (st.subs.indexOf(c) < 0) st.subs.push(c); }); }
+      if (k === "u") st.subs = unmask(v);
       if (k === "k") { st.picked = unkey(v); st.subs = []; st.picked.forEach(function (id) { var c = id.split("-")[0]; if (st.subs.indexOf(c) < 0) st.subs.push(c); }); }
       if (k === "t" && +v > 0) st.total = Math.min(120, +v);
       if (k === "s") st.subs = v.split(",").filter(function (c) { return ORDER.indexOf(c) >= 0; });
