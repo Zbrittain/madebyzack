@@ -1144,5 +1144,26 @@
     });
   }
 
+  // A way out that always works (Zack, 2026-12-06: got stuck in a Pin Point game). Sits under the game, outside
+  // the part that is redrawn every second, and shows whenever a game is open. Click twice: a host ends the game
+  // for everyone; a pupil just leaves. Either way the saved game is forgotten and the page starts fresh.
+  (function () {
+    var bar = document.createElement("div");
+    bar.className = "g-escape"; bar.hidden = true;
+    bar.innerHTML = '<button type="button" class="g-escbtn"></button>';
+    root.parentNode.insertBefore(bar, root.nextSibling);
+    var btn = bar.firstChild, sure = false, label = ROLE === "host" ? "End this game and go back" : "Leave this game";
+    function reset() { sure = false; btn.textContent = label; }
+    reset();
+    btn.onclick = function () {
+      if (!sure) { sure = true; btn.textContent = ROLE === "host" ? "Click again: ends it for everyone" : "Click again to leave"; setTimeout(reset, 4000); return; }
+      var c = poll.code;
+      put(ROLE === "host" ? "mbz-hosting" : "mbz-game", null); stopPolling();
+      var done = function () { location.href = location.pathname; };
+      if (ROLE === "host" && c) call("/game/end", { code: c }).then(done, done); else done();
+    };
+    setInterval(function () { bar.hidden = !poll.code; }, 700);
+  })();
+
   if (ROLE === "host") host(); else student();
 })();
