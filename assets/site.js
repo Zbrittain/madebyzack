@@ -127,8 +127,84 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   draw();
 })();
 
-// "On this page": highlight the section you are reading
+// "On this page" on topic pages (.toc-n): numbered list. The section you're reading is a solid block that opens
+// to show its parts (How it works, Try it, Key points, Key words) with the part you're on lit up. Sections
+// you've read keep their number in a soft filled circle, remembered on this device (localStorage mbz-seen).
 (function () {
+  var nav = document.querySelector(".toc-n");
+  if (!nav) return;
+  var links = [].slice.call(nav.querySelectorAll("ol a"));
+  var exam = nav.querySelector(".toc-exam");
+  var examT = exam && document.getElementById(exam.getAttribute("href").slice(1));
+  var pos = nav.querySelector(".toc-pos");
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  var P = {
+    learn: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/>',
+    try: '<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 14a2 2 0 0 1 3.2-2.4L9 13"/>',
+    points: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    words: '<path d="M4 7h12v12H4zM8 4h12v12"/>'
+  };
+  // Each section's parts, found on the page (ids added so the links can jump to them)
+  var parts = targets.map(function (sec, si) {
+    if (!sec || !sec.classList.contains("ov")) return [];
+    var list = [{ el: sec, name: "How it works", k: "learn" }];
+    var tries = [].slice.call(sec.querySelectorAll(".tryblock"));
+    if (!tries.length) { var one = sec.querySelector(".sim, [data-trace]"); if (one) tries = [one]; }
+    tries.forEach(function (t, i) { list.push({ el: t, name: tries.length > 1 ? "Try it " + (i + 1) : "Try it", k: "try" }); });
+    var more = sec.querySelector(".more"); if (more) list.push({ el: more, name: "Key points", k: "points" });
+    var kw = sec.querySelector(".kwbox"); if (kw) list.push({ el: kw, name: "Key words", k: "words" });
+    list.forEach(function (p, i) { if (i && !p.el.id) p.el.id = sec.id + "-part" + i; });
+    return list.length > 1 ? list : [];
+  });
+  var key = "mbz-seen", seen = {};
+  try { seen = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) {}
+  var mine = seen[location.pathname] || [];
+  function markSeen(id) {
+    if (!id || mine.indexOf(id) >= 0) return;
+    mine.push(id); seen[location.pathname] = mine;
+    try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+  }
+  var sub = document.createElement("ul"); sub.className = "toc-sub";
+  var openFor = -2, ticking = false;
+  function update() {
+    var line = window.innerHeight * 0.3, cur = 0, inExam = false;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+    if (examT && examT.getBoundingClientRect().top <= line) inExam = true;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) inExam = !!examT;
+    for (var i = 0; i < cur; i++) markSeen(targets[i] && targets[i].id);
+    if (inExam) targets.forEach(function (t) { markSeen(t && t.id); });
+    links.forEach(function (a, i) {
+      a.setAttribute("aria-current", !inExam && i === cur ? "true" : "false");
+      a.classList.toggle("seen", mine.indexOf(targets[i] && targets[i].id) >= 0 && (inExam || i !== cur));
+    });
+    if (exam) exam.setAttribute("aria-current", inExam ? "true" : "false");
+    if (pos) pos.textContent = inExam ? "" : " \u00b7 " + (cur + 1) + " of " + links.length;
+    var want = inExam ? -1 : cur;
+    if (want !== openFor) {
+      openFor = want;
+      var ps = want >= 0 ? parts[want] : [];
+      sub.innerHTML = ps.map(function (p) {
+        return '<li><a href="#' + p.el.id + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + P[p.k] + "</svg><span>" + p.name + "</span></a></li>";
+      }).join("");
+      if (ps.length) links[want].parentNode.appendChild(sub); else if (sub.parentNode) sub.parentNode.removeChild(sub);
+      nav.classList.toggle("has-sub", ps.length > 0);
+      if (window.mbzTocFit) window.mbzTocFit();
+    }
+    if (want >= 0 && parts[want].length) {
+      var on = 0;
+      parts[want].forEach(function (p, i) { if (p.el.getBoundingClientRect().top <= line) on = i; });
+      [].forEach.call(sub.querySelectorAll("a"), function (a, i) { a.classList.toggle("on", i === on); a.classList.toggle("done", i < on); });
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+// "On this page" on other pages: highlight the section you are reading
+(function () {
+  if (document.querySelector(".toc-n")) return;
   var links = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
   if (!links.length) return;
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
@@ -3442,6 +3518,7 @@ document.addEventListener("click", function (ev) {
 (function () {
   var t = document.querySelector(".toc"); if (!t) return;
   function fit() { t.classList.remove("tight"); if (getComputedStyle(t).position === "fixed" && t.scrollHeight > t.clientHeight + 1) t.classList.add("tight"); }
+  window.mbzTocFit = fit;
   fit(); window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();

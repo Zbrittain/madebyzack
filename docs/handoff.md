@@ -169,6 +169,8 @@ PR #84: `.stepcount` ("Step X of Y") gets dots via window.mbzStepMeter; code in 
 
 2026-12-06: "On this page" shows sections with an activity with the Try it icon (ACTIVITY regex in build.py). Plan: add an activity to each section that has none, topic by topic in spec order (~25 sections).
 
+2026-12-06 (Zack picked "design 1 + layout 3"): topic pages' "On this page" is now numbered and plain (.toc-n, toc() in build.py). The section you are on is a solid purple block that opens to list its parts (How it works, Try it, Key points, Key words; found by site.js), with the part you are on lit up. Sections already read keep their number in a filled circle (remembered per page in localStorage mbz-seen). Exam practice is its own amber button at the bottom. "Numbers: binary" style prefixes are dropped in the menu. Phones: numbered chips, no parts list. Colour key removed.
+
 GOTCHA: Settings > Pages > Source must stay "GitHub Actions".
 
 ## To do (Zack's reports, 2026-12-03)
