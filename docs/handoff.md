@@ -75,6 +75,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 ## Content depth
 
 2026-11-29: content must go to exam depth (what OCR questions actually ask), while staying visual, chunked, SEN friendly. 1.4 Network security was the depth sample (PR #15).
+2026-12-06: "Real example" boxes (`<div class="real">`, style in site.css) added to 1.4.1: WannaCry (malware), Kane Gamble / Crackas With Attitude (social engineering), Lizard Squad (DDoS). Reuse this box for other real-world cases.
 
 ## Data Fishing
 
