@@ -123,6 +123,8 @@ def convert(b):
         out["hint"] = b["hint"]
     if b.get("starter"):
         out["starter"] = b["starter"]
+    if b.get("breakdown"):
+        out["bd"] = b["breakdown"]
     if b.get("ms_note") and not b.get("levels"):
         out["guide"] = b["ms_note"]
     if b.get("allow"):

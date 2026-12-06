@@ -1768,3 +1768,45 @@ html.presenting{overflow:hidden}
 .rv-meter span{display:block;height:100%;background:var(--accent)}
 .rv-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .rv-got[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* 2026-12-06: practice sets. Level label next to the question number (Starter, Core, Challenge),
+   and a teacher-only Breakdown: the answer built up step by step (build.py q_items). */
+.eq-lv{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:600;vertical-align:middle;border:1px solid}
+.eq-lv1{color:var(--good);border-color:var(--good)}
+.eq-lv2{color:var(--k-quiz);border-color:var(--k-quiz)}
+.eq-lv3{color:var(--k-learn);border-color:var(--k-learn)}
+.eq-b-bd{display:none}
+.is-teacher .eq-b-bd{display:inline-flex}
+.eq-b-bd::before{background:var(--gold)}
+.eq-b-bd[aria-expanded="true"]{background:var(--gold-soft);border-color:var(--gold-line)}
+.eq-bd{margin:10px 0 2px;padding:10px 14px;border:2px solid var(--gold-line);background:var(--gold-soft);border-radius:12px}
+.bd-top{margin:0 0 6px}
+.bd-steps{margin:0;padding-left:1.4em}
+.bd-step{margin:.5em 0}
+.bd-step p{margin:.2em 0}
+.bd-h{font-weight:700}
+.bd-step pre{margin:.4em 0}
+/* Present mode: the breakdown, one step at a time */
+.pr-bd{margin-top:1em;border-radius:16px;padding:.7em 1em;font-size:.85em;background:var(--gold-soft);border:2px solid var(--gold-line)}
+.pr-bd .bd-steps{padding-left:1.4em}
+.pr-bd .bd-step[hidden]{display:none}
+.pr-bd pre{font-size:.85em}
+.pr-bdn{font-size:.8em;color:var(--gold);font-weight:600;margin:0 0 .3em}
+.pr-bar .pr-bb[aria-pressed="true"]{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold)}
+.pr-dl{margin-left:auto}
+/* Download slides: one A4 landscape page per slide, saved as a PDF from the print window */
+#pr-print{display:none}
+@page slide{size:A4 landscape;margin:14mm}
+@media print{
+  body.pr-printing > *:not(#pr-print){display:none!important}
+  body.pr-printing{background:#fff;color:#000}
+  body.pr-printing #pr-print{display:block}
+  .pr-slide{page:slide;break-after:page;font-size:20pt;line-height:1.4;color:#000}
+  .pr-slide:last-child{break-after:auto}
+  .pr-slide .ps-top{display:flex;justify-content:space-between;gap:12pt;font-size:12pt;color:#555;border-bottom:1pt solid #bbb;padding-bottom:4pt;margin-bottom:12pt}
+  .pr-slide .ps-h{font-size:24pt;font-weight:700;margin:0 0 8pt}
+  .pr-slide pre{font-size:15pt;white-space:pre-wrap;border:1pt solid #bbb;border-radius:6pt;padding:6pt 10pt;background:#f6f6f6;color:#000}
+  .pr-slide .tbl{font-size:15pt;border-collapse:collapse}.pr-slide .tbl td,.pr-slide .tbl th{border:1pt solid #888;padding:3pt 10pt;min-width:40pt}
+  .pr-slide .eq-lv{font-size:11pt}
+  .pr-slide .tonly{display:none}
+}

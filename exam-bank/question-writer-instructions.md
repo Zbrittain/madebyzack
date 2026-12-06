@@ -86,6 +86,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
 | `guide` | yes | One short tip or common mistake. |
 | `hint` | yes | A nudge shown before answering, under 30 words. Must not give the answer away (see the mark scheme style section). |
 | `starter` | optional | A sentence starter shown under "Sentence starter", e.g. "RAM is volatile, which means…". Must not give the answer away. Leave it out and the site makes one from the command word. |
+| `breakdown` | optional | For teaching: a list of `{"h": "short step title", "b": "one or two sentences, may include <pre> code"}` that builds the answer step by step, then common mistakes and a follow-up question. Shown to teachers only. |
 | `source` | yes | Always `"ai-generated"`. |
 | `status` | yes | Always `"draft"`. The teacher approves questions before students see them. |
 

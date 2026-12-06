@@ -1705,6 +1705,1220 @@
    "accept": [
     "<span class=\"mono\">for i in range(10, 0, -2):</span> (Python)."
    ]
+  },
+  {
+   "marks": 1,
+   "q": "Look at this code.<pre class=\"code-ex\">age = 15\nif age &gt;= 16 then\n    print(\"You can apply\")\nelse\n    print(\"Too young\")\nendif</pre>State what is output.",
+   "ms": [
+    "Too young"
+   ],
+   "guide": "",
+   "hint": "Is 15 greater than or equal to 16? Which branch runs?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 1,
+   "src": "practice-sel-01",
+   "bd": [
+    {
+     "h": "Read the condition",
+     "b": "<p>The test is <span class=\"mono\">age &gt;= 16</span>. Put the value in: <span class=\"mono\">15 &gt;= 16</span>.</p>"
+    },
+    {
+     "h": "True or false?",
+     "b": "<p>15 is not 16 or more, so the test is <b>false</b>.</p>"
+    },
+    {
+     "h": "Pick the branch",
+     "b": "<p>False means skip to the <b>else</b> part. Output: <b>Too young</b>.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What would 16 output? (You can apply, because 16 >= 16 is true.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "Look at this code.<pre class=\"code-ex\">if temp &gt; 30 then\n    print(\"Hot\")\nelseif temp &gt; 20 then\n    print(\"Warm\")\nelse\n    print(\"Cold\")\nendif</pre>State what is output when <b>temp</b> is:<ol type=\"a\"><li>25</li><li>30</li></ol>",
+   "ms": [
+    "a) Warm",
+    "b) Warm"
+   ],
+   "guide": "1 mark for each.",
+   "hint": "Check each test from the top. Is 30 really greater than 30?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 1,
+   "src": "practice-sel-02",
+   "reject": [
+    "b) Hot. 30 is not greater than 30, so the first test is false."
+   ],
+   "bd": [
+    {
+     "h": "Go from the top",
+     "b": "<p>The computer checks each test in order and stops at the <b>first true one</b>.</p>"
+    },
+    {
+     "h": "a) temp = 25",
+     "b": "<p>25 > 30? No. 25 > 20? Yes, so <b>Warm</b>.</p>"
+    },
+    {
+     "h": "b) temp = 30",
+     "b": "<p>30 > 30? <b>No</b>, they are equal. 30 > 20? Yes, so <b>Warm</b>.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>> means strictly greater. To include 30 you need >=.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Change one character so 30 outputs Hot. (Make it <span class=\"mono\">temp &gt;= 30</span>.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 1,
+   "q": "The program should output <span class=\"mono\">Pass</span> when <b>score</b> is 40 <b>or more</b>. Complete the gap.<pre class=\"code-ex\">if score ___ 40 then\n    print(\"Pass\")\nendif</pre>",
+   "ms": [
+    "<span class=\"mono\">&gt;=</span>"
+   ],
+   "guide": "",
+   "hint": "Which operator means \"greater than or equal to\"?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 1,
+   "src": "practice-sel-03",
+   "reject": [
+    "<span class=\"mono\">&gt;</span>. A score of exactly 40 would not pass."
+   ],
+   "bd": [
+    {
+     "h": "Key words",
+     "b": "<p>\"40 <b>or more</b>\" means 40 counts as a pass.</p>"
+    },
+    {
+     "h": "Pick the operator",
+     "b": "<p>> leaves 40 out. >= lets 40 in. Answer: <span class=\"mono\">&gt;=</span></p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Name all six comparison operators: == != &lt; &lt;= > >=</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a program that asks the user to enter a whole number, then outputs <span class=\"mono\">Even</span> if the number is even or <span class=\"mono\">Odd</span> if it is odd.",
+   "ms": [
+    "Asks for a number and converts it to an integer.",
+    "Uses MOD 2 to check for a remainder / checks num MOD 2 == 0.",
+    "Outputs Even and Odd correctly.",
+    "Example:<pre class=\"code-ex\">num = int(input(\"Enter a whole number\"))\nif num MOD 2 == 0 then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too (% for MOD).",
+   "hint": "What is the remainder when an even number is divided by 2?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 1,
+   "src": "practice-sel-04",
+   "bd": [
+    {
+     "h": "Input",
+     "b": "<p>Ask for the number and turn it into an integer: <span class=\"mono\">num = int(input(\"Enter a whole number\"))</span> <b>(1 mark)</b></p>"
+    },
+    {
+     "h": "The test",
+     "b": "<p>Even numbers leave no remainder when divided by 2. MOD gives the remainder: <span class=\"mono\">num MOD 2 == 0</span> <b>(1 mark)</b></p>"
+    },
+    {
+     "h": "Both outputs",
+     "b": "<p>Even in the if part, Odd in the else part. <b>(1 mark)</b></p><pre class=\"code-ex\">num = int(input(\"Enter a whole number\"))\nif num MOD 2 == 0 then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Forgetting int(): the input is a string, and MOD needs a number. Using DIV instead of MOD.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "A cinema charges by age. Under 5s go free. Ages 5 to 17 pay £6. Everyone else pays £10.<br>Write a program that asks for a person's age and outputs the price they pay.",
+   "ms": [
+    "Asks for the age as an integer.",
+    "Checks under 5 / age &lt; 5 outputs 0 / free.",
+    "Checks age &lt; 18 / age &lt;= 17 outputs 6.",
+    "Else outputs 10, and the tests are in an order that gives every age the right price.",
+    "Example:<pre class=\"code-ex\">age = int(input(\"Enter your age\"))\nif age &lt; 5 then\n    print(\"Free\")\nelseif age &lt; 18 then\n    print(\"£6\")\nelse\n    print(\"£10\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "How many different prices are there? That tells you how many branches you need.",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 2,
+   "src": "practice-sel-05",
+   "reject": [
+    "Testing age &lt; 18 first: then under 5s would pay £6."
+   ],
+   "bd": [
+    {
+     "h": "Plan",
+     "b": "<p>Three prices, so three branches: if, elseif, else.</p>"
+    },
+    {
+     "h": "Order matters",
+     "b": "<p>Test the <b>smallest</b> group first. If you test <span class=\"mono\">age &lt; 18</span> first, a 3-year-old pays £6.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<p>Input (1), under 5 (1), under 18 (1), else £10 (1).</p><pre class=\"code-ex\">age = int(input(\"Enter your age\"))\nif age &lt; 5 then\n    print(\"Free\")\nelseif age &lt; 18 then\n    print(\"£6\")\nelse\n    print(\"£10\")\nendif</pre>"
+    },
+    {
+     "h": "Test it",
+     "b": "<p>Try 4, 5, 17 and 18. These are the boundary values: the ones most likely to break.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Look at this code.<pre class=\"code-ex\">day = input(\"Enter a day\")\nif day == \"Sat\" OR day == \"Sun\" then\n    print(\"Weekend\")\nendif</pre>State what is output when the user enters:<ol type=\"a\"><li>Sun</li><li>Mon</li><li>sat</li></ol>",
+   "ms": [
+    "a) Weekend",
+    "b) Nothing is output",
+    "c) Nothing is output, because \"sat\" is not the same as \"Sat\" / comparisons are case sensitive"
+   ],
+   "guide": "1 mark for each.",
+   "hint": "OR needs only one side to be true. Are capital and small letters the same to a computer?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 2,
+   "src": "practice-sel-06",
+   "bd": [
+    {
+     "h": "OR",
+     "b": "<p>OR is true if <b>either</b> side is true.</p>"
+    },
+    {
+     "h": "a) and b)",
+     "b": "<p>\"Sun\" matches the second test: <b>Weekend</b>. \"Mon\" matches neither and there is no else, so <b>nothing</b>.</p>"
+    },
+    {
+     "h": "c) the trap",
+     "b": "<p>\"sat\" has a small s. Strings must match exactly, so neither test is true: <b>nothing</b>.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>How could you fix it? Use <span class=\"mono\">day.upper</span> and compare with \"SAT\" and \"SUN\".</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "This code should give grade A* for marks over 80, A for over 70 and B for over 50. It has a logic error.<pre class=\"code-ex\">01 if mark &gt; 50 then\n02     grade = \"B\"\n03 elseif mark &gt; 70 then\n04     grade = \"A\"\n05 elseif mark &gt; 80 then\n06     grade = \"A*\"\n07 endif</pre><ol type=\"a\"><li>Explain why a mark of 90 gets the wrong grade.</li><li>Rewrite the code so it works.</li></ol>",
+   "ms": [
+    "a) 90 > 50 is true, so the first test runs / grade is set to B",
+    "and the other tests are never checked.",
+    "b) Tests in the order > 80, > 70, > 50 (highest first), giving A*, A, B.",
+    "Example:<pre class=\"code-ex\">if mark &gt; 80 then\n    grade = \"A*\"\nelseif mark &gt; 70 then\n    grade = \"A\"\nelseif mark &gt; 50 then\n    grade = \"B\"\nendif</pre>"
+   ],
+   "guide": "Max 3. Up to 2 marks for a), 1 for b).",
+   "hint": "Put 90 into the first test. Once a test is true, does the computer check the rest?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 2,
+   "src": "practice-sel-07",
+   "bd": [
+    {
+     "h": "Trace 90",
+     "b": "<p>Line 01: 90 > 50 is true, so grade = \"B\".</p>"
+    },
+    {
+     "h": "Why it is wrong",
+     "b": "<p>An if/elseif stops at the first true test. Lines 03 and 05 are <b>never checked</b>.</p>"
+    },
+    {
+     "h": "Fix",
+     "b": "<p>Test the <b>highest</b> boundary first.</p><pre class=\"code-ex\">if mark &gt; 80 then\n    grade = \"A*\"\nelseif mark &gt; 70 then\n    grade = \"A\"\nelseif mark &gt; 50 then\n    grade = \"B\"\nendif</pre>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Why is this a logic error and not a syntax error? (It runs, but gives the wrong answer.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Rewrite this code using a <b>switch</b> (case) statement.<pre class=\"code-ex\">if choice == \"1\" then\n    print(\"New game\")\nelseif choice == \"2\" then\n    print(\"Load game\")\nelse\n    print(\"Not an option\")\nendif</pre>",
+   "ms": [
+    "switch on choice.",
+    "case \"1\" outputs New game and case \"2\" outputs Load game.",
+    "default outputs Not an option.",
+    "Example:<pre class=\"code-ex\">switch choice:\n    case \"1\":\n        print(\"New game\")\n    case \"2\":\n        print(\"Load game\")\n    default:\n        print(\"Not an option\")\nendswitch</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Which part of the switch does the job of the final else?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 2,
+   "src": "practice-sel-08",
+   "bd": [
+    {
+     "h": "What switch does",
+     "b": "<p>Switch checks <b>one variable</b> against several exact values.</p>"
+    },
+    {
+     "h": "Map it across",
+     "b": "<p>Each <span class=\"mono\">choice == \"1\"</span> becomes <span class=\"mono\">case \"1\":</span>. The else becomes <span class=\"mono\">default:</span>.</p>"
+    },
+    {
+     "h": "Answer",
+     "b": "<pre class=\"code-ex\">switch choice:\n    case \"1\":\n        print(\"New game\")\n    case \"2\":\n        print(\"Load game\")\n    default:\n        print(\"Not an option\")\nendswitch</pre>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Could you use switch for \"mark > 70\"? (No: switch matches exact values, not ranges.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "An online shop works out delivery costs.<ul><li>Orders of £50 or more have free delivery.</li><li>Otherwise members pay £2 delivery and non-members pay £4.99.</li></ul>Write a program that:<ul><li>asks for the order total</li><li>asks if the customer is a member (Y or N)</li><li>outputs the total to pay, including delivery.</li></ul>",
+   "ms": [
+    "Inputs the order total as a real/float.",
+    "Inputs member (Y/N).",
+    "Checks total >= 50 for free delivery.",
+    "Checks member == \"Y\" to add 2 (in the else part).",
+    "Otherwise adds 4.99.",
+    "Outputs the final total.",
+    "Example:<pre class=\"code-ex\">total = real(input(\"Enter the order total\"))\nmember = input(\"Are you a member? Y or N\")\nif total &gt;= 50 then\n    delivery = 0\nelseif member == \"Y\" then\n    delivery = 2\nelse\n    delivery = 4.99\nendif\ntotal = total + delivery\nprint(\"Total to pay: £\" + str(total))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Plan the decisions first. Which question do you ask first: is it £50 or more, or are they a member?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 3,
+   "src": "practice-sel-09",
+   "reject": [
+    "Using int() for the total: prices have pence."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Inputs: total, member. Output: total to pay. Decisions: is it £50 or more? Is it a member?</p>"
+    },
+    {
+     "h": "Inputs (2 marks)",
+     "b": "<p>Prices have pence, so use real: <span class=\"mono\">total = real(input(\"Enter the order total\"))</span></p>"
+    },
+    {
+     "h": "Decisions (3 marks)",
+     "b": "<p>Free delivery beats everything, so test it first. Then member or not.</p><pre class=\"code-ex\">if total &gt;= 50 then\n    delivery = 0\nelseif member == \"Y\" then\n    delivery = 2\nelse\n    delivery = 4.99\nendif</pre>"
+    },
+    {
+     "h": "Output (1 mark)",
+     "b": "<p><span class=\"mono\">total = total + delivery</span> then output it. str() joins a number to a string.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>> 50 instead of >= 50. Adding delivery but never outputting the total.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Add: members also get 10% off orders over £100.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "A program checks a login. The correct username is <span class=\"mono\">admin</span> and the correct password is <span class=\"mono\">Pa55word</span>.<br>Write a program that asks for a username and password and outputs:<ul><li><span class=\"mono\">Welcome</span> if both are correct</li><li><span class=\"mono\">Wrong password</span> if only the username is correct</li><li><span class=\"mono\">Unknown user</span> if the username is wrong.</li></ul>",
+   "ms": [
+    "Inputs username and password.",
+    "Checks the username first / outer if.",
+    "Inside it, checks the password and outputs Welcome or Wrong password.",
+    "Else outputs Unknown user.",
+    "Example:<pre class=\"code-ex\">user = input(\"Username\")\npw = input(\"Password\")\nif user == \"admin\" then\n    if pw == \"Pa55word\" then\n        print(\"Welcome\")\n    else\n        print(\"Wrong password\")\n    endif\nelse\n    print(\"Unknown user\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Using AND for Welcome, then a separate check, is fine if every case is right.",
+   "hint": "Which check has to happen first, before the password even matters?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 3,
+   "src": "practice-sel-10",
+   "bd": [
+    {
+     "h": "Spot the nesting",
+     "b": "<p>The password only matters <b>if</b> the username is right. That is a nested if.</p>"
+    },
+    {
+     "h": "Outer if",
+     "b": "<p><span class=\"mono\">if user == \"admin\" then</span> ... <span class=\"mono\">else print(\"Unknown user\")</span></p>"
+    },
+    {
+     "h": "Inner if",
+     "b": "<p>Inside: check the password, Welcome or Wrong password.</p><pre class=\"code-ex\">if user == \"admin\" then\n    if pw == \"Pa55word\" then\n        print(\"Welcome\")\n    else\n        print(\"Wrong password\")\n    endif\nelse\n    print(\"Unknown user\")\nendif</pre>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Each if needs its own endif. How many endifs here? (2)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "A year is a leap year if it divides by 4, <b>except</b> years that divide by 100 are not leap years <b>unless</b> they also divide by 400.<br>Write a program that asks for a year and outputs <span class=\"mono\">Leap year</span> or <span class=\"mono\">Not a leap year</span>.",
+   "ms": [
+    "Inputs the year as an integer.",
+    "Uses MOD to test divisibility.",
+    "Correct logic for 4, 100 and 400 (e.g. year MOD 400 == 0 OR (year MOD 4 == 0 AND year MOD 100 != 0)).",
+    "Outputs both messages correctly.",
+    "Example:<pre class=\"code-ex\">year = int(input(\"Enter a year\"))\nif year MOD 400 == 0 then\n    print(\"Leap year\")\nelseif year MOD 100 == 0 then\n    print(\"Not a leap year\")\nelseif year MOD 4 == 0 then\n    print(\"Leap year\")\nelse\n    print(\"Not a leap year\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. An if/elseif version testing 400, then 100, then 4 is fine.",
+   "hint": "Try 2024, 1900 and 2000 on paper. Which rule wins for each one?",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 3,
+   "src": "practice-sel-11",
+   "bd": [
+    {
+     "h": "Divides by",
+     "b": "<p>\"Divides by 4\" means no remainder: <span class=\"mono\">year MOD 4 == 0</span></p>"
+    },
+    {
+     "h": "Test examples",
+     "b": "<p>2024: by 4, not 100: <b>leap</b>. 1900: by 100, not 400: <b>not</b>. 2000: by 400: <b>leap</b>.</p>"
+    },
+    {
+     "h": "Order the tests",
+     "b": "<p>Most specific rule first: 400, then 100, then 4.</p><pre class=\"code-ex\">if year MOD 400 == 0 then\n    print(\"Leap year\")\nelseif year MOD 100 == 0 then\n    print(\"Not a leap year\")\nelseif year MOD 4 == 0 then\n    print(\"Leap year\")\nelse\n    print(\"Not a leap year\")\nendif</pre>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Write it as one if, using AND and OR with brackets.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A test is marked out of 100. Write a program that asks for a mark and outputs:<ul><li><span class=\"mono\">Invalid</span> if the mark is below 0 or above 100</li><li><span class=\"mono\">Distinction</span> for 70 or more</li><li><span class=\"mono\">Merit</span> for 50 to 69</li><li><span class=\"mono\">Pass</span> for 40 to 49</li><li><span class=\"mono\">Fail</span> for anything lower.</li></ul>",
+   "ms": [
+    "Inputs the mark as an integer.",
+    "Checks for invalid marks using OR (mark &lt; 0 OR mark > 100).",
+    "Distinction for >= 70.",
+    "Merit for >= 50.",
+    "Pass for >= 40.",
+    "Else Fail, all in an order that gives every mark one correct output.",
+    "Example:<pre class=\"code-ex\">mark = int(input(\"Enter the mark\"))\nif mark &lt; 0 OR mark &gt; 100 then\n    print(\"Invalid\")\nelseif mark &gt;= 70 then\n    print(\"Distinction\")\nelseif mark &gt;= 50 then\n    print(\"Merit\")\nelseif mark &gt;= 40 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Deal with marks that make no sense first. Then go from the top grade down.",
+   "set": "Selection: if, elseif, else and switch",
+   "lvl": 3,
+   "src": "practice-sel-12",
+   "reject": [
+    "mark &lt; 0 AND mark > 100: no number can be both."
+   ],
+   "bd": [
+    {
+     "h": "Plan",
+     "b": "<p>5 outputs, so 5 branches. Invalid first, then highest grade down.</p>"
+    },
+    {
+     "h": "Invalid check",
+     "b": "<p><span class=\"mono\">mark &lt; 0 OR mark &gt; 100</span>. OR, not AND: a mark can't be both.</p>"
+    },
+    {
+     "h": "Grades",
+     "b": "<p>Because the tests go in order, <span class=\"mono\">mark &gt;= 50</span> already means \"and below 70\".</p><pre class=\"code-ex\">mark = int(input(\"Enter the mark\"))\nif mark &lt; 0 OR mark &gt; 100 then\n    print(\"Invalid\")\nelseif mark &gt;= 70 then\n    print(\"Distinction\")\nelseif mark &gt;= 50 then\n    print(\"Merit\")\nelseif mark &gt;= 40 then\n    print(\"Pass\")\nelse\n    print(\"Fail\")\nendif</pre>"
+    },
+    {
+     "h": "Test plan",
+     "b": "<p>Normal: 55. Boundary: 0, 40, 49, 50, 70, 100. Invalid: -1, 101.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Keep asking until a valid mark is entered (a while loop).</p>"
+    }
+   ]
+  },
+  {
+   "marks": 1,
+   "q": "State how many times <span class=\"mono\">Hi</span> is output.<pre class=\"code-ex\">for i = 1 to 5\n    print(\"Hi\")\nnext i</pre>",
+   "ms": [
+    "5"
+   ],
+   "guide": "",
+   "hint": "Count the values i takes, from the first number to the last.",
+   "set": "For loops (count-controlled)",
+   "lvl": 1,
+   "src": "practice-for-01",
+   "bd": [
+    {
+     "h": "Count the values",
+     "b": "<p>i goes 1, 2, 3, 4, 5. That is <b>5</b> times.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What about <span class=\"mono\">for i = 0 to 5</span>? (6 times: 0 is included.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "State what this code outputs.<pre class=\"code-ex\">for i = 0 to 3\n    print(i * 2)\nnext i</pre>",
+   "ms": [
+    "0, 2, 4, 6 (on separate lines)"
+   ],
+   "guide": "2 marks for all four correct. 1 mark for three correct or for 2, 4, 6 only.",
+   "hint": "Write down each value of i first, then double it.",
+   "set": "For loops (count-controlled)",
+   "lvl": 1,
+   "src": "practice-for-02",
+   "bd": [
+    {
+     "h": "List i",
+     "b": "<p>i is 0, 1, 2, 3. In OCR code the end value <b>is included</b>.</p>"
+    },
+    {
+     "h": "Do the sum each time",
+     "b": "<p>0×2 = 0, 1×2 = 2, 2×2 = 4, 3×2 = 6.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Python's range(0, 3) stops before 3. OCR's <span class=\"mono\">for i = 0 to 3</span> includes 3.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "Complete the gaps so the code counts down from 10 to 1.<pre class=\"code-ex\">for i = ___ to ___ step -1\n    print(i)\nnext i</pre>",
+   "ms": [
+    "First gap: 10",
+    "Second gap: 1"
+   ],
+   "guide": "1 mark for each.",
+   "hint": "Which number is output first? Which is output last?",
+   "set": "For loops (count-controlled)",
+   "lvl": 1,
+   "src": "practice-for-03",
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Counting <b>down</b>, so it starts at the big number.</p>"
+    },
+    {
+     "h": "Fill the gaps",
+     "b": "<p><span class=\"mono\">for i = 10 to 1 step -1</span>. step -1 takes 1 off each time.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Count down in 2s from 20 to 0. (<span class=\"mono\">for i = 20 to 0 step -2</span>)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a program that outputs the 7 times table, from 1 × 7 up to 12 × 7.",
+   "ms": [
+    "Uses a for loop.",
+    "The loop runs 12 times / from 1 to 12.",
+    "Outputs i * 7 each time.",
+    "Example:<pre class=\"code-ex\">for i = 1 to 12\n    print(str(i) + \" x 7 = \" + str(i * 7))\nnext i</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Which number changes each line, and which one stays the same?",
+   "set": "For loops (count-controlled)",
+   "lvl": 1,
+   "src": "practice-for-04",
+   "bd": [
+    {
+     "h": "What repeats?",
+     "b": "<p>One line per number from 1 to 12. We know how many times: a <b>for</b> loop.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">for i = 1 to 12\n    print(i * 7)\nnext i</pre><p>That already gets 3 marks.</p>"
+    },
+    {
+     "h": "Make it nicer",
+     "b": "<p><span class=\"mono\">print(str(i) + \" x 7 = \" + str(i * 7))</span> outputs 3 x 7 = 21.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Ask the user which times table they want.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Complete the trace table for this code.<pre class=\"code-ex\">total = 0\nfor i = 1 to 4\n    total = total + i\nnext i\nprint(total)</pre><table class=\"tbl\" style=\"min-width:0;max-width:360px\"><tr><th>i</th><th>total</th><th>output</th></tr><tr><td></td><td>0</td><td></td></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>",
+   "ms": [
+    "i = 1, total = 1",
+    "i = 2, total = 3",
+    "i = 3, total = 6",
+    "i = 4, total = 10, then output 10"
+   ],
+   "guide": "1 mark for each correct pair of rows, up to 3. Output 10 needed for full marks.",
+   "hint": "Each time round, add the new i onto the old total.",
+   "set": "For loops (count-controlled)",
+   "lvl": 2,
+   "src": "practice-for-05",
+   "bd": [
+    {
+     "h": "Set up",
+     "b": "<p>total starts at 0. Fill one row each time round the loop.</p>"
+    },
+    {
+     "h": "Go round",
+     "b": "<p>0 + 1 = <b>1</b>. 1 + 2 = <b>3</b>. 3 + 3 = <b>6</b>. 6 + 4 = <b>10</b>.</p>"
+    },
+    {
+     "h": "After the loop",
+     "b": "<p>The print is after <span class=\"mono\">next i</span>, so it runs once: output <b>10</b>.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Writing an output on every row. Only write output when a print runs.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Write a program that asks the user to enter 5 numbers, then outputs their total and their average.",
+   "ms": [
+    "Sets total to 0 before the loop.",
+    "A loop that runs 5 times and inputs a number each time.",
+    "Adds each number to total.",
+    "After the loop, outputs total and total / 5.",
+    "Example:<pre class=\"code-ex\">total = 0\nfor i = 1 to 5\n    num = real(input(\"Enter a number\"))\n    total = total + num\nnext i\nprint(\"Total: \" + str(total))\nprint(\"Average: \" + str(total / 5))</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "You need a running total. Where must it start, and when should you divide?",
+   "set": "For loops (count-controlled)",
+   "lvl": 2,
+   "src": "practice-for-06",
+   "bd": [
+    {
+     "h": "Plan",
+     "b": "<p>Inputs: 5 numbers. Process: running total. Outputs: total and average.</p>"
+    },
+    {
+     "h": "Before the loop",
+     "b": "<p><span class=\"mono\">total = 0</span>. If it goes inside the loop it gets reset every time.</p>"
+    },
+    {
+     "h": "The loop",
+     "b": "<pre class=\"code-ex\">for i = 1 to 5\n    num = real(input(\"Enter a number\"))\n    total = total + num\nnext i</pre>"
+    },
+    {
+     "h": "After the loop",
+     "b": "<p>Divide <b>once</b>, at the end: <span class=\"mono\">print(total / 5)</span></p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Also output the biggest number entered.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "Look at this code.<pre class=\"code-ex\">word = \"banana\"\ncount = 0\nfor i = 0 to word.length - 1\n    if word.substring(i, 1) == \"a\" then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre><ol type=\"a\"><li>State the output.</li><li>Describe what the code does.</li></ol>",
+   "ms": [
+    "a) 3",
+    "b) It counts how many times the letter a appears in the word."
+   ],
+   "guide": "1 mark for each.",
+   "hint": "Go through the word one letter at a time. What is being counted?",
+   "set": "For loops (count-controlled)",
+   "lvl": 2,
+   "src": "practice-for-07",
+   "bd": [
+    {
+     "h": "Why length - 1?",
+     "b": "<p>\"banana\" has 6 letters at positions 0 to 5. So the loop goes 0 to 5.</p>"
+    },
+    {
+     "h": "substring(i, 1)",
+     "b": "<p>Gets <b>1</b> character starting at position i: b, a, n, a, n, a.</p>"
+    },
+    {
+     "h": "Count",
+     "b": "<p>The a's are at 1, 3, 5: output <b>3</b>.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Change it to count vowels.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "An array called <span class=\"mono\">scores</span> holds 8 test scores.<br>Write code that counts how many scores are 50 or more, then outputs the count.",
+   "ms": [
+    "Sets a count to 0 before the loop.",
+    "Loops through all 8 items / index 0 to 7.",
+    "Checks scores[i] >= 50 and adds 1 to the count.",
+    "Outputs the count after the loop.",
+    "Example:<pre class=\"code-ex\">count = 0\nfor i = 0 to 7\n    if scores[i] &gt;= 50 then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Arrays start at index 0. What is the last index of an array with 8 items?",
+   "set": "For loops (count-controlled)",
+   "lvl": 2,
+   "src": "practice-for-08",
+   "reject": [
+    "for i = 1 to 8: misses scores[0] and goes past the end."
+   ],
+   "bd": [
+    {
+     "h": "Indexes",
+     "b": "<p>8 items are at index <b>0 to 7</b>.</p>"
+    },
+    {
+     "h": "Loop + if",
+     "b": "<p>Look at every item, and only count the ones that pass the test.</p><pre class=\"code-ex\">count = 0\nfor i = 0 to 7\n    if scores[i] &gt;= 50 then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Printing inside the loop outputs 8 lines. Print once, after <span class=\"mono\">next i</span>.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "State what this code outputs.<pre class=\"code-ex\">for row = 1 to 3\n    line = \"\"\n    for col = 1 to row\n        line = line + \"*\"\n    next col\n    print(line)\nnext row</pre>",
+   "ms": [
+    "*",
+    "**",
+    "***",
+    "(each on its own line)"
+   ],
+   "guide": "1 mark for each correct line.",
+   "hint": "The inner loop runs a different number of times on each row. How many?",
+   "set": "For loops (count-controlled)",
+   "lvl": 3,
+   "src": "practice-for-09",
+   "bd": [
+    {
+     "h": "Nested loops",
+     "b": "<p>The inner loop runs <b>completely</b> for every single turn of the outer loop.</p>"
+    },
+    {
+     "h": "Row by row",
+     "b": "<p>row = 1: inner runs once: * <br>row = 2: twice: ** <br>row = 3: three times: ***</p>"
+    },
+    {
+     "h": "Why line = \"\"?",
+     "b": "<p>It empties the line at the start of each row. Without it, the stars keep piling up.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Change it to print the triangle upside down. (row = 3 to 1 step -1)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A shop till asks how many items are in a basket, then asks for the price of each item.<br>If the total is more than £20, 10% is taken off.<br>Write a program that outputs the final price.",
+   "ms": [
+    "Inputs the number of items as an integer.",
+    "total = 0 before the loop.",
+    "A loop that runs once per item (1 to items).",
+    "Inputs each price as a real and adds it to total.",
+    "If total > 20, takes 10% off (total * 0.9).",
+    "Outputs the final total.",
+    "Example:<pre class=\"code-ex\">items = int(input(\"How many items?\"))\ntotal = 0\nfor i = 1 to items\n    price = real(input(\"Price of item \" + str(i)))\n    total = total + price\nnext i\nif total &gt; 20 then\n    total = total * 0.9\nendif\nprint(\"To pay: £\" + str(total))</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "You don't know how many items when you write it, but you do know once the user tells you. Use that number in the loop.",
+   "set": "For loops (count-controlled)",
+   "lvl": 3,
+   "src": "practice-for-10",
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Inputs: number of items, each price. Process: total, discount. Output: final price.</p>"
+    },
+    {
+     "h": "The loop end is a variable",
+     "b": "<p><span class=\"mono\">for i = 1 to items</span>: the user decides how many times it runs.</p>"
+    },
+    {
+     "h": "Total in the loop",
+     "b": "<pre class=\"code-ex\">total = 0\nfor i = 1 to items\n    price = real(input(\"Price of item \" + str(i)))\n    total = total + price\nnext i</pre>"
+    },
+    {
+     "h": "Discount after the loop",
+     "b": "<p><span class=\"mono\">if total &gt; 20 then total = total * 0.9</span>. Taking off 10% is the same as ×0.9.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Checking the discount inside the loop. Writing total - 0.1 instead of total * 0.9.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "This code should output the total of the numbers 1 to 10 (which is 55). It outputs 10 instead.<pre class=\"code-ex\">01 for i = 1 to 10\n02     total = 0\n03     total = total + i\n04 next i\n05 print(total)</pre>Identify the line with the error, explain the problem, and say how to fix it.",
+   "ms": [
+    "Line 02.",
+    "total is set back to 0 every time round the loop, so only the last i (10) is kept.",
+    "Move total = 0 to before the loop / above line 01."
+   ],
+   "guide": "1 mark for each.",
+   "hint": "Trace the first two turns. What happens to the total each time line 02 runs?",
+   "set": "For loops (count-controlled)",
+   "lvl": 3,
+   "src": "practice-for-11",
+   "bd": [
+    {
+     "h": "Trace it",
+     "b": "<p>i = 1: total = 0, then 1. i = 2: total = <b>0</b>, then 2. It keeps resetting.</p>"
+    },
+    {
+     "h": "Explain",
+     "b": "<p>Line 02 is inside the loop, so it runs 10 times and wipes the total.</p>"
+    },
+    {
+     "h": "Fix",
+     "b": "<pre class=\"code-ex\">total = 0\nfor i = 1 to 10\n    total = total + i\nnext i\nprint(total)</pre>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Syntax or logic error? (Logic: it runs but gives the wrong answer.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A 2D array <span class=\"mono\">results</span> stores test results for 3 students. Each row is one student, and each row has 4 test scores.<br>For example, <span class=\"mono\">results[0, 2]</span> is student 0's third test.<br>Write code that outputs each student's total score.",
+   "ms": [
+    "An outer loop for the students / 0 to 2.",
+    "total = 0 at the start of each student / inside the outer loop.",
+    "An inner loop for the tests / 0 to 3.",
+    "Adds results[student, test] to total.",
+    "Outputs the total once per student, after the inner loop.",
+    "Correct indexes throughout.",
+    "Example:<pre class=\"code-ex\">for s = 0 to 2\n    total = 0\n    for t = 0 to 3\n        total = total + results[s, t]\n    next t\n    print(\"Student \" + str(s) + \": \" + str(total))\nnext s</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "One loop for the rows, one for the columns. Where must the total go back to 0?",
+   "set": "For loops (count-controlled)",
+   "lvl": 3,
+   "src": "practice-for-12",
+   "bd": [
+    {
+     "h": "Picture it",
+     "b": "<p>3 rows (students) × 4 columns (tests). results[row, column].</p>"
+    },
+    {
+     "h": "Outer loop: students",
+     "b": "<p><span class=\"mono\">for s = 0 to 2</span>. A new student needs a new <span class=\"mono\">total = 0</span>.</p>"
+    },
+    {
+     "h": "Inner loop: tests",
+     "b": "<pre class=\"code-ex\">for s = 0 to 2\n    total = 0\n    for t = 0 to 3\n        total = total + results[s, t]\n    next t\n    print(\"Student \" + str(s) + \": \" + str(total))\nnext s</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>total = 0 outside both loops gives running totals. print inside the inner loop gives 12 lines.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Also output which student had the highest total.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "State what this code outputs.<pre class=\"code-ex\">count = 0\nwhile count &lt; 3\n    print(count)\n    count = count + 1\nendwhile</pre>",
+   "ms": [
+    "0, 1, 2 (on separate lines)"
+   ],
+   "guide": "2 marks for 0, 1, 2. 1 mark for 1, 2, 3 or 0, 1, 2, 3.",
+   "hint": "Check the condition before each turn. When does it stop being true?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 1,
+   "src": "practice-while-01",
+   "bd": [
+    {
+     "h": "Check, then run",
+     "b": "<p>A while loop checks the condition <b>first</b>, every time.</p>"
+    },
+    {
+     "h": "Go round",
+     "b": "<p>0 &lt; 3 yes: print 0. 1 &lt; 3 yes: print 1. 2 &lt; 3 yes: print 2. 3 &lt; 3 <b>no</b>: stop.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What if count started at 5? (Nothing is output: the loop never runs.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "A program asks for a password until the right one is entered. Explain why a <b>while</b> loop is better than a <b>for</b> loop for this.",
+   "ms": [
+    "We don't know how many times the user will need to try / number of repeats not known in advance.",
+    "A while loop repeats until a condition is met / the right password is entered."
+   ],
+   "guide": "1 mark for each.",
+   "hint": "Before the program runs, do you know how many guesses the user will make?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 1,
+   "src": "practice-while-02",
+   "bd": [
+    {
+     "h": "The key idea",
+     "b": "<p>for = count-controlled: you know how many times. while = condition-controlled: you stop when something happens.</p>"
+    },
+    {
+     "h": "Apply it",
+     "b": "<p>One user gets it first time, another takes 6 goes. The number of repeats is <b>unknown</b>.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Give an example where a for loop is better. (Entering 30 register marks.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "This code should output the numbers 1 to 9 but it never stops.<pre class=\"code-ex\">x = 1\nwhile x &lt; 10\n    print(x)\nendwhile</pre>Explain the problem and state how to fix it.",
+   "ms": [
+    "x never changes, so x &lt; 10 is always true / it is an infinite loop.",
+    "Add x = x + 1 inside the loop (before endwhile)."
+   ],
+   "guide": "1 mark for each.",
+   "hint": "What has to change inside a loop for its condition to ever become false?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 1,
+   "src": "practice-while-03",
+   "bd": [
+    {
+     "h": "Trace it",
+     "b": "<p>x = 1, print 1, x is still 1, print 1, ... forever.</p>"
+    },
+    {
+     "h": "Explain",
+     "b": "<p>Nothing inside the loop changes x, so the condition never becomes false: an <b>infinite loop</b>.</p>"
+    },
+    {
+     "h": "Fix",
+     "b": "<pre class=\"code-ex\">x = 1\nwhile x &lt; 10\n    print(x)\n    x = x + 1\nendwhile</pre>"
+    },
+    {
+     "h": "Rule",
+     "b": "<p>Every while loop needs something inside it that moves it towards stopping.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a program that keeps asking the user for the password until they enter <span class=\"mono\">letmein</span>. Then it outputs <span class=\"mono\">Access granted</span>.",
+   "ms": [
+    "Inputs a password.",
+    "A loop that repeats while the password is not \"letmein\" / until it is \"letmein\".",
+    "Outputs Access granted after the loop.",
+    "Example:<pre class=\"code-ex\">pw = input(\"Enter the password\")\nwhile pw != \"letmein\"\n    pw = input(\"Wrong. Try again\")\nendwhile\nprint(\"Access granted\")</pre>"
+   ],
+   "guide": "1 mark for each point. A do...until loop is fine.",
+   "hint": "The loop's job is to keep asking. What should be true for it to keep going?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 1,
+   "src": "practice-while-04",
+   "bd": [
+    {
+     "h": "Ask once first",
+     "b": "<p>A while checks first, so pw needs a value before the loop.</p>"
+    },
+    {
+     "h": "Keep asking while wrong",
+     "b": "<pre class=\"code-ex\">pw = input(\"Enter the password\")\nwhile pw != \"letmein\"\n    pw = input(\"Wrong. Try again\")\nendwhile\nprint(\"Access granted\")</pre>"
+    },
+    {
+     "h": "Other way: do until",
+     "b": "<pre class=\"code-ex\">do\n    pw = input(\"Enter the password\")\nuntil pw == \"letmein\"\nprint(\"Access granted\")</pre><p>A do until loop always runs at least once.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Complete the trace table for this code.<pre class=\"code-ex\">num = 20\nsteps = 0\nwhile num &gt; 1\n    num = num DIV 2\n    steps = steps + 1\nendwhile\nprint(steps)</pre><table class=\"tbl\" style=\"min-width:0;max-width:360px\"><tr><th>num</th><th>steps</th><th>output</th></tr><tr><td>20</td><td>0</td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>",
+   "ms": [
+    "num 10, steps 1",
+    "num 5, steps 2",
+    "num 2, steps 3",
+    "num 1, steps 4",
+    "output 4"
+   ],
+   "guide": "Max 3. 1 mark for each two correct rows, 1 mark for output 4.",
+   "hint": "DIV gives the whole number part only. What is 5 DIV 2?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 2,
+   "src": "practice-while-05",
+   "bd": [
+    {
+     "h": "DIV",
+     "b": "<p>DIV is whole number division. 5 DIV 2 = 2 (no .5).</p>"
+    },
+    {
+     "h": "Go round",
+     "b": "<p>20 → 10 (1), 10 → 5 (2), 5 → 2 (3), 2 → 1 (4).</p>"
+    },
+    {
+     "h": "Stop?",
+     "b": "<p>1 > 1 is false, so the loop ends. Output <b>4</b>.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What would 5 MOD 2 be? (1)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Write a program that lets the user enter numbers one at a time. When they enter 0, it stops and outputs the total of the numbers entered.",
+   "ms": [
+    "total = 0 at the start.",
+    "Inputs a number (before the loop and/or inside it).",
+    "A loop that stops when 0 is entered.",
+    "Adds each number to total and outputs total after the loop.",
+    "Example:<pre class=\"code-ex\">total = 0\nnum = int(input(\"Enter a number (0 to stop)\"))\nwhile num != 0\n    total = total + num\n    num = int(input(\"Enter a number (0 to stop)\"))\nendwhile\nprint(total)</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "The 0 is a signal to stop. Where should you ask for the next number so it is checked before it is added?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 2,
+   "src": "practice-while-06",
+   "bd": [
+    {
+     "h": "Pattern",
+     "b": "<p>Input before the loop, check it, process it, input the next one at the <b>end</b> of the loop.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">total = 0\nnum = int(input(\"Enter a number (0 to stop)\"))\nwhile num != 0\n    total = total + num\n    num = int(input(\"Enter a number (0 to stop)\"))\nendwhile\nprint(total)</pre>"
+    },
+    {
+     "h": "Test it",
+     "b": "<p>Enter 4, 6, 0: output 10. Enter 0 straight away: output 0.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Also output how many numbers were entered, then the average.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "A program asks for a student's age. Only ages from 11 to 16 are allowed.<br>Write code using a <b>do until</b> loop that keeps asking until a valid age is entered.",
+   "ms": [
+    "do ... until loop with the input inside.",
+    "Converts the input to an integer.",
+    "Condition age >= 11 AND age &lt;= 16.",
+    "Example:<pre class=\"code-ex\">do\n    age = int(input(\"Enter your age (11 to 16)\"))\nuntil age &gt;= 11 AND age &lt;= 16</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "do until repeats until the condition is true. What is true when the age is OK?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 2,
+   "src": "practice-while-07",
+   "reject": [
+    "OR in the condition: every number is either at least 11 or at most 16."
+   ],
+   "bd": [
+    {
+     "h": "do until vs while",
+     "b": "<p>do until runs the code <b>first</b>, then checks. So the input happens at least once.</p>"
+    },
+    {
+     "h": "The stop condition",
+     "b": "<p>Stop when it's valid: <span class=\"mono\">age &gt;= 11 AND age &lt;= 16</span></p>"
+    },
+    {
+     "h": "Answer",
+     "b": "<pre class=\"code-ex\">do\n    age = int(input(\"Enter your age (11 to 16)\"))\nuntil age &gt;= 11 AND age &lt;= 16</pre>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Write the same thing as a while loop. (while age &lt; 11 OR age > 16)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Complete the gaps in this guessing game. It keeps going until the user guesses 7, then outputs how many guesses they took.<pre class=\"code-ex\">guesses = 0\nguess = 0\nwhile guess ___ 7\n    guess = int(input(\"Guess the number\"))\n    guesses = ___\nendwhile\nprint(\"You took \" + ___ + \" guesses\")</pre>",
+   "ms": [
+    "!=",
+    "guesses + 1",
+    "str(guesses)"
+   ],
+   "guide": "1 mark for each gap.",
+   "hint": "The third gap joins a number to a string. What do you need to do to the number first?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 2,
+   "src": "practice-while-08",
+   "bd": [
+    {
+     "h": "Gap 1",
+     "b": "<p>Keep going while the guess is <b>not</b> 7: <span class=\"mono\">!=</span></p>"
+    },
+    {
+     "h": "Gap 2",
+     "b": "<p>Add one to the count each guess: <span class=\"mono\">guesses + 1</span></p>"
+    },
+    {
+     "h": "Gap 3",
+     "b": "<p>You can't join a number to a string, so cast it: <span class=\"mono\">str(guesses)</span></p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Why does guess start at 0? (So the condition is true the first time.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "Write a number guessing game.<ul><li>The computer picks a random whole number from 1 to 100.</li><li>The user keeps guessing until they get it right.</li><li>After each wrong guess it outputs <span class=\"mono\">Higher</span> or <span class=\"mono\">Lower</span>.</li><li>At the end it outputs how many guesses they took.</li></ul>",
+   "ms": [
+    "Generates a random integer from 1 to 100.",
+    "Counts the guesses (starts at 0, adds 1 each guess).",
+    "A loop that repeats until the guess is correct.",
+    "Inputs each guess as an integer.",
+    "Outputs Higher if the guess is too low and Lower if it is too high.",
+    "Outputs the number of guesses at the end.",
+    "Example:<pre class=\"code-ex\">target = random(1, 100)\nguesses = 0\nguess = 0\nwhile guess != target\n    guess = int(input(\"Guess 1 to 100\"))\n    guesses = guesses + 1\n    if guess &lt; target then\n        print(\"Higher\")\n    elseif guess &gt; target then\n        print(\"Lower\")\n    endif\nendwhile\nprint(\"Correct! You took \" + str(guesses) + \" guesses\")</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Plan it in parts: set up, the loop, inside the loop, after the loop.",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 3,
+   "src": "practice-while-09",
+   "bd": [
+    {
+     "h": "Decompose",
+     "b": "<p>1. Set up: random number, count. 2. Loop until right. 3. Each guess: count it, give a clue. 4. Output the count.</p>"
+    },
+    {
+     "h": "Set up (2 marks)",
+     "b": "<p><span class=\"mono\">target = random(1, 100)</span>, <span class=\"mono\">guesses = 0</span></p>"
+    },
+    {
+     "h": "Loop and input (2 marks)",
+     "b": "<pre class=\"code-ex\">while guess != target\n    guess = int(input(\"Guess 1 to 100\"))\n    guesses = guesses + 1</pre>"
+    },
+    {
+     "h": "Clues (1 mark)",
+     "b": "<p>Guess too low means they need to go <b>higher</b>. Use elseif so a right guess gets no clue.</p>"
+    },
+    {
+     "h": "Output (1 mark)",
+     "b": "<p>After endwhile: <span class=\"mono\">print(\"You took \" + str(guesses) + \" guesses\")</span></p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Limit them to 7 guesses (AND guesses &lt; 7).</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Complete the trace table for this code.<pre class=\"code-ex\">a = 48\nb = 18\nwhile b != 0\n    temp = b\n    b = a MOD b\n    a = temp\nendwhile\nprint(a)</pre><table class=\"tbl\" style=\"min-width:0;max-width:360px\"><tr><th>a</th><th>b</th><th>temp</th><th>output</th></tr><tr><td>48</td><td>18</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>",
+   "ms": [
+    "temp 18, b 12, a 18",
+    "temp 12, b 6, a 12",
+    "temp 6, b 0, a 6",
+    "output 6"
+   ],
+   "guide": "1 mark for each.",
+   "hint": "Do the three lines inside the loop in order. MOD is the remainder.",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 3,
+   "src": "practice-while-10",
+   "bd": [
+    {
+     "h": "Turn 1",
+     "b": "<p>temp = 18. 48 MOD 18 = 12, so b = 12. a = 18.</p>"
+    },
+    {
+     "h": "Turn 2",
+     "b": "<p>temp = 12. 18 MOD 12 = 6, so b = 6. a = 12.</p>"
+    },
+    {
+     "h": "Turn 3",
+     "b": "<p>temp = 6. 12 MOD 6 = 0, so b = 0. a = 6.</p>"
+    },
+    {
+     "h": "Stop",
+     "b": "<p>b != 0 is false, so stop. Output <b>6</b>.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What does it find? (The biggest number that divides both 48 and 18.) Why is temp needed? (To keep b's old value.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A simple bank program starts with a balance of £100. It shows a menu until the user enters Q.<ul><li>D: ask for an amount and add it to the balance.</li><li>W: ask for an amount and take it off, but only if there is enough money. Otherwise output <span class=\"mono\">Not enough money</span>.</li></ul>After each choice it outputs the balance. Write the program.",
+   "ms": [
+    "balance = 100 at the start.",
+    "A loop that repeats until Q is entered.",
+    "Inputs the choice inside the loop.",
+    "D adds the amount to balance.",
+    "W checks amount &lt;= balance before taking it off, else outputs Not enough money.",
+    "Outputs the balance after each choice / amounts input as real.",
+    "Example:<pre class=\"code-ex\">balance = 100\ndo\n    choice = input(\"D, W or Q\")\n    if choice == \"D\" then\n        amount = real(input(\"Amount\"))\n        balance = balance + amount\n    elseif choice == \"W\" then\n        amount = real(input(\"Amount\"))\n        if amount &lt;= balance then\n            balance = balance - amount\n        else\n            print(\"Not enough money\")\n        endif\n    endif\n    print(\"Balance: £\" + str(balance))\nuntil choice == \"Q\"</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Which loop lets you show the menu at least once? Then use selection inside it.",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 3,
+   "src": "practice-while-11",
+   "bd": [
+    {
+     "h": "Big picture",
+     "b": "<p>A loop (repeat the menu) with selection inside (which option?) and more selection inside W (enough money?).</p>"
+    },
+    {
+     "h": "The loop",
+     "b": "<p>do until runs at least once and stops on Q: <span class=\"mono\">until choice == \"Q\"</span></p>"
+    },
+    {
+     "h": "D and W",
+     "b": "<pre class=\"code-ex\">if choice == \"D\" then\n    amount = real(input(\"Amount\"))\n    balance = balance + amount\nelseif choice == \"W\" then\n    amount = real(input(\"Amount\"))\n    if amount &lt;= balance then\n        balance = balance - amount\n    else\n        print(\"Not enough money\")\n    endif\nendif</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>balance = 100 inside the loop resets it every turn.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Turn D and W into procedures.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "This code should output 10, 9, 8 ... 1 and then <span class=\"mono\">Lift off!</span> It has <b>two</b> errors.<pre class=\"code-ex\">01 count = 10\n02 while count &gt; 1\n03     print(count)\n04     count = count + 1\n05 endwhile\n06 print(\"Lift off!\")</pre>Identify the line of each error and give the corrected line.",
+   "ms": [
+    "Line 02.",
+    "while count >= 1 / while count > 0",
+    "Line 04.",
+    "count = count - 1"
+   ],
+   "guide": "1 mark for each line number, 1 mark for each correction.",
+   "hint": "Trace it: does it count the right way? Does 1 get output?",
+   "set": "While and do until loops (condition-controlled)",
+   "lvl": 3,
+   "src": "practice-while-12",
+   "bd": [
+    {
+     "h": "Error 1: direction",
+     "b": "<p>Line 04 adds 1, so count goes 10, 11, 12... forever. Fix: <span class=\"mono\">count = count - 1</span></p>"
+    },
+    {
+     "h": "Error 2: the end",
+     "b": "<p>With line 04 fixed, <span class=\"mono\">count &gt; 1</span> stops before printing 1. Fix: <span class=\"mono\">count &gt;= 1</span></p>"
+    },
+    {
+     "h": "Check",
+     "b": "<p>Trace the fixed code: 10 down to 1, then Lift off!</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Which error is easier to spot when you run it? (The infinite loop.)</p>"
+    }
+   ]
   }
  ],
  "2.2.2": [
@@ -1845,6 +3059,412 @@
    ],
    "reject": [
     "Comparing with \"7\" in quotes. The random number is an integer, so it will never equal the string \"7\"."
+   ]
+  },
+  {
+   "marks": 1,
+   "q": "State <b>one</b> difference between a function and a procedure.",
+   "ms": [
+    "A function returns a value / a procedure does not return a value."
+   ],
+   "guide": "",
+   "hint": "Think about what comes back to the main program when each one finishes.",
+   "set": "Functions and procedures",
+   "lvl": 1,
+   "src": "practice-fun-01",
+   "bd": [
+    {
+     "h": "The one big difference",
+     "b": "<p>A <b>function</b> sends a value back (return). A <b>procedure</b> just does a job.</p>"
+    },
+    {
+     "h": "Examples",
+     "b": "<p>Function: <span class=\"mono\">total = addUp(3, 4)</span>. Procedure: <span class=\"mono\">showMenu()</span>.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Is print() more like a function or a procedure? Is input()? (input returns a value.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "Look at this function.<pre class=\"code-ex\">function double(n)\n    return n * 2\nendfunction</pre><ol type=\"a\"><li>State the name of the parameter.</li><li>State what <span class=\"mono\">print(double(4) + 1)</span> outputs.</li></ol>",
+   "ms": [
+    "a) n",
+    "b) 9"
+   ],
+   "guide": "1 mark for each.",
+   "hint": "The value in the brackets goes into n. Work out double(4) first, then add 1.",
+   "set": "Functions and procedures",
+   "lvl": 1,
+   "src": "practice-fun-02",
+   "bd": [
+    {
+     "h": "Parameter",
+     "b": "<p>The variable in the brackets of the definition: <b>n</b>.</p>"
+    },
+    {
+     "h": "Call it",
+     "b": "<p>double(4): n = 4, returns 8.</p>"
+    },
+    {
+     "h": "Finish the sum",
+     "b": "<p>8 + 1 = <b>9</b>.</p>"
+    },
+    {
+     "h": "Words",
+     "b": "<p>4 is the <b>argument</b> (the value passed in). n is the <b>parameter</b> (the box it goes in).</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "Look at this procedure.<pre class=\"code-ex\">procedure greet(name)\n    print(\"Hello \" + name)\nendprocedure\n\ngreet(\"Sam\")</pre><ol type=\"a\"><li>State what is output.</li><li>State the argument passed to the procedure.</li></ol>",
+   "ms": [
+    "a) Hello Sam",
+    "b) \"Sam\""
+   ],
+   "guide": "1 mark for each.",
+   "hint": "The code at the bottom is what runs first. What value goes into name?",
+   "set": "Functions and procedures",
+   "lvl": 1,
+   "src": "practice-fun-03",
+   "bd": [
+    {
+     "h": "Where it starts",
+     "b": "<p>The procedure is only <b>defined</b> at the top. It runs when <span class=\"mono\">greet(\"Sam\")</span> calls it.</p>"
+    },
+    {
+     "h": "Trace",
+     "b": "<p>name = \"Sam\", so it outputs <b>Hello Sam</b>.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What would <span class=\"mono\">greet(\"Ms Khan\")</span> output?</p>"
+    }
+   ]
+  },
+  {
+   "marks": 2,
+   "q": "Write a function called <span class=\"mono\">square</span> that takes a number as a parameter and returns the number multiplied by itself.",
+   "ms": [
+    "function square(n) ... endfunction with a parameter.",
+    "return n * n / n ^ 2.",
+    "Example:<pre class=\"code-ex\">function square(n)\n    return n * n\nendfunction</pre>"
+   ],
+   "guide": "1 mark for each point. Python def is fine.",
+   "hint": "A function needs a name, a parameter in brackets, and a return.",
+   "set": "Functions and procedures",
+   "lvl": 1,
+   "src": "practice-fun-04",
+   "reject": [
+    "print(n * n) instead of return: that does not send the value back."
+   ],
+   "bd": [
+    {
+     "h": "The frame",
+     "b": "<p><span class=\"mono\">function square(n)</span> ... <span class=\"mono\">endfunction</span></p>"
+    },
+    {
+     "h": "The return",
+     "b": "<p><span class=\"mono\">return n * n</span>. Not print: the value must go <b>back</b> to the program.</p>"
+    },
+    {
+     "h": "Use it",
+     "b": "<p><span class=\"mono\">print(square(5))</span> outputs 25.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a function called <span class=\"mono\">isAdult</span> that takes an age as a parameter. It returns <span class=\"mono\">true</span> if the age is 18 or over and <span class=\"mono\">false</span> otherwise.",
+   "ms": [
+    "function isAdult(age) with a parameter.",
+    "Checks age >= 18.",
+    "Returns true or false correctly.",
+    "Example:<pre class=\"code-ex\">function isAdult(age)\n    if age &gt;= 18 then\n        return true\n    else\n        return false\n    endif\nendfunction</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "What two values can it give back? Which test decides?",
+   "set": "Functions and procedures",
+   "lvl": 2,
+   "src": "practice-fun-05",
+   "accept": [
+    "return age >= 18 (gets all 3 marks)."
+   ],
+   "bd": [
+    {
+     "h": "Plan",
+     "b": "<p>In: age. Out: true or false (a Boolean).</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">function isAdult(age)\n    if age &gt;= 18 then\n        return true\n    else\n        return false\n    endif\nendfunction</pre>"
+    },
+    {
+     "h": "Shortcut",
+     "b": "<p><span class=\"mono\">return age &gt;= 18</span> does the same: the comparison already is true or false.</p>"
+    },
+    {
+     "h": "Use it",
+     "b": "<p><span class=\"mono\">if isAdult(17) then print(\"OK\") endif</span> outputs nothing.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Look at this code.<pre class=\"code-ex\">function addVat(price)\n    vat = price * 0.2\n    return price + vat\nendfunction\n\ncost = addVat(50)\nprint(cost)\nprint(vat)</pre><ol type=\"a\"><li>State the first thing output.</li><li>The last line causes an error. Explain why.</li></ol>",
+   "ms": [
+    "a) 60",
+    "b) vat is a local variable",
+    "so it only exists inside the function / the main program can't see it."
+   ],
+   "guide": "1 mark for a), 2 marks for b).",
+   "hint": "Where was vat made? Can the main program use variables made inside a function?",
+   "set": "Functions and procedures",
+   "lvl": 2,
+   "src": "practice-fun-06",
+   "bd": [
+    {
+     "h": "a)",
+     "b": "<p>price = 50, vat = 10, returns 60. Output <b>60</b>.</p>"
+    },
+    {
+     "h": "b) Local variables",
+     "b": "<p>vat was made <b>inside</b> the function. It is local, so it disappears when the function ends.</p>"
+    },
+    {
+     "h": "Fix",
+     "b": "<p>The main program only gets what is returned. If you need the VAT, return it from its own function.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>Why are local variables a good thing? (Functions can't accidentally change each other's data.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a procedure called <span class=\"mono\">drawLine</span> that takes a number as a parameter and outputs a line made of that many <span class=\"mono\">-</span> characters. For example, <span class=\"mono\">drawLine(5)</span> outputs <span class=\"mono\">-----</span>.",
+   "ms": [
+    "procedure drawLine(length) with a parameter.",
+    "Builds the line with a loop that runs length times.",
+    "Outputs the line once.",
+    "Example:<pre class=\"code-ex\">procedure drawLine(length)\n    line = \"\"\n    for i = 1 to length\n        line = line + \"-\"\n    next i\n    print(line)\nendprocedure</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Start with an empty string and add one character each time round a loop.",
+   "set": "Functions and procedures",
+   "lvl": 2,
+   "src": "practice-fun-07",
+   "bd": [
+    {
+     "h": "Procedure, not function",
+     "b": "<p>It outputs, it doesn't return, so it's a <b>procedure</b>.</p>"
+    },
+    {
+     "h": "Build a string in a loop",
+     "b": "<pre class=\"code-ex\">procedure drawLine(length)\n    line = \"\"\n    for i = 1 to length\n        line = line + \"-\"\n    next i\n    print(line)\nendprocedure</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>print(\"-\") inside the loop puts each dash on a new line.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Add a second parameter for the character to use.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a function called <span class=\"mono\">biggest</span> that takes two numbers and returns the larger one. Then write a line that uses it to output the larger of 12 and 30.",
+   "ms": [
+    "function biggest(a, b) with two parameters.",
+    "Compares a and b and returns the larger.",
+    "print(biggest(12, 30)).",
+    "Example:<pre class=\"code-ex\">function biggest(a, b)\n    if a &gt; b then\n        return a\n    else\n        return b\n    endif\nendfunction\n\nprint(biggest(12, 30))</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Two parameters go in the brackets, separated by a comma.",
+   "set": "Functions and procedures",
+   "lvl": 2,
+   "src": "practice-fun-08",
+   "bd": [
+    {
+     "h": "Two parameters",
+     "b": "<p><span class=\"mono\">function biggest(a, b)</span></p>"
+    },
+    {
+     "h": "Return one of them",
+     "b": "<pre class=\"code-ex\">    if a &gt; b then\n        return a\n    else\n        return b\n    endif</pre>"
+    },
+    {
+     "h": "Call it",
+     "b": "<p><span class=\"mono\">print(biggest(12, 30))</span> outputs 30.</p>"
+    },
+    {
+     "h": "Ask them",
+     "b": "<p>What if both numbers are the same? (It returns b, which is the same value: fine.)</p>"
+    }
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Write a function called <span class=\"mono\">countVowels</span> that takes a word and returns how many vowels (a, e, i, o, u) it has. Small letters only.",
+   "ms": [
+    "function with a parameter and count = 0.",
+    "Loops through every character / 0 to word.length - 1.",
+    "Checks if each character is a vowel and adds 1.",
+    "Returns the count after the loop.",
+    "Example:<pre class=\"code-ex\">function countVowels(word)\n    count = 0\n    for i = 0 to word.length - 1\n        letter = word.substring(i, 1)\n        if letter == \"a\" OR letter == \"e\" OR letter == \"i\" OR letter == \"o\" OR letter == \"u\" then\n            count = count + 1\n        endif\n    next i\n    return count\nendfunction</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Look at one letter at a time. How can you check if one letter is any of five vowels?",
+   "set": "Functions and procedures",
+   "lvl": 3,
+   "src": "practice-fun-09",
+   "reject": [
+    "return inside the loop: the function stops after the first letter."
+   ],
+   "bd": [
+    {
+     "h": "Plan",
+     "b": "<p>In: word. Out: a number. Go through every letter, count the vowels.</p>"
+    },
+    {
+     "h": "Loop over letters",
+     "b": "<p><span class=\"mono\">for i = 0 to word.length - 1</span> and <span class=\"mono\">word.substring(i, 1)</span></p>"
+    },
+    {
+     "h": "Check a vowel",
+     "b": "<p>Five tests joined with OR. Each test needs the variable: <span class=\"mono\">letter == \"a\" OR letter == \"e\"</span></p>"
+    },
+    {
+     "h": "Return at the end",
+     "b": "<p>return goes <b>after</b> next i. Inside the loop, it would stop after one letter.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p><span class=\"mono\">letter == \"a\" OR \"e\"</span> is wrong: the right side needs letter == too.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A password is strong if it is at least 8 characters long <b>and</b> contains at least one digit (0 to 9).<br>Write a function called <span class=\"mono\">strong</span> that takes a password and returns true if it is strong, or false if not.",
+   "ms": [
+    "Function with a parameter.",
+    "Checks the length (password.length >= 8).",
+    "Loops through each character of the password.",
+    "Checks if a character is a digit (e.g. >= \"0\" AND &lt;= \"9\").",
+    "Remembers a digit was found (e.g. a Boolean set to true).",
+    "Returns true only if both rules are met, else false.",
+    "Example:<pre class=\"code-ex\">function strong(password)\n    hasDigit = false\n    for i = 0 to password.length - 1\n        c = password.substring(i, 1)\n        if c &gt;= \"0\" AND c &lt;= \"9\" then\n            hasDigit = true\n        endif\n    next i\n    return password.length &gt;= 8 AND hasDigit\nendfunction</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Split it into two checks: one is quick, one needs a loop. Combine them at the end.",
+   "set": "Functions and procedures",
+   "lvl": 3,
+   "src": "practice-fun-10",
+   "bd": [
+    {
+     "h": "Decompose",
+     "b": "<p>Rule 1: length. Easy: <span class=\"mono\">password.length &gt;= 8</span>. Rule 2: a digit somewhere. Needs a loop.</p>"
+    },
+    {
+     "h": "A flag",
+     "b": "<p><span class=\"mono\">hasDigit = false</span> before the loop. Set it to true if any character is a digit.</p>"
+    },
+    {
+     "h": "Is it a digit?",
+     "b": "<p>Characters can be compared: <span class=\"mono\">c &gt;= \"0\" AND c &lt;= \"9\"</span></p>"
+    },
+    {
+     "h": "Put it together",
+     "b": "<pre class=\"code-ex\">function strong(password)\n    hasDigit = false\n    for i = 0 to password.length - 1\n        c = password.substring(i, 1)\n        if c &gt;= \"0\" AND c &lt;= \"9\" then\n            hasDigit = true\n        endif\n    next i\n    return password.length &gt;= 8 AND hasDigit\nendfunction</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Setting hasDigit back to false when a letter is found. Returning false too early.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A theme park charges £12 per adult and £7 per child. Groups of 5 or more people get 10% off.<ol type=\"a\"><li>Write a function called <span class=\"mono\">ticketPrice</span> that takes the number of adults and children and returns the price.</li><li>Write a main program that asks for the number of adults and children, calls the function and outputs the price.</li></ol>",
+   "ms": [
+    "Function with two parameters.",
+    "Works out adults * 12 + children * 7.",
+    "Checks if adults + children >= 5 and takes 10% off.",
+    "Returns the price.",
+    "Main program inputs both numbers as integers.",
+    "Calls the function with both values and outputs the result.",
+    "Example:<pre class=\"code-ex\">function ticketPrice(adults, children)\n    price = adults * 12 + children * 7\n    if adults + children &gt;= 5 then\n        price = price * 0.9\n    endif\n    return price\nendfunction\n\na = int(input(\"How many adults?\"))\nc = int(input(\"How many children?\"))\nprint(\"Price: £\" + str(ticketPrice(a, c)))</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Do part a) like a mini program with no inputs or outputs: the parameters are the inputs and return is the output.",
+   "set": "Functions and procedures",
+   "lvl": 3,
+   "src": "practice-fun-11",
+   "bd": [
+    {
+     "h": "Function (4 marks)",
+     "b": "<p>Parameters in, return out. No input() inside it.</p><pre class=\"code-ex\">function ticketPrice(adults, children)\n    price = adults * 12 + children * 7\n    if adults + children &gt;= 5 then\n        price = price * 0.9\n    endif\n    return price\nendfunction</pre>"
+    },
+    {
+     "h": "Main program (2 marks)",
+     "b": "<pre class=\"code-ex\">a = int(input(\"How many adults?\"))\nc = int(input(\"How many children?\"))\nprint(\"Price: £\" + str(ticketPrice(a, c)))</pre>"
+    },
+    {
+     "h": "Check",
+     "b": "<p>2 adults, 1 child: £31. 2 adults, 3 children: 45 × 0.9 = £40.50.</p>"
+    },
+    {
+     "h": "Why a function?",
+     "b": "<p>It can be tested on its own and reused, e.g. on a website and a till.</p>"
+    }
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "Two players each roll a dice 3 times. The player with the higher total wins.<br>Write a program that:<ul><li>uses a function <span class=\"mono\">roll()</span> that returns a random number from 1 to 6</li><li>works out each player's total from 3 rolls</li><li>outputs <span class=\"mono\">Player 1 wins</span>, <span class=\"mono\">Player 2 wins</span> or <span class=\"mono\">Draw</span>.</li></ul>",
+   "ms": [
+    "function roll() returns random(1, 6).",
+    "Totals start at 0.",
+    "A loop that runs 3 times.",
+    "Adds roll() to each player's total.",
+    "Compares the totals with if / elseif / else.",
+    "Outputs the correct winner or Draw.",
+    "Example:<pre class=\"code-ex\">function roll()\n    return random(1, 6)\nendfunction\n\np1 = 0\np2 = 0\nfor i = 1 to 3\n    p1 = p1 + roll()\n    p2 = p2 + roll()\nnext i\nif p1 &gt; p2 then\n    print(\"Player 1 wins\")\nelseif p2 &gt; p1 then\n    print(\"Player 2 wins\")\nelse\n    print(\"Draw\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point.",
+   "hint": "Write the tiny function first. Then a loop that calls it for each player.",
+   "set": "Functions and procedures",
+   "lvl": 3,
+   "src": "practice-fun-12",
+   "bd": [
+    {
+     "h": "The function",
+     "b": "<pre class=\"code-ex\">function roll()\n    return random(1, 6)\nendfunction</pre><p>No parameters, but it still needs the brackets.</p>"
+    },
+    {
+     "h": "Totals in a loop",
+     "b": "<pre class=\"code-ex\">p1 = 0\np2 = 0\nfor i = 1 to 3\n    p1 = p1 + roll()\n    p2 = p2 + roll()\nnext i</pre>"
+    },
+    {
+     "h": "Who wins?",
+     "b": "<p>Three outcomes, so if, elseif, else. Draw is whatever is left.</p>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Calling roll() once and adding the same number 3 times.</p>"
+    },
+    {
+     "h": "Try next",
+     "b": "<p>Doubles (two players roll the same) score a bonus 5.</p>"
+    }
    ]
   }
  ],
