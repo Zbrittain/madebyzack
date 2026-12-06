@@ -219,7 +219,6 @@
       '<div class="g-sizes">' + SIZES.map(function (w, i) {
         return '<button type="button" class="g-sz" data-w="' + i + '" aria-label="Size ' + (i + 1) + '" aria-pressed="' + (pen.w === i) + '"><i style="width:' + Math.min(32, w + 4) + "px;height:" + Math.min(32, w + 4) + 'px"></i></button>'; }).join("") + "</div>" +
       '<button type="button" class="gbtn g-ghost g-small" id="wipe">' + BIN + "Clear</button>" +
-      '<button type="button" class="gbtn g-ghost g-small" id="pass">' + SWAP + "Different word</button>" +
       '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div></div>');
     var cv = H.root.querySelector("#board");
     H.root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
@@ -251,12 +250,8 @@
     setCursor();
     cv.addEventListener("pointerenter", setCursor);
     H.root.querySelector("#wipe").onclick = function () { cur.board.wipe(); endLine(); pen.pending.push("C"); };
-    H.root.querySelector("#pass").onclick = function () {
-      var b = this; b.disabled = true;
-      H.call("/game/pass", { code: H.poll.code }).then(function (r) {
-        if (r._status === 200) { cur.board.wipe(); endLine(); pen.pending.push("C"); H.refresh(); }
-      });
-    };
+    // Getting a different word (once a round) is in the word box at the top: see drawerUpdate
+    pen.endLine = endLine;
     function pos(ev) { var r = cv.getBoundingClientRect(); return [Math.round((ev.clientX - r.left) * W / r.width), Math.round((ev.clientY - r.top) * HGT / r.height)]; }
     function endLine() { if (pen.cur) { pen.pending.push(pen.cur); pen.cur = null; } pen.down = false; }
     cv.addEventListener("pointerdown", function (ev) {
@@ -300,7 +295,8 @@
     if (s.phase === "draw") {
       html = '<p class="g-lbl">Your word to draw</p><div id="wbox">' + HIDDEN + "</div>" +
         '<div class="g-row"><button type="button" class="gbtn g-small g-hold" id="showword" aria-pressed="false">' + EYE + "Hold to see my word</button>" +
-        '<span class="gm g-small">It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! The more people who guess it, the more points you get.</span></div>' +
+        (s.canPass ? '<button type="button" class="gbtn g-small g-pass" id="pass">' + SWAP + "Don't know it? Get a different word</button>" : "") + "</div>" +
+        '<p class="gm g-small">Holding the button also shows what the word means and an idea for drawing it. It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! The more people who guess it, the more points you get.</p>' +
         (s.hint ? '<p class="g-hintbox"><b>Your teacher showed everyone this hint:</b> ' + H.esc(s.hint) + "</p>" : "");
     } else {
       clearInterval(pen.flush);
@@ -311,10 +307,19 @@
       var sw = w.querySelector("#showword"), box = w.querySelector("#wbox");
       if (sw) holdButton(sw, function () {
         var l = cur.last || s;
-        box.innerHTML = '<p class="g-bigword">' + H.esc(l.word || "") + '</p><p class="gm">Idea: ' + H.esc(l.tip || "") + "</p>";
+        box.innerHTML = '<p class="g-bigword">' + H.esc(l.word || "") + "</p>" +
+          (l.why ? '<p class="g-means"><b>What it means:</b> ' + H.esc(l.why) + "</p>" : "") +
+          '<p class="gm"><b>Drawing idea:</b> ' + H.esc(l.tip || "") + "</p>";
       }, function () { box.innerHTML = HIDDEN; });
     }
-    var pass = H.root.querySelector("#pass"); if (pass) pass.hidden = !s.canPass || s.phase !== "draw";
+    var pass = w.querySelector("#pass");
+    if (pass && !pass.onclick) pass.onclick = function () {
+      pass.disabled = true;
+      H.call("/game/pass", { code: H.poll.code }).then(function (r) {
+        if (r._status === 200) { cur.board.wipe(); if (pen.endLine) pen.endLine(); pen.pending.push("C"); H.refresh(); }
+        else pass.disabled = false;
+      });
+    };
     var tools = H.root.querySelector(".g-tools"); if (tools) tools.classList.toggle("g-off", s.phase !== "draw");
     setGot(H, s);
   }
