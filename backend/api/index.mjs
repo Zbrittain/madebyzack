@@ -333,7 +333,9 @@ function dynamoGames(doc, C) {
       } while (start);
       return out;
     },
-    getPlayer: async (code, pid) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid } }))).Item,
+    // ConsistentRead: always the newest copy. Without it a read just after a write can be the old one, which
+    // broke character picks (stuck locks, "not in this game") and could undo coins in the shop games.
+    getPlayer: async (code, pid) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid }, ConsistentRead: true }))).Item,
     putPlayer: async (item) => doc.send(new C.PutCommand({ TableName, Item: item })),
     removePlayer: async (code, pid) => doc.send(new C.DeleteCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid } })),
     setAnswer: async (code, pid, qi, choice) => {

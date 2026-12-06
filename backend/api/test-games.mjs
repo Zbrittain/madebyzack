@@ -236,3 +236,32 @@ console.log("All game API tests passed");
   assert.equal((await call("T", "/game/state", { code: g2.code })).crew.ends, 0);
   console.log("names and characters ok");
 }
+
+// The live database could hand back an OLD copy of a player just after it changed (now fixed with ConsistentRead).
+// As a second guard, picks let go of old characters using the claims, not the player's copy: pretend the
+// player's character is always one write behind and check picks still come out right.
+{
+  const base = memoryGames(), before = new Map();
+  const stale = { ...base,
+    putPlayer: async (item) => { const k = item.pk + "|" + item.sk; before.set(k, structuredClone((await base.getPlayer(item.pk.slice(2), item.sk.slice(2))) || null)); return base.putPlayer(item); },
+    // The player is there (live reads are now ConsistentRead) but their character is the one from before
+    getPlayer: async (code, pid) => { const now = await base.getPlayer(code, pid), old = before.get("g#" + code + "|p#" + pid);
+      return now && old ? { ...structuredClone(now), crew: old.crew, look: old.look } : now && structuredClone(now); },
+  };
+  const h2 = api.makeHandler({ keys: async () => keys, fetchJson: async () => ({ keys: [] }),
+    db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) }, games: stale });
+  const c2 = async (who, path, body) => { const r = await h2({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + tok(who) } }); return { status: r.statusCode, ...JSON.parse(r.body) }; };
+  const g = await c2("T", "/game/create", { questions: Q(3) });
+  await c2("S0", "/game/join", { code: g.code }); await c2("S1", "/game/join", { code: g.code });
+  for (const c of [3, 4, 5, 6]) assert.equal((await c2("S0", "/game/pick", { code: g.code, c })).status, 200);   // quick swaps
+  let st = await c2("S1", "/game/state", { code: g.code });
+  assert.deepEqual(st.crew.taken, [6], "old picks are all let go, even with stale reads");
+  for (const c of [3, 4, 5]) assert.equal((await c2("S1", "/game/pick", { code: g.code, c })).status, 200, "a let-go character can be picked");
+  st = await c2("S0", "/game/state", { code: g.code });
+  assert.equal(st.crew.mine, 6); assert.deepEqual(st.crew.taken.sort(), [5, 6]);
+  await c2("T", "/game/next", { code: g.code });
+  const hs = await c2("T", "/game/state", { code: g.code });
+  const looks = hs.names.map((n) => JSON.stringify(n.look));
+  assert.equal(new Set(looks).size, 2, "nobody shares a character");
+  console.log("character picks with stale reads ok");
+}
