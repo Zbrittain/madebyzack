@@ -9,6 +9,7 @@
   // A wide world (2400 units across, 10 units = 1 metre) that scrolls sideways and up. The route
   // winds across it: runs of ledges, then a climb at the edge, then back the other way.
   var JUMP_COST = 5, WALK_COST = 20, BIT_ENERGY = 3, LOW = 15;   // energy: the server (climb.mjs) uses the same numbers
+  var CHECK = 1000;   // a checkpoint every 100 m, at the start of each new area
   var WW = 2400, VW = 420, G = 1300, JV = Math.sqrt(2 * G * 78), JV2 = JV * 0.86, SPRING = JV * 1.55, WALK = 165, PW = 18, SW = 24, SH = 36;
   // Areas of the world, every 100 m (1000 units). After the Cloud comes space, forever.
   var ZONES = [
@@ -16,7 +17,7 @@
     { name: "Server room", bg: "#121a33", bg2: "#1b2650", acc: "#7aa2ff", deco: "rack" },
     { name: "Network cables", bg: "#2a1640", bg2: "#3a1f58", acc: "#c79bff", deco: "cable" },
     { name: "Open sky", bg: "#3d8fd6", bg2: "#7cbcf0", acc: "#ffffff", deco: "cloud" },
-    { name: "The Cloud", bg: "#9fd3ff", bg2: "#e3f2ff", acc: "#2f7fd0", deco: "cloud" },
+    { name: "The Cloud", bg: "#7fbff5", bg2: "#c9e4ff", acc: "#2f7fd0", deco: "cloud" },
     { name: "Space", bg: "#070b1d", bg2: "#11183a", acc: "#ffd166", deco: "star" }
   ];
   function zi(y) { return Math.min(ZONES.length - 1, Math.max(0, Math.floor(y / 1000))); }
@@ -29,13 +30,13 @@
   function World(seed, nets) {
     var r = rng("climb2:" + seed), P = [], B = [], F = [], buckets = {}, n = 0;
     var R = function (a, b) { return a + r() * (b - a); };
-    var last = { x: WW / 2 - 70, y: 0, w: 140 }, dir = r() < 0.5 ? -1 : 1, nextCheck = 500;
+    var last = { x: WW / 2 - 70, y: 0, w: 140 }, dir = r() < 0.5 ? -1 : 1, nextCheck = CHECK;
     function bucket(p) {
       var lo = Math.floor((p.y - 20) / 200), hi = Math.floor((p.y + (p.ly || 0) + 20) / 200);
       for (var b = lo; b <= hi; b++) (buckets[b] = buckets[b] || []).push(p);
     }
     function add(p, noBit) {
-      p.id = n++; p.x = Math.round(Math.max(8, Math.min(WW - 8 - p.w, p.x))); p.y = Math.round(p.y); p.w = Math.round(p.w);
+      p.id = n++; p.x = Math.round(Math.max(8, Math.min(WW - 8 - p.w, p.x))); p.y = Math.round(p.kind === "ground" ? 0 : Math.max(20, p.y)); p.w = Math.round(p.w);
       p.kind = p.kind || "solid"; p.cx = p.x; p.cy = p.y; p.seed = r();
       if (p.kind === "move") { p.ax = p.x; p.bx = Math.round(Math.max(8, Math.min(WW - 8 - p.w, p.bx))); p.per = R(3.2, 4.6); }
       if (p.kind === "lift") p.per = R(3.5, 5);
@@ -48,33 +49,39 @@
     // The next ledge beside the last one: gap from its edge, rising by dy, in direction d
     function beside(w, dy, gap, d, kind) { return { x: d > 0 ? last.x + last.w + gap : last.x - gap - w, y: last.y + dy, w: w, kind: kind }; }
     function room() { return dir > 0 ? WW - (last.x + last.w) : last.x; }
+    // How hard the climb is here: 0 at the bottom, rising steadily to 1 at the top of The Cloud (500 m).
+    // E(easy, hard) is a size for this height, with only a little wobble, so it gets harder going up
+    // rather than jumping between easy and hard.
     var lv = function () { return Math.min(1, last.y / 5000); };
+    var E = function (a, b) { return (a + (b - a) * lv()) * R(0.9, 1.1); };
     // ---- the sections ----
     var S = {
-      run: function () { for (var i = 0, k = 3 + (r() * 3 | 0); i < k && room() > 160; i++) add(beside(R(90, 230) * (1 - lv() * 0.45), R(-20, 30), R(24, 50 + lv() * 22), dir)); },
-      stairs: function () { for (var i = 0, k = 3 + (r() * 3 | 0); i < k && room() > 120; i++) add(beside(R(60, 100), R(40, 58), R(0, 36 + lv() * 12), dir)); },
-      pillars: function () { for (var i = 0, k = 3 + (r() * 2 | 0); i < k && room() > 120; i++) add(beside(R(34, 48), R(-10, 42), R(30, 60), dir)); },
-      crumble: function () { for (var i = 0, k = 3 + (r() * 2 | 0); i < k && room() > 160; i++) add(beside(R(48, 62), R(-10, 22), R(30, 52), dir, "crumble")); if (room() > 150) add(beside(R(110, 150), R(0, 24), R(24, 44), dir)); },
+      run: function () { for (var i = 0, k = 3 + (r() * 3 | 0); i < k && room() > 160; i++) add(beside(E(210, 95), R(-15, 25), E(26, 66), dir)); },
+      stairs: function () { for (var i = 0, k = 3 + (r() * 3 | 0); i < k && room() > 120; i++) add(beside(E(110, 64), E(36, 60), E(6, 44), dir)); },
+      pillars: function () { for (var i = 0, k = 3 + (r() * 2 | 0); i < k && room() > 120; i++) add(beside(E(52, 34), R(-10, 40), E(34, 60), dir)); },
+      crumble: function () { for (var i = 0, k = 2 + (lv() * 3 | 0); i < k && room() > 160; i++) add(beside(E(66, 46), R(-10, 22), E(30, 54), dir, "crumble")); if (room() > 150) add(beside(R(110, 150), R(0, 24), R(24, 44), dir)); },
+      // Moving platforms only where you need one: the gap is too wide even for a double jump
+      // (about 20 m), or the next ledge is too high (about 14 m).
       mover: function () {
-        if (room() < 420) return S.run();
-        var p = beside(72, R(-6, 18), R(14, 26), dir, "move"), span = R(170, 260);
+        if (room() < 460 || P[P.length - 1].kind === "check") return S.run();   // not straight after a safety floor: you could walk across that
+        var p = beside(72, R(-6, 14), R(14, 22), dir, "move"), span = R(220, 270);
         p.bx = p.x + dir * span; add(p, true);
-        add(beside(R(120, 170), R(0, 26), R(14, 24), dir));
+        add(beside(R(120, 170), R(0, 20), R(14, 22), dir));
       },
       lift: function () {
         if (room() < 200) return S.stairs();
-        var p = beside(70, R(0, 16), R(16, 30), dir, "lift"); p.ly = Math.round(R(110, 140)); add(p, true);
+        var p = beside(70, R(0, 12), R(16, 30), dir, "lift"); p.ly = Math.round(R(175, 200)); add(p, true);
         add(beside(R(100, 150), 8, R(14, 24), dir));
       },
       spring: function () {
         if (room() < 200) return S.stairs();
-        var s = add(beside(50, R(0, 20), R(20, 40), dir, "spring"), true);
+        var s = add(beside(50, R(0, 16), R(20, 40), dir, "spring"), true);
         var w = R(110, 170);
-        add({ x: s.x + s.w / 2 - w / 2 + dir * R(10, 60), y: s.y + R(135, 165), w: w });
+        add({ x: s.x + s.w / 2 - w / 2 + dir * R(10, 50), y: s.y + R(150, 166), w: w });
         bit(last); bit(last);
       },
       // Needs a double jump: a high step up
-      double: function () { for (var i = 0, k = 2 + (r() * 2 | 0); i < k && room() > 160; i++) add(beside(R(80, 120), R(85, 112), R(10, 40), dir)); },
+      double: function () { for (var i = 0, k = 2 + (r() * 2 | 0); i < k && room() > 160; i++) add(beside(E(120, 80), E(90, 112), R(10, 36), dir)); },
       // Two ways up, joining at the top: an easy left way and a harder right way with bits
       split: function () {
         if (room() < 520) return S.stairs();
@@ -102,15 +109,21 @@
       if (nets) { add({ x: 0, y: last.y + R(48, 56), w: WW, kind: "check" }); last = { x: cx - 70, y: last.y, w: 140 }; }
       else add({ x: cx - 80, y: last.y + R(40, 52), w: 160 });
       F.push({ x: Math.round(cx), y: last.y, m: Math.round(nextCheck / 10) });
-      nextCheck += 500;
+      nextCheck += CHECK;
     }
+    // What each area is made of. New things arrive one area at a time, and the
+    // harder ones turn up more often the higher you go.
+    var POOLS = [
+      ["run", "run", "stairs", "stairs", "run", "spring"],                                   // Motherboard: just walking and jumping
+      ["run", "stairs", "stairs", "spring", "crumble", "double", "lift"],                   // Server room: crumbling ledges, double jumps, lifts
+      ["run", "stairs", "crumble", "double", "double", "pillars", "mover", "lift", "split"],  // Network cables: narrow pillars and moving platforms
+      ["stairs", "crumble", "crumble", "double", "double", "pillars", "mover", "spring", "split"],
+      ["stairs", "crumble", "crumble", "double", "pillars", "pillars", "mover", "lift", "split"]
+    ];
     function more() {
       if (last.y >= nextCheck) return checkpoint();
       if (room() < 360) return turn();
-      var L = lv(), pool = ["run", "run", "stairs", "stairs", "mover", "spring", "lift"];
-      if (L > 0.05) pool.push("crumble", "split");
-      if (L > 0.15) pool.push("double", "pillars", "mover");
-      if (L > 0.4) pool.push("double", "crumble", "pillars");
+      var pool = POOLS[Math.min(POOLS.length - 1, zi(last.y))];
       var y0 = last.y, n0 = P.length;
       S[pool[(r() * pool.length) | 0]]();
       if (P[n0] && P[n0].kind !== "check") P[n0].sign = dir;   // a signpost shows which way the route goes
@@ -338,7 +351,7 @@
     if (q.kind === "move") { x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(Math.min(q.ax, q.bx) + w / 2, Y - 6); x.lineTo(Math.max(q.ax, q.bx) + w / 2, Y - 6); x.stroke(); x.setLineDash([]); }
     if (q.kind === "lift") { x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(X + w / 2, q.y - 6); x.lineTo(X + w / 2, q.y + q.ly); x.stroke(); x.setLineDash([]); }
     if (q.sign && q.kind === "solid") signpost(x, X + Math.min(w - 8, Math.max(8, w * 0.8)), Y, q.sign);
-    drawStyle(x, Z, Math.floor(q.seed * 4), X, Y, w, h, t, q);
+    drawStyle(x, Z, X, Y, w, h, t, q);
     // The next ledge on the route glows gently, so it's clear where to go
     if (C.hint === q) { x.strokeStyle = "rgba(255,209,102," + (0.45 + 0.35 * Math.sin(t * 5)) + ")"; x.lineWidth = 2; x.setLineDash([5, 4]); rr(x, X - 3, Y - 16, w + 6, 20, 6); x.stroke(); x.setLineDash([]); }
     if (q.kind === "move" || q.kind === "lift") {   // chevrons show it moves
@@ -355,111 +368,47 @@
       x.fillStyle = "#ff6b6b"; rr(x, X + 6, Y + 18 - sq - 4, w - 12, 5, 2); x.fill();
     }
   }
-  // Each area has four kinds of ledge, so the climb doesn't look the same all the way up.
-  // Y is the top (where you stand); everything else hangs below it (y goes up).
-  function drawStyle(x, Z, v, X, Y, w, h, t, q) {
+  // Every ledge in an area looks the same, so it's clear what you can stand on. Special ledges look the
+  // same in every area: crumbling ones are cracked orange blocks, moving ones are dark pads with a yellow
+  // stripe and arrows, springs are red. Y is the top (where you stand); everything else hangs below it (y goes up).
+  function drawStyle(x, Z, X, Y, w, h, t, q) {
     var i, c;
-    if (Z === 0) {
-      if (v === 0) {        // a chip with pins
-        x.fillStyle = "#c7d0cc"; for (i = X + 5; i < X + w - 4; i += 8) x.fillRect(i, Y - h - 4, 3, 4);
-        x.fillStyle = "#2c3e37"; rr(x, X, Y - h, w, h, 2); x.fill();
-        x.fillStyle = "#3ee6a8"; x.fillRect(X, Y - 3, w, 3);
-        x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.arc(X + 6, Y - h + 4, 1.6, 0, 7); x.fill();
-      } else if (v === 1) { // a memory stick: green board, black chips, gold contacts
-        x.fillStyle = "#1f7a4d"; rr(x, X, Y - 18, w, 18, 2); x.fill();
-        x.fillStyle = "#e6b23c"; for (i = X + 3; i < X + w - 3; i += 5) x.fillRect(i, Y - 18, 3, 4);
-        x.fillStyle = "#14181c"; for (i = X + 5; i < X + w - 14; i += 16) x.fillRect(i, Y - 12, 12, 8);
-        x.fillStyle = "#3ee6a8"; x.fillRect(X, Y - 2, w, 2);
-      } else if (v === 2) { // a metal plate on capacitors
-        var n = Math.max(2, Math.round(w / 24));
-        for (i = 0; i < n; i++) { c = X + (i + 0.5) * w / n; x.fillStyle = i % 2 ? "#2f6fd6" : "#8a3fd1"; x.fillRect(c - 6, Y - 24, 12, 20); x.fillStyle = "#c7d0cc"; x.fillRect(c - 6, Y - 26, 12, 3); }
-        x.fillStyle = "#c7d0cc"; rr(x, X, Y - 5, w, 5, 2); x.fill();
-        x.fillStyle = "#ffffff"; x.fillRect(X, Y - 1.5, w, 1.5);
-      } else {              // a processor with a heatsink
-        x.fillStyle = "#7d8892"; for (i = X + 3; i < X + w - 2; i += 6) x.fillRect(i, Y - 24, 3, 14);
-        x.fillStyle = "#aab4bf"; rr(x, X, Y - 11, w, 11, 2); x.fill();
-        x.fillStyle = "#e9eef2"; x.fillRect(X, Y - 2, w, 2);
-        x.fillStyle = "#596570"; x.fillRect(X + w / 2 - 6, Y - 9, 12, 5);
-      }
-    } else if (Z === 1) {
-      if (v === 0) {        // the top of a server rack, with blinking lights
-        x.fillStyle = "#39456a"; rr(x, X, Y - h - 2, w, h + 2, 2); x.fill();
-        x.fillStyle = "#7aa2ff"; x.fillRect(X, Y - 2, w, 2);
-        for (i = X + 6, c = 0; i < X + w - 4; i += 10, c++) { x.fillStyle = ((t * 2 + c + q.seed * 9) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(i, Y - 9, 3, 3); }
-      } else if (v === 1) { // a hard drive
-        x.fillStyle = "#c9d1da"; rr(x, X, Y - 14, w, 14, 3); x.fill();
-        x.fillStyle = "#8d98a5"; x.beginPath(); x.arc(X + Math.min(14, w / 3), Y - 7, 5, 0, 7); x.fill();
-        x.fillStyle = "#56606c"; x.fillRect(X + Math.min(14, w / 3) + 3, Y - 8, Math.max(6, w * 0.35), 2);
-        x.fillStyle = "#ffffff"; x.fillRect(X, Y - 2, w, 2);
-      } else if (v === 2) { // a cooling fan
-        x.fillStyle = "#222a3f"; rr(x, X, Y - 16, w, 16, 3); x.fill();
-        var fc = X + w / 2, a0 = t * 8;
-        x.strokeStyle = "#7aa2ff"; x.lineWidth = 2;
-        for (i = 0; i < 4; i++) { var a = a0 + i * Math.PI / 2; x.beginPath(); x.moveTo(fc, Y - 8); x.lineTo(fc + Math.cos(a) * 6, Y - 8 + Math.sin(a) * 6); x.stroke(); }
-        x.fillStyle = "#7aa2ff"; x.fillRect(X, Y - 2, w, 2);
-      } else {              // a thick bundle of cables
-        x.fillStyle = "#1c2440"; rr(x, X, Y - 12, w, 12, 6); x.fill();
-        ["#ff6b6b", "#ffd166", "#4cc9f0", "#3ee6a8"].forEach(function (col, k) { x.fillStyle = col; for (var s = X + 4 + k * 4; s < X + w - 6; s += 16) { x.beginPath(); x.moveTo(s, Y - 12); x.lineTo(s + 4, Y - 12); x.lineTo(s + 8, Y); x.lineTo(s + 4, Y); x.fill(); } });
-      }
-    } else if (Z === 2) {
-      if (v === 0) {        // a cable tray
-        x.fillStyle = "#2b1840"; rr(x, X, Y - h, w, h, 3); x.fill();
-        ["#ff6b6b", "#ffd166", "#4cc9f0"].forEach(function (col, k) { x.fillStyle = col; x.fillRect(X + 3, Y - 4 - k * 3, w - 6, 2); });
-        x.fillStyle = "#c79bff"; x.fillRect(X, Y - 1, w, 1); x.fillRect(X, Y - h, 2, h); x.fillRect(X + w - 2, Y - h, 2, h);
-      } else if (v === 1) { // a router with aerials
-        x.strokeStyle = "#e8e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(X + 6, Y); x.lineTo(X + 2, Y + 12); x.moveTo(X + w - 6, Y); x.lineTo(X + w - 2, Y + 12); x.stroke();
-        x.fillStyle = "#e8e8f0"; rr(x, X, Y - 12, w, 12, 4); x.fill();
-        for (i = X + 8, c = 0; i < X + w - 6; i += 8, c++) { x.fillStyle = ((t * 3 + c) | 0) % 2 ? "#3ee6a8" : "#4cc9f0"; x.fillRect(i, Y - 8, 3, 3); }
-      } else if (v === 2) { // a network switch full of ports
-        x.fillStyle = "#15121f"; rr(x, X, Y - 12, w, 12, 2); x.fill();
-        for (i = X + 4, c = 0; i < X + w - 7; i += 9, c++) { x.fillStyle = "#3d3550"; x.fillRect(i, Y - 10, 7, 6); x.fillStyle = ((t * 4 + c * 1.7) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(i + 1, Y - 3, 2, 1.5); }
-        x.fillStyle = "#c79bff"; x.fillRect(X, Y - 1.5, w, 1.5);
-      } else {              // a glowing fibre-optic bundle with light pulses
-        x.fillStyle = "#3a1f58"; rr(x, X, Y - 10, w, 10, 5); x.fill();
-        x.fillStyle = "#c79bff"; x.fillRect(X + 3, Y - 6, w - 6, 2);
-        x.fillStyle = "#ffffff"; for (i = 0; i < 2; i++) { var px2 = X + 4 + ((t * 70 + i * w / 2 + q.seed * 100) % (w - 8)); x.fillRect(px2, Y - 7, 4, 4); }
-      }
-    } else if (Z === 3) {
-      if (v === 0 || v === 3) cloud(x, X, Y, w, "#ffffff", "#cfe4f6", q);
-      else if (v === 1) {   // a drone
-        x.fillStyle = "#2b3440"; rr(x, X, Y - 10, w, 10, 4); x.fill();
-        x.fillStyle = "#ff6b6b"; x.fillRect(X + w / 2 - 3, Y - 8, 6, 4);
-        x.strokeStyle = "#2b3440"; x.lineWidth = 2;
-        [X + 6, X + w - 6].forEach(function (cx) { x.beginPath(); x.moveTo(cx, Y); x.lineTo(cx, Y + 5); x.stroke(); var sp = Math.abs(Math.sin(t * 20)) * 10 + 4; x.beginPath(); x.moveTo(cx - sp, Y + 6); x.lineTo(cx + sp, Y + 6); x.stroke(); });
-      } else {              // a glider wing
-        x.fillStyle = "#ff9f1c"; x.beginPath(); x.moveTo(X, Y - 2); x.lineTo(X + w, Y - 2); x.lineTo(X + w - 10, Y - 9); x.lineTo(X + 10, Y - 9); x.fill();
-        x.fillStyle = "#ffffff"; x.fillRect(X, Y - 3, w, 3);
-      }
-    } else if (Z === 4) {
-      if (v === 0 || v === 3) cloud(x, X, Y, w, "#d6ebff", "#a9cfee", q);
-      else if (v === 1) {   // a folder
-        x.fillStyle = "#e6b23c"; rr(x, X, Y - 14, w, 14, 3); x.fill(); rr(x, X, Y - 2, Math.min(28, w * 0.4), 5, 2); x.fill();
-        x.fillStyle = "#ffd166"; rr(x, X, Y - 12, w, 10, 3); x.fill();
-      } else {              // an upload button floating in the cloud
-        x.fillStyle = "#2f7fd0"; rr(x, X, Y - 14, w, 14, 7); x.fill();
-        x.fillStyle = "#ffffff"; var ux = X + w / 2; x.beginPath(); x.moveTo(ux, Y - 2); x.lineTo(ux - 5, Y - 7); x.lineTo(ux + 5, Y - 7); x.fill(); x.fillRect(ux - 1.5, Y - 12, 3, 6);
-      }
-    } else {
-      if (v === 0) {        // a solar panel
-        x.fillStyle = "#1b2a6b"; x.fillRect(X, Y - h, w, h);
-        x.strokeStyle = "#ffd166"; x.lineWidth = 1; x.strokeRect(X + 0.5, Y - h + 0.5, w - 1, h - 1);
-        for (i = X + 10; i < X + w; i += 10) { x.beginPath(); x.moveTo(i, Y - h); x.lineTo(i, Y); x.stroke(); }
-      } else if (v === 1) { // an asteroid
-        x.fillStyle = "#6b6f7a"; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + w, Y);
-        x.lineTo(X + w - 4, Y - 10); x.lineTo(X + w * 0.7, Y - 18); x.lineTo(X + w * 0.35, Y - 16); x.lineTo(X + 5, Y - 9); x.fill();
-        x.fillStyle = "#555963"; x.beginPath(); x.arc(X + w * 0.4, Y - 9, 3, 0, 7); x.arc(X + w * 0.7, Y - 8, 2, 0, 7); x.fill();
-        x.fillStyle = "#9aa0ab"; x.fillRect(X, Y - 2, w, 2);
-      } else if (v === 2) { // a satellite
-        var b = Math.min(26, w * 0.4);
-        x.fillStyle = "#1b2a6b"; x.fillRect(X, Y - 9, (w - b) / 2 - 2, 8); x.fillRect(X + (w + b) / 2 + 2, Y - 9, (w - b) / 2 - 2, 8);
-        x.fillStyle = "#d9d9d9"; rr(x, X + (w - b) / 2, Y - 14, b, 14, 2); x.fill();
-        x.fillStyle = "#ffd166"; x.fillRect(X, Y - 2, w, 2);
-      } else {              // a metal girder
-        x.fillStyle = "#8d98a5"; x.fillRect(X, Y - 3, w, 3); x.fillRect(X, Y - 14, w, 3);
-        x.strokeStyle = "#8d98a5"; x.lineWidth = 2; x.beginPath();
-        for (i = X; i < X + w - 8; i += 10) { x.moveTo(i, Y - 3); x.lineTo(i + 5, Y - 12); x.lineTo(i + 10, Y - 3); }
-        x.stroke();
-      }
+    if (q.kind === "crumble") {
+      x.fillStyle = "#8a5220"; rr(x, X, Y - h, w, h, 3); x.fill();
+      x.fillStyle = "#e09a4c"; rr(x, X, Y - h, w, h - 3, 3); x.fill();
+      x.fillStyle = "#ffd9a8"; x.fillRect(X + 2, Y - 2, w - 4, 2);
+      return;
+    }
+    if (q.kind === "move" || q.kind === "lift") {
+      x.fillStyle = "#1f262f"; rr(x, X, Y - h, w, h, 4); x.fill();
+      x.fillStyle = "#ffd166"; x.fillRect(X + 2, Y - 3, w - 4, 3);
+      return;
+    }
+    if (q.kind === "spring") {
+      x.fillStyle = "#596570"; rr(x, X, Y - 8, w, 8, 3); x.fill();
+      x.fillStyle = "#aab4bf"; x.fillRect(X + 2, Y - 2, w - 4, 2);
+      return;
+    }
+    if (Z === 0) {          // a chip with pins
+      x.fillStyle = "#c7d0cc"; for (i = X + 5; i < X + w - 4; i += 8) x.fillRect(i, Y - h - 4, 3, 4);
+      x.fillStyle = "#2c3e37"; rr(x, X, Y - h, w, h, 2); x.fill();
+      x.fillStyle = "#3ee6a8"; x.fillRect(X, Y - 3, w, 3);
+      x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.arc(X + 6, Y - h + 4, 1.6, 0, 7); x.fill();
+    } else if (Z === 1) {   // the top of a server rack, with blinking lights
+      x.fillStyle = "#39456a"; rr(x, X, Y - h - 2, w, h + 2, 2); x.fill();
+      x.fillStyle = "#7aa2ff"; x.fillRect(X, Y - 2, w, 2);
+      for (i = X + 6, c = 0; i < X + w - 4; i += 10, c++) { x.fillStyle = ((t * 2 + c + q.seed * 9) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(i, Y - 9, 3, 3); }
+    } else if (Z === 2) {   // a network switch full of ports
+      x.fillStyle = "#15121f"; rr(x, X, Y - h, w, h, 2); x.fill();
+      for (i = X + 4, c = 0; i < X + w - 7; i += 9, c++) { x.fillStyle = "#3d3550"; x.fillRect(i, Y - 10, 7, 6); x.fillStyle = ((t * 4 + c * 1.7) | 0) % 3 ? "#3ee6a8" : "#ffd166"; x.fillRect(i + 1, Y - 3, 2, 1.5); }
+      x.fillStyle = "#c79bff"; x.fillRect(X, Y - 2, w, 2);
+    } else if (Z === 3) cloud(x, X, Y, w, "#ffffff", "#cfe4f6", "#2b6cb0", q);
+    else if (Z === 4) cloud(x, X, Y, w, "#ffffff", "#cfe4f6", "#1f4f8a", q);
+    else {                  // a solar panel
+      x.fillStyle = "#1b2a6b"; x.fillRect(X, Y - h, w, h);
+      x.strokeStyle = "#ffd166"; x.lineWidth = 1; x.strokeRect(X + 0.5, Y - h + 0.5, w - 1, h - 1);
+      for (i = X + 10; i < X + w; i += 10) { x.beginPath(); x.moveTo(i, Y - h); x.lineTo(i, Y); x.stroke(); }
+      x.fillStyle = "#ffd166"; x.fillRect(X, Y - 2, w, 2);
     }
   }
   // A signpost with an arrow: d = 1 right, -1 left, 2 up
@@ -470,12 +419,17 @@
     if (d === 2) { x.moveTo(sx, Y + 27); x.lineTo(sx - 5, Y + 21); x.lineTo(sx + 5, Y + 21); x.fill(); x.fillRect(sx - 1.5, Y + 18, 3, 4); }
     else { x.moveTo(sx + d * 8, Y + 22.5); x.lineTo(sx + d * 2, Y + 27); x.lineTo(sx + d * 2, Y + 18); x.fill(); x.fillRect(d > 0 ? sx - 7 : sx - 2, Y + 21, 9, 3); }
   }
-  function cloud(x, X, Y, w, col, shade, q) {
-    x.fillStyle = col;
-    var bumps = Math.max(2, Math.round(w / 22));
-    for (var b = 0; b < bumps; b++) { x.beginPath(); x.arc(X + (b + 0.5) * w / bumps, Y - 7, 8 + ((b * 7 + q.id) % 3) * 2, 0, 7); x.fill(); }
-    x.fillRect(X + 2, Y - 10, w - 4, 10);
-    x.fillStyle = shade; x.fillRect(X + 4, Y - 3, w - 8, 3);
+  // A cloud ledge, with a dark outline so it stands out from the pale sky and the clouds far behind
+  function cloud(x, X, Y, w, col, shade, line, q) {
+    var bumps = Math.max(2, Math.round(w / 22)), pass, b;
+    for (pass = 0; pass < 2; pass++) {
+      var o = pass ? 0 : 2;
+      x.fillStyle = pass ? col : line;
+      for (b = 0; b < bumps; b++) { x.beginPath(); x.arc(X + (b + 0.5) * w / bumps, Y - 7, 8 + ((b * 7 + q.id) % 3) * 2 + o, 0, 7); x.fill(); }
+      x.fillRect(X + 2 - o, Y - 10 - o, w - 4 + 2 * o, 10 + o);
+    }
+    x.fillStyle = shade; x.fillRect(X + 4, Y - 6, w - 8, 4);
+    x.fillStyle = line; x.fillRect(X + 2, Y - 2, w - 4, 2);
   }
   function tri(x, cx, cy, dx, dy) {
     x.beginPath();
@@ -632,6 +586,7 @@
     if (k === "ArrowLeft" || k === "a" || k === "A") { keys.l = true; ev.preventDefault(); }
     else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; ev.preventDefault(); }
     else if (k === " " || k === "ArrowUp" || k === "w" || k === "W") { ev.preventDefault(); if (!ev.repeat) jump(); }
+    else if (k === "ArrowDown" || k === "PageDown" || k === "PageUp" || k === "s" || k === "S") ev.preventDefault();   // these would scroll the page away from the game
   }, true);
   document.addEventListener("keyup", function (ev) {
     var k = ev.key;
@@ -656,7 +611,8 @@
       shownN = -1;
       // The teacher playing along gets their usual top bar, and a button back to the class board
       H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="c-watch">Show the class board</button></div>' : "") +
-        '<div class="spread"><div id="c-hud" class="g-row c-hud"></div><span class="pill tabnum" id="tleft"></span></div>' +
+        '<div class="spread"><div id="c-hud" class="g-row c-hud"></div><span class="g-row"><span class="pill tabnum" id="tleft"></span>' +
+        (H.root.requestFullscreen ? '<button type="button" class="gbtn g-ghost g-small" id="c-fs">' + H.ICO.full + "Full screen</button>" : "") + "</span></div>" +
         '<div class="c-grid"><div class="c-play"><div class="c-empty" id="c-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep moving.</div><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="c-l" aria-label="Walk left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="c-j" aria-label="Jump">' + ICO.jump + "Jump</button>" +
@@ -667,6 +623,12 @@
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
       var wb = H.root.querySelector("#c-watch");
       if (wb) wb.onclick = function () { view = "watch"; stop(); hostKey = ""; H.refresh(); };
+      var fs = H.root.querySelector("#c-fs");
+      if (fs) fs.onclick = function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else H.root.requestFullscreen().catch(function () {});
+        fs.blur();   // so Space jumps instead of pressing the button again
+      };
       holdBtn(H.root.querySelector("#c-l"), function () { keys.l = true; }, function () { keys.l = false; });
       holdBtn(H.root.querySelector("#c-r"), function () { keys.r = true; }, function () { keys.r = false; });
       H.root.querySelector("#c-j").addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });

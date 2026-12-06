@@ -27,7 +27,7 @@ jobs:
         env:
           CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
           GOOGLE_MAPS_KEY: ${{ vars.GOOGLE_MAPS_KEY }}
-        run: node backend/api/test-codebot.mjs && python3 build.py
+        run: node backend/api/test-codebot.mjs && node backend/api/test-climb-world.mjs && python3 build.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
