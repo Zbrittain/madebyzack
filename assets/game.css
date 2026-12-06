@@ -471,6 +471,7 @@ main.playwide{max-width:1200px}
 @media (max-width:860px){.game .pp-hostgrid{grid-template-columns:1fr}}
 .game .pp-side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .game .pp-bigtime{font-size:clamp(2.2rem,5vw,4.2rem);white-space:nowrap}
+.game .pp-bigtime.pp-notime{font-size:1.4rem;white-space:normal}
 .game:fullscreen .pp-stage{height:calc(100vh - 120px)}
 .game .pp-list{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
 .game .pp-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between}
@@ -528,8 +529,7 @@ main.playwide{max-width:1200px}
 .game .g-joinbtn{width:100%;font-size:1.15rem;padding:14px}
 .game #joinmsg{margin:0;min-height:1.2em}
 .game .g-hostrow{width:100%;border-top:1px solid var(--g-line);padding-top:14px}
-.game .g-ghost{width:100%;background:transparent;color:var(--g-fg);border:2px solid var(--g-line);text-decoration:none}
-.game .g-ghost:hover{border-color:var(--g-hi)}
+.game .g-hostrow .g-ghost{width:100%;text-decoration:none}
 .game .g-practice{width:min(100%,460px)}
 .game .g-practice summary{cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--g-muted);list-style:none}
 .game .g-practice summary::-webkit-details-marker{display:none}
