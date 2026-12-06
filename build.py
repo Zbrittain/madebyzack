@@ -835,6 +835,9 @@ def build_home():
     write("/", page("Home", body, nav="home", full_title="MadeByZack: OCR GCSE Computer Science (J277) revision and quiz games",
                      head=HOME_LD))
 
+# Anything in a page section that students can tap, sort, step through or play with.
+ACTIVITY = re.compile(r'class="tryit"|class="(sim|sorter|stepper|reveal)\b|data-(stepper|explore|sort|order)\b')
+
 def build_subtopic(i, t, st):
     code = st["code"]
     content, secs = OV[code]
@@ -860,9 +863,12 @@ def build_subtopic(i, t, st):
     parts = re.split(r'(<section class="ov" id="[^"]+">)', content)
     out, groups = [parts[0]], []
     names = dict(secs)
+    active = set()   # sections with something to try get the "Try it" icon in the On this page list
     for j in range(1, len(parts), 2):
         sid = re.search(r'id="([^"]+)"', parts[j]).group(1)
         body = parts[j + 1]
+        if ACTIVITY.search(body) or "data-trace" in code_blocks(body):
+            active.add(sid)
         cut = body.rfind("</section>")
         more, qs = section_extras(sid, by_sec.get(sid, []), shared_sec.get(sid, []))
         out.append(parts[j] + body[:cut] + more + body[cut:])
@@ -879,7 +885,7 @@ def build_subtopic(i, t, st):
         if not x:
             return "<span></span>"
         return f'<a class="{cls}" href="{sub_url(x[1]["code"])}"><span class="muted small">{label}</span>{e(x[1]["code"])} {e(PLAIN[x[1]["code"]])}</a>'
-    items_toc = [("spec", "What you need to know", "spec")] + [(sid, n, "learn") for sid, n in secs]
+    items_toc = [("spec", "What you need to know", "spec")] + [(sid, n, "try" if sid in active else "learn") for sid, n in secs]
     if groups:
         items_toc.append(("exam-practice", "Exam practice", "exam"))
     if QUESTIONS.get(code):
