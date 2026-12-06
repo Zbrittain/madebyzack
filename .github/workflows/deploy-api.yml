@@ -54,9 +54,15 @@ jobs:
 
       - name: Upload the API code
         run: |
-          cd backend/api && zip -q ../api.zip index.mjs games.mjs names.mjs bounty.mjs draw.mjs tycoon.mjs climb.mjs fish.mjs geo.mjs rewards.mjs reports.mjs catalog.json && cd ../..
+          cd backend/api && zip -q ../api.zip $(ls *.mjs | grep -v "^test") catalog.json && cd ../..
           aws lambda update-function-code --function-name madebyzack-api --zip-file fileb://backend/api.zip >/dev/null
           aws lambda wait function-updated --function-name madebyzack-api
+
+      - name: Check the API starts
+        run: |
+          URL=$(aws cloudformation describe-stacks --stack-name madebyzack-api --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" --output text)
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "content-type: application/json" -d '{}' "${URL%/}/game/guest")
+          echo "guest check: $CODE"; test "$CODE" = "200"
 
       - name: Show the API address
         run: |
