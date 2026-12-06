@@ -386,6 +386,10 @@ svg.dia .mut{fill:var(--muted)}
 .hintb{margin:10px 0 2px;padding:10px 14px;border-left:4px solid var(--k-quiz);background:var(--k-quiz-soft);border-radius:0 10px 10px 0}
 .hintb p{margin:.3em 0}
 .hintb .cwtip{font-size:.92rem;color:var(--muted)}
+.eq-tech summary::before{background:var(--k-learn)}.eq-tech[open] summary{background:var(--k-learn-soft)}.eq-tech .hintb{border-color:var(--k-learn);background:var(--k-learn-soft)}
+.eq-start summary::before{background:var(--k-flash)}.eq-start[open] summary{background:var(--k-flash-soft)}.eq-start .hintb{border-color:var(--k-flash);background:var(--k-flash-soft)}
+.eq-tech .cwtip:first-child{color:inherit;font-size:1rem}
+.starter{font-style:italic}
 
 .ms-acc,.ms-rej{font-size:.92rem;margin:6px 0 0}
 .ms-acc>b:first-child{color:var(--good)}.ms-rej>b:first-child{color:var(--bad)}
@@ -1484,6 +1488,7 @@ html.presenting{overflow:hidden}
 .pr-q pre,.pr-ms pre{font-size:.8em}
 .pr-hint,.pr-ms{margin-top:1em;border-radius:16px;padding:.7em 1em;font-size:.85em}
 .pr-hint{background:var(--k-quiz-soft);border-left:6px solid var(--k-quiz)}
+.pr-hint.pr-tech{background:var(--k-learn-soft);border-color:var(--k-learn)}.pr-hint.pr-start{background:var(--k-flash-soft);border-color:var(--k-flash)}
 .pr-ms{background:var(--k-exam-soft);border-left:6px solid var(--k-exam)}
 .pr-ms ul{margin:.3em 0;padding-left:1.3em}.pr-ms li{margin:.25em 0}
 .pr-hint p,.pr-ms p{margin:.35em 0}

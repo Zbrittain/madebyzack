@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
-const { checkGuess, mask, guessPoints, READY_MS, REVEAL_MS } = await import("./draw.mjs");
+const { checkGuess, mask, guessPoints, drawerPoints, READY_MS, REVEAL_MS } = await import("./draw.mjs");
 
 // Guess checking: exact, other names, plurals, small slips, close
 const T = { w: "bubble sort", alt: ["bubblesort"] }, R = { w: "RAM", alt: ["random access memory"] };
@@ -45,9 +45,9 @@ const call = async (who, path, body) => {
   const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + api.makeSession(keys, who) } });
   return { status: r.statusCode, ...JSON.parse(r.body) };
 };
-const words = [{ w: "router", alt: ["routers"], tip: "A box with antennas", why: "Sends packets between networks", t: "1.3.1" },
-               { w: "firewall", alt: [], tip: "A wall", why: "Blocks traffic", t: "1.4.2" },
-               { w: "binary", alt: [], tip: "0s and 1s", why: "Base 2", t: "1.2.4" }];
+const words = [{ w: "router", alt: ["routers"], tip: "A box with antennas", why: "Sends packets between networks", hint: "Sends packets between networks", t: "1.3.1" },
+               { w: "firewall", alt: [], tip: "A wall", why: "Blocks traffic", hint: "Blocks traffic", t: "1.4.2" },
+               { w: "binary", alt: [], tip: "0s and 1s", why: "Base 2", hint: "Base 2", t: "1.2.4" }];
 
 let r = await call("S0", "/game/create", { mode: "draw", words }); assert.equal(r.status, 403);
 r = await call("T", "/game/create", { mode: "draw", words: [] }); assert.equal(r.status, 400);
@@ -87,13 +87,19 @@ r = await call(guessers[0], "/game/guess", { code, text: word }); assert.equal(r
 st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, undefined, "the word stays hidden once you have got it, so nobody nearby can copy it"); assert.equal(st.me.points, 95);
 st = await call(guessers[1], "/game/state", { code }); assert.equal(st.word, undefined); assert.equal(st.gotIt.length, 1);
 assert.equal(st.mask.replace(/[_ ]/g, "").length, word.length > 2 ? 1 : 0, "a letter hint at half time");
-st = await call(drawer, "/game/state", { code }); assert.equal(st.me.points, 15, "the drawer scores when someone gets it");
+st = await call(drawer, "/game/state", { code }); assert.equal(st.me.points, drawerPoints(1, guessers.length), "the drawer scores by the share who got it");
+assert.equal(drawerPoints(30, 30), 100); assert.equal(drawerPoints(10, 30), 33); assert.equal(drawerPoints(0, 0), 0);
 // The teacher clicks a blank to show a letter
 const before = (await call(guessers[1], "/game/state", { code })).mask;
 const blank = [...before].findIndex((c) => c === "_");
 assert.equal((await call(guessers[1], "/game/letter", { code, i: blank })).status, 403);
 assert.equal((await call("T", "/game/letter", { code, i: blank })).status, 200);
 st = await call(guessers[1], "/game/state", { code }); assert.equal(st.mask[blank], word[blank].toUpperCase());
+// The teacher shows the hint to everyone
+assert.equal(st.hint, undefined, "no hint until the teacher shows it");
+assert.equal((await call(guessers[1], "/game/hint", { code })).status, 403);
+assert.equal((await call("T", "/game/hint", { code })).status, 200);
+st = await call(guessers[1], "/game/state", { code }); assert.ok(st.hint, "everyone sees the hint");
 
 // Everyone has it, so the round ends and shows the word
 await call(guessers[1], "/game/guess", { code, text: word });
@@ -125,7 +131,7 @@ st = await call("S0", "/game/state", { code }); assert.equal(st.round, 5);
 await call("T", "/game/next", { code }); await call("T", "/game/next", { code });
 st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.words.length, 5); assert.equal(st.top, undefined, "no leaderboard unless switched on");
-st = await call("T", "/game/state", { code }); assert.equal(st.top.length, 3); assert.equal(st.top[0].points, 95);
+st = await call("T", "/game/state", { code }); assert.equal(st.top.length, 3); assert.ok(st.top[0].points >= st.top[1].points && st.top[1].points >= st.top[2].points, "sorted");
 assert.equal((await call("S3", "/game/join", { code })).error, "game_over");
 
 // Bug Hunt still needs questions

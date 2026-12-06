@@ -244,6 +244,72 @@ def marks_tip(cw, n):
         return f"{mk}: for the correct answer." if n == 1 else f"{mk}: your working can earn marks as well as the answer."
     return f"{mk}: check every part before you finish." if n > 1 else ""
 
+def _cap(s):
+    return s[:1].upper() + s[1:]
+
+def _ask(t, word):
+    """The part of the question after the command word, up to the end of that sentence."""
+    m = re.search(r"\b" + re.escape(word) + r"\b\s+(.*?)[.?](?:\s|$)", t, re.I)
+    return m.group(1).strip() if m else ""
+
+def sentence_starter(q, cw):
+    """A way to begin the answer, so students aren't stuck at a blank space. A question's own
+    "starter" field wins; otherwise it is made from the command word and the question's wording."""
+    if q.get("starter"):
+        return q["starter"]
+    if not cw:
+        return ""
+    t, n = strip(q["q"]), q["marks"]
+    if cw == "define" or re.search(r"\bwhat is meant by\b", t, re.I):
+        m = re.search(r"(?:define(?: the term)?|what is meant by(?: the term)?)\s+(.+?)[.?](?:\s|$)", t, re.I)
+        term = m.group(1).strip() if m else ""
+        return f"{e(_cap(term))} means…" + (" For example,…" if n > 1 else "") if term and len(term) < 50 else ""
+    if cw in ("state", "give", "identify", "name", "list"):
+        if n < 2:
+            return ""
+        if "difference" in t.lower():
+            return "One difference is that… whereas… Another difference is that…"
+        return "The first is… The second is…" + (" The third is…" if n >= 3 else "")
+    if cw == "explain":
+        a = _ask(t, "explain")
+        why = re.match(r"why\s+(.+)", a, re.I)
+        if why and len(why.group(1)) < 70:
+            return f"{e(_cap(why.group(1)))} because…" + (" This means that…" if n > 1 else "")
+        if re.match(r"how\b", a, re.I):
+            return "It works by… This means that…"
+        return "This is because…" + (" This means that…" if n > 1 else "")
+    if cw == "describe":
+        a = _ask(t, "describe")
+        if re.match(r"(how|what happens)\b", a, re.I):
+            return "First,… Then,…" + (" Finally,…" if n >= 3 else "")
+        return "One point is that…" + (" Also,…" if n > 1 else "")
+    if cw == "outline":
+        return "The main points are…"
+    if cw == "compare":
+        m = re.search(r"compare\s+(.+?)\s+and\s+(.+?)(?:\s+in terms of|\s+for\b|[.?,])", t, re.I)
+        if m and len(m.group(1)) < 40 and len(m.group(2)) < 40:
+            return f"{_cap(m.group(1))}… whereas {m.group(2)}…"
+        return "The first one… whereas the second one…"
+    if cw in ("discuss", "evaluate"):
+        return "One benefit is… because… However, one problem is… because… Overall, I think… because…"
+    if cw in ("recommend", "justify"):
+        return "I would choose… because… This is better than… because…"
+    if cw == "suggest":
+        return "They could… This would help because…"
+    if cw == "decompose":
+        return "Part 1:… Part 2:… Part 3:…"
+    if cw == "write-sql":
+        return "SELECT…<br>FROM…<br>WHERE…"
+    if cw == "write-logic":
+        return "Start with the output letter and an equals sign, then build it one gate at a time."
+    if cw in CODE:
+        return "Start with the inputs, then do the processing, then the outputs. For example: <code>number = input(…)</code>"
+    if cw == "convert":
+        return "There are… in one…, so I… The answer is…"
+    if cw in ("calculate", "show", "carry out"):
+        return "Step 1:… Step 2:… So the answer is…"
+    return ""
+
 def marking_line(q, points):
     """How the marks are given, when the question doesn't say already."""
     if q.get("guide"):
@@ -275,11 +341,15 @@ def q_items(qs, start=1):
             word, what = CMD[cw]
             tip = marks_tip(cw, q["marks"])
             how = f'<p class="cwtip"><b>{word}</b> means {what}</p>' + (f'<p class="cwtip">{tip}</p>' if tip else "")
-        own = f'<p>{q["hint"]}</p>' if q.get("hint") else ""
-        hint = f'<details class="eq-hint"><summary>Hint</summary><div class="hintb">{own}{how}</div></details>' if (own or how) else ""
+        def panel(kind, label, body):
+            return f'<details class="eq-hint eq-{kind}"><summary>{label}</summary><div class="hintb">{body}</div></details>' if body else ""
+        start = sentence_starter(q, cw)
+        hint = (panel("tech", "Exam technique", how)
+                + panel("clue", "Hint", f'<p>{q["hint"]}</p>' if q.get("hint") else "")
+                + panel("start", "Sentence starter", f'<p class="starter">{start}</p>' if start else ""))
         out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}</span><span class="eq-m">[{mk}]</span></div>
 <div class="eq-q">{q["q"].replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}</div>
-<div class="eq-acts">{hint}<details class="eq-ms"><summary>Show mark scheme</summary><ul>{ms}</ul>{acc}{rej}{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div></div>''')
+<div class="eq-acts">{hint}<details class="eq-ms"><summary>Mark scheme</summary><ul>{ms}</ul>{acc}{rej}{ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}{guide}</details></div></div>''')
     return "".join(out)
 
 def exam_practice(groups):
@@ -931,7 +1001,26 @@ def build_games():
     os.makedirs(os.path.join(OUT, "assets", "games"), exist_ok=True)
     with open(os.path.join(OUT, "assets", "games", "bank.json"), "w", encoding="utf-8") as fh:
         json.dump(bank, fh, ensure_ascii=False, separators=(",", ":"))
-    # Pixel Pictures keywords: {sub topic: [[word, other answers, drawing tip, meaning], ...]}
+    # Pixel Pictures keywords: {sub topic: [[word, other answers, drawing tip, meaning, (hint)], ...]}
+    # The teacher's "Show a hint" button shows the meaning with the word itself blanked out,
+    # unless the word has its own hint (a 5th entry in draw-terms.json).
+    def draw_hint(t):
+        names = [t[0]] + (t[1].split("|") if t[1] else [])
+        text = t[3]
+        for n in sorted(names, key=len, reverse=True):
+            if len(n) >= 2:
+                text = re.sub(r"\b" + re.escape(n) + r"(e?s)?\b", "___", text, flags=re.I)
+        # words that start the same way, e.g. "encrypts" for "encryption"
+        # and longer words built from it, e.g. "spyware" for "spy", "cyberbullying" for "bully"
+        for n in names:
+            for w in n.split():
+                if len(w) >= 6:
+                    text = re.sub(r"\b" + re.escape(w[:5]) + r"[a-z]*", "___", text, flags=re.I)
+                if len(w) >= 5:
+                    text = re.sub(r"\b[a-z]*" + re.escape(w) + r"[a-z]*", "___", text, flags=re.I)
+                elif len(w) >= 3:
+                    text = re.sub(r"\b" + re.escape(w) + r"[a-z]*", "___", text, flags=re.I)
+        return text if strip(text).replace("_", "").strip() else ""
     terms = {k: v for k, v in json.load(open(os.path.join(ROOT, "content", "games", "draw-terms.json"), encoding="utf-8")).items() if not k.startswith("_")}
     # Each word also gets the other keywords spelt nearly the same (encryption / decryption), so a
     # small spelling slip is allowed but a different keyword never counts as right
@@ -951,7 +1040,8 @@ def build_games():
             mine = forms(t)
             gap = {o: min(ddist(m, o) for m in mine) for o in every - mine}
             near = sorted((o for o in gap if any(len(m) >= 4 and ddist(m, o) <= (2 if len(m) >= 9 else 1) + 1 for m in mine)), key=lambda o: (gap[o], o))
-            t[4:] = ["|".join(near[:12])]
+            own = t[4] if len(t) > 4 else ""
+            t[4:] = ["|".join(near[:12]), own or draw_hint(t)]
     with open(os.path.join(OUT, "assets", "games", "draw.json"), "w", encoding="utf-8") as fh:
         json.dump(terms, fh, ensure_ascii=False, separators=(",", ":"))
     subs = {st["code"]: {"name": st["name"], "short": PLAIN.get(st["code"], st["name"]).split(":")[0], "url": sub_url(st["code"])} for t, st in SUBS}

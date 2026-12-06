@@ -3210,6 +3210,13 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
     acts.appendChild(b);
   });
 
+  // The four ways to get help with a question, in the same order as on the page
+  var PANELS = [
+    { name: "Exam technique", key: "t", src: ".eq-tech .hintb", box: "pr-hint pr-tech", btn: "pr-bt" },
+    { name: "Hint", key: "h", src: ".eq-clue .hintb", box: "pr-hint pr-clue", btn: "pr-bh" },
+    { name: "Sentence starter", key: "s", src: ".eq-start .hintb", box: "pr-hint pr-start", btn: "pr-bs" },
+    { name: "Mark scheme", key: "m", src: ".eq-ms", box: "pr-ms", btn: "pr-bm" }
+  ];
   var box = null, cur = 0, last = null;
   function build() {
     box = document.createElement("div");
@@ -3221,36 +3228,32 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
       '<div class="pr-top"><span class="pr-grp"></span><span class="stepcount pr-count" aria-live="polite"></span>' +
       '<button type="button" class="stepbtn pr-x" aria-label="Close">' + mbzIcon(CLOSE) + '<span>Close</span></button></div>' +
       '<div class="pr-body"><div class="pr-head"><span class="pr-n"></span><span class="pr-m"></span></div>' +
-      '<div class="pr-q eq-q"></div><div class="pr-hint" hidden></div><div class="pr-ms" hidden></div></div>' +
+      '<div class="pr-q eq-q"></div>' + PANELS.map(function (p) { return '<div class="' + p.box + '" hidden></div>'; }).join("") + '</div>' +
       '<div class="pr-bar">' +
       '<button type="button" class="stepbtn pr-prev">' + mbzIcon(MBZ_LEFT) + '<span>Back</span></button>' +
-      '<button type="button" class="stepbtn pr-h" aria-pressed="false"><span>Show hint</span></button>' +
-      '<button type="button" class="stepbtn pr-s" aria-pressed="false"><span>Show mark scheme</span></button>' +
+      PANELS.map(function (p) { return '<button type="button" class="stepbtn ' + p.btn + '" aria-pressed="false"><span>' + p.name + '</span></button>'; }).join("") +
       '<button type="button" class="stepbtn main pr-next"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + '</button></div>';
     document.body.appendChild(box);
     box.querySelector(".pr-x").addEventListener("click", close);
     box.querySelector(".pr-prev").addEventListener("click", function () { go(cur - 1); });
     box.querySelector(".pr-next").addEventListener("click", function () { go(cur + 1); });
-    box.querySelector(".pr-h").addEventListener("click", function () { toggle("h"); });
-    box.querySelector(".pr-s").addEventListener("click", function () { toggle("s"); });
+    PANELS.forEach(function (p) { box.querySelector("." + p.btn).addEventListener("click", function () { toggle(p); }); });
     document.addEventListener("keydown", function (ev) {
       if (!box || box.hidden) return;
       var k = ev.key;
       if (k === "Escape") { if (!document.fullscreenElement) close(); return; }
       if (k === "ArrowRight" || k === "PageDown" || (k === " " && !ev.target.closest("button"))) { ev.preventDefault(); go(cur + 1); }
       else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); go(cur - 1); }
-      else if (k === "h" || k === "H") toggle("h");
-      else if (k === "m" || k === "M") toggle("s");
+      else PANELS.forEach(function (p) { if (k.toLowerCase() === p.key) toggle(p); });
     });
     // Leaving full screen with the Esc key closes Present mode too
     document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && box && !box.hidden && box.getAttribute("data-fs")) close(); });
   }
-  function toggle(w) {
-    var panel = box.querySelector(w === "h" ? ".pr-hint" : ".pr-ms"), btn = box.querySelector(w === "h" ? ".pr-h" : ".pr-s");
+  function toggle(p) {
+    var panel = box.querySelector("." + p.box.split(" ").join(".")), btn = box.querySelector("." + p.btn);
     if (btn.hidden) return;
     panel.hidden = !panel.hidden;
     btn.setAttribute("aria-pressed", panel.hidden ? "false" : "true");
-    btn.querySelector("span").textContent = (panel.hidden ? "Show " : "Hide ") + (w === "h" ? "hint" : "mark scheme");
     if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
   }
   function fill(sel, src) {
@@ -3269,12 +3272,12 @@ document.querySelectorAll("[data-motorway]").forEach(function (box, n) {
     box.querySelector(".pr-n").textContent = "Question " + (i + 1);
     box.querySelector(".pr-m").textContent = (q.querySelector(".eq-m") || {}).textContent || "";
     fill(".pr-q", q.querySelector(".eq-q"));
-    var hint = q.querySelector(".eq-hint .hintb"), ms = q.querySelector(".eq-ms");
-    fill(".pr-hint", hint).hidden = true;
-    fill(".pr-ms", ms).hidden = true;
-    var hb = box.querySelector(".pr-h"), sb = box.querySelector(".pr-s");
-    hb.hidden = !hint; hb.setAttribute("aria-pressed", "false"); hb.querySelector("span").textContent = "Show hint";
-    sb.hidden = !ms; sb.setAttribute("aria-pressed", "false"); sb.querySelector("span").textContent = "Show mark scheme";
+    PANELS.forEach(function (p) {
+      var src = q.querySelector(p.src);
+      fill("." + p.box.split(" ").join("."), src).hidden = true;
+      var b = box.querySelector("." + p.btn);
+      b.hidden = !src; b.setAttribute("aria-pressed", "false");
+    });
     box.querySelector(".pr-prev").disabled = i === 0;
     box.querySelector(".pr-next").disabled = i === qs.length - 1;
     box.querySelector(".pr-body").scrollTop = 0;

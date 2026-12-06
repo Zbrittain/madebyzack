@@ -85,6 +85,7 @@ The file is a JSON **array** of question objects. Every object has these fields:
 | `model_answer` | yes | Full-mark example answer. For tables, write the completed table in words or leave a short note. |
 | `guide` | yes | One short tip or common mistake. |
 | `hint` | yes | A nudge shown before answering, under 30 words. Must not give the answer away (see the mark scheme style section). |
+| `starter` | optional | A sentence starter shown under "Sentence starter", e.g. "RAM is volatile, which means…". Must not give the answer away. Leave it out and the site makes one from the command word. |
 | `source` | yes | Always `"ai-generated"`. |
 | `status` | yes | Always `"draft"`. The teacher approves questions before students see them. |
 
