@@ -481,7 +481,7 @@
       var sk = btns.querySelector("#skip"); if (sk) sk.onclick = function () { H.act("/game/skip"); };
       var nx = btns.querySelector("#nx"); if (nx) nx.onclick = function () { H.act("/game/next"); };
       var end = btns.querySelector("#end");
-      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; } };
+      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
     }
   }
   function hostDone(s, H) {

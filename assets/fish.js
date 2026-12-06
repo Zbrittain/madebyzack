@@ -565,7 +565,7 @@
       var mb = H.root.querySelector("#f-me");
       if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
       var end = H.root.querySelector("#end");
-      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; } };
+      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
     }
     clearInterval(clock);
     clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
