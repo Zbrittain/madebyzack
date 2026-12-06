@@ -1,5 +1,5 @@
 /* The character page (/character/). Class names start with cc- so they never clash with site.css. */
-.cc{display:grid;gap:18px;--cc-stage:#dbe9e5;--cc-grid:rgba(31,122,114,.08)}
+.cc{display:grid;gap:18px;--cc-stage:#e6e0f0;--cc-grid:rgba(106,63,176,.08)}
 .cc h2{margin:0 0 6px;font-size:1.25rem}
 .cc .muted{color:var(--muted)}
 .cc-head{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}

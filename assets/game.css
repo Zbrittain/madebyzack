@@ -1,6 +1,6 @@
 /* Live quiz games (Bug Hunt). The game area has its own colour themes,
    chosen by the teacher: circuit, space, reef, calm. Everything else follows the site. */
-.game{--g-bg:#0d2a22;--g-bg2:#123a2f;--g-fg:#e9fff6;--g-muted:#a6d8c4;--g-line:#2a5c4b;--g-hi:#3ee6a8;--g-hi-ink:#0c2119;--g-warn:#ffcf5c;--g-bad:#ff7a7a;--g-bug:#ff6b6b;
+.game{--g-bg:#1c1530;--g-bg2:#261d40;--g-fg:#f3eeff;--g-muted:#c3b6e0;--g-line:#43356a;--g-hi:#4fd1c0;--g-hi-ink:#062a26;--g-warn:#ffcf5c;--g-bad:#ff7a7a;--g-bug:#ff6b6b;
   --a:#2f74e6;--b:#d9740f;--c:#8a4fd8;--d:#13948a;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h20l5-5h10M30 0v15l5 5M60 45H40l-5 5' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='2'/%3E%3Ccircle cx='35' cy='20' r='3' fill='%23ffffff' fill-opacity='.08'/%3E%3C/svg%3E");
   background:var(--g-bg);background-image:var(--g-pattern);color:var(--g-fg);border-radius:18px;padding:clamp(14px,3vw,28px);
