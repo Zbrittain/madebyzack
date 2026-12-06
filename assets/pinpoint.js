@@ -490,7 +490,7 @@
     var end = el.querySelector("#pp-end");
     if (end) end.onclick = function () {
       if (end.getAttribute("data-sure")) H.act("/game/end").then(function () { H.refresh(); });
-      else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; }
+      else { end.setAttribute("data-sure", "1"); window.mbzSure(end); }
     };
   }
   function hostDone(s, H) {

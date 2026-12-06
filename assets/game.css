@@ -549,3 +549,7 @@ html.g-focus .game{height:calc(100dvh - 60px);overflow:auto;box-sizing:border-bo
 html.g-focus .game .pp-stage{height:calc(100dvh - 150px);min-height:300px}
 html.g-focus .game:fullscreen{height:100dvh}
 html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
+
+/* "Click again to end": colour only, note floats below (never moves the button) */
+.game .gbtn.g-sure,.g-escbtn.g-sure{background:var(--g-warn,#ffcf5c)!important;color:#2a1a00!important;border-color:var(--g-warn,#ffcf5c)!important}
+.game .g-surenote{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--g-warn);color:#2a1a00;font-size:.78rem;font-weight:600;padding:3px 8px;border-radius:8px;pointer-events:none;z-index:5}

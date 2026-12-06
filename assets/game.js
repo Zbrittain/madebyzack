@@ -10,6 +10,15 @@
   var ROLE = root.getAttribute("data-role");
   var L = "ABCD";
 
+  // "Are you sure?" for End buttons: the button only changes colour and a little note floats under it, so it
+  // never moves or changes size (it used to grow and jump to a new line, so the second click missed). 2026-12-06.
+  window.mbzSure = function (b) {
+    b.classList.add("g-sure"); b.setAttribute("aria-label", "Click again to end the game");
+    if (getComputedStyle(b).position === "static") b.style.position = "relative";
+    var n = document.createElement("span"); n.className = "g-surenote"; n.textContent = "Click again to end"; b.appendChild(n);
+    setTimeout(function () { b.removeAttribute("data-sure"); b.classList.remove("g-sure"); b.removeAttribute("aria-label"); if (n.parentNode) n.remove(); }, 5000);
+  };
+
   // ---- small helpers ---------------------------------------------------------
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -1089,7 +1098,7 @@
           '<div class="bugwrap">' + bugSVG(hit ? "g-hit" : "") + hpBar(s.boss) + "</div></div>");
         var end2 = document.getElementById("end");
         end2.onclick = function () {
-          if (end2.getAttribute("data-sure")) act("/game/end"); else { end2.setAttribute("data-sure", "1"); end2.textContent = "Click again to end"; }
+          if (end2.getAttribute("data-sure")) act("/game/end"); else { end2.setAttribute("data-sure", "1"); window.mbzSure(end2); }
         };
       } else if (s.phase === "question" || s.phase === "reveal") {
         var rev = s.phase === "reveal";
@@ -1113,7 +1122,7 @@
         var say = document.getElementById("say"); if (say) say.onclick = function () { speak(s.q); };
         var end = document.getElementById("end");
         end.onclick = function () {
-          if (end.getAttribute("data-sure")) act("/game/end"); else { end.setAttribute("data-sure", "1"); end.textContent = "Click again to end"; }
+          if (end.getAttribute("data-sure")) act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); }
         };
       } else if (s.phase === "done") {
         put("mbz-hosting", null);
@@ -1161,10 +1170,10 @@
     var btn = bar.firstChild, note = bar.lastChild, sure = false;
     var arrow = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
     var label = ROLE === "host" ? "Back to the game menu" : "Leave this game";
-    function reset() { sure = false; btn.innerHTML = arrow + "<span>" + label + "</span>"; note.textContent = ROLE === "host" ? "This ends the game for everyone." : ""; }
+    function reset() { sure = false; btn.classList.remove("g-sure"); btn.innerHTML = arrow + "<span>" + label + "</span>"; note.textContent = ROLE === "host" ? "This ends the game for everyone." : ""; }
     reset();
     btn.onclick = function () {
-      if (!sure) { sure = true; btn.innerHTML = arrow + "<span>" + (ROLE === "host" ? "Click again to end the game" : "Click again to leave") + "</span>"; setTimeout(reset, 4000); return; }
+      if (!sure) { sure = true; btn.classList.add("g-sure"); note.textContent = ROLE === "host" ? "Click it again to end the game for everyone." : "Click it again to leave."; setTimeout(reset, 4000); return; }
       var c = poll.code;
       put(ROLE === "host" ? "mbz-hosting" : "mbz-game", null); stopPolling();
       var done = function () { location.href = location.pathname; };
