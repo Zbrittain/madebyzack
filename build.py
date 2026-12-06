@@ -330,6 +330,8 @@ def marking_line(q, points):
         return "1 mark for each point."
     return ""
 
+LEVELS = {1: "Starter", 2: "Core", 3: "Challenge"}
+
 def q_items(qs, start=1):
     out = []
     for n, q in enumerate(qs, start):
@@ -360,7 +362,13 @@ def q_items(qs, start=1):
         panel("clue", "Hint", f'<div class="hintb"><p>{q["hint"]}</p></div>' if q.get("hint") else "")
         panel("start", "Sentence starter", f'<div class="hintb"><p class="starter">{start}</p></div>' if start else "")
         panel("ms", "Mark scheme", f'<ul>{ms}</ul>{acc}{rej}' + ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static') + guide, "eq-ms")
-        out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}</span><span class="eq-m">[{mk}]</span></div>
+        # Teachers only (CSS shows the button for .is-teacher): the answer built up step by step. Present mode steps through it.
+        if q.get("bd"):
+            steps = "".join(f'<li class="bd-step"><p class="bd-h">{s["h"]}</p>{s["b"]}</li>' for s in q["bd"]).replace('<pre class="code-ex"', '<pre class="code-ex" data-static')
+            panel("bd", "Breakdown", f'<p class="bd-top"><span class="tonly">Teacher only</span></p><ol class="bd-steps">{steps}</ol>', "eq-bd")
+        lv = LEVELS.get(q.get("lvl"))
+        lvl = f'<span class="eq-lv eq-lv{q["lvl"]}">{lv}</span>' if lv else ""
+        out.append(f'''<div class="eq"><div class="eq-top"><span class="eq-n">Question {n}{lvl}</span><span class="eq-m">[{mk}]</span></div>
 <div class="eq-q">{q["q"].replace('<pre class="code-ex"', '<pre class="code-ex" data-static')}</div>
 <div class="eq-acts"><div class="eq-btns">{"".join(btns)}</div>{"".join(boxes)}</div></div>''')
     return "".join(out)
@@ -893,7 +901,16 @@ def build_subtopic(i, t, st):
     if groups:
         items_toc.append(("exam-practice", "Exam practice", "exam"))
     if QUESTIONS.get(code):
-        groups.append(("Mixed questions on the whole page", QUESTIONS[code]))
+        # questions with a "set" (practice sets that go Starter, Core, Challenge) get their own heading, after the mixed ones
+        mixed = [q for q in QUESTIONS[code] if not q.get("set")]
+        if mixed:
+            groups.append(("Mixed questions on the whole page", mixed))
+        sets = []
+        for q in QUESTIONS[code]:
+            if q.get("set") and q["set"] not in sets:
+                sets.append(q["set"])
+        for name in sets:
+            groups.append((name, sorted([q for q in QUESTIONS[code] if q.get("set") == name], key=lambda q: q.get("lvl", 0))))
     exam = exam_practice(groups)
     body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
 <div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
