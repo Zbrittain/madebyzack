@@ -121,6 +121,8 @@ def convert(b):
     out = {"marks": b["marks"], "q": q, "ms": ms}
     if b.get("hint"):
         out["hint"] = b["hint"]
+    if b.get("starter"):
+        out["starter"] = b["starter"]
     if b.get("ms_note") and not b.get("levels"):
         out["guide"] = b["ms_note"]
     if b.get("allow"):

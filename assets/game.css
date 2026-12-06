@@ -167,6 +167,10 @@ main.playwide{max-width:1200px}
 .game .g-mask .g-mw{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:.2em;font-size:clamp(1.4rem,3.4vw,2.3rem);font-size:min(clamp(1.4rem,3.4vw,2.3rem),calc(100cqw / var(--w,10)))}
 .game .g-mask .g-mw span{flex:none;min-width:1.1em;text-align:center;border-bottom:.15em solid var(--g-fg);line-height:1.2}
 .game .g-mask .g-mw span.sp{border:0;min-width:.6em}
+.game .g-mask .g-mw span.g-new{background:var(--g-hi);color:var(--g-hi-ink);border-radius:6px 6px 0 0;animation:g-pop .5s ease-out}
+@keyframes g-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.game .g-mask .g-mw span.g-new{animation:none}}
+.game .g-hintbox{margin:4px 0 0;padding:8px 12px;border-radius:12px;background:var(--g-bg2);border-left:5px solid var(--g-hi);font-size:1.05rem}
 .game .g-gotit{color:#1f7a45}
 .game .g-penrow{display:flex;align-items:center;gap:10px}
 .game .g-now{width:40px;height:40px;border-radius:10px;border:3px solid var(--g-line);flex:none}

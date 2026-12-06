@@ -2,7 +2,7 @@
 //
 // Each round one player draws a computer science keyword on their screen and
 // everyone else types guesses. A right guess scores more the quicker it is, and
-// the drawer scores for every person who gets it. Close spellings count.
+// the drawer scores by how much of the class gets it. Close spellings count.
 // The drawing is sent in small pieces ("strokes"), each stored as its own item
 // so everyone's browser only fetches the pieces it hasn't got yet.
 //
@@ -18,6 +18,7 @@
 //   /game/next   {code}             host: start, or move on to the next round
 //   /game/skip   {code}             host: end this drawing now (e.g. someone isn't drawing)
 //   /game/letter {code, i}          host: show the letter at place i of the word to everyone
+//   /game/hint   {code}             host: show this word's hint (a clue, without the word) to everyone
 //   /game/order  {code, order}      host: who draws next, in order (a list of player ids)
 //   /game/kick, /game/end           host
 import crypto from "node:crypto";
@@ -34,7 +35,7 @@ export function cleanDrawTerms(list, fail) {
     if (!w || !norm(w)) fail(400, "bad_question");
     const alt = (Array.isArray(x.alt) ? x.alt : []).slice(0, 12).map((a) => str(a, 40)).filter((a) => norm(a));
     const no = (Array.isArray(x.no) ? x.no : []).slice(0, 12).map((a) => norm(str(a, 40))).filter(Boolean);
-    return { w, alt, no, tip: str(x.tip, 200), why: str(x.why, 300), t: str(x.t, 10) };
+    return { w, alt, no, tip: str(x.tip, 200), why: str(x.why, 300), hint: str(x.hint, 300), t: str(x.t, 10) };
   });
 }
 export function cleanDrawSettings(s) {
@@ -96,7 +97,10 @@ export function mask(word, frac, hints, extra) {
 // A player's ans[r] is how many milliseconds into round r they guessed it.
 // Quick guesses score far more than slow ones (150 straight away, 10 at the very end),
 // and the first three to get it earn a bonus, so scores spread out.
-export const PLACE_BONUS = [50, 30, 15], DRAWER_EACH = 15;
+// The drawer scores by the share of the class who got it (up to DRAWER_MAX), not per person,
+// so drawing once in a big class doesn't beat guessing well all game (Zack, 2026-12-06).
+export const PLACE_BONUS = [50, 30, 15], DRAWER_MAX = 100;
+export const drawerPoints = (got, guessers) => (guessers > 0 ? Math.round(DRAWER_MAX * Math.min(1, got / guessers)) : 0);
 export const guessPoints = (ms, secs, place) => {
   const left = 1 - Math.min(1, ms / (secs * 1000));
   return Math.round(10 + 140 * left * left) + (PLACE_BONUS[place] || 0);
@@ -107,12 +111,13 @@ export function drawScore(meta, players) {
   const upto = meta.phase === "lobby" ? -1 : meta.qi;
   for (let r = 0; r <= upto; r++) {
     const drawer = (meta.drawers || [])[r];
-    players.filter((p) => p.ans && p.ans[r] !== undefined && p.sk.slice(2) !== drawer)
-      .sort((a, b) => a.ans[r] - b.ans[r]).forEach((p, place) => {
-        const id = p.sk.slice(2);
-        pts[id] += guessPoints(p.ans[r], meta.settings.secs, place); got[id]++;
-        if (drawer in pts) pts[drawer] += DRAWER_EACH;
-      });
+    const right = players.filter((p) => p.ans && p.ans[r] !== undefined && p.sk.slice(2) !== drawer)
+      .sort((a, b) => a.ans[r] - b.ans[r]);
+    right.forEach((p, place) => {
+      const id = p.sk.slice(2);
+      pts[id] += guessPoints(p.ans[r], meta.settings.secs, place); got[id]++;
+    });
+    if (drawer in pts) pts[drawer] += drawerPoints(right.length, players.filter((p) => p.sk.slice(2) !== drawer).length);
   }
   return players.map((p) => { const id = p.sk.slice(2); return { pid: id, nick: p.nick, look: p.look || null, gold: !!p.gold, points: pts[id], got: got[id] }; });
 }
@@ -241,6 +246,11 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     await games.updateMeta(code, { letters }, "draw", meta.qi);
     return { ok: true };
   }
+  if (path === "/game/hint") {   // the teacher shows the clue to everyone
+    if (meta.phase !== "draw" || !meta.words[meta.terms[meta.qi]].hint) fail(409, "no_hint");
+    await games.updateMeta(code, { hinted: meta.qi }, "draw", meta.qi);
+    return { ok: true };
+  }
   if (path === "/game/order") {   // the teacher sets who draws next
     const order = (Array.isArray(body.order) ? body.order : []).slice(0, 200).map((x) => String(x).slice(0, 12));
     await games.updateMeta(code, { order });
@@ -294,7 +304,8 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     out.mask = mask(term.w, frac, meta.settings.hints, meta.letters);
     out.pieces = pieces || []; out.since = since || 0;
     if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.canPass = meta.passed !== r; }
-    if (isHost && meta.phase === "draw") out.word = term.w;
+    if (isHost && meta.phase === "draw") { out.word = term.w; out.hasHint = !!term.hint; }
+    if (meta.phase === "draw" && meta.hinted === r && term.hint) out.hint = term.hint;
     if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); }
   }
   if (isHost || meta.settings.board || meta.phase === "done") {

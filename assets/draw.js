@@ -31,6 +31,7 @@
   var UP = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   var DOWN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var CROSS = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  var BULB = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
   var EYE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 
   // A big pencil for the lobby
@@ -91,12 +92,23 @@
   function readyIn(s) { return s.phase === "draw" ? Math.max(0, Math.ceil((s.roundStart - now(s)) / 1000)) : 0; }
   // The blanks always stay on one line: --w is roughly how many letters wide it is, and the CSS shrinks the letters to fit
   // The teacher's blanks are buttons: clicking one shows that letter to everyone
+  // Letters that have just appeared (the teacher showed them) glow for a few seconds, so nobody misses them
+  var fresh = { mask: "", at: {} };
+  function noteMask(m) {
+    if (fresh.mask && fresh.mask.length === m.length) m.split("").forEach(function (c, i) { if (fresh.mask[i] === "_" && c !== "_") fresh.at[i] = Date.now(); });
+    else fresh.at = {};
+    fresh.mask = m;
+  }
+  function hintHTML(s, H) {
+    return s.hint ? '<p class="g-hintbox"><b>Hint:</b> ' + H.esc(s.hint) + "</p>" : "";
+  }
   function maskHTML(m, teacher) {
+    noteMask(m);
     var w = m.split("").reduce(function (n, c) { return n + (c === " " ? 0.9 : 1.35); }, 0);
     return '<p class="g-mask"' + (teacher ? "" : ' aria-label="' + m.replace(/_/g, "blank ").replace(/ {2}/g, " gap ") + '"') + '><span class="g-mw" style="--w:' + w.toFixed(1) + '">' + m.split("").map(function (c, i) {
       if (c === " ") return '<span class="sp"></span>';
       if (c === "_" && teacher) return '<span class="g-lt" role="button" tabindex="0" data-i="' + i + '" title="Show this letter" aria-label="Show letter ' + (i + 1) + '">&nbsp;</span>';
-      return "<span>" + (c === "_" ? "&nbsp;" : c) + "</span>"; }).join("") + "</span></p>";
+      return (fresh.at[i] && Date.now() - fresh.at[i] < 4000 ? '<span class="g-new">' : "<span>") + (c === "_" ? "&nbsp;" : c) + "</span>"; }).join("") + "</span></p>";
   }
   // A button that shows something only while it's held down (mouse, finger, or Space / Enter)
   function holdButton(b, on, off) {
@@ -288,7 +300,8 @@
     if (s.phase === "draw") {
       html = '<p class="g-lbl">Your word to draw</p><div id="wbox">' + HIDDEN + "</div>" +
         '<div class="g-row"><button type="button" class="gbtn g-small g-hold" id="showword" aria-pressed="false">' + EYE + "Hold to see my word</button>" +
-        '<span class="gm g-small">It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! You get points for everyone who guesses it.</span></div>';
+        '<span class="gm g-small">It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! The more people who guess it, the more points you get.</span></div>' +
+        (s.hint ? '<p class="g-hintbox"><b>Your teacher showed everyone this hint:</b> ' + H.esc(s.hint) + "</p>" : "");
     } else {
       clearInterval(pen.flush);
       html = revealHTML(s, H);
@@ -339,7 +352,7 @@
     if (s.phase === "draw") {
       // Once you've got it the word stays hidden, so people sitting nearby can't copy it from your screen
       html = '<p class="g-who-draws">' + H.nameHTML(s.drawer) + " is drawing</p>" + (s.myGot !== undefined
-        ? '<p class="g-bigword g-gotit">You got it! Keep it secret.</p>' : maskHTML(s.mask));
+        ? '<p class="g-bigword g-gotit">You got it! Keep it secret.</p>' : maskHTML(s.mask) + hintHTML(s, H));
     } else html = revealHTML(s, H);
     if (head.getAttribute("data-h") !== html) { head.innerHTML = html; head.setAttribute("data-h", html); }
     // The guess box is only rebuilt when it needs to be, so typing isn't lost
@@ -425,12 +438,14 @@
     var head = H.root.querySelector("#dhead"), html;
     if (s.phase === "draw") html = '<p class="g-who-draws">' + H.nameHTML(s.drawer) + " is drawing</p>" +
       '<div id="hmask">' + maskHTML(s.mask, true) + "</div>" +
-      '<p class="gm g-small">Click a blank to show that letter to everyone.</p>' +
+      '<p class="gm g-small">Click a blank to show that letter to everyone.</p>' + hintHTML(s, H) +
+      (s.hasHint && !s.hint ? '<button type="button" class="gbtn g-small" id="dhint">' + BULB + "Show a hint to everyone</button> " : "") +
       '<button type="button" class="gbtn g-ghost g-small g-hold" id="peek" aria-pressed="false">' + EYE + "Hold to peek at the word</button>";
     else html = revealHTML(s, H);
     if (head.getAttribute("data-h") !== html) {
       head.innerHTML = html; head.setAttribute("data-h", html);
-      var pk = head.querySelector("#peek"), hm = head.querySelector("#hmask");
+      var pk = head.querySelector("#peek"), hm = head.querySelector("#hmask"), hb = head.querySelector("#dhint");
+      if (hb) hb.onclick = function () { hb.disabled = true; H.act("/game/hint").then(function () { H.refresh(); }); };
       if (pk) holdButton(pk, function () { hm.innerHTML = '<p class="g-bigword">' + H.esc((cur.last || s).word || "") + "</p>"; },
                              function () { hm.innerHTML = maskHTML((cur.last || s).mask, true); });
       if (hm) {

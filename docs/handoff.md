@@ -80,6 +80,10 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - Never the → character (build.py swaps it for the line-icon arrow).
 - Wants genuinely visual, interactive content with minimal text.
 
+## Exam question help buttons
+
+- 2026-12-06: each question has Exam technique (command word + marks tip), Hint (own `hint`), Sentence starter (optional `starter` field, else made by build.py sentence_starter from the command word) and Mark scheme. Present mode has the same four buttons (keys T, H, S, M).
+
 ## Exam builder (Revise)
 
 - PR #127/#128: tick topics, pick mark total, auto-pick or "Choose the questions"; Swap, Pick again; print paper and mark scheme separately; Copy link (paper in URL hash). Save to accounts NOT built.
@@ -116,6 +120,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 
 - 128 colours, right guesses hidden ("Keep it secret"), words suit the year (Year 7 concrete, mostly one word).
 - PR #123: hold-to-see word, teacher reveals letters, splash, scores during reveal, teacher drawing order, speed points, spelling tolerance. Hints and pictures per word parked.
+- 2026-12-06: teacher "Show a hint to everyone" button (/game/hint). Hint = the word's meaning with the word blanked out (build.py draw_hint), or a hand-written 5th entry in draw-terms.json. Letters the teacher shows glow on pupils' screens for 4 s. Drawer now scores up to 100 by the share of the class who got it (was 15 per person, which let drawers top the board).
 
 ## Site navigation
 
