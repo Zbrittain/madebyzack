@@ -260,21 +260,34 @@
   function brand() {
     return '<div class="rv-brand"><img src="/assets/images/icon-180.png" alt="" width="44" height="44"><span><b>MadeByZack</b><small>madebyzack.co.uk</small></span></div>';
   }
+  function hm(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + " hour" + (h > 1 ? "s" : "") : "") + (h && r ? " " : "") + (r ? r + " minutes" : ""); }
+  // the topics in a paper, grouped by main topic (1.1, 1.2 ...) so the front page stays short
+  function topicSummary() {
+    var out = [];
+    (CFG.topics || []).forEach(function (t) {
+      var n = t.subs.filter(function (s) { return st.picked.some(function (id) { return id.split("-")[0] === s.code; }); }).length;
+      if (n) out.push('<li><b>' + esc(t.code) + "</b> " + esc(t.name) + "</li>");
+    });
+    return '<ul class="rv-ctop">' + out.join("") + "</ul>";
+  }
+  // a small marks grid for the teacher: one box per question, then the total
+  function markGrid(sum) {
+    var cells = st.picked.map(function (id, i) { var x = q(id); return '<span><small>Q' + (i + 1) + "</small><i></i><em>/" + (x ? x.m : 0) + "</em></span>"; }).join("");
+    return '<div class="rv-grid">' + cells + '<span class="rv-gt"><small>Total</small><i></i><em>/' + sum + "</em></span></div>";
+  }
   function cover(title, sum) {
-    var subs = []; st.picked.forEach(function (id) { var c = id.split("-")[0]; if (subs.indexOf(c) < 0) subs.push(c); });
-    subs.sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
-    var b = secB() ? st.picked.filter(isB) : [], bm = marks(b);
-    var tot = (b.length ? '<p class="rv-gtot"><b>Section A</b><span></span><b>/' + (sum - bm) + '</b></p><p class="rv-gtot"><b>Section B</b><span></span><b>/' + bm + "</b></p>" : "") +
-      '<p class="rv-gtot rv-gbig"><b>Total</b><span></span><b>/' + sum + "</b></p>";
+    var b = secB() ? st.picked.filter(isB) : [];
     return '<header class="rv-cover">' + brand() +
       '<p class="rv-cq">GCSE Computer Science · OCR J277</p><h2 class="rv-ct">' + title + "</h2>" +
-      '<div class="rv-ctiles"><span><small>Time allowed</small><b>' + minutes(sum) + ' minutes</b></span><span><small>Total marks</small><b>' + sum + "</b></span><span><small>Questions</small><b>" + st.picked.length + "</b></span></div>" +
+      '<div class="rv-ctiles"><span><small>Time allowed</small><b>' + hm(minutes(sum)) + '</b></span><span><small>Total marks</small><b>' + sum + "</b></span><span><small>Questions</small><b>" + st.picked.length + "</b></span></div>" +
       '<div class="rv-cboxes"><label><small>Name</small><span></span></label><label><small>Class</small><span></span></label><label><small>Date</small><span></span></label></div>' +
-      '<div class="rv-ccols"><div><h3>Instructions</h3><ul class="rv-instr"><li>Use black ink.</li><li>Answer <b>all</b> the questions.</li><li>Write your answers in the spaces given.</li><li>You may not use a calculator.</li>' + (b.length ? "<li>Spend about 50 minutes on Section A and 40 minutes on Section B.</li>" : "") + (st.lines === "none" ? "<li>Write your answers on lined paper. Number each answer.</li>" : "") + "</ul>" +
-      "<h3>Information</h3><ul class=\"rv-instr\"><li>The marks for each question are shown in brackets [ ].</li><li>Read each question carefully before you start your answer.</li></ul>" +
-      '<h3>Topics in this paper</h3>' + (subs.length > 6 ? '<p class="rv-ctops">' + subs.join(", ") + "</p>" : '<ul class="rv-ctop">' + subs.map(function (c) { return "<li><b>" + c + "</b> " + esc(SUBNAME[c] || "") + "</li>"; }).join("") + "</ul>") + "</div>" +
-      '<div><h3>For teacher use</h3><p class="muted small rv-tip">Each question has its own mark box on the right. Add them up here.</p>' + tot + "</div></div>" +
-      '<p class="rv-cfoot">Made with the exam builder at madebyzack.co.uk</p></header>';
+      '<div class="rv-ccols"><div><h3>Instructions</h3><ul class="rv-instr"><li>Use black ink.</li><li>Answer <b>all</b> the questions.</li>' +
+      (st.lines === "none" ? "<li>Write your answers on lined paper. Number each answer.</li>" : "<li>Write your answer to each question in the space given.</li>") +
+      "<li>You may not use a calculator.</li>" + (b.length ? "<li>Spend about 50 minutes on Section A and 40 minutes on Section B.</li>" : "") + "</ul></div>" +
+      "<div><h3>Information</h3><ul class=\"rv-instr\"><li>The total mark for this paper is <b>" + sum + "</b>.</li><li>The marks for each question are shown in brackets <b>[ ]</b>.</li><li>Read each question carefully before you start.</li></ul></div></div>" +
+      '<h3 class="rv-ch">Topics in this paper</h3>' + topicSummary() +
+      '<h3 class="rv-ch">For teacher use</h3>' + markGrid(sum) +
+      '<p class="rv-cfoot">Made with the exam builder at MadeByZack.co.uk</p></header>';
   }
   function sectionHead(i, firstB, print) {
     if (firstB < 0 || (i !== 0 && i !== firstB)) return "";
@@ -290,8 +303,8 @@
       var x = q(id); if (!x) return "";
       var mk = x.m + " mark" + (x.m === 1 ? "" : "s");
       return sectionHead(i, firstB, true) + '<div class="rv-q"><div class="rv-qtop"><span class="rv-qn">' + (i + 1) + '</span><span class="rv-qm">[' + mk + "]</span>" +
-        '<span class="rv-mbox" aria-hidden="true"><span></span>/' + x.m + "</span></div>" +
-        '<div class="rv-qq">' + x.q + "</div>" + lines(x.m, x.q) +
+        "</div>" +
+        '<div class="rv-qq">' + x.q + "</div>" + lines(x.m, x.q) + '<p class="rv-qend">[' + x.m + "]</p>" +
         (forPrint ? "" : '<div class="rv-qfoot"><a class="rv-from" href="' + esc((CFG.urls || {})[id.split("-")[0]] || "/gcse/") + '">' + id.split("-")[0] + " " + esc(SUBNAME[id.split("-")[0]] || "") + "</a>" +
           (st.mode === "choose" ? '<button type="button" class="rv-swap" data-add="' + id + '">Remove</button>' : '<button type="button" class="rv-swap" data-swap="' + id + '">' + (ICO.cycle || "") + "Swap</button>") + "</div>") + "</div>";
     }).join("");
@@ -363,8 +376,25 @@
       '<div class="rv-bar" role="status"><span><b>Score so far: ' + score + " / " + sum + "</b> · " + done + " of " + st.picked.length + " marked</span>" +
       (all ? "" : '<span class="muted small">Pick a mark for every question to see your topics.</span>') + "</div></div>";
   }
-  function scheme() {
+  function scheme(forPrint) {
     var sum = marks(st.picked), firstB = secB() ? st.picked.findIndex(isB) : -1;
+    var head = '<header class="rv-ph">' + brand() + '<p class="rv-pt">Mark scheme: ' + esc(st.title || defTitle()) + "</p>" + '<p class="rv-pmeta">' + sum + " marks in total</p></header>";
+    if (forPrint) {
+      var rows = st.picked.map(function (id, i) {
+        var x = q(id); if (!x) return "";
+        var sub = id.split("-")[0];
+        var guide = (x.a || []).map(function (a) { return '<p class="rv-acc"><b>Also accept:</b> ' + a + "</p>"; }).join("") +
+          (x.r || []).map(function (r) { return '<p class="rv-rej"><b>Don\'t accept:</b> ' + r + "</p>"; }).join("") +
+          (x.g ? '<p class="rv-guide">' + esc(x.g) + "</p>" : "");
+        var ans = (x.b || "") + '<ul class="rv-ms">' + x.ms.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
+          (x.ex || []).map(function (e) { return '<p class="rv-exh">Example answer</p>' + e; }).join("");
+        return (firstB > 0 && (i === 0 || i === firstB) ? '<tr class="rv-msec"><th colspan="4">Section ' + (i === 0 ? "A" : "B") + "</th></tr>" : "") +
+          '<tr><td class="rv-tq"><b>' + (i + 1) + "</b><small>" + sub + "</small></td><td>" + ans + '</td><td class="rv-tm">' + x.m + "</td><td>" + guide + "</td></tr>";
+      }).join("");
+      return '<article class="rv-sheet rv-scheme">' + head + '<table class="rv-mst"><colgroup><col style="width:7%"><col style="width:57%"><col style="width:8%"><col style="width:28%"></colgroup>' +
+        "<thead><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr></thead><tbody>" + rows +
+        '<tr class="rv-mtot"><td></td><td><b>Total</b></td><td class="rv-tm"><b>' + sum + "</b></td><td></td></tr></tbody></table></article>";
+    }
     var body = st.picked.map(function (id, i) {
       var x = q(id); if (!x) return "";
       var mk = x.m + " mark" + (x.m === 1 ? "" : "s"), sub = id.split("-")[0];
@@ -372,8 +402,7 @@
         '<span class="rv-msfrom">' + sub + " " + esc(SUBNAME[sub] || "") + "</span></div>" +
         msParts(x) + "</div>";
     }).join("");
-    return '<article class="rv-sheet rv-scheme"><header class="rv-ph">' + brand() + '<p class="rv-pt">Mark scheme: ' + esc(st.title || defTitle()) + "</p>" +
-      '<p class="rv-pmeta">' + sum + " marks in total</p></header>" + body + "</article>";
+    return '<article class="rv-sheet rv-scheme">' + head + body + "</article>";
   }
   function result() {
     if (!st.picked.length) return "";
@@ -409,7 +438,7 @@
   function printOut(which) {
     var box = document.getElementById("rv-print");
     if (!box) { box = document.createElement("div"); box.id = "rv-print"; document.body.appendChild(box); }
-    box.innerHTML = which === "scheme" ? scheme() : which === "both" ? paper(true) + '<div class="rv-break"></div>' + scheme() : paper(true);
+    box.innerHTML = which === "scheme" ? scheme(true) : which === "both" ? paper(true) + '<div class="rv-break"></div>' + scheme(true) : paper(true);
     document.body.classList.add("rv-printing");
     var done = function () { document.body.classList.remove("rv-printing"); window.removeEventListener("afterprint", done); };
     window.addEventListener("afterprint", done);

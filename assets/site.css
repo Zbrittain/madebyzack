@@ -1668,8 +1668,7 @@ html.presenting{overflow:hidden}
   #rv-print .rv-namebox span{border-color:#000}
   #rv-print .rv-lines{display:block;margin-top:6px}
   #rv-print .rv-lines span{display:block;height:2.1em;border-bottom:1px dotted #777}
-  #rv-print .rv-q{break-inside:auto}
-  #rv-print .rv-qtop,#rv-print .rv-qq{break-inside:avoid}
+  #rv-print .rv-q{break-inside:avoid}
   #rv-print pre,#rv-print table{break-inside:avoid}
 }
 .rv-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
@@ -1711,7 +1710,8 @@ html.presenting{overflow:hidden}
 .rv-cboxes span{display:block;height:2.6em;border:2px solid var(--line);border-radius:10px}
 .rv-ccols{display:grid;grid-template-columns:3fr 2fr;gap:20px}
 .rv-ccols h3{font-size:1rem;margin:10px 0 4px}
-.rv-ctop{margin:0;padding-left:1.2em;font-size:.92rem}
+.rv-ctop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:4px 16px;font-size:.92rem}
+.rv-ctop li{display:flex;gap:8px}.rv-ctop b{flex:none;min-width:2.2em}
 .rv-ctops{margin:0;font-size:.92rem;line-height:1.6}
 .rv-gtot{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding-top:8px;border-top:2px solid var(--line)}
 .rv-gtot span{display:block;width:3.4em;height:2.2em;border:2px solid var(--line);border-radius:6px}
@@ -1815,4 +1815,47 @@ html.presenting{overflow:hidden}
   .pr-slide .tbl{font-size:15pt;border-collapse:collapse}.pr-slide .tbl td,.pr-slide .tbl th{border:1pt solid #888;padding:3pt 10pt;min-width:40pt}
   .pr-slide .eq-lv{font-size:11pt}
   .pr-slide .tonly{display:none}
+}
+
+/* exam builder: tidier print-outs (2026-12-07). OCR-style: [n] at the end of each answer space,
+   a marks grid on the front page, whole questions kept on one page, mark scheme as a table. */
+.rv-ch{font-size:1rem;margin:16px 0 6px}
+.rv-ccols{grid-template-columns:1fr 1fr}
+.rv-qend{display:none;text-align:right;font-weight:700;margin:4px 0 0}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:4px}
+.rv-grid span{display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:6px;padding:2px 5px;font-size:.78rem;line-height:1.2}
+.rv-grid small{color:var(--muted);font-weight:600;font-size:inherit;min-width:2.1em}
+.rv-grid i{display:block;flex:1;min-width:1.6em;height:1.4em;border-bottom:1px solid var(--line)}
+.rv-grid em{font-style:normal;color:var(--muted)}
+.rv-grid .rv-gt{grid-column:span 2;border-width:2px;font-size:.9rem}
+.rv-grid .rv-gt small{color:var(--fg);min-width:3em}
+.rv-mst{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+.rv-mst th,.rv-mst td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.rv-mst thead th{background:var(--accent-soft)}
+.rv-mst td p,.rv-mst .rv-ms{margin:0 0 4px}
+.rv-mst .tbl{width:100%;min-width:0;font-size:.88rem;margin:0 0 6px}
+.rv-tq b{display:block;font-size:1.05rem}
+.rv-tq small{color:var(--muted);font-size:.75rem}
+.rv-tm{text-align:center;font-weight:700}
+.rv-msec th{background:var(--bg);font-size:1rem}
+#rv-print{page:rvsheet}
+@page rvsheet{size:A4;margin:14mm 14mm 16mm;@bottom-center{content:"MadeByZack.co.uk  ·  page " counter(page);font:9pt sans-serif;color:#555}}
+@media print{
+  #rv-print .rv-qm,#rv-print .rv-mbox{display:none!important}
+  #rv-print .rv-qend{display:block}
+  #rv-print .rv-qn{border:0;min-width:0;height:auto;font-size:12pt;padding:0}
+  #rv-print .rv-qtop{margin-bottom:2px}
+  #rv-print .rv-q{padding:10px 0 8px}
+  #rv-print .rv-cover .rv-ccols{grid-template-columns:1fr 1fr}
+  #rv-print .rv-grid span,#rv-print .rv-grid i,#rv-print .rv-mst th,#rv-print .rv-mst td{border-color:#000}
+  #rv-print .rv-grid small,#rv-print .rv-grid em,#rv-print .rv-tq small{color:#333}
+  #rv-print .rv-mst thead th,#rv-print .rv-msec th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #rv-print .rv-mst thead{display:table-header-group}
+  #rv-print pre,#rv-print pre *{color:#000!important;opacity:1!important}
+  #rv-print pre{background:#fff!important;border-color:#000!important}
+  #rv-print table.rv-mst{break-inside:auto}
+  #rv-print .rv-mst tr{break-inside:avoid}
+  #rv-print .rv-mst td,#rv-print .rv-mst th{font-size:10pt}
+  #rv-print .rv-scheme .rv-ph{border:0;margin-bottom:8px}
+  #rv-print .rv-ctiles span,#rv-print .rv-cboxes span{border-width:1.5px}
 }
