@@ -792,11 +792,11 @@ def build_revise():
                      ensure_ascii=False).replace("</", "<\\/")
     n_q = sum(len(v) for v in out.values())
     body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Build an exam</h1></div>
-<p class="lede">Make your own exam from the {n_q} questions on the topic pages: let the site pick them, or choose them yourself. Print it with a branded front page and its mark scheme, or do it on screen and mark it yourself.</p>
+<p class="lede">Make your own exam from the {n_q} questions on the topic pages. Tick topics and the paper builds itself next to you. Print it with its mark scheme, or do it on screen and mark it yourself.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
-    write("/revise/", page("Exam builder", body, [("Home", "/"), ("Exam builder", None)], nav="revise",
+    write("/revise/", page("Exam builder", body, [("Home", "/"), ("Exam builder", None)], nav="revise", main_cls="rvwide",
                            desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
 
 HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
