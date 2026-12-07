@@ -34,3 +34,22 @@ export const CREW = HEADS.map(([hat, hair, hairC, gadget, glasses], i) => ({
   glasses: glasses || "none", hair, hairC, top: TOPS[i % TOPS.length], bottom: BOTTOMS[(i * 5) % BOTTOMS.length], shoes: "trainers",
   hat: hat || "none", gadget: gadget || "none", pet: "none",
 }));
+
+// Creature characters (added 2026-12-07, Zack asked for more, plus a pig in a suit).
+// [creature, top, bottom, shoes, eyes, mouth, gadget]. Drawn by SPEC in assets/avatar.js.
+const CREATURES = [
+  ["pig", "blazer", "trousers", "school", "bright", "smile", "none"],
+  ["robot", "space", "joggers", "boots", "round", "calm", "none"],
+  ["alien", "tee_purple", "cargo", "hightops", "bright", "big", "none"],
+  ["cat", "hoodie_purple", "jeans", "trainers", "happy", "smile", "none"],
+  ["dog", "football", "shorts", "trainers", "bright", "big", "none"],
+  ["bear", "jumper_red", "trousers", "boots", "round", "smile", "scarf"],
+  ["panda", "puffer", "joggers", "trainers", "bright", "smile", "none"],
+  ["frog", "stripy", "shorts", "wellies", "bright", "smile", "none"],
+  ["fox", "jacket_navy", "jeans", "trainers", "happy", "big", "none"],
+  ["bunny", "polo_rose", "skirt", "trainers", "round", "oh", "none"],
+  ["tiger", "rugby", "cargo", "hightops", "calm", "big", "none"],
+  ["monkey", "tee_mustard", "shorts", "trainers", "bright", "big", "phones"],
+];
+for (const [head, top, bottom, shoes, eyes, mouth, gadget] of CREATURES)
+  CREW.push({ head, skin: 0, eyes, mouth, feat: [], glasses: "none", hair: "none", hairC: 0, top, bottom, shoes, hat: "none", gadget, pet: "none" });
