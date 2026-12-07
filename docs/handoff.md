@@ -56,7 +56,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - PR #70: more pets; teacher-only items (badge "staff"); Ready-made outfits; character page "On this page" menu. John Pork pet 10,000 XP.
 - XP shown as "Brittcoins" (pixel gold B coin, MBZA.coin()). Code still says xp/coins. Character page: steps + Save until first save, then tabs + auto-save.
 - 2026-12-01: clothes/accessories have FIXED colours; only skin and hair colour pickers.
-- 2026-12-07: game lobby characters (backend/api/crew.mjs, one shared pick screen in game.js for every game) now 72: 60 people + 12 creatures (pig in a suit for Zack's "John Pork" ask, robot, alien, cat, dog, bear, panda, frog, fox, bunny, tiger, monkey). Creatures use look.head, drawn by SPEC in assets/avatar.js. Add new characters at the END of crew.mjs (numbers are stored).
+- 2026-12-07: game lobby characters (backend/api/crew.mjs, one shared pick screen in game.js for every game) now 72: 60 people + 12 creatures (pig in a suit for Zack's "John Pork" ask, robot, alien, cat, dog, bear, panda, frog, fox, bunny, tiger, monkey). Creatures use look.head, drawn by SPEC in assets/avatar.js. Add new characters at the END of crew.mjs (numbers are stored). Later 2026-12-07: pig now holds a phone (John Pork), plus 8 'brain rot' takes (cup ballerina, wooden log with stick, shark in trainers, croc pilot, big-nosed tree, cactus elephant, banana monkey, ninja coffee cup), 80 in all. Own pixel art, no meme pictures copied.
 
 ## Cloud Climb
 
