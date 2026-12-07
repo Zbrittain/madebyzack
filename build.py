@@ -35,6 +35,64 @@ if os.path.isdir(_cdir):
         if _f.endswith(".json"):
             CONCEPTS.update(json.load(open(os.path.join(_cdir, _f), encoding="utf-8")))
 
+# Exam questions with a table to fill in (truth tables, "complete the table"): give the table an OCR-style grid
+# with empty boxes to write in ("?" cells become blank), on the page, in Present mode and on printed papers.
+# For "Complete the truth table for P = ..." the completed table is worked out here and added to the mark scheme
+# (unless it already has one), and the page's table gets data-tt so students can tap 0/1 and check (site.js).
+def _tt_eval(expr, env):
+    py = re.sub(r"\bAND\b", " and ", re.sub(r"\bOR\b", " or ", re.sub(r"\bNOT\b", " not ", expr)))
+    py = re.sub(r"\b([A-Z])\b", lambda m: str(env[m.group(1)]), py)
+    return int(bool(eval(py, {"__builtins__": {}})))
+
+def _tt_prep(q):
+    t = q.get("q", "")
+    if "<table" not in t:
+        return
+    def fix(m):
+        tbl = m.group(0)
+        tbl = re.sub(r"<td>\s*\?\s*</td>", "<td></td>", tbl)
+        if "<td></td>" not in tbl:
+            return tbl
+        return tbl.replace("<td></td>", '<td class="tt-a"></td>').replace('class="tbl"', 'class="tbl tt-ex"', 1)
+    t = re.sub(r"<table.*?</table>", fix, t, flags=re.S)
+    q["q"] = t
+    if not re.search(r"truth table", t, re.I) or "tt-ex" not in t:
+        return
+    m = re.search(r"([A-Z])\s*=\s*([A-Z() ]*(?:AND|OR|NOT)[A-Z() ]*)", re.sub(r"<[^>]+>", "", t))
+    expr = q.get("tt") or (m and m.group(2).strip())
+    if not expr:
+        return
+    tbl = re.search(r"<table.*?</table>", t, re.S).group(0)
+    heads = re.findall(r"<th>\s*([A-Z])\s*</th>", tbl)
+    if len(heads) < 2:
+        return
+    ins = heads[:-1]
+    try:
+        rows = []
+        for r in re.findall(r"<tr>(.*?)</tr>", tbl, re.S):
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", r)
+            if len(cells) != len(heads):
+                continue
+            env = {k: int(v) for k, v in zip(ins, cells)}
+            rows.append([cells[i] for i in range(len(ins))] + [str(_tt_eval(expr, env))])
+    except Exception:
+        return
+    if not rows:
+        return
+    q["q"] = t.replace('class="tbl tt-ex"', f'class="tbl tt-ex" data-tt="{",".join(r[-1] for r in rows)}"', 1)
+    q["ms"] = [m.replace('class="tbl"', 'class="tbl tt-ex"') for m in q["ms"]]
+    if not any("<table" in m for m in q["ms"]):
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+        hd = "".join(f"<th>{h}</th>" for h in heads)
+        q["ms"].append(f'Example:<table class="tbl tt-ex"><thead><tr>{hd}</tr></thead><tbody>{body}</tbody></table>')
+
+for _c in CONCEPTS.values():
+    for _q in _c.get("q", []):
+        _tt_prep(_q)
+for _qs in QUESTIONS.values():
+    for _q in _qs:
+        _tt_prep(_q)
+
 def _build_id():
     """Changes whenever the styles, scripts or content change. Added to asset links
     (?v=...) so browsers fetch the new files straight away instead of an old cached copy."""

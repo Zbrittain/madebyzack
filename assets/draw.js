@@ -180,7 +180,7 @@
     var b = el.querySelector("b"); if (b.textContent !== n) { b.textContent = n; b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; }
     var sp = el.querySelector("span"); if (sp.textContent !== msg) sp.textContent = msg;
   }
-  // ---- the boing: a loud springy sound, made by the browser (no sound files), played on the drawer's own computer
+  // ---- the drawer sound: a loud retro 8-bit power-up, repeated for about 3 seconds, made by the browser (no sound files), played on the drawer's own computer
   // Browsers only allow sound after someone has clicked or pressed a key on the page, so the sound is unlocked then
   var actx = null;
   function unlockAudio() {
@@ -190,23 +190,22 @@
     } catch (e) {}
   }
   ["pointerdown", "keydown", "touchstart"].forEach(function (e) { document.addEventListener(e, unlockAudio, true); });
-  function boing() {
+  function drawerSound() {
     unlockAudio(); if (!actx) return;
     var t0 = actx.currentTime + 0.05, out = actx.createDynamicsCompressor(), vol = actx.createGain();
     vol.gain.value = 1; out.connect(vol); vol.connect(actx.destination);
-    for (var k = 0; k < 6; k++) {   // six boings, half a second apart: about 3 seconds
-      var t = t0 + k * 0.5, o = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain();
-      var wob = actx.createOscillator(), wg = actx.createGain();
-      o.type = "triangle"; o2.type = "square";
-      o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.12); o.frequency.exponentialRampToValueAtTime(260, t + 0.45);
-      o2.frequency.setValueAtTime(220, t); o2.frequency.exponentialRampToValueAtTime(840, t + 0.12); o2.frequency.exponentialRampToValueAtTime(520, t + 0.45);
-      // the wobble of a spring, slowing down
-      wob.frequency.setValueAtTime(28, t); wob.frequency.linearRampToValueAtTime(10, t + 0.45);
-      wg.gain.setValueAtTime(70, t); wg.gain.linearRampToValueAtTime(10, t + 0.45);
-      wob.connect(wg); wg.connect(o.frequency); wg.connect(o2.frequency);
-      var g2 = actx.createGain(); g2.gain.value = 0.25; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(out);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.47);
-      [o, o2, wob].forEach(function (x) { x.start(t); x.stop(t + 0.48); });
+    // A quick rising run of notes (C E G, up two octaves), like picking up a power-up in an old game
+    var NOTES = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093], STEP = 0.055;
+    for (var k = 0; k < 5; k++) {   // five power-ups, 0.6 seconds apart: about 3 seconds
+      NOTES.forEach(function (f, i) {
+        var t = t0 + k * 0.6 + i * STEP, o = actx.createOscillator(), g = actx.createGain();
+        o.type = "square";
+        o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 1.06, t + STEP);
+        var last = i === NOTES.length - 1, len = last ? 0.16 : STEP;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.005);
+        g.gain.setValueAtTime(0.35, t + len - 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.01);
+      });
     }
   }
   function tickClock(fn) { clearInterval(clock); clock = setInterval(fn, 250); }
@@ -229,7 +228,7 @@
       cur.board = Board(H.root.querySelector("#board"));
       feed(s, false);
       if (s.amDrawer) { pen.seq = cur.since; pen.pending = []; pen.cur = null; }
-      if (s.amDrawer && s.phase === "draw" && s.settings && s.settings.boing && now(s) < s.roundStart + 3000) boing();
+      if (s.amDrawer && s.phase === "draw" && s.settings && s.settings.boing && now(s) < s.roundStart + 3000) drawerSound();
     } else if (!s.amDrawer) feed(s, true);
     else cur.since = pen.seq;   // the drawer already has their own drawing
     cur.last = s;
@@ -521,9 +520,9 @@
       ? '<button type="button" class="gbtn g-ghost g-small" id="skip">Skip this drawing</button>'
       : '<button type="button" class="gbtn" id="nx">' + (s.round >= s.rounds ? "See the results" : "Next drawing") + "</button>";
     bh += '<button type="button" class="gbtn g-ghost g-small" id="end">End game</button>';
-    // The boing and the start timer can be switched during the game too
+    // The drawer sound and the start timer can be switched during the game too
     var op = H.root.querySelector("#dopts"), st0 = s.settings || {};
-    var oh = '<div class="opt"><span><b>Boing for the drawer</b></span><button type="button" class="g-chip" data-opt="boing" aria-pressed="' + !!st0.boing + '">' + (st0.boing ? "On" : "Off") + "</button></div>" +
+    var oh = '<div class="opt"><span><b>Drawer sound</b></span><button type="button" class="g-chip" data-opt="boing" aria-pressed="' + !!st0.boing + '">' + (st0.boing ? "On" : "Off") + "</button></div>" +
       '<div class="opt"><span><b>15 second start timer</b></span><button type="button" class="g-chip" data-opt="startTimer" aria-pressed="' + (st0.startTimer !== false) + '">' + (st0.startTimer !== false ? "On" : "Off") + "</button></div>";
     if (op && op.getAttribute("data-h") !== oh) {
       op.innerHTML = oh; op.setAttribute("data-h", oh);
