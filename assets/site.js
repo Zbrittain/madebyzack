@@ -3580,7 +3580,7 @@ document.addEventListener("click", function (ev) {
   function back() { var st = bdSteps(); if (st.length && shown() > 1) bdShow(shown() - 1); else go(cur - 1); }
   function toggle(p) {
     var panel = box.querySelector("." + p.box.split(" ").join(".")), btn = box.querySelector("." + p.btn);
-    if (btn.hidden) return;
+    if (btn.hidden || btn.disabled) return;
     panel.hidden = !panel.hidden;
     btn.setAttribute("aria-pressed", panel.hidden ? "false" : "true");
     if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
@@ -3609,8 +3609,10 @@ document.addEventListener("click", function (ev) {
         if (top) top.outerHTML = '<p class="pr-bdn"></p>';
         bdShow(1);
       }
+      // Buttons never move: a help type no question has is left out, one this question lacks keeps its space
       var b = box.querySelector("." + p.btn);
-      b.hidden = !src; b.setAttribute("aria-pressed", "false");
+      b.hidden = !qs.some(function (x) { return x.querySelector(p.src); });
+      b.classList.toggle("pr-none", !src); b.disabled = !src; b.setAttribute("aria-pressed", "false");
     });
     box.querySelector(".pr-prev").disabled = i === 0;
     box.querySelector(".pr-next").disabled = i === qs.length - 1;

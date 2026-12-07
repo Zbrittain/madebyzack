@@ -1963,3 +1963,5 @@ html.presenting{overflow:hidden}
 .nq-box:focus{outline:3px solid var(--accent);outline-offset:1px}
 .nq-res .stepbtn{margin-left:8px}
 .nq-bar{flex-wrap:wrap}
+.pr-bar .stepbtn.pr-none{visibility:hidden}
+.pr-th{min-width:7.2em;justify-content:center}
