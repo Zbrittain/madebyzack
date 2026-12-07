@@ -246,7 +246,7 @@
                            stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT })[s.mode] : null;
   }
   // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
   var NEEDS_LOGIN = {}; // e.g. { climb: true } to force sign-in again
@@ -606,6 +606,7 @@
       };
       var GAMES = [
         ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.", "battle"],
+        ["fort", window.MBZ_FORT ? window.MBZ_FORT.art() : "", "Fort Fight", "Answer to earn energy, make snowballs (or water balloons in summer) and throw them at classmates. Forts block hits. Most points wins.", "battle"],
         ["draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.", "party"],
         ["tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.", "race"],
         ["climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!", "adventure"],
@@ -759,8 +760,8 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo";
-      var gname = isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort";
+      var gname = isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
       var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
       if (isGeo) {
@@ -829,6 +830,19 @@
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You fish too, as your own character, and can switch to the class board at any time." : "You see the class board: every boat on the sea, the time, big catches and the top fishers.") + "</p></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isFo) {
+        if (!setup.fortLook) setup.fortLook = "snow";
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Everyone answers questions at their own pace. Each right answer gives energy and points (wrong answers lose nothing, and 3 in a row makes a free giant ball). Pupils spend energy making snowballs (or water balloons), fixing their fort or building a bigger one, then click a classmate to throw. A fort with bricks left blocks the hit; with no bricks, the hit knocks off points. Anyone just thrown at is safe for 15 seconds, so nobody gets picked on. Most points wins.</p>' +
+          '<div class="setup">' + topicsCard() +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Look</p>' + seg("fortLook", [["snow", "Snowball fight"], ["summer", "Water balloons (summer)"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (setup.fortLook === "summer" ? "Water balloons, sand walls and sandcastles on the beach." : "Snowballs, snow walls, ice walls and igloos.") + "</p></div>" +
+          '<div class="gcard"><div class="opt"><span><b>Teams</b><br><span class="gm g-small">Two teams, each sharing one fort. Pupils can only throw at the other team. Highest team total wins.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="fortTeams" aria-pressed="' + !!setup.fortTeams + '">' + (setup.fortTeams ? "On" : "Off") + "</button></div></div>" +
+          '<p class="gm g-small">While it runs, your board has buttons for ' + (setup.fortLook === "summer" ? "Splash time (double balloons for 30 seconds), Big wave (every fort loses half its bricks)" : "Blizzard (double snowballs for 30 seconds), Thaw (every fort loses half its bricks)") + " and Stop throwing.</p>" +
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace. Each right answer earns bytes, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
@@ -883,7 +897,7 @@
       mountTopics(TOPICS, isDraw, function () { avail(); if (pv && pv.open) fill(); });
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
@@ -929,9 +943,10 @@
         if (!setup.subs.length && !isGeo) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         (isGeo ? geoGame() : isDraw ? drawGame() : bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi ? 40 : setup.n);
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
           if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
+          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
           if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
           return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
@@ -1028,7 +1043,7 @@
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
       var solo = canPlay && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {

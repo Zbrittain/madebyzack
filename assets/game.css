@@ -565,3 +565,64 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 /* "Click again to end": colour only, note floats below (never moves the button) */
 .game .gbtn.g-sure,.g-escbtn.g-sure{background:var(--g-warn,#ffcf5c)!important;color:#2a1a00!important;border-color:var(--g-warn,#ffcf5c)!important}
 .game .g-surenote{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--g-warn);color:#2a1a00;font-size:.78rem;font-weight:600;padding:3px 8px;border-radius:8px;pointer-events:none;z-index:5}
+/* Fort Fight (fort.js): two looks, snow and summer. Same layout as the other own-pace games. */
+.game[data-g="fort-snow"]{--g-bg:#22304f;--g-bg2:#2d3f66;--g-fg:#f4f8ff;--g-muted:#c3cfe8;--g-line:#4a5f8f;--g-hi:#8fe3ff;--g-hi-ink:#042636;--g-warn:#ffd166;--g-bad:#ff8fa3;--f-field:#eaf3fb;--f-dot:#cfe0f0;--f-ink:#1f2a36;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Ccircle cx='10' cy='12' r='2' fill='%23fff' fill-opacity='.18'/%3E%3Ccircle cx='48' cy='40' r='1.5' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='25' cy='60' r='1.8' fill='%23fff' fill-opacity='.15'/%3E%3C/svg%3E")}
+.game[data-g="fort-summer"]{--g-bg:#0f4c5c;--g-bg2:#155e70;--g-fg:#f2fbff;--g-muted:#bfe3ea;--g-line:#2d7f93;--g-hi:#ffc46b;--g-hi-ink:#3a2200;--g-warn:#ffe08a;--g-bad:#ff9b9b;--f-field:#f6e7bd;--f-dot:#ead39a;--f-ink:#3a2a10;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 20q20-12 40 0t40 0' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E")}
+.game .f-title{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700}
+.game .f-title .av{width:36px;height:36px}
+.game .f-pts{font-weight:700;font-size:1.05rem}
+.game .f-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media (max-width:900px){.game .f-grid{grid-template-columns:1fr}}
+.game .f-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.game .f-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.game .f-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.game .f-it{font:inherit;font-weight:600;font-size:.95rem;color:var(--g-fg);background:var(--g-bg2);border:2px solid var(--g-line);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;text-align:center}
+.game .f-it:not(:disabled):hover{border-color:var(--g-hi)}
+.game .f-it:disabled{opacity:.45;cursor:default}
+.game .f-it .f-ball{width:34px;height:34px}
+.game .f-it .f-fort{height:30px;width:auto}
+.game .f-cost{display:inline-flex;align-items:center;gap:3px;color:var(--g-hi)}
+.game .f-cost svg{width:1em;height:1em}
+.game .f-it .g-key{position:absolute;top:6px;right:6px;font-size:.75rem;border:2px solid var(--g-line);border-radius:6px;padding:0 5px}
+.game .f-field{background:var(--f-field);background-image:radial-gradient(var(--f-dot) 2px,transparent 2px);background-size:34px 34px;color:var(--f-ink);border-radius:14px;padding:12px;min-height:260px}
+.game .f-aim{margin:0 0 10px;font-weight:600;text-align:center}
+.game .f-tgts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.game .f-tgt{font:inherit;color:var(--f-ink);background:rgba(255,255,255,.55);border:2px solid transparent;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.game button.f-tgt{cursor:pointer}
+.game button.f-tgt:not(:disabled):hover{border-color:#2f7dd1;background:#fff}
+.game button.f-tgt:disabled{cursor:default}
+.game .f-tgt.f-safe{opacity:.6}
+.game .f-body{display:block;width:46px;height:66px}
+.game .f-body svg{width:100%;height:100%}
+.game .f-headonly{display:grid;place-items:center}
+.game .f-tgt .f-fort{width:84px;height:auto;margin:-20px 0 4px;position:relative}
+.game .f-hfield .f-body{width:58px;height:84px}
+.game .f-hfield .f-tgt .f-fort{width:96px;margin:-26px 0 4px}
+.game .f-nm{font-weight:600;font-size:.85rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.game .f-pt{font-size:.85rem;font-weight:700}
+.game .f-safetag{position:absolute;top:4px;right:4px;font-size:.7rem;font-weight:700;background:#2f7dd1;color:#fff;border-radius:6px;padding:0 5px}
+.game .f-t0{box-shadow:inset 0 -4px 0 #4f78c4}.game .f-t1{box-shadow:inset 0 -4px 0 #d9743a}
+.game .f-team.f-t0,.game .f-team.f-t1{box-shadow:none;font-weight:700}
+.game .f-mine{display:flex;gap:14px;align-items:center;background:var(--g-bg2);border:1px solid var(--g-line);border-radius:14px;padding:10px 14px}
+.game .f-mine .f-body{width:56px;height:80px;flex:none}
+.game .f-mine .f-fort{height:34px;width:auto;vertical-align:middle;background:var(--f-field);border-radius:6px;padding:2px}
+.game .f-mine .pill .f-ball{width:18px;height:18px}
+.game .f-feed{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.game .f-feed>div{background:var(--g-bg2);border-radius:10px;padding:6px 10px;border-left:4px solid var(--g-line)}
+.game .f-feed .f-hit{border-left-color:var(--g-bad)}.game .f-feed .f-blk{border-left-color:var(--g-hi)}
+.game .f-wx{margin:0;background:var(--g-hi);color:var(--g-hi-ink);border-radius:12px;padding:8px 14px;font-weight:700;text-align:center}
+.game .f-wx.f-stop{background:var(--g-warn);color:#2a1f00}
+.game .f-board{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:900px){.game .f-board{grid-template-columns:1fr}}
+.game .f-hfield{display:flex;flex-direction:column;gap:12px}
+.game .f-side .g-lbl{color:var(--f-ink)}
+.game .f-awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.game .f-award{display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:no-preference){
+  .game .f-splat{animation:f-splat .6s ease-out}
+  .game .f-ouch{animation:f-ouch .8s ease-out}
+}
+@keyframes f-splat{30%{transform:scale(.9);background:#fff}100%{transform:none}}
+@keyframes f-ouch{30%{background:var(--g-bad);color:#2a0606}100%{background:var(--g-bg2)}}
