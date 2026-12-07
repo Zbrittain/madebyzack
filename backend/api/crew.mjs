@@ -60,6 +60,8 @@ const CREATURES = [
   ["cactus", "tee_green", "shorts", "trainers", "happy", "smile", "none"],
   ["banana", "tee_mustard", "joggers", "trainers", "bright", "big", "none"],
   ["ninjacup", "hoodie_black", "joggers_black", "school", "calm", "calm", "none"],
+  // Blue goo guy holding goo (Zack, 2026-12-07)
+  ["goo", "tee_navy", "joggers", "trainers_sky", "bright", "big", "goo"],
 ];
 for (const [head, top, bottom, shoes, eyes, mouth, gadget] of CREATURES)
   CREW.push({ head, skin: 0, eyes, mouth, feat: [], glasses: "none", hair: "none", hairC: 0, top, bottom, shoes, hat: "none", gadget, pet: "none" });
