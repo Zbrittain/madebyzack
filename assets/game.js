@@ -793,7 +793,11 @@
           '<div class="gcard"><div class="opt"><span><b>Letter hints</b><br><span class="gm g-small">Show a letter of the word at half time, and another near the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board between drawings, and the top 3 at the end.</span></span>' +
-          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Boing for the drawer</b><br><span class="gm g-small">The drawer\'s own computer boings loudly for 3 seconds when their turn starts, so you can spot who is drawing.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="drawBoing" aria-pressed="' + !!setup.drawBoing + '">' + (setup.drawBoing ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>15 second start timer</b><br><span class="gm g-small">If the drawer hasn\'t started after 15 seconds, the board counts down 5 to 1, then skips their turn.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="drawNoStart" aria-pressed="' + !setup.drawNoStart + '">' + (setup.drawNoStart ? "Off" : "On") + "</button></div></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isCl) {
         var energy = setup.energy || 60;
@@ -919,7 +923,7 @@
         return drawWords().then(function (b) {
           var words = [];
           setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], hint: x[5] || "", t: sub }); }); });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
         });
       }
       var enIn = document.getElementById("energy");

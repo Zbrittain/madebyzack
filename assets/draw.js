@@ -167,6 +167,48 @@
     cur.key = key; cur.since = 0; cur.board = null; cur.sentUpTo = 0;
     H.poll.extra = function () { return { since: cur.since }; };
   }
+  // ---- the start timer: a big 5, 4, 3, 2, 1 over the board if the drawer hasn't started (the server skips them at 0)
+  var COUNT_MS = 5000;
+  function countHTML() { return '<div class="g-count" id="dcount" hidden><b class="tabnum"></b><span></span></div>'; }
+  function countTick(s, H) {
+    var el = H.root.querySelector("#dcount"); if (!el || !s) return;
+    var mine = s.amDrawer && pen.startedKey === cur.key, left = s.startBy ? s.startBy - now(s) : 0;
+    var show = s.phase === "draw" && !!s.startBy && !mine && left > 0 && left <= COUNT_MS;
+    el.hidden = !show; if (!show) return;
+    var n = String(Math.min(5, Math.max(1, Math.ceil(left / 1000))));
+    var msg = s.amDrawer ? "Start drawing now, or your turn is skipped!" : (s.drawer && s.drawer.nick || "The drawer") + " hasn't started drawing yet";
+    var b = el.querySelector("b"); if (b.textContent !== n) { b.textContent = n; b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; }
+    var sp = el.querySelector("span"); if (sp.textContent !== msg) sp.textContent = msg;
+  }
+  // ---- the boing: a loud springy sound, made by the browser (no sound files), played on the drawer's own computer
+  // Browsers only allow sound after someone has clicked or pressed a key on the page, so the sound is unlocked then
+  var actx = null;
+  function unlockAudio() {
+    try {
+      if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+      if (actx && actx.state === "suspended") actx.resume();
+    } catch (e) {}
+  }
+  ["pointerdown", "keydown", "touchstart"].forEach(function (e) { document.addEventListener(e, unlockAudio, true); });
+  function boing() {
+    unlockAudio(); if (!actx) return;
+    var t0 = actx.currentTime + 0.05, out = actx.createDynamicsCompressor(), vol = actx.createGain();
+    vol.gain.value = 1; out.connect(vol); vol.connect(actx.destination);
+    for (var k = 0; k < 6; k++) {   // six boings, half a second apart: about 3 seconds
+      var t = t0 + k * 0.5, o = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain();
+      var wob = actx.createOscillator(), wg = actx.createGain();
+      o.type = "triangle"; o2.type = "square";
+      o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.12); o.frequency.exponentialRampToValueAtTime(260, t + 0.45);
+      o2.frequency.setValueAtTime(220, t); o2.frequency.exponentialRampToValueAtTime(840, t + 0.12); o2.frequency.exponentialRampToValueAtTime(520, t + 0.45);
+      // the wobble of a spring, slowing down
+      wob.frequency.setValueAtTime(28, t); wob.frequency.linearRampToValueAtTime(10, t + 0.45);
+      wg.gain.setValueAtTime(70, t); wg.gain.linearRampToValueAtTime(10, t + 0.45);
+      wob.connect(wg); wg.connect(o.frequency); wg.connect(o2.frequency);
+      var g2 = actx.createGain(); g2.gain.value = 0.25; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(out);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.47);
+      [o, o2, wob].forEach(function (x) { x.start(t); x.stop(t + 0.48); });
+    }
+  }
   function tickClock(fn) { clearInterval(clock); clock = setInterval(fn, 250); }
   function wordLink(H, t) { return t ? H.subLink(t) : ""; }
 
@@ -187,6 +229,7 @@
       cur.board = Board(H.root.querySelector("#board"));
       feed(s, false);
       if (s.amDrawer) { pen.seq = cur.since; pen.pending = []; pen.cur = null; }
+      if (s.amDrawer && s.phase === "draw" && s.settings && s.settings.boing && now(s) < s.roundStart + 3000) boing();
     } else if (!s.amDrawer) feed(s, true);
     else cur.since = pen.seq;   // the drawer already has their own drawing
     cur.last = s;
@@ -209,7 +252,7 @@
   function drawerScreen(s, H) {
     H.draw(topBar(s, H) +
       '<div class="g-drawtop" id="dword"></div>' +
-      '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "Your drawing") + "</div>" +
+      '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "Your drawing") + countHTML() + "</div>" +
       '<div class="g-tools" role="toolbar" aria-label="Drawing tools">' +
       '<div class="g-penrow"><span class="g-now" id="pnow" aria-hidden="true"></span><span class="sr-only" id="pname" aria-live="polite"></span>' +
       '<span class="g-rubwrap"><button type="button" class="g-tool" id="tpen" aria-pressed="' + (pen.c !== RUB) + '">' + PEN + "Pen</button>" +
@@ -257,7 +300,7 @@
     cv.addEventListener("pointerdown", function (ev) {
       if (!cur.last || cur.last.phase !== "draw") return;
       ev.preventDefault(); cv.setPointerCapture(ev.pointerId);
-      var p = pos(ev); pen.down = true; pen.cur = [pen.c, pen.w, p[0], p[1]]; cur.board.stroke(pen.cur);
+      var p = pos(ev); pen.down = true; pen.startedKey = cur.key; pen.cur = [pen.c, pen.w, p[0], p[1]]; cur.board.stroke(pen.cur);
     });
     cv.addEventListener("pointermove", function (ev) {
       if (!pen.down || !pen.cur) return;
@@ -286,7 +329,7 @@
         }).catch(function () { if (tries < 4) setTimeout(function () { send(tries + 1); }, 800); else pen.sending = false; });
       })(0);
     }, 250);
-    tickClock(function () { var t = H.root.querySelector("#dtime"); if (t && cur.last) t.textContent = timeText(cur.last); splashTick(cur.last, H); });
+    tickClock(function () { var t = H.root.querySelector("#dtime"); if (t && cur.last) t.textContent = timeText(cur.last); splashTick(cur.last, H); countTick(cur.last, H); });
   }
   // The drawer's word is hidden, so people sitting nearby can't read it. It only shows while the button is held down.
   var HIDDEN = '<p class="g-bigword g-hidden" aria-label="Hidden">\u2022 \u2022 \u2022 \u2022 \u2022</p>';
@@ -331,7 +374,8 @@
   }
   function revealHTML(s, H) {
     var me = s.me;
-    return '<p class="g-lbl">' + (s.skipped ? "Skipped. The word was" : "The word was") + '</p><p class="g-bigword">' + H.esc(s.word) + "</p>" +
+    var idle = s.idle ? '<p class="g-big">' + (s.amDrawer ? "You didn't start in time, so your turn was skipped." : H.esc((s.drawer && s.drawer.nick) || "The drawer") + " didn't start in time. Next drawer!") + "</p>" : "";
+    return idle + '<p class="g-lbl">' + (s.skipped || s.idle ? "Skipped. The word was" : "The word was") + '</p><p class="g-bigword">' + H.esc(s.word) + "</p>" +
       '<p>' + H.esc(s.why || "") + '</p><p class="gm g-small">' + wordLink(H, s.t) + "</p>" +
       (me && me.place && !s.isHost ? '<p class="g-place">You\'re <b>' + ordinal(me.place) + "</b> of " + me.of + " with <b>" + me.points + "</b> points</p>" : "");
   }
@@ -342,14 +386,14 @@
     fb.msg = ""; fb.cls = "";
     H.draw(topBar(s, H) +
       '<div class="g-drawtop" id="dhead"></div>' +
-      '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div></div>' +
+      '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div>' + countHTML() + '</div>' +
       '<div class="g-tools"><div id="dguess"></div><ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div></div>');
     tickClock(function () {
       var s2 = cur.last; if (!s2) return;
       var t = H.root.querySelector("#dtime"); if (t) t.textContent = timeText(s2);
       var rd = H.root.querySelector("#dready"), n = readyIn(s2);
       if (rd) { rd.hidden = !n; rd.textContent = n ? "Get ready... " + n : ""; }
-      splashTick(s2, H);
+      splashTick(s2, H); countTick(s2, H);
     });
   }
   function guesserUpdate(s, H) {
@@ -420,10 +464,10 @@
     if (key !== cur.key) {
       resetRound(H, s, key);
       H.draw(H.hostTop(s) +
-        '<div class="g-drawgrid g-hostdraw"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div><div class="g-standwrap" id="dstand" hidden></div></div>' +
+        '<div class="g-drawgrid g-hostdraw"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div>' + countHTML() + '<div class="g-standwrap" id="dstand" hidden></div></div>' +
         '<div class="g-tools"><div id="dhead"></div><p class="joincode tabnum" id="dtime" aria-label="Time left"></p>' +
         '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul><div id="dboard"></div>' +
-        '<div class="g-row" id="dbtns"></div>' +
+        '<div class="g-row" id="dbtns"></div><div id="dopts"></div>' +
         '<details class="gcard" id="dwho"><summary>Drawing order</summary><div id="dwholist"></div></details></div></div>');
       bindWho(H.root.querySelector("#dwholist"), H);
       cur.board = Board(H.root.querySelector("#board"));
@@ -436,7 +480,8 @@
         if (rd) { rd.hidden = !n; rd.textContent = n ? s2.drawer.nick + " is about to draw... " + n : ""; }
         // Everyone's scores cover the board a few seconds after the word is shown
         var st = H.root.querySelector("#dstand");
-        if (st) st.hidden = !(s2.phase === "reveal" && now(s2) - s2.revealAt > 3500);
+        if (st) st.hidden = !(s2.phase === "reveal" && now(s2) - s2.revealAt > 3500 && !s2.idle);
+        countTick(s2, H);
       });
     } else feed(s, true);
     cur.last = s;
@@ -476,6 +521,18 @@
       ? '<button type="button" class="gbtn g-ghost g-small" id="skip">Skip this drawing</button>'
       : '<button type="button" class="gbtn" id="nx">' + (s.round >= s.rounds ? "See the results" : "Next drawing") + "</button>";
     bh += '<button type="button" class="gbtn g-ghost g-small" id="end">End game</button>';
+    // The boing and the start timer can be switched during the game too
+    var op = H.root.querySelector("#dopts"), st0 = s.settings || {};
+    var oh = '<div class="opt"><span><b>Boing for the drawer</b></span><button type="button" class="g-chip" data-opt="boing" aria-pressed="' + !!st0.boing + '">' + (st0.boing ? "On" : "Off") + "</button></div>" +
+      '<div class="opt"><span><b>15 second start timer</b></span><button type="button" class="g-chip" data-opt="startTimer" aria-pressed="' + (st0.startTimer !== false) + '">' + (st0.startTimer !== false ? "On" : "Off") + "</button></div>";
+    if (op && op.getAttribute("data-h") !== oh) {
+      op.innerHTML = oh; op.setAttribute("data-h", oh);
+      op.querySelectorAll("[data-opt]").forEach(function (b) { b.onclick = function () {
+        var k = b.getAttribute("data-opt"), on = b.getAttribute("aria-pressed") !== "true", body = {}; body[k] = on;
+        b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "On" : "Off";
+        H.act("/game/opts", body).then(function () { H.refresh(); });
+      }; });
+    }
     if (btns.getAttribute("data-h") !== bh) {
       btns.innerHTML = bh; btns.setAttribute("data-h", bh);
       var sk = btns.querySelector("#skip"); if (sk) sk.onclick = function () { H.act("/game/skip"); };

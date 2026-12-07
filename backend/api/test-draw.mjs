@@ -179,3 +179,46 @@ console.log("Draw the term tests passed");
   }
   console.log("Drawing order tests passed");
 }
+// Start timer and boing (Zack 2026-12-07)
+{
+  const { START_MS, COUNT_MS, IDLE_REVEAL_MS } = await import("./draw.mjs");
+  const r4 = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5 } }); const c4 = r4.code;
+  for (let i = 0; i < 3; i++) await call("S" + i, "/game/join", { code: c4 });
+  let h = await call("T", "/game/state", { code: c4 });
+  assert.equal(h.settings.startTimer, true, "start timer on unless switched off"); assert.equal(h.settings.boing, false, "boing off unless switched on");
+  assert.equal((await call("S0", "/game/opts", { code: c4, boing: true })).status, 403, "only the teacher switches it");
+  await call("T", "/game/opts", { code: c4, boing: true });
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.settings.boing, true);
+  await call("T", "/game/next", { code: c4 });
+  h = await call("T", "/game/state", { code: c4 });
+  const d1 = h.drawer.pid; assert.equal(h.startBy, h.roundStart + START_MS + COUNT_MS, "everyone is told when the countdown ends");
+  // Nothing drawn: 15 s, then 5 to 1, then the turn is skipped (by the server, whoever checks)
+  now = h.roundStart + START_MS + COUNT_MS - 100;
+  let s = await call("S1", "/game/state", { code: c4 }); assert.equal(s.phase, "draw");
+  now += 200;
+  s = await call("S1", "/game/state", { code: c4 }); assert.equal(s.phase, "reveal"); assert.equal(s.idle, true, "skipped for not starting");
+  now += IDLE_REVEAL_MS + 100;
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.phase, "draw"); assert.equal(h.round, 2); assert.notEqual(h.drawer.pid, d1, "the next drawer goes");
+  // Drawing a line stops the timer
+  const sts = await Promise.all(["S0", "S1", "S2"].map((k) => call(k, "/game/state", { code: c4 })));
+  const dk = "S" + sts.findIndex((x) => x.amDrawer);
+  now = h.roundStart + 3000;
+  assert.equal((await call(dk, "/game/stroke", { code: c4, r: 1, seq: 0, d: "C" })).status, 200);
+  assert.ok((await call("T", "/game/state", { code: c4 })).startBy, "wiping the board isn't starting");
+  assert.equal((await call(dk, "/game/stroke", { code: c4, r: 1, seq: 1, d: "[[0,1,10,10,20,20]]" })).status, 200);
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.startBy, undefined, "started, so no countdown");
+  now = h.roundStart + START_MS + COUNT_MS + 1000;
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.phase, "draw", "keeps drawing");
+  // Round 3: a different word gives the full time again; the teacher can switch the timer off mid-game
+  await call("T", "/game/next", { code: c4 }); await call("T", "/game/next", { code: c4 });
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.round, 3);
+  const dk3 = "S" + (await Promise.all(["S0", "S1", "S2"].map((k) => call(k, "/game/state", { code: c4 })))).findIndex((x) => x.amDrawer);
+  now = h.roundStart + 10000;
+  await call(dk3, "/game/pass", { code: c4 });
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.startBy, now + START_MS + COUNT_MS);
+  await call("T", "/game/opts", { code: c4, startTimer: false });
+  now += START_MS + COUNT_MS + 1000;
+  h = await call("T", "/game/state", { code: c4 }); assert.equal(h.phase, "draw", "timer off: no skip"); assert.equal(h.startBy, undefined);
+  assert.equal(h.settings.boing, true, "other settings kept");
+  console.log("Start timer and boing tests passed");
+}

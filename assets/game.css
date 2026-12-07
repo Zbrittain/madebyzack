@@ -664,3 +664,9 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 .game .g-tag{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;padding:3px 10px 3px 7px;border-radius:999px;border:1px solid var(--g-line);background:color-mix(in srgb,var(--g-fg) 7%,transparent);white-space:nowrap}
 .game .g-tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .game .g-tag-login{border-color:var(--g-warn);color:var(--g-warn)}
+/* Pixel Pictures start timer: a big 5 to 1 over the board (draw.js countTick). Doesn't block drawing. */
+.game .g-count{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;background:rgba(255,255,255,.55);border-radius:14px;text-align:center;padding:12px;color:#26303b}
+.game .g-count[hidden]{display:none}
+.game .g-count b{font-size:clamp(5rem,22vh,12rem);line-height:1;color:#c0392b;animation:g-pop .3s ease-out}
+.game .g-count span{font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:700;background:#fff;border-radius:10px;padding:4px 12px}
+@media (prefers-reduced-motion:reduce){.game .g-count b{animation:none}}

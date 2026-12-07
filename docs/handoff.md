@@ -175,6 +175,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - PR #123: hold-to-see word, teacher reveals letters, splash, scores during reveal, teacher drawing order, speed points, spelling tolerance. Hints and pictures per word parked.
 - 2026-12-06: drawer gets a clear yellow "Don't know it? Get a different word" button next to "Hold to see my word"; holding also shows what the word means and the drawing idea.
 - 2026-12-06: teacher "Show a hint to everyone" button (/game/hint). Hint = the word's meaning with the word blanked out (build.py draw_hint), or a hand-written 5th entry in draw-terms.json. Letters the teacher shows glow on pupils' screens for 4 s. Drawer now scores up to 100 by the share of the class who got it (was 15 per person, which let drawers top the board).
+- 2026-12-07 (Zack): two teacher switches, in setup and on the host screen during the game (/game/opts). "Boing for the drawer" (settings.boing, off by default): the drawer's own computer plays 6 Web Audio boings over 3 s when their turn starts (draw.js boing(), audio unlocked on any click). "15 second start timer" (settings.startTimer, on by default): no first mark (not counting Clear) in 15 s, a big 5 to 1 shows over every board, then the server skips the turn (meta.idle, short 5 s reveal). A different word restarts the 15 s.
 
 ## Site navigation
 
