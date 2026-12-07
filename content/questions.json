@@ -1530,6 +1530,20 @@
    "hint": "The inputs are what the user enters. The process is the calculation. The output is what is shown.",
    "reject": [
     "Putting the calculation as an input or output. Working out the area is the process."
+   ],
+   "bd": [
+    {
+     "h": "Inputs",
+     "b": "<p>What does the user type in? <b>Length and width.</b></p>"
+    },
+    {
+     "h": "Process",
+     "b": "<p>What does the program work out? <b>area = length × width.</b></p>"
+    },
+    {
+     "h": "Output",
+     "b": "<p>What does it show? <b>The area.</b></p>"
+    }
    ]
   },
   {
@@ -1558,6 +1572,28 @@
    ],
    "reject": [
     "Output 20. The loop stops when x is 4, so 4 is never added."
+   ],
+   "bd": [
+    {
+     "h": "Set up the table",
+     "b": "<p>One column per variable: x, total, output. Start: x = 1, total = 0.</p>"
+    },
+    {
+     "h": "Pass 1",
+     "b": "<p>x &lt; 4? Yes. total = 0 + 1 × 2 = <b>2</b>. x becomes <b>2</b>.</p>"
+    },
+    {
+     "h": "Pass 2",
+     "b": "<p>x &lt; 4? Yes. total = 2 + 2 × 2 = <b>6</b>. x becomes <b>3</b>.</p>"
+    },
+    {
+     "h": "Pass 3",
+     "b": "<p>x &lt; 4? Yes. total = 6 + 3 × 2 = <b>12</b>. x becomes <b>4</b>.</p>"
+    },
+    {
+     "h": "Stop and output",
+     "b": "<p>x &lt; 4? No, 4 is not less than 4. Output <b>12</b>.</p>"
+    }
    ]
   },
   {
@@ -1588,6 +1624,24 @@
    ],
    "reject": [
     "cost = 3 + hours * 2. This also charges £2 for the first 2 hours."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Two prices: up to 2 hours is £3. Over 2 hours: £3 plus £2 for each hour <b>after</b> the first 2.</p>"
+    },
+    {
+     "h": "Try an example",
+     "b": "<p>5 hours: 3 extra hours, so 3 + 3 × 2 = £9.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">hours = int(input(\"Hours stayed\"))\nif hours &lt;= 2 then\n    cost = 3\nelse\n    cost = 3 + (hours - 2) * 2\nendif\nprint(\"Cost: £\" + str(cost))</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>hours * 2 charges for every hour, not just the extra ones.</p>"
+    }
    ]
   },
   {
@@ -1604,7 +1658,25 @@
    "hint": "Two changes: where does the loop stop, and which numbers count?",
    "set": "Exam style: write the program",
    "lvl": 2,
-   "src": "examstyle-2.1.2-01"
+   "src": "examstyle-2.1.2-01",
+   "bd": [
+    {
+     "h": "What changes?",
+     "b": "<p>1. The user picks the end. 2. Only even numbers are added.</p>"
+    },
+    {
+     "h": "Change 1",
+     "b": "<pre class=\"code-ex\">last = int(input(\"Add up to which number?\"))\nfor i = ... to last</pre>"
+    },
+    {
+     "h": "Change 2",
+     "b": "<p>Start at 2 and go up in 2s. (Or check i MOD 2 == 0.)</p><pre class=\"code-ex\">for i = 2 to last step 2</pre>"
+    },
+    {
+     "h": "Put it together",
+     "b": "<pre class=\"code-ex\">last = int(input(\"Add up to which number?\"))\ntotal = 0\nfor i = 2 to last step 2\n    total = total + i\nnext i\nprint(total)</pre>"
+    }
+   ]
   }
  ],
  "2.1.3": [
@@ -1636,6 +1708,24 @@
    ],
    "reject": [
     "Checking the items one by one from the start. That is a linear search."
+   ],
+   "bd": [
+    {
+     "h": "Check it is sorted",
+     "b": "<p>Binary search only works on a sorted list. 3, 9, 14, 22, 30, 41, 56 is sorted.</p>"
+    },
+    {
+     "h": "Stage 1",
+     "b": "<p>Middle of 7 items is the 4th: <b>22</b>. 41 is bigger, so throw away 22 and everything left of it.</p>"
+    },
+    {
+     "h": "Stage 2",
+     "b": "<p>Left: 30, 41, 56. Middle is <b>41</b>.</p>"
+    },
+    {
+     "h": "Found",
+     "b": "<p>41 matches, so stop. It took 2 looks instead of 6 with a linear search.</p>"
+    }
    ]
   },
   {
@@ -1651,6 +1741,28 @@
    "reject": [
     "3, 2, 7, 9. That is the list after the second pass.",
     "The sorted list 2, 3, 7, 9. The question asks for the first pass only."
+   ],
+   "bd": [
+    {
+     "h": "One pass",
+     "b": "<p>Compare each pair of neighbours left to right. Swap if the left one is bigger.</p>"
+    },
+    {
+     "h": "Pair 1",
+     "b": "<p>7 and 3: swap. <b>3, 7</b>, 9, 2</p>"
+    },
+    {
+     "h": "Pair 2",
+     "b": "<p>7 and 9: no swap. 3, <b>7, 9</b>, 2</p>"
+    },
+    {
+     "h": "Pair 3",
+     "b": "<p>9 and 2: swap. 3, 7, <b>2, 9</b></p>"
+    },
+    {
+     "h": "Result",
+     "b": "<p><b>3, 7, 2, 9</b>. The biggest number has bubbled to the end.</p>"
+    }
    ]
   },
   {
@@ -1669,6 +1781,24 @@
    ],
    "reject": [
     "Swapping pairs of neighbours. That is a bubble sort."
+   ],
+   "bd": [
+    {
+     "h": "Two halves of the job",
+     "b": "<p>Split down, then merge back up.</p>"
+    },
+    {
+     "h": "Split",
+     "b": "<p>8, 3, 5, 1 becomes 8, 3 | 5, 1, then 8 | 3 | 5 | 1. Stop when each list has one item.</p>"
+    },
+    {
+     "h": "Merge",
+     "b": "<p>Merge pairs in order: 3, 8 and 1, 5. Then merge those: 1, 3, 5, 8.</p>"
+    },
+    {
+     "h": "Write it as 4 points",
+     "b": "<p>Split in half. Repeat until single items. Merge pairs in order. Repeat until one sorted list.</p>"
+    }
    ]
   },
   {
@@ -1698,7 +1828,25 @@
    "hint": "A while loop with two conditions lets you stop as soon as it's found, or when you run out of items.",
    "set": "Exam style: write the program",
    "lvl": 2,
-   "src": "examstyle-2.1.3-01"
+   "src": "examstyle-2.1.3-01",
+   "bd": [
+    {
+     "h": "Linear search",
+     "b": "<p>Check items one at a time from the start. Stop when found or at the end.</p>"
+    },
+    {
+     "h": "Two conditions",
+     "b": "<p>Keep going while not found AND still inside the array.</p><pre class=\"code-ex\">pos = 0\nfound = false\nwhile found == false AND pos &lt; 10\n    ...\nendwhile</pre>"
+    },
+    {
+     "h": "Inside the loop",
+     "b": "<pre class=\"code-ex\">    if nums[pos] == target then\n        found = true\n    else\n        pos = pos + 1\n    endif</pre>"
+    },
+    {
+     "h": "After the loop",
+     "b": "<pre class=\"code-ex\">if found then\n    print(\"Found at position \" + str(pos))\nelse\n    print(\"Not found\")\nendif</pre>"
+    }
+   ]
   },
   {
    "marks": 6,
@@ -1719,6 +1867,24 @@
    "src": "examstyle-2.1.3-02",
    "reject": [
     "Swapping without a temporary variable (ages[i] = ages[i + 1] then ages[i + 1] = ages[i]): both end up the same."
+   ],
+   "bd": [
+    {
+     "h": "One comparison",
+     "b": "<p>Compare an item with the one next to it. Swap if the left one is bigger.</p>"
+    },
+    {
+     "h": "The swap",
+     "b": "<p>You need a spare variable, like swapping drinks between two cups.</p><pre class=\"code-ex\">temp = ages[i]\nages[i] = ages[i + 1]\nages[i + 1] = temp</pre>"
+    },
+    {
+     "h": "One pass",
+     "b": "<p>6 items means 5 pairs: i goes 0 to 4.</p><pre class=\"code-ex\">for i = 0 to 4\n    if ages[i] &gt; ages[i + 1] then\n        (swap)\n    endif\nnext i</pre>"
+    },
+    {
+     "h": "Enough passes",
+     "b": "<p>Repeat the pass 5 times (or until no swaps). The biggest item bubbles to the end each pass.</p><pre class=\"code-ex\">for pass = 1 to 5\n    for i = 0 to 4\n        ...\n    next i\nnext pass</pre>"
+    }
    ]
   }
  ],
@@ -3025,6 +3191,24 @@
    "src": "examstyle-2.2.1-01",
    "reject": [
     "Inputs left as strings, so \"10\" &lt; \"9\" is compared as text."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Inputs: two numbers. Output: the larger one, or Same. Three possible results.</p>"
+    },
+    {
+     "h": "Inputs (1 mark)",
+     "b": "<p>Numbers, so cast them with int().</p><pre class=\"code-ex\">a = int(input(\"Enter a number\"))\nb = int(input(\"Enter another number\"))</pre>"
+    },
+    {
+     "h": "Decisions (2 marks)",
+     "b": "<p>Three results means if, elseif, else.</p><pre class=\"code-ex\">if a &gt; b then\n    print(a)\nelseif b &gt; a then\n    print(b)\nelse\n    print(\"Same\")\nendif</pre>"
+    },
+    {
+     "h": "Test it",
+     "b": "<p>Try 5 and 3, then 3 and 5, then 4 and 4. Each should take a different branch.</p>"
+    }
    ]
   },
   {
@@ -3040,7 +3224,21 @@
    "hint": "Input, process, output. What is the calculation in the middle?",
    "set": "Exam style: write the program",
    "lvl": 1,
-   "src": "examstyle-2.2.1-02"
+   "src": "examstyle-2.2.1-02",
+   "bd": [
+    {
+     "h": "Input, process, output",
+     "b": "<p>Input: number of tickets. Process: multiply by 4.50. Output: the total.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">tickets = int(input(\"How many tickets?\"))</pre><p>Whole tickets, so int().</p><pre class=\"code-ex\">cost = tickets * 4.50</pre><pre class=\"code-ex\">print(\"Total: £\" + str(cost))</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>str() is needed to join a number onto text. Forgetting to output the answer loses the last mark.</p>"
+    }
+   ]
   },
   {
    "marks": 4,
@@ -3059,6 +3257,28 @@
    "src": "examstyle-2.2.1-03",
    "reject": [
     "Using AND in the validation: a number can't be under 1 and over 60 at the same time, so the loop never runs."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Four jobs: input, check it is 1 to 60, count down, say Lift off.</p>"
+    },
+    {
+     "h": "Validate (2 marks)",
+     "b": "<p>Keep asking while the number is wrong. Wrong means under 1 <b>OR</b> over 60.</p><pre class=\"code-ex\">start = int(input(\"Start number\"))\nwhile start &lt; 1 OR start &gt; 60\n    start = int(input(\"Must be 1 to 60. Try again\"))\nendwhile</pre>"
+    },
+    {
+     "h": "Count down (1 mark)",
+     "b": "<p>A for loop going backwards needs step -1.</p><pre class=\"code-ex\">for i = start to 1 step -1\n    print(i)\nnext i</pre>"
+    },
+    {
+     "h": "Finish (1 mark)",
+     "b": "<p>Lift off goes <b>after</b> the loop, so it only prints once.</p><pre class=\"code-ex\">print(\"Lift off\")</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>AND instead of OR: no number is under 1 and over 60, so bad input gets through.</p>"
+    }
    ]
   },
   {
@@ -3078,6 +3298,24 @@
    "src": "examstyle-2.2.1-04",
    "accept": [
     "Working it out with a calculation, e.g. rounding target / weekly up, if it is correct."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>We don't know how many weeks, so this needs a condition controlled (while) loop.</p>"
+    },
+    {
+     "h": "Set up",
+     "b": "<pre class=\"code-ex\">weekly = real(input(\"Amount saved each week\"))\ntarget = real(input(\"Target amount\"))\nsaved = 0\nweeks = 0</pre><p>Money has pence, so real(). Both counters start at 0.</p>"
+    },
+    {
+     "h": "Loop",
+     "b": "<p>Each pass is one week: add the money, add 1 to the weeks.</p><pre class=\"code-ex\">while saved &lt; target\n    saved = saved + weekly\n    weeks = weeks + 1\nendwhile</pre>"
+    },
+    {
+     "h": "Output",
+     "b": "<pre class=\"code-ex\">print(\"It takes \" + str(weeks) + \" weeks\")</pre><p>Check: £5 a week, target £12. After 3 weeks saved is £15, so 3.</p>"
+    }
    ]
   },
   {
@@ -3098,6 +3336,24 @@
    "src": "examstyle-2.2.1-05",
    "reject": [
     "Testing MOD 3 first, so 15 outputs Fizz instead of FizzBuzz (loses the third mark)."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Loop 1 to 50. Each number gets one of four outputs.</p>"
+    },
+    {
+     "h": "The tool: MOD",
+     "b": "<p><span class=\"mono\">n MOD 3 == 0</span> means n divides by 3 exactly (no remainder).</p>"
+    },
+    {
+     "h": "Order matters",
+     "b": "<p>15 is a multiple of 3 <b>and</b> 5. Test for both first, or 15 would just print Fizz.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">for n = 1 to 50\n    if n MOD 15 == 0 then\n        print(\"FizzBuzz\")\n    elseif n MOD 3 == 0 then\n        print(\"Fizz\")\n    elseif n MOD 5 == 0 then\n        print(\"Buzz\")\n    else\n        print(n)\n    endif\nnext n</pre>"
+    }
    ]
   },
   {
@@ -3119,6 +3375,28 @@
    "src": "examstyle-2.2.1-06",
    "reject": [
     "Setting score = 0 inside the loop, so it resets every question."
+   ],
+   "bd": [
+    {
+     "h": "Plan one question",
+     "b": "<p>Pick two numbers, ask, check, say Correct or Wrong.</p>"
+    },
+    {
+     "h": "One question in code",
+     "b": "<pre class=\"code-ex\">a = random(1, 12)\nb = random(1, 12)\nanswer = int(input(str(a) + \" x \" + str(b) + \" = \"))\nif answer == a * b then\n    print(\"Correct\")\nelse\n    print(\"Wrong\")\nendif</pre>"
+    },
+    {
+     "h": "Repeat it 5 times",
+     "b": "<p>Wrap it in a for loop. Add a score that starts at 0 <b>before</b> the loop and goes up when correct.</p><pre class=\"code-ex\">score = 0\nfor q = 1 to 5\n    ...\n    if answer == a * b then\n        print(\"Correct\")\n        score = score + 1\n    ...\nnext q</pre>"
+    },
+    {
+     "h": "After the loop",
+     "b": "<pre class=\"code-ex\">print(\"You scored \" + str(score) + \" out of 5\")\nif score &gt;= 4 then\n    print(\"Well done\")\nendif</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>score = 0 inside the loop resets it every time. Random numbers outside the loop ask the same sum 5 times.</p>"
+    }
    ]
   },
   {
@@ -3137,7 +3415,25 @@
    "hint": "The input happens before the loop and again at the end of the loop, so X is never treated as an item.",
    "set": "Exam style: write the program",
    "lvl": 3,
-   "src": "examstyle-2.2.1-07"
+   "src": "examstyle-2.2.1-07",
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Keep going until X, so a while loop. Inside: add a price or say Not on the menu.</p>"
+    },
+    {
+     "h": "The loop pattern",
+     "b": "<p>Ask once before the loop, and again at the end of the loop. Then X is never treated as an item.</p><pre class=\"code-ex\">total = 0\nitem = input(\"Item (X to finish)\")\nwhile item != \"X\"\n    ...\n    item = input(\"Item (X to finish)\")\nendwhile</pre>"
+    },
+    {
+     "h": "Inside the loop",
+     "b": "<p>Four outcomes: three prices or not on the menu.</p><pre class=\"code-ex\">switch item:\n    case \"crisps\":\n        total = total + 1\n    case \"drink\":\n        total = total + 1.50\n    case \"sandwich\":\n        total = total + 3\n    default:\n        print(\"Not on the menu\")\nendswitch</pre>"
+    },
+    {
+     "h": "After the loop",
+     "b": "<pre class=\"code-ex\">if total &gt; 10 then\n    total = total - 1\nendif\nprint(\"Total to pay: £\" + str(total))</pre>"
+    }
+   ]
   },
   {
    "marks": 6,
@@ -3155,7 +3451,25 @@
    "hint": "Break it down: pick, show, then decide. How many ways can the player win?",
    "set": "Exam style: write the program",
    "lvl": 3,
-   "src": "examstyle-2.2.1-08"
+   "src": "examstyle-2.2.1-08",
+   "bd": [
+    {
+     "h": "Break it down",
+     "b": "<p>1 player picks. 2 computer picks. 3 show computer's pick. 4 decide the winner.</p>"
+    },
+    {
+     "h": "Computer's pick",
+     "b": "<p>random gives a number, so turn it into a word.</p><pre class=\"code-ex\">n = random(1, 3)\nif n == 1 then\n    computer = \"rock\"\nelseif n == 2 then\n    computer = \"paper\"\nelse\n    computer = \"scissors\"\nendif</pre>"
+    },
+    {
+     "h": "Decide",
+     "b": "<p>Draw first. Then the three ways the player wins. Anything else: computer wins.</p><pre class=\"code-ex\">if player == computer then\n    print(\"Draw\")\nelseif (player == \"rock\" AND computer == \"scissors\") OR (player == \"scissors\" AND computer == \"paper\") OR (player == \"paper\" AND computer == \"rock\") then\n    print(\"You win\")\nelse\n    print(\"Computer wins\")\nendif</pre>"
+    },
+    {
+     "h": "Test it",
+     "b": "<p>Try each of the 9 combinations in a table: 3 draws, 3 wins, 3 losses.</p>"
+    }
+   ]
   }
  ],
  "2.2.2": [
@@ -3212,7 +3526,21 @@
    "hint": "Which string method gives you just the first letter?",
    "set": "Exam style: write the program",
    "lvl": 1,
-   "src": "examstyle-2.2.2-01"
+   "src": "examstyle-2.2.2-01",
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Two inputs, take the first letter of each, join them.</p>"
+    },
+    {
+     "h": "First letter",
+     "b": "<p><span class=\"mono\">first.left(1)</span> gives the first character. In Python: <span class=\"mono\">first[0]</span>.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">first = input(\"First name\")\nlast = input(\"Surname\")\ninitials = first.left(1) + last.left(1)\nprint(initials.upper)</pre>"
+    }
+   ]
   },
   {
    "marks": 4,
@@ -3228,7 +3556,25 @@
    "hint": "Plan it as three pieces glued together. What do you need to do to each piece first?",
    "set": "Exam style: write the program",
    "lvl": 2,
-   "src": "examstyle-2.2.2-02"
+   "src": "examstyle-2.2.2-02",
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Three pieces glued together: 3 letters + 3 letters + year, all lower case.</p>"
+    },
+    {
+     "h": "Each piece",
+     "b": "<p><span class=\"mono\">first.left(3).lower</span> gives the first 3 letters in lower case.</p>"
+    },
+    {
+     "h": "Glue them",
+     "b": "<pre class=\"code-ex\">username = first.left(3).lower + last.left(3).lower + year</pre><p>If year was input with int(), wrap it in str() to join it.</p>"
+    },
+    {
+     "h": "Check it",
+     "b": "<p>John Smith, 2025 gives johsmi2025.</p>"
+    }
+   ]
   },
   {
    "marks": 4,
@@ -3247,6 +3593,24 @@
    "src": "examstyle-2.2.2-03",
    "reject": [
     "Using &lt;= 8, which rejects an 8 character password."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Three results: Too short, Too long, Valid. Boundaries: 8 and 16 are both allowed.</p>"
+    },
+    {
+     "h": "Length",
+     "b": "<p><span class=\"mono\">password.length</span> counts the characters.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">if password.length &lt; 8 then\n    print(\"Too short\")\nelseif password.length &gt; 16 then\n    print(\"Too long\")\nelse\n    print(\"Valid\")\nendif</pre>"
+    },
+    {
+     "h": "Boundary test",
+     "b": "<p>Try 7, 8, 16 and 17 characters. Only 8 and 16 should be Valid of those edges.</p>"
+    }
    ]
   },
   {
@@ -3264,7 +3628,25 @@
    "hint": "You need to look at one character at a time. Which loop lets you go through every position?",
    "set": "Exam style: write the program",
    "lvl": 3,
-   "src": "examstyle-2.2.2-04"
+   "src": "examstyle-2.2.2-04",
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Look at every character and count the e's.</p>"
+    },
+    {
+     "h": "Every character",
+     "b": "<p>Positions go from 0 to length - 1.</p><pre class=\"code-ex\">for i = 0 to sentence.length - 1\n    ...\nnext i</pre>"
+    },
+    {
+     "h": "Check one character",
+     "b": "<p><span class=\"mono\">sentence.substring(i, 1)</span> is the character at position i. .lower catches E too.</p><pre class=\"code-ex\">if sentence.substring(i, 1).lower == \"e\" then\n    count = count + 1\nendif</pre>"
+    },
+    {
+     "h": "Put it together",
+     "b": "<pre class=\"code-ex\">sentence = input(\"Enter a sentence\")\ncount = 0\nfor i = 0 to sentence.length - 1\n    if sentence.substring(i, 1).lower == \"e\" then\n        count = count + 1\n    endif\nnext i\nprint(count)</pre>"
+    }
+   ]
   },
   {
    "marks": 5,
@@ -3284,6 +3666,24 @@
    "src": "examstyle-2.2.2-05",
    "accept": [
     "Comparing the first and last letters moving inwards, if it is correct."
+   ],
+   "bd": [
+    {
+     "h": "The idea",
+     "b": "<p>Reverse the word, then compare. level backwards is level.</p>"
+    },
+    {
+     "h": "Reverse it",
+     "b": "<p>Start at the last letter and work back, adding each letter to a new string.</p><pre class=\"code-ex\">reversed = \"\"\nfor i = word.length - 1 to 0 step -1\n    reversed = reversed + word.substring(i, 1)\nnext i</pre>"
+    },
+    {
+     "h": "Compare",
+     "b": "<pre class=\"code-ex\">if reversed == word then\n    print(\"Palindrome\")\nelse\n    print(\"Not a palindrome\")\nendif</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Level with a capital L won't match level, so make it .lower first.</p>"
+    }
    ]
   }
  ],
@@ -3315,6 +3715,20 @@
    "hint": "SELECT the two fields, FROM the table, WHERE the condition. \"Over 50\" means &gt; 50.",
    "reject": [
     "WHERE score &gt;= 50. That includes a score of exactly 50."
+   ],
+   "bd": [
+    {
+     "h": "Three questions",
+     "b": "<p>Which fields? name, score. Which table? Results. Which records? score over 50.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">SELECT name, score</pre><pre class=\"code-ex\">FROM Results</pre><pre class=\"code-ex\">WHERE score &gt; 50</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Over 50 means &gt; 50, not &gt;= 50.</p>"
+    }
    ]
   },
   {
@@ -3352,6 +3766,24 @@
    "accept": [
     "Setting highest to a very low number first, e.g. -100, instead of temps[0].",
     "Looping through all 7 items (0 to 6)."
+   ],
+   "bd": [
+    {
+     "h": "The idea",
+     "b": "<p>Remember the biggest seen so far. Start with the first one.</p>"
+    },
+    {
+     "h": "Start",
+     "b": "<pre class=\"code-ex\">highest = temps[0]</pre>"
+    },
+    {
+     "h": "Check the rest",
+     "b": "<pre class=\"code-ex\">for i = 1 to 6\n    if temps[i] &gt; highest then\n        highest = temps[i]\n    endif\nnext i</pre>"
+    },
+    {
+     "h": "Output",
+     "b": "<p>After the loop, not inside it.</p><pre class=\"code-ex\">print(highest)</pre>"
+    }
    ]
   },
   {
@@ -3383,6 +3815,20 @@
    ],
    "reject": [
     "Comparing with \"7\" in quotes. The random number is an integer, so it will never equal the string \"7\"."
+   ],
+   "bd": [
+    {
+     "h": "Random",
+     "b": "<pre class=\"code-ex\">num = random(1, 10)</pre>"
+    },
+    {
+     "h": "Decide",
+     "b": "<pre class=\"code-ex\">if num == 7 then\n    print(\"Lucky!\")\nelse\n    print(num)\nendif</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>== compares. A single = would store 7 instead of checking it.</p>"
+    }
    ]
   },
   {
@@ -3807,6 +4253,20 @@
    "src": "examstyle-2.2.3-01",
    "reject": [
     "SELECT * (it asks for two fields only, so loses the first mark)."
+   ],
+   "bd": [
+    {
+     "h": "Three questions",
+     "b": "<p>Which fields? Which table? Which records?</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">SELECT firstName, surname</pre><pre class=\"code-ex\">FROM Pupils</pre><pre class=\"code-ex\">WHERE year = 11</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>SELECT * shows every field, but the question only asks for two.</p>"
+    }
    ]
   },
   {
@@ -3826,6 +4286,24 @@
    "src": "examstyle-2.2.3-02",
    "reject": [
     "Outputting Not found inside the loop every time an item doesn't match."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Linear search: look at each name in turn.</p>"
+    },
+    {
+     "h": "Use a flag",
+     "b": "<p>found starts false. It only becomes true if a name matches.</p><pre class=\"code-ex\">found = false\nfor i = 0 to 4\n    if names[i] == target then\n        found = true\n    endif\nnext i</pre>"
+    },
+    {
+     "h": "Only then decide",
+     "b": "<pre class=\"code-ex\">if found then\n    print(\"Found\")\nelse\n    print(\"Not found\")\nendif</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Printing Not found inside the loop prints it 4 times even when the name is there.</p>"
+    }
    ]
   },
   {
@@ -3845,6 +4323,20 @@
    "src": "examstyle-2.2.3-03",
    "reject": [
     "a + b + c / 3 without brackets: only c is divided."
+   ],
+   "bd": [
+    {
+     "h": "Function shape",
+     "b": "<pre class=\"code-ex\">function average(a, b, c)\n    ...\nendfunction</pre>"
+    },
+    {
+     "h": "The sum",
+     "b": "<p>Brackets first, then divide.</p><pre class=\"code-ex\">    return (a + b + c) / 3</pre>"
+    },
+    {
+     "h": "Use it",
+     "b": "<pre class=\"code-ex\">print(average(4, 8, 9))</pre><p>4 + 8 + 9 = 21, 21 / 3 = 7.</p>"
+    }
    ]
   },
   {
@@ -3861,7 +4353,21 @@
    "hint": "A procedure doesn't return anything. It just does a job when it is called.",
    "set": "Exam style: write the program",
    "lvl": 2,
-   "src": "examstyle-2.2.3-04"
+   "src": "examstyle-2.2.3-04",
+   "bd": [
+    {
+     "h": "Procedure shape",
+     "b": "<p>Two parameters: name and times. No return.</p><pre class=\"code-ex\">procedure greet(name, times)\n    ...\nendprocedure</pre>"
+    },
+    {
+     "h": "Inside",
+     "b": "<pre class=\"code-ex\">    for i = 1 to times\n        print(\"Hello \" + name)\n    next i</pre>"
+    },
+    {
+     "h": "Call it",
+     "b": "<pre class=\"code-ex\">greet(\"Ali\", 3)</pre>"
+    }
+   ]
   },
   {
    "marks": 6,
@@ -3882,6 +4388,28 @@
    "src": "examstyle-2.2.3-05",
    "reject": [
     "Starting highest at 0: if every temperature is below 0 the answer is wrong."
+   ],
+   "bd": [
+    {
+     "h": "Plan",
+     "b": "<p>Three things to track while looping: highest, lowest, total.</p>"
+    },
+    {
+     "h": "Starting values",
+     "b": "<p>Guess day 0 is both highest and lowest. Total starts at 0.</p><pre class=\"code-ex\">highest = temps[0]\nlowest = temps[0]\ntotal = 0</pre>"
+    },
+    {
+     "h": "Loop",
+     "b": "<pre class=\"code-ex\">for i = 0 to 6\n    if temps[i] &gt; highest then\n        highest = temps[i]\n    endif\n    if temps[i] &lt; lowest then\n        lowest = temps[i]\n    endif\n    total = total + temps[i]\nnext i</pre>"
+    },
+    {
+     "h": "Output",
+     "b": "<pre class=\"code-ex\">print(highest)\nprint(lowest)\nprint(total / 7)</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Starting highest at 0 fails in winter when every day is below 0.</p>"
+    }
    ]
   },
   {
@@ -3900,7 +4428,25 @@
    "hint": "You don't know how many lines there are. What can you check on each pass of the loop?",
    "set": "Exam style: write the program",
    "lvl": 3,
-   "src": "examstyle-2.2.3-06"
+   "src": "examstyle-2.2.3-06",
+   "bd": [
+    {
+     "h": "File pattern",
+     "b": "<p>Open, loop until the end, close.</p><pre class=\"code-ex\">file = openRead(\"scores.txt\")\nwhile NOT file.endOfFile()\n    ...\nendwhile\nfile.close()</pre>"
+    },
+    {
+     "h": "Each line",
+     "b": "<p>readLine gives text, so cast it.</p><pre class=\"code-ex\">    score = int(file.readLine())\n    count = count + 1</pre>"
+    },
+    {
+     "h": "Highest so far",
+     "b": "<pre class=\"code-ex\">    if score &gt; highest then\n        highest = score\n    endif</pre>"
+    },
+    {
+     "h": "Output",
+     "b": "<pre class=\"code-ex\">print(\"Highest: \" + str(highest))\nprint(\"Number of scores: \" + str(count))</pre>"
+    }
+   ]
   },
   {
    "marks": 4,
@@ -3919,6 +4465,20 @@
    "src": "examstyle-2.2.3-07",
    "reject": [
     "Opening the file inside the loop, so each name overwrites the last."
+   ],
+   "bd": [
+    {
+     "h": "File pattern",
+     "b": "<p>Open for writing once, write in the loop, close once.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">file = openWrite(\"names.txt\")\nfor i = 1 to 3\n    name = input(\"Enter a name\")\n    file.writeLine(name)\nnext i\nfile.close()</pre>"
+    },
+    {
+     "h": "Watch out",
+     "b": "<p>Opening inside the loop wipes the file each time, so only the last name is kept.</p>"
+    }
    ]
   },
   {
@@ -3937,7 +4497,25 @@
    "hint": "The dice number can pick which box of the array to add 1 to. Remember arrays start at 0.",
    "set": "Exam style: write the program",
    "lvl": 3,
-   "src": "examstyle-2.2.3-08"
+   "src": "examstyle-2.2.3-08",
+   "bd": [
+    {
+     "h": "The trick",
+     "b": "<p>Use the dice number to choose which counter to add to. A 4 goes in counts[3], because arrays start at 0.</p>"
+    },
+    {
+     "h": "Set up",
+     "b": "<pre class=\"code-ex\">array counts[6]\nfor i = 0 to 5\n    counts[i] = 0\nnext i</pre>"
+    },
+    {
+     "h": "Roll 100 times",
+     "b": "<pre class=\"code-ex\">for r = 1 to 100\n    roll = random(1, 6)\n    counts[roll - 1] = counts[roll - 1] + 1\nnext r</pre>"
+    },
+    {
+     "h": "Output",
+     "b": "<pre class=\"code-ex\">for i = 0 to 5\n    print(str(i + 1) + \": \" + str(counts[i]))\nnext i</pre>"
+    }
+   ]
   },
   {
    "marks": 5,
@@ -3954,7 +4532,21 @@
    "hint": "Write the function first. Then the main program just calls it each time round the loop.",
    "set": "Exam style: write the program",
    "lvl": 3,
-   "src": "examstyle-2.2.3-09"
+   "src": "examstyle-2.2.3-09",
+   "bd": [
+    {
+     "h": "Function first",
+     "b": "<p>Adding 20% is the same as multiplying by 1.2.</p><pre class=\"code-ex\">function addVAT(price)\n    return price * 1.2\nendfunction</pre>"
+    },
+    {
+     "h": "Main program",
+     "b": "<p>Loop 3 times, input a price, add its VAT price to the total.</p><pre class=\"code-ex\">total = 0\nfor i = 1 to 3\n    price = real(input(\"Price of item\"))\n    total = total + addVAT(price)\nnext i</pre>"
+    },
+    {
+     "h": "Output",
+     "b": "<pre class=\"code-ex\">print(\"Total with VAT: £\" + str(total))</pre>"
+    }
+   ]
   }
  ],
  "2.3.1": [
@@ -4019,6 +4611,20 @@
    ],
    "reject": [
     "<span class=\"mono\">if password.length &lt; 8</span> on its own. It only asks again once, not until it is long enough."
+   ],
+   "bd": [
+    {
+     "h": "Pattern",
+     "b": "<p>Ask once, then keep asking while it is wrong.</p>"
+    },
+    {
+     "h": "Wrong means",
+     "b": "<p>Fewer than 8 characters: <span class=\"mono\">password.length &lt; 8</span>.</p>"
+    },
+    {
+     "h": "Build it",
+     "b": "<pre class=\"code-ex\">password = input(\"Create a password\")\nwhile password.length &lt; 8\n    password = input(\"Too short. Use at least 8 characters\")\nendwhile\nprint(\"Password saved\")</pre>"
+    }
    ]
   },
   {
@@ -4039,6 +4645,24 @@
    "src": "examstyle-2.3.1-01",
    "accept": [
     "Python's in operator, e.g. \"@\" in email."
+   ],
+   "bd": [
+    {
+     "h": "Read it",
+     "b": "<p>Three checks, all must pass: has @, has a full stop, longer than 5.</p>"
+    },
+    {
+     "h": "Check for a character",
+     "b": "<p>Loop through and set a flag when you see it.</p><pre class=\"code-ex\">hasAt = false\nfor i = 0 to email.length - 1\n    if email.substring(i, 1) == \"@\" then\n        hasAt = true\n    endif\nnext i</pre>"
+    },
+    {
+     "h": "Join the checks",
+     "b": "<pre class=\"code-ex\">valid = hasAt AND hasDot AND email.length &gt; 5</pre>"
+    },
+    {
+     "h": "Keep asking",
+     "b": "<pre class=\"code-ex\">email = input(\"Email address\")\nwhile NOT valid(email)\n    email = input(\"Not valid. Try again\")\nendwhile\nprint(\"Accepted\")</pre>"
+    }
    ]
   },
   {
@@ -4060,6 +4684,24 @@
    "src": "examstyle-2.3.1-02",
    "reject": [
     "Casting the choice with int() before validating it: a letter would crash the program."
+   ],
+   "bd": [
+    {
+     "h": "Two loops",
+     "b": "<p>Outer: show the menu until 4. Inner: ask again until the choice is 1 to 4.</p>"
+    },
+    {
+     "h": "Outer loop",
+     "b": "<pre class=\"code-ex\">choice = \"\"\nwhile choice != \"4\"\n    print(\"1 New game\")\n    print(\"2 Load game\")\n    print(\"3 Settings\")\n    print(\"4 Quit\")\n    ...\nendwhile</pre>"
+    },
+    {
+     "h": "Inner check",
+     "b": "<pre class=\"code-ex\">choice = input(\"Choose 1 to 4\")\nwhile choice != \"1\" AND choice != \"2\" AND choice != \"3\" AND choice != \"4\"\n    choice = input(\"Please choose 1, 2, 3 or 4\")\nendwhile</pre>"
+    },
+    {
+     "h": "Act on it",
+     "b": "<pre class=\"code-ex\">switch choice:\n    case \"1\":\n        print(\"New game\")\n    case \"2\":\n        print(\"Load game\")\n    case \"3\":\n        print(\"Settings\")\n    case \"4\":\n        print(\"Goodbye\")\nendswitch</pre>"
+    }
    ]
   },
   {
@@ -4079,6 +4721,20 @@
    "src": "examstyle-2.3.1-03",
    "reject": [
     "OR instead of AND: every number passes."
+   ],
+   "bd": [
+    {
+     "h": "Range check",
+     "b": "<p>Two edges: 0 and 100, both allowed. Both must be true, so AND.</p>"
+    },
+    {
+     "h": "The function",
+     "b": "<pre class=\"code-ex\">function validMark(mark)\n    return mark &gt;= 0 AND mark &lt;= 100\nendfunction</pre>"
+    },
+    {
+     "h": "Use it",
+     "b": "<pre class=\"code-ex\">m = int(input(\"Enter the mark\"))\nif validMark(m) then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif</pre>"
+    }
    ]
   }
  ],
@@ -4106,6 +4762,24 @@
    "hint": "Is the value in the middle of 0 to 50, on the edge, outside it, or not a number at all? Then decide if it should be accepted.",
    "reject": [
     "75 as \"erroneous\". It is the right data type but outside the range, so it is invalid."
+   ],
+   "bd": [
+    {
+     "h": "Four types of test data",
+     "b": "<p>Normal (fine), boundary (at the edge), invalid (right type, wrong value), erroneous (wrong type).</p>"
+    },
+    {
+     "h": "25 and 0",
+     "b": "<p>25 is normal: accepted. 0 is right on the edge: boundary, accepted.</p>"
+    },
+    {
+     "h": "75",
+     "b": "<p>A number, but outside 0 to 50: invalid, rejected.</p>"
+    },
+    {
+     "h": "\"abc\"",
+     "b": "<p>Not a number at all: erroneous, rejected.</p>"
+    }
    ]
   },
   {
@@ -4125,6 +4799,24 @@
    ],
    "reject": [
     "Saying the else or endif lines are wrong. Those lines are correct."
+   ],
+   "bd": [
+    {
+     "h": "Two kinds of error",
+     "b": "<p>Syntax: breaks the rules, so it won't run. Logic: runs, but gives the wrong answer.</p>"
+    },
+    {
+     "h": "Find the syntax error",
+     "b": "<p>Line 5: <b>pritn</b> is not a keyword. Fix: print.</p>"
+    },
+    {
+     "h": "Find the logic error",
+     "b": "<p>Line 2: a score of exactly 40 should pass, but 40 &gt; 40 is false. Fix: <b>&gt;=</b>.</p>"
+    },
+    {
+     "h": "Test it",
+     "b": "<p>Try 39, 40 and 41. Only 39 should fail.</p>"
+    }
    ]
   },
   {
@@ -4160,7 +4852,25 @@
     "P = 0, 1 for A = 1, B = 1."
    ],
    "guide": "1 mark for each pair of rows.",
-   "hint": "Add middle columns for NOT A and for B AND C. P is 1 if either middle column is 1."
+   "hint": "Add middle columns for NOT A and for B AND C. P is 1 if either middle column is 1.",
+   "bd": [
+    {
+     "h": "Split it",
+     "b": "<p>Work out NOT A and B AND C as extra columns, then OR them.</p>"
+    },
+    {
+     "h": "NOT A",
+     "b": "<p>Flip A: 1, 1, 1, 1, 0, 0, 0, 0.</p>"
+    },
+    {
+     "h": "B AND C",
+     "b": "<p>1 only when B and C are both 1: 0, 0, 0, 1, 0, 0, 0, 1.</p>"
+    },
+    {
+     "h": "OR them",
+     "b": "<p>1 if either column has a 1. P = <b>1, 1, 1, 1, 0, 0, 0, 1</b>.</p>"
+    }
+   ]
   },
   {
    "marks": 3,
@@ -4174,6 +4884,24 @@
    "hint": "Start at the inputs. What happens to A? Which gate do B and C go into? Which gate joins the two together?",
    "accept": [
     "<span class=\"mono\">P = (B OR C) AND NOT A</span>"
+   ],
+   "bd": [
+    {
+     "h": "Work left to right",
+     "b": "<p>Find each gate's inputs, then where its output goes.</p>"
+    },
+    {
+     "h": "Top gate",
+     "b": "<p>A goes into a NOT gate: <b>NOT A</b>.</p>"
+    },
+    {
+     "h": "Bottom gate",
+     "b": "<p>B and C go into an OR gate: <b>(B OR C)</b>.</p>"
+    },
+    {
+     "h": "Last gate",
+     "b": "<p>Both go into an AND gate: <b>P = NOT A AND (B OR C)</b>.</p>"
+    }
    ]
   },
   {
@@ -4191,6 +4919,20 @@
    ],
    "reject": [
     "<span class=\"mono\">D = C OR (K AND NOT E)</span>. A coin would still give a drink when the machine is empty."
+   ],
+   "bd": [
+    {
+     "h": "Find the words",
+     "b": "<p>either a coin <b>or</b> a card: C OR K. <b>but not</b> empty: AND NOT E.</p>"
+    },
+    {
+     "h": "Brackets",
+     "b": "<p>The OR part happens together, so bracket it: (C OR K).</p>"
+    },
+    {
+     "h": "Join",
+     "b": "<p><b>D = (C OR K) AND NOT E</b></p>"
+    }
    ]
   },
   {
@@ -4297,6 +5039,20 @@
    "src": "2.4.1-b1-009",
    "accept": [
     "T / F or True / False instead of 1 / 0"
+   ],
+   "bd": [
+    {
+     "h": "Split it",
+     "b": "<p>Add a column for A AND B, then OR it with C.</p>"
+    },
+    {
+     "h": "A AND B",
+     "b": "<p>1 only on the last two rows: 0, 0, 0, 0, 0, 0, 1, 1.</p>"
+    },
+    {
+     "h": "OR C",
+     "b": "<p>C is 1 on every second row. P = <b>0, 1, 0, 1, 0, 1, 1, 1</b>.</p>"
+    }
    ]
   },
   {
@@ -4349,7 +5105,21 @@
    "reject": [
     "Gates drawn as boxes with the name written inside: the gate shapes must be right"
    ],
-   "guide": "1 mark for each correct gate with the correct inputs."
+   "guide": "1 mark for each correct gate with the correct inputs.",
+   "bd": [
+    {
+     "h": "Brackets first",
+     "b": "<p>Two small gates: A AND B, and NOT C.</p>"
+    },
+    {
+     "h": "First layer",
+     "b": "<p>Draw an AND gate (D shape) with inputs A and B. Draw a NOT gate (triangle with a circle) with input C.</p>"
+    },
+    {
+     "h": "Join",
+     "b": "<p>Both outputs go into an OR gate (curved shield shape). Label its output P.</p>"
+    }
+   ]
   },
   {
    "marks": 2,
@@ -4402,7 +5172,25 @@
    "reject": [
     "Gates drawn as boxes with the name written inside: the gate shapes must be right"
    ],
-   "guide": "1 mark for each correct gate with the correct inputs."
+   "guide": "1 mark for each correct gate with the correct inputs.",
+   "bd": [
+    {
+     "h": "Inside out",
+     "b": "<p>Innermost brackets first: A AND B, and NOT C.</p>"
+    },
+    {
+     "h": "Middle",
+     "b": "<p>Their outputs go into an OR gate.</p>"
+    },
+    {
+     "h": "Last gate",
+     "b": "<p>The OR output and D go into an AND gate. Label the output P.</p>"
+    },
+    {
+     "h": "Check",
+     "b": "<p>Count gates: AND, NOT, OR, AND. Four gates, four inputs.</p>"
+    }
+   ]
   },
   {
    "marks": 2,
@@ -4534,6 +5322,20 @@
    "src": "2.4.1-b1-028",
    "accept": [
     "T / F or True / False instead of 1 / 0"
+   ],
+   "bd": [
+    {
+     "h": "Split it",
+     "b": "<p>Work out D OR M first, then AND it with S.</p>"
+    },
+    {
+     "h": "D OR M",
+     "b": "<p>0 only when both are 0: 0, 0, 1, 1, 1, 1, 1, 1.</p>"
+    },
+    {
+     "h": "AND S",
+     "b": "<p>S is 1 on every second row, so keep only those. L = <b>0, 0, 0, 1, 0, 1, 0, 1</b>.</p>"
+    }
    ]
   },
   {
@@ -4553,7 +5355,21 @@
    "reject": [
     "Gates drawn as boxes with the name written inside: the gate shapes must be right"
    ],
-   "guide": "1 mark for each correct gate with the correct inputs."
+   "guide": "1 mark for each correct gate with the correct inputs.",
+   "bd": [
+    {
+     "h": "Brackets first",
+     "b": "<p>D OR M: draw an OR gate with inputs D and M.</p>"
+    },
+    {
+     "h": "Then AND S",
+     "b": "<p>The OR output and S go into an AND gate.</p>"
+    },
+    {
+     "h": "Label",
+     "b": "<p>Label every input (D, M, S) and the output L.</p>"
+    }
+   ]
   },
   {
    "marks": 2,

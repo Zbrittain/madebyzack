@@ -451,7 +451,7 @@
         '<button type="button" class="rv-btn rv-main" data-print="scheme">' + (ICO.printer || "") + "The mark scheme</button>" +
         '<button type="button" class="rv-btn" data-print="both">Both</button>') +
       (teach ? card("pen", "Present it", "Show it to the class full screen, one question at a time. Show the mark scheme when you are ready.",
-        '<button type="button" class="rv-btn rv-main" data-present>Present to the class</button><button type="button" class="rv-btn" data-slides>Download slides</button>' +
+        '<button type="button" class="rv-btn rv-main" data-present>Present to the class</button><span class="rv-dlh"></span>' +
         '<button type="button" class="rv-btn" data-copypres>' + (ICO.link || "") + "Present link</button>", "rv-dot") : "") +
       card("clock", "Do it on screen", "Type the answers with a calm timer, then mark them. Saved on this device only.",
         '<button type="button" class="rv-btn rv-main" data-sit="exam">Start on screen</button><button type="button" class="rv-btn" data-copysit>' + (ICO.link || "") + "Link for students</button>") +
@@ -478,7 +478,8 @@
       var x = q(id); if (!x) return;
       var d = document.createElement("div");
       d.innerHTML = '<span class="eq-m">[' + x.m + " mark" + (x.m === 1 ? "" : "s") + "]</span>" + '<div class="eq-q">' + x.q + "</div>" +
-        (x.h ? '<div class="eq-clue"><div class="hintb"><p>' + x.h + "</p></div></div>" : "") + '<div class="eq-ms">' + msParts(x) + "</div>";
+        (x.h ? '<div class="eq-clue"><div class="hintb"><p>' + x.h + "</p></div></div>" : "") +
+        (x.bd ? '<div class="eq-bd"><p class="bd-top"></p>' + x.bd + "</div>" : "") + '<div class="eq-ms">' + msParts(x) + "</div>";
       qs.push(d);
       groups.push((firstB >= 0 ? (i < firstB ? "Section A · " : "Section B · ") : "") + (SUBNAME[id.split("-")[0]] || ""));
     });
@@ -487,6 +488,8 @@
   function draw(keepScroll) {
     var y = window.scrollY;
     root.innerHTML = st.sit && st.picked.length ? sit() : setup();
+    var dh = root.querySelector(".rv-dlh");
+    if (dh && window.mbzDlMenu) dh.parentNode.replaceChild(window.mbzDlMenu("rv-dl", "Download PowerPoint", function (k) { var ps = present(); if (ps) ps.slides(st.picked.map(function (x, i) { return i; }), k); }), dh);
     if (keepScroll) window.scrollTo(0, y);
     save();
   }
@@ -521,7 +524,6 @@
     else if (b.hasAttribute("data-next")) { if (st.subs.length) goStep(st.mode === "choose" ? "questions" : "marks"); }
     else if (b.hasAttribute("data-restart")) { st.picked = []; st.title = ""; st.quick = false; goStep("kind"); }
     else if (b.hasAttribute("data-present")) { var pp = present(); if (pp) pp.open(0); }
-    else if (b.hasAttribute("data-slides")) { var ps = present(); if (ps) ps.slides(st.picked.map(function (x, i) { return i; })); }
     else if (b.hasAttribute("data-copypres")) {
       var pl = linkFor("&v=p");
       (navigator.clipboard ? navigator.clipboard.writeText(pl) : Promise.reject()).then(function () {
