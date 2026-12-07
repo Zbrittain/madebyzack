@@ -3457,20 +3457,26 @@ document.addEventListener("click", function (ev) {
   var u = null;
   try { u = JSON.parse(localStorage.getItem("mbz-user") || "null"); } catch (e) {}
   if (!u || u.role !== "teacher") return;
+  // window.mbzPresenter(qs, groups, title): the same full screen view for any list of .eq style question
+  // blocks (the exam builder uses it for whole papers). Returns { open(i), slides(list) }.
+  window.mbzPresenter = presenter;
+  pageBar();
+  function pageBar() {
   var sec = document.getElementById("exam-practice");
   if (!sec) return;
-  var qs = Array.prototype.slice.call(sec.querySelectorAll(".eq"));
-  if (!qs.length) return;
+  var qs0 = Array.prototype.slice.call(sec.querySelectorAll(".eq"));
+  if (!qs0.length) return;
   var SCREEN = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>';
   var CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
   var DOWN = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
   var KEY = '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M14 9l2 2"/>';
   // the section heading each question sits under
-  var groups = qs.map(function (q) {
+  var groups0 = qs0.map(function (q) {
     var el = q.previousElementSibling;
     while (el && !el.classList.contains("eqg")) el = el.previousElementSibling;
     return el ? el.textContent : "";
   });
+  var P = presenter(qs0, groups0);
 
   var bar = document.createElement("p");
   bar.className = "tzone prbar";
@@ -3479,18 +3485,24 @@ document.addEventListener("click", function (ev) {
     '<button type="button" class="stepbtn prdl">' + mbzIcon(DOWN) + '<span>Download slides</span></button>';
   var intro = sec.querySelector(":scope > p.muted") || sec.querySelector("h2");
   intro.parentNode.insertBefore(bar, intro.nextSibling);
-  bar.querySelector(".prgo").addEventListener("click", function () { open(0); });
-  bar.querySelector(".prdl").addEventListener("click", function () { slides(qs.map(function (q, i) { return i; })); });
-  qs.forEach(function (q, i) {
+  bar.querySelector(".prgo").addEventListener("click", function () { P.open(0); });
+  bar.querySelector(".prdl").addEventListener("click", function () { P.slides(qs0.map(function (q, i) { return i; })); });
+  qs0.forEach(function (q, i) {
     var acts = q.querySelector(".eq-btns");
     if (!acts) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "prone";
     b.innerHTML = mbzIcon(SCREEN) + "<span>Present</span>";
     b.setAttribute("aria-label", "Present question " + (i + 1) + " full screen");
-    b.addEventListener("click", function () { open(i); });
+    b.addEventListener("click", function () { P.open(i); });
     acts.appendChild(b);
   });
+  }
+
+  function presenter(qs, groups, ptitle) {
+  var SCREEN = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>';
+  var CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
+  var DOWN = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
 
   // The four ways to get help with a question, in the same order as on the page
   var PANELS = [
@@ -3592,7 +3604,7 @@ document.addEventListener("click", function (ev) {
     var out = document.getElementById("pr-print");
     if (!out) { out = document.createElement("div"); out.id = "pr-print"; document.body.appendChild(out); }
     out.innerHTML = "";
-    var title = (document.querySelector("h1") || {}).textContent || "";
+    var title = ptitle || (document.querySelector("h1") || {}).textContent || "";
     function slide(top, html) {
       var d = document.createElement("section");
       d.className = "pr-slide";
@@ -3634,8 +3646,10 @@ document.addEventListener("click", function (ev) {
     box.hidden = true;
     document.documentElement.classList.remove("presenting");
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
-    if (qs[cur]) qs[cur].scrollIntoView({ block: "center" });
+    if (qs[cur] && qs[cur].isConnected) qs[cur].scrollIntoView({ block: "center" });
     if (last && last.focus) last.focus();
+  }
+  return { open: open, slides: slides };
   }
 })();
 

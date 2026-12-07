@@ -1863,3 +1863,35 @@ html.presenting{overflow:hidden}
   #rv-print .rv-scheme .rv-ph{border:0;margin-bottom:8px}
   #rv-print .rv-ctiles span,#rv-print .rv-cboxes span{border-width:1.5px}
 }
+
+/* exam builder: one step at a time, result actions, Present (2026-12-07) */
+.rv-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.rv-where{font-weight:600}
+.rv-dots{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.rv-dots li{font-size:.85rem;padding:3px 12px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.rv-dots .rv-done{border-color:var(--accent);color:var(--accent)}
+.rv-dots .rv-now{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.rv-modes1{grid-template-columns:1fr}
+.rv-modes1 .rv-mode{padding:18px}
+.rv-info{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--accent-soft);font-size:.95rem}
+.rv-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
+.rv-do{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.rv-do.rv-dot{border-color:var(--gold-line);background:var(--gold-soft)}
+.rv-doh{display:flex;gap:12px;align-items:flex-start}
+.rv-do .rv-acts{margin:0;margin-top:auto}
+.rv-more{margin:4px 0 8px}
+.rv-more summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.rv-again{margin:6px 0}
+.rv-preh{margin:20px 0 8px;font-size:1.1rem}
+.rv-cend{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center;margin-top:18px}
+.rv-ctot h3{font-size:1rem;margin:0 0 4px}
+.rv-cqr{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.rv-cqr .rv-qr{width:84px;height:84px}
+.rv-cqr p{margin:0;font-size:.88rem}
+@media (max-width:600px){.rv-cend{grid-template-columns:1fr}}
+@media print{
+  #rv-print pre{white-space:pre-wrap!important;overflow:visible!important;word-break:break-word;max-width:100%}
+  #rv-print pre code{white-space:inherit}
+  #rv-print .rv-cqr{border-color:#000;break-inside:avoid}
+  #rv-print .rv-cend{grid-template-columns:1fr 1.4fr}
+}

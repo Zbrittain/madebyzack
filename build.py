@@ -771,6 +771,8 @@ def build_revise():
                 continue
             points = [m for m in q["ms"] if not m.startswith("Example:")]
             row = {"m": q["marks"], "q": rich(q["q"]), "ms": [rich(m) for m in points]}
+            if q.get("hint"):
+                row["h"] = rich(q["hint"])
             if q.get("bands"):
                 row["b"] = mark_bands(q)
             ex = [rich(m[len("Example:"):]) for m in q["ms"] if m.startswith("Example:")]
