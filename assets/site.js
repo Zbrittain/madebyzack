@@ -3647,3 +3647,134 @@ document.addEventListener("click", function (ev) {
   fit(); window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// Exam truth tables (build.py _tt_prep puts data-tt="0,1,..." on the table): tap a blank box for 0 or 1, then Check.
+// Works on topic pages, in Present mode and on the exam builder screen. Printing always shows blank boxes.
+(function () {
+  function add(root) {
+    (root || document).querySelectorAll(".eq-q table.tt-ex[data-tt]").forEach(function (t) {
+      if (t.nextElementSibling && t.nextElementSibling.classList.contains("tt-try")) return;
+      var bar = document.createElement("div");
+      bar.className = "tt-try";
+      bar.innerHTML = '<button type="button" class="btn ghost tt-chk">Check my table</button><span class="tt-msg">Tap each empty box to write 0 or 1.</span>';
+      (t.closest("figure") || t).insertAdjacentElement("afterend", bar);
+    });
+  }
+  function table(bar) {
+    var p = bar.previousElementSibling;
+    return p && (p.matches("table") ? p : p.querySelector("table[data-tt]"));
+  }
+  document.addEventListener("click", function (ev) {
+    var c = ev.target.closest && ev.target.closest("table.tt-ex[data-tt] td.tt-a");
+    if (c) {
+      c.textContent = c.textContent === "" ? "0" : c.textContent === "0" ? "1" : "";
+      c.classList.remove("tt-ok", "tt-no");
+      return;
+    }
+    var b = ev.target.closest && ev.target.closest(".tt-chk");
+    if (!b) return;
+    var bar = b.parentNode, t = table(bar);
+    if (!t) return;
+    var want = t.getAttribute("data-tt").split(","), cells = t.querySelectorAll("td.tt-a"), right = 0, blank = 0;
+    cells.forEach(function (td, i) {
+      td.classList.remove("tt-ok", "tt-no");
+      if (td.textContent === "") { blank++; return; }
+      var ok = td.textContent === want[i];
+      td.classList.add(ok ? "tt-ok" : "tt-no");
+      if (ok) right++;
+    });
+    bar.querySelector(".tt-msg").textContent = blank ? "Fill in every box first (" + blank + " left)." :
+      right === cells.length ? "All " + right + " correct. Well done!" : right + " out of " + cells.length + " correct. Look again at the red boxes.";
+  });
+  add();
+  window.mbzTruthTables = add;
+})();
+
+// Number practice: <div class="sim" data-numq="bin"> (denary/binary) or data-numq="hex" (hex/denary/binary).
+// Endless questions, pick a type, answer, Check. "Show me how" gives the working. Keeps a streak.
+(function () {
+  var COLS = [128, 64, 32, 16, 8, 4, 2, 1];
+  var MODES = {
+    bin: [["d2b", "Denary to binary"], ["b2d", "Binary to denary"]],
+    hex: [["h2d", "Hex to denary"], ["d2h", "Denary to hex"], ["b2h", "Binary to hex"], ["h2b", "Hex to binary"]]
+  };
+  function b8(n) { return ("00000000" + n.toString(2)).slice(-8); }
+  function hx(n) { return ("0" + n.toString(16).toUpperCase()).slice(-2); }
+  function parts(n) { return COLS.filter(function (c) { return n & c; }); }
+  function nib(s) { return "<span class=\"mono\">" + s.slice(0, 4) + " " + s.slice(4) + "</span>"; }
+  function hd(d) { return d < 10 ? d : d + " = " + d.toString(16).toUpperCase(); }
+  document.querySelectorAll("[data-numq]").forEach(function (box, bn) {
+    var modes = MODES[box.getAttribute("data-numq")] || MODES.bin, n = 0, streak = 0, right = 0, done = 0, bits = [];
+    box.innerHTML = '<p class="spdl">Pick a question type</p>' + mbzSeg("nq" + bn, modes, 0) +
+      '<p class="nq-q"></p><div class="nq-in"></div>' +
+      '<div class="stepbar nq-bar"><button type="button" class="stepbtn nq-how">Show me how</button><button type="button" class="stepbtn nq-next">New number</button><button type="button" class="stepbtn main nq-chk">Check</button></div>' +
+      '<p class="task nq-res" aria-live="polite" hidden></p><p class="muted small nq-score"></p>';
+    var qEl = box.querySelector(".nq-q"), inEl = box.querySelector(".nq-in"), res = box.querySelector(".nq-res");
+    function mode() { return modes[mbzPick(box, "nq" + bn)][0]; }
+    function say(html, ok) { res.hidden = false; res.innerHTML = html; res.classList.toggle("done", !!ok); }
+    function score() { box.querySelector(".nq-score").textContent = done ? right + " right out of " + done + (streak > 1 ? ". Streak: " + streak + " in a row!" : ".") : ""; }
+    function fresh() {
+      var m = mode();
+      n = 1 + Math.floor(Math.random() * 255);
+      res.hidden = true;
+      if (m === "d2b") {
+        bits = COLS.map(function () { return 0; });
+        qEl.innerHTML = "Make <b>" + n + "</b> in binary. Tap the columns to turn them on.";
+        inEl.innerHTML = '<div class="bits">' + COLS.map(function (c, i) {
+          return '<div class="bit"><span class="pv">' + c + '</span><button type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + c + 's column">0</button></div>';
+        }).join("") + "</div>";
+      } else {
+        var ask = { b2d: ["What is " + nib(b8(n)) + " in denary?", "numeric", "Denary number"],
+                    h2d: ["What is <b class=\"mono\">" + hx(n) + "</b> in denary?", "numeric", "Denary number"],
+                    d2h: ["What is <b>" + n + "</b> in hex?", "text", "Two hex digits"],
+                    b2h: ["What is " + nib(b8(n)) + " in hex?", "text", "Two hex digits"],
+                    h2b: ["What is <b class=\"mono\">" + hx(n) + "</b> in binary? Write all 8 bits.", "numeric", "8 bits"] }[m];
+        qEl.innerHTML = ask[0];
+        inEl.innerHTML = '<label class="nq-lab"><span class="sr-only">' + ask[2] + '</span><input class="nq-box" type="text" autocomplete="off" spellcheck="false" inputmode="' + ask[1] + '" placeholder="' + ask[2] + '"></label>';
+      }
+    }
+    function how() {
+      var m = mode(), h = hx(n), hi = n >> 4, lo = n & 15, s = b8(n);
+      if (m === "d2b" || m === "b2d") return n + " = " + parts(n).join(" + ") + ", so " + n + " is " + nib(s) + ".";
+      if (m === "h2d") return h[0] + " is " + hi + ", and " + hi + " × 16 = " + hi * 16 + ". Add " + h[1] + " (" + lo + "): " + hi * 16 + " + " + lo + " = <b>" + n + "</b>.";
+      if (m === "d2h") return n + " ÷ 16 = " + hi + " remainder " + lo + ". " + hd(hi) + " and " + hd(lo) + ", so the answer is <b class=\"mono\">" + h + "</b>.";
+      if (m === "b2h") return "Split into nibbles: " + nib(s) + ". " + s.slice(0, 4) + " = " + hd(hi) + " and " + s.slice(4) + " = " + hd(lo) + ", so <b class=\"mono\">" + h + "</b>.";
+      return h[0] + (hi > 9 ? " = " + hi : "") + " = " + s.slice(0, 4) + " and " + h[1] + (lo > 9 ? " = " + lo : "") + " = " + s.slice(4) + ", so " + nib(s) + ".";
+    }
+    function given() {
+      var m = mode();
+      if (m === "d2b") return bits.join("");
+      var v = (box.querySelector(".nq-box").value || "").replace(/\s+/g, "").toUpperCase();
+      return v;
+    }
+    function correct() {
+      var m = mode(), g = given();
+      if (m === "d2b") return parseInt(g, 2) === n;
+      if (!g) return null;
+      if (m === "b2d" || m === "h2d") return /^\d+$/.test(g) && +g === n;
+      if (m === "h2b") return /^[01]+$/.test(g) && parseInt(g, 2) === n;
+      return /^[0-9A-F]{1,2}$/.test(g) && parseInt(g, 16) === n;
+    }
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-i")) {
+        var i = +b.getAttribute("data-i");
+        bits[i] = 1 - bits[i]; b.textContent = bits[i]; b.setAttribute("aria-pressed", bits[i] === 1);
+        res.hidden = true;
+      } else if (b.classList.contains("nq-next")) fresh();
+      else if (b.classList.contains("nq-how")) say(how());
+      else if (b.classList.contains("nq-chk")) {
+        var ok = correct();
+        if (ok === null) { say("Type your answer first."); return; }
+        done++;
+        if (ok) { right++; streak++; say("Correct! " + how() + ' <button type="button" class="stepbtn main nq-next">Next one</button>', true); }
+        else { streak = 0; say("Not quite. " + (mode() === "d2b" ? "Yours is " + parseInt(given(), 2) + ". " : "") + "Have another go, or tap Show me how."); }
+        score();
+      }
+    });
+    box.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.classList.contains("nq-box")) box.querySelector(".nq-chk").click(); });
+    box.addEventListener("change", function (ev) { if (ev.target.name === "nq" + bn) fresh(); });
+    fresh();
+  });
+})();
