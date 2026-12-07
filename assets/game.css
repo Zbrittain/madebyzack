@@ -259,6 +259,26 @@ main.playwide{max-width:1200px}
 /* Cloud Climb: a computer tower up to the cloud */
 .game[data-g="climb"]{--g-bg:#0f2233;--g-bg2:#173148;--g-fg:#eef6ff;--g-muted:#a9bfd6;--g-line:#2b4a66;--g-hi:#7fd4ff;--g-hi-ink:#06243a;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='8' y='40' width='30' height='5' rx='2' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E")}
+/* Paint Rush: two teams paint a map of squares (paint.js; it also uses the c- classes from Cloud Climb) */
+.game[data-g="paint"]{--g-bg:#1f2a48;--g-bg2:#2b3760;--g-fg:#f3f6ff;--g-muted:#b8c3e6;--g-line:#3d4b78;--g-hi:#8fd3ff;--g-hi-ink:#0b2340;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='6' y='6' width='14' height='14' rx='2' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E")}
+.game .pr-cv{background:#dcebf7}
+.game .pr-score{display:flex;height:30px;border-radius:999px;overflow:hidden;font-weight:800;font-size:.95rem;color:#fff;border:2px solid var(--g-line)}
+.game .pr-score{background:#e5e9f2}
+.game .pr-score span{transition:width .6s ease;min-width:0;flex:none}
+.game .pr-score .pr-mid{flex:1;display:flex;justify-content:space-between;align-items:center;padding:0 12px;gap:10px;white-space:nowrap}
+.game .pr-mid b{background:#fff;color:#1f2a48;border-radius:8px;padding:0 8px;border-left:6px solid}
+.game .pr-who{display:inline-flex;align-items:center}
+.game .pr-score.pr-big{height:42px;font-size:1.15rem}
+.game .pr-host{display:flex;flex-direction:column;gap:14px}
+.game .pr-board{display:block;width:100%;border-radius:14px;border:3px solid var(--g-line);background:#dcebf7}
+.game .pr-hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+@media (max-width:820px){.game .pr-hcols{grid-template-columns:1fr}}
+.game .pr-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;flex:none}
+.game .pr-pairs{flex-wrap:wrap}
+.game .pr-pair{display:inline-flex;align-items:center;gap:4px}
+.game .pr-pair i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.game .pr-pair i+i{margin-right:6px}
 .game .c-hud{gap:8px;flex-wrap:wrap;align-items:center}
 .game .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:18px;align-items:start}
 @media (max-width:820px){.game .c-grid{grid-template-columns:1fr}.game .c-cv{height:clamp(260px,48vh,420px)}}

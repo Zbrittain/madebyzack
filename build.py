@@ -1145,13 +1145,13 @@ def build_games():
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
-                              main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Data Fishing or Pin Point."))
+                              main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
 
 
 def build_codebot():
