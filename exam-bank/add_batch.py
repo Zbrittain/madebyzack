@@ -2,7 +2,7 @@
 
     python3 exam-bank/add_batch.py <batch.json> [--skip id,id]
 
-Each batch question (see question-writer-instructions.md) becomes {marks, q, ms, hint?, guide?, accept?, reject?, src}.
+Each batch question (see question-writer-instructions.md) becomes {marks, q, ms, hint?, guide?, accept?, reject?, bands?, src}.
 Answer types that need a layout (mcq, table, match, order) are drawn as print-friendly HTML.
 Questions already added (same src id) are skipped, so running it twice is safe.
 """
@@ -115,7 +115,10 @@ def convert(b):
             rnd.shuffle(order)
         q += "<br>Number the steps 1 to %d." % len(items) + table(["Step", "Order"], [[items[i], None] for i in order])
     if b.get("levels"):
-        ms = ["Indicative content: " + "; ".join(b.get("indicative", []))] + [f'Level {x["level"]} ({x["marks"]} marks): {x["descriptor"]}' for x in b["levels"]]
+        # OCR-style mark bands (shown as a table above the indicative points), then the indicative content
+        ms = list(b.get("indicative", []))
+        names = {3: "High", 2: "Mid", 1: "Low", 0: ""}
+        bands = [[str(x["marks"]).replace("-", "–"), names.get(x["level"], ""), x["descriptor"]] for x in b["levels"]]
     if b.get("model_answer") and b["marks"] >= 4 and t in ("short", "extended"):
         ms.append("Example:" + f'<p>{b["model_answer"]}</p>')
     out = {"marks": b["marks"], "q": q, "ms": ms}
@@ -127,6 +130,9 @@ def convert(b):
         out["bd"] = b["breakdown"]
     if b.get("ms_note") and not b.get("levels"):
         out["guide"] = b["ms_note"]
+    if b.get("levels"):
+        out["bands"] = bands
+        out["guide"] = "Marked in mark bands, not 1 mark per point. Read the whole answer, pick the band that fits best, then the mark within it. The points above are ideas, not a checklist."
     if b.get("allow"):
         out["accept"] = b["allow"]
     if b.get("reject"):

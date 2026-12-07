@@ -68,6 +68,18 @@ def main(path, existing=None):
             problems.append(f"{qid}: hint is long ({len(hint.split())} words), keep it under 30")
         if q["type"] == "extended" and not (q.get("levels") and q.get("indicative")):
             problems.append(f"{qid}: extended question needs levels and indicative")
+        # OCR style: levels (mark bands) only for the 8 mark extended answer, bands 6-8 / 3-5 / 1-2 / 0
+        if q.get("levels") and [str(x.get("marks")) for x in q["levels"]] != ["6-8", "3-5", "1-2", "0"]:
+            problems.append(f"{qid}: levels should be 6-8, 3-5, 1-2 and 0, like OCR's mark bands")
+        if q["type"] == "extended" and q["marks"] != 8:
+            problems.append(f"{qid}: OCR only uses levels for 8 mark answers; mark a {q['marks']} mark answer as 1 mark per point (type short)")
+        cw, qt = q.get("command", ""), re.sub(r"<[^>]+>", " ", q["question"]).lower()
+        if cw in ("state", "identify", "give", "name") and q["marks"] > 1 and not re.search(r"\b(two|three|four|five|each)\b", qt) and q["type"] not in ("table", "match", "truth_table", "mcq_multi"):
+            problems.append(f"{qid}: '{cw}' for {q['marks']} marks: say how many (e.g. 'Give <b>two</b>...')")
+        if cw in ("explain", "describe", "compare", "discuss") and q["marks"] == 1:
+            problems.append(f"{qid}: '{cw}' is never worth 1 mark")
+        if q["type"] in ("short", "one_word", "extended") and cw and not re.search(r"\b" + re.escape(cw.split()[0]) + r"\b", qt):
+            problems.append(f"{qid}: command word '{cw}' isn't in the question text")
         d = q.get("data", {})
         if q["type"] == "mcq" and not 0 <= d.get("answer", -1) < len(d.get("options", [])):
             problems.append(f"{qid}: mcq answer out of range")

@@ -332,6 +332,13 @@ def marking_line(q, points):
 
 LEVELS = {1: "Starter", 2: "Core", 3: "Challenge"}
 
+def mark_bands(q):
+    """OCR-style mark bands for an extended (8 mark) answer: a small table above the indicative points."""
+    if not q.get("bands"):
+        return ""
+    rows = "".join(f'<tr><td>{f"<b>{e(b[1])}</b><br>" if b[1] else ""}{e(b[0])} mark{"s" if b[0] != "1" else ""}</td><td>{e(b[2])}</td></tr>' for b in q["bands"])
+    return f'<p class="ms-bh">Mark bands</p><table class="tbl ms-bands"><tbody>{rows}</tbody></table><p class="ms-bh">Points a good answer might include</p>'
+
 def q_items(qs, start=1):
     out = []
     for n, q in enumerate(qs, start):
@@ -343,6 +350,7 @@ def q_items(qs, start=1):
         guide = f'<p class="guide">{e(line)}</p>' if line else ""
         acc = "".join(f'<p class="ms-acc"><b>Also accept:</b> {a}</p>' for a in q.get("accept", []))
         rej = "".join(f'<p class="ms-rej"><b>Don\'t accept:</b> {r}</p>' for r in q.get("reject", []))
+        bands = mark_bands(q)
         mk = f'{q["marks"]} mark' + ("s" if q["marks"] != 1 else "")
         cw = command_word(q["q"])
         how = ""
@@ -361,7 +369,7 @@ def q_items(qs, start=1):
         panel("tech", "Exam technique", f'<div class="hintb">{how}</div>' if how else "")
         panel("clue", "Hint", f'<div class="hintb"><p>{q["hint"]}</p></div>' if q.get("hint") else "")
         panel("start", "Sentence starter", f'<div class="hintb"><p class="starter">{start}</p></div>' if start else "")
-        panel("ms", "Mark scheme", f'<ul>{ms}</ul>{acc}{rej}' + ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static') + guide, "eq-ms")
+        panel("ms", "Mark scheme", f'{bands}<ul>{ms}</ul>{acc}{rej}' + ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static') + guide, "eq-ms")
         # Teachers only (CSS shows the button for .is-teacher): the answer built up step by step. Present mode steps through it.
         if q.get("bd"):
             steps = "".join(f'<li class="bd-step"><p class="bd-h">{s["h"]}</p>{s["b"]}</li>' for s in q["bd"]).replace('<pre class="code-ex"', '<pre class="code-ex" data-static')
@@ -763,6 +771,8 @@ def build_revise():
                 continue
             points = [m for m in q["ms"] if not m.startswith("Example:")]
             row = {"m": q["marks"], "q": rich(q["q"]), "ms": [rich(m) for m in points]}
+            if q.get("bands"):
+                row["b"] = mark_bands(q)
             ex = [rich(m[len("Example:"):]) for m in q["ms"] if m.startswith("Example:")]
             line = marking_line(q, points)
             for key, val in (("ex", ex), ("g", line), ("a", [rich(a) for a in q.get("accept", [])]), ("r", [rich(r) for r in q.get("reject", [])])):

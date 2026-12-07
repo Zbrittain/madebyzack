@@ -91,7 +91,7 @@
   },
   {
    "marks": 1,
-   "q": "A computer stores a game's instructions and the player's score in the same memory.<br>Name the architecture that stores instructions and data together in this way.",
+   "q": "A computer stores a game's instructions and the player's score in the same memory.<br>State the name of the architecture that stores instructions and data together in this way.",
    "ms": [
     "Von Neumann (architecture)"
    ],
@@ -102,11 +102,11 @@
    "marks": 2,
    "q": "A designer builds a computer with two separate memories. One memory stores only instructions. The other stores only data.<br>Does this computer use Von Neumann architecture? Explain your answer.",
    "ms": [
-    "No (it does not use Von Neumann architecture)",
-    "Because Von Neumann architecture stores instructions and data together in the same memory"
+    "No…",
+    "…because Von Neumann architecture stores instructions and data together in the same memory"
    ],
    "hint": "What is the key idea of Von Neumann architecture? Does this computer follow it?",
-   "guide": "The reason mark can only be given if the answer is No.",
+   "guide": "The reason mark depends on the answer No.",
    "reject": [
     "Yes"
    ],
@@ -211,7 +211,8 @@
    ],
    "hint": "How often does the CPU use the values in its registers? How long would it wait for RAM?",
    "reject": [
-    "Because registers are bigger than RAM"
+    "Because registers are bigger than RAM",
+    "\"Because it is faster\" on its own, with no idea of what is faster than what"
    ],
    "src": "1.1.1-b1-013"
   },
@@ -246,7 +247,7 @@
   },
   {
    "marks": 1,
-   "q": "The CPU needs to save the number 42 into memory location 100.<br>Name the register that holds the address 100.",
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Identify the register that holds the address 100.",
    "ms": [
     "Memory address register / MAR"
    ],
@@ -255,7 +256,7 @@
   },
   {
    "marks": 1,
-   "q": "The CPU needs to save the number 42 into memory location 100.<br>Name the register that holds the number 42.",
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Identify the register that holds the number 42.",
    "ms": [
     "Memory data register / MDR"
    ],
@@ -391,17 +392,29 @@
   },
   {
    "marks": 6,
-   "q": "Explain how the CPU uses the fetch-execute cycle to run one instruction from a program.<br>In your answer, refer to the registers and the parts of the CPU that are used.",
+   "q": "Describe the stages of the fetch-execute cycle for one instruction.<br>In your answer, refer to the registers and the parts of the CPU that are used.",
    "ms": [
-    "Indicative content: Fetch: the address in the program counter is copied to the MAR; The instruction at that address is copied from memory into the MDR; The program counter is incremented so it points to the next instruction; Decode: the control unit works out what the instruction means; The control unit sends control signals to the other parts of the CPU; Execute: the instruction is carried out, for example the ALU does a calculation; The result may be stored in the accumulator or written back to memory; The cycle then repeats for the next instruction",
-    "Level 3 (5-6 marks): A detailed and accurate explanation of fetch, decode and execute. At least three registers or CPU parts (such as PC, MAR, MDR, control unit, ALU) are named and their roles are linked correctly to the stages. The answer is in a sensible order and uses technical terms correctly.",
-    "Level 2 (3-4 marks): A clear explanation of at least two stages, with some correct use of registers or CPU parts. There may be small gaps or errors in the order or in the detail.",
-    "Level 1 (1-2 marks): Some correct points about the cycle or the CPU, but with little detail. Stages may be named without saying what happens, or registers may be mentioned without being linked to the cycle.",
-    "Level 0 (0 marks): Nothing worthy of credit.",
+    "Fetch: the address in the program counter (PC) is copied to the MAR",
+    "The instruction at that address is fetched from memory // sent along the data bus…",
+    "…and stored in the MDR",
+    "The PC is incremented / goes up by 1 so it points to the next instruction",
+    "Decode: the control unit (CU) decodes the instruction / works out what it means",
+    "The CU sends control signals to other parts of the CPU",
+    "Execute: the instruction is carried out, e.g. the ALU does a calculation or comparison",
+    "The result is stored in the accumulator / a register // written back to memory",
+    "The cycle then repeats for the next instruction",
     "Example:<p>The cycle starts with the fetch stage. The address in the program counter is copied to the memory address register. The instruction at that address is copied from memory into the memory data register, and the program counter is increased by one so it points to the next instruction. In the decode stage, the control unit works out what the instruction means and sends control signals to the other parts of the CPU. In the execute stage, the instruction is carried out. For example, the ALU might add two numbers and the result is stored in the accumulator. The cycle then repeats for the next instruction.</p>"
    ],
    "hint": "Plan it as fetch, decode, execute. Name a register or CPU part in each stage and say what it does.",
-   "src": "1.1.1-b1-030"
+   "src": "1.1.1-b1-030",
+   "guide": "1 mark per point, max 6. Each register mark needs the register's job, not just its name.",
+   "accept": [
+    "Full names or abbreviations: program counter / PC, memory address register / MAR, memory data register / MDR, accumulator / ACC"
+   ],
+   "reject": [
+    "\"The CPU gets the instruction\" with no register or memory mentioned (not enough)",
+    "The MAR holds the instruction / the MDR holds the address (wrong way round)"
+   ]
   }
  ],
  "1.1.2": [
@@ -962,7 +975,7 @@
     "Error rate, as data with errors has to be sent again."
    ],
    "reject": [
-    "\"Internet speed\" on its own. Name the factor, e.g. bandwidth."
+    "\"Internet speed\" on its own. State the factor, e.g. bandwidth."
    ]
   },
   {
@@ -1410,13 +1423,36 @@
     "A balanced conclusion.",
     "Example:<p><b>Ethical:</b> Fewer staffed tills means some cashiers will lose their jobs or have their hours cut, and others will need retraining for new roles, such as helping customers at the machines. Is it fair to replace people just to save money? On the other hand, lower costs could mean lower prices, and shorter queues save customers time.</p><p><b>Cultural:</b> Customers have less human contact. This matters to older or lonely people, for whom a chat at the till may be their main conversation of the day. Some people find the machines hard to use, which widens the digital divide. However, many younger customers prefer to serve themselves, and it is becoming normal.</p><p><b>Environmental:</b> The machines use electricity all day, and making them uses raw materials and energy. When they are replaced they become e-waste unless they are recycled. They could offer digital receipts, which would save paper.</p><p><b>Conclusion:</b> Overall the change helps the supermarket and many customers, but it should keep some staffed tills for people who need them, retrain staff rather than make them redundant, and recycle old machines.</p>"
    ],
-   "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points.",
+   "guide": "Marked in mark bands, not 1 mark per point. Read the whole answer, pick the band that fits best, then the mark within it. The points above are ideas, not a checklist.",
    "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion.",
    "accept": [
     "Legal points, e.g. the Data Protection Act if the machines collect data, can be credited as part of the discussion."
    ],
    "reject": [
-    "A list of points with no explanation stays in the bottom band, however many points there are."
+    "A list of points with no explanation stays in the low band, however many points there are.",
+    "Points about self-checkouts in general that never mention the supermarket, its staff or its customers (not applied to the scenario)."
+   ],
+   "bands": [
+    [
+     "6–8",
+     "High",
+     "Thorough knowledge and understanding. Points are applied to the scenario all the way through. Both sides are weighed up in a well-developed line of reasoning that leads to a supported conclusion."
+    ],
+    [
+     "3–5",
+     "Mid",
+     "Reasonable knowledge and understanding. Some points are applied to the scenario. There is a line of reasoning with some structure, but it may be one-sided or miss an area the question asks for."
+    ],
+    [
+     "1–2",
+     "Low",
+     "Basic knowledge, with little or no link to the scenario. Points are listed or simply asserted, with no real explanation or structure."
+    ],
+    [
+     "0",
+     "",
+     "Nothing worthy of credit."
+    ]
    ]
   }
  ],
@@ -1659,7 +1695,7 @@
   },
   {
    "marks": 3,
-   "q": "Name the <b>three</b> basic programming constructs.",
+   "q": "State the <b>three</b> basic programming constructs.",
    "ms": [
     "Sequence.",
     "Selection.",
@@ -3646,7 +3682,7 @@
   },
   {
    "marks": 1,
-   "q": "Which statement describes the output of an <b>AND</b> gate?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Output is 1 only when both inputs are 1</li><li>&#9744; Output is 1 when at least one input is 1</li><li>&#9744; Output is always the opposite of the input</li><li>&#9744; Output is 1 only when both inputs are 0</li></ul>",
+   "q": "Which statement describes the output of an <b>AND</b> gate?<br>Tick (✓) <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Output is 1 only when both inputs are 1</li><li>&#9744; Output is 1 when at least one input is 1</li><li>&#9744; Output is always the opposite of the input</li><li>&#9744; Output is 1 only when both inputs are 0</li></ul>",
    "ms": [
     "Output is 1 only when both inputs are 1"
    ],
@@ -3655,7 +3691,7 @@
   },
   {
    "marks": 1,
-   "q": "An <b>OR</b> gate has inputs A = 0 and B = 1. What is the output?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; 0</li><li>&#9744; 1</li><li>&#9744; Either 0 or 1</li><li>&#9744; There is no output</li></ul>",
+   "q": "An <b>OR</b> gate has inputs A = 0 and B = 1. What is the output?<br>Tick (✓) <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; 0</li><li>&#9744; 1</li><li>&#9744; Either 0 or 1</li><li>&#9744; There is no output</li></ul>",
    "ms": [
     "1"
    ],
@@ -3673,7 +3709,7 @@
   },
   {
    "marks": 3,
-   "q": "Match each logic gate to its description. Draw a line from each gate to <b>one</b> description.<br>Write the letter of the right job next to each one.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th></th><th>Letter</th></tr></thead><tbody><tr><td>AND</td><td></td></tr><tr><td>OR</td><td></td></tr><tr><td>NOT</td><td></td></tr></tbody></table><ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li><b>A</b> Output is 1 if at least one input is 1</li><li><b>B</b> Output is 1 only if both inputs are 1</li><li><b>C</b> Output is the opposite of the input</li></ul>",
+   "q": "Match each logic gate to its description.<br>Write the letter of the correct description next to each gate.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th></th><th>Letter</th></tr></thead><tbody><tr><td>AND</td><td></td></tr><tr><td>OR</td><td></td></tr><tr><td>NOT</td><td></td></tr></tbody></table><ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li><b>A</b> Output is 1 if at least one input is 1</li><li><b>B</b> Output is 1 only if both inputs are 1</li><li><b>C</b> Output is the opposite of the input</li></ul>",
    "ms": [
     "AND: B (Output is 1 only if both inputs are 1)",
     "OR: A (Output is 1 if at least one input is 1)",
@@ -3685,7 +3721,7 @@
   },
   {
    "marks": 1,
-   "q": "Which one of these is <b>not</b> a Boolean operator used in logic gates?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; AND</li><li>&#9744; OR</li><li>&#9744; NOT</li><li>&#9744; ADD</li></ul>",
+   "q": "Which one of these is <b>not</b> a Boolean operator used in logic gates?<br>Tick (✓) <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; AND</li><li>&#9744; OR</li><li>&#9744; NOT</li><li>&#9744; ADD</li></ul>",
    "ms": [
     "ADD"
    ],
@@ -3696,25 +3732,31 @@
    "marks": 2,
    "q": "Complete the truth table for <code>P = A AND B</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
+    "Rows 1 and 2: output 0, 0",
+    "Rows 3 and 4: output 0, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "For AND, how many inputs must be 1 to get a 1?",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-006"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-006",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 2,
    "q": "Complete the truth table for <code>P = A OR B</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
+    "Rows 1 and 2: output 0, 1",
+    "Rows 3 and 4: output 1, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "For OR, when is the output 0?",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-007"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-007",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 1,
@@ -3731,27 +3773,33 @@
    "marks": 4,
    "q": "Complete the truth table for <code>P = (A AND B) OR C</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>C</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>0</td><td>1</td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td>0</td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
-    "Rows 5 to 6 correct",
-    "Rows 7 to 8 correct",
+    "Rows 1 and 2: output 0, 1",
+    "Rows 3 and 4: output 0, 1",
+    "Rows 5 and 6: output 0, 1",
+    "Rows 7 and 8: output 1, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>C</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "Do the bracket first in each row. Then what does OR do with C?",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-009"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-009",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 2,
    "q": "Complete the truth table for <code>P = (NOT A) OR B</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
+    "Rows 1 and 2: output 1, 1",
+    "Rows 3 and 4: output 0, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "Flip A first. Then use OR with B.",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-011"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-011",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 2,
@@ -3763,7 +3811,8 @@
    ],
    "hint": "Which gate do A and B meet at first? What does its output meet next?",
    "accept": [
-    "C AND (A OR B)"
+    "C AND (A OR B)",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "reject": [
     "A OR B AND C (no brackets)"
@@ -3780,7 +3829,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 243 116\" style=\"max-width:243px\" role=\"img\" aria-label=\"Logic circuit for P = (A AND B) OR (NOT C)\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 22 H36 V30.0 H50\"/><path d=\"M18 58 H36 V50.0 H50\"/><path d=\"M18 94 H50\"/><path d=\"M84 40.0 H131 V57.0 H151\"/><path d=\"M88 94 H131 V77.0 H151\"/><path d=\"M191 67.0 H221\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 24.0 H68 A16 16 0 0 1 68 56.0 H50 Z\"/><path d=\"M50 82 L78 94 L50 106 Z\"/><circle cx=\"83\" cy=\"94\" r=\"5\"/><path d=\"M145 51.0 Q183 51.0 191 67.0 Q183 83.0 145 83.0 Q157 67.0 145 51.0 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">A</text><text x=\"2\" y=\"63\">B</text><text x=\"2\" y=\"99\">C</text><text x=\"227\" y=\"72.0\">P</text></g></svg></figure>"
    ],
    "hint": "There are three gates. Which two come first, and which gate joins them?",
-   "src": "2.4.1-b1-014"
+   "src": "2.4.1-b1-014",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,
@@ -3791,7 +3847,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 231 80\" style=\"max-width:231px\" role=\"img\" aria-label=\"Logic circuit for P = A AND (NOT B)\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 58 H50\"/><path d=\"M18 22 H131 V30.0 H145\"/><path d=\"M88 58 H131 V50.0 H145\"/><path d=\"M179 40.0 H209\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 46 L78 58 L50 70 Z\"/><circle cx=\"83\" cy=\"58\" r=\"5\"/><path d=\"M145 24.0 H163 A16 16 0 0 1 163 56.0 H145 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">A</text><text x=\"2\" y=\"63\">B</text><text x=\"215\" y=\"45.0\">P</text></g></svg></figure>"
    ],
    "hint": "Which input needs a NOT gate? Where does that output go next?",
-   "src": "2.4.1-b1-015"
+   "src": "2.4.1-b1-015",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,
@@ -3803,7 +3866,8 @@
    ],
    "hint": "Which inputs go through a NOT gate? What joins the two results?",
    "accept": [
-    "NOT A AND NOT B"
+    "NOT A AND NOT B",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "src": "2.4.1-b1-016"
   },
@@ -3818,7 +3882,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 326 152\" style=\"max-width:326px\" role=\"img\" aria-label=\"Logic circuit for P = ((A AND B) OR (NOT C)) AND D\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 22 H36 V30.0 H50\"/><path d=\"M18 58 H36 V50.0 H50\"/><path d=\"M18 94 H50\"/><path d=\"M84 40.0 H131 V57.0 H151\"/><path d=\"M88 94 H131 V77.0 H151\"/><path d=\"M191 67.0 H226 V88.5 H240\"/><path d=\"M18 130 H226 V108.5 H240\"/><path d=\"M274 98.5 H304\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 24.0 H68 A16 16 0 0 1 68 56.0 H50 Z\"/><path d=\"M50 82 L78 94 L50 106 Z\"/><circle cx=\"83\" cy=\"94\" r=\"5\"/><path d=\"M145 51.0 Q183 51.0 191 67.0 Q183 83.0 145 83.0 Q157 67.0 145 51.0 Z\"/><path d=\"M240 82.5 H258 A16 16 0 0 1 258 114.5 H240 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">A</text><text x=\"2\" y=\"63\">B</text><text x=\"2\" y=\"99\">C</text><text x=\"2\" y=\"135\">D</text><text x=\"310\" y=\"103.5\">P</text></g></svg></figure>"
    ],
    "hint": "Start with the innermost brackets. Build the circuit one gate at a time.",
-   "src": "2.4.1-b1-017"
+   "src": "2.4.1-b1-017",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,
@@ -3863,7 +3934,7 @@
   },
   {
    "marks": 2,
-   "q": "<b>Tick two</b> boxes. A circuit is <code>P = (A AND B) OR C</code>. Which <b>two</b> sets of inputs give P = 1?<br>Tick <b>2</b> boxes.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; A = 1, B = 1, C = 0</li><li>&#9744; A = 1, B = 0, C = 0</li><li>&#9744; A = 0, B = 1, C = 0</li><li>&#9744; A = 0, B = 0, C = 1</li></ul>",
+   "q": "A circuit is <code>P = (A AND B) OR C</code>. Which <b>two</b> sets of inputs give P = 1?<br>Tick (✓) <b>two</b> boxes.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; A = 1, B = 1, C = 0</li><li>&#9744; A = 1, B = 0, C = 0</li><li>&#9744; A = 0, B = 1, C = 0</li><li>&#9744; A = 0, B = 0, C = 1</li></ul>",
    "ms": [
     "A = 1, B = 1, C = 0 (1)",
     "A = 0, B = 0, C = 1 (1)"
@@ -3882,7 +3953,7 @@
   },
   {
    "marks": 1,
-   "q": "A circuit is <code>Q = NOT (A OR B)</code>. A = 0 and B = 0. Work out the value of Q.",
+   "q": "A circuit is <code>Q = NOT (A OR B)</code>. A = 0 and B = 0. State the value of Q.",
    "ms": [
     "1"
    ],
@@ -3913,7 +3984,8 @@
    "accept": [
     "D AND NOT C",
     "(NOT C) AND D",
-    "NOT C AND D"
+    "NOT C AND D",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "src": "2.4.1-b1-026"
   },
@@ -3926,7 +3998,8 @@
    ],
    "hint": "Which two conditions are joined by OR? What must also be true?",
    "accept": [
-    "S AND (D OR M)"
+    "S AND (D OR M)",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "reject": [
     "D OR M AND S (no brackets)"
@@ -3937,15 +4010,18 @@
    "marks": 4,
    "q": "A garden light (L) switches on when it is dark (D) <b>OR</b> movement is detected (M), but only if the switch (S) is on.<br>Complete the truth table for <code>L = (D OR M) AND S</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>D</th><th>M</th><th>S</th><th>L</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>0</td><td>1</td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td>0</td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
-    "Rows 5 to 6 correct",
-    "Rows 7 to 8 correct",
+    "Rows 1 and 2: output 0, 0",
+    "Rows 3 and 4: output 0, 1",
+    "Rows 5 and 6: output 0, 1",
+    "Rows 7 and 8: output 0, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>D</th><th>M</th><th>S</th><th>L</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "What happens to L when S is 0? Use that to save time.",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-028"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-028",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 3,
@@ -3957,7 +4033,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 231 116\" style=\"max-width:231px\" role=\"img\" aria-label=\"Logic circuit for L = (D OR M) AND S\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 22 H36 V30.0 H56\"/><path d=\"M18 58 H36 V50.0 H56\"/><path d=\"M96 40.0 H131 V57.0 H145\"/><path d=\"M18 94 H131 V77.0 H145\"/><path d=\"M179 67.0 H209\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 24.0 Q88 24.0 96 40.0 Q88 56.0 50 56.0 Q62 40.0 50 24.0 Z\"/><path d=\"M145 51.0 H163 A16 16 0 0 1 163 83.0 H145 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">D</text><text x=\"2\" y=\"63\">M</text><text x=\"2\" y=\"99\">S</text><text x=\"215\" y=\"72.0\">L</text></g></svg></figure>"
    ],
    "hint": "Which two inputs meet first? What joins that output to the last input?",
-   "src": "2.4.1-b1-029"
+   "src": "2.4.1-b1-029",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,

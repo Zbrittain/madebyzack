@@ -391,13 +391,36 @@
      "Conclusion weighing up benefits and drawbacks.",
      "Example:<p><b>Ethical:</b> Giving every student a tablet could be fairer, as everyone gets the same up-to-date resources. But students without internet at home may not be able to use them for homework, so they would be at a disadvantage. The school could also track what students do on the tablets, which raises privacy concerns, and it may not be fair to make families pay for damage.</p><p><b>Environmental:</b> Fewer paper textbooks means less paper and printing. However, making tablets uses rare metals and energy, they need charging every day, and in a few years they will become e-waste unless they are recycled.</p><p><b>Cultural:</b> Students will build digital skills they need for work, and textbooks can be updated instantly. But they may write by hand less, and could be distracted by games or social media in lessons.</p><p><b>Conclusion:</b> Overall the plan is positive, as long as the school makes sure every student can get online at home and has a plan to recycle old tablets.</p>"
     ],
-    "guide": "Levels: 7 to 8 thorough, balanced, all areas, conclusion; 4 to 6 good points on most areas; 1 to 3 basic points.",
+    "guide": "Marked in mark bands, not 1 mark per point. Read the whole answer, pick the band that fits best, then the mark within it. The points above are ideas, not a checklist.",
     "hint": "Plan first: write the three headings (ethical, environmental, cultural). Under each, put one good point and one bad point. Finish with a conclusion.",
     "accept": [
      "Legal points, e.g. data protection when student use is tracked, can be credited as part of the ethical discussion."
     ],
     "reject": [
-     "A list of points with no explanation stays in the bottom band, however many points there are."
+     "A list of points with no explanation stays in the low band, however many points there are.",
+     "General points about technology that never mention the school, its students or their families (not applied to the scenario)."
+    ],
+    "bands": [
+     [
+      "6–8",
+      "High",
+      "Thorough knowledge and understanding. Points are applied to the scenario all the way through. Both sides are weighed up in a well-developed line of reasoning that leads to a supported conclusion."
+     ],
+     [
+      "3–5",
+      "Mid",
+      "Reasonable knowledge and understanding. Some points are applied to the scenario. There is a line of reasoning with some structure, but it may be one-sided or miss an area the question asks for."
+     ],
+     [
+      "1–2",
+      "Low",
+      "Basic knowledge, with little or no link to the scenario. Points are listed or simply asserted, with no real explanation or structure."
+     ],
+     [
+      "0",
+      "",
+      "Nothing worthy of credit."
+     ]
     ]
    }
   ],
