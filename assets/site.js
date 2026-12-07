@@ -3482,11 +3482,11 @@ document.addEventListener("click", function (ev) {
   bar.className = "tzone prbar";
   bar.innerHTML = '<span class="tonly">' + mbzIcon(KEY) + 'Teacher only</span><span>Show these questions one at a time, full screen, for the class.</span>' +
     '<button type="button" class="stepbtn main prgo">' + mbzIcon(SCREEN) + '<span>Present</span></button>' +
-    '<button type="button" class="stepbtn prdl">' + mbzIcon(DOWN) + '<span>Download slides</span></button>';
+    "";
   var intro = sec.querySelector(":scope > p.muted") || sec.querySelector("h2");
   intro.parentNode.insertBefore(bar, intro.nextSibling);
   bar.querySelector(".prgo").addEventListener("click", function () { P.open(0); });
-  bar.querySelector(".prdl").addEventListener("click", function () { P.slides(qs0.map(function (q, i) { return i; })); });
+  bar.appendChild(dlMenu("prdl", "Download PowerPoint", function (k) { P.slides(qs0.map(function (q, i) { return i; }), k); }));
   qs0.forEach(function (q, i) {
     var acts = q.querySelector(".eq-btns");
     if (!acts) return;
@@ -3499,6 +3499,18 @@ document.addEventListener("click", function (ev) {
   });
   }
 
+  // "Download PowerPoint" with a choice: click animations, or build-up slides (best for Google Slides)
+  window.mbzDlMenu = dlMenu;
+  function dlMenu(cls, label, go) {
+    var d = document.createElement("details");
+    d.className = "dlm " + (cls || "");
+    d.innerHTML = '<summary class="stepbtn">' + mbzIcon('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') + "<span>" + label + "</span></summary>" +
+      '<div class="dlm-list"><button type="button" data-k="anim"><b>With animations</b><span>Each step appears on click. Best in PowerPoint.</span></button>' +
+      '<button type="button" data-k="build"><b>Build-up slides</b><span>Each click moves to a slide with the next step added. Best for Google Slides.</span></button></div>';
+    d.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-k]"); if (!b) return; d.open = false; go(b.getAttribute("data-k")); });
+    document.addEventListener("click", function (ev) { if (d.open && !d.contains(ev.target)) d.open = false; });
+    return d;
+  }
   function presenter(qs, groups, ptitle) {
   var MOON = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
   var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -3525,7 +3537,7 @@ document.addEventListener("click", function (ev) {
     box.innerHTML =
       '<div class="pr-top"><span class="pr-grp"></span><span class="stepcount pr-count" aria-live="polite"></span>' +
       '<button type="button" class="stepbtn pr-th" aria-pressed="false">' + mbzIcon(MOON) + '<span>Dark</span></button>' +
-      '<button type="button" class="stepbtn pr-dl">' + mbzIcon(DOWN) + '<span>Download</span></button>' +
+      '<span class="pr-dlh"></span>' +
       '<button type="button" class="stepbtn pr-x" aria-label="Close">' + mbzIcon(CLOSE) + '<span>Close</span></button></div>' +
       '<div class="pr-body"><div class="pr-head"><span class="pr-n"></span><span class="pr-m"></span></div>' +
       '<div class="pr-q eq-q"></div>' + PANELS.map(function (p) { return '<div class="' + p.box + '" hidden></div>'; }).join("") + '</div>' +
@@ -3551,7 +3563,7 @@ document.addEventListener("click", function (ev) {
       try { localStorage.setItem("mbz-present-theme", t); } catch (e) {}
       theme(t);
     });
-    box.querySelector(".pr-dl").addEventListener("click", function () { slides([cur]); });
+    var dh = box.querySelector(".pr-dlh"); dh.parentNode.replaceChild(dlMenu("pr-dl", "Download", function (k) { slides([cur], k); }), dh);
     box.querySelector(".pr-prev").addEventListener("click", back);
     box.querySelector(".pr-next").addEventListener("click", fwd);
     PANELS.forEach(function (p) { box.querySelector("." + p.btn).addEventListener("click", function () { toggle(p); }); });
@@ -3619,37 +3631,24 @@ document.addEventListener("click", function (ev) {
     box.querySelector(".pr-body").scrollTop = 0;
     if (window.mbzStepMeter && !c.getAttribute("data-meter")) { c.setAttribute("data-meter", "1"); window.mbzStepMeter(c); }
   }
-  // Download slides: each question, then its breakdown one step per slide, then the mark scheme,
-  // each on its own A4 landscape page. The print window's "Save as PDF" makes the file.
-  function slides(list) {
-    var out = document.getElementById("pr-print");
-    if (!out) { out = document.createElement("div"); out.id = "pr-print"; document.body.appendChild(out); }
-    out.innerHTML = "";
-    var title = ptitle || (document.querySelector("h1") || {}).textContent || "";
-    function slide(top, html) {
-      var d = document.createElement("section");
-      d.className = "pr-slide";
-      d.innerHTML = '<div class="ps-top"><span>' + mbzEsc(title) + "</span><span>" + mbzEsc(top) + "</span></div>" + html;
-      out.appendChild(d);
-      return d;
-    }
-    list.forEach(function (i) {
-      var q = qs[i], n = "Question " + (i + 1), mk = ((q.querySelector(".eq-m") || {}).textContent || "");
-      var lv = q.querySelector(".eq-lv");
-      slide(groups[i], '<p class="ps-h">' + n + (lv ? " " + lv.outerHTML : "") + ' <span style="font-weight:400">' + mbzEsc(mk) + "</span></p>" + q.querySelector(".eq-q").innerHTML);
-      var steps = q.querySelectorAll(".eq-bd .bd-step");
-      Array.prototype.forEach.call(steps, function (li, k) {
-        var s = slide(n + ": breakdown, step " + (k + 1) + " of " + steps.length, "");
-        Array.prototype.forEach.call(li.childNodes, function (c) { s.appendChild(c.cloneNode(true)); });
-        var h = s.querySelector(".bd-h"); if (h) h.className = "ps-h";
+  // Download slides: a PowerPoint (also opens in Google Slides) made by assets/slides.js. Each question,
+  // then its breakdown as build-up slides (each click adds the next step), then the mark scheme.
+  function slides(list, kind) {
+    var title = ptitle || (document.querySelector("h1") || {}).textContent || "Exam questions";
+    var items = list.map(function (i) {
+      var q = qs[i];
+      var steps = Array.prototype.map.call(q.querySelectorAll(".eq-bd .bd-step"), function (li) {
+        var c = li.cloneNode(true), h = c.querySelector(".bd-h"), ht = h ? h.textContent : "";
+        if (h) h.remove();
+        return { h: ht, el: c };
       });
-      var ms = q.querySelector(".eq-ms");
-      if (ms) slide(n + ": mark scheme", '<p class="ps-h">Mark scheme ' + mbzEsc(mk) + "</p>" + ms.innerHTML);
+      return { n: i + 1, top: groups[i] || "", marks: ((q.querySelector(".eq-m") || {}).textContent || "").trim(), q: q.querySelector(".eq-q"), steps: steps, ms: q.querySelector(".eq-ms") };
     });
-    document.body.classList.add("pr-printing");
-    var done = function () { document.body.classList.remove("pr-printing"); window.removeEventListener("afterprint", done); };
-    window.addEventListener("afterprint", done);
-    window.print();
+    var go = function () { window.mbzPptx(title, items, list.length === 1 ? title + " question " + (list[0] + 1) : title, kind); };
+    if (window.mbzPptx) return go();
+    var sc = document.createElement("script"), v = (document.querySelector("script[data-build]") || {}).getAttribute ? document.querySelector("script[data-build]").getAttribute("data-build") : "";
+    sc.src = "/assets/slides.js?v=" + v; sc.onload = go;
+    document.head.appendChild(sc);
   }
   function open(i) {
     last = document.activeElement;

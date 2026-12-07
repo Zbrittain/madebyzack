@@ -585,7 +585,7 @@ def crumb_nav(crumbs):
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
        ("gcse", "/gcse/", "Study", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions."),
-       ("revise", "/revise/", "Exam builder", "pen", "Build your own exam paper, with a separate mark scheme.")]
+       ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
     NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: build a program with blocks or Python to guide a data packet to the CPU."))
@@ -835,6 +835,8 @@ def build_revise():
             row = {"m": q["marks"], "q": rich(q["q"]), "ms": [rich(m) for m in points]}
             if q.get("hint"):
                 row["h"] = rich(q["hint"])
+            if q.get("bd"):   # teacher breakdown, shown one step at a time in Present and in the PowerPoint
+                row["bd"] = rich('<ol class="bd-steps">' + "".join(f'<li class="bd-step"><p class="bd-h">{st["h"]}</p>{st["b"]}</li>' for st in q["bd"]) + "</ol>")
             if q.get("bands"):
                 row["b"] = mark_bands(q)
             ex = [rich(m[len("Example:"):]) for m in q["ms"] if m.startswith("Example:")]
@@ -855,12 +857,12 @@ def build_revise():
                       "ico": {n: ico(n) for n in ("dice", "printer", "cycle", "checklist", "pen", "clock", "link", "cpu", "code", "eye", "eyeoff", "arrowleft", "checkcircle")}},
                      ensure_ascii=False).replace("</", "<\\/")
     n_q = sum(len(v) for v in out.values())
-    body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Build an exam</h1></div>
+    body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Exams</h1></div>
 <p class="lede">Tap a paper or a topic test and it is ready to print, present or do on screen. Every one is picked fresh from {n_q} questions, so no two are the same.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
-    write("/revise/", page("Exam builder", body, [("Home", "/"), ("Exam builder", None)], nav="revise",
+    write("/revise/", page("Exam", body, [("Home", "/"), ("Exam", None)], nav="revise",
                            desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
 
 HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
@@ -882,7 +884,7 @@ def build_home():
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
-    feats.insert(2, ("revise", "/revise/", "pen", "Exam builder", "Tick topics and a mark total, and get an exam paper with its own mark scheme to print.", "Build an exam"))
+    feats.insert(2, ("revise", "/revise/", "pen", "Exam", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''

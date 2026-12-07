@@ -1965,3 +1965,19 @@ html.presenting{overflow:hidden}
 .nq-bar{flex-wrap:wrap}
 .pr-bar .stepbtn.pr-none{visibility:hidden}
 .pr-th{min-width:7.2em;justify-content:center}
+/* Download PowerPoint: a small drop-down with the two kinds of slides (2026-12-07) */
+.dlm{position:relative;display:inline-block}
+.dlm > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dlm > summary::-webkit-details-marker{display:none}
+.dlm-list{position:absolute;z-index:30;right:0;top:calc(100% + 6px);width:min(320px,80vw);display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.dlm-list button{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font-size:1rem}
+.dlm-list button:hover,.dlm-list button:focus-visible{border-color:var(--accent)}
+.dlm-list span{font-size:.85rem;color:var(--muted)}
+.rv-do .dlm-list{left:0;right:auto}
+.prbar .dlm-list{right:0}
+.present .dlm-list{font-size:1rem}
+/* Present: a new breakdown step fades in */
+.pr-bd .bd-step:not([hidden]){animation:bdIn .45s ease}
+@keyframes bdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-bd .bd-step{animation:none!important}}
+.rv-dl > summary{font:inherit;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg)}
