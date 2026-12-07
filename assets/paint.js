@@ -9,6 +9,9 @@
   // ---- the map --------------------------------------------------------------------
   var MW = 160, MH = 60, TS = 16;   // squares across and up, and units per square (the server uses the same numbers)
   var JUMP_COST = 5, WALK_COST = 20, LOW = 15, MAX_ADD = 80;
+  // How often this browser tells the server where you are, and asks where everyone else is (ms).
+  // Other games ask every 1.2 s; that made classmates drift about here (Zack, 2026-12-07).
+  var SEND_MS = 600, SEND_FAST = 120, POLL_MS = 500, POLL_NORMAL = 1200;
   var G = 1300, JV = Math.sqrt(2 * G * 92), JV2 = JV * 0.86, WALK = 170, PW = 14, BH = 30, VW = 520;
   var EMPTY = 0, LEDGE = 1, WALL = 2, BASE = 3;   // ledges can be jumped up through; walls can't
   // Team colour pairs (settings.colours), each colour with its own pattern so nobody relies on colour alone
@@ -237,18 +240,23 @@
     if (!C) return;
     var dt = Math.min(1 / 30, C.last ? (ts - C.last) / 1000 : 0); C.last = ts; C.time += dt;
     var cv = C.H.root.querySelector("#c-cv");
-    if (cv) { step(dt); draw(cv, dt); if (Date.now() - C.sentAt > 700) send(); }
+    if (cv) { step(dt); draw(cv, dt); if (Date.now() - C.sentAt > (changed() ? SEND_FAST : SEND_MS)) send(); }
     C.raf = requestAnimationFrame(frame);
   }
+  // Starting, stopping, turning, jumping or landing is sent straight away; steady running every SEND_MS,
+  // because classmates' screens carry on moving you at your last speed in between
+  function shape() { var p = C.me; return [p.vx > 5 ? 1 : p.vx < -5 ? -1 : 0, p.ground ? 1 : 0, p.vy > 0 ? 1 : 0].join(); }
+  function changed() { return shape() !== C.sentShape; }
   // Tell the server where we are and what we painted
   function send() {
     var p = C.me; C.sentAt = Date.now();
     if (C.sending) return;
     var add = C.queue.slice(0, MAX_ADD);
-    var body = { code: C.H.poll.code, used: used(), x: Math.round(p.x), y: Math.round(p.y), add: add };
-    var key = [body.used, body.x, body.y].join();
+    var body = { code: C.H.poll.code, used: used(), x: Math.round(p.x), y: Math.round(p.y), add: add,
+                 vx: Math.round(p.vx), vy: Math.round(p.ground ? 0 : p.vy), f: p.face < 0 ? -1 : 1, g: p.ground ? 1 : 0 };
+    var key = [body.used, body.x, body.y, body.vx, body.vy].join();
     if (!add.length && key === C.sentKey) return;
-    C.sending = true;
+    C.sending = true; C.sentShape = shape();
     C.H.call("/game/paint", body).then(function (r) {
       if (!C) return;
       C.sending = false;
@@ -333,10 +341,16 @@
     // Classmates, gliding to where they are now, with their team's colour round them
     Object.keys(C.others).forEach(function (id) {
       var o = C.others[id];
-      o.dx += (o.x - o.dx) * Math.min(1, dt * 4); o.dy += (o.y - o.dy) * Math.min(1, dt * 4);
+      // Where they should be now: their last position moved on by their speed (at most half a second ahead),
+      // then the drawn face catches up quickly, so they run and jump instead of floating
+      var age = Math.min(0.5, (Date.now() - o.at) / 1000), px = o.x + o.vx * age, py = o.g ? o.y : Math.max(2 * TS, o.y + o.vy * age - G * age * age / 2);
+      px = Math.max(PW / 2, Math.min(MW * TS - PW / 2, px));
+      var snap = Math.abs(px - o.dx) > 200 || Math.abs(py - o.dy) > 200 ? 1 : Math.min(1, dt * 14);
+      o.dx += (px - o.dx) * snap; o.dy += (py - o.dy) * snap;
+      o.walk = o.g && Math.abs(o.vx) > 10 ? (o.walk || 0) + dt : 0;
       if (o.dy < cy - 60 || o.dy > cy + vh + 20 || o.dx < cx - 40 || o.dx > cx + vw + 40) return;
       x.save(); x.translate(sx(o.dx), sy(o.dy)); x.scale(k * 0.9, k * 0.9);
-      sprite(x, o.img, 0, 0, 1, 0, 0, false, pair[o.team].c);
+      sprite(x, o.img, 0, 0, o.f || 1, 0, o.walk, !o.g, pair[o.team].c);
       x.restore();
       tag(x, String(o.nick || "").split(" ")[0].slice(0, 9), sx(o.dx), sy(o.dy) - (HH + 18) * k * 0.9, "rgba(31,42,72,.8)", "#fff");
     });
@@ -466,7 +480,7 @@
       stClock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last && H.poll.last.phase === "live") t.textContent = H.mmss(left(H.poll.last)) + " left"; }, 250);
       say("You're on Team " + C.pair[C.team].name + ". Paint the map!", 2600);
     }
-    C.H = H;
+    C.H = H; H.poll.every = POLL_MS;
     C.base = Math.max(C.base, me.base || 0);
     // The server's map: once it has a square you painted, stop holding it locally
     C.own = ownersOf(s);
@@ -479,8 +493,9 @@
       if (o.x == null) return;
       seen[o.pid] = 1;
       var c = C.others[o.pid];
-      if (!c) c = C.others[o.pid] = { dx: o.x, dy: o.y, img: spriteFor(o), nick: o.nick };
-      c.x = o.x; c.y = o.y; c.team = o.team === 1 ? 1 : 0;
+      if (!c) c = C.others[o.pid] = { dx: o.x, dy: o.y, img: spriteFor(o), nick: o.nick, at: Date.now() };
+      if (c.x !== o.x || c.y !== o.y || c.vx !== (o.vx || 0)) c.at = Date.now() - 150;   // about how old the news is
+      c.x = o.x; c.y = o.y; c.team = o.team === 1 ? 1 : 0; c.vx = o.vx || 0; c.vy = o.vy || 0; c.f = o.f || 1; c.g = o.g !== 0;
     });
     Object.keys(C.others).forEach(function (id) { if (!seen[id]) delete C.others[id]; });
     hud(); score();
@@ -533,7 +548,7 @@
       '<div><button class="gbtn" id="again" type="button">Back to start</button></div>');
     H.root.querySelector("#again").onclick = function () { H.back(); };
   }
-  function stop() { clearInterval(stClock); if (C) cancelAnimationFrame(C.raf); C = null; keys.l = keys.r = false; busy = false; shownN = -1; }
+  function stop() { clearInterval(stClock); if (C) { cancelAnimationFrame(C.raf); C.H.poll.every = POLL_NORMAL; } C = null; keys.l = keys.r = false; busy = false; shownN = -1; }
 
   // ---- the teacher's board: the whole map ---------------------------------------------
   var hostKey = "", clock = null, view = "play";
@@ -577,6 +592,7 @@
     if (s.phase === "done") return hostDone(s, H);
     if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
     if (C) stop();
+    H.poll.every = POLL_MS;
     var key = [s.answered, s.players, (s.own || []).join("|"), (s.top || []).map(function (t) { return [t.pid, t.x, t.y, t.painted, t.energy, t.n].join(","); }).join()].join("|");
     if (key !== hostKey) {
       hostKey = key;
@@ -600,7 +616,7 @@
     clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
   }
   function hostDone(s, H) {
-    stop(); clearInterval(clock); hostKey = ""; view = "play";
+    stop(); H.poll.every = POLL_NORMAL; clearInterval(clock); hostKey = ""; view = "play";
     H.put("mbz-hosting", null); H.stopPolling();
     var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + t.painted + " squares · " + t.right + " of " + t.n + " right</span></li>"; };
     var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
