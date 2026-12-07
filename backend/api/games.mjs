@@ -40,30 +40,14 @@ import { CREW } from "./crew.mjs";
 
 export const GAME_HOURS = 12;
 // Pupils never need to sign in to play (Zack, 2026-12-01): without signing in they're a guest,
-// make a game name, and show with a grey guest face. Hosting needs no sign-in either (ANYONE_HOSTS).
+// make a game name, and show with a grey guest face. Hosting needs a teacher sign-in (ANYONE_HOSTS).
 export const GUEST_PLAY = true;
 export const isGuest = (uid) => String(uid || "").startsWith("guest:");
 // Games that need pupils to sign in (they keep progress on the account). Everything else is open to guests.
 // Games pupils must sign in for. Empty for now (Zack, 2026-12-03); add a mode, e.g. "climb", to force sign-in again.
 export const NEEDS_LOGIN = [];
-// Anyone can host a game without signing in (Zack, 2026-12-06). Set false to make hosting teacher-sign-in only again.
-export const ANYONE_HOSTS = true;
-// Host PIN (Zack, 2026-12-06). The PIN itself is a GitHub secret (HOST_PIN), passed to Lambda as an env var,
-// never in this public code. POST /game/hostpin {pin} swaps the right PIN for a signed "host pass" that lasts
-// GAME_HOURS; /game/create needs that pass. No HOST_PIN set = no check (local tests, before setup).
-const passSig = (keys, exp) => crypto.createHmac("sha256", keys.session).update("hostpass:" + exp).digest("base64url");
-export const makeHostPass = (keys, now = Date.now()) => { const exp = Math.floor(now / 1000) + 12 * 3600; return exp + "." + passSig(keys, exp); };
-export function hostPassOk(keys, pass, now = Date.now()) {
-  const [exp, sig] = String(pass || "").split(".");
-  if (!/^\d+$/.test(exp || "") || Number(exp) < now / 1000 || !sig) return false;
-  const a = Buffer.from(sig), b = Buffer.from(passSig(keys, exp));
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
-export function pinMatches(pin) {
-  const want = String(process.env.HOST_PIN || ""), got = String(pin == null ? "" : pin).slice(0, 32);
-  const h = (s) => crypto.createHash("sha256").update(s).digest();
-  return !!want && crypto.timingSafeEqual(h(want), h(got));
-}
+// Only signed-in teachers can host (Zack, 2026-12-07, replaces the host PIN). Pupils still join as guests.
+export const ANYONE_HOSTS = false;
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
@@ -174,7 +158,6 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   if (path === "/game/create") {
     if (!ANYONE_HOSTS && user.role !== "teacher") fail(403, "teacher_only");
-    if (process.env.HOST_PIN && !hostPassOk(keys, body.hostPass)) fail(403, "pin_needed");
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
     const questions = draw || geo ? [] : cleanQuestions(body.questions);

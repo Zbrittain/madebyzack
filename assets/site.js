@@ -3060,7 +3060,18 @@ function mbzStepWire(box, draw) {
 // Copying from quiz parts marked data-mist (exam questions, Bug Hunt) is blocked too. A tap brings it back.
 // Signed-in teachers get html.is-teacher, which shows teacher-only parts such as exam question breakdowns.
 (function () {
-  try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") document.documentElement.classList.add("is-teacher"); } catch (e) {}
+  try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") {
+    document.documentElement.classList.add("is-teacher");
+    // Signed-in teachers: the Play tab becomes Host (Zack, 2026-12-07). Pupils keep Play and just type the code.
+    var fix = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.mainnav a[href="/play/"], footer a[href="/play/"]'), function (a) {
+        a.setAttribute("href", "/play/host/");
+        var s = a.querySelector("span") || a; s.textContent = "Host";
+        if (/^\/play\/host\/?$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+      });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+  } } catch (e) {}
 })();
 
 // Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back everywhere.
