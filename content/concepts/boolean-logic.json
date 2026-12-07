@@ -24,6 +24,7 @@
    },
    {
     "marks": 2,
+    "tt": "G AND S",
     "q": "A machine only runs when the guard is closed (G) AND the start button is pressed (S). Complete the truth table for the output R.<figure class=\"fig\"><table class=\"tbl\" style=\"min-width:0\"><tr><th>G</th><th>S</th><th>R</th></tr><tr><td>0</td><td>0</td><td>?</td></tr><tr><td>0</td><td>1</td><td>?</td></tr><tr><td>1</td><td>0</td><td>?</td></tr><tr><td>1</td><td>1</td><td>?</td></tr></table></figure>",
     "ms": [
      "R is 0, 0, 0 …",

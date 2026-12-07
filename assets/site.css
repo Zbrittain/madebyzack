@@ -1863,3 +1863,20 @@ html.presenting{overflow:hidden}
   #rv-print .rv-scheme .rv-ph{border:0;margin-bottom:8px}
   #rv-print .rv-ctiles span,#rv-print .rv-cboxes span{border-width:1.5px}
 }
+/* Exam tables to fill in (truth tables etc., build.py _tt_prep): a full grid like an OCR paper, empty boxes to write in */
+.tbl.tt-ex{width:auto;min-width:0;border-collapse:collapse;margin:.5em 0 .7em}
+.tbl.tt-ex th,.tbl.tt-ex td{border:1.5px solid var(--muted);text-align:center;padding:6px 14px;min-width:2.6em;vertical-align:middle}
+.tbl.tt-ex th{background:var(--bg)}
+.tbl.tt-ex td.tt-a{min-width:3.4em;background:var(--surface)}
+.tbl.tt-ex[data-tt] td.tt-a{cursor:pointer;font-weight:700;font-family:var(--f-mono)}
+.tbl.tt-ex td.tt-ok{background:color-mix(in srgb,var(--good) 18%,transparent)}
+.tbl.tt-ex td.tt-no{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.tt-try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-.2em 0 .6em}
+.tt-try .tt-msg{font-size:.92rem;color:var(--muted)}
+@media print{.tt-try{display:none}.tbl.tt-ex th,.tbl.tt-ex td{border:1pt solid #000;background:none}.tbl.tt-ex td.tt-a{height:1.6em;color:transparent}}
+/* Number practice (data-numq) */
+.nq-q{font-size:1.1rem;margin:12px 0 8px}
+.nq-box{font:1.3rem var(--f-mono);padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);width:100%;max-width:260px}
+.nq-box:focus{outline:3px solid var(--accent);outline-offset:1px}
+.nq-res .stepbtn{margin-left:8px}
+.nq-bar{flex-wrap:wrap}
