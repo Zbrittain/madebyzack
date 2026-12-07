@@ -44,6 +44,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - PR 88: mouse leaving the top of the page mists #main (clears on return); window blur / tab hidden mists #main until tap. Websites can't block browser menus.
 - PR 91: teachers (localStorage mbz-user role teacher) never get the mist.
 - 2026-12-06: mist switched OFF site-wide (Zack): MIST_ON = false in assets/site.js. It was blurring the Pin Point host screen when going full screen. Set true to bring it back.
+- 2026-12-07: mist back ON for pupils playing Pin Point only (on() in site.js: /play/ student screen with data-g="geo"). Host screen and all other pages stay off.
 
 ## Character creator
 

@@ -3063,11 +3063,19 @@ function mbzStepWire(box, draw) {
   try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") document.documentElement.classList.add("is-teacher"); } catch (e) {}
 })();
 
-// Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back.
+// Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back everywhere.
+// Pupils playing Pin Point (the /play/ screen with the "geo" look) still get it (Zack, 2026-12-07),
+// so they can't Google Lens the street view. The teacher's host screen never gets it.
 var MIST_ON = false;
 (function () {
   var main = document.getElementById("main");
-  if (!main || !MIST_ON) return;
+  if (!main) return;
+  function on() {
+    if (MIST_ON) return true;
+    var g = document.querySelector('#game[data-role="student"]');
+    return !!(g && g.getAttribute("data-g") === "geo");
+  }
+  if (!MIST_ON && !document.querySelector('#game[data-role="student"]')) return;
   var zones = Array.prototype.slice.call(document.querySelectorAll("[data-mist]"));
   var card = null, misted = [];
   // Teachers (signed in from the teacher list) never see the mist, and can right-click and copy as normal.
@@ -3076,7 +3084,7 @@ var MIST_ON = false;
   }
   if (teacher()) document.documentElement.classList.add("is-teacher");
   function show(list) {
-    if (misted.length || teacher()) return;
+    if (misted.length || teacher() || !on()) return;
     misted = list;
     misted.forEach(function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
     if (!card) {
@@ -3101,7 +3109,7 @@ var MIST_ON = false;
   function inZone(t) { for (var i = 0; i < zones.length; i++) if (zones[i].contains(t)) return true; return false; }
   function isField(t) { return t && t.closest && t.closest("input, textarea, select, [contenteditable]"); }
   document.addEventListener("contextmenu", function (ev) {
-    if (teacher()) return;
+    if (teacher() || !on()) return;
     if (card && card.contains(ev.target)) { ev.preventDefault(); return; }
     if (isField(ev.target) && !inZone(ev.target)) return; // typing boxes keep their normal menu (paste)
     ev.preventDefault();
@@ -3109,7 +3117,7 @@ var MIST_ON = false;
   });
   ["copy", "cut", "dragstart"].forEach(function (k) {
     document.addEventListener(k, function (ev) {
-      if (teacher()) return;
+      if (teacher() || !on()) return;
       var sel = window.getSelection && window.getSelection();
       var node = sel && sel.anchorNode;
       if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show([main]); }
