@@ -3500,6 +3500,8 @@ document.addEventListener("click", function (ev) {
   }
 
   function presenter(qs, groups, ptitle) {
+  var MOON = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
   var SCREEN = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>';
   var CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
   var DOWN = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
@@ -3522,6 +3524,7 @@ document.addEventListener("click", function (ev) {
     box.setAttribute("aria-label", "Exam question, full screen");
     box.innerHTML =
       '<div class="pr-top"><span class="pr-grp"></span><span class="stepcount pr-count" aria-live="polite"></span>' +
+      '<button type="button" class="stepbtn pr-th" aria-pressed="false">' + mbzIcon(MOON) + '<span>Dark</span></button>' +
       '<button type="button" class="stepbtn pr-dl">' + mbzIcon(DOWN) + '<span>Download</span></button>' +
       '<button type="button" class="stepbtn pr-x" aria-label="Close">' + mbzIcon(CLOSE) + '<span>Close</span></button></div>' +
       '<div class="pr-body"><div class="pr-head"><span class="pr-n"></span><span class="pr-m"></span></div>' +
@@ -3532,6 +3535,22 @@ document.addEventListener("click", function (ev) {
       '<button type="button" class="stepbtn main pr-next"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + '</button></div>';
     document.body.appendChild(box);
     box.querySelector(".pr-x").addEventListener("click", close);
+    // Light or dark for the projector, whatever the device uses. Remembered on this device.
+    var th = box.querySelector(".pr-th");
+    function theme(t) {
+      if (t) box.setAttribute("data-theme", t); else box.removeAttribute("data-theme");
+      var dk = t ? t === "dark" : document.documentElement.getAttribute("data-mode") === "dark";
+      th.setAttribute("aria-pressed", dk ? "true" : "false");
+      th.lastChild.textContent = dk ? "Light" : "Dark";
+      th.firstChild.outerHTML = mbzIcon(dk ? SUN : MOON);
+    }
+    var saved = null; try { saved = localStorage.getItem("mbz-present-theme"); } catch (e) {}
+    theme(saved);
+    th.addEventListener("click", function () {
+      var dk = th.getAttribute("aria-pressed") === "true", t = dk ? "light" : "dark";
+      try { localStorage.setItem("mbz-present-theme", t); } catch (e) {}
+      theme(t);
+    });
     box.querySelector(".pr-dl").addEventListener("click", function () { slides([cur]); });
     box.querySelector(".pr-prev").addEventListener("click", back);
     box.querySelector(".pr-next").addEventListener("click", fwd);

@@ -1900,3 +1900,15 @@ html.presenting{overflow:hidden}
 .present .rv-ms{padding-left:1.3em}
 .present .ms-bands{font-size:.8em}
 .pr-slide .rv-acc,.pr-slide .rv-rej,.pr-slide .rv-guide,.pr-slide .rv-exh{font-size:15pt}
+/* Present mode: its own Light / Dark button (2026-12-07), same colours as the site's light and dark looks */
+.present[data-theme="dark"]{--bg:#17131f;--surface:#211b2d;--fg:#ece6f6;--muted:#a99fbd;--line:#342a47;--accent:#b892f0;--accent-ink:#1e0f38;--accent-soft:#2e2246;--chip:#2a2338;--k-exam:#f0c071;--k-exam-soft:#3a2d13;--gold:#f3cd5c;--gold-soft:#30270e;--gold-line:#a8861f;--k-quiz:#8cb6ef;--k-quiz-soft:#1c2c42;--k-flash:#4fd1c0;--k-flash-soft:#173a37;--good:#54c795;--bad:#f08a80;color-scheme:dark;background:var(--bg);color:var(--fg)}
+.present[data-theme="light"]{--bg:#f5f2f9;--surface:#ffffff;--fg:#211a2e;--muted:#5d5470;--line:#e3dcef;--accent:#6a3fb0;--accent-ink:#ffffff;--accent-soft:#ece3f8;--chip:#efeaf6;--k-exam:#9a5b00;--k-exam-soft:#fbefd6;--gold:#7a5600;--gold-soft:#fdf3d4;--gold-line:#d9ad2b;--k-quiz:#2f62a8;--k-quiz-soft:#e2ecf8;--k-flash:#0f7a72;--k-flash-soft:#dcf1ee;--good:#1a7a57;--bad:#b0372f;color-scheme:light;background:var(--bg);color:var(--fg)}
+/* exam builder start page: ready-made exams (2026-12-07, Zack chose "ready-made papers first") */
+.rv-readies{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.rv-readies.rv-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rv-ready{font:inherit;text-align:left;display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.rv-ready:hover,.rv-ready:focus-visible{border-color:var(--accent)}
+.rv-paper{padding:18px;border-color:var(--accent)}
+.rv-paper b{font-size:1.15rem}
+.rv-tag{display:inline-block;margin-top:6px;font-size:.82rem!important;font-weight:600;color:var(--accent)!important}
+.rv-own .rv-acts{margin:0}

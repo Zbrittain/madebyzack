@@ -11,7 +11,7 @@
   var ORDER = [], SUBNAME = {};
   (CFG.topics || []).forEach(function (t) { t.subs.forEach(function (s) { ORDER.push(s.code); SUBNAME[s.code] = s.name; }); });
   var BANK = null;
-  var st = { mode: "auto", subs: [], total: 40, picked: [], view: "paper", title: "", band: "all", real: 1, lines: "full", qr: true, sit: "", step: 0 };
+  var st = { mode: "auto", subs: [], total: 40, picked: [], view: "paper", title: "", band: "all", real: 1, lines: "full", qr: true, sit: "", step: 0, quick: false };
   var GO_PRESENT = false, GO_RESULT = false, TIMER = { left: 0, run: false, hidden: false, id: 0 };
   var PAPERS = { 1: "Computer systems", 2: "Computational thinking, algorithms and programming" };
   var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -30,7 +30,7 @@
   // ---- remember the paper in the address and on this device ----
   function save() {
     var h = (st.mode === "choose" ? "m=c&" : st.mode === "real" ? "m=r&p=" + st.real + "&" : "") + "t=" + st.total + (st.subs.length ? "&u=" + mask(st.subs) : "") + (st.picked.length ? "&c=" + pack(st.picked) : "") + (st.title ? "&n=" + encodeURIComponent(st.title) : "") +
-      (st.lines !== "full" ? "&l=" + st.lines : "") + (st.qr ? "" : "&x=0") + (st.sit ? "&v=e" : "");
+      (st.lines !== "full" ? "&l=" + st.lines : "") + (st.qr ? "" : "&x=0") + (st.sit ? "&v=e" : "") + (st.quick ? "&z=1" : "");
     try { history.replaceState(null, "", "#" + h); } catch (e) {}
     try { localStorage.setItem("mbz-revise", h); } catch (e) {}
   }
@@ -108,6 +108,7 @@
       if (k === "p" && (v === "1" || v === "2")) st.real = +v;
       if (k === "l" && (v === "few" || v === "none")) st.lines = v;
       if (k === "x") st.qr = false;
+      if (k === "z") st.quick = true;
       if (k === "v" && v === "s") { st.view = "scheme"; GO_RESULT = true; }
       if (k === "v" && v === "e") st.sit = "exam";
       if (k === "v" && v === "p") GO_PRESENT = true;
@@ -223,6 +224,28 @@
     }).join("");
     return bands + (subs || '<p class="muted">No questions worth that many marks in these topics.</p>');
   }
+  // the start page: ready-made exams in one tap, and "make your own" kept small underneath
+  function landing() {
+    var paperTile = function (n) {
+      return '<button type="button" class="rv-ready rv-paper" data-real="' + n + '"><span class="ib">' + (ICO[n === 1 ? "cpu" : "code"] || "") + "</span>" +
+        '<span class="rv-mt"><b>Paper ' + n + ": " + PAPERS[n] + "</b><span>" + (n === 1 ? "Topics 1.1 to 1.6. Short questions, then one long 8 mark answer." : "Topics 2.1 to 2.5. Section A, then Section B where students write and fix code.") + "</span>" +
+        '<span class="rv-tag">80 marks · 1 hour 30 minutes</span></span></button>';
+    };
+    var topicTile = function (t) {
+      var m = Math.min(20, t.subs.reduce(function (a, s) { return a + s.marks; }, 0));
+      return '<button type="button" class="rv-ready" data-topic="' + t.code + '"><span class="ib">' + t.ico + '</span><span class="rv-mt"><b>' + esc(t.name) + "</b>" +
+        '<span class="rv-tag">' + m + " marks · about " + minutes(m) + " min</span></span></button>";
+    };
+    var tops = function (n) { return (CFG.topics || []).filter(function (t) { return t.paper === n; }).map(topicTile).join(""); };
+    return '<div class="rv-step"><h2>Full exam papers</h2><p class="muted small">The real OCR exam is two papers, sat on different days.</p>' +
+      '<div class="rv-readies rv-two">' + paperTile(1) + paperTile(2) + "</div></div>" +
+      '<div class="rv-step"><h2>Topic tests</h2><p class="muted small">A short test on one topic.</p>' +
+      '<h3 class="rv-subh">Paper 1: Computer systems</h3><div class="rv-readies">' + tops(1) + "</div>" +
+      '<h3 class="rv-subh">Paper 2: Programming and algorithms</h3><div class="rv-readies">' + tops(2) + "</div></div>" +
+      '<div class="rv-step rv-own"><h2>Make your own</h2><div class="rv-acts">' +
+      '<button type="button" class="rv-btn" data-mode="auto">' + (ICO.dice || "") + "Choose topics and length</button>" +
+      '<button type="button" class="rv-btn" data-mode="choose">' + (ICO.checklist || "") + "Pick every question myself</button></div></div>";
+  }
   function modes() {
     return modeCard("real", "pen", "A full practice paper", "Paper 1 or Paper 2, the same size and shape as the real exam. Made in one tap.") +
       modeCard("auto", "dice", "A test on some topics", "Pick the topics and how long it is. The questions are picked for you.") +
@@ -230,10 +253,12 @@
   }
   // ---- one step at a time, so it never feels like a wall of choices ----
   var STEPNAME = { kind: "What to make", paper: "Which paper", topics: "Topics", marks: "How long", questions: "Questions", exam: "Your exam" };
-  function steps() { return st.mode === "real" ? ["kind", "paper", "exam"] : st.mode === "choose" ? ["kind", "topics", "questions", "exam"] : ["kind", "topics", "marks", "exam"]; }
+  function steps() { return st.mode === "real" || st.quick ? ["kind", "exam"] : st.mode === "choose" ? ["kind", "topics", "questions", "exam"] : ["kind", "topics", "marks", "exam"]; }
   function goStep(k) { var i = steps().indexOf(k); st.step = i < 0 ? 0 : i; draw(false); root.scrollIntoView({ block: "start" }); }
   function stepNav() {
     var list = steps(), i = Math.min(st.step, list.length - 1);
+    if (i === 0) return "";
+    if (list.length === 2) return '<div class="rv-nav"><button type="button" class="rv-btn" data-back>' + (ICO.arrowleft || "") + "All exams</button></div>";
     return '<div class="rv-nav">' + (i > 0 ? '<button type="button" class="rv-btn" data-back>' + (ICO.arrowleft || "") + "Back</button>" : "") +
       '<span class="rv-where">Step ' + (i + 1) + " of " + list.length + '</span><ol class="rv-dots" aria-hidden="true">' +
       list.map(function (k, j) { return '<li class="' + (j < i ? "rv-done" : j === i ? "rv-now" : "") + '">' + STEPNAME[k] + "</li>"; }).join("") + "</ol></div>";
@@ -242,7 +267,7 @@
     var key = steps()[Math.min(st.step, steps().length - 1)], avail = poolMarks(), n = st.picked.length, sum = marks(st.picked);
     var body = "";
     if (key === "kind") {
-      body = '<div class="rv-step"><h2>What do you want to make?</h2><div class="rv-modes rv-modes1">' + modes() + "</div></div>";
+      body = landing();
     } else if (key === "paper") {
       body = '<div class="rv-step"><h2>Which paper?</h2><div class="rv-modes">' +
         [1, 2].map(function (n) {
@@ -486,10 +511,15 @@
       st.subs = all ? st.subs.filter(function (x) { return codes.indexOf(x) < 0; }) : st.subs.concat(codes.filter(function (x) { return !has(x); }));
       draw(true);
     }
-    else if (b.hasAttribute("data-real")) { st.real = +b.getAttribute("data-real"); st.title = ""; pick(); st.view = "paper"; goStep("exam"); }
+    else if (b.hasAttribute("data-real")) { st.mode = "real"; st.quick = false; st.real = +b.getAttribute("data-real"); st.title = ""; pick(); st.view = "paper"; goStep("exam"); }
+    else if (b.hasAttribute("data-topic")) {
+      var tc = b.getAttribute("data-topic"), tt = (CFG.topics || []).filter(function (t) { return t.code === tc; })[0];
+      st.mode = "auto"; st.quick = true; st.subs = tt.subs.map(function (x) { return x.code; }); st.total = 20; st.title = tt.name + " test";
+      pick(); st.view = "paper"; goStep("exam");
+    }
     else if (b.hasAttribute("data-back")) { st.step = Math.max(0, Math.min(st.step, steps().length - 1) - 1); draw(false); root.scrollIntoView({ block: "start" }); }
     else if (b.hasAttribute("data-next")) { if (st.subs.length) goStep(st.mode === "choose" ? "questions" : "marks"); }
-    else if (b.hasAttribute("data-restart")) { st.picked = []; st.title = ""; goStep("kind"); }
+    else if (b.hasAttribute("data-restart")) { st.picked = []; st.title = ""; st.quick = false; goStep("kind"); }
     else if (b.hasAttribute("data-present")) { var pp = present(); if (pp) pp.open(0); }
     else if (b.hasAttribute("data-slides")) { var ps = present(); if (ps) ps.slides(st.picked.map(function (x, i) { return i; })); }
     else if (b.hasAttribute("data-copypres")) {
@@ -523,7 +553,7 @@
       }, function () { msg("Copy this link: " + sl); });
     }
     else if (b.hasAttribute("data-clear")) { st.subs = []; draw(true); }
-    else if (b.hasAttribute("data-mode")) { var md = b.getAttribute("data-mode"); if (md !== st.mode) { st.mode = md; st.picked = []; } goStep(md === "real" ? "paper" : "topics"); }
+    else if (b.hasAttribute("data-mode")) { var md = b.getAttribute("data-mode"); if (md !== st.mode || st.quick) { if (st.quick) st.subs = []; st.mode = md; st.picked = []; st.title = ""; } st.quick = false; goStep("topics"); }
     else if (b.hasAttribute("data-band")) { st.band = b.getAttribute("data-band"); draw(true); }
     else if (b.hasAttribute("data-add")) {
       var aid = b.getAttribute("data-add"), at = st.picked.indexOf(aid);
