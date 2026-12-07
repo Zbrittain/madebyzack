@@ -794,7 +794,7 @@
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board between drawings, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div>" +
-          '<div class="opt"><span><b>Boing for the drawer</b><br><span class="gm g-small">The drawer\'s own computer boings loudly for 3 seconds when their turn starts, so you can spot who is drawing.</span></span>' +
+          '<div class="opt"><span><b>Drawer sound</b><br><span class="gm g-small">The drawer\'s own computer plays a loud power-up sound for 3 seconds when their turn starts, so you can spot who is drawing.</span></span>' +
           '<button type="button" class="g-chip" data-tog="drawBoing" aria-pressed="' + !!setup.drawBoing + '">' + (setup.drawBoing ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>15 second start timer</b><br><span class="gm g-small">If the drawer hasn\'t started after 15 seconds, the board counts down 5 to 1, then skips their turn.</span></span>' +
           '<button type="button" class="g-chip" data-tog="drawNoStart" aria-pressed="' + !setup.drawNoStart + '">' + (setup.drawNoStart ? "Off" : "On") + "</button></div></div>" +
