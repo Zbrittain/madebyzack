@@ -277,7 +277,8 @@ function mbzShow(t) {
 
 // Search page: /search/?q=binary
 // Ranks title > spec code > key words > section headings > meanings > text > exam questions.
-// Understands short forms (RAM, wifi, NIC), small typos, plurals, and spec codes like 1.2.4.
+// Understands short forms (RAM, wifi, NIC), synonyms both ways (audio = sound), small typos, plurals, spec codes like 1.2.4,
+// and leaves out words that are not on the site (e.g. "representation") so the rest still match.
 (function () {
   var list = document.getElementById("search-results"), hs = document.getElementById("hsearch");
   if (!list && !hs) return;
@@ -311,14 +312,14 @@ function mbzShow(t) {
     ["password", "passwords", "authentication", "login"], ["encryption", "encrypt", "encrypted"], ["pentest", "penetration testing"],
     ["os", "operating system"], ["defrag", "defragmentation"], ["utility", "utility software"],
     ["compress", "compression", "zip"], ["hex", "hexadecimal", "base 16"], ["denary", "decimal", "base 10"], ["binary", "base 2"],
-    ["kb", "kilobyte"], ["mb", "megabyte"], ["gb", "gigabyte"], ["tb", "terabyte"], ["pb", "petabyte"], ["units", "kilobyte", "megabyte", "gigabyte"],
+    ["kb", "kilobyte"], ["mb", "megabyte"], ["gb", "gigabyte"], ["tb", "terabyte"], ["pb", "petabyte"], ["=units", "kilobyte", "megabyte", "gigabyte"],
     ["image", "picture", "bitmap", "pixel", "pixels"], ["sound", "audio", "sample rate", "sampling"],
     ["ascii", "unicode", "character set"], ["shift", "binary shift"], ["overflow", "overflow error"],
     ["loop", "iteration", "for loop", "while loop", "repeat"], ["selection", "if statement", "if", "case"],
     ["function", "procedure", "subroutine", "sub program"], ["subroutine", "function", "procedure"], ["array", "list", "arrays"],
-    ["casting", "type conversion", "convert"], ["file", "file handling"], ["random", "random number"],
+    ["casting", "type conversion", "convert"],
     ["validation", "validate", "input validation", "sanitisation"], ["testing", "test", "test data"],
-    ["error", "syntax error", "logic error", "bug"], ["trace table", "dry run"],
+    ["=error", "syntax error", "logic error", "bug"], ["trace table", "dry run"],
     ["logic gate", "gate", "and gate", "or gate", "not gate", "truth table", "boolean"], ["gate", "logic gate", "truth table"],
     ["boolean", "logic", "true false"], ["translator", "compiler", "interpreter", "assembler"],
     ["compiler", "translator"], ["interpreter", "translator"], ["high level", "high level language"],
@@ -329,9 +330,16 @@ function mbzShow(t) {
     ["ethics", "ethical", "moral"], ["law", "legislation", "act"], ["gdpr", "data protection act", "dpa"],
     ["copyright", "copyright designs and patents act", "piracy"], ["licence", "license", "open source", "proprietary"],
     ["environment", "environmental", "e waste", "energy"], ["privacy", "personal data"], ["robust", "defensive design"],
-    ["maintainability", "comments", "indentation"]
+    ["maintainability", "comments", "indentation"],
+    ["audio", "sound", "sampling"], ["music", "sound"], ["photo", "image", "picture"], ["representation", "represent", "binary"],
+    ["data representation", "binary", "data storage"], ["color", "colour"], ["analog", "analogue"],
+    ["antivirus", "anti virus", "anti malware", "malware"], ["subprogram", "subroutine", "function", "procedure"],
+    ["latency", "delay", "bandwidth", "slow"], ["ipv4", "ip address"], ["ipv6", "ip address"],
+    ["mod", "modulus", "div", "arithmetic operator"], ["str", "string"], ["int", "integer"], ["float", "real"], ["bool", "boolean"], ["char", "character"],
+    ["gui", "graphical user interface", "user interface"], ["sd card", "solid state"], ["memory stick", "usb", "solid state"],
+    ["cyber security", "network security", "attack", "defence"], ["defense", "defence"], ["hack", "hacking"]
   ];
-  var STOP = { the: 1, a: 1, an: 1, of: 1, to: 1, in: 1, is: 1, are: 1, what: 1, whats: 1, how: 1, why: 1, does: 1, do: 1, for: 1, on: 1, with: 1, about: 1, explain: 1, define: 1, meaning: 1, mean: 1, and: 1, or: 1, me: 1, my: 1, i: 1, work: 1, works: 1, happen: 1, happens: 1, can: 1, you: 1, it: 1, its: 1, when: 1, which: 1, who: 1, where: 1, give: 1, describe: 1, state: 1, example: 1, examples: 1, does: 1, be: 1, by: 1 };
+  var STOP = { the: 1, a: 1, an: 1, of: 1, to: 1, in: 1, is: 1, are: 1, what: 1, whats: 1, how: 1, why: 1, does: 1, do: 1, for: 1, on: 1, with: 1, about: 1, explain: 1, define: 1, meaning: 1, mean: 1, and: 1, or: 1, me: 1, my: 1, i: 1, work: 1, works: 1, happen: 1, happens: 1, can: 1, you: 1, it: 1, its: 1, when: 1, which: 1, who: 1, where: 1, give: 1, describe: 1, state: 1, example: 1, examples: 1, does: 1, be: 1, by: 1, vs: 1, versus: 1, difference: 1, differences: 1, between: 1, compare: 1, comparing: 1, mean: 1, meant: 1, term: 1, gcse: 1, ocr: 1 };
   var W = { t: 10, n: 12, w: 5, h: 4, c: 1, d: 2, b: 1.5, s: 1.5, q: 0.8 };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -348,10 +356,15 @@ function mbzShow(t) {
       .split(" ").map(function (w) { return w.replace(/^\.+|\.+$/g, ""); }).filter(Boolean);
   }
   function key(s) { return " " + words(s).map(stem).join(" ") + " "; }
+  // Synonyms work both ways: "audio" finds sound pages and "sound" finds audio.
   var SYNMAP = {};
   SYN.forEach(function (g) {
-    var k = key(g[0]).trim();
-    SYNMAP[k] = (SYNMAP[k] || []).concat(g.slice(1).map(function (x) { return key(x).trim(); }));
+    // A group starting with "=" only works one way (the first word finds the rest).
+    var one = g[0].charAt(0) === "=", ks = g.map(function (x) { return key(x.replace(/^=/, "")).trim(); });
+    (one ? ks.slice(0, 1) : ks).forEach(function (k) {
+      var others = ks.filter(function (x) { return x !== k; });
+      SYNMAP[k] = (SYNMAP[k] || []).concat(others.filter(function (x) { return (SYNMAP[k] || []).indexOf(x) < 0; }));
+    });
   });
 
   function prep(d) {
@@ -526,6 +539,14 @@ function mbzShow(t) {
     if (!pq.parts.length) return null;
     var qkey = key(words(q).filter(function (w) { return !STOP[w]; }).join(" ") || q), fkey = key(q);
     var extra = words(q).filter(function (w) { return STOP[w] && w.length > 2; });
+    // Leave out words that aren't on the site at all (e.g. "representation"), so the other words still work.
+    if (pq.parts.length > 1) {
+      var keep = pq.parts.filter(function (p) { return index.some(function (e) { return scoreEntry(e, [p], " "); }); });
+      if (keep.length && keep.length < pq.parts.length) {
+        pq.skipped = pq.parts.filter(function (p) { return keep.indexOf(p) < 0; }).map(function (p) { return p.label; });
+        pq.parts = keep;
+      }
+    }
     var hits = [];
     index.forEach(function (e) { var s = scoreEntry(e, pq.parts, qkey, fkey, extra); if (s) hits.push({ e: e, s: s }); });
     var loose = false;
@@ -567,6 +588,7 @@ function mbzShow(t) {
       var msg = hits.length ? (hits.length === 20 ? "Best 20 matches" : hits.length + (hits.length === 1 ? " match" : " matches")) : "Nothing found. Try a different word, or one of these:";
       if (hits.length && pq.fixes.length) msg = "Showing results for “" + pq.fixes.join(", ") + "”. " + msg;
       if (f.loose && hits.length) msg = "No page has all of those words, so here are the closest. " + msg;
+      if (hits.length && pq.skipped) msg = "Left out “" + pq.skipped.join(", ") + "” (not used on the site). " + msg;
       status.textContent = msg;
       if (tries && !hits.length) tries.hidden = false;
       list.innerHTML = hits.map(function (h, n) {
@@ -612,7 +634,8 @@ function mbzShow(t) {
       }
       var f = find(q, 6), hits = f ? f.hits : [];
       st.textContent = !hits.length ? "Nothing found. Try a different word, such as RAM or SQL." :
-        f.pq.fixes.length ? "Showing results for “" + f.pq.fixes.join(", ") + "”." : "";
+        f.pq.fixes.length ? "Showing results for “" + f.pq.fixes.join(", ") + "”." :
+        f.pq.skipped ? "Left out “" + f.pq.skipped.join(", ") + "” (not used on the site)." : "";
       res.innerHTML = hits.map(function (h) {
         var it = h.e.it, sn = snippet(h.e, f.pq.parts, f.re), where = it.c;
         if (it.n && where.indexOf(it.n + " ") === 0) where = where.slice(it.n.length + 1);
