@@ -182,6 +182,7 @@ PR #84: `.stepcount` ("Step X of Y") gets dots via window.mbzStepMeter; code in 
 ## Interactives (assets/site.js)
 
 `data-stepper`, `data-explore`, `data-sort`, `.reveal`, `data-speed`, `data-topo`, `data-cpu`, `data-units`, `data-fsize`, `data-pixels`, `data-sound`, `data-lossy`, `data-crack`, `data-sqli`, `data-caesar`, `data-trace` (via tracer.py), `data-logic`, `data-ttfill`, `data-algo`, `data-race`, `data-flow`, `data-bug`, `data-ops`, `data-cond`, `data-cast`, `data-str`, `data-arr`, `data-sql`, `data-dice`, `data-order`, `data-xlate`, `data-justify`, `data-storlab`, `data-vmem`, `data-badd`, `data-chars`, `data-access`, `data-hear` (2026-12-06: play music at different bit depths/sample rates; plays a 40 s clip of Monkeys Spinning Monkeys (Kevin MacLeod, CC BY 4.0, credited) from assets/audio via data-src, "Play your own song" stays on the device; Crab Rave not hosted, copyright). Example page: content/subtopics/1.3.1.html.
+- 2026-12-07: 1.2.4 got `data-d2b` (denary to binary one column at a time), `data-hexsteps` (denary/hex/binary conversions step by step, nibble cards) and `data-bquiz` (quick-fire rounds of 10 random self-marking questions: binary, hex, shifts, overflow, mix; binary answers on a tap-the-bits board). Checked: every "complete the truth table" exam question already gives a table.
 
 2026-12-06: "On this page" shows sections with an activity with the Try it icon (ACTIVITY regex in build.py). Plan: add an activity to each section that has none, topic by topic in spec order (~25 sections).
 
