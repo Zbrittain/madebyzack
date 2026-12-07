@@ -1895,3 +1895,8 @@ html.presenting{overflow:hidden}
   #rv-print .rv-cqr{border-color:#000;break-inside:avoid}
   #rv-print .rv-cend{grid-template-columns:1fr 1.4fr}
 }
+/* exam builder papers in Present mode and slides: keep the mark scheme notes big enough for a projector */
+.present .rv-acc,.present .rv-rej,.present .rv-guide,.present .rv-exh{font-size:.85em}
+.present .rv-ms{padding-left:1.3em}
+.present .ms-bands{font-size:.8em}
+.pr-slide .rv-acc,.pr-slide .rv-rej,.pr-slide .rv-guide,.pr-slide .rv-exh{font-size:15pt}

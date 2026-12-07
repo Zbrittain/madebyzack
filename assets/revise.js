@@ -12,7 +12,7 @@
   (CFG.topics || []).forEach(function (t) { t.subs.forEach(function (s) { ORDER.push(s.code); SUBNAME[s.code] = s.name; }); });
   var BANK = null;
   var st = { mode: "auto", subs: [], total: 40, picked: [], view: "paper", title: "", band: "all", real: 1, lines: "full", qr: true, sit: "", step: 0 };
-  var GO_RESULT = false, TIMER = { left: 0, run: false, hidden: false, id: 0 };
+  var GO_PRESENT = false, GO_RESULT = false, TIMER = { left: 0, run: false, hidden: false, id: 0 };
   var PAPERS = { 1: "Computer systems", 2: "Computational thinking, algorithms and programming" };
   var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
   var BANDS = [["all", "Any marks"], ["1", "1 mark"], ["2", "2 marks"], ["3", "3 to 4 marks"], ["5", "5 marks or more"]];
@@ -110,6 +110,7 @@
       if (k === "x") st.qr = false;
       if (k === "v" && v === "s") { st.view = "scheme"; GO_RESULT = true; }
       if (k === "v" && v === "e") st.sit = "exam";
+      if (k === "v" && v === "p") GO_PRESENT = true;
       if (k === "c") { st.picked = unpack(v); if (!st.subs.length) st.picked.forEach(function (id) { var c = id.split("-")[0]; if (st.subs.indexOf(c) < 0) st.subs.push(c); }); }
       if (k === "u") st.subs = unmask(v);
       if (k === "k") { st.picked = unkey(v); st.subs = []; st.picked.forEach(function (id) { var c = id.split("-")[0]; if (st.subs.indexOf(c) < 0) st.subs.push(c); }); }
@@ -425,7 +426,8 @@
         '<button type="button" class="rv-btn rv-main" data-print="scheme">' + (ICO.printer || "") + "The mark scheme</button>" +
         '<button type="button" class="rv-btn" data-print="both">Both</button>') +
       (teach ? card("pen", "Present it", "Show it to the class full screen, one question at a time. Show the mark scheme when you are ready.",
-        '<button type="button" class="rv-btn rv-main" data-present>Present to the class</button>', "rv-dot") : "") +
+        '<button type="button" class="rv-btn rv-main" data-present>Present to the class</button><button type="button" class="rv-btn" data-slides>Download slides</button>' +
+        '<button type="button" class="rv-btn" data-copypres>' + (ICO.link || "") + "Present link</button>", "rv-dot") : "") +
       card("clock", "Do it on screen", "Type the answers with a calm timer, then mark them. Saved on this device only.",
         '<button type="button" class="rv-btn rv-main" data-sit="exam">Start on screen</button><button type="button" class="rv-btn" data-copysit>' + (ICO.link || "") + "Link for students</button>") +
       card("link", "Share it", "Anyone with the link gets this exact paper. Nothing is stored, so make as many as you like.",
@@ -455,7 +457,7 @@
       qs.push(d);
       groups.push((firstB >= 0 ? (i < firstB ? "Section A · " : "Section B · ") : "") + (SUBNAME[id.split("-")[0]] || ""));
     });
-    window.mbzPresenter(qs, groups, st.title || defTitle()).open(0);
+    return window.mbzPresenter(qs, groups, st.title || defTitle());
   }
   function draw(keepScroll) {
     var y = window.scrollY;
@@ -488,7 +490,14 @@
     else if (b.hasAttribute("data-back")) { st.step = Math.max(0, Math.min(st.step, steps().length - 1) - 1); draw(false); root.scrollIntoView({ block: "start" }); }
     else if (b.hasAttribute("data-next")) { if (st.subs.length) goStep(st.mode === "choose" ? "questions" : "marks"); }
     else if (b.hasAttribute("data-restart")) { st.picked = []; st.title = ""; goStep("kind"); }
-    else if (b.hasAttribute("data-present")) present();
+    else if (b.hasAttribute("data-present")) { var pp = present(); if (pp) pp.open(0); }
+    else if (b.hasAttribute("data-slides")) { var ps = present(); if (ps) ps.slides(st.picked.map(function (x, i) { return i; })); }
+    else if (b.hasAttribute("data-copypres")) {
+      var pl = linkFor("&v=p");
+      (navigator.clipboard ? navigator.clipboard.writeText(pl) : Promise.reject()).then(function () {
+        msg("Present link copied. It opens this paper ready to present. Only signed-in teachers see the Present button.");
+      }, function () { msg("Copy this link: " + pl); });
+    }
     else if (b.hasAttribute("data-lines")) { st.lines = b.getAttribute("data-lines"); draw(true); }
     else if (b.hasAttribute("data-qr")) { st.qr = !st.qr; draw(true); }
     else if (b.hasAttribute("data-sit")) {
@@ -554,6 +563,7 @@
     if (st.sit === "exam" && st.picked.length) startTimer(); else st.sit = "";
     if (st.picked.length) st.step = steps().length - 1;
     draw(false);
+    if (GO_PRESENT && st.picked.length) { var pb = root.querySelector("[data-present]"); if (pb) { pb.closest(".rv-do").scrollIntoView({ block: "center" }); pb.focus(); } }
     if (GO_RESULT) { var gr = document.getElementById("rv-result"); if (gr) gr.scrollIntoView({ block: "start" }); }
   }, function () { root.innerHTML = "<p>Sorry, the questions didn't load. Check your connection and refresh the page.</p>"; });
 })();
