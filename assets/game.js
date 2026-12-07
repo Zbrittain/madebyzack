@@ -28,13 +28,11 @@
   var GUEST_KEY = ROLE === "host" ? "mbz-host-guest" : "mbz-guest";
   function token() { return get("mbz-session") || get(GUEST_KEY); }
   function call(path, body, method) {
-    if (path === "/game/create") { body = body || {}; body.hostPass = hostPass(); }   // the server checks the host PIN too
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
     return fetch(API + path, { method: method || "POST", headers: h, body: method === "GET" ? undefined : JSON.stringify(body || {}) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         j._status = r.status;
-        if (j.error === "pin_needed" && ROLE === "host") { setPass(null); pinScreen("Please type the host PIN again."); }
         return j;
       }); });
   }
@@ -277,7 +275,7 @@
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", host_only: "Only the person who made this game can do that.", removed: "Your teacher removed you from this game.", full: "That game is full.",
-    signed_out: "Please sign in again.", teacher_only: "Can't host from here. Refresh the page and try again.",
+    signed_out: "Please sign in again.", teacher_only: "Hosting is for teachers. Use Teacher login at the top of the page.",
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
     maps_auth: "Google Maps turned down the key. Check the key's settings in Google Cloud.", maps_none: "Couldn't find enough Street View places. Try again, or pick another map.",
@@ -301,14 +299,13 @@
       // The six boxes are drawn from one real input laid over them, so typing, pasting and phones all just work.
       var boxes = ""; for (var bi = 0; bi < 6; bi++) boxes += '<span class="g-cbox"></span>';
       var pad = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 11h.01"/></svg>';
-      var board = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
       draw('<div class="g-play">' +
         (API ? '<form class="gcard g-joincard" id="joinform">' +
             '<div class="g-joinico">' + pad + "</div>" +
             '<label for="code" class="g-big">Type your game code</label>' +
             '<div class="g-code">' + boxes + '<input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg"></div>' +
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
-            '<div class="g-hostrow"><a class="gbtn g-ghost" href="/play/host/">' + board + "Teacher? Host a game</a></div></form>"
+            "</form>"
           : "") +
         '<details class="gcard g-practice"><summary>' + ICO.play + "Practise Bug Hunt on your own</summary>" +
         '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
@@ -562,34 +559,25 @@
 
     function blocked(msg, link) {
       draw('<h1>Host a game</h1><div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">' + esc(msg) + "</p>" +
-        (link ? '<a class="gbtn" href="/account/?teacher">Teacher sign-in</a>' : "") + "</div>");
+        (link ? '<a class="gbtn" href="/account/?teacher">Teacher login</a>' : "") + "</div>");
     }
     if (!API) { blocked("Live games need the sign-in server, which isn't switched on yet."); return; }
-    // No sign-in needed to host (Zack, 2026-12-06). A signed-in teacher still hosts as themselves;
-    // everyone else hosts with this browser's guest token.
+    // Hosting needs Teacher login (Zack, 2026-12-07; the server checks too). Pupils just type the code on /play/.
     function begin() {
       var saved = get("mbz-hosting");
       if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
       else pickScreen();
     }
-    function asGuest() {
-      user = { nick: "Host", role: "guest" };
-      if (get(GUEST_KEY)) { begin(); return; }
-      call("/game/guest", {}).then(function (g) {
-        if (g._status !== 200) { blocked("Can't start a game right now. Try again in a minute."); return; }
-        put(GUEST_KEY, g.token); begin();
-      }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
-    }
     // boot() runs at the very END of this host code (search "boot();"), so every value and handler set up
     // further down (topic counts, tick marks, auto start, keyboard keys) is ready before the first screen.
     // It used to run here with a return, which skipped all of that for hosts who aren't signed in.
     function boot() {
-      if (!get("mbz-session")) { asGuest(); return; }
+      var NEED = "Hosting a game is for teachers. Use Teacher login at the top of the page first.";
+      if (!get("mbz-session")) { blocked(NEED, true); return; }
       call("/me", null, "GET").then(function (r) {
         if (r._status === 200 && r.user && r.user.role === "teacher") { user = r.user; put("mbz-user", r.user); begin(); return; }
         if (r._status === 401) put("mbz-session", null);   // old sign-in that no longer works
-        if (r._status === 200) { user = r.user; put("mbz-user", r.user); }
-        asGuest();
+        blocked(NEED, true);
       }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
     }
 
@@ -1244,43 +1232,5 @@
     }, 500);
   })();
 
-  // Host PIN screen (Zack, 2026-12-06): the host page asks for an 8 digit PIN first. The PIN is checked by the
-  // game server (/game/hostpin), never in this public code. The server gives back a "host pass", kept for this
-  // tab (sessionStorage), which /game/create needs, so a reload mid-game doesn't ask again.
-  var PIN_LEN = 8;
-  function hostPass() { try { return sessionStorage.getItem("mbz-host-pass") || ""; } catch (e) { return ""; } }
-  function setPass(v) { try { v == null ? sessionStorage.removeItem("mbz-host-pass") : sessionStorage.setItem("mbz-host-pass", v); } catch (e) {} }
-  function pinOk() { return !API || !!hostPass(); }
-  function pinScreen(first) {
-    stopPolling();
-    var boxes = ""; for (var i = 0; i < PIN_LEN; i++) boxes += '<span class="g-cbox"></span>';
-    var lock = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-    draw('<div class="g-play"><form class="gcard g-joincard g-pincard" id="pinform">' +
-      '<div class="g-joinico">' + lock + "</div>" +
-      '<label for="hostpin" class="g-big">Type the host PIN</label>' +
-      '<div class="g-code">' + boxes + '<input id="hostpin" type="password" inputmode="numeric" autocomplete="off" maxlength="' + PIN_LEN + '" required aria-describedby="pinmsg"></div>' +
-      '<button class="gbtn g-joinbtn" type="submit">Continue</button><p id="pinmsg" role="status">' + esc(first || "") + '</p>' +
-      '<div class="g-hostrow"><a class="gbtn g-ghost" href="/play/">Student? Join a game</a></div></form></div>');
-    var f = document.getElementById("pinform"), inp = document.getElementById("hostpin"), cb = f.querySelectorAll(".g-cbox"), msg = document.getElementById("pinmsg");
-    function show() {
-      inp.value = inp.value.replace(/\D/g, "").slice(0, PIN_LEN);
-      [].forEach.call(cb, function (x, i) { x.textContent = i < inp.value.length ? "•" : ""; x.classList.toggle("on", i === Math.min(inp.value.length, PIN_LEN - 1) && document.activeElement === inp); });
-    }
-    inp.addEventListener("input", function () { msg.textContent = ""; show(); }); inp.addEventListener("focus", show); inp.addEventListener("blur", show);
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var btn = f.querySelector(".g-joinbtn"); btn.disabled = true; msg.textContent = "Checking...";
-      fetch(API + "/game/hostpin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: inp.value }) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); })
-        .then(function (j) {
-          btn.disabled = false;
-          if (j._status === 200) { setPass(j.pass || "ok"); host(); return; }
-          msg.textContent = j.error === "bad_pin" ? "That PIN isn't right. Try again." : "Couldn't check the PIN. Try again.";
-          inp.value = ""; show(); inp.focus();
-        }, function () { btn.disabled = false; msg.textContent = "Couldn't reach the game server. Try again."; });
-    });
-    inp.focus();
-  }
-
-  if (ROLE === "host") { if (pinOk()) host(); else pinScreen(); } else student();
+  if (ROLE === "host") host(); else student();
 })();

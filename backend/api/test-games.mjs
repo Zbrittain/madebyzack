@@ -162,12 +162,12 @@ console.log("All game API tests passed");
   console.log("Own pace games: ok");
 }
 
-// Guests: anyone can get a guest token, join and answer, and host (ANYONE_HOSTS)
+// Guests: anyone can get a guest token, join and answer, but only teachers host (ANYONE_HOSTS false)
 {
   const g = await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/guest", body: "{}", headers: {} });
   const gj = JSON.parse(g.body); assert.equal(g.statusCode, 200); assert.ok(gj.token && gj.nick);
   const gcall = async (path, body) => { const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + gj.token } }); return { status: r.statusCode, ...JSON.parse(r.body) }; };
-  assert.equal((await gcall("/game/create", { questions: Q(3) })).status, 200, "guests can host");
+  { const r = await gcall("/game/create", { questions: Q(3) }); assert.equal(r.status, 403, "guests can't host"); assert.equal(r.error, "teacher_only"); }
   const made = await call("T", "/game/create", { questions: Q(3), settings: { pace: "self", minutes: 3 } });
   assert.equal((await gcall("/game/join", { code: made.code })).status, 200);
   const gs = await call("T", "/game/state", { code: made.code }); assert.equal(gs.names.length, 1); assert.ok(gs.names[0].nick);
