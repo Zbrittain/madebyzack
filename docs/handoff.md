@@ -164,6 +164,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 ## Site navigation
 
 - One NAV list in build.py. Items: Home, Study, Revise, Play, Code Bot. NO drop-downs. Nickname not in top bar.
+- 2026-12-07: search improved (assets/site.js SYN): synonyms now work both ways ("=" first word = one way only), more student words (audio, music, photo, antivirus, latency, subprogram, int/str...), filler words (vs, difference, compare) ignored, and words not on the site are left out with a note instead of breaking the search. Test harness idea: run find() from site.js in node against _site/assets/search.json with a list of queries.
 - Header search shows best 6 matches in place. site.js adds .compact / .tiny when the header overflows.
 
 ## Standing work orders
