@@ -78,6 +78,21 @@ assert.deepEqual(unpack(st.own[0]), [sq(6, 1), sq(7, 1)]); assert.deepEqual(unpa
 st = await call("T", "/game/state", { code });
 assert.equal(st.top.length, 6); assert.ok(st.top[0].energy != null); assert.equal(st.top[0].painted, 3);
 
+// Teacher powers: earthquake and bounce (pupils can't)
+assert.equal((await call(blue, "/game/quake", { code })).error, "host_only");
+assert.equal((await call("T", "/game/quake", { code })).quake, 1);
+assert.equal((await call("T", "/game/quake", { code })).quake, 1, "one quake at a time");
+now += 5000;
+assert.equal((await call("T", "/game/quake", { code })).quake, 2);
+st = await call(blue, "/game/state", { code });
+assert.equal(st.quake, 2); assert.equal(st.me.bounce, 0);
+await call("T", "/game/bounce", { code, pid: st.others[0].pid });
+const bp = st.others[0].pid;
+const bwho = ["S0", "S1", "S2", "S3", "S4", "S5"];
+let bounced = 0;
+for (const w of bwho) { const s2 = await call(w, "/game/state", { code }); if (s2.me.bounce === 1) bounced++; }
+assert.equal(bounced, 1); void bp;
+
 // Calm mode: the first painter keeps the square
 r = await call("T", "/game/create", { mode: "paint", questions: Q, settings: { minutes: 5, calm: true } });
 const c2 = r.code;
