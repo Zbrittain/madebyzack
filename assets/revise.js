@@ -145,7 +145,8 @@
   // ---- "Like a real paper": 80 marks, 90 minutes. Paper 1 ends with a long answer; Paper 2 has Section A (50) and Section B (30) ----
   function paperCodes(n) { var c = []; (CFG.topics || []).forEach(function (t) { if (t.paper === n) t.subs.forEach(function (s) { c.push(s.code); }); }); return c; }
   function plain(h) { return String(h).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); }
-  function isB(id) { return /^2\.[123]\./.test(id) && /^(Write|Rewrite|Refine|Improve|Complete|Design|Create)\b/.test(plain(q(id).q)); }
+  // Section B: questions where students write, fix or refine code (the instruction can come after a short scenario)
+  function isB(id) { return /^2\.[123]\./.test(id) && /\b(Write|Rewrite|Refine|Improve|Design|Create)\b[^.]*\b(program|algorithm|code|function|procedure|SQL)\b/.test(plain(q(id).q)); }
   function isLong(id) { return q(id).m >= 6; }
   function secB() { return st.mode === "real" && st.real === 2; }
   function pickReal() {
