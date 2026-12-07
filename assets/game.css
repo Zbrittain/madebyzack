@@ -337,6 +337,7 @@ main.playwide{max-width:1200px}
 .game .tp-years .tp-all{border:2px solid var(--g-line);border-radius:999px;padding:4px 14px 4px 8px}
 .game .tp-all:hover,.game .tp-row:hover{background:var(--g-bg2)}
 .game .tp-body{display:flex;flex-direction:column;border-top:2px solid var(--g-line);padding:6px}
+.game .tp-row{font:inherit;width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:10px;background:transparent;color:var(--g-fg);padding:8px;min-height:44px;cursor:pointer}
 .game .tp-rname{flex:1;min-width:0}
 .game .tp-n{color:var(--g-muted);font-size:.85rem;white-space:nowrap}
 .game .tp-si{width:20px;height:20px;color:var(--g-muted)}
