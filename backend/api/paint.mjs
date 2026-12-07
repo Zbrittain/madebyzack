@@ -51,6 +51,7 @@ export function play(meta, p) {
   st.team = pos.team === 0 || pos.team === 1 ? pos.team : null;
   st.x = pos.x == null ? null : pos.x; st.y = pos.y || 0;
   st.painted = pos.count || 0;
+  st.vx = pos.vx || 0; st.vy = pos.vy || 0; st.f = pos.f || 1; st.g = pos.g === 0 ? 0 : 1;
   st.energy = Math.max(0, st.base - st.used);
   return st;
 }
@@ -141,7 +142,9 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
       if (paint[i] == null) count++;
       paint[i] = t;
     }
-    await games.setPos(code, pid, { used, x, y, team: st.team, paint, count });
+    // Speed, facing and on-the-ground, so classmates' screens can show them running and jumping smoothly
+    const clip = (v, n) => Math.max(-n, Math.min(n, Math.round(num(v)) || 0));
+    await games.setPos(code, pid, { used, x, y, team: st.team, paint, count, vx: clip(body.vx, 400), vy: clip(body.vy, 1200), f: body.f < 0 ? -1 : 1, g: body.g ? 1 : 0 });
     return { ok: true };
   }
   if (!isHost) fail(403, "host_only");
@@ -197,7 +200,7 @@ export function paintView(meta, players, { isHost, pid }) {
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     if (mine) {
       const qi = selfQi(pid, mine.st.answered, nq), q = meta.questions[qi]; out.q = { q: q.q, a: q.a, t: q.t };
-      out.others = rows.filter((r) => r !== mine && r.st.team != null).slice(0, 40).map((r) => ({ pid: r.p.sk.slice(2), look: r.p.look || null, nick: r.p.nick, team: r.st.team, x: r.st.x, y: r.st.y }));
+      out.others = rows.filter((r) => r !== mine && r.st.team != null).slice(0, 40).map((r) => ({ pid: r.p.sk.slice(2), look: r.p.look || null, nick: r.p.nick, team: r.st.team, x: r.st.x, y: r.st.y, vx: r.st.vx, vy: r.st.vy, f: r.st.f, g: r.st.g }));
     }
   }
   if (isHost) out.top = ranked;

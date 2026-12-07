@@ -154,6 +154,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
 
 ## Paint Rush
+- 2026-12-07 20:1x: Zack said other players "float about" and update slowly. Polling was the default 1.2 s. Now Paint Rush polls every 0.5 s, sends at once on start/stop/turn/jump/land (else every 0.6 s), and sends speed, facing and on-ground so other screens predict movement and draw running feet. Costs a bit more AWS per game.
 - 2026-12-07: two-team painting platformer (mode "paint"). Zack chose: side-on, squares colour as you run over them, WASD/arrows + double jump, ONE big symmetrical map (160x60 squares, 5 floors), bigger platforms, walls, camera follows each pupil. No per-pupil unlockable levels (he dropped that). Energy like Cloud Climb (start 60, walk 1 per 20 units, jump 5). Server backend/api/paint.mjs (stores each player's painted squares + time in pos.paint; last painter wins, calm mode first painter wins; teams shared out at start, late joiners to the smaller team), tests test-paint.mjs. Client assets/paint.js (map made in MAP, team colour pairs in PAIRS, each colour has a pattern). Uses the shared lobby character pick. Down/S drops through a ledge.
 
 ## Pin Point
