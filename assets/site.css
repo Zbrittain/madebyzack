@@ -1432,6 +1432,10 @@ h1{overflow-wrap:break-word}
 #main > *,[data-mist] > *{transition:filter .35s ease,opacity .35s ease}
 .misted > *{filter:blur(14px);opacity:.5;pointer-events:none}
 .misted{cursor:pointer}
+/* Pin Point pupils: Street View and the map are hidden completely while misted, and never printed */
+html.pp-hidden .pp-sv,html.pp-hidden .pp-map{visibility:hidden}
+.misted > .mist-card{filter:none;opacity:1;pointer-events:auto}
+@media print{.pp-sv,.pp-map{visibility:hidden}}
 .mist-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(420px,calc(100vw - 32px));
   background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-align:center;
   box-shadow:0 12px 40px rgba(0,0,0,.18)}

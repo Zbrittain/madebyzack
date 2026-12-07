@@ -3083,10 +3083,15 @@ var MIST_ON = false;
     try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); return !!(u && u.role === "teacher"); } catch (e) { return false; }
   }
   if (teacher()) document.documentElement.classList.add("is-teacher");
+  // Pin Point pupils: stricter (Zack, 2026-12-07). Street View is hidden completely, not just blurred, and the
+  // game also hides when the mouse leaves the game box or a screenshot key is pressed.
+  function geo() { var g = document.querySelector('#game[data-role="student"]'); return !!(g && g.getAttribute("data-g") === "geo"); }
   function show(list) {
     if (misted.length || teacher() || !on()) return;
+    if (document.fullscreenElement && list[0] === main) list = [document.fullscreenElement];   // full screen: mist the game itself
     misted = list;
     misted.forEach(function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
+    if (geo()) document.documentElement.classList.add("pp-hidden");
     if (!card) {
       card = document.createElement("div");
       card.className = "mist-card";
@@ -3096,14 +3101,20 @@ var MIST_ON = false;
         '<p>The page hides when you right-click, copy, or move off the page, so the answers are your own work.</p>' +
         '<button type="button" class="mist-go">Carry on</button>';
       card.querySelector(".mist-go").addEventListener("click", hide);
-      document.body.appendChild(card);
     }
+    card.querySelector("p:not(.mist-t)").textContent = !geo() ? "The page hides when you right-click, copy, or move off the page, so the answers are your own work."
+      : soft ? "Street View hides when your mouse leaves the game. Move back into the game to carry on."
+      : "Street View hides when you right-click, take a screenshot or leave the game, so every guess is your own.";
+    // In full screen only the game itself shows, so the card has to go inside it
+    var holder = document.fullscreenElement || document.body;
+    if (card.parentNode !== holder) holder.appendChild(card);
     card.hidden = false;
   }
   function hide() {
     if (!misted.length) return;
     misted.forEach(function (z) { z.classList.remove("misted"); z.removeAttribute("aria-hidden"); });
     misted = [];
+    document.documentElement.classList.remove("pp-hidden");
     if (card) card.hidden = true;
   }
   function inZone(t) { for (var i = 0; i < zones.length; i++) if (zones[i].contains(t)) return true; return false; }
@@ -3123,7 +3134,29 @@ var MIST_ON = false;
       if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show([main]); }
     });
   });
-  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") show([main]); });
+  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") { soft = false; show([main]); } });
+  // Screenshot shortcuts all start with one of these keys (Windows key + Shift + S, Cmd + Shift + 4 on a Mac,
+  // Ctrl + Show windows on a Chromebook, Alt + Print Screen). Pin Point doesn't use them, so any of them hides it
+  // before the screenshot is taken. A browser can't block the screenshot itself, or a phone photo of the screen.
+  document.addEventListener("keydown", function (ev) {
+    if (!geo() || teacher()) return;
+    if (ev.key === "PrintScreen" || ev.key === "Meta" || ev.key === "OS" || ev.key === "Control" || ev.key === "Alt" || ev.metaKey || ev.ctrlKey || ev.altKey) {
+      soft = false; show([main]);
+    }
+  }, true);
+  window.addEventListener("beforeprint", function () { soft = false; show([main]); });
+  // Pin Point: the mouse leaving the game box hides Street View at once, and it comes back when the mouse does
+  var gameBox = document.getElementById("game");
+  if (gameBox) {
+    gameBox.addEventListener("mouseleave", function () { if (geo() && !misted.length) { soft = true; show([main]); } });
+    // While hidden the game ignores the mouse, so watch where the mouse is instead
+    document.addEventListener("mousemove", function (ev) {
+      if (!soft || !geo()) return;
+      var r = gameBox.getBoundingClientRect();
+      if (ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) { soft = false; hide(); }
+    });
+    gameBox.addEventListener("dragstart", function (ev) { if (geo() && !teacher()) ev.preventDefault(); });
+  }
   // Leaving the page (another tab or app, a screenshot tool, Google Lens) mists the whole page until a tap.
   window.addEventListener("blur", function () { soft = false; show([main]); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { soft = false; show([main]); } });
@@ -3133,7 +3166,7 @@ var MIST_ON = false;
   document.addEventListener("mouseout", function (ev) {
     if (!ev.relatedTarget && ev.clientY <= 4 && !misted.length) { soft = true; show([main]); }
   });
-  document.addEventListener("mouseover", function () { if (soft) { soft = false; hide(); } });
+  document.addEventListener("mouseover", function (ev) { if (soft && !(geo() && gameBox && !gameBox.contains(ev.target))) { soft = false; hide(); } });
   main.addEventListener("click", function (ev) { if (misted.length) { ev.preventDefault(); ev.stopPropagation(); hide(); } }, true);
   document.addEventListener("keydown", function (ev) { if (misted.length && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
 })();
