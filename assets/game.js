@@ -604,21 +604,28 @@
         race: { name: "Race", tip: "Earn the most, no attacks" },
         adventure: { name: "Adventure", tip: "Explore a world at your own pace" }
       };
+      // One entry per game: [id, art, name, ONE short line (about 6 words), kind, tags]. Keep the line short so
+      // every card is the same size. Tags: self (own pace), both (own pace or teacher-led), led (teacher-led),
+      // teams, noq (no quiz questions). Login needed is added from NEEDS_LOGIN.
       var GAMES = [
-        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.", "battle"],
-        ["fort", window.MBZ_FORT ? window.MBZ_FORT.art() : "", "Fort Fight", "Answer to earn energy, make snowballs (or water balloons in summer) and throw them at classmates. Forts block hits. Most points wins.", "battle"],
-        ["draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.", "party"],
-        ["tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.", "race"],
-        ["climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!", "adventure"],
-        ["paint", window.MBZ_PAINT ? window.MBZ_PAINT.art() : "", "Paint Rush", "Two teams. Answer to earn energy, then run and double jump round a huge map, painting every square you touch in your team's colour. Most of the map wins.", "adventure"],
-        ["fish", window.MBZ_FISH ? window.MBZ_FISH.art() : "", "Data Fishing", "Answer to earn energy, then cast into a sea of data. Catch fish from kilobytes up to a petabyte orca, fill your bag and sell it to unlock bigger boats and deeper water.", "adventure"],
-        ["geo", window.MBZ_PIN ? window.MBZ_PIN.art() : "", "Pin Point", "No questions: everyone is dropped somewhere in the world on Google Street View and drops a pin where they think it is. Closest pin scores most.", "party"]
+        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs, earn coins, zap rivals.", "battle", ["both"]],
+        ["fort", window.MBZ_FORT ? MBZ_FORT.art() : "", "Fort Fight", "Build a fort and throw snowballs.", "battle", ["self", "teams"]],
+        ["tycoon", window.MBZ_TYCOON ? MBZ_TYCOON.art() : "", "Server Tycoon", "Earn bytes and upgrade your servers.", "race", ["self"]],
+        ["paint", window.MBZ_PAINT ? MBZ_PAINT.art() : "", "Paint Rush", "Paint the map in your team colour.", "battle", ["self", "teams"]],
+        ["climb", window.MBZ_CLIMB ? MBZ_CLIMB.art() : "", "Cloud Climb", "Jump your way up to the cloud.", "adventure", ["self"]],
+        ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
+        ["draw", window.MBZ_DRAW ? MBZ_DRAW.art() : "", "Pixel Pictures", "One draws a keyword, everyone guesses.", "party", ["led"]],
+        ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]]
       ];
+      var TI = { clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+        flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
+      var TAGS = { self: ["clock", "Own pace"], both: ["clock", "Own pace or teacher-led"], led: ["board", "Teacher-led"], teams: ["flag", "Teams"], noq: ["no", "No quiz questions"], login: ["lock", "Login needed"] };
+      var tagHTML = function (t) { var d = TAGS[t]; return '<span class="g-tag g-tag-' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + TI[d[0]] + "</svg>" + d[1] + "</span>"; };
       var card = function (g) {
-        var id = g[0], k = KINDS[g[4]];
-        var login = NEEDS_LOGIN[id] ? '<span class="g-login g-need">Login needed</span>' : '<span class="g-login">No login needed</span>';
-        return '<button type="button" class="g-game g-gamebig g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' + g[1] +
-          '<span><span class="g-kind">' + k.name + '</span><br><b class="g-big">' + g[2] + '</b><br><span class="gm">' + g[3] + "</span><br>" + login + "</span></button>"; };
+        var id = g[0], k = KINDS[g[4]], tags = g[5].concat(NEEDS_LOGIN[id] ? ["login"] : []);
+        return '<button type="button" class="g-tile g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' +
+          '<span class="g-tart">' + g[1] + '</span><span class="g-tkind">' + k.name + '</span><b class="g-tname">' + g[2] + '</b><span class="g-tline">' + g[3] + "</span>" +
+          '<span class="g-tags">' + tags.map(tagHTML).join("") + "</span></button>"; };
       var used = {}; GAMES.forEach(function (g) { used[g[4]] = 1; });
       var chips = '<button type="button" class="g-chip" data-f="" aria-pressed="true">All games</button>' +
         Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) {
@@ -627,7 +634,7 @@
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
         '<div class="g-filters" role="group" aria-label="Show games">' + chips + "</div>" +
-        '<div class="g-games g-pick">' + GAMES.map(card).join("") + "</div>" +
+        '<div class="g-tiles g-pick">' + GAMES.map(card).join("") + "</div>" +
         '<p class="gm g-small g-none" hidden>No games match. Press All games.</p>' +
         "<p class=\"gm g-small\">" + Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) { return '<span class="g-k-' + k + '"><i class="g-dot"></i><b>' + KINDS[k].name + "</b>: " + KINDS[k].tip + "</span>"; }).join(" &nbsp; ") +
         "</p><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");

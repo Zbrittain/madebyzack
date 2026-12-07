@@ -56,6 +56,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - PR #70: more pets; teacher-only items (badge "staff"); Ready-made outfits; character page "On this page" menu. John Pork pet 10,000 XP.
 - XP shown as "Brittcoins" (pixel gold B coin, MBZA.coin()). Code still says xp/coins. Character page: steps + Save until first save, then tabs + auto-save.
 - 2026-12-01: clothes/accessories have FIXED colours; only skin and hair colour pickers.
+- 2026-12-07: game lobby characters (backend/api/crew.mjs, one shared pick screen in game.js for every game) now 72: 60 people + 12 creatures (pig in a suit for Zack's "John Pork" ask, robot, alien, cat, dog, bear, panda, frog, fox, bunny, tiger, monkey). Creatures use look.head, drawn by SPEC in assets/avatar.js. Add new characters at the END of crew.mjs (numbers are stored).
 
 ## Cloud Climb
 
@@ -135,6 +136,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-06 (Zack picked idea 1): /play/ is one centred card: gamepad icon, "Type your game code", six big digit boxes (.g-cbox, drawn from one hidden input), Join game, then "Teacher? Host a game" button. Practice is a fold-out below. Teachers are no longer sent from Play to Host. Anyone can host without signing in (ANYONE_HOSTS in games.mjs). The host page uses its own guest token (mbz-host-guest), pupils mbz-guest, so a pupil tab in the same browser is a separate player. A signed-in teacher is still the same person in both tabs (play along).
 - 2026-12-07 (Zack): Fort Fight (mode "fort", PvP "battle" kind). Teacher picks the look: snow (snowballs, snow wall/ice wall/igloo, Blizzard/Thaw) or summer (water balloons, sand wall/sandcastle/beach fort, Splash time/Big wave). Right = +10 points +10 energy; wrong loses nothing; 3 in a row = free giant ball; 15 s safe after being thrown at; teams option (shared team fort); teacher buttons double rolls, halve forts, stop throwing; end awards Best aim / Strongest fort / Most right. Ideas not built yet: snowman decoy, calm mode (throw at snowmen), more seasonal looks (paint splat, leaf piles).
 - KS3: same 11 topics in Y7/Y8/Y9 (codes Yy.1-Yy.11).
+- 2026-12-07 (Zack picked "same-size tiles"): host game picker cards (.g-tile, game.js pickScreen GAMES) are all one size: art in a fixed coloured box, kind, name, ONE short line (about 6 words), tags (self / both / led / teams / noq; "Login needed" added from NEEDS_LOGIN). New games: add one GAMES line in this format. Mockups in project files screenshots/game-select/.
 
 ## Login
 
@@ -144,6 +146,9 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-06: the API went down (502 on everything) because deploy-api.yml zipped a hand-written file list that missed crew.mjs. It now zips every non-test .mjs, and a "Check the API starts" step fails the deploy if /game/guest does not answer 200.
 - 2026-12-04 (Zack, GDPR): student sign-in switched OFF with one switch, content/auth.json "student_sign_in": false (STUDENT_SIGNIN in build.py, window.MBZ_SIGNIN in JS). No Sign in button; students signed out on their device; games guest-only. Teachers still sign in at /account/?teacher (host games, Report, Present). Set true to bring it back.
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
+
+## Paint Rush
+- 2026-12-07: two-team painting platformer (mode "paint"). Zack chose: side-on, squares colour as you run over them, WASD/arrows + double jump, ONE big symmetrical map (160x60 squares, 5 floors), bigger platforms, walls, camera follows each pupil. No per-pupil unlockable levels (he dropped that). Energy like Cloud Climb (start 60, walk 1 per 20 units, jump 5). Server backend/api/paint.mjs (stores each player's painted squares + time in pos.paint; last painter wins, calm mode first painter wins; teams shared out at start, late joiners to the smaller team), tests test-paint.mjs. Client assets/paint.js (map made in MAP, team colour pairs in PAIRS, each colour has a pattern). Uses the shared lobby character pick. Down/S drops through a ledge.
 
 ## Pin Point
 

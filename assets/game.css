@@ -274,6 +274,7 @@ main.playwide{max-width:1200px}
 .game .pr-board{display:block;width:100%;border-radius:14px;border:3px solid var(--g-line);background:#dcebf7}
 .game .pr-hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
 @media (max-width:820px){.game .pr-hcols{grid-template-columns:1fr}}
+.game .pr-n{color:var(--g-fg)}
 .game .pr-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;flex:none}
 .game .pr-pairs{flex-wrap:wrap}
 .game .pr-pair{display:inline-flex;align-items:center;gap:4px}
@@ -646,3 +647,19 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 }
 @keyframes f-splat{30%{transform:scale(.9);background:#fff}100%{transform:none}}
 @keyframes f-ouch{30%{background:var(--g-bad);color:#2a0606}100%{background:var(--g-bg2)}}
+
+/* Host game picker (2026-12-07, Zack picked "same-size tiles"): every card the same size and layout.
+   Art sits in a fixed coloured box, then kind, name, one short line, tags at the bottom. */
+.game .g-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.game .g-tile{font:inherit;color:var(--g-fg);text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--g-bg2);border:2px solid var(--g-line);border-radius:16px;padding:12px;cursor:pointer}
+.game .g-tile:hover,.game .g-tile:focus-visible{border-color:var(--g-hi);box-shadow:0 0 0 2px var(--g-hi)}
+.game .g-tile[hidden]{display:none}
+.game .g-tart{display:flex;align-items:center;justify-content:center;height:130px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--gk) 22%,var(--g-bg2));margin-bottom:4px}
+.game .g-tart>*{width:78%!important;height:78%!important;max-width:none;margin:0!important}
+.game .g-tkind{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gk)}
+.game .g-tname{font-size:1.3rem;line-height:1.2}
+.game .g-tline{opacity:.85;line-height:1.4}
+.game .g-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.game .g-tag{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;padding:3px 10px 3px 7px;border-radius:999px;border:1px solid var(--g-line);background:color-mix(in srgb,var(--g-fg) 7%,transparent);white-space:nowrap}
+.game .g-tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.game .g-tag-login{border-color:var(--g-warn);color:var(--g-warn)}
