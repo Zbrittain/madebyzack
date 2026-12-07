@@ -4,10 +4,6 @@
   "py": "right()\nright()\nright()",
   "ocr": "right()\nright()\nright()"
  },
- "m2": {
-  "py": "down()\ndown()\ndown()\ndown()",
-  "ocr": "down()\ndown()\ndown()\ndown()"
- },
  "m3": {
   "py": "right()\nright()\ndown()\ndown()",
   "ocr": "right()\nright()\ndown()\ndown()"
@@ -44,10 +40,6 @@
   "py": "if not can_move(\"right\"):\n    up()\n    up()\nelse:\n    right()\n    right()",
   "ocr": "if NOT can_move(\"right\") then\n    up()\n    up()\nelse\n    right()\n    right()\nendif"
  },
- "c4": {
-  "py": "if can_move(\"up\"):\n    up()\nelse:\n    down()\nright()\nright()\nif can_move(\"down\"):\n    down()\nelse:\n    up()",
-  "ocr": "if can_move(\"up\") then\n    up()\nelse\n    down()\nendif\nright()\nright()\nif can_move(\"down\") then\n    down()\nelse\n    up()\nendif"
- },
  "c5": {
   "py": "if can_move(\"right\"):\n    right()\nelif can_move(\"down\"):\n    down()\n    right()\nelse:\n    up()\n    right()",
   "ocr": "if can_move(\"right\") then\n    right()\nelseif can_move(\"down\") then\n    down()\n    right()\nelse\n    up()\n    right()\nendif"
@@ -55,10 +47,6 @@
  "r1": {
   "py": "for i in range(9):\n    right()",
   "ocr": "for i = 1 to 9\n    right()\nnext i"
- },
- "r2": {
-  "py": "for i in range(6):\n    down()",
-  "ocr": "for i = 1 to 6\n    down()\nnext i"
  },
  "r3": {
   "py": "for i in range(5):\n    right()\n    down()",

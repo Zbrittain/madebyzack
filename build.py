@@ -530,7 +530,7 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("revise", "/revise/", "Exam builder", "pen", "Build your own exam paper, with a separate mark scheme.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: guide a data packet with arrows, Python or OCR Reference Language."))
+    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: build a program with blocks or Python to guide a data packet to the CPU."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -1157,14 +1157,14 @@ def build_games():
 def build_codebot():
     """Code Bot: solo coding puzzles at /play/code-bot/ (assets/codebot-engine.js + codebot.js).
     Levels: content/games/codebot-levels.json. Model answers (codebot-solutions.json) stay off the site;
-    backend/api/test-codebot.mjs checks every level can be solved in Python and in OCR Exam Reference Language."""
+    backend/api/test-codebot.mjs checks every level can be solved (the engine still reads OCR, but the page offers Blocks and Python only)."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
     data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
     body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Code Bot", None)], nav="codebot", head=head, main_cls="playwide",
-                                  desc="Code Bot: type Python or OCR Exam Reference Language to guide a robot through coding puzzles, from beginner to advanced."))
+                                  desc="Code Bot: build programs with blocks or type Python to guide a data packet through coding puzzles, from first steps to loops and functions."))
 
 
 def build_redirects():
