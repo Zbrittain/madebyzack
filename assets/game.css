@@ -275,6 +275,13 @@ main.playwide{max-width:1200px}
 .game .pr-hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
 @media (max-width:820px){.game .pr-hcols{grid-template-columns:1fr}}
 .game .pr-n{color:var(--g-fg)}
+.game .pr-boardwrap{position:relative}
+.game .pr-board{cursor:pointer}
+.game .pr-board.pr-shake{animation:pr-shake .12s 12}
+@keyframes pr-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+@media (prefers-reduced-motion:reduce){.game .pr-board.pr-shake{animation:none}}
+.game .pr-boing{position:absolute;transform:translate(-50%,-100%);background:#ffd166;color:#2a1e00;font-weight:800;border-radius:8px;padding:2px 8px;pointer-events:none;animation:pr-up 1.4s ease-out forwards}
+@keyframes pr-up{to{transform:translate(-50%,-260%);opacity:0}}
 .game .pr-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;flex:none}
 .game .pr-pairs{flex-wrap:wrap}
 .game .pr-pair{display:inline-flex;align-items:center;gap:4px}

@@ -16,6 +16,7 @@
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
 //   /game/paint {code, used, x, y, add} where the player is now, and the squares painted since last time
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
+//   /game/quake {code} host: earthquake        /game/bounce {code, pid} host: bounce one player
 import { selfQi } from "./games.mjs";
 
 export const START_ENERGY = 60;  // everyone starts with this much
@@ -163,6 +164,21 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
     return { ok: true };
   }
+  // Teacher powers (Zack, 2026-12-07): an earthquake shakes everyone (and can knock them off ledges),
+  // and clicking a player on the board bounces them in a random direction. Each just counts up; browsers act on a change.
+  if (path === "/game/quake") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    if (Date.now() - (meta.quakeAt || 0) < 4000) return { ok: true, quake: meta.quake || 0 };   // one at a time
+    await games.updateMeta(code, { quake: (meta.quake || 0) + 1, quakeAt: Date.now() });
+    return { ok: true, quake: (meta.quake || 0) + 1 };
+  }
+  if (path === "/game/bounce") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const who = String(body.pid || "").slice(0, 12), bounces = { ...(meta.bounces || {}) };
+    bounces[who] = (bounces[who] || 0) + 1;
+    await games.updateMeta(code, { bounces });
+    return { ok: true };
+  }
   if (path === "/game/kick") {
     const who = String(body.pid || "").slice(0, 12);
     await games.removePlayer(code, who);
@@ -185,7 +201,7 @@ export function paintView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted };
+               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0 };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.painted - a.st.painted).map(pub);
@@ -196,6 +212,7 @@ export function paintView(meta, players, { isHost, pid }) {
   }
   if (meta.phase === "live") {
     out.endsAt = meta.endsAt;
+    out.quake = meta.quake || 0;
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     if (mine) {

@@ -122,7 +122,8 @@
     var me = s.me || {}, team = me.team === 1 ? 1 : 0;
     C = { H: H, team: team, pair: pairOf(s), calm: !!s.settings.calm, base: me.base || 0, own: ownersOf(s), mine: {}, queue: [], others: {},
           me: { x: me.x != null ? me.x : (team ? MW - 6 : 6) * TS, y: me.y || 2 * TS, vx: 0, vy: 0, ground: true, spent: me.used || 0,
-                dbl: false, coyote: 0, face: team ? -1 : 1, squash: 0, dropUntil: 0 },
+                dbl: false, coyote: 0, face: team ? -1 : 1, squash: 0, dropUntil: 0, kx: 0 },
+          quake: s.quake || 0, bounce: me.bounce || 0, shakeUntil: 0,
           cx: 0, cy: 0, sending: false, sentAt: 0, sentKey: "", msg: "", msgUntil: 0, raf: 0, last: 0, time: 0, buffer: 0, dust: [],
           painted: me.painted || 0, sprite: spriteFor(me), mini: null, miniAt: 0 };
     C.cx = Math.max(0, Math.min(MW * TS - VW, C.me.x - VW / 2)); C.cy = Math.max(0, C.me.y - 120);
@@ -177,18 +178,21 @@
     p.vx = p.vx < want ? Math.min(want, p.vx + acc) : Math.max(want, p.vx - acc);
     if (want) p.face = want > 0 ? 1 : -1;
     // Sideways: walls stop you (and get painted where you touch them)
-    var x0 = p.x, nx = p.x + p.vx * dt, r0 = Math.floor(p.y / TS), r1 = Math.floor((p.y + BH - 1) / TS), y, hit = false;
+    // A push from the teacher (earthquake or bounce) slides you along for a moment, for free
+    p.kx *= Math.pow(0.15, dt); if (Math.abs(p.kx) < 5) p.kx = 0;
+    if (C.time < C.shakeUntil && p.ground && Math.random() < dt * 3) p.kx += (Math.random() - 0.5) * 260;
+    var x0 = p.x, nx = p.x + (p.vx + p.kx) * dt, r0 = Math.floor(p.y / TS), r1 = Math.floor((p.y + BH - 1) / TS), y, hit = false;
     if (nx !== p.x) {
       var dir = nx > p.x ? 1 : -1, edge = nx + dir * PW / 2, col = Math.floor(edge / TS);
       for (y = r0; y <= r1; y++) { var tt = tile(col, y); if (tt === WALL || tt === BASE) hit = true; }
       if (hit) {
         nx = dir > 0 ? col * TS - PW / 2 - 0.01 : (col + 1) * TS + PW / 2 + 0.01;
-        p.vx = 0;
+        p.vx = 0; p.kx = -p.kx * 0.4;
         for (y = r0; y <= r1; y++) paintSq(col, y);
       }
     }
     p.x = Math.max(PW / 2, Math.min(MW * TS - PW / 2, nx));
-    if (want && p.x !== x0) spend(Math.abs(p.x - x0) / WALK_COST);
+    if (want && p.x !== x0) spend(Math.min(Math.abs(p.x - x0), Math.abs(p.vx * dt)) / WALK_COST);
     if (hit && want && !C.wallSaid) { C.wallSaid = 1; say("Walls get painted when you touch them", 1600); }
     var cc = cols(p.x), c;
     // Still standing on something?
@@ -229,6 +233,24 @@
     var p = C.me, fast = p.vy < -500;
     p.vy = 0; p.ground = true; p.dbl = false; p.coyote = 0;
     if (fast) { p.squash = 1; puff(p.x, p.y, 6, "#d0d8e0"); }
+  }
+  // The teacher's earthquake: the screen shakes for 3 seconds, everyone is jolted about and knocked
+  // through the ledge they're standing on (walls and the ground still hold)
+  function quake() {
+    var p = C.me;
+    C.shakeUntil = C.time + 3;
+    say("Earthquake! Hold on!", 2200);
+    p.kx += (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 160);
+    if (p.ground) { p.dropUntil = C.time + 0.3; p.ground = false; p.vy = 260 + Math.random() * 120; }
+    puff(p.x, p.y, 10, "#c8b89a");
+  }
+  // The teacher clicked you: a big bounce in a random direction
+  function bounce() {
+    var p = C.me, dir = Math.random() < 0.5 ? -1 : 1;
+    p.kx = dir * (280 + Math.random() * 220);
+    p.vy = JV * (0.9 + Math.random() * 0.5); p.ground = false; p.dbl = false; p.squash = 0;
+    say("Boing! Your teacher bounced you!", 2000);
+    puff(p.x, p.y, 12, "#ffd166");
   }
   function dropDown() {
     if (!C || !C.me.ground) return;
@@ -316,6 +338,7 @@
     // The camera follows you, a little ahead in the way you're facing (world y goes up, the screen's goes down)
     var tx = Math.max(0, Math.min(MW * TS - vw, p.x - vw / 2 + p.face * vw * 0.08)), ty = Math.max(0, Math.min(MH * TS - vh, p.y - vh * 0.4));
     C.cx += (tx - C.cx) * Math.min(1, dt * 5); C.cy += (ty - C.cy) * Math.min(1, dt * 5);
+    if (C.time < C.shakeUntil && !calmMotion) { var amt = 7 * Math.min(1, C.shakeUntil - C.time); C.cx += (Math.random() - 0.5) * amt; C.cy += (Math.random() - 0.5) * amt; }
     var cx = C.cx, cy = C.cy, sx = function (wx) { return (wx - cx) * k; }, sy = function (wy) { return ch - (wy - cy) * k; };
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     var g = x.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, "#bfe0f5"); g.addColorStop(1, "#e9f3fb");
@@ -481,6 +504,8 @@
       say("You're on Team " + C.pair[C.team].name + ". Paint the map!", 2600);
     }
     C.H = H; H.poll.every = POLL_MS;
+    if ((s.quake || 0) > C.quake) { C.quake = s.quake; quake(); }
+    if ((me.bounce || 0) > C.bounce) { C.bounce = me.bounce; bounce(); }
     C.base = Math.max(C.base, me.base || 0);
     // The server's map: once it has a square you painted, stop holding it locally
     C.own = ownersOf(s);
@@ -551,7 +576,7 @@
   function stop() { clearInterval(stClock); if (C) { cancelAnimationFrame(C.raf); C.H.poll.every = POLL_NORMAL; } C = null; keys.l = keys.r = false; busy = false; shownN = -1; }
 
   // ---- the teacher's board: the whole map ---------------------------------------------
-  var hostKey = "", clock = null, view = "play";
+  var hostKey = "", clock = null, view = "play", quakeReady = 0;
   function boardMap(cv, s) {
     var pair = pairOf(s), own = ownersOf(s), dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth || 900;
     var sc = cw / MW, ch = Math.round(MH * sc);
@@ -567,9 +592,11 @@
     x.strokeStyle = "rgba(31,42,72,.3)"; x.setLineDash([5, 6]); x.beginPath(); x.moveTo(cw / 2, 0); x.lineTo(cw / 2, ch); x.stroke(); x.setLineDash([]);
     // Everyone, with their team colour round them and a name tag
     var k = Math.max(0.55, Math.min(1, sc / 7));
+    cv.spots = [];
     (s.top || []).forEach(function (p) {
       if (p.x == null || (p.team !== 0 && p.team !== 1)) return;
       var px = p.x / TS * sc, py = ch - p.y / TS * sc;
+      cv.spots.push({ pid: p.pid, nick: String(p.nick).split(" ")[0], x: px, y: py - 20 * k });
       x.save(); x.translate(px, py); x.scale(k, k); sprite(x, spriteFor(p), 0, 0, 1, 0, 0, false, pair[p.team].c); x.restore();
       tag(x, String(p.nick).split(" ")[0].slice(0, 8), px, py - (HH + 16) * k, "rgba(31,42,72,.8)", "#fff");
     });
@@ -593,24 +620,50 @@
     if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
     if (C) stop();
     H.poll.every = POLL_MS;
+    var pair = pairOf(s), board = H.root.querySelector("#pr-board");
+    // The page is built once; after that only the map, score, numbers and list change, so the buttons,
+    // the shake and the "Boing!" notes aren't wiped by every update
+    if (!board || hostKey === "") {
+      H.draw(H.hostTop(s) + '<div class="pr-host"><div class="spread"><p class="g-big">Answer to earn energy. Paint the map!</p><p class="joincode tabnum" id="tleft" aria-label="Time left"></p></div>' +
+        '<div id="pr-hscore"></div><div class="pr-boardwrap"><canvas id="pr-board" class="pr-board" role="img" aria-label="The whole map, with everyone on it. Click a player to bounce them."></canvas></div>' +
+        '<div class="pr-hcols"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div id="pr-stats"></div>' +
+        '<div class="gcard"><p class="g-lbl">Teacher powers</p><div class="g-row"><button type="button" class="gbtn" id="pr-quake">Earthquake</button></div>' +
+        '<p class="gm g-small" style="margin-top:8px">Earthquake shakes everyone\'s screen and knocks them off the ledge they\'re on. Click a player on the map to bounce them in a random direction.</p></div>' +
+        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
+        (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my game</button>' : "") + "</div></div>" +
+        '<div id="pr-plist"></div></div></div>');
+      board = H.root.querySelector("#pr-board");
+      var mb = H.root.querySelector("#c-me");
+      if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
+      var qb = H.root.querySelector("#pr-quake");
+      if (Date.now() < quakeReady) { qb.disabled = true; setTimeout(function () { qb.disabled = false; }, quakeReady - Date.now()); }
+      qb.onclick = function () {
+        qb.disabled = true; quakeReady = Date.now() + 5000;
+        H.call("/game/quake", { code: H.poll.code });
+        board.classList.remove("pr-shake"); void board.offsetWidth; board.classList.add("pr-shake");
+        setTimeout(function () { qb.disabled = false; }, 5000);
+      };
+      board.onclick = function (e) {
+        var r = board.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, best = null, bd = 34;
+        (board.spots || []).forEach(function (sp) { var d = Math.hypot(sp.x - mx, sp.y - my); if (d < bd) { bd = d; best = sp; } });
+        if (!best) return;
+        H.call("/game/bounce", { code: H.poll.code, pid: best.pid });
+        var n = document.createElement("span"); n.className = "pr-boing"; n.textContent = "Boing! " + best.nick;
+        n.style.left = best.x + "px"; n.style.top = best.y + "px"; board.parentNode.appendChild(n);
+        setTimeout(function () { n.remove(); }, 1400);
+      };
+      var end = H.root.querySelector("#end");
+      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
+      hostKey = "built";
+    }
     var key = [s.answered, s.players, (s.own || []).join("|"), (s.top || []).map(function (t) { return [t.pid, t.x, t.y, t.painted, t.energy, t.n].join(","); }).join()].join("|");
     if (key !== hostKey) {
       hostKey = key;
-      var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0, pair = pairOf(s), ts = s.teamSize || [0, 0];
-      H.draw(H.hostTop(s) + '<div class="pr-host"><div class="spread"><p class="g-big">Answer to earn energy. Paint the map!</p><p class="joincode tabnum" id="tleft" aria-label="Time left"></p></div>' +
-        '<div id="pr-hscore"></div><canvas id="pr-board" class="pr-board" role="img" aria-label="The whole map, with everyone on it"></canvas>' +
-        '<div class="pr-hcols"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-        '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
-        '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + ts[0] + " v " + ts[1] + '</div><div class="gm">' + H.esc(pair[0].name) + " v " + H.esc(pair[1].name) + "</div></div></div>" +
-        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
-        (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my game</button>' : "") + "</div></div>" +
-        playersHTML(s, H) + "</div></div>");
-      var n = boardMap(H.root.querySelector("#pr-board"), s);
-      H.root.querySelector("#pr-hscore").innerHTML = scoreBar(n, pair, true);
-      var mb = H.root.querySelector("#c-me");
-      if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
-      var end = H.root.querySelector("#end");
-      end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
+      var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0, ts = s.teamSize || [0, 0];
+      H.root.querySelector("#pr-stats").innerHTML = '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
+        '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + ts[0] + " v " + ts[1] + '</div><div class="gm">' + H.esc(pair[0].name) + " v " + H.esc(pair[1].name) + "</div></div></div>";
+      H.root.querySelector("#pr-plist").innerHTML = playersHTML(s, H);
+      H.root.querySelector("#pr-hscore").innerHTML = scoreBar(boardMap(board, s), pair, true);
     }
     clearInterval(clock);
     clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
