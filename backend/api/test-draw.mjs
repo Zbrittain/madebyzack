@@ -65,7 +65,7 @@ const drawer = Object.keys(states).find((k) => states[k].amDrawer);
 const guessers = Object.keys(states).filter((k) => k !== drawer);
 assert.ok(drawer); assert.equal(guessers.length, 2);
 const word = states[drawer].word; assert.ok(word && states[drawer].tip);
-guessers.forEach((g) => { assert.equal(states[g].word, undefined, "guessers can't see the word"); assert.ok(!JSON.stringify(states[g]).toLowerCase().includes(word.toLowerCase())); });
+guessers.forEach((g) => { assert.equal(states[g].word, undefined, "guessers can't see the word"); assert.ok(!JSON.stringify(states[g], (k, v) => (k === "look" || k === "nick" ? undefined : v)).toLowerCase().includes(word.toLowerCase()), "no word in the state (random names and character looks aside)"); });
 assert.equal(states[guessers[0]].mask, word.replace(/[a-z]/gi, "_"));
 const hostSt = await call("T", "/game/state", { code }); assert.equal(hostSt.word, word, "teacher can peek");
 
