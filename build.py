@@ -712,7 +712,11 @@ def code_blocks(text):
         code = html.unescape(re.sub(r"<[^>]+>", "", body)).strip("\n")
         a = dict(re.findall(r'data-(setup|inputs)="([^"]*)"', attrs))
         t = None if "data-static" in attrs else trace_code(code, html.unescape(a.get("setup", "")), [x for x in html.unescape(a.get("inputs", "")).split("|") if x] if a.get("inputs") else ())
-        nums = "".join(f'<span class="ln">{l}</span>\n' for l in body.strip("\n").split("\n"))
+        lines = body.strip("\n").split("\n")
+        # code that already carries its own line numbers (01, 02 ...) for "which line" questions: don't number it twice
+        if all(re.match(r"\s*\d{1,2}\s", l) for l in lines if l.strip()):
+            return f'<pre class="code-ex">{body.strip(chr(10))}</pre>'
+        nums = "".join(f'<span class="ln">{l}</span>\n' for l in lines)
         if not t:
             return f'<pre class="code-ex numbered">{nums}</pre>'
         data = json.dumps(t, ensure_ascii=False).replace("</", "<\\/")
@@ -829,6 +833,8 @@ def build_revise():
                 continue
             points = [m for m in q["ms"] if not m.startswith("Example:")]
             row = {"m": q["marks"], "q": rich(q["q"]), "ms": [rich(m) for m in points]}
+            if q.get("hint"):
+                row["h"] = rich(q["hint"])
             if q.get("bands"):
                 row["b"] = mark_bands(q)
             ex = [rich(m[len("Example:"):]) for m in q["ms"] if m.startswith("Example:")]
@@ -850,7 +856,7 @@ def build_revise():
                      ensure_ascii=False).replace("</", "<\\/")
     n_q = sum(len(v) for v in out.values())
     body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Build an exam</h1></div>
-<p class="lede">Make your own exam from the {n_q} questions on the topic pages: let the site pick them, or choose them yourself. Print it with a branded front page and its mark scheme, or do it on screen and mark it yourself.</p>
+<p class="lede">Tap a paper or a topic test and it is ready to print, present or do on screen. Every one is picked fresh from {n_q} questions, so no two are the same.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''

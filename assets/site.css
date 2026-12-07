@@ -1897,6 +1897,55 @@ html.presenting{overflow:hidden}
   #rv-print .rv-scheme .rv-ph{border:0;margin-bottom:8px}
   #rv-print .rv-ctiles span,#rv-print .rv-cboxes span{border-width:1.5px}
 }
+
+/* exam builder: one step at a time, result actions, Present (2026-12-07) */
+.rv-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.rv-where{font-weight:600}
+.rv-dots{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.rv-dots li{font-size:.85rem;padding:3px 12px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.rv-dots .rv-done{border-color:var(--accent);color:var(--accent)}
+.rv-dots .rv-now{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.rv-modes1{grid-template-columns:1fr}
+.rv-modes1 .rv-mode{padding:18px}
+.rv-info{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--accent-soft);font-size:.95rem}
+.rv-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
+.rv-do{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.rv-do.rv-dot{border-color:var(--gold-line);background:var(--gold-soft)}
+.rv-doh{display:flex;gap:12px;align-items:flex-start}
+.rv-do .rv-acts{margin:0;margin-top:auto}
+.rv-more{margin:4px 0 8px}
+.rv-more summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.rv-again{margin:6px 0}
+.rv-preh{margin:20px 0 8px;font-size:1.1rem}
+.rv-cend{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center;margin-top:18px}
+.rv-ctot h3{font-size:1rem;margin:0 0 4px}
+.rv-cqr{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.rv-cqr .rv-qr{width:84px;height:84px}
+.rv-cqr p{margin:0;font-size:.88rem}
+@media (max-width:600px){.rv-cend{grid-template-columns:1fr}}
+@media print{
+  #rv-print pre{white-space:pre-wrap!important;overflow:visible!important;word-break:break-word;max-width:100%}
+  #rv-print pre code{white-space:inherit}
+  #rv-print .rv-cqr{border-color:#000;break-inside:avoid}
+  #rv-print .rv-cend{grid-template-columns:1fr 1.4fr}
+}
+/* exam builder papers in Present mode and slides: keep the mark scheme notes big enough for a projector */
+.present .rv-acc,.present .rv-rej,.present .rv-guide,.present .rv-exh{font-size:.85em}
+.present .rv-ms{padding-left:1.3em}
+.present .ms-bands{font-size:.8em}
+.pr-slide .rv-acc,.pr-slide .rv-rej,.pr-slide .rv-guide,.pr-slide .rv-exh{font-size:15pt}
+/* Present mode: its own Light / Dark button (2026-12-07), same colours as the site's light and dark looks */
+.present[data-theme="dark"]{--bg:#17131f;--surface:#211b2d;--fg:#ece6f6;--muted:#a99fbd;--line:#342a47;--accent:#b892f0;--accent-ink:#1e0f38;--accent-soft:#2e2246;--chip:#2a2338;--k-exam:#f0c071;--k-exam-soft:#3a2d13;--gold:#f3cd5c;--gold-soft:#30270e;--gold-line:#a8861f;--k-quiz:#8cb6ef;--k-quiz-soft:#1c2c42;--k-flash:#4fd1c0;--k-flash-soft:#173a37;--good:#54c795;--bad:#f08a80;color-scheme:dark;background:var(--bg);color:var(--fg)}
+.present[data-theme="light"]{--bg:#f5f2f9;--surface:#ffffff;--fg:#211a2e;--muted:#5d5470;--line:#e3dcef;--accent:#6a3fb0;--accent-ink:#ffffff;--accent-soft:#ece3f8;--chip:#efeaf6;--k-exam:#9a5b00;--k-exam-soft:#fbefd6;--gold:#7a5600;--gold-soft:#fdf3d4;--gold-line:#d9ad2b;--k-quiz:#2f62a8;--k-quiz-soft:#e2ecf8;--k-flash:#0f7a72;--k-flash-soft:#dcf1ee;--good:#1a7a57;--bad:#b0372f;color-scheme:light;background:var(--bg);color:var(--fg)}
+/* exam builder start page: ready-made exams (2026-12-07, Zack chose "ready-made papers first") */
+.rv-readies{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.rv-readies.rv-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rv-ready{font:inherit;text-align:left;display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.rv-ready:hover,.rv-ready:focus-visible{border-color:var(--accent)}
+.rv-paper{padding:18px;border-color:var(--accent)}
+.rv-paper b{font-size:1.15rem}
+.rv-tag{display:inline-block;margin-top:6px;font-size:.82rem!important;font-weight:600;color:var(--accent)!important}
+.rv-own .rv-acts{margin:0}
 /* Exam tables to fill in (truth tables etc., build.py _tt_prep): a full grid like an OCR paper, empty boxes to write in */
 .tbl.tt-ex{width:auto;min-width:0;border-collapse:collapse;margin:.5em 0 .7em}
 .tbl.tt-ex th,.tbl.tt-ex td{border:1.5px solid var(--muted);text-align:center;padding:6px 14px;min-width:2.6em;vertical-align:middle}
@@ -1914,3 +1963,5 @@ html.presenting{overflow:hidden}
 .nq-box:focus{outline:3px solid var(--accent);outline-offset:1px}
 .nq-res .stepbtn{margin-left:8px}
 .nq-bar{flex-wrap:wrap}
+.pr-bar .stepbtn.pr-none{visibility:hidden}
+.pr-th{min-width:7.2em;justify-content:center}

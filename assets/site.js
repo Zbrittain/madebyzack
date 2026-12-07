@@ -3457,20 +3457,26 @@ document.addEventListener("click", function (ev) {
   var u = null;
   try { u = JSON.parse(localStorage.getItem("mbz-user") || "null"); } catch (e) {}
   if (!u || u.role !== "teacher") return;
+  // window.mbzPresenter(qs, groups, title): the same full screen view for any list of .eq style question
+  // blocks (the exam builder uses it for whole papers). Returns { open(i), slides(list) }.
+  window.mbzPresenter = presenter;
+  pageBar();
+  function pageBar() {
   var sec = document.getElementById("exam-practice");
   if (!sec) return;
-  var qs = Array.prototype.slice.call(sec.querySelectorAll(".eq"));
-  if (!qs.length) return;
+  var qs0 = Array.prototype.slice.call(sec.querySelectorAll(".eq"));
+  if (!qs0.length) return;
   var SCREEN = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>';
   var CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
   var DOWN = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
   var KEY = '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M14 9l2 2"/>';
   // the section heading each question sits under
-  var groups = qs.map(function (q) {
+  var groups0 = qs0.map(function (q) {
     var el = q.previousElementSibling;
     while (el && !el.classList.contains("eqg")) el = el.previousElementSibling;
     return el ? el.textContent : "";
   });
+  var P = presenter(qs0, groups0);
 
   var bar = document.createElement("p");
   bar.className = "tzone prbar";
@@ -3479,18 +3485,26 @@ document.addEventListener("click", function (ev) {
     '<button type="button" class="stepbtn prdl">' + mbzIcon(DOWN) + '<span>Download slides</span></button>';
   var intro = sec.querySelector(":scope > p.muted") || sec.querySelector("h2");
   intro.parentNode.insertBefore(bar, intro.nextSibling);
-  bar.querySelector(".prgo").addEventListener("click", function () { open(0); });
-  bar.querySelector(".prdl").addEventListener("click", function () { slides(qs.map(function (q, i) { return i; })); });
-  qs.forEach(function (q, i) {
+  bar.querySelector(".prgo").addEventListener("click", function () { P.open(0); });
+  bar.querySelector(".prdl").addEventListener("click", function () { P.slides(qs0.map(function (q, i) { return i; })); });
+  qs0.forEach(function (q, i) {
     var acts = q.querySelector(".eq-btns");
     if (!acts) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "prone";
     b.innerHTML = mbzIcon(SCREEN) + "<span>Present</span>";
     b.setAttribute("aria-label", "Present question " + (i + 1) + " full screen");
-    b.addEventListener("click", function () { open(i); });
+    b.addEventListener("click", function () { P.open(i); });
     acts.appendChild(b);
   });
+  }
+
+  function presenter(qs, groups, ptitle) {
+  var MOON = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  var SCREEN = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>';
+  var CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
+  var DOWN = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
 
   // The four ways to get help with a question, in the same order as on the page
   var PANELS = [
@@ -3510,6 +3524,7 @@ document.addEventListener("click", function (ev) {
     box.setAttribute("aria-label", "Exam question, full screen");
     box.innerHTML =
       '<div class="pr-top"><span class="pr-grp"></span><span class="stepcount pr-count" aria-live="polite"></span>' +
+      '<button type="button" class="stepbtn pr-th" aria-pressed="false">' + mbzIcon(MOON) + '<span>Dark</span></button>' +
       '<button type="button" class="stepbtn pr-dl">' + mbzIcon(DOWN) + '<span>Download</span></button>' +
       '<button type="button" class="stepbtn pr-x" aria-label="Close">' + mbzIcon(CLOSE) + '<span>Close</span></button></div>' +
       '<div class="pr-body"><div class="pr-head"><span class="pr-n"></span><span class="pr-m"></span></div>' +
@@ -3520,6 +3535,22 @@ document.addEventListener("click", function (ev) {
       '<button type="button" class="stepbtn main pr-next"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + '</button></div>';
     document.body.appendChild(box);
     box.querySelector(".pr-x").addEventListener("click", close);
+    // Light or dark for the projector, whatever the device uses. Remembered on this device.
+    var th = box.querySelector(".pr-th");
+    function theme(t) {
+      if (t) box.setAttribute("data-theme", t); else box.removeAttribute("data-theme");
+      var dk = t ? t === "dark" : document.documentElement.getAttribute("data-mode") === "dark";
+      th.setAttribute("aria-pressed", dk ? "true" : "false");
+      th.lastChild.textContent = dk ? "Light" : "Dark";
+      th.firstChild.outerHTML = mbzIcon(dk ? SUN : MOON);
+    }
+    var saved = null; try { saved = localStorage.getItem("mbz-present-theme"); } catch (e) {}
+    theme(saved);
+    th.addEventListener("click", function () {
+      var dk = th.getAttribute("aria-pressed") === "true", t = dk ? "light" : "dark";
+      try { localStorage.setItem("mbz-present-theme", t); } catch (e) {}
+      theme(t);
+    });
     box.querySelector(".pr-dl").addEventListener("click", function () { slides([cur]); });
     box.querySelector(".pr-prev").addEventListener("click", back);
     box.querySelector(".pr-next").addEventListener("click", fwd);
@@ -3549,7 +3580,7 @@ document.addEventListener("click", function (ev) {
   function back() { var st = bdSteps(); if (st.length && shown() > 1) bdShow(shown() - 1); else go(cur - 1); }
   function toggle(p) {
     var panel = box.querySelector("." + p.box.split(" ").join(".")), btn = box.querySelector("." + p.btn);
-    if (btn.hidden) return;
+    if (btn.hidden || btn.disabled) return;
     panel.hidden = !panel.hidden;
     btn.setAttribute("aria-pressed", panel.hidden ? "false" : "true");
     if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
@@ -3578,8 +3609,10 @@ document.addEventListener("click", function (ev) {
         if (top) top.outerHTML = '<p class="pr-bdn"></p>';
         bdShow(1);
       }
+      // Buttons never move: a help type no question has is left out, one this question lacks keeps its space
       var b = box.querySelector("." + p.btn);
-      b.hidden = !src; b.setAttribute("aria-pressed", "false");
+      b.hidden = !qs.some(function (x) { return x.querySelector(p.src); });
+      b.classList.toggle("pr-none", !src); b.disabled = !src; b.setAttribute("aria-pressed", "false");
     });
     box.querySelector(".pr-prev").disabled = i === 0;
     box.querySelector(".pr-next").disabled = i === qs.length - 1;
@@ -3592,7 +3625,7 @@ document.addEventListener("click", function (ev) {
     var out = document.getElementById("pr-print");
     if (!out) { out = document.createElement("div"); out.id = "pr-print"; document.body.appendChild(out); }
     out.innerHTML = "";
-    var title = (document.querySelector("h1") || {}).textContent || "";
+    var title = ptitle || (document.querySelector("h1") || {}).textContent || "";
     function slide(top, html) {
       var d = document.createElement("section");
       d.className = "pr-slide";
@@ -3634,8 +3667,10 @@ document.addEventListener("click", function (ev) {
     box.hidden = true;
     document.documentElement.classList.remove("presenting");
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
-    if (qs[cur]) qs[cur].scrollIntoView({ block: "center" });
+    if (qs[cur] && qs[cur].isConnected) qs[cur].scrollIntoView({ block: "center" });
     if (last && last.focus) last.focus();
+  }
+  return { open: open, slides: slides };
   }
 })();
 
