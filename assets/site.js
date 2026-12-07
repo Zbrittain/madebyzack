@@ -3648,6 +3648,264 @@ document.addEventListener("click", function (ev) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
+// ---- Binary and hex practice (1.2.4) ----
+// Shared bits: 8-bit place values, padding, hex digits, and "8 + 2 + 1" sums.
+var MBZ_PV8 = [128, 64, 32, 16, 8, 4, 2, 1];
+var MBZ_DICE = '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3"/>';
+function mbzBin(n, w) { var s = n.toString(2); while (s.length < (w || 8)) s = "0" + s; return s; }
+function mbzHx(n, w) { var s = n.toString(16).toUpperCase(); while (s.length < (w || 1)) s = "0" + s; return s; }
+function mbzParts(n, pv) { var p = (pv || MBZ_PV8).filter(function (v) { return n & v; }); return p.length ? p.join(" + ") : "0"; }
+function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+// Denary to binary, one column at a time: <div class="sim" data-d2b data-start="45"></div>
+(function () {
+  document.querySelectorAll("[data-d2b]").forEach(function (box, k) {
+    var n, left, col, bits;
+    box.innerHTML = '<div class="unitrow"><label class="spdl" for="d2b' + k + '">Number (0 to 255)</label>' +
+      '<input id="d2b' + k + '" type="number" min="0" max="255" inputmode="numeric">' +
+      '<button type="button" class="stepbtn nmrand">' + mbzIcon(MBZ_DICE) + "<span>Random</span></button></div>" +
+      '<div class="nmpv">' + MBZ_PV8.map(function (v) { return '<div class="nmcol"><span class="npv">' + v + '</span><span class="nmbit"></span></div>'; }).join("") + "</div>" +
+      '<p class="nmleft">Left to make: <b></b></p>' +
+      '<p class="trsay" aria-live="polite"></p>' +
+      '<div class="stepbar bxbar"><button type="button" class="stepbtn nmreset">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button>" +
+      '<span class="stepcount" aria-live="polite"></span>' +
+      '<button type="button" class="stepbtn main nmgo"><span>Next column</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var inp = box.querySelector("input"), go = box.querySelector(".nmgo"), say = box.querySelector(".trsay");
+    var cells = box.querySelectorAll(".nmcol"), count = box.querySelector(".stepcount");
+    function draw() {
+      cells.forEach(function (c, i) {
+        c.classList.toggle("cur", i === col);
+        c.classList.toggle("on", bits[i] === 1);
+        c.querySelector(".nmbit").textContent = bits[i] === "" ? "" : bits[i];
+      });
+      box.querySelector(".nmleft b").textContent = left;
+      count.textContent = "Step " + Math.max(1, Math.min(col + 1, 8)) + " of 8";
+    }
+    function load(x) {
+      n = Math.max(0, Math.min(255, Math.round(+x) || 0)); inp.value = n;
+      left = n; col = 0; bits = MBZ_PV8.map(function () { return ""; }); go.disabled = false;
+      say.innerHTML = "Start on the left, with the 128s. Does 128 fit into " + n + "?";
+      draw();
+    }
+    go.addEventListener("click", function () {
+      if (col > 7) return;
+      var v = MBZ_PV8[col], msg;
+      if (v <= left) { bits[col] = 1; msg = "Does " + v + " fit into " + left + "? <b>Yes.</b> Write 1. " + left + " − " + v + " = <b>" + (left - v) + "</b> left."; left -= v; }
+      else { bits[col] = 0; msg = left ? "Does " + v + " fit into " + left + "? <b>No.</b> Write 0." : "Nothing left to make, so write 0."; }
+      col++;
+      if (col > 7) {
+        go.disabled = true;
+        msg += " <b>Done!</b> " + n + " in binary is <code>" + bits.join("") + "</code>. Check it: " + mbzParts(n) + " = " + n + ".";
+      }
+      say.innerHTML = msg;
+      draw();
+    });
+    box.querySelector(".nmreset").addEventListener("click", function () { load(n); });
+    box.querySelector(".nmrand").addEventListener("click", function () { load(mbzRand(1, 255)); });
+    inp.addEventListener("change", function () { load(inp.value); });
+    load(box.getAttribute("data-start") || 45);
+    window.mbzStepMeter(count);
+  });
+})();
+
+// Hex conversions, step by step: <div class="sim" data-hexsteps data-start="182"></div>.
+// Four ways: denary to hex, hex to denary, binary to hex, hex to binary. Two cards, one per hex digit (nibble).
+(function () {
+  var MODES = [[0, "Denary to hex"], [1, "Hex to denary"], [2, "Binary to hex"], [3, "Hex to binary"]];
+  var NIB = [8, 4, 2, 1];
+  document.querySelectorAll("[data-hexsteps]").forEach(function (box, k) {
+    var id = "hxs" + k, n = +(box.getAttribute("data-start") || 182), step, steps;
+    box.innerHTML = mbzSeg(id, MODES, 0) +
+      '<div class="unitrow hxrow"><label class="spdl" for="' + id + 'i"></label><input id="' + id + 'i" type="text" autocomplete="off" spellcheck="false">' +
+      '<button type="button" class="stepbtn nmrand">' + mbzIcon(MBZ_DICE) + "<span>Random</span></button></div>" +
+      '<div class="hxcards">' + [0, 1].map(function (c) {
+        return '<div class="hxcard"><span class="hxlab"></span><b class="hxd"></b>' +
+          '<div class="hxbits">' + NIB.map(function (v) { return '<span class="npv">' + v + "</span>"; }).join("") + NIB.map(function () { return '<span class="hb"></span>'; }).join("") + "</div>" +
+          '<span class="hxv"></span></div>';
+      }).join("") + "</div>" +
+      '<p class="hxans" aria-live="polite"></p>' +
+      '<p class="trsay" aria-live="polite"></p>' +
+      '<div class="stepbar bxbar"><button type="button" class="stepbtn hxreset">' + mbzIcon(MBZ_AGAIN) + "<span>Start again</span></button>" +
+      '<span class="stepcount" aria-live="polite"></span>' +
+      '<button type="button" class="stepbtn main hxgo"><span>Next step</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+    var inp = box.querySelector("input[type=text]"), lab = box.querySelector(".hxrow label"), go = box.querySelector(".hxgo");
+    var say = box.querySelector(".trsay"), ans = box.querySelector(".hxans"), count = box.querySelector(".stepcount");
+    var cards = box.querySelectorAll(".hxcard");
+    function mode() { return mbzPick(box, id); }
+    function fmt(m) { return m === 0 ? String(n) : m === 2 ? mbzBin(n) : mbzHx(n, 2); }
+    function name(d) { return d > 9 ? d + ", which is <b>" + mbzHx(d) + "</b> in hex" : d + ", which is <b>" + d + "</b> in hex too"; }
+    function plan() {
+      var m = mode(), hi = n >> 4, lo = n & 15, H = mbzHx(hi), L = mbzHx(lo);
+      // each step: [what to say, what to show] where show lists d0 d1 (hex digit), v0 v1 (value), b0 b1 (bits), a (answer)
+      if (m === 0) return [
+        ["How many 16s fit into " + n + "? " + n + " ÷ 16 = <b>" + hi + "</b>, remainder <b>" + lo + "</b>.", "v0 v1"],
+        ["The 16s digit is " + name(hi) + ".", "v0 v1 d0"],
+        ["The remainder is the 1s digit: " + name(lo) + ".", "v0 v1 d0 d1"],
+        ["Put them together: " + n + " = <b>" + H + L + "</b> in hex.", "v0 v1 d0 d1 a"]];
+      if (m === 1) return [
+        ["The left digit, " + H + ", counts 16s. The right digit, " + L + ", counts 1s.", "d0 d1"],
+        [H + " is worth " + hi + ". In the 16s column: " + hi + " × 16 = <b>" + hi * 16 + "</b>.", "d0 d1 v0"],
+        [L + " is worth " + lo + ". In the 1s column: " + lo + " × 1 = <b>" + lo + "</b>.", "d0 d1 v0 v1"],
+        ["Add them: " + hi * 16 + " + " + lo + " = <b>" + n + "</b>.", "d0 d1 v0 v1 a"]];
+      if (m === 2) return [
+        ["Split the 8 bits into two nibbles of 4: <code>" + mbzBin(hi, 4) + "</code> and <code>" + mbzBin(lo, 4) + "</code>.", "b0 b1"],
+        ["<code>" + mbzBin(hi, 4) + "</code> = " + mbzParts(hi, NIB) + " = " + name(hi) + ".", "b0 b1 v0 d0"],
+        ["<code>" + mbzBin(lo, 4) + "</code> = " + mbzParts(lo, NIB) + " = " + name(lo) + ".", "b0 b1 v0 d0 v1 d1"],
+        ["Put them together: <b>" + H + L + "</b>.", "b0 b1 v0 d0 v1 d1 a"]];
+      return [
+        ["Do each hex digit on its own. Each one becomes a nibble of 4 bits.", "d0 d1"],
+        [H + " is " + hi + ". " + hi + " = " + mbzParts(hi, NIB) + ", so it's <code>" + mbzBin(hi, 4) + "</code>.", "d0 d1 v0 b0"],
+        [L + " is " + lo + ". " + lo + " = " + mbzParts(lo, NIB) + ", so it's <code>" + mbzBin(lo, 4) + "</code>.", "d0 d1 v0 b0 v1 b1"],
+        ["Join the two nibbles: <b><code>" + mbzBin(n) + "</code></b>.", "d0 d1 v0 b0 v1 b1 a"]];
+    }
+    function draw() {
+      var m = mode(), show = step ? steps[step - 1][1].split(" ") : (m === 1 || m === 3 ? ["d0", "d1"] : m === 2 ? ["b0", "b1"] : []);
+      var dig = [n >> 4, n & 15], binMode = m >= 2;
+      cards.forEach(function (c, i) {
+        c.querySelector(".hxlab").textContent = binMode ? (i ? "Right nibble" : "Left nibble") : (i ? "1s" : "16s");
+        c.querySelector(".hxd").textContent = show.indexOf("d" + i) >= 0 ? mbzHx(dig[i]) : "?";
+        c.querySelector(".hxd").classList.toggle("blank", show.indexOf("d" + i) < 0);
+        c.querySelector(".hxbits").hidden = !binMode;
+        var b = mbzBin(dig[i], 4), on = show.indexOf("b" + i) >= 0;
+        c.querySelectorAll(".hb").forEach(function (s, j) { s.textContent = on ? b[j] : ""; s.classList.toggle("on", on && b[j] === "1"); });
+        var v = show.indexOf("v" + i) >= 0;
+        c.querySelector(".hxv").innerHTML = !v ? "" : binMode ? "= " + dig[i] : (i ? dig[i] + " × 1 = " + dig[i] : dig[i] + " × 16 = " + dig[i] * 16);
+      });
+      ans.innerHTML = show.indexOf("a") >= 0 ? fmt(m) + " = <b>" + (m === 0 || m === 2 ? mbzHx(n, 2) : m === 1 ? n : mbzBin(n)) + "</b>" : "";
+      count.textContent = "Step " + Math.max(1, step) + " of " + steps.length;
+      go.disabled = step >= steps.length;
+    }
+    function load() {
+      var m = mode();
+      lab.textContent = ["Denary (0 to 255)", "Hex (00 to FF)", "Binary (8 bits)", "Hex (00 to FF)"][m];
+      inp.setAttribute("inputmode", m === 0 ? "numeric" : m === 2 ? "numeric" : "text");
+      inp.value = fmt(m); inp.classList.remove("bad");
+      steps = plan(); step = 0;
+      say.innerHTML = ["Turn " + n + " into hex. Press Next step.", "Turn " + mbzHx(n, 2) + " into denary. Press Next step.", "Turn " + mbzBin(n) + " into hex. Press Next step.", "Turn " + mbzHx(n, 2) + " into binary. Press Next step."][m];
+      draw();
+    }
+    go.addEventListener("click", function () { if (step < steps.length) { step++; say.innerHTML = steps[step - 1][0]; draw(); } });
+    box.querySelector(".hxreset").addEventListener("click", load);
+    box.querySelector(".nmrand").addEventListener("click", function () { n = mbzRand(10, 255); load(); });
+    box.querySelector(".seg").addEventListener("change", load);
+    inp.addEventListener("change", function () {
+      var m = mode(), t = inp.value.replace(/\s/g, ""), x = NaN;
+      if (m === 0 && /^\d{1,3}$/.test(t)) x = +t;
+      if ((m === 1 || m === 3) && /^[0-9a-f]{1,2}$/i.test(t)) x = parseInt(t, 16);
+      if (m === 2 && /^[01]{1,8}$/.test(t)) x = parseInt(t, 2);
+      if (isNaN(x) || x > 255) { inp.classList.add("bad"); say.innerHTML = "That doesn't fit. Type " + lab.textContent.toLowerCase() + "."; return; }
+      n = x; load();
+    });
+    load();
+    window.mbzStepMeter(count);
+  });
+})();
+
+// Quick-fire practice: <div class="sim" data-bquiz></div>. Rounds of 10 random questions that mark themselves.
+// Binary and hex answers use a tap-the-bits board or a short text box. Every answer shows how to work it out.
+(function () {
+  var TYPES = [[0, "Mix"], [1, "Shifts"], [2, "Overflow"]];
+  var ROUND = 10;
+  function code(s) { return "<code>" + s + "</code>"; }
+  var GEN = [
+    function () { var n = mbzRand(1, 255); return { q: "Convert " + code(mbzBin(n)) + " to denary.", kind: "num", ans: n, how: "Add the columns with a 1: " + mbzParts(n) + " = <b>" + n + "</b>." }; },
+    function () { var n = mbzRand(1, 255); return { q: "Convert <b>" + n + "</b> to 8-bit binary.", kind: "bits", ans: n, how: n + " = " + mbzParts(n) + ", so it's <b>" + code(mbzBin(n)) + "</b>." }; },
+    function () { var n = mbzRand(16, 255), h = n >> 4, l = n & 15; return { q: "Convert hex <b>" + mbzHx(n, 2) + "</b> to denary.", kind: "num", ans: n, how: mbzHx(h) + " is " + h + ", so " + h + " × 16 = " + h * 16 + ". Then add " + l + ": <b>" + n + "</b>." }; },
+    function () { var n = mbzRand(16, 255), h = n >> 4, l = n & 15; return { q: "Convert <b>" + n + "</b> to hex.", kind: "hex", ans: n, how: n + " ÷ 16 = " + h + " remainder " + l + ". " + h + " is " + mbzHx(h) + " and " + l + " is " + mbzHx(l) + ", so it's <b>" + mbzHx(n, 2) + "</b>." }; },
+    function () { var n = mbzRand(16, 255), h = n >> 4, l = n & 15; return { q: "Convert " + code(mbzBin(n)) + " to hex.", kind: "hex", ans: n, how: "Split into nibbles: " + code(mbzBin(h, 4)) + " = " + h + " = " + mbzHx(h) + ", and " + code(mbzBin(l, 4)) + " = " + l + " = " + mbzHx(l) + ". So it's <b>" + mbzHx(n, 2) + "</b>." }; },
+    function () { var n = mbzRand(16, 255), h = n >> 4, l = n & 15; return { q: "Convert hex <b>" + mbzHx(n, 2) + "</b> to 8-bit binary.", kind: "bits", ans: n, how: mbzHx(h) + " = " + h + " = " + code(mbzBin(h, 4)) + " and " + mbzHx(l) + " = " + l + " = " + code(mbzBin(l, 4)) + ". Join them: <b>" + code(mbzBin(n)) + "</b>." }; },
+    function () {
+      var p = mbzRand(1, 3), left = Math.random() < 0.5, n = mbzRand(1, 255), r = left ? (n << p) & 255 : n >> p;
+      var lost = left ? (n << p) > 255 : (n & ((1 << p) - 1)) > 0, f = Math.pow(2, p);
+      return { q: "Shift " + code(mbzBin(n)) + " <b>" + (left ? "left" : "right") + " " + p + " place" + (p > 1 ? "s" : "") + "</b>.", kind: "bits", ans: r,
+        how: "Move every bit " + p + " place" + (p > 1 ? "s" : "") + " " + (left ? "left" : "right") + " and fill the gap with 0s: <b>" + code(mbzBin(r)) + "</b>. " +
+          (left ? "That's × " + f : "That's ÷ " + f) + (lost ? ", but a 1 fell off the end and was lost, so the answer isn't exact." : ".") };
+    },
+    function () {
+      var p = mbzRand(1, 3), left = Math.random() < 0.5, f = Math.pow(2, p);
+      return { q: "A number is shifted <b>" + (left ? "left" : "right") + " " + p + " place" + (p > 1 ? "s" : "") + "</b>. What is it " + (left ? "multiplied" : "divided") + " by?", kind: "num", ans: f,
+        how: "Each place " + (left ? "doubles" : "halves") + " it. " + p + " place" + (p > 1 ? "s" : "") + ": " + (p === 1 ? "2" : Array(p + 1).join("2 × ").slice(0, -3) + " = " + f) + ". So <b>" + (left ? "× " : "÷ ") + f + "</b>." };
+    },
+    function () {
+      var a = mbzRand(20, 235), over = Math.random() < 0.5, b = over ? mbzRand(256 - a, 255) : mbzRand(1, 255 - a), s = a + b;
+      return { q: "Add " + code(mbzBin(a)) + " + " + code(mbzBin(b)) + ". Will there be an <b>overflow</b>?", kind: "yn", ans: over,
+        how: a + " + " + b + " = " + s + ". " + (over ? "That's more than 255, so it needs 9 bits: <b>yes, overflow</b>." : "That's 255 or less, so it fits in 8 bits: <b>no overflow</b>.") };
+    }
+  ];
+  var POOL = [[0, 1, 2, 3, 4, 5, 6, 7, 8], [6, 6, 7], [8]];
+  document.querySelectorAll("[data-bquiz]").forEach(function (box, k) {
+    var id = "bq" + k, q, qn, score, marked, bits;
+    box.innerHTML = mbzSeg(id, TYPES, 0) +
+      '<div class="bqtop"><span class="stepcount" aria-live="polite"></span><span class="bqscore"></span></div>' +
+      '<p class="bqq"></p><div class="bqin"></div>' +
+      '<p class="task bqfb" aria-live="polite" hidden></p>' +
+      '<div class="stepbar bxbar"><button type="button" class="stepbtn bqnew">' + mbzIcon(MBZ_AGAIN) + "<span>New round</span></button>" +
+      '<button type="button" class="stepbtn main bqgo"><span>Check</span></button></div>';
+    var qEl = box.querySelector(".bqq"), inEl = box.querySelector(".bqin"), fb = box.querySelector(".bqfb"), go = box.querySelector(".bqgo");
+    var count = box.querySelector(".stepcount"), sc = box.querySelector(".bqscore");
+    function ask() {
+      var pool = POOL[mbzPick(box, id)];
+      q = GEN[pool[Math.floor(Math.random() * pool.length)]]();
+      marked = false; fb.hidden = true; fb.className = "task bqfb";
+      qEl.innerHTML = q.q;
+      count.textContent = "Question " + qn + " of " + ROUND;
+      sc.textContent = score + " right";
+      go.querySelector("span").textContent = "Check"; go.hidden = q.kind === "yn";
+      if (q.kind === "bits") {
+        bits = [0, 0, 0, 0, 0, 0, 0, 0];
+        inEl.innerHTML = '<div class="bits">' + MBZ_PV8.map(function (v, i) {
+          return '<div class="bit"><span class="pv">' + v + '</span><button type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + v + 's column">0</button></div>';
+        }).join("") + '</div><p class="muted small">Tap the bits to make your answer.</p>';
+      } else if (q.kind === "yn") {
+        inEl.innerHTML = '<div class="bqyn"><button type="button" class="stepbtn" data-yn="1">Yes, overflow</button><button type="button" class="stepbtn" data-yn="0">No, it fits</button></div>';
+      } else {
+        inEl.innerHTML = '<div class="unitrow"><label class="spdl" for="' + id + 'a">' + (q.kind === "hex" ? "Hex" : "Answer") + '</label><input id="' + id + 'a" type="text" autocomplete="off" spellcheck="false" inputmode="' + (q.kind === "hex" ? "text" : "numeric") + '"></div>';
+        var t = inEl.querySelector("input");
+        t.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go.click(); } });
+      }
+    }
+    function mark(right) {
+      marked = true;
+      if (right) score++;
+      sc.textContent = score + " right";
+      fb.hidden = false;
+      fb.classList.add(right ? "done" : "bad");
+      fb.innerHTML = (right ? "<b>Right!</b> " : "<b>Not quite.</b> ") + q.how;
+      inEl.querySelectorAll("button,input").forEach(function (b) { b.disabled = true; });
+      go.hidden = false;
+      go.querySelector("span").textContent = qn < ROUND ? "Next question" : "See my score";
+      go.focus();
+    }
+    function start() { qn = 1; score = 0; ask(); }
+    inEl.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || marked) return;
+      if (b.hasAttribute("data-yn")) { b.classList.add("main"); mark((b.getAttribute("data-yn") === "1") === q.ans); return; }
+      var i = +b.getAttribute("data-i"); bits[i] = 1 - bits[i];
+      b.textContent = bits[i]; b.setAttribute("aria-pressed", bits[i] === 1);
+    });
+    go.addEventListener("click", function () {
+      if (qn > ROUND) { start(); return; }
+      if (marked) {
+        if (qn < ROUND) { qn++; ask(); return; }
+        qn++;
+        qEl.innerHTML = "You got <b>" + score + " out of " + ROUND + "</b>." + (score === ROUND ? " Perfect!" : score >= 7 ? " Great work!" : " Keep practising, you'll get there.");
+        inEl.innerHTML = ""; fb.hidden = true; count.textContent = "Question " + ROUND + " of " + ROUND;
+        go.querySelector("span").textContent = "Play again";
+        return;
+      }
+      if (q.kind === "bits") { mark(parseInt(bits.join(""), 2) === q.ans); return; }
+      var t = inEl.querySelector("input"), v = t.value.replace(/\s/g, "");
+      if (!v) { t.focus(); return; }
+      if (q.kind === "hex") mark(/^[0-9a-f]{1,2}$/i.test(v) && parseInt(v, 16) === q.ans);
+      else mark(/^\d+$/.test(v) && +v === q.ans);
+    });
+    box.querySelector(".bqnew").addEventListener("click", start);
+    box.querySelector(".seg").addEventListener("change", start);
+    start();
+    window.mbzStepMeter(count);
+  });
+})();
+
 // Exam truth tables (build.py _tt_prep puts data-tt="0,1,..." on the table): tap a blank box for 0 or 1, then Check.
 // Works on topic pages, in Present mode and on the exam builder screen. Printing always shows blank boxes.
 (function () {
