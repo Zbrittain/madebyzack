@@ -25,7 +25,7 @@
 //   POST /game/picktime {code, add}           host only     -> more time on the lobby's pick timer
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
-//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") and Fort Fight (mode "fort") have their own routes: see fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
+//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") Fort Fight (mode "fort") and Paint Rush (mode "paint") have their own routes: see paint.mjs, fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
@@ -33,6 +33,7 @@ import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
 import { fortRoute, cleanFortSettings } from "./fort.mjs";
 import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
+import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { randomName } from "./names.mjs";
 import { CREW } from "./crew.mjs";
@@ -182,12 +183,13 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
     const fort = body.mode === "fort";       // Fort Fight (fort.mjs)
-    const settings = fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const paint = body.mode === "paint";     // Paint Rush (paint.mjs)
+    const settings = paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     const places = geo ? cleanPlaces(body.places, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
       if (geo) item.places = places;
@@ -279,6 +281,7 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "geo") return geoRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fort") return fortRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "paint") return paintRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");

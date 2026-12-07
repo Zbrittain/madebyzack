@@ -147,6 +147,9 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-04 (Zack, GDPR): student sign-in switched OFF with one switch, content/auth.json "student_sign_in": false (STUDENT_SIGNIN in build.py, window.MBZ_SIGNIN in JS). No Sign in button; students signed out on their device; games guest-only. Teachers still sign in at /account/?teacher (host games, Report, Present). Set true to bring it back.
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
 
+## Paint Rush
+- 2026-12-07: two-team painting platformer (mode "paint"). Zack chose: side-on, squares colour as you run over them, WASD/arrows + double jump, ONE big symmetrical map (160x60 squares, 5 floors), bigger platforms, walls, camera follows each pupil. No per-pupil unlockable levels (he dropped that). Energy like Cloud Climb (start 60, walk 1 per 20 units, jump 5). Server backend/api/paint.mjs (stores each player's painted squares + time in pos.paint; last painter wins, calm mode first painter wins; teams shared out at start, late joiners to the smaller team), tests test-paint.mjs. Client assets/paint.js (map made in MAP, team colour pairs in PAIRS, each colour has a pattern). Uses the shared lobby character pick. Down/S drops through a ledge.
+
 ## Pin Point
 
 - 2026-12-06: Zack's own GeoGuessr-style game (own name and look, no quiz questions). Server backend/api/geo.mjs (tests test-geo.mjs), client assets/pinpoint.js, CSS pp-* at the end of game.css, theme "geo". Kind "party" in the host picker.
