@@ -91,7 +91,7 @@
   },
   {
    "marks": 1,
-   "q": "A computer stores a game's instructions and the player's score in the same memory.<br>Name the architecture that stores instructions and data together in this way.",
+   "q": "A computer stores a game's instructions and the player's score in the same memory.<br>State the name of the architecture that stores instructions and data together in this way.",
    "ms": [
     "Von Neumann (architecture)"
    ],
@@ -102,11 +102,11 @@
    "marks": 2,
    "q": "A designer builds a computer with two separate memories. One memory stores only instructions. The other stores only data.<br>Does this computer use Von Neumann architecture? Explain your answer.",
    "ms": [
-    "No (it does not use Von Neumann architecture)",
-    "Because Von Neumann architecture stores instructions and data together in the same memory"
+    "No…",
+    "…because Von Neumann architecture stores instructions and data together in the same memory"
    ],
    "hint": "What is the key idea of Von Neumann architecture? Does this computer follow it?",
-   "guide": "The reason mark can only be given if the answer is No.",
+   "guide": "The reason mark depends on the answer No.",
    "reject": [
     "Yes"
    ],
@@ -211,7 +211,8 @@
    ],
    "hint": "How often does the CPU use the values in its registers? How long would it wait for RAM?",
    "reject": [
-    "Because registers are bigger than RAM"
+    "Because registers are bigger than RAM",
+    "\"Because it is faster\" on its own, with no idea of what is faster than what"
    ],
    "src": "1.1.1-b1-013"
   },
@@ -246,7 +247,7 @@
   },
   {
    "marks": 1,
-   "q": "The CPU needs to save the number 42 into memory location 100.<br>Name the register that holds the address 100.",
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Identify the register that holds the address 100.",
    "ms": [
     "Memory address register / MAR"
    ],
@@ -255,7 +256,7 @@
   },
   {
    "marks": 1,
-   "q": "The CPU needs to save the number 42 into memory location 100.<br>Name the register that holds the number 42.",
+   "q": "The CPU needs to save the number 42 into memory location 100.<br>Identify the register that holds the number 42.",
    "ms": [
     "Memory data register / MDR"
    ],
@@ -391,17 +392,29 @@
   },
   {
    "marks": 6,
-   "q": "Explain how the CPU uses the fetch-execute cycle to run one instruction from a program.<br>In your answer, refer to the registers and the parts of the CPU that are used.",
+   "q": "Describe the stages of the fetch-execute cycle for one instruction.<br>In your answer, refer to the registers and the parts of the CPU that are used.",
    "ms": [
-    "Indicative content: Fetch: the address in the program counter is copied to the MAR; The instruction at that address is copied from memory into the MDR; The program counter is incremented so it points to the next instruction; Decode: the control unit works out what the instruction means; The control unit sends control signals to the other parts of the CPU; Execute: the instruction is carried out, for example the ALU does a calculation; The result may be stored in the accumulator or written back to memory; The cycle then repeats for the next instruction",
-    "Level 3 (5-6 marks): A detailed and accurate explanation of fetch, decode and execute. At least three registers or CPU parts (such as PC, MAR, MDR, control unit, ALU) are named and their roles are linked correctly to the stages. The answer is in a sensible order and uses technical terms correctly.",
-    "Level 2 (3-4 marks): A clear explanation of at least two stages, with some correct use of registers or CPU parts. There may be small gaps or errors in the order or in the detail.",
-    "Level 1 (1-2 marks): Some correct points about the cycle or the CPU, but with little detail. Stages may be named without saying what happens, or registers may be mentioned without being linked to the cycle.",
-    "Level 0 (0 marks): Nothing worthy of credit.",
+    "Fetch: the address in the program counter (PC) is copied to the MAR",
+    "The instruction at that address is fetched from memory // sent along the data bus…",
+    "…and stored in the MDR",
+    "The PC is incremented / goes up by 1 so it points to the next instruction",
+    "Decode: the control unit (CU) decodes the instruction / works out what it means",
+    "The CU sends control signals to other parts of the CPU",
+    "Execute: the instruction is carried out, e.g. the ALU does a calculation or comparison",
+    "The result is stored in the accumulator / a register // written back to memory",
+    "The cycle then repeats for the next instruction",
     "Example:<p>The cycle starts with the fetch stage. The address in the program counter is copied to the memory address register. The instruction at that address is copied from memory into the memory data register, and the program counter is increased by one so it points to the next instruction. In the decode stage, the control unit works out what the instruction means and sends control signals to the other parts of the CPU. In the execute stage, the instruction is carried out. For example, the ALU might add two numbers and the result is stored in the accumulator. The cycle then repeats for the next instruction.</p>"
    ],
    "hint": "Plan it as fetch, decode, execute. Name a register or CPU part in each stage and say what it does.",
-   "src": "1.1.1-b1-030"
+   "src": "1.1.1-b1-030",
+   "guide": "1 mark per point, max 6. Each register mark needs the register's job, not just its name.",
+   "accept": [
+    "Full names or abbreviations: program counter / PC, memory address register / MAR, memory data register / MDR, accumulator / ACC"
+   ],
+   "reject": [
+    "\"The CPU gets the instruction\" with no register or memory mentioned (not enough)",
+    "The MAR holds the instruction / the MDR holds the address (wrong way round)"
+   ]
   }
  ],
  "1.1.2": [
@@ -962,7 +975,7 @@
     "Error rate, as data with errors has to be sent again."
    ],
    "reject": [
-    "\"Internet speed\" on its own. Name the factor, e.g. bandwidth."
+    "\"Internet speed\" on its own. State the factor, e.g. bandwidth."
    ]
   },
   {
@@ -1410,13 +1423,36 @@
     "A balanced conclusion.",
     "Example:<p><b>Ethical:</b> Fewer staffed tills means some cashiers will lose their jobs or have their hours cut, and others will need retraining for new roles, such as helping customers at the machines. Is it fair to replace people just to save money? On the other hand, lower costs could mean lower prices, and shorter queues save customers time.</p><p><b>Cultural:</b> Customers have less human contact. This matters to older or lonely people, for whom a chat at the till may be their main conversation of the day. Some people find the machines hard to use, which widens the digital divide. However, many younger customers prefer to serve themselves, and it is becoming normal.</p><p><b>Environmental:</b> The machines use electricity all day, and making them uses raw materials and energy. When they are replaced they become e-waste unless they are recycled. They could offer digital receipts, which would save paper.</p><p><b>Conclusion:</b> Overall the change helps the supermarket and many customers, but it should keep some staffed tills for people who need them, retrain staff rather than make them redundant, and recycle old machines.</p>"
    ],
-   "guide": "Levels of response. Top band (7 to 8): thorough discussion of all three areas, both sides, with a conclusion. Middle band (4 to 6): good points on most areas. Bottom band (1 to 3): a few basic points.",
+   "guide": "Marked in mark bands, not 1 mark per point. Read the whole answer, pick the band that fits best, then the mark within it. The points above are ideas, not a checklist.",
    "hint": "Plan first: ethical, cultural, environmental. Think about the cashiers, older customers and the machines themselves. Give both sides, then a conclusion.",
    "accept": [
     "Legal points, e.g. the Data Protection Act if the machines collect data, can be credited as part of the discussion."
    ],
    "reject": [
-    "A list of points with no explanation stays in the bottom band, however many points there are."
+    "A list of points with no explanation stays in the low band, however many points there are.",
+    "Points about self-checkouts in general that never mention the supermarket, its staff or its customers (not applied to the scenario)."
+   ],
+   "bands": [
+    [
+     "6–8",
+     "High",
+     "Thorough knowledge and understanding. Points are applied to the scenario all the way through. Both sides are weighed up in a well-developed line of reasoning that leads to a supported conclusion."
+    ],
+    [
+     "3–5",
+     "Mid",
+     "Reasonable knowledge and understanding. Some points are applied to the scenario. There is a line of reasoning with some structure, but it may be one-sided or miss an area the question asks for."
+    ],
+    [
+     "1–2",
+     "Low",
+     "Basic knowledge, with little or no link to the scenario. Points are listed or simply asserted, with no real explanation or structure."
+    ],
+    [
+     "0",
+     "",
+     "Nothing worthy of credit."
+    ]
    ]
   }
  ],
@@ -1553,6 +1589,22 @@
    "reject": [
     "cost = 3 + hours * 2. This also charges £2 for the first 2 hours."
    ]
+  },
+  {
+   "marks": 4,
+   "q": "This program adds up the numbers from 1 to 10.<pre class=\"code-ex\">total = 0\nfor i = 1 to 10\n    total = total + i\nnext i\nprint(total)</pre>Refine the program so that the user chooses the last number, and it only adds up the <b>even</b> numbers.",
+   "ms": [
+    "Inputs the last number as an integer.",
+    "Uses the input as the end of the loop.",
+    "Only adds numbers where i MOD 2 == 0 (or uses step 2 starting at 2).",
+    "Still outputs the total.",
+    "Example:<pre class=\"code-ex\">last = int(input(\"Add up to which number?\"))\ntotal = 0\nfor i = 2 to last step 2\n    total = total + i\nnext i\nprint(total)</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Two changes: where does the loop stop, and which numbers count?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.1.2-01"
   }
  ],
  "2.1.3": [
@@ -1631,6 +1683,43 @@
    "reject": [
     "Binary search. It only works on sorted data."
    ]
+  },
+  {
+   "marks": 4,
+   "q": "An array called <b>nums</b> holds 10 numbers.<br>Write an algorithm for a linear search that asks the user for a number and outputs the position where it is first found, or <b>Not found</b>.",
+   "ms": [
+    "Inputs the number to find.",
+    "Starts at position 0 and checks each item in turn.",
+    "Stops (or records the position) when it is found, and outputs the position.",
+    "Outputs Not found if it reaches the end without finding it.",
+    "Example:<pre class=\"code-ex\">target = int(input(\"Number to find\"))\npos = 0\nfound = false\nwhile found == false AND pos &lt; 10\n    if nums[pos] == target then\n        found = true\n    else\n        pos = pos + 1\n    endif\nendwhile\nif found then\n    print(\"Found at position \" + str(pos))\nelse\n    print(\"Not found\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "A while loop with two conditions lets you stop as soon as it's found, or when you run out of items.",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.1.3-01"
+  },
+  {
+   "marks": 6,
+   "q": "Write an algorithm for a bubble sort that sorts an array called <b>ages</b>, holding 6 numbers, into ascending order.",
+   "ms": [
+    "Uses an outer loop that repeats passes (fixed number, or until no swaps are made).",
+    "Uses an inner loop that goes through the pairs of neighbouring items.",
+    "Compares each item with the next one.",
+    "Swaps them when they are in the wrong order.",
+    "Uses a temporary variable for the swap.",
+    "Inner loop stops at the second to last item so it never goes past the end of the array.",
+    "Example:<pre class=\"code-ex\">for pass = 1 to 5\n    for i = 0 to 4\n        if ages[i] &gt; ages[i + 1] then\n            temp = ages[i]\n            ages[i] = ages[i + 1]\n            ages[i + 1] = temp\n        endif\n    next i\nnext pass</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "One pass compares each pair of neighbours. How many passes might you need?",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.1.3-02",
+   "reject": [
+    "Swapping without a temporary variable (ages[i] = ages[i + 1] then ages[i + 1] = ages[i]): both end up the same."
+   ]
   }
  ],
  "2.2.1": [
@@ -1659,7 +1748,7 @@
   },
   {
    "marks": 3,
-   "q": "Name the <b>three</b> basic programming constructs.",
+   "q": "State the <b>three</b> basic programming constructs.",
    "ms": [
     "Sequence.",
     "Selection.",
@@ -2919,6 +3008,154 @@
      "b": "<p>Which error is easier to spot when you run it? (The infinite loop.)</p>"
     }
    ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a program that asks the user for two numbers and outputs the larger one. If they are the same it should output <b>Same</b>.",
+   "ms": [
+    "Inputs two numbers (cast to int/real).",
+    "Compares them with &gt; / &lt; and outputs the larger.",
+    "Outputs Same when they are equal.",
+    "Example:<pre class=\"code-ex\">a = int(input(\"Enter a number\"))\nb = int(input(\"Enter another number\"))\nif a &gt; b then\n    print(a)\nelseif b &gt; a then\n    print(b)\nelse\n    print(\"Same\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Three possible outcomes means three branches: if, elseif, else.",
+   "set": "Exam style: write the program",
+   "lvl": 1,
+   "src": "examstyle-2.2.1-01",
+   "reject": [
+    "Inputs left as strings, so \"10\" &lt; \"9\" is compared as text."
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "A cinema sells tickets for £4.50 each. Write a program that asks how many tickets are wanted, then outputs the total cost.",
+   "ms": [
+    "Inputs the number of tickets as an integer.",
+    "Multiplies by 4.50.",
+    "Outputs the total.",
+    "Example:<pre class=\"code-ex\">tickets = int(input(\"How many tickets?\"))\ncost = tickets * 4.50\nprint(\"Total: £\" + str(cost))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Input, process, output. What is the calculation in the middle?",
+   "set": "Exam style: write the program",
+   "lvl": 1,
+   "src": "examstyle-2.2.1-02"
+  },
+  {
+   "marks": 4,
+   "q": "A rocket launch program counts down.<br>Write a program that:<ul><li>asks the user for a start number</li><li>keeps asking until the number is between 1 and 60</li><li>counts down from that number to 1, outputting each number</li><li>outputs <b>Lift off</b> at the end.</li></ul>",
+   "ms": [
+    "Inputs a start number as an integer.",
+    "Uses a loop that repeats the input while the number is under 1 or over 60.",
+    "Uses a count controlled loop going down (step -1) to 1, outputting each number.",
+    "Outputs Lift off after the loop.",
+    "Example:<pre class=\"code-ex\">start = int(input(\"Start number\"))\nwhile start &lt; 1 OR start &gt; 60\n    start = int(input(\"Must be 1 to 60. Try again\"))\nendwhile\nfor i = start to 1 step -1\n    print(i)\nnext i\nprint(\"Lift off\")</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Two loops: one to check the input, then one to count down.",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.1-03",
+   "reject": [
+    "Using AND in the validation: a number can't be under 1 and over 60 at the same time, so the loop never runs."
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Sam saves the same amount of pocket money every week.<br>Write a program that asks for the amount saved each week and the target amount, then outputs how many weeks it takes to reach the target.",
+   "ms": [
+    "Inputs both amounts as real/float.",
+    "Sets a running total and a week counter to 0.",
+    "Loops while the total is less than the target, adding the weekly amount and adding 1 to the weeks.",
+    "Outputs the number of weeks.",
+    "Example:<pre class=\"code-ex\">weekly = real(input(\"Amount saved each week\"))\ntarget = real(input(\"Target amount\"))\nsaved = 0\nweeks = 0\nwhile saved &lt; target\n    saved = saved + weekly\n    weeks = weeks + 1\nendwhile\nprint(\"It takes \" + str(weeks) + \" weeks\")</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "You don't know how many weeks it will take, so which type of loop fits?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.1-04",
+   "accept": [
+    "Working it out with a calculation, e.g. rounding target / weekly up, if it is correct."
+   ]
+  },
+  {
+   "marks": 5,
+   "q": "Write a program that outputs the numbers from 1 to 50, but:<ul><li>for multiples of 3 it outputs <b>Fizz</b> instead of the number</li><li>for multiples of 5 it outputs <b>Buzz</b></li><li>for multiples of both 3 and 5 it outputs <b>FizzBuzz</b>.</li></ul>",
+   "ms": [
+    "Uses a loop from 1 to 50.",
+    "Uses MOD to test for multiples.",
+    "Tests for multiples of both 3 and 5 (or 15) first.",
+    "Outputs Fizz and Buzz in the right places.",
+    "Otherwise outputs the number itself.",
+    "Example:<pre class=\"code-ex\">for n = 1 to 50\n    if n MOD 15 == 0 then\n        print(\"FizzBuzz\")\n    elseif n MOD 3 == 0 then\n        print(\"Fizz\")\n    elseif n MOD 5 == 0 then\n        print(\"Buzz\")\n    else\n        print(n)\n    endif\nnext n</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "MOD gives the remainder. What is the remainder when a number is a multiple of 3?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.1-05",
+   "reject": [
+    "Testing MOD 3 first, so 15 outputs Fizz instead of FizzBuzz (loses the third mark)."
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A times tables quiz asks 5 questions.<br>Write a program that:<ul><li>picks two random whole numbers from 1 to 12 for each question</li><li>asks the user for the answer</li><li>outputs <b>Correct</b> or <b>Wrong</b> after each answer</li><li>counts the correct answers</li><li>outputs the score at the end, and <b>Well done</b> if they got 4 or more.</li></ul>",
+   "ms": [
+    "Uses a loop that runs 5 times.",
+    "Generates two random numbers from 1 to 12 inside the loop.",
+    "Inputs the answer as an integer.",
+    "Compares the answer with a * b and outputs Correct or Wrong.",
+    "Adds 1 to a score (set to 0 before the loop) when correct.",
+    "After the loop, outputs the score and Well done if score &gt;= 4.",
+    "Example:<pre class=\"code-ex\">score = 0\nfor q = 1 to 5\n    a = random(1, 12)\n    b = random(1, 12)\n    answer = int(input(str(a) + \" x \" + str(b) + \" = \"))\n    if answer == a * b then\n        print(\"Correct\")\n        score = score + 1\n    else\n        print(\"Wrong\")\n    endif\nnext q\nprint(\"You scored \" + str(score) + \" out of 5\")\nif score &gt;= 4 then\n    print(\"Well done\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Plan what happens once (one question), then put it inside a loop that runs 5 times.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.1-06",
+   "reject": [
+    "Setting score = 0 inside the loop, so it resets every question."
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A snack bar sells: crisps £1, drink £1.50, sandwich £3.<br>Write a program that:<ul><li>keeps asking the user for an item until they enter <b>X</b></li><li>adds the price of each item to a total</li><li>outputs <b>Not on the menu</b> for anything else</li><li>takes £1 off if the total is more than £10</li><li>outputs the total to pay.</li></ul>",
+   "ms": [
+    "Uses a condition controlled loop that stops when the input is X.",
+    "Sets the total to 0 before the loop.",
+    "Uses selection to add the right price for each of the three items.",
+    "Outputs Not on the menu for any other input (but not for X).",
+    "After the loop, takes 1 off when total &gt; 10.",
+    "Outputs the total.",
+    "Example:<pre class=\"code-ex\">total = 0\nitem = input(\"Item (X to finish)\")\nwhile item != \"X\"\n    switch item:\n        case \"crisps\":\n            total = total + 1\n        case \"drink\":\n            total = total + 1.50\n        case \"sandwich\":\n            total = total + 3\n        default:\n            print(\"Not on the menu\")\n    endswitch\n    item = input(\"Item (X to finish)\")\nendwhile\nif total &gt; 10 then\n    total = total - 1\nendif\nprint(\"Total to pay: £\" + str(total))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "The input happens before the loop and again at the end of the loop, so X is never treated as an item.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.1-07"
+  },
+  {
+   "marks": 6,
+   "q": "Write a program for one round of rock, paper, scissors against the computer.<br>The program should:<ul><li>ask the player for rock, paper or scissors</li><li>make the computer pick one at random</li><li>output the computer's choice</li><li>output <b>Draw</b>, <b>You win</b> or <b>Computer wins</b>.<br>(Rock beats scissors, scissors beats paper, paper beats rock.)</li></ul>",
+   "ms": [
+    "Inputs the player's choice.",
+    "Generates a random number (e.g. 1 to 3).",
+    "Turns the number into rock, paper or scissors.",
+    "Outputs the computer's choice.",
+    "Checks for a draw.",
+    "Checks all three winning cases for the player, else Computer wins.",
+    "Example:<pre class=\"code-ex\">player = input(\"rock, paper or scissors?\")\nn = random(1, 3)\nif n == 1 then\n    computer = \"rock\"\nelseif n == 2 then\n    computer = \"paper\"\nelse\n    computer = \"scissors\"\nendif\nprint(\"Computer chose \" + computer)\nif player == computer then\n    print(\"Draw\")\nelseif (player == \"rock\" AND computer == \"scissors\") OR (player == \"scissors\" AND computer == \"paper\") OR (player == \"paper\" AND computer == \"rock\") then\n    print(\"You win\")\nelse\n    print(\"Computer wins\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Break it down: pick, show, then decide. How many ways can the player win?",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.1-08"
   }
  ],
  "2.2.2": [
@@ -2960,6 +3197,93 @@
    "hint": "You can't join an integer to a string with +. What do you need to do to points first?",
    "accept": [
     "<span class=\"mono\">print(\"You scored\", points, \"points\")</span> in Python, which needs no cast."
+   ]
+  },
+  {
+   "marks": 3,
+   "q": "Write a program that asks for a person's first name and surname, then outputs their initials, for example <b>JS</b> for John Smith.",
+   "ms": [
+    "Inputs both names.",
+    "Takes the first character of each name (e.g. .left(1) / .substring(0, 1) / name[0]).",
+    "Joins them (concatenation) and outputs them.",
+    "Example:<pre class=\"code-ex\">first = input(\"First name\")\nlast = input(\"Surname\")\ninitials = first.left(1) + last.left(1)\nprint(initials.upper)</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Which string method gives you just the first letter?",
+   "set": "Exam style: write the program",
+   "lvl": 1,
+   "src": "examstyle-2.2.2-01"
+  },
+  {
+   "marks": 4,
+   "q": "A school makes usernames from the first 3 letters of a pupil's first name, the first 3 letters of their surname and the year they joined. All letters are lower case, for example <b>joh</b><b>smi</b><b>2025</b>.<br>Write a program that asks for the three pieces of data and outputs the username.",
+   "ms": [
+    "Inputs first name, surname and year.",
+    "Takes the first 3 characters of each name.",
+    "Converts the letters to lower case.",
+    "Joins all three parts (casting the year to a string if it was input as a number) and outputs the username.",
+    "Example:<pre class=\"code-ex\">first = input(\"First name\")\nlast = input(\"Surname\")\nyear = input(\"Year joined\")\nusername = first.left(3).lower + last.left(3).lower + year\nprint(username)</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Plan it as three pieces glued together. What do you need to do to each piece first?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.2-02"
+  },
+  {
+   "marks": 4,
+   "q": "A password must be between 8 and 16 characters long.<br>Write a program that asks for a password and outputs <b>Too short</b>, <b>Too long</b> or <b>Valid</b>.",
+   "ms": [
+    "Inputs the password.",
+    "Uses .length to find how many characters it has.",
+    "Outputs Too short when the length is under 8 and Too long when it is over 16.",
+    "Outputs Valid otherwise (8 and 16 themselves are valid).",
+    "Example:<pre class=\"code-ex\">password = input(\"Enter a password\")\nif password.length &lt; 8 then\n    print(\"Too short\")\nelseif password.length &gt; 16 then\n    print(\"Too long\")\nelse\n    print(\"Valid\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "What are the boundary values here? Is a password of exactly 8 characters allowed?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.2-03",
+   "reject": [
+    "Using &lt;= 8, which rejects an 8 character password."
+   ]
+  },
+  {
+   "marks": 5,
+   "q": "Write a program that asks the user for a sentence, then counts and outputs how many times the letter <b>e</b> appears in it (upper or lower case).",
+   "ms": [
+    "Inputs the sentence.",
+    "Sets a counter to 0.",
+    "Loops through every character using the length of the sentence.",
+    "Checks each character against e (after converting to lower case, or checks e and E).",
+    "Adds 1 to the counter for each match and outputs it after the loop.",
+    "Example:<pre class=\"code-ex\">sentence = input(\"Enter a sentence\")\ncount = 0\nfor i = 0 to sentence.length - 1\n    if sentence.substring(i, 1).lower == \"e\" then\n        count = count + 1\n    endif\nnext i\nprint(\"There are \" + str(count) + \" e's\")</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "You need to look at one character at a time. Which loop lets you go through every position?",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.2-04"
+  },
+  {
+   "marks": 5,
+   "q": "A palindrome reads the same forwards and backwards, like <b>level</b>.<br>Write a program that asks for a word and outputs whether it is a palindrome.",
+   "ms": [
+    "Inputs the word.",
+    "Sets up an empty string for the reversed word.",
+    "Loops through the word (forwards or backwards) building the reversed word.",
+    "Compares the reversed word with the original.",
+    "Outputs a suitable message for both outcomes.",
+    "Example:<pre class=\"code-ex\">word = input(\"Enter a word\").lower\nreversed = \"\"\nfor i = word.length - 1 to 0 step -1\n    reversed = reversed + word.substring(i, 1)\nnext i\nif reversed == word then\n    print(\"Palindrome\")\nelse\n    print(\"Not a palindrome\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Build the word backwards, one letter at a time, then compare.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.2-05",
+   "accept": [
+    "Comparing the first and last letters moving inwards, if it is correct."
    ]
   }
  ],
@@ -3466,6 +3790,171 @@
      "b": "<p>Doubles (two players roll the same) score a bonus 5.</p>"
     }
    ]
+  },
+  {
+   "marks": 3,
+   "q": "A table called <b>Pupils</b> has the fields <b>firstName</b>, <b>surname</b>, <b>form</b> and <b>year</b>.<br>Write an SQL statement to show the first name and surname of every pupil in year 11.",
+   "ms": [
+    "SELECT firstName, surname",
+    "FROM Pupils",
+    "WHERE year = 11",
+    "Example:<pre class=\"code-ex\">SELECT firstName, surname\nFROM Pupils\nWHERE year = 11</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "SQL needs three parts here: which fields, which table, which records.",
+   "set": "Exam style: write the program",
+   "lvl": 1,
+   "src": "examstyle-2.2.3-01",
+   "reject": [
+    "SELECT * (it asks for two fields only, so loses the first mark)."
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "An array called <b>names</b> holds the names of 5 pupils.<br>Write a program that asks the user for a name and outputs <b>Found</b> if it is in the array, or <b>Not found</b> if it is not.",
+   "ms": [
+    "Inputs the name to look for.",
+    "Loops through every position of the array.",
+    "Compares each item with the name and records/outputs when it matches.",
+    "Outputs Not found only after checking every item.",
+    "Example:<pre class=\"code-ex\">target = input(\"Name to find\")\nfound = false\nfor i = 0 to 4\n    if names[i] == target then\n        found = true\n    endif\nnext i\nif found then\n    print(\"Found\")\nelse\n    print(\"Not found\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Use a flag (true or false) so you only say Not found after looking at every name.",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.3-02",
+   "reject": [
+    "Outputting Not found inside the loop every time an item doesn't match."
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Write a function called <b>average</b> that takes three numbers as parameters and returns their mean. Then write code that uses the function with 4, 8 and 9 and outputs the result.",
+   "ms": [
+    "Defines a function called average with three parameters.",
+    "Adds the three numbers and divides by 3.",
+    "Returns the result.",
+    "Calls the function with 4, 8 and 9 and outputs what it returns.",
+    "Example:<pre class=\"code-ex\">function average(a, b, c)\n    return (a + b + c) / 3\nendfunction\n\nprint(average(4, 8, 9))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "A function hands a value back with return. Watch the brackets in your calculation.",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.3-03",
+   "reject": [
+    "a + b + c / 3 without brackets: only c is divided."
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Write a procedure called <b>greet</b> that takes a name and a number as parameters. It outputs <b>Hello</b> followed by the name, that number of times. Then call it to greet Ali 3 times.",
+   "ms": [
+    "Defines a procedure called greet with two parameters.",
+    "Uses a count controlled loop that runs the given number of times.",
+    "Outputs Hello and the name inside the loop.",
+    "Calls the procedure with Ali and 3.",
+    "Example:<pre class=\"code-ex\">procedure greet(name, times)\n    for i = 1 to times\n        print(\"Hello \" + name)\n    next i\nendprocedure\n\ngreet(\"Ali\", 3)</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "A procedure doesn't return anything. It just does a job when it is called.",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.3-04"
+  },
+  {
+   "marks": 6,
+   "q": "An array called <b>temps</b> holds the midday temperature for each of the 7 days in a week.<br>Write a program that outputs the highest temperature, the lowest temperature and the mean temperature for the week.",
+   "ms": [
+    "Sets highest and lowest to the first item (or suitable starting values).",
+    "Sets a running total to 0.",
+    "Loops through all 7 items.",
+    "Updates highest when an item is bigger, and lowest when an item is smaller.",
+    "Adds each item to the total.",
+    "After the loop, outputs highest, lowest and total / 7.",
+    "Example:<pre class=\"code-ex\">highest = temps[0]\nlowest = temps[0]\ntotal = 0\nfor i = 0 to 6\n    if temps[i] &gt; highest then\n        highest = temps[i]\n    endif\n    if temps[i] &lt; lowest then\n        lowest = temps[i]\n    endif\n    total = total + temps[i]\nnext i\nprint(\"Highest: \" + str(highest))\nprint(\"Lowest: \" + str(lowest))\nprint(\"Mean: \" + str(total / 7))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Start by guessing that the first day is both the highest and the lowest, then check the others.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.3-05",
+   "reject": [
+    "Starting highest at 0: if every temperature is below 0 the answer is wrong."
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A text file called <b>scores.txt</b> holds one game score on each line.<br>Write a program that reads every score in the file and outputs the highest score and how many scores there are.",
+   "ms": [
+    "Opens scores.txt for reading.",
+    "Loops until the end of the file.",
+    "Reads a line and casts it to an integer.",
+    "Keeps track of the highest score.",
+    "Counts the scores.",
+    "Closes the file and outputs the highest score and the count.",
+    "Example:<pre class=\"code-ex\">file = openRead(\"scores.txt\")\nhighest = 0\ncount = 0\nwhile NOT file.endOfFile()\n    score = int(file.readLine())\n    count = count + 1\n    if score &gt; highest then\n        highest = score\n    endif\nendwhile\nfile.close()\nprint(\"Highest: \" + str(highest))\nprint(\"Number of scores: \" + str(count))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "You don't know how many lines there are. What can you check on each pass of the loop?",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.3-06"
+  },
+  {
+   "marks": 4,
+   "q": "Write a program that asks the user for 3 names and writes each one on a new line of a text file called <b>names.txt</b>.",
+   "ms": [
+    "Opens names.txt for writing.",
+    "Uses a loop that runs 3 times.",
+    "Inputs a name and writes it to the file inside the loop.",
+    "Closes the file after the loop.",
+    "Example:<pre class=\"code-ex\">file = openWrite(\"names.txt\")\nfor i = 1 to 3\n    name = input(\"Enter a name\")\n    file.writeLine(name)\nnext i\nfile.close()</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Open, write, close. Which part goes inside the loop?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.2.3-07",
+   "reject": [
+    "Opening the file inside the loop, so each name overwrites the last."
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A program rolls a dice 100 times and counts how often each number comes up.<br>Write a program that:<ul><li>uses an array of 6 counters, all starting at 0</li><li>rolls a dice (a random number from 1 to 6) 100 times</li><li>adds 1 to the right counter after each roll</li><li>outputs how many times each number came up.</li></ul>",
+   "ms": [
+    "Declares an array of 6 items.",
+    "Sets every counter to 0.",
+    "Uses a loop that runs 100 times.",
+    "Generates a random number from 1 to 6 inside the loop.",
+    "Adds 1 to the matching counter (e.g. counts[roll - 1]).",
+    "Uses a loop to output each number with its count.",
+    "Example:<pre class=\"code-ex\">array counts[6]\nfor i = 0 to 5\n    counts[i] = 0\nnext i\nfor r = 1 to 100\n    roll = random(1, 6)\n    counts[roll - 1] = counts[roll - 1] + 1\nnext r\nfor i = 0 to 5\n    print(str(i + 1) + \": \" + str(counts[i]))\nnext i</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "The dice number can pick which box of the array to add 1 to. Remember arrays start at 0.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.3-08"
+  },
+  {
+   "marks": 5,
+   "q": "Prices in a shop do not include VAT, which adds 20%.<br>Write a function called <b>addVAT</b> that takes a price and returns the price with VAT added. Then write a program that asks for the price of 3 items, uses the function on each, and outputs the total including VAT.",
+   "ms": [
+    "Defines a function addVAT with one parameter.",
+    "Returns price * 1.2 (or price + price * 0.2).",
+    "Uses a loop that runs 3 times, inputting each price as a real.",
+    "Calls addVAT on each price and adds it to a running total.",
+    "Outputs the total.",
+    "Example:<pre class=\"code-ex\">function addVAT(price)\n    return price * 1.2\nendfunction\n\ntotal = 0\nfor i = 1 to 3\n    price = real(input(\"Price of item\"))\n    total = total + addVAT(price)\nnext i\nprint(\"Total with VAT: £\" + str(total))</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Write the function first. Then the main program just calls it each time round the loop.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.2.3-09"
   }
  ],
  "2.3.1": [
@@ -3530,6 +4019,66 @@
    ],
    "reject": [
     "<span class=\"mono\">if password.length &lt; 8</span> on its own. It only asks again once, not until it is long enough."
+   ]
+  },
+  {
+   "marks": 5,
+   "q": "A sign-up form asks for an email address. It is accepted only if it:<ul><li>contains an @ symbol</li><li>contains a full stop</li><li>is more than 5 characters long.</li></ul>Write a program that keeps asking for an email address until it is valid, then outputs <b>Accepted</b>.",
+   "ms": [
+    "Inputs the email address.",
+    "Checks for @ and for a full stop (e.g. by looping through it, or with a contains / in check).",
+    "Checks the length is more than 5.",
+    "Repeats the input while any check fails.",
+    "Outputs Accepted once it is valid.",
+    "Example:<pre class=\"code-ex\">function valid(email)\n    hasAt = false\n    hasDot = false\n    for i = 0 to email.length - 1\n        if email.substring(i, 1) == \"@\" then\n            hasAt = true\n        endif\n        if email.substring(i, 1) == \".\" then\n            hasDot = true\n        endif\n    next i\n    return hasAt AND hasDot AND email.length &gt; 5\nendfunction\n\nemail = input(\"Email address\")\nwhile NOT valid(email)\n    email = input(\"Not valid. Try again\")\nendwhile\nprint(\"Accepted\")</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Write the three checks as one true or false test, then loop while it is false.",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.3.1-01",
+   "accept": [
+    "Python's in operator, e.g. \"@\" in email."
+   ]
+  },
+  {
+   "marks": 6,
+   "q": "A menu shows four options: 1 New game, 2 Load game, 3 Settings, 4 Quit.<br>Write a program that:<ul><li>shows the menu and asks for a choice</li><li>rejects anything that is not 1, 2, 3 or 4 and asks again</li><li>outputs the name of the chosen option</li><li>keeps showing the menu until the user chooses 4.</li></ul>",
+   "ms": [
+    "Outputs the four menu options.",
+    "Inputs a choice.",
+    "Validates the choice, repeating the input while it is not 1 to 4.",
+    "Uses selection (if or switch) to output the chosen option.",
+    "Uses a loop so the menu repeats.",
+    "The loop stops when the choice is 4.",
+    "Example:<pre class=\"code-ex\">choice = \"\"\nwhile choice != \"4\"\n    print(\"1 New game\")\n    print(\"2 Load game\")\n    print(\"3 Settings\")\n    print(\"4 Quit\")\n    choice = input(\"Choose 1 to 4\")\n    while choice != \"1\" AND choice != \"2\" AND choice != \"3\" AND choice != \"4\"\n        choice = input(\"Please choose 1, 2, 3 or 4\")\n    endwhile\n    switch choice:\n        case \"1\":\n            print(\"New game\")\n        case \"2\":\n            print(\"Load game\")\n        case \"3\":\n            print(\"Settings\")\n        case \"4\":\n            print(\"Goodbye\")\n    endswitch\nendwhile</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "Two loops again: an outer one for the menu, and an inner one that checks the input.",
+   "set": "Exam style: write the program",
+   "lvl": 3,
+   "src": "examstyle-2.3.1-02",
+   "reject": [
+    "Casting the choice with int() before validating it: a letter would crash the program."
+   ]
+  },
+  {
+   "marks": 4,
+   "q": "Write a function called <b>validMark</b> that takes a test mark and returns <b>true</b> if it is between 0 and 100 (inclusive), or <b>false</b> otherwise. Then write code that asks for a mark and outputs <b>Valid</b> or <b>Invalid</b> using the function.",
+   "ms": [
+    "Defines a function with one parameter.",
+    "Uses a range check: mark &gt;= 0 AND mark &lt;= 100.",
+    "Returns true or false.",
+    "Inputs a mark, calls the function and outputs Valid or Invalid.",
+    "Example:<pre class=\"code-ex\">function validMark(mark)\n    return mark &gt;= 0 AND mark &lt;= 100\nendfunction\n\nm = int(input(\"Enter the mark\"))\nif validMark(m) then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif</pre>"
+   ],
+   "guide": "1 mark for each point. Python is fine too.",
+   "hint": "A range check has a lowest and a highest allowed value. Are 0 and 100 allowed?",
+   "set": "Exam style: write the program",
+   "lvl": 2,
+   "src": "examstyle-2.3.1-03",
+   "reject": [
+    "OR instead of AND: every number passes."
    ]
   }
  ],
@@ -3646,7 +4195,7 @@
   },
   {
    "marks": 1,
-   "q": "Which statement describes the output of an <b>AND</b> gate?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Output is 1 only when both inputs are 1</li><li>&#9744; Output is 1 when at least one input is 1</li><li>&#9744; Output is always the opposite of the input</li><li>&#9744; Output is 1 only when both inputs are 0</li></ul>",
+   "q": "Which statement describes the output of an <b>AND</b> gate?<br>Tick (✓) <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; Output is 1 only when both inputs are 1</li><li>&#9744; Output is 1 when at least one input is 1</li><li>&#9744; Output is always the opposite of the input</li><li>&#9744; Output is 1 only when both inputs are 0</li></ul>",
    "ms": [
     "Output is 1 only when both inputs are 1"
    ],
@@ -3655,7 +4204,7 @@
   },
   {
    "marks": 1,
-   "q": "An <b>OR</b> gate has inputs A = 0 and B = 1. What is the output?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; 0</li><li>&#9744; 1</li><li>&#9744; Either 0 or 1</li><li>&#9744; There is no output</li></ul>",
+   "q": "An <b>OR</b> gate has inputs A = 0 and B = 1. What is the output?<br>Tick (✓) <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; 0</li><li>&#9744; 1</li><li>&#9744; Either 0 or 1</li><li>&#9744; There is no output</li></ul>",
    "ms": [
     "1"
    ],
@@ -3673,7 +4222,7 @@
   },
   {
    "marks": 3,
-   "q": "Match each logic gate to its description. Draw a line from each gate to <b>one</b> description.<br>Write the letter of the right job next to each one.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th></th><th>Letter</th></tr></thead><tbody><tr><td>AND</td><td></td></tr><tr><td>OR</td><td></td></tr><tr><td>NOT</td><td></td></tr></tbody></table><ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li><b>A</b> Output is 1 if at least one input is 1</li><li><b>B</b> Output is 1 only if both inputs are 1</li><li><b>C</b> Output is the opposite of the input</li></ul>",
+   "q": "Match each logic gate to its description.<br>Write the letter of the correct description next to each gate.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th></th><th>Letter</th></tr></thead><tbody><tr><td>AND</td><td></td></tr><tr><td>OR</td><td></td></tr><tr><td>NOT</td><td></td></tr></tbody></table><ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li><b>A</b> Output is 1 if at least one input is 1</li><li><b>B</b> Output is 1 only if both inputs are 1</li><li><b>C</b> Output is the opposite of the input</li></ul>",
    "ms": [
     "AND: B (Output is 1 only if both inputs are 1)",
     "OR: A (Output is 1 if at least one input is 1)",
@@ -3685,7 +4234,7 @@
   },
   {
    "marks": 1,
-   "q": "Which one of these is <b>not</b> a Boolean operator used in logic gates?<br>Tick <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; AND</li><li>&#9744; OR</li><li>&#9744; NOT</li><li>&#9744; ADD</li></ul>",
+   "q": "Which one of these is <b>not</b> a Boolean operator used in logic gates?<br>Tick (✓) <b>one</b> box.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; AND</li><li>&#9744; OR</li><li>&#9744; NOT</li><li>&#9744; ADD</li></ul>",
    "ms": [
     "ADD"
    ],
@@ -3696,25 +4245,31 @@
    "marks": 2,
    "q": "Complete the truth table for <code>P = A AND B</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
+    "Rows 1 and 2: output 0, 0",
+    "Rows 3 and 4: output 0, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "For AND, how many inputs must be 1 to get a 1?",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-006"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-006",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 2,
    "q": "Complete the truth table for <code>P = A OR B</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
+    "Rows 1 and 2: output 0, 1",
+    "Rows 3 and 4: output 1, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "For OR, when is the output 0?",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-007"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-007",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 1,
@@ -3731,27 +4286,33 @@
    "marks": 4,
    "q": "Complete the truth table for <code>P = (A AND B) OR C</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>C</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>0</td><td>1</td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td>0</td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
-    "Rows 5 to 6 correct",
-    "Rows 7 to 8 correct",
+    "Rows 1 and 2: output 0, 1",
+    "Rows 3 and 4: output 0, 1",
+    "Rows 5 and 6: output 0, 1",
+    "Rows 7 and 8: output 1, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>C</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "Do the bracket first in each row. Then what does OR do with C?",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-009"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-009",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 2,
    "q": "Complete the truth table for <code>P = (NOT A) OR B</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
+    "Rows 1 and 2: output 1, 1",
+    "Rows 3 and 4: output 0, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>A</th><th>B</th><th>P</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "Flip A first. Then use OR with B.",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-011"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-011",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 2,
@@ -3763,7 +4324,8 @@
    ],
    "hint": "Which gate do A and B meet at first? What does its output meet next?",
    "accept": [
-    "C AND (A OR B)"
+    "C AND (A OR B)",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "reject": [
     "A OR B AND C (no brackets)"
@@ -3780,7 +4342,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 243 116\" style=\"max-width:243px\" role=\"img\" aria-label=\"Logic circuit for P = (A AND B) OR (NOT C)\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 22 H36 V30.0 H50\"/><path d=\"M18 58 H36 V50.0 H50\"/><path d=\"M18 94 H50\"/><path d=\"M84 40.0 H131 V57.0 H151\"/><path d=\"M88 94 H131 V77.0 H151\"/><path d=\"M191 67.0 H221\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 24.0 H68 A16 16 0 0 1 68 56.0 H50 Z\"/><path d=\"M50 82 L78 94 L50 106 Z\"/><circle cx=\"83\" cy=\"94\" r=\"5\"/><path d=\"M145 51.0 Q183 51.0 191 67.0 Q183 83.0 145 83.0 Q157 67.0 145 51.0 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">A</text><text x=\"2\" y=\"63\">B</text><text x=\"2\" y=\"99\">C</text><text x=\"227\" y=\"72.0\">P</text></g></svg></figure>"
    ],
    "hint": "There are three gates. Which two come first, and which gate joins them?",
-   "src": "2.4.1-b1-014"
+   "src": "2.4.1-b1-014",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,
@@ -3791,7 +4360,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 231 80\" style=\"max-width:231px\" role=\"img\" aria-label=\"Logic circuit for P = A AND (NOT B)\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 58 H50\"/><path d=\"M18 22 H131 V30.0 H145\"/><path d=\"M88 58 H131 V50.0 H145\"/><path d=\"M179 40.0 H209\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 46 L78 58 L50 70 Z\"/><circle cx=\"83\" cy=\"58\" r=\"5\"/><path d=\"M145 24.0 H163 A16 16 0 0 1 163 56.0 H145 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">A</text><text x=\"2\" y=\"63\">B</text><text x=\"215\" y=\"45.0\">P</text></g></svg></figure>"
    ],
    "hint": "Which input needs a NOT gate? Where does that output go next?",
-   "src": "2.4.1-b1-015"
+   "src": "2.4.1-b1-015",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,
@@ -3803,7 +4379,8 @@
    ],
    "hint": "Which inputs go through a NOT gate? What joins the two results?",
    "accept": [
-    "NOT A AND NOT B"
+    "NOT A AND NOT B",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "src": "2.4.1-b1-016"
   },
@@ -3818,7 +4395,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 326 152\" style=\"max-width:326px\" role=\"img\" aria-label=\"Logic circuit for P = ((A AND B) OR (NOT C)) AND D\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 22 H36 V30.0 H50\"/><path d=\"M18 58 H36 V50.0 H50\"/><path d=\"M18 94 H50\"/><path d=\"M84 40.0 H131 V57.0 H151\"/><path d=\"M88 94 H131 V77.0 H151\"/><path d=\"M191 67.0 H226 V88.5 H240\"/><path d=\"M18 130 H226 V108.5 H240\"/><path d=\"M274 98.5 H304\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 24.0 H68 A16 16 0 0 1 68 56.0 H50 Z\"/><path d=\"M50 82 L78 94 L50 106 Z\"/><circle cx=\"83\" cy=\"94\" r=\"5\"/><path d=\"M145 51.0 Q183 51.0 191 67.0 Q183 83.0 145 83.0 Q157 67.0 145 51.0 Z\"/><path d=\"M240 82.5 H258 A16 16 0 0 1 258 114.5 H240 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">A</text><text x=\"2\" y=\"63\">B</text><text x=\"2\" y=\"99\">C</text><text x=\"2\" y=\"135\">D</text><text x=\"310\" y=\"103.5\">P</text></g></svg></figure>"
    ],
    "hint": "Start with the innermost brackets. Build the circuit one gate at a time.",
-   "src": "2.4.1-b1-017"
+   "src": "2.4.1-b1-017",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,
@@ -3863,7 +4447,7 @@
   },
   {
    "marks": 2,
-   "q": "<b>Tick two</b> boxes. A circuit is <code>P = (A AND B) OR C</code>. Which <b>two</b> sets of inputs give P = 1?<br>Tick <b>2</b> boxes.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; A = 1, B = 1, C = 0</li><li>&#9744; A = 1, B = 0, C = 0</li><li>&#9744; A = 0, B = 1, C = 0</li><li>&#9744; A = 0, B = 0, C = 1</li></ul>",
+   "q": "A circuit is <code>P = (A AND B) OR C</code>. Which <b>two</b> sets of inputs give P = 1?<br>Tick (✓) <b>two</b> boxes.<ul class=\"qopts\" style=\"list-style:none;padding-left:0\"><li>&#9744; A = 1, B = 1, C = 0</li><li>&#9744; A = 1, B = 0, C = 0</li><li>&#9744; A = 0, B = 1, C = 0</li><li>&#9744; A = 0, B = 0, C = 1</li></ul>",
    "ms": [
     "A = 1, B = 1, C = 0 (1)",
     "A = 0, B = 0, C = 1 (1)"
@@ -3882,7 +4466,7 @@
   },
   {
    "marks": 1,
-   "q": "A circuit is <code>Q = NOT (A OR B)</code>. A = 0 and B = 0. Work out the value of Q.",
+   "q": "A circuit is <code>Q = NOT (A OR B)</code>. A = 0 and B = 0. State the value of Q.",
    "ms": [
     "1"
    ],
@@ -3913,7 +4497,8 @@
    "accept": [
     "D AND NOT C",
     "(NOT C) AND D",
-    "NOT C AND D"
+    "NOT C AND D",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "src": "2.4.1-b1-026"
   },
@@ -3926,7 +4511,8 @@
    ],
    "hint": "Which two conditions are joined by OR? What must also be true?",
    "accept": [
-    "S AND (D OR M)"
+    "S AND (D OR M)",
+    "Symbols instead of words: ∧ for AND, ∨ for OR, ¬ for NOT"
    ],
    "reject": [
     "D OR M AND S (no brackets)"
@@ -3937,15 +4523,18 @@
    "marks": 4,
    "q": "A garden light (L) switches on when it is dark (D) <b>OR</b> movement is detected (M), but only if the switch (S) is on.<br>Complete the truth table for <code>L = (D OR M) AND S</code>.<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>D</th><th>M</th><th>S</th><th>L</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>0</td><td>1</td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td>0</td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td>1</td><td></td></tr></tbody></table>",
    "ms": [
-    "Rows 1 to 2 correct",
-    "Rows 3 to 4 correct",
-    "Rows 5 to 6 correct",
-    "Rows 7 to 8 correct",
+    "Rows 1 and 2: output 0, 0",
+    "Rows 3 and 4: output 0, 1",
+    "Rows 5 and 6: output 0, 1",
+    "Rows 7 and 8: output 0, 1",
     "Example:<table class=\"tbl\" style=\"min-width:0\"><thead><tr><th>D</th><th>M</th><th>S</th><th>L</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
    ],
    "hint": "What happens to L when S is 0? Use that to save time.",
-   "guide": "1 mark for each 2 correct rows",
-   "src": "2.4.1-b1-028"
+   "guide": "1 mark for each pair of correct rows.",
+   "src": "2.4.1-b1-028",
+   "accept": [
+    "T / F or True / False instead of 1 / 0"
+   ]
   },
   {
    "marks": 3,
@@ -3957,7 +4546,14 @@
     "Example:<figure class=\"fig\"><svg class=\"dia\" viewBox=\"0 0 231 116\" style=\"max-width:231px\" role=\"img\" aria-label=\"Logic circuit for L = (D OR M) AND S\"><g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M18 22 H36 V30.0 H56\"/><path d=\"M18 58 H36 V50.0 H56\"/><path d=\"M96 40.0 H131 V57.0 H145\"/><path d=\"M18 94 H131 V77.0 H145\"/><path d=\"M179 67.0 H209\"/></g><g class=\"acc\" stroke-width=\"2\"><path d=\"M50 24.0 Q88 24.0 96 40.0 Q88 56.0 50 56.0 Q62 40.0 50 24.0 Z\"/><path d=\"M145 51.0 H163 A16 16 0 0 1 163 83.0 H145 Z\"/></g><g font-size=\"13\" class=\"mut\"><text x=\"2\" y=\"27\">D</text><text x=\"2\" y=\"63\">M</text><text x=\"2\" y=\"99\">S</text><text x=\"215\" y=\"72.0\">L</text></g></svg></figure>"
    ],
    "hint": "Which two inputs meet first? What joins that output to the last input?",
-   "src": "2.4.1-b1-029"
+   "src": "2.4.1-b1-029",
+   "accept": [
+    "The two inputs to a gate can be drawn either way round"
+   ],
+   "reject": [
+    "Gates drawn as boxes with the name written inside: the gate shapes must be right"
+   ],
+   "guide": "1 mark for each correct gate with the correct inputs."
   },
   {
    "marks": 2,

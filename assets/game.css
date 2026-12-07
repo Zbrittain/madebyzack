@@ -259,6 +259,34 @@ main.playwide{max-width:1200px}
 /* Cloud Climb: a computer tower up to the cloud */
 .game[data-g="climb"]{--g-bg:#0f2233;--g-bg2:#173148;--g-fg:#eef6ff;--g-muted:#a9bfd6;--g-line:#2b4a66;--g-hi:#7fd4ff;--g-hi-ink:#06243a;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='8' y='40' width='30' height='5' rx='2' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E")}
+/* Paint Rush: two teams paint a map of squares (paint.js; it also uses the c- classes from Cloud Climb) */
+.game[data-g="paint"]{--g-bg:#1f2a48;--g-bg2:#2b3760;--g-fg:#f3f6ff;--g-muted:#b8c3e6;--g-line:#3d4b78;--g-hi:#8fd3ff;--g-hi-ink:#0b2340;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='6' y='6' width='14' height='14' rx='2' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E")}
+.game .pr-cv{background:#dcebf7}
+.game .pr-score{display:flex;height:30px;border-radius:999px;overflow:hidden;font-weight:800;font-size:.95rem;color:#fff;border:2px solid var(--g-line)}
+.game .pr-score{background:#e5e9f2}
+.game .pr-score span{transition:width .6s ease;min-width:0;flex:none}
+.game .pr-score .pr-mid{flex:1;display:flex;justify-content:space-between;align-items:center;padding:0 12px;gap:10px;white-space:nowrap}
+.game .pr-mid b{background:#fff;color:#1f2a48;border-radius:8px;padding:0 8px;border-left:6px solid}
+.game .pr-who{display:inline-flex;align-items:center}
+.game .pr-score.pr-big{height:42px;font-size:1.15rem}
+.game .pr-host{display:flex;flex-direction:column;gap:14px}
+.game .pr-board{display:block;width:100%;border-radius:14px;border:3px solid var(--g-line);background:#dcebf7}
+.game .pr-hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+@media (max-width:820px){.game .pr-hcols{grid-template-columns:1fr}}
+.game .pr-n{color:var(--g-fg)}
+.game .pr-boardwrap{position:relative}
+.game .pr-board{cursor:pointer}
+.game .pr-board.pr-shake{animation:pr-shake .12s 12}
+@keyframes pr-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+@media (prefers-reduced-motion:reduce){.game .pr-board.pr-shake{animation:none}}
+.game .pr-boing{position:absolute;transform:translate(-50%,-100%);background:#ffd166;color:#2a1e00;font-weight:800;border-radius:8px;padding:2px 8px;pointer-events:none;animation:pr-up 1.4s ease-out forwards}
+@keyframes pr-up{to{transform:translate(-50%,-260%);opacity:0}}
+.game .pr-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;flex:none}
+.game .pr-pairs{flex-wrap:wrap}
+.game .pr-pair{display:inline-flex;align-items:center;gap:4px}
+.game .pr-pair i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.game .pr-pair i+i{margin-right:6px}
 .game .c-hud{gap:8px;flex-wrap:wrap;align-items:center}
 .game .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:18px;align-items:start}
 @media (max-width:820px){.game .c-grid{grid-template-columns:1fr}.game .c-cv{height:clamp(260px,48vh,420px)}}
@@ -280,9 +308,17 @@ main.playwide{max-width:1200px}
 .game .c-band span{position:absolute;top:6px;right:10px;font-weight:800;font-size:.85rem}
 .game .c-bits{display:inline-flex;align-items:center;gap:6px}
 .game .c-bits i{font-style:normal;font-weight:800;font-size:.75rem;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;background:#ffd166;color:#2a1e00}
-.game .c-who{position:absolute;transform:translate(-50%,0);transition:bottom 1s ease;margin-bottom:4px}
+.game .c-who{position:absolute;transform:translate(-50%,0);transition:bottom 1s ease,left 1s ease;margin-bottom:4px}
 .game .c-who .av{width:34px;height:34px;display:block;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .game .c-who .av svg{width:100%;height:100%;display:block}
+.game .c-who{display:flex;flex-direction:column;align-items:center;z-index:2}
+.game .c-tag{font-size:.7rem;font-weight:800;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:0 5px;margin-top:2px;white-space:nowrap}
+.game .c-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.18)}
+.game .c-line span{position:absolute;left:8px;top:2px;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.6)}
+.game .c-plist{max-height:300px;overflow:auto;padding-right:4px}
+.game .c-plist li{align-items:center;flex-wrap:wrap}
+.game .c-pstat{font-size:.9rem;opacity:.9}
+.game .c-low{color:var(--g-warn);font-weight:800}
 /* The topic picker, shared by every game's setup screen: sections, topic cards with icons, big tick rows */
 .game .tp-wrap{display:flex;flex-direction:column;gap:12px}
 .game .tp-sum{border:2px dashed var(--g-line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
@@ -308,6 +344,7 @@ main.playwide{max-width:1200px}
 .game .tp-years .tp-all{border:2px solid var(--g-line);border-radius:999px;padding:4px 14px 4px 8px}
 .game .tp-all:hover,.game .tp-row:hover{background:var(--g-bg2)}
 .game .tp-body{display:flex;flex-direction:column;border-top:2px solid var(--g-line);padding:6px}
+.game .tp-row{font:inherit;width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:10px;background:transparent;color:var(--g-fg);padding:8px;min-height:44px;cursor:pointer}
 .game .tp-rname{flex:1;min-width:0}
 .game .tp-n{color:var(--g-muted);font-size:.85rem;white-space:nowrap}
 .game .tp-si{width:20px;height:20px;color:var(--g-muted)}
@@ -557,3 +594,86 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 /* "Click again to end": colour only, note floats below (never moves the button) */
 .game .gbtn.g-sure,.g-escbtn.g-sure{background:var(--g-warn,#ffcf5c)!important;color:#2a1a00!important;border-color:var(--g-warn,#ffcf5c)!important}
 .game .g-surenote{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--g-warn);color:#2a1a00;font-size:.78rem;font-weight:600;padding:3px 8px;border-radius:8px;pointer-events:none;z-index:5}
+/* Fort Fight (fort.js): two looks, snow and summer. Same layout as the other own-pace games. */
+.game[data-g="fort-snow"]{--g-bg:#22304f;--g-bg2:#2d3f66;--g-fg:#f4f8ff;--g-muted:#c3cfe8;--g-line:#4a5f8f;--g-hi:#8fe3ff;--g-hi-ink:#042636;--g-warn:#ffd166;--g-bad:#ff8fa3;--f-field:#eaf3fb;--f-dot:#cfe0f0;--f-ink:#1f2a36;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Ccircle cx='10' cy='12' r='2' fill='%23fff' fill-opacity='.18'/%3E%3Ccircle cx='48' cy='40' r='1.5' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='25' cy='60' r='1.8' fill='%23fff' fill-opacity='.15'/%3E%3C/svg%3E")}
+.game[data-g="fort-summer"]{--g-bg:#0f4c5c;--g-bg2:#155e70;--g-fg:#f2fbff;--g-muted:#bfe3ea;--g-line:#2d7f93;--g-hi:#ffc46b;--g-hi-ink:#3a2200;--g-warn:#ffe08a;--g-bad:#ff9b9b;--f-field:#f6e7bd;--f-dot:#ead39a;--f-ink:#3a2a10;
+  --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 20q20-12 40 0t40 0' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E")}
+.game .f-title{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700}
+.game .f-title .av{width:36px;height:36px}
+.game .f-pts{font-weight:700;font-size:1.05rem}
+.game .f-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media (max-width:900px){.game .f-grid{grid-template-columns:1fr}}
+.game .f-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.game .f-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.game .f-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.game .f-it{font:inherit;font-weight:600;font-size:.95rem;color:var(--g-fg);background:var(--g-bg2);border:2px solid var(--g-line);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;text-align:center}
+.game .f-it:not(:disabled):hover{border-color:var(--g-hi)}
+.game .f-it:disabled{opacity:.45;cursor:default}
+.game .f-it .f-ball{width:34px;height:34px}
+.game .f-it .f-fort{height:30px;width:auto}
+.game .f-cost{display:inline-flex;align-items:center;gap:3px;color:var(--g-hi)}
+.game .f-cost svg{width:1em;height:1em}
+.game .f-it .g-key{position:absolute;top:6px;right:6px;font-size:.75rem;border:2px solid var(--g-line);border-radius:6px;padding:0 5px}
+.game .f-field{background:var(--f-field);background-image:radial-gradient(var(--f-dot) 2px,transparent 2px);background-size:34px 34px;color:var(--f-ink);border-radius:14px;padding:12px;min-height:260px}
+.game .f-aim{margin:0 0 10px;font-weight:600;text-align:center}
+.game .f-tgts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.game .f-tgt{font:inherit;color:var(--f-ink);background:rgba(255,255,255,.55);border:2px solid transparent;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.game button.f-tgt{cursor:pointer}
+.game button.f-tgt:not(:disabled):hover{border-color:#2f7dd1;background:#fff}
+.game button.f-tgt:disabled{cursor:default}
+.game .f-tgt.f-safe{opacity:.6}
+.game .f-body{display:block;width:46px;height:66px}
+.game .f-body svg{width:100%;height:100%}
+.game .f-headonly{display:grid;place-items:center}
+.game .f-tgt .f-fort{width:84px;height:auto;margin:-20px 0 4px;position:relative}
+.game .f-hfield .f-body{width:58px;height:84px}
+.game .f-hfield .f-tgt .f-fort{width:96px;margin:-26px 0 4px}
+.game .f-nm{font-weight:600;font-size:.85rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.game .f-pt{font-size:.85rem;font-weight:700}
+.game .f-safetag{position:absolute;top:4px;right:4px;font-size:.7rem;font-weight:700;background:#2f7dd1;color:#fff;border-radius:6px;padding:0 5px}
+.game .f-t0{box-shadow:inset 0 -4px 0 #4f78c4}.game .f-t1{box-shadow:inset 0 -4px 0 #d9743a}
+.game .f-team.f-t0,.game .f-team.f-t1{box-shadow:none;font-weight:700}
+.game .f-mine{display:flex;gap:14px;align-items:center;background:var(--g-bg2);border:1px solid var(--g-line);border-radius:14px;padding:10px 14px}
+.game .f-mine .f-body{width:56px;height:80px;flex:none}
+.game .f-mine .f-fort{height:34px;width:auto;vertical-align:middle;background:var(--f-field);border-radius:6px;padding:2px}
+.game .f-mine .pill .f-ball{width:18px;height:18px}
+.game .f-feed{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.game .f-feed>div{background:var(--g-bg2);border-radius:10px;padding:6px 10px;border-left:4px solid var(--g-line)}
+.game .f-feed .f-hit{border-left-color:var(--g-bad)}.game .f-feed .f-blk{border-left-color:var(--g-hi)}
+.game .f-wx{margin:0;background:var(--g-hi);color:var(--g-hi-ink);border-radius:12px;padding:8px 14px;font-weight:700;text-align:center}
+.game .f-wx.f-stop{background:var(--g-warn);color:#2a1f00}
+.game .f-board{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:900px){.game .f-board{grid-template-columns:1fr}}
+.game .f-hfield{display:flex;flex-direction:column;gap:12px}
+.game .f-side .g-lbl{color:var(--f-ink)}
+.game .f-awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.game .f-award{display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:no-preference){
+  .game .f-splat{animation:f-splat .6s ease-out}
+  .game .f-ouch{animation:f-ouch .8s ease-out}
+}
+@keyframes f-splat{30%{transform:scale(.9);background:#fff}100%{transform:none}}
+@keyframes f-ouch{30%{background:var(--g-bad);color:#2a0606}100%{background:var(--g-bg2)}}
+
+/* Host game picker (2026-12-07, Zack picked "same-size tiles"): every card the same size and layout.
+   Art sits in a fixed coloured box, then kind, name, one short line, tags at the bottom. */
+.game .g-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.game .g-tile{font:inherit;color:var(--g-fg);text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--g-bg2);border:2px solid var(--g-line);border-radius:16px;padding:12px;cursor:pointer}
+.game .g-tile:hover,.game .g-tile:focus-visible{border-color:var(--g-hi);box-shadow:0 0 0 2px var(--g-hi)}
+.game .g-tile[hidden]{display:none}
+.game .g-tart{display:flex;align-items:center;justify-content:center;height:130px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--gk) 22%,var(--g-bg2));margin-bottom:4px}
+.game .g-tart>*{width:78%!important;height:78%!important;max-width:none;margin:0!important}
+.game .g-tkind{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gk)}
+.game .g-tname{font-size:1.3rem;line-height:1.2}
+.game .g-tline{opacity:.85;line-height:1.4}
+.game .g-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.game .g-tag{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;padding:3px 10px 3px 7px;border-radius:999px;border:1px solid var(--g-line);background:color-mix(in srgb,var(--g-fg) 7%,transparent);white-space:nowrap}
+.game .g-tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.game .g-tag-login{border-color:var(--g-warn);color:var(--g-warn)}
+/* Pixel Pictures start timer: a big 5 to 1 over the board (draw.js countTick). Doesn't block drawing. */
+.game .g-count{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;background:rgba(255,255,255,.55);border-radius:14px;text-align:center;padding:12px;color:#26303b}
+.game .g-count[hidden]{display:none}
+.game .g-count b{font-size:clamp(5rem,22vh,12rem);line-height:1;color:#c0392b;animation:g-pop .3s ease-out}
+.game .g-count span{font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:700;background:#fff;border-radius:10px;padding:4px 12px}
+@media (prefers-reduced-motion:reduce){.game .g-count b{animation:none}}

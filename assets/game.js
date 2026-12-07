@@ -28,13 +28,11 @@
   var GUEST_KEY = ROLE === "host" ? "mbz-host-guest" : "mbz-guest";
   function token() { return get("mbz-session") || get(GUEST_KEY); }
   function call(path, body, method) {
-    if (path === "/game/create") { body = body || {}; body.hostPass = hostPass(); }   // the server checks the host PIN too
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
     return fetch(API + path, { method: method || "POST", headers: h, body: method === "GET" ? undefined : JSON.stringify(body || {}) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         j._status = r.status;
-        if (j.error === "pin_needed" && ROLE === "host") { setPass(null); pinScreen("Please type the host PIN again."); }
         return j;
       }); });
   }
@@ -246,7 +244,7 @@
                            stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT, paint: window.MBZ_PAINT })[s.mode] : null;
   }
   // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
   var NEEDS_LOGIN = {}; // e.g. { climb: true } to force sign-in again
@@ -277,7 +275,7 @@
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", host_only: "Only the person who made this game can do that.", removed: "Your teacher removed you from this game.", full: "That game is full.",
-    signed_out: "Please sign in again.", teacher_only: "Can't host from here. Refresh the page and try again.",
+    signed_out: "Please sign in again.", teacher_only: "Hosting is for teachers. Use Teacher login at the top of the page.",
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
     maps_auth: "Google Maps turned down the key. Check the key's settings in Google Cloud.", maps_none: "Couldn't find enough Street View places. Try again, or pick another map.",
@@ -301,14 +299,13 @@
       // The six boxes are drawn from one real input laid over them, so typing, pasting and phones all just work.
       var boxes = ""; for (var bi = 0; bi < 6; bi++) boxes += '<span class="g-cbox"></span>';
       var pad = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 11h.01"/></svg>';
-      var board = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
       draw('<div class="g-play">' +
         (API ? '<form class="gcard g-joincard" id="joinform">' +
             '<div class="g-joinico">' + pad + "</div>" +
             '<label for="code" class="g-big">Type your game code</label>' +
             '<div class="g-code">' + boxes + '<input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg"></div>' +
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
-            '<div class="g-hostrow"><a class="gbtn g-ghost" href="/play/host/">' + board + "Teacher? Host a game</a></div></form>"
+            "</form>"
           : "") +
         '<details class="gcard g-practice"><summary>' + ICO.play + "Practise Bug Hunt on your own</summary>" +
         '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
@@ -562,34 +559,25 @@
 
     function blocked(msg, link) {
       draw('<h1>Host a game</h1><div class="gcard" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p class="g-big">' + esc(msg) + "</p>" +
-        (link ? '<a class="gbtn" href="/account/?teacher">Teacher sign-in</a>' : "") + "</div>");
+        (link ? '<a class="gbtn" href="/account/?teacher">Teacher login</a>' : "") + "</div>");
     }
     if (!API) { blocked("Live games need the sign-in server, which isn't switched on yet."); return; }
-    // No sign-in needed to host (Zack, 2026-12-06). A signed-in teacher still hosts as themselves;
-    // everyone else hosts with this browser's guest token.
+    // Hosting needs Teacher login (Zack, 2026-12-07; the server checks too). Pupils just type the code on /play/.
     function begin() {
       var saved = get("mbz-hosting");
       if (saved && Date.now() - saved.at < 6 * 3600 * 1000) startPolling(saved.code, onState);
       else pickScreen();
     }
-    function asGuest() {
-      user = { nick: "Host", role: "guest" };
-      if (get(GUEST_KEY)) { begin(); return; }
-      call("/game/guest", {}).then(function (g) {
-        if (g._status !== 200) { blocked("Can't start a game right now. Try again in a minute."); return; }
-        put(GUEST_KEY, g.token); begin();
-      }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
-    }
     // boot() runs at the very END of this host code (search "boot();"), so every value and handler set up
     // further down (topic counts, tick marks, auto start, keyboard keys) is ready before the first screen.
     // It used to run here with a return, which skipped all of that for hosts who aren't signed in.
     function boot() {
-      if (!get("mbz-session")) { asGuest(); return; }
+      var NEED = "Hosting a game is for teachers. Use Teacher login at the top of the page first.";
+      if (!get("mbz-session")) { blocked(NEED, true); return; }
       call("/me", null, "GET").then(function (r) {
         if (r._status === 200 && r.user && r.user.role === "teacher") { user = r.user; put("mbz-user", r.user); begin(); return; }
         if (r._status === 401) put("mbz-session", null);   // old sign-in that no longer works
-        if (r._status === 200) { user = r.user; put("mbz-user", r.user); }
-        asGuest();
+        blocked(NEED, true);
       }).catch(function () { blocked("Can't reach the game server. Check the internet connection."); });
     }
 
@@ -604,19 +592,28 @@
         race: { name: "Race", tip: "Earn the most, no attacks" },
         adventure: { name: "Adventure", tip: "Explore a world at your own pace" }
       };
+      // One entry per game: [id, art, name, ONE short line (about 6 words), kind, tags]. Keep the line short so
+      // every card is the same size. Tags: self (own pace), both (own pace or teacher-led), led (teacher-led),
+      // teams, noq (no quiz questions). Login needed is added from NEEDS_LOGIN.
       var GAMES = [
-        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs to earn coins, then spend them on power-ups: double zap, shield or freeze a rival. Most coins wins.", "battle"],
-        ["draw", window.MBZ_DRAW ? window.MBZ_DRAW.art() : "", "Pixel Pictures", "One pupil draws a keyword, everyone else types guesses.", "party"],
-        ["tycoon", window.MBZ_TYCOON ? window.MBZ_TYCOON.art() : "", "Server Tycoon", "Answer to earn bytes, then spend them on upgrades. Most bytes wins.", "race"],
-        ["climb", window.MBZ_CLIMB ? window.MBZ_CLIMB.art() : "", "Cloud Climb", "Answer to earn energy, then climb a huge world up to the cloud as your own character. Double jumps, springs and moving ledges. Don't look down!", "adventure"],
-        ["fish", window.MBZ_FISH ? window.MBZ_FISH.art() : "", "Data Fishing", "Answer to earn energy, then cast into a sea of data. Catch fish from kilobytes up to a petabyte orca, fill your bag and sell it to unlock bigger boats and deeper water.", "adventure"],
-        ["geo", window.MBZ_PIN ? window.MBZ_PIN.art() : "", "Pin Point", "No questions: everyone is dropped somewhere in the world on Google Street View and drops a pin where they think it is. Closest pin scores most.", "party"]
+        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs, earn coins, zap rivals.", "battle", ["both"]],
+        ["fort", window.MBZ_FORT ? MBZ_FORT.art() : "", "Fort Fight", "Build a fort and throw snowballs.", "battle", ["self", "teams"]],
+        ["tycoon", window.MBZ_TYCOON ? MBZ_TYCOON.art() : "", "Server Tycoon", "Earn bytes and upgrade your servers.", "race", ["self"]],
+        ["paint", window.MBZ_PAINT ? MBZ_PAINT.art() : "", "Paint Rush", "Paint the map in your team colour.", "battle", ["self", "teams"]],
+        ["climb", window.MBZ_CLIMB ? MBZ_CLIMB.art() : "", "Cloud Climb", "Jump your way up to the cloud.", "adventure", ["self"]],
+        ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
+        ["draw", window.MBZ_DRAW ? MBZ_DRAW.art() : "", "Pixel Pictures", "One draws a keyword, everyone guesses.", "party", ["led"]],
+        ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]]
       ];
+      var TI = { clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+        flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
+      var TAGS = { self: ["clock", "Own pace"], both: ["clock", "Own pace or teacher-led"], led: ["board", "Teacher-led"], teams: ["flag", "Teams"], noq: ["no", "No quiz questions"], login: ["lock", "Login needed"] };
+      var tagHTML = function (t) { var d = TAGS[t]; return '<span class="g-tag g-tag-' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + TI[d[0]] + "</svg>" + d[1] + "</span>"; };
       var card = function (g) {
-        var id = g[0], k = KINDS[g[4]];
-        var login = NEEDS_LOGIN[id] ? '<span class="g-login g-need">Login needed</span>' : '<span class="g-login">No login needed</span>';
-        return '<button type="button" class="g-game g-gamebig g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' + g[1] +
-          '<span><span class="g-kind">' + k.name + '</span><br><b class="g-big">' + g[2] + '</b><br><span class="gm">' + g[3] + "</span><br>" + login + "</span></button>"; };
+        var id = g[0], k = KINDS[g[4]], tags = g[5].concat(NEEDS_LOGIN[id] ? ["login"] : []);
+        return '<button type="button" class="g-tile g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' +
+          '<span class="g-tart">' + g[1] + '</span><span class="g-tkind">' + k.name + '</span><b class="g-tname">' + g[2] + '</b><span class="g-tline">' + g[3] + "</span>" +
+          '<span class="g-tags">' + tags.map(tagHTML).join("") + "</span></button>"; };
       var used = {}; GAMES.forEach(function (g) { used[g[4]] = 1; });
       var chips = '<button type="button" class="g-chip" data-f="" aria-pressed="true">All games</button>' +
         Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) {
@@ -625,7 +622,7 @@
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
         '<div class="g-filters" role="group" aria-label="Show games">' + chips + "</div>" +
-        '<div class="g-games g-pick">' + GAMES.map(card).join("") + "</div>" +
+        '<div class="g-tiles g-pick">' + GAMES.map(card).join("") + "</div>" +
         '<p class="gm g-small g-none" hidden>No games match. Press All games.</p>' +
         "<p class=\"gm g-small\">" + Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) { return '<span class="g-k-' + k + '"><i class="g-dot"></i><b>' + KINDS[k].name + "</b>: " + KINDS[k].tip + "</span>"; }).join(" &nbsp; ") +
         "</p><p class=\"gm g-small\">Next you'll pick the topics and settings.</p>");
@@ -759,8 +756,8 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo";
-      var gname = isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort", isPa = setup.game === "paint";
+      var gname = isPa ? "Paint Rush" : isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
       var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
       if (isGeo) {
@@ -796,7 +793,11 @@
           '<div class="gcard"><div class="opt"><span><b>Letter hints</b><br><span class="gm g-small">Show a letter of the word at half time, and another near the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="hints" aria-pressed="' + setup.hints + '">' + (setup.hints ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board between drawings, and the top 3 at the end.</span></span>' +
-          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Drawer sound</b><br><span class="gm g-small">The drawer\'s own computer plays a loud power-up sound for 3 seconds when their turn starts, so you can spot who is drawing.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="drawBoing" aria-pressed="' + !!setup.drawBoing + '">' + (setup.drawBoing ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>15 second start timer</b><br><span class="gm g-small">If the drawer hasn\'t started after 15 seconds, the board counts down 5 to 1, then skips their turn.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="drawNoStart" aria-pressed="' + !setup.drawNoStart + '">' + (setup.drawNoStart ? "Off" : "On") + "</button></div></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isCl) {
         var energy = setup.energy || 60;
@@ -815,6 +816,26 @@
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You climb too, as your own character, and can switch to the class board at any time." : "You see the class board: everyone on the map, the time and the top climbers.") + "</p></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isPa) {
+        var PP = (window.MBZ_PAINT && window.MBZ_PAINT.PAIRS) || [];
+        var pairChips = PP.map(function (p, i) {
+          return '<button type="button" class="g-chip pr-pair" data-set="colours" data-v="' + i + '" aria-pressed="' + ((setup.colours || 0) === i) + '"><i style="background:' + p[0].c + '"></i><i style="background:' + p[1].c + '"></i>' + p[0].name + " v " + p[1].name + "</button>"; }).join("");
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Everyone is shared into two even teams. They answer questions at their own pace to earn energy, then run and double jump round a big map of 5 floors as their own character. Every square they run over, and every wall they touch, turns their team\'s colour. Running uses a little energy and each jump uses 5. The team with more of the map at the end wins.</p>' +
+          '<div class="setup">' + topicsCard() +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[20, "20"], [40, "40"], [60, "60"], [100, "100"], [150, "150"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="300" step="1" inputmode="numeric" value="' + (setup.energy || 60) + '"></label>' +
+          '<p class="gm g-small" style="margin-top:8px">Everyone starts with 60. Running the whole width of the map uses about 130.</p></div>' +
+          '<div class="gcard"><p class="g-lbl">4. Team colours</p><div class="g-seg pr-pairs">' + pairChips + '</div><p class="gm g-small" style="margin-top:8px">Each colour has its own pattern too, so nobody has to rely on colour.</p></div>' +
+          '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">On: once a square is painted it stays that colour, so nobody can paint over the other team.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="paintCalm" aria-pressed="' + !!setup.paintCalm + '">' + (setup.paintCalm ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Show top painters</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          '<div class="gcard"><p class="g-lbl">5. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You join a team and paint too, and can switch to the class board at any time." : "You see the class board: the whole map, everyone on it, the score and the time.") + "</p></div>" +
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFi) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare petabyte orca, and two fish of the same kind can be different sizes. Catches fill a bag that pupils sell at the dock, and selling more unlocks bigger bags, better rods, faster boats and deeper water. Most data sold wins.</p>' +
@@ -828,6 +849,19 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You fish too, as your own character, and can switch to the class board at any time." : "You see the class board: every boat on the sea, the time, big catches and the top fishers.") + "</p></div>" +
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isFo) {
+        if (!setup.fortLook) setup.fortLook = "snow";
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Everyone answers questions at their own pace. Each right answer gives energy and points (wrong answers lose nothing, and 3 in a row makes a free giant ball). Pupils spend energy making snowballs (or water balloons), fixing their fort or building a bigger one, then click a classmate to throw. A fort with bricks left blocks the hit; with no bricks, the hit knocks off points. Anyone just thrown at is safe for 15 seconds, so nobody gets picked on. Most points wins.</p>' +
+          '<div class="setup">' + topicsCard() +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Look</p>' + seg("fortLook", [["snow", "Snowball fight"], ["summer", "Water balloons (summer)"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (setup.fortLook === "summer" ? "Water balloons, sand walls and sandcastles on the beach." : "Snowballs, snow walls, ice walls and igloos.") + "</p></div>" +
+          '<div class="gcard"><div class="opt"><span><b>Teams</b><br><span class="gm g-small">Two teams, each sharing one fort. Pupils can only throw at the other team. Highest team total wins.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="fortTeams" aria-pressed="' + !!setup.fortTeams + '">' + (setup.fortTeams ? "On" : "Off") + "</button></div></div>" +
+          '<p class="gm g-small">While it runs, your board has buttons for ' + (setup.fortLook === "summer" ? "Splash time (double balloons for 30 seconds), Big wave (every fort loses half its bricks)" : "Blizzard (double snowballs for 30 seconds), Thaw (every fort loses half its bricks)") + " and Stop throwing.</p>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
@@ -883,13 +917,13 @@
       mountTopics(TOPICS, isDraw, function () { avail(); if (pv && pv.open) fill(); });
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
           var words = [];
           setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], hint: x[5] || "", t: sub }); }); });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
         });
       }
       var enIn = document.getElementById("energy");
@@ -929,9 +963,11 @@
         if (!setup.subs.length && !isGeo) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         (isGeo ? geoGame() : isDraw ? drawGame() : bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi ? 40 : setup.n);
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
+          if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm } });
           if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
+          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
           if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
           return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
@@ -939,7 +975,7 @@
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
           // Cloud Climb and Data Fishing: the teacher can play along as a player too
-          ((isCl || isFi || isGeo) && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
+          ((isCl || isFi || isGeo || isPa) && setup.play ? call("/game/join", { code: r.code }) : Promise.resolve()).then(function () { startPolling(r.code, onState); });
         }).catch(function () { document.getElementById("setmsg").textContent = "Can't reach the game server."; });
       };
     }
@@ -1023,12 +1059,12 @@
       if (s.amHost === false) { put("mbz-hosting", null); hostPhase = null; stopPolling(); pickScreen(); return; }
       theme(s);
       hostPhase = s.phase;
-      var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish", M = modeOf(s);
+      var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);
       // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
       var solo = canPlay && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -1200,43 +1236,5 @@
     }, 500);
   })();
 
-  // Host PIN screen (Zack, 2026-12-06): the host page asks for an 8 digit PIN first. The PIN is checked by the
-  // game server (/game/hostpin), never in this public code. The server gives back a "host pass", kept for this
-  // tab (sessionStorage), which /game/create needs, so a reload mid-game doesn't ask again.
-  var PIN_LEN = 8;
-  function hostPass() { try { return sessionStorage.getItem("mbz-host-pass") || ""; } catch (e) { return ""; } }
-  function setPass(v) { try { v == null ? sessionStorage.removeItem("mbz-host-pass") : sessionStorage.setItem("mbz-host-pass", v); } catch (e) {} }
-  function pinOk() { return !API || !!hostPass(); }
-  function pinScreen(first) {
-    stopPolling();
-    var boxes = ""; for (var i = 0; i < PIN_LEN; i++) boxes += '<span class="g-cbox"></span>';
-    var lock = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-    draw('<div class="g-play"><form class="gcard g-joincard g-pincard" id="pinform">' +
-      '<div class="g-joinico">' + lock + "</div>" +
-      '<label for="hostpin" class="g-big">Type the host PIN</label>' +
-      '<div class="g-code">' + boxes + '<input id="hostpin" type="password" inputmode="numeric" autocomplete="off" maxlength="' + PIN_LEN + '" required aria-describedby="pinmsg"></div>' +
-      '<button class="gbtn g-joinbtn" type="submit">Continue</button><p id="pinmsg" role="status">' + esc(first || "") + '</p>' +
-      '<div class="g-hostrow"><a class="gbtn g-ghost" href="/play/">Student? Join a game</a></div></form></div>');
-    var f = document.getElementById("pinform"), inp = document.getElementById("hostpin"), cb = f.querySelectorAll(".g-cbox"), msg = document.getElementById("pinmsg");
-    function show() {
-      inp.value = inp.value.replace(/\D/g, "").slice(0, PIN_LEN);
-      [].forEach.call(cb, function (x, i) { x.textContent = i < inp.value.length ? "•" : ""; x.classList.toggle("on", i === Math.min(inp.value.length, PIN_LEN - 1) && document.activeElement === inp); });
-    }
-    inp.addEventListener("input", function () { msg.textContent = ""; show(); }); inp.addEventListener("focus", show); inp.addEventListener("blur", show);
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var btn = f.querySelector(".g-joinbtn"); btn.disabled = true; msg.textContent = "Checking...";
-      fetch(API + "/game/hostpin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: inp.value }) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); })
-        .then(function (j) {
-          btn.disabled = false;
-          if (j._status === 200) { setPass(j.pass || "ok"); host(); return; }
-          msg.textContent = j.error === "bad_pin" ? "That PIN isn't right. Try again." : "Couldn't check the PIN. Try again.";
-          inp.value = ""; show(); inp.focus();
-        }, function () { btn.disabled = false; msg.textContent = "Couldn't reach the game server. Try again."; });
-    });
-    inp.focus();
-  }
-
-  if (ROLE === "host") { if (pinOk()) host(); else pinScreen(); } else student();
+  if (ROLE === "host") host(); else student();
 })();

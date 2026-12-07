@@ -25,43 +25,29 @@
 //   POST /game/picktime {code, add}           host only     -> more time on the lobby's pick timer
 //   POST /game/kick   {code, pid}             host only
 //   POST /game/end    {code}                  host only     -> straight to results
-//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") have their own routes: see draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
+//   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") Fort Fight (mode "fort") and Paint Rush (mode "paint") have their own routes: see paint.mjs, fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
 import crypto from "node:crypto";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
+import { fortRoute, cleanFortSettings } from "./fort.mjs";
 import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
+import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { randomName } from "./names.mjs";
 import { CREW } from "./crew.mjs";
 
 export const GAME_HOURS = 12;
 // Pupils never need to sign in to play (Zack, 2026-12-01): without signing in they're a guest,
-// make a game name, and show with a grey guest face. Hosting needs no sign-in either (ANYONE_HOSTS).
+// make a game name, and show with a grey guest face. Hosting needs a teacher sign-in (ANYONE_HOSTS).
 export const GUEST_PLAY = true;
 export const isGuest = (uid) => String(uid || "").startsWith("guest:");
 // Games that need pupils to sign in (they keep progress on the account). Everything else is open to guests.
 // Games pupils must sign in for. Empty for now (Zack, 2026-12-03); add a mode, e.g. "climb", to force sign-in again.
 export const NEEDS_LOGIN = [];
-// Anyone can host a game without signing in (Zack, 2026-12-06). Set false to make hosting teacher-sign-in only again.
-export const ANYONE_HOSTS = true;
-// Host PIN (Zack, 2026-12-06). The PIN itself is a GitHub secret (HOST_PIN), passed to Lambda as an env var,
-// never in this public code. POST /game/hostpin {pin} swaps the right PIN for a signed "host pass" that lasts
-// GAME_HOURS; /game/create needs that pass. No HOST_PIN set = no check (local tests, before setup).
-const passSig = (keys, exp) => crypto.createHmac("sha256", keys.session).update("hostpass:" + exp).digest("base64url");
-export const makeHostPass = (keys, now = Date.now()) => { const exp = Math.floor(now / 1000) + 12 * 3600; return exp + "." + passSig(keys, exp); };
-export function hostPassOk(keys, pass, now = Date.now()) {
-  const [exp, sig] = String(pass || "").split(".");
-  if (!/^\d+$/.test(exp || "") || Number(exp) < now / 1000 || !sig) return false;
-  const a = Buffer.from(sig), b = Buffer.from(passSig(keys, exp));
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
-export function pinMatches(pin) {
-  const want = String(process.env.HOST_PIN || ""), got = String(pin == null ? "" : pin).slice(0, 32);
-  const h = (s) => crypto.createHash("sha256").update(s).digest();
-  return !!want && crypto.timingSafeEqual(h(want), h(got));
-}
+// Only signed-in teachers can host (Zack, 2026-12-07, replaces the host PIN). Pupils still join as guests.
+export const ANYONE_HOSTS = false;
 const MAX_Q = 40, MAX_PLAYERS = 60;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
@@ -172,7 +158,6 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   if (path === "/game/create") {
     if (!ANYONE_HOSTS && user.role !== "teacher") fail(403, "teacher_only");
-    if (process.env.HOST_PIN && !hostPassOk(keys, body.hostPass)) fail(403, "pin_needed");
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
     const questions = draw || geo ? [] : cleanQuestions(body.questions);
@@ -180,12 +165,14 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
-    const settings = geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const fort = body.mode === "fort";       // Fort Fight (fort.mjs)
+    const paint = body.mode === "paint";     // Paint Rush (paint.mjs)
+    const settings = paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     const places = geo ? cleanPlaces(body.places, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       if (draw) item.words = words;
       if (geo) item.places = places;
@@ -275,7 +262,9 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "bounty") return bountyRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "climb") return climbRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "geo") return geoRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "fort") return fortRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "paint") return paintRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");

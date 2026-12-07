@@ -35,6 +35,64 @@ if os.path.isdir(_cdir):
         if _f.endswith(".json"):
             CONCEPTS.update(json.load(open(os.path.join(_cdir, _f), encoding="utf-8")))
 
+# Exam questions with a table to fill in (truth tables, "complete the table"): give the table an OCR-style grid
+# with empty boxes to write in ("?" cells become blank), on the page, in Present mode and on printed papers.
+# For "Complete the truth table for P = ..." the completed table is worked out here and added to the mark scheme
+# (unless it already has one), and the page's table gets data-tt so students can tap 0/1 and check (site.js).
+def _tt_eval(expr, env):
+    py = re.sub(r"\bAND\b", " and ", re.sub(r"\bOR\b", " or ", re.sub(r"\bNOT\b", " not ", expr)))
+    py = re.sub(r"\b([A-Z])\b", lambda m: str(env[m.group(1)]), py)
+    return int(bool(eval(py, {"__builtins__": {}})))
+
+def _tt_prep(q):
+    t = q.get("q", "")
+    if "<table" not in t:
+        return
+    def fix(m):
+        tbl = m.group(0)
+        tbl = re.sub(r"<td>\s*\?\s*</td>", "<td></td>", tbl)
+        if "<td></td>" not in tbl:
+            return tbl
+        return tbl.replace("<td></td>", '<td class="tt-a"></td>').replace('class="tbl"', 'class="tbl tt-ex"', 1)
+    t = re.sub(r"<table.*?</table>", fix, t, flags=re.S)
+    q["q"] = t
+    if not re.search(r"truth table", t, re.I) or "tt-ex" not in t:
+        return
+    m = re.search(r"([A-Z])\s*=\s*([A-Z() ]*(?:AND|OR|NOT)[A-Z() ]*)", re.sub(r"<[^>]+>", "", t))
+    expr = q.get("tt") or (m and m.group(2).strip())
+    if not expr:
+        return
+    tbl = re.search(r"<table.*?</table>", t, re.S).group(0)
+    heads = re.findall(r"<th>\s*([A-Z])\s*</th>", tbl)
+    if len(heads) < 2:
+        return
+    ins = heads[:-1]
+    try:
+        rows = []
+        for r in re.findall(r"<tr>(.*?)</tr>", tbl, re.S):
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", r)
+            if len(cells) != len(heads):
+                continue
+            env = {k: int(v) for k, v in zip(ins, cells)}
+            rows.append([cells[i] for i in range(len(ins))] + [str(_tt_eval(expr, env))])
+    except Exception:
+        return
+    if not rows:
+        return
+    q["q"] = t.replace('class="tbl tt-ex"', f'class="tbl tt-ex" data-tt="{",".join(r[-1] for r in rows)}"', 1)
+    q["ms"] = [m.replace('class="tbl"', 'class="tbl tt-ex"') for m in q["ms"]]
+    if not any("<table" in m for m in q["ms"]):
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+        hd = "".join(f"<th>{h}</th>" for h in heads)
+        q["ms"].append(f'Example:<table class="tbl tt-ex"><thead><tr>{hd}</tr></thead><tbody>{body}</tbody></table>')
+
+for _c in CONCEPTS.values():
+    for _q in _c.get("q", []):
+        _tt_prep(_q)
+for _qs in QUESTIONS.values():
+    for _q in _qs:
+        _tt_prep(_q)
+
 def _build_id():
     """Changes whenever the styles, scripts or content change. Added to asset links
     (?v=...) so browsers fetch the new files straight away instead of an old cached copy."""
@@ -332,6 +390,13 @@ def marking_line(q, points):
 
 LEVELS = {1: "Starter", 2: "Core", 3: "Challenge"}
 
+def mark_bands(q):
+    """OCR-style mark bands for an extended (8 mark) answer: a small table above the indicative points."""
+    if not q.get("bands"):
+        return ""
+    rows = "".join(f'<tr><td>{f"<b>{e(b[1])}</b><br>" if b[1] else ""}{e(b[0])} mark{"s" if b[0] != "1" else ""}</td><td>{e(b[2])}</td></tr>' for b in q["bands"])
+    return f'<p class="ms-bh">Mark bands</p><table class="tbl ms-bands"><tbody>{rows}</tbody></table><p class="ms-bh">Points a good answer might include</p>'
+
 def q_items(qs, start=1):
     out = []
     for n, q in enumerate(qs, start):
@@ -343,6 +408,7 @@ def q_items(qs, start=1):
         guide = f'<p class="guide">{e(line)}</p>' if line else ""
         acc = "".join(f'<p class="ms-acc"><b>Also accept:</b> {a}</p>' for a in q.get("accept", []))
         rej = "".join(f'<p class="ms-rej"><b>Don\'t accept:</b> {r}</p>' for r in q.get("reject", []))
+        bands = mark_bands(q)
         mk = f'{q["marks"]} mark' + ("s" if q["marks"] != 1 else "")
         cw = command_word(q["q"])
         how = ""
@@ -361,7 +427,7 @@ def q_items(qs, start=1):
         panel("tech", "Exam technique", f'<div class="hintb">{how}</div>' if how else "")
         panel("clue", "Hint", f'<div class="hintb"><p>{q["hint"]}</p></div>' if q.get("hint") else "")
         panel("start", "Sentence starter", f'<div class="hintb"><p class="starter">{start}</p></div>' if start else "")
-        panel("ms", "Mark scheme", f'<ul>{ms}</ul>{acc}{rej}' + ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static') + guide, "eq-ms")
+        panel("ms", "Mark scheme", f'{bands}<ul>{ms}</ul>{acc}{rej}' + ex.replace('<pre class="code-ex"', '<pre class="code-ex" data-static') + guide, "eq-ms")
         # Teachers only (CSS shows the button for .is-teacher): the answer built up step by step. Present mode steps through it.
         if q.get("bd"):
             steps = "".join(f'<li class="bd-step"><p class="bd-h">{s["h"]}</p>{s["b"]}</li>' for s in q["bd"]).replace('<pre class="code-ex"', '<pre class="code-ex" data-static')
@@ -475,8 +541,8 @@ def section_extras(sid, keys, shared=()):
 # ---- layout -----------------------------------------------------------------
 # ---- settings menu (text size, colours, reading options) ---------------------
 HEAD_JS = """<script>(function(){var d=document.documentElement,s={};d.classList.add("js");try{s=JSON.parse(localStorage.getItem("mbz-settings")||"{}");if(!s.size&&localStorage.getItem("mbz-big")==="1")s.size="4"}catch(e){}
-["size","theme","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
-d.setAttribute("data-mode",s.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+["size","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
+d.setAttribute("data-mode",(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 if(s.font==="easy"){var l=document.createElement("link");l.rel="stylesheet";l.id="easyfont";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";document.head.appendChild(l)}})()</script>"""
 
 GEAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
@@ -491,7 +557,6 @@ SETTINGS_HTML = (
     f'<div class="settings"><button type="button" class="tool setbtn" id="setbtn" aria-expanded="false" aria-controls="setpanel" title="Settings">{GEAR}<span class="sr">Settings</span></button>'
     '<div class="setpanel" id="setpanel" role="dialog" aria-label="Settings" hidden><form id="setform">'
     + _seg("size", "Text size", [(v, f'<span class="sz sz{i}" aria-hidden="true">A</span><span class="sr">{n}</span>') for i, (v, n) in enumerate(_SIZES, 1)])
-    + _seg("theme", "Colours", [("", "Auto"), ("light", "Light"), ("dark", "Dark")], "Auto matches your device.")
     + _seg("tint", "Page tint", [("", "None"), ("cream", "Cream"), ("blue", "Blue"), ("yellow", "Yellow")], "Some people find a tinted page easier to read. Light colours only.")
     + _seg("font", "Font", [("", "Standard"), ("easy", "Easy-read")])
     + _seg("spacing", "Spacing", [("", "Normal"), ("wide", "Wider")])
@@ -523,7 +588,7 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("revise", "/revise/", "Exam builder", "pen", "Build your own exam paper, with a separate mark scheme.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: guide a data packet with arrows, Python or OCR Reference Language."))
+    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: build a program with blocks or Python to guide a data packet to the CPU."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -561,8 +626,9 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
     acc_btn = acc_js = ""
     if AUTH.get("api") or nav == "account":   # sign-in only shows once it has been set up
         acur = ' aria-current="page"' if nav == "account" else ""
-        hid = "" if STUDENT_SIGNIN else " hidden"   # account.js shows it again for a signed-in teacher
-        acc_btn = f'<a class="tool acctool" id="acctool" href="/account/"{acur}{hid}>{svg("user")}<span class="lbl">Sign in</span></a>' if AUTH.get("api") else ""
+        # student sign-in off: the button is a "Teacher login" (Zack, 2026-12-07); signed-in teachers get their face (avatar.js)
+        href, lbl = ("/account/", "Sign in") if STUDENT_SIGNIN else ("/account/?teacher", "Teacher login")
+        acc_btn = f'<a class="tool acctool" id="acctool" href="{href}" title="{lbl}"{acur}>{svg("user")}<span class="lbl">{lbl}</span></a>' if AUTH.get("api") else ""
         acc_js = ("" if STUDENT_SIGNIN else "\n<script>window.MBZ_SIGNIN=false</script>") + f'\n<script src="/assets/account.js?v={BUILD}"></script>'
         if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
             acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
@@ -763,6 +829,8 @@ def build_revise():
                 continue
             points = [m for m in q["ms"] if not m.startswith("Example:")]
             row = {"m": q["marks"], "q": rich(q["q"]), "ms": [rich(m) for m in points]}
+            if q.get("bands"):
+                row["b"] = mark_bands(q)
             ex = [rich(m[len("Example:"):]) for m in q["ms"] if m.startswith("Example:")]
             line = marking_line(q, points)
             for key, val in (("ex", ex), ("g", line), ("a", [rich(a) for a in q.get("accept", [])]), ("r", [rich(r) for r in q.get("reject", [])])):
@@ -811,7 +879,7 @@ def build_home():
     feats.insert(2, ("revise", "/revise/", "pen", "Exam builder", "Tick topics and a mark total, and get an exam paper with its own mark scheme to print.", "Build an exam"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
-    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, dark mode, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
+    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
 
     body = f"""
 <section class="hero">
@@ -1135,26 +1203,26 @@ def build_games():
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
-                              main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Pixel Pictures, Server Tycoon, Cloud Climb, Data Fishing or Pin Point."))
+                              main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
 
 
 def build_codebot():
     """Code Bot: solo coding puzzles at /play/code-bot/ (assets/codebot-engine.js + codebot.js).
     Levels: content/games/codebot-levels.json. Model answers (codebot-solutions.json) stay off the site;
-    backend/api/test-codebot.mjs checks every level can be solved in Python and in OCR Exam Reference Language."""
+    backend/api/test-codebot.mjs checks every level can be solved (the engine still reads OCR, but the page offers Blocks and Python only)."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
     data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
     body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Code Bot", None)], nav="codebot", head=head, main_cls="playwide",
-                                  desc="Code Bot: type Python or OCR Exam Reference Language to guide a robot through coding puzzles, from beginner to advanced."))
+                                  desc="Code Bot: build programs with blocks or type Python to guide a data packet through coding puzzles, from first steps to loops and functions."))
 
 
 def build_redirects():

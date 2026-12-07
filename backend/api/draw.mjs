@@ -20,10 +20,17 @@
 //   /game/letter {code, i}          host: show the letter at place i of the word to everyone
 //   /game/hint   {code}             host: show this word's hint (a clue, without the word) to everyone
 //   /game/order  {code, order}      host: who draws next, in order (a list of player ids)
+//   /game/opts   {code, boing, startTimer}  host: switch the drawer's boing / the start timer on or off mid-game
+//
+// Start timer (setting startTimer, on unless the teacher turns it off, Zack 2026-12-07): the drawer has
+// START_MS to make their first mark. If they haven't, everyone's board counts down 5 to 1 (COUNT_MS), then
+// the server skips their turn (meta.idle = r) and shows the word only briefly (IDLE_REVEAL_MS).
+// Getting a different word gives them the full time again. Boing (setting boing, off by default): the
+// drawer's own computer plays a loud boing for about 3 seconds when their turn starts (the browser does this).
 //   /game/kick, /game/end           host
 import crypto from "node:crypto";
 
-export const READY_MS = 5000, REVEAL_MS = 12000;
+export const READY_MS = 5000, REVEAL_MS = 12000, START_MS = 15000, COUNT_MS = 5000, IDLE_REVEAL_MS = 5000;
 const ROUNDS = [5, 8, 10, 15, 20], SECS = [45, 60, 80, 100];
 const MAX_TERMS = 120, MAX_PIECES = 1500;
 
@@ -41,7 +48,7 @@ export function cleanDrawTerms(list, fail) {
 export function cleanDrawSettings(s) {
   s = s || {};
   return { rounds: ROUNDS.includes(Number(s.rounds)) ? Number(s.rounds) : 10, secs: SECS.includes(Number(s.secs)) ? Number(s.secs) : 80,
-           hints: s.hints !== false, board: !!s.board, theme: "sketch", calm: false, timer: 0, pace: "teacher" };
+           hints: s.hints !== false, board: !!s.board, boing: !!s.boing, startTimer: s.startTimer !== false, theme: "sketch", calm: false, timer: 0, pace: "teacher" };
 }
 
 // ---- checking guesses ------------------------------------------------------------
@@ -123,6 +130,11 @@ export function drawScore(meta, players) {
 }
 
 // ---- moving the game on ---------------------------------------------------------------
+// When the drawer's turn is skipped if they still haven't drawn anything (null if the timer is off or they've started)
+export function startBy(meta) {
+  if (meta.phase !== "draw" || meta.settings.startTimer === false || meta.started === meta.qi) return null;
+  return Math.max(meta.roundStart, meta.passAt || 0) + START_MS + COUNT_MS;
+}
 // Pupils who'd rather not draw (they ticked it, or the teacher did) are skipped
 export const willDraw = (meta, p) => !p.nodraw && !(meta.noDraw || []).includes(p.sk.slice(2));
 // Who draws next, in order: the teacher's list (meta.order) first, then everyone else who
@@ -166,7 +178,9 @@ async function advance(code, meta, players, games, force) {
     const allGot = guessers.length > 0 && guessers.every((p) => p.ans && p.ans[r] !== undefined);
     if (force || t > meta.endsAt || allGot || !players.some((p) => p.sk.slice(2) === drawer))
       return games.updateMeta(code, { phase: "reveal", revealAt: t }, "draw", r);
-  } else if (meta.phase === "reveal" && (force || t > meta.revealAt + REVEAL_MS)) {
+    const by = startBy(meta);
+    if (by && t > by) return games.updateMeta(code, { phase: "reveal", revealAt: t, idle: r }, "draw", r);
+  } else if (meta.phase === "reveal" && (force || t > meta.revealAt + (meta.idle === r ? IDLE_REVEAL_MS : REVEAL_MS))) {
     if (r + 1 >= meta.settings.rounds || !players.length) return games.updateMeta(code, { phase: "done" }, "reveal", r);
     return games.updateMeta(code, roundFields(meta, players, r + 1, t), "reveal", r);
   }
@@ -188,6 +202,7 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     if (!(seq >= 0 && seq < MAX_PIECES && Number.isInteger(seq))) fail(400, "too_much");
     if (!/^(C|\[[0-9,[\]]{1,8000}\])$/.test(d)) fail(400, "bad_drawing");
     await games.addStroke(code, r, seq, d, meta.expires);
+    if (d !== "C" && meta.started !== r) await games.updateMeta(code, { started: r }, "draw", r);   // stops the start timer
     return { ok: true };
   }
   if (path === "/game/guess") {
@@ -210,7 +225,7 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     if (meta.phase !== "draw" || meta.drawers[r] !== pid) fail(409, "not_drawing");
     if (meta.passed === r) fail(409, "passed");
     const terms = meta.terms.slice(); terms[r] = pickTerm(meta, terms[r]);
-    await games.updateMeta(code, { terms, passed: r }, "draw", r);
+    await games.updateMeta(code, { terms, passed: r, passAt: Math.max(Date.now(), meta.roundStart) }, "draw", r);
     return { ok: true };
   }
   // A pupil says they'd rather not draw (or changes their mind)
@@ -249,6 +264,13 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
   if (path === "/game/hint") {   // the teacher shows the clue to everyone
     if (meta.phase !== "draw" || !meta.words[meta.terms[meta.qi]].hint) fail(409, "no_hint");
     await games.updateMeta(code, { hinted: meta.qi }, "draw", meta.qi);
+    return { ok: true };
+  }
+  if (path === "/game/opts") {   // the teacher switches the boing or the start timer during the game
+    const settings = { ...meta.settings };
+    if ("boing" in body) settings.boing = !!body.boing;
+    if ("startTimer" in body) settings.startTimer = !!body.startTimer;
+    await games.updateMeta(code, { settings });
     return { ok: true };
   }
   if (path === "/game/order") {   // the teacher sets who draws next
@@ -296,6 +318,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     out.drawer = { pid: drawer, nick: dp ? dp.nick : "Someone", look: dp ? dp.look || null : null };
     out.amDrawer = drawer === pid;
     out.roundStart = meta.roundStart; out.endsAt = meta.endsAt;
+    const by = startBy(meta); if (by) out.startBy = by;
     out.gotIt = players.filter((p) => p.ans && p.ans[r] !== undefined && p.sk.slice(2) !== drawer)
       .sort((a, b) => a.ans[r] - b.ans[r]).map((p) => ({ nick: p.nick, look: p.look || null, gold: !!p.gold }));
     out.guessers = players.filter((p) => p.sk.slice(2) !== drawer).length;
@@ -306,7 +329,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.why = term.why; out.canPass = meta.passed !== r; }
     if (isHost && meta.phase === "draw") { out.word = term.w; out.hasHint = !!term.hint; }
     if (meta.phase === "draw" && meta.hinted === r && term.hint) out.hint = term.hint;
-    if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); }
+    if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); out.idle = meta.idle === r; }
   }
   if (isHost || meta.settings.board || meta.phase === "done") {
     const top = rows.slice().sort((a, b) => b.points - a.points).map((x) => ({ nick: x.nick, look: x.look, gold: x.gold, points: x.points, got: x.got }));

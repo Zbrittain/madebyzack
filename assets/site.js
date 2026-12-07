@@ -2,14 +2,14 @@
 (function () {
   var btn = document.getElementById("setbtn"), panel = document.getElementById("setpanel"), form = document.getElementById("setform");
   if (!btn) return;
-  var d = document.documentElement, KEYS = ["size", "theme", "font", "spacing", "motion", "contrast", "tint"];
+  var d = document.documentElement, KEYS = ["size", "font", "spacing", "motion", "contrast", "tint"];
   var dark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   function load() { try { return JSON.parse(localStorage.getItem("mbz-settings") || "{}"); } catch (e) { return {}; } }
   var s = load();
   if (!s.size && d.getAttribute("data-size")) s.size = d.getAttribute("data-size");
   function apply() {
     KEYS.forEach(function (k) { if (s[k]) d.setAttribute("data-" + k, s[k]); else d.removeAttribute("data-" + k); });
-    d.setAttribute("data-mode", s.theme || (dark && dark.matches ? "dark" : "light"));
+    d.setAttribute("data-mode", dark && dark.matches ? "dark" : "light");   // colours follow the device (theme choice removed 2026-12-07)
     if (s.font === "easy" && !document.getElementById("easyfont")) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "easyfont";
       l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
@@ -23,7 +23,7 @@
       if (el.type === "checkbox") el.checked = s[el.name] === el.value;
     });
   }
-  if (dark && dark.addEventListener) dark.addEventListener("change", function () { if (!s.theme) apply(); });
+  if (dark && dark.addEventListener) dark.addEventListener("change", function () { apply(); });
   form.addEventListener("change", function (ev) {
     var el = ev.target, v = el.type === "checkbox" ? (el.checked ? el.value : "") : el.value;
     if (v) s[el.name] = v; else delete s[el.name];
@@ -277,7 +277,8 @@ function mbzShow(t) {
 
 // Search page: /search/?q=binary
 // Ranks title > spec code > key words > section headings > meanings > text > exam questions.
-// Understands short forms (RAM, wifi, NIC), small typos, plurals, and spec codes like 1.2.4.
+// Understands short forms (RAM, wifi, NIC), synonyms both ways (audio = sound), small typos, plurals, spec codes like 1.2.4,
+// and leaves out words that are not on the site (e.g. "representation") so the rest still match.
 (function () {
   var list = document.getElementById("search-results"), hs = document.getElementById("hsearch");
   if (!list && !hs) return;
@@ -311,14 +312,14 @@ function mbzShow(t) {
     ["password", "passwords", "authentication", "login"], ["encryption", "encrypt", "encrypted"], ["pentest", "penetration testing"],
     ["os", "operating system"], ["defrag", "defragmentation"], ["utility", "utility software"],
     ["compress", "compression", "zip"], ["hex", "hexadecimal", "base 16"], ["denary", "decimal", "base 10"], ["binary", "base 2"],
-    ["kb", "kilobyte"], ["mb", "megabyte"], ["gb", "gigabyte"], ["tb", "terabyte"], ["pb", "petabyte"], ["units", "kilobyte", "megabyte", "gigabyte"],
+    ["kb", "kilobyte"], ["mb", "megabyte"], ["gb", "gigabyte"], ["tb", "terabyte"], ["pb", "petabyte"], ["=units", "kilobyte", "megabyte", "gigabyte"],
     ["image", "picture", "bitmap", "pixel", "pixels"], ["sound", "audio", "sample rate", "sampling"],
     ["ascii", "unicode", "character set"], ["shift", "binary shift"], ["overflow", "overflow error"],
     ["loop", "iteration", "for loop", "while loop", "repeat"], ["selection", "if statement", "if", "case"],
     ["function", "procedure", "subroutine", "sub program"], ["subroutine", "function", "procedure"], ["array", "list", "arrays"],
-    ["casting", "type conversion", "convert"], ["file", "file handling"], ["random", "random number"],
+    ["casting", "type conversion", "convert"],
     ["validation", "validate", "input validation", "sanitisation"], ["testing", "test", "test data"],
-    ["error", "syntax error", "logic error", "bug"], ["trace table", "dry run"],
+    ["=error", "syntax error", "logic error", "bug"], ["trace table", "dry run"],
     ["logic gate", "gate", "and gate", "or gate", "not gate", "truth table", "boolean"], ["gate", "logic gate", "truth table"],
     ["boolean", "logic", "true false"], ["translator", "compiler", "interpreter", "assembler"],
     ["compiler", "translator"], ["interpreter", "translator"], ["high level", "high level language"],
@@ -329,9 +330,16 @@ function mbzShow(t) {
     ["ethics", "ethical", "moral"], ["law", "legislation", "act"], ["gdpr", "data protection act", "dpa"],
     ["copyright", "copyright designs and patents act", "piracy"], ["licence", "license", "open source", "proprietary"],
     ["environment", "environmental", "e waste", "energy"], ["privacy", "personal data"], ["robust", "defensive design"],
-    ["maintainability", "comments", "indentation"]
+    ["maintainability", "comments", "indentation"],
+    ["audio", "sound", "sampling"], ["music", "sound"], ["photo", "image", "picture"], ["representation", "represent", "binary"],
+    ["data representation", "binary", "data storage"], ["color", "colour"], ["analog", "analogue"],
+    ["antivirus", "anti virus", "anti malware", "malware"], ["subprogram", "subroutine", "function", "procedure"],
+    ["latency", "delay", "bandwidth", "slow"], ["ipv4", "ip address"], ["ipv6", "ip address"],
+    ["mod", "modulus", "div", "arithmetic operator"], ["str", "string"], ["int", "integer"], ["float", "real"], ["bool", "boolean"], ["char", "character"],
+    ["gui", "graphical user interface", "user interface"], ["sd card", "solid state"], ["memory stick", "usb", "solid state"],
+    ["cyber security", "network security", "attack", "defence"], ["defense", "defence"], ["hack", "hacking"]
   ];
-  var STOP = { the: 1, a: 1, an: 1, of: 1, to: 1, in: 1, is: 1, are: 1, what: 1, whats: 1, how: 1, why: 1, does: 1, do: 1, for: 1, on: 1, with: 1, about: 1, explain: 1, define: 1, meaning: 1, mean: 1, and: 1, or: 1, me: 1, my: 1, i: 1, work: 1, works: 1, happen: 1, happens: 1, can: 1, you: 1, it: 1, its: 1, when: 1, which: 1, who: 1, where: 1, give: 1, describe: 1, state: 1, example: 1, examples: 1, does: 1, be: 1, by: 1 };
+  var STOP = { the: 1, a: 1, an: 1, of: 1, to: 1, in: 1, is: 1, are: 1, what: 1, whats: 1, how: 1, why: 1, does: 1, do: 1, for: 1, on: 1, with: 1, about: 1, explain: 1, define: 1, meaning: 1, mean: 1, and: 1, or: 1, me: 1, my: 1, i: 1, work: 1, works: 1, happen: 1, happens: 1, can: 1, you: 1, it: 1, its: 1, when: 1, which: 1, who: 1, where: 1, give: 1, describe: 1, state: 1, example: 1, examples: 1, does: 1, be: 1, by: 1, vs: 1, versus: 1, difference: 1, differences: 1, between: 1, compare: 1, comparing: 1, mean: 1, meant: 1, term: 1, gcse: 1, ocr: 1 };
   var W = { t: 10, n: 12, w: 5, h: 4, c: 1, d: 2, b: 1.5, s: 1.5, q: 0.8 };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -348,10 +356,15 @@ function mbzShow(t) {
       .split(" ").map(function (w) { return w.replace(/^\.+|\.+$/g, ""); }).filter(Boolean);
   }
   function key(s) { return " " + words(s).map(stem).join(" ") + " "; }
+  // Synonyms work both ways: "audio" finds sound pages and "sound" finds audio.
   var SYNMAP = {};
   SYN.forEach(function (g) {
-    var k = key(g[0]).trim();
-    SYNMAP[k] = (SYNMAP[k] || []).concat(g.slice(1).map(function (x) { return key(x).trim(); }));
+    // A group starting with "=" only works one way (the first word finds the rest).
+    var one = g[0].charAt(0) === "=", ks = g.map(function (x) { return key(x.replace(/^=/, "")).trim(); });
+    (one ? ks.slice(0, 1) : ks).forEach(function (k) {
+      var others = ks.filter(function (x) { return x !== k; });
+      SYNMAP[k] = (SYNMAP[k] || []).concat(others.filter(function (x) { return (SYNMAP[k] || []).indexOf(x) < 0; }));
+    });
   });
 
   function prep(d) {
@@ -526,6 +539,14 @@ function mbzShow(t) {
     if (!pq.parts.length) return null;
     var qkey = key(words(q).filter(function (w) { return !STOP[w]; }).join(" ") || q), fkey = key(q);
     var extra = words(q).filter(function (w) { return STOP[w] && w.length > 2; });
+    // Leave out words that aren't on the site at all (e.g. "representation"), so the other words still work.
+    if (pq.parts.length > 1) {
+      var keep = pq.parts.filter(function (p) { return index.some(function (e) { return scoreEntry(e, [p], " "); }); });
+      if (keep.length && keep.length < pq.parts.length) {
+        pq.skipped = pq.parts.filter(function (p) { return keep.indexOf(p) < 0; }).map(function (p) { return p.label; });
+        pq.parts = keep;
+      }
+    }
     var hits = [];
     index.forEach(function (e) { var s = scoreEntry(e, pq.parts, qkey, fkey, extra); if (s) hits.push({ e: e, s: s }); });
     var loose = false;
@@ -567,6 +588,7 @@ function mbzShow(t) {
       var msg = hits.length ? (hits.length === 20 ? "Best 20 matches" : hits.length + (hits.length === 1 ? " match" : " matches")) : "Nothing found. Try a different word, or one of these:";
       if (hits.length && pq.fixes.length) msg = "Showing results for “" + pq.fixes.join(", ") + "”. " + msg;
       if (f.loose && hits.length) msg = "No page has all of those words, so here are the closest. " + msg;
+      if (hits.length && pq.skipped) msg = "Left out “" + pq.skipped.join(", ") + "” (not used on the site). " + msg;
       status.textContent = msg;
       if (tries && !hits.length) tries.hidden = false;
       list.innerHTML = hits.map(function (h, n) {
@@ -612,7 +634,8 @@ function mbzShow(t) {
       }
       var f = find(q, 6), hits = f ? f.hits : [];
       st.textContent = !hits.length ? "Nothing found. Try a different word, such as RAM or SQL." :
-        f.pq.fixes.length ? "Showing results for “" + f.pq.fixes.join(", ") + "”." : "";
+        f.pq.fixes.length ? "Showing results for “" + f.pq.fixes.join(", ") + "”." :
+        f.pq.skipped ? "Left out “" + f.pq.skipped.join(", ") + "” (not used on the site)." : "";
       res.innerHTML = hits.map(function (h) {
         var it = h.e.it, sn = snippet(h.e, f.pq.parts, f.re), where = it.c;
         if (it.n && where.indexOf(it.n + " ") === 0) where = where.slice(it.n.length + 1);
@@ -3060,14 +3083,33 @@ function mbzStepWire(box, draw) {
 // Copying from quiz parts marked data-mist (exam questions, Bug Hunt) is blocked too. A tap brings it back.
 // Signed-in teachers get html.is-teacher, which shows teacher-only parts such as exam question breakdowns.
 (function () {
-  try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") document.documentElement.classList.add("is-teacher"); } catch (e) {}
+  try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") {
+    document.documentElement.classList.add("is-teacher");
+    // Signed-in teachers: the Play tab becomes Host (Zack, 2026-12-07). Pupils keep Play and just type the code.
+    var fix = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.mainnav a[href="/play/"], footer a[href="/play/"]'), function (a) {
+        a.setAttribute("href", "/play/host/");
+        var s = a.querySelector("span") || a; s.textContent = "Host";
+        if (/^\/play\/host\/?$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+      });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+  } } catch (e) {}
 })();
 
-// Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back.
+// Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back everywhere.
+// Pupils playing Pin Point (the /play/ screen with the "geo" look) still get it (Zack, 2026-12-07),
+// so they can't Google Lens the street view. The teacher's host screen never gets it.
 var MIST_ON = false;
 (function () {
   var main = document.getElementById("main");
-  if (!main || !MIST_ON) return;
+  if (!main) return;
+  function on() {
+    if (MIST_ON) return true;
+    var g = document.querySelector('#game[data-role="student"]');
+    return !!(g && g.getAttribute("data-g") === "geo");
+  }
+  if (!MIST_ON && !document.querySelector('#game[data-role="student"]')) return;
   var zones = Array.prototype.slice.call(document.querySelectorAll("[data-mist]"));
   var card = null, misted = [];
   // Teachers (signed in from the teacher list) never see the mist, and can right-click and copy as normal.
@@ -3075,10 +3117,15 @@ var MIST_ON = false;
     try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); return !!(u && u.role === "teacher"); } catch (e) { return false; }
   }
   if (teacher()) document.documentElement.classList.add("is-teacher");
+  // Pin Point pupils: stricter (Zack, 2026-12-07). Street View is hidden completely, not just blurred, and the
+  // game also hides when the mouse leaves the game box or a screenshot key is pressed.
+  function geo() { var g = document.querySelector('#game[data-role="student"]'); return !!(g && g.getAttribute("data-g") === "geo"); }
   function show(list) {
-    if (misted.length || teacher()) return;
+    if (misted.length || teacher() || !on()) return;
+    if (document.fullscreenElement && list[0] === main) list = [document.fullscreenElement];   // full screen: mist the game itself
     misted = list;
     misted.forEach(function (z) { z.classList.add("misted"); z.setAttribute("aria-hidden", "true"); });
+    if (geo()) document.documentElement.classList.add("pp-hidden");
     if (!card) {
       card = document.createElement("div");
       card.className = "mist-card";
@@ -3088,20 +3135,26 @@ var MIST_ON = false;
         '<p>The page hides when you right-click, copy, or move off the page, so the answers are your own work.</p>' +
         '<button type="button" class="mist-go">Carry on</button>';
       card.querySelector(".mist-go").addEventListener("click", hide);
-      document.body.appendChild(card);
     }
+    card.querySelector("p:not(.mist-t)").textContent = !geo() ? "The page hides when you right-click, copy, or move off the page, so the answers are your own work."
+      : soft ? "Street View hides when your mouse leaves the game. Move back into the game to carry on."
+      : "Street View hides when you right-click, take a screenshot or leave the game, so every guess is your own.";
+    // In full screen only the game itself shows, so the card has to go inside it
+    var holder = document.fullscreenElement || document.body;
+    if (card.parentNode !== holder) holder.appendChild(card);
     card.hidden = false;
   }
   function hide() {
     if (!misted.length) return;
     misted.forEach(function (z) { z.classList.remove("misted"); z.removeAttribute("aria-hidden"); });
     misted = [];
+    document.documentElement.classList.remove("pp-hidden");
     if (card) card.hidden = true;
   }
   function inZone(t) { for (var i = 0; i < zones.length; i++) if (zones[i].contains(t)) return true; return false; }
   function isField(t) { return t && t.closest && t.closest("input, textarea, select, [contenteditable]"); }
   document.addEventListener("contextmenu", function (ev) {
-    if (teacher()) return;
+    if (teacher() || !on()) return;
     if (card && card.contains(ev.target)) { ev.preventDefault(); return; }
     if (isField(ev.target) && !inZone(ev.target)) return; // typing boxes keep their normal menu (paste)
     ev.preventDefault();
@@ -3109,13 +3162,35 @@ var MIST_ON = false;
   });
   ["copy", "cut", "dragstart"].forEach(function (k) {
     document.addEventListener(k, function (ev) {
-      if (teacher()) return;
+      if (teacher() || !on()) return;
       var sel = window.getSelection && window.getSelection();
       var node = sel && sel.anchorNode;
       if (inZone(ev.target) || (node && inZone(node))) { ev.preventDefault(); show([main]); }
     });
   });
-  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") show([main]); });
+  document.addEventListener("keyup", function (ev) { if (ev.key === "PrintScreen") { soft = false; show([main]); } });
+  // Screenshot shortcuts all start with one of these keys (Windows key + Shift + S, Cmd + Shift + 4 on a Mac,
+  // Ctrl + Show windows on a Chromebook, Alt + Print Screen). Pin Point doesn't use them, so any of them hides it
+  // before the screenshot is taken. A browser can't block the screenshot itself, or a phone photo of the screen.
+  document.addEventListener("keydown", function (ev) {
+    if (!geo() || teacher()) return;
+    if (ev.key === "PrintScreen" || ev.key === "Meta" || ev.key === "OS" || ev.key === "Control" || ev.key === "Alt" || ev.metaKey || ev.ctrlKey || ev.altKey) {
+      soft = false; show([main]);
+    }
+  }, true);
+  window.addEventListener("beforeprint", function () { soft = false; show([main]); });
+  // Pin Point: the mouse leaving the game box hides Street View at once, and it comes back when the mouse does
+  var gameBox = document.getElementById("game");
+  if (gameBox) {
+    gameBox.addEventListener("mouseleave", function () { if (geo() && !misted.length) { soft = true; show([main]); } });
+    // While hidden the game ignores the mouse, so watch where the mouse is instead
+    document.addEventListener("mousemove", function (ev) {
+      if (!soft || !geo()) return;
+      var r = gameBox.getBoundingClientRect();
+      if (ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) { soft = false; hide(); }
+    });
+    gameBox.addEventListener("dragstart", function (ev) { if (geo() && !teacher()) ev.preventDefault(); });
+  }
   // Leaving the page (another tab or app, a screenshot tool, Google Lens) mists the whole page until a tap.
   window.addEventListener("blur", function () { soft = false; show([main]); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { soft = false; show([main]); } });
@@ -3125,7 +3200,7 @@ var MIST_ON = false;
   document.addEventListener("mouseout", function (ev) {
     if (!ev.relatedTarget && ev.clientY <= 4 && !misted.length) { soft = true; show([main]); }
   });
-  document.addEventListener("mouseover", function () { if (soft) { soft = false; hide(); } });
+  document.addEventListener("mouseover", function (ev) { if (soft && !(geo() && gameBox && !gameBox.contains(ev.target))) { soft = false; hide(); } });
   main.addEventListener("click", function (ev) { if (misted.length) { ev.preventDefault(); ev.stopPropagation(); hide(); } }, true);
   document.addEventListener("keydown", function (ev) { if (misted.length && (ev.key === "Escape" || ev.key === "Enter")) { ev.preventDefault(); hide(); } });
 })();
@@ -3729,7 +3804,7 @@ function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 // Quick-fire practice: <div class="sim" data-bquiz></div>. Rounds of 10 random questions that mark themselves.
 // Binary and hex answers use a tap-the-bits board or a short text box. Every answer shows how to work it out.
 (function () {
-  var TYPES = [[0, "Binary"], [1, "Hex"], [2, "Shifts"], [3, "Overflow"], [4, "Mix"]];
+  var TYPES = [[0, "Mix"], [1, "Shifts"], [2, "Overflow"]];
   var ROUND = 10;
   function code(s) { return "<code>" + s + "</code>"; }
   var GEN = [
@@ -3757,10 +3832,10 @@ function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
         how: a + " + " + b + " = " + s + ". " + (over ? "That's more than 255, so it needs 9 bits: <b>yes, overflow</b>." : "That's 255 or less, so it fits in 8 bits: <b>no overflow</b>.") };
     }
   ];
-  var POOL = [[0, 1], [2, 3, 4, 5], [6, 6, 7], [8], [0, 1, 2, 3, 4, 5, 6, 8]];
+  var POOL = [[0, 1, 2, 3, 4, 5, 6, 7, 8], [6, 6, 7], [8]];
   document.querySelectorAll("[data-bquiz]").forEach(function (box, k) {
     var id = "bq" + k, q, qn, score, marked, bits;
-    box.innerHTML = mbzSeg(id, TYPES, 4) +
+    box.innerHTML = mbzSeg(id, TYPES, 0) +
       '<div class="bqtop"><span class="stepcount" aria-live="polite"></span><span class="bqscore"></span></div>' +
       '<p class="bqq"></p><div class="bqin"></div>' +
       '<p class="task bqfb" aria-live="polite" hidden></p>' +
@@ -3828,5 +3903,136 @@ function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
     box.querySelector(".seg").addEventListener("change", start);
     start();
     window.mbzStepMeter(count);
+  });
+})();
+
+// Exam truth tables (build.py _tt_prep puts data-tt="0,1,..." on the table): tap a blank box for 0 or 1, then Check.
+// Works on topic pages, in Present mode and on the exam builder screen. Printing always shows blank boxes.
+(function () {
+  function add(root) {
+    (root || document).querySelectorAll(".eq-q table.tt-ex[data-tt]").forEach(function (t) {
+      if (t.nextElementSibling && t.nextElementSibling.classList.contains("tt-try")) return;
+      var bar = document.createElement("div");
+      bar.className = "tt-try";
+      bar.innerHTML = '<button type="button" class="btn ghost tt-chk">Check my table</button><span class="tt-msg">Tap each empty box to write 0 or 1.</span>';
+      (t.closest("figure") || t).insertAdjacentElement("afterend", bar);
+    });
+  }
+  function table(bar) {
+    var p = bar.previousElementSibling;
+    return p && (p.matches("table") ? p : p.querySelector("table[data-tt]"));
+  }
+  document.addEventListener("click", function (ev) {
+    var c = ev.target.closest && ev.target.closest("table.tt-ex[data-tt] td.tt-a");
+    if (c) {
+      c.textContent = c.textContent === "" ? "0" : c.textContent === "0" ? "1" : "";
+      c.classList.remove("tt-ok", "tt-no");
+      return;
+    }
+    var b = ev.target.closest && ev.target.closest(".tt-chk");
+    if (!b) return;
+    var bar = b.parentNode, t = table(bar);
+    if (!t) return;
+    var want = t.getAttribute("data-tt").split(","), cells = t.querySelectorAll("td.tt-a"), right = 0, blank = 0;
+    cells.forEach(function (td, i) {
+      td.classList.remove("tt-ok", "tt-no");
+      if (td.textContent === "") { blank++; return; }
+      var ok = td.textContent === want[i];
+      td.classList.add(ok ? "tt-ok" : "tt-no");
+      if (ok) right++;
+    });
+    bar.querySelector(".tt-msg").textContent = blank ? "Fill in every box first (" + blank + " left)." :
+      right === cells.length ? "All " + right + " correct. Well done!" : right + " out of " + cells.length + " correct. Look again at the red boxes.";
+  });
+  add();
+  window.mbzTruthTables = add;
+})();
+
+// Number practice: <div class="sim" data-numq="bin"> (denary/binary) or data-numq="hex" (hex/denary/binary).
+// Endless questions, pick a type, answer, Check. "Show me how" gives the working. Keeps a streak.
+(function () {
+  var COLS = [128, 64, 32, 16, 8, 4, 2, 1];
+  var MODES = {
+    bin: [["d2b", "Denary to binary"], ["b2d", "Binary to denary"]],
+    hex: [["h2d", "Hex to denary"], ["d2h", "Denary to hex"], ["b2h", "Binary to hex"], ["h2b", "Hex to binary"]]
+  };
+  function b8(n) { return ("00000000" + n.toString(2)).slice(-8); }
+  function hx(n) { return ("0" + n.toString(16).toUpperCase()).slice(-2); }
+  function parts(n) { return COLS.filter(function (c) { return n & c; }); }
+  function nib(s) { return "<span class=\"mono\">" + s.slice(0, 4) + " " + s.slice(4) + "</span>"; }
+  function hd(d) { return d < 10 ? d : d + " = " + d.toString(16).toUpperCase(); }
+  document.querySelectorAll("[data-numq]").forEach(function (box, bn) {
+    var modes = MODES[box.getAttribute("data-numq")] || MODES.bin, n = 0, streak = 0, right = 0, done = 0, bits = [];
+    box.innerHTML = '<p class="spdl">Pick a question type</p>' + mbzSeg("nq" + bn, modes, 0) +
+      '<p class="nq-q"></p><div class="nq-in"></div>' +
+      '<div class="stepbar nq-bar"><button type="button" class="stepbtn nq-how">Show me how</button><button type="button" class="stepbtn nq-next">New number</button><button type="button" class="stepbtn main nq-chk">Check</button></div>' +
+      '<p class="task nq-res" aria-live="polite" hidden></p><p class="muted small nq-score"></p>';
+    var qEl = box.querySelector(".nq-q"), inEl = box.querySelector(".nq-in"), res = box.querySelector(".nq-res");
+    function mode() { return modes[mbzPick(box, "nq" + bn)][0]; }
+    function say(html, ok) { res.hidden = false; res.innerHTML = html; res.classList.toggle("done", !!ok); }
+    function score() { box.querySelector(".nq-score").textContent = done ? right + " right out of " + done + (streak > 1 ? ". Streak: " + streak + " in a row!" : ".") : ""; }
+    function fresh() {
+      var m = mode();
+      n = 1 + Math.floor(Math.random() * 255);
+      res.hidden = true;
+      if (m === "d2b") {
+        bits = COLS.map(function () { return 0; });
+        qEl.innerHTML = "Make <b>" + n + "</b> in binary. Tap the columns to turn them on.";
+        inEl.innerHTML = '<div class="bits">' + COLS.map(function (c, i) {
+          return '<div class="bit"><span class="pv">' + c + '</span><button type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + c + 's column">0</button></div>';
+        }).join("") + "</div>";
+      } else {
+        var ask = { b2d: ["What is " + nib(b8(n)) + " in denary?", "numeric", "Denary number"],
+                    h2d: ["What is <b class=\"mono\">" + hx(n) + "</b> in denary?", "numeric", "Denary number"],
+                    d2h: ["What is <b>" + n + "</b> in hex?", "text", "Two hex digits"],
+                    b2h: ["What is " + nib(b8(n)) + " in hex?", "text", "Two hex digits"],
+                    h2b: ["What is <b class=\"mono\">" + hx(n) + "</b> in binary? Write all 8 bits.", "numeric", "8 bits"] }[m];
+        qEl.innerHTML = ask[0];
+        inEl.innerHTML = '<label class="nq-lab"><span class="sr-only">' + ask[2] + '</span><input class="nq-box" type="text" autocomplete="off" spellcheck="false" inputmode="' + ask[1] + '" placeholder="' + ask[2] + '"></label>';
+      }
+    }
+    function how() {
+      var m = mode(), h = hx(n), hi = n >> 4, lo = n & 15, s = b8(n);
+      if (m === "d2b" || m === "b2d") return n + " = " + parts(n).join(" + ") + ", so " + n + " is " + nib(s) + ".";
+      if (m === "h2d") return h[0] + " is " + hi + ", and " + hi + " × 16 = " + hi * 16 + ". Add " + h[1] + " (" + lo + "): " + hi * 16 + " + " + lo + " = <b>" + n + "</b>.";
+      if (m === "d2h") return n + " ÷ 16 = " + hi + " remainder " + lo + ". " + hd(hi) + " and " + hd(lo) + ", so the answer is <b class=\"mono\">" + h + "</b>.";
+      if (m === "b2h") return "Split into nibbles: " + nib(s) + ". " + s.slice(0, 4) + " = " + hd(hi) + " and " + s.slice(4) + " = " + hd(lo) + ", so <b class=\"mono\">" + h + "</b>.";
+      return h[0] + (hi > 9 ? " = " + hi : "") + " = " + s.slice(0, 4) + " and " + h[1] + (lo > 9 ? " = " + lo : "") + " = " + s.slice(4) + ", so " + nib(s) + ".";
+    }
+    function given() {
+      var m = mode();
+      if (m === "d2b") return bits.join("");
+      var v = (box.querySelector(".nq-box").value || "").replace(/\s+/g, "").toUpperCase();
+      return v;
+    }
+    function correct() {
+      var m = mode(), g = given();
+      if (m === "d2b") return parseInt(g, 2) === n;
+      if (!g) return null;
+      if (m === "b2d" || m === "h2d") return /^\d+$/.test(g) && +g === n;
+      if (m === "h2b") return /^[01]+$/.test(g) && parseInt(g, 2) === n;
+      return /^[0-9A-F]{1,2}$/.test(g) && parseInt(g, 16) === n;
+    }
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-i")) {
+        var i = +b.getAttribute("data-i");
+        bits[i] = 1 - bits[i]; b.textContent = bits[i]; b.setAttribute("aria-pressed", bits[i] === 1);
+        res.hidden = true;
+      } else if (b.classList.contains("nq-next")) fresh();
+      else if (b.classList.contains("nq-how")) say(how());
+      else if (b.classList.contains("nq-chk")) {
+        var ok = correct();
+        if (ok === null) { say("Type your answer first."); return; }
+        done++;
+        if (ok) { right++; streak++; say("Correct! " + how() + ' <button type="button" class="stepbtn main nq-next">Next one</button>', true); }
+        else { streak = 0; say("Not quite. " + (mode() === "d2b" ? "Yours is " + parseInt(given(), 2) + ". " : "") + "Have another go, or tap Show me how."); }
+        score();
+      }
+    });
+    box.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.classList.contains("nq-box")) box.querySelector(".nq-chk").click(); });
+    box.addEventListener("change", function (ev) { if (ev.target.name === "nq" + bn) fresh(); });
+    fresh();
   });
 })();

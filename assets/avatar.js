@@ -35,13 +35,40 @@
    hat:{hijab:"navy",beanie:"coral",cap:"navy",wizard:"purple",party:"coral",propeller:"mustard",cowboy:"red",crown:"red",bucket:"sand",beret:"red",headband:"sky"},
    gadget:{visor:"teal",phones:"red"}};
   function part(key,id){const i=String(id||"").indexOf("_"),base=i<0?id:id.slice(0,i),c=i<0?(DEF[key]||{})[base]:id.slice(i+1);return [base,CL[c]||CL.teal]}
+  // Creature heads for the game lobby characters (backend/api/crew.mjs): a creature colour instead of skin,
+  // no hair, and its own ears, nose and markings. "under" draws before the eyes, "over" after them.
+  const SPEC={
+   pig:{sk:"#f2a7b8",under:()=>{rect(13,12,6,3,"#e88aa2");pts([[14,13],[17,13]],"#b0506a")},over:()=>{rows([[0,0,8,9],[1,2,8,11]],"#e88aa2");rows([[0,0,22,23],[1,2,20,23]],"#e88aa2");pts([[9,1],[22,1]],"#f7c6d2")},mouth:()=>pts([[14,16],[15,16],[16,16],[17,16]],D)},
+   robot:{sk:"#aab4bf",under:()=>{rect(10,9,12,4,"#24313a");rect(13,14,6,2,"#24313a");pts([[14,14],[16,14],[18,15],[13,15],[15,15],[17,14]],"#7fe0d0");pts([[9,5],[22,5],[9,15],[22,15]],"#6f7882")},over:()=>{rect(15,-1,2,4,"#6f7882");rect(14,-3,4,2,"#d9443a");rect(6,9,2,4,"#6f7882");rect(24,9,2,4,"#6f7882")},eyeC:"#7fe0d0",mouth:()=>{}},
+   alien:{sk:"#8fd16a",under:()=>{},over:()=>{pts([[11,2],[10,1],[10,0],[21,2],[22,1],[22,0]],"#5f9a4a");rect(9,-2,2,2,"#d97aa6");rect(22,-2,2,2,"#d97aa6")}},
+   cat:{sk:"#e39b50",under:()=>{rect(15,13,2,1,"#e0708a");pts([[6,13],[7,13],[6,15],[7,15],[24,13],[25,13],[24,15],[25,15]],"#f7f5ef");rows([[5,5,14,17],[6,6,15,16]],"#c4782e")},over:()=>{rows([[-1,-1,9,9],[0,0,9,10],[1,2,9,11],[-1,-1,22,22],[0,0,21,22],[1,2,20,22]],"#e39b50");pts([[10,1],[21,1]],"#e0708a")}},
+   dog:{sk:"#d9b07a",under:()=>{rect(13,12,6,4,"#f3dfc0");rect(15,12,2,1,D)},over:()=>{rows([[3,12,6,8],[3,12,23,25]],"#8a5a32");pts([[7,13],[24,13]],"#8a5a32")}},
+   bear:{sk:"#9a6a44",under:()=>{rect(13,12,6,4,"#d9b88f");rect(15,12,2,1,D)},over:()=>{rows([[0,2,8,11],[0,2,20,23]],"#9a6a44");rect(9,1,2,1,"#d9b88f");rect(21,1,2,1,"#d9b88f")}},
+   panda:{sk:"#f4f1ea",under:()=>{rect(9,9,5,5,"#2c3440");rect(18,9,5,5,"#2c3440");rect(15,13,2,1,"#2c3440")},over:()=>{rows([[0,2,8,11],[0,2,20,23]],"#2c3440")},eyeC:"#f4f1ea"},
+   frog:{sk:"#6fb36a",under:()=>{rect(11,14,10,2,"#b8e0a8")},over:()=>{rows([[1,4,9,13],[1,4,18,22]],"#6fb36a");rect(10,2,3,2,"#ffffff");rect(19,2,3,2,"#ffffff");pts([[11,3],[20,3]],D)},mouth:()=>{rect(12,15,8,1,D);pts([[11,14],[20,14]],D)}},
+   fox:{sk:"#e0843a",under:()=>{rows([[13,17,9,14],[13,17,17,22]],"#f7f5ef");rect(15,13,2,1,D)},over:()=>{rows([[-2,-1,8,8],[0,0,8,9],[1,2,8,11],[-2,-1,23,23],[0,0,22,23],[1,2,20,23]],"#e0843a");pts([[8,-2],[23,-2]],D)}},
+   bunny:{sk:"#ece6f0",under:()=>{rect(15,13,2,1,"#e0708a");pts([[13,12],[18,12]],"#f4b8c8")},over:()=>{rows([[-3,2,10,12],[-3,2,19,21]],"#ece6f0");rows([[-2,1,11,11],[-2,1,20,20]],"#f4b8c8")}},
+   tiger:{sk:"#f0a03a",under:()=>{rect(13,13,6,3,"#f7f5ef");rect(15,13,2,1,"#e0708a");pts([[15,4],[16,4],[15,5],[16,5],[15,6],[9,8],[10,8],[22,8],[21,8],[9,14],[22,14],[10,15],[21,15]],"#2c3440")},over:()=>{rows([[0,2,9,11],[0,2,20,22]],"#f0a03a");pts([[10,1],[21,1]],"#2c3440")}},
+   monkey:{sk:"#7a4a2c",under:()=>{rows([[8,8,10,13],[8,8,18,21],[9,12,9,22],[13,16,10,21]],"#e8c39e");pts([[15,13],[16,13]],"#7a4a2c")},over:()=>{rect(6,9,2,4,"#7a4a2c");rect(24,9,2,4,"#7a4a2c");pts([[6,10],[6,11],[25,10],[25,11]],"#e8c39e")}},
+   // Brain rot crew (Zack, 2026-12-07): our own pixel takes, not copies of any meme picture
+   cup:{sk:"#f1eee6",under:()=>{rect(8,15,16,2,"#d97aa6")},over:()=>{rows([[0,0,11,20],[1,3,9,22]],"#e8d3b0");pts([[13,2],[14,1],[15,1],[16,2],[17,2],[18,1]],"#a8743e");rows([[8,8,24,26],[12,12,24,26],[9,11,26,26]],"#d8d2c4");rows([[-2,-1,14,17]],"#7a4a2c");pts([[13,-1],[18,-1]],"#d97aa6")}},
+   ninjacup:{sk:"#e2d6c2",under:()=>{rect(8,9,16,4,"#24262b");rect(22,13,3,1,"#24262b")},over:()=>{rows([[0,0,11,20],[1,3,9,22]],"#8a5a32");pts([[12,2],[15,1],[16,1],[19,2]],"#e8d3b0");rows([[8,8,24,26],[12,12,24,26],[9,11,26,26]],"#c9bca6")},eyeC:"#f7f5ef"},
+   log:{sk:"#b5834e",under:()=>{pts([[9,6],[9,7],[22,9],[22,10],[10,15],[21,5],[12,16],[20,16]],"#8a5a32")},over:()=>{rows([[1,1,11,20],[2,3,9,22]],"#e0b77e");rect(12,2,8,1,"#c4925a");rect(14,2,4,1,"#e0b77e");px(15,2,"#c4925a")}},
+   shark:{sk:"#7f9fb8",under:()=>{rows([[13,13,9,22],[14,16,8,23],[17,17,11,20]],"#eef2f5")},over:()=>{rows([[-3,-3,15,15],[-2,-1,15,16],[0,0,14,17],[1,2,13,18]],"#6a88a0")},mouth:()=>{rect(11,14,10,2,D);pts([[11,14],[13,14],[15,14],[17,14],[19,14],[12,15],[14,15],[16,15],[18,15],[20,15]],"#f7f5ef")}},
+   croc:{sk:"#5f9a4a",under:()=>{pts([[14,12],[17,12]],"#2f5a2a");rect(10,17,12,1,"#b8e0a8")},over:()=>{rows([[1,1,11,20],[2,5,8,23]],"#7a4a2c");rect(9,6,6,3,"#8b95a1");rect(17,6,6,3,"#8b95a1");rect(10,7,4,1,"#7fe0d0");rect(18,7,4,1,"#7fe0d0");rect(15,7,2,1,"#5a616b");pts([[7,6],[7,7],[24,6],[24,7]],"#7a4a2c")},mouth:()=>{rect(11,15,10,1,D);pts([[12,14],[14,14],[17,14],[19,14]],"#f7f5ef")}},
+   tree:{sk:"#c49a6c",under:()=>{rect(14,11,4,5,"#e0b98a");rect(14,15,4,1,"#a8743e");pts([[9,14],[22,8]],"#8a5a32")},over:()=>{rows([[-3,-2,12,19],[-1,1,9,22],[2,4,7,24],[5,6,7,9],[5,6,22,24]],"#4f9a5a");pts([[11,-1],[16,-3],[20,0],[9,3],[14,2],[22,3],[18,1],[8,5],[23,6]],"#78c07a")},mouth:()=>rect(14,17,4,1,D)},
+   cactus:{sk:"#6fae6a",under:()=>{pts([[10,5],[13,4],[19,5],[22,7],[9,14],[21,15],[11,16]],"#d6efc8");rows([[12,17,15,16]],"#5f9a5a");rect(15,18,2,1,"#5f9a5a")},over:()=>{rows([[6,13,4,8],[6,13,23,27]],"#8fc08a");rows([[8,11,5,7],[8,11,24,26]],"#e8a0b0");rows([[-2,1,14,17]],"#e0708a");pts([[13,0],[18,0]],"#f2cf4a")},mouth:()=>{}},
+   banana:{sk:"#7a4a2c",under:()=>{rows([[8,8,10,13],[8,8,18,21],[9,12,9,22],[13,16,10,21]],"#e8c39e");pts([[15,13],[16,13]],"#7a4a2c")},over:()=>{rows([[-3,-1,15,16],[0,0,13,18],[1,2,10,21],[3,4,8,23]],"#f2cf4a");rows([[5,16,6,8],[5,16,23,25]],"#f2cf4a");pts([[15,-3],[16,-3]],"#6a4a2a");pts([[7,8],[7,12],[24,10],[24,14]],"#d9a93a")}},
+   goo:{sk:"#4fa3e0",under:()=>{pts([[10,5],[11,5],[10,6],[20,14],[21,13]],"#a8d8f6");pts([[8,16],[8,17],[23,16],[23,17],[23,18],[12,18],[19,18]],"#4fa3e0")},over:()=>{rows([[0,0,13,15],[1,2,11,20],[-2,-1,14,14],[-1,-1,18,18],[0,0,18,19]],"#4fa3e0");pts([[12,1],[13,0]],"#a8d8f6")},mouth:()=>{rect(14,15,4,1,D);pts([[13,14],[18,14]],D);rect(15,16,2,1,"#2f7fc0")}},
+  };
   function draw(s0){
    G=Array.from({length:H},()=>Array(W).fill(null));
    const s=Object.assign({},s0);let tc,bc,shc,hatc,gadc;
    [s.top,tc]=part("top",s.top);[s.bottom,bc]=part("bottom",s.bottom);[s.shoes,shc]=part("shoes",s.shoes);[s.hat,hatc]=part("hat",s.hat);[s.gadget,gadc]=part("gadget",s.gadget);
    if(s.top==="boss")tc="#6a3d9a";
    let ac=hatc;
-   const sk=SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC];
+   const sp=SPEC[s.head]||null;if(sp)s.hair="none";
+   const sk=sp?sp.sk:SKIN[s.skin], skd=shade(sk,-28), hc=HAIRC[s.hairC];
    const con=s.top==="goldcape"?"#e6b23c":s.top==="cape"?CL.red:(tc===CL.mustard?CL.navy:CL.mustard); // contrast for ties, badges, numbers
    const hij=s.hat==="hijab", t=s.top==="goldcape"?"cape":(s.top==="circuit"||s.top==="gatetee")?"tee":s.top;
    /* back layers */
@@ -95,27 +122,30 @@
    if(t==="cape"){collar();pts([[15,22],[16,22],[14,23],[15,23],[16,23],[17,23],[15,24],[16,24]],con);rect(10,19,2,2,shade(con,-25));rect(20,19,2,2,shade(con,-25))}
    if(t==="boss"){const GO="#e6b23c",GD="#b5841c";rows([[19,19,13,18],[20,20,14,17],[21,21,15,16]],WHITE);pts([[12,19],[13,20],[14,21],[19,19],[18,20],[17,21]],GO);rect(14,19,4,1,GO);pts([[15,19],[16,19]],GD);pts([[15,23],[16,23],[15,25],[16,25]],GO);rect(18,22,2,1,GO);rect(7,25,3,1,GO);rect(22,25,3,1,GO)}
    /* head */
-   if(!hij){rect(7,10,1,3,sk);rect(24,10,1,3,sk);px(7,11,skd);px(24,11,skd);
+   if(!hij&&!sp){rect(7,10,1,3,sk);rect(24,10,1,3,sk);px(7,11,skd);px(24,11,skd);
     if(s.feat.includes("aid"))pts([[6,9],[6,10],[6,11],[7,9]],"#6f8597")}
    rows(HEAD,sk);
    if(s.feat.includes("cheeks")){rect(9,13,2,1,mix(sk,"#e86a7a",.4));rect(21,13,2,1,mix(sk,"#e86a7a",.4))}
    if(s.feat.includes("freckles"))pts([[10,14],[12,14],[11,15],[19,14],[21,14],[20,15]],shade(sk,-55));
    // brows follow hair colour, nose is fixed
    const bcol=hij?"#3a2a22":shade(hc,-20);
-   rect(11,8,2,1,bcol);rect(19,8,2,1,bcol);
-   rect(15,13,2,1,shade(sk,-32));
+   if(sp)sp.under();
+   else{rect(11,8,2,1,bcol);rect(19,8,2,1,bcol);rect(15,13,2,1,shade(sk,-32))}
    // eyes: left at x11, right mirrored at x20
    const EY={bright:[[0,0,"D"],[1,0,"D"],[0,1,"D"],[1,1,"D"],[0,2,"D"],[1,2,"D"],[0,0,"W"]],
     round:[[0,1,"W"],[1,1,"D"],[0,2,"D"],[1,2,"D"]],
     happy:[[0,1,"D"],[1,1,"D"],[-1,2,"D"],[2,2,"D"]],
     calm:[[-1,1,"D"],[0,2,"D"],[1,2,"D"],[2,1,"D"]]}[s.eyes];
-   const E={D,W:WHITE};
+   const E={D:sp&&sp.eyeC||D,W:sp&&sp.eyeC?D:WHITE};
    for(const [dx,dy,c] of EY){px(11+dx,10+dy,E[c]);px(20-dx,10+dy,E[c])}
    // mouth
+   if(sp&&sp.mouth)sp.mouth();else{
    if(s.mouth==="smile")pts([[14,14],[15,15],[16,15],[17,14]],D);
    if(s.mouth==="big"){pts([[13,14],[18,14]],D);rect(14,14,4,1,WHITE);rect(14,15,4,1,D)}
    if(s.mouth==="calm")rect(14,15,4,1,D);
    if(s.mouth==="oh")rect(15,14,2,2,D);
+   }
+   if(sp)sp.over();
    /* front hair */
    const hl=shade(hc,45);
    if(hij){rows([[1,3,8,23],[4,5,7,9],[4,5,22,24],[6,17,6,8],[6,17,23,25]],ac);pts([[10,2],[11,1],[21,3],[7,12],[24,14]],shade(ac,-28))}
@@ -128,7 +158,7 @@
     pony:()=>{rows(SHORT,hc);pts([[25,5],[25,6]],TOPC[5]);pts([[12,2],[13,2]],hl)},
     bun:()=>{rows(SHORT,hc);rows([[-2,-2,14,17],[-1,0,13,18]],hc);pts([[12,2],[13,2]],hl)},
     braids:()=>{rows(SHORT,hc);pts([[15,1],[15,2],[16,2],[15,3]],shade(hc,-40));for(let y=10;y<=22;y++){const c=y%2?hc:shade(hc,-30);px(6,y,c);px(7,y,c);px(24,y,c);px(25,y,c)}rect(6,23,2,1,TOPC[5]);rect(24,23,2,1,TOPC[5])}
-   })[s.hair]();
+   })[s.hair]?.();
    /* glasses (dark frames around the eyes) */
    const frame=(x,round)=>{for(let i=0;i<4;i++)for(let j=0;j<5;j++){const edge=i===0||j===0||i===3||j===4;const corner=(i===0||i===3)&&(j===0||j===4);if(edge&&!(round&&corner))px(x+i,9+j,s.glasses==="gold"?"#e6b23c":D)}};
    if(s.glasses!=="none"){const r=s.glasses!=="square";frame(10,r);frame(18,r);rect(14,10,4,1,s.glasses==="gold"?"#e6b23c":D)}
@@ -143,6 +173,9 @@
    if(s.gadget==="goldshades"){rect(10,10,4,3,"#30303c");rect(18,10,4,3,"#30303c");rect(10,9,4,1,"#e6b23c");rect(18,9,4,1,"#e6b23c");rect(14,10,4,1,"#e6b23c");pts([[11,10],[19,10]],"#8a8aa2")}
    if(s.gadget==="halo"){rows([[-3,-3,11,20],[-1,-1,11,20]],"#e6b23c");pts([[10,-2],[21,-2]],"#e6b23c")}
    if(s.gadget==="visor"){rect(9,9,14,4,ac);pts([[11,10],[13,10],[18,10],[20,10]],shade(ac,95))}
+   if(s.gadget==="phone"){rect(24,8,2,7,"#24262b");rect(25,9,1,4,"#7fe0d0");rect(25,15,2,3,sk);rect(24,17,1,4,tc)}
+   if(s.gadget==="stick"){rows([[10,16,26,27],[17,26,26,26]],"#c4925a");rect(26,10,2,1,"#e0b77e");rect(25,25,3,2,sk)}
+   if(s.gadget==="goo"){rows([[22,22,22,25],[23,25,21,26],[26,26,22,25]],"#3d8fd0");pts([[22,23],[23,23],[23,24]],"#a8d8f6");pts([[22,27],[22,28],[25,27]],"#3d8fd0")}
    if(s.gadget==="phones"){const b=shade(ac,-45);rect(10,0,12,1,b);pts([[8,1],[9,1],[22,1],[23,1]],b);rect(7,2,1,6,b);rect(24,2,1,6,b);rect(5,8,3,6,ac);rect(24,8,3,6,ac)}
    ac=hatc;
    ({bucket:()=>{rows([[0,0,11,20],[1,3,9,22]],ac);rect(9,3,14,1,shade(ac,-40));rect(7,4,18,1,shade(ac,-18))},
@@ -272,13 +305,12 @@
     if (!el) return;
     var on = !!(u && u.nick && load(KEY_TOKEN));
     var box = el.querySelector(".avbox");
-    el.classList.toggle("av", on);
-    el.hidden = !on && window.MBZ_SIGNIN === false;   // student sign-in switched off
-    if (!on) { if (box) box.remove(); el.setAttribute("href", "/account/"); return; }
-    el.setAttribute("href", "/character/");
-    el.title = "Your character and Brittcoins";
-    if (!box) { box = document.createElement("span"); box.className = "avbox"; el.appendChild(box); }
-    box.innerHTML = svg(CROP.head, u.look, "avface") + '<span class="avxp">' + coin() + "<b>" + (u.coins != null ? u.coins : 0).toLocaleString("en-GB") + "</b></span>";
+    // Zack (2026-12-07): no character face or Brittcoins in the top bar, just the person icon
+    // (account.js adds the green "signed in" dot). The character page is still at /character/.
+    if (box) box.remove();
+    el.classList.remove("av");
+    el.hidden = false;
+    el.setAttribute("href", on ? "/account/" : window.MBZ_SIGNIN === false ? "/account/?teacher" : "/account/");
   }
 
   // ---- earning XP around the site -------------------------------------------------------

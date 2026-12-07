@@ -707,7 +707,7 @@
    },
    {
     "marks": 2,
-    "q": "How many 250 MB videos can fit on a 32 GB memory card?",
+    "q": "Calculate how many 250 MB videos can fit on a 32 GB memory card.",
     "ms": [
      "32 GB = 32,000 MB.",
      "32,000 ÷ 250 = 128 videos."

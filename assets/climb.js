@@ -695,36 +695,52 @@
 
   // ---- the teacher's board: everyone on the tower ---------------------------------------
   var hostKey = "", clock = null;
+  // The map zooms to the highest climber (at least 30 m tall), with a line every 10 m (every 100 m once it's tall),
+  // and players standing in the same spot are spread out so each face can be seen.
   function towerHTML(s, H) {
-    var list = s.top || [], hi = Math.max(600, Math.max.apply(null, list.map(function (t) { return Math.max(t.y, t.best); }).concat(0)) * 1.15);
-    var bands = "";
+    var list = s.top || [], top = Math.max.apply(null, list.map(function (t) { return Math.max(t.y, t.best); }).concat(0));
+    var hi = Math.max(300, top * 1.2 + 60), bands = "", lines = "";
     for (var z = 0; z * 1000 < hi; z++) {
       var Z = zoneAt(z * 1000 + 1), b0 = 100 * z * 1000 / hi, b1 = Math.min(100, 100 * (z + 1) * 1000 / hi);
       bands += '<div class="c-band" style="bottom:' + b0 + "%;height:" + (b1 - b0) + "%;background:linear-gradient(0deg," + Z.bg + "," + Z.bg2 + ');color:' + Z.acc + '"><span>' + (z ? z * 100 + " m · " : "") + Z.name + "</span></div>";
     }
-    var faces = list.map(function (t, i) {
-      var lane = 4 + 92 * Math.max(0, Math.min(1, (t.x || 0) / WW));
-      return '<span class="c-who" style="bottom:' + (100 * t.y / hi) + "%;left:" + lane + '%" title="' + H.esc(t.nick) + " · " + m(t.y) + ' m">' + H.face(t) + "</span>";
+    var step = hi > 2000 ? 1000 : 100;
+    for (var y = step; y < hi; y += step) if (y % 1000) lines += '<div class="c-line" style="bottom:' + (100 * y / hi) + '%"><span>' + m(y) + " m</span></div>";
+    var spot = {};
+    var faces = list.map(function (t) {
+      var lane = 6 + 88 * Math.max(0, Math.min(1, (t.x || 0) / WW)), up = 100 * (t.y || 0) / hi;
+      var k = Math.round(lane / 4) + "|" + Math.round(up / 3), n = spot[k] = (spot[k] || 0) + 1;
+      var shift = n === 1 ? 0 : (n % 2 ? -1 : 1) * Math.floor(n / 2) * 42;   // 2nd to the right, 3rd to the left...
+      return '<span class="c-who" style="bottom:' + up + "%;left:calc(" + lane + "% + " + shift + 'px)" title="' + H.esc(t.nick) + " · " + m(t.y) + ' m">' + H.face(t) +
+        '<b class="c-tag">' + H.esc(String(t.nick).split(" ")[0].slice(0, 7)) + "</b></span>";
     }).join("");
-    return '<div class="c-tower" aria-label="Everyone on the tower">' + bands + faces + "</div>";
+    return '<div class="c-tower" aria-label="Everyone on the map">' + bands + lines + faces + "</div>";
+  }
+  // Every player for the teacher: where they are now, their best, answers and energy left
+  function playersHTML(s, H) {
+    var list = s.top || [];
+    if (!list.length) return '<div class="gcard"><p class="gm">No one is climbing yet.</p></div>';
+    return '<div class="gcard"><p class="g-lbl">Every player (' + list.length + ')</p><ol class="g-top c-plist">' + list.map(function (t) {
+      var low = t.energy != null && t.energy < 5;
+      return "<li>" + H.nameHTML(t) + '<span class="tabnum c-pstat">' + m(t.y) + " m now · best " + m(t.best) + " m · " + t.right + "/" + t.n + " right" +
+        (t.energy != null ? ' · <span class="' + (low ? "c-low" : "") + '">' + t.energy + " energy</span>" : "") + "</span></li>";
+    }).join("") + "</ol></div>";
   }
   var view = "play";   // a teacher playing along: "play" shows their own game, "watch" the class board
   function host(s, H) {
     if (s.phase === "done") return hostDone(s, H);
     if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
     if (C) stop();
-    var key = [s.answered, s.players, (s.top || []).map(function (t) { return t.pid + t.y + "," + t.best; }).join()].join("|");
+    var key = [s.answered, s.players, (s.top || []).map(function (t) { return [t.pid, t.x, t.y, t.best, t.energy, t.n].join(","); }).join()].join("|");
     if (key !== hostKey) {
       hostKey = key;
       var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
-      var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) {
-        return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + m(t.best) + " m</span></li>"; }).join("") : "";
       H.draw(H.hostTop(s) + '<div class="hostq c-host"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
         '<p class="g-big">Answer questions to earn energy. Climb to the cloud!</p>' +
         '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
         '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
         '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.settings.energy + '</div><div class="gm">energy per right answer</div></div></div>' +
-        (leaders ? '<div class="gcard"><p class="g-lbl">Top climbers (best height)</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+        playersHTML(s, H) +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
         (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my climb</button>' : "") + "</div></div>" +
         towerHTML(s, H) + "</div>");

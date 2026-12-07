@@ -34,3 +34,34 @@ export const CREW = HEADS.map(([hat, hair, hairC, gadget, glasses], i) => ({
   glasses: glasses || "none", hair, hairC, top: TOPS[i % TOPS.length], bottom: BOTTOMS[(i * 5) % BOTTOMS.length], shoes: "trainers",
   hat: hat || "none", gadget: gadget || "none", pet: "none",
 }));
+
+// Creature characters (added 2026-12-07, Zack asked for more, plus a pig in a suit).
+// [creature, top, bottom, shoes, eyes, mouth, gadget]. Drawn by SPEC in assets/avatar.js.
+const CREATURES = [
+  ["pig", "blazer", "trousers", "school", "bright", "smile", "phone"],
+  ["robot", "space", "joggers", "boots", "round", "calm", "none"],
+  ["alien", "tee_purple", "cargo", "hightops", "bright", "big", "none"],
+  ["cat", "hoodie_purple", "jeans", "trainers", "happy", "smile", "none"],
+  ["dog", "football", "shorts", "trainers", "bright", "big", "none"],
+  ["bear", "jumper_red", "trousers", "boots", "round", "smile", "scarf"],
+  ["panda", "puffer", "joggers", "trainers", "bright", "smile", "none"],
+  ["frog", "stripy", "shorts", "wellies", "bright", "smile", "none"],
+  ["fox", "jacket_navy", "jeans", "trainers", "happy", "big", "none"],
+  ["bunny", "polo_rose", "skirt", "trainers", "round", "oh", "none"],
+  ["tiger", "rugby", "cargo", "hightops", "calm", "big", "none"],
+  ["monkey", "tee_mustard", "shorts", "trainers", "bright", "big", "phones"],
+  // Brain rot crew (2026-12-07): cup ballerina, wooden log with a stick, shark in trainers, croc pilot,
+  // big-nosed tree, cactus elephant, banana monkey, ninja coffee cup. Our own pixel takes.
+  ["cup", "tee_rose", "skirt_rose", "school_rose", "bright", "smile", "none"],
+  ["log", "tee_sand", "shorts", "trainers", "round", "calm", "stick"],
+  ["shark", "tee_sky", "shorts", "trainers_sky", "bright", "smile", "none"],
+  ["croc", "jacket_brown", "cargo", "boots", "bright", "smile", "scarf"],
+  ["tree", "jumper_green", "trousers", "boots", "round", "calm", "none"],
+  ["cactus", "tee_green", "shorts", "trainers", "happy", "smile", "none"],
+  ["banana", "tee_mustard", "joggers", "trainers", "bright", "big", "none"],
+  ["ninjacup", "hoodie_black", "joggers_black", "school", "calm", "calm", "none"],
+  // Blue goo guy holding goo (Zack, 2026-12-07)
+  ["goo", "tee_navy", "joggers", "trainers_sky", "bright", "big", "goo"],
+];
+for (const [head, top, bottom, shoes, eyes, mouth, gadget] of CREATURES)
+  CREW.push({ head, skin: 0, eyes, mouth, feat: [], glasses: "none", hair: "none", hairC: 0, top, bottom, shoes, hat: "none", gadget, pet: "none" });

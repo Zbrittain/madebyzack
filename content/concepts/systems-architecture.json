@@ -36,7 +36,7 @@
    },
    {
     "marks": 1,
-    "q": "Name the cycle the CPU repeats to run a program.",
+    "q": "State the cycle the CPU repeats to run a program.",
     "ms": [
      "The fetch-execute cycle."
     ],
@@ -82,7 +82,7 @@
    },
    {
     "marks": 4,
-    "q": "Name <b>four</b> registers used in Von Neumann architecture.",
+    "q": "State <b>four</b> registers used in Von Neumann architecture.",
     "ms": [
      "Program counter (PC).",
      "Memory address register (MAR).",
@@ -272,7 +272,7 @@
   "q": [
    {
     "marks": 3,
-    "q": "Name the three stages of the fetch-execute cycle in order.",
+    "q": "State the three stages of the fetch-execute cycle in order.",
     "ms": [
      "Fetch.",
      "Decode.",

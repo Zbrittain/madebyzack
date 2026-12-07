@@ -24,6 +24,9 @@
   <p class="tryit">Try it</p>
   <p class="lead">Watch a number turn into binary, one column at a time. Type your own number or press Random.</p>
   <div class="sim" data-d2b data-start="45"></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise converting. You get a new number every time, so keep going until you get a streak of 5.</p>
+  <div class="sim" data-numq="bin"></div>
 </section>
 
 <section class="ov" data-icon="plus"><h2>Numbers: adding and overflow</h2>
@@ -40,8 +43,8 @@
 
 <section class="ov" data-icon="shift"><h2>Numbers: binary shifts</h2>
   <figure class="fig"><div class="flow">
-    <div><b>Shift left 1 place</b>× 2<br><span class="mono">00000101 (5) → 00001010 (10)</span></div>
-    <div><b>Shift right 1 place</b>÷ 2<br><span class="mono">00001010 (10) → 00000101 (5)</span></div>
+    <div><b>Shift left 1 place</b>× 2<br><span class="mono">00000101 (5) becomes 00001010 (10)</span></div>
+    <div><b>Shift right 1 place</b>÷ 2<br><span class="mono">00001010 (10) becomes 00000101 (5)</span></div>
   </div><figcaption>Shift 2 places = × 4 or ÷ 4. Shift 3 places = × 8 or ÷ 8. Gaps are filled with 0s. Bits pushed off the end are lost, which can make the answer less accurate.</figcaption></figure>
   <p class="tryit">Try it</p>
   <p class="lead">Make a number, then shift it left and right.</p>
@@ -56,7 +59,7 @@
     <tr><th>Hex</th><td class="mono">0–9</td><td class="mono">A</td><td class="mono">B</td><td class="mono">C</td><td class="mono">D</td><td class="mono">E</td><td class="mono">F</td></tr>
   </table></figure>
   <ul>
-    <li><b>Binary to hex:</b> split into two nibbles. <span class="mono">1011 0110</span> → <span class="mono">B 6</span> → <b>B6</b></li>
+    <li><b>Binary to hex:</b> split into two nibbles. <span class="mono">1011 0110</span> = <span class="mono">B 6</span> = <b>B6</b></li>
     <li><b>Hex to denary:</b> first digit × 16, plus the second. <span class="mono">B6</span> = 11 × 16 + 6 = <b>182</b></li>
   </ul>
   <p class="tryit">Try it</p>
@@ -65,10 +68,13 @@
   <p class="tryit">Try it</p>
   <p class="lead">Pick a conversion, then press Next step to see how it's done. Try your own numbers too.</p>
   <div class="sim" data-hexsteps data-start="182"></div>
+  <p class="tryit">Try it</p>
+  <p class="lead">Practise hex conversions. Pick a type, answer, then Check. Stuck? Tap Show me how.</p>
+  <div class="sim" data-numq="hex"></div>
 </section>
 
 <section class="ov" data-icon="target"><h2>Numbers: quick-fire practice</h2>
-  <p>10 quick questions. Pick a type, answer, and press Check. Every answer shows you how to work it out.</p>
+  <p>A round of 10 mixed questions: binary, hex, shifts and overflow. Every answer shows you how to work it out.</p>
   <div class="sim" data-bquiz></div>
 
 </section>
