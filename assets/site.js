@@ -2,14 +2,14 @@
 (function () {
   var btn = document.getElementById("setbtn"), panel = document.getElementById("setpanel"), form = document.getElementById("setform");
   if (!btn) return;
-  var d = document.documentElement, KEYS = ["size", "theme", "font", "spacing", "motion", "contrast", "tint"];
+  var d = document.documentElement, KEYS = ["size", "font", "spacing", "motion", "contrast", "tint"];
   var dark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   function load() { try { return JSON.parse(localStorage.getItem("mbz-settings") || "{}"); } catch (e) { return {}; } }
   var s = load();
   if (!s.size && d.getAttribute("data-size")) s.size = d.getAttribute("data-size");
   function apply() {
     KEYS.forEach(function (k) { if (s[k]) d.setAttribute("data-" + k, s[k]); else d.removeAttribute("data-" + k); });
-    d.setAttribute("data-mode", s.theme || (dark && dark.matches ? "dark" : "light"));
+    d.setAttribute("data-mode", dark && dark.matches ? "dark" : "light");   // colours follow the device (theme choice removed 2026-12-07)
     if (s.font === "easy" && !document.getElementById("easyfont")) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "easyfont";
       l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
@@ -23,7 +23,7 @@
       if (el.type === "checkbox") el.checked = s[el.name] === el.value;
     });
   }
-  if (dark && dark.addEventListener) dark.addEventListener("change", function () { if (!s.theme) apply(); });
+  if (dark && dark.addEventListener) dark.addEventListener("change", function () { apply(); });
   form.addEventListener("change", function (ev) {
     var el = ev.target, v = el.type === "checkbox" ? (el.checked ? el.value : "") : el.value;
     if (v) s[el.name] = v; else delete s[el.name];

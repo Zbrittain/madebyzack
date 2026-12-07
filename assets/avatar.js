@@ -306,8 +306,8 @@
     var on = !!(u && u.nick && load(KEY_TOKEN));
     var box = el.querySelector(".avbox");
     el.classList.toggle("av", on);
-    el.hidden = !on && window.MBZ_SIGNIN === false;   // student sign-in switched off
-    if (!on) { if (box) box.remove(); el.setAttribute("href", "/account/"); return; }
+    el.hidden = false;
+    if (!on) { if (box) box.remove(); el.setAttribute("href", window.MBZ_SIGNIN === false ? "/account/?teacher" : "/account/"); return; }
     el.setAttribute("href", "/character/");
     el.title = "Your character and Brittcoins";
     if (!box) { box = document.createElement("span"); box.className = "avbox"; el.appendChild(box); }
