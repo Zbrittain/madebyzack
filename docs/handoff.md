@@ -140,6 +140,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 
 ## Login
 
+- 2026-12-07 (Zack): top bar button next to the gear is "Teacher login" (/account/?teacher) while student sign-in is off; a signed-in teacher still gets their face there. Colours (Auto/Light/Dark) removed from Settings: colours now always follow the device (old saved theme ignored).
 - /account/ + assets/account.js: Google OIDC, scope "openid" only for students. Lambda backend/api/index.mjs (London eu-west-2), DynamoDB madebyzack-users stores HMAC uid, nick, optional role, TTL. Secret in SSM /madebyzack/secret: never change it.
 - Teachers: /account/?teacher asks for email, checked against TEACHER_EMAILS variable (never stored). After editing the variable, re-run "Deploy sign-in API".
 - Deploy: backend/aws-setup.yaml (one-time), repo variable AWS_ROLE_ARN, .github/workflows/deploy-api.yml.

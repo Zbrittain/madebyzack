@@ -483,8 +483,8 @@ def section_extras(sid, keys, shared=()):
 # ---- layout -----------------------------------------------------------------
 # ---- settings menu (text size, colours, reading options) ---------------------
 HEAD_JS = """<script>(function(){var d=document.documentElement,s={};d.classList.add("js");try{s=JSON.parse(localStorage.getItem("mbz-settings")||"{}");if(!s.size&&localStorage.getItem("mbz-big")==="1")s.size="4"}catch(e){}
-["size","theme","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
-d.setAttribute("data-mode",s.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+["size","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
+d.setAttribute("data-mode",(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 if(s.font==="easy"){var l=document.createElement("link");l.rel="stylesheet";l.id="easyfont";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";document.head.appendChild(l)}})()</script>"""
 
 GEAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
@@ -499,7 +499,6 @@ SETTINGS_HTML = (
     f'<div class="settings"><button type="button" class="tool setbtn" id="setbtn" aria-expanded="false" aria-controls="setpanel" title="Settings">{GEAR}<span class="sr">Settings</span></button>'
     '<div class="setpanel" id="setpanel" role="dialog" aria-label="Settings" hidden><form id="setform">'
     + _seg("size", "Text size", [(v, f'<span class="sz sz{i}" aria-hidden="true">A</span><span class="sr">{n}</span>') for i, (v, n) in enumerate(_SIZES, 1)])
-    + _seg("theme", "Colours", [("", "Auto"), ("light", "Light"), ("dark", "Dark")], "Auto matches your device.")
     + _seg("tint", "Page tint", [("", "None"), ("cream", "Cream"), ("blue", "Blue"), ("yellow", "Yellow")], "Some people find a tinted page easier to read. Light colours only.")
     + _seg("font", "Font", [("", "Standard"), ("easy", "Easy-read")])
     + _seg("spacing", "Spacing", [("", "Normal"), ("wide", "Wider")])
@@ -569,8 +568,9 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
     acc_btn = acc_js = ""
     if AUTH.get("api") or nav == "account":   # sign-in only shows once it has been set up
         acur = ' aria-current="page"' if nav == "account" else ""
-        hid = "" if STUDENT_SIGNIN else " hidden"   # account.js shows it again for a signed-in teacher
-        acc_btn = f'<a class="tool acctool" id="acctool" href="/account/"{acur}{hid}>{svg("user")}<span class="lbl">Sign in</span></a>' if AUTH.get("api") else ""
+        # student sign-in off: the button is a "Teacher login" (Zack, 2026-12-07); signed-in teachers get their face (avatar.js)
+        href, lbl = ("/account/", "Sign in") if STUDENT_SIGNIN else ("/account/?teacher", "Teacher login")
+        acc_btn = f'<a class="tool acctool" id="acctool" href="{href}" title="{lbl}"{acur}>{svg("user")}<span class="lbl">{lbl}</span></a>' if AUTH.get("api") else ""
         acc_js = ("" if STUDENT_SIGNIN else "\n<script>window.MBZ_SIGNIN=false</script>") + f'\n<script src="/assets/account.js?v={BUILD}"></script>'
         if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
             acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
@@ -821,7 +821,7 @@ def build_home():
     feats.insert(2, ("revise", "/revise/", "pen", "Exam builder", "Tick topics and a mark total, and get an exam paper with its own mark scheme to print.", "Build an exam"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
-    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, dark mode, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
+    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
 
     body = f"""
 <section class="hero">

@@ -22,10 +22,11 @@
     if (!el) return;
     // The nickname is not shown in the top bar (Zack's choice): just the person icon with a green dot.
     var lbl = el.querySelector(".lbl"), signed = !!(u && u.nick);
-    if (lbl) lbl.textContent = signed ? "Your account" : "Sign in";
-    el.title = signed ? "Your account" : "Sign in";
+    var off = OFF && !signed;   // student sign-in off: the button is the teacher login
+    if (lbl) lbl.textContent = signed ? "Your account" : off ? "Teacher login" : "Sign in";
+    el.title = signed ? "Your account" : off ? "Teacher login" : "Sign in";
     el.classList.toggle("in", signed);
-    if (OFF) el.hidden = !signed;
+    el.hidden = false;
     var who = document.getElementById("whoami"), nick = document.getElementById("whoami-nick");
     if (who && nick) { who.hidden = !signed; nick.textContent = signed ? u.nick : ""; }
     if (window.MBZA) window.MBZA.paint();   // character face + XP (avatar.js)
