@@ -305,13 +305,12 @@
     if (!el) return;
     var on = !!(u && u.nick && load(KEY_TOKEN));
     var box = el.querySelector(".avbox");
-    el.classList.toggle("av", on);
+    // Zack (2026-12-07): no character face or Brittcoins in the top bar, just the person icon
+    // (account.js adds the green "signed in" dot). The character page is still at /character/.
+    if (box) box.remove();
+    el.classList.remove("av");
     el.hidden = false;
-    if (!on) { if (box) box.remove(); el.setAttribute("href", window.MBZ_SIGNIN === false ? "/account/?teacher" : "/account/"); return; }
-    el.setAttribute("href", "/character/");
-    el.title = "Your character and Brittcoins";
-    if (!box) { box = document.createElement("span"); box.className = "avbox"; el.appendChild(box); }
-    box.innerHTML = svg(CROP.head, u.look, "avface") + '<span class="avxp">' + coin() + "<b>" + (u.coins != null ? u.coins : 0).toLocaleString("en-GB") + "</b></span>";
+    el.setAttribute("href", on ? "/account/" : window.MBZ_SIGNIN === false ? "/account/?teacher" : "/account/");
   }
 
   // ---- earning XP around the site -------------------------------------------------------
