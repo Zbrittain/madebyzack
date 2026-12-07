@@ -155,7 +155,8 @@
       st.picked = a.concat(b);
     } else {
       var longs = []; codes.forEach(function (c) { ((BANK || {})[c] || []).forEach(function (x, i) { if (x.m >= 6) longs.push(c + "-" + i); }); });
-      var end = shuffle(longs).slice(0, 1);
+      var eight = longs.filter(function (id) { return q(id).m === 8; }); // OCR Paper 1 ends with an 8 mark answer
+      var end = shuffle(eight.length ? eight : longs).slice(0, 1);
       st.picked = spread(codes, 80 - marks(end), function (id) { return !isLong(id); }).concat(end);
     }
   }
@@ -299,7 +300,7 @@
       (qr ? '<div class="rv-qrbox">' + qr + "<p><b>Mark scheme</b><br>After the exam, scan this to see the answers.</p></div>" : "") + "</article>";
   }
   function msParts(x) {
-    return '<ul class="rv-ms">' + x.ms.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
+    return (x.b || "") + '<ul class="rv-ms">' + x.ms.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
       (x.a || []).map(function (a) { return '<p class="rv-acc"><b>Also accept:</b> ' + a + "</p>"; }).join("") +
       (x.r || []).map(function (r) { return '<p class="rv-rej"><b>Don\'t accept:</b> ' + r + "</p>"; }).join("") +
       (x.ex || []).map(function (e) { return '<p class="rv-exh">Example answer</p>' + e; }).join("") +

@@ -274,7 +274,7 @@
   "q": [
    {
     "marks": 2,
-    "q": "Name the flowchart symbol shaped like a diamond and describe what it is used for.",
+    "q": "State the flowchart symbol shaped like a diamond and describe what it is used for.",
     "ms": [
      "Decision.",
      "Asks a yes/no question / a condition, with two possible paths."
@@ -780,7 +780,7 @@
   "q": [
    {
     "marks": 2,
-    "q": "Name the algorithm shown below and give <b>one</b> reason for your answer.<pre class=\"code-ex\">low = 0\nhigh = items.length - 1\nfound = false\nwhile found == false AND low &lt;= high\n    mid = (low + high) DIV 2\n    if items[mid] == target then\n        found = true\n    elseif items[mid] &lt; target then\n        low = mid + 1\n    else\n        high = mid - 1\n    endif\nendwhile</pre>",
+    "q": "Identify the algorithm shown below and give <b>one</b> reason for your answer.<pre class=\"code-ex\">low = 0\nhigh = items.length - 1\nfound = false\nwhile found == false AND low &lt;= high\n    mid = (low + high) DIV 2\n    if items[mid] == target then\n        found = true\n    elseif items[mid] &lt; target then\n        low = mid + 1\n    else\n        high = mid - 1\n    endif\nendwhile</pre>",
     "ms": [
      "Binary search.",
      "It finds a middle point / uses low and high / halves the search area each time."
@@ -790,7 +790,7 @@
    },
    {
     "marks": 2,
-    "q": "Name the algorithm shown below and give <b>one</b> reason for your answer.<pre class=\"code-ex\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre>",
+    "q": "Identify the algorithm shown below and give <b>one</b> reason for your answer.<pre class=\"code-ex\">for i in range(len(items) - 1):\n    for j in range(len(items) - 1 - i):\n        if items[j] &gt; items[j + 1]:\n            temp = items[j]\n            items[j] = items[j + 1]\n            items[j + 1] = temp</pre>",
     "ms": [
      "Bubble sort.",
      "It compares items next to each other / swaps adjacent items using temp."
@@ -800,7 +800,7 @@
    },
    {
     "marks": 1,
-    "q": "Name the algorithm shown below.<pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre>",
+    "q": "Identify the algorithm shown below.<pre class=\"code-ex\">for i = 1 to items.length - 1\n    current = items[i]\n    pos = i\n    while pos &gt; 0 AND items[pos - 1] &gt; current\n        items[pos] = items[pos - 1]\n        pos = pos - 1\n    endwhile\n    items[pos] = current\nnext i</pre>",
     "ms": [
      "Insertion sort."
     ],

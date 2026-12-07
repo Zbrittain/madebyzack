@@ -430,6 +430,8 @@ svg.dia .mut{fill:var(--muted)}
 .eq-b-ms[aria-expanded="true"]{background:var(--k-exam);border-color:var(--k-exam);color:var(--surface)}
 .eq-ms ul{margin:10px 0 6px;padding-left:1.3em}
 .eq-ms li{margin:.3em 0}
+.ms-bh{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px;font-weight:600}
+.ms-bands{min-width:0;font-size:.92rem;margin:0 0 6px}.ms-bands td:first-child{white-space:nowrap;vertical-align:top}
 .ex-h{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 2px;font-weight:600}
 .guide{font-size:.88rem;color:var(--muted);margin:6px 0 0;font-style:italic}
 
