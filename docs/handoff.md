@@ -74,7 +74,8 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - Own interpreter assets/codebot-engine.js; UI assets/codebot.js + codebot.css; build_codebot() in build.py. Reached only from its top menu button.
 - Levels content/games/codebot-levels.json; model answers codebot-solutions.json (not shipped); backend/api/test-codebot.mjs checks every level (deploy runs it).
 - Stars: 3 if lines <= par, 2 if <= par+2. Progress localStorage "mbz-codebot". Signed in: 3 Brittcoins per new star, 60/day cap.
-- Redesign PR #119: Arrows view default (pad + keyboard arrows build blocks: Repeat, If/Else, Repeat while), Python/OCR views of same program. Packet on circuit board to CPU, firewalls, malware, shared .game frame. 32 levels: moves/if/for/while/extra. Avoid class .top (site.css clash).
+- 2026-12-07 revamp (Zack: hard to understand, ugly, no OCR): OCR view removed from the page (engine still reads OCR, tests still check it). Two modes: Blocks (default) and Type Python; "Show Python" switch puts line numbers and the real Python line on every block. Board is now clear square tiles with icons and a key (firewall bricks, malware bug, bits, CPU). Chapters reordered: Steps, Loops, Choices, Keep going (while), Python challenges (def/variables, typed only); levels numbered 1-29 across the game; m2, r2, c4 dropped. Old ids kept so saved stars still count.
+- Redesign PR #119 (older): Arrows view default (pad + keyboard arrows build blocks: Repeat, If/Else, Repeat while), Python/OCR views of same program. Packet on circuit board to CPU, firewalls, malware, shared .game frame. 32 levels: moves/if/for/while/extra. Avoid class .top (site.css clash).
 
 ## Content depth
 
