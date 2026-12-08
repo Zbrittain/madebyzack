@@ -269,7 +269,33 @@
     if (st) root.appendChild(st);
     if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
     if (you) root.insertBefore(you, root.firstChild);
+    fit(true);
   }
+  // Fit to the screen (Zack, 2026-12-08: "I have to scroll to see them"). While a game is open its box is one
+  // screen tall; if a lobby, menu or results screen is taller than that (small laptop, big text setting),
+  // shrink it to fit instead of scrolling. Screens with a game canvas size themselves, so they're left alone.
+  var fitBusy = false, fitFresh = false;
+  function fit(ev) {
+    // A redraw or a window resize works the size out from scratch; small updates (scores, timers) only shrink more
+    if (ev === true || (ev && ev.type)) fitFresh = true;
+    if (fitBusy) return; fitBusy = true;
+    requestAnimationFrame(function () {
+      fitBusy = false;
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status"); });
+      var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage") || document.fullscreenElement && document.fullscreenElement !== root;
+      var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
+      if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
+      if (off) return;
+      var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      var have = root.clientHeight - pad, need = root.scrollHeight - pad;
+      if (need <= have + 2) return;
+      z = Math.max(0.55, Math.floor(z * have / need * 100) / 100);
+      kids.forEach(function (k) { k.style.zoom = z; });
+    });
+  }
+  if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
+  window.addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", fit);
   function timeLeft(s) {
     if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
     if (!s.settings.timer || s.phase !== "question") return null;
@@ -1299,7 +1325,7 @@
     setInterval(function () {
       bar.hidden = !poll.code;
       var want = !!poll.code;
-      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); }
+      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); fit(true); }
     }, 500);
   })();
 
