@@ -907,3 +907,9 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .game .fx-sp{display:inline-block;width:.4em}
 @keyframes fx-tile{from{transform:perspective(400px) rotateY(90deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.game .g-splash-in>*,.game .fx-drawer,.game .fx-drawer .fx-pencil,.game .g-got li.fx-gotin,.game .fx-tile{animation:none}}
+.game .f-tgt.f-you{background:#fff8d6;border:3px solid #ffb703;box-shadow:0 0 0 4px rgba(255,183,3,.3),0 6px 14px rgba(0,0,0,.18);z-index:2}
+.game .f-tgt.f-you{color:#2a1e00}.game .f-tgt.f-you .f-nm{font-weight:800;color:#2a1e00}.game .f-tgt.f-you .f-pt{color:#2a1e00}
+.game .f-youtag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#ffb703;color:#2a1e00;font-weight:800;font-size:.8rem;border-radius:999px;padding:1px 10px;box-shadow:0 2px 0 rgba(0,0,0,.2);white-space:nowrap}
+.game .f-youtag::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#ffb703}
+.game .f-tgt.f-mate{opacity:.85}
+.game .f-matetag{background:#6c7a89}
