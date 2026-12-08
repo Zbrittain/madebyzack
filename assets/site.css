@@ -2024,9 +2024,10 @@ html.presenting{overflow:hidden}
 .rv-tbox .rv-acts{margin:0}
 .rv-tbox .dlm-list{left:0;right:auto}
 
-/* ---- KS3 section (/ks3/): Learn pages + Make skill cards (2026-12-08) ---- */
+/* ---- KS3 section (/ks3/): Learn pages + Make skill cards (2026-12-08). Big, calm, one idea per line. ---- */
 :root{--y7:#1d7a4f;--y8:#2a5db0;--y9:#a4501a}
 :root[data-mode="dark"]{--y7:#5fd39b;--y8:#8cb6ef;--y9:#f0a36b}
+@media (prefers-color-scheme: dark){:root:not([data-mode]){--y7:#5fd39b;--y8:#8cb6ef;--y9:#f0a36b}}
 .k3-switch{display:flex;gap:8px;margin:4px 0 18px;flex-wrap:wrap}
 .k3-switch a{display:flex;flex-direction:column;padding:8px 18px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;line-height:1.25}
 .k3-switch a span{font-size:.82rem;color:var(--muted)}
@@ -2057,7 +2058,7 @@ html.presenting{overflow:hidden}
 .k3-head .k3-pic{width:72px;height:72px;border-radius:18px;flex:0 0 auto}.k3-head .k3-pic .ico{width:40px;height:40px}
 .k3-head h1{margin:0}
 .k3-ask{list-style:none;margin:16px 0;padding:10px;display:flex;gap:8px;flex-wrap:wrap;border-radius:14px;background:var(--accent-soft)}
-.k3-ask li{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:.92rem}
+.k3-ask li{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:.95rem}
 .k3-ask .ico{width:1.2rem;height:1.2rem;color:var(--accent);flex:0 0 auto}
 .k3-cards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .k3-card{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none}
@@ -2072,22 +2073,35 @@ a.k3-card:hover{border-color:var(--accent)}
 .k3-help{margin-top:28px}
 .k3-qa{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .k3-qa li{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line)}
-.k3-steps{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:18px;align-items:start;margin-top:8px}
+.k3-steps{display:grid;grid-template-columns:minmax(170px,220px) 1fr;gap:18px;align-items:start;margin-top:8px}
 .k3-slist{position:sticky;top:90px;border:1.5px solid var(--line);border-radius:16px;padding:8px;background:var(--surface)}
 .k3-slist ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .k3-slist a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--fg);text-decoration:none}
 .k3-slist a.is-on{background:var(--accent-soft);font-weight:600;color:var(--accent)}
 .k3-sn{flex:0 0 auto;width:1.6rem;height:1.6rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;border:1.5px solid var(--accent);color:var(--accent)}
-.k3-slist a.is-done .k3-sn{background:var(--accent);color:var(--accent-ink)}
-.k3-step{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--surface);margin-bottom:14px}
-.k3-steps.is-live .k3-step{margin-bottom:0}
-.k3-step h2{margin:0 0 10px;font-size:1.45rem}.k3-step h2:focus{outline:none}
+.k3-panels{display:grid;gap:16px}
+.k3-step{display:flex;gap:16px;border:2px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--surface);scroll-margin-top:90px}
+.k3-bign{flex:0 0 auto;width:3rem;height:3rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700}
+.k3-sb{flex:1;min-width:0}
+.k3-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:2.2rem}
+.k3-say{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;font-weight:600;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.k3-say .ico{width:1.1rem;height:1.1rem}.k3-say.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.k3-step h2{margin:2px 0 8px;font-size:1.45rem}
 .k3-of{margin:0;font-size:.85rem;font-weight:600;color:var(--muted)}
-.k3-do{font-size:1.2rem;font-weight:600;margin:6px 0 12px;line-height:1.45}
-.k3-t{color:var(--muted)}
+.k3-do{font-size:1.25rem;font-weight:600;margin:4px 0 12px;line-height:1.5}
+.k3-t{color:var(--muted);line-height:1.55}
 .k3-keys{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .k3-keys kbd{font-family:var(--f-body);font-size:1.15rem;font-weight:700;min-width:2.4rem;text-align:center;padding:6px 12px;border-radius:10px;border:2px solid var(--muted);border-bottom-width:5px;background:var(--surface);color:var(--fg)}
 .k3-then{font-size:.9rem;color:var(--muted)}
+.k3-kb{margin:10px 0 14px}
+.k3-kbd{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:var(--chip);max-width:620px}
+.k3-kr{display:flex;gap:4px}
+.k3-k{position:relative;flex:1;min-width:0;height:2.7rem;border-radius:6px;background:var(--surface);border:1.5px solid var(--line);border-bottom-width:3px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1;color:var(--muted);overflow:hidden}
+.k3-k b{font-size:.8rem;font-weight:600;white-space:nowrap}.k3-k i{font-style:normal;font-size:.68rem;opacity:.85}
+.k3-k i:empty{display:none}.k3-k.wide b{font-size:.68rem;white-space:normal;text-align:center;line-height:1.05}
+.k3-k.on{background:#ffd84d;border-color:#b8860b;color:#1d1600;box-shadow:0 0 0 3px rgba(255,200,0,.45)}
+.k3-k.on b{font-size:.95rem;font-weight:800}.k3-k.on.wide b{font-size:.8rem}.k3-k.on i{font-size:.85rem;font-weight:800;opacity:1}
+.k3-kb figcaption{margin-top:6px;font-weight:600}
 .k3-mouse{display:inline-flex;align-items:center;gap:12px;margin:8px 0;padding:8px 14px;border-radius:12px;background:var(--chip)}
 .k3-mouse svg{width:44px;height:56px;fill:none;stroke:var(--fg);stroke-width:1.5}
 .k3-mouse .k3-hot{fill:var(--accent);stroke:var(--accent)}.k3-mouse .k3-mv{stroke:var(--accent);stroke-width:1.5}
@@ -2098,37 +2112,33 @@ a.k3-card:hover{border-color:var(--accent)}
 .k3-b.k3-inner{margin-left:22px}
 .k3-b.k3-end{min-width:180px;height:14px;padding:0;border-radius:0 0 6px 6px}
 .k3-gap{height:14px}
-.k3-events{background:#c88a00}.k3-motion{background:#3b6fd6}.k3-control{background:#d07a00}.k3-looks{background:#7a55d8}.k3-sensing{background:#2a93c0}.k3-operators{background:#3c9d3c}.k3-variables{background:#d25b00}
+.k3-events{background:#b07800}.k3-motion{background:#3b6fd6}.k3-control{background:#c06e00}.k3-looks{background:#7a55d8}.k3-sensing{background:#2581aa}.k3-operators{background:#2f8a2f}.k3-variables{background:#c25400}
 .k3-in{display:inline-block;background:#fff;color:#333;border-radius:99px;padding:0 9px;margin:0 2px;font-weight:600}
 .k3-cond{display:inline-block;background:rgba(0,0,0,.18);border-radius:4px;padding:0 8px;margin:0 2px}
-.k3-fig{margin:10px 0}.k3-lk{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin:0 0 6px}
+.k3-fig{margin:10px 0}.k3-lk{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin:8px 0 6px}
 .k3-look{display:block;width:100%;max-width:300px;height:auto;border-radius:10px}.k3-look.k3-narrow{max-width:80px}
-.k3-type{font-family:var(--f-mono);background:var(--chip);border-radius:12px;padding:12px 14px;white-space:pre-wrap;margin:10px 0}
-.k3-ed{margin:12px 0}
-.k3-edgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.k3-edgrid>*>span,.k3-edgrid label>span{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:4px}
-.k3-edgrid textarea{width:100%;height:240px;font-family:var(--f-mono);font-size:.95rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);resize:vertical;box-sizing:border-box}
-.k3-edgrid iframe{width:100%;height:240px;border-radius:12px;border:2px solid var(--line);background:#fff;box-sizing:border-box}
-.k3-edbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.k3-tag{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;font-family:var(--f-mono);font-size:1.2rem}
+.k3-tag span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 12px;border-radius:10px;border:2px solid}
+.k3-tag small{font-family:var(--f-body);font-size:.75rem;font-weight:600}
+.k3-tag .o{border-color:var(--y8);color:var(--y8)}.k3-tag .w{border-color:var(--line);color:var(--fg)}.k3-tag .c{border-color:var(--y9);color:var(--y9)}
 .k3-stuck{margin-top:14px}
 .btn.k3-stuckbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold)}
 .k3-stuckbtn .ico{width:1.2rem;height:1.2rem}
 .k3-stuckbox{margin-top:8px;padding:12px;border-radius:14px;border:2px solid var(--gold-line)}
 .k3-stuckbox .k3-qa{margin:0}.k3-more{margin:10px 0 0;font-size:.92rem}
-.k3-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
-.k3-nav .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font-size:1.05rem}
-.k3-nav .btn:disabled{opacity:.4;cursor:default}
-.k3-did .ico{width:1.3rem;height:1.3rem}
-.k3-steps:not(.is-live) .k3-nav{display:none}
-.k3-donebox{text-align:center}.k3-donebox .k3-nav{justify-content:center}
-.k3-steps:not(.is-live) .k3-donebox{display:none}
-.k3-big .ico{width:64px;height:64px;color:var(--good)}
+.k3-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.k3-donebox{text-align:center;border:2px dashed var(--good);border-radius:18px;padding:18px 20px}
+.k3-markdone{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font-size:1.05rem;background:var(--good)}
+.k3-markdone.is-done{background:var(--chip);color:var(--good)}
+.k3-big .ico{width:56px;height:56px;color:var(--good)}
 @media (max-width:720px){
   .k3-steps{grid-template-columns:1fr}
   .k3-slist{position:static;padding:6px}
   .k3-slist ol{display:flex;flex-wrap:wrap;gap:6px}
   .k3-slist a{padding:4px}.k3-slist a>span:last-child{display:none}
   .k3-slist a .k3-sn{width:2.2rem;height:2.2rem;font-size:.95rem}
-  .k3-edgrid{grid-template-columns:1fr}
+  .k3-step{flex-direction:column;gap:8px;padding:14px}
+  .k3-bign{width:2.4rem;height:2.4rem;font-size:1.2rem}
+  .k3-k{height:2.1rem}.k3-k b{font-size:.62rem}.k3-k.wide b{font-size:.5rem}.k3-k i{font-size:.55rem}.k3-k.on.wide b{font-size:.62rem}
   .k3-ask li{flex:1 1 40%}
 }

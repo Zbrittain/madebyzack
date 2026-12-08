@@ -1,0 +1,339 @@
+{
+ "setup": "Where to find the keys you need, and shortcuts that save time. Use these with any other cards.",
+ "help": [
+  [
+   "I'm on a Mac",
+   "Use the Cmd key wherever these cards say Ctrl."
+  ],
+  [
+   "Shift doesn't work",
+   "Hold Shift down first, then press the other key, then let go of both."
+  ],
+  [
+   "Everything is in capitals",
+   "Caps Lock is on. Press Caps Lock once to turn it off."
+  ],
+  [
+   "My keyboard looks different",
+   "Laptop keyboards move some keys. Look for the same symbol printed on a key."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Find the symbols",
+   "aim": "Find the symbols you need for code: < > / \" = ( ) : { }",
+   "steps": [
+    {
+     "h": "Capital letters",
+     "do": "Hold Shift and press a letter.",
+     "t": "For lots of capitals, press Caps Lock once. Press it again to stop.",
+     "kb": [
+      "shift",
+      "a"
+     ],
+     "kbcap": "Shift + A makes a capital A",
+     "stuck": []
+    },
+    {
+     "h": "< and >",
+     "do": "Hold Shift and press the comma or full stop key.",
+     "t": "They are next to M.",
+     "kb": [
+      "shift",
+      "comma",
+      "period"
+     ],
+     "kbcap": "Shift + , makes <   Shift + . makes >",
+     "stuck": []
+    },
+    {
+     "h": "/ (forward slash)",
+     "do": "Press the / key. No Shift.",
+     "t": "It's next to the right Shift. Don't use \\ (that's a different slash).",
+     "kb": [
+      "slash"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "\" (speech marks)",
+     "do": "Hold Shift and press 2.",
+     "kb": [
+      "shift",
+      "2"
+     ],
+     "kbcap": "Shift + 2 makes \"",
+     "stuck": []
+    },
+    {
+     "h": "= (equals)",
+     "do": "Press the = key. No Shift.",
+     "t": "It's next to Backspace. Shift + = makes +.",
+     "kb": [
+      "equals"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "( and )",
+     "do": "Hold Shift and press 9 or 0.",
+     "kb": [
+      "shift",
+      "9",
+      "0"
+     ],
+     "kbcap": "Shift + 9 makes (   Shift + 0 makes )",
+     "stuck": []
+    },
+    {
+     "h": ": and ;",
+     "do": "Press the ; key for ;. Hold Shift for :",
+     "t": "It's next to L.",
+     "kb": [
+      "shift",
+      "semicolon"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "{ and }",
+     "do": "Hold Shift and press [ or ].",
+     "t": "They are next to P.",
+     "kb": [
+      "shift",
+      "lbracket",
+      "rbracket"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "_ (underscore)",
+     "do": "Hold Shift and press the - key.",
+     "t": "It's next to 0. Use it instead of spaces in names, like my_score.",
+     "kb": [
+      "shift",
+      "minus"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "@ and #",
+     "do": "@ is Shift and the ' key. # has its own key next to Enter.",
+     "kb": [
+      "shift",
+      "quote",
+      "hash"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You know where to find the symbols for code."
+  },
+  {
+   "title": "Shortcuts that save time",
+   "aim": "Do common jobs with two keys instead of menus.",
+   "steps": [
+    {
+     "h": "Save",
+     "do": "Ctrl + S",
+     "t": "Save often! Works in almost every program.",
+     "keys": [
+      "Ctrl",
+      "S"
+     ],
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Undo",
+     "do": "Ctrl + Z",
+     "t": "Takes back your last change. Press it again to go back more.",
+     "keys": [
+      "Ctrl",
+      "Z"
+     ],
+     "kb": [
+      "ctrl",
+      "z"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Redo",
+     "do": "Ctrl + Y",
+     "t": "Puts back what you undid.",
+     "keys": [
+      "Ctrl",
+      "Y"
+     ],
+     "kb": [
+      "ctrl",
+      "y"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Copy",
+     "do": "Pick some text, then Ctrl + C",
+     "t": "Pick text by dragging over it with the mouse.",
+     "keys": [
+      "Ctrl",
+      "C"
+     ],
+     "kb": [
+      "ctrl",
+      "c"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Paste",
+     "do": "Ctrl + V",
+     "t": "Puts what you copied where the cursor is.",
+     "keys": [
+      "Ctrl",
+      "V"
+     ],
+     "kb": [
+      "ctrl",
+      "v"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Cut",
+     "do": "Ctrl + X",
+     "t": "Like copy, but it takes it away from where it was.",
+     "keys": [
+      "Ctrl",
+      "X"
+     ],
+     "kb": [
+      "ctrl",
+      "x"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Pick everything",
+     "do": "Ctrl + A",
+     "t": "A stands for all.",
+     "keys": [
+      "Ctrl",
+      "A"
+     ],
+     "kb": [
+      "ctrl",
+      "a"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Find a word",
+     "do": "Ctrl + F",
+     "t": "A search box opens. Type the word.",
+     "keys": [
+      "Ctrl",
+      "F"
+     ],
+     "kb": [
+      "ctrl",
+      "f"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Switch window",
+     "do": "Hold Alt and press Tab",
+     "t": "Keep holding Alt and press Tab again to pick a different window.",
+     "keys": [
+      "Alt",
+      "Tab"
+     ],
+     "kb": [
+      "alt",
+      "tab"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Screenshot",
+     "do": "Windows key + Shift + S",
+     "t": "Drag a box round what you want. It copies it, so paste it with Ctrl + V.",
+     "keys": [
+      "Win",
+      "Shift",
+      "S"
+     ],
+     "kb": [
+      "win",
+      "shift",
+      "s"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You know the shortcuts that save time."
+  },
+  {
+   "title": "Moving around text",
+   "aim": "Fix typing mistakes quickly.",
+   "steps": [
+    {
+     "h": "Delete backwards",
+     "do": "Backspace deletes the letter before the cursor.",
+     "kb": [
+      "backspace"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Move the cursor",
+     "do": "Use the arrow keys.",
+     "t": "Or click where you want to type.",
+     "kb": [
+      "left",
+      "right",
+      "down"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Pick text with keys",
+     "do": "Hold Shift and press the arrow keys.",
+     "kb": [
+      "shift",
+      "left",
+      "right"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Delete a whole word",
+     "do": "Ctrl + Backspace",
+     "keys": [
+      "Ctrl",
+      "Backspace"
+     ],
+     "kb": [
+      "ctrl",
+      "backspace"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "New line",
+     "do": "Enter starts a new line.",
+     "kb": [
+      "enter"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can move around and fix text fast."
+  }
+ ]
+}

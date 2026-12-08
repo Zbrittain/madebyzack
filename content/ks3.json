@@ -895,6 +895,19 @@
  ],
  "make": [
   {
+   "slug": "keyboard",
+   "name": "Keyboard and shortcuts",
+   "tool": "keyboard",
+   "icon": "keyboard",
+   "colour": "#5b6b7f",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "line": "Where the symbols are, and time-saving shortcuts"
+  },
+  {
    "slug": "scratch",
    "name": "Scratch skill cards",
    "tool": "Scratch",
@@ -908,13 +921,13 @@
   {
    "slug": "html",
    "name": "Web pages (HTML) skill cards",
-   "tool": "HTML and CSS",
+   "tool": "web page",
    "icon": "monitor",
    "colour": "#2e8a62",
    "years": [
     8
    ],
-   "line": "Headings, lists, links, pictures, CSS"
+   "line": "Tags, lists, links, pictures, CSS colours"
   },
   {
    "slug": "python",
