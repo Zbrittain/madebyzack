@@ -1247,16 +1247,16 @@ def build_games():
 
 
 def build_codebot():
-    """Code Bot: solo coding puzzles at /play/code-bot/ (assets/codebot-engine.js + codebot.js).
-    Levels: content/games/codebot-levels.json. Model answers (codebot-solutions.json) stay off the site;
-    backend/api/test-codebot.mjs checks every level can be solved (the engine still reads OCR, but the page offers Blocks and Python only)."""
+    """Code Bot: /play/code-bot/ (rebuilt 2026-12-08). The pupil is the computer: read the Python, press the arrow keys.
+    Levels: content/games/codebot-levels.json (code + seq of dot colours). Engine assets/codebot-engine.js,
+    page assets/codebot.js + codebot.css. backend/api/test-codebot.mjs checks every level."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
-    data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"chapters": lv["chapters"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
-    body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
+    body = f"""<div id="cb" class="game cb"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Play", "/play/"), ("Code Bot", None)], nav="play", head=head, main_cls="playwide",
-                                  desc="Code Bot: build programs with blocks or type Python to guide a data packet through coding puzzles, from first steps to loops and functions."))
+                                  desc="Code Bot: you are the computer. Read real Python code and press the arrow keys to follow it, through 100 levels of loops, if, while and functions."))
 
 
 def build_code():
