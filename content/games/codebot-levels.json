@@ -1,5 +1,5 @@
 {
- "_about": "Code Bot levels, in order (rebuilt 2026-12-08: the pupil is the computer, reads the code and presses the arrows). code = Python shown to the pupil; *o *k *p are orange, dark and pink dots. seq = the colour of each new dot the first time the code checks it (o, k, p or . for plain). path = only show the dots on the path (first levels); otherwise every dot in the box is shown. guide = light up the line to do. tip = one line shown at the start. backend/api/test-codebot.mjs checks every level.",
+ "_about": "Code Bot levels, in order (rebuilt 2026-12-08: the pupil is the computer, reads the code and presses the arrows). code = Python shown to the pupil; *o *k *p are orange, dark and pink dots. seq = the colour of each new dot the first time the code checks it (o, k, p or . for plain). path = only show the dots on the path (first levels); otherwise every dot in the box is shown. size [cols, rows] + start [x, y] = a fixed board where going off one side comes back on the other. decoy = the path line takes one wrong turn (at most 10 levels). guide = light up the line to do. tip = one line shown at the start. backend/api/test-codebot.mjs checks every level.",
  "chapters": [
   {
    "id": "steps",
@@ -119,7 +119,8 @@
   {
    "id": "t14",
    "ch": "loops",
-   "code": "for i in range(3):\n    right()\n    down()"
+   "code": "for i in range(3):\n    right()\n    down()",
+   "decoy": true
   },
   {
    "id": "t15",
@@ -150,7 +151,16 @@
   {
    "id": "t20",
    "ch": "loops",
-   "code": "for i in range(4):\n    right()\nup()\nfor i in range(4):\n    left()\nup()"
+   "code": "for i in range(6):\n    right()",
+   "tip": "Go off one side and you come back in on the other side.",
+   "size": [
+    4,
+    1
+   ],
+   "start": [
+    1,
+    0
+   ]
   },
   {
    "id": "t21",
@@ -165,12 +175,21 @@
   {
    "id": "t23",
    "ch": "loops",
-   "code": "for i in range(2):\n    right()\n    right()\n    right()\n    down()\n    left()\n    left()\n    down()"
+   "code": "for i in range(2):\n    right()\n    right()\n    right()\n    down()\n    left()\n    left()\n    down()",
+   "decoy": true
   },
   {
    "id": "t24",
    "ch": "loops",
-   "code": "for i in range(6):\n    right()\nfor i in range(2):\n    up()\n    left()\n    left()"
+   "code": "for i in range(3):\n    up()\n    up()\n    right()",
+   "size": [
+    4,
+    3
+   ],
+   "start": [
+    0,
+    2
+   ]
   },
   {
    "id": "t25",
@@ -208,7 +227,8 @@
    "id": "t30",
    "ch": "choices",
    "code": "for i in range(4):\n    right()\n    if *o:\n        up()\n    else:\n        down()",
-   "seq": "o.o."
+   "seq": "o.o.",
+   "decoy": true
   },
   {
    "id": "t31",
@@ -252,8 +272,16 @@
   {
    "id": "t37",
    "ch": "choices",
-   "code": "for i in range(5):\n    if *o:\n        up()\n    elif *p:\n        down()\n    else:\n        right()",
-   "seq": ".o.p."
+   "code": "for i in range(6):\n    left()\n    if *o:\n        down()",
+   "seq": ".o.o..",
+   "size": [
+    4,
+    3
+   ],
+   "start": [
+    1,
+    0
+   ]
   },
   {
    "id": "t38",
@@ -266,7 +294,8 @@
    "id": "t39",
    "ch": "choices",
    "code": "for i in range(6):\n    if not *k:\n        right()\n        if *o:\n            down()\n    else:\n        up()",
-   "seq": ".o.k..o.."
+   "seq": ".o.k..o..",
+   "decoy": true
   },
   {
    "id": "t40",
@@ -311,7 +340,8 @@
    "id": "t46",
    "ch": "while",
    "code": "right()\nwhile not *o:\n    right()\ndown()\nwhile not *o:\n    down()",
-   "seq": "...o..o"
+   "seq": "...o..o",
+   "decoy": true
   },
   {
    "id": "t47",
@@ -336,8 +366,16 @@
   {
    "id": "t50",
    "ch": "while",
-   "code": "while *o:\n    right()\n    down()\nright()",
-   "seq": "ooo."
+   "code": "while not *o:\n    right()\n    down()",
+   "seq": "......o",
+   "size": [
+    5,
+    4
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t51",
@@ -355,7 +393,8 @@
    "id": "t53",
    "ch": "while",
    "code": "while not *k:\n    right()\n    while *o:\n        up()",
-   "seq": ".oo..oo.k"
+   "seq": ".oo..oo.k",
+   "decoy": true
   },
   {
    "id": "t54",
@@ -413,7 +452,8 @@
    "id": "t63",
    "ch": "mix",
    "code": "while not *k:\n    for i in range(2):\n        right()\n    down()",
-   "seq": "..k"
+   "seq": "..k",
+   "decoy": true
   },
   {
    "id": "t64",
@@ -429,7 +469,15 @@
   {
    "id": "t66",
    "ch": "mix",
-   "code": "for i in range(2):\n    for j in range(2):\n        right()\n        down()\n    for j in range(2):\n        right()\n        up()"
+   "code": "for i in range(3):\n    for j in range(5):\n        right()\n    down()",
+   "size": [
+    4,
+    3
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t67",
@@ -463,7 +511,8 @@
   {
    "id": "t72",
    "ch": "mix",
-   "code": "for i in range(4):\n    for j in range(i):\n        right()\n    for j in range(i):\n        down()"
+   "code": "for i in range(4):\n    for j in range(i):\n        right()\n    for j in range(i):\n        down()",
+   "decoy": true
   },
   {
    "id": "t73",
@@ -532,7 +581,8 @@
    "id": "t84",
    "ch": "funcs",
    "code": "def turn():\n    if *o:\n        up()\n    else:\n        down()\n    right()\n\nwhile not *k:\n    turn()",
-   "seq": "o.oo.k"
+   "seq": "o.oo.k",
+   "decoy": true
   },
   {
    "id": "t85",
@@ -543,7 +593,15 @@
   {
    "id": "t86",
    "ch": "funcs",
-   "code": "def tower(n):\n    for i in range(n):\n        up()\n    right()\n\ntower(1)\ntower(3)\ntower(2)"
+   "code": "def lap(n):\n    for i in range(n):\n        left()\n    up()\n\nlap(5)\nlap(2)\nlap(5)",
+   "size": [
+    4,
+    3
+   ],
+   "start": [
+    3,
+    2
+   ]
   },
   {
    "id": "t87",
@@ -599,7 +657,8 @@
   {
    "id": "t96",
    "ch": "funcs",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef steps(n):\n    if n > 0:\n        walk(n)\n        down()\n        steps(n - 1)\n\nsteps(3)"
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef steps(n):\n    if n > 0:\n        walk(n)\n        down()\n        steps(n - 1)\n\nsteps(3)",
+   "decoy": true
   },
   {
    "id": "t97",

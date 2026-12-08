@@ -27,7 +27,8 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function chOf(l) { for (var i = 0; i < CH.length; i++) if (CH[i].id === l.ch) return CH[i]; return CH[0]; }
   function idx(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return i; return -1; }
-  function open(i) { return i === 0 || !!S.done[LV[i - 1].id] || !!S.done[LV[i].id] || LV[i - 1].ch !== LV[i].ch; }
+  function teacher() { var u = account(); return !!(u && u.role === "teacher"); }   // teachers can open every level (Zack)
+  function open(i) { return i === 0 || teacher() || !!S.done[LV[i - 1].id] || !!S.done[LV[i].id] || LV[i - 1].ch !== LV[i].ch; }
   var ROT = { up: 0, right: 90, down: 180, left: 270 };
   function arrow(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(' + ROT[d] + 'deg)"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'; }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
@@ -43,11 +44,18 @@
   // ---- playing a level -------------------------------------------------------------------------
   function play(i) {
     var l = LV[i], r;
-    try { r = CB.run(l.code, l.seq || ""); } catch (e) { root.innerHTML = '<p>Sorry, this level has a problem.</p><a class="gbtn" href="#">Map</a>'; return; }
-    G = { i: i, l: l, r: r, step: 0, bad: 0, help: -1, done: false };
+    try { r = CB.run(l.code, l.seq || "", l); } catch (e) { root.innerHTML = '<p>Sorry, this level has a problem.</p><a class="gbtn" href="#">Map</a>'; return; }
+    G = { i: i, l: l, r: r, step: 0, bad: 0, help: -1, done: false, busy: false, miss: null };
     var src = l.code.split("\n"), n = src.length;
     var fs = n <= 4 ? 3 : n <= 7 ? 2.3 : n <= 11 ? 1.7 : n <= 16 ? 1.35 : 1.15;
-    var code = src.map(function (t, k) { return '<div class="cb-ln" data-l="' + k + '">' + (CB.colourLine(t) || " ") + "</div>"; }).join("");
+    // a little space before each if / while / for / def, and after a block ends, so it is easier to read (Zack)
+    var OPEN = /^\s*(if|elif|else|while|for|def)\b/, pInd = 0, pOpen = true;
+    var code = src.map(function (t, k) {
+      var blank = !t.trim(), ind = t.match(/^ */)[0].length, op = OPEN.test(t);
+      var gap = k > 0 && !blank && !!src[k - 1].trim() && ((op && !pOpen) || ind < pInd);
+      if (!blank) { pInd = ind; pOpen = op; }
+      return '<div class="cb-ln' + (gap ? " gap" : "") + '" data-l="' + k + '">' + (CB.colourLine(t) || " ") + "</div>";
+    }).join("");
     var pad = '<div class="cb-pad" role="group" aria-label="Arrow keys">' + ["up", "left", "down", "right"].map(function (d) {
       return '<button type="button" class="cb-key k-' + d + '" data-d="' + d + '" aria-label="' + d + '">' + arrow(d) + "</button>";
     }).join("") + "</div>";
@@ -61,8 +69,17 @@
       '<p class="cb-say" id="cbsay" aria-live="polite"></p>' + pad;
     $("cbagain").onclick = function () { play(G.i); };
     root.querySelectorAll(".cb-key").forEach(function (b) { b.onclick = function () { press(b.getAttribute("data-d")); }; });
-    paint();
+    fitCode();
+    place(true); paint();
   }
+  // make the code as big as it can be without being cut off
+  function fitCode() {
+    var c = $("cbcode"); if (!c) return;
+    c.style.fontSize = "";
+    var px = parseFloat(getComputedStyle(c).fontSize), n = 0;
+    while (c.scrollWidth > c.clientWidth + 1 && px > 13 && n++ < 40) { px -= 1; c.style.fontSize = px + "px"; }
+  }
+  window.addEventListener("resize", function () { if (G) fitCode(); });
   function board() {
     var r = G.r, P = 100, on = {}, h = "";
     r.path.forEach(function (p) { on[p[0] + "," + p[1]] = 1; });
@@ -72,16 +89,42 @@
       var c = r.colours[k];
       h += '<circle class="cb-dot' + (c ? " c-" + c : "") + '" data-k="' + k + '" cx="' + (x * P + 50) + '" cy="' + (y * P + 50) + '" r="40"/>';
     }
-    return '<svg id="cbsvg" viewBox="0 0 ' + r.cols * P + " " + r.rows * P + '" style="width:' + Math.min(r.cols * 120, 640) + 'px" role="img" aria-label="Board of dots">' + h +
+    // the path line: a hint in a different colour. On a decoy level it takes one wrong turn.
+    var f = CB.pathLine(r, G.l.decoy), d = "";
+    for (var i = 1; i < f.pts.length; i++) {
+      var a = f.pts[i - 1], b = f.pts[i], ax = a[0] * P + 50, ay = a[1] * P + 50, bx = b[0] * P + 50, by = b[1] * P + 50;
+      if (!f.wraps[i - 1]) { d += "M" + ax + " " + ay + "L" + bx + " " + by; continue; }
+      var dx = a[1] === b[1] ? (b[0] < a[0] ? 1 : -1) : 0, dy = dx ? 0 : (b[1] < a[1] ? 1 : -1);
+      d += "M" + ax + " " + ay + "l" + dx * 60 + " " + dy * 60 + "M" + (bx - dx * 60) + " " + (by - dy * 60) + "L" + bx + " " + by;
+    }
+    return '<svg id="cbsvg" viewBox="0 0 ' + r.cols * P + " " + r.rows * P + '" style="width:' + Math.min(r.cols * 120, 640) + 'px" role="img" aria-label="Board of dots">' +
+      '<path class="cb-path" d="' + d + '"/>' + h +
       '<g id="cbbot"><circle class="cb-bot" r="16"/></g></svg>';
   }
+  function at(p, dx, dy) { return "translate(" + (p[0] * 100 + 50 + (dx || 0)) + "px," + (p[1] * 100 + 50 + (dy || 0)) + "px)"; }
+  function place(instant) {
+    var g = $("cbbot"), p = G.r.path[G.step];
+    if (instant) { g.style.transition = "none"; g.style.transform = at(p); void g.getBoundingClientRect(); g.style.transition = ""; }
+    else g.style.transform = at(p);
+  }
+  // off one side, back in on the other: slide out past the edge, jump, slide in
+  function wrapTo() {
+    var g = $("cbbot"), a = G.r.path[G.step - 1], b = G.r.path[G.step], v = CB.MOVES[G.r.moves[G.step - 1]], n = G.step;
+    g.style.transform = at(a, v[0] * 70, v[1] * 70);
+    setTimeout(function () {
+      if (!G || G.step !== n) return;
+      g.style.transition = "none"; g.style.transform = at(b, -v[0] * 70, -v[1] * 70); void g.getBoundingClientRect();
+      g.style.transition = ""; g.style.transform = at(b);
+    }, 190);
+  }
   function paint() {
-    var r = G.r, p = r.path[G.step], lit = G.done ? -1 : G.help >= 0 ? G.help : G.l.guide ? r.lines[G.step] : -1;
-    $("cbbot").style.transform = "translate(" + (p[0] * 100 + 50) + "px," + (p[1] * 100 + 50) + "px)";
-    for (var s = 0; s < G.step; s++) { var d = $("cbsvg").querySelector('[data-k="' + r.path[s].join(",") + '"]'); if (d) d.classList.add("used"); }
+    var r = G.r, lit = G.done ? -1 : G.help >= 0 ? G.help : G.l.guide ? r.lines[G.step] : -1, used = {};
+    for (var s = 0; s < G.step; s++) used[r.path[s].join(",")] = 1;
+    $("cbsvg").querySelectorAll(".cb-dot").forEach(function (d) { d.classList.toggle("used", !!used[d.getAttribute("data-k")]); });
     $("cbsvg").classList.toggle("win", G.done);
-    root.querySelectorAll(".cb-ln").forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-l") === lit); });
-    if (!G.done) $("cbsay").textContent = G.help >= 0 ? "Not that one. The lit line is next." : G.step ? "" : G.l.guide ? "Press the arrow on the lit line." : "Read the code. Press the arrow it says.";
+    var miss = G.miss && G.step <= G.miss.step ? G.miss.line : -1;
+    root.querySelectorAll(".cb-ln").forEach(function (e) { var k = +e.getAttribute("data-l"); e.classList.toggle("on", k === lit); e.classList.toggle("miss", k === miss && k !== lit); });
+    if (!G.done && !G.busy) $("cbsay").textContent = miss >= 0 ? "The orange line is where it went wrong last time." : G.step ? "" : G.l.guide ? "Press the arrow on the lit line." : "Read the code. Press the arrow it says.";
   }
   function flash(d, cls) {
     var k = root.querySelector(".k-" + d); if (!k) return;
@@ -89,15 +132,27 @@
     setTimeout(function () { k.classList.remove(cls); }, 350);
   }
   function press(d) {
-    if (!G) return;
+    if (!G || G.busy) return;
     if (G.done) { if (G.i + 1 < LV.length) location.hash = LV[G.i + 1].id; else location.hash = ""; return; }
     if (d === G.r.moves[G.step]) {
-      G.step++; G.help = -1; flash(d, "good"); paint();
+      G.step++; G.help = -1; flash(d, "good");
+      if (G.r.wraps[G.step - 1]) wrapTo(); else place();
+      paint();
       if (G.step === G.r.moves.length) finish();
     } else {
-      G.bad++; G.help = G.r.lines[G.step]; flash(d, "bad");
-      var b = root.querySelector(".cb-bot"); b.classList.remove("shake"); void b.getBoundingClientRect(); b.classList.add("shake");
+      // a mistake: shake, shrink away, then pop back in at the start (Zack)
+      G.bad++; G.busy = true; G.miss = { line: G.r.lines[G.step], step: G.step }; flash(d, "bad");
+      var b = root.querySelector(".cb-bot"), n = G.i;
+      b.classList.remove("shake", "pop", "poof"); void b.getBoundingClientRect(); b.classList.add("shake");
+      $("cbsay").textContent = "Not that one! Back to the start.";
       paint();
+      setTimeout(function () { if (G && G.i === n) { b.classList.remove("shake"); b.classList.add("poof"); } }, 380);
+      setTimeout(function () {
+        if (!G || G.i !== n) return;
+        G.step = 0; G.busy = false; place(true);
+        b.classList.remove("poof"); void b.getBoundingClientRect(); b.classList.add("pop");
+        paint();
+      }, 680);
     }
   }
   function finish() {
@@ -167,7 +222,7 @@
       '<div class="cbm-side"><div class="cbm-big"><div><b>' + done + '</b><span class="gm">levels done</span></div><div><b>' + got + '</b><span class="gm">stars</span></div></div>' +
       '<ol class="cbm-chs">' + side + "</ol>" +
       '<p class="gm cbm-key"><span class="cbm-k you"></span>You are here <span class="cbm-k done"></span>Done <span class="cbm-k star"></span>Star</p>' +
-      '<p class="gm cb-foot">Tap a dot to play it. Progress is saved on this computer' + (account() ? " and on your account." : window.MBZ_SIGNIN === false ? "." : ". Sign in to earn Brittcoins for your stars.") + "</p></div></div>";
+      (teacher() ? '<p class="gm cb-foot"><b>Teacher:</b> every level is open for you.</p>' : "") + '<p class="gm cb-foot">Tap a dot to play it. Progress is saved on this computer' + (account() ? " and on your account." : window.MBZ_SIGNIN === false ? "." : ". Sign in to earn Brittcoins for your stars.") + "</p></div></div>";
   }
 
   // ---- keys and pages --------------------------------------------------------------------------
