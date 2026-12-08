@@ -77,10 +77,13 @@
   }
 
   // ---- running it -------------------------------------------------------------------------------
-  function run(src, seq) {
+  // opt.size [cols, rows] fixes the board: walking off one side comes back in on the other (wrap).
+  // opt.start [x, y] is where the bot starts on a fixed board. Without size the board is the box around the path.
+  function run(src, seq, opt) {
     var prog = parse(src);
-    seq = seq || "";
-    var x = 0, y = 0, si = 0, steps = 0, depth = 0;
+    seq = seq || ""; opt = opt || {};
+    var W = opt.size ? opt.size[0] : 0, H = opt.size ? opt.size[1] : 0;
+    var x = opt.start ? opt.start[0] : 0, y = opt.start ? opt.start[1] : 0, x0 = x, y0 = y, si = 0, steps = 0, depth = 0;
     var colour = {}, trace = [], funcs = {};
     function tick(line) { if (++steps > LIMIT) throw new CBError("This never stops", line); }
     function val(e, env, line) {
@@ -109,7 +112,12 @@
       for (var i = 0; i < list.length; i++) {
         var s = list[i];
         tick(s.line);
-        if (s.k === "move") { x += MOVES[s.d][0]; y += MOVES[s.d][1]; trace.push({ d: s.d, line: s.line, x: x, y: y }); }
+        if (s.k === "move") {
+          x += MOVES[s.d][0]; y += MOVES[s.d][1];
+          var wr = false;
+          if (W) { if (x < 0 || x >= W) { x = (x + W) % W; wr = true; } if (y < 0 || y >= H) { y = (y + H) % H; wr = true; } }
+          trace.push({ d: s.d, line: s.line, x: x, y: y, wrap: wr });
+        }
         else if (s.k === "for") { var n = val(s.n, env, s.line); for (var j = 0; j < n; j++) { env[s.v] = j; exec(s.body, env); } }
         else if (s.k === "while") { while (test(s.c, env, s.line)) { tick(s.line); exec(s.body, env); } }
         else if (s.k === "if") {
@@ -132,9 +140,10 @@
     }
     exec(prog, {});
     // the board: every dot the path touches; normalised so the top left is 0,0
-    var pts = [[0, 0]].concat(trace.map(function (t) { return [t.x, t.y]; }));
-    var minX = 0, minY = 0, maxX = 0, maxY = 0;
-    pts.forEach(function (p) { minX = Math.min(minX, p[0]); minY = Math.min(minY, p[1]); maxX = Math.max(maxX, p[0]); maxY = Math.max(maxY, p[1]); });
+    var pts = [[x0, y0]].concat(trace.map(function (t) { return [t.x, t.y]; }));
+    var minX = x0, minY = y0, maxX = x0, maxY = y0;
+    if (W) { minX = 0; minY = 0; maxX = W - 1; maxY = H - 1; }
+    else pts.forEach(function (p) { minX = Math.min(minX, p[0]); minY = Math.min(minY, p[1]); maxX = Math.max(maxX, p[0]); maxY = Math.max(maxY, p[1]); });
     var path = pts.map(function (p) { return [p[0] - minX, p[1] - minY]; });
     var colours = {};
     Object.keys(colour).forEach(function (k) {
@@ -142,8 +151,35 @@
       var p = k.split(",");
       colours[(+p[0] - minX) + "," + (+p[1] - minY)] = colour[k];
     });
-    return { moves: trace.map(function (t) { return t.d; }), lines: trace.map(function (t) { return t.line; }), path: path,
+    return { moves: trace.map(function (t) { return t.d; }), wraps: trace.map(function (t) { return t.wrap; }), lines: trace.map(function (t) { return t.line; }), path: path,
       cols: maxX - minX + 1, rows: maxY - minY + 1, colours: colours, seqUsed: si, seqLeft: seq.length - si };
+  }
+
+  // ---- the path line drawn on the board. A decoy level (at most 10 in the game) gets a line that takes
+  // one wrong turn about 60% of the way along, so pupils must still read the code. ------------------
+  function walk(r, moves) {
+    var p = r.path[0].slice(), pts = [p.slice()], wraps = [], out = false;
+    moves.forEach(function (d) {
+      p[0] += MOVES[d][0]; p[1] += MOVES[d][1];
+      var wr = false;
+      if (p[0] < 0 || p[0] >= r.cols) { p[0] = (p[0] + r.cols) % r.cols; wr = true; }
+      if (p[1] < 0 || p[1] >= r.rows) { p[1] = (p[1] + r.rows) % r.rows; wr = true; }
+      if (wr && !r.wraps.some(Boolean)) out = true;
+      wraps.push(wr); pts.push(p.slice());
+    });
+    return { pts: pts, wraps: wraps, out: out };
+  }
+  function pathLine(r, decoy) {
+    if (!decoy || r.moves.length < 3) return walk(r, r.moves);
+    var k = Math.max(1, Math.min(r.moves.length - 1, Math.floor(r.moves.length * 0.6)));
+    var turn = { right: ["down", "up", "left"], left: ["up", "down", "right"], up: ["right", "left", "down"], down: ["left", "right", "up"] }[r.moves[k]];
+    for (var t = 0; t < turn.length; t++) {
+      var m = r.moves.slice(); m[k] = turn[t];
+      var w = walk(r, m);
+      if (!w.out) return w;
+    }
+    var m2 = r.moves.slice(); m2[k] = turn[0];
+    return walk(r, m2);
   }
 
   // ---- colouring a code line for the page (HTML) ------------------------------------------------
@@ -160,5 +196,5 @@
     return out;
   }
 
-  return { parse: parse, run: run, colourLine: colourLine, CBError: CBError, MOVES: MOVES };
+  return { parse: parse, run: run, pathLine: pathLine, colourLine: colourLine, CBError: CBError, MOVES: MOVES };
 });

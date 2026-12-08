@@ -50,7 +50,7 @@ a.cb-lv:hover{border-color:var(--accent)}
 .cb-bot{fill:#fff;stroke:none}
 .cb-bot.shake{animation:cbshake .35s}
 @keyframes cbshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
-.cb-code{font-family:var(--f-mono);font-weight:700;font-size:min(var(--cbfs),5.2vw);line-height:1.5;white-space:pre;overflow-x:auto;color:var(--cb-mv)}
+.cb-code{font-family:var(--f-mono);font-weight:700;font-size:min(var(--cbfs),5.2vw);line-height:1.5;white-space:pre;overflow:hidden;min-width:0;color:var(--cb-mv)}
 .cb-ln{border-radius:10px;padding:0 .3em;min-height:1.5em}
 .cb-ln.on{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
 .cbk{color:var(--cb-kw);font-weight:500}
@@ -111,3 +111,13 @@ a.cb-lv:hover{border-color:var(--accent)}
 .cbm-head h1{font-size:2rem}
 .cbm-ch{font:700 12px var(--f-body);text-anchor:middle;letter-spacing:.02em}
 .cb-foot{font-size:.9rem}
+/* path line (a hint; on 10 levels it takes one wrong turn), spacing, mistake reset (Zack 2026-12-08) */
+.cb-path{fill:none;stroke:var(--accent);stroke-opacity:.38;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.cb-ln.gap{margin-top:.5em}
+.cb-ln.miss{box-shadow:inset 0 0 0 2px #d9740f}
+.cb-bot{transform-box:fill-box;transform-origin:center}
+.cb-bot.poof{animation:cbpoof .28s ease-in forwards}
+.cb-bot.pop{animation:cbpop .32s ease-out}
+@keyframes cbpoof{to{transform:scale(0);opacity:0}}
+@keyframes cbpop{0%{transform:scale(0)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cb-bot.poof,.cb-bot.pop{animation:none}}
