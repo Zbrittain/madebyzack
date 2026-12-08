@@ -5,6 +5,13 @@
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h20l5-5h10M30 0v15l5 5M60 45H40l-5 5' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='2'/%3E%3Ccircle cx='35' cy='20' r='3' fill='%23ffffff' fill-opacity='.08'/%3E%3C/svg%3E");
   background:var(--g-bg);background-image:var(--g-pattern);color:var(--g-fg);border-radius:18px;padding:clamp(14px,3vw,28px);
   display:flex;flex-direction:column;gap:16px;min-height:420px;position:relative;font-size:1.05rem}
+/* The main game look (Bug Hunt, the code screen, menus and lobbies): the site's own colours, so it follows
+   light / dark, tints and high contrast, with a soft purple and teal glow in the corners (Zack picked B, 2026-12-08) */
+.game:not([data-g]),.game[data-g="circuit"]{--g-bg:var(--bg);--g-bg2:var(--surface);--g-fg:var(--fg);--g-muted:var(--muted);--g-line:var(--line);
+  --g-hi:var(--accent);--g-hi-ink:var(--accent-ink);--g-warn:var(--warn);--g-bad:var(--bad);
+  background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--k-flash) 14%,transparent),transparent 55%),var(--bg);
+  border:1px solid var(--line)}
 .game[data-g="space"]{--g-bg:#141633;--g-bg2:#1f2250;--g-fg:#f1f0ff;--g-muted:#bcb9ee;--g-line:#3a3e82;--g-hi:#ffd166;--g-hi-ink:#231a00;--g-warn:#ffd166;--g-bad:#ff8fa3;--g-bug:#ff7b9c;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ccircle cx='10' cy='12' r='1.5' fill='%23fff' fill-opacity='.35'/%3E%3Ccircle cx='60' cy='40' r='1' fill='%23fff' fill-opacity='.4'/%3E%3Ccircle cx='30' cy='75' r='1.2' fill='%23fff' fill-opacity='.3'/%3E%3C/svg%3E")}
 .game[data-g="reef"]{--g-bg:#0f4c6b;--g-bg2:#145f80;--g-fg:#f2fbff;--g-muted:#c2e7f4;--g-line:#2f82a3;--g-hi:#ffb4a2;--g-hi-ink:#3a160d;--g-warn:#ffe08a;--g-bad:#ff9b9b;--g-bug:#ff8a5c;
