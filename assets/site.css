@@ -1981,3 +1981,13 @@ html.presenting{overflow:hidden}
 @keyframes bdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pr-bd .bd-step{animation:none!important}}
 .rv-dl > summary{font:inherit;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg)}
+/* exam: My papers list and Version A/B */
+.rv-vers{align-items:center;margin:4px 0 10px}
+.rv-mine{border:2px solid var(--accent);border-radius:14px;background:var(--surface);padding:4px 14px}
+.rv-mine summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:500}
+.rv-mine summary .muted{margin-left:auto}
+.rv-mine ul{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.rv-mine li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.rv-mine li .rv-mt{min-width:200px;display:flex;flex-direction:column}
+.rv-mine li .rv-acts{margin:0}
+.rv-mine [data-fresh]{margin:0 0 10px}
