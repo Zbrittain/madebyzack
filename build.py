@@ -591,7 +591,8 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: build a program with blocks or Python to guide a data packet to the CPU."))
+# The code editor took Code Bot's place in the top menu (Zack, 2026-12-08). Code Bot is now a tile on the teacher's Host game menu.
+NAV.append(("code", "/code/", "Code", "terminal", "Write and run your own Python, or make a web page with HTML and CSS."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -890,6 +891,7 @@ def build_home():
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
     feats.insert(2, ("revise", "/revise/", "pen", "Exam", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
+    feats.append(("code", "/code/", "terminal", "Code editor", "Write and run Python, or make a web page with HTML and CSS. Your work saves by itself.", "Start coding"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
@@ -1138,6 +1140,7 @@ def build_privacy():
 <li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
 <li><b>Your character and progress.</b> How your pixel character looks, your Brittcoins (points), your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
+<li><b>Code you save in the code editor</b>, if you are signed in: your Python, HTML and CSS, so you can carry on at another computer. Don't type personal details (like your full name or address) into your code. If you are not signed in, your code stays only in this browser on this computer and is never sent to us.</li>
 <li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
@@ -1148,7 +1151,7 @@ def build_privacy():
 <h2>Deleting it</h2>
 <p>Go to <a href="/account/">Sign in</a> and choose <b>Delete my account</b>. It is removed straight away. You can also ask your teacher.</p>
 <h2>Settings and fonts</h2>
-<p>Settings such as text size are saved only on your device. The site's fonts come from Google Fonts.</p>
+<p>Settings such as text size, and code in the code editor when you are not signed in, are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
 <p class="muted">Last updated 8 December 2026.</p>"""
@@ -1246,8 +1249,29 @@ def build_codebot():
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
     body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
-    write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Code Bot", None)], nav="codebot", head=head, main_cls="playwide",
+    write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Play", "/play/"), ("Code Bot", None)], nav="play", head=head, main_cls="playwide",
                                   desc="Code Bot: build programs with blocks or type Python to guide a data packet through coding puzzles, from first steps to loops and functions."))
+
+
+def build_code():
+    """The code editor at /code/ (assets/code.js + code.css): Python (Skulpt, assets/vendor/skulpt, loaded only when
+    Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
+    (POST /code). /code/#python and /code/#html open one editor straight away."""
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop"]}
+    head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
+    doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
+             f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
+    body = f"""<div id="ce" class="ce" data-sk="/assets/vendor/skulpt/">
+<h1>Code editor</h1>
+<p class="ce-where"></p>
+<div class="ce-pick" role="group" aria-label="Pick an editor">{doors}</div>
+<section id="ce-python" class="ce-pane" aria-label="Python editor" hidden></section>
+<section id="ce-html" class="ce-pane" aria-label="HTML and CSS editor" hidden></section>
+<noscript><p>The code editor needs JavaScript switched on.</p></noscript>
+</div>
+<script>window.MBZ_CODE_ICONS={json.dumps(icons)}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
+    write("/code/", page("Code editor", body, [("Home", "/"), ("Code", None)], nav="code", head=head, main_cls="playwide",
+                         desc="Write and run Python in your browser, or make a web page with HTML and CSS and see it change as you type."))
 
 
 def build_redirects():
@@ -1508,6 +1532,7 @@ def main():
     build_search()
     build_games()
     build_codebot()
+    build_code()
     write_seo_files()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")

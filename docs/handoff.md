@@ -76,6 +76,10 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - Stars: 3 if lines <= par, 2 if <= par+2. Progress localStorage "mbz-codebot". Signed in: 3 Brittcoins per new star, 60/day cap.
 - 2026-12-07 revamp (Zack: hard to understand, ugly, no OCR): OCR view removed from the page (engine still reads OCR, tests still check it). Two modes: Blocks (default) and Type Python; "Show Python" switch puts line numbers and the real Python line on every block. Board is now clear square tiles with icons and a key (firewall bricks, malware bug, bits, CPU). Chapters reordered: Steps, Loops, Choices, Keep going (while), Python challenges (def/variables, typed only); levels numbered 1-29 across the game; m2, r2, c4 dropped. Old ids kept so saved stars still count.
 - Redesign PR #119 (older): Arrows view default (pad + keyboard arrows build blocks: Repeat, If/Else, Repeat while), Python/OCR views of same program. Packet on circuit board to CPU, firewalls, malware, shared .game frame. 32 levels: moves/if/for/while/extra. Avoid class .top (site.css clash).
+- 2026-12-08: Code Bot left the top menu (Zack: the code editor replaces it there for now). It is now a tile on the teacher Host game menu (assets/game.js GAMES, opens /play/code-bot/).
+
+## Code editor (/code/)
+- 2026-12-08: top menu "Code" opens /code/: Python (Skulpt 1.2.0 vendored in assets/vendor/skulpt, MIT, loaded only when Python opens; input() shows an answer box; turtle works) and HTML/CSS with live preview, tag/bracket checker, plain-English Python errors with the line marked red, symbol buttons for hard keys, Examples, Download, Open a file, Start again (press twice). Files: assets/code.js, code.css, build_code() in build.py. Saves in localStorage (mbz-code-py/html/css); signed in it also saves to the account via GET/POST /code (item.code, 30,000 chars per file). Links /code/#python and /code/#html open one editor.
 
 ## Content depth
 
