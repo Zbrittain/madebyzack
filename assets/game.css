@@ -913,3 +913,13 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .game .f-youtag::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#ffb703}
 .game .f-tgt.f-mate{opacity:.85}
 .game .f-matetag{background:#6c7a89}
+/* KS3 table on a narrow setup column (Zack's bug, 2026-12-08): it follows the table's own width, not the window's.
+   Narrow: the topic name gets its own line above the year ticks, so nothing overlaps at any width or text size */
+.game .tp-ktab{container-type:inline-size}
+.game .tp-kname b{overflow-wrap:anywhere}
+@container (max-width:600px){
+  .game .tp-kr{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(48px,64px);row-gap:2px;padding:6px 6px 4px 10px}
+  .game .tp-kname,.game .tp-kh>.gm:first-child{grid-column:1/-1}
+  .game .tp-kh>.gm:first-child{visibility:visible}
+  .game .tp-kname .tp-ib{width:28px;height:28px}
+}
