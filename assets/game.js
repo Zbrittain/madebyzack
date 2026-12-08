@@ -47,7 +47,11 @@
   var ICO = {
     speaker: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',
     full: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-    play: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>'
+    play: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>',
+    person: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+    globe: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+    keys: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+    remove: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>'
   };
   var AV = ["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c", "#90be6d", "#f15bb5", "#00bbf9", "#e9c46a"];
   // A player's pixel character (assets/avatar.js), or a coloured dot if they haven't made one
@@ -221,7 +225,7 @@
     (function tick() {
       call("/game/state", Object.assign({ code: code }, poll.extra ? poll.extra() : {})).then(function (s) {
         if (s._status === 200) { poll.fails = 0; setStatus(""); s.offset = s.now - Date.now(); var prev = poll.last; poll.last = s; draw(s, prev); }
-        else if (s._status === 404 || s._status === 401) { stopPolling(); draw(null, null, s.error || "no_game"); return; }
+        else if (s._status === 404 || s._status === 401 || s._status === 410) { stopPolling(); draw(null, null, s.error || "no_game"); return; }
         else throw new Error("status " + s._status);
         poll.timer = setTimeout(tick, poll.every);
       }).catch(function () {
@@ -279,7 +283,12 @@
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
     maps_auth: "Google Maps turned down the key. Check the key's settings in Google Cloud.", maps_none: "Couldn't find enough Street View places. Try again, or pick another map.",
-    taken: "Someone just picked that one. Pick another.", bad_pick: "Pick one of the characters."
+    taken: "Someone just picked that one. Pick another.", bad_pick: "Pick one of the characters.",
+    // Typed names (backend/api/names.mjs)
+    name_short: "Type a name with at least 2 letters.", name_long: "That name is too long. Use 16 letters or fewer.",
+    name_letters: "Use letters only (no numbers or symbols).", name_rude: "You can't use that name. Try another one.",
+    name_taken: "Someone already has that name. Add a letter, like Sam K.", name_blocked: "Your teacher removed that name. Pick a different name.",
+    removed_rename: "Your teacher removed you from the game. You can join again with a different name."
   };
   function errText(e) { return ERR[e] || DRAW_ERR[e] || "Something went wrong. Try again."; }
 
@@ -302,7 +311,8 @@
       draw('<div class="g-play">' +
         (API ? '<form class="gcard g-joincard" id="joinform">' +
             '<div class="g-joinico">' + pad + "</div>" +
-            '<label for="code" class="g-big">Type your game code</label>' +
+            '<label for="code" class="g-big">Type the code</label>' +
+            '<p class="gm">The 6 numbers on the board</p>' +
             '<div class="g-code">' + boxes + '<input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg"></div>' +
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
             "</form>"
@@ -320,10 +330,13 @@
           inp.value = inp.value.replace(/\D/g, "").slice(0, 6);
           [].forEach.call(cb, function (x, i) { x.textContent = inp.value[i] || ""; x.classList.toggle("on", i === Math.min(inp.value.length, 5) && document.activeElement === inp); });
         }
-        inp.addEventListener("input", showCode); inp.addEventListener("focus", showCode); inp.addEventListener("blur", showCode);
+        // All 6 numbers typed: join straight away (one less button to find)
+        inp.addEventListener("input", function () { showCode(); if (inp.value.length === 6 && !jf.getAttribute("data-busy")) jf.requestSubmit(); }); inp.addEventListener("focus", showCode); inp.addEventListener("blur", showCode);
         jf.addEventListener("submit", function (ev) {
           ev.preventDefault();
           var code = inp.value;
+          if (!/^\d{6}$/.test(code)) { document.getElementById("joinmsg").textContent = errText("bad_code"); return; }
+          jf.setAttribute("data-busy", "1"); setTimeout(function () { jf.removeAttribute("data-busy"); }, 1500);
           document.getElementById("joinmsg").textContent = "Joining...";
           (token() ? Promise.resolve({ _status: 200 }) : call("/game/guest", {}).then(function (g) {
             if (g._status === 200) put("mbz-guest", g.token);
@@ -334,9 +347,13 @@
           }).then(function (r) {
             if (r._status !== 200) return r;
             CREW = r.crew || [];
+            // The teacher switched on typed names: ask for one first (nameScreen joins)
+            if (r.typed) return { typed: true };
             return call("/game/join", { code: code });
           }).then(function (r) {
-            if (r._status === 200) { put("mbz-game", { code: code, at: Date.now() }); lastKey = ""; startPolling(code, onState); }
+            if (r.typed) { nameScreen(code); return; }
+            if (r._status === 200) joined(code);
+            else if (r.error === "removed_rename") nameScreen(code, errText(r.error));
             else if (r.error === "sign_in_first") signInFirst(code);
             else document.getElementById("joinmsg").textContent = errText(r.error);
           }).catch(function () { document.getElementById("joinmsg").textContent = "Can't reach the game server. Check the internet connection."; });
@@ -355,6 +372,33 @@
           refreshLocal();
         });
       });
+    }
+    function joined(code) { myCode = code; put("mbz-game", { code: code, at: Date.now() }); lastKey = ""; startPolling(code, onState); }
+    // Typed names (teacher switch): type a name, or take a random one. The server checks it (names.mjs).
+    var myCode = null;
+    function nameScreen(code, msg) {
+      stopPolling(); theme(null); lastKey = ""; myCode = code;
+      draw('<div class="g-play"><form class="gcard g-joincard g-namecard" id="nameform">' +
+        '<div class="g-joinico">' + ICO.person + "</div>" +
+        '<label for="gname" class="g-big">What\'s your name?</label>' +
+        '<p class="gm">Your first name, or a nickname. Letters only.</p>' +
+        '<input id="gname" class="g-nameinp" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" required aria-describedby="namemsg">' +
+        '<button class="gbtn g-joinbtn" type="submit">' + ICO.play + "Join game</button>" +
+        '<button class="gbtn g-ghost g-small" type="button" id="randname">Give me a random name</button>' +
+        '<p id="namemsg" role="status" class="g-pickmsg">' + esc(msg || "") + "</p>" +
+        '<p class="gm g-small">Kind names only. Rude names are blocked, and your teacher can remove you.</p></form></div>');
+      var f = document.getElementById("nameform"), inp = document.getElementById("gname"), m = document.getElementById("namemsg");
+      function go(body) {
+        m.textContent = "Joining...";
+        call("/game/join", Object.assign({ code: code }, body)).then(function (r) {
+          if (r._status === 200) joined(code);
+          else if (r.error === "removed" || r.error === "game_over" || r.error === "no_game") joinScreen(errText(r.error));
+          else { m.textContent = errText(r.error); inp.focus(); inp.select(); }
+        }).catch(function () { m.textContent = "Can't reach the game server. Check the internet connection."; });
+      }
+      f.addEventListener("submit", function (ev) { ev.preventDefault(); go({ name: inp.value }); });
+      document.getElementById("randname").onclick = function () { go({ random: true }); };
+      inp.focus();
     }
     function signInFirst(code) {
       var m = document.getElementById("joinmsg");
@@ -419,6 +463,7 @@
 
     var lastKey = "", fbShowing = false;
     function onState(s, prev, err) {
+      if (err === "removed_rename" && (myCode || poll.code)) { put("mbz-game", null); nameScreen(myCode || poll.code, errText(err)); return; }
       if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
       theme(s);
       ME = s.me && !s.practice ? s.me.nick : null;
@@ -542,7 +587,7 @@
     // Back into a game after a page refresh
     var saved = get("mbz-game");
     var linkCode = new URLSearchParams(location.search).get("code");
-    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000 && (!linkCode || linkCode === saved.code)) { history.replaceState(null, "", location.pathname); startPolling(saved.code, onState); }
+    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000 && (!linkCode || linkCode === saved.code)) { history.replaceState(null, "", location.pathname); myCode = saved.code; startPolling(saved.code, onState); }
     else joinScreen();
   }
 
@@ -643,7 +688,16 @@
       return '<div class="gcard"><p class="g-lbl">Time to pick a character</p><div class="g-seg">' + [[0, "No timer"], [30, "30s"], [60, "1 min"], [90, "90s"], [120, "2 min"], [180, "3 min"]].map(function (o) {
         return '<button type="button" class="g-chip" data-set="pickSecs" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
         '<p class="gm g-small" style="margin-top:8px">' + (v ? "Starts when the first pupil joins. When it runs out, anyone who hasn't picked gets a character and the game starts by itself. You can add time in the lobby."
-          : "Pupils pick a character while they wait, and you start the game when you're ready.") + " Everyone gets a random name.</p></div>";
+          : "Pupils pick a character while they wait, and you start the game when you're ready.") + "</p></div>" + namesOpt();
+    }
+    // Pupils' names (every game): random friendly names, or pupils type their own (checked for rude words on the server)
+    function namesOpt() {
+      var typed = setup.names === "typed";
+      return '<div class="gcard"><p class="g-lbl">Pupils\' names</p><div class="g-seg">' +
+        '<button type="button" class="g-chip" data-set="names" data-v="random" aria-pressed="' + !typed + '">Random names</button>' +
+        '<button type="button" class="g-chip" data-set="names" data-v="typed" aria-pressed="' + typed + '">Pupils type their own</button></div>' +
+        '<p class="gm g-small" style="margin-top:8px">' + (typed ? "Names are checked for rude words (including spaced out and look-alike spellings). Click a name in the lobby to remove that pupil: they can join again with a different name, and the removed name is blocked."
+          : "Everyone gets a random name, like Turbo Pixel.") + "</p></div>";
     }
     // The topic picker, the same for every game. Two sections (GCSE and KS3), each a list of topic
     // cards with icons like the topic pages. Open a card to tick its sub topics one by one, or press
@@ -917,13 +971,13 @@
       mountTopics(TOPICS, isDraw, function () { avail(); if (pv && pv.open) fill(); });
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
           var words = [];
           setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], hint: x[5] || "", t: sub }); }); });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
         });
       }
       var enIn = document.getElementById("energy");
@@ -956,7 +1010,7 @@
       function geoGame() {
         var rounds = setup.geoRounds || 5, msgEl = document.getElementById("setmsg");
         return window.MBZ_PIN.findPlaces(setup.geoMap || "world", rounds, function (t) { if (msgEl) msgEl.textContent = t; }).then(function (places) {
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "geo", places: places, settings: { rounds: rounds, secs: setup.geoSecs == null ? 90 : setup.geoSecs, map: setup.geoMap || "world", move: setup.geoMove !== false, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "geo", places: places, settings: { rounds: rounds, secs: setup.geoSecs == null ? 90 : setup.geoSecs, map: setup.geoMap || "world", move: setup.geoMove !== false, board: setup.board } });
         }, function (e) { return { _status: 0, error: (e && e.message) || "maps_load" }; });
       }
       document.getElementById("create").onclick = function () {
@@ -964,13 +1018,13 @@
         document.getElementById("setmsg").textContent = "Setting up...";
         (isGeo ? geoGame() : isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
-          if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
-          if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm } });
-          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
-          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
-          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
-          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
+          if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
+          if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm } });
+          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
+          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
+          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
@@ -1092,18 +1146,25 @@
           return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '">'+
             (n.look === "guest" ? GUEST_FACE : window.MBZA && n.look ? '<span class="av av-px">' + window.MBZA.svg(window.MBZA.CROP.head, n.look) + "</span>"
                          : '<span class="av g-q" aria-label="still picking">?</span>') +
-            '<span' + (n.gold ? ' class="g-gold"' : "") + ">" + esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</span>" +
+            '<span' + (n.gold ? ' class="g-gold"' : "") + ">" + esc(askKick === n.pid ? "Remove " + n.nick + "?" : n.nick) + "</span>" + (askKick === n.pid ? '<span class="g-pin g-rm">Click again</span>' : "") +
             (n.look === "guest" ? '<span class="g-pin">Guest</span>' : "") + (n.pin && window.MBZ_BADGES && window.MBZ_BADGES[n.pin] ? '<span class="g-pin">' + esc(window.MBZ_BADGES[n.pin]) + "</span>" : "") + "</button>";
         }).join("");
-        draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px">' +
-          '<p class="g-big">Go to</p><p><button type="button" class="g-url" id="copyjoin" title="Copy a join link with the code in it">' + esc(CFG.joinUrl || location.host + "/play") + "</button></p>" +
-          '<p class="gm g-small" id="copied" role="status">Click the address to copy a join link with the code already in it.</p>' +
-          '<p class="g-big">and type the code</p>' +
-          // Two halves with a gap made by CSS, so copying the code gives 6 digits with no space
-          '<p class="joincode tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '"><span>' + esc(s.code.slice(0, 3)) + '</span><span class="g-half">' + esc(s.code.slice(3)) + "</span></p>" +
+        // How to join, the same in every game: three numbered steps with icons, the code in big separate boxes
+        // (only digits, so nothing to mix up), and a button that reads it all out (SEN / EAL friendly)
+        var digits = s.code.split("").map(function (d, i) { return '<span class="g-dig' + (i === 3 ? " g-gap" : "") + '">' + esc(d) + "</span>"; }).join("");
+        draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">' +
+          '<ol class="g-steps" aria-label="How to join">' +
+          '<li><span class="g-stepn">1</span><span class="g-stepico">' + ICO.globe + '</span><div><p class="g-steplbl">Go to</p>' +
+            '<button type="button" class="g-url" id="copyjoin" title="Copy a join link with the code in it">' + esc(CFG.joinUrl || location.host + "/play") + "</button></div></li>" +
+          '<li><span class="g-stepn">2</span><span class="g-stepico">' + ICO.keys + '</span><div><p class="g-steplbl">Type the code</p>' +
+            '<p class="g-digits tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '">' + digits + "</p></div></li>" +
+          '<li><span class="g-stepn">3</span><span class="g-stepico">' + ICO.person + '</span><div><p class="g-steplbl">' + (s.typed ? "Type your name, then pick a character" : "Pick a character") + "</p></div></li>" +
+          "</ol>" +
+          '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="saycode">' + ICO.speaker + 'Read it out</button>' +
+          '<span class="gm g-small" id="copied" role="status">Click the address to copy a join link.</span></div>' +
           hostPick(s) +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
-          (names ? '<p class="gm g-small">Click a name to remove that player.</p>' : "") +
+          (names ? '<p class="gm g-small">' + ICO.remove + (s.typed ? " Click a name to remove that pupil. They can join again with a different name." : " Click a name to remove that player.") + "</p>" : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
           (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +
@@ -1114,6 +1175,11 @@
           var p = b.getAttribute("data-pid");
           if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
           lastKey = ""; onState(s); }; });
+        document.getElementById("saycode").onclick = function () {
+          if (!window.speechSynthesis) return;
+          var u = new SpeechSynthesisUtterance("Go to made by zack dot co dot uk slash play. Type the code: " + s.code.split("").join(", ") + ". " + (s.typed ? "Then type your name." : "Then pick a character."));
+          u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u);
+        };
         document.getElementById("copyjoin").onclick = function () {
           var link = location.origin + "/play/?code=" + s.code, msg = document.getElementById("copied");
           var done = function () { msg.textContent = "Join link copied: " + link; };
