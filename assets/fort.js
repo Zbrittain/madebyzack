@@ -169,6 +169,27 @@
     return out.reverse();
   }
 
+  // ---- the field (2026-12-08, Zack: "not a grid, spread out naturally") ---------------------
+  // Players stand in staggered rows across the snow (or sand), each nudged a little by a wobble that comes from
+  // their id, so nobody jumps about between polls. Fewer players spread wider and wobble more.
+  function wob(id, k) { var h = 2166136261; id = String(id) + k; for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000 - 0.5; }
+  function scatter(H, sel, list, big, cardOf) {
+    var box = H.root.querySelector(sel), W = Math.max(260, (box ? box.clientWidth : 640) - 24), n = list.length;
+    var cw = big ? 136 : 116, rh = big ? 168 : 142, max = Math.max(1, Math.floor(W / (cw * 1.08)));
+    var cols = Math.min(max, n <= 4 ? n : Math.ceil(Math.sqrt(n * 2.2))), rows = Math.ceil(n / cols), cell = W / cols;
+    var roomX = Math.max(0, (cell - cw) / 2 - 4), roomY = n <= cols ? 26 : 10, out = "";
+    list.forEach(function (t, i) {
+      var r = Math.floor(i / cols), c = i % cols, inRow = r === rows - 1 ? n - r * cols : cols;
+      var slot = c + (cols - inRow) / 2 + (rows > 1 && inRow === cols ? (r % 2 ? 0.25 : -0.25) : 0);
+      var x = cell * (slot + 0.5) + wob(t.pid, "x") * 2 * roomX, y = r * rh + (roomY + wob(t.pid, "y") * 2 * roomY);
+      x = Math.max(cw / 2, Math.min(W - cw / 2, x));
+      out += '<div class="f-spot" style="left:' + Math.round(x) + "px;top:" + Math.round(y) + "px;z-index:" + (r + 1) + '">' + cardOf(t) + "</div>";
+    });
+    return '<div class="f-scatter" style="height:' + (rows * rh + roomY * 2) + 'px" data-w="' + Math.round(W / 40) + '">' + out + "</div>";
+  }
+  // When the window changes size, lay the field out again on the next update
+  window.addEventListener("resize", function () { delete parts.ffield; delete hostParts.hfield; });
+
   // ---- pupils ---------------------------------------------------------------------
   function student(s, H) {
     Hcur = H;
@@ -215,12 +236,12 @@
     var canThrow = ammo > 0 && !s.stopped;
     put(H, "ffield", '<p class="f-aim">' + (s.stopped ? "No throwing right now." : !ammo ? "Answer questions for energy, then make a " + L.ball + " to throw." :
         "Click a classmate to throw a " + (me.giant ? "giant " : "") + L.ball + " at them.") + "</p>" +
-      (others.length ? '<div class="f-tgts">' + others.map(function (t) {
+      (others.length ? scatter(H, "#ffield", others, 0, function (t) {
         var safe = t.safe > 0;
         return '<button type="button" class="f-tgt' + (safe ? " f-safe" : "") + '" data-to="' + H.esc(t.pid) + '"' + (canThrow && !safe ? "" : " disabled") +
           ' aria-label="Throw at ' + H.esc(t.nick) + ", " + t.points + " points" + (safe ? ", safe for now" : "") + '">' + body(H, t) + fortSVG(L, me.team != null ? (s.teamForts || [])[t.team] : t.fort) +
           '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span>" + (safe ? '<span class="f-safetag">Safe</span>' : "") + "</button>";
-      }).join("") + "</div>" : '<p class="gm">Nobody to throw at yet.</p>'));
+      }) : '<p class="gm">Nobody to throw at yet.</p>'));
     var myFort = me.team != null ? (s.teamForts || [])[me.team] : f;
     put(H, "fme", body(H, me) + '<div><b>' + (me.team != null ? "Your team's " : "Your ") + L.forts[(myFort || {}).lv || 0].toLowerCase() + "</b> " + fortSVG(L, myFort, true) +
       '<div class="g-row" style="margin-top:6px"><span class="pill tabnum">' + ballSVG(L) + me.balls + " " + (me.balls === 1 ? L.ball : L.balls) + "</span>" +
@@ -379,8 +400,8 @@
       return '<div class="f-tgt f-static' + (t.safe > 0 ? " f-safe" : "") + (t.team != null ? " f-t" + t.team : "") + '" data-pid="' + H.esc(t.pid) + '">' + body(H, t) + fortSVG(L, t.team != null ? (s.teamForts || [])[t.team] : t.fort) +
         '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span></div>"; };
     hput(H, "hfield", s.teamPoints ? [0, 1].map(function (tm) {
-      return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p><div class="f-tgts">' + all.filter(function (t) { return t.team === tm; }).map(card).join("") + "</div></div>"; }).join("")
-      : '<div class="f-tgts">' + all.map(card).join("") + "</div>");
+      return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p>' + scatter(H, "#hfield", all.filter(function (t) { return t.team === tm; }), 1, card) + "</div>"; }).join("")
+      : scatter(H, "#hfield", all, 1, card));
     hput(H, "hteams", s.teamPoints ? '<div class="gcard" style="margin-bottom:12px">' + [0, 1].map(function (tm) { return '<div class="spread"><b>' + teamName(s, tm) + '</b><span class="tabnum">' + fmt(s.teamPoints[tm]) + "</span></div>"; }).join("") + "</div>" : "");
     hput(H, "htop", (s.top || []).slice(0, 8).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.points) + "</span></li>"; }).join(""));
     hput(H, "hfeed", feedHTML(s, H, true) || '<p class="gm g-small">Nothing yet.</p>');
