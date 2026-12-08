@@ -70,5 +70,15 @@ assert.ok(![...store.values()].some((i) => JSON.stringify(i).includes("@")));
 r = await call("GET", "/me", null, r.token); assert.equal(r.user.role, "teacher");
 r = await call("DELETE", "/me", null, tok); assert.equal(r.deleted, true); assert.equal(store.size, 1);
 r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
+// The code editor's saved work
+{
+  const lr = await call("POST", "/login", { provider: "google", id_token: google({ sub: "coder1" }), nonce: "n1" });
+  let c = await call("GET", "/code", null, lr.token); assert.equal(c.code, null);
+  c = await call("POST", "/code", { py: "print(1)", html: "<p>hi</p>" }, lr.token); assert.equal(c.saved, true);
+  c = await call("POST", "/code", { css: "p{}" }, lr.token);
+  c = await call("GET", "/code", null, lr.token); assert.equal(c.code.py, "print(1)"); assert.equal(c.code.css, "p{}");
+  c = await call("POST", "/code", { py: "x".repeat(30001) }, lr.token); assert.equal(c.status, 413);
+  c = await call("GET", "/code"); assert.equal(c.status, 401);
+}
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
 console.log("All sign-in API tests passed");

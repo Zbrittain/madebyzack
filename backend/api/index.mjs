@@ -138,6 +138,9 @@ export function isTeacherEmail(email) {
 
 // ---- the handler -------------------------------------------------------------
 // deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
+// Saved editor code: up to 30,000 characters per file (three files stay well under the 400 KB DynamoDB item limit)
+const CODE_MAX = 30000;
+
 export function makeHandler(deps) {
   const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...R.profile(item) });
   return async function handler(event) {
@@ -212,6 +215,20 @@ export function makeHandler(deps) {
         const badges = R.checkBadges(item);
         await deps.db.put(item);
         return reply(200, { user: publicUser(item), gained, badges, opened });
+      }
+      if (path === "/code" && (method === "GET" || method === "POST")) {   // the code editor's saved work (/code/): one Python, one HTML, one CSS
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (method === "GET") return reply(200, { code: item.code || null });
+        const code = {};
+        for (const k of ["py", "html", "css"]) {
+          if (body[k] == null) continue;
+          if (typeof body[k] !== "string" || body[k].length > CODE_MAX) throw new Problem(413, "too_big");
+          code[k] = body[k];
+        }
+        item.code = { ...(item.code || {}), ...code, at: now() };
+        await deps.db.put(item);
+        return reply(200, { saved: true, at: item.code.at });
       }
       if (path === "/game/guest" && method === "POST" && deps.games) {   // playing without signing in (see GUEST_PLAY)
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");
