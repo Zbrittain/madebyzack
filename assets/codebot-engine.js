@@ -30,6 +30,10 @@
   }
   function cond(s, line) {
     s = s.trim();
+    var parts = s.split(/\s+or\s+/);
+    if (parts.length > 1) return { or: parts.map(function (p) { return cond(p, line); }) };
+    parts = s.split(/\s+and\s+/);
+    if (parts.length > 1) return { and: parts.map(function (p) { return cond(p, line); }) };
     var m = s.match(/^(not\s+)?\*([okp])$/);
     if (m) return { dot: m[2], not: !!m[1] };
     m = s.match(/^(.+?)\s*(==|!=|>=|<=|>|<)\s*(.+)$/);
@@ -67,6 +71,7 @@
         return node;
       }
       if ((m = t.match(/^def (\w+)\((.*)\)\s*:$/))) return { k: "def", name: m[1], params: m[2].trim() ? m[2].split(",").map(function (s) { return s.trim(); }) : [], line: l.i, body: body(ind, l) };
+      if ((m = t.match(/^([a-z_]\w*)\s*=(?!=)\s*(.+)$/i))) return { k: "set", v: m[1], e: expr(m[2], l.i), line: l.i };
       if ((m = t.match(/^(\w+)\((.*)\)$/))) {
         if (MOVES[m[1]]) { if (m[2].trim()) throw new CBError(m[1] + "() takes nothing in the brackets", l.i); return { k: "move", d: m[1], line: l.i }; }
         return { k: "call", name: m[1], args: m[2].trim() ? m[2].split(",").map(function (s) { return expr(s, l.i); }) : [], line: l.i };
@@ -89,7 +94,7 @@
     function val(e, env, line) {
       var total = 0;
       e.terms.forEach(function (t, i) {
-        var v = "n" in t ? t.n : env[t.v];
+        var v = "n" in t ? t.n : t.v in env ? env[t.v] : undefined;
         if (v === undefined) throw new CBError(t.v + " has no value here", line);
         total = i === 0 ? v : e.ops[i - 1] === "+" ? total + v : total - v;
       });
@@ -104,6 +109,8 @@
       return colour[k];
     }
     function test(c, env, line) {
+      if (c.or) return c.or.some(function (x) { return test(x, env, line); });
+      if (c.and) return c.and.every(function (x) { return test(x, env, line); });
       if (c.dot) { var r = here(line) === c.dot; return c.not ? !r : r; }
       var a = val(c.a, env, line), b = val(c.b, env, line);
       switch (c.op) { case "==": return a === b; case "!=": return a !== b; case ">": return a > b; case "<": return a < b; case ">=": return a >= b; default: return a <= b; }
@@ -126,11 +133,12 @@
           if (!done && s.els) exec(s.els, env);
         }
         else if (s.k === "def") funcs[s.name] = s;
+        else if (s.k === "set") env[s.v] = val(s.e, env, s.line);
         else if (s.k === "call") {
           var f = funcs[s.name];
           if (!f) throw new CBError(s.name + " is not made yet", s.line);
           if (f.params.length !== s.args.length) throw new CBError(s.name + " needs " + f.params.length + " numbers", s.line);
-          var env2 = {};
+          var env2 = Object.create(top);   // a function can read the main program's variables
           f.params.forEach(function (p, pi) { env2[p] = val(s.args[pi], env, s.line); });
           if (++depth > 60) throw new CBError("Too many calls inside calls", s.line);
           exec(f.body, env2);
@@ -138,7 +146,8 @@
         }
       }
     }
-    exec(prog, {});
+    var top = {};
+    exec(prog, top);
     // the board: every dot the path touches; normalised so the top left is 0,0
     var pts = [[x0, y0]].concat(trace.map(function (t) { return [t.x, t.y]; }));
     var minX = x0, minY = y0, maxX = x0, maxY = y0;
@@ -213,10 +222,10 @@
     }
     return out;
   }
-  function noiseFor(n) { return n <= 10 ? 0 : 0.2 + 0.35 * Math.min(1, (n - 11) / 89); }
+  function noiseFor(n) { return n <= 10 ? 0 : 0.2 + 0.35 * Math.min(1, (n - 11) / 89) + 0.05 * Math.min(1, Math.max(0, (n - 100) / 100)); }
 
   // ---- colouring a code line for the page (HTML) ------------------------------------------------
-  var KW = /^(for|in|range|while|if|elif|else|not|def)$/;
+  var KW = /^(for|in|range|while|if|elif|else|not|def|and|or)$/;
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function colourLine(t) {
     var out = "", m, re = /(\*[okp])|([A-Za-z_]\w*)|(\d+)|(\s+)|([^\sA-Za-z_\d*]+|\*)/g;
