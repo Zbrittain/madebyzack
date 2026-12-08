@@ -42,7 +42,9 @@
 .game .joincode{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:700;letter-spacing:.08em;line-height:1}
 
 /* answers: colour, shape and number, so colour is never the only clue */
-.game .ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(210px,calc(50% - 6px)),1fr));gap:12px}   /* 2 columns, or 1 when there isn't room */
+.game .ans>*>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.game .g-big,.game .c-qtext,.game .gcard{overflow-wrap:anywhere}
 @media (max-width:560px){.game .ans{grid-template-columns:1fr}}
 .game .ans>*{font:inherit;border:0;border-radius:14px;min-height:72px;padding:10px 14px;display:flex;align-items:center;gap:12px;text-align:left;font-size:1.1rem;font-weight:600;color:#fff;position:relative}
 .game .ans button{cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28)}
@@ -598,6 +600,11 @@ html.g-focus .game{height:calc(100dvh - 60px);overflow:auto;box-sizing:border-bo
 html.g-focus .game .pp-stage{height:calc(100dvh - 150px);min-height:300px}
 html.g-focus .game:fullscreen{height:100dvh}
 html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
+/* 2026-12-08: the game takes whatever height is left under the "Back to the game menu" bar (that bar can wrap to two
+   lines, and browser zoom or Edge's fonts change its height), so the bottom of a question is never cut off */
+html.g-focus main.playwide{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box}
+html.g-focus main.playwide>.game:not(:fullscreen){flex:1 1 auto;height:auto;min-height:0}
+html.g-focus main.playwide>.g-escape{flex:none}
 
 /* "Click again to end": colour only, note floats below (never moves the button) */
 .game .gbtn.g-sure,.g-escbtn.g-sure{background:var(--g-warn,#ffcf5c)!important;color:#2a1a00!important;border-color:var(--g-warn,#ffcf5c)!important}
