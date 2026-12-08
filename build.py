@@ -1228,7 +1228,7 @@ def build_games():
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
@@ -1245,7 +1245,7 @@ def build_codebot():
     data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
     body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
-<script>window.MBZ_CODEBOT={data}</script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
+<script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Code Bot", None)], nav="codebot", head=head, main_cls="playwide",
                                   desc="Code Bot: build programs with blocks or type Python to guide a data packet through coding puzzles, from first steps to loops and functions."))
 
