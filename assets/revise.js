@@ -531,7 +531,8 @@
       '<details class="rv-pd"><summary class="rv-big"><span class="ib">' + (ICO.printer || "") + '</span><span class="rv-mt"><b>Print it</b><span>The paper, the mark scheme, or both</span></span><span class="rv-chev">' + (ICO.chevdown || "") + "</span></summary>" +
       '<div class="rv-acts">' + chip('data-print="paper"', "printer", "The paper") + chip('data-print="scheme"', "printer", "The mark scheme") + chip('data-print="both"', "printer", "Both") + (st.vers ? chip('data-print="ab"', "printer", "Versions A and B") : "") + "</div></details>" +
       big("laptop", "Do it on screen", "Type the answers with a calm timer, then mark them", 'data-sit="exam"') +
-      (teach ? big("monitor", "Present to the class", "One question at a time on the board, mark scheme when you are ready", "data-present", "rv-bigt") : "") +
+      (teach ? '<div class="rv-tbox"><p class="rv-tlab"><span class="tonly">Teachers only</span></p>' + big("monitor", "Present to the class", "One question at a time on the board, mark scheme when you are ready", "data-present", "rv-bigt") +
+        '<div class="rv-acts"><span class="rv-dlh"></span>' + chip("data-copypres", "link", "Present link") + "</div></div>" : "") +
       "</div>" +
       '<div class="rv-acts rv-smalls">' + chip("data-copy", "link", "Share link") +
       (st.mode === "auto" || st.mode === "real" ? chip("data-make", "dice", "New questions") : "") + chip("data-keep", "folder", "Save to My papers") + chip("data-restart", "", "Start again") + "</div>" +
@@ -540,7 +541,7 @@
       '<label class="rv-title">Title on the paper <input type="text" maxlength="80" id="rv-title" value="' + esc(st.title) + '" placeholder="' + esc(defTitle()) + '"></label>' +
       '<div class="rv-acts">' + chip("data-copysit", "link", "Link for students (opens it on screen)") +
       chip("data-ab", "cycle", st.vers ? "Remove Version B" : "Make a Version B (same topics, different questions)") +
-      (teach ? chip("data-copypres", "link", "Present link") + '<span class="rv-dlh"></span>' : "") + "</div>" +
+"</div>" +
       '<div class="rv-quick" role="group" aria-label="Answer lines"><span class="rv-ol">Answer lines</span>' +
       [["full", "Full"], ["few", "Fewer"], ["none", "None"]].map(function (o) { return '<button type="button" class="rv-chip" data-lines="' + o[0] + '" aria-pressed="' + (st.lines === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
       '<button type="button" class="rv-chip" data-qr aria-pressed="' + st.qr + '"><span class="rv-box">' + TICK + "</span>QR codes on the paper</button></div></details>" +
