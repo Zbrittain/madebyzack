@@ -35,7 +35,7 @@ import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
 import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
-import { randomName } from "./names.mjs";
+import { randomName, cleanName, nameKey } from "./names.mjs";
 import { CREW } from "./crew.mjs";
 
 export const GAME_HOURS = 12;
@@ -49,6 +49,8 @@ export const NEEDS_LOGIN = [];
 // Only signed-in teachers can host (Zack, 2026-12-07, replaces the host PIN). Pupils still join as guests.
 export const ANYONE_HOSTS = false;
 const MAX_Q = 40, MAX_PLAYERS = 60;
+// Removed this many times (typed names only): can't come back at all
+const MAX_KICKS = 2;
 const TIMERS = [0, 20, 30, 45, 60];
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
@@ -173,7 +175,9 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
       const item = { pk: "g#" + c, sk: "meta", host: uid, mode: paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
-                     qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0, created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+                     qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
+                     created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+      if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
       if (draw) item.words = words;
       if (geo) item.places = places;
       if (await games.createMeta(item)) return { code: c };
@@ -189,18 +193,33 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   // Before joining: the characters to pick from
   if ((path === "/game/names" || path === "/game/join") && isGuest(uid) && NEEDS_LOGIN.includes(meta.mode) && !isHost) fail(403, "sign_in_first");
-  if (path === "/game/names") return { crew: CREW, phase: meta.phase };
+  if (path === "/game/names") return { crew: CREW, phase: meta.phase, typed: !!meta.typed && !isHost };
+  // Removed by the teacher. With typed names they can come back once or twice with a different name.
+  const kickedMe = !isHost && (meta.kicked || []).includes(pid);
+  const canRename = !!meta.typed && ((meta.kicks || {})[pid] || 0) < MAX_KICKS;
+  if (kickedMe && path !== "/game/join") fail(410, canRename ? "removed_rename" : "removed");
 
   if (path === "/game/join") {
     if (meta.phase === "done") fail(409, "game_over");
-    if ((meta.kicked || []).includes(pid)) fail(403, "removed");
-    const existing = await games.getPlayer(code, pid);
+    if (kickedMe && !canRename) fail(403, "removed");
+    const existing = kickedMe ? null : await games.getPlayer(code, pid);
     if (!existing) {
       const all = await games.players(code);
       if (all.length >= MAX_PLAYERS) fail(409, "full");
       // Pupils get a random friendly name ("Turbo Pixel") and pick a character in the lobby (crew.mjs).
+      // If the teacher switched on typed names, pupils type one (or ask for a random one), checked on the server.
       // A teacher playing along keeps their own name and pixel character.
-      const nick = isHost ? user.nick : randomName(all.map((p) => p.nick));
+      let nick;
+      if (isHost) nick = user.nick;
+      else if (meta.typed && !body.random) {
+        const c = cleanName(body.name);
+        if (c.error) fail(400, c.error);
+        const k = nameKey(c.name);
+        if ((meta.kickedNames || []).includes(k)) fail(409, "name_blocked");
+        if (all.some((p) => nameKey(p.nick) === k)) fail(409, "name_taken");
+        nick = c.name;
+      } else nick = randomName(all.map((p) => p.nick));
+      if (kickedMe) await games.updateMeta(code, { kicked: meta.kicked.filter((x) => x !== pid) });
       const badges = user.badges || {};
       let item = { pk: "g#" + code, sk: "p#" + pid, nick, look: isHost ? user.look || null : null, crew: null, pin: user.pin || null, gold: !!badges.star,
                    ans: {}, joined: nowMs(), expires: meta.expires };
@@ -240,11 +259,17 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   // Starting the game: anyone who hasn't picked a character gets a free one
   if (path === "/game/next" && isHost && meta.phase === "lobby")
     for (const p of await games.players(code)) if (p.crew == null && p.sk !== "p#" + playerId(keys, code, meta.host)) await games.putPlayer(await giveCrew(games, code, p));
-  if (path === "/game/kick" && isHost) { const p = await games.getPlayer(code, str(body.pid, 12)); if (p && p.crew != null) await games.release(code, p.crew, p.sk.slice(2)); }
+  if (path === "/game/kick" && isHost) {
+    const who = str(body.pid, 12), p = await games.getPlayer(code, who);
+    if (p && p.crew != null) await games.release(code, p.crew, who);
+    // Remember the name, so the same (or a look-alike) name can't come straight back, and count the removals
+    if (p) await games.updateMeta(code, { kickedNames: [...(meta.kickedNames || []), nameKey(p.nick)].slice(-200),
+                                          kicks: Object.assign({}, meta.kicks, { [who]: ((meta.kicks || {})[who] || 0) + 1 }) });
+  }
 
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
   // Every state says whether this browser is the host, so a host page can drop a saved game that isn't its own
-  if (path === "/game/state" && out) out.amHost = isHost;
+  if (path === "/game/state" && out) { out.amHost = isHost; out.typed = !!meta.typed; }
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
   if (path === "/game/state" && out && out.phase === "lobby") {
     const taken = await games.claims(code);
