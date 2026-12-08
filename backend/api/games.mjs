@@ -37,6 +37,8 @@ import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { randomName, cleanName, nameKey } from "./names.mjs";
 import { CREW } from "./crew.mjs";
+// The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
+const GO_MS = 4000;
 
 export const GAME_HOURS = 12;
 // Pupils never need to sign in to play (Zack, 2026-12-01): without signing in they're a guest,
@@ -335,14 +337,14 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
       if (meta.phase === "lobby") {
         if (!players.length) fail(409, "no_players");
         const t = nowMs();
-        await games.updateMeta(code, { phase: "live", startAt: t, endsAt: t + meta.settings.minutes * 60000,
+        await games.updateMeta(code, { phase: "live", startAt: t + GO_MS, endsAt: t + GO_MS + meta.settings.minutes * 60000,
                                        bossMax: bossMaxSelf(players.length, meta.settings.minutes) }, "lobby", -1);
       } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
       return { ok: true };
     }
     if (meta.phase === "lobby") {
       if (!players.length) fail(409, "no_players");
-      await games.updateMeta(code, { phase: "question", qi: 0, qStart: nowMs(), bossMax: bossMaxFor(players.length, meta.questions.length) }, "lobby", -1);
+      await games.updateMeta(code, { phase: "question", qi: 0, qStart: nowMs() + GO_MS, bossMax: bossMaxFor(players.length, meta.questions.length) }, "lobby", -1);
     } else if (meta.phase === "question") {
       // Show the answer. If fewer than half got it right, the bug heals.
       const s = score({ ...meta, phase: "reveal" }, players);
@@ -393,7 +395,7 @@ export function view(meta, players, { isHost, pid }) {
   if (isSelf(meta)) {
     out.pace = "self";
     if (meta.phase === "live") {
-      out.endsAt = meta.endsAt;
+      out.endsAt = meta.endsAt; out.startAt = meta.startAt;
       out.answered = s.rows.reduce((a, r) => a + r.n, 0);
       out.right = s.rows.reduce((a, r) => a + r.right, 0);
       if (mine) { const qi = selfQi(pid, me.n, nq), q = meta.questions[qi]; out.n = me.n; out.q = { q: q.q, a: q.a, t: q.t }; }

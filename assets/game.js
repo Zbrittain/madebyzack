@@ -299,9 +299,14 @@
   function timeLeft(s) {
     if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
     if (!s.settings.timer || s.phase !== "question") return null;
-    return Math.max(0, s.settings.timer - (Date.now() + (s.offset || 0) - s.qStart) / 1000);
+    return Math.max(0, Math.min(s.settings.timer, s.settings.timer - (Date.now() + (s.offset || 0) - s.qStart) / 1000));
   }
 
+  // How long until the game clock starts (the server gives a few seconds for the 3, 2, 1)
+  function goIn(s) {
+    var at = s.startAt || (s.phase === "question" ? s.qStart : 0);
+    return at ? at - (Date.now() + (s.offset || 0)) : null;
+  }
   function mmss(t) { t = Math.ceil(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
@@ -499,7 +504,7 @@
       if (window.MBZFX && !s.practice) {
         MBZFX.role("pupil");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
-        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done") MBZFX.countdown();
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
         if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, false); }, 60);
       }
       youBar(s);
@@ -1159,7 +1164,7 @@
       if (window.MBZFX) {
         MBZFX.role("host");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
-        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done") MBZFX.countdown();
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
         if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true); }, 60);
       }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);

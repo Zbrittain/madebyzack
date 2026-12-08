@@ -141,16 +141,26 @@
   }
 
   // ---- bigger moments ----------------------------------------------------------------------
-  // 3, 2, 1, GO! when a game starts
-  function countdown() {
-    if (still()) return none;
-    var back = spawn('<i class="mf-dim"></i>', { x: 0, y: 0 });
+  // 3, 2, 1, GO! when a game starts. ms = how long until the server starts the clock, so GO lands
+  // exactly then. Nothing can be clicked or typed until GO, so nobody gets a head start.
+  var counting = 0;
+  function swallow(e) { if (Date.now() < counting) { e.preventDefault(); e.stopImmediatePropagation(); } }
+  ["keydown", "keyup", "pointerdown", "mousedown", "click", "touchstart"].forEach(function (n) { window.addEventListener(n, swallow, true); });
+  function countdown(ms) {
+    ms = ms == null ? 3600 : Math.min(4500, ms);
+    if (ms < 250) return none;
+    counting = Date.now() + ms;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var quiet = still(), back = spawn('<i class="mf-dim' + (quiet ? " mf-still" : "") + '"></i>', { x: 0, y: 0 });
     var steps = ["3", "2", "1", "GO!"].map(function (t, i) {
+      var at0 = ms - (3 - i) * 1000;   // 3 at ms-3s, 2 at ms-2s, 1 at ms-1s, GO at ms
+      if (at0 < -200) return none;
       var el = spawn('<span class="mf-count' + (i === 3 ? " mf-go" : "") + '">' + t + "</span>", null);
-      return play(el, [{ transform: "scale(2.4)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: 0.25 }, { transform: "scale(.94)", opacity: 1, offset: 0.7 },
-        { transform: "scale(.6)", opacity: 0 }], i === 3 ? 760 : 560, "cubic-bezier(.2,.9,.3,1.2)", i * 560);
+      if (quiet) return play(el, [{ opacity: 1 }, { opacity: 1 }], i === 3 ? 600 : 900, "linear", Math.max(0, at0));
+      return play(el, [{ transform: "scale(1.5)", opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: 0.06 }, { transform: "scale(1)", opacity: 1, offset: 0.2 }, { transform: "scale(.96)", opacity: 1, offset: 0.8 },
+        { transform: "scale(.7)", opacity: 0 }], i === 3 ? 700 : 900, "cubic-bezier(.2,.9,.3,1.2)", Math.max(0, at0));
     });
-    play(back, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], 2450, "linear");
+    play(back, [{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1, offset: 0.92 }, { opacity: 0 }], ms + 500, "linear");
     return Promise.all(steps).then(function () { return burst(null, { n: 16, reach: 140, up: true }); });
   }
   // Ice creeps in from the edges (frozen), then cracks and falls away (thawed)

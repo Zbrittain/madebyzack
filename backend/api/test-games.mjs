@@ -90,7 +90,7 @@ assert.deepEqual([st.settings.timer, st.settings.board, st.settings.theme], [0, 
 r = await call("T", "/game/create", { questions: Q(2), settings: { timer: 20 } });
 const c2 = r.code;
 await call("S0", "/game/join", { code: c2 }); await call("T", "/game/next", { code: c2 });
-const realNow = Date.now; Date.now = () => realNow() + 23000;
+const realNow = Date.now; Date.now = () => realNow() + 27000;   // 20 s timer + 4 s countdown + grace
 r = await call("S0", "/game/answer", { code: c2, qi: 0, choice: 0 }); assert.equal(r.error, "too_late");
 Date.now = realNow;
 
