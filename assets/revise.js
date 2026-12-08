@@ -112,7 +112,7 @@
   }
   function load(h) {
     if (h == null) h = location.hash.slice(1);
-    if (!h) { try { h = localStorage.getItem("mbz-revise") || ""; } catch (e) {} }
+    // no address: always open the start page (the menu button must not reopen an old paper; My papers keeps saved ones)
     var c2 = null, w = 0;
     h.split("&").forEach(function (kv) {
       var i = kv.indexOf("="), k = kv.slice(0, i), v = kv.slice(i + 1);
