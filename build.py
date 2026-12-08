@@ -27,6 +27,9 @@ AUTH = json.load(open(os.path.join(ROOT, "content", "auth.json"), encoding="utf-
 # ONE SWITCH: student sign-in (content/auth.json "student_sign_in"). Off since 2026-12-04 (Zack: GDPR).
 # Off = no Sign in button, students signed out on their device, games as guests only. Teachers still sign in at /account/?teacher.
 STUDENT_SIGNIN = bool(AUTH.get("student_sign_in", True))
+# SECOND SWITCH (content/auth.json "profile_changes"): Change nickname button + /character/ page. Off since 2026-12-08
+# (Zack: sign-in back on for students, but no character or name changes yet). Off = no button, /character/ says "coming soon".
+PROFILE_CHANGES = bool(AUTH.get("profile_changes", True))
 THEMES = DATA.get("themes", [])   # old theme pages, now only redirected
 CONCEPTS = {}
 _cdir = os.path.join(ROOT, "content", "concepts")
@@ -631,7 +634,8 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         acc_btn = f'<a class="tool acctool" id="acctool" href="{href}" title="{lbl}"{acur}>{svg("user")}<span class="lbl">{lbl}</span></a>' if AUTH.get("api") else ""
         acc_js = ("" if STUDENT_SIGNIN else "\n<script>window.MBZ_SIGNIN=false</script>") + f'\n<script src="/assets/account.js?v={BUILD}"></script>'
         if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
-            acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
+            acc_js += (("" if PROFILE_CHANGES else "\n<script>window.MBZ_PROFILE=false</script>") +
+                       f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
                        f'\n<script src="/assets/avatar.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>'
                        f'\n<script src="/assets/reports.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>')
     return f"""<!doctype html>
@@ -1038,6 +1042,14 @@ def build_account():
             ("idcard", "A scrambled ID", "Your account becomes a code that can't be turned back into who you are."),
             ("clock", "Gone after a year", "If you don't sign in for a year, everything is deleted.")]
     keep_html = "".join(f'<li>{svg(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in keep)
+    REROLL = (f'<button type="button" class="btn ghost" id="acc-reroll">{svg("cycle")}<span>Change nickname</span></button>\n'
+              if PROFILE_CHANGES else "")   # profile_changes off: no nickname changes yet
+    NICKCONFIRM = ("""  <div class="aconfirm" id="acc-nickconfirm" hidden>
+    <p>Get a new random nickname? You can't get this one back.</p>
+    <div class="accbtns"><button type="button" class="btn" id="acc-nick-yes">Yes, change it</button>
+    <button type="button" class="btn ghost" id="acc-nick-no">Keep this one</button></div>
+  </div>
+""" if PROFILE_CHANGES else "")
     body = f"""<script>window.MBZ_AUTH={cfg}</script>
 <div id="account" class="account">
 <section class="acard" data-state="soon">
@@ -1064,15 +1076,9 @@ def build_account():
   <span class="rolepill" id="acc-role">Student</span>
   <p class="nick" id="acc-nick"></p>
   <div class="accbtns" id="acc-btns">
-    <button type="button" class="btn ghost" id="acc-reroll">{svg("cycle")}<span>Change nickname</span></button>
-    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
+    {REROLL}    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
-  <div class="aconfirm" id="acc-nickconfirm" hidden>
-    <p>Get a new random nickname? You can't get this one back.</p>
-    <div class="accbtns"><button type="button" class="btn" id="acc-nick-yes">Yes, change it</button>
-    <button type="button" class="btn ghost" id="acc-nick-no">Keep this one</button></div>
-  </div>
-</section>
+{NICKCONFIRM}</section>
 <section class="keep">
   <h2>What we keep about you</h2>
   <ul class="keeplist">{keep_html}</ul>
@@ -1103,6 +1109,12 @@ def build_character():
         want = [st["code"] for st in t["subtopics"]]
         if CATALOG["topics"].get(t["code"]) != want:
             print(f'WARNING: backend/api/catalog.json "topics" {t["code"]} should be {want}')
+    if not PROFILE_CHANGES:   # content/auth.json "profile_changes" off: no character page yet
+        body = """<section class="acard"><h1>Characters are coming soon</h1>
+<p>Making your own character isn't switched on yet. You still earn Brittcoins and badges while you are signed in.</p></section>"""
+        write("/character/", page("Your character", f'<div class="account">{body}</div>', [("Home", "/"), ("Your character", None)], nav="account", index=False,
+                                  desc="Characters are coming soon."))
+        return
     head = f'\n<link rel="stylesheet" href="/assets/character.css?v={BUILD}">'
     body = f"""<div id="cc" class="cc"><p>Loading your character...</p></div>
 <script>window.MBZ_CAT={cat}</script><script src="/assets/character.js?v={BUILD}" defer></script>"""
@@ -1134,7 +1146,7 @@ def build_privacy():
 <p>Settings such as text size are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
-<p class="muted">Last updated 4 December 2026.</p>"""
+<p class="muted">Last updated 8 December 2026.</p>"""
     if not STUDENT_SIGNIN:
         body = body.replace("<h2>If you sign in</h2>", "<h2>Signing in is switched off</h2>\n<p>At the moment students can't sign in. Pupils use the site and its games as guests, and no account is made for them. Nobody needs to sign in to host or play games. Only teachers sign in, for teacher tools such as reports. The notes below say what would be kept if student sign-in is switched on again.</p>\n<h2>If you sign in</h2>")
     write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))

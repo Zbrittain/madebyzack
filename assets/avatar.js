@@ -295,7 +295,9 @@
     if (j.gained > 0) toast('<b class="mbz-xpd">+' + j.gained + " Brittcoins</b> " + coin());
     (j.badges || []).forEach(function (id) {
       if (id === "hello") return;
-      toast('<a href="/character/#badges"><b>New badge!</b> ' + (BADGE_NAMES[id] || "Open your badges to see it") + "</a>");
+      var txt = "<b>New badge!</b> " + (BADGE_NAMES[id] || "Open your badges to see it");
+      // No character page yet (content/auth.json "profile_changes" off): plain toast, no link
+      toast(window.MBZ_PROFILE === false ? "<span>" + txt + "</span>" : '<a href="/character/#badges">' + txt + "</a>");
     });
   }
 
