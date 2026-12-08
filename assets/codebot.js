@@ -35,39 +35,15 @@
     var s = ""; for (var i = 0; i < 3; i++) s += '<span class="' + (i < n ? "on" : "") + '">' + STAR + "</span>";
     return '<span class="cb-stars ' + (cls || "") + '" role="img" aria-label="' + n + " of 3 stars" + '">' + s + "</span>";
   }
-  var GRID = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg>';
   var MAPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
   var AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>';
 
-  // ---- level menu ------------------------------------------------------------------------------
   var G = null;   // the level being played
-  function menu() {
-    G = null;
-    var done = 0, got = 0, next = -1;
-    LV.forEach(function (l, i) { if (S.done[l.id]) { done++; got += S.done[l.id]; } else if (next < 0) next = i; });
-    var h = '<div class="cb-menu"><a class="gbtn g-ghost g-small cb-mapbtn" href="#map">' + MAPI + 'My map</a><div class="cb-hero"><h1>Code Bot</h1>' +
-      '<p class="gm">You are the computer. Read the code, then press the arrow keys to do what it says.</p>' +
-      '<p class="cb-prog"><b>' + done + "</b> of " + LV.length + " levels · <b>" + got + "</b> stars</p>" +
-      (next >= 0 ? '<a class="gbtn cb-go" href="#' + LV[next].id + '">' + (done ? "Carry on: level " + (next + 1) : "Start") + "</a>" : '<p class="cb-alldone">All 100 levels done! Go back for 3 stars on each.</p>') + "</div>";
-    CH.forEach(function (c, ci) {
-      h += '<section class="cb-ch"><h2><span class="cb-chn">' + (ci + 1) + "</span>" + esc(c.name) + '</h2><p class="gm">' + esc(c.say) + ' · <span class="cb-gcse">' + esc(c.gcse) + "</span></p><ol class=\"cb-lvls\">";
-      LV.forEach(function (l, i) {
-        if (l.ch !== c.id) return;
-        var s = S.done[l.id] || 0, ok = open(i);
-        h += "<li>" + (ok ? '<a class="cb-lv' + (s ? " done" : "") + (i === next ? " next" : "") + '" href="#' + l.id + '" aria-label="Level ' + (i + 1) + (s ? ", " + s + " stars" : "") + '">'
-          : '<span class="cb-lv locked" aria-label="Level ' + (i + 1) + ', locked">') +
-          "<b>" + (i + 1) + "</b>" + (s ? stars(s, "sm") : "") + (ok ? "</a>" : "</span>") + "</li>";
-      });
-      h += "</ol></section>";
-    });
-    h += '<p class="gm cb-foot">Progress is saved on this computer' + (account() ? " and on your account." : window.MBZ_SIGNIN === false ? "." : ". Sign in to earn Brittcoins for your stars.") + "</p></div>";
-    root.innerHTML = h;
-  }
 
   // ---- playing a level -------------------------------------------------------------------------
   function play(i) {
     var l = LV[i], r;
-    try { r = CB.run(l.code, l.seq || ""); } catch (e) { root.innerHTML = '<p>Sorry, this level has a problem.</p><a class="gbtn" href="#">Levels</a>'; return; }
+    try { r = CB.run(l.code, l.seq || ""); } catch (e) { root.innerHTML = '<p>Sorry, this level has a problem.</p><a class="gbtn" href="#">Map</a>'; return; }
     G = { i: i, l: l, r: r, step: 0, bad: 0, help: -1, done: false };
     var src = l.code.split("\n"), n = src.length;
     var fs = n <= 4 ? 3 : n <= 7 ? 2.3 : n <= 11 ? 1.7 : n <= 16 ? 1.35 : 1.15;
@@ -76,9 +52,9 @@
       return '<button type="button" class="cb-key k-' + d + '" data-d="' + d + '" aria-label="' + d + '">' + arrow(d) + "</button>";
     }).join("") + "</div>";
     root.innerHTML =
-      '<div class="cb-bar"><a class="gbtn g-ghost g-small" href="#">' + GRID + "Levels</a>" +
+      '<div class="cb-bar"><a class="gbtn g-ghost g-small" href="#">' + MAPI + "Map</a>" +
       '<p class="cb-name"><b>Level ' + (i + 1) + '</b> <span class="gm">' + esc(chOf(l).name) + "</span></p>" +
-      '<span class="cb-barr"><button type="button" class="gbtn g-ghost g-small" id="cbagain">' + AGAIN + 'Start again</button><a class="gbtn g-ghost g-small" href="#map">' + MAPI + "My map</a></span></div>" +
+      '<button type="button" class="gbtn g-ghost g-small" id="cbagain">' + AGAIN + "Start again</button></div>" +
       (l.tip ? '<p class="cb-tip">' + esc(l.tip) + "</p>" : "") +
       '<div class="cb-play"><div class="cb-board" id="cbboard">' + board() + '</div>' +
       '<div class="cb-code" id="cbcode" style="--cbfs:' + fs + 'rem" aria-label="The code">' + code + "</div></div>" +
@@ -138,7 +114,7 @@
     card.innerHTML = "<p class=\"cb-yay\">" + (last ? "You finished Code Bot!" : "Level done!") + "</p>" + stars(s, "big") +
       "<p>" + (G.bad === 0 ? "No mistakes. Brilliant!" : G.bad + " mistake" + (G.bad === 1 ? "" : "s") + ". No mistakes gets 3 stars.") + "</p>" +
       '<p class="gm">Press any arrow for ' + (last ? "the levels" : "the next level") + ".</p>" +
-      '<div class="cb-donebtns"><button type="button" class="gbtn" id="cbnext">' + (last ? "Levels" : "Next level") + '</button><button type="button" class="gbtn g-ghost" id="cbre">Play again</button></div>';
+      '<div class="cb-donebtns"><button type="button" class="gbtn" id="cbnext">' + (last ? "Map" : "Next level") + '</button><button type="button" class="gbtn g-ghost" id="cbre">Play again</button></div>';
     $("cbboard").appendChild(card);
     $("cbsay").textContent = "Level done. " + s + " stars.";
     $("cbnext").onclick = function () { press("right"); };
@@ -147,18 +123,18 @@
   }
 
 
-  // ---- progress map (Zack 2026-12-08): every level as one winding trail of dots ------------------
+  // ---- the map: Code Bot's front page (Zack 2026-12-08). Every level as one winding trail of dots ------
   var CHCOL = ["#2bb7aa", "#3f8fe0", "#ef7d22", "#e0457b", "#8a4fd8", "#c99a12"];
   function progressMap() {
     G = null;
-    var per = 10, PX = 72, PY = 86, done = 0, got = 0, next = -1, pts = [];
+    var per = root.clientWidth < 620 ? 5 : 10, PX = 72, PY = 86, done = 0, got = 0, next = -1, pts = [];
     LV.forEach(function (l, i) {
       if (S.done[l.id]) { done++; got += S.done[l.id]; } else if (next < 0) next = i;
       var row = Math.floor(i / per), col = i % per;
       if (row % 2) col = per - 1 - col;
-      pts.push([col * PX + 40, row * PY + 44]);
+      pts.push([col * PX + 40, row * PY + 58]);
     });
-    var rows = Math.ceil(LV.length / per), W = (per - 1) * PX + 80, H = (rows - 1) * PY + 88;
+    var rows = Math.ceil(LV.length / per), W = (per - 1) * PX + 80, H = (rows - 1) * PY + 102;
     var d = "M" + pts[0];
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
@@ -173,6 +149,7 @@
       var dot = '<circle class="cbm-dot' + (s ? " done" : ok ? " open" : "") + (s === 3 ? " three" : "") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (first ? 22 : 17) + '"' +
         (s || first ? ' style="--c:' + CHCOL[ci % CHCOL.length] + '"' : "") + "/>" +
         '<text class="cbm-n' + (s ? " done" : "") + '" x="' + p[0] + '" y="' + (p[1] + 5) + '">' + (i + 1) + "</text>";
+      if (first) dot += '<text class="cbm-ch" x="' + p[0] + '" y="' + (p[1] - 31) + '" style="fill:' + CHCOL[ci % CHCOL.length] + '">' + esc(chOf(l).name) + "</text>";
       if (i === next) dot += '<circle class="cbm-you" cx="' + p[0] + '" cy="' + p[1] + '" r="29"/>';
       if (s) for (var k = 0; k < s; k++) dot += '<circle class="cbm-star" cx="' + (p[0] - 9 + k * 9) + '" cy="' + (p[1] + 27) + '" r="3.2"/>';
       svg += ok ? '<a href="#' + l.id + '" aria-label="Level ' + (i + 1) + (s ? ", " + s + " stars" : "") + '">' + dot + "</a>" : '<g aria-hidden="true">' + dot + "</g>";
@@ -184,12 +161,13 @@
         '<div class="cbm-bar"><span style="width:' + Math.round(100 * n / ls.length) + '%"></span></div><p class="gm">' + st + " of " + ls.length * 3 + " stars" + (n === ls.length ? " · finished" : "") + "</p></li>";
     }).join("");
     root.innerHTML =
-      '<div class="cb-bar"><a class="gbtn g-ghost g-small" href="#">' + GRID + 'Levels</a><p class="cb-name"><b>My map</b></p>' +
-      (next >= 0 ? '<a class="gbtn g-small" href="#' + LV[next].id + '">Play level ' + (next + 1) + "</a>" : "<span></span>") + "</div>" +
+      '<div class="cbm-head"><div><h1>Code Bot</h1><p class="gm">You are the computer. Read the code, then press the arrow keys to do what it says.</p></div>' +
+      (next >= 0 ? '<a class="gbtn cb-go" href="#' + LV[next].id + '">' + (done ? "Carry on: level " + (next + 1) : "Start level 1") + "</a>" : '<p class="cb-alldone">All ' + LV.length + " levels done! Go for 3 stars on each.</p>") + "</div>" +
       '<div class="cbm"><div class="cbm-map"><svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Map of all ' + LV.length + ' levels">' + svg + "</svg></div>" +
       '<div class="cbm-side"><div class="cbm-big"><div><b>' + done + '</b><span class="gm">levels done</span></div><div><b>' + got + '</b><span class="gm">stars</span></div></div>' +
       '<ol class="cbm-chs">' + side + "</ol>" +
-      '<p class="gm cbm-key"><span class="cbm-k you"></span>You are here <span class="cbm-k done"></span>Done <span class="cbm-k star"></span>Star</p></div></div>';
+      '<p class="gm cbm-key"><span class="cbm-k you"></span>You are here <span class="cbm-k done"></span>Done <span class="cbm-k star"></span>Star</p>' +
+      '<p class="gm cb-foot">Tap a dot to play it. Progress is saved on this computer' + (account() ? " and on your account." : window.MBZ_SIGNIN === false ? "." : ". Sign in to earn Brittcoins for your stars.") + "</p></div></div>";
   }
 
   // ---- keys and pages --------------------------------------------------------------------------
@@ -204,10 +182,9 @@
     if (!e.repeat) press(d);
   });
   function route() {
-    if (location.hash === "#map") { progressMap(); return; }
     var i = idx(location.hash.slice(1));
     if (i >= 0 && open(i)) { play(i); window.scrollTo(0, Math.max(0, root.getBoundingClientRect().top + window.scrollY - 80)); }
-    else menu();
+    else progressMap();
   }
   window.addEventListener("hashchange", route);
   route();
