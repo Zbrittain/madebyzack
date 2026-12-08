@@ -259,6 +259,8 @@ export function fortView(meta, players, { isHost, pid }) {
                safe: Math.max(0, mine.lastAt + RULES.safeMs - now), nextFort: RULES.fort[fortPub(pid).lv] == null ? null : RULES.fort[fortPub(pid).lv] };
     out.n = st.n;
     out.feed = w.feed.filter((f) => f.k === "thaw" || f.from === pid || f.to === pid).slice(-4).reverse().filter((f) => now - f.t < 60000).map(story);
+    // Every throw in the last few seconds, so pupils see the whole class's snowballs fly on their own field
+    out.field = w.feed.slice(-8).reverse().filter((f) => now - f.t < 8000).map(story);
   }
   if (isHost) out.feed = w.feed.slice(-5).reverse().filter((f) => now - f.t < 60000).map(story);
   if (meta.phase === "live") {
