@@ -1085,6 +1085,12 @@ def build_account():
   <div class="accbtns" id="acc-btns">
     {REROLL}    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
+  <form class="aconfirm tname" id="acc-tname" hidden>
+    <label for="acc-tname-in"><b>Your name in games</b></label>
+    <input id="acc-tname-in" maxlength="24" autocomplete="off" placeholder="e.g. Mr Brittain">
+    <button type="submit" class="btn">Save name</button>
+    <p class="accmsg" id="acc-tname-msg" role="status" hidden></p>
+  </form>
 {NICKCONFIRM}</section>
 <section class="keep">
   <h2>What we keep about you</h2>

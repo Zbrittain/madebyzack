@@ -67,7 +67,15 @@ assert.equal(r.status, 403);
 r = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ email: "zack@school.org", email_verified: true }) });
 assert.equal(r.user.role, "teacher");
 assert.ok(![...store.values()].some((i) => JSON.stringify(i).includes("@")));
-r = await call("GET", "/me", null, r.token); assert.equal(r.user.role, "teacher");
+const ttok = r.token;
+r = await call("GET", "/me", null, ttok); assert.equal(r.user.role, "teacher");
+// Teachers can type their own name for games; students can't
+r = await call("POST", "/nickname", { name: "  Mr   Brittain " }, ttok); assert.equal(r.user.nick, "Mr Brittain");
+r = await call("POST", "/nickname", { name: "<b>" }, ttok); assert.equal(r.status, 400);
+r = await call("POST", "/login", { provider: "google", nonce: "n1", id_token: google({ sub: "pupil2" }) });
+const ptok = r.token;
+r = await call("POST", "/nickname", { name: "Mr Smith" }, ptok); assert.equal(r.status, 403);
+await call("DELETE", "/me", null, ptok);
 r = await call("DELETE", "/me", null, tok); assert.equal(r.deleted, true); assert.equal(store.size, 1);
 r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
 // The code editor's saved work

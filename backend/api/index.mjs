@@ -182,7 +182,12 @@ export function makeHandler(deps) {
         const uid = readSession(keys, auth);
         const item = await deps.db.get(uid);
         if (!item) throw new Problem(401, "signed_out");
-        item.nick = newNick();
+        if (body.name != null) {   // teachers type their own name for games, e.g. "Mr Brittain" (Zack, 2026-12-08)
+          if (item.role !== "teacher") throw new Problem(403, "not_teacher");
+          const name = String(body.name).trim().replace(/\s+/g, " ");
+          if (!/^[A-Za-z][A-Za-z .'-]{1,23}$/.test(name)) throw new Problem(400, "bad_name");
+          item.nick = name;
+        } else item.nick = newNick();
         await deps.db.put(item);
         return reply(200, { user: publicUser(item) });
       }

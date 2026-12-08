@@ -831,6 +831,7 @@ html[data-motion="reduce"] .kpc.flash{animation:none}
 .linkbtn{font:inherit;font-size:.9rem;background:none;border:0;padding:4px;color:var(--muted);text-decoration:underline;cursor:pointer}
 .linkbtn:hover{color:var(--bad)}
 .accdelete .aconfirm{margin-top:10px}
+.tname{margin-top:10px}.tname input{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(260px,100%);text-align:center}
 /* ---- More things to try ------------------------------------------------ */
 .sim{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .sim input[type=range]{width:100%;height:32px;accent-color:var(--accent);cursor:pointer}
