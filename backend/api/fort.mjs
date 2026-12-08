@@ -249,7 +249,7 @@ export function fortView(meta, players, { isHost, pid }) {
   const blz = (meta.weather || []).filter((x) => x.k === "blizzard").pop();
   out.blizzard = blz ? Math.max(0, blz.t + RULES.blizzardMs - now) : 0;
   out.stopped = !!meta.frozen;
-  const story = (f) => ({ k: f.k, from: f.from ? nick(f.from) : undefined, to: f.to ? nick(f.to) : undefined, fromMe: f.from === pid, toMe: f.to === pid, g: f.g, lose: f.lose, ago: now - f.t });
+  const story = (f) => ({ k: f.k, from: f.from ? nick(f.from) : undefined, to: f.to ? nick(f.to) : undefined, fromMe: f.from === pid, toMe: f.to === pid, fid: f.from, tid: f.to, g: f.g, lose: f.lose, ago: now - f.t });
   if (mine) {
     const st = mine.st;
     out.me = { pid, nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, energy: st.energy, balls: st.balls, giant: st.giant,
