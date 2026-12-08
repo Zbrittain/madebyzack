@@ -16,6 +16,8 @@
 //   /game/sell {code, x}                sell everything in the bag (at the dock)
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 import { selfQi } from "./games.mjs";
+// The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
+const GO_MS = 4000;
 
 export const START_ENERGY = 20;
 const KB = 1, MB = 1e3, GB = 1e6, TB = 1e9, PB = 1e12;
@@ -164,7 +166,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
       const players = await games.players(code);
       if (!players.length) fail(409, "no_players");
       const t = now();
-      await games.updateMeta(code, { phase: "live", startAt: t, endsAt: t + meta.settings.minutes * 60000 }, "lobby", -1);
+      await games.updateMeta(code, { phase: "live", startAt: t + GO_MS, endsAt: t + GO_MS + meta.settings.minutes * 60000 }, "lobby", -1);
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
     return { ok: true };
   }
@@ -201,7 +203,7 @@ export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   if (mine || isHost) out.dex = { fish: FISH, zones: ZONES, unlocks: UNLOCKS, tiers: TIERS };
   const ranked = rows.slice().sort((a, b) => b.st.sold - a.st.sold).map(pub);
   if (meta.phase === "live") {
-    out.endsAt = meta.endsAt;
+    out.endsAt = meta.endsAt; out.startAt = meta.startAt;
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     out.total = rows.reduce((a, r) => a + r.st.sold, 0);

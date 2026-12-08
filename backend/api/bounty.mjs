@@ -14,6 +14,8 @@
 //   /game/state {code}   /game/answer {code, n, choice}   /game/buy {code, n, item}   item 0, 1 or 2
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 import { selfQi } from "./games.mjs";
+// The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
+const GO_MS = 4000;
 
 export const POWERS = [
   { name: "Double zap", cost: 30, what: "Your next 3 right answers earn double" },
@@ -133,7 +135,7 @@ export async function bountyRoute({ path, body, code, meta, pid, isHost, games, 
     if (meta.phase === "lobby") {
       const players = await games.players(code);
       if (!players.length) fail(409, "no_players");
-      await games.updateMeta(code, { phase: "live", startAt: now, endsAt: now + meta.settings.minutes * 60000 }, "lobby", -1);
+      await games.updateMeta(code, { phase: "live", startAt: now + GO_MS, endsAt: now + GO_MS + meta.settings.minutes * 60000 }, "lobby", -1);
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
     return { ok: true };
   }
@@ -167,7 +169,7 @@ export function bountyView(meta, players, { isHost, pid }) {
     out.n = st.n;
   }
   if (meta.phase === "live") {
-    out.endsAt = meta.endsAt;
+    out.endsAt = meta.endsAt; out.startAt = meta.startAt;
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     out.feed = fz.filter((f) => now - f.t < 30000).slice(0, 3).map((f) => ({ from: nickOf(f.from), to: nickOf(f.to), t: f.t }));

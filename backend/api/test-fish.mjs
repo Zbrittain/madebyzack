@@ -74,7 +74,7 @@ assert.equal(h.top.length, 2); assert.ok(h.top[0].sold >= h.top[1].sold); assert
 const s1 = await call("S1", "/game/state", { code });
 assert.equal(s1.q.c, undefined);
 
-now += 5 * 60000 + 4000;
+now += 5 * 60000 + 8000;   // + the 4 s countdown
 assert.equal((await call("S1", "/game/cast", { code, n: 0, zone: 0 })).error, "too_late");
 st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.rank, st.me.sold > 0 ? 1 : st.rank); assert.equal(st.review.length, 1);

@@ -782,9 +782,11 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .mbzfx .mf-banner{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:clamp(1.6rem,5vw,3rem);color:#fff;background:linear-gradient(90deg,rgba(106,63,176,0),rgba(106,63,176,.92) 18%,rgba(15,138,126,.92) 82%,rgba(15,138,126,0));padding:8px 80px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .mbzfx .mf-banner small{font-size:.42em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
 .mbzfx .mf-conf{display:block;border-radius:2px}
-.mbzfx .mf-dim{position:fixed!important;left:0!important;top:0!important;width:100vw;height:100vh;transform:none!important;background:radial-gradient(circle,rgba(20,16,40,.55),rgba(20,16,40,.25))}
-.mbzfx .mf-count{font-weight:800;font-size:clamp(5rem,20vw,11rem);color:#fff;text-shadow:0 6px 0 #6a3fb0,0 0 40px rgba(79,209,192,.6)}
-.mbzfx .mf-count.mf-go{color:#4fd1c0;text-shadow:0 6px 0 #0f5e57,0 0 40px rgba(255,209,102,.7)}
+.mbzfx .mf-dim{position:fixed!important;left:0!important;top:0!important;width:100vw;height:100vh;transform:none!important;background:rgba(20,16,40,.6);pointer-events:auto;cursor:wait}
+/* Each number sits on a solid tile so it's easy to read over any game */
+.mbzfx .mf-count{display:grid;place-items:center;width:clamp(150px,30vw,260px);height:clamp(150px,30vw,260px);border-radius:32px;background:#6a3fb0;border:6px solid #fff;box-shadow:0 10px 0 #3f2470,0 18px 40px rgba(0,0,0,.45);
+  font-weight:800;font-size:clamp(5rem,18vw,10rem);line-height:1;color:#fff}
+.mbzfx .mf-count.mf-go{width:auto;padding:0 .35em;background:#0f8a7e;box-shadow:0 10px 0 #0a5a52,0 18px 40px rgba(0,0,0,.45);font-size:clamp(4rem,14vw,8rem)}
 .mbzfx .mf-cracks{overflow:visible}
 .mbzfx .mf-cracks path{fill:none;stroke:rgba(40,30,20,.75);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:mf-draw .5s ease-out forwards}
 .mbzfx .mf-cracks path:nth-child(2){animation-delay:.15s}.mbzfx .mf-cracks path:nth-child(3){animation-delay:.3s}
