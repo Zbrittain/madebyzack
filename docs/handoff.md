@@ -156,6 +156,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Deploy: backend/aws-setup.yaml (one-time), repo variable AWS_ROLE_ARN, .github/workflows/deploy-api.yml.
 - 2026-12-06: the API went down (502 on everything) because deploy-api.yml zipped a hand-written file list that missed crew.mjs. It now zips every non-test .mjs, and a "Check the API starts" step fails the deploy if /game/guest does not answer 200.
 - 2026-12-04 (Zack, GDPR): student sign-in switched OFF with one switch, content/auth.json "student_sign_in": false (STUDENT_SIGNIN in build.py, window.MBZ_SIGNIN in JS). No Sign in button; students signed out on their device; games guest-only. Teachers still sign in at /account/?teacher (host games, Report, Present). Set true to bring it back.
+- 2026-12-08 (Zack): student Google sign-in back ON (student_sign_in true). New switch content/auth.json "profile_changes": false (PROFILE_CHANGES in build.py, window.MBZ_PROFILE in JS) hides Change nickname on /account/ and turns /character/ into a "coming soon" page; badge toasts no longer link there. XP and badges are still earned. In games signed-in pupils still get a random name and pick a character, like guests. No game needs login (NEEDS_LOGIN empty). Set profile_changes true to bring the character page and nickname changes back.
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
 
 ## Paint Rush
