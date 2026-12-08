@@ -1065,7 +1065,7 @@ def build_account():
   <div class="abadge">{svg("user")}</div>
   <h1 data-view="student">Sign in</h1>
   <h1 data-view="teacher" hidden>Teacher sign in {TONLY}</h1>
-  <p data-view="student">Use your school Google account. You get a fun nickname, and nobody here sees your real name.</p>
+  <p data-view="student">Sign in with your own Google account. You get a fun nickname, and nobody here sees your real name.</p>
   <p data-view="teacher" hidden>Only email addresses on the teacher list can sign in here. Your email is checked, then forgotten.</p>
   <p class="accmsg" id="acc-msg" role="status" hidden></p>
   <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>

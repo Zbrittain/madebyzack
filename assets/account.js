@@ -95,8 +95,8 @@
 
   var FRIENDLY = {
     access_denied: "Sign-in was cancelled. You can try again.",
-    admin_policy_enforced: "Your school account isn't allowed to sign in here yet. Ask your teacher.",
-    consent_required: "Your school account isn't allowed to sign in here yet. Ask your teacher.",
+    admin_policy_enforced: "That Google account can't sign in here. Try your own Google account.",
+    consent_required: "That Google account can't sign in here. Try your own Google account.",
     not_teacher: "That Google account isn't on the teacher list.",
     expired: "That took too long. Please try again."
   };
