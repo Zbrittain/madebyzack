@@ -55,7 +55,7 @@ await call("S0", "/game/answer", { code, qi: 0, choice: 0 });
 await call("S1", "/game/answer", { code, qi: 0, choice: 0 });
 await call("S2", "/game/answer", { code, qi: 0, choice: 3 });
 r = await call("S0", "/game/answer", { code, qi: 0, choice: 1 }); assert.equal(r.error, "already_answered");
-r = await call("S3", "/game/answer", { code, qi: 0, choice: 1 }); assert.equal(r.status, 403);
+r = await call("S3", "/game/answer", { code, qi: 0, choice: 1 }); assert.equal(r.status, 410);   // removed
 r = await call("S0", "/game/answer", { code, qi: 1, choice: 1 }); assert.equal(r.error, "too_late");
 st = await call("T", "/game/state", { code }); assert.equal(st.answered, 3); assert.equal(st.boss.hp, st.boss.max, "no damage until shown");
 await call("T", "/game/next", { code });   // show answer
@@ -264,4 +264,34 @@ console.log("All game API tests passed");
   const looks = hs.names.map((n) => JSON.stringify(n.look));
   assert.equal(new Set(looks).size, 2, "nobody shares a character");
   console.log("character picks with stale reads ok");
+}
+
+// Typed names (teacher switch): checked on the server; a removed name can't come back; removed twice = out
+{
+  const g = await call("T", "/game/create", { questions: Q(3), names: "typed" });
+  let n = await call("S0", "/game/names", { code: g.code }); assert.equal(n.typed, true);
+  r = await call("S0", "/game/join", { code: g.code }); assert.equal(r.error, "name_short");
+  r = await call("S0", "/game/join", { code: g.code, name: "f u c k" }); assert.equal(r.error, "name_rude");
+  r = await call("S0", "/game/join", { code: g.code, name: "Sh1t" }); assert.equal(r.error, "name_letters");
+  r = await call("S0", "/game/join", { code: g.code, name: "  amy  b " }); assert.equal(r.status, 200);
+  r = await call("S1", "/game/join", { code: g.code, name: "Aaamy-B" }); assert.equal(r.error, "name_taken");
+  r = await call("S1", "/game/join", { code: g.code, random: true }); assert.equal(r.status, 200);
+  let st = await call("T", "/game/state", { code: g.code });
+  assert.ok(st.names.some((x) => x.nick === "Amy B"));
+  const amy = st.names.find((x) => x.nick === "Amy B").pid;
+  await call("T", "/game/kick", { code: g.code, pid: amy });
+  r = await call("S0", "/game/state", { code: g.code }); assert.equal(r.status, 410); assert.equal(r.error, "removed_rename");
+  r = await call("S0", "/game/join", { code: g.code, name: "Amy B" }); assert.equal(r.error, "name_blocked");
+  r = await call("S2", "/game/join", { code: g.code, name: "amyyy b" }); assert.equal(r.error, "name_blocked", "look-alike of a removed name");
+  r = await call("S0", "/game/join", { code: g.code, name: "Amy Brown" }); assert.equal(r.status, 200);
+  st = await call("S0", "/game/state", { code: g.code }); assert.equal(st.status, 200); assert.equal(st.me.nick, "Amy Brown");
+  await call("T", "/game/kick", { code: g.code, pid: amy });
+  r = await call("S0", "/game/state", { code: g.code }); assert.equal(r.error, "removed");
+  r = await call("S0", "/game/join", { code: g.code, name: "Amy Green" }); assert.equal(r.error, "removed");
+  // Without the switch, names are random and anything typed is ignored
+  const g2 = await call("T", "/game/create", { questions: Q(3) });
+  n = await call("S0", "/game/names", { code: g2.code }); assert.equal(n.typed, false);
+  r = await call("S0", "/game/join", { code: g2.code, name: "Amy" }); assert.equal(r.status, 200);
+  st = await call("S0", "/game/state", { code: g2.code }); assert.notEqual(st.me.nick, "Amy");
+  console.log("typed names ok");
 }
