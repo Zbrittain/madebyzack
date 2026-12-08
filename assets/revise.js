@@ -11,7 +11,7 @@
   var ORDER = [], SUBNAME = {};
   (CFG.topics || []).forEach(function (t) { t.subs.forEach(function (s) { ORDER.push(s.code); SUBNAME[s.code] = s.name; }); });
   var BANK = null;
-  var st = { mode: "auto", subs: [], total: 40, picked: [], view: "paper", title: "", band: "all", real: 1, lines: "full", qr: true, sit: "", step: 0, quick: false };
+  var st = { mode: "auto", subs: [], total: 40, picked: [], view: "paper", title: "", band: "all", real: 1, lines: "full", qr: true, sit: "", step: 0, quick: false, door: "" };
   var GO_PRESENT = false, GO_RESULT = false, TIMER = { left: 0, run: false, hidden: false, id: 0 };
   var PAPERS = { 1: "Computer systems", 2: "Computational thinking, algorithms and programming" };
   var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -224,27 +224,41 @@
     }).join("");
     return bands + (subs || '<p class="muted">No questions worth that many marks in these topics.</p>');
   }
-  // the start page: ready-made exams in one tap, and "make your own" kept small underneath
+  // the start page: three big doors (Zack 2026-12-08). Tap one and only its choices show.
+  function door(key, ico, title, text, go) {
+    return '<button type="button" class="rv-door" data-door="' + key + '"><span class="ib">' + (ICO[ico] || "") + '</span><b>' + title + "</b><span>" + text + '</span><span class="rv-dgo">' + go + (ICO.arrowright || "") + "</span></button>";
+  }
   function landing() {
-    var paperTile = function (n) {
-      return '<button type="button" class="rv-ready rv-paper" data-real="' + n + '"><span class="ib">' + (ICO[n === 1 ? "cpu" : "code"] || "") + "</span>" +
-        '<span class="rv-mt"><b>Paper ' + n + ": " + PAPERS[n] + "</b><span>" + (n === 1 ? "Topics 1.1 to 1.6. Short questions, then one long 8 mark answer." : "Topics 2.1 to 2.5. Section A, then Section B where students write and fix code.") + "</span>" +
-        '<span class="rv-tag">80 marks · 1 hour 30 minutes</span></span></button>';
-    };
-    var topicTile = function (t) {
-      var m = Math.min(20, t.subs.reduce(function (a, s) { return a + s.marks; }, 0));
-      return '<button type="button" class="rv-ready" data-topic="' + t.code + '"><span class="ib">' + t.ico + '</span><span class="rv-mt"><b>' + esc(t.name) + "</b>" +
-        '<span class="rv-tag">' + m + " marks · about " + minutes(m) + " min</span></span></button>";
-    };
-    var tops = function (n) { return (CFG.topics || []).filter(function (t) { return t.paper === n; }).map(topicTile).join(""); };
-    return '<div class="rv-step"><h2>Full exam papers</h2><p class="muted small">The real OCR exam is two papers, sat on different days.</p>' +
-      '<div class="rv-readies rv-two">' + paperTile(1) + paperTile(2) + "</div></div>" +
-      '<div class="rv-step"><h2>Topic tests</h2><p class="muted small">A short test on one topic.</p>' +
-      '<h3 class="rv-subh">Paper 1: Computer systems</h3><div class="rv-readies">' + tops(1) + "</div>" +
-      '<h3 class="rv-subh">Paper 2: Programming and algorithms</h3><div class="rv-readies">' + tops(2) + "</div></div>" +
-      '<div class="rv-step rv-own"><h2>Make your own</h2><div class="rv-acts">' +
-      '<button type="button" class="rv-btn" data-mode="auto">' + (ICO.dice || "") + "Choose topics and length</button>" +
-      '<button type="button" class="rv-btn" data-mode="choose">' + (ICO.checklist || "") + "Pick every question myself</button></div></div>";
+    var back = '<div class="rv-nav"><button type="button" class="rv-btn" data-door="">' + (ICO.arrowleft || "") + "All exams</button></div>";
+    if (st.door === "paper") {
+      var paperTile = function (n) {
+        return '<button type="button" class="rv-ready rv-paper" data-real="' + n + '"><span class="ib">' + (ICO[n === 1 ? "cpu" : "code"] || "") + "</span>" +
+          '<span class="rv-mt"><b>Paper ' + n + ": " + PAPERS[n] + "</b><span>" + (n === 1 ? "Topics 1.1 to 1.6. Short questions, then one long 8 mark answer." : "Topics 2.1 to 2.5. Section A, then Section B where students write and fix code.") + "</span>" +
+          '<span class="rv-tag">80 marks · 1 hour 30 minutes</span></span></button>';
+      };
+      return back + '<div class="rv-step"><h2>Which paper?</h2><p class="muted small">The real OCR exam is two papers, sat on different days. Tap one and it is made straight away.</p>' +
+        '<div class="rv-readies rv-two">' + paperTile(1) + paperTile(2) + "</div></div>";
+    }
+    if (st.door === "topic") {
+      var topicTile = function (t) {
+        var m = Math.min(20, t.subs.reduce(function (a, s) { return a + s.marks; }, 0));
+        return '<button type="button" class="rv-ready" data-topic="' + t.code + '"><span class="ib">' + t.ico + '</span><span class="rv-mt"><b>' + esc(t.name) + "</b>" +
+          '<span class="rv-tag">' + m + " marks · about " + minutes(m) + " min</span></span></button>";
+      };
+      var tops = function (n) { return (CFG.topics || []).filter(function (t) { return t.paper === n; }).map(topicTile).join(""); };
+      return back + '<div class="rv-step"><h2>Which topic?</h2><p class="muted small">A 20 mark test on one topic. Tap one and it is made straight away.</p>' +
+        '<h3 class="rv-subh">Paper 1: Computer systems</h3><div class="rv-readies">' + tops(1) + "</div>" +
+        '<h3 class="rv-subh">Paper 2: Programming and algorithms</h3><div class="rv-readies">' + tops(2) + "</div></div>";
+    }
+    if (st.door === "own") {
+      return back + '<div class="rv-step"><h2>How do you want to make it?</h2><div class="rv-modes rv-modes1">' +
+        modeCard("auto", "dice", "Pick topics and length", "Tick the topics and choose how many marks. The questions are picked for you.") +
+        modeCard("choose", "checklist", "Pick every question myself", "Tick the topics, then read the questions and add the ones you want.") + "</div></div>";
+    }
+    return '<div class="rv-step"><h2>What do you need?</h2><div class="rv-doors">' +
+      door("paper", "file", "Full paper", "Paper 1 or Paper 2. 80 marks, like the real exam.", "Choose paper") +
+      door("topic", "target", "Topic test", "One topic, 20 marks. Good for a lesson or homework.", "Choose topic") +
+      door("own", "wrench", "Make your own", "Pick the topics, the length, or every question.", "Start building") + "</div></div>";
   }
   function modes() {
     return modeCard("real", "pen", "A full practice paper", "Paper 1 or Paper 2, the same size and shape as the real exam. Made in one tap.") +
@@ -441,29 +455,29 @@
     var card = function (ico, title, text, btns, cls) {
       return '<div class="rv-do' + (cls ? " " + cls : "") + '"><div class="rv-doh"><span class="ib">' + (ICO[ico] || "") + '</span><span class="rv-mt"><b>' + title + "</b><span>" + text + '</span></span></div><div class="rv-acts">' + btns + "</div></div>";
     };
+    var big = function (ico, title, text, attr, cls) {
+      return '<button type="button" class="rv-big' + (cls ? " " + cls : "") + '" ' + attr + '><span class="ib">' + (ICO[ico] || "") + '</span><span class="rv-mt"><b>' + title + "</b><span>" + text + "</span></span></button>";
+    };
+    var chip = function (attr, ico, t) { return '<button type="button" class="rv-btn" ' + attr + ">" + (ICO[ico] || "") + t + "</button>"; };
     return '<div class="rv-step rv-result" id="rv-result"><h2>Your exam is ready</h2>' +
       '<p class="rv-sumline"><b>' + st.picked.length + " questions, " + sum + " marks, about " + hm(minutes(sum)) + "</b>" +
       (short ? '<span class="muted small"> (' + (poolMarks() < st.total ? "these topics only have " + poolMarks() + " marks of questions" : "the closest fit to " + st.total) + ")</span>" : "") + "</p>" +
-      '<label class="rv-title">Title on the paper <input type="text" maxlength="80" id="rv-title" value="' + esc(st.title) + '" placeholder="' + esc(defTitle()) + '"></label>' +
-      '<div class="rv-dos">' +
-      card("printer", "Print it", "The paper with a front page, and its mark scheme on its own.",
-        '<button type="button" class="rv-btn rv-main" data-print="paper">' + (ICO.printer || "") + "The paper</button>" +
-        '<button type="button" class="rv-btn rv-main" data-print="scheme">' + (ICO.printer || "") + "The mark scheme</button>" +
-        '<button type="button" class="rv-btn" data-print="both">Both</button>') +
-      (teach ? card("pen", "Present it", "Show it to the class full screen, one question at a time. Show the mark scheme when you are ready.",
-        '<button type="button" class="rv-btn rv-main" data-present>Present to the class</button><span class="rv-dlh"></span>' +
-        '<button type="button" class="rv-btn" data-copypres>' + (ICO.link || "") + "Present link</button>", "rv-dot") : "") +
-      card("clock", "Do it on screen", "Type the answers with a calm timer, then mark them. Saved on this device only.",
-        '<button type="button" class="rv-btn rv-main" data-sit="exam">Start on screen</button><button type="button" class="rv-btn" data-copysit>' + (ICO.link || "") + "Link for students</button>") +
-      card("link", "Share it", "Anyone with the link gets this exact paper. Nothing is stored, so make as many as you like.",
-        '<button type="button" class="rv-btn" data-copy>' + (ICO.link || "") + "Copy link</button>") +
+      '<div class="rv-bigs">' +
+      '<details class="rv-pd"><summary class="rv-big"><span class="ib">' + (ICO.printer || "") + '</span><span class="rv-mt"><b>Print it</b><span>The paper, the mark scheme, or both</span></span><span class="rv-chev">' + (ICO.chevdown || "") + "</span></summary>" +
+      '<div class="rv-acts">' + chip('data-print="paper"', "printer", "The paper") + chip('data-print="scheme"', "printer", "The mark scheme") + chip('data-print="both"', "printer", "Both") + "</div></details>" +
+      big("laptop", "Do it on screen", "Type the answers with a calm timer, then mark them", 'data-sit="exam"') +
+      (teach ? big("monitor", "Present to the class", "One question at a time on the board, mark scheme when you are ready", "data-present", "rv-bigt") : "") +
       "</div>" +
-      '<details class="rv-more"><summary>More options</summary><div class="rv-opts"><div class="rv-quick" role="group" aria-label="Answer lines"><span class="rv-ol">Answer lines</span>' +
+      '<div class="rv-acts rv-smalls">' + chip("data-copy", "link", "Share link") +
+      (st.mode === "auto" || st.mode === "real" ? chip("data-make", "dice", "New questions") : "") + chip("data-restart", "", "Start again") + "</div>" +
+      '<p class="rv-msg muted small" id="rv-msg" role="status"></p>' +
+      '<details class="rv-more"><summary>' + (ICO.chevdown || "") + "More options</summary><div class=\"rv-opts\">" +
+      '<label class="rv-title">Title on the paper <input type="text" maxlength="80" id="rv-title" value="' + esc(st.title) + '" placeholder="' + esc(defTitle()) + '"></label>' +
+      '<div class="rv-acts">' + chip("data-copysit", "link", "Link for students (opens it on screen)") +
+      (teach ? chip("data-copypres", "link", "Present link") + '<span class="rv-dlh"></span>' : "") + "</div>" +
+      '<div class="rv-quick" role="group" aria-label="Answer lines"><span class="rv-ol">Answer lines</span>' +
       [["full", "Full"], ["few", "Fewer"], ["none", "None"]].map(function (o) { return '<button type="button" class="rv-chip" data-lines="' + o[0] + '" aria-pressed="' + (st.lines === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
       '<button type="button" class="rv-chip" data-qr aria-pressed="' + st.qr + '"><span class="rv-box">' + TICK + "</span>QR codes on the paper</button></div></details>" +
-      '<div class="rv-acts rv-again">' + (st.mode === "auto" || st.mode === "real" ? '<button type="button" class="rv-btn" data-make>' + (ICO.dice || "") + "Pick different questions</button>" : "") +
-      '<button type="button" class="rv-btn" data-restart>Start again</button></div>' +
-      '<p class="rv-msg muted small" id="rv-msg" role="status"></p>' +
       '<h3 class="rv-preh">Look through it</h3>' +
       '<div class="rv-tabs" role="tablist" aria-label="Show"><button type="button" role="tab" data-view="paper" aria-selected="' + (st.view === "paper") + '">' + (ICO.pen || "") + "Exam paper</button>" +
       '<button type="button" role="tab" data-view="scheme" aria-selected="' + (st.view === "scheme") + '">' + (ICO.checklist || "") + "Mark scheme</button></div>" +
@@ -514,6 +528,7 @@
       st.subs = all ? st.subs.filter(function (x) { return codes.indexOf(x) < 0; }) : st.subs.concat(codes.filter(function (x) { return !has(x); }));
       draw(true);
     }
+    else if (b.hasAttribute("data-door")) { st.door = b.getAttribute("data-door"); st.step = 0; draw(false); root.scrollIntoView({ block: "start" }); }
     else if (b.hasAttribute("data-real")) { st.mode = "real"; st.quick = false; st.real = +b.getAttribute("data-real"); st.title = ""; pick(); st.view = "paper"; goStep("exam"); }
     else if (b.hasAttribute("data-topic")) {
       var tc = b.getAttribute("data-topic"), tt = (CFG.topics || []).filter(function (t) { return t.code === tc; })[0];
@@ -522,7 +537,7 @@
     }
     else if (b.hasAttribute("data-back")) { st.step = Math.max(0, Math.min(st.step, steps().length - 1) - 1); draw(false); root.scrollIntoView({ block: "start" }); }
     else if (b.hasAttribute("data-next")) { if (st.subs.length) goStep(st.mode === "choose" ? "questions" : "marks"); }
-    else if (b.hasAttribute("data-restart")) { st.picked = []; st.title = ""; st.quick = false; goStep("kind"); }
+    else if (b.hasAttribute("data-restart")) { st.picked = []; st.title = ""; st.quick = false; st.door = ""; goStep("kind"); }
     else if (b.hasAttribute("data-present")) { var pp = present(); if (pp) pp.open(0); }
     else if (b.hasAttribute("data-copypres")) {
       var pl = linkFor("&v=p");
@@ -593,9 +608,9 @@
     BANK = b;
     st.picked = st.picked.filter(function (id) { return !!q(id); });
     if (st.sit === "exam" && st.picked.length) startTimer(); else st.sit = "";
-    if (st.picked.length) st.step = steps().length - 1;
+    if (st.picked.length) { st.step = steps().length - 1; st.door = st.mode === "real" ? "paper" : st.quick ? "topic" : "own"; }
     draw(false);
-    if (GO_PRESENT && st.picked.length) { var pb = root.querySelector("[data-present]"); if (pb) { pb.closest(".rv-do").scrollIntoView({ block: "center" }); pb.focus(); } }
+    if (GO_PRESENT && st.picked.length) { var pb = root.querySelector("[data-present]"); if (pb) { pb.scrollIntoView({ block: "center" }); pb.focus(); } }
     if (GO_RESULT) { var gr = document.getElementById("rv-result"); if (gr) gr.scrollIntoView({ block: "start" }); }
   }, function () { root.innerHTML = "<p>Sorry, the questions didn't load. Check your connection and refresh the page.</p>"; });
 })();
