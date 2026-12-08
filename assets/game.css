@@ -279,12 +279,29 @@ main.playwide{max-width:1200px}
 .game .pr-who{display:inline-flex;align-items:center}
 .game .pr-score.pr-big{height:42px;font-size:1.15rem}
 .game .pr-host{display:flex;flex-direction:column;gap:14px}
-.game .pr-board{display:block;width:100%;border-radius:14px;border:3px solid var(--g-line);background:#dcebf7}
+.game .pr-board{display:block;width:100%;height:clamp(280px,58vh,680px);border-radius:14px;border:3px solid var(--g-line);background:#1f2a48;touch-action:none;cursor:grab}
+.game .pr-board.pr-over{cursor:pointer}
+.game .pr-board.pr-grabbing{cursor:grabbing}
+.game .pr-board.pr-final{height:clamp(240px,46vh,560px)}
+/* Zoom and full screen buttons, over the top right corner of the board */
+.game .pr-zoom{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.game .pr-zoom .gbtn.g-ghost{background:rgba(31,42,72,.85);color:#fff;border-color:rgba(255,255,255,.35)}
+.game .pr-zoom svg{width:18px;height:18px}
+.game .pr-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* Full screen board (Zack, 2026-12-08): the map fills the screen, the score, clock, numbers and players down the right */
+html.pr-noscroll{overflow:hidden}
+.game .pr-host.pr-full{position:fixed;inset:0;z-index:1000;margin:0;padding:12px 14px;background:var(--g-bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);grid-template-rows:auto auto minmax(0,1fr);gap:10px}
+.game .pr-full>.pr-head,.game .pr-full>#pr-hscore{grid-column:1/-1}
+.game .pr-full>.pr-head .g-big{font-size:1.3rem}
+.game .pr-full>.pr-head .joincode{font-size:2.4rem;line-height:1;margin:0}
+.game .pr-full .pr-boardwrap{min-height:0}
+.game .pr-full .pr-board{height:100%;max-height:none}
+.game .pr-full .pr-hcols{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0}
+@media (max-width:820px){.game .pr-host.pr-full{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) 34%}}
 .game .pr-hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
 @media (max-width:820px){.game .pr-hcols{grid-template-columns:1fr}}
 .game .pr-n{color:var(--g-fg)}
 .game .pr-boardwrap{position:relative}
-.game .pr-board{cursor:pointer}
 .game .pr-board.pr-shake{animation:pr-shake .12s 12}
 @keyframes pr-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
 @media (prefers-reduced-motion:reduce){.game .pr-board.pr-shake{animation:none}}
@@ -761,7 +778,8 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 .game .g-code .g-cbox:nth-child(3){margin-right:clamp(8px,2vw,18px)}   /* 3 + 3, like the board */
 /* Fit the screen while a game is open (2026-12-08): game pictures shrink to the space left, so nothing needs scrolling */
 html.g-focus .game:not(:fullscreen) .c-cv{height:clamp(220px,calc(100dvh - 450px),600px)}
-html.g-focus .game:not(:fullscreen) .pr-board{width:auto;max-width:100%;max-height:calc(100dvh - 400px);margin:0 auto}
+html.g-focus .game:not(:fullscreen) .pr-board{height:clamp(240px,calc(100dvh - 400px),680px)}
+html.g-focus .game:not(:fullscreen) .pr-full .pr-board{height:100%}
 html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh - 400px));overflow:auto;padding:4px}
 
 /* ---- Shared animations (assets/fx.js, 2026-12-08). The effects layer sits outside .game, so it uses plain colours. ---- */

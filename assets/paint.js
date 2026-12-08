@@ -123,7 +123,7 @@
     C = { H: H, team: team, pair: pairOf(s), calm: !!s.settings.calm, base: me.base || 0, own: ownersOf(s), mine: {}, queue: [], others: {},
           me: { x: me.x != null ? me.x : (team ? MW - 6 : 6) * TS, y: me.y || 2 * TS, vx: 0, vy: 0, ground: true, spent: me.used || 0,
                 dbl: false, coyote: 0, face: team ? -1 : 1, squash: 0, dropUntil: 0, kx: 0 },
-          quake: s.quake || 0, bounce: me.bounce || 0, shakeUntil: 0,
+          quake: s.quake || 0, bounce: me.bounce || 0, moved: me.moved ? me.moved.n : 0, shakeUntil: 0,
           cx: 0, cy: 0, sending: false, sentAt: 0, sentKey: "", msg: "", msgUntil: 0, raf: 0, last: 0, time: 0, buffer: 0, dust: [],
           painted: me.painted || 0, sprite: spriteFor(me), mini: null, miniAt: 0 };
     C.cx = Math.max(0, Math.min(MW * TS - VW, C.me.x - VW / 2)); C.cy = Math.max(0, C.me.y - 120);
@@ -262,6 +262,15 @@
     p.vy = JV * (0.9 + Math.random() * 0.5); p.ground = false; p.dbl = false; p.squash = 0;
     say("Boing! Your teacher bounced you!", 2000);
     puff(p.x, p.y, 12, "#ffd166");
+  }
+  // The teacher picked you up on their board and dropped you somewhere else
+  function movedTo(x, y) {
+    var p = C.me, to = freeSpot(x, y);
+    p.x = to.x; p.y = to.y; p.vx = p.vy = p.kx = 0; p.ground = false; p.dbl = false; p.coyote = 0; p.squash = 0;
+    C.cx = Math.max(0, Math.min(MW * TS - VW, p.x - VW / 2)); C.cy = Math.max(0, p.y - 120);
+    say("Whoosh! Your teacher moved you!", 2200);
+    puff(p.x, p.y, 12, "#8fd3ff");
+    C.sentAt = 0;
   }
   function dropDown() {
     if (!C || !C.me.ground) return;
@@ -542,6 +551,7 @@
     C.H = H; H.poll.every = POLL_MS;
     if ((s.quake || 0) > C.quake) { C.quake = s.quake; quake(); }
     if ((me.bounce || 0) > C.bounce) { C.bounce = me.bounce; bounce(); }
+    if (me.moved && me.moved.n > C.moved) { C.moved = me.moved.n; movedTo(me.moved.x, me.moved.y); }
     C.base = Math.max(C.base, me.base || 0);
     // The server's map: once it has a square you painted, stop holding it locally
     C.own = ownersOf(s);
@@ -612,37 +622,208 @@
   }
   function stop() { clearInterval(stClock); if (C) { cancelAnimationFrame(C.raf); C.H.poll.every = POLL_NORMAL; } C = null; keys.l = keys.r = false; busy = false; shownN = -1; }
 
-  // ---- the teacher's board: the whole map ---------------------------------------------
-  var hostKey = "", clock = null, view = "play", quakeReady = 0;
-  function boardMap(cv, s) {
-    var pair = pairOf(s), own = ownersOf(s), dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth || 900;
-    var sc = cw / MW, ch = Math.round(MH * sc);
-    cv.style.height = ch + "px";
-    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
-    var x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var g = x.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, "#bfe0f5"); g.addColorStop(1, "#e9f3fb");
-    x.fillStyle = g; x.fillRect(0, 0, cw, ch);
-    for (var i = 0; i < MW * MH; i++) {
-      var t = MAP.T[i]; if (!t) continue;
-      square(x, i, t, (i % MW) * sc, (MH - 1 - Math.floor(i / MW)) * sc, sc + 0.4, own[i], pair);
+  // ---- the teacher's board: the whole map, to zoom into and move about ------------------
+  // Zack (2026-12-08): the board could shrink to a tiny strip, so it now always fills its box, has a full
+  // screen mode with the numbers down the side, zooms (wheel, pinch or the buttons) and pans (drag the map).
+  // Click a player to bounce them; pick one up and drop them somewhere else to move them (/game/move).
+  var hostKey = "", clock = null, view = "play", quakeReady = 0, B = null, hostFull = false;
+  // A spot where a player can stand: nudged up out of any wall
+  function freeSpot(x, y) {
+    x = Math.max(PW / 2, Math.min(MW * TS - PW / 2, x)); y = Math.max(2 * TS, Math.min((MH - 3) * TS, y));
+    var cc = cols(x);
+    for (var n = 0; n < MH; n++) {
+      var ok = true, r0 = Math.floor(y / TS), r1 = Math.floor((y + BH - 1) / TS);
+      for (var c = cc[0]; c <= cc[1]; c++) for (var r = r0; r <= r1; r++) { var t = tile(c, r); if (t === WALL || t === BASE) ok = false; }
+      if (ok || y >= (MH - 3) * TS) break;
+      y = (Math.floor(y / TS) + 1) * TS;
     }
-    x.strokeStyle = "rgba(31,42,72,.3)"; x.setLineDash([5, 6]); x.beginPath(); x.moveTo(cw / 2, 0); x.lineTo(cw / 2, ch); x.stroke(); x.setLineDash([]);
-    // Everyone, with their team colour round them and a name tag
-    var k = Math.max(0.55, Math.min(1, sc / 7));
-    cv.spots = [];
-    (s.top || []).forEach(function (p) {
-      if (p.x == null || (p.team !== 0 && p.team !== 1)) return;
-      var px = p.x / TS * sc, py = ch - p.y / TS * sc;
-      cv.spots.push({ pid: p.pid, nick: String(p.nick).split(" ")[0], x: px, y: py - 20 * k });
-      x.save(); x.translate(px, py); x.scale(k, k); sprite(x, spriteFor(p), 0, 0, 1, 0, 0, false, pair[p.team].c); x.restore();
-      tag(x, String(p.nick).split(" ")[0].slice(0, 8), px, py - (HH + 16) * k, "rgba(31,42,72,.8)", "#fff");
-    });
-    // Faces still loading: draw again in a moment
-    if ((s.top || []).some(function (p) { var im = spriteFor(p); return !(im.complete && im.naturalWidth); }) && !cv.retry) {
-      cv.retry = setTimeout(function () { cv.retry = 0; if (cv.isConnected) boardMap(cv, s); }, 300);
-    }
-    return scoreOf(own);
+    return { x: Math.round(x), y: Math.round(y) };
   }
+  function makeBoard(cv, opt) {
+    var b = { cv: cv, opt: opt || {}, s: null, own: null, pair: PAIRS[0], k: 0, cx: MW * TS / 2, cy: MH * TS / 2, fitted: true,
+              ppl: {}, hold: {}, spots: [], dirty: true, ptrs: {}, act: null, raf: 0, w: 0, h: 0 };
+    function fitK() { return Math.min(b.w / (MW * TS), b.h / (MH * TS)); }
+    function clampCam() {
+      var f = fitK(); b.k = Math.max(f, Math.min(3, b.k || f));
+      var hw = b.w / 2 / b.k, hh = b.h / 2 / b.k;
+      b.cx = hw * 2 >= MW * TS ? MW * TS / 2 : Math.max(hw, Math.min(MW * TS - hw, b.cx));
+      b.cy = hh * 2 >= MH * TS ? MH * TS / 2 : Math.max(hh, Math.min(MH * TS - hh, b.cy));
+      b.fitted = b.k <= f * 1.001; b.dirty = true;
+    }
+    function toWorld(px, py) { return { x: b.cx + (px - b.w / 2) / b.k, y: b.cy - (py - b.h / 2) / b.k }; }
+    // Where the pointer is on the canvas, in its own pixels (also right when the page is zoomed to fit)
+    function at(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (cv.clientWidth / (r.width || 1)), y: (e.clientY - r.top) * (cv.clientHeight / (r.height || 1)) }; }
+    b.zoom = function (f, px, py) {
+      if (px == null) { px = b.w / 2; py = b.h / 2; }
+      var w = toWorld(px, py); b.k = (b.k || fitK()) * f; clampCam();
+      b.cx = w.x - (px - b.w / 2) / b.k; b.cy = w.y + (py - b.h / 2) / b.k; clampCam();
+    };
+    b.whole = function () { b.k = fitK(); clampCam(); };
+    b.set = function (s) {
+      b.s = s; b.pair = pairOf(s); b.own = ownersOf(s);
+      var seen = {};
+      (s.top || []).forEach(function (p) {
+        if (p.x == null || (p.team !== 0 && p.team !== 1)) return;
+        seen[p.pid] = 1;
+        var o = b.ppl[p.pid] || (b.ppl[p.pid] = { dx: p.x, dy: p.y });
+        o.x = p.x; o.y = p.y; o.team = p.team; o.nick = String(p.nick || "").split(" ")[0]; o.img = spriteFor(p);
+        var h = b.hold[p.pid];   // just moved by the teacher: stay put there until the pupil's screen catches up
+        if (h && (Date.now() > h.until || Math.hypot(p.x - h.x, p.y - h.y) < 3 * TS)) delete b.hold[p.pid];
+      });
+      Object.keys(b.ppl).forEach(function (id) { if (!seen[id]) delete b.ppl[id]; });
+      b.dirty = true;
+    };
+    function draw() {
+      var dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = cv.clientHeight;
+      if (!cw || !ch) return;
+      if (cw !== b.w || ch !== b.h) { var keep = b.fitted; b.w = cw; b.h = ch; if (keep || !b.k) b.k = fitK(); clampCam(); }
+      if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+      var x = cv.getContext("2d"), k = b.k, pair = b.pair, own = b.own || new Int8Array(MW * MH).fill(-1);
+      var sx = function (wx) { return cw / 2 + (wx - b.cx) * k; }, sy = function (wy) { return ch / 2 - (wy - b.cy) * k; };
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.fillStyle = "#1f2a48"; x.fillRect(0, 0, cw, ch);
+      var g = x.createLinearGradient(0, sy(MH * TS), 0, sy(0)); g.addColorStop(0, "#bfe0f5"); g.addColorStop(1, "#e9f3fb");
+      x.fillStyle = g; x.fillRect(sx(0), sy(MH * TS), MW * TS * k, MH * TS * k);
+      var w0 = toWorld(0, ch), w1 = toWorld(cw, 0);
+      var c0 = Math.max(0, Math.floor(w0.x / TS)), c1 = Math.min(MW - 1, Math.ceil(w1.x / TS)), y0 = Math.max(0, Math.floor(w0.y / TS)), y1 = Math.min(MH - 1, Math.ceil(w1.y / TS));
+      var sz = TS * k + 0.5;
+      for (var yy = y0; yy <= y1; yy++) for (var c = c0; c <= c1; c++) {
+        var i = yy * MW + c, t = MAP.T[i];
+        if (t) square(x, i, t, Math.floor(sx(c * TS)), Math.floor(sy((yy + 1) * TS)), sz, own[i], pair);
+      }
+      x.strokeStyle = "rgba(31,42,72,.3)"; x.setLineDash([5, 6]); x.beginPath(); x.moveTo(sx(MW * TS / 2), sy(MH * TS)); x.lineTo(sx(MW * TS / 2), sy(0)); x.stroke(); x.setLineDash([]);
+      if (k > 0.7) FLOORS.forEach(function (f, n) { tag(x, "Floor " + (n + 1), sx(MW * TS / 2), sy((f + 1) * TS) + 14, "rgba(31,42,72,.6)", "#fff"); });
+      // Everyone, gliding to where they are, with their team colour round them and a name tag
+      var pk = Math.max(0.55, Math.min(1.6, k * 1.1)), moving = false;
+      b.spots = [];
+      Object.keys(b.ppl).forEach(function (id) {
+        var o = b.ppl[id], d = b.act && b.act.pid === id && b.act.moved ? b.act : null, h = b.hold[id];
+        var tx = d ? d.wx : h ? h.x : o.x, ty = d ? d.wy : h ? h.y : o.y;
+        if (d || Math.hypot(tx - o.dx, ty - o.dy) > 400) { o.dx = tx; o.dy = ty; }
+        else { o.dx += (tx - o.dx) * 0.25; o.dy += (ty - o.dy) * 0.25; if (Math.abs(tx - o.dx) + Math.abs(ty - o.dy) > 0.5) moving = true; }
+        var px = sx(o.dx), py = sy(o.dy), lift = d ? 1.15 : 1;
+        if (px < -60 || px > cw + 60 || py < -20 || py > ch + 80) return;
+        b.spots.push({ pid: id, nick: o.nick, x: px, y: py - 20 * pk });
+        if (d) { x.fillStyle = "rgba(0,0,0,.25)"; x.beginPath(); x.ellipse(px, py + 2, 12 * pk, 4 * pk, 0, 0, 7); x.fill(); }
+        x.save(); x.translate(px, py - (d ? 6 : 0)); x.scale(pk * lift, pk * lift); sprite(x, o.img, 0, 0, 1, 0, 0, !!d, pair[o.team].c); x.restore();
+        tag(x, o.nick.slice(0, 9), px, py - (HH + 16) * pk * lift - (d ? 6 : 0), "rgba(31,42,72,.85)", "#fff");
+        if (!(o.img.complete && o.img.naturalWidth)) moving = true;   // face still loading
+      });
+      b.dirty = moving;
+    }
+    function loop() {
+      if (!cv.isConnected) { b.stop(); return; }
+      if (b.dirty || cv.clientWidth !== b.w || cv.clientHeight !== b.h) draw();
+      b.raf = requestAnimationFrame(loop);
+    }
+    b.stop = function () { cancelAnimationFrame(b.raf); document.removeEventListener("keydown", onKey); };
+    function hit(p) { var best = null, bd = 30; b.spots.forEach(function (sp) { var d = Math.hypot(sp.x - p.x, sp.y - p.y); if (d < bd) { bd = d; best = sp; } }); return best; }
+    function note(text, px, py) {
+      var n = document.createElement("span"); n.className = "pr-boing"; n.textContent = text;
+      n.style.left = (cv.offsetLeft + px) + "px"; n.style.top = (cv.offsetTop + py) + "px"; cv.parentNode.appendChild(n);
+      setTimeout(function () { n.remove(); }, 1400);
+    }
+    cv.addEventListener("pointerdown", function (e) {
+      var p = at(e); b.ptrs[e.pointerId] = p;
+      try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+      var ids = Object.keys(b.ptrs);
+      if (ids.length === 2) {   // two fingers: pinch to zoom
+        var q = b.ptrs[ids[0]], r = b.ptrs[ids[1]];
+        b.act = { pinch: Math.hypot(q.x - r.x, q.y - r.y) || 1 }; return;
+      }
+      var who = b.opt.players ? hit(p) : null;
+      b.act = who ? { pid: who.pid, nick: who.nick, x0: p.x, y0: p.y, moved: false } : { pan: true, x0: p.x, y0: p.y, cx: b.cx, cy: b.cy };
+      cv.classList.toggle("pr-grabbing", true);
+    });
+    cv.addEventListener("pointermove", function (e) {
+      var p = at(e);
+      if (!b.act) { cv.classList.toggle("pr-over", !!(b.opt.players && hit(p))); return; }
+      if (b.ptrs[e.pointerId]) b.ptrs[e.pointerId] = p;
+      var a = b.act, ids = Object.keys(b.ptrs);
+      if (a.pinch && ids.length === 2) {
+        var q = b.ptrs[ids[0]], r = b.ptrs[ids[1]], d = Math.hypot(q.x - r.x, q.y - r.y) || 1;
+        b.zoom(d / a.pinch, (q.x + r.x) / 2, (q.y + r.y) / 2); a.pinch = d; return;
+      }
+      if (a.pan) { b.cx = a.cx - (p.x - a.x0) / b.k; b.cy = a.cy + (p.y - a.y0) / b.k; clampCam(); return; }
+      if (a.pid) {
+        if (!a.moved && Math.hypot(p.x - a.x0, p.y - a.y0) < 6) return;
+        a.moved = true;
+        var w = toWorld(p.x, p.y + 18 * Math.max(0.55, Math.min(1.6, b.k * 1.1)));   // hold them by the head
+        a.wx = w.x; a.wy = w.y; b.dirty = true;
+      }
+    });
+    function up(e) {
+      delete b.ptrs[e.pointerId];
+      var a = b.act; if (!a) return;
+      if (a.pinch) { if (!Object.keys(b.ptrs).length) b.act = null; return; }
+      b.act = null; cv.classList.remove("pr-grabbing"); b.dirty = true;
+      if (e.type === "pointercancel" || !a.pid) return;
+      var H = b.opt.H, o = b.ppl[a.pid];
+      if (!a.moved) {   // a click on a player: bounce them
+        H.call("/game/bounce", { code: H.poll.code, pid: a.pid });
+        if (o) note("Boing! " + a.nick, cv.width ? (o.dx - b.cx) * b.k + b.w / 2 : 0, b.h / 2 - (o.dy - b.cy) * b.k - 30);
+        return;
+      }
+      var spot = freeSpot(a.wx, a.wy);
+      b.hold[a.pid] = { x: spot.x, y: spot.y, until: Date.now() + 4000 };
+      if (o) { o.dx = spot.x; o.dy = spot.y; }
+      H.call("/game/move", { code: H.poll.code, pid: a.pid, x: spot.x, y: spot.y });
+      var pt = { x: b.w / 2 + (spot.x - b.cx) * b.k, y: b.h / 2 - (spot.y - b.cy) * b.k - 30 };
+      note("Moved " + a.nick, pt.x, pt.y);
+    }
+    ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, up); });
+    cv.addEventListener("pointerleave", function () { cv.classList.remove("pr-over"); });
+    cv.addEventListener("wheel", function (e) { e.preventDefault(); var p = at(e); b.zoom(Math.pow(1.0018, -e.deltaY * (e.deltaMode ? 30 : 1)), p.x, p.y); }, { passive: false });
+    cv.addEventListener("dblclick", function (e) { var p = at(e); if (!hit(p)) b.zoom(2, p.x, p.y); });
+    // Keys while the board is showing: + and - zoom, 0 shows the whole map, Esc leaves full screen
+    function onKey(e) {
+      if (typing(e) || !cv.isConnected) return;
+      if (e.key === "+" || e.key === "=") b.zoom(1.4);
+      else if (e.key === "-" || e.key === "_") b.zoom(1 / 1.4);
+      else if (e.key === "0") b.whole();
+      else if (e.key === "Escape" && hostFull && b.opt.H) setFull(b.opt.H, false);
+    }
+    document.addEventListener("keydown", onKey);
+    b.raf = requestAnimationFrame(loop);
+    return b;
+  }
+  // The buttons that go on the board: zoom out, zoom in, whole map (and full screen for the live board)
+  function zoomHTML(full) {
+    return '<div class="pr-zoom" role="group" aria-label="Map view"><button type="button" class="gbtn g-ghost g-small" data-z="out" aria-label="Zoom out">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>' +
+      '<button type="button" class="gbtn g-ghost g-small" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>' +
+      '<button type="button" class="gbtn g-ghost g-small" data-z="all">Whole map</button>' +
+      (full ? '<button type="button" class="gbtn g-small" data-z="full" id="pr-full"></button>' : "") + "</div>";
+  }
+  function wireZoom(root, b, H) {
+    root.querySelectorAll(".pr-zoom [data-z]").forEach(function (btn) {
+      btn.onclick = function () {
+        var z = btn.getAttribute("data-z");
+        if (z === "in") b.zoom(1.5); else if (z === "out") b.zoom(1 / 1.5); else if (z === "all") b.whole(); else setFull(H, !hostFull);
+      };
+    });
+    fullLabel(H);
+  }
+  function fullLabel(H) {
+    var fb = H.root.querySelector("#pr-full");
+    if (fb) fb.innerHTML = hostFull ? "Exit full screen" : H.ICO.full + "Full screen";
+  }
+  // Full screen: the board fills the screen, with the score, clock, numbers and players down the side
+  function setFull(H, on) {
+    hostFull = !!on;
+    var ph = H.root.querySelector(".pr-host");
+    if (ph) ph.classList.toggle("pr-full", hostFull);
+    document.documentElement.classList.toggle("pr-noscroll", hostFull);
+    try {
+      if (hostFull && !document.fullscreenElement && H.root.requestFullscreen) H.root.requestFullscreen().catch(function () {});
+      else if (!hostFull && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    } catch (e) {}
+    fullLabel(H);
+  }
+  document.addEventListener("fullscreenchange", function () {
+    // Esc in the browser's own full screen leaves our full screen view too
+    if (!document.fullscreenElement && hostFull && B && B.opt.H) { hostFull = false; var ph = B.opt.H.root.querySelector(".pr-host"); if (ph) ph.classList.remove("pr-full"); document.documentElement.classList.remove("pr-noscroll"); fullLabel(B.opt.H); }
+  });
   function playersHTML(s, H) {
     var list = s.top || [], pair = pairOf(s);
     if (!list.length) return '<div class="gcard"><p class="gm">No one is playing yet.</p></div>';
@@ -654,24 +835,29 @@
   }
   function host(s, H) {
     if (s.phase === "done") return hostDone(s, H);
-    if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
+    if (s.joined && view === "play") { if (hostFull) setFull(H, false); hostKey = ""; clearInterval(clock); return student(s, H); }
     if (C) stop();
     H.poll.every = POLL_MS;
     var pair = pairOf(s), board = H.root.querySelector("#pr-board");
     // The page is built once; after that only the map, score, numbers and list change, so the buttons,
     // the shake and the "Boing!" notes aren't wiped by every update
-    if (!board || hostKey === "") {
-      H.draw(H.hostTop(s) + '<div class="pr-host"><div class="spread"><p class="g-big">Answer to earn energy. Paint the map!</p><p class="joincode tabnum" id="tleft" aria-label="Time left"></p></div>' +
-        '<div id="pr-hscore"></div><div class="pr-boardwrap"><canvas id="pr-board" class="pr-board" role="img" aria-label="The whole map, with everyone on it. Click a player to bounce them."></canvas></div>' +
-        '<div class="pr-hcols"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div id="pr-stats"></div>' +
+    if (!board || hostKey === "" || !B || B.cv !== board) {
+      H.draw(H.hostTop(s) + '<div class="pr-host' + (hostFull ? " pr-full" : "") + '"><div class="spread pr-head"><p class="g-big">Answer to earn energy. Paint the map!</p><p class="joincode tabnum" id="tleft" aria-label="Time left"></p></div>' +
+        '<div id="pr-hscore"></div><div class="pr-boardwrap"><canvas id="pr-board" class="pr-board" role="img" aria-label="The whole map, with everyone on it. Scroll or pinch to zoom, drag to move around. Click a player to bounce them, or drag them to move them."></canvas>' +
+        zoomHTML(true) + "</div>" +
+        '<div class="pr-hcols"><div class="pr-side"><div id="pr-stats"></div>' +
         '<div class="gcard"><p class="g-lbl">Teacher powers</p><div class="g-row"><button type="button" class="gbtn" id="pr-quake">Earthquake</button></div>' +
-        '<p class="gm g-small" style="margin-top:8px">Earthquake shakes everyone\'s screen and knocks them off the ledge they\'re on. Click a player on the map to bounce them in a random direction.</p></div>' +
+        '<p class="gm g-small" style="margin-top:8px">Earthquake shakes everyone\'s screen and knocks them off the ledge they\'re on. Click a player on the map to bounce them, or drag them somewhere new. Scroll or pinch to zoom, drag the map to look around.</p></div>' +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
         (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my game</button>' : "") + "</div></div>" +
         '<div id="pr-plist"></div></div></div>');
       board = H.root.querySelector("#pr-board");
+      if (B) B.stop();
+      B = makeBoard(board, { players: true, H: H });
+      wireZoom(H.root, B, H);
+      if (hostFull) document.documentElement.classList.add("pr-noscroll");
       var mb = H.root.querySelector("#c-me");
-      if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
+      if (mb) mb.onclick = function () { if (hostFull) setFull(H, false); view = "play"; hostKey = ""; H.refresh(); };
       var qb = H.root.querySelector("#pr-quake");
       if (Date.now() < quakeReady) { qb.disabled = true; setTimeout(function () { qb.disabled = false; }, quakeReady - Date.now()); }
       qb.onclick = function () {
@@ -680,15 +866,6 @@
         board.classList.remove("pr-shake"); void board.offsetWidth; board.classList.add("pr-shake");
         if (window.MBZFX) MBZFX.cracks(board);
         setTimeout(function () { qb.disabled = false; }, 5000);
-      };
-      board.onclick = function (e) {
-        var r = board.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, best = null, bd = 34;
-        (board.spots || []).forEach(function (sp) { var d = Math.hypot(sp.x - mx, sp.y - my); if (d < bd) { bd = d; best = sp; } });
-        if (!best) return;
-        H.call("/game/bounce", { code: H.poll.code, pid: best.pid });
-        var n = document.createElement("span"); n.className = "pr-boing"; n.textContent = "Boing! " + best.nick;
-        n.style.left = best.x + "px"; n.style.top = best.y + "px"; board.parentNode.appendChild(n);
-        setTimeout(function () { n.remove(); }, 1400);
       };
       var end = H.root.querySelector("#end");
       end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
@@ -701,30 +878,34 @@
       H.root.querySelector("#pr-stats").innerHTML = '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
         '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + ts[0] + " v " + ts[1] + '</div><div class="gm">' + H.esc(pair[0].name) + " v " + H.esc(pair[1].name) + "</div></div></div>";
       H.root.querySelector("#pr-plist").innerHTML = playersHTML(s, H);
-      var hs = H.root.querySelector("#pr-hscore"), hn = boardMap(board, s);
+      B.set(s);
+      var hs = H.root.querySelector("#pr-hscore"), hn = scoreOf(B.own);
       hs.innerHTML = scoreBar(hn, pair, true); lead(hs, hn, pair, hostLead);
     }
     clearInterval(clock);
     clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
   }
   function hostDone(s, H) {
+    if (hostFull) setFull(H, false);
     stop(); H.poll.every = POLL_NORMAL; clearInterval(clock); hostKey = ""; view = "play";
     H.put("mbz-hosting", null); H.stopPolling();
     var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + t.painted + " squares · " + t.right + " of " + t.n + " right</span></li>"; };
     var show = s.settings.board ? (s.top || []).slice(0, 3) : [];
     var w = winnerLine(s);
     H.draw(H.hostTop(s) + '<div class="pr-host"><h2 class="g-big">Time\'s up! ' + H.esc(w.text) + "</h2>" + scoreBar(w.n, w.pair, true) +
-      '<canvas id="pr-board" class="pr-board" role="img" aria-label="The final map"></canvas>' +
-      '<div class="pr-hcols"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
+      '<div class="pr-boardwrap"><canvas id="pr-board" class="pr-board pr-final" role="img" aria-label="The final map. Scroll or pinch to zoom, drag to move around."></canvas>' + zoomHTML(false) + "</div>" +
+      '<div class="pr-hcols"><div class="pr-side">' +
       (show.length ? '<div class="gcard"><p class="g-lbl">Top painters</p><ol class="g-top">' + show.map(row).join("") + "</ol></div>" : "") +
       '<details class="gcard"><summary>Every player (for you only)</summary><ol class="g-top" style="margin-top:8px">' + (s.top || []).map(row).join("") + "</ol></details>" +
       '<div class="g-row"><button type="button" class="gbtn" id="again">Play again</button><button type="button" class="gbtn g-ghost" id="new">Change topics</button></div></div>' +
       '<div>' + H.resultsCard(s.perQ) + "</div></div></div>");
-    boardMap(H.root.querySelector("#pr-board"), s);
+    if (B) B.stop();
+    B = makeBoard(H.root.querySelector("#pr-board"), { players: false, H: H });
+    B.set(s); wireZoom(H.root, B, H);
     H.root.querySelector("#again").onclick = function () { H.again(); };
     H.root.querySelector("#new").onclick = function () { H.back(); };
   }
 
-  window.MBZ_PAINT = { student: student, host: host, art: art, MAP: MAP, PAIRS: PAIRS, peek: function () { return C; },
-                       reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; hostLead = {}; } };
+  window.MBZ_PAINT = { student: student, host: host, art: art, MAP: MAP, PAIRS: PAIRS, peek: function () { return C; }, board: function () { return B; },
+                       reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; hostLead = {}; if (B) { B.stop(); B = null; } hostFull = false; document.documentElement.classList.remove("pr-noscroll"); } };
 })();
