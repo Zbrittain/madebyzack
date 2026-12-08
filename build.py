@@ -1257,7 +1257,7 @@ def build_code():
     """The code editor at /code/ (assets/code.js + code.css): Python (Skulpt, assets/vendor/skulpt, loaded only when
     Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
     (POST /code). /code/#python and /code/#html open one editor straight away."""
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box"]}
     head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
     doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
              f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
