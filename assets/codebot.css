@@ -107,3 +107,7 @@ a.cb-lv:hover{border-color:var(--accent)}
 @media (max-width:860px){.cbm{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cbm-you{animation:none}}
 .cb a.gbtn{text-decoration:none}
+.cbm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cbm-head h1{font-size:2rem}
+.cbm-ch{font:700 12px var(--f-body);text-anchor:middle;letter-spacing:.02em}
+.cb-foot{font-size:.9rem}
