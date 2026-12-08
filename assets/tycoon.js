@@ -15,7 +15,20 @@
       '<text x="168" y="44" font-family="Lexend, sans-serif" font-weight="700" font-size="22" fill="#ffd166">+5</text></svg>';
   }
   function fmt(n) { n = Math.round(n || 0); return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "m" : n.toLocaleString("en-GB"); }
-  var clock = null, lastKey = "", busy = false, prevBytes = {};
+  var clock = null, lastKey = "", busy = false, prevBytes = {}, was = null;
+  var FX = function () { return window.MBZFX; };
+  // Your server room: a rack for each upgrade you've bought (up to 6). Lights blink faster with
+  // better servers, fans spin faster with a bigger multiplier, a shield light shows backups.
+  function rackHTML(me, fresh) {
+    var lv = me.lv || [0, 0, 0], n = Math.min(6, 1 + lv[0] + lv[1] + lv[2]), blink = Math.max(0.7, 1.6 - lv[0] * 0.2), fan = Math.max(0.25, 1.4 - lv[1] * 0.3);
+    var racks = "";
+    for (var i = 0; i < n; i++) racks += '<div class="t-rk' + (fresh && i === n - 1 ? " fx-new" : "") + '" style="--blink:' + blink + "s;--fan:" + fan + 's">' +
+      '<i class="t-led" style="animation-delay:-' + (i * 0.37 % 1).toFixed(2) + 's"></i><i class="t-led t-led2" style="animation-delay:-' + (i * 0.61 % 1).toFixed(2) + 's"></i>' +
+      '<span class="t-slot"></span><svg class="t-fan" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+      '<path d="M10 10C10 6 12 4 14 4M10 10c4 0 6 2 6 4M10 10c0 4-2 6-4 6M10 10c-4 0-6-2-6-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' +
+      (lv[2] ? '<i class="t-sh" title="Backups on"></i>' : "") + "</div>";
+    return '<div class="t-room" aria-hidden="true">' + racks + "</div>";
+  }
   function tick(H, fn) { clearInterval(clock); clock = setInterval(fn, 250); }
   function left(s) { return Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000); }
 
@@ -47,12 +60,20 @@
       '<div class="t-grid"><div class="t-q"><p class="g-big">' + H.esc(s.q.q) + "</p>" +
       '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
       H.answersHTML(s.q, { buttons: true }) + '<div id="tfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Three right in a row earns double.</p></div>' +
-      '<div class="t-shop"><p class="g-lbl">Upgrades</p>' + shopHTML(s, H) + "</div></div>");
+      '<div class="t-shop">' + rackHTML(me, was && was.racks != null && Math.min(6, 1 + me.lv[0] + me.lv[1] + me.lv[2]) > was.racks) + '<p class="g-lbl">Upgrades</p>' + shopHTML(s, H) + "</div></div>");
+    // Bytes count up to the new total; upgrades you can now afford light up once
+    var tb = H.root.querySelector(".t-bytes"), tn = tb && tb.lastChild;
+    if (FX() && was && was.bytes !== me.bytes && tn && tn.nodeType === 3) FX().countTo(tn, was.bytes, me.bytes, 650, function (v) { return fmt(v) + " bytes"; });
+    H.root.querySelectorAll(".t-buy").forEach(function (b) { var k = b.getAttribute("data-k"); if (FX() && was && !b.disabled && was.can[k] === false) FX().bump(b.closest(".t-item"), "fx-afford", 1400); });
+    var can = {}; H.root.querySelectorAll(".t-buy").forEach(function (b) { can[b.getAttribute("data-k")] = !b.disabled; });
+    was = { bytes: me.bytes, racks: Math.min(6, 1 + me.lv[0] + me.lv[1] + me.lv[2]), can: can };
     tick(H, function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)) + " left"; });
     H.root.querySelector("#say").onclick = function () { H.speak(s.q); };
     H.root.querySelectorAll(".t-buy").forEach(function (b) { b.onclick = function () {
       if (busy) return; busy = true; b.disabled = true;
-      H.call("/game/buy", { code: H.poll.code, n: s.n, item: +b.getAttribute("data-k") }).then(function () { busy = false; lastKey = ""; H.refresh(); })
+      H.call("/game/buy", { code: H.poll.code, n: s.n, item: +b.getAttribute("data-k") }).then(function (r) {
+        if (FX() && (!r || r._status === 200)) { FX().stamp("Ka-ching!", b, "mf-gold mf-small", 1100); FX().sparkle(b, 10); }
+        busy = false; lastKey = ""; H.refresh(); })
         .catch(function () { busy = false; });
     }; });
     H.root.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () {
@@ -63,6 +84,11 @@
         var q = H.root.querySelector(".t-q .ans");
         q.outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
         var fb = H.root.querySelector("#tfb");
+        if (FX() && r.right) {   // a stream of 1s and 0s pours into your bytes
+          var src = H.root.querySelector(".t-q .ans .g-picked");
+          FX().fly(src, H.root.querySelector(".t-bytes"), function () { return '<span class="mf-bits">' + (Math.random() < 0.5 ? "1" : "0") + "</span>"; }, { n: r.power ? 12 : 7, ms: 650, spread: 70, stagger: 45 });
+          FX().bump(H.root.querySelector(".t-room"), "fx-surge", 900);
+        }
         fb.innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
           (r.right ? (r.power ? "Three in a row! Double: +" : "Right! +") + fmt(r.bytes) + " bytes" : "Not this time." + (r.bytes ? " " + fmt(r.bytes) + " bytes" : "")) + "</b>" +
           (r.right ? "" : H.esc(r.why) + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
@@ -73,7 +99,7 @@
     }; });
   }
   function studentDone(s, H) {
-    clearInterval(clock); lastKey = "";
+    clearInterval(clock); lastKey = ""; was = null;
     H.put("mbz-game", null); H.stopPolling();
     var me = s.me || {};
     try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: me.right || 0, total: me.n || 0, win: false, practice: false } })); } catch (e) {}

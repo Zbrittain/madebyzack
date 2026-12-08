@@ -10,7 +10,9 @@
   ];
   var COIN = '<svg class="b-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd166" stroke="#c9971c" stroke-width="2"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4" stroke="#8a6212" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
   function art(H) { return H && H.bug ? H.bug() : '<svg class="g-pencil" viewBox="0 0 24 24" aria-hidden="true"></svg>'; }
-  var clock = null, lastKey = "", busy = false, prev = {}, hostKey = "";
+  var clock = null, lastKey = "", busy = false, prev = {}, hostKey = "", wasFrozen = false, wasCoins = null;
+  var FX = function () { return window.MBZFX; };
+  var BOLT = '<svg viewBox="0 0 24 24" fill="#ffd166" stroke="#8a6212" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
   function tick(fn) { clearInterval(clock); clock = setInterval(fn, 250); }
   function left(s) { return Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000); }
   function clientNow(s) { return Date.now() + (s.offset || 0); }
@@ -46,6 +48,9 @@
     var key = [s.n, me.coins, me.rival, me.rivalSafe, frozen].join("|");
     if (busy || key === lastKey) return;
     lastKey = key;
+    // Frozen: ice creeps in from the edges; thawed: it cracks and falls away
+    if (FX() && frozen !== wasFrozen) { if (frozen) setTimeout(function () { FX().frost(true, H.root.querySelector(".b-ice")); }, 30); else FX().frost(false); }
+    wasFrozen = !!frozen;
     var main = frozen
       ? '<div class="b-ice" role="status"><svg ' + S + ' class="b-flake">' + ICONS[2].slice(ICONS[2].indexOf(">") + 1) +
         '<p class="g-big">Frozen!</p><p>' + (me.frozenBy ? H.esc(me.frozenBy) + " froze you. " : "") + 'You can answer again in <b id="thaw" class="tabnum"></b>.</p>' +
@@ -58,6 +63,9 @@
       '<span class="pill tabnum" id="tleft"></span></div>' +
       '<div class="t-grid"><div class="t-q">' + main + "</div>" +
       '<div class="t-shop"><p class="g-lbl">Power-ups</p>' + powersHTML(s, H) + "</div></div>");
+    var cc = H.root.querySelector(".b-coins");
+    if (FX() && cc && wasCoins != null && me.coins !== wasCoins) { var tn = cc.lastChild; if (tn && tn.nodeType === 3) FX().countTo(tn, wasCoins, me.coins || 0, 600); }
+    wasCoins = me.coins || 0;
     tick(function () {
       var t = H.root.querySelector("#tleft"), last = H.poll.last || s;
       if (t) t.textContent = H.mmss(left(last)) + " left";
@@ -69,7 +77,10 @@
       if (busy) return; busy = true; b.disabled = true;
       H.call("/game/buy", { code: H.poll.code, n: s.n, item: +b.getAttribute("data-k") }).then(function (r) {
         busy = false; lastKey = "";
-        if (r.froze) { var fb = H.root.querySelector("#tfb"); if (fb) fb.innerHTML = '<div class="g-fb g-ok" role="status"><b>You froze ' + H.esc(r.froze) + "!</b></div>"; setTimeout(H.refresh, 900); }
+        var row = b.closest(".b-pow");
+        if (FX() && r._status === 200) { FX().bump(row, "fx-pop", 600); FX().sparkle(b, 8); }
+        if (FX() && r.froze) FX().fly(b, { x: innerWidth + 60, y: FX().at(b).y - 80 }, '<span class="mf-flake">' + ICONS[2] + "</span>", { n: 3, ms: 800, lift: 60 });
+        if (r.froze) { var fb = H.root.querySelector("#tfb"); if (fb) fb.innerHTML = '<div class="g-fb g-ok fx-nostreak" role="status"><b>You froze ' + H.esc(r.froze) + "!</b></div>"; setTimeout(H.refresh, 900); }
         else H.refresh();
       }).catch(function () { busy = false; });
     }; });
@@ -79,7 +90,13 @@
       H.call("/game/answer", { code: H.poll.code, n: s.n, choice: i }).then(function (r) {
         if (r._status !== 200) { busy = false; lastKey = ""; H.refresh(); return; }
         H.root.querySelector(".t-q .ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
-        var fb = H.root.querySelector("#tfb");
+        var fb = H.root.querySelector("#tfb"), pick = H.root.querySelector(".t-q .ans .g-picked");
+        if (FX() && r.right) {
+          // The bug gets squashed on your answer, then the coins jump out and fly into your coins
+          FX().squash(pick, H.bug("")).then(function () {});
+          setTimeout(function () { FX().fly(pick, H.root.querySelector(".b-coins"), '<span class="mf-coin">' + COIN + "</span>", { n: Math.min(8, Math.max(3, Math.round((r.coins || 10) / 5))), stagger: 60 }); }, 350);
+          if (r.doubled) FX().fly(pick, H.root.querySelector(".b-coins"), '<span class="mf-bolt">' + BOLT + "</span>", { n: 2, ms: 600 });
+        } else if (FX() && r.shielded) FX().ring(fb, "#7fb2ff", 120);
         fb.innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
           (r.right ? "Squashed! +" + r.coins + " coins" + (r.streak ? " (3 in a row bonus)" : "") + (r.doubled ? " (double zap)" : "")
                    : r.shielded ? "Not this time, but your shield saved your streak." : "Not this time. The bug got away.") + "</b>" +
@@ -92,6 +109,7 @@
   }
   function studentDone(s, H) {
     clearInterval(clock); lastKey = "";
+    if (FX()) FX().frost(false); wasFrozen = false; wasCoins = null;
     H.put("mbz-game", null); H.stopPolling();
     var me = s.me || {};
     try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: me.right || 0, total: me.n || 0, win: false, practice: false } })); } catch (e) {}
@@ -154,5 +172,5 @@
     H.root.querySelector("#new").onclick = function () { H.back(); };
   }
 
-  window.MBZ_BOUNTY = { student: student, host: host, art: function () { return ""; }, reset: function () { clearInterval(clock); lastKey = ""; hostKey = ""; busy = false; prev = {}; } };
+  window.MBZ_BOUNTY = { student: student, host: host, art: function () { return ""; }, reset: function () { clearInterval(clock); lastKey = ""; hostKey = ""; busy = false; prev = {}; wasFrozen = false; wasCoins = null; if (FX()) FX().frost(false); } };
 })();

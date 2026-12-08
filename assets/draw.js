@@ -144,10 +144,11 @@
   function splashHTML(s, H) {
     var who = s.drawer || {};
     return '<div class="g-splash" id="dsplash" role="status"><div class="g-splash-in">' + (s.amDrawer
-      ? art() + '<p class="g-big">Your turn to draw!</p><p class="gm">Hold the button to see your word. Don\'t let anyone else see it.</p>'
+      ? '<div class="g-splash-face fx-drawer">' + H.face(s.me || {}) + PENCIL + '</div><p class="g-big">Your turn to draw!</p><p class="gm">Hold the button to see your word. Don\'t let anyone else see it.</p>'
       : '<div class="g-splash-face">' + H.face(who) + '</div><p class="g-big">You\'re guessing</p><p class="gm">' + H.esc(who.nick || "Someone") + " is drawing. Type what you think it is.</p>") +
       "</div></div>";
   }
+  var PENCIL = '<svg class="fx-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#ffd166" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#3a2a00"/><path d="M15 5.6l3.4 3.4" stroke="#3a2a00" stroke-width="1.4"/></svg>';
   var SPLASH_MS = 3000;   // the card shows for the first 3 of the 5 seconds before drawing starts
   function splashTick(s, H) {
     var sp = H.root.querySelector("#dsplash"); if (!sp || !s) return;
@@ -369,12 +370,24 @@
     var g = H.root.querySelector("#dgot"); if (!g) return;
     var html = (s.gotIt || []).length ? gotList(H, s) : '<li class="gm g-small">Nobody yet.</li>';
     html = '<li class="g-lbl" aria-hidden="true">Got it: ' + (s.gotIt || []).length + " of " + (s.guessers || 0) + "</li>" + html;
-    if (g.getAttribute("data-h") !== html) { g.innerHTML = html; g.setAttribute("data-h", html); }
+    if (g.getAttribute("data-h") !== html) {
+      g.innerHTML = html; g.setAttribute("data-h", html);
+      // Names that have just got it fly up into the list with a sparkle
+      var round = s.qi + "", seen = cur.gotSeen && cur.gotSeen.r === round ? cur.gotSeen : (cur.gotSeen = { r: round, n: {}, first: true });
+      [].forEach.call(g.querySelectorAll("li"), function (li) {
+        var nm = li.querySelector(".g-who"); if (!nm) return;
+        var k = nm.textContent;
+        if (!seen.n[k] && !seen.first && window.MBZFX) { li.classList.add("fx-gotin"); MBZFX.sparkle(li, 8); }
+        seen.n[k] = 1;
+      });
+      seen.first = false;
+    }
   }
   function revealHTML(s, H) {
     var me = s.me;
     var idle = s.idle ? '<p class="g-big">' + (s.amDrawer ? "You didn't start in time, so your turn was skipped." : H.esc((s.drawer && s.drawer.nick) || "The drawer") + " didn't start in time. Next drawer!") + "</p>" : "";
-    return idle + '<p class="g-lbl">' + (s.skipped || s.idle ? "Skipped. The word was" : "The word was") + '</p><p class="g-bigword">' + H.esc(s.word) + "</p>" +
+    return idle + '<p class="g-lbl">' + (s.skipped || s.idle ? "Skipped. The word was" : "The word was") + '</p><p class="g-bigword fx-tiles" aria-label="' + H.esc(s.word) + '">' + String(s.word || "").split("").map(function (ch, i) {
+      return ch === " " ? '<span class="fx-sp"> </span>' : '<span class="fx-tile" aria-hidden="true" style="animation-delay:' + (0.15 + i * 0.09).toFixed(2) + 's">' + H.esc(ch) + "</span>"; }).join("") + "</p>" +
       '<p>' + H.esc(s.why || "") + '</p><p class="gm g-small">' + wordLink(H, s.t) + "</p>" +
       (me && me.place && !s.isHost ? '<p class="g-place">You\'re <b>' + ordinal(me.place) + "</b> of " + me.of + " with <b>" + me.points + "</b> points</p>" : "");
   }

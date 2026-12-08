@@ -1,167 +1,386 @@
 {
- "setup": "Short web page skill cards. Type your code right here on the page: it saves by itself in this browser, and you can download it.",
+ "setup": "Short web page skill cards. You type your page in Notepad and look at it in a web browser.",
  "help": [
   [
-   "My page has gone blank",
-   "You may have deleted a < or >. Press Ctrl and Z to undo, or press Start again to get the starting code back."
+   "Where are the < and > keys?",
+   "Hold Shift and press the comma key for <. Hold Shift and press the full stop key for >. They are next to M."
   ],
   [
-   "Where does my work save?",
-   "It saves by itself on this computer, in this browser. To keep it for sure, press Download my page at the end."
+   "Where is the / key?",
+   "Next to the right Shift key, at the bottom right of the letters. You don't need Shift for it."
   ],
   [
-   "What are the < and > keys?",
-   "They are next to M on the keyboard. Hold Shift and press the key with < or >."
+   "My page shows the tags as words",
+   "Check every tag has a < at the start and a > at the end."
   ],
   [
-   "The words show on my page with the tags",
-   "Check every tag has both < and >, and the closing tag has a / like </h1>."
+   "My page didn't change",
+   "Save in Notepad (Ctrl and S), then press F5 in the browser."
+  ],
+  [
+   "My file opens in Notepad, not the browser",
+   "It saved as a .txt file. Save again: pick All files in 'Save as type' and end the name with .html."
+  ],
+  [
+   "I deleted something by mistake",
+   "Press Ctrl and Z to undo."
   ]
  ],
  "lessons": [
   {
-   "title": "Headings and paragraphs",
-   "aim": "Make a page with a heading and some text.",
-   "start": "<h1>Hello</h1>\n",
+   "title": "Your first web page",
+   "aim": "Make a web page with a heading and a sentence.",
    "steps": [
     {
-     "h": "Meet the editor",
-     "do": "Look at the two boxes. Type in the left one.",
-     "t": "The right box shows your web page. It changes as you type.",
-     "editor": true,
+     "h": "Open Notepad",
+     "do": "Press the Windows key. Type Notepad. Press Enter.",
+     "t": "A blank white window opens. You type your web page here.",
+     "kb": [
+      "win",
+      "enter"
+     ],
+     "kbcap": "The Windows key is between Ctrl and Alt",
      "stuck": [
       [
-       "I can't type in it",
-       "Click inside the left box first."
+       "Notepad isn't there",
+       "Ask your teacher which program to use. Notepad++ or VS Code work the same way."
       ]
      ]
     },
     {
-     "h": "Change the heading",
-     "do": "Change Hello to a title for your page, like My favourite games.",
-     "t": "Only change the words between <h1> and </h1>.",
-     "editor": true,
+     "h": "How a tag works",
+     "do": "Every tag starts with < and ends with >.",
+     "t": "Most tags come in pairs. The second one has a / in it. It closes the tag.",
+     "look": "tag",
+     "stuck": []
+    },
+    {
+     "h": "Type <",
+     "do": "Hold Shift. Press the comma key.",
+     "t": "The comma key is next to M.",
+     "kb": [
+      "shift",
+      "comma"
+     ],
+     "kbcap": "Shift + , makes <",
      "stuck": [
       [
-       "The heading vanished",
-       "You may have deleted part of a tag. Press Ctrl and Z."
+       "I got a comma, not <",
+       "Hold Shift down first, then press the key, then let go."
       ]
      ]
     },
     {
-     "h": "Add a paragraph",
-     "do": "On a new line, type this.",
-     "code": "<p>I like playing football and Minecraft.</p>",
+     "h": "Type h1 and >",
+     "do": "Type h1. Then hold Shift and press the full stop key.",
+     "t": "h1 means the biggest heading.",
+     "kb": [
+      "shift",
+      "period",
+      "h",
+      "1"
+     ],
+     "kbcap": "Shift + . makes >",
+     "stuck": [
+      [
+       "Is it h1 or hl?",
+       "It's h and the number 1, from the top row of the keyboard."
+      ]
+     ]
+    },
+    {
+     "h": "Type your heading",
+     "do": "Type a title for your page.",
+     "t": "For example: My favourite games",
+     "stuck": []
+    },
+    {
+     "h": "Close the tag",
+     "do": "Type < / h1 >",
+     "t": "The / key is next to the right Shift. You don't need Shift for it.",
+     "code": "<h1>My favourite games</h1>",
+     "kb": [
+      "slash"
+     ],
+     "kbcap": "/ is next to the right Shift",
+     "stuck": [
+      [
+       "I typed \\ instead",
+       "That's the wrong slash. Use the / key at the bottom right, next to the right Shift."
+      ]
+     ]
+    },
+    {
+     "h": "Add a sentence",
+     "do": "Press Enter. Then type this.",
      "t": "p means paragraph. Write your own sentence between the tags.",
-     "editor": true,
+     "code": "<p>I like playing Minecraft.</p>",
+     "kb": [
+      "enter"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Save as a web page",
+     "do": "Click File, then Save as.",
+     "t": "Name it mypage.html. Change 'Save as type' to All files. Click Save.",
      "stuck": [
       [
-       "It's all on one line with the heading",
-       "Press Enter after </h1> to start a new line."
+       "I can't see 'Save as type'",
+       "It's under the name box at the bottom of the save window."
+      ],
+      [
+       "Which folder?",
+       "Your teacher will tell you. Remember where you saved it!"
       ]
      ]
     },
     {
-     "h": "Add a smaller heading",
-     "do": "Type an h2 heading, then another paragraph under it.",
-     "code": "<h2>My best game</h2>\n<p>My best game is ...</p>",
-     "t": "h2 is smaller than h1. Use it for each part of your page.",
-     "editor": true,
+     "h": "Open your page",
+     "do": "Find mypage.html in your folder. Double-click it.",
+     "t": "It opens in a web browser. That's your web page!",
+     "mouse": "left",
      "stuck": [
       [
-       "It's not smaller",
-       "Check you typed h2 in both tags, not h1."
+       "It opened in Notepad",
+       "It saved as a text file. Go back to the Save as step."
       ]
      ]
     },
     {
-     "h": "Save it",
-     "do": "Press Download my page.",
-     "t": "It saves a file called my-page.html. Double-click it to open it in a browser.",
-     "editor": true,
-     "download": true,
+     "h": "Change it and look again",
+     "do": "Change some words in Notepad. Press Ctrl and S. Then click the browser and press F5.",
+     "t": "F5 reloads the page so you see your change.",
+     "keys": [
+      "Ctrl",
+      "S"
+     ],
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "kbcap": "Ctrl + S saves",
      "stuck": [
       [
-       "Where did it go?",
-       "Look in your Downloads folder."
+       "F5 does nothing",
+       "Click on the browser first. On some laptops hold Fn and press F5."
       ]
      ]
     }
    ],
-   "done": "You made a web page with headings and paragraphs."
+   "done": "You made a web page with a heading and a sentence, and opened it in a browser."
   },
   {
    "title": "Lists and links",
-   "aim": "Add a list and a link to another website.",
-   "start": "<h1>My favourite games</h1>\n",
+   "aim": "Add a list of things and a link to another website.",
    "steps": [
     {
-     "h": "Start a list",
-     "do": "Under your heading, type this.",
-     "code": "<ul>\n  <li>Minecraft</li>\n  <li>Rocket League</li>\n</ul>",
-     "t": "ul means a list with dots. Each li is one item.",
-     "editor": true,
-     "stuck": [
-      [
-       "The dots don't show",
-       "Check the li tags are inside the ul tags."
-      ]
-     ]
-    },
-    {
-     "h": "Add more items",
-     "do": "Add two more li lines inside the list.",
-     "t": "Put each one on its own line, before </ul>.",
-     "editor": true,
+     "h": "Open your page in Notepad",
+     "do": "Right-click mypage.html. Click Open with, then Notepad.",
+     "t": "Have the browser open too, so you can check.",
+     "mouse": "right",
      "stuck": []
     },
     {
-     "h": "Make a numbered list",
+     "h": "Start a list",
+     "do": "Under your sentence, type <ul>",
+     "t": "ul means a list with dots. < is Shift and comma. > is Shift and full stop.",
+     "kb": [
+      "shift",
+      "comma"
+     ],
+     "code": "<ul>",
+     "stuck": []
+    },
+    {
+     "h": "Add the list items",
+     "do": "Type each thing between <li> and </li>, one per line.",
+     "t": "li means list item.",
+     "code": "<ul>\n<li>Minecraft</li>\n<li>Rocket League</li>\n<li>FIFA</li>\n</ul>",
+     "stuck": [
+      [
+       "The dots don't show",
+       "Check the li lines are between <ul> and </ul>."
+      ]
+     ]
+    },
+    {
+     "h": "Save and look",
+     "do": "Press Ctrl and S. Click the browser. Press F5.",
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "keys": [
+      "Ctrl",
+      "S"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Make it a numbered list",
      "do": "Change ul to ol in both tags.",
-     "t": "ol means a numbered list. Change it back if you prefer dots.",
-     "editor": true,
+     "t": "ol means a numbered list.",
+     "code": "<ol>\n<li>Minecraft</li>\n</ol>",
      "stuck": [
       [
-       "Only one tag changed",
-       "Change the opening <ul> and the closing </ul>."
+       "Only one changed",
+       "Change the opening <ol> and the closing </ol>."
       ]
      ]
     },
     {
-     "h": "Add a link",
-     "do": "Under the list, type this.",
+     "h": "Start a link",
+     "do": "Type <a href=\"",
+     "t": "The = key is next to Backspace. The \" is Shift and 2.",
+     "kb": [
+      "equals",
+      "shift",
+      "2"
+     ],
+     "kbcap": "= is next to Backspace. Shift + 2 makes \"",
+     "stuck": []
+    },
+    {
+     "h": "Finish the link",
+     "do": "Type the web address, then the words to click.",
+     "t": "The words between the tags are what people click on.",
      "code": "<a href=\"https://www.bbc.co.uk/bitesize\">BBC Bitesize</a>",
-     "t": "href is where the link goes. The words between the tags are what people click.",
-     "editor": true,
      "stuck": [
       [
-       "The link doesn't open",
-       "Links on this practice page may not open. Download your page and open it to test the link."
+       "The link doesn't work",
+       "Check both \" marks are there and the address is spelled right."
       ]
      ]
     },
     {
-     "h": "Save it",
-     "do": "Press Download my page.",
-     "editor": true,
-     "download": true,
-     "stuck": [
-      [
-       "Where did it go?",
-       "Look in your Downloads folder."
-      ]
-     ]
+     "h": "Save and test",
+     "do": "Save, refresh with F5, then click your link.",
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "stuck": []
     }
    ],
    "done": "Your page has a list and a link."
   },
   {
    "title": "Pictures",
-   "aim": "Add pictures with the img tag."
+   "aim": "Put a picture on your page.",
+   "steps": [
+    {
+     "h": "Save a picture",
+     "do": "Find a picture online. Right-click it. Click Save image as.",
+     "t": "Save it in the SAME folder as mypage.html. Call it cat.jpg (or a name you like).",
+     "mouse": "right",
+     "stuck": [
+      [
+       "Which pictures can I use?",
+       "Use free pictures, for example from pixabay.com, or your own."
+      ]
+     ]
+    },
+    {
+     "h": "Type the image tag",
+     "do": "In Notepad, type this under your heading.",
+     "t": "src is the picture's file name. alt describes it for people who can't see it. img has no closing tag.",
+     "code": "<img src=\"cat.jpg\" alt=\"A cat\">",
+     "kb": [
+      "equals",
+      "shift",
+      "2"
+     ],
+     "kbcap": "Shift + 2 makes \"",
+     "stuck": []
+    },
+    {
+     "h": "Save and look",
+     "do": "Press Ctrl and S. Then F5 in the browser.",
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "stuck": [
+      [
+       "I see a broken picture icon",
+       "The name in src must match the file exactly, including .jpg or .png. And the picture must be in the same folder."
+      ]
+     ]
+    },
+    {
+     "h": "Make it smaller",
+     "do": "Add width=\"300\" inside the tag.",
+     "t": "Bigger numbers make it bigger.",
+     "code": "<img src=\"cat.jpg\" alt=\"A cat\" width=\"300\">",
+     "stuck": []
+    }
+   ],
+   "done": "Your page has a picture."
   },
   {
    "title": "Colours with CSS",
-   "aim": "Change colours and fonts using CSS."
+   "aim": "Change the background and text colours.",
+   "steps": [
+    {
+     "h": "Add a style tag",
+     "do": "At the very top of your file, type <style> and </style> on two lines.",
+     "t": "CSS goes between these tags.",
+     "code": "<style>\n\n</style>",
+     "kb": [
+      "shift",
+      "comma"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Type the curly brackets",
+     "do": "Between them type body, a space, then { and }.",
+     "t": "{ is Shift and the [ key. } is Shift and the ] key. They are next to P.",
+     "kb": [
+      "shift",
+      "lbracket",
+      "rbracket"
+     ],
+     "kbcap": "Shift + [ makes {   Shift + ] makes }",
+     "code": "<style>\nbody { }\n</style>",
+     "stuck": []
+    },
+    {
+     "h": "Add a colour",
+     "do": "Inside the brackets type background-color: lightblue;",
+     "t": "The : is Shift and the ; key. The ; is next to L. Spell color the American way.",
+     "kb": [
+      "shift",
+      "semicolon"
+     ],
+     "kbcap": "Shift + ; makes :",
+     "code": "body { background-color: lightblue; }",
+     "stuck": [
+      [
+       "Nothing changed",
+       "Check the spelling: color, not colour. And end with ;"
+      ]
+     ]
+    },
+    {
+     "h": "Colour the heading",
+     "do": "Add a line for h1.",
+     "t": "Try other colours: red, green, orange, navy, pink.",
+     "code": "<style>\nbody { background-color: lightblue; }\nh1 { color: purple; }\n</style>",
+     "stuck": []
+    },
+    {
+     "h": "Save and look",
+     "do": "Press Ctrl and S. Then F5 in the browser.",
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "Your page has its own colours."
   },
   {
    "title": "Make a table",

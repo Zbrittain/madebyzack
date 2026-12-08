@@ -269,7 +269,33 @@
     if (st) root.appendChild(st);
     if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
     if (you) root.insertBefore(you, root.firstChild);
+    fit(true);
   }
+  // Fit to the screen (Zack, 2026-12-08: "I have to scroll to see them"). While a game is open its box is one
+  // screen tall; if a lobby, menu or results screen is taller than that (small laptop, big text setting),
+  // shrink it to fit instead of scrolling. Screens with a game canvas size themselves, so they're left alone.
+  var fitBusy = false, fitFresh = false;
+  function fit(ev) {
+    // A redraw or a window resize works the size out from scratch; small updates (scores, timers) only shrink more
+    if (ev === true || (ev && ev.type)) fitFresh = true;
+    if (fitBusy) return; fitBusy = true;
+    requestAnimationFrame(function () {
+      fitBusy = false;
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status"); });
+      var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage") || document.fullscreenElement && document.fullscreenElement !== root;
+      var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
+      if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
+      if (off) return;
+      var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      var have = root.clientHeight - pad, need = root.scrollHeight - pad;
+      if (need <= have + 2) return;
+      z = Math.max(0.55, Math.floor(z * have / need * 100) / 100);
+      kids.forEach(function (k) { k.style.zoom = z; });
+    });
+  }
+  if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
+  window.addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", fit);
   function timeLeft(s) {
     if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
     if (!s.settings.timer || s.phase !== "question") return null;
@@ -417,7 +443,7 @@
       if (!me || !me.nick || s.phase === "lobby" || s.practice) { if (el) el.remove(); return; }
       var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>";
       if (!el) { el = document.createElement("p"); el.className = "g-you"; root.insertBefore(el, root.firstChild); }
-      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); }
+      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); if (window.MBZFX) MBZFX.flame(); }
     }
     // Lobby: pick a character. One of each per game; ones other players have are locked.
     var picking = false, pickMsg = "";
@@ -449,6 +475,7 @@
         '<div class="g-crewgrid" role="group" aria-label="Characters">' + grid + "</div>" +
         (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : ""));
       pickTick(s);
+      if (window.MBZFX) MBZFX.picks(root, c.mine, c.taken);
       root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
         var i = +b.getAttribute("data-c");
         if (picking || i === c.mine) return;
@@ -462,12 +489,19 @@
     }
     function refreshLocal() { game.state().then(function (s) { onState(s); }); }
 
-    var lastKey = "", fbShowing = false;
+    var lastKey = "", fbShowing = false, pupilPhase = null;
     function onState(s, prev, err) {
       if (err === "removed_rename" && (myCode || poll.code)) { put("mbz-game", null); nameScreen(myCode || poll.code, errText(err)); return; }
       if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
       theme(s);
       ME = s.me && !s.practice ? s.me.nick : null;
+      var was = pupilPhase; pupilPhase = s.phase;
+      if (window.MBZFX && !s.practice) {
+        MBZFX.role("pupil");
+        if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done") MBZFX.countdown();
+        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, false); }, 60);
+      }
       youBar(s);
       var M = modeOf(s);
       if (s.phase === "lobby" && !s.practice) {
@@ -513,6 +547,7 @@
           '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? (mine.run && mine.run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! You zapped the bug.") : none ? "Out of time." : "Not this time.") + "</b>" +
           esc(s.q.why) + "</div>" +
           (s.practice ? '<div><button class="gbtn" id="nx" type="button">Next question</button></div>' : '<p class="gm">Waiting for the next question.</p>'));
+        if (ok && window.MBZFX) MBZFX.squash(root.querySelector(".ans .g-picked"), bugSVG(""));
         var nx = document.getElementById("nx");
         if (nx) { nx.onclick = function () { game.next().then(refreshLocal); }; nx.focus(); }
       } else if (s.phase === "done") {
@@ -556,6 +591,7 @@
           draw(head + '<p class="g-big">' + esc(s.q.q) + "</p>" + answersHTML(s.q, { right: r.c, picked: i }) +
             '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' + (r.right ? (run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! Zap!") : "Not this time.") + "</b>" +
             (r.right ? "" : esc(r.why)) + "</div>" + (r.right ? "" : '<div><button class="gbtn" id="nx" type="button">Next question</button></div>'));
+          if (r.right && window.MBZFX) MBZFX.squash(root.querySelector(".ans .g-picked"), bugSVG(""));
           function next() {
             fbShowing = false; lastKey = "";
             call("/game/state", { code: poll.code }).then(function (st) { if (st._status === 200) { st.offset = st.now - Date.now(); poll.last = st; onState(st); } });
@@ -1118,7 +1154,14 @@
       // A saved game this browser isn't the host of (e.g. made with an older pass): forget it, back to the game menu
       if (s.amHost === false) { put("mbz-hosting", null); hostPhase = null; stopPolling(); pickScreen(); return; }
       theme(s);
+      var was = hostPhase;
       hostPhase = s.phase;
+      if (window.MBZFX) {
+        MBZFX.role("host");
+        if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done") MBZFX.countdown();
+        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true); }, 60);
+      }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);
       // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
@@ -1177,6 +1220,7 @@
           (canPlay && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
+        if (window.MBZFX) MBZFX.lobby(root);
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
           var p = b.getAttribute("data-pid");
           if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
@@ -1304,7 +1348,7 @@
     setInterval(function () {
       bar.hidden = !poll.code;
       var want = !!poll.code;
-      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); }
+      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); fit(true); }
     }, 500);
   })();
 

@@ -574,6 +574,7 @@
   }
   function resetWorld() {
     world = new CB.World(lv.boards[bi]);
+    var bx = $("cbboard"); if (bx) bx.classList.remove("cb-win");
     root.querySelectorAll("[data-b]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.b === bi)); });
     drawBoard();
     mark(0); $("cbout").hidden = true; $("cboutp").textContent = "";
@@ -597,7 +598,7 @@
         if (c === "G") { cls += " goal"; inner = ART.cpu; }
         if (world.chips[x + "," + y]) inner += '<span class="cb-chip" data-k="' + x + "," + y + '">' + ART.bit + "</span>";
       }
-      h += '<div class="' + cls + '" style="left:' + x * tile + "px;top:" + y * tile + 'px">' + inner + "</div>";
+      h += '<div class="' + cls + '" data-xy="' + x + "," + y + '" style="left:' + x * tile + "px;top:" + y * tile + 'px">' + inner + "</div>";
     }
     h += '<div class="cb-bot" id="cbbot">' + packetSVG() + "</div>";
     box.innerHTML = h;
@@ -619,10 +620,37 @@
     el.style.transform = "translate(" + world.bot.x * tile + "px," + world.bot.y * tile + "px)";
     if (dir) el.dataset.dir = dir;
     if (instant) { void el.offsetWidth; el.style.transition = ""; }
+    else {
+      // Little steps as it goes, and the squares it passes light up like a circuit
+      el.classList.remove("walk"); void el.offsetWidth; el.classList.add("walk");
+      var tl = root.querySelector('.cb-t[data-xy="' + world.bot.x + "," + world.bot.y + '"]');
+      if (tl) { tl.classList.remove("trail"); void tl.offsetWidth; tl.classList.add("trail"); }
+    }
     var onGoal = world.goal && world.bot.x === world.goal.x && world.bot.y === world.goal.y;
     var g = root.querySelector(".cb-t.goal"); if (g) g.classList.toggle("lit", !!onGoal && !world.chipsLeft());
   }
   window.addEventListener("resize", function () { if (lv && world && $("cbboard") && !run) drawBoard(); });
+
+  // A "bonk" spark where the packet hit something
+  var STEP = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  function spark(dir, word) {
+    var box = $("cbboard"), d = STEP[dir] || [0, 0];
+    if (!box || !world || (window.MBZFX && MBZFX.still())) return;
+    var el = document.createElement("span");
+    el.className = "cb-spark"; el.textContent = word === "bonk" ? "Bonk!" : word;
+    el.style.left = (world.bot.x + 0.5 + d[0] * 0.5) * tile + "px"; el.style.top = (world.bot.y + 0.5 + d[1] * 0.5) * tile + "px";
+    box.appendChild(el); setTimeout(function () { el.remove(); }, 900);
+  }
+  // Winning: the CPU lights up and a wave of light runs back across the board from it
+  function lightUp() {
+    var box = $("cbboard"), g = world && world.goal; if (!box || !g) return;
+    box.querySelectorAll(".cb-t").forEach(function (t) {
+      var xy = (t.getAttribute("data-xy") || "0,0").split(","), dist = Math.abs(xy[0] - g.x) + Math.abs(xy[1] - g.y);
+      t.style.animationDelay = (dist * 0.06).toFixed(2) + "s";
+    });
+    box.classList.remove("cb-win"); void box.offsetWidth; box.classList.add("cb-win");
+    if (window.MBZFX) { var gt = box.querySelector(".cb-t.goal"); if (gt) { MBZFX.ring(gt, "#4fd1c0", 90); MBZFX.sparkle(gt, 12); } }
+  }
 
   // ---- running ---------------------------------------------------------------------------------
   var SPEED = { slow: [420, 560], normal: [170, 300], fast: [40, 110] };
@@ -679,7 +707,7 @@
         if (me.stepping) continue;
         me.timer = setTimeout(pump, sp[1]); return;
       }
-      if (ev.k === "bump") { var b = $("cbbot"); if (b) { b.dataset.dir = ev.dir; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); } continue; }
+      if (ev.k === "bump") { var b = $("cbbot"); if (b) { b.dataset.dir = ev.dir; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); spark(ev.dir, "bonk"); } continue; }
       if (ev.k === "print") { $("cbout").hidden = false; $("cboutp").textContent += ev.text + "\n"; $("cboutp").scrollTop = 1e9; continue; }
     }
   }
@@ -693,6 +721,11 @@
     me.over = true;
     if (!res.ok) {
       stopRun();
+      // What went wrong, shown on the packet: a bonk on a firewall, a glitch on malware, a wobble at the edge
+      var bot = $("cbbot"), m = String(res.msg || "");
+      if (bot && /malware/i.test(m)) { bot.classList.remove("glitch"); void bot.offsetWidth; bot.classList.add("glitch"); }
+      else if (bot && /firewall/i.test(m)) { bot.classList.remove("bump"); void bot.offsetWidth; bot.classList.add("bump"); spark(bot.dataset.dir, "bonk"); }
+      else if (bot && /fell off/i.test(m)) { bot.classList.remove("wobble"); void bot.offsetWidth; bot.classList.add("wobble"); }
       var many = lv.boards.length > 1 ? " (board " + (bi + 1) + ")" : "";
       msg((res.html ? res.msg : esc(friendly(res.msg))) + many + ' <span class="cb-try">Change your program and press Run to try again.</span>', "bad");
       return;
@@ -709,6 +742,7 @@
       return;
     }
     stopRun();
+    lightUp();
     won(me.lines);
   }
   function won(lines) {
@@ -728,6 +762,7 @@
       '<button type="button" class="gbtn g-ghost" id="cbagain">' + I.reset + "Try again</button></div>";
     $("cbagain").onclick = function () { resetWorld(); msg(""); };
     d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (window.MBZFX) setTimeout(function () { var st = d.querySelector(".cb-stars"); if (st) MBZFX.burst(st, { n: 14, reach: 80, up: true }); if (s === 3) MBZFX.confetti(40); }, 700);
   }
 
   // ---- pages -------------------------------------------------------------------------------------
