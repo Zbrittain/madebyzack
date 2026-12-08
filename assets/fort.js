@@ -41,7 +41,7 @@
   }
   function fmt(n) { return Math.round(n || 0).toLocaleString("en-GB"); }
   function left(s) { return Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000); }
-  var clock = null, shownN = -1, busy = false, parts = {}, Hcur = null, seenFeed = 0;
+  var clock = null, shownN = -1, busy = false, parts = {}, Hcur = null;
   function tick(fn) { clearInterval(clock); clock = setInterval(fn, 250); }
   // Only redraw a part when what it shows has changed, so buttons keep focus between polls
   function put(H, id, html) { if (parts[id] === html) return; var el = H.root.querySelector("#" + id); if (el) { el.innerHTML = html; parts[id] = html; } }
@@ -61,6 +61,114 @@
     }).join("");
   }
 
+  // ---- animations (2026-12-08) ---------------------------------------------------------
+  // Balls fly in an arc and splat (or knock bricks off a fort), hits splat on your screen, energy zips into the bar,
+  // and the teacher's board shows every throw. All short, no flashing, and none at all if the device asks for less motion.
+  function still() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.hidden; }
+  function layer(H) {
+    var el = H.root.querySelector(".fx-layer");
+    if (!el) { el = document.createElement("div"); el.className = "fx-layer"; el.setAttribute("aria-hidden", "true"); H.root.appendChild(el); }
+    return el;
+  }
+  function spot(el, dy) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 + (dy || 0) * r.height }; }
+  function spawn(H, html, at, cls) {
+    var d = document.createElement("div"); d.className = "fx" + (cls ? " " + cls : ""); d.innerHTML = html;
+    d.style.left = at.x + "px"; d.style.top = at.y + "px"; layer(H).appendChild(d); return d;
+  }
+  function play(el, frames, ms, easing, delay) {
+    return new Promise(function (done) {
+      var over = false, end = function () { if (over) return; over = true; el.remove(); done(); };
+      if (!el.animate) return end();
+      el.animate(frames, { duration: ms, easing: easing || "ease-out", delay: delay || 0, fill: "both" }).onfinish = end;
+      setTimeout(end, ms + (delay || 0) + 200);
+    });
+  }
+  function bump(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, 1200); }
+  function fly(H, L, a, b, giant, scale) {
+    var size = (giant ? 48 : 30) * (scale || 1), dx = b.x - a.x, dy = b.y - a.y, dist = Math.sqrt(dx * dx + dy * dy),
+        lift = Math.min(240, 50 + dist * 0.35), frames = [];
+    for (var i = 0; i <= 16; i++) {
+      var t = i / 16;
+      frames.push({ transform: "translate(" + (dx * t).toFixed(1) + "px," + (dy * t - lift * 4 * t * (1 - t)).toFixed(1) + "px) rotate(" + Math.round(t * (giant ? 280 : 520)) + "deg) scale(" + (1 + 0.3 * Math.sin(Math.PI * t)).toFixed(2) + ")" });
+    }
+    var el = spawn(H, '<span class="fx-sz" style="width:' + size + "px;height:" + size + 'px">' + ballSVG(L, giant) + "</span>", a, "fx-ball");
+    return play(el, frames, (giant ? 800 : 540) + Math.min(260, dist * 0.3), "cubic-bezier(.35,.1,.65,1)");
+  }
+  function blob(L, size, drips) {
+    var lobes = "";
+    for (var i = 0; i < 8; i++) { var an = i * Math.PI / 4 + (i % 2) * 0.3, rr = 27 + (i % 3) * 4; lobes += '<circle cx="' + (Math.cos(an) * rr).toFixed(1) + '" cy="' + (Math.sin(an) * rr).toFixed(1) + '" r="' + (8 + (i % 3) * 3) + '"/>'; }
+    if (drips) lobes += '<path d="M-14 20v24a5 5 0 0 0 10 0V20zM8 22v14a4 4 0 0 0 8 0V22z"/>';
+    return '<span class="fx-sz" style="width:' + size + "px;height:" + size + "px;filter:drop-shadow(0 0 1.5px " + L.edge + ') drop-shadow(0 3px 4px rgba(0,0,0,.25))"><svg viewBox="-50 -50 100 100"><g fill="' + L.ballFill + '" fill-opacity=".95"><circle r="30"/>' + lobes + "</g></svg></span>";
+  }
+  function bits(H, L, at, n, reach, html) {
+    var all = [];
+    for (var i = 0; i < n; i++) {
+      var an = Math.PI * 2 * i / n + Math.random() * 0.6, r = reach * (0.6 + Math.random() * 0.6), s = 5 + Math.random() * 6;
+      var d = spawn(H, html ? html(i) : '<i class="fx-dot" style="width:' + s + "px;height:" + s + "px;background:" + L.ballFill + ";border-color:" + L.edge + '"></i>', at);
+      all.push(play(d, [{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: "translate(" + (Math.cos(an) * r).toFixed(1) + "px," + (Math.sin(an) * r + reach * 0.5).toFixed(1) + "px) rotate(" + (html ? (i % 2 ? 1 : -1) * 240 : 0) + "deg)", opacity: 0 }],
+        480 + Math.random() * 260, "cubic-bezier(.2,.7,.4,1)"));
+    }
+    return Promise.all(all);
+  }
+  function splat(H, L, at, giant, scale) {
+    var sc = scale || 1, b = spawn(H, blob(L, (giant ? 96 : 60) * sc), at);
+    if (giant) bump(H.root.querySelector(".f-field"), "fx-shake");
+    return Promise.all([bits(H, L, at, giant ? 14 : 9, (giant ? 70 : 42) * sc),
+      play(b, [{ transform: "scale(.2)", opacity: 1 }, { transform: "scale(1.08)", opacity: 1, offset: 0.2 }, { transform: "scale(1)", opacity: 1, offset: 0.45 }, { transform: "scale(1) translateY(10px)", opacity: 0 }], 750)]);
+  }
+  function knock(H, L, at, lv, giant, scale) {   // a blocked ball: a puff, and bricks tumble off the fort
+    var sc = scale || 1, brick = '<i class="fx-brick" style="width:' + 16 * sc + "px;height:" + 10 * sc + "px;background:" + L.brick[lv || 0] + ";border-color:" + L.edge + '"></i>';
+    return Promise.all([bits(H, L, at, 6, 26 * sc), bits(H, L, at, giant ? 4 : 2, 46 * sc, function () { return brick; })]);
+  }
+  function floatText(H, at, text, cls) {
+    var el = spawn(H, '<span class="fx-txt' + (cls ? " " + cls : "") + '">' + text + "</span>", at);
+    return play(el, [{ transform: "translateY(6px) scale(.8)", opacity: 0 }, { transform: "translateY(-8px) scale(1.05)", opacity: 1, offset: 0.25 }, { transform: "translateY(-34px) scale(1)", opacity: 0 }], 1000);
+  }
+  function screenSplat(H, L) {   // something hit you: a splat lands on the glass and slides away (kept off the question)
+    var area = H.root.querySelector(".f-right") || H.root, at = spot(area, -0.15);
+    at.x += (Math.random() - 0.5) * 80;
+    var el = spawn(H, blob(L, 200, true), at, "fx-glass");
+    bits(H, L, at, 10, 90);
+    return play(el, [{ transform: "scale(.3)", opacity: 0.95 }, { transform: "scale(1.06)", opacity: 0.95, offset: 0.1 }, { transform: "scale(1)", opacity: 0.9, offset: 0.2 },
+      { transform: "scale(1) translateY(14px)", opacity: 0.85, offset: 0.55 }, { transform: "scale(.98) translateY(70px)", opacity: 0 }], 1700, "ease-in");
+  }
+  function stars(H, at) {
+    for (var i = 0; i < 3; i++) {
+      var el = spawn(H, '<span class="fx-star">★</span>', at), an = i * 2.1, frames = [];
+      for (var k = 0; k <= 8; k++) { var a = an + k * 0.8; frames.push({ transform: "translate(" + (Math.cos(a) * 22).toFixed(1) + "px," + (Math.sin(a) * 7 - 4).toFixed(1) + "px)", opacity: k === 8 ? 0 : 1 }); }
+      play(el, frames, 1200, "linear");
+    }
+  }
+  function zap(H, from, to, n) {   // energy bolts fly from the answer into the energy bar
+    var all = [];
+    for (var i = 0; i < n; i++) {
+      var el = spawn(H, '<span class="fx-bolt">' + BOLT + "</span>", from), dx = to.x - from.x + (i - 1) * 8, dy = to.y - from.y, side = (i - 1) * 60;
+      all.push(play(el, [{ transform: "translate(0,0) scale(.6)", opacity: 0 }, { transform: "translate(" + (dx * 0.3 + side) + "px," + (dy * 0.3 - 40) + "px) scale(1.2)", opacity: 1, offset: 0.3 },
+        { transform: "translate(" + dx + "px," + dy + "px) scale(.7)", opacity: 1, offset: 0.95 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.4)", opacity: 0 }], 620, "ease-in-out", i * 90));
+    }
+    return Promise.all(all);
+  }
+  function melt(H, L) {   // Thaw / Big wave: every fort squishes down, and in summer a wave washes across
+    H.root.querySelectorAll(".f-field .f-fort").forEach(function (f) { bump(f, "fx-melt"); });
+    var fld = H.root.querySelector(".f-field");
+    if (L === LOOKS.summer && fld) {
+      var r = fld.getBoundingClientRect(), el = spawn(H, '<span class="fx-wave" style="width:' + r.width + "px;height:" + r.height + 'px"></span>', { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      play(el, [{ transform: "translateX(-100%)", opacity: 0 }, { transform: "translateX(-30%)", opacity: 0.8, offset: 0.4 }, { transform: "translateX(100%)", opacity: 0 }], 1400, "ease-in-out");
+    }
+  }
+  var fxSeen = {}, fxReady = false;
+  // New things in the feed since last time (the first look just remembers what is already there)
+  function fresh(s) {
+    var out = [];
+    (s.feed || []).forEach(function (f) {
+      var key = (s.now - f.ago) + "|" + f.k + "|" + (f.fid || f.from || "");
+      if (fxSeen[key]) return; fxSeen[key] = 1;
+      if (fxReady && f.ago < 6000) out.push(f);
+    });
+    fxReady = true;
+    return out.reverse();
+  }
+
   // ---- pupils ---------------------------------------------------------------------
   function student(s, H) {
     Hcur = H;
@@ -70,7 +178,7 @@
     if (me.n !== shownN) {   // a new question (buying and throwing don't redraw it)
       shownN = me.n; parts = {};
       H.draw('<div class="spread"><span class="g-row"><span class="f-title">' + H.face(me) + "Fort Fight</span>" + (me.team != null ? '<span class="pill f-team f-t' + me.team + '">' + teamName(s, me.team) + "</span>" : "") + "</span>" +
-        '<span class="g-row"><span class="pill tabnum f-pts" id="fpts"></span><span id="fen"></span><span class="pill tabnum" id="fleft"></span></span></div>' +
+        '<span class="g-row"><span id="frun"></span><span class="pill tabnum f-pts" id="fpts"></span><span id="fen"></span><span class="pill tabnum" id="fleft"></span></span></div>' +
         '<div id="fwx"></div>' +
         '<div class="f-grid"><div class="f-left"><div class="gcard"><p class="g-big">' + H.esc(s.q.q) + "</p>" +
         '<div style="margin-top:8px"><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div></div>" +
@@ -120,21 +228,58 @@
       (me.safe > 0 ? '<span class="pill f-safe-me">Safe for ' + Math.ceil(me.safe / 1000) + "s</span>" : "") +
       (s.teamPoints ? '<span class="pill tabnum">' + teamName(s, 0) + " " + fmt(s.teamPoints[0]) + " · " + teamName(s, 1) + " " + fmt(s.teamPoints[1]) + "</span>" : "") + "</div></div>");
     put(H, "ffeed", feedHTML(s, H, false));
-    // Hit just now: a quick splash on the points
-    var newest = (s.feed || [])[0];
-    if (newest && newest.toMe && newest.k === "hit" && newest.ago < 3000 && seenFeed !== newest.ago + "|" + newest.from) {
-      seenFeed = newest.ago + "|" + newest.from;
-      var p = H.root.querySelector("#fpts"); if (p) { p.classList.remove("f-ouch"); void p.offsetWidth; p.classList.add("f-ouch"); }
-    }
+    var meBox = H.root.querySelector("#fme"); if (meBox) meBox.classList.toggle("fx-shield", me.safe > 0);
+    put(H, "frun", runHTML(me.run || 0));
+    // Thrown at just now: a splat on the screen and dizzy stars, or bricks off your fort if it blocked
+    fresh(s).forEach(function (f) {
+      var pts = H.root.querySelector("#fpts");
+      if (f.k === "thaw") { if (!still()) melt(H, L); return; }
+      if (!f.toMe || f.fromMe) return;
+      if (f.k === "hit") bump(pts, "f-ouch");
+      if (still()) return;
+      var bodyEl = H.root.querySelector("#fme .f-body"), fortEl = H.root.querySelector("#fme .f-fort");
+      if (f.k === "hit") {
+        screenSplat(H, L); bump(bodyEl, "fx-dizzy");
+        if (bodyEl) stars(H, spot(bodyEl, -0.45));
+        if (pts && f.lose) floatText(H, spot(pts), "-" + f.lose, "fx-bad");
+      } else if (fortEl) { bump(fortEl, "fx-wob"); knock(H, L, spot(fortEl), myFort ? myFort.lv : 0, f.g); }
+    });
+  }
+  // Three lights fill up as you get answers right in a row; the third makes a giant ball
+  function runHTML(run) {
+    var n = run % 3, out = "";
+    for (var i = 0; i < 3; i++) out += '<i class="' + (i < n ? "on" : "") + '"></i>';
+    return '<span class="fx-run" role="img" aria-label="' + n + ' of 3 right in a row">' + out + "</span>";
+  }
+  function tgtFort(s, pid) {
+    var t = (s.top || []).filter(function (x) { return x.pid === pid; })[0] || {};
+    return ((s.me || {}).team != null ? (s.teamForts || [])[t.team] : t.fort) || {};
   }
   function act(s, H, body, btn) {
     busy = true; if (btn) btn.disabled = true;
+    var L0 = lookOf(s), me0 = s.me || {}, flight = null, aim = null, mineEl = H.root.querySelector("#fme .f-fort");
+    if (body.item === "throw" && btn && mineEl && !still()) {   // the ball leaves straight away; the result shows when it lands
+      var tf = btn.querySelector(".f-fort"), tb = btn.querySelector(".f-body");
+      aim = { fort: tf ? spot(tf) : spot(btn), body: tb ? spot(tb) : spot(btn), lv: tgtFort(s, body.to).lv, giant: me0.giant > 0 };
+      flight = fly(H, L0, spot(mineEl), aim.fort, aim.giant);
+    }
+    if (body.item === "roll" && btn && !still()) {
+      var bs = btn.querySelector(".f-ball"), pill = H.root.querySelector("#fme .pill");
+      if (bs && pill) fly(H, L0, spot(bs), spot(pill), false, 0.8);
+    }
+    if ((body.item === "fix" || body.item === "fort") && !still()) setTimeout(function () { var f = H.root.querySelector("#fme .f-fort"); bump(f, "fx-build"); }, 450);
     H.call("/game/buy", Object.assign({ code: H.poll.code, n: (H.poll.last || s).n }, body)).then(function (r) {
       busy = false;
+      if (flight) flight.then(function () {
+        if (r._status !== 200) return bits(H, L0, aim.fort, 5, 20);
+        var to = H.root.querySelector('[data-to="' + body.to + '"]');
+        if (r.hit) { splat(H, L0, aim.body, aim.giant); bump(to, "fx-wob"); floatText(H, { x: aim.body.x, y: aim.body.y - 30 }, "+" + (aim.giant ? 20 : 10), "fx-good"); }
+        else { knock(H, L0, aim.fort, aim.lv, aim.giant); bump(to, "fx-wob"); }
+      });
       var fb = H.root.querySelector("#ffb"), L = lookOf(s);
       if (body.item === "throw" && fb) {
         if (r._status === 200) {
-          if (btn) { btn.classList.add("f-splat"); }
+          if (btn && !flight) { btn.classList.add("f-splat"); }
           fb.innerHTML = '<div class="g-fb ' + (r.hit ? "g-ok" : "") + '" role="status"><b>' + (r.hit ? "Hit! " + H.esc(r.nick) + " lost " + r.lose + " points." : H.esc(r.nick) + "'s fort blocked it.") + "</b></div>";
         } else fb.innerHTML = '<div class="g-fb" role="status"><b>' + ({ safe: "They were just hit, so they're safe for a few seconds.", stopped: "Throwing is stopped for now.", no_balls: "Make a " + L.ball + " first.", same_team: "They're on your team!" }[r.error] || "That didn't work.") + "</b></div>";
       }
@@ -145,7 +290,13 @@
     if (busy) return; busy = true;
     H.call("/game/answer", { code: H.poll.code, n: (H.poll.last || s).n, choice: i }).then(function (r) {
       if (r._status !== 200) { busy = false; shownN = -1; H.refresh(); return; }
-      var q = H.root.querySelector(".f-left .ans"), L = lookOf(s);
+      var q = H.root.querySelector(".f-left .ans"), L = lookOf(s), pick = q.querySelector('[data-i="' + i + '"]');
+      if (r.right && pick && !still()) {   // energy zips into the bar, points float up, and a giant ball if it was 3 in a row
+        var from = spot(pick), bar = H.root.querySelector("#fen .c-bar"), pts = H.root.querySelector("#fpts");
+        if (bar) zap(H, from, spot(bar), 3).then(function () { bump(H.root.querySelector("#fen"), "fx-zap"); });
+        if (pts) floatText(H, spot(pts, 0.6), "+" + r.points, "fx-good");
+        if (r.giant) { var mine = H.root.querySelector("#fme"); if (mine) { floatText(H, { x: from.x, y: from.y - 30 }, "Giant " + L.ball + "!", "fx-big"); fly(H, L, from, spot(mine), true, 0.9); } }
+      }
       q.outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
       H.root.querySelector("#ffb").innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
         (r.right ? "Right! +" + r.energy + " energy and +" + r.points + " points" + (r.giant ? ". Three in a row: a giant " + L.ball + "!" : "") : "Not this time. You lose nothing.") + "</b>" +
@@ -177,7 +328,7 @@
       ' <span class="gm tabnum">' + fmt(a) + " to " + fmt(b) + "</span></p>";
   }
   function studentDone(s, H) {
-    clearInterval(clock); shownN = -1; parts = {};
+    clearInterval(clock); shownN = -1; parts = {}; fxSeen = {}; fxReady = false;
     H.put("mbz-game", null); H.stopPolling();
     var me = s.me || {};
     try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: me.right || 0, total: me.n || 0, win: s.rank === 1, practice: false } })); } catch (e) {}
@@ -225,7 +376,7 @@
     hput(H, "hwx", s.stopped ? '<span class="pill">Throwing stopped</span>' : s.blizzard > 0 ? '<span class="pill">' + L.boost + " on</span>" : "");
     var all = (s.top || []).slice().sort(function (a, b) { return (a.team || 0) - (b.team || 0) || (a.nick < b.nick ? -1 : 1); });
     var card = function (t) {
-      return '<div class="f-tgt f-static' + (t.safe > 0 ? " f-safe" : "") + (t.team != null ? " f-t" + t.team : "") + '">' + body(H, t) + fortSVG(L, t.team != null ? (s.teamForts || [])[t.team] : t.fort) +
+      return '<div class="f-tgt f-static' + (t.safe > 0 ? " f-safe" : "") + (t.team != null ? " f-t" + t.team : "") + '" data-pid="' + H.esc(t.pid) + '">' + body(H, t) + fortSVG(L, t.team != null ? (s.teamForts || [])[t.team] : t.fort) +
         '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span></div>"; };
     hput(H, "hfield", s.teamPoints ? [0, 1].map(function (tm) {
       return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p><div class="f-tgts">' + all.filter(function (t) { return t.team === tm; }).map(card).join("") + "</div></div>"; }).join("")
@@ -233,9 +384,30 @@
     hput(H, "hteams", s.teamPoints ? '<div class="gcard" style="margin-bottom:12px">' + [0, 1].map(function (tm) { return '<div class="spread"><b>' + teamName(s, tm) + '</b><span class="tabnum">' + fmt(s.teamPoints[tm]) + "</span></div>"; }).join("") + "</div>" : "");
     hput(H, "htop", (s.top || []).slice(0, 8).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.points) + "</span></li>"; }).join(""));
     hput(H, "hfeed", feedHTML(s, H, true) || '<p class="gm g-small">Nothing yet.</p>');
+    // The big screen: every throw flies across the board, one after another
+    var news = fresh(s);
+    if (still()) return;
+    news.forEach(function (f, i) {
+      setTimeout(function () {
+        if (f.k === "thaw") return melt(H, L);
+        var a = H.root.querySelector('#hfield [data-pid="' + f.fid + '"]'), b = H.root.querySelector('#hfield [data-pid="' + f.tid + '"]');
+        if (!a || !b) return;
+        var af = a.querySelector(".f-fort") || a, bf = b.querySelector(".f-fort") || b, bb = b.querySelector(".f-body") || b, lv = tgtFortHost(s, f.tid).lv;
+        fly(H, L, spot(af), spot(f.k === "hit" ? bb : bf), f.g, 1.3).then(function () {
+          var card = H.root.querySelector('#hfield [data-pid="' + f.tid + '"]');
+          bump(card, "fx-wob");
+          if (f.k === "hit") { splat(H, L, spot(f.k === "hit" ? bb : bf), f.g, 1.3); if (f.lose) floatText(H, { x: spot(bb).x, y: spot(bb).y - 40 }, "-" + f.lose, "fx-bad"); }
+          else knock(H, L, spot(bf), lv, f.g, 1.3);
+        });
+      }, i * 350);
+    });
+  }
+  function tgtFortHost(s, pid) {
+    var t = (s.top || []).filter(function (x) { return x.pid === pid; })[0] || {};
+    return (t.team != null ? (s.teamForts || [])[t.team] : t.fort) || {};
   }
   function hostDone(s, H) {
-    clearInterval(clock); hostDrawn = false; hostParts = {};
+    clearInterval(clock); hostDrawn = false; hostParts = {}; fxSeen = {}; fxReady = false;
     H.put("mbz-hosting", null); H.stopPolling();
     var row = function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.points) + " points · " + t.right + " of " + t.n + " right · " + t.hits + " hits</span></li>"; };
     H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
@@ -250,5 +422,5 @@
   }
 
   window.MBZ_FORT = { student: student, host: host, art: art, LOOKS: LOOKS,
-    reset: function () { clearInterval(clock); shownN = -1; busy = false; parts = {}; hostParts = {}; hostDrawn = false; } };
+    reset: function () { clearInterval(clock); shownN = -1; busy = false; parts = {}; hostParts = {}; hostDrawn = false; fxSeen = {}; fxReady = false; } };
 })();
