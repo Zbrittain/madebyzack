@@ -80,6 +80,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 ## Code editor (/code/)
 - 2026-12-08: top menu "Code" opens /code/: Python (Skulpt 1.2.0 vendored in assets/vendor/skulpt, MIT, loaded only when Python opens; input() shows an answer box; turtle works) and HTML/CSS with live preview, tag/bracket checker, plain-English Python errors with the line marked red, symbol buttons for hard keys, Examples, Download, Open a file, Start again (press twice). Files: assets/code.js, code.css, build_code() in build.py. Saves in localStorage (mbz-code-py/html/css); signed in it also saves to the account via GET/POST /code (item.code, 30,000 chars per file). Links /code/#python and /code/#html open one editor.
+- 2026-12-08 (Zack): Python got a Variables tracker (name, value, kind, gold "changed") and a Step button (Next line / Run to the end, blue "runs next" line). Uses Skulpt debugging mode (breakpoints on every <stdin> line; frame globals $gbl, function locals $tmps). Layout redone as one editor window (Zack found the separate boxes too table-like): run bar on top, code left, Output/Drawing tabs + Variables right, Examples/Download/Open/Start again along the bottom.
 
 ## Content depth
 
