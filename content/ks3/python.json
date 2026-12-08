@@ -106,29 +106,304 @@
   },
   {
    "title": "Keep a score",
-   "aim": "Use a variable to count right answers."
+   "aim": "Use a variable to count right answers.",
+   "steps": [
+    {
+     "h": "Start the score at 0",
+     "do": "Make a new file. Type this at the top.",
+     "t": "score is a variable. It starts at 0.",
+     "code": "score = 0",
+     "kb": [
+      "equals"
+     ],
+     "kbcap": "= is next to Backspace",
+     "stuck": [
+      [
+       "Which file?",
+       "File, New File. Save it as score.py."
+      ]
+     ]
+    },
+    {
+     "h": "Ask a question",
+     "do": "Add a question that adds 1 if right.",
+     "t": "score = score + 1 means: take the score, add 1, store it again.",
+     "code": "score = 0\nanswer = input(\"2 + 2 = \")\nif answer == \"4\":\n    print(\"Correct!\")\n    score = score + 1",
+     "inputs": "4",
+     "stuck": [
+      [
+       "IndentationError",
+       "The two lines under if need Tab at the start."
+      ]
+     ]
+    },
+    {
+     "h": "Show the score",
+     "do": "Add this line at the end, with no space at the start.",
+     "t": "The comma puts a space between the words and the number.",
+     "code": "score = 0\nanswer = input(\"2 + 2 = \")\nif answer == \"4\":\n    print(\"Correct!\")\n    score = score + 1\nprint(\"Your score is\", score)",
+     "inputs": "4",
+     "stuck": [
+      [
+       "It shows the score twice",
+       "Make sure the last print has no space in front."
+      ]
+     ]
+    },
+    {
+     "h": "Add a second question",
+     "do": "Copy the question lines and change them.",
+     "t": "Ask anything. Remember the + 1.",
+     "code": "score = 0\nanswer = input(\"2 + 2 = \")\nif answer == \"4\":\n    score = score + 1\nanswer = input(\"Capital of France? \")\nif answer == \"Paris\":\n    score = score + 1\nprint(\"Your score is\", score)",
+     "inputs": "4|Paris",
+     "stuck": []
+    }
+   ],
+   "done": "Your quiz keeps a score."
   },
   {
    "title": "if, elif and else",
-   "aim": "Check for more than one answer."
+   "aim": "Check for more than one answer.",
+   "steps": [
+    {
+     "h": "if and else",
+     "do": "Type this and run it.",
+     "t": "else happens when the if is not true.",
+     "code": "age = int(input(\"How old are you? \"))\nif age >= 13:\n    print(\"You can join\")\nelse:\n    print(\"Too young\")",
+     "inputs": "12",
+     "stuck": [
+      [
+       "ValueError",
+       "Type a number, like 12, not twelve."
+      ],
+      [
+       "What is int?",
+       "It turns what you typed into a number."
+      ]
+     ]
+    },
+    {
+     "h": "Add elif",
+     "do": "elif means else if. It checks another thing.",
+     "t": "Python checks from the top. It stops at the first one that is true.",
+     "code": "mark = int(input(\"Mark out of 10: \"))\nif mark >= 8:\n    print(\"Great\")\nelif mark >= 5:\n    print(\"Good\")\nelse:\n    print(\"Keep trying\")",
+     "inputs": "6",
+     "stuck": []
+    },
+    {
+     "h": "Test every path",
+     "do": "Run it three times: type 9, then 6, then 2.",
+     "t": "Each number should give a different message.",
+     "stuck": [
+      [
+       "It always says Great",
+       "Check you used >= and not =."
+      ]
+     ]
+    },
+    {
+     "h": "Your turn",
+     "do": "Write one for the weather: hot, warm or cold.",
+     "t": "Hot is 25 or more. Warm is 15 or more. Else cold.",
+     "code": "temp = int(input(\"Temperature: \"))\nif temp >= 25:\n    print(\"Hot\")\nelif temp >= 15:\n    print(\"Warm\")\nelse:\n    print(\"Cold\")",
+     "inputs": "18",
+     "kb": [
+      "shift",
+      "period",
+      "equals"
+     ],
+     "kbcap": "Shift + . makes >   then = next to Backspace",
+     "stuck": []
+    }
+   ],
+   "done": "You can check more than one answer."
   },
   {
    "title": "Repeat with loops",
-   "aim": "Use for and while loops."
+   "aim": "Use for and while loops.",
+   "steps": [
+    {
+     "h": "A for loop",
+     "do": "Type this and run it.",
+     "t": "range(5) means do it 5 times.",
+     "code": "for i in range(5):\n    print(\"Hello\")",
+     "stuck": [
+      [
+       "It only says Hello once",
+       "The print line needs Tab at the start."
+      ]
+     ]
+    },
+    {
+     "h": "Count",
+     "do": "Change it to print i.",
+     "t": "i counts 0, 1, 2, 3, 4. Computers start at 0.",
+     "code": "for i in range(1, 6):\n    print(i)",
+     "stuck": [
+      [
+       "Why does it stop at 5?",
+       "range(1, 6) stops before 6."
+      ]
+     ]
+    },
+    {
+     "h": "A while loop",
+     "do": "while repeats until something is no longer true.",
+     "t": "This keeps asking until you get it right.",
+     "code": "answer = \"\"\nwhile answer != \"blue\":\n    answer = input(\"Guess my colour: \")\nprint(\"Got it!\")",
+     "inputs": "red|green|blue",
+     "stuck": [
+      [
+       "What is !=",
+       "It means not equal. ! is Shift and 1."
+      ]
+     ]
+    },
+    {
+     "h": "Your turn",
+     "do": "Print the 5 times table.",
+     "t": "Use a for loop and *.",
+     "code": "for i in range(1, 11):\n    print(i, \"x 5 =\", i * 5)",
+     "stuck": [
+      [
+       "Where is *?",
+       "Shift and 8."
+      ]
+     ]
+    }
+   ],
+   "done": "You can make Python repeat things."
   },
   {
    "title": "Lists",
-   "aim": "Store lots of items in one variable."
+   "aim": "Store lots of items in one variable.",
+   "steps": [
+    {
+     "h": "Make a list",
+     "do": "Type this and run it.",
+     "t": "A list stores lots of items. Square brackets [ ] and commas.",
+     "code": "games = [\"Minecraft\", \"FIFA\", \"Roblox\"]\nprint(games)",
+     "kb": [
+      "lbracket",
+      "rbracket"
+     ],
+     "kbcap": "[ and ] are next to P",
+     "stuck": []
+    },
+    {
+     "h": "Get one item",
+     "do": "Items are numbered from 0.",
+     "t": "games[0] is the first item.",
+     "code": "games = [\"Minecraft\", \"FIFA\", \"Roblox\"]\nprint(games[0])\nprint(games[2])",
+     "stuck": [
+      [
+       "IndexError",
+       "The list only goes up to 2. There is no games[3]."
+      ]
+     ]
+    },
+    {
+     "h": "Add an item",
+     "do": "append adds to the end.",
+     "t": "len tells you how many items.",
+     "code": "games = [\"Minecraft\", \"FIFA\", \"Roblox\"]\ngames.append(\"Tetris\")\nprint(games)\nprint(len(games))",
+     "stuck": []
+    },
+    {
+     "h": "Loop through a list",
+     "do": "A for loop can visit each item.",
+     "t": "game takes each item in turn.",
+     "code": "games = [\"Minecraft\", \"FIFA\", \"Roblox\"]\nfor game in games:\n    print(\"I like\", game)",
+     "stuck": []
+    }
+   ],
+   "done": "You can store lots of things in one list."
   },
   {
    "title": "Random numbers",
    "aim": "Make a dice or a guessing game.",
-   "ext": true
+   "ext": true,
+   "steps": [
+    {
+     "h": "Import random",
+     "do": "Type this at the very top.",
+     "t": "import gives you extra tools.",
+     "code": "import random",
+     "stuck": []
+    },
+    {
+     "h": "Roll a dice",
+     "do": "Add these lines and run it a few times.",
+     "t": "randint(1, 6) picks a whole number from 1 to 6.",
+     "code": "import random\nroll = random.randint(1, 6)\nprint(\"You rolled\", roll)",
+     "stuck": [
+      [
+       "NameError: random",
+       "Add import random at the top."
+      ]
+     ]
+    },
+    {
+     "h": "A guessing game",
+     "do": "Type this.",
+     "t": "The computer picks a number. You guess until you get it.",
+     "code": "import random\nsecret = random.randint(1, 10)\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess 1 to 10: \"))\n    if guess < secret:\n        print(\"Higher\")\n    elif guess > secret:\n        print(\"Lower\")\nprint(\"Correct!\")",
+     "stuck": [
+      [
+       "It never ends",
+       "Check you used int( ) around input."
+      ]
+     ]
+    },
+    {
+     "h": "Pick from a list",
+     "do": "random.choice picks a random item.",
+     "code": "import random\nfoods = [\"pizza\", \"pasta\", \"curry\"]\nprint(\"Tonight:\", random.choice(foods))",
+     "stuck": []
+    }
+   ],
+   "done": "You made a dice and a guessing game."
   },
   {
    "title": "Make a quiz game",
    "aim": "Put it all together into a full quiz.",
-   "ext": true
+   "ext": true,
+   "steps": [
+    {
+     "h": "Plan it",
+     "do": "Write 5 questions and answers on paper first.",
+     "t": "Pick a topic you like.",
+     "stuck": []
+    },
+    {
+     "h": "Store the questions",
+     "do": "Use two lists.",
+     "t": "Question 0 goes with answer 0.",
+     "code": "questions = [\"2 + 2 = \", \"Capital of France? \", \"Colour of grass? \"]\nanswers = [\"4\", \"Paris\", \"green\"]",
+     "stuck": []
+    },
+    {
+     "h": "Loop through them",
+     "do": "Add the loop and the score.",
+     "t": "range(len(questions)) counts 0, 1, 2.",
+     "code": "questions = [\"2 + 2 = \", \"Capital of France? \", \"Colour of grass? \"]\nanswers = [\"4\", \"Paris\", \"green\"]\nscore = 0\nfor i in range(len(questions)):\n    reply = input(questions[i])\n    if reply == answers[i]:\n        print(\"Correct!\")\n        score = score + 1\n    else:\n        print(\"It was\", answers[i])\nprint(\"Score:\", score, \"out of\", len(questions))",
+     "inputs": "4|London|green",
+     "stuck": []
+    },
+    {
+     "h": "Make it yours",
+     "do": "Add your own 5 questions.",
+     "t": "Add a message at the end: if score is 5, say Perfect!",
+     "stuck": []
+    },
+    {
+     "h": "Test with a partner",
+     "do": "Let someone else play.",
+     "t": "Did they find any bugs?",
+     "stuck": []
+    }
+   ],
+   "done": "You made a full quiz game."
   }
  ]
 }

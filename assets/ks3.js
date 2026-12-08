@@ -17,8 +17,26 @@
   }
   if (yb.length) {
     yb.forEach(function (b) { b.addEventListener("click", function () { showYear(b.getAttribute("data-k3yr")); }); });
-    showYear(store.get("mbz-ks3-year", ""));
+    var want = store.get("mbz-ks3-year", "");
+    // Learn pages (data-k3only) show one year at a time: use the remembered year if this topic has it, else the first
+    if (document.querySelector("[data-k3only]")) {
+      var have = Array.prototype.map.call(yb, function (b) { return b.getAttribute("data-k3yr"); });
+      if (have.indexOf(want) < 0) want = have[0];
+    }
+    showYear(want);
   }
+
+  // Worked examples: one step at a time, then the answer
+  document.querySelectorAll("[data-k3ex]").forEach(function (box) {
+    var btn = box.querySelector(".k3-exbtn"), lab = btn.querySelector("span"), steps = box.querySelectorAll("ol li"), ans = box.querySelector(".k3-exa"), n = 0;
+    btn.addEventListener("click", function () {
+      if (n < steps.length) { steps[n].hidden = false; n++; }
+      else if (ans.hidden) { ans.hidden = false; }
+      else { steps.forEach(function (li) { li.hidden = true; }); ans.hidden = true; n = 0; }
+      lab.textContent = n === 0 ? "Show the first step" : (n < steps.length ? "Show the next step" : (ans.hidden ? "Show the answer" : "Start again"));
+      box.classList.toggle("is-done", !ans.hidden);
+    });
+  });
 
   // Done ticks on the card lists
   document.querySelectorAll("[data-k3done]").forEach(function (a) {
