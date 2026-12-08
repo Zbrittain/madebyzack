@@ -168,7 +168,15 @@
     if (!MAP.P[i] || ownerAt(i) === C.team) return;
     if (C.calm && C.own[i] === 1 - C.team) return;   // calm mode: the other team's squares stay theirs
     C.mine[i] = Date.now(); C.queue.push(i); C.painted++;
+    if (!calmMotion) { C.splash = C.splash || []; C.splash.push({ i: i, t: C.time }); if (C.splash.length > 40) C.splash.shift(); }
   }
+  // Paint drips off your feet (landing, and now and then while running)
+  function drip(k) {
+    if (calmMotion) return;
+    var p = C.me, col = C.pair[C.team].c;
+    for (var i = 0; i < k; i++) C.dust.push({ x: p.x + (Math.random() - 0.5) * PW, y: p.y + 1, vx: (Math.random() - 0.5) * 60, vy: 20 + Math.random() * 60, life: 0.55, c: col, big: 1 });
+  }
+  function zapTo(from, n) { var F = window.MBZFX, bar = C && C.H.root.querySelector(".c-bar"); if (F && from && bar) F.fly(from, bar, '<span class="mf-bolt">' + ICO.bolt + "</span>", { n: n || 3, ms: 620, stagger: 90 }); }
   function cols(x) { return [Math.floor((x - PW / 2 + 0.5) / TS), Math.floor((x + PW / 2 - 0.5) / TS)]; }
 
   function step(dt) {
@@ -226,6 +234,7 @@
     }
     if (C.buffer > 0) { C.buffer -= dt; if (p.ground && C.buffer > 0) doJump(false); }
     p.squash = Math.max(0, p.squash - dt * 4);
+    if (p.ground && Math.abs(p.vx) > 60 && Math.random() < dt * 5) drip(1);
     C.dust = C.dust.filter(function (d) { d.life -= dt; d.x += d.vx * dt; d.y += d.vy * dt; d.vy -= 300 * dt; return d.life > 0; });
     void t;
   }
@@ -233,6 +242,7 @@
     var p = C.me, fast = p.vy < -500;
     p.vy = 0; p.ground = true; p.dbl = false; p.coyote = 0;
     if (fast) { p.squash = 1; puff(p.x, p.y, 6, "#d0d8e0"); }
+    drip(fast ? 7 : 3);
   }
   // The teacher's earthquake: the screen shakes for 3 seconds, everyone is jolted about and knocked
   // through the ledge they're standing on (walls and the ground still hold)
@@ -243,6 +253,7 @@
     p.kx += (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 160);
     if (p.ground) { p.dropUntil = C.time + 0.3; p.ground = false; p.vy = 260 + Math.random() * 120; }
     puff(p.x, p.y, 10, "#c8b89a");
+    if (window.MBZFX) MBZFX.cracks(C.H.root.querySelector("#c-cv"));
   }
   // The teacher clicked you: a big bounce in a random direction
   function bounce() {
@@ -354,6 +365,17 @@
       var i = yy * MW + c, t = MAP.T[i];
       if (t) square(x, i, t, Math.floor(sx(c * TS)), Math.floor(sy((yy + 1) * TS)), s, ownerAt(i), pair);
     }
+    // Fresh paint splashes out from each square you've just painted
+    if (C.splash && C.splash.length) {
+      C.splash = C.splash.filter(function (sp) { return C.time - sp.t < 0.45; });
+      C.splash.forEach(function (sp) {
+        var a = (C.time - sp.t) / 0.45, sc = sp.i % MW, sr = Math.floor(sp.i / MW), X = sx(sc * TS + TS / 2), Y = sy(sr * TS + TS / 2);
+        x.globalAlpha = 0.55 * (1 - a); x.fillStyle = pair[C.team].c;
+        x.beginPath(); x.arc(X, Y, s * (0.3 + 0.9 * a), 0, 7); x.fill();
+        for (var d = 0; d < 4; d++) { var an = d * 1.57 + sp.i; x.beginPath(); x.arc(X + Math.cos(an) * s * 1.3 * a, Y + Math.sin(an) * s * 1.3 * a, s * 0.12 * (1 - a), 0, 7); x.fill(); }
+        x.globalAlpha = 1;
+      });
+    }
     // Base labels
     [0, 1].forEach(function (tm) {
       var bx = (tm ? MW - 5.5 : 5.5) * TS;
@@ -377,7 +399,7 @@
       x.restore();
       tag(x, String(o.nick || "").split(" ")[0].slice(0, 9), sx(o.dx), sy(o.dy) - (HH + 18) * k * 0.9, "rgba(31,42,72,.8)", "#fff");
     });
-    C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; x.fillRect(sx(d.x) - 2, sy(d.y) - 2, 4, 4); });
+    C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; var z = d.big ? 6 : 4; x.fillRect(sx(d.x) - z / 2, sy(d.y) - z / 2, z, z); });
     x.globalAlpha = 1;
     // You
     if (p.vx && p.ground) C.walk = (C.walk || 0) + dt; else C.walk = 0;
@@ -423,6 +445,18 @@
       '<span style="width:' + a + "%;background:" + pair[0].c + '"></span><span class="pr-mid"><b style="color:' + pair[0].c + '">' + pair[0].name + " " + p[0] + "%</b>" +
       '<b style="border-color:' + pair[1].c + '">' + p[1] + "% " + pair[1].name + '</b></span><span style="width:' + b + "%;background:" + pair[1].c + '"></span></div>';
   }
+  // When a team takes the lead, a wave of paint washes through the score bar
+  function lead(el, n, pair, keep) {
+    var who = n[0] > n[1] ? 0 : n[1] > n[0] ? 1 : -1;
+    if (who < 0) return;
+    if (keep.leader != null && keep.leader !== who && window.MBZFX) {
+      el.style.setProperty("--wave", pair[who].c);
+      MBZFX.bump(el, "fx-wave", 1300);
+      MBZFX.float(MBZFX.at(el, -0.4), "Team " + pair[who].name + " takes the lead!");
+    }
+    keep.leader = who;
+  }
+  var hostLead = {};
   function hud() {
     if (!C) return;
     var el = C.H.root.querySelector("#c-hud"); if (!el) return;
@@ -440,7 +474,9 @@
   function score() {
     var el = C && C.H.root.querySelector("#pr-scorebox"); if (!el) return;
     var view = new Int8Array(C.own); Object.keys(C.mine).forEach(function (i) { view[i] = C.team; });
-    el.innerHTML = scoreBar(scoreOf(view), C.pair);
+    var n = scoreOf(view);
+    el.innerHTML = scoreBar(n, C.pair);
+    lead(el, n, C.pair, C);
   }
 
   // ---- keys and buttons ------------------------------------------------------------
@@ -538,6 +574,7 @@
       H.call("/game/answer", { code: H.poll.code, n: s.n, choice: i }).then(function (r) {
         if (r._status !== 200) { busy = false; shownN = -1; H.refresh(); return; }
         if (C) { C.base = Math.max(C.base, r.base); if (r.right) C.fullAt = 0; hud(); }
+        if (r.right && C) zapTo(b, 3);
         box.querySelector(".ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
         box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
           (r.right ? "Right! +" + r.got + " energy" : "Not this time.") + "</b>" +
@@ -641,6 +678,7 @@
         qb.disabled = true; quakeReady = Date.now() + 5000;
         H.call("/game/quake", { code: H.poll.code });
         board.classList.remove("pr-shake"); void board.offsetWidth; board.classList.add("pr-shake");
+        if (window.MBZFX) MBZFX.cracks(board);
         setTimeout(function () { qb.disabled = false; }, 5000);
       };
       board.onclick = function (e) {
@@ -663,7 +701,8 @@
       H.root.querySelector("#pr-stats").innerHTML = '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
         '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + ts[0] + " v " + ts[1] + '</div><div class="gm">' + H.esc(pair[0].name) + " v " + H.esc(pair[1].name) + "</div></div></div>";
       H.root.querySelector("#pr-plist").innerHTML = playersHTML(s, H);
-      H.root.querySelector("#pr-hscore").innerHTML = scoreBar(boardMap(board, s), pair, true);
+      var hs = H.root.querySelector("#pr-hscore"), hn = boardMap(board, s);
+      hs.innerHTML = scoreBar(hn, pair, true); lead(hs, hn, pair, hostLead);
     }
     clearInterval(clock);
     clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
@@ -687,5 +726,5 @@
   }
 
   window.MBZ_PAINT = { student: student, host: host, art: art, MAP: MAP, PAIRS: PAIRS, peek: function () { return C; },
-                       reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; } };
+                       reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; hostLead = {}; } };
 })();
