@@ -146,17 +146,17 @@
       [
        "Which password is strongest?",
        [
-        "password123",
-        "Sam2012",
-        "PurpleTrainBanana9!"
+        "PurpleTrainBanana9!",
+        "Password123!",
+        "Sam2012Smith"
        ],
        "PurpleTrainBanana9!"
       ],
       [
        "Who is a trusted adult?",
        [
-        "A stranger in a game",
         "Your teacher",
+        "A friendly player in a game",
         "Someone you met online"
        ],
        "Your teacher"
@@ -288,9 +288,9 @@
       [
        "What is a digital footprint?",
        [
-        "Your shoe size",
         "The trail you leave online",
-        "A computer virus"
+        "Your list of saved passwords",
+        "The apps on your phone"
        ],
        "The trail you leave online"
       ],
@@ -299,16 +299,16 @@
        [
         "Clickbait",
         "A news report",
-        "A password"
+        "An advert"
        ],
        "Clickbait"
       ],
       [
        "What does the Block button do?",
        [
-        "Deletes your account",
         "Stops someone contacting you",
-        "Shares a post"
+        "Reports them to the police",
+        "Deletes their account"
        ],
        "Stops someone contacting you"
       ]
@@ -439,8 +439,8 @@
        "Free apps often make money by...",
        [
         "Selling adverts using your data",
-        "Charging the government",
-        "Nothing at all"
+        "Charging you after a free trial",
+        "Getting money from the app store"
        ],
        "Selling adverts using your data"
       ],
@@ -456,9 +456,9 @@
       [
        "If you are sent a nude picture of someone under 18, you should...",
        [
-        "Share it with friends",
         "Not share it and tell a trusted adult",
-        "Keep it secret"
+        "Delete it and tell nobody about it",
+        "Ask the sender why they sent it"
        ],
        "Not share it and tell a trusted adult"
       ]
@@ -597,8 +597,8 @@
        "What joins your home network to the internet?",
        [
         "A router",
-        "A mouse",
-        "A printer"
+        "A switch",
+        "A server"
        ],
        "A router"
       ],
@@ -606,8 +606,8 @@
        "Wi-Fi sends data using...",
        [
         "Radio waves",
-        "Water",
-        "Paper"
+        "Light",
+        "Electric cables"
        ],
        "Radio waves"
       ],
@@ -615,8 +615,8 @@
        "The World Wide Web is...",
        [
         "All the web pages",
-        "A kind of cable",
-        "A computer"
+        "All the networks",
+        "All the cables"
        ],
        "All the web pages"
       ]
@@ -742,8 +742,8 @@
        "A LAN covers...",
        [
         "One building or site",
-        "The whole world",
-        "Only phones"
+        "A whole country",
+        "Many cities"
        ],
        "One building or site"
       ],
@@ -751,8 +751,8 @@
        "The biggest WAN is...",
        [
         "The internet",
-        "A printer",
-        "A USB stick"
+        "A school LAN",
+        "A Wi-Fi hotspot"
        ],
        "The internet"
       ],
@@ -761,7 +761,7 @@
        [
         "192.168.0.5",
         "www.bbc.co.uk",
-        "Ctrl + C"
+        "00:1A:2B:3C:4D:5E"
        ],
        "192.168.0.5"
       ]
@@ -886,8 +886,8 @@
        "DNS turns a web address into...",
        [
         "An IP address",
-        "A picture",
-        "A password"
+        "A MAC address",
+        "A web page"
        ],
        "An IP address"
       ],
@@ -895,8 +895,8 @@
        "Bandwidth is...",
        [
         "How much data can travel each second",
-        "The size of the screen",
-        "A kind of cable"
+        "How long data takes to arrive",
+        "How far the signal can reach"
        ],
        "How much data can travel each second"
       ],
@@ -1043,8 +1043,8 @@
        "A free game that secretly steals data is a...",
        [
         "Trojan",
-        "Router",
-        "Firewall"
+        "Worm",
+        "Virus"
        ],
        "Trojan"
       ],
@@ -1053,7 +1053,7 @@
        [
         "Worm",
         "Virus",
-        "Cookie"
+        "Trojan"
        ],
        "Worm"
       ],
@@ -1061,8 +1061,8 @@
        "Why install updates?",
        [
         "They fix security holes",
-        "They make the screen bigger",
-        "They delete your files"
+        "They give you more storage",
+        "They make the internet faster"
        ],
        "They fix security holes"
       ]
@@ -1188,7 +1188,7 @@
        [
         "Brute force",
         "Phishing",
-        "Bandwidth"
+        "Shoulder surfing"
        ],
        "Brute force"
       ],
@@ -1197,18 +1197,18 @@
        [
         "A backup",
         "Paying the hacker",
-        "Turning the screen off"
+        "Running antivirus"
        ],
        "A backup"
       ],
       [
        "A firewall...",
        [
-        "Blocks traffic that is not allowed",
-        "Cools the computer",
-        "Prints documents"
+        "Blocks traffic that isn't allowed",
+        "Removes viruses from files",
+        "Encrypts all your data"
        ],
-       "Blocks traffic that is not allowed"
+       "Blocks traffic that isn't allowed"
       ]
      ],
      "widget": "crack"
@@ -1357,8 +1357,8 @@
       [
        "Speakers are an...",
        [
-        "Input device",
-        "Output device"
+        "Output device",
+        "Input device"
        ],
        "Output device"
       ],
@@ -1366,8 +1366,8 @@
        "The brain of the computer is the...",
        [
         "CPU",
-        "Monitor",
-        "Mouse"
+        "RAM",
+        "Hard drive"
        ],
        "CPU"
       ]
@@ -1499,7 +1499,7 @@
        [
         "RAM",
         "SSD",
-        "USB stick"
+        "ROM"
        ],
        "RAM"
       ],
@@ -1515,8 +1515,8 @@
        "Which would make a slow computer faster?",
        [
         "More RAM",
-        "A bigger mouse",
-        "A new desk"
+        "A bigger monitor",
+        "A faster mouse"
        ],
        "More RAM"
       ]
@@ -1659,17 +1659,17 @@
        "Which is an operating system?",
        [
         "Windows",
-        "A keyboard",
-        "A USB cable"
+        "Word",
+        "Chrome"
        ],
        "Windows"
       ],
       [
        "Which is the best file name?",
        [
+        "History homework castles",
         "Document1",
-        "asdfgh",
-        "History homework castles"
+        "my work final FINAL"
        ],
        "History homework castles"
       ],
@@ -1677,8 +1677,8 @@
        "Folders are used to...",
        [
         "Keep files tidy",
-        "Make the computer faster",
-        "Print things"
+        "Make files smaller",
+        "Keep files safe from viruses"
        ],
        "Keep files tidy"
       ]
@@ -1809,8 +1809,8 @@
        "Antivirus is a kind of...",
        [
         "Utility",
-        "Game",
-        "Printer"
+        "Application",
+        "Operating system"
        ],
        "Utility"
       ],
@@ -1826,8 +1826,8 @@
        "Open source means...",
        [
         "Anyone can see the code",
-        "It costs a lot",
-        "It has no code"
+        "It is always free",
+        "Only the maker can change it"
        ],
        "Anyone can see the code"
       ]
@@ -1975,8 +1975,8 @@
        "How many bits in a byte?",
        [
         "8",
-        "2",
-        "1000"
+        "4",
+        "16"
        ],
        "8"
       ],
@@ -2120,8 +2120,8 @@
        "A tiny square in a picture is a...",
        [
         "Pixel",
-        "Byte",
-        "Router"
+        "Bit",
+        "Byte"
        ],
        "Pixel"
       ],
@@ -2129,8 +2129,8 @@
        "More pixels means...",
        [
         "A sharper picture and a bigger file",
-        "A smaller file",
-        "No change"
+        "A sharper picture and a smaller file",
+        "More colours but the same file size"
        ],
        "A sharper picture and a bigger file"
       ]
@@ -2288,8 +2288,8 @@
        "An algorithm is...",
        [
         "A list of steps to solve a problem",
-        "A computer part",
-        "A kind of game"
+        "A program written in a language",
+        "A diagram made of shapes"
        ],
        "A list of steps to solve a problem"
       ]
@@ -2417,7 +2417,7 @@
        [
         "Decomposition",
         "Abstraction",
-        "Iteration"
+        "Pattern spotting"
        ],
        "Decomposition"
       ],
@@ -2434,8 +2434,8 @@
        "Finding and fixing mistakes is...",
        [
         "Debugging",
-        "Saving",
-        "Printing"
+        "Testing",
+        "Iteration"
        ],
        "Debugging"
       ]
@@ -2562,18 +2562,18 @@
        [
         "Sorted",
         "Short",
-        "Empty"
+        "In pairs"
        ],
        "Sorted"
       ],
       [
        "Bubble sort swaps items that are...",
        [
-        "Next to each other and in the wrong order",
-        "The biggest",
-        "At the end"
+        "Next to each other and out of order",
+        "The smallest and biggest in the list",
+        "In the middle of the list"
        ],
-       "Next to each other and in the wrong order"
+       "Next to each other and out of order"
       ],
       [
        "Linear search for the last item in a list of 10 takes...",
@@ -2725,8 +2725,8 @@
        "Which one uses AI?",
        [
         "Face unlock on a phone",
-        "A pencil",
-        "A light switch"
+        "A calculator app",
+        "A TV remote"
        ],
        "Face unlock on a phone"
       ],
@@ -2734,8 +2734,8 @@
        "AI learns from...",
        [
         "Lots of examples",
-        "Nothing",
-        "Magic"
+        "A list of rules only",
+        "The user's feelings"
        ],
        "Lots of examples"
       ],
@@ -2743,7 +2743,7 @@
        "Is AI always right?",
        [
         "No, it can be wrong",
-        "Yes, always"
+        "Yes, it checks itself"
        ],
        "No, it can be wrong"
       ]
@@ -2874,7 +2874,7 @@
        [
         "A hallucination",
         "A prompt",
-        "A pixel"
+        "A deepfake"
        ],
        "A hallucination"
       ],
@@ -2883,7 +2883,7 @@
        [
         "Plagiarism",
         "Research",
-        "Fine"
+        "Fair use"
        ],
        "Plagiarism"
       ],
@@ -2891,8 +2891,8 @@
        "What you type to a chatbot is a...",
        [
         "Prompt",
-        "Router",
-        "Bit"
+        "Reply",
+        "Model"
        ],
        "Prompt"
       ]
@@ -3023,8 +3023,8 @@
        "A fake AI-made video of a real person is a...",
        [
         "Deepfake",
-        "Cookie",
-        "Firewall"
+        "Hallucination",
+        "Filter"
        ],
        "Deepfake"
       ],
@@ -3032,8 +3032,8 @@
        "Bias in AI usually comes from...",
        [
         "The training data",
-        "The screen",
-        "The keyboard"
+        "The user's prompt",
+        "The chatbot's speed"
        ],
        "The training data"
       ],
@@ -3041,8 +3041,8 @@
        "Data centres use lots of...",
        [
         "Electricity and water",
-        "Paper",
-        "Pencils"
+        "Paper and ink",
+        "Oil and coal"
        ],
        "Electricity and water"
       ]
@@ -3187,18 +3187,18 @@
        [
         "E-waste",
         "Malware",
-        "Bandwidth"
+        "Spam"
        ],
        "E-waste"
       ],
       [
        "The digital divide is...",
        [
-        "The gap between people with and without technology",
-        "A kind of cable",
-        "A screen"
+        "The gap between people with and without tech",
+        "The gap between fast and slow broadband",
+        "The gap between old and new computers"
        ],
-       "The gap between people with and without technology"
+       "The gap between people with and without tech"
       ]
      ]
     }
