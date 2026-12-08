@@ -48,7 +48,14 @@
        "NameError: Print",
        "Use a small p: print."
       ]
-     ]
+     ],
+     "kb": [
+      "shift",
+      "9",
+      "0",
+      "2"
+     ],
+     "kbcap": "Shift + 9 makes (   Shift + 0 makes )   Shift + 2 makes \""
     },
     {
      "h": "Ask a question",
@@ -65,7 +72,11 @@
        "It says Hello name",
        "Take the quotes off name in the print line. With quotes Python prints the word, without quotes it prints what's stored."
       ]
-     ]
+     ],
+     "kb": [
+      "equals"
+     ],
+     "kbcap": "= is next to Backspace"
     },
     {
      "h": "Your first quiz question",
@@ -82,7 +93,13 @@
        "It says Not quite when I'm right",
        "Type it exactly, in small letters, with the spaces."
       ]
-     ]
+     ],
+     "kb": [
+      "shift",
+      "semicolon",
+      "tab"
+     ],
+     "kbcap": "Shift + ; makes :   Tab makes the space at the start"
     }
    ],
    "done": "Your program asks a question and checks the answer."
