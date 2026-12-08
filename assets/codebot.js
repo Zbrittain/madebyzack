@@ -183,7 +183,7 @@
 
 
   // ---- the map: Code Bot's front page (Zack 2026-12-08). Every level as one winding trail of dots ------
-  var CHCOL = ["#2bb7aa", "#3f8fe0", "#ef7d22", "#e0457b", "#8a4fd8", "#c99a12"];
+  var CHCOL = ["#2bb7aa", "#3f8fe0", "#ef7d22", "#e0457b", "#8a4fd8", "#c99a12", "#1f9e6e", "#d0567d", "#3b6fd1", "#b86a1e", "#7a3fb0"];
   function progressMap() {
     G = null;
     var per = root.clientWidth < 620 ? 5 : 10, PX = 72, PY = 86, done = 0, got = 0, next = -1, pts = [];
@@ -208,7 +208,10 @@
       var dot = '<circle class="cbm-dot' + (s ? " done" : ok ? " open" : "") + (s === 3 ? " three" : "") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (first ? 22 : 17) + '"' +
         (s || first ? ' style="--c:' + CHCOL[ci % CHCOL.length] + '"' : "") + "/>" +
         '<text class="cbm-n' + (s ? " done" : "") + '" x="' + p[0] + '" y="' + (p[1] + 5) + '">' + (i + 1) + "</text>";
-      if (first) dot += '<text class="cbm-ch" x="' + p[0] + '" y="' + (p[1] - 31) + '" style="fill:' + CHCOL[ci % CHCOL.length] + '">' + esc(chOf(l).name) + "</text>";
+      if (first) {   // chapter name above its first dot; kept inside the map at the edges
+        var anc = p[0] < W * 0.25 ? "start" : p[0] > W * 0.75 ? "end" : "middle", tx = anc === "start" ? p[0] - 22 : anc === "end" ? p[0] + 22 : p[0];
+        dot += '<text class="cbm-ch" x="' + tx + '" y="' + (p[1] - 31) + '" style="fill:' + CHCOL[ci % CHCOL.length] + ';text-anchor:' + anc + '">' + esc(chOf(l).name) + "</text>";
+      }
       if (i === next) dot += '<circle class="cbm-you" cx="' + p[0] + '" cy="' + p[1] + '" r="29"/>';
       if (s) for (var k = 0; k < s; k++) dot += '<circle class="cbm-star" cx="' + (p[0] - 9 + k * 9) + '" cy="' + (p[1] + 27) + '" r="3.2"/>';
       svg += ok ? '<a href="#' + l.id + '" aria-label="Level ' + (i + 1) + (s ? ", " + s + " stars" : "") + '">' + dot + "</a>" : '<g aria-hidden="true">' + dot + "</g>";
