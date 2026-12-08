@@ -1,0 +1,954 @@
+{
+ "_about": "The KS3 section (/ks3/). Change this file when the scheme of work changes: years say who each topic or project is for (7, 8, 9), and the order here is the order on the page. Learn = topic pages (game quiz topic number in 'n'). Make = project tutorials; each project's lessons are in content/ks3/<slug>.json. A lesson with no steps shows as 'Coming soon'.",
+ "learn": [
+  {
+   "slug": "online-safety",
+   "n": 4,
+   "name": "E-safety",
+   "icon": "eye",
+   "line": "Digital footprint, cyberbullying, who to tell",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "y": {
+    "7": {
+     "goals": [
+      "Explain what personal information is and why to keep it private",
+      "Know what to do if something online upsets you",
+      "Make a strong password you can remember"
+     ],
+     "words": [
+      [
+       "Personal information",
+       "Facts that identify you, like your full name, address, school or phone number."
+      ],
+      [
+       "Cyberbullying",
+       "Bullying using phones, games or the internet, like mean messages or sharing photos to embarrass someone."
+      ],
+      [
+       "Trusted adult",
+       "Someone you can tell when something feels wrong, like a parent, carer or teacher."
+      ],
+      [
+       "Privacy settings",
+       "Options that choose who can see your posts and contact you."
+      ]
+     ],
+     "try": {
+      "q": "Safe to share, or keep private?",
+      "opts": "OK to share|Keep private",
+      "items": [
+       [
+        "Your favourite film",
+        "OK to share",
+        "It doesn't tell anyone where you are.",
+        "play"
+       ],
+       [
+        "Your home address",
+        "Keep private",
+        "Strangers could find where you live.",
+        "home"
+       ],
+       [
+        "Your password",
+        "Keep private",
+        "Never share it, not even with friends.",
+        "key"
+       ],
+       [
+        "A drawing you made",
+        "OK to share",
+        "As long as it has no personal details on it.",
+        "pen"
+       ],
+       [
+        "Your school name",
+        "Keep private",
+        "It tells people where to find you every day.",
+        "building"
+       ],
+       [
+        "Your phone number",
+        "Keep private",
+        "Only give it to people you know in real life.",
+        "phone"
+       ]
+      ]
+     }
+    },
+    "8": {
+     "goals": [
+      "Explain what a digital footprint is and how it lasts",
+      "Spot fake news and clickbait",
+      "Know how to block and report someone"
+     ],
+     "words": [
+      [
+       "Digital footprint",
+       "Everything you leave online: posts, likes, comments and searches. It is hard to delete."
+      ],
+      [
+       "Fake news",
+       "Made up stories written to look real, often to make people angry or click."
+      ],
+      [
+       "Clickbait",
+       "A headline or picture made to get you to click, which often doesn't match the story."
+      ],
+      [
+       "Report",
+       "Telling the app or website about a post or person that breaks its rules."
+      ]
+     ]
+    },
+    "9": {
+     "goals": [
+      "Explain how apps and adverts use your data",
+      "Describe grooming and the warning signs",
+      "Know the law on sharing images"
+     ],
+     "words": [
+      [
+       "Grooming",
+       "When someone builds a fake friendship online to trick or harm a young person."
+      ],
+      [
+       "Targeted adverts",
+       "Adverts chosen for you using what apps know about you."
+      ],
+      [
+       "Cookies",
+       "Small files a website saves on your device to remember you."
+      ],
+      [
+       "Consent",
+       "Saying yes freely. Sharing someone's photo without it can be against the law."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "networks",
+   "n": 3,
+   "name": "Networks and the internet",
+   "icon": "network",
+   "line": "LAN, WAN, routers, how the web works",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "y": {
+    "7": {
+     "goals": [
+      "Say what a network is and why we use one",
+      "Name the parts: router, switch, cables, Wi-Fi",
+      "Explain the difference between the internet and the web"
+     ],
+     "words": [
+      [
+       "Network",
+       "Two or more computers joined so they can share files, printers and the internet."
+      ],
+      [
+       "Router",
+       "Sends data between your network and the internet."
+      ],
+      [
+       "Internet",
+       "A huge network of networks across the world."
+      ],
+      [
+       "World Wide Web",
+       "All the web pages you can visit. It runs on the internet."
+      ]
+     ]
+    },
+    "8": {
+     "goals": [
+      "Compare a LAN and a WAN",
+      "Explain how data travels in packets",
+      "Explain what an IP address is"
+     ],
+     "words": [
+      [
+       "LAN",
+       "Local area network: computers close together, like in one school."
+      ],
+      [
+       "WAN",
+       "Wide area network: networks joined over a big distance. The internet is a WAN."
+      ],
+      [
+       "Packet",
+       "A small chunk of data. Big files are split into packets to travel."
+      ],
+      [
+       "IP address",
+       "A number that tells data where to go on a network, like a postcode."
+      ]
+     ]
+    },
+    "9": {
+     "goals": [
+      "Explain how a web address becomes a page (DNS)",
+      "Compare wired and wireless networks",
+      "Explain bandwidth and what slows a network"
+     ],
+     "words": [
+      [
+       "DNS",
+       "Domain name system: turns a web address into an IP address."
+      ],
+      [
+       "Bandwidth",
+       "How much data can travel each second."
+      ],
+      [
+       "Server",
+       "A computer that gives out files or web pages to other computers."
+      ],
+      [
+       "Protocol",
+       "A set of rules computers follow to talk to each other, like HTTP."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "cyber-security",
+   "n": 5,
+   "name": "Cyber security and threats",
+   "icon": "bug",
+   "line": "Phishing, malware, hackers, staying secure",
+   "years": [
+    8,
+    9
+   ],
+   "y": {
+    "8": {
+     "goals": [
+      "Spot a phishing email or message",
+      "Name kinds of malware: virus, worm, trojan",
+      "Explain why updates and antivirus help"
+     ],
+     "words": [
+      [
+       "Phishing",
+       "Fake emails or messages that trick you into giving away passwords or details."
+      ],
+      [
+       "Malware",
+       "Harmful software, like viruses, worms and trojans."
+      ],
+      [
+       "Virus",
+       "Malware that attaches to a file and spreads when the file is opened."
+      ],
+      [
+       "Antivirus",
+       "Software that finds and removes malware."
+      ]
+     ],
+     "try": {
+      "q": "Real message or phishing?",
+      "opts": "Probably real|Phishing",
+      "items": [
+       [
+        "'Your account is LOCKED! Click here in 10 minutes'",
+        "Phishing",
+        "Panic and a short time limit are classic tricks.",
+        "warning"
+       ],
+       [
+        "A text from an unknown number with a prize link",
+        "Phishing",
+        "You didn't enter a competition. Don't click.",
+        "phone"
+       ],
+       [
+        "Your teacher reminding you about homework on the school system",
+        "Probably real",
+        "You expected it, and it doesn't ask for a password.",
+        "building"
+       ],
+       [
+        "'Dear customer, send us your password to check your account'",
+        "Phishing",
+        "Real companies never ask for your password.",
+        "key"
+       ],
+       [
+        "A game update inside the game's own app",
+        "Probably real",
+        "It comes from the official app, not a random link.",
+        "play"
+       ]
+      ]
+     }
+    },
+    "9": {
+     "goals": [
+      "Explain how hackers guess passwords (brute force)",
+      "Describe ransomware and how to recover",
+      "Explain two-factor authentication and firewalls"
+     ],
+     "words": [
+      [
+       "Brute force",
+       "Trying every possible password until one works."
+      ],
+      [
+       "Ransomware",
+       "Malware that locks your files until you pay."
+      ],
+      [
+       "Two-factor authentication",
+       "Proving who you are two ways, like a password and a code on your phone."
+      ],
+      [
+       "Firewall",
+       "Checks data coming in and out of a network and blocks anything not allowed."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "hardware",
+   "n": 1,
+   "name": "Hardware: the parts inside",
+   "icon": "cpu",
+   "line": "CPU, memory, storage, input and output",
+   "years": [
+    7,
+    8
+   ],
+   "y": {
+    "7": {
+     "goals": [
+      "Sort devices into input, output and storage",
+      "Say what the CPU does",
+      "Explain input, process, output"
+     ],
+     "words": [
+      [
+       "Hardware",
+       "The parts of a computer you can touch."
+      ],
+      [
+       "Input device",
+       "Puts data into a computer, like a keyboard or mouse."
+      ],
+      [
+       "Output device",
+       "Shows or plays the result, like a screen or speaker."
+      ],
+      [
+       "CPU",
+       "The brain of the computer: it carries out instructions."
+      ]
+     ],
+     "try": {
+      "q": "Input or output?",
+      "opts": "Input|Output",
+      "items": [
+       [
+        "Keyboard",
+        "Input",
+        "You type data in.",
+        "keyboard"
+       ],
+       [
+        "Monitor",
+        "Output",
+        "It shows you the result.",
+        "monitor"
+       ],
+       [
+        "Microphone",
+        "Input",
+        "It takes sound in.",
+        "sound"
+       ],
+       [
+        "Printer",
+        "Output",
+        "It puts your work on paper.",
+        "printer"
+       ],
+       [
+        "Mouse",
+        "Input",
+        "It sends movements in.",
+        "user"
+       ],
+       [
+        "Speakers",
+        "Output",
+        "They play sound out.",
+        "sound"
+       ]
+      ]
+     }
+    },
+    "8": {
+     "goals": [
+      "Compare RAM and storage",
+      "Compare hard drives, SSDs and USB sticks",
+      "Explain what makes a computer faster"
+     ],
+     "words": [
+      [
+       "RAM",
+       "Memory that holds what you are using right now. It empties when the power goes off."
+      ],
+      [
+       "Storage",
+       "Keeps files when the power is off, like an SSD or hard drive."
+      ],
+      [
+       "SSD",
+       "Fast storage with no moving parts."
+      ],
+      [
+       "Motherboard",
+       "The main board that joins all the parts together."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "software",
+   "n": 2,
+   "name": "Software and operating systems",
+   "icon": "window",
+   "line": "Apps, the OS, files and folders",
+   "years": [
+    7,
+    8
+   ],
+   "y": {
+    "7": {
+     "goals": [
+      "Explain the difference between hardware and software",
+      "Save, find and organise files in folders",
+      "Name some operating systems"
+     ],
+     "words": [
+      [
+       "Software",
+       "Programs that tell the hardware what to do."
+      ],
+      [
+       "Operating system",
+       "The main software that runs the computer, like Windows, macOS or Android."
+      ],
+      [
+       "File",
+       "A saved piece of work, like a document or picture."
+      ],
+      [
+       "Folder",
+       "A place to group files together."
+      ]
+     ]
+    },
+    "8": {
+     "goals": [
+      "Compare system software and application software",
+      "Explain what the operating system does",
+      "Explain open source and paid software"
+     ],
+     "words": [
+      [
+       "Application software",
+       "Programs for doing a task, like a browser or game."
+      ],
+      [
+       "System software",
+       "Software that runs and looks after the computer itself."
+      ],
+      [
+       "Open source",
+       "Software whose code anyone can see and change."
+      ],
+      [
+       "Utility",
+       "A small program that looks after the computer, like a virus checker."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "data-and-binary",
+   "n": 6,
+   "name": "Data and binary",
+   "icon": "binary",
+   "line": "0s and 1s, bits and bytes, pictures as numbers",
+   "years": [
+    8,
+    9
+   ],
+   "y": {
+    "8": {
+     "goals": [
+      "Explain why computers use binary",
+      "Turn binary into a normal number and back",
+      "Order bits, bytes, kilobytes and megabytes"
+     ],
+     "words": [
+      [
+       "Binary",
+       "A number system with only 0 and 1."
+      ],
+      [
+       "Bit",
+       "One binary digit: a 0 or a 1."
+      ],
+      [
+       "Byte",
+       "8 bits."
+      ],
+      [
+       "Denary",
+       "Our normal number system, using 0 to 9."
+      ]
+     ]
+    },
+    "9": {
+     "goals": [
+      "Add two binary numbers",
+      "Explain how a picture is stored as pixels",
+      "Explain how text is stored using ASCII"
+     ],
+     "words": [
+      [
+       "Pixel",
+       "One tiny dot of colour in a picture."
+      ],
+      [
+       "Resolution",
+       "How many pixels a picture has."
+      ],
+      [
+       "ASCII",
+       "A code that gives each letter and symbol a number."
+      ],
+      [
+       "Hexadecimal",
+       "A number system with 16 digits, 0 to 9 then A to F."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "algorithms",
+   "n": 7,
+   "name": "Algorithms",
+   "icon": "flowchart",
+   "line": "Steps, decisions, loops, flowcharts",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "y": {
+    "7": {
+     "goals": [
+      "Write clear step-by-step instructions",
+      "Explain sequence, selection and iteration",
+      "Read a simple flowchart"
+     ],
+     "words": [
+      [
+       "Algorithm",
+       "A set of steps to solve a problem."
+      ],
+      [
+       "Sequence",
+       "Steps done in order, one after another."
+      ],
+      [
+       "Selection",
+       "Choosing what to do next, like an if."
+      ],
+      [
+       "Iteration",
+       "Repeating steps, like a loop."
+      ]
+     ]
+    },
+    "8": {
+     "goals": [
+      "Draw flowcharts with decisions and loops",
+      "Break a big problem into small parts",
+      "Find and fix mistakes in an algorithm"
+     ],
+     "words": [
+      [
+       "Decomposition",
+       "Breaking a big problem into smaller ones."
+      ],
+      [
+       "Abstraction",
+       "Leaving out detail that doesn't matter."
+      ],
+      [
+       "Flowchart",
+       "A diagram of an algorithm using shapes and arrows."
+      ],
+      [
+       "Debug",
+       "Find and fix mistakes."
+      ]
+     ]
+    },
+    "9": {
+     "goals": [
+      "Follow a linear search and a binary search",
+      "Follow a bubble sort",
+      "Write pseudocode"
+     ],
+     "words": [
+      [
+       "Linear search",
+       "Checking each item in a list in order until you find it."
+      ],
+      [
+       "Binary search",
+       "Checking the middle of a sorted list, then throwing away half, again and again."
+      ],
+      [
+       "Bubble sort",
+       "Swapping pairs next to each other until the list is in order."
+      ],
+      [
+       "Pseudocode",
+       "Writing an algorithm in a code-like way that isn't a real language."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "ai",
+   "n": 11,
+   "name": "Artificial intelligence (AI)",
+   "icon": "bulb",
+   "line": "What AI is, chatbots like ChatGPT, good uses and dangers",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "y": {
+    "7": {
+     "goals": [
+      "Say what AI is and spot it in everyday life",
+      "Explain that AI learns from lots of examples",
+      "Know AI can be wrong"
+     ],
+     "words": [
+      [
+       "Artificial intelligence",
+       "Computers doing jobs that seem to need thinking, like recognising faces or answering questions."
+      ],
+      [
+       "Training data",
+       "The examples an AI learns from, like millions of photos of cats."
+      ],
+      [
+       "Chatbot",
+       "A program you can chat with by typing, like ChatGPT, Gemini or Claude."
+      ],
+      [
+       "Voice assistant",
+       "AI that listens and answers out loud, like Alexa or Siri."
+      ]
+     ],
+     "try": {
+      "q": "Is it AI or not?",
+      "opts": "AI|Not AI",
+      "items": [
+       [
+        "Your phone unlocking when it sees your face",
+        "AI",
+        "It learned what your face looks like.",
+        "phone"
+       ],
+       [
+        "A calculator adding 2 + 2",
+        "Not AI",
+        "It follows fixed rules. It doesn't learn.",
+        "calc"
+       ],
+       [
+        "YouTube picking videos for you",
+        "AI",
+        "It learns what you like from what you watch.",
+        "play"
+       ],
+       [
+        "A light switch",
+        "Not AI",
+        "It just turns on and off.",
+        "bulb"
+       ],
+       [
+        "A chatbot writing a poem",
+        "AI",
+        "It learned from huge amounts of text.",
+        "text"
+       ],
+       [
+        "A microwave timer",
+        "Not AI",
+        "It counts down. No learning.",
+        "microwave"
+       ]
+      ]
+     }
+    },
+    "8": {
+     "goals": [
+      "Explain how a large language model (LLM) makes its answers",
+      "Explain why AI can make things up (hallucinate)",
+      "Use AI to help learning without cheating"
+     ],
+     "words": [
+      [
+       "Large language model (LLM)",
+       "An AI trained on huge amounts of text. It writes answers by guessing the most likely next word, again and again."
+      ],
+      [
+       "Prompt",
+       "What you type to ask an AI to do something."
+      ],
+      [
+       "Hallucination",
+       "When an AI makes up something that sounds right but is false."
+      ],
+      [
+       "Plagiarism",
+       "Handing in someone else's work (or an AI's) as your own."
+      ]
+     ],
+     "try": {
+      "q": "Good use of AI, or a risk?",
+      "opts": "Good use|Risk",
+      "items": [
+       [
+        "Asking it to explain a topic in a simpler way",
+        "Good use",
+        "It helps you understand. Check it against your notes.",
+        "bulb"
+       ],
+       [
+        "Copying its answer into your homework",
+        "Risk",
+        "That's plagiarism, and you don't learn anything.",
+        "pen"
+       ],
+       [
+        "Trusting a fact it gives you without checking",
+        "Risk",
+        "AI can hallucinate. Check facts somewhere you trust.",
+        "warning"
+       ],
+       [
+        "Asking it to quiz you before a test",
+        "Good use",
+        "Testing yourself is one of the best ways to revise.",
+        "checklist"
+       ],
+       [
+        "Typing your full name and address into it",
+        "Risk",
+        "Never give personal information to a chatbot.",
+        "lock"
+       ],
+       [
+        "Getting ideas for a story, then writing it yourself",
+        "Good use",
+        "It's your work, AI just helped you start.",
+        "text"
+       ]
+      ]
+     }
+    },
+    "9": {
+     "goals": [
+      "Explain bias in AI and where it comes from",
+      "Spot deepfakes and AI-made pictures",
+      "Discuss AI's effect on jobs, the law and the environment"
+     ],
+     "words": [
+      [
+       "Bias",
+       "When an AI treats some people unfairly because its training data was unfair or unbalanced."
+      ],
+      [
+       "Deepfake",
+       "A fake video, picture or voice made by AI to look like a real person."
+      ],
+      [
+       "Machine learning",
+       "How AI learns patterns from data instead of being given every rule."
+      ],
+      [
+       "Data centre",
+       "A building full of computers that run AI. They use lots of electricity and water."
+      ]
+     ],
+     "try": {
+      "q": "Benefit or danger?",
+      "opts": "Benefit|Danger",
+      "items": [
+       [
+        "AI spotting cancer early on scans",
+        "Benefit",
+        "It can find tiny signs doctors might miss.",
+        "heart"
+       ],
+       [
+        "A deepfake video of a celebrity saying something they never said",
+        "Danger",
+        "It spreads lies and can hurt real people.",
+        "eye"
+       ],
+       [
+        "A job-picking AI trained mostly on men's CVs",
+        "Danger",
+        "That's bias: it may unfairly reject women.",
+        "scales"
+       ],
+       [
+        "AI translating between languages live",
+        "Benefit",
+        "It helps people talk and learn.",
+        "translate"
+       ],
+       [
+        "Huge data centres using lots of energy",
+        "Danger",
+        "AI has an environmental cost.",
+        "zap"
+       ],
+       [
+        "AI helping predict floods and storms",
+        "Benefit",
+        "Earlier warnings can save lives.",
+        "flood"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "slug": "technology-and-society",
+   "n": 11,
+   "name": "Technology and society",
+   "icon": "globe",
+   "line": "The law, the environment, careers",
+   "years": [
+    9
+   ],
+   "y": {
+    "9": {
+     "goals": [
+      "Name laws about computers and data",
+      "Explain how technology affects the environment",
+      "Describe jobs that use computing"
+     ],
+     "words": [
+      [
+       "Data Protection Act",
+       "A law about how organisations must look after your personal data."
+      ],
+      [
+       "Computer Misuse Act",
+       "A law that makes hacking and spreading malware a crime."
+      ],
+      [
+       "E-waste",
+       "Old phones and computers thrown away, which can harm the planet."
+      ],
+      [
+       "Digital divide",
+       "The gap between people who have good internet and devices, and people who don't."
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "make": [
+  {
+   "slug": "scratch",
+   "name": "Scratch skill cards",
+   "tool": "Scratch",
+   "icon": "puzzle",
+   "colour": "#d9822b",
+   "years": [
+    7
+   ],
+   "line": "Backdrops, moving, walls, timers"
+  },
+  {
+   "slug": "html",
+   "name": "Web pages (HTML) skill cards",
+   "tool": "HTML and CSS",
+   "icon": "monitor",
+   "colour": "#2e8a62",
+   "years": [
+    8
+   ],
+   "line": "Headings, lists, links, pictures, CSS"
+  },
+  {
+   "slug": "python",
+   "name": "Python skill cards",
+   "tool": "Python",
+   "icon": "terminal",
+   "colour": "#2f68ad",
+   "years": [
+    8,
+    9
+   ],
+   "line": "print, input, if, loops, lists"
+  },
+  {
+   "slug": "spreadsheets",
+   "name": "Spreadsheet skill cards",
+   "tool": "Spreadsheets",
+   "icon": "grid",
+   "colour": "#7650c0",
+   "years": [
+    8
+   ],
+   "line": "Formulas, SUM, IF, charts"
+  },
+  {
+   "slug": "blender",
+   "name": "Blender 5 skill cards",
+   "tool": "Blender 5.x",
+   "icon": "box",
+   "colour": "#cf6a2e",
+   "years": [
+    9
+   ],
+   "line": "Move, colour, light, render"
+  }
+ ]
+}

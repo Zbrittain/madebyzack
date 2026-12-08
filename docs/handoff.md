@@ -130,6 +130,10 @@ PR #111: every game setup uses game.js topicsCard() + mountTopics(). GCSE and KS
 
 Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequisites shown with "from 1.x.x" flags. Python assumed for coding.
 
+## KS3 section
+
+- 2026-12-08 (Zack picked layout C "Learn + Make"): /ks3/ (Study tab, GCSE/KS3 switch at the top of /gcse/ and /ks3/, home course card). Make (skill cards) comes first: Zack mainly wants short SEN-friendly tutorials that cut down basic questions in lessons, usable as extensions. Everything is in content/ks3.json (order, years, Learn topics with goals, key words and a sort activity per year) and content/ks3/<set>.json (cards: steps with do/t/keys/mouse/blocks/code/editor/look, a Stuck? list per step, common questions per set; "ext": true = Extension; a card with no steps shows Coming soon). assets/ks3.js: year filter, one step at a time, done ticks (localStorage), live HTML editor with download. No micro:bit (Zack). Blender = short skill cards, not a full project. AI topic added at Zack's request. Mockups: project files screenshots/ks3-layout/.
+
 ## Live quiz games
 
 - Students play on classroom desktops (keys 1-4 answer). Own modes, names and art only (no copies of Blooket/Kahoot/Gimkit).
