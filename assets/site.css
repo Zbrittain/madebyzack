@@ -1991,3 +1991,30 @@ html.presenting{overflow:hidden}
 .rv-mine li .rv-mt{min-width:200px;display:flex;flex-direction:column}
 .rv-mine li .rv-acts{margin:0}
 .rv-mine [data-fresh]{margin:0 0 10px}
+/* Exam start page: three big doors, and the calmer "exam is ready" buttons (2026-12-08) */
+.rv-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:8px 0 6px}
+.rv-door{font:inherit;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;border-radius:18px;border:2px solid var(--accent);background:var(--surface);color:var(--fg);cursor:pointer;min-height:190px}
+.rv-door:hover,.rv-door:focus-visible{background:var(--accent-soft)}
+.rv-door .ib{width:3rem;height:3rem;border-radius:14px}
+.rv-door .ib .ico{width:1.6rem;height:1.6rem}
+.rv-door b{font-size:1.25rem}
+.rv-door>span:not(.ib):not(.rv-dgo){color:var(--muted)}
+.rv-dgo{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}
+.rv-dgo .ico{width:1.1em;height:1.1em}
+.rv-mine summary{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}
+.rv-bigs{display:flex;flex-direction:column;gap:12px;margin:14px 0;max-width:620px}
+.rv-big{font:inherit;text-align:left;display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:16px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;list-style:none}
+.rv-big::-webkit-details-marker{display:none}
+.rv-big .ib{background:rgba(255,255,255,.2);color:inherit}
+.rv-big .rv-mt b{font-size:1.15rem}
+.rv-big .rv-mt span{color:inherit;opacity:.92}
+.rv-big.rv-bigt{background:var(--gold-soft);border-color:var(--gold-line);color:var(--fg)}
+.rv-big.rv-bigt .ib{background:var(--surface);color:var(--fg)}
+.rv-chev{margin-left:auto;display:inline-flex}
+.rv-pd[open] .rv-chev{transform:rotate(180deg)}
+.rv-pd>.rv-acts{margin:10px 0 0;padding:0 4px}
+.rv-smalls{margin:4px 0}
+.rv-more summary .ico{width:1.1em;height:1.1em;margin-right:6px}
+.rv-more[open] summary .ico{transform:rotate(180deg)}
+.rv-more .rv-opts{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.rv-more .dlm-list{left:0;right:auto}

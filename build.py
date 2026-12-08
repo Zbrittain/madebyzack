@@ -858,11 +858,11 @@ def build_revise():
                          "n": len(out.get(st["code"], [])), "marks": sum(q["m"] for q in out.get(st["code"], []))}
                         for st in t["subtopics"] if out.get(st["code"])]} for t in DATA["topics"]]
     cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "topics": topics, "urls": {st["code"]: sub_url(st["code"]) for t, st in SUBS},
-                      "ico": {n: ico(n) for n in ("dice", "printer", "cycle", "checklist", "pen", "clock", "link", "cpu", "code", "eye", "eyeoff", "arrowleft", "checkcircle")}},
+                      "ico": {n: ico(n) for n in ("dice", "printer", "cycle", "checklist", "pen", "clock", "link", "cpu", "code", "eye", "eyeoff", "arrowleft", "arrowright", "checkcircle", "file", "target", "wrench", "folder", "laptop", "monitor", "chevdown")}},
                      ensure_ascii=False).replace("</", "<\\/")
     n_q = sum(len(v) for v in out.values())
     body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Exams</h1></div>
-<p class="lede">Tap a paper or a topic test and it is ready to print, present or do on screen. Every one is picked fresh from {n_q} questions, so no two are the same.</p>
+<p class="lede">Ready to print, present or do on screen. Questions are picked fresh from {n_q}, so no two papers are the same.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
