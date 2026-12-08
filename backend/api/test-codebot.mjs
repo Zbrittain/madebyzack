@@ -25,6 +25,12 @@ assert.deepEqual(w.wraps, [false, false, true, false, false, false]);
 w = run("right()\nright()\ndown()\nright()\nright()");
 const fake = CB.pathLine(w, true).pts.map(String), real = w.path.map(String);
 assert.notDeepEqual(fake, real); assert.deepEqual(fake.slice(0, 3), real.slice(0, 3));
+// extra line pieces: none on the first levels, always between neighbouring dots, never on the route, same every time
+assert.equal(CB.noiseFor(5), 0); assert.ok(CB.noiseFor(50) > CB.noiseFor(20));
+w = run("for i in range(3):\n    right()\n    down()");
+const nz = CB.noise(w, 0.4, 99);
+assert.ok(nz.length > 0); assert.deepEqual(nz, CB.noise(w, 0.4, 99));
+nz.forEach(([a, b]) => assert.equal(Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]), 1));
 const throws = (src, seq, word) => assert.throws(() => run(src, seq), (e) => e instanceof CB.CBError && e.msg.includes(word));
 throws("while *o:\n    up()\n    down()", "o", "never stops");
 throws("right()\nif *o:\n    up()", "", "seq ran out");
