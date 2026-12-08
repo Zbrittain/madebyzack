@@ -97,6 +97,10 @@
       var dx = a[1] === b[1] ? (b[0] < a[0] ? 1 : -1) : 0, dy = dx ? 0 : (b[1] < a[1] ? 1 : -1);
       d += "M" + ax + " " + ay + "l" + dx * 60 + " " + dy * 60 + "M" + (bx - dx * 60) + " " + (by - dy * 60) + "L" + bx + " " + by;
     }
+    // from level 11, extra pieces branch off so the line is hard to follow (more as the levels go on)
+    if (!G.l.path) CB.noise(r, CB.noiseFor(G.i + 1), G.i * 7919 + 13).forEach(function (e) {
+      d += "M" + (e[0][0] * P + 50) + " " + (e[0][1] * P + 50) + "L" + (e[1][0] * P + 50) + " " + (e[1][1] * P + 50);
+    });
     return '<svg id="cbsvg" viewBox="0 0 ' + r.cols * P + " " + r.rows * P + '" style="width:' + Math.min(r.cols * 120, 640) + 'px" role="img" aria-label="Board of dots">' +
       '<path class="cb-path" d="' + d + '"/>' + h +
       '<g id="cbbot"><circle class="cb-bot" r="16"/></g></svg>';

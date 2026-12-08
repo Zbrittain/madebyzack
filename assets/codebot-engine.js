@@ -182,6 +182,39 @@
     return walk(r, m2);
   }
 
+  // Extra line pieces that branch off the route, so the path line is not easy to follow (Zack: "make them
+  // more complicated", except the first few levels). Same pieces every time for a level (seeded).
+  // amount = share of the empty links between neighbouring dots to draw; links next to the route are 3x as likely.
+  function noise(r, amount, seed) {
+    if (!amount) return [];
+    var on = {}, route = {};
+    r.path.forEach(function (p, i) {
+      on[p.join(",")] = 1;
+      if (i && !r.wraps[i - 1]) { var a = r.path[i - 1].join(","), b = p.join(","); route[a + "|" + b] = route[b + "|" + a] = 1; }
+    });
+    var cand = [];
+    for (var y = 0; y < r.rows; y++) for (var x = 0; x < r.cols; x++) {
+      [[1, 0], [0, 1]].forEach(function (v) {
+        var x2 = x + v[0], y2 = y + v[1];
+        if (x2 >= r.cols || y2 >= r.rows) return;
+        var a = x + "," + y, b = x2 + "," + y2;
+        if (route[a + "|" + b]) return;
+        cand.push({ e: [[x, y], [x2, y2]], w: on[a] || on[b] ? 3 : 1 });
+      });
+    }
+    var n = Math.round(cand.length * amount), out = [];
+    var t = seed >>> 0;
+    function rnd() { t += 0x6D2B79F5; var z = t; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; }
+    while (out.length < n && cand.length) {
+      var tot = 0; cand.forEach(function (c) { tot += c.w; });
+      var pick = rnd() * tot, k = 0;
+      while (k < cand.length - 1 && (pick -= cand[k].w) > 0) k++;
+      out.push(cand.splice(k, 1)[0].e);
+    }
+    return out;
+  }
+  function noiseFor(n) { return n <= 10 ? 0 : 0.2 + 0.35 * Math.min(1, (n - 11) / 89); }
+
   // ---- colouring a code line for the page (HTML) ------------------------------------------------
   var KW = /^(for|in|range|while|if|elif|else|not|def)$/;
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -196,5 +229,5 @@
     return out;
   }
 
-  return { parse: parse, run: run, pathLine: pathLine, colourLine: colourLine, CBError: CBError, MOVES: MOVES };
+  return { parse: parse, run: run, pathLine: pathLine, noise: noise, noiseFor: noiseFor, colourLine: colourLine, CBError: CBError, MOVES: MOVES };
 });
