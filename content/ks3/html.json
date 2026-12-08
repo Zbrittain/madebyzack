@@ -1,0 +1,177 @@
+{
+ "setup": "Short web page skill cards. Type your code right here on the page: it saves by itself in this browser, and you can download it.",
+ "help": [
+  [
+   "My page has gone blank",
+   "You may have deleted a < or >. Press Ctrl and Z to undo, or press Start again to get the starting code back."
+  ],
+  [
+   "Where does my work save?",
+   "It saves by itself on this computer, in this browser. To keep it for sure, press Download my page at the end."
+  ],
+  [
+   "What are the < and > keys?",
+   "They are next to M on the keyboard. Hold Shift and press the key with < or >."
+  ],
+  [
+   "The words show on my page with the tags",
+   "Check every tag has both < and >, and the closing tag has a / like </h1>."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Headings and paragraphs",
+   "aim": "Make a page with a heading and some text.",
+   "start": "<h1>Hello</h1>\n",
+   "steps": [
+    {
+     "h": "Meet the editor",
+     "do": "Look at the two boxes. Type in the left one.",
+     "t": "The right box shows your web page. It changes as you type.",
+     "editor": true,
+     "stuck": [
+      [
+       "I can't type in it",
+       "Click inside the left box first."
+      ]
+     ]
+    },
+    {
+     "h": "Change the heading",
+     "do": "Change Hello to a title for your page, like My favourite games.",
+     "t": "Only change the words between <h1> and </h1>.",
+     "editor": true,
+     "stuck": [
+      [
+       "The heading vanished",
+       "You may have deleted part of a tag. Press Ctrl and Z."
+      ]
+     ]
+    },
+    {
+     "h": "Add a paragraph",
+     "do": "On a new line, type this.",
+     "code": "<p>I like playing football and Minecraft.</p>",
+     "t": "p means paragraph. Write your own sentence between the tags.",
+     "editor": true,
+     "stuck": [
+      [
+       "It's all on one line with the heading",
+       "Press Enter after </h1> to start a new line."
+      ]
+     ]
+    },
+    {
+     "h": "Add a smaller heading",
+     "do": "Type an h2 heading, then another paragraph under it.",
+     "code": "<h2>My best game</h2>\n<p>My best game is ...</p>",
+     "t": "h2 is smaller than h1. Use it for each part of your page.",
+     "editor": true,
+     "stuck": [
+      [
+       "It's not smaller",
+       "Check you typed h2 in both tags, not h1."
+      ]
+     ]
+    },
+    {
+     "h": "Save it",
+     "do": "Press Download my page.",
+     "t": "It saves a file called my-page.html. Double-click it to open it in a browser.",
+     "editor": true,
+     "download": true,
+     "stuck": [
+      [
+       "Where did it go?",
+       "Look in your Downloads folder."
+      ]
+     ]
+    }
+   ],
+   "done": "You made a web page with headings and paragraphs."
+  },
+  {
+   "title": "Lists and links",
+   "aim": "Add a list and a link to another website.",
+   "start": "<h1>My favourite games</h1>\n",
+   "steps": [
+    {
+     "h": "Start a list",
+     "do": "Under your heading, type this.",
+     "code": "<ul>\n  <li>Minecraft</li>\n  <li>Rocket League</li>\n</ul>",
+     "t": "ul means a list with dots. Each li is one item.",
+     "editor": true,
+     "stuck": [
+      [
+       "The dots don't show",
+       "Check the li tags are inside the ul tags."
+      ]
+     ]
+    },
+    {
+     "h": "Add more items",
+     "do": "Add two more li lines inside the list.",
+     "t": "Put each one on its own line, before </ul>.",
+     "editor": true,
+     "stuck": []
+    },
+    {
+     "h": "Make a numbered list",
+     "do": "Change ul to ol in both tags.",
+     "t": "ol means a numbered list. Change it back if you prefer dots.",
+     "editor": true,
+     "stuck": [
+      [
+       "Only one tag changed",
+       "Change the opening <ul> and the closing </ul>."
+      ]
+     ]
+    },
+    {
+     "h": "Add a link",
+     "do": "Under the list, type this.",
+     "code": "<a href=\"https://www.bbc.co.uk/bitesize\">BBC Bitesize</a>",
+     "t": "href is where the link goes. The words between the tags are what people click.",
+     "editor": true,
+     "stuck": [
+      [
+       "The link doesn't open",
+       "Links on this practice page may not open. Download your page and open it to test the link."
+      ]
+     ]
+    },
+    {
+     "h": "Save it",
+     "do": "Press Download my page.",
+     "editor": true,
+     "download": true,
+     "stuck": [
+      [
+       "Where did it go?",
+       "Look in your Downloads folder."
+      ]
+     ]
+    }
+   ],
+   "done": "Your page has a list and a link."
+  },
+  {
+   "title": "Pictures",
+   "aim": "Add pictures with the img tag."
+  },
+  {
+   "title": "Colours with CSS",
+   "aim": "Change colours and fonts using CSS."
+  },
+  {
+   "title": "Make a table",
+   "aim": "Show information in rows and columns.",
+   "ext": true
+  },
+  {
+   "title": "Link two pages",
+   "aim": "Make a second page and link them together.",
+   "ext": true
+  }
+ ]
+}

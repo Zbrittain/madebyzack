@@ -1,0 +1,134 @@
+{
+ "setup": "Short spreadsheet skill cards. They work in Excel and Google Sheets.",
+ "help": [
+  [
+   "My formula shows as words",
+   "Every formula must start with an = sign."
+  ],
+  [
+   "It shows ####",
+   "The column is too narrow. Double-click the line between the column letters at the top to make it wider."
+  ],
+  [
+   "I typed in the wrong cell",
+   "Press Ctrl and Z to undo, or click the cell and press Delete."
+  ],
+  [
+   "How do I save?",
+   "Excel: Ctrl and S. Google Sheets saves by itself."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Cells, rows and columns",
+   "aim": "Type the tuck shop price list.",
+   "steps": [
+    {
+     "h": "Find a cell",
+     "do": "Click the box where column B meets row 3.",
+     "t": "That box is called cell B3. Its name shows in the small box at the top left.",
+     "look": "cells",
+     "stuck": [
+      [
+       "Which is the column?",
+       "Columns go down and have letters (A, B, C) at the top. Rows go across and have numbers down the side."
+      ]
+     ]
+    },
+    {
+     "h": "Type the headings",
+     "do": "Type Snack in A1, Price in B1 and Sold in C1.",
+     "t": "Press Enter or Tab after each one to move on.",
+     "stuck": [
+      [
+       "It went in the wrong box",
+       "Click the right cell first, then type."
+      ]
+     ]
+    },
+    {
+     "h": "Add the snacks",
+     "do": "Type five snacks in A2 to A6, their prices in B2 to B6 and how many sold in C2 to C6.",
+     "t": "Type prices like 0.80 (no £ sign yet).",
+     "stuck": [
+      [
+       "The 0 disappeared from 0.80",
+       "That's fine, the spreadsheet still knows it's 80p. We fix how it looks in the next step."
+      ]
+     ]
+    },
+    {
+     "h": "Show the prices as money",
+     "do": "Pick B2 to B6, then press the £ button (or Format, Number, Currency).",
+     "t": "Drag from B2 down to B6 to pick them all.",
+     "stuck": [
+      [
+       "I can't find the £ button",
+       "Excel: Home tab, the Number group. Google Sheets: Format, then Number, then Currency."
+      ]
+     ]
+    }
+   ],
+   "done": "You typed a tuck shop table with headings, prices and sales."
+  },
+  {
+   "title": "Formulas",
+   "aim": "Work out totals with = and SUM.",
+   "steps": [
+    {
+     "h": "Add a Takings heading",
+     "do": "Type Takings in D1.",
+     "stuck": []
+    },
+    {
+     "h": "Write a formula",
+     "do": "Click D2 and type this, then press Enter.",
+     "code": "=B2*C2",
+     "t": "* means times. It works out price times how many sold.",
+     "stuck": [
+      [
+       "It shows =B2*C2 as words",
+       "Check you typed the = first, with no space before it."
+      ],
+      [
+       "What is *?",
+       "Shift and 8 on most keyboards."
+      ]
+     ]
+    },
+    {
+     "h": "Fill it down",
+     "do": "Click D2, then drag the small square at its bottom right corner down to D6.",
+     "t": "The formula copies and changes to B3*C3, B4*C4 and so on.",
+     "stuck": [
+      [
+       "I can't find the small square",
+       "Click D2 and look at the bottom right corner of the green or blue box. Your mouse turns into a thin + when you are on it."
+      ]
+     ]
+    },
+    {
+     "h": "Add it all up",
+     "do": "Click D7 and type this, then press Enter.",
+     "code": "=SUM(D2:D6)",
+     "t": "SUM adds up every cell from D2 to D6. Type Total in C7 so people know what it is.",
+     "stuck": [
+      [
+       "#NAME? error",
+       "Check SUM is spelled right and you used a colon : not a semicolon."
+      ]
+     ]
+    }
+   ],
+   "done": "Your spreadsheet works out the takings for each snack and the total."
+  },
+  {
+   "title": "IF and profit",
+   "aim": "Show which snacks make money."
+  },
+  {
+   "title": "Charts",
+   "aim": "Draw a chart of the best sellers."
+  }
+ ]
+}

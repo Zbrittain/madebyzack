@@ -795,6 +795,7 @@ def build_search():
         idx.append({"y": "Key points", "t": c["title"], "c": f'{st["code"]} {PLAIN[st["code"]]}', "u": url(k), "n": st["code"],
                     "w": [a for a, b in d.get("k", [])], "d": " ".join(b for a, b in d.get("k", [])),
                     "b": strip(" ".join(d.get("p", [])) + " " + d.get("x", "")), "q": qtext(d.get("q", []))})
+    idx += ks3_search()
     with open(os.path.join(OUT, "assets", "search.json"), "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
     tries = "".join(f'<a class="trychip" href="/search/?q={e(w)}">{e(w)}</a>' for w in ["binary", "RAM", "wifi", "phishing", "bubble sort", "SQL", "1.2.4"])
@@ -912,7 +913,10 @@ def build_home():
       <span class="cbody"><span class="eyebrow">KS4 · OCR J277</span><span class="cardtitle">GCSE Computer Science</span>
       <span class="stats"><span><b>{len(DATA["topics"])}</b> topics</span><span><b>{n_over}</b> pages</span><span><b>{n_q}</b> exam questions</span></span></span>
       <span class="gobtn">Start GCSE</span></a>
-    <div class="course soon">{badge("book", "lg")}<span class="cbody"><span class="eyebrow">KS3 · Years 7 to 9</span><span class="cardtitle">Key Stage 3</span><span class="muted">Coming later.</span></span></div>
+    <a class="course go" href="/ks3/">{badge("book", "lg")}
+      <span class="cbody"><span class="eyebrow">KS3 · Years 7 to 9</span><span class="cardtitle">KS3 Computing</span>
+      <span class="stats"><span><b>{len(KS3["learn"])}</b> topics</span><span><b>{sum(1 for p in KS3["make"] for c in KS3_CARDS[p["slug"]]["lessons"] if c.get("steps"))}</b> skill cards</span></span></span>
+      <span class="gobtn">Start KS3</span></a>
   </div>
 </section>
 <section class="homesec">
@@ -1022,7 +1026,8 @@ def build_course():
             rows.append(f'''<li class="tgroup" id="{t["id"]}"><h3 class="hi">{badge(TOPIC_ICON[t["code"]], "sm")}<span><span class="code">{e(t["code"])}</span> {e(t["name"])}</span></h3>
 <ul class="subcards">{"".join(sub_card(t, st) for st in t["subtopics"])}</ul></li>''')
         parts.append(f'<section class="paper" id="paper-{p}"><h2><span class="eyebrow">Paper {p}</span>{e(pname)}</h2><ol class="tgroups">{"".join(rows)}</ol></section>')
-    body = f"""<h1>GCSE Computer Science</h1>
+    body = f"""{course_switch("gcse")}
+<h1>GCSE Computer Science</h1>
 <p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
 {"".join(parts)}"""
@@ -1255,6 +1260,212 @@ def build_redirects():
         redirect(old_url(k), url(k), where[k][2]["title"])
 
 
+# ---- KS3 (Years 7 to 9): Learn topic pages + Make skill cards (Zack picked layout C, 2026-12-08) -------------
+# Everything comes from content/ks3.json (order, years) and content/ks3/<project>.json (the cards). Change those
+# when the scheme of work changes. Cards with no steps show as "Coming soon". assets/ks3.js does the year filter,
+# the one-step-at-a-time cards, done ticks and the HTML editor.
+KS3 = json.load(open(os.path.join(ROOT, "content", "ks3.json"), encoding="utf-8"))
+KS3_CARDS = {p["slug"]: json.load(open(os.path.join(ROOT, "content", "ks3", p["slug"] + ".json"), encoding="utf-8")) for p in KS3["make"]}
+KS3_JS = f'<script defer src="/assets/ks3.js?v={BUILD}"></script>'
+
+def k3_years(ys):
+    return '<span class="k3-yrs">' + "".join(f'<span class="k3-yr y{y}">Year {y}</span>' for y in ys) + "</span>"
+
+CUR = ' aria-current="page"'
+def course_switch(cur):
+    tabs = [("gcse", "/gcse/", "GCSE", "Years 10 and 11"), ("ks3", "/ks3/", "KS3", "Years 7 to 9")]
+    return ('<nav class="k3-switch" aria-label="Pick a course">' + "".join(
+        f'<a href="{h}"{CUR if k == cur else ""}><b>{l}</b><span>{s}</span></a>' for k, h, l, s in tabs) + "</nav>")
+
+def k3_card_url(slug, n=None):
+    return f"/ks3/make/{slug}/" + (f"{n}/" if n else "")
+
+def k3_sorter(tr):
+    items = "".join(f'<li data-a="{e(a)}" data-why="{e(w)}"><icon name="{i}" sm>{e(t)}</li>' for t, a, w, i in tr["items"])
+    return f'<p class="tryit">Try it</p><p class="lead">{e(tr["q"])} Sort each one.</p><div class="sorter" data-sort data-opts="{e(tr["opts"])}"><ul>{items}</ul></div>'
+
+MOUSE = {"left": ("Click the left button", 'M8 3h4v6H3V8a5 5 0 0 1 5-5z'), "right": ("Click the right button", 'M12 3h4a5 5 0 0 1 5 5v1h-9z'),
+         "middle": ("Hold the wheel down and move", 'M10.5 4.5h3v4h-3z'), "scroll": ("Roll the wheel", 'M10.5 4.5h3v4h-3z')}
+def k3_mouse(kind):
+    label, hot = MOUSE[kind]
+    extra = '<path class="k3-mv" d="M12 -1v-3M10.5 -2.5L12 -4l1.5 1.5"/><path class="k3-mv" d="M12 14v3M10.5 15.5L12 17l1.5-1.5"/>' if kind == "scroll" else ""
+    return (f'<figure class="k3-mouse"><svg viewBox="0 -5 24 30" aria-hidden="true"><rect x="3" y="3" width="18" height="21" rx="9" class="k3-mb"/>'
+            f'<path d="{hot}" class="k3-hot"/><path d="M3 9h18M12 3v6" class="k3-ml"/>{extra}</svg><figcaption>{e(label)}</figcaption></figure>')
+
+def k3_blocks(rows):
+    out = []
+    for cat, txt in rows:
+        if cat == "gap":
+            out.append('<div class="k3-gap"></div>'); continue
+        inner = txt.startswith("    ")
+        t = e(txt.strip())
+        t = re.sub(r"\(([^)]*)\)", r'<span class="k3-in">\1</span>', t)
+        t = re.sub(r"&lt;(.*?)&gt;", r'<span class="k3-cond">\1</span>', t)
+        cls = f"k3-b k3-{cat}" + (" k3-inner" if inner else "") + (" k3-hat" if t.startswith("when") else "") + (" k3-end" if t == "end" else "")
+        out.append(f'<div class="{cls}">{"" if t == "end" else t}</div>')
+    return '<div class="k3-blocks" aria-label="Scratch blocks">' + "".join(out) + "</div>"
+
+LOOKS = {
+ "maze": '<svg viewBox="0 0 240 180" class="k3-look" role="img" aria-label="A maze with black walls and a green exit"><rect width="240" height="180" fill="#fff" stroke="#ccc"/>'
+         '<path d="M10 10h220v160H10zM60 10v110M110 60v110M160 10v110M60 120h50" fill="none" stroke="#111" stroke-width="8"/><rect x="190" y="135" width="30" height="25" fill="#2fb34a"/></svg>',
+ "shading": '<svg viewBox="0 0 200 50" class="k3-look" role="img" aria-label="Four round buttons, the third is picked"><rect width="200" height="50" rx="10" fill="#2b2b2b"/>'
+            + "".join(f'<circle cx="{30 + i * 46}" cy="25" r="13" fill="{"#4a7bd0" if i == 2 else "#555"}" stroke="{"#ffd400" if i == 2 else "#777"}" stroke-width="{4 if i == 2 else 2}"/>' for i in range(4)) + "</svg>",
+ "cells": '<svg viewBox="0 0 250 120" class="k3-look" role="img" aria-label="A grid with columns A to D and rows 1 to 4, cell B3 picked"><rect width="250" height="120" fill="#fff" stroke="#bbb"/>'
+          + "".join(f'<text x="{60 + i * 55}" y="16" font-size="12" text-anchor="middle" fill="#555">{c}</text>' for i, c in enumerate("ABCD"))
+          + "".join(f'<text x="14" y="{40 + r * 24}" font-size="12" text-anchor="middle" fill="#555">{r + 1}</text>' for r in range(4))
+          + "".join(f'<path d="M{32 + i * 55} 22V118" stroke="#ddd"/>' for i in range(5)) + "".join(f'<path d="M28 {24 + r * 24}H248" stroke="#ddd"/>' for r in range(5))
+          + '<rect x="87" y="72" width="55" height="24" fill="none" stroke="#1a7a3e" stroke-width="3"/></svg>',
+ "material": '<svg viewBox="0 0 70 230" class="k3-look k3-narrow" role="img" aria-label="A column of tab icons, the red ball near the bottom is picked"><rect width="70" height="230" rx="10" fill="#2b2b2b"/>'
+             + "".join(f'<rect x="20" y="{12 + i * 26}" width="30" height="20" rx="5" fill="#555"/>' for i in range(7))
+             + '<circle cx="35" cy="204" r="11" fill="#d0433a" stroke="#ffd400" stroke-width="4"/></svg>',
+}
+
+def k3_step(slug, n, i, s, total, lesson):
+    parts = [f'<p class="k3-of">Step {i} of {total}</p><h2>{e(s["h"])}</h2><p class="k3-do">{e(s["do"])}</p>']
+    if s.get("keys"):
+        parts.append('<p class="k3-keys">' + '<span class="k3-then">then</span>'.join(f"<kbd>{e(k)}</kbd>" for k in s["keys"]) + "</p>")
+    if s.get("mouse"):
+        parts.append(k3_mouse(s["mouse"]))
+    if s.get("blocks"):
+        parts.append(k3_blocks(s["blocks"]))
+    if s.get("code") and not s.get("editor"):
+        inp = f' data-inputs="{e(s["inputs"])}"' if s.get("inputs") else ""
+        static = "" if slug == "python" else " data-static"
+        parts.append(f'<pre class="code-ex"{inp}{static}>{e(s["code"])}</pre>')
+    if s.get("look") in LOOKS:
+        parts.append(f'<figure class="k3-fig"><p class="k3-lk">It should look a bit like this</p>{LOOKS[s["look"]]}</figure>')
+    if s.get("t"):
+        parts.append(f'<p class="k3-t">{e(s["t"])}</p>')
+    if s.get("code") and s.get("editor"):
+        parts.append(f'<pre class="k3-type"><span class="k3-lk">Type this</span>\n{e(s["code"])}</pre>')
+    if s.get("editor"):
+        dl = '<button type="button" class="btn" data-k3-dl>Download my page</button>' if s.get("download") else ""
+        parts.append(f'<div class="k3-ed" data-k3-ed="{slug}-{n}"><div class="k3-edgrid"><label><span>Your code</span><textarea spellcheck="false" autocapitalize="off"></textarea></label>'
+                     f'<div><span>Your web page</span><iframe title="Your web page" sandbox=""></iframe></div></div>'
+                     f'<div class="k3-edbtns">{dl}<button type="button" class="btn ghost" data-k3-reset>Start again</button></div></div>')
+    stuck = s.get("stuck") or []
+    sq = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in stuck)
+    parts.append(f'''<div class="k3-stuck"><button type="button" class="btn ghost k3-stuckbtn" aria-expanded="false">{svg("bulb")}<span>Stuck?</span></button>
+<div class="k3-stuckbox" hidden><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div></div>''')
+    parts.append(f'<div class="k3-nav"><button type="button" class="btn ghost" data-k3-prev>{svg("arrowleft")}<span>Back</span></button>'
+                 f'<button type="button" class="btn k3-did" data-k3-next>{svg("checkcircle")}<span>I did it</span></button></div>')
+    return f'<section class="k3-step" id="step-{i}" data-step="{i}">{"".join(parts)}</section>'
+
+def build_ks3():
+    crumbs0 = [("Home", "/"), ("KS3", None)]
+    def yattr(ys):
+        return " ".join(str(y) for y in ys)
+    learn = "".join(f'<li data-k3y="{yattr(t["years"])}"><a class="subcard" href="/ks3/learn/{t["slug"]}/">{badge(t["icon"])}<span class="scbody"><span class="sct">{e(t["name"])}</span>'
+                    f'<span class="scs">{e(t["line"])}</span>{k3_years(t["years"])}</span></a></li>' for t in KS3["learn"])
+    shelf = []
+    for p in KS3["make"]:
+        cards = KS3_CARDS[p["slug"]]["lessons"]
+        ready = sum(1 for c in cards if c.get("steps"))
+        shelf.append(f'<li data-k3y="{yattr(p["years"])}"><a class="k3-proj" href="{k3_card_url(p["slug"])}" style="--pc:{p["colour"]}"><span class="k3-pic">{svg(p["icon"])}</span>'
+                     f'<span class="k3-pb"><b>{e(p["name"])}</b>{k3_years(p["years"])}<span class="k3-pl">{e(p["line"])}</span>'
+                     f'<span class="k3-cnt">{ready} card{"s" if ready != 1 else ""} ready</span></span></a></li>')
+    yb = "".join(f'<button type="button" class="k3-yb" data-k3yr="{v}" aria-pressed="false">{l}</button>' for v, l in [("", "All years"), ("7", "Year 7"), ("8", "Year 8"), ("9", "Year 9")])
+    body = f"""{course_switch("ks3")}
+<h1>KS3 Computing</h1>
+<p class="lede">Years 7, 8 and 9. Skill cards to make things step by step, and topics to learn.</p>
+<div class="k3-yfilter" role="group" aria-label="Show topics for">{yb}</div>
+<section class="k3-sec"><h2 class="hi">{badge("wrench", "sm")}<span>Make: skill cards</span></h2>
+<p class="muted">Short step-by-step tasks with a Stuck? button on every step. Use them in lessons or as extensions.</p>
+<ul class="k3-shelf">{"".join(shelf)}</ul></section>
+<section class="k3-sec"><h2 class="hi">{badge("book", "sm")}<span>Learn</span></h2>
+<ul class="subcards k3-list">{learn}</ul></section>"""
+    write("/ks3/", page("KS3 Computing", body, crumbs0, nav="gcse", head=KS3_JS, full_title="KS3 Computing (Years 7 to 9) · MadeByZack",
+                         desc="KS3 Computing for Years 7 to 9: e-safety, networks, AI, algorithms and more, plus step-by-step skill cards for Scratch, Python, HTML, spreadsheets and Blender."))
+    # Learn pages
+    L = KS3["learn"]
+    for i, t in enumerate(L):
+        secs, items = [], []
+        for y in t["years"]:
+            d = t["y"][str(y)]
+            goals = "".join(f'<li>{svg("checkcircle")}<span>{e(g)}</span></li>' for g in d["goals"])
+            tr = k3_sorter(d["try"]) if d.get("try") else ""
+            cards = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{e(b)}</span></button>' for a, b in d["words"])
+            words = (f'<div class="kwbox"><h3 class="kwh">{icon("flash")}<span>Key words</span></h3>'
+                     f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{cards}</div></div>')
+            secs.append(f'<section class="ov k3-ysec" id="year-{y}"><h2><span class="k3-yr y{y}">Year {y}</span></h2>'
+                        f'<h3 class="k3-goalh">By the end you can</h3><ul class="k3-goals">{goals}</ul>{tr}{words}</section>')
+            items.append((f"year-{y}", f"Year {y}", "try" if d.get("try") else "learn"))
+        prev, nxt = (L[i - 1] if i else None), (L[i + 1] if i + 1 < len(L) else None)
+        def lk(x, cls, lab):
+            return f'<a class="{cls}" href="/ks3/learn/{x["slug"]}/"><span class="muted small">{lab}</span>{e(x["name"])}</a>' if x else "<span></span>"
+        body = f"""<p class="eyebrow">KS3 · Learn</p>
+<div class="h1i">{badge(t["icon"], "lg")}<h1>{e(t["name"])}</h1></div>
+<p class="lede">{e(t["line"])}.</p>
+<p class="howto">{svg("bulb")}<span>Pick your year. Each part has things to sort and <b>key words</b> to test yourself on.</span></p>
+{toc(items)}
+<div class="overview">{"".join(secs)}</div>
+<nav class="pager">{lk(prev, "prev", "Previous")}{lk(nxt, "next", "Next")}</nav>"""
+        write(f'/ks3/learn/{t["slug"]}/', page(t["name"], body, [("Home", "/"), ("KS3", "/ks3/"), (t["name"], None)], nav="gcse", head=KS3_JS,
+                                               full_title=f'{t["name"]} · KS3 Computing · MadeByZack', desc=f'KS3 Computing: {t["name"]}. {t["line"]}.'))
+    # Make: one page per set of skill cards, one page per card
+    for p in KS3["make"]:
+        data, slug = KS3_CARDS[p["slug"]], p["slug"]
+        cards = data["lessons"]
+        tiles = []
+        for n, c in enumerate(cards, 1):
+            ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
+            if c.get("steps"):
+                tiles.append(f'<li><a class="k3-card" href="{k3_card_url(slug, n)}" data-k3done="{slug}/{n}"><span class="k3-num">{n}</span><span class="k3-cb"><b>{e(c["title"])}</b>'
+                             f'<span>{e(c["aim"])}</span><span class="k3-meta">{len(c["steps"])} steps{ext}</span></span><span class="k3-tick" aria-hidden="true">{svg("checkcircle")}</span></a></li>')
+            else:
+                tiles.append(f'<li><div class="k3-card soon"><span class="k3-num">{n}</span><span class="k3-cb"><b>{e(c["title"])}</b><span>{e(c["aim"])}</span>'
+                             f'<span class="k3-meta">Coming soon{ext}</span></span></div></li>')
+        help_ = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in data.get("help", []))
+        body = f"""<p class="eyebrow">KS3 · Make</p>
+<div class="k3-head" style="--pc:{p["colour"]}"><span class="k3-pic">{svg(p["icon"])}</span><div><h1>{e(p["name"])}</h1>{k3_years(p["years"])}</div></div>
+<p class="lede">{e(data["setup"])}</p>
+{k3_ask()}
+<ul class="k3-cards">{"".join(tiles)}</ul>
+<section class="k3-help" id="help"><h2 class="hi">{badge("bulb", "sm")}<span>Common questions</span></h2><p class="muted">Check here before you put your hand up.</p><ul class="k3-qa">{help_}</ul></section>"""
+        write(k3_card_url(slug), page(p["name"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], None)], nav="gcse", head=KS3_JS,
+                                      full_title=f'{p["name"]} · KS3 Computing · MadeByZack', desc=f'{p["name"]}: short step-by-step KS3 Computing tasks. {p["line"]}.'))
+        for n, c in enumerate(cards, 1):
+            if not c.get("steps"):
+                continue
+            steps = c["steps"]
+            slist = "".join(f'<li><a href="#step-{i}" data-k3go="{i}"><span class="k3-sn">{i}</span><span>{e(s["h"])}</span></a></li>' for i, s in enumerate(steps, 1))
+            panels = "".join(k3_step(slug, n, i, s, len(steps), c) for i, s in enumerate(steps, 1))
+            nxt = next((m for m in range(n + 1, len(cards) + 1) if cards[m - 1].get("steps")), None)
+            nxt_btn = f'<a class="gobtn" href="{k3_card_url(slug, nxt)}">Next card: {e(cards[nxt - 1]["title"])}</a>' if nxt else ""
+            done = (f'<section class="k3-step k3-donebox" id="step-done" data-step="{len(steps) + 1}"><div class="k3-big">{svg("checkcircle")}</div><h2>Card done!</h2>'
+                    f'<p class="k3-do">{e(c.get("done", "Well done."))}</p><div class="k3-nav">{nxt_btn}<a class="btn ghost" href="{k3_card_url(slug)}">All {e(p["tool"])} cards</a></div></section>')
+            start = f' data-k3start="{e(c["start"])}"' if c.get("start") is not None else ""
+            ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
+            body = f"""<p class="eyebrow">{e(p["name"])} · Card {n}{ext}</p>
+<h1>{e(c["title"])}</h1>
+<p class="lede">{e(c["aim"])}</p>
+{k3_ask()}
+<div class="k3-steps" data-k3card="{slug}/{n}"{start}>
+<nav class="k3-slist" aria-label="Steps"><ol>{slist}</ol></nav>
+<div class="k3-panels">{panels}{done}</div></div>"""
+            write(k3_card_url(slug, n), page(c["title"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], k3_card_url(slug)), (f"Card {n}", None)], nav="gcse", head=KS3_JS,
+                                             full_title=f'{c["title"]} · {p["name"]} · MadeByZack', desc=f'{p["name"]}, card {n}: {c["aim"]}'))
+
+def k3_ask():
+    steps = [("eye", "Read the step again"), ("bulb", "Press Stuck?"), ("users", "Ask a partner"), ("user", "Then ask your teacher")]
+    return ('<ol class="k3-ask" aria-label="If you get stuck">' + "".join(f'<li>{svg(i)}<span><b>{n}</b> {e(t)}</span></li>' for n, (i, t) in enumerate(steps, 1)) + "</ol>")
+
+def ks3_search():
+    out = [{"y": "KS3", "t": "KS3 Computing", "c": "Years 7 to 9", "u": "/ks3/", "b": "KS3 Year 7 Year 8 Year 9 " + " ".join(t["name"] for t in KS3["learn"] + KS3["make"])}]
+    for t in KS3["learn"]:
+        ws = [w for y in t["years"] for w in t["y"][str(y)]["words"]]
+        out.append({"y": "KS3", "t": t["name"], "c": "KS3 Learn", "u": f'/ks3/learn/{t["slug"]}/', "w": [a for a, b in ws], "d": " ".join(b for a, b in ws),
+                    "b": t["line"] + " " + " ".join(g for y in t["years"] for g in t["y"][str(y)]["goals"])})
+    for p in KS3["make"]:
+        cards = KS3_CARDS[p["slug"]]["lessons"]
+        out.append({"y": "KS3", "t": p["name"], "c": "KS3 Make", "u": k3_card_url(p["slug"]), "b": p["line"] + " " + " ".join(c["title"] for c in cards)})
+        for n, c in enumerate(cards, 1):
+            if c.get("steps"):
+                out.append({"y": "KS3", "t": c["title"], "c": p["name"], "u": k3_card_url(p["slug"], n),
+                            "b": c["aim"] + " " + " ".join(s["h"] + " " + s["do"] for s in c["steps"])})
+    return out
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -1266,6 +1477,7 @@ def main():
     build_revise()
     build_reports()
     build_course()
+    build_ks3()
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
     build_redirects()

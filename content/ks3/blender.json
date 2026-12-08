@@ -1,0 +1,486 @@
+{
+ "setup": "Short Blender skill cards. Do them in any order, or the ones your teacher picks. Written for Blender 5 (older versions look almost the same).",
+ "help": [
+  [
+   "My keys don't do anything!",
+   "Move your mouse over the big 3D area first. Blender only listens to keys where the mouse is."
+  ],
+  [
+   "Everything has gone weird",
+   "Press Ctrl and Z to undo, a few times if you need to. Undo is your best friend in Blender."
+  ],
+  [
+   "Everything has turned into orange dots and lines",
+   "You are in Edit Mode. Move the mouse over the 3D area and press Tab to go back."
+  ],
+  [
+   "I've lost my shapes, I can't see anything",
+   "Move your mouse over the 3D area and press Home. It zooms to show everything."
+  ],
+  [
+   "I don't have a mouse with a wheel",
+   "Use the small buttons at the top right of the 3D area: drag the coloured balls to look around, the magnifier to zoom and the hand to slide."
+  ],
+  [
+   "How do I save?",
+   "Press Ctrl and S. The first time, pick your folder, type a name and press Save. It saves a .blend file."
+  ],
+  [
+   "A menu popped up and I don't want it",
+   "Move the mouse away from it, or press Esc."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Look around",
+   "aim": "Learn to look around the 3D world without changing anything.",
+   "steps": [
+    {
+     "h": "Open Blender",
+     "do": "Open Blender, then click General.",
+     "t": "You will see a grey cube, a camera and a light. This is your starting scene.",
+     "stuck": [
+      [
+       "There's a big box in the middle",
+       "That's the welcome box. Click General under New File, or click anywhere outside the box."
+      ]
+     ]
+    },
+    {
+     "h": "Turn the view",
+     "do": "Hold the mouse wheel down and move the mouse.",
+     "t": "You fly around the cube. The cube doesn't move: you do.",
+     "mouse": "middle",
+     "stuck": [
+      [
+       "Nothing happens",
+       "Press the wheel down like a button and keep holding it while you move. Your mouse must be over the 3D area."
+      ],
+      [
+       "I have a laptop trackpad",
+       "Drag the coloured balls (X, Y, Z) at the top right of the 3D area instead."
+      ]
+     ]
+    },
+    {
+     "h": "Zoom",
+     "do": "Roll the mouse wheel forwards and backwards.",
+     "t": "Forwards goes closer, backwards goes further away.",
+     "mouse": "scroll",
+     "stuck": [
+      [
+       "It's too fast",
+       "Roll it one click at a time."
+      ]
+     ]
+    },
+    {
+     "h": "Slide the view",
+     "do": "Hold Shift, then hold the mouse wheel down and move.",
+     "keys": [
+      "Shift"
+     ],
+     "mouse": "middle",
+     "t": "The view slides sideways without turning.",
+     "stuck": [
+      [
+       "It turns instead of sliding",
+       "Hold Shift first and keep holding it."
+      ]
+     ]
+    },
+    {
+     "h": "Find your way back",
+     "do": "Press Home.",
+     "keys": [
+      "Home"
+     ],
+     "t": "Blender zooms to show everything. Use this any time you get lost.",
+     "stuck": [
+      [
+       "I don't have a Home key",
+       "Click View at the top left of the 3D area, then Frame All."
+      ]
+     ]
+    },
+    {
+     "h": "Look through the camera",
+     "do": "Press 0 on the number pad, or click the camera icon at the top right.",
+     "keys": [
+      "0"
+     ],
+     "t": "This is what your finished picture will show. Press it again to go back.",
+     "stuck": [
+      [
+       "0 doesn't work",
+       "It must be the 0 on the number pad on the right of the keyboard. No number pad? Click the small camera icon next to the coloured balls."
+      ]
+     ]
+    }
+   ],
+   "done": "You can turn, zoom and slide the view, and get back with Home."
+  },
+  {
+   "title": "Move, size and turn",
+   "aim": "Change the cube using three keys: G, S and R.",
+   "steps": [
+    {
+     "h": "Pick the cube",
+     "do": "Click the cube.",
+     "mouse": "left",
+     "t": "It gets an orange outline. Orange means it is picked.",
+     "stuck": [
+      [
+       "Nothing went orange",
+       "Click right on the grey cube, not the space around it."
+      ]
+     ]
+    },
+    {
+     "h": "Move it",
+     "do": "Press G, then move the mouse. Click to drop it.",
+     "keys": [
+      "G"
+     ],
+     "t": "G stands for grab. Press Esc or right-click to cancel.",
+     "stuck": [
+      [
+       "The cube flies off the screen",
+       "Move the mouse slowly. Press Esc to put it back where it was."
+      ],
+      [
+       "G does nothing",
+       "Move the mouse over the 3D area, then press G."
+      ]
+     ]
+    },
+    {
+     "h": "Move in one direction",
+     "do": "Press G, then X, then move the mouse.",
+     "keys": [
+      "G",
+      "X"
+     ],
+     "t": "Now it only slides left and right along the red line. Try Y (green line) and Z (up and down).",
+     "stuck": [
+      [
+       "I pressed X and a Delete menu came up",
+       "Press Esc. You need to press G first, then X."
+      ]
+     ]
+    },
+    {
+     "h": "Make it bigger or smaller",
+     "do": "Press S, then move the mouse in and out. Click to finish.",
+     "keys": [
+      "S"
+     ],
+     "t": "S stands for scale. Try S then Z to make it tall like a tower.",
+     "stuck": [
+      [
+       "It went huge",
+       "Press Esc before you click, or Ctrl and Z after."
+      ]
+     ]
+    },
+    {
+     "h": "Turn it",
+     "do": "Press R, then Z, then type 45 and press Enter.",
+     "keys": [
+      "R",
+      "Z",
+      "4",
+      "5",
+      "Enter"
+     ],
+     "t": "R stands for rotate. The cube turns 45 degrees like a diamond.",
+     "stuck": [
+      [
+       "It turned the wrong way",
+       "Ctrl and Z to undo, then try again. Check you pressed Z for up and down."
+      ]
+     ]
+    }
+   ],
+   "done": "You can move (G), size (S) and turn (R) shapes."
+  },
+  {
+   "title": "Add, copy and delete shapes",
+   "aim": "Put new shapes in your scene and get rid of ones you don't want.",
+   "steps": [
+    {
+     "h": "Add a shape",
+     "do": "Press Shift and A, then Mesh, then pick a shape.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "The new shape appears at the small red and white circle.",
+     "stuck": [
+      [
+       "I can't see the new shape",
+       "It might be inside another shape. Press G and move it out."
+      ],
+      [
+       "No menu came up",
+       "Move the mouse over the 3D area first, then press Shift and A."
+      ]
+     ]
+    },
+    {
+     "h": "Copy a shape",
+     "do": "Click a shape, press Shift and D, then move the mouse and click.",
+     "keys": [
+      "Shift",
+      "D"
+     ],
+     "t": "D stands for duplicate. Great for chair legs or a row of books.",
+     "stuck": [
+      [
+       "The copy is on top of the old one",
+       "You clicked too soon. Press G and move it away."
+      ]
+     ]
+    },
+    {
+     "h": "Delete a shape",
+     "do": "Click a shape, then press Delete.",
+     "keys": [
+      "Delete"
+     ],
+     "t": "Or press X and pick Delete.",
+     "stuck": [
+      [
+       "I deleted the wrong one",
+       "Ctrl and Z brings it back."
+      ]
+     ]
+    }
+   ],
+   "done": "You can add, copy and delete shapes."
+  },
+  {
+   "title": "Give a shape a colour",
+   "aim": "Make shapes red, blue, wood brown or any colour.",
+   "steps": [
+    {
+     "h": "Turn colours on",
+     "do": "At the top right of the 3D area, click the third small ball.",
+     "t": "This is Material Preview. Without it you only see grey.",
+     "look": "shading",
+     "stuck": [
+      [
+       "Which ball?",
+       "There are four small round buttons in a row at the top right. Click the third one."
+      ]
+     ]
+    },
+    {
+     "h": "Pick a shape",
+     "do": "Click the shape you want to colour.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Open Material",
+     "do": "On the right, click the red ball tab, then press New.",
+     "t": "The tabs are a column of small icons down the right-hand panel. Material is near the bottom.",
+     "look": "material",
+     "stuck": [
+      [
+       "I can't find a New button",
+       "It might already have a material. You can skip to the next step."
+      ]
+     ]
+    },
+    {
+     "h": "Choose the colour",
+     "do": "Click the white bar next to Base Color and pick a colour.",
+     "t": "Drag the dot around the circle for the colour, and the slider for light or dark.",
+     "stuck": [
+      [
+       "All my shapes changed colour",
+       "They share one material. Click the shape, then click the number next to the material name to make it its own."
+      ]
+     ]
+    }
+   ],
+   "done": "Your shape has its own colour."
+  },
+  {
+   "title": "Add a light",
+   "aim": "Light up your scene so it isn't dark.",
+   "steps": [
+    {
+     "h": "Add a light",
+     "do": "Press Shift and A, then Light, then Point.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "A point light is like a light bulb.",
+     "stuck": []
+    },
+    {
+     "h": "Move it",
+     "do": "Press G and move the light above your shapes. Click to drop it.",
+     "keys": [
+      "G"
+     ],
+     "t": "Turn the view to check it isn't inside a shape.",
+     "stuck": [
+      [
+       "I lost the light",
+       "It's a small black dot with circles. Press Home to see everything."
+      ]
+     ]
+    },
+    {
+     "h": "Make it brighter",
+     "do": "On the right, click the green bulb tab and make Power bigger.",
+     "t": "Try 1000 W. You need Material Preview on (lesson card: Give a shape a colour) to see it.",
+     "stuck": [
+      [
+       "I can't see a difference",
+       "Turn on the third ball at the top right (Material Preview)."
+      ]
+     ]
+    }
+   ],
+   "done": "Your scene has a light you can move and brighten."
+  },
+  {
+   "title": "Take a picture (render)",
+   "aim": "Turn your 3D scene into a finished picture.",
+   "steps": [
+    {
+     "h": "Set up the view",
+     "do": "Turn and zoom the view until it looks how you want the picture.",
+     "mouse": "middle",
+     "stuck": []
+    },
+    {
+     "h": "Move the camera there",
+     "do": "Click View (top left of the 3D area), then Align View, then Align Active Camera to View.",
+     "t": "The camera jumps to where you are looking.",
+     "stuck": [
+      [
+       "It's not in the menu",
+       "Look inside Align View: it is the last item."
+      ]
+     ]
+    },
+    {
+     "h": "Render",
+     "do": "Press F12.",
+     "keys": [
+      "F12"
+     ],
+     "t": "A new window opens and your picture appears. It may take a few seconds.",
+     "stuck": [
+      [
+       "F12 changes my volume",
+       "Hold the Fn key and press F12. Or click Render at the top, then Render Image."
+      ],
+      [
+       "It's all black",
+       "Add a light (see the Add a light card)."
+      ]
+     ]
+    },
+    {
+     "h": "Save the picture",
+     "do": "In the new window click Image, then Save As.",
+     "t": "Pick your folder, name it, press Save Image. It saves a .png you can share.",
+     "stuck": []
+    }
+   ],
+   "done": "You have a finished picture of your scene."
+  },
+  {
+   "title": "Smooth shapes",
+   "aim": "Make blocky shapes look smooth and round.",
+   "ext": true,
+   "steps": [
+    {
+     "h": "Add a sphere",
+     "do": "Shift and A, Mesh, UV Sphere.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "It looks a bit bumpy.",
+     "stuck": []
+    },
+    {
+     "h": "Shade smooth",
+     "do": "Right-click the sphere and pick Shade Smooth.",
+     "mouse": "right",
+     "t": "The flat bits disappear.",
+     "stuck": [
+      [
+       "The menu is different",
+       "Make sure you right-click on the sphere itself, with your mouse over the 3D area."
+      ]
+     ]
+    },
+    {
+     "h": "Make it rounder",
+     "do": "Press Ctrl and 2.",
+     "keys": [
+      "Ctrl",
+      "2"
+     ],
+     "t": "This adds a Subdivision modifier: Blender adds more pieces to make it rounder. Try it on a cube too.",
+     "stuck": [
+      [
+       "The cube turned into a ball",
+       "That is what it does! Ctrl and Z to undo if you don't want it."
+      ]
+     ]
+    }
+   ],
+   "done": "You can make shapes smooth and round."
+  },
+  {
+   "title": "Build a simple room",
+   "aim": "Use flat boxes for a floor and walls, then fill it.",
+   "ext": true,
+   "steps": [
+    {
+     "h": "Make the floor",
+     "do": "Pick the cube. Press S, then Z, then type 0.05 and Enter.",
+     "keys": [
+      "S",
+      "Z"
+     ],
+     "t": "The cube goes flat like a floor tile. Then press S and make it wider.",
+     "stuck": []
+    },
+    {
+     "h": "Make a wall",
+     "do": "Copy the floor (Shift and D), then press R, X, type 90, Enter.",
+     "keys": [
+      "Shift",
+      "D"
+     ],
+     "t": "Move it to the back edge with G.",
+     "stuck": [
+      [
+       "The wall is in the floor",
+       "Press G then Z and move it up."
+      ]
+     ]
+    },
+    {
+     "h": "Fill the room",
+     "do": "Use the cards you know to add a bed, a desk and a lamp.",
+     "t": "Use cubes for the bed and desk, a cylinder and a cone for the lamp. Give each a colour.",
+     "stuck": []
+    }
+   ],
+   "done": "You built a small room."
+  }
+ ],
+ "kind": "cards"
+}

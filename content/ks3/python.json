@@ -1,0 +1,117 @@
+{
+ "setup": "Short Python skill cards. Use the Python editor your teacher tells you (for example IDLE). Type the code yourself: copying and pasting won't help you learn it.",
+ "help": [
+  [
+   "I get a red error message",
+   "Read the last line: it says what went wrong. Most errors are a missing bracket ), a missing quote \" or a spelling mistake like Print instead of print."
+  ],
+  [
+   "Nothing happens when I run it",
+   "Save first, then press F5 (or the Run button). The answer appears in a different window called the shell."
+  ],
+  [
+   "How do I save?",
+   "Ctrl and S. Give it a name with no spaces, like quiz.py."
+  ],
+  [
+   "Does it matter if I use capitals?",
+   "Yes. print must be all small letters. Python is fussy about capitals."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Print and input",
+   "aim": "Make Python say things and ask you a question.",
+   "steps": [
+    {
+     "h": "Open Python",
+     "do": "Open your Python editor, then File, New File.",
+     "t": "You type code in the new window. You run it with F5.",
+     "stuck": [
+      [
+       "I'm typing in the window with >>>",
+       "That window is the shell. Click File, New File and type in the new, empty window instead."
+      ]
+     ]
+    },
+    {
+     "h": "Say hello",
+     "do": "Type this line, save it as quiz.py, then press F5.",
+     "code": "print(\"Welcome to my quiz!\")",
+     "t": "print shows words on the screen. The words go in quotes.",
+     "stuck": [
+      [
+       "SyntaxError",
+       "Check you have both brackets ( ) and both quotes \" \"."
+      ],
+      [
+       "NameError: Print",
+       "Use a small p: print."
+      ]
+     ]
+    },
+    {
+     "h": "Ask a question",
+     "do": "Add these lines under it and run it again.",
+     "code": "name = input(\"What is your name? \")\nprint(\"Hello\", name)",
+     "inputs": "Sam",
+     "t": "input waits for you to type. Your answer is kept in a variable called name. Press Next step under the code to watch it run.",
+     "stuck": [
+      [
+       "It doesn't wait for me",
+       "Check you typed input, not print, on the first line."
+      ],
+      [
+       "It says Hello name",
+       "Take the quotes off name in the print line. With quotes Python prints the word, without quotes it prints what's stored."
+      ]
+     ]
+    },
+    {
+     "h": "Your first quiz question",
+     "do": "Add a question that checks the answer.",
+     "code": "answer = input(\"What does CPU stand for? \")\nif answer == \"central processing unit\":\n    print(\"Correct!\")\nelse:\n    print(\"Not quite.\")",
+     "inputs": "central processing unit",
+     "t": "The space before print matters. Press Tab once to get it.",
+     "stuck": [
+      [
+       "IndentationError",
+       "The print lines under if and else need a space in front. Press Tab at the start of the line."
+      ],
+      [
+       "It says Not quite when I'm right",
+       "Type it exactly, in small letters, with the spaces."
+      ]
+     ]
+    }
+   ],
+   "done": "Your program asks a question and checks the answer."
+  },
+  {
+   "title": "Keep a score",
+   "aim": "Use a variable to count right answers."
+  },
+  {
+   "title": "if, elif and else",
+   "aim": "Check for more than one answer."
+  },
+  {
+   "title": "Repeat with loops",
+   "aim": "Use for and while loops."
+  },
+  {
+   "title": "Lists",
+   "aim": "Store lots of items in one variable."
+  },
+  {
+   "title": "Random numbers",
+   "aim": "Make a dice or a guessing game.",
+   "ext": true
+  },
+  {
+   "title": "Make a quiz game",
+   "aim": "Put it all together into a full quiz.",
+   "ext": true
+  }
+ ]
+}

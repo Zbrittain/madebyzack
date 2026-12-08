@@ -1,0 +1,350 @@
+{
+ "setup": "Short Scratch skill cards. Do them in order to make a maze game, or pick the ones your teacher sets. Scratch runs in your web browser at scratch.mit.edu.",
+ "help": [
+  [
+   "How do I save my work?",
+   "If you are signed in to Scratch: File, then Save now. If you are not signed in: File, then Save to your computer. It saves a file ending in .sb3 in your Downloads folder."
+  ],
+  [
+   "I closed Scratch by mistake!",
+   "If you saved, open scratch.mit.edu, press Create, then File, Load from your computer and pick your .sb3 file. If you didn't save, start the lesson again: it is quicker the second time."
+  ],
+  [
+   "I deleted a block by mistake",
+   "Press Ctrl and Z together to undo. Or right-click an empty part of the code area and choose Undo."
+  ],
+  [
+   "My blocks have gone off the screen",
+   "Right-click an empty part of the code area and choose Clean up blocks."
+  ],
+  [
+   "The green flag does nothing",
+   "Check your first block is the yellow one 'when green flag clicked', and that the other blocks are clipped under it (they snap together)."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Draw a maze backdrop",
+   "aim": "Make a maze picture for your game to happen in.",
+   "steps": [
+    {
+     "h": "Open Scratch",
+     "do": "Go to scratch.mit.edu and press Create.",
+     "t": "You will see the cat in a white box on the right. That box is called the stage.",
+     "stuck": [
+      [
+       "The page wants me to sign in",
+       "You don't have to. Press Create at the top. You can still make and save your game."
+      ],
+      [
+       "It's in another language",
+       "Scroll to the very bottom of scratch.mit.edu and pick English from the language list."
+      ]
+     ]
+    },
+    {
+     "h": "Pick the stage",
+     "do": "Click the Stage, bottom right of the screen, next to the sprites.",
+     "t": "Then click the Backdrops tab at the top left.",
+     "stuck": [
+      [
+       "I can't find the Stage",
+       "Look at the very bottom right. There is a list of sprites (the cat), and to the right of it a small box called Stage. Click that box."
+      ],
+      [
+       "I can't see a Backdrops tab",
+       "You need to click the Stage first. The tab says Costumes when a sprite is picked and Backdrops when the Stage is picked."
+      ]
+     ]
+    },
+    {
+     "h": "Draw the walls",
+     "do": "Pick the Line or Rectangle tool and draw thick black walls.",
+     "t": "Make the gaps wide enough for the cat to fit through.",
+     "look": "maze",
+     "stuck": [
+      [
+       "My lines are thin",
+       "At the top there is a box with a number next to the line. Make it bigger, like 20."
+      ],
+      [
+       "My walls aren't black",
+       "Click Outline (or Fill) at the top, then drag the Brightness slider all the way to the left."
+      ],
+      [
+       "I made a mistake",
+       "Press Ctrl and Z to undo, or use the Undo arrow above the drawing."
+      ]
+     ]
+    },
+    {
+     "h": "Mark the exit",
+     "do": "Draw a green square where the exit should be.",
+     "t": "Use the Rectangle tool. Pick green from Fill. We use the green later to know when you have won.",
+     "stuck": [
+      [
+       "The square is see-through",
+       "Pick the filled rectangle (Fill), not just an outline."
+      ]
+     ]
+    },
+    {
+     "h": "Make the cat smaller",
+     "do": "Click the cat sprite, then type 40 in the Size box.",
+     "t": "The Size box is just under the stage. Now the cat fits in the maze.",
+     "stuck": [
+      [
+       "I can't find Size",
+       "Click the cat in the list of sprites first. The Size box is in the row that also says Show and Direction."
+      ]
+     ]
+    },
+    {
+     "h": "Save",
+     "do": "File, then Save to your computer (or Save now if you are signed in).",
+     "t": "Call it maze followed by your initials, like maze-AB.",
+     "stuck": [
+      [
+       "Where did it go?",
+       "Look in your Downloads folder. It ends in .sb3."
+      ]
+     ]
+    }
+   ],
+   "done": "You have a maze backdrop with a green exit and a small cat."
+  },
+  {
+   "title": "Move with the arrow keys",
+   "aim": "Make the cat move when you press the arrow keys.",
+   "steps": [
+    {
+     "h": "Open your game",
+     "do": "Open Scratch and load your maze.",
+     "t": "File, then Load from your computer, then pick your .sb3 file. Skip this if it is still open.",
+     "stuck": [
+      [
+       "I can't find my file",
+       "Look in Downloads. It ends in .sb3. If it's gone, ask a partner to help you quickly redraw the maze (lesson 1)."
+      ]
+     ]
+    },
+    {
+     "h": "Start in the right place",
+     "do": "Drag the cat to the start of your maze. Then add these blocks.",
+     "t": "Find them in Events (yellow) and Motion (blue). The numbers fill in by themselves.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "motion",
+       "go to x: (number) y: (number)"
+      ]
+     ],
+     "stuck": [
+      [
+       "The blocks won't stick together",
+       "Drag the blue block so its top touches the bottom of the yellow block. Let go when you see a grey shadow."
+      ],
+      [
+       "My numbers aren't the same as the picture",
+       "That is fine. They are where YOUR cat is. Everyone's are different."
+      ]
+     ]
+    },
+    {
+     "h": "Move up",
+     "do": "Add these two blocks. Change space to up arrow.",
+     "t": "Click the little arrow next to 'space' to pick a different key.",
+     "blocks": [
+      [
+       "events",
+       "when (up arrow) key pressed"
+      ],
+      [
+       "motion",
+       "change y by (5)"
+      ]
+     ],
+     "stuck": [
+      [
+       "Which block is 'change y'?",
+       "It's in Motion (blue), near the bottom of the blue blocks. Be careful: not 'set y to'."
+      ],
+      [
+       "The cat moves too far",
+       "Make the number smaller, like 3."
+      ]
+     ]
+    },
+    {
+     "h": "Move down",
+     "do": "Do the same again for down arrow, with change y by -5.",
+     "t": "Tip: right-click your 'up' blocks and pick Duplicate to copy them. The minus makes it go the other way.",
+     "blocks": [
+      [
+       "events",
+       "when (down arrow) key pressed"
+      ],
+      [
+       "motion",
+       "change y by (-5)"
+      ]
+     ],
+     "stuck": [
+      [
+       "How do I type minus?",
+       "It's the - key, next to 0 at the top of the keyboard."
+      ]
+     ]
+    },
+    {
+     "h": "Left and right",
+     "do": "Do the same for left arrow and right arrow, using change x.",
+     "t": "Right is change x by 5. Left is change x by -5.",
+     "blocks": [
+      [
+       "events",
+       "when (right arrow) key pressed"
+      ],
+      [
+       "motion",
+       "change x by (5)"
+      ],
+      [
+       "gap",
+       ""
+      ],
+      [
+       "events",
+       "when (left arrow) key pressed"
+      ],
+      [
+       "motion",
+       "change x by (-5)"
+      ]
+     ],
+     "stuck": [
+      [
+       "Left and right are swapped",
+       "Check the minus: left needs -5."
+      ],
+      [
+       "Nothing happens when I press a key",
+       "Click on the stage once first, then press the keys."
+      ]
+     ]
+    },
+    {
+     "h": "Test and save",
+     "do": "Click the green flag, then use the arrow keys.",
+     "t": "The cat should go back to the start, then move all four ways. Save when it works.",
+     "stuck": [
+      [
+       "The cat walks through walls",
+       "That is right for now. We fix it next lesson."
+      ]
+     ]
+    }
+   ],
+   "done": "The cat moves with the arrow keys and starts in the right place."
+  },
+  {
+   "title": "Stop at the walls",
+   "aim": "Make the cat bump back when it touches a wall.",
+   "steps": [
+    {
+     "h": "Add a check",
+     "do": "Under 'change y by 5' (up arrow), add an 'if touching color' block.",
+     "t": "It's in Control (orange) for 'if', and Sensing (light blue) for 'touching color'.",
+     "blocks": [
+      [
+       "events",
+       "when (up arrow) key pressed"
+      ],
+      [
+       "motion",
+       "change y by (5)"
+      ],
+      [
+       "control",
+       "if <touching color (black)?> then"
+      ],
+      [
+       "motion",
+       "    change y by (-5)"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "How do I get the colour to be black?",
+       "Click the colour circle in the block, then click the dropper at the bottom, then click on one of your walls."
+      ],
+      [
+       "The 'touching color' block won't go in",
+       "Drop it into the pointy gap in the 'if' block. Pointy blocks fit pointy gaps."
+      ]
+     ]
+    },
+    {
+     "h": "Do it for every key",
+     "do": "Add the same 'if' to down, left and right.",
+     "t": "Inside each 'if', move back the other way: down uses 5, right uses -5, left uses 5.",
+     "stuck": [
+      [
+       "Which number goes back?",
+       "The opposite of the move. If the key does -5, the 'if' does 5."
+      ]
+     ]
+    },
+    {
+     "h": "Test and save",
+     "do": "Click the green flag and drive into a wall.",
+     "t": "The cat should stop at the wall. Save when it works.",
+     "stuck": [
+      [
+       "The cat still goes through",
+       "Check the colour in the 'touching color' block is exactly your wall colour. Use the dropper again."
+      ],
+      [
+       "The cat gets stuck in the wall",
+       "Make the move numbers smaller, like 3 and -3, everywhere."
+      ]
+     ]
+    }
+   ],
+   "done": "The cat can't walk through walls any more."
+  },
+  {
+   "title": "Win at the exit",
+   "aim": "Say 'You win!' when the sprite touches green."
+  },
+  {
+   "title": "Add a countdown timer",
+   "aim": "Use a variable to count down."
+  },
+  {
+   "title": "Add sounds",
+   "aim": "Play a sound when something happens."
+  },
+  {
+   "title": "Animate a sprite",
+   "aim": "Switch costumes to make it walk."
+  },
+  {
+   "title": "Add an enemy",
+   "aim": "A sprite that moves on its own and sends you back to the start.",
+   "ext": true
+  },
+  {
+   "title": "Add a second level",
+   "aim": "Switch backdrop when you reach the exit.",
+   "ext": true
+  }
+ ]
+}
