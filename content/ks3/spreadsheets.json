@@ -124,11 +124,106 @@
   },
   {
    "title": "IF and profit",
-   "aim": "Show which snacks make money."
+   "aim": "Show which snacks make money.",
+   "steps": [
+    {
+     "h": "Add a Cost column",
+     "do": "Type Cost in E1. Type what each snack cost the shop in E2 to E6.",
+     "t": "Make some costs bigger than the takings, so they lose money.",
+     "stuck": []
+    },
+    {
+     "h": "Add a heading",
+     "do": "Type Profit? in F1.",
+     "stuck": []
+    },
+    {
+     "h": "Write an IF",
+     "do": "Click F2 and type this, then press Enter.",
+     "t": "IF checks: are the takings bigger than the cost?",
+     "code": "=IF(D2>E2,\"Profit\",\"Loss\")",
+     "kb": [
+      "shift",
+      "period"
+     ],
+     "kbcap": "Shift + . makes >",
+     "stuck": [
+      [
+       "#NAME? error",
+       "Check the quotes \" \" around Profit and Loss."
+      ],
+      [
+       "Where is >?",
+       "Shift and full stop."
+      ]
+     ]
+    },
+    {
+     "h": "Fill it down",
+     "do": "Drag the small square at the bottom right of F2 down to F6.",
+     "t": "Each row checks its own snack.",
+     "look": "iffill",
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "Pick F2 to F6. Click Conditional formatting. Make Loss red.",
+     "t": "Excel: Home, Conditional Formatting, Highlight Cells Rules, Text that Contains. Google Sheets: Format, Conditional formatting.",
+     "stuck": [
+      [
+       "I can't find it",
+       "Ask a partner, or skip this step: the IF is the important part."
+      ]
+     ]
+    }
+   ],
+   "done": "Your spreadsheet shows which snacks make money."
   },
   {
    "title": "Charts",
-   "aim": "Draw a chart of the best sellers."
+   "aim": "Draw a chart of the best sellers.",
+   "steps": [
+    {
+     "h": "Pick the data",
+     "do": "Drag from A1 down to A6. Then hold Ctrl and drag from C1 to C6.",
+     "t": "That picks the snack names and how many sold.",
+     "kb": [
+      "ctrl"
+     ],
+     "stuck": [
+      [
+       "It picked everything in between",
+       "Let go, then hold Ctrl before you drag the second time."
+      ]
+     ]
+    },
+    {
+     "h": "Insert a chart",
+     "do": "Click Insert, then Chart (or Column chart).",
+     "t": "A bar or column chart is best for comparing.",
+     "look": "chart",
+     "stuck": []
+    },
+    {
+     "h": "Add a title",
+     "do": "Click the chart title and type Snacks sold.",
+     "t": "Google Sheets: double-click the chart, Customise, Chart and axis titles.",
+     "stuck": []
+    },
+    {
+     "h": "Move it",
+     "do": "Drag the chart so it doesn't cover your table.",
+     "t": "Drag from the edge of the chart.",
+     "stuck": []
+    },
+    {
+     "h": "Read it",
+     "do": "Which snack sold the most? Which sold the least?",
+     "t": "Write your answer in a cell under the table.",
+     "stuck": []
+    }
+   ],
+   "done": "You made a chart of the best sellers."
   }
  ]
 }

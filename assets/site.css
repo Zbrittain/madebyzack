@@ -2142,3 +2142,56 @@ a.k3-card:hover{border-color:var(--accent)}
   .k3-k{height:2.1rem}.k3-k b{font-size:.62rem}.k3-k.wide b{font-size:.5rem}.k3-k i{font-size:.55rem}.k3-k.on.wide b{font-size:.62rem}
   .k3-ask li{flex:1 1 40%}
 }
+
+/* KS3 Learn pages: route strip, numbered parts, picture cards, worked examples, quiz (2026-12-08) */
+.k3-route{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 14px;counter-reset:r}
+.k3-route li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);font-size:.9rem;font-weight:500}
+.k3-route .ico{width:1.05rem;height:1.05rem;color:var(--accent)}
+.k3-part{margin:22px 0 0;padding-top:18px;border-top:1.5px dashed var(--line)}
+.k3-ph{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:0 0 12px}
+.k3-ph .ico{width:1.3rem;height:1.3rem;color:var(--accent)}
+.k3-pn{display:inline-flex;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font-size:1rem;flex:0 0 auto}
+.k3-learn{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.k3-learn li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line)}
+.k3-learn li > div{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.k3-learn b{font-size:1.05rem}
+.k3-learn span{line-height:1.5}
+.k3-learn .k3-say{margin-top:6px;font-size:.8rem;padding:4px 10px}
+.k3-look.k3-wide{max-width:420px}
+.k3-ex{padding:14px 16px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);margin:0 0 12px}
+.k3-ex.is-done{border-color:var(--good)}
+.k3-exq{font-weight:600;margin:0 0 8px;display:flex;flex-direction:column;gap:4px}
+.k3-exn{font-size:.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.k3-ex ol{margin:0 0 10px;padding-left:1.6rem;display:grid;gap:6px}
+.k3-ex ol li{padding:6px 10px;border-radius:10px;background:var(--accent-soft);animation:k3in .25s ease}
+.k3-exa{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--good);margin:0 0 10px}
+.k3-exa .ico{width:1.3rem;height:1.3rem;flex:0 0 auto}
+@keyframes k3in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.k3-ex ol li{animation:none}}
+.k3-quiz{display:grid;gap:12px}
+.k3-quiz .q{padding:12px 14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line)}
+.k3-quiz .q p{margin:0 0 8px}
+.k3-quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.k3-ysec .tryit{margin-top:14px}
+/* Keyboard and mouse pictures sit behind one Show me button */
+.k3-show{margin:10px 0}
+.k3-show > summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:600;font-size:.9rem;color:var(--accent);padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface)}
+.k3-show > summary::-webkit-details-marker{display:none}
+.k3-show > summary .ico{width:1.1rem;height:1.1rem}
+.k3-show[open] > summary{background:var(--accent-soft);border-color:var(--accent)}
+.k3-show > figure{margin-top:10px}
+.k3-sound{background:#a63fb5}
+
+/* Study landing page: two big buttons (2026-12-08) */
+.st-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:18px 0 30px}
+.st-big{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:28px 26px;border-radius:22px;background:var(--surface);border:2.5px solid var(--line);color:var(--fg);text-decoration:none;min-height:250px;transition:border-color .15s,transform .15s}
+.st-big:hover,.st-big:focus-visible{border-color:var(--pc);transform:translateY(-2px)}
+.st-ic{display:inline-flex;align-items:center;justify-content:center;width:4.2rem;height:4.2rem;border-radius:18px;background:var(--pc);color:#fff;margin-bottom:8px}
+.st-ic .ico{width:2.3rem;height:2.3rem}
+.st-t{font-size:2rem;font-weight:600;line-height:1.1}
+.st-s{font-size:1.05rem;color:var(--muted)}
+.st-n{font-size:.95rem;color:var(--muted)}
+.st-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:var(--pc);color:#fff;font-weight:600}
+.st-go .ico{width:1.1rem;height:1.1rem}
+@media (prefers-reduced-motion:reduce){.st-big{transition:none}.st-big:hover{transform:none}}
+.k3-b.k3-inner2{margin-left:44px}

@@ -322,29 +322,573 @@
   },
   {
    "title": "Win at the exit",
-   "aim": "Say 'You win!' when the sprite touches green."
+   "aim": "Say 'You win!' when the sprite touches green.",
+   "steps": [
+    {
+     "h": "Open your game",
+     "do": "Load your maze in Scratch.",
+     "t": "File, then Load from your computer.",
+     "stuck": [
+      [
+       "I can't find it",
+       "Look in Downloads for a file ending .sb3."
+      ]
+     ]
+    },
+    {
+     "h": "Add a forever loop",
+     "do": "Add these blocks to the cat.",
+     "t": "Forever is in Control (orange). It keeps checking all game long.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "control",
+       "forever"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "Where does it go?",
+       "Start a new script. It doesn't join the arrow key blocks."
+      ]
+     ]
+    },
+    {
+     "h": "Check for green",
+     "do": "Put an 'if touching color' inside the forever.",
+     "t": "Use the dropper to pick your green exit.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "control",
+       "forever"
+      ],
+      [
+       "control",
+       "    if <touching color (green)?> then"
+      ],
+      [
+       "control",
+       "    end"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "The colour is wrong",
+       "Click the colour circle, then the dropper, then click your green square."
+      ]
+     ]
+    },
+    {
+     "h": "Say You win!",
+     "do": "Inside the if, add a say block and a stop block.",
+     "t": "Say is in Looks (purple). Stop all is in Control.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "control",
+       "forever"
+      ],
+      [
+       "control",
+       "    if <touching color (green)?> then"
+      ],
+      [
+       "looks",
+       "        say (You win!) for (2) seconds"
+      ],
+      [
+       "control",
+       "        stop (all)"
+      ],
+      [
+       "control",
+       "    end"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "It says You win at the start",
+       "The cat might start touching green. Move the exit away from the start."
+      ]
+     ]
+    },
+    {
+     "h": "Test and save",
+     "do": "Click the green flag and drive to the exit.",
+     "t": "Save when it works: File, Save to your computer.",
+     "stuck": [
+      [
+       "Nothing happens at the exit",
+       "Check the dropper picked the exact green of the exit."
+      ]
+     ]
+    }
+   ],
+   "done": "Your maze has a way to win."
   },
   {
    "title": "Add a countdown timer",
-   "aim": "Use a variable to count down."
+   "aim": "Use a variable to count down.",
+   "steps": [
+    {
+     "h": "Make a variable",
+     "do": "Click Variables (orange). Click Make a Variable. Name it timer. Click OK.",
+     "t": "A variable is a box that stores a number.",
+     "stuck": [
+      [
+       "I can't see Variables",
+       "It's the dark orange circle in the list on the left, under Operators."
+      ]
+     ]
+    },
+    {
+     "h": "Set the timer",
+     "do": "Click the Stage. Add these blocks.",
+     "t": "The timer starts at 30 each time you press the green flag.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "variables",
+       "set (timer) to (30)"
+      ]
+     ],
+     "stuck": [
+      [
+       "Why the Stage?",
+       "The timer is for the whole game, not just the cat. You can also put it on the cat."
+      ]
+     ]
+    },
+    {
+     "h": "Count down",
+     "do": "Add a repeat until loop under it.",
+     "t": "Every second, take 1 off the timer.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "variables",
+       "set (timer) to (30)"
+      ],
+      [
+       "control",
+       "repeat until <(timer) = (0)>"
+      ],
+      [
+       "control",
+       "    wait (1) seconds"
+      ],
+      [
+       "variables",
+       "    change (timer) by (-1)"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "Where is the = block?",
+       "Operators (green). Drag it into the gap, then drag the timer variable into its left side."
+      ]
+     ]
+    },
+    {
+     "h": "Game over",
+     "do": "Under the loop, add these blocks.",
+     "t": "When the timer hits 0, the game stops.",
+     "blocks": [
+      [
+       "looks",
+       "say (Time's up!) for (2) seconds"
+      ],
+      [
+       "control",
+       "stop (all)"
+      ]
+     ],
+     "stuck": [
+      [
+       "The say block does nothing",
+       "On the Stage you can't use say. Use 'switch backdrop' to a Game over backdrop, or put this script on the cat."
+      ]
+     ]
+    },
+    {
+     "h": "Test",
+     "do": "Click the green flag. Watch the timer at the top left of the stage.",
+     "t": "Can you reach the exit in time? Make the number bigger or smaller.",
+     "stuck": [
+      [
+       "I can't see the timer",
+       "Tick the box next to timer in Variables."
+      ]
+     ]
+    }
+   ],
+   "done": "Your game has a countdown."
   },
   {
    "title": "Add sounds",
-   "aim": "Play a sound when something happens."
+   "aim": "Play a sound when something happens.",
+   "steps": [
+    {
+     "h": "Open the Sounds tab",
+     "do": "Click the cat. Then click the Sounds tab at the top left.",
+     "t": "Next to Code and Costumes.",
+     "stuck": []
+    },
+    {
+     "h": "Pick a sound",
+     "do": "Click the speaker button at the bottom left. Choose a sound, like Win or Boing.",
+     "t": "Hover over a sound to hear it first.",
+     "stuck": [
+      [
+       "I can't hear anything",
+       "Check the computer volume, or plug in headphones."
+      ]
+     ]
+    },
+    {
+     "h": "Go back to Code",
+     "do": "Click the Code tab.",
+     "t": "Sound blocks are pink, in Sound.",
+     "stuck": []
+    },
+    {
+     "h": "Play it when you win",
+     "do": "Add 'start sound' inside your You win! if, above say.",
+     "t": "Pick your sound from the little arrow in the block.",
+     "blocks": [
+      [
+       "control",
+       "if <touching color (green)?> then"
+      ],
+      [
+       "sound",
+       "    start sound (Win)"
+      ],
+      [
+       "looks",
+       "    say (You win!) for (2) seconds"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "Start sound or play until done?",
+       "Start sound plays while the game keeps going. Play until done waits for the sound to finish."
+      ]
+     ]
+    },
+    {
+     "h": "Bump sound",
+     "do": "Add a sound inside each wall 'if' too.",
+     "t": "A short sound, like Pop, works well.",
+     "stuck": [
+      [
+       "It plays too much",
+       "Use a very short sound."
+      ]
+     ]
+    }
+   ],
+   "done": "Your game makes sounds."
   },
   {
    "title": "Animate a sprite",
-   "aim": "Switch costumes to make it walk."
+   "aim": "Switch costumes to make it walk.",
+   "steps": [
+    {
+     "h": "Look at the costumes",
+     "do": "Click the cat. Click the Costumes tab.",
+     "t": "The cat has two costumes. Switching between them looks like walking.",
+     "stuck": []
+    },
+    {
+     "h": "Back to Code",
+     "do": "Click the Code tab.",
+     "stuck": []
+    },
+    {
+     "h": "Switch costume when you move",
+     "do": "Add 'next costume' under each 'change x' and 'change y'.",
+     "t": "Next costume is in Looks (purple).",
+     "blocks": [
+      [
+       "events",
+       "when (right arrow) key pressed"
+      ],
+      [
+       "motion",
+       "change x by (5)"
+      ],
+      [
+       "looks",
+       "next costume"
+      ]
+     ],
+     "stuck": [
+      [
+       "It flips upside down",
+       "You used 'turn' or 'point'. Use next costume instead."
+      ]
+     ]
+    },
+    {
+     "h": "Face the right way",
+     "do": "Add 'point in direction' for left and right.",
+     "t": "Right is 90. Left is -90. Set rotation style to left-right so it doesn't go upside down.",
+     "blocks": [
+      [
+       "events",
+       "when (left arrow) key pressed"
+      ],
+      [
+       "motion",
+       "point in direction (-90)"
+      ],
+      [
+       "motion",
+       "change x by (-5)"
+      ],
+      [
+       "looks",
+       "next costume"
+      ]
+     ],
+     "stuck": [
+      [
+       "The cat is upside down",
+       "Add 'set rotation style (left-right)' under when green flag clicked."
+      ]
+     ]
+    },
+    {
+     "h": "Test",
+     "do": "Drive the cat around. Its legs should move.",
+     "t": "Save when it works.",
+     "stuck": []
+    }
+   ],
+   "done": "Your sprite walks."
   },
   {
    "title": "Add an enemy",
    "aim": "A sprite that moves on its own and sends you back to the start.",
-   "ext": true
+   "ext": true,
+   "steps": [
+    {
+     "h": "Add a new sprite",
+     "do": "Hover over the cat face button, bottom right. Click Choose a Sprite and pick one.",
+     "t": "A ghost or a crab works well.",
+     "stuck": []
+    },
+    {
+     "h": "Make it smaller",
+     "do": "Type 40 in its Size box.",
+     "t": "Put it in a corridor of your maze.",
+     "stuck": []
+    },
+    {
+     "h": "Make it move",
+     "do": "Add these blocks to the enemy.",
+     "t": "It goes back and forth for ever.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "control",
+       "forever"
+      ],
+      [
+       "motion",
+       "    move (3) steps"
+      ],
+      [
+       "motion",
+       "    if on edge, bounce"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "It goes through walls",
+       "Add 'if touching color (black) then turn 180 degrees' inside the forever."
+      ]
+     ]
+    },
+    {
+     "h": "Catch the player",
+     "do": "Click the cat. Add this to the cat.",
+     "t": "If the enemy touches the cat, the cat goes back to the start.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "control",
+       "forever"
+      ],
+      [
+       "control",
+       "    if <touching (Ghost)?> then"
+      ],
+      [
+       "motion",
+       "        go to x: (number) y: (number)"
+      ],
+      [
+       "control",
+       "    end"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "Which numbers?",
+       "Copy the numbers from your first 'go to' block, under when green flag clicked."
+      ]
+     ]
+    },
+    {
+     "h": "Test",
+     "do": "Play. Try to get past the enemy.",
+     "t": "Too hard? Make the enemy slower: move 2 steps.",
+     "stuck": []
+    }
+   ],
+   "done": "Your maze has an enemy."
   },
   {
    "title": "Add a second level",
    "aim": "Switch backdrop when you reach the exit.",
-   "ext": true
+   "ext": true,
+   "steps": [
+    {
+     "h": "Paint a new backdrop",
+     "do": "Click the Stage. Click Backdrops. Hover over the paintbrush button, bottom right, and click Paint.",
+     "t": "Draw a new maze with a green exit.",
+     "stuck": []
+    },
+    {
+     "h": "Name the backdrops",
+     "do": "Name them Level 1 and Level 2.",
+     "t": "Type in the Backdrop box above the drawing.",
+     "stuck": []
+    },
+    {
+     "h": "Start on level 1",
+     "do": "Add this to the cat.",
+     "blocks": [
+      [
+       "events",
+       "when green flag clicked"
+      ],
+      [
+       "looks",
+       "switch backdrop to (Level 1)"
+      ]
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Go to level 2",
+     "do": "Change your You win! check.",
+     "t": "If on Level 1, switch to Level 2 and go back to the start. If on Level 2, you win.",
+     "blocks": [
+      [
+       "control",
+       "if <touching color (green)?> then"
+      ],
+      [
+       "control",
+       "    if <(backdrop name) = (Level 1)> then"
+      ],
+      [
+       "looks",
+       "        switch backdrop to (Level 2)"
+      ],
+      [
+       "motion",
+       "        go to x: (number) y: (number)"
+      ],
+      [
+       "control",
+       "    else"
+      ],
+      [
+       "looks",
+       "        say (You win!) for (2) seconds"
+      ],
+      [
+       "control",
+       "        stop (all)"
+      ],
+      [
+       "control",
+       "    end"
+      ],
+      [
+       "control",
+       "end"
+      ]
+     ],
+     "stuck": [
+      [
+       "Where is backdrop name?",
+       "Looks (purple), near the bottom: 'backdrop (number)'. Click the arrow to change number to name."
+      ]
+     ]
+    },
+    {
+     "h": "Test both levels",
+     "do": "Play right through.",
+     "t": "Save when it works.",
+     "stuck": []
+    }
+   ],
+   "done": "Your game has two levels."
   }
  ]
 }

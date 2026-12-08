@@ -385,12 +385,100 @@
   {
    "title": "Make a table",
    "aim": "Show information in rows and columns.",
-   "ext": true
+   "ext": true,
+   "steps": [
+    {
+     "h": "Open your page in Notepad",
+     "do": "Right-click mypage.html. Open with, Notepad.",
+     "stuck": []
+    },
+    {
+     "h": "Start a table",
+     "do": "Under your list, type this.",
+     "t": "table starts it. tr is a row.",
+     "code": "<table border=\"1\">\n<tr>\n</tr>\n</table>",
+     "stuck": []
+    },
+    {
+     "h": "Add headings",
+     "do": "Inside the tr, add th cells.",
+     "t": "th means table heading.",
+     "code": "<tr>\n<th>Game</th>\n<th>Score</th>\n</tr>",
+     "stuck": []
+    },
+    {
+     "h": "Add a row",
+     "do": "Under the first row, add another tr with td cells.",
+     "t": "td means table data: a normal cell.",
+     "code": "<tr>\n<td>Minecraft</td>\n<td>10</td>\n</tr>",
+     "stuck": []
+    },
+    {
+     "h": "Save and look",
+     "do": "Press Ctrl and S. Click the browser. Press F5.",
+     "t": "Add more rows the same way.",
+     "kb": [
+      "ctrl",
+      "s"
+     ],
+     "stuck": [
+      [
+       "The table is all on one line",
+       "Check every tr has a closing </tr>."
+      ]
+     ]
+    }
+   ],
+   "done": "Your page has a table."
   },
   {
    "title": "Link two pages",
    "aim": "Make a second page and link them together.",
-   "ext": true
+   "ext": true,
+   "steps": [
+    {
+     "h": "Make a second page",
+     "do": "In Notepad, click File, New. Type a heading.",
+     "code": "<h1>About me</h1>\n<p>I am in Year 8.</p>",
+     "stuck": []
+    },
+    {
+     "h": "Save it next to the first",
+     "do": "File, Save as. Name it about.html. Save it in the same folder as mypage.html.",
+     "t": "Same folder is important.",
+     "stuck": [
+      [
+       "It saved as about.html.txt",
+       "Change Save as type to All files, then save again."
+      ]
+     ]
+    },
+    {
+     "h": "Link from page 1",
+     "do": "Open mypage.html in Notepad. Add this link.",
+     "t": "No https: needed. It's in the same folder.",
+     "code": "<a href=\"about.html\">About me</a>",
+     "stuck": []
+    },
+    {
+     "h": "Link back",
+     "do": "In about.html, add a link back.",
+     "code": "<a href=\"mypage.html\">Home</a>",
+     "stuck": []
+    },
+    {
+     "h": "Test",
+     "do": "Save both. Open mypage.html in the browser. Click your links.",
+     "t": "You should go back and forth.",
+     "stuck": [
+      [
+       "File not found",
+       "Check the spelling in href matches the file name exactly."
+      ]
+     ]
+    }
+   ],
+   "done": "Your two pages link together."
   }
  ]
 }
