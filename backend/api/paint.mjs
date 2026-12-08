@@ -17,6 +17,7 @@
 //   /game/paint {code, used, x, y, add} where the player is now, and the squares painted since last time
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 //   /game/quake {code} host: earthquake        /game/bounce {code, pid} host: bounce one player
+//   /game/move {code, pid, x, y} host: pick a player up on the board and drop them somewhere else
 import { selfQi } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
@@ -181,6 +182,16 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
     await games.updateMeta(code, { bounces });
     return { ok: true };
   }
+  // The teacher dragged a player to a new spot (Zack, 2026-12-08). The pupil's browser jumps there when n goes up.
+  if (path === "/game/move") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const who = String(body.pid || "").slice(0, 12), x = Math.round(num(body.x)), y = Math.round(num(body.y));
+    if (!Number.isFinite(x) || !Number.isFinite(y)) fail(400, "bad_move");
+    const moves = { ...(meta.moves || {}) }, last = moves[who] || { n: 0 };
+    moves[who] = { n: last.n + 1, x: Math.max(TILE / 2, Math.min(MAP_W * TILE - TILE / 2, x)), y: Math.max(2 * TILE, Math.min((MAP_H - 3) * TILE, y)) };
+    await games.updateMeta(code, { moves });
+    return { ok: true, move: moves[who] };
+  }
   if (path === "/game/kick") {
     const who = String(body.pid || "").slice(0, 12);
     await games.removePlayer(code, who);
@@ -203,7 +214,7 @@ export function paintView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0 };
+               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0, moved: (meta.moves || {})[pid] || null };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.painted - a.st.painted).map(pub);
