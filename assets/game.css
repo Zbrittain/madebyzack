@@ -655,6 +655,47 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 }
 @keyframes f-splat{30%{transform:scale(.9);background:#fff}100%{transform:none}}
 @keyframes f-ouch{30%{background:var(--g-bad);color:#2a0606}100%{background:var(--g-bg2)}}
+/* Fort Fight animations (2026-12-08): see the animations part of fort.js. Short, no flashing, off with reduced motion. */
+.game .fx-layer{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.game .fx{position:fixed;width:0;height:0;pointer-events:none;will-change:transform,opacity}
+.game .fx>*{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block}
+.game .fx-sz svg{width:100%;height:100%;display:block}
+.game .fx-ball .fx-sz{filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+.game .fx-dot{border-radius:50%;border:1.5px solid}
+.game .fx-brick{border-radius:2px;border:2px solid}
+.game .fx-txt{font-weight:800;font-size:1.3rem;white-space:nowrap;color:var(--g-hi);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.game .fx-txt.fx-good{color:#7ee08a}.game .fx-txt.fx-bad{color:var(--g-bad)}.game .fx-txt.fx-big{font-size:1.7rem;color:var(--g-warn)}
+.game .fx-star{color:#ffd166;font-size:18px;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.game .fx-bolt{width:26px;height:26px;color:var(--g-hi);filter:drop-shadow(0 0 4px var(--g-hi))}
+.game .fx-bolt svg{width:100%;height:100%}
+.game .fx-wave{border-radius:14px;background:linear-gradient(90deg,transparent,rgba(94,200,242,.75) 45%,rgba(255,255,255,.85) 55%,transparent)}
+.game .fx-run{display:inline-flex;gap:5px;align-items:center}
+.game .fx-run i{width:12px;height:12px;border-radius:50%;border:2px solid var(--g-hi);transition:background .3s,transform .3s}
+.game .fx-run i.on{background:var(--g-hi);transform:scale(1.15)}
+.game .fx-shield .f-body,.game .f-tgt.f-safe .f-body{position:relative}
+.game .fx-shield .f-body::after,.game .f-tgt.f-safe .f-body::after{content:"";position:absolute;inset:-6px -10px;border-radius:50%;border:2px solid rgba(143,227,255,.9);
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(143,227,255,.2) 45%,rgba(143,227,255,.08) 70%)}
+@media (prefers-reduced-motion:no-preference){
+  .game .fx-shield .f-body::after,.game .f-tgt.f-safe .f-body::after{animation:fx-bubble 2.4s ease-in-out infinite}
+  .game .fx-shake{animation:fx-shake .4s ease-out}
+  .game .fx-wob{animation:fx-wob .5s ease-out}
+  .game .fx-dizzy{animation:fx-dizzy 1s ease-out}
+  .game .fx-zap .c-bar{animation:fx-zap .5s ease-out}
+  .game .fx-build{animation:fx-build .5s cubic-bezier(.3,1.6,.6,1);transform-origin:50% 100%}
+  .game .fx-melt{animation:fx-melt 1.2s ease-in-out;transform-origin:50% 100%}
+  .game .f-body svg{animation:fx-idle 3.2s ease-in-out infinite;transform-origin:50% 100%}
+  .game .f-tgt:nth-child(3n+1) .f-body svg{animation-delay:-1.1s}.game .f-tgt:nth-child(3n+2) .f-body svg{animation-delay:-2.2s}
+  .game button.f-tgt:not(:disabled):hover .f-body svg{animation:fx-hop .5s ease-in-out infinite alternate}
+}
+@keyframes fx-bubble{50%{transform:scale(1.05)}}
+@keyframes fx-shake{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+@keyframes fx-wob{25%{transform:rotate(-5deg) scale(.96)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+@keyframes fx-dizzy{15%{transform:rotate(-12deg)}35%{transform:rotate(10deg)}55%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
+@keyframes fx-zap{40%{transform:scaleY(1.5);box-shadow:0 0 10px var(--g-hi)}}
+@keyframes fx-build{0%{transform:scaleY(.6)}100%{transform:none}}
+@keyframes fx-melt{40%{transform:scaleY(.7) scaleX(1.08)}100%{transform:none}}
+@keyframes fx-idle{50%{transform:translateY(-2px) scaleY(1.02)}}
+@keyframes fx-hop{to{transform:translateY(-6px)}}
 
 /* Host game picker (2026-12-07, Zack picked "same-size tiles"): every card the same size and layout.
    Art sits in a fixed coloured box, then kind, name, one short line, tags at the bottom. */

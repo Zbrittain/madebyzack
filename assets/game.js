@@ -260,9 +260,10 @@
     root.classList.toggle("calm", !!(s && s.settings && s.settings.calm));
   }
   function draw(html) {
-    var st = root.querySelector(".status"), you = root.querySelector(".g-you");
+    var st = root.querySelector(".status"), you = root.querySelector(".g-you"), fx = root.querySelector(".fx-layer");
     root.innerHTML = html;
     if (st) root.appendChild(st);
+    if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
     if (you) root.insertBefore(you, root.firstChild);
   }
   function timeLeft(s) {
