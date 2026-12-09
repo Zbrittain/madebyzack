@@ -1,0 +1,870 @@
+{
+ "langs": [
+  {
+   "id": "python",
+   "name": "Python",
+   "badge": "Py",
+   "colour": "c3",
+   "line": "GCSE and KS3",
+   "lang": "python",
+   "lessons": [
+    {
+     "slug": "say-hello",
+     "title": "Say hello",
+     "short": "Show words on the screen",
+     "chip": "print(\"Hi\")",
+     "intro": "<b>print</b> shows words on the screen. The words go inside brackets and speech marks.",
+     "steps": [
+      {
+       "t": "Type this in the code box.",
+       "code": "print(\"Hello!\")",
+       "check": {
+        "code": "print\\s*\\(\\s*[\"\\'].+[\"\\']\\s*\\)"
+       },
+       "hint": "Use the <b>( )</b> and <b>\" \"</b> buttons under the code box. print is all small letters.",
+       "show": "print(\"Hello!\")\n"
+      },
+      {
+       "t": "Press the green <b>Run</b> button.",
+       "check": {
+        "out": "\\S"
+       },
+       "hint": "The Run button is at the top of the editor. Your words show in Output."
+      },
+      {
+       "t": "Change <b>Hello!</b> to your own name. Press <b>Run</b> again.",
+       "check": {
+        "out": "\\S",
+        "notout": "^Hello!\\s*$"
+       },
+       "hint": "Only change the words inside the speech marks.",
+       "show": "print(\"Sam\")\n"
+      },
+      {
+       "t": "Add a second <b>print</b> line underneath. Press <b>Run</b>.",
+       "code": "print(\"Sam\")\nprint(\"I like football\")",
+       "check": {
+        "code": "print[\\s\\S]*\\n\\s*print",
+        "out": "\\S.*\\n.*\\S"
+       },
+       "hint": "Press Enter at the end of the first line, then type a new print line.",
+       "show": "print(\"Sam\")\nprint(\"I like football\")\n"
+      }
+     ],
+     "py": "# Type your code here\n"
+    },
+    {
+     "slug": "variables",
+     "title": "Variables",
+     "short": "Store a value in a box",
+     "chip": "name = \"Sam\"",
+     "intro": "A <b>variable</b> is a box with a name. You put a value in it with <b>=</b>.",
+     "steps": [
+      {
+       "t": "Type this. It puts <b>Sam</b> in a box called <b>name</b>.",
+       "code": "name = \"Sam\"",
+       "check": {
+        "code": "name\\s*=\\s*[\"\\'].+[\"\\']"
+       },
+       "hint": "Use the <b>=</b> button and the <b>\" \"</b> button.",
+       "show": "name = \"Sam\"\n"
+      },
+      {
+       "t": "On the next line, type this. No speech marks round <b>name</b>.",
+       "code": "print(name)",
+       "check": {
+        "code": "print\\s*\\(\\s*name\\s*\\)"
+       },
+       "hint": "With speech marks, Python prints the word. Without them, it prints what is in the box.",
+       "show": "name = \"Sam\"\nprint(name)\n"
+      },
+      {
+       "t": "Press <b>Run</b>. It shows what is in the box, not the word name.",
+       "check": {
+        "out": "\\S",
+        "notout": "^name\\s*$"
+       }
+      },
+      {
+       "t": "Press <b>Step</b>, then <b>Next line</b>. Watch the box fill up in Variables.",
+       "hint": "Variables is under Output. It shows each box and what it holds."
+      },
+      {
+       "t": "Change <b>Sam</b> to your name. Press <b>Run</b>.",
+       "check": {
+        "out": "\\S",
+        "notout": "^Sam\\s*$"
+       },
+       "show": "name = \"Alex\"\nprint(name)\n"
+      }
+     ],
+     "py": "",
+     "vars": true
+    },
+    {
+     "slug": "ask-a-question",
+     "title": "Ask a question",
+     "short": "Get typing from the user",
+     "chip": "input()",
+     "intro": "<b>input</b> asks a question and waits. What you type goes into a variable.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "name = input(\"What is your name? \")",
+       "check": {
+        "code": "=\\s*input\\s*\\("
+       },
+       "hint": "Copy it carefully: brackets, speech marks, then a space before the last speech mark.",
+       "show": "name = input(\"What is your name? \")\n"
+      },
+      {
+       "t": "On the next line, type this.",
+       "code": "print(\"Hello\", name)",
+       "check": {
+        "code": "print\\s*\\(.*name"
+       },
+       "hint": "The comma joins the word Hello and the name.",
+       "show": "name = input(\"What is your name? \")\nprint(\"Hello\", name)\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Type your name in the green box, then press <b>Enter</b>.",
+       "check": {
+        "out": "Hello"
+       },
+       "hint": "The green box shows up in Output when the program asks."
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "numbers",
+     "title": "Numbers and maths",
+     "short": "Add, take away, times",
+     "chip": "age + 1",
+     "intro": "<b>int</b> turns what you type into a number, so Python can do maths with it.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "age = int(input(\"How old are you? \"))",
+       "check": {
+        "code": "int\\s*\\(\\s*input\\s*\\("
+       },
+       "hint": "There are two ) at the end: one for input, one for int.",
+       "show": "age = int(input(\"How old are you? \"))\n"
+      },
+      {
+       "t": "On the next line, type this.",
+       "code": "print(\"Next year you will be\", age + 1)",
+       "check": {
+        "code": "age\\s*\\+\\s*1"
+       },
+       "show": "age = int(input(\"How old are you? \"))\nprint(\"Next year you will be\", age + 1)\n"
+      },
+      {
+       "t": "Press <b>Run</b> and type your age.",
+       "check": {
+        "out": "Next year you will be \\d"
+       }
+      },
+      {
+       "t": "Add a line that prints <b>age * 2</b>. Press <b>Run</b>.",
+       "code": "print(\"Double your age is\", age * 2)",
+       "check": {
+        "code": "age\\s*\\*\\s*2",
+        "out": "\\d[\\s\\S]*\\d"
+       },
+       "hint": "* means times. / means divide.",
+       "show": "age = int(input(\"How old are you? \"))\nprint(\"Next year you will be\", age + 1)\nprint(\"Double your age is\", age * 2)\n"
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "if",
+     "title": "If",
+     "short": "Make a choice",
+     "chip": "if age > 12:",
+     "intro": "<b>if</b> runs some code only when something is true. The line ends with a colon <b>:</b>",
+     "steps": [
+      {
+       "t": "Under the first line, type this. Don't forget the colon <b>:</b>",
+       "code": "if age > 12:",
+       "check": {
+        "code": "if\\s+age\\s*>\\s*12\\s*:"
+       },
+       "hint": "Use the <b>&gt;</b> button and the <b>:</b> button."
+      },
+      {
+       "t": "Press Enter. The new line moves in by itself. Type this.",
+       "code": "    print(\"Teenager\")",
+       "check": {
+        "code": "\\n[ \\t]+print\\s*\\(\\s*[\\\"']Teenager"
+       },
+       "hint": "The line must be moved in (indented). Press the Indent button if it is not.",
+       "show": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Type <b>15</b>.",
+       "check": {
+        "out": "Teenager"
+       }
+      },
+      {
+       "t": "Press <b>Run</b> again. Type <b>10</b>. Nothing is printed. That is right!",
+       "check": {
+        "out": "\\b10\\b",
+        "notout": "Teenager"
+       },
+       "hint": "10 is not more than 12, so the print line is skipped."
+      }
+     ],
+     "py": "age = int(input(\"How old are you? \"))\n"
+    },
+    {
+     "slug": "else",
+     "title": "Else",
+     "short": "The other choice",
+     "chip": "else:",
+     "intro": "<b>else</b> runs when the if is <b>not</b> true.",
+     "steps": [
+      {
+       "t": "At the end, type this at the left edge (not moved in).",
+       "code": "else:",
+       "check": {
+        "code": "\\nelse\\s*:"
+       },
+       "hint": "Press Shift and Tab to move a line back to the left edge."
+      },
+      {
+       "t": "Press Enter, then type this.",
+       "code": "    print(\"Child\")",
+       "check": {
+        "code": "else\\s*:\\s*\\n[ \\t]+print"
+       },
+       "show": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Type <b>10</b>.",
+       "check": {
+        "out": "Child"
+       }
+      },
+      {
+       "t": "Press <b>Run</b>. Type <b>15</b>.",
+       "check": {
+        "out": "Teenager"
+       }
+      }
+     ],
+     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\n"
+    },
+    {
+     "slug": "elif",
+     "title": "More choices",
+     "short": "elif: else if",
+     "chip": "elif",
+     "intro": "<b>elif</b> means \"else if\". It checks another thing when the first if is not true.",
+     "steps": [
+      {
+       "t": "Between the if part and else, type this at the left edge.",
+       "code": "elif age > 9:",
+       "check": {
+        "code": "\\nelif\\s+.+:"
+       },
+       "hint": "elif goes before else, never after it."
+      },
+      {
+       "t": "Under it, moved in, type this.",
+       "code": "    print(\"Nearly a teenager\")",
+       "check": {
+        "code": "elif.*:\\s*\\n[ \\t]+print"
+       },
+       "show": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelif age > 9:\n    print(\"Nearly a teenager\")\nelse:\n    print(\"Child\")\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Type <b>11</b>.",
+       "check": {
+        "out": "Nearly"
+       }
+      }
+     ],
+     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n"
+    },
+    {
+     "slug": "for-loops",
+     "title": "For loops",
+     "short": "Repeat a set number of times",
+     "chip": "for i in range(5):",
+     "intro": "A <b>for</b> loop repeats the lines moved in under it.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "for i in range(5):",
+       "check": {
+        "code": "for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*5\\s*\\)\\s*:"
+       }
+      },
+      {
+       "t": "Press Enter, then type this.",
+       "code": "    print(\"Hi\")",
+       "check": {
+        "code": "\\n[ \\t]+print"
+       },
+       "show": "for i in range(5):\n    print(\"Hi\")\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Count how many times it says Hi.",
+       "check": {
+        "out": "(Hi[\\s\\S]*){5}"
+       }
+      },
+      {
+       "t": "Change <b>5</b> to <b>10</b>. Press <b>Run</b>.",
+       "check": {
+        "out": "(Hi[\\s\\S]*){10}"
+       },
+       "show": "for i in range(10):\n    print(\"Hi\")\n"
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "counting",
+     "title": "Counting",
+     "short": "Loop with numbers",
+     "chip": "range(1, 11)",
+     "intro": "The loop variable counts for you. <b>range(1, 11)</b> counts 1 to 10 (it stops before 11).",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "for number in range(1, 11):\n    print(number)",
+       "check": {
+        "code": "for\\s+number\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*11\\s*\\)\\s*:\\s*\\n[ \\t]+print\\s*\\(\\s*number"
+       },
+       "show": "for number in range(1, 11):\n    print(number)\n"
+      },
+      {
+       "t": "Press <b>Run</b>. It counts to 10.",
+       "check": {
+        "out": "1\\s+2[\\s\\S]*10"
+       }
+      },
+      {
+       "t": "Press <b>Step</b> and then <b>Next line</b> a few times. Watch <b>number</b> change in Variables."
+      },
+      {
+       "t": "Make it count to 20. Press <b>Run</b>.",
+       "check": {
+        "out": "\\b20\\b",
+        "notout": "\\b21\\b"
+       },
+       "hint": "range stops one before the last number.",
+       "show": "for number in range(1, 21):\n    print(number)\n"
+      }
+     ],
+     "py": "",
+     "vars": true
+    },
+    {
+     "slug": "while-loops",
+     "title": "While loops",
+     "short": "Repeat until something changes",
+     "chip": "while",
+     "intro": "A <b>while</b> loop keeps going while something is true.",
+     "steps": [
+      {
+       "t": "Under the first line, type this.",
+       "code": "while password != \"cat\":",
+       "check": {
+        "code": "while\\s+password\\s*!=\\s*[\\\"']cat[\\\"']\\s*:"
+       },
+       "hint": "!= means \"is not equal to\"."
+      },
+      {
+       "t": "Press Enter, then type this.",
+       "code": "    password = input(\"Password? \")",
+       "check": {
+        "code": "\\n[ \\t]+password\\s*=\\s*input"
+       }
+      },
+      {
+       "t": "At the left edge, type this.",
+       "code": "print(\"Come in!\")",
+       "check": {
+        "code": "\\nprint\\s*\\(\\s*[\\\"']Come in"
+       },
+       "hint": "Press Shift and Tab to move back to the left edge.",
+       "show": "password = \"\"\nwhile password != \"cat\":\n    password = input(\"Password? \")\nprint(\"Come in!\")\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Type a wrong password first, then <b>cat</b>.",
+       "check": {
+        "out": "Come in"
+       }
+      }
+     ],
+     "py": "password = \"\"\n"
+    },
+    {
+     "slug": "lists",
+     "title": "Lists",
+     "short": "Lots of values in one box",
+     "chip": "pets = [...]",
+     "intro": "A <b>list</b> keeps lots of values in one variable. Square brackets <b>[ ]</b> make a list.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "pets = [\"cat\", \"dog\", \"fish\"]",
+       "check": {
+        "code": "pets\\s*=\\s*\\["
+       }
+      },
+      {
+       "t": "On the next line, type this. Lists start counting at <b>0</b>.",
+       "code": "print(pets[0])",
+       "check": {
+        "code": "print\\s*\\(\\s*pets\\s*\\[\\s*0\\s*\\]\\s*\\)"
+       }
+      },
+      {
+       "t": "Press <b>Run</b>. It shows the first pet.",
+       "check": {
+        "out": "cat"
+       }
+      },
+      {
+       "t": "Add these lines. They print every pet. Press <b>Run</b>.",
+       "code": "for pet in pets:\n    print(pet)",
+       "check": {
+        "code": "for\\s+\\w+\\s+in\\s+pets\\s*:",
+        "out": "fish"
+       },
+       "show": "pets = [\"cat\", \"dog\", \"fish\"]\nprint(pets[0])\nfor pet in pets:\n    print(pet)\n"
+      }
+     ],
+     "py": "",
+     "vars": true
+    },
+    {
+     "slug": "random",
+     "title": "Random numbers",
+     "short": "Roll a dice",
+     "chip": "random.randint",
+     "intro": "<b>random</b> picks a number for you, like rolling a dice.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "import random\nnumber = random.randint(1, 6)\nprint(number)",
+       "check": {
+        "code": "import\\s+random[\\s\\S]*randint\\s*\\(\\s*1\\s*,\\s*6\\s*\\)"
+       },
+       "show": "import random\nnumber = random.randint(1, 6)\nprint(number)\n"
+      },
+      {
+       "t": "Press <b>Run</b> a few times. The number changes.",
+       "check": {
+        "out": "^[1-6]\\s*$"
+       }
+      },
+      {
+       "t": "Change it to pick from 1 to 100. Press <b>Run</b>.",
+       "check": {
+        "code": "randint\\s*\\(\\s*1\\s*,\\s*100\\s*\\)",
+        "out": "\\d"
+       }
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "functions",
+     "title": "Functions",
+     "short": "Make your own command",
+     "chip": "def hello():",
+     "intro": "A <b>function</b> is a set of lines with a name. You can run it again and again.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "def hello(name):\n    print(\"Hi\", name)",
+       "check": {
+        "code": "def\\s+hello\\s*\\(\\s*name\\s*\\)\\s*:\\s*\\n[ \\t]+print"
+       }
+      },
+      {
+       "t": "At the left edge, type this. It runs the function.",
+       "code": "hello(\"Sam\")",
+       "check": {
+        "code": "\\nhello\\s*\\(\\s*[\\\"']"
+       },
+       "hint": "Nothing happens until you call the function by its name.",
+       "show": "def hello(name):\n    print(\"Hi\", name)\n\nhello(\"Sam\")\n"
+      },
+      {
+       "t": "Press <b>Run</b>.",
+       "check": {
+        "out": "Hi"
+       }
+      },
+      {
+       "t": "Call it two more times with other names. Press <b>Run</b>.",
+       "code": "hello(\"Ali\")\nhello(\"Jo\")",
+       "check": {
+        "out": "(Hi[\\s\\S]*){3}"
+       },
+       "show": "def hello(name):\n    print(\"Hi\", name)\n\nhello(\"Sam\")\nhello(\"Ali\")\nhello(\"Jo\")\n"
+      }
+     ],
+     "py": ""
+    }
+   ]
+  },
+  {
+   "id": "html",
+   "name": "HTML",
+   "badge": "&lt;/&gt;",
+   "colour": "c4",
+   "line": "Make a web page",
+   "lang": "html",
+   "lessons": [
+    {
+     "slug": "heading",
+     "title": "A heading",
+     "short": "Big words at the top",
+     "chip": "<h1>",
+     "intro": "HTML uses <b>tags</b>. A tag opens like <b>&lt;h1&gt;</b> and closes with a slash, <b>&lt;/h1&gt;</b>.",
+     "steps": [
+      {
+       "t": "Type this in the code box. Watch your page on the right.",
+       "code": "<h1>My page</h1>",
+       "check": {
+        "html": "<h1>[\\s\\S]+</h1>"
+       },
+       "hint": "Use the <b>&lt; &gt;</b> and <b>&lt;/</b> buttons under the code box.",
+       "show": "<h1>My page</h1>\n"
+      },
+      {
+       "t": "Change <b>My page</b> to your name.",
+       "check": {
+        "html": "<h1>(?!\\s*My page\\s*<)[\\s\\S]+</h1>"
+       },
+       "hint": "Only change the words between the tags.",
+       "show": "<h1>Sam's page</h1>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "paragraphs",
+     "title": "Paragraphs",
+     "short": "Lines of writing",
+     "chip": "<p>",
+     "intro": "<b>&lt;p&gt;</b> is a paragraph: normal writing.",
+     "steps": [
+      {
+       "t": "Under the heading, type this.",
+       "code": "<p>I am learning HTML.</p>",
+       "check": {
+        "html": "<p>[\\s\\S]+?</p>"
+       }
+      },
+      {
+       "t": "Add a second paragraph about you.",
+       "code": "<p>I like drawing.</p>",
+       "check": {
+        "html": "(<p>[\\s\\S]+?</p>[\\s\\S]*){2}"
+       },
+       "show": "<h1>My page</h1>\n<p>I am learning HTML.</p>\n<p>I like drawing.</p>\n"
+      }
+     ],
+     "html": "<h1>My page</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "smaller-headings",
+     "title": "Smaller headings",
+     "short": "h2 for each part",
+     "chip": "<h2>",
+     "intro": "<b>&lt;h2&gt;</b> is a smaller heading. Use it to split your page into parts.",
+     "steps": [
+      {
+       "t": "At the end, type this.",
+       "code": "<h2>My hobbies</h2>",
+       "check": {
+        "html": "<h2>[\\s\\S]+</h2>"
+       }
+      },
+      {
+       "t": "Under it, add a paragraph about your hobbies.",
+       "code": "<p>Football and games.</p>",
+       "check": {
+        "html": "</h2>\\s*<p>[\\s\\S]+</p>"
+       },
+       "show": "<h1>All about me</h1>\n<p>I am in Year 8.</p>\n<h2>My hobbies</h2>\n<p>Football and games.</p>\n"
+      }
+     ],
+     "html": "<h1>All about me</h1>\n<p>I am in Year 8.</p>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "lists",
+     "title": "Lists",
+     "short": "Bullet points",
+     "chip": "<ul> <li>",
+     "intro": "<b>&lt;ul&gt;</b> makes a bullet list. Each point is an <b>&lt;li&gt;</b>.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "<ul>\n  <li>Bread</li>\n  <li>Milk</li>\n</ul>",
+       "check": {
+        "html": "<ul>[\\s\\S]*<li>[\\s\\S]*</ul>"
+       },
+       "hint": "Every &lt;li&gt; goes inside the &lt;ul&gt;."
+      },
+      {
+       "t": "Add a third <b>&lt;li&gt;</b> inside the list.",
+       "check": {
+        "html": "<ul>(\\s*<li>[\\s\\S]*?</li>){3}"
+       },
+       "show": "<h1>Shopping list</h1>\n<ul>\n  <li>Bread</li>\n  <li>Milk</li>\n  <li>Apples</li>\n</ul>\n"
+      }
+     ],
+     "html": "<h1>Shopping list</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "pictures",
+     "title": "Pictures",
+     "short": "Show an image",
+     "chip": "<img>",
+     "intro": "<b>&lt;img&gt;</b> shows a picture. <b>src</b> says which picture. It has no closing tag.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "<img src=\"/icon.png\" alt=\"The MadeByZack logo\">",
+       "check": {
+        "html": "<img\\s[^>]*src\\s*=\\s*\\\"[^\\\"]+\\\""
+       },
+       "hint": "alt describes the picture for people who can't see it."
+      },
+      {
+       "t": "Add <b>width=\"100\"</b> inside the tag to make it smaller.",
+       "code": "<img src=\"/icon.png\" alt=\"The MadeByZack logo\" width=\"100\">",
+       "check": {
+        "html": "<img[^>]*width\\s*=\\s*\\\"?\\d+"
+       }
+      }
+     ],
+     "html": "<h1>My picture</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "links",
+     "title": "Links",
+     "short": "Go to another page",
+     "chip": "<a href>",
+     "intro": "<b>&lt;a&gt;</b> makes a link. <b>href</b> is where it goes.",
+     "steps": [
+      {
+       "t": "Type this.",
+       "code": "<a href=\"https://www.bbc.co.uk/bitesize\">BBC Bitesize</a>",
+       "check": {
+        "html": "<a\\s+href\\s*=\\s*\\\"[^\\\"]+\\\"[^>]*>[\\s\\S]+</a>"
+       }
+      },
+      {
+       "t": "Click your link on the page. It opens in a new tab."
+      }
+     ],
+     "html": "<h1>Useful links</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "css",
+   "name": "CSS",
+   "badge": "#",
+   "colour": "c5",
+   "line": "Colours and layout",
+   "lang": "html",
+   "lessons": [
+    {
+     "slug": "text-colour",
+     "title": "Text colour",
+     "short": "Make words red, blue...",
+     "chip": "color: red;",
+     "intro": "CSS says how the page looks. A <b>rule</b> picks a tag, then sets things inside <b>{ }</b>.",
+     "steps": [
+      {
+       "t": "In the CSS box, type this.",
+       "code": "h1 {\n  color: red;\n}",
+       "check": {
+        "css": "h1\\s*\\{[^}]*color\\s*:\\s*[#\\w]+\\s*;?[^}]*\\}"
+       },
+       "hint": "Use the <b>{ }</b> button. color is the American spelling.",
+       "show": "h1 {\n  color: red;\n}\n"
+      },
+      {
+       "t": "Change <b>red</b> to another colour, like <b>blue</b> or <b>purple</b>.",
+       "check": {
+        "css": "color\\s*:\\s*(?!red\\b)[#a-z]"
+       },
+       "show": "h1 {\n  color: purple;\n}\n"
+      }
+     ],
+     "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "background",
+     "title": "Background colour",
+     "short": "Colour the whole page",
+     "chip": "background-color",
+     "intro": "<b>body</b> is the whole page.",
+     "steps": [
+      {
+       "t": "Under your h1 rule, type this.",
+       "code": "body {\n  background-color: lightyellow;\n}",
+       "check": {
+        "css": "body\\s*\\{[^}]*background(-color)?\\s*:\\s*[#\\w]+"
+       }
+      },
+      {
+       "t": "Try <b>lightblue</b> or <b>lavender</b>.",
+       "check": {
+        "css": "background(-color)?\\s*:\\s*(?!lightyellow\\b)[#a-z]"
+       }
+      }
+     ],
+     "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
+     "css": "h1 {\n  color: purple;\n}\n",
+     "file": "css"
+    },
+    {
+     "slug": "text-size",
+     "title": "Size and font",
+     "short": "Bigger words, new font",
+     "chip": "font-size",
+     "intro": "<b>font-size</b> makes words bigger. <b>px</b> means pixels.",
+     "steps": [
+      {
+       "t": "Type this rule.",
+       "code": "p {\n  font-size: 30px;\n}",
+       "check": {
+        "css": "p\\s*\\{[^}]*font-size\\s*:\\s*\\d+px"
+       },
+       "hint": "No space between the number and px."
+      },
+      {
+       "t": "Inside the <b>body</b> rule, add this line.",
+       "code": "  font-family: Arial;",
+       "check": {
+        "css": "body\\s*\\{[^}]*font-family\\s*:\\s*\\w+"
+       }
+      }
+     ],
+     "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
+     "css": "body {\n  background-color: lavender;\n}\n",
+     "file": "css"
+    },
+    {
+     "slug": "centre",
+     "title": "Centre it",
+     "short": "Put words in the middle",
+     "chip": "text-align",
+     "intro": "<b>text-align: center;</b> puts words in the middle.",
+     "steps": [
+      {
+       "t": "Inside the <b>h1</b> rule, add this line.",
+       "code": "  text-align: center;",
+       "check": {
+        "css": "h1\\s*\\{[^}]*text-align\\s*:\\s*center"
+       },
+       "hint": "center is the American spelling."
+      },
+      {
+       "t": "Do the same for <b>p</b>.",
+       "check": {
+        "css": "p\\s*\\{[^}]*text-align\\s*:\\s*center"
+       },
+       "show": "h1 {\n  color: purple;\n  text-align: center;\n}\n\np {\n  text-align: center;\n}\n"
+      }
+     ],
+     "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
+     "css": "h1 {\n  color: purple;\n}\n",
+     "file": "css"
+    },
+    {
+     "slug": "boxes",
+     "title": "Boxes",
+     "short": "Borders, space and round corners",
+     "chip": "border",
+     "intro": "Every tag is a box. You can give it a border, space inside and round corners.",
+     "steps": [
+      {
+       "t": "Type this rule.",
+       "code": "p {\n  border: 3px solid purple;\n}",
+       "check": {
+        "css": "p\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+\\w+"
+       }
+      },
+      {
+       "t": "Add space inside the box.",
+       "code": "  padding: 20px;",
+       "check": {
+        "css": "p\\s*\\{[^}]*padding\\s*:\\s*\\d+"
+       }
+      },
+      {
+       "t": "Add round corners.",
+       "code": "  border-radius: 15px;",
+       "check": {
+        "css": "p\\s*\\{[^}]*border-radius\\s*:\\s*\\d+"
+       },
+       "show": "p {\n  border: 3px solid purple;\n  padding: 20px;\n  border-radius: 15px;\n}\n"
+      }
+     ],
+     "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
+     "css": "",
+     "file": "css"
+    }
+   ]
+  },
+  {
+   "id": "ocr",
+   "name": "OCR Reference",
+   "badge": "OCR",
+   "colour": "c6",
+   "line": "Coming soon",
+   "lessons": []
+  },
+  {
+   "id": "sql",
+   "name": "SQL",
+   "badge": "SQL",
+   "colour": "c2",
+   "line": "Coming soon",
+   "lessons": []
+  }
+ ]
+}

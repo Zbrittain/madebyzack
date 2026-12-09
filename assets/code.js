@@ -6,19 +6,24 @@
   var root = document.getElementById("ce");
   if (!root) return;
   var IC = window.MBZ_CODE_ICONS || {};
+  // Lesson mode (/code/<language>/<lesson>/): one editor, the lesson's own starting code, saved under the
+  // lesson's name only (never to the account), and it tells the lesson (learn.js) what the pupil typed and what ran.
+  var LES = window.MBZ_LESSON || null;
+  var tell = function (name, detail) { root.dispatchEvent(new CustomEvent(name, { detail: detail })); };
   var ic = function (n) { return IC[n] || ""; };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   function keep(k, v) {   // save a file of code: here, and to the account if signed in
+    if (LES) { store.set("mbz-learn-" + LES.id + "-" + k, v); return; }
     store.set("mbz-code-" + k, v); store.set("mbz-code-at", String(Math.floor(Date.now() / 1000)));
     acct.push(k, v);
   }
   // Signed in: work also saves to the account (POST /code), so it follows the pupil to another computer.
   // Not signed in: it stays in this browser only. The newest copy wins when the page opens.
   var acct = {
-    on: function () { return !!(window.MBZA && MBZA.load("mbz-session")); },
+    on: function () { return !LES && !!(window.MBZA && MBZA.load("mbz-session")); },
     t: null, dirty: {},
     push: function (k, v) {
       if (!acct.on()) return;
@@ -230,20 +235,25 @@
   }
   function saved(el) { el.textContent = acct.on() ? "Saving..." : "Saved on this computer"; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("on"); }, 1200); }
 
+  function load(k, d) { return LES ? store.get("mbz-learn-" + LES.id + "-" + k, d) : store.get("mbz-code-" + k, d); }
+  if (LES) { PY_START = LES.py || ""; HTML_START = LES.html || ""; CSS_START = LES.css || ""; }
+  window.mbzCodeColour = colour;
+
   // ---- choosing an editor ----------------------------------------------------------------------------------
   var pick = root.querySelector(".ce-pick"), panes = { python: root.querySelector("#ce-python"), html: root.querySelector("#ce-html") }, built = {};
   function show(which, focus) {
-    Object.keys(panes).forEach(function (k) { panes[k].hidden = k !== which; });
-    pick.querySelectorAll("[data-go]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-go") === which ? "true" : "false"); });
-    pick.classList.toggle("ce-small", !!which);
+    Object.keys(panes).forEach(function (k) { if (panes[k]) panes[k].hidden = k !== which; });
+    if (pick) pick.querySelectorAll("[data-go]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-go") === which ? "true" : "false"); });
+    if (pick) pick.classList.toggle("ce-small", !!which);
     if (!which) return;
     if (!built[which]) { built[which] = true; (which === "python" ? buildPy : buildHtml)(panes[which]); }
+    if (LES) return;
     store.set("mbz-code-last", which);
     if (location.hash !== "#" + which) history.replaceState(null, "", "#" + which);
     if (focus) { var t = panes[which].querySelector("textarea"); if (t) t.focus(); }
   }
-  pick.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-go"), true); }; });
-  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (panes[h]) show(h); });
+  if (pick) pick.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-go"), true); }; });
+  if (!LES) window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (panes[h]) show(h); });
 
   // ---- Python ------------------------------------------------------------------------------------------------
   function buildPy(pane) {
@@ -264,14 +274,15 @@
       '<div class="ce-turtle" data-panel="draw" hidden><div id="ce-turtle-c"></div></div>' +
       '<div class="ce-vars"><div class="ce-vh">' + ic("box") + "<b>Variables</b><span>what each one holds</span></div><div class=\"ce-vt\"><p class=\"ce-vnone\">Variables show here when your program runs.</p></div></div>" +
       "</div></div>" +
-      '<div class="ce-wfoot">' + tool("exbtn", "book", "Examples") + tool("dl", "file", "Download") + tool("open", "folder", "Open a file") + tool("reset", "cycle", "Start again") + "</div>" + exPanel(PY_EX) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
       '<div class="ce-err" hidden></div>';
     var $ = function (s) { return pane.querySelector(s); };
     var out = $(".ce-out"), errBox = $(".ce-err"), savedEl = $(".ce-saved"), turt = $(".ce-turtle"), status = $(".ce-status"), vt = $(".ce-vt");
     var B = { run: $("[data-run]"), step: $("[data-step]"), next: $("[data-next]"), finish: $("[data-finish]"), stop: $("[data-stop]") };
-    var ed = Editor($(".ce-ed"), "py", store.get("mbz-code-py", PY_START), function (v) { keep("py", v); saved(savedEl); errBox.hidden = true; });
+    var ed = Editor($(".ce-ed"), "py", load("py", PY_START), function (v) { keep("py", v); saved(savedEl); errBox.hidden = true; tell("mbz:typed", { py: v }); });
+    if (LES) root.mbzSet = function (v) { if (running) stop(); ed.set(v); keep("py", v); errBox.hidden = true; tell("mbz:typed", { py: v }); };
     $(".ce-symhost").appendChild(symbar(ed, "py"));
-    var running = false, stopNow = false, lines = 0, pendingInput = null, mode = "", waitStep = null, lastVals = {}, steps = 0, code = "";
+    var printed = "", running = false, stopNow = false, lines = 0, pendingInput = null, mode = "", waitStep = null, lastVals = {}, steps = 0, code = "";
 
     function tab(which) {
       pane.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === which ? "true" : "false"); });
@@ -304,7 +315,7 @@
         pendingInput = { reject: reject, el: wrap };
         wrap.onsubmit = function (ev) {
           ev.preventDefault();
-          var v = inp.value; wrap.remove(); pendingInput = null;
+          var v = inp.value; wrap.remove(); pendingInput = null; printed += v + "\n";
           var last = out.lastElementChild;
           if (!last || last.dataset.done) { last = document.createElement("div"); last.className = "ce-line"; out.appendChild(last); }
           var you = document.createElement("span"); you.className = "ce-you"; you.textContent = v; last.appendChild(you); last.dataset.done = "1";
@@ -409,8 +420,9 @@
         var tc = document.getElementById("ce-turtle-c"); tc.innerHTML = "";
         var w = Math.max(300, Math.min(560, (turt.clientWidth || 560) - 4));
         Sk.TurtleGraphics = { target: "ce-turtle-c", width: w, height: Math.round(w * 0.75) };
+        printed = "";
         Sk.configure({
-          output: function (s) { addText(s); },
+          output: function (s) { printed += s; addText(s); },
           read: function (x) { if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[x] === undefined) throw "File not found: '" + x + "'"; return Sk.builtinFiles.files[x]; },
           inputfun: askInput, inputfunTakesPrompt: true,
           __future__: Sk.python3, yieldLimit: 50, execLimit: null, killableWhile: true, killableFor: true,
@@ -424,11 +436,13 @@
       }).then(function (mod) {
         if (mod && mod.$d) { var list = []; grab(mod.$d, list, ""); showVars({ vars: list }); }
         setRunning(false);
+        tell("mbz:ran", { py: code, out: printed, ok: true });
         var d = document.createElement("div"); d.className = "ce-end"; d.innerHTML = ic("checkcircle") + "<span>Your program finished.</span>"; out.appendChild(d); out.scrollTop = out.scrollHeight;
       }, function (err) {
         if (onLine.last) showVars(readVars(onLine.last));
         setRunning(false);
         if (err === null) return;
+        tell("mbz:ran", { py: code, out: printed, ok: false });
         if (err && err.message === "mbz-stop") {
           if (lines > 3000) showError({ title: "Your program printed too much", help: "It printed over 3,000 lines, so it was stopped. Is there a loop that never ends?" });
           else addText("Stopped.", "ce-note");
@@ -460,8 +474,9 @@
     });
     $("[data-clear]").onclick = function () { if (!running) { out.innerHTML = ""; vt.innerHTML = '<p class="ce-vnone">Variables show here when your program runs.</p>'; } errBox.hidden = true; ed.mark(0); };
     $("[data-dl]").onclick = function () { download("my-program.py", ed.get(), "text/x-python"); };
-    $("[data-open]").onclick = function () { openFile(".py,.txt", function (t) { ed.set(t); keep("py", t); }); };
-    twice($("[data-reset]"), "Start again", function () { if (running) stop(); ed.set(PY_START); keep("py", PY_START); out.innerHTML = ""; errBox.hidden = true; });
+    if (!LES) $("[data-open]").onclick = function () { openFile(".py,.txt", function (t) { ed.set(t); keep("py", t); }); };
+    twice($("[data-reset]"), "Start again", function () { if (running) stop(); ed.set(PY_START); keep("py", PY_START); out.innerHTML = ""; errBox.hidden = true; tell("mbz:typed", { py: PY_START }); });
+    if (LES) return;
     var exB = $("[data-exbtn]"), exP = $(".ce-ex");
     exB.setAttribute("aria-expanded", "false");
     exB.onclick = function () { exP.hidden = !exP.hidden; exB.setAttribute("aria-expanded", exP.hidden ? "false" : "true"); };
@@ -525,16 +540,16 @@
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
       '<div class="ce-wright"><div class="ce-tabs"><span class="ce-tabname">' + ic("globe") + '<span>Your web page</span></span><span class="ce-keys">changes as you type</span><button type="button" class="ce-clear" data-big>Full screen</button></div>' +
       '<iframe class="ce-view" title="Your web page" sandbox="allow-scripts allow-modals allow-popups"></iframe></div></div>' +
-      '<div class="ce-wfoot">' + tool("exbtn", "book", "Examples") + tool("dl", "file", "Download") + tool("open", "folder", "Open a file") + tool("reset", "cycle", "Start again") + "</div>" + exPanel(HTML_EX) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
       '<div class="ce-check" aria-live="polite"></div>';
     var fname = { textContent: "" };
-    var files = { html: store.get("mbz-code-html", HTML_START), css: store.get("mbz-code-css", CSS_START) }, cur = "html";
+    var files = { html: load("html", HTML_START), css: load("css", CSS_START) }, cur = LES && LES.file === "css" ? "css" : "html";
     var savedEl = pane.querySelector(".ce-saved"), view = pane.querySelector(".ce-view"), check = pane.querySelector(".ce-check"), t;
-    var ed = Editor(pane.querySelector(".ce-ed"), "html", files.html, function (v) {
+    var ed = Editor(pane.querySelector(".ce-ed"), cur, files[cur], function (v) {
       files[cur] = v; keep(cur, v); saved(savedEl);
       clearTimeout(t); t = setTimeout(update, 300);
     });
-    var bar = symbar(ed, "html"); pane.querySelector(".ce-symhost").appendChild(bar);
+    var bar = symbar(ed, cur); pane.querySelector(".ce-symhost").appendChild(bar);
     function doc() {
       var h = files.html, css = "<style>\n" + files.css + "\n</style>";
       if (/<html[\s>]|<head[\s>]|<!doctype/i.test(h)) return /<\/head>/i.test(h) ? h.replace(/<\/head>/i, css + "\n</head>") : css + h;
@@ -546,6 +561,7 @@
       check.className = "ce-check " + (probs.length ? "ce-warn" : "ce-ok");
       check.innerHTML = probs.length ? '<div class="ce-eh">' + ic("warning") + "<b>Things to check</b></div><ul>" + probs.slice(0, 3).map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>"
         : ic("checkcircle") + "<span>" + (cur === "css" ? "Your { } brackets all match." : "Your tags all open and close.") + "</span>";
+      tell("mbz:page", { html: files.html, css: files.css, doc: view });
     }
     function sw(f) {
       cur = f; ed.setLang(f); ed.set(files[f]); bar.fill(f);
@@ -555,7 +571,8 @@
     }
     pane.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { sw(b.getAttribute("data-f")); ed.ta.focus(); }; });
     pane.querySelector("[data-dl]").onclick = function () { download("my-page.html", doc(), "text/html"); };
-    pane.querySelector("[data-open]").onclick = function () { openFile(".html,.htm,.css,.txt", function (txt, n) {
+    if (LES) root.mbzSet = function (v, f) { f = f || cur; files[f] = v; keep(f, v); sw(f); };
+    if (!LES) pane.querySelector("[data-open]").onclick = function () { openFile(".html,.htm,.css,.txt", function (txt, n) {
       var f = /\.css$/i.test(n) ? "css" : "html";
       if (f === "html") {   // a whole page: take out its <style> into the CSS box
         var st = /<style[^>]*>([\s\S]*?)<\/style>/i.exec(txt);
@@ -565,10 +582,12 @@
       files[f] = txt; keep(f, txt); sw(f); }); };
     twice(pane.querySelector("[data-reset]"), "Start again", function () {
       files.html = HTML_START; files.css = CSS_START; keep("html", HTML_START); keep("css", CSS_START); sw(cur); });
+    if (LES) { pane.querySelectorAll("[data-f]").forEach(function (b) { b.hidden = LES.files && LES.files.indexOf(b.getAttribute("data-f")) < 0; }); }
     pane.querySelector("[data-big]").onclick = function () {
       var w = window.open("", "_blank");
       if (w) { w.document.open(); w.document.write(doc()); w.document.close(); }
     };
+    if (LES) { sw(cur); return; }
     var exB = pane.querySelector("[data-exbtn]"), exP = pane.querySelector(".ce-ex");
     exB.setAttribute("aria-expanded", "false");
     exB.onclick = function () { exP.hidden = !exP.hidden; exB.setAttribute("aria-expanded", exP.hidden ? "false" : "true"); };
@@ -619,6 +638,7 @@
   function begin() {
     if (where) where.innerHTML = acct.on() ? ic("cloud") + "<span>You're signed in, so your code also saves to your account.</span>"
       : ic("laptop") + "<span>Your code saves on this computer by itself. Press <b>Download</b> to keep a copy.</span>";
+    if (LES) { show(LES.lang); tell("mbz:ready", {}); return; }
     var start = location.hash.slice(1);
     if (panes[start]) show(start);
     else if (store.get("mbz-code-last", "") && panes[store.get("mbz-code-last", "")]) show(store.get("mbz-code-last", ""));

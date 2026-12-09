@@ -592,7 +592,7 @@ NAV = [("home", "/", "Home", "home", "The start page."),
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
     # Dotpath (was Code Bot): off the top menu since 2026-12-09 (whole-site menu plan); a big tile on Play and the Host menu.
-NAV.append(("code", "/code/", "Code", "terminal", "Write and run your own Python, or make a web page with HTML and CSS."))
+NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS step by step, or write your own code in the editor."))
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
 
@@ -1004,7 +1004,7 @@ def build_home():
     feats.insert(2, ("revise", "/revise/", "pen", "Exam", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
     if HAS_GAMES:
         feats.append(("codebot", "/play/dotpath/", "route", "Dotpath", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Dotpath"))
-    feats.append(("code", "/code/", "terminal", "Code editor", "Write and run Python, or make a web page with HTML and CSS. Your work saves by itself.", "Start coding"))
+    feats.append(("code", "/code/", "terminal", "Code", "Learn Python, HTML and CSS one small step at a time, or open the code editor. Your work saves by itself.", "Start coding"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
@@ -1377,7 +1377,8 @@ def build_codebot():
 def build_code():
     """The code editor at /code/ (assets/code.js + code.css): Python (Skulpt, assets/vendor/skulpt, loaded only when
     Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
-    (POST /code). /code/#python and /code/#html open one editor straight away."""
+    (POST /code). /code/editor/#python and /code/editor/#html open one editor straight away (old /code/#python links
+    are sent there by learn.js on the Code home page)."""
     icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box"]}
     head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
     doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
@@ -1391,8 +1392,88 @@ def build_code():
 <noscript><p>The code editor needs JavaScript switched on.</p></noscript>
 </div>
 <script>window.MBZ_CODE_ICONS={json.dumps(icons)}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
-    write("/code/", page("Code editor", body, [("Home", "/"), ("Code", None)], nav="code", head=head, main_cls="playwide",
+    write("/code/editor/", page("Code editor", body, [("Home", "/"), ("Code", "/code/"), ("Editor", None)], nav="code", head=head, main_cls="playwide",
                          desc="Write and run Python in your browser, or make a web page with HTML and CSS and see it change as you type."))
+
+
+LEARN = json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))
+
+
+def build_learn():
+    """Code home /code/ (language tiles + a path of small lessons) and lesson pages /code/<language>/<slug>/:
+    steps on the left, the real editor (code.js in lesson mode, window.MBZ_LESSON) on the right; assets/learn.js
+    ticks each step when the code or the output matches its check. Lessons live in content/learn.json."""
+    js = f'<link rel="stylesheet" href="/assets/code.css?v={BUILD}">\n<script defer src="/assets/learn.js?v={BUILD}"></script>'
+    tiles, paths = [], []
+    for L in LEARN["langs"]:
+        ls = L["lessons"]
+        soon = not ls
+        tiles.append(f'<button type="button" class="lx-lang {L["colour"]}{" soon" if soon else ""}" data-lang="{L["id"]}" aria-pressed="false"{" disabled" if soon else ""}>'
+                     f'<span class="lx-badge">{L["badge"]}</span><b>{e(L["name"])}</b><span>{e(L["line"])}</span></button>')
+        if soon:
+            continue
+        stones = "".join(f'<li><a class="lx-stone" href="/code/{L["id"]}/{x["slug"]}/" data-id="{L["id"]}-{x["slug"]}"><span class="lx-n">{i}</span>'
+                         f'<span class="lx-now">Start here</span><b>{e(x["title"])}</b><span class="lx-short">{e(x["short"])}</span><code>{e(x["chip"])}</code></a></li>'
+                         for i, x in enumerate(ls, 1))
+        paths.append(f'<section class="lx-path" data-path="{L["id"]}" id="learn-{L["id"]}"><h2>{e(L["name"])} lessons <span class="lx-count" data-count="{L["id"]}" data-total="{len(ls)}"></span></h2>'
+                     f'<ol class="lx-stones">{stones}</ol></section>')
+    body = f"""<div class="lx-home">
+<div class="lx-hero"><span class="lx-big">{svg("code")}</span><div><h1>Code</h1><p>Learn a language one small step at a time.</p></div>
+<a class="lx-pill" href="/code/editor/">{svg("terminal")}<span>Open the editor</span></a></div>
+<p class="lx-pickh">1. Pick a language</p>
+<div class="lx-langs" role="group" aria-label="Pick a language">{"".join(tiles)}</div>
+<p class="lx-pickh">2. Pick a lesson. Start with number 1.</p>
+{"".join(paths)}
+</div>"""
+    write("/code/", page("Code", body, [("Home", "/"), ("Code", None)], nav="code", head=js, main_cls="playwide",
+                         desc="Learn Python, HTML and CSS one small step at a time, with the code editor right next to each lesson."))
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box"]}
+    for L in LEARN["langs"]:
+        ls = L["lessons"]
+        for i, x in enumerate(ls):
+            lid = f'{L["id"]}-{x["slug"]}'
+            cfg = {"id": lid, "lang": L["lang"], "py": x.get("py", ""), "html": x.get("html", ""), "css": x.get("css", ""), "file": x.get("file", "html"),
+                   "files": x.get("files"), "steps": [{k: st[k] for k in ("check", "show") if k in st} for st in x["steps"]],
+                   "next": f'/code/{L["id"]}/{ls[i + 1]["slug"]}/' if i + 1 < len(ls) else None}
+            steps = ""
+            for n, st in enumerate(x["steps"], 1):
+                code = f'<pre class="lx-code" data-l="{"py" if L["lang"] == "python" else ("css" if x.get("file") == "css" else "html")}">{e(st["code"])}</pre>' if st.get("code") else ""
+                btns = ""
+                if st.get("hint"):
+                    btns += f'<button type="button" class="lx-b" data-hint>{svg("bulb")}<span>Hint</span></button>'
+                if st.get("show"):
+                    btns += f'<button type="button" class="lx-b" data-show>{svg("eye")}<span>Show me</span></button>'
+                if not st.get("check"):
+                    btns += f'<button type="button" class="lx-b lx-did" data-did>{svg("checkcircle")}<span>I\'ve done it</span></button>'
+                extra = f'<div class="lx-hintbox" hidden>{st["hint"]}</div>' if st.get("hint") else ""
+                if st.get("show"):
+                    extra += f'<div class="lx-showbox" hidden><pre class="lx-code" data-l="{"py" if L["lang"] == "python" else ("css" if x.get("file") == "css" else "html")}">{e(st["show"])}</pre><button type="button" class="lx-b lx-put" data-put>{svg("arrowright")}<span>Put it in the code box</span></button></div>'
+                steps += (f'<li class="lx-step" data-i="{n - 1}"><span class="lx-sn"><span class="lx-num">{n}</span>{svg("checkcircle")}</span><div class="lx-sb"><p class="lx-st">{st["t"]}</p>{code}'
+                          f'{f"<div class=lx-btns>{btns}</div>" if btns else ""}{extra}</div></li>')
+            prev = ls[i - 1] if i else None
+            nxt = ls[i + 1] if i + 1 < len(ls) else None
+            def lk(y, cls, lab):
+                return f'<a class="{cls}" href="/code/{L["id"]}/{y["slug"]}/"><span class="muted small">{lab}</span>{e(y["title"])}</a>' if y else "<span></span>"
+            pane = '<section id="ce-python" class="ce-pane" aria-label="Python editor" hidden></section>' if L["lang"] == "python" else '<section id="ce-html" class="ce-pane" aria-label="HTML and CSS editor" hidden></section>'
+            done_next = f'<a class="lx-pill" href="{cfg["next"]}">{svg("arrowright")}<span>Next lesson: {e(nxt["title"])}</span></a>' if nxt else f'<a class="lx-pill" href="/code/#learn-{L["id"]}">{svg("checkcircle")}<span>You finished every {e(L["name"])} lesson!</span></a>'
+            body = f"""<div class="lx-les" data-lesson="{lid}">
+<div class="lx-grid"><section class="lx-card" aria-label="Lesson">
+<div class="lx-meta"><span class="lx-tag {L["colour"]}">{e(L["name"])}</span><span class="muted">Lesson {i + 1} of {len(ls)}</span>
+<button type="button" class="lx-b lx-read" data-read hidden>{svg("sound")}<span>Read to me</span></button></div>
+<h1>{e(x["title"])}</h1>
+<p class="lx-intro">{x["intro"]}</p>
+<ol class="lx-steps">{steps}</ol>
+<div class="lx-done" hidden><div class="lx-doneh">{svg("checkcircle")}<b>Lesson done. Well done!</b></div>{done_next}</div>
+<p class="lx-again"><button type="button" class="lx-link" data-again>Do this lesson again</button></p>
+</section>
+<div id="ce" class="ce lx-ed{"" if x.get("vars") else " lx-novars"}" data-sk="/assets/vendor/skulpt/">{pane}<noscript><p>The code editor needs JavaScript switched on.</p></noscript></div>
+</div>
+<div class="lx-toast" role="status" aria-live="polite"></div>
+<nav class="pager">{lk(prev, "prev", "Previous lesson")}{lk(nxt, "next", "Next lesson")}</nav>
+</div>
+<script>window.MBZ_LESSON={json.dumps(cfg)};window.MBZ_CODE_ICONS={json.dumps(icons)}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
+            write(f'/code/{L["id"]}/{x["slug"]}/', page(f'{x["title"]}: {L["name"]} lesson', body, [("Home", "/"), ("Code", "/code/"), (L["name"], f'/code/#learn-{L["id"]}'), (x["title"], None)],
+                                                       nav="code", head=js, main_cls="playwide", desc=f'{L["name"]} lesson {i + 1}: {x["short"]}. Short steps with the code editor right next to them.'))
 
 
 def build_redirects():
@@ -1790,6 +1871,7 @@ def main():
     build_games()
     build_codebot()
     build_code()
+    build_learn()
     write_seo_files()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
