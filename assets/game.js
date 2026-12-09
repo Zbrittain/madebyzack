@@ -316,7 +316,8 @@
   }
   // Fit to the screen (Zack, 2026-12-08: "I have to scroll to see them"). While a game is open its box is one
   // screen tall; if a lobby, menu or results screen is taller than that (small laptop, big text setting),
-  // shrink it to fit instead of scrolling. Screens with a game canvas size themselves, so they're left alone.
+  // shrink it to fit instead of scrolling. Screens with a game canvas size themselves, so they're left alone
+  // (.c-cv too, 2026-12-09: opening a list under the Data Fishing sea shrank the whole game and it never grew back).
   var fitBusy = false, fitFresh = false;
   function fit(ev) {
     // A redraw or a window resize works the size out from scratch; small updates (scores, timers) only shrink more
@@ -325,7 +326,7 @@
     requestAnimationFrame(function () {
       fitBusy = false;
       var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap"); });
-      var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage") || document.fullscreenElement && document.fullscreenElement !== root;
+      var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
       if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
       if (off) return;
@@ -1241,7 +1242,7 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFi) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-          '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare petabyte orca, and two fish of the same kind can be different sizes. Catches fill a bag that pupils sell at the dock, and selling more unlocks bigger bags, better rods, faster boats and deeper water. Most data sold wins.</p>' +
+          '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare petabyte orca or kraken, and two fish of the same kind can be different sizes. Each part of the sea has its own creatures. Catches fill a bag that pupils sell to the fish dealer at the harbour, then spend in the harbour shop on bigger bags, better rods, faster boats and deeper water. Most data sold wins (spending never lowers a score).</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
