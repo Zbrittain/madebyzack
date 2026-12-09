@@ -1,4 +1,4 @@
-/* Teacher reports. Teachers (signed in through /account/?teacher) open the Report pop-up with Alt+Shift+R (Option+Shift+R on a Mac)
+/* Teacher reports. Teachers (signed in through /account/?teacher) open the Report pop-up with Alt+T (Option+T on a Mac)
    on any page, or with "Report a bug or idea" in the settings gear. (It was a floating gold button until 2026-12-09:
    Zack found it got in the way.) The pop-up records a bug, or an idea for something to add, on that page.
    Saved with each report: the full page address, highlighted text, the part of the page, a small screenshot of what
@@ -40,16 +40,16 @@
     open(quote, sectionAt(node));
   }
   window.mbzReportOpen = start;
-  // Alt+Shift+R (Option+Shift+R on a Mac): e.code, because Option types a symbol on a Mac. Not plain Alt+R: the NVIDIA overlay uses it
+  // Alt+T (Option+T on a Mac): e.code, because Option types a symbol on a Mac. Not Alt+R (NVIDIA overlay) or Alt+Shift (Windows swaps keyboard language)
   document.addEventListener("keydown", function (e) {
-    if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyR") { e.preventDefault(); e.stopPropagation(); start(); }
+    if (e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyT") { e.preventDefault(); e.stopPropagation(); start(); }
   }, true);
   // a quiet way in for touch screens: an item at the bottom of the settings gear
   var form = document.getElementById("setform");
   if (form) {
     var gi = document.createElement("button");
     gi.type = "button"; gi.className = "rp-gear";
-    gi.innerHTML = ico("flag") + "<span>Report a bug or idea <small>Teacher only. Shortcut: Alt+Shift+R</small></span>";
+    gi.innerHTML = ico("flag") + "<span>Report a bug or idea <small>Teacher only. Shortcut: Alt+T</small></span>";
     gi.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep any highlighted text
     gi.addEventListener("click", function () { var b = document.getElementById("setbtn"); if (b && b.getAttribute("aria-expanded") === "true") b.click(); start(); });
     form.appendChild(gi);

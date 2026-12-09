@@ -815,7 +815,7 @@ def build_search():
 def build_reports():
     """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
     body = f'''<h1>Reports {TONLY}</h1>
-<p class="lede">Bugs and additions you report from any page: press <b>Alt+Shift+R</b> (<b>Option+Shift+R</b> on a Mac), or use <b>Report a bug or idea</b> in the settings gear. Each one keeps a picture of the page and exactly what was on screen. Tick one when it's sorted. See also the <a href="/coins/">Brittcoin log</a>.</p>
+<p class="lede">Bugs and additions you report from any page: press <b>Alt+T</b> (<b>Option+T</b> on a Mac), or use <b>Report a bug or idea</b> in the settings gear. Each one keeps a picture of the page and exactly what was on screen. Tick one when it's sorted. See also the <a href="/coins/">Brittcoin log</a>.</p>
 <p class="rpl-empty" id="rpl-msg" role="status" hidden></p>
 <div id="rpl"></div>
 <script src="/assets/reports-list.js?v={BUILD}" defer></script>'''
