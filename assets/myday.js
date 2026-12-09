@@ -198,6 +198,24 @@
     }
   });
 
+  // One-time link from Claude: /my-day/#tt=<rows> (the timetable rides in the # part, which never reaches any server
+  // and is not in the site files). It is kept on this device until Zack is signed in as owner, then saved to his account.
+  var m0 = /#tt=([\w-]+)/.exec(location.hash);
+  if (m0) {
+    try {
+      var got0 = JSON.parse(decodeURIComponent(escape(atob(m0[1].replace(/-/g, "+").replace(/_/g, "/")))));
+      if (Array.isArray(got0)) save("mbz-tt-pending", got0.map(function (r) { return { d: r[0], p: r[1], s: r[2], e: r[3], g: r[4], r: r[5] }; }));
+    } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+  }
+  function pending() {
+    var p = load("mbz-tt-pending");
+    if (!p || !owner() || !window.MBZA) return false;
+    window.MBZA.call("POST", "/timetable", { rows: p }).then(function (j) {
+      if (j && j.saved) { save("mbz-tt-pending", null); rows = j.timetable.rows; save(KEY, j.timetable); editing = false; draw(); }
+    });
+    return true;
+  }
   view = load(VIEW) === "week" ? "week" : "today";
   var cached = load(KEY);
   if (cached && Array.isArray(cached.rows)) rows = cached.rows;
@@ -211,5 +229,6 @@
       else draw();
     }, function () { draw(); });
   }
-  if (window.MBZA) sync(); else window.addEventListener("load", sync);
+  function start() { if (!pending()) sync(); }
+  if (window.MBZA) start(); else window.addEventListener("load", start);
 })();
