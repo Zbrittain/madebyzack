@@ -2735,3 +2735,4 @@ button.md-dh:hover{background:var(--accent-soft)}button.md-dh.td{background:var(
 .ff-setup summary{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px}
 .ff-setup summary svg{width:24px;height:24px}
 .ff-setup summary span{color:var(--muted);width:100%;padding-left:34px}
+.foot .copy{margin-top:4px;font-size:.8rem}

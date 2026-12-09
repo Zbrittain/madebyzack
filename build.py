@@ -110,6 +110,9 @@ def _build_id():
         h.update(open(os.path.join(ROOT, f), "rb").read())
     return h.hexdigest()[:10]
 BUILD = _build_id()
+# Copyright years for the footer (site started 2026), e.g. "2026" or "2026–2027".
+import datetime as _dt
+COPY_YEARS = "2026" if _dt.date.today().year <= 2026 else f"2026&ndash;{_dt.date.today().year}"
 
 # One icon per sub topic, topic and theme (icons.py has the set)
 SUB_ICON = {"1.1.1": "cpu", "1.1.2": "gauge", "1.1.3": "washer", "1.2.1": "memory", "1.2.2": "hdd", "1.2.3": "ruler",
@@ -672,7 +675,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
 {crumb_html}
 {body}
 </main>
-<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for KS3 Computing and KS4 GCSE Computer Science (J277).</p></footer>
+<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for KS3 Computing and KS4 GCSE Computer Science (J277).</p><p class="copy">&copy; {COPY_YEARS} Zack Brittain. All rights reserved.</p></footer>
 <script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 <script>(function(){{try{{var m=/[?&]teachernotes=(on|off)/.exec(location.search);if(m)localStorage.setItem("mbz-teachernotes",m[1]==="on"?"1":"0");if(localStorage.getItem("mbz-teachernotes")==="1"){{var t=document.createElement("script");t.src="/assets/notes.js?v={BUILD}";document.body.appendChild(t)}}}}catch(e){{}}}})()</script>
 </body>
