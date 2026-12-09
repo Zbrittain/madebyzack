@@ -72,3 +72,28 @@ export async function reportRoute({ path, body, user, store }) {
   }
   throw new ReportProblem(404, "not_found");
 }
+
+// ---- Google Sheet feed ----------------------------------------------------------
+// Zack's Google Sheet reads every report with =IMPORTDATA(<feed link>) (Google refreshes it about once an hour).
+// The link carries a key made from the site's secret, so only someone with the link can read the list.
+// A signed-in teacher gets the link from POST /reports/sheetlink (button on /reports/).
+const SITE = "https://madebyzack.co.uk";
+const csvCell = (v) => { const s = String(v == null ? "" : v).replace(/\r/g, ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };   // IMPORTDATA never runs formulas
+const ukTime = (ms) => ms ? new Date(ms).toLocaleString("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", "") : "";
+
+export function reportsCsv(list, picLink) {
+  const rows = [...list].sort((a, b) => b.at - a.at);
+  const head = ["Date", "Type", "Report", "Page", "Page link", "Part of page", "Highlighted text", "On screen", "Screen size", "By", "Picture", "Done", "Done date"];
+  const out = rows.map((r) => [ukTime(r.at), r.kind === "bug" ? "Bug" : "Addition", r.text, r.title || "", SITE + (r.page || "/"), r.section || "",
+    r.quote || "", r.where || "", r.view || "", r.by || "", r.shot ? picLink(r.id) : "", r.done ? "Done" : "To do", r.done ? ukTime(r.doneAt) : ""]);
+  return [head, ...out].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
+}
+
+export function sheetKey(secretKey) {
+  return crypto.createHmac("sha256", secretKey).update("madebyzack/reports-sheet").digest("base64url").slice(0, 32);
+}
+export const keyOk = (want, got) => { const a = Buffer.from(String(want)), b = Buffer.from(String(got || "")); return a.length === b.length && crypto.timingSafeEqual(a, b); };
+export function shotBytes(img) {
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(img || "");
+  return m ? { type: m[1], b64: m[2] } : null;
+}
