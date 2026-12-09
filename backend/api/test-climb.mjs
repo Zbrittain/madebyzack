@@ -60,9 +60,20 @@ assert.equal((await call("S0", "/game/climb", { code, used: E + 2 * BIT_ENERGY, 
 st = await call("S0", "/game/state", { code });
 assert.equal(st.me.bits, 2); assert.equal(st.me.earned, E + 2 * BIT_ENERGY); assert.equal(st.me.base, E); assert.equal(st.me.energy, 0);
 
+// Teacher powers: wind for everyone (one gust at a time), bounce one player, move one player up (that height is a gift)
+assert.equal((await call("S0", "/game/wind", { code, dir: -1 })).error, "host_only");
+r = await call("T", "/game/wind", { code, dir: -1 }); assert.equal(r.wind.dir, -1); assert.equal(r.wind.n, 1);
+r = await call("T", "/game/wind", { code, dir: 1 }); assert.equal(r.wind.n, 1, "one gust at a time");
+st = await call("S1", "/game/state", { code }); assert.equal(st.wind.dir, -1);
+await call("T", "/game/bounce", { code, pid: st.others[0].pid });
+const s1pid = (await call("S0", "/game/state", { code })).others[0].pid;
+r = await call("T", "/game/move", { code, pid: s1pid, x: 500, y: 900 }); assert.equal(r.move.y, 900);
+st = await call("S1", "/game/state", { code }); assert.equal(st.me.moved.n, 1); assert.equal(st.me.moved.x, 500);
+assert.equal((await call("S1", "/game/climb", { code, used: 0, x: 500, y: 900, best: 900 })).ok, true, "a teacher move up is allowed");
+st = await call("S0", "/game/state", { code }); assert.equal(st.me.bounce, 1);
 // The teacher sees everyone, highest first
 let h = await call("T", "/game/state", { code });
-assert.equal(h.top[0].best, 150); assert.equal(h.top.length, 2);
+assert.equal(h.top[0].best, 900); assert.equal(h.top[1].best, 150); assert.equal(h.top.length, 2);
 // Other pupils see the class on the tower but never the answer
 const s1 = await call("S1", "/game/state", { code });
 assert.equal(s1.q.c, undefined); assert.equal(s1.others[0].y, 0);
@@ -70,7 +81,7 @@ assert.equal(s1.q.c, undefined); assert.equal(s1.others[0].y, 0);
 now += 5 * 60000 + 8000;   // + the 4 s countdown
 assert.equal((await call("S1", "/game/answer", { code, n: 0, choice: 0 })).error, "too_late");
 st = await call("S0", "/game/state", { code });
-assert.equal(st.phase, "done"); assert.equal(st.rank, 1); assert.equal(st.review.length, 1);
+assert.equal(st.phase, "done"); assert.equal(st.rank, 2); assert.equal(st.review.length, 1);
 h = await call("T", "/game/state", { code });
 assert.equal(h.perQ.reduce((a, q) => a + q.answered, 0), 2);
 // Guests can join Cloud Climb; if it is added to NEEDS_LOGIN, guests are asked to sign in first
