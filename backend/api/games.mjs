@@ -111,7 +111,11 @@ export function cleanGuard(g) {
   const pen = Math.round(Number(g.pen));
   const qsecs = Math.round(Number(g.qsecs));   // seconds to answer each question at their own pace (0 = no limit)
   return { pen: pen >= 0 && pen <= 60 ? pen : 5, blur: g.blur !== false, hover: !!g.hover, copy: g.copy !== false,
-           zero: !!g.zero, qsecs: qsecs >= 5 && qsecs <= 300 ? qsecs : 0, full: !!g.full };
+           zero: !!g.zero, qsecs: qsecs >= 5 && qsecs <= 300 ? qsecs : 0, full: !!g.full, kick: cleanKick(g.kick) };
+}
+// kick = how many times a pupil can leave the game (other tab or app, right-click, leaving full screen) before they are
+// taken out of the game for good (0 = never)
+const cleanKick = (k) => { k = Math.round(Number(k)); return k >= 2 && k <= 10 ? k : 0;
 }
 
 // A pupil's answer. {skip: true} means no answer: the time per question ran out, or the pupil left the game and the
@@ -203,7 +207,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       // Pixel Pictures and Pin Point only use the full screen rule
-      item.guard = draw || geo ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
+      item.guard = draw || geo ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
       if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
       if (body.endShow === "board") item.endShow = "board";   // teacher switch: pupils' screens say "look at the board" at the end
       if (draw) item.words = words;
@@ -293,6 +297,21 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     // Remember the name, so the same (or a look-alike) name can't come straight back, and count the removals
     if (p) await games.updateMeta(code, { kickedNames: [...(meta.kickedNames || []), nameKey(p.nick)].slice(-200),
                                           kicks: Object.assign({}, meta.kicks, { [who]: ((meta.kicks || {})[who] || 0) + 1 }) });
+  }
+
+  // A pupil left the game (game.js guard sends one strike per time). With the teacher's "Remove after" rule, the
+  // last strike takes them out of this game for good, like being removed twice.
+  if (path === "/game/strike" && !isHost) {
+    const p = await games.getPlayer(code, pid);
+    if (!p) fail(403, "not_joined");
+    const n = ((meta.strikes || {})[pid] || 0) + 1, max = (meta.guard && meta.guard.kick) || 0;
+    await games.updateMeta(code, { strikes: Object.assign({}, meta.strikes, { [pid]: n }) });
+    if (!max || n < max || meta.phase === "lobby" || meta.phase === "done") return { ok: true, strikes: n, max };
+    if (p.crew != null) await games.release(code, p.crew, pid);
+    await games.updateMeta(code, { kickedNames: [...(meta.kickedNames || []), nameKey(p.nick)].slice(-200),
+                                   kicks: Object.assign({}, meta.kicks, { [pid]: MAX_KICKS }) });
+    await modeRoute({ path: "/game/kick", body: { pid }, code, meta, pid, isHost: true, games });
+    return { ok: true, strikes: n, max, out: true };
   }
 
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });

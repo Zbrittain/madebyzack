@@ -318,10 +318,21 @@ console.log("All game API tests passed");
   const g = await call("T", "/game/create", { mode: "tycoon", questions: Q(3), guard: { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20, full: true } });
   await call("S0", "/game/join", { code: g.code });
   let st = await call("S0", "/game/state", { code: g.code });
-  assert.deepEqual(st.guard, { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20, full: true });
+  assert.deepEqual(st.guard, { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20, full: true, kick: 0 });
   st = await call("T", "/game/state", { code: g.code }); assert.equal(st.guard, undefined, "never on the board");
   const g2 = await call("T", "/game/create", { questions: Q(3), guard: { pen: 999, qsecs: 2 } });
   await call("S0", "/game/join", { code: g2.code });
-  st = await call("S0", "/game/state", { code: g2.code }); assert.deepEqual(st.guard, { pen: 5, blur: true, hover: false, copy: true, zero: false, qsecs: 0, full: false });
+  st = await call("S0", "/game/state", { code: g2.code }); assert.deepEqual(st.guard, { pen: 5, blur: true, hover: false, copy: true, zero: false, qsecs: 0, full: false, kick: 0 });
+  // Remove after leaving the game 3 times
+  const g3 = await call("T", "/game/create", { mode: "tycoon", questions: Q(3), guard: { kick: 3 } });
+  await call("S1", "/game/join", { code: g3.code });
+  let r = await call("S1", "/game/strike", { code: g3.code }); assert.equal(r.out, undefined, "lobby never removes");
+  await call("T", "/game/next", { code: g3.code });
+  r = await call("S1", "/game/strike", { code: g3.code }); assert.equal(r.strikes, 2); assert.equal(r.out, undefined);
+  r = await call("S1", "/game/strike", { code: g3.code }); assert.equal(r.out, true);
+  r = await call("S1", "/game/state", { code: g3.code }); assert.equal(r.status, 410);
+  r = await call("S1", "/game/join", { code: g3.code }); assert.notEqual(r.status, 200, "out for good");
+  const g4 = await call("T", "/game/create", { mode: "geo", places: [], guard: { kick: 99, full: true } });
+  if (g4.code) { await call("S2", "/game/join", { code: g4.code }); st = await call("S2", "/game/state", { code: g4.code }); assert.equal(st.guard.kick, 0); }
   console.log("look-up guard ok");
 }

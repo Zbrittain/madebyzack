@@ -1218,3 +1218,15 @@ html[data-motion="reduce"] .game .gc-s0,html[data-motion="reduce"] .game .gc-dot
 @media (prefers-reduced-motion:reduce){.game .g-pick .g-tart{height:auto}.game .g-pick .g-tart>.gc-how{position:static;height:auto!important;padding:6px 10px;display:flex;flex-direction:column;gap:3px}
   .game .gc-st:not(.gc-s0){position:static;opacity:1;font-size:.85rem}.game .gc-s0,.game .gc-dots{display:none}}
 .game:has(#pr-full) #fs{display:none}   /* Paint Rush board has its own Full screen (board layout) */
+
+/* Setup sections and "i" pop-ups (same in every game, 2026-12-09) */
+.game .g-sec{margin:10px 0 -4px;font-size:1.05rem;font-weight:800;color:var(--g-fg);display:flex;align-items:center;gap:10px}
+.game .g-sec::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--g-line)}
+.game .gcard>.g-lbl:not(:first-child){margin-top:14px}
+.game .g-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;padding:0;border-radius:50%;
+  border:2px solid currentColor;background:transparent;color:var(--g-muted);font:700 .8rem/1 Georgia,serif;font-style:italic;cursor:pointer;vertical-align:middle;
+  text-transform:none;letter-spacing:0;flex:none}
+.game .g-info:hover,.game .g-info:focus-visible{color:var(--g-hi-ink,#1b1b2f);background:var(--g-hi);border-color:var(--g-hi)}
+.game .opt>span:first-child b{margin-right:2px}
+.g-tip{position:fixed;z-index:80;max-width:min(320px,calc(100vw - 16px));padding:12px 14px;border-radius:14px;background:var(--surface);color:var(--fg);
+  border:2px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:.95rem;line-height:1.45}
