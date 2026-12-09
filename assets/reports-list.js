@@ -51,7 +51,7 @@
   function paint() {
     var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
     box.innerHTML = filters() + (list.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("list") + 'Copy this list for Claude</button> <button type="button" class="rpl-f rpl-sheet">' + ico("list") + 'Copy the Google Sheet formula</button> <span class="rpl-copied" role="status" aria-live="polite"></span></p>' : "") + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
-      '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. On any page, press Alt+R (Option+R on a Mac), or use Report in the settings gear, to add one.") + "</p>");
+      '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. On any page, press Alt+Shift+R (Option+Shift+R on a Mac), or use Report in the settings gear, to add one.") + "</p>");
   }
   function find(id) { for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; }
   box.addEventListener("click", function (e) {
