@@ -336,10 +336,9 @@
   function drawerUpdate(s, H) {
     var w = H.root.querySelector("#dword"), html;
     if (s.phase === "draw") {
-      html = '<p class="g-lbl">Your word to draw</p><div id="wbox">' + HIDDEN + "</div>" +
+      html = '<p class="g-lbl">Your word to draw<button type="button" class="g-info" data-tip="Holding the button also shows what the word means and an idea for drawing it. It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! The more people who guess it, the more points you get." aria-label="How it works">i</button></p><div id="wbox">' + HIDDEN + "</div>" +
         '<div class="g-row"><button type="button" class="gbtn g-small g-hold" id="showword" aria-pressed="false">' + EYE + "Hold to see my word</button>" +
         (s.canPass ? '<button type="button" class="gbtn g-small g-pass" id="pass">' + SWAP + "Don't know it? Get a different word</button>" : "") + "</div>" +
-        '<p class="gm g-small">Holding the button also shows what the word means and an idea for drawing it. It\'s hidden so people nearby can\'t see it. No letters or numbers: draw it! The more people who guess it, the more points you get.</p>' +
         (s.hint ? '<p class="g-hintbox"><b>Your teacher showed everyone this hint:</b> ' + H.esc(s.hint) + "</p>" : "");
     } else {
       clearInterval(pen.flush);

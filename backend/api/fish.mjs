@@ -77,7 +77,7 @@ export const UNLOCKS = [
   { kind: "rod", name: "Quantum rod", level: 2, need: 10 * TB },
 ];
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
-const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 100 ? n : 20; };
+const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 2000 ? n : 20; };
 
 export function cleanFishSettings(s) {
   s = s || {};
