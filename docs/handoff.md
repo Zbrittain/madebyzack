@@ -217,6 +217,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 
 - 2026-12-07 20:2x: teacher powers (Zack): Earthquake button (/game/quake, meta.quake counter, 4 s apart; pupils shake 3 s, get jolted sideways and dropped through the ledge they stand on) and click a player on the board to bounce them (/game/bounce, meta.bounces[pid]; random sideways push + high jump, free). Host board page is now built once and updated in place.
 - 2026-12-09: Punching (PvP), teacher setting "Punching (PvP)" off by default (settings.pvp). F/E or Punch button hits the nearest other-team player right next to you: knockback + 0.5 s dizzy. Costs 15 in-game energy (PUNCH_COST, not Brittcoins), 0.7 s between punches, target safe 3 s (shown faded). Server /game/punch keeps meta "pu#pid" and "hit#pid"; punch energy is counted apart from movement (used <= base - punchCost).
+- 2026-12-09: punch animation in game (arm + fist + POW star for puncher, target and teacher board; others' counts pn/hn in /game/state) and the game-select card now ends with a punch (gc-punch/gc-pow/gc-foe in game.css).
 
 ## Pin Point
 

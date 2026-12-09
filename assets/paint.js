@@ -93,13 +93,15 @@
   function art() {
     var row = function (y, cols) { return cols.map(function (c, i) { return '<rect x="' + (14 + i * 22) + '" y="' + y + '" width="20" height="14" rx="2" fill="' + c + '"/>'; }).join(""); };
     var B = "#2f6fe4", O = "#f59e0b", N = "#e8ecf3";
-    return '<svg class="g-pencil" viewBox="0 0 200 160" role="img" aria-label="A figure painting squares blue and orange">' +
-      row(138, [B, B, B, N, O, O, O, O]) + row(96, [B, B, N, N, O, O]) + row(56, [N, B, B, O, N]) +
-      '<rect x="146" y="110" width="14" height="28" rx="2" fill="#8590ad"/>' +
-      '<g shape-rendering="crispEdges"><rect x="40" y="108" width="14" height="12" fill="#f2c9a0"/><rect x="38" y="104" width="18" height="6" fill="#5a3b22"/>' +
-      '<rect x="37" y="120" width="20" height="10" fill="' + B + '"/><rect x="39" y="130" width="6" height="6" fill="#24313a"/><rect x="49" y="130" width="6" height="6" fill="#24313a"/>' +
-      '<rect x="43" y="112" width="2" height="2" fill="#111"/><rect x="49" y="112" width="2" height="2" fill="#111"/></g>' +
-      '<path d="M62 118c12-14 24-18 34-16" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/></svg>';
+    // Two players on the painted squares: blue throws a punch at orange, POW!
+    return '<svg class="g-pencil" viewBox="0 0 200 160" role="img" aria-label="A blue player punching an orange player on painted squares">' +
+      row(138, [B, B, B, B, O, O, O, O]) + row(66, [B, B, N, N, O, O]) +
+      '<g shape-rendering="crispEdges">' + '<rect x="62" y="108" width="14" height="12" fill="#f2c9a0"/><rect x="60" y="104" width="18" height="6" fill="#5a3b22"/><rect x="59" y="120" width="20" height="10" fill="' + B + '"/><rect x="61" y="130" width="6" height="6" fill="#24313a"/><rect x="71" y="130" width="6" height="6" fill="#24313a"/><rect x="65" y="112" width="2" height="2" fill="#111"/><rect x="71" y="112" width="2" height="2" fill="#111"/>' +
+      '<rect x="118" y="108" width="14" height="12" fill="#c58c63"/><rect x="116" y="104" width="18" height="6" fill="#141414"/><rect x="115" y="120" width="20" height="10" fill="' + O + '"/><rect x="117" y="130" width="6" height="6" fill="#24313a"/><rect x="127" y="130" width="6" height="6" fill="#24313a"/><rect x="121" y="112" width="2" height="2" fill="#111"/><rect x="127" y="112" width="2" height="2" fill="#111"/>' + '</g>' +
+      '<rect x="76" y="121" width="20" height="5" rx="2" fill="#1f2a48"/><rect x="92" y="116" width="15" height="14" rx="4" fill="#fff" stroke="#1f2a48" stroke-width="2.5"/>' +
+      '<path d="M78 112h-10M78 134h-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M140 98l7 9 11-4-5 11 10 6-12 2 1 12-9-7-8 8-1-11-11-1 9-7-5-10 10 3z" fill="#ffd166" stroke="#1f2a48" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<text x="148" y="122" font-size="9" font-weight="900" text-anchor="middle" fill="#1f2a48" font-family="Lexend, sans-serif">POW</text></svg>';
   }
   var ICO = {
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -278,7 +280,7 @@
       var d = Math.abs(dx) + (dx * p.face < 0 ? 20 : 0);   // in front of you first
       if (d < bd) { bd = d; best = { id: id, o: o }; }
     });
-    C.punchAt = C.time; C.fistUntil = C.time + 0.2;
+    C.punchAt = C.time; C.fistUntil = C.time + PUNCH_ANIM;
     if (!best) { say("Get right next to someone on the other team to punch", 1500); return; }
     if (best.o.safe) { say(best.o.nick.split(" ")[0] + " is safe for a moment", 1400); return; }
     p.face = best.o.dx >= p.x ? 1 : -1;
@@ -286,7 +288,7 @@
     best.o.dx += p.face * 14; puff(best.o.dx, best.o.dy + 20, 8, "#ffffff");
     C.H.call("/game/punch", { code: C.H.poll.code, pid: best.id }).then(function (r) {
       if (!C) return;
-      if (r._status === 200) { say("Pow! You punched " + best.o.nick.split(" ")[0] + "!", 1200); best.o.safe = true; return; }
+      if (r._status === 200) { say("Pow! You punched " + best.o.nick.split(" ")[0] + "!", 1200); best.o.safe = true; best.o.powAt = Date.now(); return; }
       C.punchCost -= cost; hud();
       say(r.error === "safe" ? best.o.nick.split(" ")[0] + " is safe for a moment" : r.error === "too_far" ? "Too far away. Get closer!" : r.error === "no_energy" ? "Not enough energy" : "Missed!", 1400);
     }).catch(function () { if (C) { C.punchCost -= cost; hud(); } });
@@ -298,6 +300,7 @@
     C.stunUntil = C.time + 0.5;
     say("Oof! " + String(hit.by || "Someone").split(" ")[0] + " punched you!", 1800);
     puff(p.x, p.y + 20, 12, "#ffffff");
+    C.powAt = Date.now();
   }
   // The teacher picked you up on their board and dropped you somewhere else
   function movedTo(x, y) {
@@ -370,6 +373,35 @@
     x.fillStyle = "#d3d9e6"; x.fillRect(X, Y, s, s);   // the underside of a ledge
   }
   var HW = 30, HH = 29;
+  // A punch, drawn in the player's own space (feet at 0,0, facing right): a quick wind-up, then the arm
+  // shoots out with a big fist and speed lines, then pulls back. t goes 0 to 1 over PUNCH_ANIM seconds.
+  var PUNCH_ANIM = 0.32, POW_ANIM = 0.6;
+  function punchArm(x, face, t, col) {
+    var reach = t < 0.25 ? -6 * (t / 0.25) : t < 0.55 ? -6 + 40 * ((t - 0.25) / 0.3) : 34 * (1 - (t - 0.55) / 0.45);
+    x.save(); x.scale(face < 0 ? -1 : 1, 1);
+    var ax = HW / 2 - 4, ay = -20, fx = ax + Math.max(0, reach);
+    x.fillStyle = "#1f2a48"; rr(x, ax - 2, ay - 4, Math.max(6, fx - ax + 4), 8, 4); x.fill();      // the arm
+    x.fillStyle = col; rr(x, ax, ay - 2, Math.max(2, fx - ax), 4, 2); x.fill();
+    x.fillStyle = "#1f2a48"; rr(x, fx - 2, ay - 10, 20, 20, 6); x.fill();                           // the fist
+    x.fillStyle = "#ffffff"; rr(x, fx, ay - 8, 16, 16, 5); x.fill();
+    x.fillStyle = col; x.fillRect(fx + 3, ay - 8, 2, 16); x.fillRect(fx + 8, ay - 8, 2, 16);         // knuckles
+    if (t > 0.3 && t < 0.75) {                                                                       // speed lines
+      x.strokeStyle = "rgba(31,42,72,.55)"; x.lineWidth = 2;
+      [-8, 0, 8].forEach(function (dy) { x.beginPath(); x.moveTo(fx - 18, ay + dy); x.lineTo(fx - 6, ay + dy); x.stroke(); });
+    }
+    x.restore();
+  }
+  // "POW!" where a punch lands: a star burst that pops out and fades. Drawn in screen space at (px, py).
+  function pow(x, px, py, t, size) {
+    var s = size * (t < 0.2 ? 0.6 + 2 * t : 1), a = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
+    x.save(); x.globalAlpha = Math.max(0, a); x.translate(px, py); x.rotate(-0.15);
+    x.beginPath();
+    for (var i = 0; i < 20; i++) { var r = (i % 2 ? 0.55 : 1) * s, an = i * Math.PI / 10; x.lineTo(Math.cos(an) * r, Math.sin(an) * r); }
+    x.closePath(); x.fillStyle = "#ffd166"; x.fill(); x.lineWidth = 3; x.strokeStyle = "#1f2a48"; x.stroke();
+    x.font = "900 " + Math.round(s * 0.55) + "px Lexend, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = "#1f2a48"; x.fillText("POW!", 0, 1);
+    x.restore();
+  }
   function sprite(x, im, px, py, face, squash, walk, air, ring) {
     x.save(); x.translate(px, py); x.scale(face < 0 ? -1 : 1, 1);
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
@@ -442,7 +474,11 @@
       x.save(); x.translate(sx(o.dx), sy(o.dy)); x.scale(k * 0.9, k * 0.9);
       if (C.pvp && o.safe) x.globalAlpha = 0.55;
       sprite(x, o.img, 0, 0, o.f || 1, 0, o.walk, !o.g, pair[o.team].c);
+      var pt = o.punchAt ? (Date.now() - o.punchAt) / 1000 / PUNCH_ANIM : 2;
+      if (pt < 1) punchArm(x, o.f || 1, pt, pair[o.team].c);
       x.restore(); x.globalAlpha = 1;
+      var wt = o.powAt ? (Date.now() - o.powAt) / 1000 / POW_ANIM : 2;
+      if (wt < 1) pow(x, sx(o.dx), sy(o.dy) - HH * k * 0.5, wt, 26 * k);
       tag(x, String(o.nick || "").split(" ")[0].slice(0, 9), sx(o.dx), sy(o.dy) - (HH + 18) * k * 0.9, "rgba(31,42,72,.8)", "#fff");
     });
     C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; var z = d.big ? 6 : 4; x.fillRect(sx(d.x) - z / 2, sy(d.y) - z / 2, z, z); });
@@ -451,12 +487,10 @@
     if (p.vx && p.ground) C.walk = (C.walk || 0) + dt; else C.walk = 0;
     x.save(); x.translate(sx(p.x), sy(p.y)); x.scale(k, k);
     sprite(x, C.sprite, 0, 0, p.face, p.squash, C.walk, !p.ground, pair[C.team].c);
-    if (C.time < C.fistUntil) {   // a fist shooting out in front
-      var fx = p.face * (HW / 2 + 4 + 10 * (1 - (C.fistUntil - C.time) / 0.2));
-      x.fillStyle = "#1f2a48"; rr(x, fx - 7, -22, 14, 12, 4); x.fill();
-      x.fillStyle = pair[C.team].c; rr(x, fx - 5, -20, 10, 8, 3); x.fill();
-    }
+    if (C.time < C.fistUntil) punchArm(x, p.face, 1 - (C.fistUntil - C.time) / PUNCH_ANIM, pair[C.team].c);
     x.restore();
+    var mt = C.powAt ? (Date.now() - C.powAt) / 1000 / POW_ANIM : 2;
+    if (mt < 1) pow(x, sx(p.x), sy(p.y) - HH * k * 0.5, mt, 30 * k);
     tag(x, "You", sx(p.x), sy(p.y) - (HH + 18) * k, "#fff", "#1f2a48");
     miniMap(x, cw, ch, vw, vh);
     if (C.msg && Date.now() < C.msgUntil) {
@@ -615,6 +649,10 @@
       if (!c) c = C.others[o.pid] = { dx: o.x, dy: o.y, img: spriteFor(o), nick: o.nick, at: Date.now() };
       if (c.x !== o.x || c.y !== o.y || c.vx !== (o.vx || 0)) c.at = Date.now() - 150;   // about how old the news is
       c.x = o.x; c.y = o.y; c.team = o.team === 1 ? 1 : 0; c.vx = o.vx || 0; c.vy = o.vy || 0; c.f = o.f || 1; c.g = o.g !== 0; c.safe = !!o.safe;
+      // A classmate threw a punch, or got punched: show it
+      if (c.pn != null && (o.pn || 0) > c.pn) c.punchAt = Date.now();
+      if (c.hn != null && (o.hn || 0) > c.hn && !(c.powAt > Date.now() - 1500)) c.powAt = Date.now();
+      c.pn = o.pn || 0; c.hn = o.hn || 0;
     });
     Object.keys(C.others).forEach(function (id) { if (!seen[id]) delete C.others[id]; });
     hud(); score();
@@ -715,6 +753,9 @@
         seen[p.pid] = 1;
         var o = b.ppl[p.pid] || (b.ppl[p.pid] = { dx: p.x, dy: p.y });
         o.x = p.x; o.y = p.y; o.team = p.team; o.nick = String(p.nick || "").split(" ")[0]; o.img = spriteFor(p);
+        if (o.pn != null && (p.pn || 0) > o.pn) o.punchAt = Date.now();
+        if (o.hn != null && (p.hn || 0) > o.hn) o.powAt = Date.now();
+        o.pn = p.pn || 0; o.hn = p.hn || 0;
         var h = b.hold[p.pid];   // just moved by the teacher: stay put there until the pupil's screen catches up
         if (h && (Date.now() > h.until || Math.hypot(p.x - h.x, p.y - h.y) < 3 * TS)) delete b.hold[p.pid];
       });
@@ -753,7 +794,12 @@
         if (px < -60 || px > cw + 60 || py < -20 || py > ch + 80) return;
         b.spots.push({ pid: id, nick: o.nick, x: px, y: py - 20 * pk });
         if (d) { x.fillStyle = "rgba(0,0,0,.25)"; x.beginPath(); x.ellipse(px, py + 2, 12 * pk, 4 * pk, 0, 0, 7); x.fill(); }
-        x.save(); x.translate(px, py - (d ? 6 : 0)); x.scale(pk * lift, pk * lift); sprite(x, o.img, 0, 0, 1, 0, 0, !!d, pair[o.team].c); x.restore();
+        x.save(); x.translate(px, py - (d ? 6 : 0)); x.scale(pk * lift, pk * lift); sprite(x, o.img, 0, 0, 1, 0, 0, !!d, pair[o.team].c);
+        var bt = o.punchAt ? (Date.now() - o.punchAt) / 1000 / PUNCH_ANIM : 2;
+        if (bt < 1) { punchArm(x, o.x > MW * TS / 2 ? -1 : 1, bt, pair[o.team].c); moving = true; }
+        x.restore();
+        var bw = o.powAt ? (Date.now() - o.powAt) / 1000 / POW_ANIM : 2;
+        if (bw < 1) { pow(x, px, py - HH * pk * 0.5, bw, 22 * pk); moving = true; }
         tag(x, o.nick.slice(0, 9), px, py - (HH + 16) * pk * lift - (d ? 6 : 0), "rgba(31,42,72,.85)", "#fff");
         if (!(o.img.complete && o.img.naturalWidth)) moving = true;   // face still loading
       });

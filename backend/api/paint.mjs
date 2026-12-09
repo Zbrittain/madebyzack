@@ -233,7 +233,8 @@ export function paintView(meta, players, { isHost, pid }) {
   const out = { code: meta.pk.slice(2), mode: "paint", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: Date.now(), boss: { max: 0, hp: 0, zaps: 0 } };
   const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, team: r.st.team, painted: r.st.painted,
-                        x: r.st.x, y: r.st.y, right: r.st.right, n: r.st.answered, ...(isHost ? { energy: r.st.energy } : {}) });
+                        x: r.st.x, y: r.st.y, right: r.st.right, n: r.st.answered,
+                        pn: (meta["pu#" + r.p.sk.slice(2)] || {}).n || 0, hn: (meta["hit#" + r.p.sk.slice(2)] || {}).n || 0, ...(isHost ? { energy: r.st.energy } : {}) });
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined }));
   if (mine) {
     const st = mine.st;
@@ -257,7 +258,7 @@ export function paintView(meta, players, { isHost, pid }) {
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     if (mine) {
       const qi = selfQi(pid, mine.st.answered, nq), q = meta.questions[qi]; out.q = { q: q.q, a: q.a, t: q.t };
-      out.others = rows.filter((r) => r !== mine && r.st.team != null).slice(0, 40).map((r) => ({ pid: r.p.sk.slice(2), look: r.p.look || null, nick: r.p.nick, team: r.st.team, x: r.st.x, y: r.st.y, vx: r.st.vx, vy: r.st.vy, f: r.st.f, g: r.st.g, safe: Date.now() - ((meta["hit#" + r.p.sk.slice(2)] || {}).at || 0) < SAFE_MS }));
+      out.others = rows.filter((r) => r !== mine && r.st.team != null).slice(0, 40).map((r) => ({ pid: r.p.sk.slice(2), look: r.p.look || null, nick: r.p.nick, team: r.st.team, x: r.st.x, y: r.st.y, vx: r.st.vx, vy: r.st.vy, f: r.st.f, g: r.st.g, pn: (meta["pu#" + r.p.sk.slice(2)] || {}).n || 0, hn: (meta["hit#" + r.p.sk.slice(2)] || {}).n || 0, safe: Date.now() - ((meta["hit#" + r.p.sk.slice(2)] || {}).at || 0) < SAFE_MS }));
     }
   }
   if (isHost) out.top = ranked;
