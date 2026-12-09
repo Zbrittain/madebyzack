@@ -1281,3 +1281,6 @@ html.g-focus .game.g-youin>.g-you+.spread{padding-left:var(--youw,0);min-height:
 html.g-focus .game>.g-drawtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:8px}
 html.g-focus .game>.g-drawtop>*{margin:0}
 html.g-focus .game>.g-drawtop .g-bigword{margin:0}
+html.g-focus .game>.c-grid>.c-play>.f-stage{flex:1 1 0;min-height:180px;display:flex;flex-direction:column}
+html.g-focus .game>.c-grid>.c-play>.f-stage>.c-cv{flex:1 1 0;min-height:0;height:auto}
+@media (max-height:820px){html.g-focus .game #cfb+p.gm.g-small{display:none}}
