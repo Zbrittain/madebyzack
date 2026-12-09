@@ -28,7 +28,9 @@
   function chOf(l) { for (var i = 0; i < CH.length; i++) if (CH[i].id === l.ch) return CH[i]; return CH[0]; }
   function idx(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return i; return -1; }
   function teacher() { var u = account(); return !!(u && u.role === "teacher"); }   // teachers can open every level (Zack)
-  function open(i) { return i === 0 || teacher() || !!S.done[LV[i - 1].id] || !!S.done[LV[i].id] || LV[i - 1].ch !== LV[i].ch; }
+  // in order for pupils (2026-12-09: pupils were skipping to level 150); a level with 0 stars (help used) still counts as done
+  function did(id) { return Object.prototype.hasOwnProperty.call(S.done, id); }
+  function open(i) { return i === 0 || teacher() || did(LV[i - 1].id) || did(LV[i].id); }
   var ROT = { up: 0, right: 90, down: 180, left: 270 };
   function arrow(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(' + ROT[d] + 'deg)"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'; }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
@@ -66,8 +68,8 @@
   // ---- playing a level -------------------------------------------------------------------------
   function play(i) {
     var l = LV[i], r;
-    try { r = CB.run(l.code, l.seq || "", l); } catch (e) { root.innerHTML = '<p>Sorry, this level has a problem.</p><a class="gbtn" href="#">Map</a>'; return; }
-    G = { i: i, l: l, r: r, step: 0, bad: 0, help: -1, done: false, busy: false, miss: null };
+    try { r = CB.run(l.code, l.seq || "", CB.optsFor(l, i + 1)); } catch (e) { root.innerHTML = '<p>Sorry, this level has a problem.</p><a class="gbtn" href="#">Map</a>'; return; }
+    G = { i: i, l: l, r: r, step: 0, bad: 0, done: false, busy: false, helped: false };
     var src = l.code.split("\n"), n = src.length;
     var fs = n <= 4 ? 3 : n <= 7 ? 2.3 : n <= 11 ? 1.7 : n <= 16 ? 1.35 : 1.15;
     // a little space before each if / while / for / def, and after a block ends, so it is easier to read (Zack)
@@ -103,14 +105,22 @@
     while (c.scrollWidth > c.clientWidth + 1 && px > 13 && n++ < 40) { px -= 1; c.style.fontSize = px + "px"; }
   }
   window.addEventListener("resize", function () { if (G) fitCode(); });
+  // picture levels: the picture sits in the middle of the board; visited dots show its colours, all of it at the end
+  function picAt(x, y) {
+    var P = G.l.pic && DATA.pictures && DATA.pictures[G.l.pic];
+    if (!P) return null;
+    var ox = Math.floor((G.r.cols - P.rows[0].length) / 2), oy = Math.floor((G.r.rows - P.rows.length) / 2);
+    var row = P.rows[y - oy], ch = row && row[x - ox];
+    return ch && ch !== "." ? DATA.palette[ch] : "";
+  }
   function board() {
     var r = G.r, P = 100, on = {}, h = "";
     r.path.forEach(function (p) { on[p[0] + "," + p[1]] = 1; });
     for (var y = 0; y < r.rows; y++) for (var x = 0; x < r.cols; x++) {
       var k = x + "," + y;
       if (G.l.path && !on[k]) continue;
-      var c = r.colours[k];
-      h += '<circle class="cb-dot' + (c ? " c-" + c : "") + '" data-k="' + k + '" cx="' + (x * P + 50) + '" cy="' + (y * P + 50) + '" r="40"/>';
+      var c = r.colours[k], pc = picAt(x, y);
+      h += '<circle class="cb-dot' + (c ? " c-" + c : "") + '" data-k="' + k + '"' + (pc !== null ? ' data-pc="' + pc + '"' : "") + ' cx="' + (x * P + 50) + '" cy="' + (y * P + 50) + '" r="40"/>';
     }
     // the path line: a hint in a different colour. On a decoy level it takes one wrong turn.
     var f = CB.pathLine(r, G.l.decoy), d = "";
@@ -144,14 +154,30 @@
       g.style.transition = ""; g.style.transform = at(b);
     }, 190);
   }
+  // the line to do is only lit on levels 1-2, or after the pupil asks for help (which gives 0 stars)
   function paint() {
-    var r = G.r, lit = G.done ? -1 : G.help >= 0 ? G.help : G.l.guide ? r.lines[G.step] : -1, used = {};
-    for (var s = 0; s < G.step; s++) used[r.path[s].join(",")] = 1;
-    $("cbsvg").querySelectorAll(".cb-dot").forEach(function (d) { d.classList.toggle("used", !!used[d.getAttribute("data-k")]); });
-    $("cbsvg").classList.toggle("win", G.done);
-    var miss = G.miss && G.step <= G.miss.step ? G.miss.line : -1;
-    root.querySelectorAll(".cb-ln").forEach(function (e) { var k = +e.getAttribute("data-l"); e.classList.toggle("on", k === lit); e.classList.toggle("miss", k === miss && k !== lit); });
-    if (!G.done && !G.busy) $("cbsay").textContent = miss >= 0 ? "The orange line is where it went wrong last time." : G.step ? "" : G.l.guide ? "Press the arrow on the lit line." : "Read the code. Press the arrow it says.";
+    var r = G.r, lit = G.done ? -1 : (G.helped || G.l.guide) ? r.lines[G.step] : -1, used = {}, pic = !!G.l.pic;
+    for (var s = 0; s <= G.step; s++) used[r.path[s].join(",")] = 1;
+    if (!G.done) delete used[r.path[G.step].join(",")];
+    $("cbsvg").querySelectorAll(".cb-dot").forEach(function (d) {
+      var u = !!used[d.getAttribute("data-k")], pc = d.getAttribute("data-pc");
+      if (pic) {
+        var show = G.done || u, onPic = pc !== null;
+        d.classList.toggle("pv", show);
+        d.style.fill = show ? (onPic && pc ? pc : "var(--cb-picbg)") : "";
+        if (G.done) d.style.transitionDelay = (Math.random() * 0.6).toFixed(2) + "s";
+      } else d.classList.toggle("used", u);
+    });
+    $("cbsvg").classList.toggle("win", G.done && !pic);
+    $("cbsvg").classList.toggle("picwin", G.done && pic);
+    root.querySelectorAll(".cb-ln").forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-l") === lit); });
+    if (!G.done && !G.busy) {
+      var say = $("cbsay");
+      if (G.bad >= 3 && !G.helped) {
+        say.innerHTML = '<button type="button" class="gbtn g-ghost g-small" id="cbhelp">Stuck? Light up the lines (0 stars)</button>';
+        $("cbhelp").onclick = function () { G.helped = true; paint(); };
+      } else say.textContent = G.helped ? "Follow the lit line. This level will give 0 stars." : G.step ? "" : G.l.guide ? "Press the arrow on the lit line." : "Read the code. Press the arrow it says.";
+    }
   }
   function flash(d, cls) {
     var k = root.querySelector(".k-" + d); if (!k) return;
@@ -162,13 +188,13 @@
     if (!G || G.busy) return;
     if (G.done) { if (G.i + 1 < LV.length) location.hash = LV[G.i + 1].id; else location.hash = ""; return; }
     if (d === G.r.moves[G.step]) {
-      G.step++; G.help = -1; flash(d, "good");
+      G.step++; flash(d, "good");
       if (G.r.wraps[G.step - 1]) wrapTo(); else place();
       paint();
       if (G.step === G.r.moves.length) finish();
     } else {
       // a mistake: shake, shrink away, then pop back in at the start (Zack)
-      G.bad++; G.busy = true; G.miss = { line: G.r.lines[G.step], step: G.step }; flash(d, "bad");
+      G.bad++; G.busy = true; flash(d, "bad");
       var b = root.querySelector(".cb-bot"), n = G.i;
       b.classList.remove("shake", "pop", "poof"); void b.getBoundingClientRect(); b.classList.add("shake");
       $("cbsay").textContent = "Not that one! Back to the start.";
@@ -184,17 +210,18 @@
   }
   function finish() {
     G.done = true;
-    var s = G.bad === 0 ? 3 : G.bad <= 2 ? 2 : 1, id = G.l.id, old = S.done[id] || 0;
-    if (s > old) {
-      S.done[id] = s; save();
-      if (account() && window.MBZA && window.MBZA.call) window.MBZA.call("POST", "/xp", { kind: "code", ref: id, stars: s }).catch(function () {});
+    var s = G.helped ? 0 : G.bad === 0 ? 3 : G.bad <= 2 ? 2 : 1, id = G.l.id, old = S.done[id] || 0;
+    if (!did(id) || s > old) {
+      S.done[id] = Math.max(s, old); save();
+      if (s > old && account() && window.MBZA && window.MBZA.call) window.MBZA.call("POST", "/xp", { kind: "code", ref: id, stars: s }).catch(function () {});
     }
     paint();
-    var last = G.i + 1 >= LV.length;
+    var last = G.i + 1 >= LV.length, P0 = !!G.l.pic;
     var card = document.createElement("div");
-    card.className = "cb-done";
-    card.innerHTML = "<p class=\"cb-yay\">" + (last ? "You finished Dotpath!" : "Level done!") + "</p>" + stars(s, "big") +
-      "<p>" + (G.bad === 0 ? "No mistakes. Brilliant!" : G.bad + " mistake" + (G.bad === 1 ? "" : "s") + ". No mistakes gets 3 stars.") + "</p>" +
+    card.className = "cb-done" + (P0 ? " below" : "");   // picture levels: card under the board so the picture shows
+    var P = G.l.pic && DATA.pictures && DATA.pictures[G.l.pic];
+    card.innerHTML = "<p class=\"cb-yay\">" + (last ? "You finished Dotpath!" : P ? "You made " + esc(P.name) + "!" : "Level done!") + "</p>" + stars(s, "big") +
+      "<p>" + (G.helped ? "You used help, so no stars this time. Play again to earn them." : G.bad === 0 ? "No mistakes. Brilliant!" : G.bad + " mistake" + (G.bad === 1 ? "" : "s") + ". No mistakes gets 3 stars.") + "</p>" +
       '<p class="gm">Press any arrow for ' + (last ? "the levels" : "the next level") + ".</p>" +
       '<div class="cb-donebtns"><button type="button" class="gbtn" id="cbnext">' + (last ? "Map" : "Next level") + '</button><button type="button" class="gbtn g-ghost" id="cbre">Play again</button></div>';
     $("cbboard").appendChild(card);
@@ -211,7 +238,7 @@
     G = null;
     var per = root.clientWidth < 620 ? 5 : 10, PX = 72, PY = 86, done = 0, got = 0, next = -1, pts = [];
     LV.forEach(function (l, i) {
-      if (S.done[l.id]) { done++; got += S.done[l.id]; } else if (next < 0) next = i;
+      if (did(l.id)) { done++; got += S.done[l.id]; } else if (next < 0) next = i;
       var row = Math.floor(i / per), col = i % per;
       if (row % 2) col = per - 1 - col;
       pts.push([col * PX + 40, row * PY + 58]);
@@ -227,10 +254,10 @@
     for (i = 1; i <= walked; i++) { var p0 = pts[i - 1], p1 = pts[i]; dw += p0[1] === p1[1] ? " L" + p1 : " C" + [p0[0] + (p0[0] > W / 2 ? 46 : -46), p0[1]] + " " + [p1[0] + (p1[0] > W / 2 ? 46 : -46), p1[1]] + " " + p1; }
     var svg = '<path class="cbm-road" d="' + d + '"/><path class="cbm-walked" d="' + dw + '"/>';
     LV.forEach(function (l, i) {
-      var p = pts[i], s = S.done[l.id] || 0, ok = open(i), ci = CH.indexOf(chOf(l)), first = i === 0 || LV[i - 1].ch !== l.ch;
-      var dot = '<circle class="cbm-dot' + (s ? " done" : ok ? " open" : "") + (s === 3 ? " three" : "") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (first ? 22 : 17) + '"' +
-        (s || first ? ' style="--c:' + CHCOL[ci % CHCOL.length] + '"' : "") + "/>" +
-        '<text class="cbm-n' + (s ? " done" : "") + '" x="' + p[0] + '" y="' + (p[1] + 5) + '">' + (i + 1) + "</text>";
+      var p = pts[i], s = S.done[l.id] || 0, dn = did(l.id), ok = open(i), ci = CH.indexOf(chOf(l)), first = i === 0 || LV[i - 1].ch !== l.ch;
+      var dot = '<circle class="cbm-dot' + (dn ? " done" : ok ? " open" : "") + (s === 3 ? " three" : "") + (l.pic ? " pic" : "") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (first ? 22 : 17) + '"' +
+        (dn || first ? ' style="--c:' + CHCOL[ci % CHCOL.length] + '"' : "") + "/>" +
+        '<text class="cbm-n' + (dn ? " done" : "") + '" x="' + p[0] + '" y="' + (p[1] + 5) + '">' + (i + 1) + "</text>";
       if (first) {   // chapter name above its first dot; kept inside the map at the edges
         var anc = p[0] < W * 0.25 ? "start" : p[0] > W * 0.75 ? "end" : "middle", tx = anc === "start" ? p[0] - 22 : anc === "end" ? p[0] + 22 : p[0];
         dot += '<text class="cbm-ch" x="' + tx + '" y="' + (p[1] - 31) + '" style="fill:' + CHCOL[ci % CHCOL.length] + ';text-anchor:' + anc + '">' + esc(chOf(l).name) + "</text>";
@@ -240,7 +267,7 @@
       svg += ok ? '<a href="#' + l.id + '" aria-label="Level ' + (i + 1) + (s ? ", " + s + " stars" : "") + '">' + dot + "</a>" : '<g aria-hidden="true">' + dot + "</g>";
     });
     var side = CH.map(function (c, ci) {
-      var ls = LV.filter(function (l) { return l.ch === c.id; }), n = ls.filter(function (l) { return S.done[l.id]; }).length,
+      var ls = LV.filter(function (l) { return l.ch === c.id; }), n = ls.filter(function (l) { return did(l.id); }).length,
         st = ls.reduce(function (t, l) { return t + (S.done[l.id] || 0); }, 0);
       return '<li style="--c:' + CHCOL[ci % CHCOL.length] + '"><div class="cbm-chtop"><span class="cbm-chdot"></span><b>' + esc(c.name) + '</b><span class="gm">' + n + " of " + ls.length + "</span></div>" +
         '<div class="cbm-bar"><span style="width:' + Math.round(100 * n / ls.length) + '%"></span></div><p class="gm">' + st + " of " + ls.length * 3 + " stars" + (n === ls.length ? " · finished" : "") + "</p></li>";

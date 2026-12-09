@@ -125,3 +125,12 @@ a.cb-lv:hover{border-color:var(--accent)}
 .cb:fullscreen{display:flex;flex-direction:column;gap:16px}
 .cb:fullscreen .cb-play{flex:1;min-height:0}
 .cb:fullscreen #cbsvg{max-height:62vh}
+/* 2026-12-09: picture levels, help after 3 mistakes, arrows always in view */
+.cb{--cb-picbg:color-mix(in srgb,var(--g-line) 70%,transparent)}
+.cb-dot.pv{opacity:1}
+#cbsvg.picwin .cb-dot{transition:fill .5s}
+.cb-pad{position:sticky;bottom:10px;z-index:2}
+.cbm-dot.pic:not(.done){stroke-dasharray:5 4}
+.cb-board:has(.cb-done.below){flex-direction:column;gap:12px}
+.cb-done.below{position:static;padding:12px 18px;gap:4px}
+.cb-done.below .cb-stars.big svg{width:32px;height:32px}

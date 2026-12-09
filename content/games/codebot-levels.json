@@ -1,5 +1,5 @@
 {
- "_about": "Code Bot levels, in order (rebuilt 2026-12-08: the pupil is the computer, reads the code and presses the arrows). code = Python shown to the pupil; *o *k *p are orange, dark and pink dots. seq = the colour of each new dot the first time the code checks it (o, k, p or . for plain). path = only show the dots on the path (first levels); otherwise every dot in the box is shown. size [cols, rows] + start [x, y] = a fixed board where going off one side comes back on the other. decoy = the path line takes one wrong turn (at most 10 levels). guide = light up the line to do. tip = one line shown at the start. backend/api/test-codebot.mjs checks every level.",
+ "_about": "Dotpath levels, in order (was Code Bot; rebuilt 2026-12-08, re-levelled 2026-12-09 so difficulty climbs steadily to Year 13). code = Python shown to the pupil; *o *k *p are orange, dark and pink dots. seq = the colour of each new dot the first time the code checks it (o, k, p or . for plain). size [cols, rows] + start [x, y] = a fixed board (going off one side comes back on the other). pic = a picture level: the board is the picture's size, visited dots show the picture's colours and the whole picture appears at the end (pictures + palette below). path = only show the dots on the path (levels 1-5). decoy = the path line takes one wrong turn (10 levels). guide = light up the line to do (levels 1-2). tip = one line shown at the start. Levels 41-200 were picked by a script so each is a little harder than the last (CB.difficulty). backend/api/test-codebot.mjs checks every level.",
  "chapters": [
   {
    "id": "steps",
@@ -44,27 +44,27 @@
    "say": "Bigger loops inside loops"
   },
   {
-   "id": "andor",
-   "name": "And, or",
-   "gcse": "Boolean operators",
-   "say": "Two checks at once"
-  },
-  {
    "id": "vars",
    "name": "Variables",
    "gcse": "Variables and assignment",
    "say": "Numbers that change as you go"
   },
   {
+   "id": "andor",
+   "name": "And, or",
+   "gcse": "Boolean operators",
+   "say": "Two checks at once"
+  },
+  {
    "id": "funcs2",
    "name": "Function puzzles",
-   "gcse": "Subprograms and recursion",
-   "say": "Harder functions and calls"
+   "gcse": "Subprograms, recursion and return",
+   "say": "Several functions working together"
   },
   {
    "id": "master",
    "name": "Master",
-   "gcse": "Everything together",
+   "gcse": "Year 13: everything together",
    "say": "The hardest code in the game"
   }
  ],
@@ -126,14 +126,31 @@
   {
    "id": "t10",
    "ch": "steps",
-   "code": "left()\nleft()\nup()\nup()\nright()\nright()\nright()\nright()\ndown()\nleft()"
+   "code": "left()\nleft()\nup()\nup()\nright()\nright()\nright()\nright()\ndown()\nleft()",
+   "pic": "smiley",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    4,
+    5
+   ]
   },
   {
    "id": "t11",
    "ch": "loops",
    "code": "for i in range(3):\n    right()",
    "tip": "for i in range(3): runs the lines inside it 3 times.",
-   "guide": true
+   "pic": "heart",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    2,
+    3
+   ]
   },
   {
    "id": "t12",
@@ -224,7 +241,16 @@
   {
    "id": "t25",
    "ch": "loops",
-   "code": "for i in range(3):\n    down()\n    down()\n    right()\n    up()\n    right()"
+   "code": "for i in range(3):\n    down()\n    down()\n    right()\n    up()\n    right()",
+   "pic": "cat",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    1,
+    1
+   ]
   },
   {
    "id": "t26",
@@ -232,7 +258,15 @@
    "code": "right()\nif *o:\n    up()\nright()",
    "seq": "o",
    "tip": "if ● : only runs the lines inside if the bot is on a dot of that colour.",
-   "guide": true
+   "pic": "icecream",
+   "size": [
+    7,
+    9
+   ],
+   "start": [
+    2,
+    4
+   ]
   },
   {
    "id": "t27",
@@ -331,76 +365,159 @@
    "id": "t40",
    "ch": "choices",
    "code": "for i in range(6):\n    right()\n    if *o:\n        up()\n    elif *p:\n        down()\n    elif *k:\n        right()",
-   "seq": "p.ok.o"
+   "seq": "p.ok.o",
+   "pic": "duck",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    1,
+    4
+   ]
   },
   {
    "id": "t41",
    "ch": "while",
-   "code": "while not *o:\n    right()",
-   "seq": "....o",
+   "code": "while not *o:\n    right()\nfor i in range(1):\n    down()\nwhile not *o:\n    left()",
+   "seq": "........o..o",
    "tip": "while not ● : keeps repeating until the bot reaches that colour.",
-   "guide": true
+   "pic": "rocket",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t42",
    "ch": "while",
-   "code": "while not *o:\n    down()\nright()\nright()",
-   "seq": "...o"
+   "code": "while not *o:\n    right()\nfor i in range(2):\n    down()\nwhile not *o:\n    left()",
+   "seq": "........o..o"
   },
   {
    "id": "t43",
    "ch": "while",
-   "code": "while *k:\n    right()\nup()",
-   "seq": "kkk.",
-   "tip": "while ● : keeps going while the bot is ON that colour."
+   "code": "for i in range(2):\n    while not *o:\n        right()\n    down()",
+   "seq": "..o........o"
   },
   {
    "id": "t44",
    "ch": "while",
-   "code": "while not *o:\n    right()\nwhile not *k:\n    down()",
-   "seq": "..o.k"
+   "code": "while not *o:\n    right()\nfor i in range(1):\n    down()\nwhile not *o:\n    left()",
+   "seq": "............oo"
   },
   {
    "id": "t45",
    "ch": "while",
-   "code": "while not *k:\n    right()\n    if *o:\n        down()",
-   "seq": ".o..o.k"
+   "code": "for i in range(2):\n    while not *o:\n        right()\n    down()",
+   "seq": ".....o......o"
   },
   {
    "id": "t46",
    "ch": "while",
-   "code": "right()\nwhile not *o:\n    right()\ndown()\nwhile not *o:\n    down()",
-   "seq": "...o..o",
-   "decoy": true
+   "code": "for i in range(4):\n    while not *o:\n        right()\n    down()",
+   "seq": "oo.......o..o"
   },
   {
    "id": "t47",
    "ch": "while",
-   "code": "while not *o:\n    right()\nwhile not *o:\n    down()\nleft()",
-   "seq": "..o",
-   "tip": "Check before you loop: if the bot is already on the colour, the loop does nothing."
+   "code": "for i in range(3):\n    while not *o:\n        right()\n    down()",
+   "seq": "...o.....o....o",
+   "decoy": true
   },
   {
    "id": "t48",
    "ch": "while",
-   "code": "while not *k:\n    if *o:\n        up()\n    else:\n        right()",
-   "seq": "..o.o..k"
+   "code": "for i in range(4):\n    while not *o:\n        right()\n    down()",
+   "seq": "oo....o.........o"
   },
   {
    "id": "t49",
    "ch": "while",
-   "code": "while not *k:\n    right()\n    right()\nup()",
-   "seq": "...k",
-   "tip": "The while only checks at the top. Dots passed in the middle are not checked."
+   "code": "while not *k:\n    right()\n    right()\n    if *o:\n        down()",
+   "seq": "......o....k",
+   "size": [
+    7,
+    5
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "tip": "while ● : keeps going while the bot is ON that colour. It only checks at the top."
   },
   {
    "id": "t50",
    "ch": "while",
-   "code": "while not *o:\n    right()\n    down()",
-   "seq": "......o",
+   "code": "while not *k:\n    right()\n    if *o:\n        down()\n        down()\n    elif *p:\n        up()",
+   "seq": ".......o.....pk"
+  },
+  {
+   "id": "t51",
+   "ch": "while",
+   "code": "for i in range(2):\n    while not *o:\n        right()\n    down()\n    while not *o:\n        left()\n    down()",
+   "seq": "............o.o..oo"
+  },
+  {
+   "id": "t52",
+   "ch": "while",
+   "code": "for i in range(2):\n    while not *o:\n        if *p:\n            up()\n        right()\n    down()",
+   "seq": ".........popo"
+  },
+  {
+   "id": "t53",
+   "ch": "while",
+   "code": "while not *k:\n    right()\n    if *o:\n        down()\n        down()\n    elif *p:\n        up()",
+   "seq": ".p............ok",
+   "decoy": true
+  },
+  {
+   "id": "t54",
+   "ch": "while",
+   "code": "for i in range(3):\n    while not *o:\n        right()\n    down()\n    while not *o:\n        left()\n    down()",
+   "seq": ".oo.ooo............o"
+  },
+  {
+   "id": "t55",
+   "ch": "while",
+   "code": "for i in range(3):\n    while not *o:\n        if *p:\n            up()\n        right()\n    down()",
+   "seq": "po.....p.....oo",
+   "pic": "train",
    "size": [
-    5,
-    4
+    14,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "t56",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(2):\n        for k in range(1):\n            right()\n        down()\n    up()",
+   "tip": "A loop inside a loop: the inside loop runs all the way through each time the outside loop goes round once.",
+   "pic": "house",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "t57",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(8):\n        right()\n    down()",
+   "size": [
+    7,
+    5
    ],
    "start": [
     0,
@@ -408,101 +525,93 @@
    ]
   },
   {
-   "id": "t51",
-   "ch": "while",
-   "code": "while not *k:\n    if *o:\n        down()\n    elif *p:\n        up()\n    right()",
-   "seq": ".o.p.o.pk"
-  },
-  {
-   "id": "t52",
-   "ch": "while",
-   "code": "down()\nwhile not *o:\n    right()\nup()\nup()\nwhile not *o:\n    left()",
-   "seq": "...o..o"
-  },
-  {
-   "id": "t53",
-   "ch": "while",
-   "code": "while not *k:\n    right()\n    while *o:\n        up()",
-   "seq": ".oo..oo.k",
-   "decoy": true
-  },
-  {
-   "id": "t54",
-   "ch": "while",
-   "code": "while not *k:\n    down()\n    if *o:\n        right()\n        right()\n    else:\n        left()",
-   "seq": ".o.oo.k"
-  },
-  {
-   "id": "t55",
-   "ch": "while",
-   "code": "while not *k:\n    right()\n    if *o:\n        while not *p:\n            down()",
-   "seq": ".o..p.o.pk"
-  },
-  {
-   "id": "t56",
-   "ch": "mix",
-   "code": "for i in range(3):\n    for j in range(2):\n        right()\n    down()",
-   "tip": "A loop inside a loop: the inside loop runs all the way through each time the outside loop goes round once."
-  },
-  {
-   "id": "t57",
-   "ch": "mix",
-   "code": "for i in range(2):\n    for j in range(3):\n        right()\n    for j in range(2):\n        up()"
-  },
-  {
    "id": "t58",
    "ch": "mix",
-   "code": "for i in range(3):\n    right()\n    for j in range(2):\n        down()\n    right()\n    for j in range(2):\n        up()"
+   "code": "for i in range(2):\n    for j in range(3):\n        for k in range(2):\n            right()\n        down()\n    up()"
   },
   {
    "id": "t59",
    "ch": "mix",
-   "code": "for i in range(4):\n    if *o:\n        for j in range(3):\n            right()\n    up()",
-   "seq": "o.o."
+   "code": "for i in range(3):\n    for j in range(2):\n        for k in range(2):\n            right()\n        down()\n    up()"
   },
   {
    "id": "t60",
    "ch": "mix",
-   "code": "for i in range(4):\n    for j in range(i):\n        right()\n    down()",
-   "tip": "range(i) uses the number in i: 0 the first time, then 1, 2, 3."
+   "code": "for i in range(3):\n    for j in range(3):\n        for k in range(1):\n            right()\n        down()\n    up()"
   },
   {
    "id": "t61",
    "ch": "mix",
-   "code": "for i in range(2):\n    while not *o:\n        right()\n    down()",
-   "seq": "..o.o"
+   "code": "for i in range(4):\n    for j in range(7):\n        right()\n    down()",
+   "size": [
+    7,
+    5
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t62",
    "ch": "mix",
-   "code": "for i in range(3):\n    for j in range(3):\n        right()\n        if *o:\n            up()\n    down()",
-   "seq": "..o..o.o."
+   "code": "for i in range(4):\n    for j in range(8):\n        right()\n    down()",
+   "size": [
+    7,
+    5
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t63",
    "ch": "mix",
-   "code": "while not *k:\n    for i in range(2):\n        right()\n    down()",
-   "seq": "..k",
-   "decoy": true
+   "code": "for i in range(4):\n    for j in range(4 - i):\n        right()\n    for j in range(4 - i):\n        down()\n    left()",
+   "size": [
+    8,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "tip": "range(i) uses the number in i: 0 the first time, then 1, 2, 3..."
   },
   {
    "id": "t64",
    "ch": "mix",
-   "code": "for i in range(4):\n    for j in range(4 - i):\n        right()\n    down()"
+   "code": "for i in range(4):\n    for j in range(i):\n        right()\n        up()\n    for j in range(i):\n        right()\n        down()",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    6
+   ]
   },
   {
    "id": "t65",
    "ch": "mix",
-   "code": "for i in range(3):\n    if *o:\n        up()\n    else:\n        for j in range(2):\n            right()",
-   "seq": ".o."
+   "code": "for i in range(5):\n    for j in range(i + 1):\n        right()\n    down()\n    for j in range(i):\n        left()",
+   "size": [
+    8,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t66",
    "ch": "mix",
-   "code": "for i in range(3):\n    for j in range(5):\n        right()\n    down()",
+   "code": "for i in range(5):\n    for j in range(5 - i):\n        right()\n    for j in range(5 - i):\n        down()\n    left()",
    "size": [
-    4,
-    3
+    8,
+    8
    ],
    "start": [
     0,
@@ -512,225 +621,417 @@
   {
    "id": "t67",
    "ch": "mix",
-   "code": "while not *k:\n    if *o:\n        for i in range(2):\n            down()\n    else:\n        right()",
-   "seq": ".o..o.k"
+   "code": "for i in range(5):\n    for j in range(i):\n        right()\n        up()\n    for j in range(i):\n        right()\n        down()",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    6
+   ]
   },
   {
    "id": "t68",
    "ch": "mix",
-   "code": "for i in range(3):\n    for j in range(i + 1):\n        up()\n    right()"
+   "code": "for i in range(6):\n    for j in range(i + 1):\n        right()\n    down()\n    for j in range(i):\n        left()",
+   "size": [
+    8,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t69",
    "ch": "mix",
-   "code": "for i in range(4):\n    right()\n    while *o:\n        down()",
-   "seq": ".oo..o."
+   "code": "for i in range(3):\n    for j in range(4):\n        right()\n        if *o:\n            up()\n    down()",
+   "seq": "oo....ooo.oo"
   },
   {
    "id": "t70",
    "ch": "mix",
-   "code": "for i in range(3):\n    for j in range(2):\n        for k in range(2):\n            right()\n        down()",
-   "tip": "Three loops deep: work from the inside out."
+   "code": "for i in range(4):\n    for j in range(3):\n        right()\n        if *o:\n            up()\n    down()",
+   "seq": "oo....ooo.oo",
+   "decoy": true
   },
   {
    "id": "t71",
    "ch": "mix",
-   "code": "for i in range(3):\n    if *o:\n        for j in range(3):\n            right()\n    elif *k:\n        for j in range(2):\n            down()\n    up()",
-   "seq": "ok."
+   "code": "for i in range(6):\n    if *o:\n        for j in range(2):\n            up()\n    else:\n        for j in range(2):\n            down()\n    right()\n    right()",
+   "seq": "o...o."
   },
   {
    "id": "t72",
    "ch": "mix",
-   "code": "for i in range(4):\n    for j in range(i):\n        right()\n    for j in range(i):\n        down()",
+   "code": "for i in range(3):\n    for j in range(4):\n        if *o:\n            down()\n        elif *k:\n            up()\n        right()\n    for j in range(i + 1):\n        left()",
+   "seq": "....k..ko",
    "decoy": true
   },
   {
    "id": "t73",
    "ch": "mix",
-   "code": "while not *k:\n    right()\n    for i in range(3):\n        if *o:\n            up()",
-   "seq": "o..o.k"
+   "code": "for i in range(3):\n    for j in range(4):\n        if *o:\n            down()\n        elif *k:\n            up()\n        right()\n    for j in range(i + 1):\n        left()",
+   "seq": ".oo.o.k.koo"
   },
   {
    "id": "t74",
    "ch": "mix",
-   "code": "for i in range(4):\n    if *o:\n        up()\n    for j in range(2):\n        right()\n        if *p:\n            down()",
-   "seq": "o.p..p.o..p"
+   "code": "for i in range(3):\n    for j in range(4):\n        if *o:\n            down()\n        elif *k:\n            up()\n        right()\n    for j in range(i + 1):\n        left()",
+   "seq": "ko..ook.."
   },
   {
    "id": "t75",
    "ch": "mix",
-   "code": "for i in range(3):\n    while not *o:\n        right()\n    for j in range(i + 1):\n        down()",
-   "seq": "..o.o..o"
+   "code": "for i in range(4):\n    for j in range(3):\n        if *o:\n            down()\n        elif *k:\n            up()\n        right()\n    for j in range(i + 1):\n        left()",
+   "seq": "..o..o..k",
+   "pic": "tree",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    1,
+    3
+   ]
   },
   {
    "id": "t76",
    "ch": "funcs",
-   "code": "def hop():\n    up()\n    right()\n    down()\n\nhop()\nhop()",
-   "tip": "def makes a new command. The lines inside only run when you call it, like hop().",
-   "guide": true
+   "code": "def hop():\n    up()\n    right()\n    down()\n    right()\n\nfor i in range(4):\n    hop()\nfor i in range(3):\n    down()\n    hop()",
+   "size": [
+    12,
+    6
+   ],
+   "start": [
+    0,
+    1
+   ],
+   "tip": "def makes a new command. The lines inside only run when you call it.",
+   "pic": "bus"
   },
   {
    "id": "t77",
    "ch": "funcs",
-   "code": "def step():\n    right()\n    down()\n\nstep()\nright()\nstep()\nstep()"
+   "code": "def check():\n    right()\n    if *o:\n        down()\n\nfor i in range(7):\n    check()\n    check()\n    up()",
+   "seq": "o.......o.....",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t78",
    "ch": "funcs",
-   "code": "def line():\n    for i in range(3):\n        right()\n\nline()\ndown()\nline()"
+   "code": "def hop():\n    up()\n    right()\n    down()\n    right()\n\nfor i in range(5):\n    hop()\nfor i in range(3):\n    down()\n    hop()",
+   "size": [
+    12,
+    6
+   ],
+   "start": [
+    0,
+    1
+   ]
   },
   {
    "id": "t79",
    "ch": "funcs",
-   "code": "def zig():\n    up()\n    right()\n    down()\n    right()\n\nfor i in range(3):\n    zig()"
+   "code": "def check():\n    right()\n    if *o:\n        down()\n\nfor i in range(7):\n    check()\n    check()\n    up()",
+   "seq": ".o....o...o.o.",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t80",
    "ch": "funcs",
-   "code": "def across():\n    right()\n    right()\n\ndef drop():\n    down()\n\nacross()\ndrop()\nacross()\ndrop()\nacross()"
+   "code": "def check():\n    right()\n    if *o:\n        down()\n\nfor i in range(7):\n    check()\n    check()\n    up()",
+   "seq": ".oo.o.......oo",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t81",
    "ch": "funcs",
-   "code": "def step():\n    right()\n    up()\n\ndef stairs():\n    step()\n    step()\n    step()\n\nstairs()\nright()\nstairs()",
+   "code": "def step():\n    right()\n    up()\n\ndef stairs():\n    for i in range(2):\n        step()\n    for i in range(2):\n        down()\n\nfor i in range(3):\n    stairs()\n    right()",
    "tip": "A function can call another function."
   },
   {
    "id": "t82",
    "ch": "funcs",
-   "code": "def check():\n    right()\n    if *o:\n        down()\n\nfor i in range(5):\n    check()",
-   "seq": ".o.o."
+   "code": "def look():\n    if *o:\n        down()\n    else:\n        right()\n\ndef walk():\n    while not *k:\n        look()\n\nwalk()\nup()\nwalk()",
+   "seq": "o.......o.ko"
   },
   {
    "id": "t83",
    "ch": "funcs",
-   "code": "def run():\n    while not *o:\n        right()\n\nrun()\ndown()\nrun()",
-   "seq": "..o.o"
+   "code": "def look():\n    if *o:\n        down()\n    else:\n        right()\n\ndef walk():\n    while not *k:\n        look()\n\nwalk()\nup()\nwalk()",
+   "seq": "...........ok"
   },
   {
    "id": "t84",
    "ch": "funcs",
-   "code": "def turn():\n    if *o:\n        up()\n    else:\n        down()\n    right()\n\nwhile not *k:\n    turn()",
-   "seq": "o.oo.k",
+   "code": "def look():\n    if *o:\n        down()\n    else:\n        right()\n\ndef walk():\n    while not *k:\n        look()\n\nwalk()\nup()\nwalk()",
+   "seq": ".o...o........ko",
    "decoy": true
   },
   {
    "id": "t85",
    "ch": "funcs",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nwalk(2)\ndown()\nwalk(3)\ndown()\nwalk(1)",
-   "tip": "walk(n) has a number in the brackets. walk(3) means n is 3."
+   "code": "def step():\n    right()\n    up()\n\ndef stairs():\n    for i in range(3):\n        step()\n    for i in range(3):\n        down()\n\nfor i in range(3):\n    stairs()\n    right()"
   },
   {
    "id": "t86",
    "ch": "funcs",
-   "code": "def lap(n):\n    for i in range(n):\n        left()\n    up()\n\nlap(5)\nlap(2)\nlap(5)",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nfor i in range(6):\n    walk(i + 1)\n    down()\n    walk(1)",
    "size": [
-    4,
-    3
+    8,
+    7
    ],
    "start": [
-    3,
-    2
-   ]
+    0,
+    0
+   ],
+   "tip": "walk(n) has a number in the brackets. walk(3) means n is 3."
   },
   {
    "id": "t87",
    "ch": "funcs",
-   "code": "def box(w, h):\n    for i in range(w):\n        right()\n    for i in range(h):\n        down()\n\nbox(2, 1)\nbox(1, 3)",
-   "tip": "A function can take two numbers. They match up in order."
+   "code": "def tower(n):\n    for i in range(n):\n        up()\n    right()\n    for i in range(n):\n        down()\n    right()\n\ntower(2)\ntower(4)\ntower(3)\ntower(2 + 1)",
+   "size": [
+    10,
+    6
+   ],
+   "start": [
+    0,
+    5
+   ]
   },
   {
    "id": "t88",
    "ch": "funcs",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nfor i in range(4):\n    walk(i)\n    down()"
+   "code": "def tower(n):\n    for i in range(n):\n        up()\n    right()\n    for i in range(n):\n        down()\n    right()\n\ntower(3)\ntower(3)\ntower(3)\ntower(3 + 1)",
+   "size": [
+    10,
+    6
+   ],
+   "start": [
+    0,
+    5
+   ]
   },
   {
    "id": "t89",
    "ch": "funcs",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef stairs(n):\n    for i in range(n):\n        up()\n        walk(n)\n\nstairs(2)\nwalk(1)"
+   "code": "def tower(n):\n    for i in range(n):\n        up()\n    right()\n    for i in range(n):\n        down()\n    right()\n\ntower(3)\ntower(4)\ntower(2)\ntower(3 + 1)",
+   "size": [
+    10,
+    6
+   ],
+   "start": [
+    0,
+    5
+   ]
   },
   {
    "id": "t90",
    "ch": "funcs",
-   "code": "def go(n):\n    if n > 2:\n        up()\n    else:\n        right()\n\nfor i in range(5):\n    go(i)",
-   "tip": "> means more than. if n > 2 is true when n is 3 or more."
+   "code": "def tower(n):\n    for i in range(n):\n        up()\n    right()\n    for i in range(n):\n        down()\n    right()\n\ntower(3)\ntower(4)\ntower(3)\ntower(3 + 1)",
+   "size": [
+    10,
+    6
+   ],
+   "start": [
+    0,
+    5
+   ]
   },
   {
    "id": "t91",
    "ch": "funcs",
-   "code": "def move(n):\n    if n == 0:\n        down()\n    elif n == 1:\n        right()\n    else:\n        up()\n\nmove(1)\nmove(2)\nmove(1)\nmove(0)\nmove(0)\nmove(1)"
+   "code": "def box(w, h):\n    for i in range(w):\n        right()\n    for i in range(h):\n        down()\n    for i in range(w):\n        left()\n\nbox(3, 3)\nright()\nbox(3, 3)\nright()\nbox(4, 1)\nbox(1, 4)",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "tip": "A function can take two numbers. They match up in order."
   },
   {
    "id": "t92",
    "ch": "funcs",
-   "code": "def walk(n):\n    if n > 0:\n        right()\n        walk(n - 1)\n\nwalk(4)",
-   "tip": "A function can call itself. Look for the moment it stops."
+   "code": "def box(w, h):\n    for i in range(w):\n        right()\n    for i in range(h):\n        down()\n    for i in range(w):\n        left()\n\nbox(4, 2)\nright()\nbox(2, 4)\nright()\nbox(4, 1)\nbox(1, 4)",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t93",
    "ch": "funcs",
-   "code": "def go(n):\n    if n > 0:\n        right()\n        go(n - 1)\n        down()\n\ngo(3)",
-   "tip": "Lines after the call wait until the inner call has finished."
+   "code": "def zig(n, h):\n    for i in range(n):\n        for j in range(h):\n            up()\n        right()\n        for j in range(h):\n            down()\n        right()\n\nzig(3, 1)\nzig(2, 2)\nzig(1, 3)",
+   "size": [
+    13,
+    7
+   ],
+   "start": [
+    0,
+    5
+   ]
   },
   {
    "id": "t94",
    "ch": "funcs",
-   "code": "def zig():\n    if *o:\n        up()\n        right()\n        zig()\n    elif *k:\n        down()\n        right()\n        zig()\n\nzig()",
-   "seq": "okkokoo."
+   "code": "def box(w, h):\n    for i in range(w):\n        right()\n    for i in range(h):\n        down()\n    for i in range(w):\n        left()\n\nbox(4, 3)\nright()\nbox(3, 4)\nright()\nbox(4, 1)\nbox(1, 4)",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t95",
    "ch": "funcs",
-   "code": "def above():\n    up()\n    right()\n    choose()\n\ndef below():\n    down()\n    right()\n    choose()\n\ndef choose():\n    if *o:\n        above()\n    if *k:\n        below()\n\nchoose()",
-   "seq": "okkook."
+   "code": "def zig(n, h):\n    for i in range(n):\n        for j in range(h):\n            up()\n        right()\n        for j in range(h):\n            down()\n        right()\n\nzig(4, 1)\nzig(2, 2)\nzig(1, 3)",
+   "size": [
+    13,
+    7
+   ],
+   "start": [
+    0,
+    5
+   ]
   },
   {
    "id": "t96",
    "ch": "funcs",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef steps(n):\n    if n > 0:\n        walk(n)\n        down()\n        steps(n - 1)\n\nsteps(3)",
-   "decoy": true
+   "code": "def zig():\n    if *o:\n        up()\n        right()\n        zig()\n    elif *k:\n        down()\n        right()\n        zig()\n\nzig()\ndown()\nzig()\nup()\nzig()",
+   "seq": "ok.kk.oo.",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "tip": "A function can call itself. Look for the moment it stops."
   },
   {
    "id": "t97",
    "ch": "funcs",
-   "code": "def row(n):\n    for i in range(n):\n        right()\n    for i in range(n):\n        left()\n\ndef grid(w, h):\n    for i in range(h):\n        row(w)\n        down()\n\ngrid(3, 3)"
+   "code": "def climb(n):\n    if n > 0:\n        up()\n        right()\n        climb(n - 1)\n        right()\n        down()\n\nfor i in range(3):\n    climb(i + 1)",
+   "size": [
+    14,
+    7
+   ],
+   "start": [
+    0,
+    6
+   ]
   },
   {
    "id": "t98",
    "ch": "funcs",
-   "code": "def v(n):\n    if n > 0:\n        down()\n        v(n - 1)\n        up()\n        right()\n\nv(3)"
+   "code": "def walk(n):\n    if n > 0:\n        right()\n        walk(n - 1)\n        down()\n\nwalk(4)\nright()\nwalk(3)\nup()\nwalk(4 - 1)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t99",
    "ch": "funcs",
-   "code": "def dash(n):\n    for i in range(n):\n        right()\n        if *o:\n            up()\n\ndef climb(n):\n    while not *k:\n        dash(n)\n        down()\n\nclimb(2)",
-   "seq": "..o.o..k"
+   "code": "def walk(n):\n    if n > 0:\n        right()\n        walk(n - 1)\n        down()\n\nwalk(4)\nright()\nwalk(4)\nup()\nwalk(4 - 1)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t100",
    "ch": "funcs",
-   "code": "def hill(n):\n    if n > 0:\n        up()\n        right()\n        hill(n - 1)\n        right()\n        down()\n\ndef choose():\n    while not *k:\n        if *o:\n            hill(2)\n        else:\n            right()\n\nchoose()",
-   "seq": ".o..k",
-   "tip": "The last one. Take your time and trace every call."
+   "code": "def walk(n):\n    if n > 0:\n        right()\n        walk(n - 1)\n        down()\n\nwalk(5)\nright()\nwalk(2)\nup()\nwalk(5 - 1)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "pic": "alien"
   },
   {
    "id": "t101",
    "ch": "loops2",
-   "code": "for i in range(3):\n    for j in range(4):\n        right()\n    for j in range(2):\n        down()\n    left()",
-   "tip": "Level 101: the hard half starts here. Take each loop one round at a time."
+   "code": "for i in range(6):\n    for j in range(i + 1):\n        right()\n    for j in range(2):\n        down()\n    for j in range(i):\n        left()\n    up()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "tip": "Level 101: the hard half. Real code uses i for the outside loop and j for the inside one.",
+   "pic": "bee"
   },
   {
    "id": "t102",
    "ch": "loops2",
-   "code": "for i in range(3):\n    for j in range(i + 1):\n        right()\n    for j in range(i + 1):\n        up()"
+   "code": "for i in range(4):\n    for j in range(7 - 2 * i):\n        right()\n    for j in range(7 - 2 * i):\n        down()\n    for j in range(7 - 2 * i - 1):\n        left()\n    for j in range(7 - 2 * i - 1):\n        up()",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t103",
    "ch": "loops2",
-   "code": "for i in range(4):\n    for j in range(3):\n        right()\n    down()",
+   "code": "for i in range(3):\n    for j in range(4):\n        for k in range(j + 1):\n            right()\n        down()\n    for j in range(4):\n        up()",
    "size": [
-    5,
-    3
+    11,
+    6
    ],
    "start": [
     0,
@@ -740,81 +1041,154 @@
   {
    "id": "t104",
    "ch": "loops2",
-   "code": "for i in range(2):\n    for j in range(3):\n        right()\n        down()\n    for j in range(3):\n        right()\n        up()"
+   "code": "for i in range(2):\n    for j in range(9 - 2 * i):\n        right()\n    for j in range(9 - 2 * i):\n        down()\n    for j in range(9 - 2 * i - 1):\n        left()\n    for j in range(9 - 2 * i - 1):\n        up()",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t105",
    "ch": "loops2",
-   "code": "for i in range(5):\n    for j in range(5 - i):\n        right()\n    for j in range(5 - i):\n        left()\n    down()"
+   "code": "for i in range(6):\n    for j in range(i):\n        right()\n        up()\n    for j in range(i):\n        right()\n        down()\n    right()",
+   "size": [
+    12,
+    7
+   ],
+   "start": [
+    0,
+    6
+   ]
   },
   {
    "id": "t106",
    "ch": "loops2",
-   "code": "for i in range(3):\n    for j in range(2):\n        for k in range(3):\n            up()\n        right()\n    for j in range(6):\n        down()"
+   "code": "for i in range(5):\n    for j in range(3):\n        for k in range(j + 1):\n            right()\n        down()\n    for j in range(3):\n        up()",
+   "size": [
+    11,
+    6
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t107",
    "ch": "loops2",
-   "code": "for i in range(6):\n    for j in range(i):\n        left()\n    down()",
+   "code": "for i in range(3):\n    for j in range(8 - 2 * i):\n        right()\n    for j in range(8 - 2 * i):\n        down()\n    for j in range(8 - 2 * i - 1):\n        left()\n    for j in range(8 - 2 * i - 1):\n        up()",
    "size": [
-    5,
-    4
+    10,
+    9
    ],
    "start": [
-    4,
+    0,
     0
    ]
   },
   {
    "id": "t108",
    "ch": "loops2",
-   "code": "for i in range(4):\n    right()\n    for j in range(i):\n        up()\n    for j in range(i):\n        down()"
+   "code": "for i in range(7):\n    for j in range(i + 1):\n        right()\n    for j in range(2):\n        down()\n    for j in range(i):\n        left()\n    up()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t109",
    "ch": "loops2",
-   "code": "for i in range(3):\n    for j in range(3):\n        right()\n    for j in range(3):\n        down()\n    for j in range(2):\n        left()\n    for j in range(2):\n        up()"
+   "code": "for i in range(4):\n    for j in range(8 - 2 * i):\n        right()\n    for j in range(8 - 2 * i):\n        down()\n    for j in range(8 - 2 * i - 1):\n        left()\n    for j in range(8 - 2 * i - 1):\n        up()",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t110",
    "ch": "loops2",
-   "code": "for i in range(4):\n    for j in range(4 - i):\n        right()\n    down()\n    for j in range(4 - i):\n        left()\n    down()"
+   "code": "for i in range(4):\n    for j in range(4):\n        for k in range(j + 1):\n            right()\n        down()\n    for j in range(4):\n        up()",
+   "size": [
+    11,
+    6
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t111",
    "ch": "loops2",
-   "code": "for i in range(3):\n    for j in range(5):\n        up()\n    right()\n    right()",
+   "code": "for i in range(8):\n    for j in range(3 + i):\n        right()\n    for j in range(2):\n        down()",
    "size": [
-    6,
-    4
+    8,
+    6
    ],
    "start": [
     0,
-    3
-   ]
+    0
+   ],
+   "tip": "x % 2 is what is left over after dividing by 2: 0 for even numbers, 1 for odd."
   },
   {
    "id": "t112",
    "ch": "loops2",
-   "code": "for i in range(3):\n    for j in range(i + 1):\n        right()\n        down()\n    for j in range(i + 1):\n        up()"
+   "code": "for i in range(5):\n    for j in range(5):\n        right()\n        if j == i:\n            down()\n    for j in range(5 - 1):\n        left()\n    if i % 2 == 1:\n        down()",
+   "size": [
+    8,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t113",
    "ch": "loops2",
-   "code": "for i in range(4):\n    for j in range(2):\n        right()\n    for j in range(i):\n        up()"
+   "code": "for i in range(3):\n    for j in range(6):\n        if (i + j) % 2 == 0:\n            up()\n        else:\n            down()\n        right()\n    for j in range(6):\n        left()\n    down()",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t114",
    "ch": "loops2",
-   "code": "for i in range(2):\n    for j in range(3):\n        for k in range(j + 1):\n            right()\n        down()\n    left()"
+   "code": "for i in range(5):\n    for j in range(6):\n        if j % 3 == 0:\n            up()\n        right()\n    for j in range(6 // 3):\n        down()\n    down()",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t115",
    "ch": "loops2",
-   "code": "for i in range(4):\n    for j in range(i + 2):\n        right()\n    for j in range(2):\n        down()",
+   "code": "for i in range(8):\n    for j in range(4 + i):\n        right()\n    for j in range(2):\n        down()",
    "size": [
-    5,
-    5
+    8,
+    6
    ],
    "start": [
     0,
@@ -823,51 +1197,92 @@
   },
   {
    "id": "t116",
-   "ch": "andor",
-   "code": "for i in range(6):\n    right()\n    if *o or *k:\n        down()",
-   "seq": "kkokko",
-   "tip": "or: true if EITHER side is true.",
-   "guide": true
+   "ch": "loops2",
+   "code": "for i in range(4):\n    for j in range(8):\n        if j % 3 == 0:\n            up()\n        right()\n    for j in range(8 // 3):\n        down()\n    down()",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t117",
-   "ch": "andor",
-   "code": "for i in range(6):\n    if *o or *p:\n        up()\n    right()",
-   "seq": "oppppp"
+   "ch": "loops2",
+   "code": "for i in range(7):\n    for j in range(4):\n        right()\n        if j == i:\n            down()\n    for j in range(4 - 1):\n        left()\n    if i % 2 == 1:\n        down()",
+   "size": [
+    8,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t118",
-   "ch": "andor",
-   "code": "for i in range(6):\n    right()\n    if *o and i > 2:\n        down()",
-   "seq": "...ooo",
-   "tip": "and: true only if BOTH sides are true."
+   "ch": "loops2",
+   "code": "for i in range(4):\n    for j in range(5):\n        if (i + j) % 2 == 0:\n            up()\n        else:\n            down()\n        right()\n    for j in range(5):\n        left()\n    down()",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t119",
-   "ch": "andor",
-   "code": "for i in range(7):\n    right()\n    if not *o and not *k:\n        up()\n    elif *o:\n        down()",
-   "seq": "ok...o."
+   "ch": "loops2",
+   "code": "for i in range(5):\n    for j in range(4):\n        if (i + j) % 2 == 0:\n            up()\n        else:\n            down()\n        right()\n    for j in range(4):\n        left()\n    down()",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t120",
-   "ch": "andor",
-   "code": "while not *k:\n    right()\n    if *o or *p:\n        down()\n        right()",
-   "seq": "..o.p.oo.o...k"
+   "ch": "loops2",
+   "code": "for i in range(5):\n    for j in range(6):\n        if j % 2 == 0:\n            up()\n        right()\n    for j in range(6 // 2):\n        down()\n    down()",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "pic": "star"
   },
   {
    "id": "t121",
-   "ch": "andor",
-   "code": "for i in range(5):\n    if *o and i < 3:\n        up()\n    elif *o:\n        down()\n    right()",
-   "seq": "ooooo"
+   "ch": "vars",
+   "code": "width = 8\nheight = 5\nfor i in range(height):\n    for j in range(width):\n        right()\n    down()\n    width = width - 1\n    for j in range(width):\n        left()",
+   "tip": "width = 5 puts 5 in a box called width. width = width - 1 takes 1 off.",
+   "pic": "crown",
+   "size": [
+    9,
+    6
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t122",
-   "ch": "andor",
-   "code": "for i in range(8):\n    right()\n    if *o or *k:\n        down()",
-   "seq": "kokk",
+   "ch": "vars",
+   "code": "steps = 7\nwhile steps > 0:\n    for i in range(steps):\n        right()\n    down()\n    steps = steps - 1\n    for i in range(steps):\n        left()\n    down()",
    "size": [
-    4,
-    4
+    10,
+    9
    ],
    "start": [
     0,
@@ -876,477 +1291,367 @@
   },
   {
    "id": "t123",
-   "ch": "andor",
-   "code": "for i in range(4):\n    for j in range(3):\n        right()\n        if *o or j == 2:\n            down()",
-   "seq": ".....o......"
+   "ch": "vars",
+   "code": "x = 0\ny = 1\nwhile x < 24:\n    right()\n    x = x + 1\n    if x == y:\n        up()\n        y = y + 3\n    if x % 5 == 0:\n        down()\n        down()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t124",
-   "ch": "andor",
-   "code": "while not *k:\n    if *o:\n        up()\n    elif *p or *o:\n        down()\n    right()",
-   "seq": ".oo.poop....k"
+   "ch": "vars",
+   "code": "x = 0\ny = 1\nwhile x < 24:\n    right()\n    x = x + 1\n    if x == y:\n        up()\n        y = y + 2\n    if x % 5 == 0:\n        down()\n        down()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t125",
-   "ch": "andor",
-   "code": "for i in range(6):\n    if i == 2 or i == 4:\n        down()\n    elif *o:\n        up()\n    else:\n        right()",
-   "seq": "..o"
+   "ch": "vars",
+   "code": "x = 0\ny = 2\nwhile x < 24:\n    right()\n    x = x + 1\n    if x == y:\n        up()\n        y = y + 2\n    if x % 5 == 0:\n        down()\n        down()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t126",
-   "ch": "andor",
-   "code": "for i in range(3):\n    while not *o and not *k:\n        right()\n    if *o:\n        up()\n    else:\n        down()\n    right()",
-   "seq": "...k......k.o"
+   "ch": "vars",
+   "code": "x = 0\ny = 2\nwhile x < 28:\n    right()\n    x = x + 1\n    if x == y:\n        up()\n        y = y + 3\n    if x % 5 == 0:\n        down()\n        down()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t127",
-   "ch": "andor",
-   "code": "while not *k:\n    left()\n    if *o or *p:\n        up()",
-   "seq": "..op.o...oo.....k",
+   "ch": "vars",
+   "code": "x = 0\ny = 1\nwhile x < 28:\n    right()\n    x = x + 1\n    if x == y:\n        up()\n        y = y + 3\n    if x % 5 == 0:\n        down()\n        down()",
    "size": [
-    5,
-    4
+    9,
+    7
    ],
    "start": [
-    4,
+    0,
     3
    ]
   },
   {
    "id": "t128",
-   "ch": "andor",
-   "code": "for i in range(5):\n    right()\n    if *o or *p:\n        if i > 2:\n            up()\n        else:\n            down()",
-   "seq": "ooppp"
+   "ch": "vars",
+   "code": "x = 0\ny = 1\nwhile x < 28:\n    right()\n    x = x + 1\n    if x == y:\n        up()\n        y = y + 2\n    if x % 5 == 0:\n        down()\n        down()",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
   },
   {
    "id": "t129",
-   "ch": "andor",
-   "code": "for i in range(6):\n    right()\n    if *o or *p:\n        if *p:\n            up()\n        else:\n            down()\n        right()",
-   "seq": "oppoop"
-  },
-  {
-   "id": "t130",
-   "ch": "andor",
-   "code": "while not *k:\n    if *o or *p:\n        for i in range(2):\n            down()\n        right()\n    else:\n        right()\n        up()",
-   "seq": "....pp.ok"
-  },
-  {
-   "id": "t131",
    "ch": "vars",
-   "code": "n = 3\nfor i in range(n):\n    right()\ndown()",
-   "tip": "n = 3 puts the number 3 in a box called n.",
-   "guide": true
-  },
-  {
-   "id": "t132",
-   "ch": "vars",
-   "code": "n = 2\nfor i in range(n):\n    right()\nn = 4\nfor i in range(n):\n    down()"
-  },
-  {
-   "id": "t133",
-   "ch": "vars",
-   "code": "n = 1\nfor i in range(3):\n    for j in range(n):\n        right()\n    down()\n    n = n + 1",
-   "tip": "n = n + 1 takes what is in n, adds 1, and puts it back."
-  },
-  {
-   "id": "t134",
-   "ch": "vars",
-   "code": "n = 4\nwhile n > 0:\n    right()\n    n = n - 1\nup()",
-   "tip": "while n > 0 keeps going until n gets down to 0."
-  },
-  {
-   "id": "t135",
-   "ch": "vars",
-   "code": "n = 5\nwhile n > 0:\n    right()\n    if n == 3:\n        down()\n    n = n - 1"
-  },
-  {
-   "id": "t136",
-   "ch": "vars",
-   "code": "x = 0\nwhile x < 4:\n    up()\n    right()\n    x = x + 2"
-  },
-  {
-   "id": "t137",
-   "ch": "vars",
-   "code": "n = 3\nwhile n > 0:\n    for i in range(n):\n        right()\n    down()\n    n = n - 1"
-  },
-  {
-   "id": "t138",
-   "ch": "vars",
-   "code": "steps = 0\nwhile not *o:\n    right()\n    steps = steps + 1\nfor i in range(steps):\n    down()",
-   "seq": ".......o"
-  },
-  {
-   "id": "t139",
-   "ch": "vars",
-   "code": "a = 2\nb = 3\nfor i in range(a):\n    right()\nfor i in range(b):\n    down()\nfor i in range(a + b):\n    left()"
-  },
-  {
-   "id": "t140",
-   "ch": "vars",
-   "code": "n = 1\nwhile n < 5:\n    for i in range(n):\n        right()\n    up()\n    n = n + 2"
-  },
-  {
-   "id": "t141",
-   "ch": "vars",
-   "code": "n = 7\nwhile n > 0:\n    right()\n    n = n - 2\n    down()",
+   "code": "steps = 0\nfor i in range(6):\n    while not *o:\n        right()\n        steps = steps + 1\n    down()\nfor i in range(steps // 2):\n    left()\n    up()",
+   "seq": "......o...o.....o...o.......o...o",
    "size": [
-    3,
-    3
+    10,
+    8
    ],
    "start": [
     0,
     0
+   ],
+   "tip": "total = total + i keeps a running total as the loop goes round."
+  },
+  {
+   "id": "t130",
+   "ch": "vars",
+   "code": "count = 0\nfor i in range(32):\n    right()\n    if *o:\n        count = count + 1\n        down()\nfor i in range(count):\n    left()\n    up()\nfor i in range(32 - count):\n    right()",
+   "seq": ".....o.........",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t131",
+   "ch": "vars",
+   "code": "count = 0\nfor i in range(28):\n    right()\n    if *o:\n        count = count + 1\n        down()\nfor i in range(count):\n    left()\n    up()\nfor i in range(28 - count):\n    right()",
+   "seq": "....o..o...o.....oo........o",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t132",
+   "ch": "vars",
+   "code": "steps = 0\nfor i in range(7):\n    while not *o:\n        right()\n        steps = steps + 1\n    down()\nfor i in range(steps // 2):\n    left()\n    up()",
+   "seq": "......o...o.....o...o.......o...o....o",
+   "size": [
+    10,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t133",
+   "ch": "vars",
+   "code": "total = 0\nfor i in range(8):\n    total = total + i\n    for j in range(i):\n        right()\n    up()\nfor i in range(total):\n    left()\n    if i % 4 == 0:\n        down()",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "t134",
+   "ch": "vars",
+   "code": "count = 0\nfor i in range(32):\n    right()\n    if *o:\n        count = count + 1\n        down()\nfor i in range(count):\n    left()\n    up()\nfor i in range(32 - count):\n    right()",
+   "seq": "...oo.o......o.........",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t135",
+   "ch": "vars",
+   "code": "count = 0\nfor i in range(28):\n    right()\n    if *o:\n        count = count + 1\n        down()\nfor i in range(count):\n    left()\n    up()\nfor i in range(28 - count):\n    right()",
+   "seq": ".o...o........ooooo",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t136",
+   "ch": "vars",
+   "code": "count = 0\nfor i in range(32):\n    right()\n    if *o:\n        count = count + 1\n        down()\nfor i in range(count):\n    left()\n    up()\nfor i in range(32 - count):\n    right()",
+   "seq": "...oo..o.......oo.........",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t137",
+   "ch": "vars",
+   "code": "x = 0\nwhile not *k:\n    right()\n    x = x + 1\n    if x % 4 == 0:\n        down()\n    if *o:\n        up()",
+   "seq": ".....o.....o...................k",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "t138",
+   "ch": "vars",
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef back(steps):\n    for i in range(steps):\n        left()\n\nwidth = 7\nheight = 5\nwhile height > 0:\n    walk(width)\n    down()\n    back(width - 1)\n    width = width - 1\n    height = height - 1",
+   "tip": "To swap x and y you need a third box: temp = x, x = y, y = temp.",
+   "decoy": true
+  },
+  {
+   "id": "t139",
+   "ch": "vars",
+   "code": "count = 0\nx = 0\nwhile x < 20:\n    right()\n    x = x + 1\n    if *o:\n        count = count + 1\n        down()\n    if x % 4 == 0:\n        up()\nfor i in range(count):\n    left()\n    left()",
+   "seq": ".oo.o.o.ooo..o.o...",
+   "size": [
+    8,
+    6
+   ],
+   "start": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "t140",
+   "ch": "vars",
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef back(steps):\n    for i in range(steps):\n        left()\n\nwidth = 8\nheight = 4\nwhile height > 0:\n    walk(width)\n    down()\n    back(width - 1)\n    width = width - 1\n    height = height - 1"
+  },
+  {
+   "id": "t141",
+   "ch": "vars",
+   "code": "count = 0\nx = 0\nwhile x < 24:\n    right()\n    x = x + 1\n    if *o:\n        count = count + 1\n        down()\n    if x % 4 == 0:\n        up()\nfor i in range(count):\n    left()\n    left()",
+   "seq": "..o..o..",
+   "size": [
+    8,
+    6
+   ],
+   "start": [
+    0,
+    2
    ]
   },
   {
    "id": "t142",
    "ch": "vars",
-   "code": "count = 0\nfor i in range(6):\n    right()\n    if *o:\n        count = count + 1\nfor i in range(count):\n    up()",
-   "seq": "oooooo"
+   "code": "count = 0\nx = 0\nwhile x < 24:\n    right()\n    x = x + 1\n    if *o:\n        count = count + 1\n        down()\n    if x % 4 == 0:\n        up()\nfor i in range(count):\n    left()\n    left()",
+   "seq": ".oo.o....o.",
+   "size": [
+    8,
+    6
+   ],
+   "start": [
+    0,
+    2
+   ]
   },
   {
    "id": "t143",
    "ch": "vars",
-   "code": "n = 4\nwhile n > 0:\n    if n == 2:\n        down()\n        down()\n    else:\n        right()\n    n = n - 1"
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef back(steps):\n    for i in range(steps):\n        left()\n\nwidth = 7\nheight = 6\nwhile height > 0:\n    walk(width)\n    down()\n    back(width - 1)\n    width = width - 1\n    height = height - 1"
   },
   {
    "id": "t144",
    "ch": "vars",
-   "code": "x = 5\ny = 1\nwhile x > y:\n    right()\n    up()\n    x = x - 1\n    y = y + 1"
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef back(steps):\n    for i in range(steps):\n        left()\n\nwidth = 8\nheight = 5\nwhile height > 0:\n    walk(width)\n    down()\n    back(width - 1)\n    width = width - 1\n    height = height - 1"
   },
   {
    "id": "t145",
    "ch": "vars",
-   "code": "n = 0\nwhile not *k:\n    right()\n    n = n + 1\n    if n == 3:\n        down()\n        n = 0",
-   "seq": ".............k"
-  },
-  {
-   "id": "t146",
-   "ch": "vars",
-   "code": "total = 0\nfor i in range(4):\n    total = total + i\nfor i in range(total):\n    right()"
-  },
-  {
-   "id": "t147",
-   "ch": "vars",
-   "code": "n = 8\nwhile n > 1:\n    right()\n    n = n - 2\nfor i in range(n + 1):\n    down()"
-  },
-  {
-   "id": "t148",
-   "ch": "vars",
-   "code": "a = 1\nfor i in range(3):\n    for j in range(a):\n        right()\n    up()\n    a = a + a"
-  },
-  {
-   "id": "t149",
-   "ch": "vars",
-   "code": "n = 3\nwhile n < 10:\n    for i in range(n):\n        right()\n    down()\n    n = n + 3",
+   "code": "count = 0\nx = 0\nwhile x < 24:\n    right()\n    x = x + 1\n    if *o:\n        count = count + 1\n        down()\n    if x % 4 == 0:\n        up()\nfor i in range(count):\n    left()\n    left()",
+   "seq": ".oo.o.o.ooo..o.o...",
    "size": [
-    5,
-    4
+    8,
+    6
    ],
    "start": [
     0,
-    0
+    2
+   ],
+   "pic": "car"
+  },
+  {
+   "id": "t146",
+   "ch": "andor",
+   "code": "for i in range(5):\n    for j in range(6):\n        right()\n        if *o and j > 1 or *k:\n            down()\n    up()\n    up()",
+   "seq": "oo....o.........k..kok..k",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    4
+   ],
+   "tip": "or: true if EITHER side is true. and: true only if BOTH sides are true.",
+   "pic": "cupcake"
+  },
+  {
+   "id": "t147",
+   "ch": "andor",
+   "code": "for i in range(5):\n    for j in range(6):\n        right()\n        if *o and j > 1 or *k:\n            down()\n    up()\n    up()",
+   "seq": "oo.......o..o.....ko.oo.k..",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "t148",
+   "ch": "andor",
+   "code": "for i in range(6):\n    for j in range(5):\n        right()\n        if *o and j > 1 or *k:\n            down()\n    up()\n    up()",
+   "seq": "...k.k.....ko........ok....",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "t149",
+   "ch": "andor",
+   "code": "for i in range(6):\n    for j in range(5):\n        right()\n        if *o and j > 1 or *k:\n            down()\n    up()\n    up()",
+   "seq": "oo....o.........k..kok..k",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    4
    ]
   },
   {
    "id": "t150",
-   "ch": "vars",
-   "code": "n = 5\nwhile n > 0:\n    if *o:\n        n = n - 2\n        up()\n    else:\n        n = n - 1\n        right()",
-   "seq": "....o"
+   "ch": "andor",
+   "code": "for i in range(6):\n    for j in range(5):\n        right()\n        if *o and j > 1 or *k:\n            down()\n    up()\n    up()",
+   "seq": ".kk..o.ko..........o",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t151",
-   "ch": "funcs2",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nn = 2\nwalk(n)\ndown()\nwalk(n + 1)"
-  },
-  {
-   "id": "t152",
-   "ch": "funcs2",
-   "code": "def jump(a, b):\n    for i in range(a):\n        up()\n    for i in range(b):\n        right()\n\njump(2, 1)\njump(1, 2)\njump(0, 3)"
-  },
-  {
-   "id": "t153",
-   "ch": "funcs2",
-   "code": "def square(n):\n    for i in range(n):\n        right()\n    for i in range(n):\n        down()\n    for i in range(n):\n        left()\n    for i in range(n):\n        up()\n\nsquare(2)\nright()\nsquare(1)"
-  },
-  {
-   "id": "t154",
-   "ch": "funcs2",
-   "code": "def go(n):\n    if n > 0:\n        right()\n        go(n - 2)\n    else:\n        down()\n\ngo(5)\ngo(2)"
-  },
-  {
-   "id": "t155",
-   "ch": "funcs2",
-   "code": "def zig(n):\n    for i in range(n):\n        up()\n        right()\n        down()\n        right()\n\ndef zag(n):\n    zig(n)\n    down()\n\nzag(2)\nzag(1)"
-  },
-  {
-   "id": "t156",
-   "ch": "funcs2",
-   "code": "def check():\n    if *o:\n        up()\n    elif *k:\n        down()\n    right()\n\nfor i in range(8):\n    check()",
-   "seq": "kokkoook"
-  },
-  {
-   "id": "t157",
-   "ch": "funcs2",
-   "code": "def run(n):\n    while n > 0:\n        right()\n        n = n - 1\n    down()\n\nfor i in range(4):\n    run(i)"
-  },
-  {
-   "id": "t158",
-   "ch": "funcs2",
-   "code": "def tri(n):\n    if n > 0:\n        tri(n - 1)\n        for i in range(n):\n            right()\n        down()\n\ntri(3)",
-   "tip": "tri(3) calls tri(2) first. Nothing moves until the calls reach tri(0)."
-  },
-  {
-   "id": "t159",
-   "ch": "funcs2",
-   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n - 1)\n\ndef b(n):\n    if n > 0:\n        down()\n        a(n - 1)\n\na(6)"
-  },
-  {
-   "id": "t160",
-   "ch": "funcs2",
-   "code": "def lap():\n    for i in range(5):\n        right()\n    down()\n\nfor i in range(3):\n    lap()",
+   "ch": "andor",
+   "code": "def step():\n    right()\n    if *o or *p:\n        down()\n\ncount = 0\nwhile count < 24:\n    step()\n    count = count + 1\n    if count % 4 == 0 and not *o:\n        up()",
+   "seq": "o..............p.....p.",
    "size": [
-    4,
-    3
-   ],
-   "start": [
-    0,
-    0
-   ]
-  },
-  {
-   "id": "t161",
-   "ch": "funcs2",
-   "code": "def dash():\n    while not *o:\n        right()\n    down()\n\ndash()\ndash()\ndash()",
-   "seq": ".......o......oo"
-  },
-  {
-   "id": "t162",
-   "ch": "funcs2",
-   "code": "def step(d):\n    if d > 2:\n        up()\n    else:\n        down()\n    right()\n\nfor i in range(6):\n    step(i)"
-  },
-  {
-   "id": "t163",
-   "ch": "funcs2",
-   "code": "def climb(n):\n    if n > 0:\n        up()\n        right()\n        climb(n - 1)\n        down()\n\nclimb(2)\nclimb(1)"
-  },
-  {
-   "id": "t164",
-   "ch": "funcs2",
-   "code": "def spin(n):\n    for i in range(n):\n        right()\n    for i in range(n):\n        down()\n\ndef big(n):\n    if n > 0:\n        spin(n)\n        big(n - 1)\n\nbig(3)"
-  },
-  {
-   "id": "t165",
-   "ch": "funcs2",
-   "code": "def wave(n):\n    for i in range(n):\n        if *o:\n            up()\n        else:\n            down()\n        right()\n\nwave(4)\nwave(3)",
-   "seq": "..oo..."
-  },
-  {
-   "id": "t166",
-   "ch": "funcs2",
-   "code": "def count(n):\n    m = 0\n    while m < n:\n        right()\n        m = m + 1\n    up()\n\ncount(1)\ncount(2)\ncount(3)"
-  },
-  {
-   "id": "t167",
-   "ch": "funcs2",
-   "code": "def hop(n):\n    if n > 0:\n        up()\n        right()\n        down()\n        hop(n - 1)\n        right()\n\nhop(3)"
-  },
-  {
-   "id": "t168",
-   "ch": "funcs2",
-   "code": "def edge():\n    while not *k:\n        right()\n        if *o:\n            down()\n\ndef back(n):\n    for i in range(n):\n        left()\n\nedge()\nback(3)",
-   "seq": "..o.....o.o.....ok"
-  },
-  {
-   "id": "t169",
-   "ch": "funcs2",
-   "code": "def tree(n):\n    if n > 0:\n        up()\n        tree(n - 1)\n        right()\n        tree(n - 1)\n        down()\n\ntree(2)",
-   "tip": "tree calls itself twice. Keep track of which call you are in."
-  },
-  {
-   "id": "t170",
-   "ch": "funcs2",
-   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef ladder(n):\n    for i in range(n):\n        walk(i)\n        up()\n\nladder(4)"
-  },
-  {
-   "id": "t171",
-   "ch": "funcs2",
-   "code": "def go(a, b):\n    if a > b:\n        right()\n        go(a - 1, b)\n    elif b > a:\n        down()\n        go(a, b - 1)\n\ngo(4, 1)\ngo(1, 3)"
-  },
-  {
-   "id": "t172",
-   "ch": "funcs2",
-   "code": "def snake(n):\n    for i in range(n):\n        right()\n    down()\n    for i in range(n):\n        left()\n    down()\n\nsnake(5)\nsnake(2)",
-   "size": [
-    4,
-    4
-   ],
-   "start": [
-    0,
-    0
-   ]
-  },
-  {
-   "id": "t173",
-   "ch": "funcs2",
-   "code": "def look():\n    if *o:\n        turn()\n    else:\n        right()\n\ndef turn():\n    down()\n    right()\n\nfor i in range(7):\n    look()",
-   "seq": "oooooo."
-  },
-  {
-   "id": "t174",
-   "ch": "funcs2",
-   "code": "def f(n):\n    if n > 1:\n        f(n - 1)\n        f(n - 2)\n    elif n == 1:\n        right()\n    else:\n        down()\n\nf(4)"
-  },
-  {
-   "id": "t175",
-   "ch": "funcs2",
-   "code": "def stack(n):\n    if n > 0:\n        right()\n        stack(n - 1)\n        up()\n        stack(n - 1)\n\nstack(3)"
-  },
-  {
-   "id": "t176",
-   "ch": "master",
-   "code": "n = 3\nwhile not *k:\n    for i in range(n):\n        right()\n    if *o:\n        n = n - 1\n    down()",
-   "seq": "oo...k.o........k"
-  },
-  {
-   "id": "t177",
-   "ch": "master",
-   "code": "x = 1\nfor i in range(5):\n    for j in range(x):\n        left()\n    up()\n    x = x + 1",
-   "size": [
-    5,
-    5
-   ],
-   "start": [
-    4,
-    4
-   ]
-  },
-  {
-   "id": "t178",
-   "ch": "master",
-   "code": "def scan(n):\n    found = 0\n    for i in range(n):\n        right()\n        if *o:\n            found = found + 1\n    for i in range(found):\n        down()\n\nscan(4)\nscan(3)",
-   "seq": "o.ooooo"
-  },
-  {
-   "id": "t179",
-   "ch": "master",
-   "code": "def zig(n):\n    if n > 0:\n        if *o:\n            up()\n        else:\n            down()\n        right()\n        zig(n - 1)\n\nzig(8)",
-   "seq": "..o...o."
-  },
-  {
-   "id": "t180",
-   "ch": "master",
-   "code": "a = 3\nb = 0\nwhile a > b:\n    right()\n    if *o:\n        b = b + 2\n    else:\n        a = a - 1\n    down()",
-   "seq": "..o"
-  },
-  {
-   "id": "t181",
-   "ch": "master",
-   "code": "def go(n):\n    for i in range(n):\n        right()\n        if *k:\n            go(n - 1)\n            down()\n\ngo(3)",
-   "seq": "kkk.kk.kkk.."
-  },
-  {
-   "id": "t182",
-   "ch": "master",
-   "code": "def ring(n):\n    for i in range(n):\n        up()\n    for i in range(n):\n        right()\n\nfor i in range(4):\n    ring(i + 1)",
-   "size": [
-    5,
-    5
-   ],
-   "start": [
-    0,
-    4
-   ]
-  },
-  {
-   "id": "t183",
-   "ch": "master",
-   "code": "n = 0\nwhile n < 3:\n    while not *o:\n        right()\n    down()\n    n = n + 1",
-   "seq": ".o....o........o"
-  },
-  {
-   "id": "t184",
-   "ch": "master",
-   "code": "def walk(n):\n    if n > 0:\n        right()\n        if *o:\n            walk(n + 1)\n        else:\n            walk(n - 1)\n\nwalk(3)",
-   "seq": "o.o.o...oo..."
-  },
-  {
-   "id": "t185",
-   "ch": "master",
-   "code": "total = 0\nfor i in range(3):\n    for j in range(3):\n        if *o:\n            total = total + 1\n        right()\n    down()\nfor i in range(total):\n    left()",
-   "seq": "ooooooo.o"
-  },
-  {
-   "id": "t186",
-   "ch": "master",
-   "code": "def a():\n    right()\n    if *o:\n        b()\n    elif *k:\n        a()\n\ndef b():\n    down()\n    if *o:\n        a()\n    elif *k:\n        b()\n\na()",
-   "seq": "ookokkkkk."
-  },
-  {
-   "id": "t187",
-   "ch": "master",
-   "code": "size = 3\n\ndef box():\n    for i in range(size):\n        right()\n    for i in range(size):\n        down()\n\nbox()\nsize = 1\nbox()",
-   "tip": "A function can use a variable from the main program. It uses the value at the time it is called."
-  },
-  {
-   "id": "t188",
-   "ch": "master",
-   "code": "n = 2\nwhile not *k:\n    for i in range(n):\n        right()\n    down()\n    n = n + 1",
-   "seq": "......k",
-   "size": [
-    5,
-    4
-   ],
-   "start": [
-    0,
-    0
-   ]
-  },
-  {
-   "id": "t189",
-   "ch": "master",
-   "code": "def tri(n):\n    for i in range(n):\n        for j in range(i + 1):\n            right()\n        up()\n\ndef tower(n):\n    if n > 0:\n        tri(n)\n        tower(n - 1)\n\ntower(3)"
-  },
-  {
-   "id": "t190",
-   "ch": "master",
-   "code": "def go(n):\n    while n > 0:\n        if *o:\n            n = n + 1\n            up()\n        else:\n            n = n - 1\n            right()\n\ngo(4)",
-   "seq": "ooo.o..o...oo....o.."
-  },
-  {
-   "id": "t191",
-   "ch": "master",
-   "code": "def drop(n):\n    if n > 0:\n        down()\n        drop(n - 1)\n        right()\n\ndef climb(n):\n    if n > 0:\n        up()\n        climb(n - 1)\n        right()\n\ndrop(3)\nclimb(3)"
-  },
-  {
-   "id": "t192",
-   "ch": "master",
-   "code": "n = 1\nwhile n < 20:\n    right()\n    n = n + n\nfor i in range(n - 28):\n    down()"
-  },
-  {
-   "id": "t193",
-   "ch": "master",
-   "code": "def look(n):\n    if *o:\n        up()\n    elif *k:\n        down()\n    elif n > 0:\n        right()\n        look(n - 1)\n\nfor i in range(3):\n    right()\n    look(3)",
-   "seq": ".......o...k"
-  },
-  {
-   "id": "t194",
-   "ch": "master",
-   "code": "a = 0\nb = 1\nfor i in range(5):\n    for j in range(b):\n        right()\n    down()\n    c = a + b\n    a = b\n    b = c"
-  },
-  {
-   "id": "t195",
-   "ch": "master",
-   "code": "def spiral(n):\n    if n > 0:\n        for i in range(n):\n            right()\n        for i in range(n):\n            down()\n        for i in range(n - 1):\n            left()\n        for i in range(n - 1):\n            up()\n        spiral(n - 2)\n\nspiral(5)"
-  },
-  {
-   "id": "t196",
-   "ch": "master",
-   "code": "def ring(n):\n    for i in range(n):\n        right()\n        if *o:\n            down()\n\nfor i in range(3):\n    ring(5)\n    up()",
-   "seq": "ooooo",
-   "size": [
-    5,
-    4
+    10,
+    8
    ],
    "start": [
     0,
@@ -1354,29 +1659,1098 @@
    ]
   },
   {
+   "id": "t152",
+   "ch": "andor",
+   "code": "def step():\n    right()\n    if *o or *p:\n        down()\n\ncount = 0\nwhile count < 24:\n    step()\n    count = count + 1\n    if count % 4 == 0 and not *o:\n        up()",
+   "seq": ".o....o...p.p....",
+   "size": [
+    10,
+    8
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t153",
+   "ch": "andor",
+   "code": "def step():\n    right()\n    if *o or *p:\n        down()\n\ncount = 0\nwhile count < 24:\n    step()\n    count = count + 1\n    if count % 4 == 0 and not *o:\n        up()",
+   "seq": "p.......o.....po",
+   "size": [
+    10,
+    8
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t154",
+   "ch": "andor",
+   "code": "count = 0\nsteps = 0\nwhile steps < 20 and count < 3:\n    right()\n    steps = steps + 1\n    if *o or *p:\n        count = count + 1\n        down()\n    if steps % 5 == 0 and count == 0:\n        up()\nfor i in range(count):\n    up()\n    left()",
+   "seq": "...........p.o....",
+   "size": [
+    9,
+    6
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t155",
+   "ch": "andor",
+   "code": "def zig(n):\n    for i in range(n):\n        if i % 2 == 0 and not *o:\n            up()\n        elif *o or *k:\n            down()\n        right()\n\nfor i in range(3):\n    zig(6)\n    for j in range(6):\n        left()\n    down()",
+   "seq": "..oo..k.ok..ok..oo",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "t156",
+   "ch": "andor",
+   "code": "count = 0\nsteps = 0\nwhile steps < 20 and count < 4:\n    right()\n    steps = steps + 1\n    if *o or *p:\n        count = count + 1\n        down()\n    if steps % 5 == 0 and count == 0:\n        up()\nfor i in range(count):\n    up()\n    left()",
+   "seq": ".o......p.....p.....",
+   "size": [
+    9,
+    6
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t157",
+   "ch": "andor",
+   "code": "def step():\n    right()\n    if *o or *p:\n        down()\n    elif *k and x > 2:\n        up()\n\nx = 0\nfor i in range(3):\n    for j in range(6):\n        step()\n        x = x + 1\n    for j in range(6):\n        left()\n    x = 0",
+   "seq": "...opk.kp..",
+   "size": [
+    8,
+    7
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t158",
+   "ch": "andor",
+   "code": "def zig(n):\n    for i in range(n):\n        if i % 2 == 0 and not *o:\n            up()\n        elif *o or *k:\n            down()\n        right()\n\nfor i in range(4):\n    zig(5)\n    for j in range(5):\n        left()\n    down()",
+   "seq": "....k.........o",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "t159",
+   "ch": "andor",
+   "code": "def step():\n    right()\n    if *o or *p:\n        down()\n    elif *k and x > 2:\n        up()\n\nx = 0\nfor i in range(4):\n    for j in range(5):\n        step()\n        x = x + 1\n    for j in range(5):\n        left()\n    x = 0",
+   "seq": ".ok..p..p.....",
+   "size": [
+    8,
+    7
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t160",
+   "ch": "andor",
+   "code": "def step():\n    right()\n    if *o or *p:\n        down()\n    elif *k and x > 2:\n        up()\n\nx = 0\nfor i in range(5):\n    for j in range(4):\n        step()\n        x = x + 1\n    for j in range(4):\n        left()\n    x = 0",
+   "seq": ".ok..p..p....",
+   "pic": "octopus",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "t161",
+   "ch": "funcs2",
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef ladder(height):\n    for i in range(height):\n        walk(i)\n        up()\n        walk(1)\n\ndef spin(n):\n    ladder(n)\n    for i in range(n):\n        down()\n\nspin(4)\nspin(4)\nspin(3)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    8
+   ],
+   "tip": "Three functions working together. Follow each call, then come back to where it was called.",
+   "pic": "penguin"
+  },
+  {
+   "id": "t162",
+   "ch": "funcs2",
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef ladder(height):\n    for i in range(height):\n        walk(i)\n        up()\n        walk(1)\n\ndef spin(n):\n    ladder(n)\n    for i in range(n):\n        down()\n\nspin(5)\nspin(3)\nspin(3)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "t163",
+   "ch": "funcs2",
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef ladder(height):\n    for i in range(height):\n        walk(i)\n        up()\n        walk(1)\n\ndef spin(n):\n    ladder(n)\n    for i in range(n):\n        down()\n\nspin(5)\nspin(4)\nspin(2)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "t164",
+   "ch": "funcs2",
+   "code": "def row(width):\n    for i in range(width):\n        right()\n\ndef back(width):\n    for i in range(width):\n        left()\n\ndef block(width, height):\n    for i in range(height):\n        row(width)\n        down()\n        back(width - 1)\n\nblock(4, 3)\nblock(3, 4)\nblock(3, 2)",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t165",
+   "ch": "funcs2",
+   "code": "def walk(steps):\n    for i in range(steps):\n        right()\n\ndef ladder(height):\n    for i in range(height):\n        walk(i)\n        up()\n        walk(1)\n\ndef spin(n):\n    ladder(n)\n    for i in range(n):\n        down()\n\nspin(5)\nspin(4)\nspin(3)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "t166",
+   "ch": "funcs2",
+   "code": "def row(width):\n    for i in range(width):\n        right()\n\ndef back(width):\n    for i in range(width):\n        left()\n\ndef block(width, height):\n    for i in range(height):\n        row(width)\n        down()\n        back(width - 1)\n\nblock(5, 3)\nblock(3, 5)\nblock(2, 2)",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t167",
+   "ch": "funcs2",
+   "code": "def row(width):\n    for i in range(width):\n        right()\n\ndef back(width):\n    for i in range(width):\n        left()\n\ndef block(width, height):\n    for i in range(height):\n        row(width)\n        down()\n        back(width - 1)\n\nblock(5, 3)\nblock(3, 5)\nblock(3, 2)",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t168",
+   "ch": "funcs2",
+   "code": "def go_right(n):\n    if n > 0:\n        right()\n        go_down(n - 1)\n\ndef go_down(n):\n    if n > 0:\n        down()\n        go_right(n - 1)\n\nfor i in range(4):\n    go_right(7)\n    for j in range(7 // 2):\n        up()",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "tip": "Recursion again, but now with other functions and two numbers."
+  },
+  {
+   "id": "t169",
+   "ch": "funcs2",
+   "code": "def look(depth):\n    if *o:\n        up()\n    elif *k:\n        down()\n    elif depth > 0:\n        right()\n        look(depth - 1)\n\ndef patrol(laps):\n    for i in range(laps):\n        right()\n        look(2)\n\npatrol(6)\nfor i in range(2):\n    left()\npatrol(6 - 2)",
+   "seq": ".k.......o.k.o",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "t170",
+   "ch": "funcs2",
+   "code": "def climb(n):\n    if n > 0:\n        up()\n        right()\n        climb(n - 1)\n        down()\n\ndef hills(count, size):\n    for i in range(count):\n        climb(size)\n        right()\n\nhills(3, 3)\nhills(2, 1)\nhills(1, 3 + 1)",
+   "size": [
+    14,
+    9
+   ],
+   "start": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "t171",
+   "ch": "funcs2",
+   "code": "def go_right(n):\n    if n > 0:\n        right()\n        go_down(n - 1)\n\ndef go_down(n):\n    if n > 0:\n        down()\n        go_right(n - 1)\n\nfor i in range(6):\n    go_right(5)\n    for j in range(5 // 2):\n        up()",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t172",
+   "ch": "funcs2",
+   "code": "def look(depth):\n    if *o:\n        up()\n    elif *k:\n        down()\n    elif depth > 0:\n        right()\n        look(depth - 1)\n\ndef patrol(laps):\n    for i in range(laps):\n        right()\n        look(3)\n\npatrol(5)\nfor i in range(3):\n    left()\npatrol(5 - 2)",
+   "seq": "..k.k.......k..k..k....o",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "t173",
+   "ch": "funcs2",
+   "code": "def count_down(n):\n    while n > 0:\n        right()\n        n = n - 1\n    down()\n\ndef triangle(size):\n    for i in range(size):\n        count_down(size - i)\n        for j in range(size - i - 1):\n            left()\n\ntriangle(5)\ntriangle(4)\ntriangle(3)",
+   "size": [
+    8,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t174",
+   "ch": "funcs2",
+   "code": "def add(a, b):\n    return a + b\n\ndef walk(steps):\n    for i in range(steps):\n        right()\n\ndef back(steps):\n    for i in range(steps):\n        left()\n\nx = 1\nfor i in range(8):\n    walk(x)\n    down()\n    back(x - 1)\n    x = add(x, i % 3)",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "tip": "return sends a number back to where the function was called, like double(3) giving 6."
+  },
+  {
+   "id": "t175",
+   "ch": "funcs2",
+   "code": "def f(n):\n    if n > 1:\n        f(n - 1)\n        f(n - 2)\n    elif n == 1:\n        right()\n    else:\n        down()\n\nf(7)\nup()\nf(4)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t176",
+   "ch": "funcs2",
+   "code": "def add(a, b):\n    return a + b\n\ndef walk(steps):\n    for i in range(steps):\n        right()\n\ndef back(steps):\n    for i in range(steps):\n        left()\n\nx = 1\nfor i in range(10):\n    walk(x)\n    down()\n    back(x - 1)\n    x = add(x, i % 2)",
+   "size": [
+    9,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t177",
+   "ch": "funcs2",
+   "code": "def bigger(a, b):\n    if a > b:\n        return a\n    return b\n\nx = 8\ny = 2\nfor i in range(6):\n    for j in range(bigger(x, y)):\n        right()\n    down()\n    for j in range(bigger(x, y) - 1):\n        left()\n    x = x - 1\n    y = y + 1",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t178",
+   "ch": "funcs2",
+   "code": "def bigger(a, b):\n    if a > b:\n        return a\n    return b\n\nx = 7\ny = 1\nfor i in range(7):\n    for j in range(bigger(x, y)):\n        right()\n    down()\n    for j in range(bigger(x, y) - 1):\n        left()\n    x = x - 1\n    y = y + 1",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t179",
+   "ch": "funcs2",
+   "code": "def bigger(a, b):\n    if a > b:\n        return a\n    return b\n\nx = 6\ny = 2\nfor i in range(7):\n    for j in range(bigger(x, y)):\n        right()\n    down()\n    for j in range(bigger(x, y) - 1):\n        left()\n    x = x - 1\n    y = y + 1",
+   "size": [
+    9,
+    7
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t180",
+   "ch": "funcs2",
+   "code": "def f(n):\n    if n > 1:\n        f(n - 1)\n        f(n - 2)\n    elif n == 1:\n        right()\n    else:\n        down()\n\nf(7)\nup()\nf(5)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    1
+   ],
+   "pic": "sailboat"
+  },
+  {
+   "id": "t181",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef spiral(size, direction):\n    if size > 0:\n        line(size, direction)\n        spiral(size - 1, (direction + 1) % 4)\n\nspiral(6, 0)",
+   "tip": "move(direction) uses a number for each way: 0 right, 1 down, 2 left, 3 up. (direction + 1) % 4 turns clockwise.",
+   "pic": "rainbow",
+   "size": [
+    13,
+    7
+   ],
+   "start": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "t182",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef spiral(size, direction):\n    if size > 0:\n        line(size, direction)\n        spiral(size - 1, (direction + 1) % 4)\n\nspiral(6, 1)",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t183",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef square(size):\n    for d in range(4):\n        line(size, d)\n\nfor i in range(2):\n    square(4 - i)\n    move(0)\n    move(1)",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t184",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef spiral(size, direction):\n    if size > 0:\n        line(size, direction)\n        spiral(size - 1, (direction + 1) % 4)\n\nspiral(7, 0)",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t185",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef spiral(size, direction):\n    if size > 0:\n        line(size, direction)\n        spiral(size - 1, (direction + 1) % 4)\n\nspiral(7, 1)",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t186",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef square(size):\n    for d in range(4):\n        line(size, d)\n\nfor i in range(2):\n    square(5 - i)\n    move(0)\n    move(1)",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t187",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef square(size):\n    for d in range(4):\n        line(size, d)\n\nfor i in range(3):\n    square(4 - i)\n    move(0)\n    move(1)",
+   "size": [
+    10,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t188",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef spiral(size, direction):\n    if size > 0:\n        line(size, direction)\n        spiral(size - 1, (direction + 1) % 4)\n\nspiral(8, 0)",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t189",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef line(length, direction):\n    for i in range(length):\n        move(direction)\n\ndef spiral(size, direction):\n    if size > 0:\n        line(size, direction)\n        spiral(size - 1, (direction + 1) % 4)\n\nspiral(8, 1)",
+   "size": [
+    11,
+    9
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t190",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef pattern(n, direction):\n    if n > 0:\n        pattern(n - 1, direction)\n        move(direction)\n        pattern(n - 1, (direction + 1) % 2)\n\npattern(5, 0)",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t191",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef walk(steps, direction):\n    while steps > 0:\n        if *k:\n            direction = (direction + 1) % 4\n        move(direction)\n        steps = steps - 1\n    return direction\n\nd = 0\nfor i in range(6):\n    d = walk(5, d)\n    d = (d + 1) % 4",
+   "seq": ".k.......k.k.k........k.",
+   "size": [
+    10,
+    8
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t192",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef walk(steps, direction):\n    while steps > 0:\n        if *k:\n            direction = (direction + 1) % 4\n        move(direction)\n        steps = steps - 1\n    return direction\n\nd = 0\nfor i in range(6):\n    d = walk(5, d)\n    d = (d + 1) % 4",
+   "seq": ".k...kk....k...k.",
+   "size": [
+    10,
+    8
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t193",
+   "ch": "master",
+   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n)\n\ndef b(n):\n    if *o:\n        up()\n        a(n - 1)\n    elif *k:\n        a(n - 2)\n    else:\n        down()\n        a(n - 1)\n\nfor i in range(3):\n    a(7)\n    left()",
+   "seq": ".......oo..k..",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "t194",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef walk(steps, direction):\n    while steps > 0:\n        if *k:\n            direction = (direction + 1) % 4\n        move(direction)\n        steps = steps - 1\n    return direction\n\nd = 0\nfor i in range(6):\n    d = walk(5, d)\n    d = (d + 1) % 4",
+   "seq": "..k.k.......k..k..k....",
+   "size": [
+    10,
+    8
+   ],
+   "start": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "t195",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef fill(width, height):\n    for row in range(height):\n        for col in range(width - 1):\n            move((row % 2) * 2)\n        move(1)\n\ndef frame(size):\n    for d in range(4):\n        for i in range(size - 1):\n            move(d)\n\nfill(6, 4)\nframe(4)",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t196",
+   "ch": "master",
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef fill(width, height):\n    for row in range(height):\n        for col in range(width - 1):\n            move((row % 2) * 2)\n        move(1)\n\ndef frame(size):\n    for d in range(4):\n        for i in range(size - 1):\n            move(d)\n\nfill(7, 4)\nframe(4)",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
    "id": "t197",
    "ch": "master",
-   "code": "def hunt():\n    steps = 0\n    while not *o:\n        right()\n        steps = steps + 1\n    for i in range(steps):\n        down()\n\nhunt()\nleft()\nhunt()",
-   "seq": "...o....o"
+   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n)\n\ndef b(n):\n    if *o:\n        up()\n        a(n - 1)\n    elif *k:\n        a(n - 2)\n    else:\n        down()\n        a(n - 1)\n\nfor i in range(3):\n    a(8)\n    left()",
+   "seq": "......k...o.....o..",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t198",
    "ch": "master",
-   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n)\n\ndef b(n):\n    if *o:\n        up()\n        a(n - 1)\n    else:\n        down()\n        a(n - 1)\n\na(7)",
-   "seq": ".o.o..."
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef fill(width, height):\n    for row in range(height):\n        for col in range(width - 1):\n            move((row % 2) * 2)\n        move(1)\n\ndef frame(size):\n    for d in range(4):\n        for i in range(size - 1):\n            move(d)\n\nfill(6, 4)\nframe(5)",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ]
   },
   {
    "id": "t199",
    "ch": "master",
-   "code": "n = 4\nwhile n > 0:\n    for i in range(n):\n        if *o:\n            up()\n        else:\n            right()\n    down()\n    n = n - 1\n    if *k:\n        n = 0",
-   "seq": "......o..k"
+   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n)\n\ndef b(n):\n    if *o:\n        up()\n        a(n - 1)\n    elif *k:\n        a(n - 2)\n    else:\n        down()\n        a(n - 1)\n\nfor i in range(3):\n    a(8)\n    left()",
+   "seq": ".......oo..k..o........",
+   "size": [
+    12,
+    9
+   ],
+   "start": [
+    0,
+    4
+   ]
   },
   {
    "id": "t200",
    "ch": "master",
-   "code": "def path(n):\n    if n > 0:\n        while not *o and n > 2:\n            right()\n            n = n - 1\n        down()\n        path(n - 1)\n        right()\n\npath(5)",
-   "seq": "ooo..",
-   "tip": "The last level. Trace every call and every number. Good luck!"
+   "code": "def move(direction):\n    if direction == 0:\n        right()\n    elif direction == 1:\n        down()\n    elif direction == 2:\n        left()\n    else:\n        up()\n\ndef fill(width, height):\n    for row in range(height):\n        for col in range(width - 1):\n            move((row % 2) * 2)\n        move(1)\n\ndef frame(size):\n    for d in range(4):\n        for i in range(size - 1):\n            move(d)\n\nfill(7, 4)\nframe(5)",
+   "size": [
+    9,
+    8
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "pic": "boat"
   }
- ]
+ ],
+ "pictures": {
+  "smiley": {
+   "name": "a smiley",
+   "rows": [
+    "..yyyyy..",
+    ".yyyyyyy.",
+    "yykyyykyy",
+    "yykyyykyy",
+    "yyyyyyyyy",
+    "yryyyyyry",
+    "yyrrrrryy",
+    ".yyyyyyy.",
+    "..yyyyy.."
+   ]
+  },
+  "heart": {
+   "name": "a heart",
+   "rows": [
+    ".rr...rr.",
+    "rrrr.rrrr",
+    "rrrrrrrrr",
+    "rrrrrrrrr",
+    ".rrrrrrr.",
+    "..rrrrr..",
+    "...rrr...",
+    "....r...."
+   ]
+  },
+  "duck": {
+   "name": "a duck",
+   "rows": [
+    "...yyy.....",
+    "..yyyyy....",
+    ".oykyyy....",
+    "oooyyyy....",
+    "..yyyyyyyy.",
+    "..yyyyyyyyy",
+    "..yyyyyyyy.",
+    "...yyyyyy..",
+    "bbbbbbbbbbb"
+   ]
+  },
+  "cat": {
+   "name": "a cat",
+   "rows": [
+    "o.......o",
+    "oo.....oo",
+    "ooooooooo",
+    "ogkooogko",
+    "ooooooooo",
+    "oooopoooo",
+    ".oowwwoo.",
+    "..ooooo.."
+   ]
+  },
+  "rocket": {
+   "name": "a rocket",
+   "rows": [
+    "....r....",
+    "...www...",
+    "...wbw...",
+    "...www...",
+    "...www...",
+    "..rwwwr..",
+    ".rrwwwrr.",
+    "...ooo...",
+    "....y...."
+   ]
+  },
+  "fish": {
+   "name": "a fish",
+   "rows": [
+    "....bbb....",
+    "..bbbbbbb.b",
+    ".bkbbbbbbbb",
+    "bbbbbbbbbb.",
+    ".bbbbbbbbbb",
+    "..bbbbbbb.b",
+    "....bbb...."
+   ]
+  },
+  "house": {
+   "name": "a house",
+   "rows": [
+    "....r....",
+    "...rrr...",
+    "..rrrrr..",
+    ".rrrrrrr.",
+    "rrrrrrrrr",
+    ".nnnnnnn.",
+    ".ncnnncn.",
+    ".nnnknnn.",
+    ".nnnknnn."
+   ]
+  },
+  "tree": {
+   "name": "a tree",
+   "rows": [
+    "....g....",
+    "...ggg...",
+    "..ggggg..",
+    ".ggrgggg.",
+    "..ggggg..",
+    ".gggggrg.",
+    "ggggggggg",
+    "....n....",
+    "....n...."
+   ]
+  },
+  "sun": {
+   "name": "the sun",
+   "rows": [
+    "y...y...y",
+    ".y.....y.",
+    "...yyy...",
+    "..yyyyy..",
+    "yyyyyyyyy",
+    "..yyyyy..",
+    "...yyy...",
+    ".y.....y.",
+    "y...y...y"
+   ]
+  },
+  "rainbow": {
+   "name": "a rainbow",
+   "rows": [
+    "....rrrrr....",
+    "..rrooooorr..",
+    ".rooyyyyyoor.",
+    ".roygggggyor.",
+    "royg.....gyor",
+    "roy.......yor",
+    "ro.........or"
+   ]
+  },
+  "alien": {
+   "name": "an alien",
+   "rows": [
+    "..l...l..",
+    "...lll...",
+    ".lllllll.",
+    "llkklkkll",
+    "lllllllll",
+    ".lllllll.",
+    ".l.l.l.l.",
+    "l.......l"
+   ]
+  },
+  "apple": {
+   "name": "an apple",
+   "rows": [
+    "....n....",
+    "....ng...",
+    ".rrr.rrr.",
+    "rrrrrrrrr",
+    "rrwrrrrrr",
+    "rrrrrrrrr",
+    "rrrrrrrrr",
+    ".rrrrrrr.",
+    "..rr.rr.."
+   ]
+  },
+  "star": {
+   "name": "a star",
+   "rows": [
+    "....y....",
+    "....y....",
+    "...yyy...",
+    "yyyyyyyyy",
+    ".yyyyyyy.",
+    "..yyyyy..",
+    "..yyyyy..",
+    ".yy...yy.",
+    "yy.....yy"
+   ]
+  },
+  "icecream": {
+   "name": "an ice cream",
+   "rows": [
+    "...r...",
+    "..ppp..",
+    ".ppppp.",
+    "ppppppp",
+    "ooooooo",
+    ".ooooo.",
+    "..ooo..",
+    "..ooo..",
+    "...o..."
+   ]
+  },
+  "crown": {
+   "name": "a crown",
+   "rows": [
+    "y...y...y",
+    "yy.yyy.yy",
+    "yyyyyyyyy",
+    "yryybyyry",
+    "yyyyyyyyy",
+    "yyyyyyyyy"
+   ]
+  },
+  "frog": {
+   "name": "a frog",
+   "rows": [
+    ".www...www.",
+    ".wkw...wkw.",
+    ".ggggggggg.",
+    "ggggggggggg",
+    "gglllllllgg",
+    "ggrrrrrrrgg",
+    ".ggggggggg.",
+    ".g.g...g.g."
+   ]
+  },
+  "octopus": {
+   "name": "an octopus",
+   "rows": [
+    "...uuuuu...",
+    "..uuuuuuu..",
+    ".uuuuuuuuu.",
+    ".uwkuuuwku.",
+    ".uuuuuuuuu.",
+    "..uuuuuuu..",
+    ".u.u.u.u.u.",
+    "u..u.u.u..u",
+    "..u..u..u.."
+   ]
+  },
+  "flower": {
+   "name": "a flower",
+   "rows": [
+    "..p...p..",
+    ".ppp.ppp.",
+    "..pyyyp..",
+    ".ppyyypp.",
+    "..ppppp..",
+    "....g....",
+    ".gg.g....",
+    "..ggg.gg.",
+    "....ggg.."
+   ]
+  },
+  "penguin": {
+   "name": "a penguin",
+   "rows": [
+    "...kkk...",
+    "..kwkwk..",
+    "..kkokk..",
+    ".kkwwwkk.",
+    ".kwwwwwk.",
+    ".kwwwwwk.",
+    ".kwwwwwk.",
+    "..kwwwk..",
+    "..oo.oo.."
+   ]
+  },
+  "sailboat": {
+   "name": "a sailboat",
+   "rows": [
+    ".....r.....",
+    ".....ww....",
+    ".....www...",
+    ".....wwww..",
+    "....nwwwww.",
+    ".....n.....",
+    ".nnnnnnnnn.",
+    "..nnnnnnn..",
+    "ccccccccccc"
+   ]
+  },
+  "cactus": {
+   "name": "a cactus",
+   "rows": [
+    "....g....",
+    "...ggg...",
+    ".g.ggg...",
+    ".g.ggg.g.",
+    ".ggggg.g.",
+    "...ggggg.",
+    "...ggg...",
+    "...ggg...",
+    ".nnnnnnn."
+   ]
+  },
+  "robot": {
+   "name": "a robot",
+   "rows": [
+    "....r....",
+    "....s....",
+    ".sssssss.",
+    ".sbsssbs.",
+    ".sssssss.",
+    ".srrrrrs.",
+    ".sssssss.",
+    "..s...s..",
+    ".ss...ss."
+   ]
+  },
+  "cupcake": {
+   "name": "a cupcake",
+   "rows": [
+    "....r....",
+    "..ppppp..",
+    ".ppwpppp.",
+    "ppppppwpp",
+    ".nnnnnnn.",
+    ".nonnonn.",
+    "..nnnnn..",
+    "..nnnnn.."
+   ]
+  },
+  "caterpillar": {
+   "name": "a caterpillar",
+   "rows": [
+    ".......k.k",
+    ".lglglggg.",
+    "lglglglgkg",
+    ".k.k.k.k.."
+   ]
+  },
+  "bus": {
+   "name": "a bus",
+   "rows": [
+    ".bbbbbbbbbb.",
+    "bbccbccbccbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "..kk....kk.."
+   ]
+  },
+  "car": {
+   "name": "a car",
+   "rows": [
+    "..rrrr..",
+    ".rccrcr.",
+    "rrrrrrrr",
+    "rrrrrrrr",
+    ".kk..kk."
+   ]
+  },
+  "boat": {
+   "name": "a boat",
+   "rows": [
+    "...r...",
+    "...ww..",
+    "...www.",
+    "nnnnnnn",
+    ".nnnnn."
+   ]
+  },
+  "bee": {
+   "name": "a bee",
+   "rows": [
+    "..c.c..",
+    "...k...",
+    ".ykyky.",
+    "ykykyky",
+    ".ykyky.",
+    "..k.k.."
+   ]
+  },
+  "butterfly": {
+   "name": "a butterfly",
+   "rows": [
+    "uu.......uu",
+    "uuu.....uuu",
+    "uupu.k.upuu",
+    "uuuu.k.uuuu",
+    ".uuu.k.uuu.",
+    "..uu.k.uu..",
+    ".uuu.k.uuu.",
+    "uupu...upuu",
+    ".uu.....uu."
+   ]
+  },
+  "castle": {
+   "name": "a castle",
+   "rows": [
+    "s.s.....s.s",
+    "sss.....sss",
+    "sss.s.s.sss",
+    "sssssssssss",
+    "ssbssssbsss",
+    "sssssssssss",
+    "sssssnsssss",
+    "ssssnnnssss",
+    "ssssnnnssss"
+   ]
+  },
+  "train": {
+   "name": "a train",
+   "rows": [
+    "..........kk..",
+    ".rrrrr....kk..",
+    ".rwwwr.bbbbbbb",
+    ".rwwwr.byybyyb",
+    "rrrrrrrbbbbbbb",
+    "rrrrrrrbbbbbbb",
+    ".kk..kk..kk.kk"
+   ]
+  },
+  "whale": {
+   "name": "a whale",
+   "rows": [
+    ".....c.c......",
+    "......c.......",
+    "...bbbbbbbb...",
+    "..bbbbbbbbbb.b",
+    ".bbkbbbbbbbbbb",
+    ".bbbbbbbbbbbbb",
+    "..bwwwwwwwbbb.",
+    "...bbbbbbbb...",
+    "cccccccccccccc"
+   ]
+  }
+ },
+ "palette": {
+  "y": "#f5c400",
+  "o": "#ef7d22",
+  "r": "#e23b3b",
+  "p": "#f28ab2",
+  "k": "#2b2338",
+  "w": "#ffffff",
+  "b": "#3f8fe0",
+  "c": "#8fd3f5",
+  "g": "#3bb54a",
+  "l": "#9be36b",
+  "n": "#8a5a2b",
+  "u": "#8a4fd8",
+  "s": "#a3a9b3"
+ }
 }
