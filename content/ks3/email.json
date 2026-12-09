@@ -1,0 +1,249 @@
+{
+ "setup": "Sending email with Gmail. Use your school account. Be polite, and never share passwords by email.",
+ "help": [
+  [
+   "I can't log in",
+   "Check you are using your school email address. Ask your teacher if you've forgotten the password."
+  ],
+  [
+   "My email didn't send",
+   "Look in Drafts on the left. Check the To address is spelled right, then press Send."
+  ],
+  [
+   "I sent it to the wrong person",
+   "Gmail shows Undo for a few seconds after you press Send. Click it quickly."
+  ],
+  [
+   "Where are my sent emails?",
+   "Click Sent on the left."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Open and read emails",
+   "aim": "Find your inbox and read a message.",
+   "steps": [
+    {
+     "h": "Open Gmail",
+     "do": "Go to gmail.com in your web browser.",
+     "t": "Sign in with your school account if it asks.",
+     "stuck": []
+    },
+    {
+     "h": "Find the inbox",
+     "do": "Inbox is on the left. New emails are in bold.",
+     "t": "Bold means you haven't read it yet.",
+     "stuck": []
+    },
+    {
+     "h": "Open an email",
+     "do": "Click on an email to read it.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Go back",
+     "do": "Click the back arrow above the email.",
+     "t": "You are back in the inbox.",
+     "stuck": []
+    }
+   ],
+   "done": "You can read your emails."
+  },
+  {
+   "title": "Send an email",
+   "aim": "Write and send a new email.",
+   "steps": [
+    {
+     "h": "Click Compose",
+     "do": "Click Compose at the top left.",
+     "t": "A New message box opens at the bottom right.",
+     "look": "compose",
+     "stuck": []
+    },
+    {
+     "h": "Who to",
+     "do": "In To, type the email address.",
+     "t": "Start typing a name: Gmail may suggest it. Click the right one.",
+     "stuck": [
+      [
+       "It's red",
+       "The address is wrong. Click it and check the spelling."
+      ]
+     ]
+    },
+    {
+     "h": "Subject",
+     "do": "Click Subject. Type what the email is about.",
+     "t": "Keep it short, like Homework question.",
+     "stuck": []
+    },
+    {
+     "h": "Write the message",
+     "do": "Click the big space and type.",
+     "t": "Start with Hi or Dear. End with your name.",
+     "stuck": []
+    },
+    {
+     "h": "Send",
+     "do": "Click the blue Send button.",
+     "t": "Shortcut: Ctrl and Enter.",
+     "keys": [
+      "Ctrl",
+      "Enter"
+     ],
+     "kb": [
+      "ctrl",
+      "enter"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You sent an email."
+  },
+  {
+   "title": "Reply and forward",
+   "aim": "Answer an email, or pass it on.",
+   "steps": [
+    {
+     "h": "Open the email",
+     "do": "Click the email you want to answer.",
+     "stuck": []
+    },
+    {
+     "h": "Reply",
+     "do": "Scroll to the bottom. Click Reply.",
+     "t": "Only the person who sent it gets your reply.",
+     "stuck": []
+    },
+    {
+     "h": "Reply all",
+     "do": "Reply all sends to everyone on the email.",
+     "t": "Be careful. Only use it when everyone needs to see it.",
+     "stuck": []
+    },
+    {
+     "h": "Forward",
+     "do": "Click Forward. Type a new address in To.",
+     "t": "Forward sends the email on to someone new.",
+     "stuck": []
+    },
+    {
+     "h": "Send",
+     "do": "Type your message and click Send.",
+     "stuck": []
+    }
+   ],
+   "done": "You can reply and forward."
+  },
+  {
+   "title": "Attach a file",
+   "aim": "Send your work with an email.",
+   "steps": [
+    {
+     "h": "Start an email",
+     "do": "Click Compose. Fill in To and Subject.",
+     "stuck": []
+    },
+    {
+     "h": "Click the paperclip",
+     "do": "At the bottom of the message box, click the paperclip.",
+     "t": "Paperclip means attach.",
+     "look": "compose",
+     "stuck": []
+    },
+    {
+     "h": "Pick the file",
+     "do": "Find your file. Click it, then click Open.",
+     "t": "Look in Documents or your Computing folder.",
+     "stuck": [
+      [
+       "I can't find my file",
+       "Type its name in the search box at the top right of the window."
+      ]
+     ]
+    },
+    {
+     "h": "Wait for it",
+     "do": "Wait until the file name shows at the bottom of the email.",
+     "t": "Big files take longer.",
+     "stuck": []
+    },
+    {
+     "h": "Send",
+     "do": "Write a short message and click Send.",
+     "t": "Say what the file is, like: Here is my poster.",
+     "stuck": []
+    }
+   ],
+   "done": "You sent a file."
+  },
+  {
+   "title": "Write a polite email",
+   "aim": "Write an email to a teacher the right way.",
+   "steps": [
+    {
+     "h": "Clear subject",
+     "do": "Subject: say what it's about.",
+     "t": "Good: Year 8 homework question. Bad: hi.",
+     "stuck": []
+    },
+    {
+     "h": "Greeting",
+     "do": "Start with Dear or Hi, then their name.",
+     "t": "Dear Mr Smith,",
+     "stuck": []
+    },
+    {
+     "h": "Short message",
+     "do": "Say what you need in one or two sentences.",
+     "t": "I don't understand question 3. Can you help?",
+     "stuck": []
+    },
+    {
+     "h": "Sign off",
+     "do": "End with Thank you, and your full name and class.",
+     "t": "Thank you, Sam Jones, 8B.",
+     "stuck": []
+    },
+    {
+     "h": "Check before you send",
+     "do": "Read it once. Is it polite? Is it to the right person?",
+     "t": "You can't take an email back after a few seconds.",
+     "stuck": []
+    }
+   ],
+   "done": "You wrote a polite email."
+  },
+  {
+   "title": "Spot a fake email",
+   "aim": "Stay safe from phishing.",
+   "ext": true,
+   "steps": [
+    {
+     "h": "Check the sender",
+     "do": "Point at the sender's name to see the real address.",
+     "t": "Odd addresses, like support@g00gle-help.net, are fake.",
+     "stuck": []
+    },
+    {
+     "h": "Is it rushing you?",
+     "do": "'Act now!' or 'Your account will close!' are warning signs.",
+     "stuck": []
+    },
+    {
+     "h": "Don't click links",
+     "do": "If unsure, don't click. Go to the real website yourself.",
+     "stuck": []
+    },
+    {
+     "h": "Report it",
+     "do": "Click the three dots at the top right of the email. Click Report phishing.",
+     "t": "Or tell your teacher.",
+     "stuck": []
+    }
+   ],
+   "done": "You can spot and report fake emails."
+  }
+ ]
+}

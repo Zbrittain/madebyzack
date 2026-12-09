@@ -1,0 +1,380 @@
+{
+ "setup": "Using a Windows computer: windows, files and folders. Do these first: they help with every other lesson.",
+ "help": [
+  [
+   "A window has disappeared",
+   "Look at the taskbar along the bottom. Click its icon to bring it back."
+  ],
+  [
+   "Everything is frozen",
+   "Wait 10 seconds. Still frozen? Press Ctrl + Alt + Delete and ask your teacher."
+  ],
+  [
+   "I saved but can't find my work",
+   "Open File, Open recent in the program. Or search for its name in File Explorer."
+  ],
+  [
+   "The screen went black",
+   "Move the mouse or press a key. It may have gone to sleep."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Open, hide and close",
+   "aim": "Use the three buttons at the top of every window.",
+   "steps": [
+    {
+     "h": "Find the three buttons",
+     "do": "Look at the top right of any window.",
+     "t": "Every window has them.",
+     "look": "winbtns",
+     "stuck": []
+    },
+    {
+     "h": "Minimise",
+     "do": "Click the line button.",
+     "t": "The window hides in the taskbar at the bottom. It's still open.",
+     "mouse": "left",
+     "stuck": [
+      [
+       "Where did it go?",
+       "Look at the taskbar at the bottom of the screen. Click its icon."
+      ]
+     ]
+    },
+    {
+     "h": "Bring it back",
+     "do": "Click the program's icon on the taskbar.",
+     "t": "The window comes back.",
+     "stuck": []
+    },
+    {
+     "h": "Maximise",
+     "do": "Click the square button.",
+     "t": "The window fills the screen. Click it again to make it smaller.",
+     "stuck": []
+    },
+    {
+     "h": "Close",
+     "do": "Click the X.",
+     "t": "The program closes. Save first!",
+     "stuck": [
+      [
+       "It asks 'Do you want to save?'",
+       "Click Save if you want to keep your work."
+      ]
+     ]
+    },
+    {
+     "h": "Shortcut: close",
+     "do": "Press Alt and F4.",
+     "t": "Closes the window you are using.",
+     "keys": [
+      "Alt",
+      "F4"
+     ],
+     "kb": [
+      "alt"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can hide, grow and close windows."
+  },
+  {
+   "title": "Move and resize windows",
+   "aim": "Drag windows where you want them.",
+   "steps": [
+    {
+     "h": "Grab the title bar",
+     "do": "Point at the top bar of a window, where its name is.",
+     "t": "This is the title bar.",
+     "look": "titlebar",
+     "stuck": []
+    },
+    {
+     "h": "Drag it",
+     "do": "Hold the left mouse button down. Move the mouse. Let go.",
+     "t": "The window moves with the mouse.",
+     "mouse": "left",
+     "stuck": [
+      [
+       "It went full screen",
+       "You dragged it to the top. Drag it down a bit."
+      ]
+     ]
+    },
+    {
+     "h": "Find the edge",
+     "do": "Point at the edge of the window, or the bottom right corner.",
+     "t": "The pointer turns into a double arrow.",
+     "stuck": []
+    },
+    {
+     "h": "Resize",
+     "do": "Hold the left button down and drag the edge.",
+     "t": "The window gets bigger or smaller.",
+     "stuck": [
+      [
+       "The pointer doesn't change",
+       "Move very slowly over the edge. It's very thin. Maximised windows can't be resized: click the square button first."
+      ]
+     ]
+    },
+    {
+     "h": "Double-click the title bar",
+     "do": "Double-click the title bar.",
+     "t": "It switches between full screen and smaller.",
+     "stuck": []
+    }
+   ],
+   "done": "You can move windows and change their size."
+  },
+  {
+   "title": "Two windows side by side",
+   "aim": "See two things at once, like instructions and your work.",
+   "steps": [
+    {
+     "h": "Open two programs",
+     "do": "For example, this page and Notepad.",
+     "stuck": []
+    },
+    {
+     "h": "Snap left",
+     "do": "Drag a window's title bar to the left edge of the screen. Let go.",
+     "t": "It fills the left half.",
+     "look": "snap",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Pick the other one",
+     "do": "Windows shows your other windows on the right. Click one.",
+     "t": "It fills the right half.",
+     "stuck": [
+      [
+       "Nothing showed up",
+       "Drag the other window to the right edge instead."
+      ]
+     ]
+    },
+    {
+     "h": "Shortcut",
+     "do": "Click a window. Hold the Windows key and press the left or right arrow.",
+     "t": "Same result, no dragging.",
+     "keys": [
+      "Win",
+      "Left arrow"
+     ],
+     "kb": [
+      "win",
+      "left"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Switch between windows",
+     "do": "Hold Alt and press Tab.",
+     "t": "Keep holding Alt and tap Tab to choose.",
+     "keys": [
+      "Alt",
+      "Tab"
+     ],
+     "kb": [
+      "alt",
+      "tab"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can see two windows at once."
+  },
+  {
+   "title": "Files and folders",
+   "aim": "Open File Explorer and make a folder.",
+   "steps": [
+    {
+     "h": "Open File Explorer",
+     "do": "Hold the Windows key and press E.",
+     "t": "Or click the yellow folder icon on the taskbar.",
+     "keys": [
+      "Win",
+      "E"
+     ],
+     "kb": [
+      "win",
+      "e"
+     ],
+     "look": "explorer",
+     "stuck": []
+    },
+    {
+     "h": "Open Documents",
+     "do": "Click Documents on the left.",
+     "t": "Your school may use OneDrive or a drive like H: instead. Ask your teacher.",
+     "stuck": [
+      [
+       "I can't see Documents",
+       "Scroll down the list on the left. Or click This PC first."
+      ]
+     ]
+    },
+    {
+     "h": "Make a new folder",
+     "do": "Right-click an empty space. Click New, then Folder.",
+     "t": "In Windows 11: New at the top left, then Folder.",
+     "mouse": "right",
+     "stuck": []
+    },
+    {
+     "h": "Name it",
+     "do": "Type Computing and press Enter.",
+     "t": "Give folders clear names.",
+     "stuck": [
+      [
+       "It's called New folder",
+       "Right-click it, click Rename (or press F2), type the name, press Enter."
+      ]
+     ]
+    },
+    {
+     "h": "Open it",
+     "do": "Double-click the folder.",
+     "t": "It's empty for now. Save your work here.",
+     "stuck": []
+    },
+    {
+     "h": "Go back",
+     "do": "Click the back arrow at the top left.",
+     "t": "Or press Alt and the left arrow.",
+     "stuck": []
+    }
+   ],
+   "done": "You made a folder for your work."
+  },
+  {
+   "title": "Move, rename and find files",
+   "aim": "Keep your files tidy and find them again.",
+   "steps": [
+    {
+     "h": "Open Downloads",
+     "do": "In File Explorer, click Downloads on the left.",
+     "t": "Files from the internet go here.",
+     "stuck": []
+    },
+    {
+     "h": "Rename a file",
+     "do": "Click a file once. Press F2. Type a new name. Press Enter.",
+     "t": "Keep the part after the dot, like .docx.",
+     "stuck": [
+      [
+       "It asks about changing the extension",
+       "Click No and only change the part before the dot."
+      ]
+     ]
+    },
+    {
+     "h": "Move it",
+     "do": "Drag the file onto your Computing folder on the left.",
+     "t": "Let go when the folder lights up.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Search",
+     "do": "Click the search box at the top right of File Explorer. Type part of the file name.",
+     "t": "Wait a few seconds for results.",
+     "stuck": []
+    },
+    {
+     "h": "Delete a file",
+     "do": "Click a file and press Delete.",
+     "t": "It goes to the Recycle Bin. You can get it back from there.",
+     "keys": [
+      "Delete"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can keep files tidy and find them."
+  },
+  {
+   "title": "Windows shortcuts",
+   "aim": "Handy keys for Windows itself.",
+   "ext": true,
+   "steps": [
+    {
+     "h": "Show the desktop",
+     "do": "Windows key + D.",
+     "t": "Press it again to get your windows back.",
+     "keys": [
+      "Win",
+      "D"
+     ],
+     "kb": [
+      "win",
+      "d"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Lock the computer",
+     "do": "Windows key + L.",
+     "t": "Do this when you walk away.",
+     "keys": [
+      "Win",
+      "L"
+     ],
+     "kb": [
+      "win",
+      "l"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Open the Start menu",
+     "do": "Press the Windows key.",
+     "t": "Then type the name of a program and press Enter.",
+     "keys": [
+      "Win"
+     ],
+     "kb": [
+      "win"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Take a screenshot",
+     "do": "Windows key + Shift + S.",
+     "t": "Drag a box. Then Ctrl + V to paste it.",
+     "keys": [
+      "Win",
+      "Shift",
+      "S"
+     ],
+     "kb": [
+      "win",
+      "shift",
+      "s"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Emoji",
+     "do": "Windows key + full stop.",
+     "t": "An emoji panel opens.",
+     "keys": [
+      "Win",
+      "."
+     ],
+     "kb": [
+      "win",
+      "period"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You know the most useful Windows keys."
+  }
+ ]
+}

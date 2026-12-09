@@ -20,6 +20,8 @@
 //   /game/state {code}   /game/answer {code, n, choice}   /game/buy {code, n, item, to}  item roll|fix|fort|throw
 //   host: /game/next (start, or end early), /game/weather {kind: blizzard|thaw|stop|go}, /game/kick, /game/end
 import { selfQi } from "./games.mjs";
+// The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
+const GO_MS = 4000;
 
 export const RULES = { rightPoints: 10, rightEnergy: 10, roll: 10, fix: 25, fixBricks: 2, fort: [40, 80], size: [3, 5, 8],
   hit: 20, gain: 10, safeMs: 15000, blizzardMs: 30000, maxBalls: 6 };
@@ -190,7 +192,7 @@ export async function fortRoute({ path, body, code, meta, pid, isHost, games, fa
     if (meta.phase === "lobby") {
       const players = await games.players(code);
       if (!players.length) fail(409, "no_players");
-      const fields = { phase: "live", startAt: now, endsAt: now + meta.settings.minutes * 60000, weather: [], frozen: false };
+      const fields = { phase: "live", startAt: now + GO_MS, endsAt: now + GO_MS + meta.settings.minutes * 60000, weather: [], frozen: false };
       if (meta.settings.teams) {
         // Shuffle, then alternate, so friends who joined together are spread out
         const ids = players.map(pidOf).sort(() => Math.random() - 0.5), teams = {};
@@ -257,10 +259,12 @@ export function fortView(meta, players, { isHost, pid }) {
                safe: Math.max(0, mine.lastAt + RULES.safeMs - now), nextFort: RULES.fort[fortPub(pid).lv] == null ? null : RULES.fort[fortPub(pid).lv] };
     out.n = st.n;
     out.feed = w.feed.filter((f) => f.k === "thaw" || f.from === pid || f.to === pid).slice(-4).reverse().filter((f) => now - f.t < 60000).map(story);
+    // Every throw in the last few seconds, so pupils see the whole class's snowballs fly on their own field
+    out.field = w.feed.slice(-8).reverse().filter((f) => now - f.t < 8000).map(story);
   }
   if (isHost) out.feed = w.feed.slice(-5).reverse().filter((f) => now - f.t < 60000).map(story);
   if (meta.phase === "live") {
-    out.endsAt = meta.endsAt;
+    out.endsAt = meta.endsAt; out.startAt = meta.startAt;
     out.answered = w.rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = w.rows.reduce((a, r) => a + r.st.right, 0);
     if (mine) { const qi = selfQi(pid, mine.st.answered, nq), q = meta.questions[qi]; out.q = { q: q.q, a: q.a, t: q.t }; }

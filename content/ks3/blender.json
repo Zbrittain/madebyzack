@@ -87,6 +87,9 @@
        "It turns instead of sliding",
        "Hold Shift first and keep holding it."
       ]
+     ],
+     "kb": [
+      "shift"
      ]
     },
     {
@@ -152,6 +155,9 @@
        "G does nothing",
        "Move the mouse over the 3D area, then press G."
       ]
+     ],
+     "kb": [
+      "g"
      ]
     },
     {
@@ -167,6 +173,10 @@
        "I pressed X and a Delete menu came up",
        "Press Esc. You need to press G first, then X."
       ]
+     ],
+     "kb": [
+      "g",
+      "x"
      ]
     },
     {
@@ -181,6 +191,9 @@
        "It went huge",
        "Press Esc before you click, or Ctrl and Z after."
       ]
+     ],
+     "kb": [
+      "s"
      ]
     },
     {
@@ -199,6 +212,13 @@
        "It turned the wrong way",
        "Ctrl and Z to undo, then try again. Check you pressed Z for up and down."
       ]
+     ],
+     "kb": [
+      "r",
+      "z",
+      "4",
+      "5",
+      "enter"
      ]
     }
    ],
@@ -225,6 +245,10 @@
        "No menu came up",
        "Move the mouse over the 3D area first, then press Shift and A."
       ]
+     ],
+     "kb": [
+      "shift",
+      "a"
      ]
     },
     {
@@ -240,6 +264,10 @@
        "The copy is on top of the old one",
        "You clicked too soon. Press G and move it away."
       ]
+     ],
+     "kb": [
+      "shift",
+      "d"
      ]
     },
     {
@@ -333,6 +361,9 @@
        "I lost the light",
        "It's a small black dot with circles. Press Home to see everything."
       ]
+     ],
+     "kb": [
+      "g"
      ]
     },
     {
@@ -437,6 +468,10 @@
        "The cube turned into a ball",
        "That is what it does! Ctrl and Z to undo if you don't want it."
       ]
+     ],
+     "kb": [
+      "ctrl",
+      "2"
      ]
     }
    ],

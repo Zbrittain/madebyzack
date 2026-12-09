@@ -1,4 +1,4 @@
-// KS3 section: year filter, skill cards shown one step at a time, done ticks, and the HTML editor.
+// KS3 section: year filter, Stuck? boxes, Read to me, done ticks, and the step list that follows your place.
 (function () {
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -17,8 +17,26 @@
   }
   if (yb.length) {
     yb.forEach(function (b) { b.addEventListener("click", function () { showYear(b.getAttribute("data-k3yr")); }); });
-    showYear(store.get("mbz-ks3-year", ""));
+    var want = store.get("mbz-ks3-year", "");
+    // Learn pages (data-k3only) show one year at a time: use the remembered year if this topic has it, else the first
+    if (document.querySelector("[data-k3only]")) {
+      var have = Array.prototype.map.call(yb, function (b) { return b.getAttribute("data-k3yr"); });
+      if (have.indexOf(want) < 0) want = have[0];
+    }
+    showYear(want);
   }
+
+  // Worked examples: one step at a time, then the answer
+  document.querySelectorAll("[data-k3ex]").forEach(function (box) {
+    var btn = box.querySelector(".k3-exbtn"), lab = btn.querySelector("span"), steps = box.querySelectorAll("ol li"), ans = box.querySelector(".k3-exa"), n = 0;
+    btn.addEventListener("click", function () {
+      if (n < steps.length) { steps[n].hidden = false; n++; }
+      else if (ans.hidden) { ans.hidden = false; }
+      else { steps.forEach(function (li) { li.hidden = true; }); ans.hidden = true; n = 0; }
+      lab.textContent = n === 0 ? "Show the first step" : (n < steps.length ? "Show the next step" : (ans.hidden ? "Show the answer" : "Start again"));
+      box.classList.toggle("is-done", !ans.hidden);
+    });
+  });
 
   // Done ticks on the card lists
   document.querySelectorAll("[data-k3done]").forEach(function (a) {
@@ -33,73 +51,45 @@
     });
   });
 
-  // One step at a time
+  // Read to me (uses the device's own voice; hidden where there isn't one)
+  if ("speechSynthesis" in window) {
+    document.querySelectorAll("[data-k3say]").forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        var talking = b.classList.contains("on");
+        speechSynthesis.cancel();
+        document.querySelectorAll(".k3-say.on").forEach(function (x) { x.classList.remove("on"); });
+        if (talking) return;
+        var u = new SpeechSynthesisUtterance(b.getAttribute("data-k3say"));
+        u.lang = "en-GB"; u.rate = 0.9;
+        u.onend = u.onerror = function () { b.classList.remove("on"); };
+        b.classList.add("on"); speechSynthesis.speak(u);
+      });
+    });
+  }
+
+  // Card page: mark done, and light up the step you are reading in the list
   var wrap = document.querySelector("[data-k3card]");
   if (wrap) {
     var key = wrap.getAttribute("data-k3card");
-    var panels = wrap.querySelectorAll(".k3-step"), links = wrap.querySelectorAll("[data-k3go]");
-    var last = panels.length, prog = store.get("mbz-ks3-step", {});
-    wrap.classList.add("is-live");
-    var go = function (n, focus) {
-      n = Math.max(1, Math.min(last, n));
-      panels.forEach(function (p) { p.hidden = +p.getAttribute("data-step") !== n; });
-      links.forEach(function (a) {
-        var i = +a.getAttribute("data-k3go");
-        a.classList.toggle("is-on", i === n);
-        a.classList.toggle("is-done", i < n || n === last);
-        if (i === n) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
-      });
-      prog[key] = n; store.set("mbz-ks3-step", prog);
-      if (n === last) { done[key] = 1; store.set("mbz-ks3-done", done); }
-      if (focus) {
-        var h = panels[n - 1].querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-        var top = wrap.getBoundingClientRect().top + window.scrollY - 90;
-        if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
-      }
+    var mk = wrap.querySelector("[data-k3mark]");
+    var paint = function () {
+      if (!mk) return;
+      mk.classList.toggle("is-done", !!done[key]);
+      mk.querySelector("span").textContent = done[key] ? "Done! Tap to untick" : "Tick this card as done";
     };
-    links.forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); go(+a.getAttribute("data-k3go"), true); }); });
-    wrap.querySelectorAll("[data-k3-next]").forEach(function (b) { b.addEventListener("click", function () { go(+b.closest(".k3-step").getAttribute("data-step") + 1, true); }); });
-    wrap.querySelectorAll("[data-k3-prev]").forEach(function (b, i) {
-      if (i === 0) b.disabled = true;
-      b.addEventListener("click", function () { go(+b.closest(".k3-step").getAttribute("data-step") - 1, true); });
-    });
-    var saved = prog[key] || 1;
-    go(saved >= last ? 1 : saved, false);
-  }
-
-  // HTML editor: one saved page per card, shared by every step of that card
-  var startEl = document.querySelector("[data-k3start]");
-  var startCode = startEl ? startEl.getAttribute("data-k3start") : "";
-  var eds = document.querySelectorAll("[data-k3-ed]");
-  if (eds.length) {
-    var ek = "mbz-ks3-html-" + eds[0].getAttribute("data-k3-ed");
-    var code = store.get(ek, startCode);
-    var paint = function (ed) {
-      var ta = ed.querySelector("textarea"), fr = ed.querySelector("iframe");
-      if (ta.value !== code) ta.value = code;
-      fr.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;margin:12px}</style></head><body>' + code + "</body></html>";
-    };
-    eds.forEach(function (ed) {
-      var ta = ed.querySelector("textarea");
-      paint(ed);
-      ta.addEventListener("input", function () {
-        code = ta.value; store.set(ek, code);
-        clearTimeout(ed._t); ed._t = setTimeout(function () { eds.forEach(paint); }, 250);
-      });
-      ta.addEventListener("keydown", function (ev) {
-        if (ev.key === "Tab") { ev.preventDefault(); var s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); }
-      });
-      var r = ed.querySelector("[data-k3-reset]");
-      if (r) r.addEventListener("click", function () {
-        if (r.dataset.sure !== "1") { r.dataset.sure = "1"; r.textContent = "Press again to wipe your code"; return; }
-        r.dataset.sure = ""; r.textContent = "Start again"; code = startCode; store.set(ek, code); eds.forEach(paint);
-      });
-      var d = ed.querySelector("[data-k3-dl]");
-      if (d) d.addEventListener("click", function () {
-        var blob = new Blob(['<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<title>My page</title>\n</head>\n<body>\n' + code + "\n</body>\n</html>\n"], { type: "text/html" });
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "my-page.html"; document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      });
-    });
+    if (mk) mk.addEventListener("click", function () { if (done[key]) delete done[key]; else done[key] = 1; store.set("mbz-ks3-done", done); paint(); });
+    paint();
+    var links = wrap.querySelectorAll(".k3-slist a");
+    if ("IntersectionObserver" in window && links.length) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var id = en.target.id;
+          links.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#" + id); });
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+      wrap.querySelectorAll(".k3-step").forEach(function (s) { io.observe(s); });
+    }
   }
 })();

@@ -17,7 +17,10 @@
 //   /game/paint {code, used, x, y, add} where the player is now, and the squares painted since last time
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 //   /game/quake {code} host: earthquake        /game/bounce {code, pid} host: bounce one player
+//   /game/move {code, pid, x, y} host: pick a player up on the board and drop them somewhere else
 import { selfQi } from "./games.mjs";
+// The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
+const GO_MS = 4000;
 
 export const START_ENERGY = 60;  // everyone starts with this much
 export const JUMP_COST = 5;      // energy for each jump (walking costs 1 for every 20 units)
@@ -131,7 +134,7 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
     if (add.length > MAX_ADD) fail(409, "bad_move");
     const cx = x / TILE, cy = y / TILE, ox = (st.x == null ? spawnX(st.team) : st.x) / TILE, oy = st.y / TILE;
     const paint = { ...((p.pos || {}).paint || {}) };
-    const t = Math.max(0, Math.round((Date.now() - meta.startAt) / 100));
+    const t = Math.max(0, Math.round((Date.now() - meta.startAt + GO_MS) / 100));   // from the moment Start was pressed
     let count = st.painted;
     for (const k of add) {
       const i = Math.round(num(k));
@@ -160,7 +163,7 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
         await games.setPos(code, order[i].sk.slice(2), { used: 0, x: spawnX(team), y: SPAWN_Y, team, paint: {}, count: 0 });
       }
       const t = Date.now();
-      await games.updateMeta(code, { phase: "live", startAt: t, endsAt: t + meta.settings.minutes * 60000 }, "lobby", -1);
+      await games.updateMeta(code, { phase: "live", startAt: t + GO_MS, endsAt: t + GO_MS + meta.settings.minutes * 60000 }, "lobby", -1);
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
     return { ok: true };
   }
@@ -178,6 +181,16 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
     bounces[who] = (bounces[who] || 0) + 1;
     await games.updateMeta(code, { bounces });
     return { ok: true };
+  }
+  // The teacher dragged a player to a new spot (Zack, 2026-12-08). The pupil's browser jumps there when n goes up.
+  if (path === "/game/move") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const who = String(body.pid || "").slice(0, 12), x = Math.round(num(body.x)), y = Math.round(num(body.y));
+    if (!Number.isFinite(x) || !Number.isFinite(y)) fail(400, "bad_move");
+    const moves = { ...(meta.moves || {}) }, last = moves[who] || { n: 0 };
+    moves[who] = { n: last.n + 1, x: Math.max(TILE / 2, Math.min(MAP_W * TILE - TILE / 2, x)), y: Math.max(2 * TILE, Math.min((MAP_H - 3) * TILE, y)) };
+    await games.updateMeta(code, { moves });
+    return { ok: true, move: moves[who] };
   }
   if (path === "/game/kick") {
     const who = String(body.pid || "").slice(0, 12);
@@ -201,7 +214,7 @@ export function paintView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0 };
+               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0, moved: (meta.moves || {})[pid] || null };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.painted - a.st.painted).map(pub);
@@ -214,7 +227,7 @@ export function paintView(meta, players, { isHost, pid }) {
     if (meta.phase === "done" && mine && n0 !== n1) out.teamWon = mine.st.team === (n0 > n1 ? 0 : 1);
   }
   if (meta.phase === "live") {
-    out.endsAt = meta.endsAt;
+    out.endsAt = meta.endsAt; out.startAt = meta.startAt;
     out.quake = meta.quake || 0;
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);

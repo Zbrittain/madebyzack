@@ -587,11 +587,13 @@ def crumb_nav(crumbs):
 # header (a row of buttons under the bar on phones) and in the footer. No drop-downs: each button just opens its page. Add a card for it in build_home too.
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
-       ("gcse", "/gcse/", "Study", "book", "Every GCSE topic in OCR order, with pictures, things to try and exam questions."),
+       ("gcse", "/study/", "Study", "book", "Pick KS3 (Years 7 to 9) or OCR GCSE (Years 10 and 11)."),
        ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "code", "Coding puzzles: build a program with blocks or Python to guide a data packet to the CPU."))
+    # Code Bot back in the top menu (Zack, 2026-12-08, after the rebuild). Also a tile on the teacher's Host game menu.
+    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "route", "You are the computer: read the code and press the arrows. 200 levels."))
+NAV.append(("code", "/code/", "Code", "terminal", "Write and run your own Python, or make a web page with HTML and CSS."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -664,7 +666,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
 {crumb_html}
 {body}
 </main>
-<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for OCR GCSE Computer Science (J277).</p></footer>
+<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for KS3 Computing and OCR GCSE Computer Science (J277).</p></footer>
 <script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 <script>(function(){{try{{var m=/[?&]teachernotes=(on|off)/.exec(location.search);if(m)localStorage.setItem("mbz-teachernotes",m[1]==="on"?"1":"0");if(localStorage.getItem("mbz-teachernotes")==="1"){{var t=document.createElement("script");t.src="/assets/notes.js?v={BUILD}";document.body.appendChild(t)}}}}catch(e){{}}}})()</script>
 </body>
@@ -894,11 +896,14 @@ def build_home():
              ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
     how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
     # What's on this site: one card per feature, so students and teachers can see where everything is.
-    feats = [("gcse", "/gcse/", "book", "Study", f"All {n_over} GCSE pages, in OCR order. Pictures, things to tap and sort, key words and key points.", "Start studying")]
+    feats = [("gcse", "/study/", "book", "Study", f"KS3 topics and skill cards, or all {n_over} OCR GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
     feats.insert(2, ("revise", "/revise/", "pen", "Exam", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
+    if HAS_GAMES:
+        feats.append(("codebot", "/play/code-bot/", "route", "Code Bot", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Code Bot"))
+    feats.append(("code", "/code/", "terminal", "Code editor", "Write and run Python, or make a web page with HTML and CSS. Your work saves by itself.", "Start coding"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
     cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
@@ -1040,7 +1045,7 @@ def build_course():
 <p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
 {"".join(parts)}"""
-    write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("GCSE", None)], full_title="OCR GCSE Computer Science (J277): every topic · MadeByZack",
+    write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("Study", "/study/"), ("GCSE", None)], full_title="OCR GCSE Computer Science (J277): every topic · MadeByZack",
                           desc="Every OCR GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
@@ -1093,6 +1098,12 @@ def build_account():
   <div class="accbtns" id="acc-btns">
     {REROLL}    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
+  <form class="aconfirm tname" id="acc-tname" hidden>
+    <label for="acc-tname-in"><b>Your name in games</b></label>
+    <input id="acc-tname-in" maxlength="24" autocomplete="off" placeholder="e.g. Mr Brittain">
+    <button type="submit" class="btn">Save name</button>
+    <p class="accmsg" id="acc-tname-msg" role="status" hidden></p>
+  </form>
 {NICKCONFIRM}</section>
 <section class="keep">
   <h2>What we keep about you</h2>
@@ -1148,6 +1159,7 @@ def build_privacy():
 <li><b>A scrambled ID.</b> Made from your account with a secret key, so it can't be turned back into your account.</li>
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
 <li><b>Your character and progress.</b> How your pixel character looks, your Brittcoins (points), your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
+<li><b>Code you save in the code editor</b>, if you are signed in: your Python, HTML and CSS, so you can carry on at another computer. Don't type personal details (like your full name or address) into your code. If you are not signed in, your code stays only in this browser on this computer and is never sent to us.</li>
 <li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
@@ -1158,7 +1170,7 @@ def build_privacy():
 <h2>Deleting it</h2>
 <p>Go to <a href="/account/">Sign in</a> and choose <b>Delete my account</b>. It is removed straight away. You can also ask your teacher.</p>
 <h2>Settings and fonts</h2>
-<p>Settings such as text size are saved only on your device. The site's fonts come from Google Fonts.</p>
+<p>Settings such as text size, and code in the code editor when you are not signed in, are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
 <p class="muted">Last updated 8 December 2026.</p>"""
@@ -1238,7 +1250,7 @@ def build_games():
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
@@ -1248,16 +1260,37 @@ def build_games():
 
 
 def build_codebot():
-    """Code Bot: solo coding puzzles at /play/code-bot/ (assets/codebot-engine.js + codebot.js).
-    Levels: content/games/codebot-levels.json. Model answers (codebot-solutions.json) stay off the site;
-    backend/api/test-codebot.mjs checks every level can be solved (the engine still reads OCR, but the page offers Blocks and Python only)."""
+    """Code Bot: /play/code-bot/ (rebuilt 2026-12-08). The pupil is the computer: read the Python, press the arrow keys.
+    Levels: content/games/codebot-levels.json (code + seq of dot colours). Engine assets/codebot-engine.js,
+    page assets/codebot.js + codebot.css. backend/api/test-codebot.mjs checks every level."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
-    data = json.dumps({"tiers": lv["tiers"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"chapters": lv["chapters"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
-    body = f"""<div id="cb" class="game cb" data-g="circuit"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
-<script>window.MBZ_CODEBOT={data}</script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
+    body = f"""<div id="cb" class="game cb"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
+<script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Code Bot", None)], nav="codebot", head=head, main_cls="playwide",
-                                  desc="Code Bot: build programs with blocks or type Python to guide a data packet through coding puzzles, from first steps to loops and functions."))
+                                  desc="Code Bot: you are the computer. Read real Python code and press the arrow keys to follow it, through 200 levels of loops, if, while, variables and functions."))
+
+
+def build_code():
+    """The code editor at /code/ (assets/code.js + code.css): Python (Skulpt, assets/vendor/skulpt, loaded only when
+    Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
+    (POST /code). /code/#python and /code/#html open one editor straight away."""
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box"]}
+    head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
+    doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
+             f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
+    body = f"""<div id="ce" class="ce" data-sk="/assets/vendor/skulpt/">
+<h1>Code editor</h1>
+<p class="ce-where"></p>
+<div class="ce-pick" role="group" aria-label="Pick an editor">{doors}</div>
+<section id="ce-python" class="ce-pane" aria-label="Python editor" hidden></section>
+<section id="ce-html" class="ce-pane" aria-label="HTML and CSS editor" hidden></section>
+<noscript><p>The code editor needs JavaScript switched on.</p></noscript>
+</div>
+<script>window.MBZ_CODE_ICONS={json.dumps(icons)}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
+    write("/code/", page("Code editor", body, [("Home", "/"), ("Code", None)], nav="code", head=head, main_cls="playwide",
+                         desc="Write and run Python in your browser, or make a web page with HTML and CSS and see it change as you type."))
 
 
 def build_redirects():
@@ -1311,7 +1344,7 @@ def k3_blocks(rows):
         t = e(txt.strip())
         t = re.sub(r"\(([^)]*)\)", r'<span class="k3-in">\1</span>', t)
         t = re.sub(r"&lt;(.*?)&gt;", r'<span class="k3-cond">\1</span>', t)
-        cls = f"k3-b k3-{cat}" + (" k3-inner" if inner else "") + (" k3-hat" if t.startswith("when") else "") + (" k3-end" if t == "end" else "")
+        cls = f"k3-b k3-{cat}" + (" k3-inner" if inner else "") + (" k3-inner2" if txt.startswith("        ") else "") + (" k3-hat" if t.startswith("when") else "") + (" k3-end" if t == "end" else "")
         out.append(f'<div class="{cls}">{"" if t == "end" else t}</div>')
     return '<div class="k3-blocks" aria-label="Scratch blocks">' + "".join(out) + "</div>"
 
@@ -1325,89 +1358,242 @@ LOOKS = {
           + "".join(f'<text x="14" y="{40 + r * 24}" font-size="12" text-anchor="middle" fill="#555">{r + 1}</text>' for r in range(4))
           + "".join(f'<path d="M{32 + i * 55} 22V118" stroke="#ddd"/>' for i in range(5)) + "".join(f'<path d="M28 {24 + r * 24}H248" stroke="#ddd"/>' for r in range(5))
           + '<rect x="87" y="72" width="55" height="24" fill="none" stroke="#1a7a3e" stroke-width="3"/></svg>',
+ "tag": '<div class="k3-tag"><span class="o">&lt;h1&gt;<small>opening tag</small></span><span class="w">My games<small>what shows</small></span><span class="c">&lt;/h1&gt;<small>closing tag (has a /)</small></span></div>',
  "material": '<svg viewBox="0 0 70 230" class="k3-look k3-narrow" role="img" aria-label="A column of tab icons, the red ball near the bottom is picked"><rect width="70" height="230" rx="10" fill="#2b2b2b"/>'
              + "".join(f'<rect x="20" y="{12 + i * 26}" width="30" height="20" rx="5" fill="#555"/>' for i in range(7))
              + '<circle cx="35" cy="204" r="11" fill="#d0433a" stroke="#ffd400" stroke-width="4"/></svg>',
 }
 
+# More pictures for KS3 Learn pages and the Computer skills cards (2026-12-08). Plain SVG, no brand logos.
+def _box(x, y, w, h, txt, fill="#eef2ff", stroke="#5b4bc4", fs=12, rx=6, tc="#222"):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+            f'<text x="{x + w / 2}" y="{y + h / 2 + fs / 3}" font-size="{fs}" text-anchor="middle" fill="{tc}">{txt}</text>')
+def _arrow(x1, y1, x2, y2):
+    return f'<path d="M{x1} {y1}L{x2} {y2}" stroke="#555" stroke-width="2" marker-end="url(#ah)"/>'
+_AH = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>'
+def _svg(w, h, label, inner, cls="k3-look k3-wide"):
+    return f'<svg viewBox="0 0 {w} {h}" class="{cls}" role="img" aria-label="{label}"><rect width="{w}" height="{h}" rx="10" fill="#fff" stroke="#ccc"/>{_AH}{inner}</svg>'
+
+LOOKS.update({
+ "ipo": _svg(360, 90, "Input, then process, then output", _box(15, 25, 95, 40, "Input: keyboard", "#e6f4ea", "#1a7a3e") + _arrow(112, 45, 130, 45)
+        + _box(133, 25, 95, 40, "Process: CPU", "#eef2ff", "#5b4bc4") + _arrow(230, 45, 248, 45) + _box(250, 25, 95, 40, "Output: screen", "#fff4e0", "#b36b00")),
+ "packets": _svg(360, 110, "A photo split into 4 numbered packets that travel separately, then join back together",
+        _box(10, 35, 60, 40, "Photo") + "".join(_box(105 + (i % 2) * 70, 12 + (i // 2) * 50, 55, 34, f"Packet {i + 1}", "#fff4e0", "#b36b00", 10) for i in range(4))
+        + _arrow(72, 55, 100, 30) + _arrow(72, 55, 100, 80) + _arrow(247, 30, 280, 55) + _arrow(247, 80, 280, 55) + _box(285, 35, 65, 40, "Photo")),
+ "binary": _svg(360, 90, "Place values 128 64 32 16 8 4 2 1 over the bits 0 0 0 0 1 1 0 1, which add up to 13",
+        "".join(f'<text x="{30 + i * 42}" y="25" font-size="13" text-anchor="middle" fill="#555">{v}</text>' for i, v in enumerate([128, 64, 32, 16, 8, 4, 2, 1]))
+        + "".join(_box(14 + i * 42, 34, 32, 32, b, "#1a7a3e" if b == "1" else "#f2f2f2", "#1a7a3e" if b == "1" else "#bbb", 16, 6, "#fff" if b == "1" else "#555") for i, b in enumerate("00001101"))
+        + '<text x="180" y="84" font-size="12" text-anchor="middle" fill="#222">8 + 4 + 1 = 13</text>'),
+ "pixels": _svg(300, 130, "A tiny 6 by 6 picture of a smiley face made of pixels, with 1 for black and 0 for white",
+        "".join(f'<rect x="{15 + c * 18}" y="{15 + r * 18}" width="17" height="17" fill="{"#222" if b == "1" else "#fff"}" stroke="#bbb"/>'
+                for r, row in enumerate(["000000", "010010", "000000", "100001", "011110", "000000"]) for c, b in enumerate(row))
+        + "".join(f'<text x="140" y="{28 + r * 18}" font-size="13" fill="#222" font-family="monospace">{row}</text>' for r, row in enumerate(["000000", "010010", "000000", "100001", "011110", "000000"]))
+        + '<text x="215" y="60" font-size="11" fill="#555">1 = black</text><text x="215" y="80" font-size="11" fill="#555">0 = white</text>'),
+ "flowchart": _svg(220, 260, "A flowchart: start, put on shoes, is it raining? yes: take a coat, then stop",
+        '<ellipse cx="110" cy="25" rx="45" ry="16" fill="#e6f4ea" stroke="#1a7a3e" stroke-width="2"/><text x="110" y="29" font-size="12" text-anchor="middle">Start</text>'
+        + _arrow(110, 41, 110, 58) + _box(55, 60, 110, 30, "Put on shoes") + _arrow(110, 90, 110, 106)
+        + '<path d="M110 108L165 138L110 168L55 138Z" fill="#fff4e0" stroke="#b36b00" stroke-width="2"/><text x="110" y="142" font-size="11" text-anchor="middle">Raining?</text>'
+        + '<text x="178" y="134" font-size="11" fill="#1a7a3e">Yes</text><text x="118" y="184" font-size="11" fill="#b33">No</text>'
+        + '<path d="M165 138H200V200" stroke="#555" stroke-width="2" fill="none"/>' + _box(150, 200, 65, 26, "Take coat", fs=10) + _arrow(110, 168, 110, 222)
+        + '<path d="M150 213H140" stroke="#555" stroke-width="2"/>'
+        + '<ellipse cx="110" cy="238" rx="40" ry="14" fill="#e6f4ea" stroke="#1a7a3e" stroke-width="2"/><text x="110" y="242" font-size="12" text-anchor="middle">Stop</text>', "k3-look"),
+ "shapes": _svg(360, 90, "Flowchart shapes: oval for start or stop, rectangle for a process, diamond for a decision, parallelogram for input or output",
+        '<ellipse cx="45" cy="38" rx="35" ry="16" fill="#e6f4ea" stroke="#1a7a3e" stroke-width="2"/>' + _box(100, 22, 70, 32, "", "#eef2ff")
+        + '<path d="M225 16L255 38L225 60L195 38Z" fill="#fff4e0" stroke="#b36b00" stroke-width="2"/><path d="M290 22H350L335 54H275Z" fill="#fde8ef" stroke="#b0306a" stroke-width="2"/>'
+        + "".join(f'<text x="{x}" y="80" font-size="11" text-anchor="middle" fill="#222">{t}</text>' for x, t in [(45, "Start / stop"), (135, "Do something"), (225, "Question"), (312, "Input / output")])),
+ "binsearch": _svg(360, 120, "Binary search for 11: look at the middle, 7, then throw away the left half and look at 11",
+        "".join(_box(12 + i * 48, 15, 40, 30, v, "#eef2ff" if v != "7" else "#fff4e0", "#5b4bc4" if v != "7" else "#b36b00", 13) for i, v in enumerate(["1", "3", "5", "7", "9", "11", "13"]))
+        + "".join(_box(12 + i * 48, 70, 40, 30, v, "#eee" if i < 4 else ("#e6f4ea" if v == "11" else "#eef2ff"), "#bbb" if i < 4 else ("#1a7a3e" if v == "11" else "#5b4bc4"), 13, 6, "#999" if i < 4 else "#222") for i, v in enumerate(["1", "3", "5", "7", "9", "11", "13"]))
+        + '<text x="180" y="62" font-size="11" text-anchor="middle" fill="#555">11 is bigger than 7: throw away the left half</text>'),
+ "winbtns": _svg(360, 80, "The top right of a window: minimise is a line, maximise is a square, close is an X",
+        '<rect x="10" y="10" width="340" height="34" rx="4" fill="#f3f3f3" stroke="#ccc"/><text x="22" y="32" font-size="12" fill="#333">My work - Word</text>'
+        + '<rect x="215" y="10" width="45" height="34" fill="#e4e4e4"/><path d="M231 28h14" stroke="#222" stroke-width="2"/>'
+        + '<rect x="260" y="10" width="45" height="34" fill="#e4e4e4"/><rect x="276" y="20" width="13" height="13" fill="none" stroke="#222" stroke-width="2"/>'
+        + '<rect x="305" y="10" width="45" height="34" fill="#d9372b"/><path d="M321 21l13 13M334 21l-13 13" stroke="#fff" stroke-width="2"/>'
+        + '<text x="237" y="64" font-size="11" text-anchor="middle" fill="#222">Hide</text><text x="282" y="64" font-size="11" text-anchor="middle" fill="#222">Big / small</text><text x="327" y="64" font-size="11" text-anchor="middle" fill="#222">Close</text>'),
+ "titlebar": _svg(360, 120, "Drag a window by its title bar at the top",
+        '<rect x="30" y="20" width="200" height="90" rx="4" fill="#fff" stroke="#888"/><rect x="30" y="20" width="200" height="22" fill="#cfe0ff"/><text x="40" y="35" font-size="11">Title bar: grab here</text>'
+        + '<path d="M190 28l6 14 2-6 6-2z" fill="#222" stroke="#fff"/>' + _arrow(240, 65, 320, 65) + '<text x="280" y="55" font-size="11" text-anchor="middle" fill="#555">drag</text>'),
+ "snap": _svg(360, 120, "Two windows side by side, one on each half of the screen",
+        '<rect x="10" y="10" width="340" height="100" rx="6" fill="#20324f"/><rect x="16" y="16" width="162" height="80" fill="#fff"/><rect x="16" y="16" width="162" height="14" fill="#cfe0ff"/>'
+        + '<rect x="182" y="16" width="162" height="80" fill="#fff"/><rect x="182" y="16" width="162" height="14" fill="#ffe2b8"/>'
+        + '<text x="97" y="62" font-size="11" text-anchor="middle">Notes</text><text x="263" y="62" font-size="11" text-anchor="middle">Browser</text>'
+        + '<rect x="10" y="98" width="340" height="12" fill="#2b2b2b"/>'),
+ "explorer": _svg(360, 140, "File Explorer: folders down the left side, files on the right",
+        '<rect x="10" y="10" width="340" height="120" rx="4" fill="#fff" stroke="#888"/><rect x="10" y="10" width="340" height="22" fill="#f3f3f3"/><text x="20" y="25" font-size="11">File Explorer</text>'
+        + '<rect x="10" y="32" width="100" height="98" fill="#f7f7f7"/>' + "".join(f'<rect x="18" y="{42 + i * 20}" width="14" height="11" rx="2" fill="#e8b84a"/><text x="38" y="{52 + i * 20}" font-size="11">{n}</text>' for i, n in enumerate(["Documents", "Downloads", "Pictures", "Desktop"]))
+        + "".join(f'<rect x="{125 + (i % 3) * 75}" y="{45 + (i // 3) * 42}" width="22" height="18" rx="2" fill="{"#e8b84a" if i < 2 else "#5b8def"}"/><text x="{136 + (i % 3) * 75}" y="{75 + (i // 3) * 42}" font-size="10" text-anchor="middle">{n}</text>' for i, n in enumerate(["Computing", "English", "poster.docx", "notes.txt", "game.sb3"]))),
+ "compose": _svg(360, 170, "A new email: To, Subject, the message, and a blue Send button",
+        '<rect x="10" y="10" width="340" height="150" rx="6" fill="#fff" stroke="#888"/><rect x="10" y="10" width="340" height="24" rx="6" fill="#404040"/><text x="22" y="27" font-size="11" fill="#fff">New message</text>'
+        + '<text x="22" y="52" font-size="11" fill="#555">To</text><path d="M20 58H340" stroke="#ddd"/><text x="22" y="74" font-size="11" fill="#555">Subject</text><path d="M20 80H340" stroke="#ddd"/>'
+        + '<text x="22" y="100" font-size="11" fill="#999">Your message goes here</text>'
+        + '<rect x="22" y="128" width="60" height="24" rx="12" fill="#0b57d0"/><text x="52" y="144" font-size="11" text-anchor="middle" fill="#fff">Send</text>'
+        + '<path d="M100 134l8 8 6-14" stroke="#555" stroke-width="2" fill="none"/><text x="122" y="144" font-size="10" fill="#555">paperclip = attach</text>'),
+ "iffill": '<svg viewBox="0 0 300 100" class="k3-look k3-wide" role="img" aria-label="Column E says Profit or Loss next to each snack"><rect width="300" height="100" fill="#fff" stroke="#bbb"/>'
+        + "".join(f'<text x="{10 + i * 72}" y="18" font-size="11" fill="#555">{h}</text>' for i, h in enumerate(["Snack", "Takings", "Cost", "Profit?"]))
+        + "".join(f'<text x="{10 + i * 72}" y="{40 + r * 20}" font-size="11" fill="{("#1a7a3e" if v == "Profit" else "#b33") if i == 3 else "#222"}">{v}</text>' for r, row in enumerate([["Crisps", "£20", "£12", "Profit"], ["Juice", "£8", "£10", "Loss"], ["Cookie", "£15", "£9", "Profit"]]) for i, v in enumerate(row)) + "</svg>",
+ "chart": '<svg viewBox="0 0 260 130" class="k3-look k3-wide" role="img" aria-label="A bar chart of snacks sold, crisps is the tallest"><rect width="260" height="130" fill="#fff" stroke="#bbb"/><path d="M30 10V110H250" stroke="#555" fill="none"/>'
+        + "".join(f'<rect x="{45 + i * 42}" y="{110 - h}" width="28" height="{h}" fill="#4a7bd0"/><text x="{59 + i * 42}" y="123" font-size="9" text-anchor="middle">{n}</text>' for i, (n, h) in enumerate([("Crisps", 85), ("Juice", 40), ("Cookie", 60), ("Apple", 25), ("Bar", 50)])) + "</svg>",
+})
+
+# A UK keyboard picture that lights up the keys a step needs: "kb": ["shift", "comma"]. Each key: (id, label, shifted symbol, width).
+KB_ROWS = [
+    [("backtick", "`", "¬", 1), ("1", "1", "!", 1), ("2", "2", '"', 1), ("3", "3", "£", 1), ("4", "4", "$", 1), ("5", "5", "%", 1), ("6", "6", "^", 1),
+     ("7", "7", "&", 1), ("8", "8", "*", 1), ("9", "9", "(", 1), ("0", "0", ")", 1), ("minus", "-", "_", 1), ("equals", "=", "+", 1), ("backspace", "Back space", "", 2)],
+    [("tab", "Tab", "", 1.5), ("q", "Q", "", 1), ("w", "W", "", 1), ("e", "E", "", 1), ("r", "R", "", 1), ("t", "T", "", 1), ("y", "Y", "", 1), ("u", "U", "", 1),
+     ("i", "I", "", 1), ("o", "O", "", 1), ("p", "P", "", 1), ("lbracket", "[", "{", 1), ("rbracket", "]", "}", 1), ("enter", "Enter", "", 1.5)],
+    [("caps", "Caps Lock", "", 1.8), ("a", "A", "", 1), ("s", "S", "", 1), ("d", "D", "", 1), ("f", "F", "", 1), ("g", "G", "", 1), ("h", "H", "", 1), ("j", "J", "", 1),
+     ("k", "K", "", 1), ("l", "L", "", 1), ("semicolon", ";", ":", 1), ("quote", "'", "@", 1), ("hash", "#", "~", 1), ("enter2", "", "", 1.2)],
+    [("shift", "Shift", "", 1.3), ("backslash", "\\", "|", 1), ("z", "Z", "", 1), ("x", "X", "", 1), ("c", "C", "", 1), ("v", "V", "", 1), ("b", "B", "", 1), ("n", "N", "", 1),
+     ("m", "M", "", 1), ("comma", ",", "<", 1), ("period", ".", ">", 1), ("slash", "/", "?", 1), ("rshift", "Shift", "", 2.7)],
+    [("ctrl", "Ctrl", "", 1.5), ("win", "Win", "", 1.2), ("alt", "Alt", "", 1.2), ("space", "Space", "", 6.6), ("altgr", "Alt Gr", "", 1.2), ("rctrl", "Ctrl", "", 1.5),
+     ("left", "&#9664;", "", 1), ("down", "&#9660;", "", 1), ("right", "&#9654;", "", 1)],
+]
+def k3_keyboard(ids, cap=""):
+    on = set(ids)
+    if "enter" in on:
+        on.add("enter2")
+    rows = []
+    for row in KB_ROWS:
+        keys = "".join(f'<span class="k3-k{" on" if k in on else ""}{" wide" if w > 1 else ""}" style="flex:{w}"><i>{e(sh)}</i><b>{lab if lab.startswith("&#") else e(lab)}</b></span>' for k, lab, sh, w in row)
+        rows.append(f'<div class="k3-kr">{keys}</div>')
+    cap = f'<figcaption>{e(cap)}</figcaption>' if cap else ""
+    return f'<figure class="k3-kb" aria-hidden="true"><div class="k3-kbd">{"".join(rows)}</div>{cap}</figure>'
+
 def k3_step(slug, n, i, s, total, lesson):
-    parts = [f'<p class="k3-of">Step {i} of {total}</p><h2>{e(s["h"])}</h2><p class="k3-do">{e(s["do"])}</p>']
+    say = " ".join(x for x in (s["h"] + ".", s["do"], s.get("t", "")) if x)
+    parts = [f'<div class="k3-top"><p class="k3-of">Step {i} of {total}</p><button type="button" class="k3-say" data-k3say="{e(say)}" hidden>{svg("sound")}<span>Read to me</span></button></div>'
+             f'<h2>{e(s["h"])}</h2><p class="k3-do">{e(s["do"])}</p>']
     if s.get("keys"):
         parts.append('<p class="k3-keys">' + '<span class="k3-then">then</span>'.join(f"<kbd>{e(k)}</kbd>" for k in s["keys"]) + "</p>")
-    if s.get("mouse"):
-        parts.append(k3_mouse(s["mouse"]))
+    if s.get("kb") or s.get("mouse"):   # pictures sit behind one "Show me" button (Zack, 2026-12-08: not in your face)
+        pic = (k3_keyboard(s["kb"], s.get("kbcap", "")) if s.get("kb") else "") + (k3_mouse(s["mouse"]) if s.get("mouse") else "")
+        what = "the keys" if s.get("kb") and not s.get("mouse") else ("the mouse" if not s.get("kb") else "the keys and mouse")
+        parts.append(f'<details class="k3-show"><summary>{svg("keyboard" if s.get("kb") else "target")}<span>Show me {what}</span></summary>{pic}</details>')
     if s.get("blocks"):
         parts.append(k3_blocks(s["blocks"]))
-    if s.get("code") and not s.get("editor"):
+    if s.get("code"):
         inp = f' data-inputs="{e(s["inputs"])}"' if s.get("inputs") else ""
         static = "" if slug == "python" else " data-static"
-        parts.append(f'<pre class="code-ex"{inp}{static}>{e(s["code"])}</pre>')
+        parts.append(f'<p class="k3-lk">Type this</p><pre class="code-ex"{inp}{static}>{e(s["code"])}</pre>')
     if s.get("look") in LOOKS:
-        parts.append(f'<figure class="k3-fig"><p class="k3-lk">It should look a bit like this</p>{LOOKS[s["look"]]}</figure>')
+        parts.append(f'<figure class="k3-fig"><p class="k3-lk">{"Look at this" if s["look"] == "tag" else "It should look a bit like this"}</p>{LOOKS[s["look"]]}</figure>')
     if s.get("t"):
         parts.append(f'<p class="k3-t">{e(s["t"])}</p>')
-    if s.get("code") and s.get("editor"):
-        parts.append(f'<pre class="k3-type"><span class="k3-lk">Type this</span>\n{e(s["code"])}</pre>')
-    if s.get("editor"):
-        dl = '<button type="button" class="btn" data-k3-dl>Download my page</button>' if s.get("download") else ""
-        parts.append(f'<div class="k3-ed" data-k3-ed="{slug}-{n}"><div class="k3-edgrid"><label><span>Your code</span><textarea spellcheck="false" autocapitalize="off"></textarea></label>'
-                     f'<div><span>Your web page</span><iframe title="Your web page" sandbox=""></iframe></div></div>'
-                     f'<div class="k3-edbtns">{dl}<button type="button" class="btn ghost" data-k3-reset>Start again</button></div></div>')
     stuck = s.get("stuck") or []
     sq = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in stuck)
     parts.append(f'''<div class="k3-stuck"><button type="button" class="btn ghost k3-stuckbtn" aria-expanded="false">{svg("bulb")}<span>Stuck?</span></button>
 <div class="k3-stuckbox" hidden><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div></div>''')
-    parts.append(f'<div class="k3-nav"><button type="button" class="btn ghost" data-k3-prev>{svg("arrowleft")}<span>Back</span></button>'
-                 f'<button type="button" class="btn k3-did" data-k3-next>{svg("checkcircle")}<span>I did it</span></button></div>')
-    return f'<section class="k3-step" id="step-{i}" data-step="{i}">{"".join(parts)}</section>'
+    return f'<section class="k3-step" id="step-{i}" data-step="{i}"><span class="k3-bign" aria-hidden="true">{i}</span><div class="k3-sb">{"".join(parts)}</div></section>'
+
+K3_ROUTE = [("book", "Learn it"), ("eye", "Watch an example"), ("puzzle", "Have a go"), ("checkcircle", "Check"), ("tag", "Key words")]
+K3_WIDGET = {"binary": '<div class="sim" data-binary data-targets="5,9,13,20"></div>', "pixels": '<div class="sim" data-pixels></div>',
+             "crack": '<div class="sim" data-crack></div>', "speed": '<div class="speed" data-speed></div>'}
+K3_WIDGET_LEAD = {"binary": "Tap the bits to make each number.", "pixels": "Paint a picture. Watch the binary change.",
+                  "crack": "Type a made-up password (not your real one). See how long it takes to crack.", "speed": "Change the network. See how fast a file downloads."}
+
+def k3_say(text, label="Read to me"):
+    return f'<button type="button" class="k3-say" data-k3say="{e(text)}" hidden>{svg("sound")}<span>{label}</span></button>'
+
+def k3_part(icon_, title, inner, n):
+    return f'<div class="k3-part"><h3 class="k3-ph"><span class="k3-pn">{n}</span>{svg(icon_)}<span>{e(title)}</span></h3>{inner}</div>'
+
+def k3_learn_year(t, y):
+    d = t["y"][str(y)]
+    goals = "".join(f'<li>{svg("checkcircle")}<span>{e(g)}</span></li>' for g in d["goals"])
+    parts = []
+    # 1 Learn it: picture cards
+    cards = "".join(f'<li>{badge(ic)}<div><b>{e(h)}</b><span>{e(tx)}</span>{k3_say(h + ". " + tx)}</div></li>' for ic, h, tx in d.get("learn", []))
+    look = f'<figure class="k3-fig">{LOOKS[d["look"]]}</figure>' if d.get("look") in LOOKS else ""
+    parts.append(("book", "Learn it", f'<ul class="k3-learn">{cards}</ul>{look}'))
+    # 2 Worked examples: one step at a time
+    exs = ""
+    for n, x in enumerate(d.get("ex", []), 1):
+        steps = "".join(f'<li hidden>{e(st)}</li>' for st in x["steps"])
+        exs += (f'<div class="k3-ex" data-k3ex><p class="k3-exq"><span class="k3-exn">Example {n}</span>{e(x["q"])}</p><ol>{steps}</ol>'
+                f'<p class="k3-exa" hidden>{svg("checkcircle")}<span>{e(x["a"])}</span></p>'
+                f'<button type="button" class="btn k3-exbtn">{svg("eye")}<span>Show the first step</span></button></div>')
+    if exs:
+        parts.append(("eye", "Watch an example", exs))
+    # 3 Have a go: sort, order, widget
+    go = ""
+    if d.get("try"):
+        go += k3_sorter(d["try"])
+    if d.get("order"):
+        o = d["order"]
+        go += f'<p class="tryit">Put it in order</p><p class="lead">{e(o["q"])}</p><div class="sim" data-order data-done="{e(o["done"])}"><ol>{"".join(f"<li>{e(x)}</li>" for x in o["steps"])}</ol></div>'
+    if d.get("widget") in K3_WIDGET:
+        go += f'<p class="tryit">Play with it</p><p class="lead">{e(K3_WIDGET_LEAD[d["widget"]])}</p>{K3_WIDGET[d["widget"]]}'
+    if go:
+        parts.append(("puzzle", "Have a go", go))
+    # 4 Check: quick quiz
+    qs = "".join(f'<div class="q" data-answer="{e(a)}"><p><b>{n}.</b> {e(q)}</p><div class="opts">{"".join(f"<button>{e(o)}</button>" for o in opts)}</div><p class="fb" aria-live="polite"></p></div>'
+                 for n, (q, opts, a) in enumerate(d.get("quiz", []), 1))
+    if qs:
+        parts.append(("checkcircle", "Check", f'<p class="muted small">Tap the right answer.</p><div class="k3-quiz">{qs}</div>'))
+    # 5 Key words
+    kw = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{e(b)}</span></button>' for a, b in d["words"])
+    parts.append(("tag", "Key words", f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{kw}</div>'))
+    body = "".join(k3_part(ic, ti, inner, n) for n, (ic, ti, inner) in enumerate(parts, 1))
+    return (f'<section class="ov k3-ysec" id="year-{y}" data-k3y="{y}"><h2><span class="k3-yr y{y}">Year {y}</span></h2>'
+            f'<h3 class="k3-goalh">By the end you can</h3><ul class="k3-goals">{goals}</ul>{body}</section>')
+
+def build_study():
+    """The Study tab: two big buttons, KS3 or OCR GCSE (Zack, 2026-12-08)."""
+    n_k3 = sum(1 for p in KS3["make"] for c in KS3_CARDS[p["slug"]]["lessons"] if c.get("steps"))
+    big = [("/ks3/", "book", "KS3", "Years 7, 8 and 9", f'{len(KS3["learn"])} topics · {n_k3} skill cards', "#2e8a62"),
+           ("/gcse/", "cpu", "OCR GCSE", "Years 10 and 11 · J277", f'{len(SUBS)} topic pages · exam questions', "#5b4bc4")]
+    btns = "".join(f'<a class="st-big" href="{h}" style="--pc:{c}"><span class="st-ic">{svg(i)}</span><span class="st-t">{e(t)}</span>'
+                   f'<span class="st-s">{e(s_)}</span><span class="st-n">{e(n)}</span><span class="st-go">Start {e(t)}{svg("arrowright")}</span></a>' for h, i, t, s_, n, c in big)
+    body = f"""<h1>Study</h1>
+<p class="lede">Which course are you on?</p>
+<div class="st-pick">{btns}</div>"""
+    write("/study/", page("Study", body, [("Home", "/"), ("Study", None)], nav="gcse", full_title="Study: KS3 Computing or OCR GCSE Computer Science · MadeByZack",
+                          desc="Pick your course: KS3 Computing (Years 7 to 9) or OCR GCSE Computer Science J277 (Years 10 and 11)."))
 
 def build_ks3():
-    crumbs0 = [("Home", "/"), ("KS3", None)]
+    crumbs0 = [("Home", "/"), ("Study", "/study/"), ("KS3", None)]
     def yattr(ys):
         return " ".join(str(y) for y in ys)
     learn = "".join(f'<li data-k3y="{yattr(t["years"])}"><a class="subcard" href="/ks3/learn/{t["slug"]}/">{badge(t["icon"])}<span class="scbody"><span class="sct">{e(t["name"])}</span>'
                     f'<span class="scs">{e(t["line"])}</span>{k3_years(t["years"])}</span></a></li>' for t in KS3["learn"])
-    shelf = []
+    shelf, skills = [], []
     for p in KS3["make"]:
         cards = KS3_CARDS[p["slug"]]["lessons"]
         ready = sum(1 for c in cards if c.get("steps"))
-        shelf.append(f'<li data-k3y="{yattr(p["years"])}"><a class="k3-proj" href="{k3_card_url(p["slug"])}" style="--pc:{p["colour"]}"><span class="k3-pic">{svg(p["icon"])}</span>'
+        (skills if p.get("group") == "skills" else shelf).append(f'<li data-k3y="{yattr(p["years"])}"><a class="k3-proj" href="{k3_card_url(p["slug"])}" style="--pc:{p["colour"]}"><span class="k3-pic">{svg(p["icon"])}</span>'
                      f'<span class="k3-pb"><b>{e(p["name"])}</b>{k3_years(p["years"])}<span class="k3-pl">{e(p["line"])}</span>'
                      f'<span class="k3-cnt">{ready} card{"s" if ready != 1 else ""} ready</span></span></a></li>')
     yb = "".join(f'<button type="button" class="k3-yb" data-k3yr="{v}" aria-pressed="false">{l}</button>' for v, l in [("", "All years"), ("7", "Year 7"), ("8", "Year 8"), ("9", "Year 9")])
     body = f"""{course_switch("ks3")}
 <h1>KS3 Computing</h1>
-<p class="lede">Years 7, 8 and 9. Skill cards to make things step by step, and topics to learn.</p>
+<p class="lede">Years 7, 8 and 9. Topics to learn, computer skills, then cards for making things.</p>
 <div class="k3-yfilter" role="group" aria-label="Show topics for">{yb}</div>
-<section class="k3-sec"><h2 class="hi">{badge("wrench", "sm")}<span>Make: skill cards</span></h2>
-<p class="muted">Short step-by-step tasks with a Stuck? button on every step. Use them in lessons or as extensions.</p>
-<ul class="k3-shelf">{"".join(shelf)}</ul></section>
 <section class="k3-sec"><h2 class="hi">{badge("book", "sm")}<span>Learn</span></h2>
-<ul class="subcards k3-list">{learn}</ul></section>"""
+<ul class="subcards k3-list">{learn}</ul></section>
+<section class="k3-sec"><h2 class="hi">{badge("laptop", "sm")}<span>Computer skills</span></h2>
+<p class="muted">Using the keyboard, Windows and email. Short steps with a Stuck? button on every step.</p>
+<ul class="k3-shelf">{"".join(skills)}</ul></section>
+<section class="k3-sec"><h2 class="hi">{badge("wrench", "sm")}<span>Make: skill cards</span></h2>
+<p class="muted">Make games, web pages and more. Use them in lessons or as extensions.</p>
+<ul class="k3-shelf">{"".join(shelf)}</ul></section>"""
     write("/ks3/", page("KS3 Computing", body, crumbs0, nav="gcse", head=KS3_JS, full_title="KS3 Computing (Years 7 to 9) · MadeByZack",
                          desc="KS3 Computing for Years 7 to 9: e-safety, networks, AI, algorithms and more, plus step-by-step skill cards for Scratch, Python, HTML, spreadsheets and Blender."))
     # Learn pages
     L = KS3["learn"]
     for i, t in enumerate(L):
-        secs, items = [], []
+        secs = []
         for y in t["years"]:
-            d = t["y"][str(y)]
-            goals = "".join(f'<li>{svg("checkcircle")}<span>{e(g)}</span></li>' for g in d["goals"])
-            tr = k3_sorter(d["try"]) if d.get("try") else ""
-            cards = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{e(b)}</span></button>' for a, b in d["words"])
-            words = (f'<div class="kwbox"><h3 class="kwh">{icon("flash")}<span>Key words</span></h3>'
-                     f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{cards}</div></div>')
-            secs.append(f'<section class="ov k3-ysec" id="year-{y}"><h2><span class="k3-yr y{y}">Year {y}</span></h2>'
-                        f'<h3 class="k3-goalh">By the end you can</h3><ul class="k3-goals">{goals}</ul>{tr}{words}</section>')
-            items.append((f"year-{y}", f"Year {y}", "try" if d.get("try") else "learn"))
+            secs.append(k3_learn_year(t, y))
         prev, nxt = (L[i - 1] if i else None), (L[i + 1] if i + 1 < len(L) else None)
         def lk(x, cls, lab):
             return f'<a class="{cls}" href="/ks3/learn/{x["slug"]}/"><span class="muted small">{lab}</span>{e(x["name"])}</a>' if x else "<span></span>"
+        yb = "".join(f'<button type="button" class="k3-yb" data-k3yr="{y}" aria-pressed="false">Year {y}</button>' for y in t["years"])
         body = f"""<p class="eyebrow">KS3 · Learn</p>
 <div class="h1i">{badge(t["icon"], "lg")}<h1>{e(t["name"])}</h1></div>
 <p class="lede">{e(t["line"])}.</p>
-<p class="howto">{svg("bulb")}<span>Pick your year. Each part has things to sort and <b>key words</b> to test yourself on.</span></p>
-{toc(items)}
+<div class="k3-yfilter" role="group" aria-label="Pick your year" data-k3only>{yb}</div>
+<ol class="k3-route" aria-label="How this page works">{"".join(f'<li>{svg(ic)}<span>{lab}</span></li>' for ic, lab in K3_ROUTE)}</ol>
 <div class="overview">{"".join(secs)}</div>
 <nav class="pager">{lk(prev, "prev", "Previous")}{lk(nxt, "next", "Next")}</nav>"""
         write(f'/ks3/learn/{t["slug"]}/', page(t["name"], body, [("Home", "/"), ("KS3", "/ks3/"), (t["name"], None)], nav="gcse", head=KS3_JS,
@@ -1442,15 +1628,15 @@ def build_ks3():
             panels = "".join(k3_step(slug, n, i, s, len(steps), c) for i, s in enumerate(steps, 1))
             nxt = next((m for m in range(n + 1, len(cards) + 1) if cards[m - 1].get("steps")), None)
             nxt_btn = f'<a class="gobtn" href="{k3_card_url(slug, nxt)}">Next card: {e(cards[nxt - 1]["title"])}</a>' if nxt else ""
-            done = (f'<section class="k3-step k3-donebox" id="step-done" data-step="{len(steps) + 1}"><div class="k3-big">{svg("checkcircle")}</div><h2>Card done!</h2>'
-                    f'<p class="k3-do">{e(c.get("done", "Well done."))}</p><div class="k3-nav">{nxt_btn}<a class="btn ghost" href="{k3_card_url(slug)}">All {e(p["tool"])} cards</a></div></section>')
-            start = f' data-k3start="{e(c["start"])}"' if c.get("start") is not None else ""
+            done = (f'<section class="k3-donebox" id="step-done"><div class="k3-big">{svg("checkcircle")}</div><h2>All done?</h2>'
+                    f'<p class="k3-do">{e(c.get("done", "Well done."))}</p><button type="button" class="btn k3-markdone" data-k3mark>{svg("checkcircle")}<span>Tick this card as done</span></button>'
+                    f'<div class="k3-nav">{nxt_btn}<a class="btn ghost" href="{k3_card_url(slug)}">All {e(p["tool"])} cards</a></div></section>')
             ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
             body = f"""<p class="eyebrow">{e(p["name"])} · Card {n}{ext}</p>
 <h1>{e(c["title"])}</h1>
 <p class="lede">{e(c["aim"])}</p>
 {k3_ask()}
-<div class="k3-steps" data-k3card="{slug}/{n}"{start}>
+<div class="k3-steps" data-k3card="{slug}/{n}">
 <nav class="k3-slist" aria-label="Steps"><ol>{slist}</ol></nav>
 <div class="k3-panels">{panels}{done}</div></div>"""
             write(k3_card_url(slug, n), page(c["title"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], k3_card_url(slug)), (f"Card {n}", None)], nav="gcse", head=KS3_JS,
@@ -1489,6 +1675,7 @@ def main():
     build_coins()
     build_course()
     build_ks3()
+    build_study()
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
     build_redirects()
@@ -1499,6 +1686,7 @@ def main():
     build_search()
     build_games()
     build_codebot()
+    build_code()
     write_seo_files()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")

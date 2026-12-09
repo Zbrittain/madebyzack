@@ -1,5 +1,5 @@
 {
- "_about": "The KS3 section (/ks3/). Change this file when the scheme of work changes: years say who each topic or project is for (7, 8, 9), and the order here is the order on the page. Learn = topic pages (game quiz topic number in 'n'). Make = project tutorials; each project's lessons are in content/ks3/<slug>.json. A lesson with no steps shows as 'Coming soon'.",
+ "_about": "The KS3 section (/ks3/). Change this file when the scheme of work changes: years say who each topic or project is for (7, 8, 9), and the order here is the order on the page. Learn = topic pages (game quiz topic number in 'n'). Make = project tutorials; each project's lessons are in content/ks3/<slug>.json. A lesson with no steps shows as 'Coming soon'. Make sets with \"group\": \"skills\" show under Computer skills (keyboard, Windows, email); the rest under Make.",
  "learn": [
   {
    "slug": "online-safety",
@@ -78,7 +78,91 @@
         "phone"
        ]
       ]
-     }
+     },
+     "learn": [
+      [
+       "idcard",
+       "Personal information",
+       "Facts that show who you are or where to find you. Your full name, address, school, phone number and passwords."
+      ],
+      [
+       "lock",
+       "Keep it private",
+       "Strangers online can pretend to be anyone. Only share personal facts with people you know in real life."
+      ],
+      [
+       "users",
+       "If something upsets you",
+       "Don't reply. Take a screenshot. Block them. Tell a trusted adult, like a parent or teacher."
+      ],
+      [
+       "key",
+       "Strong passwords",
+       "Join three random words, like TigerLampCloud7. Long is strong. Never use the same password everywhere."
+      ]
+     ],
+     "ex": [
+      {
+       "q": "Make a strong password you can remember.",
+       "steps": [
+        "Pick three random words: Tiger, Lamp, Cloud.",
+        "Join them: TigerLampCloud.",
+        "Add a number and a symbol: TigerLampCloud7!",
+        "Don't use your name, birthday or pet."
+       ],
+       "a": "TigerLampCloud7! is long and hard to guess."
+      },
+      {
+       "q": "Someone sends you a mean message. What do you do?",
+       "steps": [
+        "Don't reply. Replying can make it worse.",
+        "Take a screenshot so you have proof.",
+        "Block the person.",
+        "Tell a trusted adult: a parent, carer or teacher."
+       ],
+       "a": "Screenshot, block, tell."
+      }
+     ],
+     "order": {
+      "q": "Something online upsets you. Put the steps in order.",
+      "steps": [
+       "Stop and don't reply",
+       "Take a screenshot",
+       "Block the person",
+       "Tell a trusted adult"
+      ],
+      "done": "You kept proof and got help."
+     },
+     "quiz": [
+      [
+       "Which one is personal information?",
+       [
+        "Your favourite colour",
+        "Your home address",
+        "Your favourite game"
+       ],
+       "Your home address"
+      ],
+      [
+       "Which password is strongest?",
+       [
+        "PurpleTrainBanana9!",
+        "Password123!",
+        "Sam2012Smith"
+       ],
+       "PurpleTrainBanana9!"
+      ],
+      [
+       "Who is a trusted adult?",
+       [
+        "Your teacher",
+        "A friendly player in a game",
+        "Someone you met online"
+       ],
+       "Your teacher"
+      ]
+     ],
+     "widget": "crack"
     },
     "8": {
      "goals": [
@@ -102,6 +186,131 @@
       [
        "Report",
        "Telling the app or website about a post or person that breaks its rules."
+      ]
+     ],
+     "learn": [
+      [
+       "eye",
+       "Digital footprint",
+       "Everything you post, like and search leaves a trail. It can stay online for years, even if you delete it."
+      ],
+      [
+       "warning",
+       "Fake news",
+       "Stories made to look true but they are not. Check who wrote it and if a trusted site says the same."
+      ],
+      [
+       "target",
+       "Clickbait",
+       "Shocking titles made to get clicks, like 'You won't believe this!'. The story is often boring or untrue."
+      ],
+      [
+       "shield",
+       "Block and report",
+       "Block stops someone contacting you. Report tells the app. Every big app has both buttons."
+      ]
+     ],
+     "try": {
+      "q": "Real news or fake?",
+      "opts": "Probably real|Be careful",
+      "items": [
+       [
+        "BBC News story, other news sites say the same",
+        "Probably real",
+        "Lots of trusted sites agree.",
+        "globe"
+       ],
+       [
+        "'Scientists HATE this one trick!'",
+        "Be careful",
+        "Shocking words like this are clickbait.",
+        "warning"
+       ],
+       [
+        "A post with no name and no date",
+        "Be careful",
+        "You can't check who wrote it or when.",
+        "xcircle"
+       ],
+       [
+        "A school letter on the school website",
+        "Probably real",
+        "It comes from the real source.",
+        "building"
+       ],
+       [
+        "'Share this in 5 minutes or bad luck!'",
+        "Be careful",
+        "Pressure to share fast is a warning sign.",
+        "clock"
+       ],
+       [
+        "A photo that looks edited and odd",
+        "Be careful",
+        "Pictures can be faked or made by AI.",
+        "image"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Is this story true? 'Schools closed for a month from Monday!'",
+       "steps": [
+        "Who posted it? An account with no name.",
+        "Is it on a trusted news site? No.",
+        "Does the school website say it? No.",
+        "So it is probably fake. Don't share it."
+       ],
+       "a": "Check who wrote it, and if trusted sites agree."
+      },
+      {
+       "q": "Will this post be a problem later?",
+       "steps": [
+        "You post a rude joke about a teacher.",
+        "A friend screenshots it.",
+        "You delete it, but the screenshot stays.",
+        "Years later a job might see it."
+       ],
+       "a": "Think before you post. The internet doesn't forget."
+      }
+     ],
+     "order": {
+      "q": "How to check if a story is true.",
+      "steps": [
+       "Read past the headline",
+       "Check who wrote it",
+       "Look for the same story on a trusted site",
+       "Then decide to share or not"
+      ],
+      "done": "That's how to spot fake news."
+     },
+     "quiz": [
+      [
+       "What is a digital footprint?",
+       [
+        "The trail you leave online",
+        "Your list of saved passwords",
+        "The apps on your phone"
+       ],
+       "The trail you leave online"
+      ],
+      [
+       "'You won't BELIEVE what happened next!' is...",
+       [
+        "Clickbait",
+        "A news report",
+        "An advert"
+       ],
+       "Clickbait"
+      ],
+      [
+       "What does the Block button do?",
+       [
+        "Stops someone contacting you",
+        "Reports them to the police",
+        "Deletes their account"
+       ],
+       "Stops someone contacting you"
       ]
      ]
     },
@@ -127,6 +336,131 @@
       [
        "Consent",
        "Saying yes freely. Sharing someone's photo without it can be against the law."
+      ]
+     ],
+     "learn": [
+      [
+       "database",
+       "Your data is valuable",
+       "Free apps make money from your data. They track what you look at, then sell adverts."
+      ],
+      [
+       "target",
+       "Targeted adverts",
+       "Adverts picked just for you from your searches and likes. Cookies help websites remember what you did."
+      ],
+      [
+       "warning",
+       "Grooming",
+       "When someone builds a fake friendship to trick or harm a young person. They often ask for secrets, gifts or pictures."
+      ],
+      [
+       "gavel",
+       "The law on pictures",
+       "Making, having or sending a nude picture of anyone under 18 is against the law, even of yourself. Don't share it. Tell a trusted adult."
+      ]
+     ],
+     "try": {
+      "q": "Normal, or a warning sign of grooming?",
+      "opts": "Normal|Warning sign",
+      "items": [
+       [
+        "A classmate asks about homework",
+        "Normal",
+        "You know them in real life.",
+        "users"
+       ],
+       [
+        "'Keep our chats a secret'",
+        "Warning sign",
+        "Asking for secrets is a big warning sign.",
+        "lock"
+       ],
+       [
+        "Offers you free game credits for no reason",
+        "Warning sign",
+        "Gifts can be used to make you feel you owe them.",
+        "coin"
+       ],
+       [
+        "Asks you to move to a private app",
+        "Warning sign",
+        "They want to talk where no one can see.",
+        "phone"
+       ],
+       [
+        "Your cousin likes your photo",
+        "Normal",
+        "Family you know in real life.",
+        "heart"
+       ],
+       [
+        "Says 'no one understands you like I do'",
+        "Warning sign",
+        "They try to turn you away from family and friends.",
+        "warning"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Why do you see trainer adverts after searching for trainers?",
+       "steps": [
+        "You search for trainers.",
+        "A cookie saves what you looked at.",
+        "Advert companies read that data.",
+        "They show you trainer adverts on other sites."
+       ],
+       "a": "Your data is used to pick adverts for you."
+      },
+      {
+       "q": "Someone you met in a game asks for a photo. What do you do?",
+       "steps": [
+        "Don't send anything.",
+        "Don't keep it a secret.",
+        "Block and report them in the game.",
+        "Tell a trusted adult straight away."
+       ],
+       "a": "You are never in trouble for telling."
+      }
+     ],
+     "order": {
+      "q": "How cookies lead to targeted adverts.",
+      "steps": [
+       "You visit a shop website",
+       "The site saves a cookie",
+       "Your data is shared with advert companies",
+       "You see adverts for that shop elsewhere"
+      ],
+      "done": "That's why adverts follow you."
+     },
+     "quiz": [
+      [
+       "Free apps often make money by...",
+       [
+        "Selling adverts using your data",
+        "Charging you after a free trial",
+        "Getting money from the app store"
+       ],
+       "Selling adverts using your data"
+      ],
+      [
+       "A big warning sign of grooming is...",
+       [
+        "Being asked to keep secrets",
+        "A friend saying hello at school",
+        "A birthday message from family"
+       ],
+       "Being asked to keep secrets"
+      ],
+      [
+       "If you are sent a nude picture of someone under 18, you should...",
+       [
+        "Not share it and tell a trusted adult",
+        "Delete it and tell nobody about it",
+        "Ask the sender why they sent it"
+       ],
+       "Not share it and tell a trusted adult"
       ]
      ]
     }
@@ -167,6 +501,125 @@
        "World Wide Web",
        "All the web pages you can visit. It runs on the internet."
       ]
+     ],
+     "learn": [
+      [
+       "network",
+       "A network",
+       "Two or more computers joined together so they can share files, printers and the internet."
+      ],
+      [
+       "router",
+       "Router",
+       "The box that joins your home or school network to the internet. It sends data to the right place."
+      ],
+      [
+       "wifi",
+       "Cables or Wi-Fi",
+       "Data can travel through cables or through the air using radio waves (Wi-Fi)."
+      ],
+      [
+       "globe",
+       "Internet and web",
+       "The internet is the giant network of computers. The web is the web pages you visit using it."
+      ]
+     ],
+     "try": {
+      "q": "Is it the internet or the web?",
+      "opts": "The internet|The web",
+      "items": [
+       [
+        "Millions of computers joined together",
+        "The internet",
+        "That is the network itself.",
+        "network"
+       ],
+       [
+        "A web page you open in a browser",
+        "The web",
+        "Web pages are the World Wide Web.",
+        "window"
+       ],
+       [
+        "The cables under the sea between countries",
+        "The internet",
+        "Cables are part of the network.",
+        "plug"
+       ],
+       [
+        "A link you click to go to another page",
+        "The web",
+        "Links join web pages together.",
+        "link"
+       ],
+       [
+        "Email and online games travelling around the world",
+        "The internet",
+        "They use the internet but are not web pages.",
+        "mail"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "How does a web page get to your laptop at school?",
+       "steps": [
+        "You type an address in the browser.",
+        "Your laptop sends the request by Wi-Fi or cable.",
+        "The router sends it out to the internet.",
+        "The page comes back the same way."
+       ],
+       "a": "Laptop, router, internet, and back."
+      },
+      {
+       "q": "Why does school use a network?",
+       "steps": [
+        "Everyone can log in on any computer.",
+        "Work is saved in one place.",
+        "Lots of computers share one printer.",
+        "Everyone shares the internet connection."
+       ],
+       "a": "Networks let computers share."
+      }
+     ],
+     "order": {
+      "q": "Put the journey of a web page request in order.",
+      "steps": [
+       "You click a link",
+       "Your computer sends the request",
+       "The router sends it to the internet",
+       "The page comes back to your screen"
+      ],
+      "done": "That's how the web works."
+     },
+     "quiz": [
+      [
+       "What joins your home network to the internet?",
+       [
+        "A router",
+        "A switch",
+        "A server"
+       ],
+       "A router"
+      ],
+      [
+       "Wi-Fi sends data using...",
+       [
+        "Radio waves",
+        "Light",
+        "Electric cables"
+       ],
+       "Radio waves"
+      ],
+      [
+       "The World Wide Web is...",
+       [
+        "All the web pages",
+        "All the networks",
+        "All the cables"
+       ],
+       "All the web pages"
+      ]
      ]
     },
     "8": {
@@ -191,6 +644,126 @@
       [
        "IP address",
        "A number that tells data where to go on a network, like a postcode."
+      ]
+     ],
+     "learn": [
+      [
+       "building",
+       "LAN",
+       "Local Area Network. Computers in one building or site, like your school."
+      ],
+      [
+       "globe",
+       "WAN",
+       "Wide Area Network. Joins networks far apart, like across the country. The internet is the biggest WAN."
+      ],
+      [
+       "box",
+       "Packets",
+       "Files are cut into small parts called packets. Each one travels on its own, then they join back together."
+      ],
+      [
+       "home",
+       "IP address",
+       "Every device on a network has an address, like 192.168.0.5, so packets know where to go."
+      ]
+     ],
+     "look": "packets",
+     "try": {
+      "q": "LAN or WAN?",
+      "opts": "LAN|WAN",
+      "items": [
+       [
+        "The computers in your school",
+        "LAN",
+        "One site.",
+        "building"
+       ],
+       [
+        "A bank joining branches in 50 towns",
+        "WAN",
+        "Far apart, across the country.",
+        "globe"
+       ],
+       [
+        "Your phone and laptop on home Wi-Fi",
+        "LAN",
+        "One house.",
+        "home"
+       ],
+       [
+        "The internet",
+        "WAN",
+        "The biggest WAN in the world.",
+        "network"
+       ],
+       [
+        "Printers and PCs in one office",
+        "LAN",
+        "One building.",
+        "printer"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "How does a photo get sent over the internet?",
+       "steps": [
+        "The photo is cut into packets.",
+        "Each packet gets the address it is going to.",
+        "Packets travel by different routes.",
+        "They join back together in the right order."
+       ],
+       "a": "Small packets, then put back together."
+      },
+      {
+       "q": "What does an IP address do?",
+       "steps": [
+        "Your laptop has an IP address, like 192.168.0.5.",
+        "A website's server has one too.",
+        "Packets carry both addresses.",
+        "So they know where to go, and where to reply."
+       ],
+       "a": "Like a postal address for devices."
+      }
+     ],
+     "order": {
+      "q": "Sending a file in packets.",
+      "steps": [
+       "The file is split into packets",
+       "Each packet gets an address",
+       "Packets travel across the network",
+       "Packets join back together"
+      ],
+      "done": "That's packet switching."
+     },
+     "quiz": [
+      [
+       "A LAN covers...",
+       [
+        "One building or site",
+        "A whole country",
+        "Many cities"
+       ],
+       "One building or site"
+      ],
+      [
+       "The biggest WAN is...",
+       [
+        "The internet",
+        "A school LAN",
+        "A Wi-Fi hotspot"
+       ],
+       "The internet"
+      ],
+      [
+       "Which is an IP address?",
+       [
+        "192.168.0.5",
+        "www.bbc.co.uk",
+        "00:1A:2B:3C:4D:5E"
+       ],
+       "192.168.0.5"
       ]
      ]
     },
@@ -217,7 +790,126 @@
        "Protocol",
        "A set of rules computers follow to talk to each other, like HTTP."
       ]
-     ]
+     ],
+     "learn": [
+      [
+       "search",
+       "DNS",
+       "Computers use numbers, not names. DNS is like a phone book: it turns bbc.co.uk into an IP address."
+      ],
+      [
+       "server",
+       "Server",
+       "A powerful computer that gives things to other computers, like web pages, files or games."
+      ],
+      [
+       "gauge",
+       "Bandwidth",
+       "How much data can travel each second. More bandwidth means faster downloads."
+      ],
+      [
+       "wifi",
+       "Wired or wireless",
+       "Wired is faster and more reliable. Wireless lets you move around but walls and distance slow it."
+      ]
+     ],
+     "try": {
+      "q": "Does it slow a network down?",
+      "opts": "Slows it down|Speeds it up",
+      "items": [
+       [
+        "Lots of people streaming videos at once",
+        "Slows it down",
+        "They share the bandwidth.",
+        "users"
+       ],
+       [
+        "Using a cable instead of Wi-Fi",
+        "Speeds it up",
+        "Cables are faster and steadier.",
+        "plug"
+       ],
+       [
+        "Being far from the router, behind thick walls",
+        "Slows it down",
+        "Wi-Fi gets weaker with distance and walls.",
+        "wifi"
+       ],
+       [
+        "More bandwidth from your internet company",
+        "Speeds it up",
+        "More data can travel each second.",
+        "gauge"
+       ],
+       [
+        "A big game update downloading",
+        "Slows it down",
+        "It takes lots of the bandwidth.",
+        "arrowin"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "What happens when you type bbc.co.uk?",
+       "steps": [
+        "Your computer asks a DNS server: what is bbc.co.uk?",
+        "DNS answers with an IP address.",
+        "Your computer asks that server for the page.",
+        "The server sends the page back."
+       ],
+       "a": "DNS turns names into numbers."
+      },
+      {
+       "q": "Why is the internet slow at 8pm?",
+       "steps": [
+        "Lots of people get home.",
+        "They all stream videos and play games.",
+        "They share the same bandwidth.",
+        "Each person gets a smaller share."
+       ],
+       "a": "More users sharing = slower."
+      }
+     ],
+     "order": {
+      "q": "Visiting a website.",
+      "steps": [
+       "Type the web address",
+       "DNS finds the IP address",
+       "Ask the server for the page",
+       "The page shows in your browser"
+      ],
+      "done": "Name, number, server, page."
+     },
+     "quiz": [
+      [
+       "DNS turns a web address into...",
+       [
+        "An IP address",
+        "A MAC address",
+        "A web page"
+       ],
+       "An IP address"
+      ],
+      [
+       "Bandwidth is...",
+       [
+        "How much data can travel each second",
+        "How long data takes to arrive",
+        "How far the signal can reach"
+       ],
+       "How much data can travel each second"
+      ],
+      [
+       "Which is usually faster?",
+       [
+        "A cable",
+        "Wi-Fi far from the router"
+       ],
+       "A cable"
+      ]
+     ],
+     "widget": "speed"
     }
    }
   },
@@ -291,7 +983,90 @@
         "play"
        ]
       ]
-     }
+     },
+     "learn": [
+      [
+       "mail",
+       "Phishing",
+       "Fake emails or messages that try to trick you into giving passwords or clicking a bad link."
+      ],
+      [
+       "bug",
+       "Malware",
+       "Bad software. A virus spreads in files. A worm spreads by itself. A trojan pretends to be useful."
+      ],
+      [
+       "shieldcheck",
+       "Antivirus",
+       "Software that scans for malware and removes it."
+      ],
+      [
+       "cycle",
+       "Updates",
+       "Updates fix holes that hackers use. Install them when your device asks."
+      ]
+     ],
+     "ex": [
+      {
+       "q": "Is this email phishing? 'Your account is locked! Click here in 1 hour.'",
+       "steps": [
+        "Is it rushing you? Yes, 1 hour.",
+        "Does it ask you to click a link? Yes.",
+        "Is the sender address odd, like netfl1x-help.com? Yes.",
+        "So it is phishing. Don't click. Delete or report it."
+       ],
+       "a": "Rush + link + odd sender = phishing."
+      },
+      {
+       "q": "Virus, worm or trojan?",
+       "steps": [
+        "A virus hides in a file. It spreads when the file is opened.",
+        "A worm spreads by itself across a network.",
+        "A trojan looks like a useful program, like a free game.",
+        "Once installed, it does something bad."
+       ],
+       "a": "Virus needs a file. Worm spreads itself. Trojan pretends."
+      }
+     ],
+     "order": {
+      "q": "What to do with a phishing email.",
+      "steps": [
+       "Notice it is rushing you",
+       "Check the sender address",
+       "Don't click the link",
+       "Report or delete it"
+      ],
+      "done": "You stayed safe."
+     },
+     "quiz": [
+      [
+       "A free game that secretly steals data is a...",
+       [
+        "Trojan",
+        "Worm",
+        "Virus"
+       ],
+       "Trojan"
+      ],
+      [
+       "Malware that spreads by itself is a...",
+       [
+        "Worm",
+        "Virus",
+        "Trojan"
+       ],
+       "Worm"
+      ],
+      [
+       "Why install updates?",
+       [
+        "They fix security holes",
+        "They give you more storage",
+        "They make the internet faster"
+       ],
+       "They fix security holes"
+      ]
+     ]
     },
     "9": {
      "goals": [
@@ -316,7 +1091,127 @@
        "Firewall",
        "Checks data coming in and out of a network and blocks anything not allowed."
       ]
-     ]
+     ],
+     "learn": [
+      [
+       "key",
+       "Brute force",
+       "A program tries millions of passwords until one works. Long passwords take far longer to crack."
+      ],
+      [
+       "lock",
+       "Ransomware",
+       "Malware that locks your files and asks for money. A backup lets you get them back without paying."
+      ],
+      [
+       "phone",
+       "Two-factor",
+       "Log in with a password plus a code sent to your phone. A stolen password alone is not enough."
+      ],
+      [
+       "shield",
+       "Firewall",
+       "Checks data coming in and out of a network and blocks anything not allowed."
+      ]
+     ],
+     "try": {
+      "q": "Which one would protect you?",
+      "opts": "Backup|Two-factor|Firewall",
+      "items": [
+       [
+        "Ransomware locks all your homework",
+        "Backup",
+        "You can get the files back from your backup.",
+        "lock"
+       ],
+       [
+        "Someone found out your password",
+        "Two-factor",
+        "They still need the code on your phone.",
+        "key"
+       ],
+       [
+        "A hacker tries to connect to your network",
+        "Firewall",
+        "It blocks traffic that is not allowed.",
+        "network"
+       ],
+       [
+        "Your laptop breaks and won't turn on",
+        "Backup",
+        "Your files are safe somewhere else.",
+        "laptop"
+       ],
+       [
+        "A stranger logs in from another country",
+        "Two-factor",
+        "They can't get the code without your phone.",
+        "globe"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "How long to crack a password by brute force?",
+       "steps": [
+        "The program tries aaaa, aaab, aaac...",
+        "A 4 letter password: under a second.",
+        "A 12 letter password with numbers and symbols: thousands of years.",
+        "So longer passwords are much safer."
+       ],
+       "a": "Every extra character makes it much harder."
+      },
+      {
+       "q": "Ransomware locks the school's files. What now?",
+       "steps": [
+        "Don't pay: you may not get the files back.",
+        "Unplug the computers from the network.",
+        "Wipe the computers clean.",
+        "Put the files back from the backup."
+       ],
+       "a": "Backups beat ransomware."
+      }
+     ],
+     "order": {
+      "q": "Logging in with two-factor authentication.",
+      "steps": [
+       "Type your username and password",
+       "A code is sent to your phone",
+       "Type in the code",
+       "You are logged in"
+      ],
+      "done": "Two steps keep hackers out."
+     },
+     "quiz": [
+      [
+       "Trying every possible password is...",
+       [
+        "Brute force",
+        "Phishing",
+        "Shoulder surfing"
+       ],
+       "Brute force"
+      ],
+      [
+       "The best way to recover from ransomware is...",
+       [
+        "A backup",
+        "Paying the hacker",
+        "Running antivirus"
+       ],
+       "A backup"
+      ],
+      [
+       "A firewall...",
+       [
+        "Blocks traffic that isn't allowed",
+        "Removes viruses from files",
+        "Encrypts all your data"
+       ],
+       "Blocks traffic that isn't allowed"
+      ]
+     ],
+     "widget": "crack"
     }
    }
   },
@@ -396,7 +1291,87 @@
         "sound"
        ]
       ]
-     }
+     },
+     "learn": [
+      [
+       "keyboard",
+       "Input",
+       "Devices that put data into a computer: keyboard, mouse, microphone, camera."
+      ],
+      [
+       "cpu",
+       "Process",
+       "The CPU is the brain. It follows instructions and does the working out."
+      ],
+      [
+       "monitor",
+       "Output",
+       "Devices that show or play the result: screen, speakers, printer."
+      ],
+      [
+       "hdd",
+       "Storage",
+       "Keeps your files when the power is off: hard drive, SSD, USB stick."
+      ]
+     ],
+     "look": "ipo",
+     "ex": [
+      {
+       "q": "Input, process, output: a calculator.",
+       "steps": [
+        "Input: you press 2 + 3 on the keys.",
+        "Process: the chip works out 2 + 3.",
+        "Output: the screen shows 5."
+       ],
+       "a": "Every computer does input, process, output."
+      },
+      {
+       "q": "Input, process, output: a games console.",
+       "steps": [
+        "Input: you press a button on the controller.",
+        "Process: the CPU works out what happens.",
+        "Output: the TV shows your player jump, and you hear a sound."
+       ],
+       "a": "Controller in, CPU thinks, TV out."
+      }
+     ],
+     "order": {
+      "q": "Printing a picture.",
+      "steps": [
+       "Click Print with the mouse",
+       "The CPU prepares the picture",
+       "Data is sent to the printer",
+       "The printer prints it"
+      ],
+      "done": "Input, process, output."
+     },
+     "quiz": [
+      [
+       "A microphone is an...",
+       [
+        "Input device",
+        "Output device"
+       ],
+       "Input device"
+      ],
+      [
+       "Speakers are an...",
+       [
+        "Output device",
+        "Input device"
+       ],
+       "Output device"
+      ],
+      [
+       "The brain of the computer is the...",
+       [
+        "CPU",
+        "RAM",
+        "Hard drive"
+       ],
+       "CPU"
+      ]
+     ]
     },
     "8": {
      "goals": [
@@ -420,6 +1395,130 @@
       [
        "Motherboard",
        "The main board that joins all the parts together."
+      ]
+     ],
+     "learn": [
+      [
+       "memory",
+       "RAM",
+       "Short-term memory. Holds the programs open right now. Fast, but empties when the power goes off."
+      ],
+      [
+       "hdd",
+       "Storage",
+       "Long-term. Keeps files when the power is off. Much bigger than RAM, but slower."
+      ],
+      [
+       "ssd",
+       "SSD or hard drive",
+       "An SSD has no moving parts, so it is faster and tougher. A hard drive spins, but holds more for less money."
+      ],
+      [
+       "gauge",
+       "A faster computer",
+       "A faster CPU, more cores, more RAM and an SSD all help."
+      ]
+     ],
+     "try": {
+      "q": "RAM or storage?",
+      "opts": "RAM|Storage",
+      "items": [
+       [
+        "Empties when you turn the computer off",
+        "RAM",
+        "RAM needs power to remember.",
+        "plug"
+       ],
+       [
+        "Keeps your photos for years",
+        "Storage",
+        "Storage keeps files with no power.",
+        "image"
+       ],
+       [
+        "Holds the game you are playing right now",
+        "RAM",
+        "Open programs live in RAM.",
+        "play"
+       ],
+       [
+        "An SSD",
+        "Storage",
+        "An SSD is a kind of storage.",
+        "ssd"
+       ],
+       [
+        "Usually 8 or 16 GB on a laptop",
+        "RAM",
+        "Storage is often 256 GB or more.",
+        "memory"
+       ],
+       [
+        "A USB stick",
+        "Storage",
+        "It keeps files when unplugged.",
+        "plug"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Why does a computer slow down with 30 tabs open?",
+       "steps": [
+        "Each tab is stored in RAM.",
+        "RAM fills up.",
+        "The computer moves some to storage, which is slower.",
+        "Fix: close tabs or add more RAM."
+       ],
+       "a": "More RAM lets more run at once."
+      },
+      {
+       "q": "Pick storage for a school laptop.",
+       "steps": [
+        "It gets carried around and dropped.",
+        "It needs to start fast.",
+        "An SSD has no moving parts and is fast.",
+        "So pick an SSD."
+       ],
+       "a": "SSD: fast and tough."
+      }
+     ],
+     "order": {
+      "q": "Opening a game.",
+      "steps": [
+       "Double-click the game",
+       "It is copied from storage",
+       "It is loaded into RAM",
+       "The CPU runs it"
+      ],
+      "done": "Storage to RAM to CPU."
+     },
+     "quiz": [
+      [
+       "Which forgets everything when the power is off?",
+       [
+        "RAM",
+        "SSD",
+        "ROM"
+       ],
+       "RAM"
+      ],
+      [
+       "Which has no moving parts?",
+       [
+        "SSD",
+        "Hard drive"
+       ],
+       "SSD"
+      ],
+      [
+       "Which would make a slow computer faster?",
+       [
+        "More RAM",
+        "A bigger monitor",
+        "A faster mouse"
+       ],
+       "More RAM"
       ]
      ]
     }
@@ -459,6 +1558,130 @@
        "Folder",
        "A place to group files together."
       ]
+     ],
+     "learn": [
+      [
+       "cpu",
+       "Hardware",
+       "The parts you can touch: screen, keyboard, CPU."
+      ],
+      [
+       "window",
+       "Software",
+       "The programs that tell the hardware what to do: apps, games, Word."
+      ],
+      [
+       "cog",
+       "Operating system",
+       "The main software that runs the computer. Windows, macOS, Android, iOS."
+      ],
+      [
+       "folder",
+       "Files and folders",
+       "A file is one piece of work. Folders keep files tidy. Give files clear names, like Science homework."
+      ]
+     ],
+     "try": {
+      "q": "Hardware or software?",
+      "opts": "Hardware|Software",
+      "items": [
+       [
+        "Keyboard",
+        "Hardware",
+        "You can touch it.",
+        "keyboard"
+       ],
+       [
+        "Minecraft",
+        "Software",
+        "It is a program.",
+        "play"
+       ],
+       [
+        "Windows 11",
+        "Software",
+        "It is an operating system.",
+        "window"
+       ],
+       [
+        "Printer",
+        "Hardware",
+        "You can touch it.",
+        "printer"
+       ],
+       [
+        "Google Chrome",
+        "Software",
+        "It is an app.",
+        "globe"
+       ],
+       [
+        "Mouse",
+        "Hardware",
+        "You can touch it.",
+        "target"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Save your work so you can find it.",
+       "steps": [
+        "Click File, then Save As.",
+        "Pick your folder, like Computing.",
+        "Give it a clear name: Year 7 e-safety poster.",
+        "Click Save."
+       ],
+       "a": "Good folder + clear name = easy to find."
+      },
+      {
+       "q": "Hardware or software: a phone.",
+       "steps": [
+        "The case, screen and battery are hardware.",
+        "Android or iOS is the operating system: software.",
+        "WhatsApp and games are apps: software."
+       ],
+       "a": "A phone has both."
+      }
+     ],
+     "order": {
+      "q": "Saving a new file.",
+      "steps": [
+       "Click File",
+       "Click Save As",
+       "Pick a folder",
+       "Type a clear name and click Save"
+      ],
+      "done": "Saved where you can find it."
+     },
+     "quiz": [
+      [
+       "Which is an operating system?",
+       [
+        "Windows",
+        "Word",
+        "Chrome"
+       ],
+       "Windows"
+      ],
+      [
+       "Which is the best file name?",
+       [
+        "History homework castles",
+        "Document1",
+        "my work final FINAL"
+       ],
+       "History homework castles"
+      ],
+      [
+       "Folders are used to...",
+       [
+        "Keep files tidy",
+        "Make files smaller",
+        "Keep files safe from viruses"
+       ],
+       "Keep files tidy"
+      ]
      ]
     },
     "8": {
@@ -483,6 +1706,130 @@
       [
        "Utility",
        "A small program that looks after the computer, like a virus checker."
+      ]
+     ],
+     "learn": [
+      [
+       "cog",
+       "System software",
+       "Runs the computer itself: the operating system and utilities."
+      ],
+      [
+       "window",
+       "Application software",
+       "Programs that help you do a job: Word, Chrome, Photoshop, games."
+      ],
+      [
+       "wrench",
+       "Utilities",
+       "Small tools that look after the computer: antivirus, backup, disk clean up."
+      ],
+      [
+       "code",
+       "Open source",
+       "The code is free to see and change, like Firefox. Paid (closed) software keeps its code secret."
+      ]
+     ],
+     "try": {
+      "q": "System or application software?",
+      "opts": "System|Application",
+      "items": [
+       [
+        "Windows",
+        "System",
+        "It is the operating system.",
+        "window"
+       ],
+       [
+        "Microsoft Word",
+        "Application",
+        "It helps you write documents.",
+        "text"
+       ],
+       [
+        "Antivirus",
+        "System",
+        "It is a utility that looks after the computer.",
+        "shield"
+       ],
+       [
+        "A web browser",
+        "Application",
+        "It helps you visit websites.",
+        "globe"
+       ],
+       [
+        "Backup software",
+        "System",
+        "A utility that keeps copies of files.",
+        "disc"
+       ],
+       [
+        "A photo editor",
+        "Application",
+        "It helps you edit pictures.",
+        "image"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "What does the operating system do when you open Word?",
+       "steps": [
+        "You double-click the Word icon.",
+        "The OS finds Word in storage.",
+        "It gives Word some RAM.",
+        "It shows Word in a window and passes it your typing."
+       ],
+       "a": "The OS manages everything."
+      },
+      {
+       "q": "Free or paid software for a school?",
+       "steps": [
+        "LibreOffice is open source and free.",
+        "Microsoft Office is paid but lots of people know it.",
+        "Open source code can be checked and changed.",
+        "Paid software usually comes with support."
+       ],
+       "a": "Both have good points."
+      }
+     ],
+     "order": {
+      "q": "What the operating system does when you plug in a USB stick.",
+      "steps": [
+       "You plug in the USB stick",
+       "The OS notices it",
+       "The OS loads a driver",
+       "The USB stick shows in File Explorer"
+      ],
+      "done": "The OS handles devices."
+     },
+     "quiz": [
+      [
+       "Antivirus is a kind of...",
+       [
+        "Utility",
+        "Application",
+        "Operating system"
+       ],
+       "Utility"
+      ],
+      [
+       "A web browser is...",
+       [
+        "Application software",
+        "System software"
+       ],
+       "Application software"
+      ],
+      [
+       "Open source means...",
+       [
+        "Anyone can see the code",
+        "It is always free",
+        "Only the maker can change it"
+       ],
+       "Anyone can see the code"
       ]
      ]
     }
@@ -522,7 +1869,128 @@
        "Denary",
        "Our normal number system, using 0 to 9."
       ]
-     ]
+     ],
+     "learn": [
+      [
+       "zap",
+       "Why binary?",
+       "A computer is made of tiny switches. Off is 0. On is 1. So everything is stored as 0s and 1s."
+      ],
+      [
+       "binary",
+       "Bits and bytes",
+       "One 0 or 1 is a bit. 8 bits make a byte. 1000 bytes is a kilobyte (KB), 1000 KB is a megabyte (MB)."
+      ],
+      [
+       "calc",
+       "Binary to normal",
+       "Write 128 64 32 16 8 4 2 1 above the bits. Add up the numbers that have a 1 under them."
+      ],
+      [
+       "hex",
+       "Denary",
+       "Denary is our normal number system, using 0 to 9."
+      ]
+     ],
+     "look": "binary",
+     "try": {
+      "q": "Smallest or biggest?",
+      "opts": "Small (bit, byte)|Big (KB, MB, GB)",
+      "items": [
+       [
+        "A single 0 or 1",
+        "Small (bit, byte)",
+        "That is one bit.",
+        "binary"
+       ],
+       [
+        "8 bits",
+        "Small (bit, byte)",
+        "That is one byte.",
+        "binary"
+       ],
+       [
+        "A song (about 4 MB)",
+        "Big (KB, MB, GB)",
+        "Megabytes are millions of bytes.",
+        "sound"
+       ],
+       [
+        "A film (about 2 GB)",
+        "Big (KB, MB, GB)",
+        "Gigabytes are huge.",
+        "play"
+       ],
+       [
+        "One letter of text",
+        "Small (bit, byte)",
+        "One letter is usually one byte.",
+        "text"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Turn binary 00001101 into a normal number.",
+       "steps": [
+        "Write 128 64 32 16 8 4 2 1 over the bits.",
+        "The 1s are under 8, 4 and 1.",
+        "8 + 4 + 1 = 13."
+       ],
+       "a": "00001101 = 13"
+      },
+      {
+       "q": "Turn 10 into binary.",
+       "steps": [
+        "Start at 128. Is 128 in 10? No: 0. Same for 64, 32, 16: 0.",
+        "Is 8 in 10? Yes: 1. 10 - 8 = 2 left.",
+        "Is 4 in 2? No: 0. Is 2 in 2? Yes: 1. 0 left.",
+        "1 gets 0."
+       ],
+       "a": "10 = 00001010"
+      }
+     ],
+     "order": {
+      "q": "Smallest to biggest.",
+      "steps": [
+       "Bit",
+       "Byte",
+       "Kilobyte (KB)",
+       "Megabyte (MB)",
+       "Gigabyte (GB)"
+      ],
+      "done": "Each one is much bigger than the last."
+     },
+     "quiz": [
+      [
+       "What is 00000011 in denary?",
+       [
+        "3",
+        "11",
+        "2"
+       ],
+       "3"
+      ],
+      [
+       "How many bits in a byte?",
+       [
+        "8",
+        "4",
+        "16"
+       ],
+       "8"
+      ],
+      [
+       "What is 00000101 in denary?",
+       [
+        "5",
+        "101",
+        "4"
+       ],
+       "5"
+      ]
+     ],
+     "widget": "binary"
     },
     "9": {
      "goals": [
@@ -547,7 +2015,127 @@
        "Hexadecimal",
        "A number system with 16 digits, 0 to 9 then A to F."
       ]
-     ]
+     ],
+     "learn": [
+      [
+       "plus",
+       "Adding binary",
+       "0+0=0. 0+1=1. 1+1=10 (write 0, carry 1). 1+1+1=11 (write 1, carry 1)."
+      ],
+      [
+       "grid",
+       "Pixels",
+       "A picture is a grid of tiny squares called pixels. Each pixel's colour is stored as a binary number."
+      ],
+      [
+       "image",
+       "Resolution",
+       "How many pixels a picture has. More pixels means a sharper picture, but a bigger file."
+      ],
+      [
+       "text",
+       "ASCII",
+       "Every letter has a number. A is 65, B is 66. The number is stored in binary."
+      ]
+     ],
+     "look": "pixels",
+     "try": {
+      "q": "Bigger file or smaller file?",
+      "opts": "Bigger file|Smaller file",
+      "items": [
+       [
+        "More pixels in the picture",
+        "Bigger file",
+        "Each pixel needs storing.",
+        "grid"
+       ],
+       [
+        "Only black and white colours",
+        "Smaller file",
+        "Fewer colours need fewer bits.",
+        "image"
+       ],
+       [
+        "A higher resolution photo",
+        "Bigger file",
+        "Higher resolution means more pixels.",
+        "image"
+       ],
+       [
+        "A shorter piece of text",
+        "Smaller file",
+        "Fewer letters to store.",
+        "text"
+       ],
+       [
+        "Millions of colours",
+        "Bigger file",
+        "More colours need more bits per pixel.",
+        "eye"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Add 0101 + 0011.",
+       "steps": [
+        "Right column: 1 + 1 = 10. Write 0, carry 1.",
+        "Next: 0 + 1 + carry 1 = 10. Write 0, carry 1.",
+        "Next: 1 + 0 + carry 1 = 10. Write 0, carry 1.",
+        "Last: 0 + 0 + carry 1 = 1."
+       ],
+       "a": "0101 + 0011 = 1000 (5 + 3 = 8)"
+      },
+      {
+       "q": "Store the word Hi in ASCII.",
+       "steps": [
+        "H is 72. In binary: 01001000.",
+        "i is 105. In binary: 01101001.",
+        "So Hi is stored as two bytes."
+       ],
+       "a": "Each letter is a number, stored in binary."
+      }
+     ],
+     "order": {
+      "q": "How a photo becomes binary.",
+      "steps": [
+       "The camera splits the picture into pixels",
+       "Each pixel gets a colour",
+       "Each colour is a number",
+       "Each number is stored in binary"
+      ],
+      "done": "A picture is just numbers."
+     },
+     "quiz": [
+      [
+       "1 + 1 in binary is...",
+       [
+        "10",
+        "2",
+        "11"
+       ],
+       "10"
+      ],
+      [
+       "A tiny square in a picture is a...",
+       [
+        "Pixel",
+        "Bit",
+        "Byte"
+       ],
+       "Pixel"
+      ],
+      [
+       "More pixels means...",
+       [
+        "A sharper picture and a bigger file",
+        "A sharper picture and a smaller file",
+        "More colours but the same file size"
+       ],
+       "A sharper picture and a bigger file"
+      ]
+     ],
+     "widget": "pixels"
     }
    }
   },
@@ -586,6 +2174,125 @@
        "Iteration",
        "Repeating steps, like a loop."
       ]
+     ],
+     "learn": [
+      [
+       "list",
+       "Algorithm",
+       "A list of steps to solve a problem, like a recipe."
+      ],
+      [
+       "arrowright",
+       "Sequence",
+       "Doing the steps in the right order. Toast: bread in, then butter. Not the other way round."
+      ],
+      [
+       "route",
+       "Selection",
+       "Making a choice. IF it is raining, take a coat, ELSE wear sunglasses."
+      ],
+      [
+       "cycle",
+       "Iteration",
+       "Repeating steps. Stir the soup 10 times. Keep walking UNTIL you reach the door."
+      ]
+     ],
+     "look": "flowchart",
+     "try": {
+      "q": "Sequence, selection or iteration?",
+      "opts": "Sequence|Selection|Iteration",
+      "items": [
+       [
+        "Brush teeth, then put on pyjamas, then go to bed",
+        "Sequence",
+        "Steps in order.",
+        "list"
+       ],
+       [
+        "If the light is red, stop",
+        "Selection",
+        "A choice.",
+        "traffic"
+       ],
+       [
+        "Do 10 star jumps",
+        "Iteration",
+        "Repeating.",
+        "cycle"
+       ],
+       [
+        "If you have money, buy a snack, else go home",
+        "Selection",
+        "A choice with two ways.",
+        "coin"
+       ],
+       [
+        "Keep stirring until the soup is hot",
+        "Iteration",
+        "Repeat until something happens.",
+        "thermo"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Write an algorithm to make toast.",
+       "steps": [
+        "1. Put bread in the toaster.",
+        "2. Push the lever down.",
+        "3. Wait until it pops up.",
+        "4. Put butter on the toast."
+       ],
+       "a": "Clear steps, in the right order."
+      },
+      {
+       "q": "Find sequence, selection and iteration in a game.",
+       "steps": [
+        "Sequence: the game loads, then shows the menu.",
+        "Selection: IF you touch a coin, add 1 to the score.",
+        "Iteration: the music repeats forever."
+       ],
+       "a": "Most programs use all three."
+      }
+     ],
+     "order": {
+      "q": "Brushing your teeth.",
+      "steps": [
+       "Pick up the toothbrush",
+       "Put toothpaste on it",
+       "Brush for two minutes",
+       "Rinse your mouth"
+      ],
+      "done": "A clear sequence."
+     },
+     "quiz": [
+      [
+       "'Repeat 5 times' is...",
+       [
+        "Iteration",
+        "Selection",
+        "Sequence"
+       ],
+       "Iteration"
+      ],
+      [
+       "'If it is cold, wear a coat' is...",
+       [
+        "Selection",
+        "Iteration",
+        "Sequence"
+       ],
+       "Selection"
+      ],
+      [
+       "An algorithm is...",
+       [
+        "A list of steps to solve a problem",
+        "A program written in a language",
+        "A diagram made of shapes"
+       ],
+       "A list of steps to solve a problem"
+      ]
      ]
     },
     "8": {
@@ -611,6 +2318,127 @@
        "Debug",
        "Find and fix mistakes."
       ]
+     ],
+     "learn": [
+      [
+       "puzzle",
+       "Decomposition",
+       "Break a big problem into small ones. Making a game: draw the player, make it move, add a score."
+      ],
+      [
+       "filter",
+       "Abstraction",
+       "Leave out details that don't matter. A Tube map shows stops, not every street."
+      ],
+      [
+       "flowchart",
+       "Flowchart shapes",
+       "Oval = start or end. Rectangle = do something. Diamond = a yes or no question. Parallelogram = input or output."
+      ],
+      [
+       "bug",
+       "Debug",
+       "Find and fix mistakes. Follow your algorithm step by step and check what really happens."
+      ]
+     ],
+     "look": "shapes",
+     "try": {
+      "q": "Which flowchart shape?",
+      "opts": "Oval|Rectangle|Diamond|Parallelogram",
+      "items": [
+       [
+        "Start",
+        "Oval",
+        "Start and end are ovals.",
+        "play"
+       ],
+       [
+        "Is the score more than 10?",
+        "Diamond",
+        "Questions go in diamonds.",
+        "route"
+       ],
+       [
+        "Add 1 to the score",
+        "Rectangle",
+        "Doing something is a rectangle.",
+        "plus"
+       ],
+       [
+        "Ask the user their name",
+        "Parallelogram",
+        "Input and output are parallelograms.",
+        "keyboard"
+       ],
+       [
+        "Stop",
+        "Oval",
+        "Start and end are ovals.",
+        "xcircle"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Decompose: make a quiz game.",
+       "steps": [
+        "Ask a question.",
+        "Check the answer.",
+        "Add to the score if right.",
+        "Repeat for 10 questions, then show the score."
+       ],
+       "a": "Four small problems are easier than one big one."
+      },
+      {
+       "q": "Debug this: 'Repeat 3 times: say Hello. Stop.' It says Hello 4 times.",
+       "steps": [
+        "Follow it step by step.",
+        "Count each Hello: 1, 2, 3, 4.",
+        "The loop number must be wrong: it says 4, not 3.",
+        "Change it to 3 and test again."
+       ],
+       "a": "Test, find the mistake, fix, test again."
+      }
+     ],
+     "order": {
+      "q": "Flowchart for a door with a code.",
+      "steps": [
+       "Start",
+       "Input the code",
+       "Is the code right?",
+       "Yes: open the door",
+       "Stop"
+      ],
+      "done": "Start, input, decision, process, stop."
+     },
+     "quiz": [
+      [
+       "Breaking a problem into smaller parts is...",
+       [
+        "Decomposition",
+        "Abstraction",
+        "Pattern spotting"
+       ],
+       "Decomposition"
+      ],
+      [
+       "Which shape asks a yes or no question?",
+       [
+        "Diamond",
+        "Oval",
+        "Rectangle"
+       ],
+       "Diamond"
+      ],
+      [
+       "Finding and fixing mistakes is...",
+       [
+        "Debugging",
+        "Testing",
+        "Iteration"
+       ],
+       "Debugging"
+      ]
      ]
     },
     "9": {
@@ -635,6 +2463,126 @@
       [
        "Pseudocode",
        "Writing an algorithm in a code-like way that isn't a real language."
+      ]
+     ],
+     "learn": [
+      [
+       "search",
+       "Linear search",
+       "Check each item in order, from the start, until you find it. Works on any list but can be slow."
+      ],
+      [
+       "target",
+       "Binary search",
+       "The list must be in order. Check the middle. Too big? Throw away the top half. Too small? Throw away the bottom half. Repeat."
+      ],
+      [
+       "bars",
+       "Bubble sort",
+       "Compare each pair next to each other. Swap them if they are the wrong way round. Go through again until no swaps."
+      ],
+      [
+       "pen",
+       "Pseudocode",
+       "Writing an algorithm in short, code-like English. It doesn't have to be perfect code."
+      ]
+     ],
+     "look": "binsearch",
+     "try": {
+      "q": "Linear search or binary search?",
+      "opts": "Linear search|Binary search",
+      "items": [
+       [
+        "Checks every item in order",
+        "Linear search",
+        "Start at the start and keep going.",
+        "list"
+       ],
+       [
+        "Starts in the middle",
+        "Binary search",
+        "Then throws away half.",
+        "target"
+       ],
+       [
+        "Works on a list that is NOT in order",
+        "Linear search",
+        "Binary search needs a sorted list.",
+        "dice"
+       ],
+       [
+        "Very fast on a huge sorted list",
+        "Binary search",
+        "It halves the list each time.",
+        "zap"
+       ],
+       [
+        "Like looking for a word in a dictionary",
+        "Binary search",
+        "You open the middle and jump.",
+        "book"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Binary search for 7 in: 1 3 5 7 9 11 13",
+       "steps": [
+        "Middle is 7. Is it 7? Yes! Found in 1 check.",
+        "Now find 11. Middle is 7. 11 is bigger: keep 9 11 13.",
+        "Middle of 9 11 13 is 11. Found in 2 checks.",
+        "A linear search for 11 would need 6 checks."
+       ],
+       "a": "Binary search halves the list each time."
+      },
+      {
+       "q": "Bubble sort: 4 2 3 1",
+       "steps": [
+        "Compare 4 and 2: swap. 2 4 3 1.",
+        "Compare 4 and 3: swap. 2 3 4 1.",
+        "Compare 4 and 1: swap. 2 3 1 4. End of pass 1.",
+        "Repeat. Pass 2: 2 1 3 4. Pass 3: 1 2 3 4. No more swaps."
+       ],
+       "a": "1 2 3 4: sorted."
+      }
+     ],
+     "order": {
+      "q": "Steps of a binary search.",
+      "steps": [
+       "Make sure the list is sorted",
+       "Look at the middle item",
+       "If it's not the one, throw away the wrong half",
+       "Repeat until you find it"
+      ],
+      "done": "That's binary search."
+     },
+     "quiz": [
+      [
+       "Binary search needs a list that is...",
+       [
+        "Sorted",
+        "Short",
+        "In pairs"
+       ],
+       "Sorted"
+      ],
+      [
+       "Bubble sort swaps items that are...",
+       [
+        "Next to each other and out of order",
+        "The smallest and biggest in the list",
+        "In the middle of the list"
+       ],
+       "Next to each other and out of order"
+      ],
+      [
+       "Linear search for the last item in a list of 10 takes...",
+       [
+        "10 checks",
+        "1 check",
+        "5 checks"
+       ],
+       "10 checks"
       ]
      ]
     }
@@ -717,7 +2665,89 @@
         "microwave"
        ]
       ]
-     }
+     },
+     "learn": [
+      [
+       "bulb",
+       "What is AI?",
+       "Computer programs that do things that seem clever, like spotting faces or answering questions."
+      ],
+      [
+       "phone",
+       "AI around you",
+       "Voice assistants, face unlock, video suggestions on YouTube, spam filters."
+      ],
+      [
+       "database",
+       "Learning from examples",
+       "AI is trained on lots of examples. Show it thousands of cat photos and it learns what a cat looks like."
+      ],
+      [
+       "warning",
+       "AI can be wrong",
+       "AI only knows what it was trained on. Always check important answers."
+      ]
+     ],
+     "ex": [
+      {
+       "q": "How does an AI learn to spot cats?",
+       "steps": [
+        "People collect thousands of photos.",
+        "Each one is labelled cat or not cat.",
+        "The AI looks for patterns, like ears and whiskers.",
+        "Now it can guess if a new photo is a cat."
+       ],
+       "a": "AI learns from lots of examples."
+      },
+      {
+       "q": "Why did the AI get it wrong?",
+       "steps": [
+        "It was only trained on photos of ginger cats.",
+        "It is shown a black cat.",
+        "It says 'not a cat'.",
+        "It needed more varied examples."
+       ],
+       "a": "AI is only as good as its training data."
+      }
+     ],
+     "order": {
+      "q": "Training an AI.",
+      "steps": [
+       "Collect lots of examples",
+       "Label them",
+       "Train the AI on them",
+       "Test it on new examples"
+      ],
+      "done": "That's how AI learns."
+     },
+     "quiz": [
+      [
+       "Which one uses AI?",
+       [
+        "Face unlock on a phone",
+        "A calculator app",
+        "A TV remote"
+       ],
+       "Face unlock on a phone"
+      ],
+      [
+       "AI learns from...",
+       [
+        "Lots of examples",
+        "A list of rules only",
+        "The user's feelings"
+       ],
+       "Lots of examples"
+      ],
+      [
+       "Is AI always right?",
+       [
+        "No, it can be wrong",
+        "Yes, it checks itself"
+       ],
+       "No, it can be wrong"
+      ]
+     ]
     },
     "8": {
      "goals": [
@@ -784,7 +2814,89 @@
         "text"
        ]
       ]
-     }
+     },
+     "learn": [
+      [
+       "text",
+       "Large language model",
+       "A chatbot like ChatGPT. It learned from huge amounts of text, then guesses the best next word, again and again."
+      ],
+      [
+       "pen",
+       "Prompt",
+       "What you type to the AI. Clear prompts get better answers."
+      ],
+      [
+       "warning",
+       "Hallucination",
+       "When AI makes up facts that sound true but are wrong. Check with a trusted source."
+      ],
+      [
+       "checkcircle",
+       "Use it to learn",
+       "Ask it to explain or quiz you. Handing in AI work as your own is cheating (plagiarism)."
+      ]
+     ],
+     "ex": [
+      {
+       "q": "How does a chatbot finish 'The cat sat on the...'?",
+       "steps": [
+        "It has read huge amounts of text.",
+        "It knows 'mat' often comes next.",
+        "It picks 'mat'.",
+        "It then guesses the next word, and the next."
+       ],
+       "a": "An LLM guesses one word at a time."
+      },
+      {
+       "q": "Write a better prompt.",
+       "steps": [
+        "Weak: 'tell me about volcanoes'.",
+        "Better: 'Explain how a volcano erupts in 5 short steps for a Year 8 student.'",
+        "Add what you want: who it's for, how long, what style."
+       ],
+       "a": "Clear prompts get better answers."
+      }
+     ],
+     "order": {
+      "q": "Using AI to help with homework the right way.",
+      "steps": [
+       "Try the homework yourself first",
+       "Ask AI to explain the bit you're stuck on",
+       "Check the answer in your notes or a trusted site",
+       "Write the answer in your own words"
+      ],
+      "done": "AI helped you learn, not cheat."
+     },
+     "quiz": [
+      [
+       "When AI makes up a fake fact, it's called...",
+       [
+        "A hallucination",
+        "A prompt",
+        "A deepfake"
+       ],
+       "A hallucination"
+      ],
+      [
+       "Copying AI work and saying it's yours is...",
+       [
+        "Plagiarism",
+        "Research",
+        "Fair use"
+       ],
+       "Plagiarism"
+      ],
+      [
+       "What you type to a chatbot is a...",
+       [
+        "Prompt",
+        "Reply",
+        "Model"
+       ],
+       "Prompt"
+      ]
+     ]
     },
     "9": {
      "goals": [
@@ -851,7 +2963,90 @@
         "flood"
        ]
       ]
-     }
+     },
+     "learn": [
+      [
+       "scales",
+       "Bias",
+       "If the training data is unfair, the AI will be unfair too. A face scanner trained on few faces may fail on others."
+      ],
+      [
+       "image",
+       "Deepfakes",
+       "Fake videos or pictures made with AI that look real. Check the source before you believe or share."
+      ],
+      [
+       "users",
+       "Jobs",
+       "AI can do some tasks faster, which changes jobs. It also makes new jobs."
+      ],
+      [
+       "leaf",
+       "Environment",
+       "AI runs in huge data centres. They use lots of electricity and water to stay cool."
+      ]
+     ],
+     "ex": [
+      {
+       "q": "Why might a job-picking AI be unfair?",
+       "steps": [
+        "It is trained on who got jobs in the past.",
+        "In the past, mostly men got that job.",
+        "The AI learns 'pick men'.",
+        "That is bias from the training data."
+       ],
+       "a": "Unfair data makes unfair AI."
+      },
+      {
+       "q": "Is this video real? A famous person says something shocking.",
+       "steps": [
+        "Check: is it on their real account?",
+        "Do trusted news sites report it?",
+        "Look for odd blinking, mouth movement or blurry edges.",
+        "If you can't check it, don't share it."
+       ],
+       "a": "It could be a deepfake."
+      }
+     ],
+     "order": {
+      "q": "How bias gets into AI.",
+      "steps": [
+       "Unfair data is collected",
+       "The AI is trained on it",
+       "The AI learns the unfair pattern",
+       "The AI makes unfair choices"
+      ],
+      "done": "Fair data matters."
+     },
+     "quiz": [
+      [
+       "A fake AI-made video of a real person is a...",
+       [
+        "Deepfake",
+        "Hallucination",
+        "Filter"
+       ],
+       "Deepfake"
+      ],
+      [
+       "Bias in AI usually comes from...",
+       [
+        "The training data",
+        "The user's prompt",
+        "The chatbot's speed"
+       ],
+       "The training data"
+      ],
+      [
+       "Data centres use lots of...",
+       [
+        "Electricity and water",
+        "Paper and ink",
+        "Oil and coal"
+       ],
+       "Electricity and water"
+      ]
+     ]
     }
    }
   },
@@ -888,12 +3083,171 @@
        "Digital divide",
        "The gap between people who have good internet and devices, and people who don't."
       ]
+     ],
+     "learn": [
+      [
+       "database",
+       "Data Protection Act",
+       "Companies must keep your data safe, use it fairly, and only keep it as long as they need."
+      ],
+      [
+       "gavel",
+       "Computer Misuse Act",
+       "Hacking into accounts or computers you are not allowed in is a crime. So is spreading malware."
+      ],
+      [
+       "leaf",
+       "E-waste",
+       "Old phones and computers thrown away. They hold harmful metals. Recycle them, or repair and reuse."
+      ],
+      [
+       "wifi",
+       "Digital divide",
+       "Some people don't have a computer or good internet. It makes school and jobs harder for them."
+      ]
+     ],
+     "try": {
+      "q": "Which law is being broken?",
+      "opts": "Data Protection Act|Computer Misuse Act",
+      "items": [
+       [
+        "Logging into a friend's account without asking",
+        "Computer Misuse Act",
+        "Getting in without permission.",
+        "key"
+       ],
+       [
+        "A shop loses its customers' addresses",
+        "Data Protection Act",
+        "Data must be kept safe.",
+        "database"
+       ],
+       [
+        "Sending someone a virus",
+        "Computer Misuse Act",
+        "Spreading malware is a crime.",
+        "bug"
+       ],
+       [
+        "A company sells your details without asking",
+        "Data Protection Act",
+        "Data must be used fairly.",
+        "idcard"
+       ],
+       [
+        "Guessing a teacher's password to change marks",
+        "Computer Misuse Act",
+        "Getting in and changing things.",
+        "lock"
+       ]
+      ]
+     },
+     "ex": [
+      {
+       "q": "Is this legal? Sam guesses a friend's password and reads their messages.",
+       "steps": [
+        "Did Sam have permission? No.",
+        "Getting into an account without permission breaks the Computer Misuse Act.",
+        "Even 'just looking' counts."
+       ],
+       "a": "No. It is a crime."
+      },
+      {
+       "q": "What to do with an old phone.",
+       "steps": [
+        "Wipe your data off it.",
+        "Can it be repaired or given to someone? Do that.",
+        "If not, take it to a recycling point.",
+        "Never put it in the normal bin."
+       ],
+       "a": "Reuse, then recycle."
+      }
+     ],
+     "order": {
+      "q": "A phone's life, the green way.",
+      "steps": [
+       "Buy the phone",
+       "Use it for as long as you can",
+       "Repair it if it breaks",
+       "Recycle it at the end"
+      ],
+      "done": "Less e-waste."
+     },
+     "quiz": [
+      [
+       "Hacking into a computer breaks the...",
+       [
+        "Computer Misuse Act",
+        "Data Protection Act"
+       ],
+       "Computer Misuse Act"
+      ],
+      [
+       "Old electronics thrown away are called...",
+       [
+        "E-waste",
+        "Malware",
+        "Spam"
+       ],
+       "E-waste"
+      ],
+      [
+       "The digital divide is...",
+       [
+        "The gap between people with and without tech",
+        "The gap between fast and slow broadband",
+        "The gap between old and new computers"
+       ],
+       "The gap between people with and without tech"
+      ]
      ]
     }
    }
   }
  ],
  "make": [
+  {
+   "slug": "keyboard",
+   "name": "Keyboard and shortcuts",
+   "tool": "keyboard",
+   "icon": "keyboard",
+   "colour": "#5b6b7f",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "line": "Where the symbols are, and time-saving shortcuts",
+   "group": "skills"
+  },
+  {
+   "slug": "windows",
+   "name": "Windows basics",
+   "tool": "Windows",
+   "icon": "window",
+   "colour": "#2f6fb0",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "line": "Windows, files, folders, minimise and close",
+   "group": "skills"
+  },
+  {
+   "slug": "email",
+   "name": "Email with Gmail",
+   "tool": "email",
+   "icon": "mail",
+   "colour": "#b5473a",
+   "years": [
+    7,
+    8,
+    9
+   ],
+   "line": "Send, reply, attach, write politely",
+   "group": "skills"
+  },
   {
    "slug": "scratch",
    "name": "Scratch skill cards",
@@ -908,13 +3262,13 @@
   {
    "slug": "html",
    "name": "Web pages (HTML) skill cards",
-   "tool": "HTML and CSS",
+   "tool": "web page",
    "icon": "monitor",
    "colour": "#2e8a62",
    "years": [
     8
    ],
-   "line": "Headings, lists, links, pictures, CSS"
+   "line": "Tags, lists, links, pictures, CSS colours"
   },
   {
    "slug": "python",

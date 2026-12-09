@@ -5,6 +5,13 @@
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h20l5-5h10M30 0v15l5 5M60 45H40l-5 5' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='2'/%3E%3Ccircle cx='35' cy='20' r='3' fill='%23ffffff' fill-opacity='.08'/%3E%3C/svg%3E");
   background:var(--g-bg);background-image:var(--g-pattern);color:var(--g-fg);border-radius:18px;padding:clamp(14px,3vw,28px);
   display:flex;flex-direction:column;gap:16px;min-height:420px;position:relative;font-size:1.05rem}
+/* The main game look (Bug Hunt, the code screen, menus and lobbies): the site's own colours, so it follows
+   light / dark, tints and high contrast, with a soft purple and teal glow in the corners (Zack picked B, 2026-12-08) */
+.game:not([data-g]),.game[data-g="circuit"]{--g-bg:var(--bg);--g-bg2:var(--surface);--g-fg:var(--fg);--g-muted:var(--muted);--g-line:var(--line);
+  --g-hi:var(--accent);--g-hi-ink:var(--accent-ink);--g-warn:var(--warn);--g-bad:var(--bad);
+  background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--k-flash) 14%,transparent),transparent 55%),var(--bg);
+  border:1px solid var(--line)}
 .game[data-g="space"]{--g-bg:#141633;--g-bg2:#1f2250;--g-fg:#f1f0ff;--g-muted:#bcb9ee;--g-line:#3a3e82;--g-hi:#ffd166;--g-hi-ink:#231a00;--g-warn:#ffd166;--g-bad:#ff8fa3;--g-bug:#ff7b9c;
   --g-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ccircle cx='10' cy='12' r='1.5' fill='%23fff' fill-opacity='.35'/%3E%3Ccircle cx='60' cy='40' r='1' fill='%23fff' fill-opacity='.4'/%3E%3Ccircle cx='30' cy='75' r='1.2' fill='%23fff' fill-opacity='.3'/%3E%3C/svg%3E")}
 .game[data-g="reef"]{--g-bg:#0f4c6b;--g-bg2:#145f80;--g-fg:#f2fbff;--g-muted:#c2e7f4;--g-line:#2f82a3;--g-hi:#ffb4a2;--g-hi-ink:#3a160d;--g-warn:#ffe08a;--g-bad:#ff9b9b;--g-bug:#ff8a5c;
@@ -35,7 +42,9 @@
 .game .joincode{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:700;letter-spacing:.08em;line-height:1}
 
 /* answers: colour, shape and number, so colour is never the only clue */
-.game .ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(210px,calc(50% - 6px)),1fr));gap:12px}   /* 2 columns, or 1 when there isn't room */
+.game .ans>*>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.game .g-big,.game .c-qtext,.game .gcard{overflow-wrap:anywhere}
 @media (max-width:560px){.game .ans{grid-template-columns:1fr}}
 .game .ans>*{font:inherit;border:0;border-radius:14px;min-height:72px;padding:10px 14px;display:flex;align-items:center;gap:12px;text-align:left;font-size:1.1rem;font-weight:600;color:#fff;position:relative}
 .game .ans button{cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28)}
@@ -167,7 +176,8 @@ main.playwide{max-width:1200px}
 .game .g-mask .g-mw{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:.2em;font-size:clamp(1.4rem,3.4vw,2.3rem);font-size:min(clamp(1.4rem,3.4vw,2.3rem),calc(100cqw / var(--w,10)))}
 .game .g-mask .g-mw span{flex:none;min-width:1.1em;text-align:center;border-bottom:.15em solid var(--g-fg);line-height:1.2}
 .game .g-mask .g-mw span.sp{border:0;min-width:.6em}
-.game .g-mask .g-mw span.g-new{background:var(--g-hi);color:var(--g-hi-ink);border-radius:6px 6px 0 0;animation:g-pop .5s ease-out}
+.game .g-mask .g-mw span.g-new{background:var(--g-hi);color:var(--g-hi-ink);border-radius:6px 6px 0 0;animation:fx-slot .7s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes fx-slot{0%{transform:perspective(300px) rotateX(-360deg) translateY(-6px);opacity:.2}70%{transform:perspective(300px) rotateX(15deg)}100%{transform:none}}
 @keyframes g-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.game .g-mask .g-mw span.g-new{animation:none}}
 .game .g-hintbox{margin:4px 0 0;padding:8px 12px;border-radius:12px;background:var(--g-bg2);border-left:5px solid var(--g-hi);font-size:1.05rem}
@@ -271,12 +281,29 @@ main.playwide{max-width:1200px}
 .game .pr-who{display:inline-flex;align-items:center}
 .game .pr-score.pr-big{height:42px;font-size:1.15rem}
 .game .pr-host{display:flex;flex-direction:column;gap:14px}
-.game .pr-board{display:block;width:100%;border-radius:14px;border:3px solid var(--g-line);background:#dcebf7}
+.game .pr-board{display:block;width:100%;height:clamp(280px,58vh,680px);border-radius:14px;border:3px solid var(--g-line);background:#1f2a48;touch-action:none;cursor:grab}
+.game .pr-board.pr-over{cursor:pointer}
+.game .pr-board.pr-grabbing{cursor:grabbing}
+.game .pr-board.pr-final{height:clamp(240px,46vh,560px)}
+/* Zoom and full screen buttons, over the top right corner of the board */
+.game .pr-zoom{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.game .pr-zoom .gbtn.g-ghost{background:rgba(31,42,72,.85);color:#fff;border-color:rgba(255,255,255,.35)}
+.game .pr-zoom svg{width:18px;height:18px}
+.game .pr-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* Full screen board (Zack, 2026-12-08): the map fills the screen, the score, clock, numbers and players down the right */
+html.pr-noscroll{overflow:hidden}
+.game .pr-host.pr-full{position:fixed;inset:0;z-index:1000;margin:0;padding:12px 14px;background:var(--g-bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);grid-template-rows:auto auto minmax(0,1fr);gap:10px}
+.game .pr-full>.pr-head,.game .pr-full>#pr-hscore{grid-column:1/-1}
+.game .pr-full>.pr-head .g-big{font-size:1.3rem}
+.game .pr-full>.pr-head .joincode{font-size:2.4rem;line-height:1;margin:0}
+.game .pr-full .pr-boardwrap{min-height:0}
+.game .pr-full .pr-board{height:100%;max-height:none}
+.game .pr-full .pr-hcols{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0}
+@media (max-width:820px){.game .pr-host.pr-full{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) 34%}}
 .game .pr-hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
 @media (max-width:820px){.game .pr-hcols{grid-template-columns:1fr}}
 .game .pr-n{color:var(--g-fg)}
 .game .pr-boardwrap{position:relative}
-.game .pr-board{cursor:pointer}
 .game .pr-board.pr-shake{animation:pr-shake .12s 12}
 @keyframes pr-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
 @media (prefers-reduced-motion:reduce){.game .pr-board.pr-shake{animation:none}}
@@ -590,6 +617,11 @@ html.g-focus .game{height:calc(100dvh - 60px);overflow:auto;box-sizing:border-bo
 html.g-focus .game .pp-stage{height:calc(100dvh - 150px);min-height:300px}
 html.g-focus .game:fullscreen{height:100dvh}
 html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
+/* 2026-12-08: the game takes whatever height is left under the "Back to the game menu" bar (that bar can wrap to two
+   lines, and browser zoom or Edge's fonts change its height), so the bottom of a question is never cut off */
+html.g-focus main.playwide{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box}
+html.g-focus main.playwide>.game:not(:fullscreen){flex:1 1 auto;height:auto;min-height:0}
+html.g-focus main.playwide>.g-escape{flex:none}
 
 /* "Click again to end": colour only, note floats below (never moves the button) */
 .game .gbtn.g-sure,.g-escbtn.g-sure{background:var(--g-warn,#ffcf5c)!important;color:#2a1a00!important;border-color:var(--g-warn,#ffcf5c)!important}
@@ -655,6 +687,18 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 }
 @keyframes f-splat{30%{transform:scale(.9);background:#fff}100%{transform:none}}
 @keyframes f-ouch{30%{background:var(--g-bad);color:#2a0606}100%{background:var(--g-bg2)}}
+/* Fort Fight field (2026-12-08): players spread across the snow in staggered rows, not a grid (layout in fort.js scatter()) */
+.game .f-scatter{position:relative;width:100%}
+.game .f-spot{position:absolute;transform:translateX(-50%)}
+.game .f-scatter .f-tgt{width:116px;background:transparent;padding:4px 2px 6px}
+.game .f-hfield .f-scatter .f-tgt{width:136px}
+.game .f-scatter .f-tgt::before{content:"";position:absolute;left:14%;right:14%;bottom:38px;height:20px;border-radius:50%;background:rgba(31,42,54,.13);z-index:-1}
+.game .f-scatter .f-nm{background:rgba(255,255,255,.85);border-radius:999px;padding:1px 9px;max-width:100%}
+.game .f-scatter .f-pt{opacity:.85}
+.game .f-scatter button.f-tgt:not(:disabled):hover{background:rgba(255,255,255,.55);border-color:#2f7dd1}
+.game .f-scatter .f-tgt:focus-visible{outline:3px solid #2f7dd1;outline-offset:2px}
+.game .f-scatter .f-tgt.f-t0,.game .f-scatter .f-tgt.f-t1{box-shadow:none}
+.game .f-scatter .f-t0 .f-nm{box-shadow:inset 0 0 0 2px #4f78c4}.game .f-scatter .f-t1 .f-nm{box-shadow:inset 0 0 0 2px #d9743a}
 /* Fort Fight animations (2026-12-08): see the animations part of fort.js. Short, no flashing, off with reduced motion. */
 .game .fx-layer{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
 .game .fx{position:fixed;width:0;height:0;pointer-events:none;will-change:transform,opacity}
@@ -720,17 +764,17 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 @media (prefers-reduced-motion:reduce){.game .g-count b{animation:none}}
 
 /* How to join (host lobby, every game, 2026-12-08): three numbered steps, the code in big separate boxes */
-.game .g-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.game .g-steps li{display:flex;align-items:center;gap:14px;background:var(--g-bg2);border:1px solid var(--g-line);border-radius:16px;padding:12px 16px}
+.game .g-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,12px)}
+.game .g-steps li{display:flex;align-items:center;gap:14px;background:var(--g-bg2);border:1px solid var(--g-line);border-radius:16px;padding:clamp(6px,1.4vh,12px) 16px}
 .game .g-steps li>div{min-width:0;display:flex;flex-direction:column;gap:6px}
 .game .g-stepn{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--g-hi);color:var(--g-hi-ink);font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
 .game .g-stepico{flex:none;display:flex;color:var(--g-fg);opacity:.8}
 .game .g-stepico .ico{width:2rem;height:2rem}
 .game .g-steplbl{margin:0;font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:700;line-height:1.2}
-.game .g-steps .g-url{font-size:clamp(1.5rem,3.6vw,2.6rem);padding:6px 16px}
+.game .g-steps .g-url{font-size:clamp(1.3rem,min(3.6vw,5.5vh),2.6rem);padding:4px 16px}
 .game .g-digits{margin:0;display:flex;flex-wrap:wrap;gap:clamp(6px,1vw,12px)}
-.game .g-dig{width:clamp(48px,7vw,84px);height:clamp(64px,9.5vw,110px);border:3px solid var(--g-line);border-radius:14px;background:var(--g-bg);color:var(--g-fg);
-  display:flex;align-items:center;justify-content:center;font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.game .g-dig{width:clamp(44px,min(7vw,9vh),84px);height:clamp(56px,min(9.5vw,12vh),110px);border:3px solid var(--g-line);border-radius:14px;background:var(--g-bg);color:var(--g-fg);
+  display:flex;align-items:center;justify-content:center;font-size:clamp(2rem,min(6vw,8vh),4.6rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums lining-nums}
 .game .g-dig.g-gap{margin-left:clamp(10px,2vw,26px)}
 .game .g-rm{background:var(--g-bad);color:#fff}
 .game .pl.ask{border-width:2px}
@@ -749,3 +793,168 @@ html.g-focus .game:fullscreen .pp-stage{height:calc(100dvh - 90px)}
 .g-prize.guest{border-color:#9aa5a3;background:#f3f6f5;color:#2b3433;font-size:1rem}
 .g-prize.out{opacity:0}
 @media (prefers-reduced-motion:reduce){.g-prize{transition:none}}
+/* Fit the screen while a game is open (2026-12-08): game pictures shrink to the space left, so nothing needs scrolling */
+html.g-focus .game:not(:fullscreen) .c-cv{height:clamp(220px,calc(100dvh - 450px),600px)}
+html.g-focus .game:not(:fullscreen) .pr-board{height:clamp(240px,calc(100dvh - 400px),680px)}
+html.g-focus .game:not(:fullscreen) .pr-full .pr-board{height:100%}
+html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh - 400px));overflow:auto;padding:4px}
+
+/* ---- Shared animations (assets/fx.js, 2026-12-08). The effects layer sits outside .game, so it uses plain colours. ---- */
+.mbzfx{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden;font-family:Lexend,system-ui,sans-serif}
+.mbzfx .mf{position:absolute;width:0;height:0;will-change:transform,opacity}
+.mbzfx .mf>*{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap}
+.mbzfx .mf-dot{display:block;border-radius:50%}
+.mbzfx .mf-spark{font-size:18px;line-height:1;text-shadow:0 0 6px rgba(255,255,255,.6)}
+.mbzfx .mf-txt{font-weight:700;font-size:1.25rem;color:#fff;background:rgba(20,16,40,.82);padding:4px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.mbzfx .mf-txt svg{width:1.2em;height:1.2em}
+.mbzfx .mf-streak{background:linear-gradient(90deg,#ff7b39,#ffb347);color:#2a1300}
+.mbzfx .mf-ring{display:block;border:4px solid;border-radius:50%}
+.mbzfx .mf-stamp{font-weight:800;font-size:clamp(2rem,7vw,4.2rem);color:#fff;padding:6px 22px;border:5px solid currentColor;border-radius:16px;background:rgba(20,16,40,.75);text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.mbzfx .mf-stamp.mf-gold{color:#ffd166}
+.mbzfx .mf-stamp.mf-green{color:#7ee081}
+.mbzfx .mf-stamp.mf-pink{color:#ff5fd2}
+.mbzfx .mf-stamp.mf-small{font-size:clamp(1.3rem,4vw,2.2rem);border-width:4px}
+.mbzfx .mf-banner{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:clamp(1.6rem,5vw,3rem);color:#fff;background:linear-gradient(90deg,rgba(106,63,176,0),rgba(106,63,176,.92) 18%,rgba(15,138,126,.92) 82%,rgba(15,138,126,0));padding:8px 80px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.mbzfx .mf-banner small{font-size:.42em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.mbzfx .mf-conf{display:block;border-radius:2px}
+.mbzfx .mf-dim{position:fixed!important;left:0!important;top:0!important;width:100vw;height:100vh;transform:none!important;background:rgba(20,16,40,.6);pointer-events:auto;cursor:wait}
+/* Each number sits on a solid tile so it's easy to read over any game */
+.mbzfx .mf-count{display:grid;place-items:center;width:clamp(150px,30vw,260px);height:clamp(150px,30vw,260px);border-radius:32px;background:#6a3fb0;border:6px solid #fff;box-shadow:0 10px 0 #3f2470,0 18px 40px rgba(0,0,0,.45);
+  font-weight:800;font-size:clamp(5rem,18vw,10rem);line-height:1;color:#fff}
+.mbzfx .mf-count.mf-go{width:auto;padding:0 .35em;background:#0f8a7e;box-shadow:0 10px 0 #0a5a52,0 18px 40px rgba(0,0,0,.45);font-size:clamp(4rem,14vw,8rem)}
+.mbzfx .mf-cracks{overflow:visible}
+.mbzfx .mf-cracks path{fill:none;stroke:rgba(40,30,20,.75);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:mf-draw .5s ease-out forwards}
+.mbzfx .mf-cracks path:nth-child(2){animation-delay:.15s}.mbzfx .mf-cracks path:nth-child(3){animation-delay:.3s}
+@keyframes mf-draw{to{stroke-dashoffset:0}}
+.mbzfx .mf-frost{position:absolute;inset:0;box-shadow:inset 0 0 70px 30px rgba(190,233,255,.85),inset 0 0 160px 60px rgba(150,210,255,.35);animation:mf-frostin .9s ease-out;transition:opacity .6s}
+.mbzfx .mf-frost::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg,rgba(255,255,255,.0) 0 22px,rgba(255,255,255,.12) 22px 24px);-webkit-mask:radial-gradient(ellipse at center,transparent 55%,#000 85%);mask:radial-gradient(ellipse at center,transparent 55%,#000 85%)}
+.mbzfx .mf-frost.mf-crack{opacity:0}
+@keyframes mf-frostin{from{opacity:0;transform:scale(1.15)}}
+.mbzfx .mf-shard{display:block;background:linear-gradient(135deg,#eaf8ff,#9fd8ff);clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%)}
+/* in the game: dealt questions, ticks, shakes, pops */
+.game .ans.fx-deal>*{animation:fx-deal .45s cubic-bezier(.2,.9,.3,1.2) backwards}
+.game .ans.fx-deal>:nth-child(2){animation-delay:.06s}.game .ans.fx-deal>:nth-child(3){animation-delay:.12s}.game .ans.fx-deal>:nth-child(4){animation-delay:.18s}
+@keyframes fx-deal{from{transform:perspective(600px) rotateX(-75deg) translateY(-10px);opacity:0}}
+.game .fx-qin{animation:fx-qin .4s ease-out}
+@keyframes fx-qin{from{transform:translateY(8px);opacity:0}}
+.game .g-fb .mf-tick{width:1.6em;height:1.6em;float:left;margin:-.1em .5em 0 0;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.game .g-fb .mf-tick path{stroke-dasharray:1;stroke-dashoffset:0}
+.game .g-fb.fx-ok .mf-tick path{animation:mf-draw .45s ease-out .1s backwards;stroke-dashoffset:1;animation-fill-mode:forwards}
+.game .g-fb.fx-ok{animation:fx-okglow .9s ease-out}
+@keyframes fx-okglow{0%{box-shadow:0 0 0 0 rgba(126,224,129,.7)}100%{box-shadow:0 0 0 14px rgba(126,224,129,0)}}
+.game .fx-no{animation:fx-no .5s ease-in-out}
+@keyframes fx-no{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.game .fx-pop{animation:fx-pop .45s ease-out}
+@keyframes fx-pop{40%{transform:scale(1.06)}}
+.fx-got{animation:fx-got .35s ease-out}
+@keyframes fx-got{40%{transform:scale(1.12);filter:brightness(1.25)}}
+.game .fx-hop{animation:fx-hop2 .6s cubic-bezier(.3,.7,.4,1.3)}
+@keyframes fx-hop2{0%{transform:translateY(0)}35%{transform:translateY(-14px) scale(1.08,.95)}60%{transform:translateY(0) scale(1.06,.92)}80%{transform:translateY(-4px)}100%{transform:none}}
+.game .g-crew.fx-locked .g-lock{animation:fx-lock .5s cubic-bezier(.3,.7,.4,1.4)}
+.game .g-crew.fx-locked svg:first-child{transition:filter .4s}
+@keyframes fx-lock{from{transform:scale(1.8) translateY(-8px);opacity:0}}
+.game .players .pl.fx-join{animation:fx-join .6s cubic-bezier(.25,.9,.35,1.3) backwards}
+@keyframes fx-join{from{transform:translateY(-36px) scale(.7);opacity:0}70%{transform:translateY(3px)}}
+/* the streak flame in the You bar */
+.game .g-you .fx-flame{display:inline-flex;align-items:center;gap:2px;margin-left:auto;font-weight:700;color:#ff9f43}
+.game .g-you .fx-flame svg{width:22px;height:22px;transform-origin:50% 90%;animation:fx-flick 1.4s ease-in-out infinite}
+.game .g-you .fx-f2 svg{width:28px;height:28px}.game .g-you .fx-f3 svg{width:34px;height:34px;filter:drop-shadow(0 0 6px rgba(255,159,67,.8))}
+@keyframes fx-flick{50%{transform:scale(1.08,.94) rotate(-3deg)}}
+/* the podium at the end */
+.game .fx-podium{display:flex;flex-direction:column;align-items:center;gap:6px}
+.game .fx-drum{margin:0;font-weight:700;color:var(--g-muted);animation:fx-drum 2.3s ease-in-out forwards}
+@keyframes fx-drum{0%,80%{opacity:1}100%{opacity:0}}
+.game .fx-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;width:min(100%,520px)}
+.game .fx-pp{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.game .fx-pwho{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0;max-width:100%;animation:fx-rise .5s cubic-bezier(.2,.9,.3,1.3) backwards}
+.game .fx-pwho .g-who{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:100%}
+.game .fx-pwho .g-who>span:not(.av):not(.g-youchip){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-weight:700}
+.game .fx-pwho .av{width:46px!important;height:46px!important}
+.game .fx-p1 .fx-pwho .av{width:60px!important;height:60px!important}
+.game .fx-ppts{font-size:.85rem;color:var(--g-muted)}
+.game .fx-crown{color:#ffd166;font-size:1.6rem;line-height:1;animation:fx-flick 1.6s ease-in-out infinite}
+.game .fx-pstep{width:100%;display:grid;place-items:center;border-radius:12px 12px 0 0;background:var(--g-bg2);border:2px solid var(--g-line);border-bottom:0;transform-origin:bottom;animation:fx-grow .6s cubic-bezier(.2,.9,.3,1.1) backwards}
+.game .fx-pstep b{font-size:1.8rem;color:var(--g-muted)}
+.game .fx-p1 .fx-pstep{height:120px;background:linear-gradient(#ffd166,#e0a93a);border-color:#ffd166}.game .fx-p1 .fx-pstep b{color:#3a2a00}
+.game .fx-p2 .fx-pstep{height:88px;background:linear-gradient(#dfe6ee,#aab6c4);border-color:#dfe6ee}.game .fx-p2 .fx-pstep b{color:#2b3440}
+.game .fx-p3 .fx-pstep{height:64px;background:linear-gradient(#e7a774,#b8743f);border-color:#e7a774}.game .fx-p3 .fx-pstep b{color:#331a06}
+.game .fx-p3 .fx-pstep,.game .fx-p3 .fx-pwho{animation-delay:.3s}
+.game .fx-p2 .fx-pstep,.game .fx-p2 .fx-pwho{animation-delay:.9s}
+.game .fx-p1 .fx-pstep,.game .fx-p1 .fx-pwho{animation-delay:1.7s}
+.game .fx-empty{visibility:hidden}
+@keyframes fx-grow{from{transform:scaleY(0)}}
+@keyframes fx-rise{from{transform:translateY(30px) scale(.6);opacity:0}}
+.game li.fx-rank{animation:fx-rank .45s ease-out backwards}
+@keyframes fx-rank{from{transform:translateX(-24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .game .ans.fx-deal>*,.game .fx-qin,.game .g-fb.fx-ok,.game .g-fb.fx-ok .mf-tick path,.game .fx-no,.game .fx-pop,.fx-got,.game .fx-hop,.game .g-crew.fx-locked .g-lock,.game .players .pl.fx-join,
+  .game .g-you .fx-flame svg,.game .fx-drum,.game .fx-pwho,.game .fx-pstep,.game .fx-crown,.game li.fx-rank{animation:none}
+  .game .g-fb .mf-tick path{stroke-dashoffset:0}
+}
+.mbzfx .mf-bug svg{width:70px;height:auto;display:block;overflow:visible}
+.mbzfx .mf-bug .body{fill:#ff6b6b}.mbzfx .mf-bug .legs{stroke:#2a1e3a;transform-origin:100px 100px;animation:mf-legs .12s linear 6 alternate}
+@keyframes mf-legs{to{transform:rotate(6deg)}}
+.mbzfx .mf-coin svg,.mbzfx .mf-bolt svg,.mbzfx .mf-flake svg{width:26px;height:26px;display:block}
+.mbzfx .mf-bolt{color:#ffd166;filter:drop-shadow(0 0 4px rgba(255,209,102,.9))}
+.mbzfx .mf-flake{color:#bfe9ff;filter:drop-shadow(0 0 6px rgba(191,233,255,.9))}
+.mbzfx .mf-bits{font:700 15px/1 ui-monospace,monospace;color:#3ee6a8;text-shadow:0 0 6px rgba(62,230,168,.8)}
+.game .b-ice{animation:fx-fizz .5s steps(5) 2}
+@keyframes fx-fizz{25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-1px)}}
+@media (prefers-reduced-motion:reduce){.game .b-ice{animation:none}}
+.game .t-room{display:flex;gap:6px;align-items:flex-end;padding:10px;border-radius:14px;background:linear-gradient(#141022,#221a38);border:1px solid var(--g-line);min-height:92px;overflow:hidden}
+.game .t-rk{position:relative;width:38px;height:72px;border-radius:5px;background:linear-gradient(90deg,#2b2440,#3a3158 50%,#2b2440);border:2px solid #4b3f75;display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:6px}
+.game .t-rk.fx-new{animation:fx-rack .7s cubic-bezier(.2,.9,.3,1.25) backwards}
+@keyframes fx-rack{from{transform:translateY(-90px);opacity:0}70%{transform:translateY(4px)}}
+.game .t-led{position:absolute;left:6px;top:8px;width:6px;height:6px;border-radius:50%;background:#3ee6a8;box-shadow:0 0 6px #3ee6a8;animation:t-blink var(--blink,1.4s) steps(2,jump-none) infinite}
+.game .t-led2{left:15px;background:#ffd166;box-shadow:0 0 6px #ffd166}
+@keyframes t-blink{50%{opacity:.25;box-shadow:none}}
+.game .t-slot{margin-top:14px;width:24px;height:4px;border-radius:2px;background:#15101f}
+.game .t-fan{width:24px;height:24px;color:#8d7fc0;animation:t-spin var(--fan,1.2s) linear infinite}
+@keyframes t-spin{to{transform:rotate(360deg)}}
+.game .t-sh{position:absolute;right:5px;top:7px;width:7px;height:8px;background:#7fb2ff;clip-path:polygon(50% 0,100% 20%,90% 70%,50% 100%,10% 70%,0 20%)}
+.game .t-room.fx-surge .t-rk{animation:fx-surge .8s ease-out}
+@keyframes fx-surge{30%{box-shadow:0 0 14px rgba(62,230,168,.8);border-color:#3ee6a8}}
+.game .t-item.fx-afford{animation:fx-afford 1.3s ease-out}
+@keyframes fx-afford{0%{box-shadow:0 0 0 0 rgba(255,209,102,.8)}60%{box-shadow:0 0 0 10px rgba(255,209,102,0);border-color:#ffd166}}
+.game .t-item:has(.t-buy:disabled){opacity:.7}
+@media (prefers-reduced-motion:reduce){.game .t-rk.fx-new,.game .t-led,.game .t-fan,.game .t-room.fx-surge .t-rk,.game .t-item.fx-afford{animation:none}}
+#pr-scorebox,#pr-hscore{position:relative;overflow:hidden;border-radius:999px}
+.fx-wave::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,var(--wave,#fff) 45%,rgba(255,255,255,.8) 50%,var(--wave,#fff) 55%,transparent 80%);opacity:.6;animation:fx-wave 1.2s ease-in-out;pointer-events:none}
+@keyframes fx-wave{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.game .c-energy.c-low .c-bar i{animation:fx-low 1.8s ease-in-out infinite}
+@keyframes fx-low{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.fx-wave::after,.game .c-energy.c-low .c-bar i{animation:none}}
+.game .f-card.fx-rare{box-shadow:0 0 0 3px #ffd166,0 0 30px rgba(255,209,102,.8);animation:fx-rare 1.2s ease-in-out 2}
+@keyframes fx-rare{50%{box-shadow:0 0 0 3px #ff5fd2,0 0 44px rgba(255,95,210,.8)}}
+.game .f-page.fx-newpage{animation:fx-page .7s cubic-bezier(.3,.7,.4,1.2) backwards;transform-origin:left center;box-shadow:0 0 0 2px var(--g-hi)}
+.game .f-page.fx-newpage:nth-child(n){animation-delay:.1s}
+@keyframes fx-page{from{transform:perspective(500px) rotateY(-85deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.game .f-card.fx-rare,.game .f-page.fx-newpage{animation:none}}
+.game .g-splash-in>*{animation:fx-rise .45s cubic-bezier(.2,.9,.3,1.3) backwards}
+.game .g-splash-in>:nth-child(2){animation-delay:.12s}.game .g-splash-in>:nth-child(3){animation-delay:.22s}
+.game .fx-drawer{position:relative;animation:fx-hop2 .8s cubic-bezier(.3,.7,.4,1.3) .2s backwards}
+.game .fx-drawer .fx-pencil{position:absolute;right:-34px;bottom:-6px;width:56px;height:56px;transform-origin:15% 85%;animation:fx-scribble .5s ease-in-out infinite alternate}
+@keyframes fx-scribble{from{transform:rotate(-12deg) translateX(-3px)}to{transform:rotate(8deg) translateX(3px)}}
+.game .g-got li.fx-gotin{animation:fx-gotin .6s cubic-bezier(.2,.9,.3,1.3) backwards;background:rgba(126,224,129,.18);border-radius:10px}
+@keyframes fx-gotin{from{transform:translateY(30px) scale(.8);opacity:0}}
+.game .g-bigword.fx-tiles{display:flex;flex-wrap:wrap;gap:.12em}
+.game .fx-tile{display:inline-block;min-width:.9em;text-align:center;padding:.06em .12em;border-radius:8px;background:var(--g-bg2);border:2px solid var(--g-hi);animation:fx-tile .5s ease-out backwards}
+.game .fx-sp{display:inline-block;width:.4em}
+@keyframes fx-tile{from{transform:perspective(400px) rotateY(90deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.game .g-splash-in>*,.game .fx-drawer,.game .fx-drawer .fx-pencil,.game .g-got li.fx-gotin,.game .fx-tile{animation:none}}
+.game .f-tgt.f-you{background:#fff8d6;border:3px solid #ffb703;box-shadow:0 0 0 4px rgba(255,183,3,.3),0 6px 14px rgba(0,0,0,.18);z-index:2}
+.game .f-tgt.f-you{color:#2a1e00}.game .f-tgt.f-you .f-nm{font-weight:800;color:#2a1e00}.game .f-tgt.f-you .f-pt{color:#2a1e00}
+.game .f-youtag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#ffb703;color:#2a1e00;font-weight:800;font-size:.8rem;border-radius:999px;padding:1px 10px;box-shadow:0 2px 0 rgba(0,0,0,.2);white-space:nowrap}
+.game .f-youtag::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#ffb703}
+.game .f-tgt.f-mate{opacity:.85}
+.game .f-matetag{background:#6c7a89}
+/* KS3 table on a narrow setup column (Zack's bug, 2026-12-08): it follows the table's own width, not the window's.
+   Narrow: the topic name gets its own line above the year ticks, so nothing overlaps at any width or text size */
+.game .tp-ktab{container-type:inline-size}
+.game .tp-kname b{overflow-wrap:anywhere}
+@container (max-width:600px){
+  .game .tp-kr{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(48px,64px);row-gap:2px;padding:6px 6px 4px 10px}
+  .game .tp-kname,.game .tp-kh>.gm:first-child{grid-column:1/-1}
+  .game .tp-kh>.gm:first-child{visibility:visible}
+  .game .tp-kname .tp-ib{width:28px;height:28px}
+}

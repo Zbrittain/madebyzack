@@ -100,6 +100,10 @@ document.querySelectorAll("[data-binary]").forEach(function (box) {
 // Quick check quiz: <div class="q" data-answer="B"><p>..</p><div class="opts"><button>A</button>..</div><p class="fb"></p></div>
 document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   var fb = q.querySelector(".fb");
+  // Shuffle the options so the right answer isn't always in the same place
+  var box = q.querySelector(".opts"), bs = box ? Array.prototype.slice.call(box.children) : [];
+  for (var i = bs.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bs[i]; bs[i] = bs[j]; bs[j] = t; }
+  bs.forEach(function (x) { box.appendChild(x); });
   q.querySelectorAll(".opts button").forEach(function (b) {
     b.type = "button";
     b.addEventListener("click", function () {

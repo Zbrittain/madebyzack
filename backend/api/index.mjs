@@ -139,6 +139,9 @@ export function isTeacherEmail(email) {
 
 // ---- the handler -------------------------------------------------------------
 // deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
+// Saved editor code: up to 30,000 characters per file (three files stay well under the 400 KB DynamoDB item limit)
+const CODE_MAX = 30000;
+
 export function makeHandler(deps) {
   const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...R.profile(item) });
   return async function handler(event) {
@@ -180,7 +183,12 @@ export function makeHandler(deps) {
         const uid = readSession(keys, auth);
         const item = await deps.db.get(uid);
         if (!item) throw new Problem(401, "signed_out");
-        item.nick = newNick();
+        if (body.name != null) {   // teachers type their own name for games, e.g. "Mr Brittain" (Zack, 2026-12-08)
+          if (item.role !== "teacher") throw new Problem(403, "not_teacher");
+          const name = String(body.name).trim().replace(/\s+/g, " ");
+          if (!/^[A-Za-z][A-Za-z .'-]{1,23}$/.test(name)) throw new Problem(400, "bad_name");
+          item.nick = name;
+        } else item.nick = newNick();
         await deps.db.put(item);
         return reply(200, { user: publicUser(item) });
       }
@@ -219,6 +227,26 @@ export function makeHandler(deps) {
         if (!item) throw new Problem(401, "signed_out");
         if (item.role !== "teacher") throw new Problem(403, "not_teacher");
         return reply(200, { summary: R.coinSummary(deps.db.all ? await deps.db.all() : []), catalog: R.CAT.xp });
+      }
+      if (path === "/code" && (method === "GET" || method === "POST")) {   // the code editor's saved work (/code/): one Python, one HTML, one CSS
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        // Saved under "src": "code" holds Code Bot stars (rewards.mjs). Work saved before 2026-12-09 sat in "code" too, so it's moved across.
+        const legacy = item.code && typeof item.code.py === "string" || item.code && typeof item.code.html === "string" || item.code && typeof item.code.css === "string";
+        if (legacy) {
+          const old = {}; for (const k of ["py", "html", "css", "at"]) if (item.code[k] != null) { old[k] = item.code[k]; delete item.code[k]; }
+          item.src = { ...old, ...(item.src || {}) };
+        }
+        if (method === "GET") { if (legacy) await deps.db.put(item); return reply(200, { code: item.src || null }); }
+        const code = {};
+        for (const k of ["py", "html", "css"]) {
+          if (body[k] == null) continue;
+          if (typeof body[k] !== "string" || body[k].length > CODE_MAX) throw new Problem(413, "too_big");
+          code[k] = body[k];
+        }
+        item.src = { ...(item.src || {}), ...code, at: now() };
+        await deps.db.put(item);
+        return reply(200, { saved: true, at: item.src.at });
       }
       if (path === "/game/guest" && method === "POST" && deps.games) {   // playing without signing in (see GUEST_PLAY)
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");

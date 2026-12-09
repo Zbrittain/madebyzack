@@ -225,7 +225,7 @@
   function doJump(second) {
     var p = C.me, spring = p.ground && p.on && p.on.kind === "spring";
     p.vy = second ? JV2 : spring ? SPRING : JV;
-    if (second) p.dbl = true;
+    if (second) { p.dbl = true; if (!calm) p.spin = 1; }
     if (p.fallFrom == null || !second) p.fallFrom = null;
     p.ground = false; p.on = null; p.coyote = 0; C.buffer = 0;
     spend(Math.min(JUMP_COST, energy()));
@@ -234,6 +234,17 @@
     hud();
   }
   function nudge() { var q = C && C.H.root.querySelector(".c-q"); if (q) { q.classList.remove("c-nudge"); void q.offsetWidth; q.classList.add("c-nudge"); } }
+  // A crumbling ledge breaks into falling bits
+  function rubble(q) {
+    if (calm) return;
+    for (var i = 0; i < 12; i++) C.dust.push({ x: q.cx + Math.random() * q.w, y: q.cy - Math.random() * 10, vx: (Math.random() - 0.5) * 80, vy: Math.random() * 40, life: 0.9, c: i % 3 ? "#e0703f" : "#8a3e1c", big: 1 });
+  }
+  // Energy bolts zip from an answer into the energy bar, and bits fly from the game into it
+  function zapTo(from, n) { var F = window.MBZFX, bar = C && C.H.root.querySelector(".c-bar"); if (F && from && bar) F.fly(from, bar, '<span class="mf-bolt">' + ICO.bolt + "</span>", { n: n || 3, ms: 620, stagger: 90 }); }
+  function screenAt(wx, wy) {
+    var cv = C && C.H.root.querySelector("#c-cv"); if (!cv || !C.cam) return null;
+    var r = cv.getBoundingClientRect(); return { x: r.left + (wx - C.cam.cx) * C.cam.k, y: r.top + C.cam.ch - (wy - C.cam.cy) * C.cam.k };
+  }
   function puff(x, y, k, c) { if (calm) return; for (var i = 0; i < k; i++) C.dust.push({ x: x, y: y + 2, vx: (Math.random() - 0.5) * 120, vy: Math.random() * 60, life: 0.5, c: c }); }
 
   function step(dt) {
@@ -251,7 +262,7 @@
       var q = p.on;
       if (q.kind === "move") { carry = q.cx - (q.lastX == null ? q.cx : q.lastX); }
       if (q.kind === "lift") { p.y = q.cy; p.best = Math.max(p.best, Math.round(p.y)); }
-      if (q.kind === "crumble") { if (!q.touch) q.touch = now; if (now - q.touch > 750) { q.goneUntil = now + 3000; q.touch = 0; } }
+      if (q.kind === "crumble") { if (!q.touch) q.touch = now; if (now - q.touch > 750) { q.goneUntil = now + 3000; q.touch = 0; rubble(q); } }
     }
     near.forEach(function (q) { q.lastX = q.cx; });
     var x0 = p.x;
@@ -277,6 +288,7 @@
     }
     if (C.buffer > 0) { C.buffer -= dt; if (p.ground && C.buffer > 0) doJump(false); }
     p.squash = Math.max(0, p.squash - dt * 4);
+    p.spin = Math.max(0, (p.spin || 0) - dt * 2.6);
     // Bits: walk or jump into them
     C.world.B.forEach(function (b) {
       if (C.got[b.id] || Math.abs(b.y - p.y) > 60) return;
@@ -284,6 +296,8 @@
         C.got[b.id] = 1; C.bits++;
         try { localStorage.setItem("mbz-climb-" + C.code, JSON.stringify(C.got)); } catch (e) {}
         puff(b.x, b.y, 6, "#ffd166");
+        var bp = screenAt(b.x, b.y), Fx = window.MBZFX, bar = C.H.root.querySelector(".c-bar");
+        if (Fx && bp && bar) Fx.fly(bp, bar, '<span class="mf-bits">' + (b.id % 2 ? "1" : "0") + "</span>", { ms: 560, lift: 50 });
         say("+" + BIT_ENERGY + " energy", 900);
         hud();
       }
@@ -298,8 +312,16 @@
     if (fell > 30) { p.squash = 1; puff(p.x, q.cy, 6, "#d0d8e0"); }
     var before = p.best;
     p.best = Math.max(p.best, Math.round(q.cy));
-    if (Math.floor(p.best / 1000) > Math.floor(before / 1000)) say("You reached " + zoneAt(p.best).name + "!", 2600);
-    else if (q.kind === "check" && !C.seenCheck[q.id] && q.y > before) { C.seenCheck[q.id] = 1; say("Checkpoint: " + m(q.y) + " m", 1600); }
+    var FX = window.MBZFX, cvs = C.H.root.querySelector("#c-cv");
+    if (Math.floor(p.best / 1000) > Math.floor(before / 1000)) {
+      if (FX && !FX.still() && cvs) FX.banner(zoneAt(p.best).name, cvs, "You reached"); else say("You reached " + zoneAt(p.best).name + "!", 2600);
+      C.flagY = q.cy; C.flagT = C.time;
+    }
+    else if (q.kind === "check" && !C.seenCheck[q.id] && q.y > before) {
+      C.seenCheck[q.id] = 1; say("Checkpoint: " + m(q.y) + " m", 1600);
+      C.flagY = q.cy; C.flagT = C.time;
+      if (FX && cvs) FX.stamp("Saved!", FX.at(cvs, -0.1), "mf-green mf-small", 1200);
+    }
     p.fallFrom = null;
     // Springs bounce you up straight away, without using a jump
     if (q.kind === "spring") { p.vy = SPRING; p.ground = false; p.on = null; q.boing = Date.now(); say("Boing!", 900); puff(p.x, q.cy, 8, "#ff6b6b"); }
@@ -439,8 +461,9 @@
   }
   // A player: their profile picture with two little feet that walk
   var HW = 32, HH = 31;
-  function sprite(x, im, px, py, face, squash, walk, air) {
+  function sprite(x, im, px, py, face, squash, walk, air, spin) {
     x.save(); x.translate(px, py); x.scale(face < 0 ? -1 : 1, -1);
+    if (spin) { x.translate(0, -SH / 2); x.rotate(-spin); x.translate(0, SH / 2); }
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
     var a = air ? 2 : walk ? Math.round(Math.sin(walk * 16) * 2) : 0;
     x.fillStyle = "#24262b";
@@ -458,6 +481,7 @@
     var tx = Math.max(0, Math.min(WW - vw, p.x - vw / 2 + p.face * vw * 0.08)), ty = Math.max(-20, p.y - vh * 0.35);
     C.cx += (tx - C.cx) * Math.min(1, dt * 4); C.cy += (ty - C.cy) * Math.min(1, dt * 5);
     var cx = C.cx, cy = C.cy;
+    C.cam = { cx: cx, cy: cy, k: k, ch: ch };
     x.setTransform(1, 0, 0, 1, 0, 0);
     // Background: the area's colours, blending into the next one
     var Z = zoneAt(cy + vh / 2), g = x.createLinearGradient(0, cv.height, 0, 0);
@@ -486,9 +510,13 @@
     // Checkpoint flags
     C.world.F.forEach(function (f) {
       if (f.y < cy - 60 || f.y > cy + vh || f.x < cx - 40 || f.x > cx + vw + 40) return;
+      // A flag you've just reached shoots up the pole; every flag waves gently
+      var up = C.flagY != null && Math.abs(f.y - C.flagY) < 90 ? Math.min(1, (t - C.flagT) / 0.5) : 1, ease = 1 - Math.pow(1 - up, 3), lift = (1 - ease) * 30;
+      var wv = calm ? 0 : Math.sin(t * 4 + f.x) * 2.5;
       x.fillStyle = "#e8e8e8"; x.fillRect(f.x, f.y, 2, 46);
-      x.fillStyle = "#ffd166"; x.beginPath(); x.moveTo(f.x + 2, f.y + 48); x.lineTo(f.x + 46, f.y + 48); x.lineTo(f.x + 40, f.y + 39); x.lineTo(f.x + 46, f.y + 30); x.lineTo(f.x + 2, f.y + 30); x.fill();
-      label(x, f.m + " m", f.x + 6, f.y + 39, 10, "#2a1e00", "left");
+      x.fillStyle = "#ffd166"; x.beginPath(); x.moveTo(f.x + 2, f.y + 48 - lift); x.quadraticCurveTo(f.x + 24, f.y + 48 - lift + wv, f.x + 46, f.y + 48 - lift - wv * 0.5);
+      x.lineTo(f.x + 40, f.y + 39 - lift); x.lineTo(f.x + 46, f.y + 30 - lift - wv * 0.5); x.quadraticCurveTo(f.x + 24, f.y + 30 - lift + wv, f.x + 2, f.y + 30 - lift); x.fill();
+      label(x, f.m + " m", f.x + 6, f.y + 39 - lift, 10, "#2a1e00", "left");
     });
     // Bits to collect
     C.world.B.forEach(function (b) {
@@ -505,11 +533,11 @@
       x.globalAlpha = 0.45; sprite(x, o.img, o.dx, o.dy, 1, 0, 0, false); x.globalAlpha = 1;
     });
     // Dust
-    C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; x.fillRect(d.x - 1.5, d.y - 1.5, 3, 3); });
+    C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; var z = d.big ? 6 : 3; x.fillRect(d.x - z / 2, d.y - z / 2, z, z); });
     x.globalAlpha = 1;
     // You, with a marker above
     if (p.vx && p.ground) C.walk = (C.walk || 0) + dt; else C.walk = 0;
-    sprite(x, C.sprite, p.x, p.y, p.face, p.squash, C.walk, !p.ground);
+    sprite(x, C.sprite, p.x, p.y, p.face, p.squash, C.walk, !p.ground, p.spin ? (1 - p.spin) * Math.PI * 2 : 0);
     x.fillStyle = "#ffd166"; x.beginPath(); x.moveTo(p.x - 5, p.y + SH + 10); x.lineTo(p.x + 5, p.y + SH + 10); x.lineTo(p.x, p.y + SH + 4); x.fill();
     // Screen overlays: height marks, the map, the way to the next checkpoint, messages
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -661,6 +689,7 @@
       H.call("/game/answer", { code: H.poll.code, n: s.n, choice: i }).then(function (r) {
         if (r._status !== 200) { busy = false; shownN = -1; H.refresh(); return; }
         if (C) { C.base = Math.max(C.base, r.base); if (r.right) C.fullAt = 0; hud(); }
+        if (r.right && C) zapTo(b, 3);
         box.querySelector(".ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
         box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
           (r.right ? "Right! +" + r.got + " energy" : "Not this time.") + "</b>" +

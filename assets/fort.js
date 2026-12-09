@@ -158,9 +158,9 @@
   }
   var fxSeen = {}, fxReady = false;
   // New things in the feed since last time (the first look just remembers what is already there)
-  function fresh(s) {
+  function fresh(s, list) {
     var out = [];
-    (s.feed || []).forEach(function (f) {
+    (list || s.feed || []).forEach(function (f) {
       var key = (s.now - f.ago) + "|" + f.k + "|" + (f.fid || f.from || "");
       if (fxSeen[key]) return; fxSeen[key] = 1;
       if (fxReady && f.ago < 6000) out.push(f);
@@ -168,6 +168,27 @@
     fxReady = true;
     return out.reverse();
   }
+
+  // ---- the field (2026-12-08, Zack: "not a grid, spread out naturally") ---------------------
+  // Players stand in staggered rows across the snow (or sand), each nudged a little by a wobble that comes from
+  // their id, so nobody jumps about between polls. Fewer players spread wider and wobble more.
+  function wob(id, k) { var h = 2166136261; id = String(id) + k; for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000 - 0.5; }
+  function scatter(H, sel, list, big, cardOf) {
+    var box = H.root.querySelector(sel), W = Math.max(260, (box ? box.clientWidth : 640) - 24), n = list.length;
+    var cw = big ? 136 : 116, rh = big ? 168 : 142, max = Math.max(1, Math.floor(W / (cw * 1.08)));
+    var cols = Math.min(max, n <= 4 ? n : Math.ceil(Math.sqrt(n * 2.2))), rows = Math.ceil(n / cols), cell = W / cols;
+    var roomX = Math.max(0, (cell - cw) / 2 - 4), roomY = n <= cols ? 26 : 10, out = "";
+    list.forEach(function (t, i) {
+      var r = Math.floor(i / cols), c = i % cols, inRow = r === rows - 1 ? n - r * cols : cols;
+      var slot = c + (cols - inRow) / 2 + (rows > 1 && inRow === cols ? (r % 2 ? 0.25 : -0.25) : 0);
+      var x = cell * (slot + 0.5) + wob(t.pid, "x") * 2 * roomX, y = r * rh + (roomY + wob(t.pid, "y") * 2 * roomY);
+      x = Math.max(cw / 2, Math.min(W - cw / 2, x));
+      out += '<div class="f-spot" style="left:' + Math.round(x) + "px;top:" + Math.round(y) + "px;z-index:" + (r + 1) + '">' + cardOf(t) + "</div>";
+    });
+    return '<div class="f-scatter" style="height:' + (rows * rh + roomY * 2) + 'px" data-w="' + Math.round(W / 40) + '">' + out + "</div>";
+  }
+  // When the window changes size, lay the field out again on the next update
+  window.addEventListener("resize", function () { delete parts.ffield; delete hostParts.hfield; });
 
   // ---- pupils ---------------------------------------------------------------------
   function student(s, H) {
@@ -210,17 +231,24 @@
       '<button type="button" class="f-it" data-buy="fix"' + (me.energy < R.fix || f.bricks >= f.max ? " disabled" : "") + ">" + fortSVG(L, { lv: f.lv, bricks: 2, max: 2 }) + "<b>Fix your fort</b>" + '<span class="f-cost">' + BOLT + R.fix + '</span><span class="g-key">F</span></button>' +
       '<button type="button" class="f-it" data-buy="fort"' + (nb == null || me.energy < nb ? " disabled" : "") + ">" + fortSVG(L, { lv: Math.min(2, (f.lv || 0) + 1), bricks: 3, max: 3 }) +
         "<b>" + (nb == null ? "Biggest fort" : L.forts[f.lv + 1]) + '</b><span class="f-cost">' + (nb == null ? "Done" : BOLT + nb) + '</span><span class="g-key">B</span></button></div>');
-    var others = (s.top || []).filter(function (t) { return t.pid !== me.pid && (me.team == null || t.team !== me.team); })
-      .sort(function (a, b) { return a.nick < b.nick ? -1 : 1; });
+    // Everyone is on the field, you included (marked "You", with a ring), so you can see every throw land
+    var everyone = (s.top || []).slice().sort(function (a, b) { return a.nick < b.nick ? -1 : 1; });
+    if (me.pid && !everyone.some(function (t) { return t.pid === me.pid; })) everyone.push({ pid: me.pid, nick: me.nick, look: me.look, points: me.points, fort: me.fort, team: me.team, safe: me.safe });
+    var others = everyone.filter(function (t) { return t.pid !== me.pid && (me.team == null || t.team !== me.team); });
     var canThrow = ammo > 0 && !s.stopped;
     put(H, "ffield", '<p class="f-aim">' + (s.stopped ? "No throwing right now." : !ammo ? "Answer questions for energy, then make a " + L.ball + " to throw." :
         "Click a classmate to throw a " + (me.giant ? "giant " : "") + L.ball + " at them.") + "</p>" +
-      (others.length ? '<div class="f-tgts">' + others.map(function (t) {
-        var safe = t.safe > 0;
-        return '<button type="button" class="f-tgt' + (safe ? " f-safe" : "") + '" data-to="' + H.esc(t.pid) + '"' + (canThrow && !safe ? "" : " disabled") +
+      (others.length ? scatter(H, "#ffield", everyone, 0, function (t) {
+        var safe = t.safe > 0, fort = me.team != null ? (s.teamForts || [])[t.team] : t.fort;
+        if (t.pid === me.pid || (me.team != null && t.team === me.team)) {
+          var you = t.pid === me.pid;
+          return '<div class="f-tgt f-static' + (you ? " f-you" : " f-mate") + '" data-pid="' + H.esc(t.pid) + '">' + (you ? '<span class="f-youtag">You</span>' : "") + body(H, t) + fortSVG(L, fort) +
+            '<span class="f-nm">' + (you ? "You" : H.esc(t.nick)) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span>" + (!you ? '<span class="f-safetag f-matetag">Team</span>' : "") + "</div>";
+        }
+        return '<button type="button" class="f-tgt' + (safe ? " f-safe" : "") + '" data-pid="' + H.esc(t.pid) + '" data-to="' + H.esc(t.pid) + '"' + (canThrow && !safe ? "" : " disabled") +
           ' aria-label="Throw at ' + H.esc(t.nick) + ", " + t.points + " points" + (safe ? ", safe for now" : "") + '">' + body(H, t) + fortSVG(L, me.team != null ? (s.teamForts || [])[t.team] : t.fort) +
           '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span>" + (safe ? '<span class="f-safetag">Safe</span>' : "") + "</button>";
-      }).join("") + "</div>" : '<p class="gm">Nobody to throw at yet.</p>'));
+      }) : '<p class="gm">Nobody to throw at yet.</p>'));
     var myFort = me.team != null ? (s.teamForts || [])[me.team] : f;
     put(H, "fme", body(H, me) + '<div><b>' + (me.team != null ? "Your team's " : "Your ") + L.forts[(myFort || {}).lv || 0].toLowerCase() + "</b> " + fortSVG(L, myFort, true) +
       '<div class="g-row" style="margin-top:6px"><span class="pill tabnum">' + ballSVG(L) + me.balls + " " + (me.balls === 1 ? L.ball : L.balls) + "</span>" +
@@ -231,10 +259,25 @@
     var meBox = H.root.querySelector("#fme"); if (meBox) meBox.classList.toggle("fx-shield", me.safe > 0);
     put(H, "frun", runHTML(me.run || 0));
     // Thrown at just now: a splat on the screen and dizzy stars, or bricks off your fort if it blocked
-    fresh(s).forEach(function (f) {
-      var pts = H.root.querySelector("#fpts");
+    fresh(s, s.field).forEach(function (f, i) {
       if (f.k === "thaw") { if (!still()) melt(H, L); return; }
-      if (!f.toMe || f.fromMe) return;
+      if (f.fromMe) return;   // your own throws already flew when you clicked
+      if (still()) { if (f.toMe) personal(f); return; }
+      setTimeout(function () {
+        var a = H.root.querySelector('#ffield [data-pid="' + f.fid + '"]'), b = H.root.querySelector('#ffield [data-pid="' + f.tid + '"]');
+        if (!a || !b) { if (f.toMe) personal(f); return; }
+        var af = a.querySelector(".f-fort") || a, bf = b.querySelector(".f-fort") || b, bb = b.querySelector(".f-body") || b, lv = tgtFort(s, f.tid).lv;
+        fly(H, L, spot(af), spot(f.k === "hit" ? bb : bf), f.g).then(function () {
+          bump(H.root.querySelector('#ffield [data-pid="' + f.tid + '"]'), "fx-wob");
+          if (f.k === "hit") { splat(H, L, spot(bb), f.g); if (f.lose && !f.toMe) floatText(H, { x: spot(bb).x, y: spot(bb).y - 30 }, "-" + f.lose, "fx-bad"); }
+          else knock(H, L, spot(bf), lv, f.g);
+          if (f.toMe) personal(f);
+        });
+      }, i * 300);
+    });
+    // Thrown at: a splat on your screen and dizzy stars, or bricks off your fort if it blocked
+    function personal(f) {
+      var pts = H.root.querySelector("#fpts");
       if (f.k === "hit") bump(pts, "f-ouch");
       if (still()) return;
       var bodyEl = H.root.querySelector("#fme .f-body"), fortEl = H.root.querySelector("#fme .f-fort");
@@ -243,7 +286,7 @@
         if (bodyEl) stars(H, spot(bodyEl, -0.45));
         if (pts && f.lose) floatText(H, spot(pts), "-" + f.lose, "fx-bad");
       } else if (fortEl) { bump(fortEl, "fx-wob"); knock(H, L, spot(fortEl), myFort ? myFort.lv : 0, f.g); }
-    });
+    }
   }
   // Three lights fill up as you get answers right in a row; the third makes a giant ball
   function runHTML(run) {
@@ -257,7 +300,7 @@
   }
   function act(s, H, body, btn) {
     busy = true; if (btn) btn.disabled = true;
-    var L0 = lookOf(s), me0 = s.me || {}, flight = null, aim = null, mineEl = H.root.querySelector("#fme .f-fort");
+    var L0 = lookOf(s), me0 = s.me || {}, flight = null, aim = null, mineEl = H.root.querySelector("#ffield .f-you .f-fort") || H.root.querySelector("#fme .f-fort");
     if (body.item === "throw" && btn && mineEl && !still()) {   // the ball leaves straight away; the result shows when it lands
       var tf = btn.querySelector(".f-fort"), tb = btn.querySelector(".f-body");
       aim = { fort: tf ? spot(tf) : spot(btn), body: tb ? spot(tb) : spot(btn), lv: tgtFort(s, body.to).lv, giant: me0.giant > 0 };
@@ -379,8 +422,8 @@
       return '<div class="f-tgt f-static' + (t.safe > 0 ? " f-safe" : "") + (t.team != null ? " f-t" + t.team : "") + '" data-pid="' + H.esc(t.pid) + '">' + body(H, t) + fortSVG(L, t.team != null ? (s.teamForts || [])[t.team] : t.fort) +
         '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span></div>"; };
     hput(H, "hfield", s.teamPoints ? [0, 1].map(function (tm) {
-      return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p><div class="f-tgts">' + all.filter(function (t) { return t.team === tm; }).map(card).join("") + "</div></div>"; }).join("")
-      : '<div class="f-tgts">' + all.map(card).join("") + "</div>");
+      return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p>' + scatter(H, "#hfield", all.filter(function (t) { return t.team === tm; }), 1, card) + "</div>"; }).join("")
+      : scatter(H, "#hfield", all, 1, card));
     hput(H, "hteams", s.teamPoints ? '<div class="gcard" style="margin-bottom:12px">' + [0, 1].map(function (tm) { return '<div class="spread"><b>' + teamName(s, tm) + '</b><span class="tabnum">' + fmt(s.teamPoints[tm]) + "</span></div>"; }).join("") + "</div>" : "");
     hput(H, "htop", (s.top || []).slice(0, 8).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.points) + "</span></li>"; }).join(""));
     hput(H, "hfeed", feedHTML(s, H, true) || '<p class="gm g-small">Nothing yet.</p>');

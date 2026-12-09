@@ -15,6 +15,8 @@
 //   /game/buy {code, n, item}        item 0, 1 or 2
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 import { selfQi } from "./games.mjs";
+// The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
+const GO_MS = 4000;
 
 export const SHOP = [
   { id: "cpu", name: "Faster CPU", levels: [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000], cost: [10, 40, 150, 500, 1500, 5000, 15000, 50000, 150000] },
@@ -98,7 +100,7 @@ export async function tycoonRoute({ path, body, code, meta, pid, isHost, games, 
       const players = await games.players(code);
       if (!players.length) fail(409, "no_players");
       const t = Date.now();
-      await games.updateMeta(code, { phase: "live", startAt: t, endsAt: t + meta.settings.minutes * 60000 }, "lobby", -1);
+      await games.updateMeta(code, { phase: "live", startAt: t + GO_MS, endsAt: t + GO_MS + meta.settings.minutes * 60000 }, "lobby", -1);
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
     return { ok: true };
   }
@@ -128,7 +130,7 @@ export function tycoonView(meta, players, { isHost, pid }) {
   }
   out.shop = SHOP.map((s) => ({ name: s.name, levels: s.levels, cost: s.cost }));
   if (meta.phase === "live") {
-    out.endsAt = meta.endsAt;
+    out.endsAt = meta.endsAt; out.startAt = meta.startAt;
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     out.total = rows.reduce((a, r) => a + r.st.earned, 0);

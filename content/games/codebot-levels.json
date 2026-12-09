@@ -1,937 +1,1382 @@
 {
- "_about": "Code Bot levels, in order. Board letters: . wire, # firewall, x malware, space = nothing, B packet, G CPU, c bit, r/g/b coloured squares, 1-9 number sign. A board can be {rows, bot:[x,y]} to start the packet on a special square. par = blocks/lines for 3 stars (else with nothing in it, pass and OCR end lines don't count). out = what must be printed on each board. ban = commands switched off. cmds = the buttons on the pad. Answers are in codebot-solutions.json (not put on the site) and checked by backend/api/test-codebot.mjs.",
- "tiers": [
+ "_about": "Code Bot levels, in order (rebuilt 2026-12-08: the pupil is the computer, reads the code and presses the arrows). code = Python shown to the pupil; *o *k *p are orange, dark and pink dots. seq = the colour of each new dot the first time the code checks it (o, k, p or . for plain). path = only show the dots on the path (first levels); otherwise every dot in the box is shown. size [cols, rows] + start [x, y] = a fixed board where going off one side comes back on the other. decoy = the path line takes one wrong turn (at most 10 levels). guide = light up the line to do. tip = one line shown at the start. backend/api/test-codebot.mjs checks every level.",
+ "chapters": [
   {
-   "id": "moves",
+   "id": "steps",
    "name": "Steps",
    "gcse": "Sequence",
-   "say": "Put moves in the right order"
+   "say": "Do each line in order"
   },
   {
-   "id": "for",
+   "id": "loops",
    "name": "Loops",
    "gcse": "Count-controlled iteration",
-   "say": "Repeat steps a set number of times"
+   "say": "Repeat lines a set number of times"
   },
   {
-   "id": "if",
+   "id": "choices",
    "name": "Choices",
    "gcse": "Selection",
-   "say": "Check the board, then decide"
+   "say": "Check the dot, then decide"
   },
   {
    "id": "while",
    "name": "Keep going",
    "gcse": "Condition-controlled iteration",
-   "say": "Repeat until something changes"
+   "say": "Repeat until the dot changes"
   },
   {
-   "id": "extra",
-   "name": "Python challenges",
-   "gcse": "Variables and subprograms",
-   "say": "Type real Python code"
+   "id": "mix",
+   "name": "Mix it up",
+   "gcse": "Nested loops and selection",
+   "say": "Loops inside loops, and more"
+  },
+  {
+   "id": "funcs",
+   "name": "Functions",
+   "gcse": "Subprograms",
+   "say": "Make your own commands"
+  },
+  {
+   "id": "loops2",
+   "name": "Loop puzzles",
+   "gcse": "Nested iteration",
+   "say": "Bigger loops inside loops"
+  },
+  {
+   "id": "andor",
+   "name": "And, or",
+   "gcse": "Boolean operators",
+   "say": "Two checks at once"
+  },
+  {
+   "id": "vars",
+   "name": "Variables",
+   "gcse": "Variables and assignment",
+   "say": "Numbers that change as you go"
+  },
+  {
+   "id": "funcs2",
+   "name": "Function puzzles",
+   "gcse": "Subprograms and recursion",
+   "say": "Harder functions and calls"
+  },
+  {
+   "id": "master",
+   "name": "Master",
+   "gcse": "Everything together",
+   "say": "The hardest code in the game"
   }
  ],
  "levels": [
   {
-   "id": "m1",
-   "tier": "moves",
-   "name": "Power on",
-   "goal": "Send the packet along the wire to the CPU.",
-   "boards": [
-    [
-     "B..G"
-    ]
-   ],
-   "par": 3,
-   "cmds": [
-    "right"
-   ],
-   "hints": [
-    "Count the squares between the packet and the CPU.",
-    "You need right 3 times."
-   ],
-   "learn": {
-    "say": "Each arrow block moves the packet one square. The program runs from the top down. Tap the right arrow (or press the right arrow key on your keyboard).",
-    "py": "right()\nright()"
-   }
+   "id": "t1",
+   "ch": "steps",
+   "code": "right()\nright()\nright()",
+   "tip": "You are the computer. Read each line, then press that arrow.",
+   "path": true,
+   "guide": true
   },
   {
-   "id": "m3",
-   "tier": "moves",
-   "name": "Round the corner",
-   "goal": "Go right, then down.",
-   "boards": [
-    [
-     "B..",
-     "  .",
-     "  G"
-    ]
-   ],
-   "par": 4,
-   "cmds": [
-    "right",
-    "down"
-   ],
-   "hints": [
-    "Trace the path with your finger first.",
-    "Right 2, then down 2."
-   ],
-   "learn": {
-    "say": "Now there are two kinds of arrow. The order of the blocks matters.",
-    "py": "right()\ndown()"
-   }
+   "id": "t2",
+   "ch": "steps",
+   "code": "right()\nright()\ndown()\ndown()",
+   "path": true,
+   "guide": true
   },
   {
-   "id": "m4",
-   "tier": "moves",
-   "name": "Grab a bit",
-   "goal": "Collect the bit, then reach the CPU.",
-   "boards": [
-    [
-     "Bc.",
-     "  .",
-     "G.."
-    ]
-   ],
-   "par": 6,
-   "cmds": [
-    "right",
-    "down",
-    "left"
-   ],
-   "hints": [
-    "The path goes right, down, then back left.",
-    "Right 2, down 2, left 2."
-   ],
-   "learn": {
-    "say": "Move onto a bit to collect it. You must collect every bit before the CPU.",
-    "py": "left()"
-   }
+   "id": "t3",
+   "ch": "steps",
+   "code": "right()\ndown()\nright()\ndown()\nright()",
+   "path": true
   },
   {
-   "id": "m5",
-   "tier": "moves",
-   "name": "Up to the CPU",
-   "goal": "Climb up to the CPU, collecting the bits.",
-   "boards": [
-    [
-     "   G",
-     "  c.",
-     " c. ",
-     "B.  "
-    ]
-   ],
-   "par": 6,
-   "cmds": [
-    "up",
-    "down",
-    "left",
-    "right"
-   ],
-   "hints": [
-    "Each stair is one step right and one step up.",
-    "Right, up, right, up, right, up."
-   ],
-   "learn": {
-    "say": "up() moves the packet one square up the screen.",
-    "py": "up()"
-   }
+   "id": "t4",
+   "ch": "steps",
+   "code": "up()\nup()\nright()\nright()\nup()",
+   "path": true
   },
   {
-   "id": "m6",
-   "tier": "moves",
-   "name": "Firewall!",
-   "goal": "A firewall blocks the wire. Go round it.",
-   "boards": [
-    [
-     " ...",
-     "B.#.G"
-    ]
-   ],
-   "par": 6,
-   "cmds": [
-    "up",
-    "down",
-    "left",
-    "right"
-   ],
-   "hints": [
-    "Go up and over the firewall.",
-    "Right, up, right, right, down, right."
-   ],
-   "learn": {
-    "say": "Firewalls block the way. If the packet moves into one, the program stops."
-   }
+   "id": "t5",
+   "ch": "steps",
+   "code": "right()\nright()\nright()\nup()\nup()\nleft()",
+   "path": true
   },
   {
-   "id": "m7",
-   "tier": "moves",
-   "name": "Malware ahead",
-   "goal": "Don't touch the malware. Find a safe way round.",
-   "boards": [
-    [
-     "B.x.G",
-     " ... "
-    ]
-   ],
-   "par": 6,
-   "cmds": [
-    "up",
-    "down",
-    "left",
-    "right"
-   ],
-   "hints": [
-    "Go underneath the malware.",
-    "Right, down, right, right, up, right."
-   ],
-   "learn": {
-    "say": "Malware squares are dangerous. Moving onto one stops the program."
-   }
+   "id": "t6",
+   "ch": "steps",
+   "code": "down()\nright()\nright()\ndown()\nright()\nup()",
+   "tip": "Now every dot is shown. Only the code tells you the way."
   },
   {
-   "id": "m8",
-   "tier": "moves",
-   "name": "Bit collector",
-   "goal": "Collect both bits on the way to the CPU.",
-   "boards": [
-    [
-     "Bc..",
-     "###.",
-     "Gc.."
-    ]
+   "id": "t7",
+   "ch": "steps",
+   "code": "down()\ndown()\nright()\nright()\nup()\nright()"
+  },
+  {
+   "id": "t8",
+   "ch": "steps",
+   "code": "right()\nright()\nright()\ndown()\nleft()\nleft()\ndown()\nright()"
+  },
+  {
+   "id": "t9",
+   "ch": "steps",
+   "code": "up()\nright()\nup()\nright()\nup()\nright()\ndown()\ndown()\ndown()"
+  },
+  {
+   "id": "t10",
+   "ch": "steps",
+   "code": "left()\nleft()\nup()\nup()\nright()\nright()\nright()\nright()\ndown()\nleft()"
+  },
+  {
+   "id": "t11",
+   "ch": "loops",
+   "code": "for i in range(3):\n    right()",
+   "tip": "for i in range(3): runs the lines inside it 3 times.",
+   "guide": true
+  },
+  {
+   "id": "t12",
+   "ch": "loops",
+   "code": "for i in range(4):\n    down()\nright()"
+  },
+  {
+   "id": "t13",
+   "ch": "loops",
+   "code": "for i in range(2):\n    right()\n    right()\nup()",
+   "tip": "Everything pushed in under the for line repeats."
+  },
+  {
+   "id": "t14",
+   "ch": "loops",
+   "code": "for i in range(3):\n    right()\n    down()",
+   "decoy": true
+  },
+  {
+   "id": "t15",
+   "ch": "loops",
+   "code": "right()\nfor i in range(3):\n    down()\n    right()"
+  },
+  {
+   "id": "t16",
+   "ch": "loops",
+   "code": "for i in range(4):\n    up()\nright()\nright()\ndown()"
+  },
+  {
+   "id": "t17",
+   "ch": "loops",
+   "code": "for i in range(2):\n    right()\n    right()\n    down()\nright()"
+  },
+  {
+   "id": "t18",
+   "ch": "loops",
+   "code": "for i in range(3):\n    up()\n    right()\n    down()\n    right()"
+  },
+  {
+   "id": "t19",
+   "ch": "loops",
+   "code": "for i in range(5):\n    right()\nfor i in range(3):\n    down()\nleft()",
+   "tip": "Finish the first loop, then start the next one."
+  },
+  {
+   "id": "t20",
+   "ch": "loops",
+   "code": "for i in range(6):\n    right()",
+   "tip": "Go off one side and you come back in on the other side.",
+   "size": [
+    4,
+    1
    ],
-   "par": 8,
-   "cmds": [
-    "up",
-    "down",
-    "left",
-    "right"
-   ],
-   "hints": [
-    "The path is a big C shape.",
-    "Right 3, down 2, left 3."
+   "start": [
+    1,
+    0
    ]
   },
   {
-   "id": "r1",
-   "tier": "for",
-   "name": "Loop it",
-   "goal": "Reach the CPU using only 2 blocks.",
-   "boards": [
-    [
-     "B........G"
-    ]
-   ],
-   "par": 2,
-   "cmds": [
-    "right",
-    "for"
-   ],
-   "hints": [
-    "Count the squares to the CPU. That's how many times to repeat.",
-    "Repeat right 9 times."
-   ],
-   "learn": {
-    "say": "A Repeat block runs the blocks inside it again and again. Tap Repeat, put an arrow inside, then use + and − to set how many times.",
-    "py_say": "In Python a for loop repeats. range(9) means 9 times. The lines to repeat are indented (pushed in) with 4 spaces.",
-    "py": "for i in range(9):\n    right()"
-   }
+   "id": "t21",
+   "ch": "loops",
+   "code": "for i in range(3):\n    right()\nfor i in range(3):\n    down()\nfor i in range(3):\n    left()\nfor i in range(2):\n    up()"
   },
   {
-   "id": "r3",
-   "tier": "for",
-   "name": "Loop the stairs",
-   "goal": "Go down the stairs, collecting every bit.",
-   "boards": [
-    [
-     "B.    ",
-     " c.   ",
-     "  c.  ",
-     "   c. ",
-     "    c.",
-     "     G"
-    ]
-   ],
-   "par": 3,
-   "cmds": [
-    "right",
-    "down",
-    "for"
-   ],
-   "hints": [
-    "One stair is right then down. How many stairs are there?",
-    "Repeat right and down 5 times."
-   ],
-   "learn": {
-    "say": "A loop can repeat more than one block. Put all of them inside the loop."
-   }
+   "id": "t22",
+   "ch": "loops",
+   "code": "down()\nfor i in range(3):\n    right()\n    right()\n    up()\ndown()"
   },
   {
-   "id": "r4",
-   "tier": "for",
-   "name": "Two loops",
-   "goal": "Collect the bits and reach the CPU.",
-   "boards": [
-    [
-     "B..c...",
-     "      .",
-     "      c",
-     "      .",
-     "      G"
-    ]
-   ],
-   "par": 4,
-   "cmds": [
-    "right",
-    "down",
-    "for"
-   ],
-   "hints": [
-    "One loop for right, then another loop for down.",
-    "6 right, then 4 down."
-   ],
-   "learn": {
-    "say": "When a loop finishes, the program carries on with the block after it. Tap \"Add after the loop\" to put a block below it."
-   }
+   "id": "t23",
+   "ch": "loops",
+   "code": "for i in range(2):\n    right()\n    right()\n    right()\n    down()\n    left()\n    left()\n    down()",
+   "decoy": true
   },
   {
-   "id": "r5",
-   "tier": "for",
-   "name": "U-turn",
-   "goal": "Go right, down, then back left to the CPU.",
-   "boards": [
-    [
-     "B..c.",
-     "    .",
-     "    c",
-     "    .",
-     "G.c.."
-    ]
+   "id": "t24",
+   "ch": "loops",
+   "code": "for i in range(3):\n    up()\n    up()\n    right()",
+   "size": [
+    4,
+    3
    ],
-   "par": 6,
-   "cmds": [
-    "right",
-    "down",
-    "left",
-    "for"
-   ],
-   "hints": [
-    "Three loops, one for each direction.",
-    "4 right, 4 down, 4 left."
+   "start": [
+    0,
+    2
    ]
   },
   {
-   "id": "r6",
-   "tier": "for",
-   "name": "Zig-zag",
-   "goal": "Each zig is 2 right and 2 down. Collect all the bits.",
-   "boards": [
-    [
-     "B.c  ",
-     "  .  ",
-     "  ..c",
-     "    .",
-     "    ..c",
-     "      .",
-     "      G"
-    ]
+   "id": "t25",
+   "ch": "loops",
+   "code": "for i in range(3):\n    down()\n    down()\n    right()\n    up()\n    right()"
+  },
+  {
+   "id": "t26",
+   "ch": "choices",
+   "code": "right()\nif *o:\n    up()\nright()",
+   "seq": "o",
+   "tip": "if ● : only runs the lines inside if the bot is on a dot of that colour.",
+   "guide": true
+  },
+  {
+   "id": "t27",
+   "ch": "choices",
+   "code": "right()\nif *o:\n    down()\nright()\nif *o:\n    down()\nright()",
+   "seq": "o."
+  },
+  {
+   "id": "t28",
+   "ch": "choices",
+   "code": "right()\nif *o:\n    up()\nelse:\n    down()\nright()\nif *o:\n    up()\nelse:\n    down()",
+   "seq": ".o",
+   "tip": "else: runs when the if was not true."
+  },
+  {
+   "id": "t29",
+   "ch": "choices",
+   "code": "for i in range(5):\n    right()\n    if *o:\n        down()",
+   "seq": ".o..o"
+  },
+  {
+   "id": "t30",
+   "ch": "choices",
+   "code": "for i in range(4):\n    right()\n    if *o:\n        up()\n    else:\n        down()",
+   "seq": "o.o.",
+   "decoy": true
+  },
+  {
+   "id": "t31",
+   "ch": "choices",
+   "code": "for i in range(5):\n    if *k:\n        down()\n    else:\n        right()",
+   "seq": ".k..k"
+  },
+  {
+   "id": "t32",
+   "ch": "choices",
+   "code": "for i in range(5):\n    right()\n    if *o:\n        up()\n    elif *k:\n        down()",
+   "seq": "ok.ko",
+   "tip": "elif means else if: if the first colour was not true, check this one."
+  },
+  {
+   "id": "t33",
+   "ch": "choices",
+   "code": "for i in range(6):\n    if not *o:\n        right()\n    else:\n        down()",
+   "seq": "..o..o",
+   "tip": "not ● means the bot is NOT on that colour."
+  },
+  {
+   "id": "t34",
+   "ch": "choices",
+   "code": "for i in range(4):\n    right()\n    if *o:\n        up()\n    if *k:\n        up()",
+   "seq": "o..kok",
+   "tip": "After a move, the next if checks the NEW dot."
+  },
+  {
+   "id": "t35",
+   "ch": "choices",
+   "code": "for i in range(6):\n    right()\n    if *o:\n        up()\n    elif *k:\n        down()\n    else:\n        right()",
+   "seq": ".ok.ko"
+  },
+  {
+   "id": "t36",
+   "ch": "choices",
+   "code": "for i in range(4):\n    right()\n    if *o:\n        down()\n        right()\n    up()",
+   "seq": "o.o."
+  },
+  {
+   "id": "t37",
+   "ch": "choices",
+   "code": "for i in range(6):\n    left()\n    if *o:\n        down()",
+   "seq": ".o.o..",
+   "size": [
+    4,
+    3
    ],
-   "par": 5,
-   "cmds": [
-    "right",
-    "down",
-    "for"
-   ],
-   "hints": [
-    "What's the pattern that repeats?",
-    "Repeat 3 times: right, right, down, down."
+   "start": [
+    1,
+    0
    ]
   },
   {
-   "id": "r7",
-   "tier": "for",
-   "name": "Firewall hop",
-   "goal": "Hop over each firewall and collect the bits on top.",
-   "boards": [
-    [
-     ".c.c.c.",
-     "B#.#.#G"
-    ]
+   "id": "t38",
+   "ch": "choices",
+   "code": "for i in range(3):\n    right()\n    if *o:\n        up()\n        if *k:\n            right()\n    else:\n        down()",
+   "seq": "o.ok.",
+   "tip": "An if can sit inside another if."
+  },
+  {
+   "id": "t39",
+   "ch": "choices",
+   "code": "for i in range(6):\n    if not *k:\n        right()\n        if *o:\n            down()\n    else:\n        up()",
+   "seq": ".o.k..o..",
+   "decoy": true
+  },
+  {
+   "id": "t40",
+   "ch": "choices",
+   "code": "for i in range(6):\n    right()\n    if *o:\n        up()\n    elif *p:\n        down()\n    elif *k:\n        right()",
+   "seq": "p.ok.o"
+  },
+  {
+   "id": "t41",
+   "ch": "while",
+   "code": "while not *o:\n    right()",
+   "seq": "....o",
+   "tip": "while not ● : keeps repeating until the bot reaches that colour.",
+   "guide": true
+  },
+  {
+   "id": "t42",
+   "ch": "while",
+   "code": "while not *o:\n    down()\nright()\nright()",
+   "seq": "...o"
+  },
+  {
+   "id": "t43",
+   "ch": "while",
+   "code": "while *k:\n    right()\nup()",
+   "seq": "kkk.",
+   "tip": "while ● : keeps going while the bot is ON that colour."
+  },
+  {
+   "id": "t44",
+   "ch": "while",
+   "code": "while not *o:\n    right()\nwhile not *k:\n    down()",
+   "seq": "..o.k"
+  },
+  {
+   "id": "t45",
+   "ch": "while",
+   "code": "while not *k:\n    right()\n    if *o:\n        down()",
+   "seq": ".o..o.k"
+  },
+  {
+   "id": "t46",
+   "ch": "while",
+   "code": "right()\nwhile not *o:\n    right()\ndown()\nwhile not *o:\n    down()",
+   "seq": "...o..o",
+   "decoy": true
+  },
+  {
+   "id": "t47",
+   "ch": "while",
+   "code": "while not *o:\n    right()\nwhile not *o:\n    down()\nleft()",
+   "seq": "..o",
+   "tip": "Check before you loop: if the bot is already on the colour, the loop does nothing."
+  },
+  {
+   "id": "t48",
+   "ch": "while",
+   "code": "while not *k:\n    if *o:\n        up()\n    else:\n        right()",
+   "seq": "..o.o..k"
+  },
+  {
+   "id": "t49",
+   "ch": "while",
+   "code": "while not *k:\n    right()\n    right()\nup()",
+   "seq": "...k",
+   "tip": "The while only checks at the top. Dots passed in the middle are not checked."
+  },
+  {
+   "id": "t50",
+   "ch": "while",
+   "code": "while not *o:\n    right()\n    down()",
+   "seq": "......o",
+   "size": [
+    5,
+    4
    ],
-   "par": 5,
-   "cmds": [
-    "up",
-    "down",
-    "right",
-    "for"
-   ],
-   "hints": [
-    "One hop is up, right, right, down.",
-    "Repeat the hop 3 times."
+   "start": [
+    0,
+    0
    ]
   },
   {
-   "id": "r8",
-   "tier": "for",
-   "name": "Big stairs",
-   "goal": "Each big stair is 3 right and 2 down. Collect all the bits.",
-   "boards": [
-    [
-     "B..c      ",
-     "   .      ",
-     "   ..c.   ",
-     "      .   ",
-     "      ..c.",
-     "         .",
-     "         G"
-    ]
-   ],
-   "par": 5,
-   "cmds": [
-    "right",
-    "down",
-    "for"
-   ],
-   "hints": [
-    "One big stair is a loop of 3 right, then a loop of 2 down.",
-    "Put both loops inside an outer loop that repeats 3 times."
-   ],
-   "learn": {
-    "say": "You can put loops inside a loop. The inside loops run fully, every time the outside loop goes round once.",
-    "py": "for s in range(2):\n    for i in range(3):\n        right()"
-   }
+   "id": "t51",
+   "ch": "while",
+   "code": "while not *k:\n    if *o:\n        down()\n    elif *p:\n        up()\n    right()",
+   "seq": ".o.p.o.pk"
   },
   {
-   "id": "c1",
-   "tier": "if",
-   "name": "Which way?",
-   "goal": "The CPU is 2 squares up or 2 squares down. Your program must work on both boards.",
-   "boards": [
-    [
-     ".",
-     "G",
-     ".",
-     "B"
-    ],
-    [
-     "B",
-     ".",
-     "G",
-     "."
-    ]
+   "id": "t52",
+   "ch": "while",
+   "code": "down()\nwhile not *o:\n    right()\nup()\nup()\nwhile not *o:\n    left()",
+   "seq": "...o..o"
+  },
+  {
+   "id": "t53",
+   "ch": "while",
+   "code": "while not *k:\n    right()\n    while *o:\n        up()",
+   "seq": ".oo..oo.k",
+   "decoy": true
+  },
+  {
+   "id": "t54",
+   "ch": "while",
+   "code": "while not *k:\n    down()\n    if *o:\n        right()\n        right()\n    else:\n        left()",
+   "seq": ".o.oo.k"
+  },
+  {
+   "id": "t55",
+   "ch": "while",
+   "code": "while not *k:\n    right()\n    if *o:\n        while not *p:\n            down()",
+   "seq": ".o..p.o.pk"
+  },
+  {
+   "id": "t56",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(2):\n        right()\n    down()",
+   "tip": "A loop inside a loop: the inside loop runs all the way through each time the outside loop goes round once."
+  },
+  {
+   "id": "t57",
+   "ch": "mix",
+   "code": "for i in range(2):\n    for j in range(3):\n        right()\n    for j in range(2):\n        up()"
+  },
+  {
+   "id": "t58",
+   "ch": "mix",
+   "code": "for i in range(3):\n    right()\n    for j in range(2):\n        down()\n    right()\n    for j in range(2):\n        up()"
+  },
+  {
+   "id": "t59",
+   "ch": "mix",
+   "code": "for i in range(4):\n    if *o:\n        for j in range(3):\n            right()\n    up()",
+   "seq": "o.o."
+  },
+  {
+   "id": "t60",
+   "ch": "mix",
+   "code": "for i in range(4):\n    for j in range(i):\n        right()\n    down()",
+   "tip": "range(i) uses the number in i: 0 the first time, then 1, 2, 3."
+  },
+  {
+   "id": "t61",
+   "ch": "mix",
+   "code": "for i in range(2):\n    while not *o:\n        right()\n    down()",
+   "seq": "..o.o"
+  },
+  {
+   "id": "t62",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(3):\n        right()\n        if *o:\n            up()\n    down()",
+   "seq": "..o..o.o."
+  },
+  {
+   "id": "t63",
+   "ch": "mix",
+   "code": "while not *k:\n    for i in range(2):\n        right()\n    down()",
+   "seq": "..k",
+   "decoy": true
+  },
+  {
+   "id": "t64",
+   "ch": "mix",
+   "code": "for i in range(4):\n    for j in range(4 - i):\n        right()\n    down()"
+  },
+  {
+   "id": "t65",
+   "ch": "mix",
+   "code": "for i in range(3):\n    if *o:\n        up()\n    else:\n        for j in range(2):\n            right()",
+   "seq": ".o."
+  },
+  {
+   "id": "t66",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(5):\n        right()\n    down()",
+   "size": [
+    4,
+    3
    ],
-   "par": 6,
-   "cmds": [
-    "up",
-    "down",
-    "if"
-   ],
-   "hints": [
-    "Look at both boards. Which way is the CPU each time?",
-    "If the way up is open, go up twice. Else go down twice."
-   ],
-   "learn": {
-    "say": "An If block asks a question about the board. It runs the top blocks when the answer is yes, and the Else blocks when it is no.",
-    "py": "if can_move(\"up\"):\n    up()\nelse:\n    down()"
-   },
-   "ban": [
-    "at_goal"
+   "start": [
+    0,
+    0
    ]
   },
   {
-   "id": "c2",
-   "tier": "if",
-   "name": "Firewall check",
-   "goal": "Sometimes a firewall is in the way. Works on both boards.",
-   "boards": [
-    [
-     "B.G"
-    ],
-    [
-     "B#",
-     ".G"
-    ]
+   "id": "t67",
+   "ch": "mix",
+   "code": "while not *k:\n    if *o:\n        for i in range(2):\n            down()\n    else:\n        right()",
+   "seq": ".o..o.k"
+  },
+  {
+   "id": "t68",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(i + 1):\n        up()\n    right()"
+  },
+  {
+   "id": "t69",
+   "ch": "mix",
+   "code": "for i in range(4):\n    right()\n    while *o:\n        down()",
+   "seq": ".oo..o."
+  },
+  {
+   "id": "t70",
+   "ch": "mix",
+   "code": "for i in range(3):\n    for j in range(2):\n        for k in range(2):\n            right()\n        down()",
+   "tip": "Three loops deep: work from the inside out."
+  },
+  {
+   "id": "t71",
+   "ch": "mix",
+   "code": "for i in range(3):\n    if *o:\n        for j in range(3):\n            right()\n    elif *k:\n        for j in range(2):\n            down()\n    up()",
+   "seq": "ok."
+  },
+  {
+   "id": "t72",
+   "ch": "mix",
+   "code": "for i in range(4):\n    for j in range(i):\n        right()\n    for j in range(i):\n        down()",
+   "decoy": true
+  },
+  {
+   "id": "t73",
+   "ch": "mix",
+   "code": "while not *k:\n    right()\n    for i in range(3):\n        if *o:\n            up()",
+   "seq": "o..o.k"
+  },
+  {
+   "id": "t74",
+   "ch": "mix",
+   "code": "for i in range(4):\n    if *o:\n        up()\n    for j in range(2):\n        right()\n        if *p:\n            down()",
+   "seq": "o.p..p.o..p"
+  },
+  {
+   "id": "t75",
+   "ch": "mix",
+   "code": "for i in range(3):\n    while not *o:\n        right()\n    for j in range(i + 1):\n        down()",
+   "seq": "..o.o..o"
+  },
+  {
+   "id": "t76",
+   "ch": "funcs",
+   "code": "def hop():\n    up()\n    right()\n    down()\n\nhop()\nhop()",
+   "tip": "def makes a new command. The lines inside only run when you call it, like hop().",
+   "guide": true
+  },
+  {
+   "id": "t77",
+   "ch": "funcs",
+   "code": "def step():\n    right()\n    down()\n\nstep()\nright()\nstep()\nstep()"
+  },
+  {
+   "id": "t78",
+   "ch": "funcs",
+   "code": "def line():\n    for i in range(3):\n        right()\n\nline()\ndown()\nline()"
+  },
+  {
+   "id": "t79",
+   "ch": "funcs",
+   "code": "def zig():\n    up()\n    right()\n    down()\n    right()\n\nfor i in range(3):\n    zig()"
+  },
+  {
+   "id": "t80",
+   "ch": "funcs",
+   "code": "def across():\n    right()\n    right()\n\ndef drop():\n    down()\n\nacross()\ndrop()\nacross()\ndrop()\nacross()"
+  },
+  {
+   "id": "t81",
+   "ch": "funcs",
+   "code": "def step():\n    right()\n    up()\n\ndef stairs():\n    step()\n    step()\n    step()\n\nstairs()\nright()\nstairs()",
+   "tip": "A function can call another function."
+  },
+  {
+   "id": "t82",
+   "ch": "funcs",
+   "code": "def check():\n    right()\n    if *o:\n        down()\n\nfor i in range(5):\n    check()",
+   "seq": ".o.o."
+  },
+  {
+   "id": "t83",
+   "ch": "funcs",
+   "code": "def run():\n    while not *o:\n        right()\n\nrun()\ndown()\nrun()",
+   "seq": "..o.o"
+  },
+  {
+   "id": "t84",
+   "ch": "funcs",
+   "code": "def turn():\n    if *o:\n        up()\n    else:\n        down()\n    right()\n\nwhile not *k:\n    turn()",
+   "seq": "o.oo.k",
+   "decoy": true
+  },
+  {
+   "id": "t85",
+   "ch": "funcs",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nwalk(2)\ndown()\nwalk(3)\ndown()\nwalk(1)",
+   "tip": "walk(n) has a number in the brackets. walk(3) means n is 3."
+  },
+  {
+   "id": "t86",
+   "ch": "funcs",
+   "code": "def lap(n):\n    for i in range(n):\n        left()\n    up()\n\nlap(5)\nlap(2)\nlap(5)",
+   "size": [
+    4,
+    3
    ],
-   "par": 6,
-   "cmds": [
-    "right",
-    "down",
-    "if"
-   ],
-   "hints": [
-    "Ask: is the way right open?",
-    "If it is, go right twice. Else go down, then right."
-   ],
-   "ban": [
-    "at_goal"
+   "start": [
+    3,
+    2
    ]
   },
   {
-   "id": "c3",
-   "tier": "if",
-   "name": "Blocked?",
-   "goal": "If the way right is blocked, go up instead. Works on both boards.",
-   "boards": [
-    [
-     "G ",
-     ". ",
-     "B#"
-    ],
-    [
-     "B.G"
-    ]
+   "id": "t87",
+   "ch": "funcs",
+   "code": "def box(w, h):\n    for i in range(w):\n        right()\n    for i in range(h):\n        down()\n\nbox(2, 1)\nbox(1, 3)",
+   "tip": "A function can take two numbers. They match up in order."
+  },
+  {
+   "id": "t88",
+   "ch": "funcs",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nfor i in range(4):\n    walk(i)\n    down()"
+  },
+  {
+   "id": "t89",
+   "ch": "funcs",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef stairs(n):\n    for i in range(n):\n        up()\n        walk(n)\n\nstairs(2)\nwalk(1)"
+  },
+  {
+   "id": "t90",
+   "ch": "funcs",
+   "code": "def go(n):\n    if n > 2:\n        up()\n    else:\n        right()\n\nfor i in range(5):\n    go(i)",
+   "tip": "> means more than. if n > 2 is true when n is 3 or more."
+  },
+  {
+   "id": "t91",
+   "ch": "funcs",
+   "code": "def move(n):\n    if n == 0:\n        down()\n    elif n == 1:\n        right()\n    else:\n        up()\n\nmove(1)\nmove(2)\nmove(1)\nmove(0)\nmove(0)\nmove(1)"
+  },
+  {
+   "id": "t92",
+   "ch": "funcs",
+   "code": "def walk(n):\n    if n > 0:\n        right()\n        walk(n - 1)\n\nwalk(4)",
+   "tip": "A function can call itself. Look for the moment it stops."
+  },
+  {
+   "id": "t93",
+   "ch": "funcs",
+   "code": "def go(n):\n    if n > 0:\n        right()\n        go(n - 1)\n        down()\n\ngo(3)",
+   "tip": "Lines after the call wait until the inner call has finished."
+  },
+  {
+   "id": "t94",
+   "ch": "funcs",
+   "code": "def zig():\n    if *o:\n        up()\n        right()\n        zig()\n    elif *k:\n        down()\n        right()\n        zig()\n\nzig()",
+   "seq": "okkokoo."
+  },
+  {
+   "id": "t95",
+   "ch": "funcs",
+   "code": "def above():\n    up()\n    right()\n    choose()\n\ndef below():\n    down()\n    right()\n    choose()\n\ndef choose():\n    if *o:\n        above()\n    if *k:\n        below()\n\nchoose()",
+   "seq": "okkook."
+  },
+  {
+   "id": "t96",
+   "ch": "funcs",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef steps(n):\n    if n > 0:\n        walk(n)\n        down()\n        steps(n - 1)\n\nsteps(3)",
+   "decoy": true
+  },
+  {
+   "id": "t97",
+   "ch": "funcs",
+   "code": "def row(n):\n    for i in range(n):\n        right()\n    for i in range(n):\n        left()\n\ndef grid(w, h):\n    for i in range(h):\n        row(w)\n        down()\n\ngrid(3, 3)"
+  },
+  {
+   "id": "t98",
+   "ch": "funcs",
+   "code": "def v(n):\n    if n > 0:\n        down()\n        v(n - 1)\n        up()\n        right()\n\nv(3)"
+  },
+  {
+   "id": "t99",
+   "ch": "funcs",
+   "code": "def dash(n):\n    for i in range(n):\n        right()\n        if *o:\n            up()\n\ndef climb(n):\n    while not *k:\n        dash(n)\n        down()\n\nclimb(2)",
+   "seq": "..o.o..k"
+  },
+  {
+   "id": "t100",
+   "ch": "funcs",
+   "code": "def hill(n):\n    if n > 0:\n        up()\n        right()\n        hill(n - 1)\n        right()\n        down()\n\ndef choose():\n    while not *k:\n        if *o:\n            hill(2)\n        else:\n            right()\n\nchoose()",
+   "seq": ".o..k",
+   "tip": "The last one. Take your time and trace every call."
+  },
+  {
+   "id": "t101",
+   "ch": "loops2",
+   "code": "for i in range(3):\n    for j in range(4):\n        right()\n    for j in range(2):\n        down()\n    left()",
+   "tip": "Level 101: the hard half starts here. Take each loop one round at a time."
+  },
+  {
+   "id": "t102",
+   "ch": "loops2",
+   "code": "for i in range(3):\n    for j in range(i + 1):\n        right()\n    for j in range(i + 1):\n        up()"
+  },
+  {
+   "id": "t103",
+   "ch": "loops2",
+   "code": "for i in range(4):\n    for j in range(3):\n        right()\n    down()",
+   "size": [
+    5,
+    3
    ],
-   "par": 6,
-   "cmds": [
-    "right",
-    "up",
-    "if"
-   ],
-   "hints": [
-    "Check the way right first.",
-    "If it's blocked, go up twice. Else go right twice."
-   ],
-   "learn": {
-    "say": "You can ask the opposite question: \"the way right is blocked\". In Python that is not can_move(\"right\").",
-    "py": "if not can_move(\"right\"):\n    up()"
-   },
-   "ban": [
-    "at_goal"
+   "start": [
+    0,
+    0
    ]
   },
   {
-   "id": "c5",
-   "tier": "if",
-   "name": "Three ways",
-   "goal": "The way on could be right, down or up. Works on all 3 boards.",
-   "boards": [
-    [
-     "BG"
-    ],
-    [
-     "Bx",
-     ".G"
-    ],
-    [
-     ".G",
-     "B#"
-    ]
+   "id": "t104",
+   "ch": "loops2",
+   "code": "for i in range(2):\n    for j in range(3):\n        right()\n        down()\n    for j in range(3):\n        right()\n        up()"
+  },
+  {
+   "id": "t105",
+   "ch": "loops2",
+   "code": "for i in range(5):\n    for j in range(5 - i):\n        right()\n    for j in range(5 - i):\n        left()\n    down()"
+  },
+  {
+   "id": "t106",
+   "ch": "loops2",
+   "code": "for i in range(3):\n    for j in range(2):\n        for k in range(3):\n            up()\n        right()\n    for j in range(6):\n        down()"
+  },
+  {
+   "id": "t107",
+   "ch": "loops2",
+   "code": "for i in range(6):\n    for j in range(i):\n        left()\n    down()",
+   "size": [
+    5,
+    4
    ],
-   "par": 9,
-   "cmds": [
-    "right",
-    "down",
-    "up",
-    "if"
-   ],
-   "hints": [
-    "Check right first. If that's blocked, check down. If that's blocked too, it must be up.",
-    "Malware counts as blocked, so can_move says no."
-   ],
-   "learn": {
-    "say": "To ask a second question, use Else if. It is only checked when the first answer is no.",
-    "py": "if can_move(\"right\"):\n    right()\nelif can_move(\"down\"):\n    down()"
-   },
-   "ban": [
-    "at_goal"
+   "start": [
+    4,
+    0
    ]
   },
   {
-   "id": "w1",
-   "tier": "while",
-   "name": "Any length",
-   "goal": "Each wire is a different length. Your program must work on all 3 boards.",
-   "boards": [
-    [
-     "B..G"
-    ],
-    [
-     "B.....G"
-    ],
-    [
-     "B........G"
-    ]
-   ],
-   "par": 2,
-   "cmds": [
-    "right",
-    "while"
-   ],
-   "hints": [
-    "Keep going right while the way right is open."
-   ],
-   "learn": {
-    "say": "Repeat while keeps going as long as its question is yes. A normal Repeat can't help here, because every board is a different length.",
-    "py": "while can_move(\"right\"):\n    right()"
-   }
+   "id": "t108",
+   "ch": "loops2",
+   "code": "for i in range(4):\n    right()\n    for j in range(i):\n        up()\n    for j in range(i):\n        down()"
   },
   {
-   "id": "w3",
-   "tier": "while",
-   "name": "Stop at the CPU",
-   "goal": "The wire carries on past the CPU. Stop when you reach it. Works on all 3 boards.",
-   "boards": [
-    [
-     "B..G..."
-    ],
-    [
-     "B.....G."
-    ],
-    [
-     "BG....."
-    ]
-   ],
-   "par": 2,
-   "cmds": [
-    "right",
-    "while",
-    "at_goal"
-   ],
-   "hints": [
-    "Repeat while the packet is not at the CPU yet."
-   ],
-   "learn": {
-    "say": "\"Not at the CPU yet\" stays yes until the packet reaches the CPU.",
-    "py": "while not at_goal():\n    right()"
-   }
+   "id": "t109",
+   "ch": "loops2",
+   "code": "for i in range(3):\n    for j in range(3):\n        right()\n    for j in range(3):\n        down()\n    for j in range(2):\n        left()\n    for j in range(2):\n        up()"
   },
   {
-   "id": "w2",
-   "tier": "while",
-   "name": "Down, then along",
-   "goal": "Go down as far as you can, then right as far as you can. Works on all 3 boards.",
-   "boards": [
-    [
-     "B   ",
-     ".   ",
-     "...G"
-    ],
-    [
-     "B     ",
-     ".     ",
-     ".     ",
-     ".     ",
-     ".....G"
-    ],
-    [
-     "B  ",
-     "..G"
-    ]
+   "id": "t110",
+   "ch": "loops2",
+   "code": "for i in range(4):\n    for j in range(4 - i):\n        right()\n    down()\n    for j in range(4 - i):\n        left()\n    down()"
+  },
+  {
+   "id": "t111",
+   "ch": "loops2",
+   "code": "for i in range(3):\n    for j in range(5):\n        up()\n    right()\n    right()",
+   "size": [
+    6,
+    4
    ],
-   "par": 4,
-   "cmds": [
-    "down",
-    "right",
-    "while"
-   ],
-   "hints": [
-    "Use two while loops, one after the other.",
-    "First: while the way down is open, go down. Then the same for right."
+   "start": [
+    0,
+    3
    ]
   },
   {
-   "id": "w6",
-   "tier": "while",
-   "name": "Round the edge",
-   "goal": "Go right, then down, then left, as far as you can each time. Works on both boards.",
-   "boards": [
-    [
-     "B...",
-     "   .",
-     "G..."
-    ],
-    [
-     "B.....",
-     "     .",
-     "     .",
-     "G....."
-    ]
+   "id": "t112",
+   "ch": "loops2",
+   "code": "for i in range(3):\n    for j in range(i + 1):\n        right()\n        down()\n    for j in range(i + 1):\n        up()"
+  },
+  {
+   "id": "t113",
+   "ch": "loops2",
+   "code": "for i in range(4):\n    for j in range(2):\n        right()\n    for j in range(i):\n        up()"
+  },
+  {
+   "id": "t114",
+   "ch": "loops2",
+   "code": "for i in range(2):\n    for j in range(3):\n        for k in range(j + 1):\n            right()\n        down()\n    left()"
+  },
+  {
+   "id": "t115",
+   "ch": "loops2",
+   "code": "for i in range(4):\n    for j in range(i + 2):\n        right()\n    for j in range(2):\n        down()",
+   "size": [
+    5,
+    5
    ],
-   "par": 6,
-   "cmds": [
-    "right",
-    "down",
-    "left",
-    "while"
-   ],
-   "hints": [
-    "Three while loops, one for each direction."
+   "start": [
+    0,
+    0
    ]
   },
   {
-   "id": "w4",
-   "tier": "while",
-   "name": "Step down when blocked",
-   "goal": "Go right. When something blocks the way, step down. Works on all 3 boards.",
-   "boards": [
-    [
-     "B.#",
-     " ..#",
-     "  ...G"
-    ],
-    [
-     "B...#",
-     "   ...G"
-    ],
-    [
-     "B#",
-     ".#",
-     "..#",
-     " ..G"
-    ]
-   ],
-   "par": 5,
-   "cmds": [
-    "right",
-    "down",
-    "while",
-    "if",
-    "at_goal"
-   ],
-   "hints": [
-    "Loop until the packet reaches the CPU.",
-    "Inside the loop: if the way right is open, go right. Else go down."
-   ],
-   "learn": {
-    "say": "Put an If block inside Repeat while, so the packet makes a choice on every step."
-   }
+   "id": "t116",
+   "ch": "andor",
+   "code": "for i in range(6):\n    right()\n    if *o or *k:\n        down()",
+   "seq": "kkokko",
+   "tip": "or: true if EITHER side is true.",
+   "guide": true
   },
   {
-   "id": "w5",
-   "tier": "while",
-   "name": "Dodge the malware",
-   "goal": "Go right. When malware or a firewall is ahead, step up. Works on both boards.",
-   "boards": [
-    [
-     " ...G",
-     "B.x  "
-    ],
-    [
-     "  ...G",
-     "B..x  "
-    ]
+   "id": "t117",
+   "ch": "andor",
+   "code": "for i in range(6):\n    if *o or *p:\n        up()\n    right()",
+   "seq": "oppppp"
+  },
+  {
+   "id": "t118",
+   "ch": "andor",
+   "code": "for i in range(6):\n    right()\n    if *o and i > 2:\n        down()",
+   "seq": "...ooo",
+   "tip": "and: true only if BOTH sides are true."
+  },
+  {
+   "id": "t119",
+   "ch": "andor",
+   "code": "for i in range(7):\n    right()\n    if not *o and not *k:\n        up()\n    elif *o:\n        down()",
+   "seq": "ok...o."
+  },
+  {
+   "id": "t120",
+   "ch": "andor",
+   "code": "while not *k:\n    right()\n    if *o or *p:\n        down()\n        right()",
+   "seq": "..o.p.oo.o...k"
+  },
+  {
+   "id": "t121",
+   "ch": "andor",
+   "code": "for i in range(5):\n    if *o and i < 3:\n        up()\n    elif *o:\n        down()\n    right()",
+   "seq": "ooooo"
+  },
+  {
+   "id": "t122",
+   "ch": "andor",
+   "code": "for i in range(8):\n    right()\n    if *o or *k:\n        down()",
+   "seq": "kokk",
+   "size": [
+    4,
+    4
    ],
-   "par": 5,
-   "cmds": [
-    "right",
-    "up",
-    "while",
-    "if",
-    "at_goal"
-   ],
-   "hints": [
-    "Same idea as the last level, but step up instead of down."
+   "start": [
+    0,
+    0
    ]
   },
   {
-   "id": "w7",
-   "tier": "while",
-   "name": "Follow the colours",
-   "goal": "Green means go right, blue means go down, red means go up. Works on all 3 boards.",
-   "boards": [
-    {
-     "rows": [
-      "ggb  ",
-      "  gb ",
-      "   gG"
-     ],
-     "bot": [
-      0,
-      0
-     ]
-    },
-    {
-     "rows": [
-      "    gG",
-      "ggbgr ",
-      "  gr  "
-     ],
-     "bot": [
-      0,
-      1
-     ]
-    },
-    {
-     "rows": [
-      "gggb ",
-      "   gG"
-     ],
-     "bot": [
-      0,
-      0
-     ]
-    }
-   ],
-   "par": 8,
-   "cmds": [
-    "right",
-    "down",
-    "up",
-    "while",
-    "if",
-    "colour",
-    "at_goal"
-   ],
-   "hints": [
-    "Loop until the CPU. Inside, check the colour.",
-    "Three choices: green, else if blue, else (it must be red)."
-   ],
-   "learn": {
-    "say": "You can ask what colour the packet is standing on. Each colour has its own shape too: green circle, blue square, red triangle.",
-    "py": "if colour() == \"green\":\n    right()"
-   }
+   "id": "t123",
+   "ch": "andor",
+   "code": "for i in range(4):\n    for j in range(3):\n        right()\n        if *o or j == 2:\n            down()",
+   "seq": ".....o......"
   },
   {
-   "id": "e1",
-   "tier": "extra",
-   "name": "Read the sign",
-   "goal": "The packet starts on a sign. The number says how far right the CPU is. Works on all 3 boards.",
-   "boards": [
-    {
-     "rows": [
-      "3..G...."
-     ],
-     "bot": [
-      0,
-      0
-     ]
-    },
-    {
-     "rows": [
-      "5....G.."
-     ],
-     "bot": [
-      0,
-      0
-     ]
-    },
-    {
-     "rows": [
-      "2.G....."
-     ],
-     "bot": [
-      0,
-      0
-     ]
-    }
+   "id": "t124",
+   "ch": "andor",
+   "code": "while not *k:\n    if *o:\n        up()\n    elif *p or *o:\n        down()\n    right()",
+   "seq": ".oo.poop....k"
+  },
+  {
+   "id": "t125",
+   "ch": "andor",
+   "code": "for i in range(6):\n    if i == 2 or i == 4:\n        down()\n    elif *o:\n        up()\n    else:\n        right()",
+   "seq": "..o"
+  },
+  {
+   "id": "t126",
+   "ch": "andor",
+   "code": "for i in range(3):\n    while not *o and not *k:\n        right()\n    if *o:\n        up()\n    else:\n        down()\n    right()",
+   "seq": "...k......k.o"
+  },
+  {
+   "id": "t127",
+   "ch": "andor",
+   "code": "while not *k:\n    left()\n    if *o or *p:\n        up()",
+   "seq": "..op.o...oo.....k",
+   "size": [
+    5,
+    4
    ],
-   "par": 3,
-   "cmds": [
-    "right",
-    "for",
-    "read_sign",
-    "var"
-   ],
-   "hints": [
-    "The wire keeps going past the CPU, so you need to stop in the right place.",
-    "Store read_sign() in a variable, then loop that many times."
-   ],
-   "learn": {
-    "say": "From here on you type Python. A variable stores a value to use later. read_sign() gives the number on the packet's square.",
-    "py": "n = read_sign()\nfor i in range(n):\n    right()"
-   },
-   "ban": [
-    "at_goal"
+   "start": [
+    4,
+    3
    ]
   },
   {
-   "id": "e2",
-   "tier": "extra",
-   "name": "Count the steps",
-   "goal": "Move to the end of the wire and print how many squares the packet moved. Works on all 3 boards.",
-   "boards": [
-    [
-     "B...."
-    ],
-    [
-     "B......."
-    ],
-    [
-     "B.."
-    ]
+   "id": "t128",
+   "ch": "andor",
+   "code": "for i in range(5):\n    right()\n    if *o or *p:\n        if i > 2:\n            up()\n        else:\n            down()",
+   "seq": "ooppp"
+  },
+  {
+   "id": "t129",
+   "ch": "andor",
+   "code": "for i in range(6):\n    right()\n    if *o or *p:\n        if *p:\n            up()\n        else:\n            down()\n        right()",
+   "seq": "oppoop"
+  },
+  {
+   "id": "t130",
+   "ch": "andor",
+   "code": "while not *k:\n    if *o or *p:\n        for i in range(2):\n            down()\n        right()\n    else:\n        right()\n        up()",
+   "seq": "....pp.ok"
+  },
+  {
+   "id": "t131",
+   "ch": "vars",
+   "code": "n = 3\nfor i in range(n):\n    right()\ndown()",
+   "tip": "n = 3 puts the number 3 in a box called n.",
+   "guide": true
+  },
+  {
+   "id": "t132",
+   "ch": "vars",
+   "code": "n = 2\nfor i in range(n):\n    right()\nn = 4\nfor i in range(n):\n    down()"
+  },
+  {
+   "id": "t133",
+   "ch": "vars",
+   "code": "n = 1\nfor i in range(3):\n    for j in range(n):\n        right()\n    down()\n    n = n + 1",
+   "tip": "n = n + 1 takes what is in n, adds 1, and puts it back."
+  },
+  {
+   "id": "t134",
+   "ch": "vars",
+   "code": "n = 4\nwhile n > 0:\n    right()\n    n = n - 1\nup()",
+   "tip": "while n > 0 keeps going until n gets down to 0."
+  },
+  {
+   "id": "t135",
+   "ch": "vars",
+   "code": "n = 5\nwhile n > 0:\n    right()\n    if n == 3:\n        down()\n    n = n - 1"
+  },
+  {
+   "id": "t136",
+   "ch": "vars",
+   "code": "x = 0\nwhile x < 4:\n    up()\n    right()\n    x = x + 2"
+  },
+  {
+   "id": "t137",
+   "ch": "vars",
+   "code": "n = 3\nwhile n > 0:\n    for i in range(n):\n        right()\n    down()\n    n = n - 1"
+  },
+  {
+   "id": "t138",
+   "ch": "vars",
+   "code": "steps = 0\nwhile not *o:\n    right()\n    steps = steps + 1\nfor i in range(steps):\n    down()",
+   "seq": ".......o"
+  },
+  {
+   "id": "t139",
+   "ch": "vars",
+   "code": "a = 2\nb = 3\nfor i in range(a):\n    right()\nfor i in range(b):\n    down()\nfor i in range(a + b):\n    left()"
+  },
+  {
+   "id": "t140",
+   "ch": "vars",
+   "code": "n = 1\nwhile n < 5:\n    for i in range(n):\n        right()\n    up()\n    n = n + 2"
+  },
+  {
+   "id": "t141",
+   "ch": "vars",
+   "code": "n = 7\nwhile n > 0:\n    right()\n    n = n - 2\n    down()",
+   "size": [
+    3,
+    3
    ],
-   "par": 5,
-   "cmds": [
-    "right",
-    "while",
-    "can_move",
-    "var",
-    "print"
-   ],
-   "hints": [
-    "Start a counter at 0 before the loop.",
-    "Each time the packet moves right, add 1 to the counter. After the loop, print it."
-   ],
-   "learn": {
-    "say": "A counter is a variable that goes up by 1 each time round a loop. print() shows a value.",
-    "py": "steps = 0\nsteps = steps + 1\nprint(steps)"
-   },
-   "out": [
-    "4",
-    "7",
-    "2"
+   "start": [
+    0,
+    0
    ]
   },
   {
-   "id": "e3",
-   "tier": "extra",
-   "name": "Make a hop",
-   "goal": "Make your own hop command to jump the firewalls, and collect the bits on top.",
-   "boards": [
-    [
-     " .c. .c..c.",
-     "B.#...#..#G"
-    ]
-   ],
-   "par": 12,
-   "cmds": [
-    "up",
-    "down",
-    "right",
-    "def"
-   ],
-   "hints": [
-    "A hop over one firewall is up, right, right, down.",
-    "Make hop once at the top. Then: right, hop, right, right, hop, right, hop."
-   ],
-   "learn": {
-    "say": "You can make your own command. Write the steps once, then use it as many times as you like.",
-    "py_say": "def makes a new command (a function). Indent the steps inside it.",
-    "py": "def hop():\n    up()\n    right()\n\nhop()"
-   }
+   "id": "t142",
+   "ch": "vars",
+   "code": "count = 0\nfor i in range(6):\n    right()\n    if *o:\n        count = count + 1\nfor i in range(count):\n    up()",
+   "seq": "oooooo"
   },
   {
-   "id": "e4",
-   "tier": "extra",
-   "name": "Spiral",
-   "goal": "Spiral in to the CPU. Make a command that takes a direction and a number of squares.",
-   "boards": [
-    [
-     "B..c...",
-     "      .",
-     "..c.. .",
-     ".   . .",
-     ". G.. c",
-     ".     .",
-     "...c..."
-    ]
+   "id": "t143",
+   "ch": "vars",
+   "code": "n = 4\nwhile n > 0:\n    if n == 2:\n        down()\n        down()\n    else:\n        right()\n    n = n - 1"
+  },
+  {
+   "id": "t144",
+   "ch": "vars",
+   "code": "x = 5\ny = 1\nwhile x > y:\n    right()\n    up()\n    x = x - 1\n    y = y + 1"
+  },
+  {
+   "id": "t145",
+   "ch": "vars",
+   "code": "n = 0\nwhile not *k:\n    right()\n    n = n + 1\n    if n == 3:\n        down()\n        n = 0",
+   "seq": ".............k"
+  },
+  {
+   "id": "t146",
+   "ch": "vars",
+   "code": "total = 0\nfor i in range(4):\n    total = total + i\nfor i in range(total):\n    right()"
+  },
+  {
+   "id": "t147",
+   "ch": "vars",
+   "code": "n = 8\nwhile n > 1:\n    right()\n    n = n - 2\nfor i in range(n + 1):\n    down()"
+  },
+  {
+   "id": "t148",
+   "ch": "vars",
+   "code": "a = 1\nfor i in range(3):\n    for j in range(a):\n        right()\n    up()\n    a = a + a"
+  },
+  {
+   "id": "t149",
+   "ch": "vars",
+   "code": "n = 3\nwhile n < 10:\n    for i in range(n):\n        right()\n    down()\n    n = n + 3",
+   "size": [
+    5,
+    4
    ],
-   "par": 10,
-   "cmds": [
-    "move",
-    "def",
-    "for"
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t150",
+   "ch": "vars",
+   "code": "n = 5\nwhile n > 0:\n    if *o:\n        n = n - 2\n        up()\n    else:\n        n = n - 1\n        right()",
+   "seq": "....o"
+  },
+  {
+   "id": "t151",
+   "ch": "funcs2",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\nn = 2\nwalk(n)\ndown()\nwalk(n + 1)"
+  },
+  {
+   "id": "t152",
+   "ch": "funcs2",
+   "code": "def jump(a, b):\n    for i in range(a):\n        up()\n    for i in range(b):\n        right()\n\njump(2, 1)\njump(1, 2)\njump(0, 3)"
+  },
+  {
+   "id": "t153",
+   "ch": "funcs2",
+   "code": "def square(n):\n    for i in range(n):\n        right()\n    for i in range(n):\n        down()\n    for i in range(n):\n        left()\n    for i in range(n):\n        up()\n\nsquare(2)\nright()\nsquare(1)"
+  },
+  {
+   "id": "t154",
+   "ch": "funcs2",
+   "code": "def go(n):\n    if n > 0:\n        right()\n        go(n - 2)\n    else:\n        down()\n\ngo(5)\ngo(2)"
+  },
+  {
+   "id": "t155",
+   "ch": "funcs2",
+   "code": "def zig(n):\n    for i in range(n):\n        up()\n        right()\n        down()\n        right()\n\ndef zag(n):\n    zig(n)\n    down()\n\nzag(2)\nzag(1)"
+  },
+  {
+   "id": "t156",
+   "ch": "funcs2",
+   "code": "def check():\n    if *o:\n        up()\n    elif *k:\n        down()\n    right()\n\nfor i in range(8):\n    check()",
+   "seq": "kokkoook"
+  },
+  {
+   "id": "t157",
+   "ch": "funcs2",
+   "code": "def run(n):\n    while n > 0:\n        right()\n        n = n - 1\n    down()\n\nfor i in range(4):\n    run(i)"
+  },
+  {
+   "id": "t158",
+   "ch": "funcs2",
+   "code": "def tri(n):\n    if n > 0:\n        tri(n - 1)\n        for i in range(n):\n            right()\n        down()\n\ntri(3)",
+   "tip": "tri(3) calls tri(2) first. Nothing moves until the calls reach tri(0)."
+  },
+  {
+   "id": "t159",
+   "ch": "funcs2",
+   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n - 1)\n\ndef b(n):\n    if n > 0:\n        down()\n        a(n - 1)\n\na(6)"
+  },
+  {
+   "id": "t160",
+   "ch": "funcs2",
+   "code": "def lap():\n    for i in range(5):\n        right()\n    down()\n\nfor i in range(3):\n    lap()",
+   "size": [
+    4,
+    3
    ],
-   "hints": [
-    "The spiral goes right 6, down 6, left 6, up 4, right 4, down 2, left 2.",
-    "Make walk(d, n) with a loop that does move(d) n times. Then use walk 7 times."
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t161",
+   "ch": "funcs2",
+   "code": "def dash():\n    while not *o:\n        right()\n    down()\n\ndash()\ndash()\ndash()",
+   "seq": ".......o......oo"
+  },
+  {
+   "id": "t162",
+   "ch": "funcs2",
+   "code": "def step(d):\n    if d > 2:\n        up()\n    else:\n        down()\n    right()\n\nfor i in range(6):\n    step(i)"
+  },
+  {
+   "id": "t163",
+   "ch": "funcs2",
+   "code": "def climb(n):\n    if n > 0:\n        up()\n        right()\n        climb(n - 1)\n        down()\n\nclimb(2)\nclimb(1)"
+  },
+  {
+   "id": "t164",
+   "ch": "funcs2",
+   "code": "def spin(n):\n    for i in range(n):\n        right()\n    for i in range(n):\n        down()\n\ndef big(n):\n    if n > 0:\n        spin(n)\n        big(n - 1)\n\nbig(3)"
+  },
+  {
+   "id": "t165",
+   "ch": "funcs2",
+   "code": "def wave(n):\n    for i in range(n):\n        if *o:\n            up()\n        else:\n            down()\n        right()\n\nwave(4)\nwave(3)",
+   "seq": "..oo..."
+  },
+  {
+   "id": "t166",
+   "ch": "funcs2",
+   "code": "def count(n):\n    m = 0\n    while m < n:\n        right()\n        m = m + 1\n    up()\n\ncount(1)\ncount(2)\ncount(3)"
+  },
+  {
+   "id": "t167",
+   "ch": "funcs2",
+   "code": "def hop(n):\n    if n > 0:\n        up()\n        right()\n        down()\n        hop(n - 1)\n        right()\n\nhop(3)"
+  },
+  {
+   "id": "t168",
+   "ch": "funcs2",
+   "code": "def edge():\n    while not *k:\n        right()\n        if *o:\n            down()\n\ndef back(n):\n    for i in range(n):\n        left()\n\nedge()\nback(3)",
+   "seq": "..o.....o.o.....ok"
+  },
+  {
+   "id": "t169",
+   "ch": "funcs2",
+   "code": "def tree(n):\n    if n > 0:\n        up()\n        tree(n - 1)\n        right()\n        tree(n - 1)\n        down()\n\ntree(2)",
+   "tip": "tree calls itself twice. Keep track of which call you are in."
+  },
+  {
+   "id": "t170",
+   "ch": "funcs2",
+   "code": "def walk(n):\n    for i in range(n):\n        right()\n\ndef ladder(n):\n    for i in range(n):\n        walk(i)\n        up()\n\nladder(4)"
+  },
+  {
+   "id": "t171",
+   "ch": "funcs2",
+   "code": "def go(a, b):\n    if a > b:\n        right()\n        go(a - 1, b)\n    elif b > a:\n        down()\n        go(a, b - 1)\n\ngo(4, 1)\ngo(1, 3)"
+  },
+  {
+   "id": "t172",
+   "ch": "funcs2",
+   "code": "def snake(n):\n    for i in range(n):\n        right()\n    down()\n    for i in range(n):\n        left()\n    down()\n\nsnake(5)\nsnake(2)",
+   "size": [
+    4,
+    4
    ],
-   "learn": {
-    "say": "Your own commands can take inputs (parameters). move(\"right\") does the same as right().",
-    "py": "def walk(d, n):\n    for i in range(n):\n        move(d)\n\nwalk(\"right\", 3)"
-   }
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t173",
+   "ch": "funcs2",
+   "code": "def look():\n    if *o:\n        turn()\n    else:\n        right()\n\ndef turn():\n    down()\n    right()\n\nfor i in range(7):\n    look()",
+   "seq": "oooooo."
+  },
+  {
+   "id": "t174",
+   "ch": "funcs2",
+   "code": "def f(n):\n    if n > 1:\n        f(n - 1)\n        f(n - 2)\n    elif n == 1:\n        right()\n    else:\n        down()\n\nf(4)"
+  },
+  {
+   "id": "t175",
+   "ch": "funcs2",
+   "code": "def stack(n):\n    if n > 0:\n        right()\n        stack(n - 1)\n        up()\n        stack(n - 1)\n\nstack(3)"
+  },
+  {
+   "id": "t176",
+   "ch": "master",
+   "code": "n = 3\nwhile not *k:\n    for i in range(n):\n        right()\n    if *o:\n        n = n - 1\n    down()",
+   "seq": "oo...k.o........k"
+  },
+  {
+   "id": "t177",
+   "ch": "master",
+   "code": "x = 1\nfor i in range(5):\n    for j in range(x):\n        left()\n    up()\n    x = x + 1",
+   "size": [
+    5,
+    5
+   ],
+   "start": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "t178",
+   "ch": "master",
+   "code": "def scan(n):\n    found = 0\n    for i in range(n):\n        right()\n        if *o:\n            found = found + 1\n    for i in range(found):\n        down()\n\nscan(4)\nscan(3)",
+   "seq": "o.ooooo"
+  },
+  {
+   "id": "t179",
+   "ch": "master",
+   "code": "def zig(n):\n    if n > 0:\n        if *o:\n            up()\n        else:\n            down()\n        right()\n        zig(n - 1)\n\nzig(8)",
+   "seq": "..o...o."
+  },
+  {
+   "id": "t180",
+   "ch": "master",
+   "code": "a = 3\nb = 0\nwhile a > b:\n    right()\n    if *o:\n        b = b + 2\n    else:\n        a = a - 1\n    down()",
+   "seq": "..o"
+  },
+  {
+   "id": "t181",
+   "ch": "master",
+   "code": "def go(n):\n    for i in range(n):\n        right()\n        if *k:\n            go(n - 1)\n            down()\n\ngo(3)",
+   "seq": "kkk.kk.kkk.."
+  },
+  {
+   "id": "t182",
+   "ch": "master",
+   "code": "def ring(n):\n    for i in range(n):\n        up()\n    for i in range(n):\n        right()\n\nfor i in range(4):\n    ring(i + 1)",
+   "size": [
+    5,
+    5
+   ],
+   "start": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "t183",
+   "ch": "master",
+   "code": "n = 0\nwhile n < 3:\n    while not *o:\n        right()\n    down()\n    n = n + 1",
+   "seq": ".o....o........o"
+  },
+  {
+   "id": "t184",
+   "ch": "master",
+   "code": "def walk(n):\n    if n > 0:\n        right()\n        if *o:\n            walk(n + 1)\n        else:\n            walk(n - 1)\n\nwalk(3)",
+   "seq": "o.o.o...oo..."
+  },
+  {
+   "id": "t185",
+   "ch": "master",
+   "code": "total = 0\nfor i in range(3):\n    for j in range(3):\n        if *o:\n            total = total + 1\n        right()\n    down()\nfor i in range(total):\n    left()",
+   "seq": "ooooooo.o"
+  },
+  {
+   "id": "t186",
+   "ch": "master",
+   "code": "def a():\n    right()\n    if *o:\n        b()\n    elif *k:\n        a()\n\ndef b():\n    down()\n    if *o:\n        a()\n    elif *k:\n        b()\n\na()",
+   "seq": "ookokkkkk."
+  },
+  {
+   "id": "t187",
+   "ch": "master",
+   "code": "size = 3\n\ndef box():\n    for i in range(size):\n        right()\n    for i in range(size):\n        down()\n\nbox()\nsize = 1\nbox()",
+   "tip": "A function can use a variable from the main program. It uses the value at the time it is called."
+  },
+  {
+   "id": "t188",
+   "ch": "master",
+   "code": "n = 2\nwhile not *k:\n    for i in range(n):\n        right()\n    down()\n    n = n + 1",
+   "seq": "......k",
+   "size": [
+    5,
+    4
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t189",
+   "ch": "master",
+   "code": "def tri(n):\n    for i in range(n):\n        for j in range(i + 1):\n            right()\n        up()\n\ndef tower(n):\n    if n > 0:\n        tri(n)\n        tower(n - 1)\n\ntower(3)"
+  },
+  {
+   "id": "t190",
+   "ch": "master",
+   "code": "def go(n):\n    while n > 0:\n        if *o:\n            n = n + 1\n            up()\n        else:\n            n = n - 1\n            right()\n\ngo(4)",
+   "seq": "ooo.o..o...oo....o.."
+  },
+  {
+   "id": "t191",
+   "ch": "master",
+   "code": "def drop(n):\n    if n > 0:\n        down()\n        drop(n - 1)\n        right()\n\ndef climb(n):\n    if n > 0:\n        up()\n        climb(n - 1)\n        right()\n\ndrop(3)\nclimb(3)"
+  },
+  {
+   "id": "t192",
+   "ch": "master",
+   "code": "n = 1\nwhile n < 20:\n    right()\n    n = n + n\nfor i in range(n - 28):\n    down()"
+  },
+  {
+   "id": "t193",
+   "ch": "master",
+   "code": "def look(n):\n    if *o:\n        up()\n    elif *k:\n        down()\n    elif n > 0:\n        right()\n        look(n - 1)\n\nfor i in range(3):\n    right()\n    look(3)",
+   "seq": ".......o...k"
+  },
+  {
+   "id": "t194",
+   "ch": "master",
+   "code": "a = 0\nb = 1\nfor i in range(5):\n    for j in range(b):\n        right()\n    down()\n    c = a + b\n    a = b\n    b = c"
+  },
+  {
+   "id": "t195",
+   "ch": "master",
+   "code": "def spiral(n):\n    if n > 0:\n        for i in range(n):\n            right()\n        for i in range(n):\n            down()\n        for i in range(n - 1):\n            left()\n        for i in range(n - 1):\n            up()\n        spiral(n - 2)\n\nspiral(5)"
+  },
+  {
+   "id": "t196",
+   "ch": "master",
+   "code": "def ring(n):\n    for i in range(n):\n        right()\n        if *o:\n            down()\n\nfor i in range(3):\n    ring(5)\n    up()",
+   "seq": "ooooo",
+   "size": [
+    5,
+    4
+   ],
+   "start": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "t197",
+   "ch": "master",
+   "code": "def hunt():\n    steps = 0\n    while not *o:\n        right()\n        steps = steps + 1\n    for i in range(steps):\n        down()\n\nhunt()\nleft()\nhunt()",
+   "seq": "...o....o"
+  },
+  {
+   "id": "t198",
+   "ch": "master",
+   "code": "def a(n):\n    if n > 0:\n        right()\n        b(n)\n\ndef b(n):\n    if *o:\n        up()\n        a(n - 1)\n    else:\n        down()\n        a(n - 1)\n\na(7)",
+   "seq": ".o.o..."
+  },
+  {
+   "id": "t199",
+   "ch": "master",
+   "code": "n = 4\nwhile n > 0:\n    for i in range(n):\n        if *o:\n            up()\n        else:\n            right()\n    down()\n    n = n - 1\n    if *k:\n        n = 0",
+   "seq": "......o..k"
+  },
+  {
+   "id": "t200",
+   "ch": "master",
+   "code": "def path(n):\n    if n > 0:\n        while not *o and n > 2:\n            right()\n            n = n - 1\n        down()\n        path(n - 1)\n        right()\n\npath(5)",
+   "seq": "ooo..",
+   "tip": "The last level. Trace every call and every number. Good luck!"
   }
  ]
 }

@@ -1,87 +1,74 @@
-// Local test: node backend/api/test-codebot.mjs
-// Runs every Code Bot model answer (content/games/codebot-solutions.json) on every board, in Python and in
-// OCR Exam Reference Language, and checks the wrong answers and error messages pupils are likely to meet.
+// Local test: node backend/api/test-codebot.mjs  (deploy.yml runs it before every build)
+// Code Bot (2026-12-08 rebuild): the pupil is the computer. Checks the engine, then runs every level in
+// content/games/codebot-levels.json and checks it is readable, stops, uses every colour in its seq and fits the screen.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const CB = require("../../assets/codebot-engine.js");
-const root = new URL("../../content/games/", import.meta.url);
-const L = JSON.parse(fs.readFileSync(new URL("codebot-levels.json", root)));
-const S = JSON.parse(fs.readFileSync(new URL("codebot-solutions.json", root)));
+const D = JSON.parse(fs.readFileSync(new URL("../../content/games/codebot-levels.json", import.meta.url)));
 
-function play(level, src, lang) {
-  const c = CB.compile(src, lang, level);
-  if (c.error) return { error: c.error };
-  const results = [];
-  level.boards.forEach((b, bi) => {
-    const w = new CB.World(b);
-    const g = CB.run(c.prog, w, lang);
-    let stop = null;
-    try { for (let r = g.next(); !r.done; r = g.next()); } catch (e) { if (e instanceof CB.Stop || e instanceof CB.CBError) stop = e; else throw e; }
-    results.push(stop ? { ok: false, msg: stop.msg } : CB.check(w, level, bi));
-  });
-  return { lines: c.lines, results };
-}
+// ---- the engine --------------------------------------------------------------------------------
+const run = (src, seq, opt) => CB.run(src, seq, opt);
+assert.deepEqual(run("right()\nright()\ndown()").moves, ["right", "right", "down"]);
+assert.deepEqual(run("for i in range(3):\n    up()").moves, ["up", "up", "up"]);
+assert.deepEqual(run("right()\nif *o:\n    up()\nelse:\n    down()", "o").moves, ["right", "up"]);
+assert.deepEqual(run("right()\nif *o:\n    up()\nelif *k:\n    left()\nelse:\n    down()", "k").moves, ["right", "left"]);
+assert.deepEqual(run("while not *o:\n    right()", "..o").moves, ["right", "right"]);
+assert.deepEqual(run("def walk(n):\n    if n > 0:\n        right()\n        walk(n - 1)\n        down()\n\nwalk(2)").moves, ["right", "right", "down", "down"]);
+assert.deepEqual(run("for i in range(3):\n    for j in range(i):\n        right()").moves, ["right", "right", "right"]);
+// a fixed board wraps round: off one side, back in on the other
+let w = run("for i in range(6):\n    right()", "", { size: [4, 1], start: [1, 0] });
+assert.deepEqual(w.path.map(String), ["1,0", "2,0", "3,0", "0,0", "1,0", "2,0", "3,0"]);
+assert.deepEqual(w.wraps, [false, false, true, false, false, false]);
+// a decoy path line differs from the real path but starts the same
+w = run("right()\nright()\ndown()\nright()\nright()");
+const fake = CB.pathLine(w, true).pts.map(String), real = w.path.map(String);
+assert.notDeepEqual(fake, real); assert.deepEqual(fake.slice(0, 3), real.slice(0, 3));
+// variables, and / or, and a function reading the main program's variables
+assert.equal(run("n = 4\nwhile n > 0:\n    right()\n    n = n - 1").moves.length, 4);
+assert.equal(run("size = 2\ndef box():\n    for i in range(size):\n        right()\nbox()\nsize = 1\nbox()").moves.length, 3);
+assert.deepEqual(run("for i in range(3):\n    right()\n    if *o or i == 2:\n        down()", "o..").moves, ["right", "down", "right", "right", "down"]);
+assert.deepEqual(run("for i in range(3):\n    right()\n    if *o and i > 0:\n        down()", "oo.").moves, ["right", "right", "down", "right"]);
+// extra line pieces: none on the first levels, always between neighbouring dots, never on the route, same every time
+assert.equal(CB.noiseFor(5), 0); assert.ok(CB.noiseFor(50) > CB.noiseFor(20));
+w = run("for i in range(3):\n    right()\n    down()");
+const nz = CB.noise(w, 0.4, 99);
+assert.ok(nz.length > 0); assert.deepEqual(nz, CB.noise(w, 0.4, 99));
+nz.forEach(([a, b]) => assert.equal(Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]), 1));
+const throws = (src, seq, word) => assert.throws(() => run(src, seq), (e) => e instanceof CB.CBError && e.msg.includes(word));
+throws("while *o:\n    up()\n    down()", "o", "never stops");
+throws("right()\nif *o:\n    up()", "", "seq ran out");
+throws("hop()", "", "not made yet");
+throws("for i in range(2):\nright()", "", "Nothing inside");
+assert.ok(CB.colourLine("if *o:").includes("cbd-o"));
+assert.ok(!CB.colourLine("<b>").includes("<b>"));
 
-const ids = new Set();
-for (const lv of L.levels) {
-  assert.ok(!ids.has(lv.id), "duplicate id " + lv.id); ids.add(lv.id);
-  assert.ok(L.tiers.some((t) => t.id === lv.tier), lv.id + " tier");
-  assert.ok(S[lv.id], "no answer for " + lv.id);
-  for (const lang of ["py", "ocr"]) {
-    const r = play(lv, S[lv.id][lang], lang);
-    assert.ok(!r.error, `${lv.id} ${lang}: line ${r.error && r.error.line}: ${r.error && r.error.msg}`);
-    r.results.forEach((x, i) => assert.ok(x.ok, `${lv.id} ${lang} board ${i + 1}: ${x.msg}`));
-    assert.ok(r.lines <= lv.par, `${lv.id} ${lang}: ${r.lines} lines, par ${lv.par}`);
-    // the code shown in "New idea" must at least read without errors
-    if (lv.learn && lv.learn[lang]) assert.ok(!CB.compile(lv.learn[lang], lang).error, `${lv.id} ${lang} learn code: ${JSON.stringify(CB.compile(lv.learn[lang], lang).error)}`);
+// ---- every level -------------------------------------------------------------------------------
+assert.ok(D.levels.length >= 200, "at least 200 levels");
+const chs = new Set(D.chapters.map((c) => c.id)), ids = new Set();
+D.levels.forEach((l, i) => {
+  const n = i + 1, at = "level " + n + " (" + l.id + ")";
+  assert.match(l.id, /^t\d{1,3}$/, at + " id (rewards.mjs needs a letter and up to 3 digits)");
+  assert.ok(!ids.has(l.id), at + " duplicate id"); ids.add(l.id);
+  assert.ok(chs.has(l.ch), at + " chapter");
+  let r;
+  if (l.size) {
+    assert.ok(l.size[0] >= 1 && l.size[0] <= 14 && l.size[1] >= 1 && l.size[1] <= 9, at + " size");
+    assert.ok(l.start && l.start[0] >= 0 && l.start[0] < l.size[0] && l.start[1] >= 0 && l.start[1] < l.size[1], at + " start must be on the board");
   }
-}
-// a fixed-length answer must fail on the other boards
-const i1 = L.levels.find((l) => l.id === "w1");
-assert.deepEqual(play(i1, "for i in range(3):\n    right()", "py").results.map((x) => x.ok), [true, false, false]);
-// a wall bump stops the run
-const b3 = L.levels.find((l) => l.id === "m8");
-assert.match(play(b3, "down()", "py").results[0].msg, /firewall/);
-// friendly errors
-const err = (src, lang = "py") => CB.compile(src, lang).error.msg;
-assert.match(err("rigth()"), /Did you mean right\(\)/);
-assert.match(err("right"), /brackets/);
-assert.match(err("for i in range(3)\n    right()"), /colon/);
-assert.match(err("for i in range(3):\nright()"), /indented/);
-assert.match(err("if x = 3:\n    right()"), /==/);
-assert.match(err("while can_move(\"right\")\n    right()\nendwhile"), /OCR/);
-assert.match(err("for i = 1 to 3\n    right()", "ocr"), /next/);
-assert.match(err("if can_move(\"up\"):\n    up()\nendif", "ocr"), /colon/);
-assert.match(err("for i in range(3)", "ocr"), /Python way/);
-assert.match(err("def hop():\n    up()", "ocr"), /procedure/);
-assert.match(err("right(3)"), /doesn't take anything/);
-// a loop that never ends is stopped
-const loop = play(i1, "while True:\n    pass", "py");
-assert.match(loop.results[0].msg, /never ends/);
-assert.match(play(i1, "while True:\n    print(\"help\")", "py").results[0].msg, /printed a lot/);
-// OCR do ... until, MOD, DIV and str()
-const out = (src, lang) => { const w = new CB.World(["B"]); const g = CB.run(CB.compile(src, lang).prog, w, lang); for (let r = g.next(); !r.done; r = g.next()); return w.out.join("|"); };
-assert.equal(out("x = 0\ndo\n    x = x + 3\nuntil x > 10\nprint(x MOD 4, x DIV 4)", "ocr"), "0 3");
-assert.equal(out("print(\"a\" + str(7 // 2), 2 ** 3, 7 % 3, 1 < 2)", "py"), "a3 8 1 True");
-assert.equal(out("function dbl(n)\n    return n * 2\nendfunction\nprint(dbl(4))", "ocr"), "8");
-// line counting: OCR end lines don't count
-assert.equal(CB.countLines("for i = 1 to 3\n  right()\nnext i\n// note\n", "ocr"), 2);
-assert.equal(CB.stars(3, 3), 3); assert.equal(CB.stars(5, 3), 2); assert.equal(CB.stars(9, 3), 1);
-console.log("Code Bot: " + L.levels.length + " levels pass in Python and OCR");
-// Every model answer survives being turned into the other language and back, and still solves its level
-for (const lv of L.levels) {
-  for (const [a, b] of [["py", "ocr"], ["ocr", "py"]]) {
-    const other = CB.translate(S[lv.id][a], a, b);
-    assert.ok(other, lv.id + " " + a + " to " + b);
-    const r = play(lv, other, b);
-    assert.ok(!r.error, `${lv.id} ${a}>${b}: ${r.error && r.error.msg}\n${other}`);
-    r.results.forEach((x, i) => assert.ok(x.ok, `${lv.id} ${a}>${b} board ${i + 1}: ${x.msg}\n${other}`));
-    assert.equal(CB.translate(other, b, a) !== null, true);
+  try { r = CB.run(l.code, l.seq || "", l); } catch (e) { assert.fail(at + ": " + (e.msg || e) + " on line " + ((e.line || 0) + 1)); }
+  assert.equal(r.seqLeft, 0, at + " has unused letters in seq");
+  assert.ok(r.moves.length >= 1 && r.moves.length <= 60, at + " moves " + r.moves.length);
+  assert.ok(r.cols <= 14 && r.rows <= 9, at + " board " + r.cols + "x" + r.rows + " too big");
+  assert.ok(l.code.split("\n").length <= 24, at + " code too long");
+  if (l.decoy) {
+    assert.ok(!l.guide && !l.size, at + " a decoy path should not be on a guide or wrap level");
+    const f = CB.pathLine(r, true);
+    assert.notDeepEqual(f.pts.map(String), r.path.map(String), at + " decoy path is the same as the real one");
+    assert.ok(!f.out, at + " decoy path should stay on the board");
   }
-}
-assert.equal(CB.translate("for i in range(3):\n    right()", "py", "ocr"), "for i = 1 to 3\n    right()\nnext i");
-assert.equal(CB.translate("for i = 1 to 3\n  right()\nnext i", "ocr", "py"), "for i in range(3):\n    right()");
-assert.equal(CB.translate("for i in range(n):\n    print(i)", "py", "ocr"), "for i = 0 to n - 1\n    print(i)\nnext i");
-console.log("Code Bot: Python and OCR convert both ways");
+});
+assert.ok(D.levels.filter((l) => l.decoy).length <= 10, "at most 10 decoy paths in the game (Zack)");
+assert.ok(D.levels.slice(75, 100).every((l) => l.ch === "funcs"), "levels 76-100 are functions");
+console.log("Code Bot: engine ok, " + D.levels.length + " levels ok");

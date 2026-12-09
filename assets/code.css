@@ -1,0 +1,153 @@
+/* Code editor (/code/). Big, calm and clear: pupils who find coding hard are the main audience. */
+.ce,.ce *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+main.playwide{max-width:1280px}
+.ce h1{margin-bottom:6px}
+.ce-where{display:flex;align-items:center;gap:8px;color:var(--muted);margin:0 0 16px;min-height:1.6em}
+.ce-where .ico{width:1.2rem;height:1.2rem;flex:0 0 auto}
+
+/* the two big doors: Python, HTML and CSS */
+.ce-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:18px}
+.ce-door{display:flex;align-items:center;gap:16px;text-align:left;font:inherit;color:var(--fg);background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:20px;cursor:pointer}
+.ce-door:hover{border-color:var(--accent)}
+.ce-door b{display:block;font-size:1.35rem;margin-bottom:2px}
+.ce-door span span{color:var(--muted)}
+.ce-door[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.ce-pick.ce-small{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ce-pick.ce-small .ce-door{padding:8px 16px 8px 10px;gap:10px}
+.ce-pick.ce-small .ce-door b{font-size:1.1rem}
+.ce-pick.ce-small .ce-door span span{display:none}
+.ce-pick.ce-small .ce-door .ib{width:36px;height:36px}
+
+/* top bar: Run / Stop, or HTML / CSS file tabs */
+.ce-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.ce-run,.ce-stop{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:1.25rem;border:0;border-radius:14px;padding:12px 28px;cursor:pointer;color:#fff;background:#1a7a57;min-height:56px}
+.ce-run:hover{filter:brightness(1.1)}
+.ce-stop{background:#b0372f}
+.ce-run .ico,.ce-stop .ico{width:1.4rem;height:1.4rem}
+.ce-run.ce-small{font-size:1rem;padding:8px 18px;min-height:44px}
+.ce-keys{color:var(--muted);font-size:.92rem}
+kbd{font-family:var(--f-mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;background:var(--surface)}
+.ce-saved{margin-left:auto;color:var(--good);font-size:.92rem;opacity:0;transition:opacity .3s}
+.ce-saved.on{opacity:1}
+.ce-files{display:flex;gap:8px}
+.ce-files button{font:inherit;color:var(--fg);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:8px 18px;cursor:pointer;text-align:left;min-height:56px}
+.ce-files button b{display:block;font-size:1.15rem}
+.ce-files button span{font-size:.85rem;color:var(--muted)}
+.ce-files button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* one editor "window": a bar of buttons on top, code on the left, output (or the web page) on the right */
+.ce-win{background:var(--surface);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.ce-wbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border-bottom:2px solid var(--line);background:var(--chip)}
+.ce-wfoot{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:2px solid var(--line);background:var(--chip)}
+
+.ce-status{font-weight:600;color:var(--accent)}
+.ce-wbody{display:grid;grid-template-columns:1fr}
+@media (min-width:1000px){.ce-wbody{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.ce-wright{border-left:2px solid var(--line)}}
+.ce-wleft,.ce-wright{min-width:0;display:flex;flex-direction:column}
+.ce-wleft{background:#121417}
+.ce-wright{background:var(--surface)}
+.ce-tabs{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:2px solid var(--line)}
+.ce-tabs [role=tab]{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;color:var(--fg);background:transparent;border:2px solid transparent;border-radius:10px;padding:6px 14px;cursor:pointer}
+.ce-tabs [role=tab][aria-selected=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.ce-tabs .ico{width:1.15rem;height:1.15rem}
+.ce-tabname{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 4px}
+.ce-tabname .ico{color:var(--accent)}
+.ce-clear{margin-left:auto;font:inherit;font-size:.9rem;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:5px 12px;cursor:pointer}
+.ce-ex{margin:0;border-top:2px solid var(--line);padding:14px;background:var(--bg)}
+
+/* the variable tracker */
+.ce-vars{border-top:2px solid var(--line);padding:10px 14px 14px;overflow:auto;flex:0 0 42%;min-height:170px}
+@media (max-width:999px){.ce-vars{flex:none;max-height:320px}}
+.ce-vh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ce-vh .ico{width:1.15rem;height:1.15rem;color:var(--accent)}
+.ce-vh span{color:var(--muted);font-size:.9rem}
+.ce-vnone{margin:0;color:var(--muted);font-size:.95rem}
+.ce-vscope{font-size:.85rem;font-weight:700;color:var(--muted);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ce-vrow{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;background:var(--bg)}
+.ce-vn{font-family:var(--f-mono);font-weight:700}
+.ce-vv{font-family:var(--f-mono);font-size:1.05rem;word-break:break-word}
+.ce-vk{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.ce-vch{background:var(--gold-soft);border-color:var(--gold-line)}
+.ce-vch .ce-vk b{color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.ce-vch{animation:ce-flash .6s ease-out}}
+@keyframes ce-flash{from{box-shadow:0 0 0 4px var(--gold-line)}to{box-shadow:0 0 0 0 transparent}}
+
+.ce-step{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:1.15rem;border:2px solid var(--accent);border-radius:14px;padding:10px 22px;cursor:pointer;color:var(--accent);background:var(--surface);min-height:56px}
+.ce-step:hover{background:var(--accent-soft)}
+.ce-step .ico{width:1.3rem;height:1.3rem}
+.ce-locked textarea{cursor:default}
+
+/* the code box: dark like IDLE, big text, line numbers */
+.ce-ed{--ce-lh:1.6;display:flex;background:#121417;overflow:hidden;height:clamp(320px,58vh,640px);border:2px solid transparent}
+.ce-ed:focus-within{border-color:var(--accent)}
+.ce-gut{flex:0 0 auto;min-width:3.2em;padding:14px 10px 14px 8px;text-align:right;color:#7d8590;background:#0b0d0f;font-family:var(--f-mono);font-size:1.05rem;line-height:var(--ce-lh);white-space:pre;user-select:none;overflow:hidden}
+.ce-box{position:relative;flex:1;min-width:0;overflow:hidden}
+.ce-box textarea,.ce-hl{position:absolute;inset:0;margin:0;padding:14px 16px;border:0;font-family:var(--f-mono);font-size:1.05rem;line-height:var(--ce-lh);white-space:pre;tab-size:4;letter-spacing:0;word-spacing:0}
+.ce-hl{color:#e6edf3;pointer-events:none;overflow:visible;background:none;right:auto;bottom:auto;min-width:100%}
+.ce-box textarea{width:100%;height:100%;resize:none;outline:0;background:transparent;color:transparent;caret-color:#fff;overflow:auto;z-index:2}
+.ce-box textarea::selection{background:rgba(120,160,255,.35);color:transparent}
+.ce-curline{position:absolute;left:0;right:0;background:rgba(120,170,255,.22);border-left:4px solid #8cb6ef;pointer-events:none;z-index:1}
+.ce-curline span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--f-body);font-size:.85rem;font-weight:700;color:#0b0d0f;background:#8cb6ef;border-radius:6px;padding:0 8px;line-height:1.5}
+.ce-errline{position:absolute;left:0;right:0;background:rgba(240,80,70,.28);border-left:4px solid #f08a80;pointer-events:none;z-index:1}
+.ce-hl .c-tag{color:#79b8ff}
+.ce-hl .c-num{color:#e6edf3}
+
+/* symbol buttons */
+.ce-sym{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;background:#1b1e23;border-top:1px solid #2a2f36}
+.ce-symlbl{color:#9aa4b2;font-size:.9rem;margin-right:4px}
+.ce-sym button{font-family:var(--f-mono);font-size:1.15rem;font-weight:700;min-width:46px;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid #3a414b;border-bottom-width:3px;background:#262a31;color:#e6edf3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ce-sym button:hover{border-color:#b892f0}
+.ce-sym button span{font-family:var(--f-body);font-size:.9rem;font-weight:500}
+.ce-sym .ico{width:1rem;height:1rem}
+
+/* Examples, Download, Open, Start again */
+.ce-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ce-tb{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.95rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;min-height:44px}
+.ce-tb:hover{border-color:var(--accent)}
+.ce-tb .ico{width:1.15rem;height:1.15rem}
+.ce-tb[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.ce-tb.ce-sure{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.ce-exh{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.ce-exl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ce-exl button{font:inherit;text-align:left;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ce-exl button:hover{border-color:var(--accent)}
+.ce-exl b{display:block}
+.ce-exl span{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+
+/* what the program shows */
+.ce-out{background:#121417;color:#e6edf3;padding:14px 16px;font-family:var(--f-mono);font-size:1.1rem;line-height:1.6;flex:1 1 0;min-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.ce-out:focus{outline:2px solid var(--accent)}
+.ce-hint{margin:0;color:#9aa4b2;font-family:var(--f-body);white-space:normal}
+.ce-hint b{color:#7ee07e}
+.ce-line{min-height:1.6em}
+.ce-you{color:#7ee07e;font-weight:700}
+.ce-note{color:#f3cd5c}
+.ce-end{display:flex;align-items:center;gap:8px;margin-top:8px;color:#7ee07e;font-family:var(--f-body);font-size:.95rem}
+.ce-end .ico{width:1.1rem;height:1.1rem}
+.ce-in{margin:8px 0;padding:10px;border-radius:12px;background:#1f2a24;border:2px solid #7ee07e;font-family:var(--f-body)}
+.ce-inlbl{display:block;color:#7ee07e;font-size:.95rem;margin-bottom:6px}
+.ce-inrow{display:flex;gap:8px}
+.ce-in input{flex:1;min-width:0;font-family:var(--f-mono);font-size:1.15rem;padding:10px 12px;border-radius:10px;border:2px solid #7ee07e;background:#0b0d0f;color:#fff;outline:0}
+.ce-in input:focus{box-shadow:0 0 0 3px rgba(126,224,126,.35)}
+
+/* plain-English error help */
+.ce-err,.ce-check{margin-top:12px;border-radius:14px;padding:14px 16px}
+.ce-err{background:var(--bad-soft);border:2px solid var(--bad)}
+.ce-eh{display:flex;align-items:center;gap:8px;font-size:1.15rem}
+.ce-eh .ico{width:1.3rem;height:1.3rem;color:var(--bad)}
+.ce-err p{margin:8px 0 0}
+.ce-err ul,.ce-check ul{margin:6px 0 0;padding-left:1.3em}
+.ce-err li,.ce-check li{margin:4px 0}
+.ce-raw{font-size:.85rem;color:var(--muted)}
+.ce-raw code,.ce-check code{font-family:var(--f-mono)}
+.ce-check.ce-ok{display:flex;align-items:center;gap:8px;background:transparent;padding:8px 2px;color:var(--good)}
+.ce-check.ce-ok .ico{width:1.2rem;height:1.2rem}
+.ce-check.ce-warn{background:var(--warn-soft);border:2px solid var(--gold-line)}
+.ce-check.ce-warn .ico{color:var(--warn)}
+
+/* turtle drawings and the web page preview */
+.ce-turtle{flex:1 1 auto;padding:10px;background:#fff;min-height:200px;overflow:auto}
+#ce-turtle-c{background:#fff}
+#ce-turtle-c canvas{max-width:100%;margin-left:auto;margin-right:auto}
+.ce-view{width:100%;flex:1 1 auto;min-height:320px;border:0;background:#fff}
+.ce-tabs .ce-keys{font-size:.85rem}

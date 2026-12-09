@@ -67,8 +67,27 @@ assert.equal(r.status, 403);
 r = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ email: "zack@school.org", email_verified: true }) });
 assert.equal(r.user.role, "teacher");
 assert.ok(![...store.values()].some((i) => JSON.stringify(i).includes("@")));
-r = await call("GET", "/me", null, r.token); assert.equal(r.user.role, "teacher");
+const ttok = r.token;
+r = await call("GET", "/me", null, ttok); assert.equal(r.user.role, "teacher");
+// Teachers can type their own name for games; students can't
+r = await call("POST", "/nickname", { name: "  Mr   Brittain " }, ttok); assert.equal(r.user.nick, "Mr Brittain");
+r = await call("POST", "/nickname", { name: "<b>" }, ttok); assert.equal(r.status, 400);
+r = await call("POST", "/login", { provider: "google", nonce: "n1", id_token: google({ sub: "pupil2" }) });
+const ptok = r.token;
+r = await call("POST", "/nickname", { name: "Mr Smith" }, ptok); assert.equal(r.status, 403);
+await call("DELETE", "/me", null, ptok);
 r = await call("DELETE", "/me", null, tok); assert.equal(r.deleted, true); assert.equal(store.size, 1);
 r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
+// The code editor's saved work
+{
+  const lr = await call("POST", "/login", { provider: "google", id_token: google({ sub: "coder1" }), nonce: "n1" });
+  let c = await call("GET", "/code", null, lr.token); assert.equal(c.code, null);
+  c = await call("POST", "/code", { py: "print(1)", html: "<p>hi</p>" }, lr.token); assert.equal(c.saved, true);
+  c = await call("POST", "/code", { css: "p{}" }, lr.token);
+  c = await call("GET", "/code", null, lr.token); assert.equal(c.code.py, "print(1)"); assert.equal(c.code.css, "p{}");
+  c = await call("POST", "/code", { py: "x".repeat(30001) }, lr.token); assert.equal(c.status, 413);
+  c = await call("GET", "/code"); assert.equal(c.status, 401);
+  c = await call("POST", "/xp", { kind: "code", ref: "b1", stars: 2 }, lr.token); assert.deepEqual(c.user.progress.code, { b1: 2 });   // editor work and Code Bot stars kept apart
+}
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
 console.log("All sign-in API tests passed");

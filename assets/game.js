@@ -291,13 +291,44 @@
     if (st) root.appendChild(st);
     if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
     if (you) root.insertBefore(you, root.firstChild);
+    fit(true);
   }
+  // Fit to the screen (Zack, 2026-12-08: "I have to scroll to see them"). While a game is open its box is one
+  // screen tall; if a lobby, menu or results screen is taller than that (small laptop, big text setting),
+  // shrink it to fit instead of scrolling. Screens with a game canvas size themselves, so they're left alone.
+  var fitBusy = false, fitFresh = false;
+  function fit(ev) {
+    // A redraw or a window resize works the size out from scratch; small updates (scores, timers) only shrink more
+    if (ev === true || (ev && ev.type)) fitFresh = true;
+    if (fitBusy) return; fitBusy = true;
+    requestAnimationFrame(function () {
+      fitBusy = false;
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status"); });
+      var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage") || document.fullscreenElement && document.fullscreenElement !== root;
+      var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
+      if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
+      if (off) return;
+      var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      var have = root.clientHeight - pad, need = root.scrollHeight - pad;
+      if (need <= have + 2) return;
+      z = Math.max(0.55, Math.floor(z * have / need * 100) / 100);
+      kids.forEach(function (k) { k.style.zoom = z; });
+    });
+  }
+  if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
+  window.addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", fit);
   function timeLeft(s) {
     if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
     if (!s.settings.timer || s.phase !== "question") return null;
-    return Math.max(0, s.settings.timer - (Date.now() + (s.offset || 0) - s.qStart) / 1000);
+    return Math.max(0, Math.min(s.settings.timer, s.settings.timer - (Date.now() + (s.offset || 0) - s.qStart) / 1000));
   }
 
+  // How long until the game clock starts (the server gives a few seconds for the 3, 2, 1)
+  function goIn(s) {
+    var at = s.startAt || (s.phase === "question" ? s.qStart : 0);
+    return at ? at - (Date.now() + (s.offset || 0)) : null;
+  }
   function mmss(t) { t = Math.ceil(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
@@ -439,7 +470,7 @@
       if (!me || !me.nick || s.phase === "lobby" || s.practice) { if (el) el.remove(); return; }
       var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>";
       if (!el) { el = document.createElement("p"); el.className = "g-you"; root.insertBefore(el, root.firstChild); }
-      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); }
+      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); if (window.MBZFX) MBZFX.flame(); }
     }
     // Lobby: pick a character. One of each per game; ones other players have are locked.
     var picking = false, pickMsg = "";
@@ -471,6 +502,7 @@
         '<div class="g-crewgrid" role="group" aria-label="Characters">' + grid + "</div>" +
         (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : ""));
       pickTick(s);
+      if (window.MBZFX) MBZFX.picks(root, c.mine, c.taken);
       root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
         var i = +b.getAttribute("data-c");
         if (picking || i === c.mine) return;
@@ -484,12 +516,19 @@
     }
     function refreshLocal() { game.state().then(function (s) { onState(s); }); }
 
-    var lastKey = "", fbShowing = false;
+    var lastKey = "", fbShowing = false, pupilPhase = null;
     function onState(s, prev, err) {
       if (err === "removed_rename" && (myCode || poll.code)) { put("mbz-game", null); nameScreen(myCode || poll.code, errText(err)); return; }
       if (err) { put("mbz-game", null); joinScreen(errText(err)); return; }
       theme(s);
       ME = s.me && !s.practice ? s.me.nick : null;
+      var was = pupilPhase; pupilPhase = s.phase;
+      if (window.MBZFX && !s.practice) {
+        MBZFX.role("pupil");
+        if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
+        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, false); }, 60);
+      }
       youBar(s);
       var M = modeOf(s);
       if (s.phase === "lobby" && !s.practice) {
@@ -535,6 +574,7 @@
           '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? (mine.run && mine.run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! You zapped the bug.") : none ? "Out of time." : "Not this time.") + "</b>" +
           esc(s.q.why) + "</div>" +
           (s.practice ? '<div><button class="gbtn" id="nx" type="button">Next question</button></div>' : '<p class="gm">Waiting for the next question.</p>'));
+        if (ok && window.MBZFX) MBZFX.squash(root.querySelector(".ans .g-picked"), bugSVG(""));
         var nx = document.getElementById("nx");
         if (nx) { nx.onclick = function () { game.next().then(refreshLocal); }; nx.focus(); }
       } else if (s.phase === "done") {
@@ -578,6 +618,7 @@
           draw(head + '<p class="g-big">' + esc(s.q.q) + "</p>" + answersHTML(s.q, { right: r.c, picked: i }) +
             '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' + (r.right ? (run % 3 === 0 ? "Right! Power zap: 3 in a row" : "Right! Zap!") : "Not this time.") + "</b>" +
             (r.right ? "" : esc(r.why)) + "</div>" + (r.right ? "" : '<div><button class="gbtn" id="nx" type="button">Next question</button></div>'));
+          if (r.right && window.MBZFX) MBZFX.squash(root.querySelector(".ans .g-picked"), bugSVG(""));
           function next() {
             fbShowing = false; lastKey = "";
             call("/game/state", { code: poll.code }).then(function (st) { if (st._status === 200) { st.offset = st.now - Date.now(); poll.last = st; onState(st); } });
@@ -671,7 +712,12 @@
         ["climb", window.MBZ_CLIMB ? MBZ_CLIMB.art() : "", "Cloud Climb", "Jump your way up to the cloud.", "adventure", ["self"]],
         ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
         ["draw", window.MBZ_DRAW ? MBZ_DRAW.art() : "", "Pixel Pictures", "One draws a keyword, everyone guesses.", "party", ["led"]],
-        ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]]
+        ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]],
+        // Code Bot is a solo puzzle page, not a live game: its tile just opens /play/code-bot/ (moved off the top menu 2026-12-08)
+        ["codebot", '<svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" opacity=".35">' +
+          '<path d="M10 20h100M10 40h100M10 60h100M30 8v64M60 8v64M90 8v64"/></g><rect x="20" y="30" width="20" height="20" rx="5" fill="#4fd1c0"/>' +
+          '<path d="M45 40h30" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/><rect x="80" y="28" width="24" height="24" rx="4" fill="none" stroke="#f3cd5c" stroke-width="4"/>' +
+          '<path d="M86 36h12M86 44h12" stroke="#f3cd5c" stroke-width="3"/></svg>', "Code Bot", "Read the code, press the arrows.", "adventure", ["self", "noq"]]
       ];
       var TI = { clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
         flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
@@ -702,7 +748,7 @@
           b.hidden = !ok; if (ok) n++; });
         root.querySelector(".g-none").hidden = n > 0;
       }; });
-      root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
+      root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { if (b.getAttribute("data-game") === "codebot") { location.href = "/play/code-bot/"; return; } setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
     // Pupils pick a character in the lobby (one of each). The pick timer starts when the first pupil joins;
     // when it runs out, anyone who hasn't picked gets one and the game starts by itself.
@@ -1135,7 +1181,14 @@
       // A saved game this browser isn't the host of (e.g. made with an older pass): forget it, back to the game menu
       if (s.amHost === false) { put("mbz-hosting", null); hostPhase = null; stopPolling(); pickScreen(); return; }
       theme(s);
+      var was = hostPhase;
       hostPhase = s.phase;
+      if (window.MBZFX) {
+        MBZFX.role("host");
+        if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
+        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true); }, 60);
+      }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);
       // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
@@ -1194,6 +1247,7 @@
           (canPlay && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
+        if (window.MBZFX) MBZFX.lobby(root);
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
           var p = b.getAttribute("data-pid");
           if (askKick === p) { askKick = null; act("/game/kick", { pid: p }); } else askKick = p;
@@ -1321,7 +1375,7 @@
     setInterval(function () {
       bar.hidden = !poll.code;
       var want = !!poll.code;
-      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); }
+      if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); fit(true); }
     }, 500);
   })();
 

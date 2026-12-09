@@ -60,6 +60,8 @@
     show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
     var tl = document.getElementById("acc-tlinks"); if (tl) tl.hidden = user.role !== "teacher";
     nickConfirm(false);
+    var tn = document.getElementById("acc-tname");   // teachers type their own name for games
+    if (tn) { tn.hidden = user.role !== "teacher"; var ti = document.getElementById("acc-tname-in"); if (ti && !ti.value) ti.value = user.nick; }
   }
   function signedOut(msg) {
     set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
@@ -131,6 +133,15 @@
   on("acc-nick-no", function () { nickConfirm(false); });
   on("acc-nick-yes", function () {
     call("POST", "/nickname").then(function (r) { if (r.user) signedIn(r.user); });
+  });
+  var tform = document.getElementById("acc-tname");
+  if (tform) tform.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var m = document.getElementById("acc-tname-msg"), v = document.getElementById("acc-tname-in").value;
+    call("POST", "/nickname", { name: v }).then(function (r) {
+      if (r.user) signedIn(r.user);
+      if (m) { m.hidden = false; m.textContent = r.user ? "Saved. Pupils will see this name when you play along." : "Use letters, spaces, full stops or dashes (2 to 24)."; }
+    });
   });
   on("acc-signout", function () { signedOut("You're signed out on this device."); });
   on("acc-delete", function () {

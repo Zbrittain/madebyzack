@@ -116,10 +116,10 @@ export function award(rec, body, ms = Date.now()) {
     }
     case "code": {   // Code Bot: Brittcoins for each new star on a level (assets/codebot.js)
       const ref = String(body.ref || ""), stars = Math.floor(Number(body.stars) || 0);
-      if (!/^[a-z]\d{1,3}$/.test(ref) || stars < 1 || stars > 3) throw new RewardProblem(400, "bad_request");
+      if (!LEVEL_RE.test(ref) || stars < 1 || stars > 3) throw new RewardProblem(400, "bad_request");
       rec.code = rec.code && typeof rec.code === "object" ? rec.code : {};
       const old = rec.code[ref] || 0;
-      if (stars <= old || (Object.keys(rec.code).length >= 500 && !old)) return 0;
+      if (stars <= old || (Object.keys(rec.code).filter((k) => LEVEL_RE.test(k)).length >= 500 && !old)) return 0;
       rec.code[ref] = stars;
       const dl = daily(rec, ms), n = Math.max(0, Math.min((stars - old) * (X.codeStar || 0), (X.codeDay || 0) - (dl.code || 0)));
       dl.code = (dl.code || 0) + n;
@@ -267,13 +267,17 @@ export function openGifts(rec, ms = Date.now()) {
   return opened;
 }
 
+// Code Bot stars only (level id -> stars); older records also had code editor work in rec.code (moved to rec.src by index.mjs)
+const LEVEL_RE = /^[a-z]\d{1,3}$/;
+const codeStars = (rec) => Object.fromEntries(Object.entries(rec.code && typeof rec.code === "object" ? rec.code : {}).filter(([k, v]) => LEVEL_RE.test(k) && Number.isInteger(v)));
+
 // What the student's browser is told.
 export function profile(rec) {
   return {
     xp: rec.xp || 0, coins: (rec.xp || 0) - (rec.spent || 0),
     look: rec.look || null, owned: arr(rec.owned), badges: Object.keys(rec.badges || {}), pin: rec.pin || null,
     gifts: arr(rec.gifts), streak: rec.streak || 0,
-    progress: { pages: arr(rec.pages), exams: arr(rec.exams).length, games: rec.games || 0, code: rec.code || {} },
+    progress: { pages: arr(rec.pages), exams: arr(rec.exams).length, games: rec.games || 0, code: codeStars(rec) },
   };
 }
 

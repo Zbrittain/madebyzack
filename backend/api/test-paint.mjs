@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
-const { START_ENERGY, MAP_W, TILE, MAX_ADD, spawnX } = await import("./paint.mjs");
+const { START_ENERGY, MAP_W, MAP_H, TILE, MAX_ADD, spawnX } = await import("./paint.mjs");
 
 let now = 1_000_000_000_000; Date.now = () => now;
 const keys = api.deriveKeys("test-secret");
@@ -92,6 +92,13 @@ const bwho = ["S0", "S1", "S2", "S3", "S4", "S5"];
 let bounced = 0;
 for (const w of bwho) { const s2 = await call(w, "/game/state", { code }); if (s2.me.bounce === 1) bounced++; }
 assert.equal(bounced, 1); void bp;
+// Teacher drags a player somewhere else (kept inside the map)
+assert.equal((await call(blue, "/game/move", { code, pid: bp, x: 100, y: 100 })).error, "host_only");
+const bluePid = (await call("T", "/game/state", { code })).top.find((t) => t.pid && (st.others || []).every((o) => o.pid !== t.pid)).pid;
+assert.deepEqual((await call("T", "/game/move", { code, pid: bluePid, x: 50 * TILE, y: 99999 })).move, { n: 1, x: 50 * TILE, y: (MAP_H - 3) * TILE });
+st = await call(blue, "/game/state", { code });
+assert.equal(st.me.moved.n, 1); assert.equal(st.me.moved.x, 50 * TILE);
+assert.equal((await call(orange, "/game/state", { code })).me.moved, null);
 
 // Calm mode: the first painter keeps the square
 r = await call("T", "/game/create", { mode: "paint", questions: Q, settings: { minutes: 5, calm: true } });
