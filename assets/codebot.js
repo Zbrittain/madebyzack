@@ -1,4 +1,4 @@
-/* Code Bot page (/play/code-bot/), rebuilt 2026-12-08 (Zack picked mockup A, arrows fixed bottom middle).
+/* Dotpath page (/play/dotpath/; was "Code Bot", renamed 2026-12-09; files keep the codebot name), rebuilt 2026-12-08 (Zack picked mockup A, arrows fixed bottom middle).
    The pupil is the computer: the code is shown, they press the arrow keys to do what it says.
    Levels: window.MBZ_CODEBOT (content/games/codebot-levels.json), run by assets/codebot-engine.js.
    Most levels do NOT light up the current line (that would give the answer); a wrong arrow lights the line
@@ -189,7 +189,7 @@
     var last = G.i + 1 >= LV.length;
     var card = document.createElement("div");
     card.className = "cb-done";
-    card.innerHTML = "<p class=\"cb-yay\">" + (last ? "You finished Code Bot!" : "Level done!") + "</p>" + stars(s, "big") +
+    card.innerHTML = "<p class=\"cb-yay\">" + (last ? "You finished Dotpath!" : "Level done!") + "</p>" + stars(s, "big") +
       "<p>" + (G.bad === 0 ? "No mistakes. Brilliant!" : G.bad + " mistake" + (G.bad === 1 ? "" : "s") + ". No mistakes gets 3 stars.") + "</p>" +
       '<p class="gm">Press any arrow for ' + (last ? "the levels" : "the next level") + ".</p>" +
       '<div class="cb-donebtns"><button type="button" class="gbtn" id="cbnext">' + (last ? "Map" : "Next level") + '</button><button type="button" class="gbtn g-ghost" id="cbre">Play again</button></div>';
@@ -242,7 +242,7 @@
         '<div class="cbm-bar"><span style="width:' + Math.round(100 * n / ls.length) + '%"></span></div><p class="gm">' + st + " of " + ls.length * 3 + " stars" + (n === ls.length ? " · finished" : "") + "</p></li>";
     }).join("");
     root.innerHTML =
-      '<div class="cbm-head"><div><h1>Code Bot</h1><p class="gm">You are the computer. Read the code, then press the arrow keys to do what it says.</p></div>' +
+      '<div class="cbm-head"><div><h1>Dotpath</h1><p class="gm">You are the computer. Read the code, then press the arrow keys to do what it says.</p></div>' +
       '<span class="cb-barr">' + fsBtn() + (next >= 0 ? '<a class="gbtn cb-go" href="#' + LV[next].id + '">' + (done ? "Carry on: level " + (next + 1) : "Start level 1") + "</a>" : '<p class="cb-alldone">All ' + LV.length + " levels done! Go for 3 stars on each.</p>") + "</span></div>" +
       '<div class="cbm"><div class="cbm-map"><svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Map of all ' + LV.length + ' levels">' + svg + "</svg></div>" +
       '<div class="cbm-side"><div class="cbm-big"><div><b>' + done + '</b><span class="gm">levels done</span></div><div><b>' + got + '</b><span class="gm">stars</span></div></div>' +
