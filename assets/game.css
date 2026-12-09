@@ -958,3 +958,10 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
   .game .tp-kh>.gm:first-child{visibility:visible}
   .game .tp-kname .tp-ib{width:28px;height:28px}
 }
+
+/* Dotpath tile on the Play screen (2026-12-09) */
+.g-dotpath{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
+.g-dotpath b{display:block;font-size:1.15rem}
+.g-dpi{width:56px;height:56px;border-radius:18px;background:var(--accent-soft,#ece3f8);color:var(--accent,#6a3fb0);display:flex;align-items:center;justify-content:center;flex:none}
+.g-dpi svg{width:30px;height:30px}
+.game .g-dotpath{width:min(100%,460px);box-sizing:border-box}

@@ -1,6 +1,7 @@
 <!-- Lesson: exam skills. Each <section class="ls-s"> is one slide. Kinds: ls-title, ls-part (section divider), ls-q (exam question).
      In a question: .ls-qq is the question (marks in [n] as <span class="ls-mk">), .ls-lines data-n = answer lines,
-     .ls-show = the "Show it" animation (any site interactive), .ls-bd = worked steps (used for PowerPoint), .ls-ms = mark scheme. -->
+     .ls-show = the "Show it" animation (any site interactive), .ls-bd = worked steps (used for PowerPoint), .ls-ms = mark scheme.
+     On each ls-q, data-topic (OCR sub topic) and data-title (short name) are what the Teach lesson builder shows. -->
 
 <section class="ls-s ls-title" data-part="Start">
   <h2>Exam skills: algorithms, logic and the CPU</h2>
@@ -18,7 +19,7 @@
   <p>Show every stage. Most marks are for the steps, not just the final answer.</p>
 </section>
 
-<section class="ls-s ls-q" data-part="Searching and sorting">
+<section class="ls-s ls-q" data-part="Searching and sorting" data-topic="2.1.3" data-title="Binary search: find 52">
   <div class="ls-qq">
     <p>A sorted list of numbers is shown.</p>
     <p class="ls-list">3 &nbsp; 8 &nbsp; 12 &nbsp; 17 &nbsp; 23 &nbsp; 31 &nbsp; 40 &nbsp; 52 &nbsp; 61</p>
@@ -39,7 +40,7 @@
     <tr><td>(b)</td><td>Compare 52 with the middle item, 23<br>52 is bigger, so discard 23 and the left half<br>Compare with the new middle, 40, and discard the left half again<br>Compare with 52: found</td><td>3</td><td>Max 3. Allow 52 as the second middle (rounding up). Must show the numbers compared, not just describe binary search.</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Searching and sorting">
+<section class="ls-s ls-q" data-part="Searching and sorting" data-topic="2.1.3" data-title="Linear search on a list that isn't sorted">
   <div class="ls-qq">
     <p>A list of numbers is <b>not</b> in order.</p>
     <p class="ls-list">9 &nbsp; 2 &nbsp; 7 &nbsp; 4 &nbsp; 6 &nbsp; 1</p>
@@ -62,7 +63,7 @@
     <tr><td>(c)</td><td>The list is not sorted / not in order</td><td>1</td><td></td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Searching and sorting">
+<section class="ls-s ls-q" data-part="Searching and sorting" data-topic="2.1.3" data-title="Bubble sort: show each pass">
   <div class="ls-qq">
     <p>A bubble sort is used to put this list into ascending order.</p>
     <p class="ls-list">5 &nbsp; 1 &nbsp; 4 &nbsp; 2 &nbsp; 8</p>
@@ -82,7 +83,7 @@
     <tr><td>(b)</td><td>A whole pass is made with no swaps</td><td>1</td><td>NE: "when it is in order"</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Searching and sorting">
+<section class="ls-s ls-q" data-part="Searching and sorting" data-topic="2.1.3" data-title="Insertion sort: show each stage">
   <div class="ls-qq">
     <p>An insertion sort is used to put this list into ascending order.</p>
     <p class="ls-list">6 &nbsp; 3 &nbsp; 5 &nbsp; 1</p>
@@ -99,7 +100,7 @@
     <tr><td></td><td>3 6 5 1<br>3 5 6 1<br>1 3 5 6</td><td>3</td><td>1 mark per correct stage, in order. Allow the starting list shown as well.</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Searching and sorting">
+<section class="ls-s ls-q" data-part="Searching and sorting" data-topic="2.1.3" data-title="Merge sort: split and merge">
   <div class="ls-qq">
     <p>A merge sort is used to sort this list.</p>
     <p class="ls-list">7 &nbsp; 3 &nbsp; 9 &nbsp; 2 &nbsp; 5 &nbsp; 1 &nbsp; 8 &nbsp; 4</p>
@@ -125,7 +126,7 @@
   <p>One new row each time a variable changes. Work through the code one line at a time.</p>
 </section>
 
-<section class="ls-s ls-q" data-part="Trace tables">
+<section class="ls-s ls-q" data-part="Trace tables" data-topic="2.1.2" data-title="Complete a trace table">
   <div class="ls-qq">
     <p>A program is shown.</p>
 <pre class="code-ex" data-static>x = 3
@@ -160,7 +161,7 @@ print(y)</pre>
   <p>AND needs both. OR needs at least one. NOT flips it.</p>
 </section>
 
-<section class="ls-s ls-q" data-part="Logic and Boolean">
+<section class="ls-s ls-q" data-part="Logic and Boolean" data-topic="2.4.1" data-title="Truth table for A AND NOT B">
   <div class="ls-qq">
     <div class="ls-part-q"><span class="ls-l"></span><p>Complete the truth table for <b class="mono">P = A AND NOT B</b></p><span class="ls-mk">[4]</span></div>
     <table class="tbl tt-ex"><tr><th>A</th><th>B</th><th>P</th></tr><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></table>
@@ -186,7 +187,7 @@ print(y)</pre>
     <tr><td></td><td><table class="tbl tt-ex"><tr><th>A</th><th>B</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></td><td>4</td><td>1 mark per correct row</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Logic and Boolean">
+<section class="ls-s ls-q" data-part="Logic and Boolean" data-topic="2.4.1" data-title="Draw a logic diagram">
   <div class="ls-qq">
     <div class="ls-part-q"><span class="ls-l"></span><p>Draw a logic diagram for <b class="mono">P = (A AND B) OR NOT C</b></p><span class="ls-mk">[3]</span></div>
     <div class="ls-box"></div>
@@ -215,7 +216,7 @@ print(y)</pre>
     <tr><td></td><td>AND gate with inputs A and B<br>NOT gate with input C<br>OR gate with the outputs of the AND and NOT gates as its inputs, output P</td><td>3</td><td>Gates must be the correct shapes. Ignore missing labels on the output. Do not award the OR mark if extra gates are drawn.</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Logic and Boolean">
+<section class="ls-s ls-q" data-part="Logic and Boolean" data-topic="2.4.1" data-title="Fire alarm: write the Boolean expression">
   <div class="ls-qq">
     <p>A fire alarm (F) rings when the system is switched on (O) <b>and</b> either the smoke detector (S) <b>or</b> the heat sensor (H) is triggered.</p>
     <div class="ls-part-q"><span class="ls-l">(a)</span><p>Write a Boolean expression for F.</p><span class="ls-mk">[3]</span></div>
@@ -262,7 +263,7 @@ print(y)</pre>
   <p>Name the register, then say what it holds. "Address" or "data" is often the mark.</p>
 </section>
 
-<section class="ls-s ls-q" data-part="Inside the CPU">
+<section class="ls-s ls-q" data-part="Inside the CPU" data-topic="1.1.1" data-title="Registers in the fetch-execute cycle">
   <div class="ls-qq">
     <p>The CPU uses registers during the fetch-execute cycle.</p>
     <div class="ls-part-q"><span class="ls-l">(a)</span><p>State the purpose of the program counter (PC).</p><span class="ls-mk">[1]</span></div>
@@ -306,7 +307,7 @@ print(y)</pre>
     <tr><td>(b)</td><td>The address in the PC is copied to the MAR<br>The MAR holds the address of the memory location to fetch from<br>The instruction/data at that address is sent from RAM to the MDR<br>The MDR holds the instruction/data that has been fetched</td><td>4</td><td>Max 4. Do not credit decode/execute points.</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Inside the CPU">
+<section class="ls-s ls-q" data-part="Inside the CPU" data-topic="1.1.1" data-title="Name the register from its job">
   <div class="ls-qq">
     <div class="ls-part-q"><span class="ls-l"></span><p>Complete the table by writing the name of the register for each description.</p><span class="ls-mk">[4]</span></div>
     <table class="tbl ls-tab"><tr><th>Description</th><th>Register</th></tr>
@@ -322,7 +323,7 @@ print(y)</pre>
     <tr><td></td><td>Program counter (PC)<br>Memory address register (MAR)<br>Memory data register (MDR)<br>Accumulator (ACC)</td><td>4</td><td>1 mark each. Allow the short names. Allow "memory buffer register" for MDR.</td></tr></table></div>
 </section>
 
-<section class="ls-s ls-q" data-part="Inside the CPU">
+<section class="ls-s ls-q" data-part="Inside the CPU" data-topic="1.1.2" data-title="CPU performance: choose a games console CPU">
   <div class="ls-qq">
     <p>A games company is choosing a CPU for a new games console.</p>
     <table class="tbl ls-tab"><tr><th></th><th>CPU X</th><th>CPU Y</th></tr><tr><td>Clock speed</td><td>3.6 GHz</td><td>2.8 GHz</td></tr><tr><td>Cores</td><td>4</td><td>8</td></tr><tr><td>Cache</td><td>8 MB</td><td>16 MB</td></tr></table>

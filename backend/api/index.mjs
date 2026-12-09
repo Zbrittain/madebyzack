@@ -142,6 +142,19 @@ export function isTeacherEmail(email) {
 // Saved editor code: up to 30,000 characters per file (three files stay well under the 400 KB DynamoDB item limit)
 const CODE_MAX = 30000;
 
+// Teacher lessons (/teach/): only slide ids and short text are kept, so the whole list stays small.
+const LESSONS_MAX = 100, LESSONS_BYTES = 120000;
+const txt = (v, n) => String(v == null ? "" : v).replace(/[<>]/g, "").slice(0, n);
+export function cleanLesson(l) {
+  if (!l || typeof l !== "object" || !Array.isArray(l.s) || l.s.length > 80) throw new Problem(400, "bad_request");
+  const s = l.s.map((x) => {
+    if (typeof x === "string") { if (!/^[a-z]:[\w.:-]{1,60}$/.test(x)) throw new Problem(400, "bad_request"); return x; }
+    if (x && typeof x === "object") return { h: txt(x.h, 120), p: txt(x.p, 1500) };   // the teacher's own slide
+    throw new Problem(400, "bad_request");
+  });
+  return { id: txt(l.id, 40), t: txt(l.t, 120) || "My lesson", top: txt(l.top, 10), s, at: +l.at || 0 };
+}
+
 export function makeHandler(deps) {
   const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...R.profile(item) });
   return async function handler(event) {
@@ -247,6 +260,19 @@ export function makeHandler(deps) {
         item.src = { ...(item.src || {}), ...code, at: now() };
         await deps.db.put(item);
         return reply(200, { saved: true, at: item.src.at });
+      }
+      if (path === "/lessons" && (method === "GET" || method === "POST")) {   // a teacher's own lessons (/teach/): {at, list}, list = [{id, t, top, s, at}]
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (item.role !== "teacher") throw new Problem(403, "not_teacher");
+        if (method === "GET") return reply(200, { lessons: item.lessons || null });
+        const list = body.list;
+        if (!Array.isArray(list) || list.length > LESSONS_MAX) throw new Problem(400, "bad_request");
+        const clean = list.map(cleanLesson);
+        if (JSON.stringify(clean).length > LESSONS_BYTES) throw new Problem(413, "too_big");
+        item.lessons = { at: now(), list: clean };
+        await deps.db.put(item);
+        return reply(200, { saved: true, at: item.lessons.at });
       }
       if (path === "/game/guest" && method === "POST" && deps.games) {   // playing without signing in (see GUEST_PLAY)
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");

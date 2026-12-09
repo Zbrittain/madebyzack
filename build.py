@@ -591,9 +591,10 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    # Dotpath (was Code Bot; renamed by Zack 2026-12-09) in the top menu. Also a tile on the teacher's Host game menu.
-    NAV.append(("codebot", "/play/dotpath/", "Dotpath", "route", "You are the computer: read the code and press the arrows. 200 levels."))
+    # Dotpath (was Code Bot): off the top menu since 2026-12-09 (whole-site menu plan); a big tile on Play and the Host menu.
 NAV.append(("code", "/code/", "Code", "terminal", "Write and run your own Python, or make a web page with HTML and CSS."))
+# Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
+NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -620,9 +621,10 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         nav = "gcse" if any(n.startswith("GCSE") for n, u in crumbs) else ""
     def navlink(key, href, label):
         cur = ' aria-current="page"' if nav == key else ""
-        return f'<a href="{href}"{cur}>{label}</a>'
+        cls = ' class="t-nav"' if key == "teach" else ""
+        return f'<a href="{href}"{cls}{cur}>{label}</a>'
     mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV)
-    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV)
+    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV if k != "teach")
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'
                   '<div class="hspanel" id="hspanel" hidden><p class="hsstatus" id="hsstatus" aria-live="polite"></p><ul class="hsres" id="hsres"></ul>'
@@ -876,7 +878,7 @@ def build_revise():
     body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Exams</h1></div>
 <p class="lede">Ready to print, present or do on screen. Questions are picked fresh from {n_q}, so no two papers are the same.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
-<p class="tzone t-show"><span class="tonly">{svg("key")}Teacher only</span><span>Ready-made lessons: exam questions with animations, to show the class.</span><a href="/lessons/">Lessons</a></p>
+<p class="tzone t-show"><span class="tonly">{svg("key")}Teacher only</span><span>Lessons with animations to show the class, and your own lessons, are in Teach.</span><a href="/teach/#lessons">Teach</a></p>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
     write("/revise/", page("Exam", body, [("Home", "/"), ("Exam", None)], nav="revise",
@@ -896,14 +898,45 @@ LESSONS = [
 ]
 
 
-def build_lessons():
-    cards = []
+TEACH_COLS = ["c1", "c2", "c3", "c4", "c5", "c6"]
+
+
+def teach_topics():
+    """The 11 OCR topics for the Teach page and lesson builder: code, short name, icon drawing, colour."""
+    short = {"1.1": "CPU", "1.2": "Memory", "1.3": "Networks", "1.4": "Security", "1.5": "Software", "1.6": "Ethics",
+             "2.1": "Algorithms", "2.2": "Programming", "2.3": "Robust code", "2.4": "Logic", "2.5": "Languages"}
+    return [{"code": t["code"], "name": short.get(t["code"], t["name"]), "full": t["name"], "ico": svg(TOPIC_ICON[t["code"]]),
+             "col": TEACH_COLS[i % 6], "subs": [[st["code"], PLAIN.get(st["code"], st["name"]).split(":")[0]] for st in t["subtopics"]]}
+            for i, t in enumerate(DATA["topics"])]
+
+
+def build_teach():
+    """Teach (2026-12-09, Zack picked layout A + the softer look; mockups in project files screenshots/teacher-section/).
+    /teach/          gold teacher home: doors (Lessons, Exams, Host a game, Brittcoins, Reports) and the lessons list
+                     (ready-made LESSONS + the teacher's own, filtered by round topic buttons). assets/teach.js
+    /teach/build/    Build a lesson: 1 pick slides (animated questions from the ready-made lessons, exam bank questions,
+                     your own slide), 2 put in order, 3 save and use (Present, PowerPoint, Share). assets/teach.js
+    /teach/lesson/#d=...  plays any built lesson (the lesson lives in the link). assets/teach-view.js puts the slides
+                     together, then assets/lesson.js runs it exactly like a ready-made lesson.
+    Own lessons are kept in localStorage mbz-teach-lessons and, when signed in, on the account (GET/POST /lessons).
+    Ready-made lessons: slides in content/lessons/<slug>.html (list in LESSONS), each ls-q has data-topic + data-title."""
+    cards, pool, anim = [], [], []
     for ls in LESSONS:
         text = open(os.path.join(ROOT, "content", "lessons", ls["slug"] + ".html"), encoding="utf-8").read()
         text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
         text = re.sub(r'(<section class="ls-s ls-part"[^>]*data-icon="([a-z]+)"[^>]*>\s*<h2)>', lambda m: m.group(1).replace(f' data-icon="{m.group(2)}"', "") + f' class="hi">{badge(m.group(2))}', text)
         n_q = text.count('class="ls-s ls-q"')
         marks = sum(int(m) for m in re.findall(r'<span class="ls-mk">\[(\d+)\]</span>', text))
+        tops = re.findall(r'class="ls-s ls-q"[^>]*data-topic="(\d\.\d)', text)
+        ls["n"], ls["marks"], ls["top"] = n_q, marks, (max(set(tops), key=tops.count) if tops else "")
+        # every question slide, for the builder and the lesson player
+        for n, m in enumerate(re.finditer(r'<section class="ls-s ls-q"(.*?)</section>', text, flags=re.S), 1):
+            sid = f"a:{ls['slug']}:{n}"
+            attrs = m.group(1)
+            ti = re.search(r'data-title="([^"]*)"', attrs); tp = re.search(r'data-topic="([^"]*)"', attrs)
+            mk = sum(int(x) for x in re.findall(r'<span class="ls-mk">\[(\d+)\]</span>', m.group(0)))
+            anim.append({"id": sid, "t": ti.group(1) if ti else f"Question {n}", "sub": tp.group(1) if tp else "", "m": mk})
+            pool.append(m.group(0).replace('<section class="ls-s ls-q"', f'<section class="ls-s ls-q" data-id="{sid}"', 1))
         body = f'''<div class="h1i">{badge(ls["icon"], "lg")}<h1>{e(ls["title"])}</h1></div>
 <p class="lede">{n_q} exam-style questions, {marks} marks. Answer, watch it happen, then mark it.</p>
 <p class="tzone ls-bar"><span class="tonly">{svg("key")}Teacher only</span><span>Show it full screen, one question at a time.</span></p>
@@ -911,12 +944,47 @@ def build_lessons():
 {text}
 </div>
 <script src="/assets/lesson.js?v={BUILD}" defer></script>'''
-        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Lessons", "/lessons/"), (ls["title"], None)], nav="revise", desc=ls["desc"]))
-        cards.append(f'<a class="ls-card" href="/lessons/{ls["slug"]}/">{badge(ls["icon"])}<span><b>{e(ls["title"])}</b><span>{n_q} questions, {marks} marks</span></span></a>')
-    body = f'''<div class="h1i">{badge("book", "lg")}<h1>Lessons</h1></div>
-<p class="lede">Ready-made lessons of exam-style questions. Teachers can show them full screen or download them as PowerPoint.</p>
-<div class="ls-cards">{"".join(cards)}</div>'''
-    write("/lessons/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="revise", desc="Ready-made GCSE Computer Science lessons of exam-style questions with animations and mark schemes."))
+        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Teach", "/teach/"), (ls["title"], None)], nav="teach", desc=ls["desc"]))
+    redirect("/lessons/", "/teach/#lessons", "Teach")
+    topics = teach_topics()
+    ready = [{"slug": ls["slug"], "t": ls["title"], "n": ls["n"], "m": ls["marks"], "top": ls["top"]} for ls in LESSONS]
+    with open(os.path.join(OUT, "assets", "teach-bank.json"), "w", encoding="utf-8") as fh:
+        json.dump({"anim": anim}, fh, ensure_ascii=False, separators=(",", ":"))
+    cfg = json.dumps({"topics": topics, "ready": ready, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
+                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder"]}},
+                     ensure_ascii=False).replace("</", "<\\/")
+    js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
+    out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
+<p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
+    door = lambda c, href, icon, t, sub: f'<a class="tc-door {c}" href="{href}"><span class="tc-ic">{svg(icon)}</span><b>{t}</b><span>{sub}</span></a>'
+    body = f'''{out}<div class="tc-in">
+<div class="tc-hero"><span class="tc-big">{svg("monitor")}</span><div><h1>Teach</h1><p>Everything for running lessons, in one place.</p></div></div>
+<nav class="tc-doors" aria-label="Teacher tools">
+{door("c1", "#lessons", "book", "Lessons", "Ready-made and your own")}
+{door("c2", "/revise/", "file", "Exams", "Print or present a paper")}
+{door("c3", "/play/host/", "play", "Host a game", "Bug Hunt, Pixel Pictures and more")}
+{door("c6", "/coins/", "coin", "Brittcoins", "Where pupils' coins come from")}
+{door("c4", "/reports/", "checklist", "Reports", "Bugs and ideas you sent")}
+</nav>
+<div class="tc-sec" id="lessons"><h2>Lessons</h2><a class="tc-btn" href="/teach/build/">{svg("plus")}<span>Build a lesson</span></a></div>
+<div id="tc-list"><p>Loading lessons...</p></div>
+</div>{js}'''
+    write("/teach/", page("Teach", body, [("Home", "/"), ("Teach", None)], nav="teach", index=False, main_cls="tcwide",
+                          desc="Teachers: ready-made lessons, build your own lessons, present exams, host games."))
+    body = f'''{out}<div class="tc-in"><h1>Build a lesson</h1><div id="tc-build"><p>Loading...</p></div></div>{js}'''
+    write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
+                                desc="Build a lesson from exam questions and animations."))
+    view_cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "subs": {c: n for t in topics for c, n in t["subs"]}}, ensure_ascii=False)
+    body = f'''<div class="h1i">{badge("book", "lg")}<h1 id="tv-title">Lesson</h1></div>
+<p class="lede" id="tv-lede"></p>
+<p class="tzone ls-bar"><span class="tonly">{svg("key")}Teacher only</span><span>Show it full screen, one question at a time.</span><a class="tv-edit" href="/teach/build/">{svg("pen")}<span>Edit a copy</span></a></p>
+<div class="ls" id="ls" data-title="Lesson"></div>
+<div id="tv-pool" hidden>
+{chr(10).join(pool)}
+</div>
+<script>window.MBZ_TV={view_cfg}</script><script src="/assets/teach-view.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>'''
+    write("/teach/lesson/", page("Lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Lesson", None)], nav="teach", index=False,
+                                 desc="A lesson of exam-style questions with animations and mark schemes."))
 
 
 def build_home():
@@ -1281,7 +1349,7 @@ def build_games():
         draw_topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in terms]})
         subs.update({c: {"name": n, "short": n, "url": ""} for c, n in t["subs"]})
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
-                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "mapsKey": MAPS_KEY})
+                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "dotIco": svg("route"), "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
@@ -1302,7 +1370,7 @@ def build_codebot():
     body = f"""<div id="cb" class="game cb"><p>Loading Dotpath...</p><noscript>Dotpath needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     redirect("/play/code-bot/", "/play/dotpath/", "Dotpath")
-    write("/play/dotpath/", page("Dotpath", body, [("Home", "/"), ("Dotpath", None)], nav="codebot", head=head, main_cls="playwide",
+    write("/play/dotpath/", page("Dotpath", body, [("Home", "/"), ("Play", "/play/"), ("Dotpath", None)], nav="play", head=head, main_cls="playwide",
                                   desc="Dotpath: you are the computer. Read real Python code and press the arrow keys to follow it, through 200 levels of loops, if, while, variables and functions."))
 
 
@@ -1705,7 +1773,7 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_revise()
-    build_lessons()
+    build_teach()
     build_reports()
     build_coins()
     build_course()

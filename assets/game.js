@@ -375,7 +375,9 @@
         '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
         '<p class="gm">Fight the bug on your own with 10 questions. Nothing is saved.</p>' +
         '<label for="ptopic">Topic</label><select id="ptopic" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"><option value="all">All topics</option>' + topics + "</select>" +
-        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form></details></div>");
+        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form></details>" +
+        // Dotpath lives here since it left the top menu (2026-12-09)
+        (CFG.dotIco ? '<a class="gcard g-dotpath" href="/play/dotpath/"><span class="g-dpi">' + CFG.dotIco + '</span><span><b>Dotpath</b><span class="gm">You are the computer: read the code and press the arrows. 200 levels.</span></span></a>' : "") + "</div>");
       var jf = document.getElementById("joinform");
       if (jf) {
         var inp = document.getElementById("code");
