@@ -1154,10 +1154,13 @@
           '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("fenergy", [[10, "10"], [15, "15"], [20, "20"], [30, "30"], [50, "50"]]) +
           '<label class="g-mins">or type a number <input type="number" id="fenergy" min="5" max="100" step="1" inputmode="numeric" value="' + (setup.fenergy || 20) + '"></label>' +
           '<p class="gm g-small" style="margin-top:8px">A cast uses 4 energy at the reef, 8 in the open sea and 14 in the deep trench. Everyone starts with 20.</p></div>' +
-          '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
+          '<div class="gcard"><div class="opt"><span><b>Sea surprises</b><br><span class="gm g-small">On: every minute or two something happens by itself: a shark attack (sharks bite fish still in the bag, never sold data), a fish frenzy (casting costs half) or a lucky tide (rare fish bite more).</span></span>' +
+          '<button type="button" class="g-chip" data-tog="fishSurprise" aria-pressed="' + !!setup.fishSurprise + '">' + (setup.fishSurprise ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You fish too, as your own character, and can switch to the class board at any time." : "You see the class board: every boat on the sea, the time, big catches and the top fishers.") + "</p></div>" +
+          '<p class="gm g-small">While it runs, your board has buttons for Shark attack, Fish frenzy and Lucky tide.</p>' +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFo) {
         if (!setup.fortLook) setup.fortLook = "snow";
@@ -1280,7 +1283,7 @@
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
           if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm } });
-          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20 } });
+          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise } });
           if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
           if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
