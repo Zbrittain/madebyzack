@@ -28,9 +28,9 @@ for (let i = 0; i < 3000; i++) {
   assert.ok(r.size >= f[3] && r.size <= f[4], f[1] + " size in range");
   assert.ok(NICE.includes(r.size), "a nice size like 64 GB");
 }
-assert.equal(FISH[6][4], FISH[7][4], "clownfish and pufferfish both reach 64 GB");
-assert.equal(gear([]).zone, 0); assert.equal(gear([UNLOCKS.findIndex((u) => u.zone === 1)]).zone, 1); assert.equal(gear([], true).zone, 2);
-assert.equal(gear([]).bag, 64000); assert.equal(gear([], true).bag, UNLOCKS.filter((u) => u.kind === "bag").pop().size);
+assert.ok(FISH.every((f, i) => f[0] === i), "fish ids are their places in the list");
+assert.equal(gear([]).zone, 0); assert.equal(gear([UNLOCKS.findIndex((u) => u.zone === 1)]).zone, 1); assert.equal(gear([], true).zone, ZONES.length - 1); assert.ok(ZONES.length >= 5, "at least 5 places to fish");
+assert.equal(gear([]).bag, 4000); assert.equal(gear([], true).bag, UNLOCKS.filter((u) => u.kind === "bag").pop().size);
 assert.ok(UNLOCKS.every((u, i) => i === 0 || u.need >= UNLOCKS[i - 1].need), "unlocks in order");
 
 let r = await call("T", "/game/create", { mode: "fish", questions: Q, settings: { minutes: 5, energy: 999 } });
@@ -44,7 +44,7 @@ assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 0 })).error, "t
 await call("T", "/game/next", { code });
 
 st = await call("S0", "/game/state", { code });
-assert.equal(st.me.energy, START_ENERGY); assert.equal(st.me.gear.bag, 64000); assert.equal(st.others.length, 1);
+assert.equal(st.me.energy, START_ENERGY); assert.equal(st.me.gear.bag, 4000); assert.equal(st.others.length, 1);
 async function answer(who, right) {
   const s = await call(who, "/game/state", { code });
   const qi = Q.findIndex((q) => q.q === s.q.q), c = Q[qi].c;
@@ -62,7 +62,7 @@ assert.equal(r.ok, true); assert.ok(FISH[r.f]); assert.equal(r.energy, START_ENE
 assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 0 })).error, "already_cast");
 let casts = 1, energy = r.energy;
 while (energy >= ZONES[0].cost) { r = await call("S0", "/game/cast", { code, n: casts, zone: 0 }); assert.equal(r.ok, true); casts++; energy = r.energy;
-  assert.ok(r.bag <= 64000, "never more in the bag than fits"); }
+  assert.ok(r.bag <= 4000, "never more in the bag than fits"); }
 assert.equal((await call("S0", "/game/cast", { code, n: casts, zone: 0 })).error, "no_energy");
 st = await call("S0", "/game/state", { code });
 assert.equal(st.me.casts, casts); assert.ok(Object.keys(st.me.book).length >= 1); assert.equal(st.me.x, 300);
@@ -127,7 +127,7 @@ assert.ok(plan.length >= 3 && plan.length <= 8 && plan.every((e) => e.at >= 5000
 
 // The harbour shop: spend what you've sold; your score (everything sold) stays the same
 {
-  const iBag = UNLOCKS.findIndex((u) => u.name === "8 GB bag"), iDeep = UNLOCKS.findIndex((u) => u.zone === 2);
+  const iBag = UNLOCKS.findIndex((u) => u.name === "32 MB bag"), iDeep = UNLOCKS.findIndex((u) => u.zone === 4);
   let s1 = await call("S1", "/game/state", { code });
   assert.equal(s1.me.wallet, s1.me.sold);
   assert.equal((await call("S1", "/game/buy", { code, i: iBag, x: 900 })).error, "not_at_harbour");
@@ -138,19 +138,25 @@ assert.ok(plan.length >= 3 && plan.length <= 8 && plan.every((e) => e.at >= 5000
   const row = (await G.players(code)).find((p) => p.sk === "p#" + pidS1);
   await G.setPos(code, pidS1, { ...row.pos, sold: 500 * 1000, bag: 0 });
   r = await call("S1", "/game/buy", { code, i: iBag, x: 20 });
-  assert.equal(r.ok, true); assert.equal(r.gear.bag, 8e6); assert.equal(r.wallet, 500 * 1000 - UNLOCKS[iBag].need);
+  assert.equal(r.ok, true); assert.equal(r.gear.bag, 32000); assert.equal(r.wallet, 500 * 1000 - UNLOCKS[iBag].need);
   assert.equal((await call("S1", "/game/buy", { code, i: iBag, x: 20 })).error, "have_it");
   s1 = await call("S1", "/game/state", { code });
-  assert.equal(s1.me.sold, 500 * 1000, "shopping doesn't lower your score"); assert.equal(s1.me.gear.bag, 8e6); assert.deepEqual(s1.me.owned, [iBag]);
+  assert.equal(s1.me.sold, 500 * 1000, "shopping doesn't lower your score"); assert.equal(s1.me.gear.bag, 32000); assert.deepEqual(s1.me.owned, [iBag]);
   assert.equal(better(UNLOCKS[iBag], s1.me.gear), false);
-  assert.ok(s1.dex.bites.length === 3);
+  assert.ok(s1.dex.bites.length === ZONES.length);
 }
 // The teacher playing along has everything (TEACHER_HAS_ALL)
 {
   const { TEACHER_HAS_ALL } = await import("./fish.mjs");
   await call("T", "/game/join", { code, nick: "Mr Brittain" });
   const ts = await call("T", "/game/state", { code });
-  if (ts.me) { assert.equal(ts.me.gear.zone, TEACHER_HAS_ALL ? 2 : 0); assert.equal(ts.me.all, TEACHER_HAS_ALL); }
+  if (ts.me) { assert.equal(ts.me.gear.zone, TEACHER_HAS_ALL ? ZONES.length - 1 : 0); assert.equal(ts.me.all, TEACHER_HAS_ALL); }
+  assert.equal((await call("S1", "/game/testall", { code, on: true })).error, "host_only");
+  assert.equal((await call("T", "/game/testall", { code, on: true })).ok, true);
+  const ts2 = await call("T", "/game/state", { code });
+  if (ts2.me) { assert.equal(ts2.me.all, true); assert.equal(ts2.me.gear.zone, ZONES.length - 1); }
+  assert.equal((await call("S1", "/game/state", { code })).me.all, false, "only the teacher");
+  await call("T", "/game/testall", { code, on: false });
 }
 
 now += 5 * 60000 + 8000;   // + the 4 s countdown

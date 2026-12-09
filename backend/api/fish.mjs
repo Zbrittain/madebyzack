@@ -14,6 +14,8 @@
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
 //   /game/cast {code, n, zone, x}       n = how many casts this player has made (stops a double cast)
 //   /game/sell {code, x}                sell everything in the bag (at the dock)
+//   /game/buy {code, i, x}              buy shop item i at the harbour
+//   /game/testall {code, on}            host: the teacher's own boat has everything (for testing)
 //   /game/sea {code, k}                 host: a sea event now (k = shark, frenzy or lucky)
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 //
@@ -31,50 +33,64 @@ const GO_MS = 4000;
 export const START_ENERGY = 20;
 export const EVENT_MS = 25000, BOTTLE_CHANCE = 0.04, SEA_KINDS = ["shark", "frenzy", "lucky"];
 const KB = 1, MB = 1e3, GB = 1e6, TB = 1e9, PB = 1e12;
-// Zones, nearest the dock first. cost = energy per cast; need = its price in the shop
+// Zones, nearest the dock first. cost = energy per cast; need = its price in the shop.
+// Rebalanced 2026-12-09 (Zack: "at least 5 levels which could be unlocked in a 10 minute game with standard settings";
+// "I'm getting huge fish almost instantly"). Each zone's catches are worth about 8 times the one before, and each
+// price is about 20 casts' worth of the zone before. sim-fish.mjs plays 10-minute games to check the pacing.
 export const ZONES = [
   { id: 0, name: "Coral reef", cost: 4, need: 0 },
-  { id: 1, name: "Open sea", cost: 8, need: 150 * MB },
-  { id: 2, name: "Deep trench", cost: 14, need: 100 * GB },
+  { id: 1, name: "Kelp forest", cost: 5, need: 2 * MB },
+  { id: 2, name: "Open sea", cost: 6, need: 16 * MB },
+  { id: 3, name: "Shipwreck", cost: 8, need: 128 * MB },
+  { id: 4, name: "Deep trench", cost: 10, need: 1 * GB },
 ];
-// Every kind of fish: [id, name, tier, smallest, biggest]. Sizes come from NICE (64 GB, 512 KB ...)
+// Every kind of fish: [id, name, tier, smallest, biggest]. Sizes come from NICE (64 GB, 512 KB ...).
+// Ids never change (fish books store them); new kinds go on the end.
 export const FISH = [
-  [0, "Shrimp", 0, 4 * KB, 512 * KB], [1, "Anchovy", 0, 16 * KB, 1 * MB], [2, "Sardine", 0, 64 * KB, 4 * MB],
-  [3, "Crab", 1, 1 * MB, 32 * MB], [4, "Jellyfish", 1, 4 * MB, 128 * MB], [5, "Mackerel", 1, 16 * MB, 512 * MB],
-  [6, "Clownfish", 2, 16 * MB, 64 * GB], [7, "Pufferfish", 2, 256 * MB, 64 * GB], [8, "Octopus", 2, 1 * GB, 256 * GB], [9, "Turtle", 2, 4 * GB, 512 * GB],
-  [10, "Swordfish", 3, 64 * GB, 2 * TB], [11, "Manta ray", 3, 128 * GB, 4 * TB], [12, "Shark", 3, 256 * GB, 16 * TB], [13, "Anglerfish", 3, 1 * TB, 64 * TB],
-  [14, "Glitch fish", 4, 512 * GB, 128 * TB], [15, "Orca", 5, 1 * PB, 8 * PB],
-  // More creatures, each living in one part of the sea (Zack, 2026-12-09)
-  [16, "Starfish", 0, 8 * KB, 1 * MB], [17, "Seahorse", 1, 512 * KB, 16 * MB], [18, "Sea slug", 2, 8 * MB, 8 * GB],
-  [19, "Flying fish", 1, 4 * MB, 256 * MB], [20, "Electric eel", 2, 512 * MB, 128 * GB], [21, "Hammerhead", 3, 32 * GB, 1 * TB],
-  [22, "Blobfish", 2, 2 * GB, 512 * GB], [23, "Giant squid", 3, 512 * GB, 32 * TB], [24, "Gulper eel", 3, 256 * GB, 16 * TB],
-  [25, "Kraken", 5, 2 * PB, 16 * PB], [26, "Rubber duck", 4, 256 * MB, 64 * GB],
+  [0, "Shrimp", 0, 4 * KB, 64 * KB], [1, "Anchovy", 0, 8 * KB, 128 * KB], [2, "Sardine", 0, 32 * KB, 512 * KB],
+  [3, "Crab", 1, 128 * KB, 2 * MB], [4, "Jellyfish", 1, 512 * KB, 8 * MB], [5, "Mackerel", 1, 1 * MB, 16 * MB],
+  [6, "Clownfish", 2, 512 * KB, 8 * MB], [7, "Pufferfish", 2, 4 * MB, 64 * MB], [8, "Octopus", 2, 16 * MB, 256 * MB], [9, "Turtle", 3, 32 * MB, 512 * MB],
+  [10, "Swordfish", 3, 128 * MB, 2 * GB], [11, "Manta ray", 3, 256 * MB, 4 * GB], [12, "Great white shark", 3, 2 * GB, 32 * GB], [13, "Anglerfish", 3, 4 * GB, 64 * GB],
+  [14, "Glitch fish", 4, 4 * GB, 64 * GB], [15, "Orca", 5, 64 * GB, 512 * GB],
+  [16, "Starfish", 0, 8 * KB, 128 * KB], [17, "Seahorse", 1, 128 * KB, 2 * MB], [18, "Sea slug", 2, 1 * MB, 16 * MB],
+  [19, "Flying fish", 1, 4 * MB, 64 * MB], [20, "Electric eel", 2, 128 * MB, 2 * GB], [21, "Hammerhead shark", 3, 1 * GB, 16 * GB],
+  [22, "Blobfish", 2, 1 * GB, 16 * GB], [23, "Giant squid", 3, 8 * GB, 128 * GB], [24, "Gulper eel", 3, 4 * GB, 64 * GB],
+  [25, "Kraken", 5, 1 * TB, 8 * TB], [26, "Rubber duck", 4, 4 * MB, 64 * MB],
+  // More (2026-12-09): a third shark and some stranger creatures
+  [27, "Tiger shark", 3, 1 * GB, 16 * GB], [28, "Lionfish", 2, 2 * MB, 32 * MB], [29, "Moray eel", 2, 64 * MB, 1 * GB],
+  [30, "Sunfish", 2, 32 * MB, 512 * MB], [31, "Lanternfish", 1, 256 * MB, 4 * GB], [32, "Barreleye", 3, 4 * GB, 64 * GB],
+  [33, "Treasure chest", 4, 1 * GB, 16 * GB], [34, "Leafy sea dragon", 3, 8 * MB, 128 * MB],
 ];
 export const TIERS = ["Common", "Uncommon", "Rare", "Epic", "Bonus", "Legendary"];
-// How often each fish bites in each zone (weights)
-const BITES = [
-  { 0: 22, 1: 20, 2: 20, 3: 16, 4: 12, 5: 5, 6: 4, 7: 1, 16: 14, 17: 8, 18: 3, 26: 0.4 },
-  { 2: 8, 3: 10, 4: 14, 5: 20, 6: 15, 7: 12, 8: 10, 9: 6, 10: 3, 11: 2, 17: 3, 19: 12, 20: 6, 21: 2, 26: 0.5 },
-  { 5: 6, 8: 14, 9: 14, 10: 20, 11: 15, 12: 14, 13: 12, 14: 4, 15: 0.06, 22: 10, 23: 6, 24: 7, 25: 0.04 },   // orca and kraken: very rare
+// How often each fish bites in each zone (weights). Epic and up are about 1 cast in 15; Legendary about 1 in 2500.
+export const BITES = [
+  { 0: 24, 1: 22, 16: 18, 2: 14, 3: 10, 17: 7, 6: 4, 18: 2, 26: 0.3 },                     // coral reef
+  { 2: 10, 3: 12, 4: 16, 5: 18, 17: 6, 28: 9, 7: 6, 34: 2.5, 9: 1.2, 26: 0.4 },            // kelp forest
+  { 5: 12, 19: 20, 4: 12, 7: 10, 8: 12, 30: 8, 10: 4, 11: 3, 21: 1.2, 15: 0.03 },          // open sea
+  { 8: 14, 29: 18, 20: 14, 30: 6, 11: 7, 10: 6, 27: 3, 21: 2.5, 12: 2, 33: 0.8, 14: 0.5 }, // shipwreck
+  { 31: 24, 20: 12, 22: 16, 32: 4, 13: 4, 24: 3.5, 23: 2.5, 12: 2, 14: 0.8, 25: 0.03 },    // deep trench
 ];
 // The harbour shop (Zack, 2026-12-09, replaces unlocking by total sold): sell fish to the fish dealer, then
 // spend what you've sold on upgrades. need = price; the first three (price 0) everyone has. Your score is still
 // everything you've ever sold, so shopping never costs you a place on the board.
 // kind: bag (space in KB), rod (better rods catch rarer fish), boat (sails faster), zone (a new place to fish)
 export const UNLOCKS = [
-  { kind: "bag", name: "64 MB bag", size: 64 * MB, need: 0 },
+  { kind: "bag", name: "4 MB bag", size: 4 * MB, need: 0 },
   { kind: "rod", name: "Twig rod", level: 0, need: 0 },
   { kind: "boat", name: "Rowing boat", level: 0, need: 0 },
-  { kind: "bag", name: "8 GB bag", size: 8 * GB, need: 40 * MB },
-  { kind: "zone", name: "Open sea", zone: 1, need: ZONES[1].need },
-  { kind: "boat", name: "Speedboat", level: 1, need: 1 * GB },
-  { kind: "bag", name: "128 GB bag", size: 128 * GB, need: 2 * GB },
-  { kind: "rod", name: "Fibre optic rod", level: 1, need: 20 * GB },
-  { kind: "bag", name: "4 TB bag", size: 4 * TB, need: 60 * GB },
-  { kind: "zone", name: "Deep trench", zone: 2, need: ZONES[2].need },
-  { kind: "boat", name: "Hover boat", level: 2, need: 1 * TB },
-  { kind: "bag", name: "64 TB bag", size: 64 * TB, need: 3 * TB },
-  { kind: "rod", name: "Quantum rod", level: 2, need: 10 * TB },
+  { kind: "bag", name: "32 MB bag", size: 32 * MB, need: 2 * MB },
+  { kind: "zone", name: "Kelp forest", zone: 1, need: ZONES[1].need },
+  { kind: "boat", name: "Speedboat", level: 1, need: 8 * MB },
+  { kind: "bag", name: "256 MB bag", size: 256 * MB, need: 12 * MB },
+  { kind: "zone", name: "Open sea", zone: 2, need: ZONES[2].need },
+  { kind: "rod", name: "Fibre optic rod", level: 1, need: 64 * MB },
+  { kind: "bag", name: "2 GB bag", size: 2 * GB, need: 100 * MB },
+  { kind: "zone", name: "Shipwreck", zone: 3, need: ZONES[3].need },
+  { kind: "boat", name: "Hover boat", level: 2, need: 400 * MB },
+  { kind: "bag", name: "16 GB bag", size: 16 * GB, need: 800 * MB },
+  { kind: "zone", name: "Deep trench", zone: 4, need: ZONES[4].need },
+  { kind: "rod", name: "Quantum rod", level: 2, need: 3 * GB },
+  { kind: "bag", name: "128 GB bag", size: 128 * GB, need: 8 * GB },
 ];
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 2000 ? n : 20; };
@@ -84,9 +100,9 @@ export function cleanFishSettings(s) {
   return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy), surprises: !!s.surprises, theme: "fish", calm: false, timer: 0 };
 }
 
-// The teacher's own boat has everything (Zack, 2026-12-09: "unlock all levels for Mr Brittain for now to test it").
-// Set to false to make the teacher shop like everyone else.
-export const TEACHER_HAS_ALL = true;
+// The teacher's own boat can have everything, for testing (Zack, 2026-12-09). Off by default: the teacher turns it
+// on or off from their shop window (/game/testall, meta.testAll). Set this to true to give it to every teacher always.
+export const TEACHER_HAS_ALL = false;
 // Where you can sell and shop: the harbour, by the dock on the left (fish.js DOCK = 170, sell below 195)
 export const HARBOUR_X = 230;
 // What a player has, from the shop items they own (indexes into UNLOCKS); all = everything
@@ -156,10 +172,10 @@ export function play(meta, p, t = Date.now(), all = false) {
 }
 const save = (st) => ({ used: st.used, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, last: st.last, brag: st.brag, caught: st.caught,
                         bonus: st.bonus, sharkAt: st.sharkAt, bite: st.bite, lost: st.lost, owned: st.owned, spent: st.spent });
-const cleanX = (x) => { x = Math.round(Number(x)); return Number.isFinite(x) ? Math.max(0, Math.min(3000, x)) : null; };
+const cleanX = (x) => { x = Math.round(Number(x)); return Number.isFinite(x) ? Math.max(0, Math.min(5000, x)) : null; };
 
 export async function fishRoute({ path, body, code, meta, pid, isHost, games, fail, now = Date.now }) {
-  const mineAll = TEACHER_HAS_ALL && !!isHost;
+  const mineAll = !!isHost && (TEACHER_HAS_ALL || !!meta.testAll);
   const live = () => meta.phase === "live" && now() <= meta.endsAt + 3000;
   if (path === "/game/state") {
     const players = await games.players(code);
@@ -255,6 +271,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     await games.updateMeta(code, { sea: [...sea, { k, at: t, by: "teacher" }].slice(-60) });
     return { ok: true };
   }
+  if (path === "/game/testall") { await games.updateMeta(code, { testAll: !!body.on }); return { ok: true, on: !!body.on }; }
   if (path === "/game/kick") {
     const who = String(body.pid || "").slice(0, 12);
     await games.removePlayer(code, who);
@@ -273,7 +290,7 @@ export function better(u, g) {
 
 export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   const nq = meta.questions.length;
-  const rows = players.map((p) => ({ p, st: play(meta, p, t, TEACHER_HAS_ALL && isHost && p.sk === "p#" + pid) }));
+  const rows = players.map((p) => ({ p, st: play(meta, p, t, isHost && (TEACHER_HAS_ALL || !!meta.testAll) && p.sk === "p#" + pid) }));
   const mine = rows.find((r) => r.p.sk === "p#" + pid);
   const out = { code: meta.pk.slice(2), mode: "fish", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: t, boss: { max: 0, hp: 0, zaps: 0 } };

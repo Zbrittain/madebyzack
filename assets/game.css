@@ -1284,3 +1284,25 @@ html.g-focus .game>.g-drawtop .g-bigword{margin:0}
 html.g-focus .game>.c-grid>.c-play>.f-stage{flex:1 1 0;min-height:180px;display:flex;flex-direction:column}
 html.g-focus .game>.c-grid>.c-play>.f-stage>.c-cv{flex:1 1 0;min-height:0;height:auto}
 @media (max-height:820px){html.g-focus .game #cfb+p.gm.g-small{display:none}}
+/* Data Fishing round 4 (2026-12-09): hold buttons at the harbour (border fills clockwise) and a picture-card shop */
+.game .f-harbour{position:absolute;left:12px;bottom:34px;z-index:3;display:flex;gap:10px;flex-wrap:wrap}
+.game .f-harbour[hidden]{display:none}
+.game .f-hold{--p:0;position:relative;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:16px;background:#ffd166;color:#2a1e00;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.game .f-hold.f-hold2{background:#4cc9f0;color:#06263a}
+.game .f-hold svg{width:20px;height:20px}
+.game .f-hold::before{content:"";position:absolute;inset:-5px;border-radius:20px;padding:5px;pointer-events:none;
+  background:conic-gradient(from 0deg,#fff calc(var(--p) * 360deg),rgba(255,255,255,.28) 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.game .f-hold[aria-disabled="true"]{filter:saturate(.3);opacity:.75}
+.game .f-hold:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.game .f-shophead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.2rem;margin:2px 0 6px}
+.game .f-coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffd166 45%,#c9a227);box-shadow:inset 0 0 0 2px #b8860b}
+.game .f-sgroup{margin:12px 0 6px}
+.game .f-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.game .f-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px;border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg)}
+.game .f-item.f-owned{opacity:.6}
+.game .f-ipic{width:100%;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:2px;background:var(--g-bg2);overflow:hidden}
+.game .f-ipic img{width:44px;height:33px;object-fit:contain}
+.game .f-price{font-weight:800;color:var(--g-warn)}
+.game .f-item .gbtn{width:100%}
+.game .f-teach{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:10px;border:2px dashed var(--g-line);border-radius:14px}
