@@ -694,14 +694,16 @@
     if (!F) return;
     var el = F.H.root.querySelector("#f-hud"); if (!el) return;
     if (!el.querySelector(".c-energy")) el.innerHTML = '<span class="c-energy"><span class="c-en tabnum">' + ICO.bolt + '<b></b></span><span class="c-bar" aria-hidden="true"><i></i></span></span>' +
-      '<span class="pill tabnum f-bag"><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span><b></b></span><span class="pill tabnum f-sold"></span>';
+      '<span class="pill tabnum f-bag"><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span><b></b></span><span class="pill tabnum f-bank" title="Your bank: what you can spend in the shop"><span class="f-coin" aria-hidden="true"></span>Bank <b></b></span>';
     var e = F.energy, full = Math.max(F.fullAt || 0, e); F.fullAt = full;
     el.querySelector(".c-en b").textContent = e + " energy";
     el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < 8 ? " c-low" : "");
     el.querySelector(".c-energy .c-bar i").style.width = (full ? 100 * e / full : 0) + "%";
     el.querySelector(".f-bag b").textContent = "Bag " + fmt(F.bag) + " of " + fmt(F.gear.bag);
     el.querySelector(".f-bagbar i").style.width = Math.min(100, 100 * F.bag / F.gear.bag) + "%";
-    el.querySelector(".f-sold").textContent = "Sold " + fmt(F.sold) + " · " + fmt(F.wallet) + " to spend";
+    // Pupils see their bank (what they can spend), not their running total (Zack, 2026-12-09)
+    var bk = el.querySelector(".f-bank b"), bv = fmt(F.wallet);
+    if (bk.textContent !== bv) { bk.textContent = bv; if (F.bankShown != null && window.MBZFX) MBZFX.bump(el.querySelector(".f-bank"), "fx-pop", 500); F.bankShown = bv; }
     var w = F.H.root.querySelector("#f-empty"); if (w) w.hidden = e > 0;
     var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + " of " + ((F.dex && F.dex.fish.length) || 16);
     // Redraw an open shop or fish book only when something in it changed (so buttons don't flicker)
@@ -749,7 +751,7 @@
       var here = atHarbour(), host = !!F.H.hostTop;
       var groups = [["zone", "Places to fish"], ["bag", "Bags: carry more before you sell"], ["rod", "Rods: rarer fish bite more"], ["boat", "Boats: sail faster"]];
       el.innerHTML = head("Harbour shop") +
-        '<div class="f-shophead"><span class="f-coin" aria-hidden="true"></span><span><b class="tabnum">' + fmt(F.wallet) + "</b> to spend</span>" +
+        '<div class="f-shophead"><span class="f-coin" aria-hidden="true"></span><span>Bank: <b class="tabnum">' + fmt(F.wallet) + "</b></span>" +
         (here ? "" : '<span class="pill g-small">Sail back to the harbour to buy</span>') + "</div>" +
         groups.map(function (g) {
           var items = dex.unlocks.map(function (u, i) { return { u: u, i: i }; }).filter(function (o) { return o.u.kind === g[0] && o.u.need > 0; });

@@ -1307,3 +1307,7 @@ html.g-focus .game>.c-grid>.c-play>.f-stage>.c-cv{flex:1 1 0;min-height:0;height
 .game .f-price{font-weight:800;color:var(--g-warn)}
 .game .f-item .gbtn{width:100%}
 .game .f-teach{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:10px;border:2px dashed var(--g-line);border-radius:14px}
+/* Data Fishing: the bank balance in the top bar (2026-12-09) */
+.game .f-bank{display:inline-flex;align-items:center;gap:6px;font-size:1.05rem;background:#fff4cc;color:#5a4300;border-color:#e0b84a}
+.game .f-bank b{font-size:1.15rem}
+.game .f-bank .f-coin{width:20px;height:20px}
