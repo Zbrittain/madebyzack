@@ -407,6 +407,7 @@ html[data-motion="reduce"] .game .pr-board.pr-shake{animation:none}
 .game .c-play{position:relative}
 .game .c-empty{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 24px);background:var(--g-bad);color:#2a0606;border-radius:14px;padding:10px 16px;font-size:1.05rem;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .game .c-empty[hidden]{display:none}
+.game .c-lowwarn{background:var(--g-warn);color:#2a1e00;font-size:.95rem;padding:8px 14px}
 /* Data Fishing: sea colours, the catch card over the game, the fish book and the class board's sea */
 .game[data-g="fish"]{--g-bg:#0b2a44;--g-bg2:#113a5c;--g-fg:#eef8ff;--g-muted:#a9c8e0;--g-line:#24557d;--g-hi:#4fd1ff;--g-hi-ink:#04243a;--g-warn:#ffd166;--g-bad:#ff8a8a;--g-bug:#ff8a8a}
 .game .f-cv{background:#29c5d6}
