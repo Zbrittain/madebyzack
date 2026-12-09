@@ -241,6 +241,22 @@
 
   // ---- polling -------------------------------------------------------------------
   var poll = { timer: null, code: null, fails: 0, last: null, every: 1200 };
+  // What the teacher was looking at, for the gold Report pop-up (assets/reports.js reads window.mbzReportInfo)
+  var reportState = null;
+  (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {
+    var s = poll.last || reportState; if (!s) return "";
+    var NAMES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bounty" };
+    var st = s.settings || {}, out = [];
+    out.push("Game: " + (NAMES[s.mode || "bughunt"] || s.mode) + (s.practice ? " (practice on own)" : "") + (ROLE === "host" ? ", teacher's screen" : ", pupil's screen"));
+    out.push("Mode: " + (s.practice || s.pace === "self" || st.pace === "self" ? "own pace" : "teacher-led") + (st.title ? ", set: " + st.title : "") + (s.code ? ", game code " + s.code : ""));
+    out.push("Stage: " + (s.phase || "?") + (typeof s.qi === "number" && s.nq ? ", question " + (s.qi + 1) + " of " + s.nq : ""));
+    if (s.q && s.q.q) out.push("Question: " + s.q.q + (s.q.a ? " | Answers: " + s.q.a.join(" / ") : ""));
+    var qt = document.querySelector("#game .g-qt");
+    if (qt && !(s.q && s.q.q === qt.textContent)) out.push("On screen: " + qt.textContent.trim().slice(0, 300));
+    var keep = {}; Object.keys(st).forEach(function (k) { if (k !== "guard" && k !== "title") keep[k] = st[k]; });
+    out.push("Settings: " + JSON.stringify(keep).slice(0, 300));
+    return out;
+  });
   function startPolling(code, draw) {
     poll.code = code; poll.fails = 0;
     clearTimeout(poll.timer);
@@ -356,7 +372,7 @@
 
     var urlCodeUsed = false;
     function joinScreen(msg) {
-      stopPolling(); game = null; theme(null); lastKey = "";   // so a second game's lobby always shows, even with the same name
+      stopPolling(); game = null; reportState = null; theme(null); lastKey = "";   // so a second game's lobby always shows, even with the same name
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
       // Play screen (Zack, 2026-12-06, idea 1): one big code box in the middle, Host button under it, practice below.
       // The six boxes are drawn from one real input laid over them, so typing, pasting and phones all just work.
@@ -601,6 +617,7 @@
       if (err) { put("mbz-game", null); guardSet({}); joinScreen(errText(err)); return; }
       theme(s);
       guardSet(s);
+      reportState = s;   // for the Report pop-up
       ME = s.me && !s.practice ? s.me.nick : null;
       var was = pupilPhase; pupilPhase = s.phase;
       if (window.MBZFX && !s.practice) {

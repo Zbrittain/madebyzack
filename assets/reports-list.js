@@ -10,7 +10,7 @@
     return;
   }
   var ico = window.mbzReportIcon, call = window.mbzReports;
-  var all = [], show = { kind: "all", state: "todo" };
+  var all = [], show = { kind: "all", state: "todo" }, shots = {}, big = {};
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function when(ms) {
     var d = new Date(ms);
@@ -41,6 +41,9 @@
       (r.section ? "<span>" + esc(r.section) + "</span>" : "") + "</div>" +
       '<p class="rpl-text">' + esc(r.text) + "</p>" +
       (r.quote ? '<p class="rpl-q">' + esc(r.quote) + "</p>" : "") +
+      (r.where ? '<p class="rpl-where">' + esc(r.where) + "</p>" : "") +
+      (r.shot ? (shots[r.id] ? '<button type="button" class="rpl-pic' + (big[r.id] ? " big" : "") + '" aria-label="' + (big[r.id] ? "Make the picture smaller" : "Make the picture bigger") + '"><img alt="Picture of the page when it was reported" src="' + esc(shots[r.id]) + '"></button>' :
+        '<p><button type="button" class="stepbtn rpl-show">Show picture of the page</button></p>') : "") +
       '<div class="rpl-meta"><span>' + esc(when(r.at)) + (r.by ? " by " + esc(r.by) : "") + "</span>" +
       (r.done && r.doneAt ? "<span>Done " + esc(when(r.doneAt)) + "</span>" : "") +
       '<button type="button" class="rpl-del">Delete</button></div></div></li>';
@@ -48,7 +51,7 @@
   function paint() {
     var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
     box.innerHTML = filters() + (list.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("list") + 'Copy this list for Claude</button> <span class="rpl-copied" role="status" aria-live="polite"></span></p>' : "") + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
-      '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. Press the gold Report button at the bottom of any page to add one.") + "</p>");
+      '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. On any page, press Alt+R (Option+R on a Mac), or use Report in the settings gear, to add one.") + "</p>");
   }
   function find(id) { for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; }
   box.addEventListener("click", function (e) {
@@ -57,6 +60,15 @@
     if (f) { if (f.dataset.k) show.kind = f.dataset.k; if (f.dataset.s) show.state = f.dataset.s; paint(); return; }
     var li = e.target.closest("li[data-id]"); if (!li) return;
     var r = find(li.getAttribute("data-id")); if (!r) return;
+    if (e.target.closest(".rpl-pic")) { big[r.id] = !big[r.id]; paint(); return; }
+    var sb = e.target.closest(".rpl-show");
+    if (sb) {
+      sb.disabled = true; sb.textContent = "Loading picture...";
+      call("/reports/shot", { id: r.id }).then(function (j) {
+        if (j._status === 200 && j.img) { shots[r.id] = j.img; paint(); } else { sb.disabled = false; sb.textContent = "Picture not found. Try again"; }
+      }, function () { sb.disabled = false; sb.textContent = "Couldn't load. Try again"; });
+      return;
+    }
     if (e.target.closest(".rpl-tick")) {
       var to = !r.done;
       r.done = to ? 1 : 0; r.doneAt = to ? Date.now() : 0; paint();
@@ -76,6 +88,7 @@
     var txt = "MadeByZack teacher reports (" + list.length + ")\n\n" + list.map(function (r, i) {
       return (i + 1) + ". " + (r.kind === "bug" ? "BUG" : "ADDITION") + (r.done ? " (done)" : "") + "\n   Page: " + (r.title || "") + " " + location.origin + (r.page || "/") +
         (r.section ? "\n   Part of page: " + r.section : "") + (r.quote ? "\n   Highlighted: \"" + r.quote.replace(/\s+/g, " ") + "\"" : "") +
+        (r.where ? "\n   On screen: " + r.where.replace(/\n/g, "\n     ") : "") + (r.view ? "\n   Screen size: " + r.view : "") + (r.shot ? "\n   (Has a screenshot on the reports page)" : "") +
         "\n   " + r.text.replace(/\n/g, "\n   ") + "\n   Reported: " + when(r.at);
     }).join("\n\n");
     var out = box.querySelector(".rpl-copied");

@@ -58,6 +58,10 @@
   var AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>';
 
   var G = null;   // the level being played
+  (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {   // for the gold Report pop-up (assets/reports.js)
+    if (!G) return "Dotpath: level map";
+    return "Dotpath level " + (G.i + 1) + " of " + LV.length + " (id " + G.l.id + (G.l.ch ? ", " + G.l.ch : "") + "), step " + G.step + ", mistakes " + G.bad + (G.done ? ", finished" : "");
+  });
 
   // ---- playing a level -------------------------------------------------------------------------
   function play(i) {

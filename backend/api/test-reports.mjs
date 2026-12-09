@@ -29,6 +29,17 @@ r = await call("T", "/reports/done", { id: first, done: true }); assert.equal(r.
 r = await call("T", "/reports/list"); assert.equal(r.reports[1].id, first); assert.equal(r.reports[1].done, 1);
 r = await call("T", "/reports/done", { id: "r#0000000000000#abcdefg", done: true }); assert.equal(r.status, 404);
 r = await call("T", "/reports/done", { id: "bad" }); assert.equal(r.status, 400);
+const img = "data:image/jpeg;base64," + "A".repeat(4000);
+r = await call("T", "/reports/add", { kind: "bug", text: "Broken", shot: "data:text/html;base64,AAAA" }); assert.equal(r.status, 413);
+r = await call("T", "/reports/add", { kind: "bug", text: "Broken", shot: "data:image/jpeg;base64," + "A".repeat(400000) }); assert.equal(r.status, 413);
+r = await call("T", "/reports/add", { kind: "bug", text: "Broken", shot: img, where: "Game: Bug Hunt\nQuestion 3", view: "1280x720" });
+assert.equal(r.status, 200); assert.equal(r.report.shot, 1); assert.equal(r.report.where, "Game: Bug Hunt\nQuestion 3"); const withShot = r.report.id;
+r = await call("T", "/reports/list"); assert.equal(r.reports.length, 3); assert.ok(r.reports.every((x) => !x.img));
+r = await call("S", "/reports/shot", { id: withShot }); assert.equal(r.status, 403);
+r = await call("T", "/reports/shot", { id: withShot }); assert.equal(r.status, 200); assert.equal(r.img, img);
+r = await call("T", "/reports/shot", { id: first }); assert.equal(r.status, 404);
+r = await call("T", "/reports/delete", { id: withShot }); assert.equal(r.status, 200);
+r = await call("T", "/reports/shot", { id: withShot }); assert.equal(r.status, 404);
 r = await call("T", "/reports/delete", { id: first }); assert.equal(r.status, 200);
 r = await call("T", "/reports/list"); assert.equal(r.reports.length, 1);
 console.log("reports: all good");
