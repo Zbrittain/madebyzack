@@ -1026,7 +1026,7 @@
       } else if (isCl) {
         var energy = setup.energy || 60;
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-          '<p class="gm">Everyone answers questions at their own pace to earn energy, then climb a huge world of ledges up to the cloud as their own character. Any movement uses energy: walking uses a little, and every jump (or double jump) uses 5. Bits they collect on the way give a little more. Miss a ledge and they fall. The highest point reached wins. Pupils need to sign in for this game.</p>' +
+          '<p class="gm">Everyone answers questions at their own pace to earn energy, then climb a huge world of ledges up to the cloud as their own character. Any movement uses energy: walking uses a little, a jump uses 5 and a double jump 10. Glowing dots show the way to the next ledge. Bits they collect on the way give a little more. Miss a ledge and they fall. The highest point reached wins.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +

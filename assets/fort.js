@@ -64,7 +64,7 @@
   // ---- animations (2026-12-08) ---------------------------------------------------------
   // Balls fly in an arc and splat (or knock bricks off a fort), hits splat on your screen, energy zips into the bar,
   // and the teacher's board shows every throw. All short, no flashing, and none at all if the device asks for less motion.
-  function still() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.hidden; }
+  function still() { return document.hidden || document.documentElement.getAttribute("data-motion") === "reduce"; }   // the site's setting, not the computer's (see fx.js)
   function layer(H) {
     var el = H.root.querySelector(".fx-layer");
     if (!el) { el = document.createElement("div"); el.className = "fx-layer"; el.setAttribute("aria-hidden", "true"); H.root.appendChild(el); }
