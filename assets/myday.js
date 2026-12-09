@@ -11,7 +11,8 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ORDER = ["Pre-School", "Form AM", "1", "2", "Break AM", "3", "4", "Form PM", "Break PM", "5", "6", "Post-School"];
   var KEY = "mbz-tt", VIEW = "mbz-tt-view";
-  var rows = null, meets = [], view = "today", editing = false, meeting = false, msg = "";
+  var rows = null, meets = [], covers = [], offs = [], view = "today", editing = false, meeting = false, msg = "";
+  var wk = 0, pick = null, cover = null, mon = 0, msel = null, mk = "hol";   // week shown, day picked, cover being edited, month shown, days picked on the month
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -37,37 +38,58 @@
     var g = (r.g || "").trim();
     if (r.mt) return "meet";
     if (!g) return "brk";
-    if (/^(ppa|sup|free)$/i.test(g)) return "free";
+    if (/^sup$/i.test(g)) return "sup";
+    if (/^(ppa|free)$/i.test(g)) return "free";
     var y = year(g);
     return y >= 7 && y <= 13 ? "y" + Math.min(y, 11) : "misc";
   }
-  function name(g) { return { PPA: "PPA (planning)", SUP: "Support", Duty: "Break duty" }[g] || g; }
+  function name(g) { return { PPA: "PPA (planning)", SUP: "Supply", Duty: "Break duty" }[g] || g; }
+  function isSup(r) { return /^sup$/i.test((r.g || "").trim()); }
+  function title(r) { return r.cov && r.cov.g ? "Supply: " + r.cov.g : name(r.g); }
+  function same(a, b) { return !!(a && b) && a.d === b.d && a.p === b.p && a.s === b.s && !!a.mt === !!b.mt; }
   function plain(g) { if (!/\//.test(g || "")) return ""; var y = year(g); return y ? "Year " + y + " Computing" : ""; }
-  function room(r) { return r.r && !/^(n\/a|venue)$/i.test(r.r) ? "Room " + r.r : ""; }
+  function room(r) { if (r.cov && r.cov.r) return "Room " + r.cov.r; return r.r && !/^(n\/a|venue)$/i.test(r.r) ? "Room " + r.r : ""; }
   function shown(r) { return !(/^(pre|post)/i.test(r.p) && !(r.g || "").trim()); }   // empty before/after school slots are left out
   // Zack's own meetings (2026-12-09): {id, t, w: weekday 0-4 every week, or dt: "YYYY-MM-DD" once, s, e, r}
   function iso(dt) { return dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2); }
-  function weekDate(d) {   // the date of weekday d this week (next week at weekends)
-    var t = new Date(), wd = (t.getDay() + 6) % 7, mon = new Date(t.getFullYear(), t.getMonth(), t.getDate() - wd + (wd > 4 ? 7 : 0));
-    return new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + d);
+  function weekDate(d, w) {   // the date of weekday d this week (next week at weekends), plus w (or the week picked) weeks
+    var t = new Date(), wd = (t.getDay() + 6) % 7, m0 = new Date(t.getFullYear(), t.getMonth(), t.getDate() - wd + (wd > 4 ? 7 : 0));
+    return new Date(m0.getFullYear(), m0.getMonth(), m0.getDate() + d + 7 * (w == null ? wk : w));
   }
+  function fromIso(v) { var p = String(v).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function offOn(dt) { var day = iso(dt); return (offs || []).filter(function (o) { return o.from <= day && day <= o.to; })[0] || null; }
+  function coverOn(day, p) { return (covers || []).filter(function (c) { return c.dt === day && c.p === p; })[0] || null; }
+  var OFFNAME = { hol: "Holiday", inset: "INSET day", other: "Day off" };
+  function offName(o) { return o.t || OFFNAME[o.k] || "Day off"; }
   function meetsOn(d, dt) {
     var day = iso(dt || weekDate(d));
     return (meets || []).filter(function (m) { return m.dt ? m.dt === day : m.w === d; })
       .map(function (m) { return { d: d, p: "Meeting", s: m.s, e: m.e, g: m.t, r: m.r, mt: m.id || "m" }; });
   }
-  function dayRows(d, dt) { return (rows || []).filter(function (r) { return r.d === d && shown(r); }).concat(meetsOn(d, dt)).sort(function (a, b) { return mins(a.s) - mins(b.s) || (a.mt ? 1 : -1); }); }
+  function dayRows(d, dt) {
+    var day = iso(dt || weekDate(d));
+    return (rows || []).filter(function (r) { return r.d === d && shown(r); }).map(function (r) {
+      var c = isSup(r) && coverOn(day, r.p);
+      return c ? Object.assign({}, r, { cov: c }) : r;
+    }).concat(meetsOn(d, dt)).sort(function (a, b) { return mins(a.s) - mins(b.s) || (a.mt ? 1 : -1); }); }
 
   // Which school day to show: today, or the next school day at weekends / after school ends
-  function schoolDay() {
-    var t = new Date(), wd = (t.getDay() + 6) % 7, add = 0;   // 0 = Monday
-    if (wd <= 4) {
+  function schoolDay() {   // holidays and INSET days on the month calendar are skipped
+    var t = new Date(), wd = (t.getDay() + 6) % 7;   // 0 = Monday
+    if (wd <= 4 && !offOn(t)) {
       var list = dayRows(wd, t), last = list.length ? mins(list[list.length - 1].e) : 0;
       if (nowMins() < last || !list.length) return { d: wd, date: t, today: true };
-      add = wd === 4 ? 3 : 1;
-    } else add = 7 - wd;
-    var n = new Date(t.getFullYear(), t.getMonth(), t.getDate() + add);
-    return { d: (n.getDay() + 6) % 7, date: n, today: false };
+    }
+    for (var add = 1; add < 60; add++) {
+      var n = new Date(t.getFullYear(), t.getMonth(), t.getDate() + add), nd = (n.getDay() + 6) % 7;
+      if (nd <= 4 && !offOn(n)) return { d: nd, date: n, today: false };
+    }
+    return { d: 0, date: weekDate(0), today: false };
+  }
+  function shownDay() {   // the day on the Day view: the one picked, or today / the next school day
+    if (!pick) return schoolDay();
+    var dt = fromIso(pick);
+    return { d: (dt.getDay() + 6) % 7, date: dt, today: iso(dt) === iso(new Date()), picked: true };
   }
 
   // ---- reading what Zack pastes from his Google Sheet (Week_Calendar: Day, Period, S-Time, E-Time, Group, Room) ----
@@ -87,21 +109,34 @@
   }
 
   // ---- drawing ----
+  function dnav() {   // Day: Mon..Fri of that week + arrows. Week: arrows. Month: arrows.
+    var arr = function (n, lbl) { return '<button type="button" class="md-arr" data-nav="' + n + '" title="' + lbl + '">' + (n < 0 ? I.arrowleft : I.arrowright) + '<span class="sr">' + lbl + "</span></button>"; };
+    if (view === "month") {
+      var m = new Date(new Date().getFullYear(), new Date().getMonth() + mon, 1);
+      return '<div class="md-dnav">' + arr(-1, "Last month") + "<b>" + MONTHS[m.getMonth()] + " " + m.getFullYear() + "</b>" + arr(1, "Next month") + "</div>";
+    }
+    if (view === "week") return '<div class="md-dnav">' + arr(-1, "Last week") + "<b>" + (wk === 0 ? "This week" : "Week of " + weekDate(0).getDate() + " " + MONTHS[weekDate(0).getMonth()]) + "</b>" + arr(1, "Next week") + "</div>";
+    var sd = shownDay(), today = iso(new Date());
+    return '<div class="md-dnav">' + arr(-1, "Last week") + DAYS.map(function (n, d) {
+      var dt = weekDate(d), on = iso(dt) === iso(sd.date), o = offOn(dt);
+      return '<button type="button" class="md-dbtn' + (iso(dt) === today ? " td" : "") + (o ? " off" : "") + '" data-day="' + iso(dt) + '" aria-pressed="' + on + '"><b>' + n.slice(0, 3) + "</b><span>" + dt.getDate() + "</span></button>";
+    }).join("") + arr(1, "Next week") + "</div>";
+  }
   function head(sd) {
-    var title = view === "week" ? "My week" : DAYS[sd.d];
-    var sub = view === "week" ? "" : (sd.today ? "Today, " : "Next school day, ") + sd.date.getDate() + " " + MONTHS[sd.date.getMonth()];
+    var title = view === "week" ? "My week" : view === "month" ? "My calendar" : DAYS[sd.d];
+    var sub = view !== "today" ? "" : (sd.today ? "Today, " : sd.picked ? "" : "Next school day, ") + sd.date.getDate() + " " + MONTHS[sd.date.getMonth()];
     return '<div class="md-hd"><div><h1>' + esc(title) + "</h1>" + (sub ? '<p class="md-sub">' + esc(sub) + "</p>" : "") + "</div>" +
       '<div class="md-tog" role="group" aria-label="Show">' +
-      '<button type="button" data-v="today" aria-pressed="' + (view === "today") + '">Today</button>' +
-      '<button type="button" data-v="week" aria-pressed="' + (view === "week") + '">Week</button></div>' +
-      (view === "week" ? nowBar() : "") +
-      '<span class="md-priv" title="Only you can see this">' + (I.eye || "") + (view === "week" ? "Only you" : "Only you can see this") + "</span>" +
+      '<button type="button" data-v="today" aria-pressed="' + (view === "today") + '">Day</button>' +
+      '<button type="button" data-v="week" aria-pressed="' + (view === "week") + '">Week</button>' +
+      '<button type="button" data-v="month" aria-pressed="' + (view === "month") + '">Month</button></div>' + dnav() +
+      '<span class="md-priv" title="Only you can see this">' + (I.eye || "") + "Only you</span>" +
       '<button type="button" class="md-add" data-act="meet">' + (I.plus || "") + "<span>Meetings</span></button>" +
       '<button type="button" class="md-edit" data-act="edit" title="Change my timetable">' + (I.pen || "") + '<span class="sr">Change my timetable</span></button></div>';
   }
   function current() {   // {now, next} for today, if school is on
     var t = new Date(), wd = (t.getDay() + 6) % 7;
-    if (wd > 4) return {};
+    if (wd > 4 || offOn(t)) return {};
     var list = dayRows(wd, t), n = nowMins(), now = null, next = null;
     list.forEach(function (r) {
       if (mins(r.s) <= n && n < mins(r.e)) { if (!now || now.mt || isBreak(now) || !(now.g || "").trim()) now = r; }
@@ -113,13 +148,14 @@
     var c = current();
     if (!c.now && !c.next) return "";
     var h = '<div class="md-ban ' + (c.now ? kind(c.now) : "free") + '">';
-    if (c.now) h += "<b>Now: " + esc(c.now.g ? name(c.now.g) : label(c.now.p)) + "</b><span>" + esc([room(c.now), Math.ceil(mins(c.now.e) - nowMins()) + " min left"].filter(Boolean).join(" · ")) + "</span>";
-    if (c.next) h += '<span class="md-nx">Next: ' + esc(name(c.next.g) || label(c.next.p)) + " at " + esc(c.next.s) + "</span>";
+    if (c.now) h += "<b>Now: " + esc(c.now.g ? title(c.now) : label(c.now.p)) + "</b><span>" + esc([room(c.now), Math.ceil(mins(c.now.e) - nowMins()) + " min left"].filter(Boolean).join(" · ")) + "</span>";
+    if (c.next) h += '<span class="md-nx">Next: ' + esc(title(c.next) || label(c.next.p)) + " at " + esc(c.next.s) + "</span>";
     return h + "</div>";
   }
 
   function today() {
-    var sd = schoolDay(), list = dayRows(sd.d, sd.date), n = sd.today ? nowMins() : -1;
+    var sd = shownDay(), list = dayRows(sd.d, sd.date), n = sd.today ? nowMins() : (iso(sd.date) < iso(new Date()) ? 9999 : -1), o = offOn(sd.date);
+    if (o) return head(sd) + '<div class="md-offday ' + o.k + '">' + (I.calendar || "") + "<b>" + esc(offName(o)) + "</b><span>No lessons. Marked on your month calendar.</span></div>";
     if (!list.length) return head(sd) + '<p class="md-none">Nothing on your timetable for ' + DAYS[sd.d] + ".</p>";
     var h = '<div class="md-list" style="grid-template-rows:' + list.map(function (r) {
       var now = mins(r.s) <= n && n < mins(r.e);
@@ -132,10 +168,11 @@
         return;
       }
       var left = Math.ceil(mins(r.e) - n), frac = Math.max(0, Math.min(1, (n - mins(r.s)) / Math.max(1, mins(r.e) - mins(r.s))));
-      h += '<div class="md-it ' + k + (past ? " past" : "") + (now ? " now" : "") + '">' +
+      var sup = isSup(r) ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(sd.date) + '" title="Add or change the cover"' : "";
+      h += '<div class="md-it ' + k + (past ? " past" : "") + (now ? " now" : "") + '"' + sup + ">" +
         '<div class="md-t"><b>' + esc(r.s) + "</b><span>" + esc(r.e) + "</span></div>" +
         '<div class="md-pl">' + esc(label(r.p)) + "</div>" +
-        '<div class="md-g"><div><b>' + esc(name(r.g)) + "</b>" + (plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" +
+        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" +
         (now ? '<div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div><p class="md-left">' + left + " minute" + (left === 1 ? "" : "s") + " left</p>" : "") + "</div>" +
         '<div class="md-rm">' + esc(room(r)) + "</div>" +
         (now ? '<span class="md-tag">Now</span>' : past ? '<span class="md-done">' + (I.checkcircle || "") + "Done</span>" : "<span></span>") + "</div>";
@@ -144,7 +181,8 @@
   }
 
   function week() {
-    var sd = schoolDay(), keys = [];
+    var sd = schoolDay(), keys = [], wkRows = {};
+    DAYS.forEach(function (n, d) { wkRows[d] = dayRows(d, weekDate(d)).filter(function (x) { return !x.mt; }); });
     ORDER.forEach(function (p) { if ((rows || []).some(function (r) { return r.p.toLowerCase() === p.toLowerCase() && shown(r); })) keys.push(p); });
     (rows || []).forEach(function (r) { if (shown(r) && !keys.some(function (k) { return k.toLowerCase() === r.p.toLowerCase(); })) keys.push(r.p); });
     var thin = function (p) { return !/^\d+$/.test(p); };
@@ -159,29 +197,95 @@
         if (!keys.some(function (x) { return x.toLowerCase() === key.toLowerCase(); })) keys.splice(/^pre/i.test(key) ? 0 : keys.length, 0, key);
       });
     });
-    var t = new Date(), wd = (t.getDay() + 6) % 7, c = current();
+    var t = new Date(), wd = wk === 0 ? (t.getDay() + 6) % 7 : wk < 0 ? 9 : -1, c = wk === 0 ? current() : {};
+    var tdi = wk === 0 && iso(sd.date) === iso(weekDate(sd.d)) ? sd.d : -1;
     var h = '<div class="md-wk" style="grid-template-rows:auto ' + keys.map(function (p) {
       var busy = DAYS.some(function (n, d) { return (placed[p.toLowerCase() + "|" + d] || []).length && (rows || []).some(function (x) { return x.d === d && shown(x) && x.p.toLowerCase() === p.toLowerCase(); }); });
       return thin(p) && !busy ? "minmax(0,.6fr)" : "minmax(0,1fr)";
     }).join(" ") + '">';
-    h += "<div></div>" + DAYS.map(function (n, i) { return '<div class="md-dh' + (i === sd.d ? " td" : "") + '">' + n + (i === sd.d ? "<small>" + (sd.today ? "Today" : "Next") + "</small>" : "") + "</div>"; }).join("");
+    h += "<div></div>" + DAYS.map(function (n, i) {
+      var o = offOn(weekDate(i));
+      return '<button type="button" class="md-dh' + (i === tdi ? " td" : "") + '" data-open="' + iso(weekDate(i)) + '" title="Show just this day">' + n + " " + weekDate(i).getDate() +
+        (o ? '<small class="md-offc ' + o.k + '">' + esc(offName(o)) + "</small>" : i === tdi ? "<small>" + (sd.today ? "Today" : "Next") + "</small>" : "") + "</button>";
+    }).join("");
     keys.forEach(function (p) {
       h += '<div class="md-sl">' + esc(short(p)) + "</div>";
       DAYS.forEach(function (n, d) {
-        var r = (rows || []).filter(function (x) { return x.d === d && x.p.toLowerCase() === p.toLowerCase(); })[0];
+        var r = wkRows[d].filter(function (x) { return x.p.toLowerCase() === p.toLowerCase(); })[0], off = offOn(weekDate(d)) ? " off" : "";
         var ms = placed[p.toLowerCase() + "|" + d] || [];
         var chips = ms.map(function (m) { return '<i class="md-mt">' + esc(m.g) + " " + esc(m.s) + "</i>"; }).join("");
-        if ((!r || !shown(r)) && ms.length) { h += '<div class="md-c meet thin' + (d === sd.d ? " td" : "") + '">' + chips + "</div>"; return; }
+        if ((!r || !shown(r)) && ms.length) { h += '<div class="md-c meet thin' + (d === tdi ? " td" : "") + off + '">' + chips + "</div>"; return; }
         if (!r || !shown(r)) { h += "<div></div>"; return; }
-        var k = kind(r), now = c.now === r && d === wd, past = d < wd || (d === wd && nowMins() >= mins(r.e));
+        var k = kind(r), now = same(c.now, r) && d === wd, past = d < wd || (d === wd && nowMins() >= mins(r.e));
         if (wd > 4) past = false;
-        h += '<div class="md-c ' + k + (thin(p) ? " thin" : "") + (d === sd.d ? " td" : "") + (now ? " now" : "") + (past ? " past" : "") + '">' +
-          (r.g ? "<b>" + esc(name(r.g)) + "</b>" : "") + (thin(p) ? "" : "<span>" + esc(r.s) + (room(r) ? " · " + esc(r.r) : "") + "</span>") +
+        var sup = isSup(r) && !off ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(weekDate(d)) + '" title="Add or change the cover"' : "";
+        h += '<div class="md-c ' + k + (thin(p) ? " thin" : "") + (d === tdi ? " td" : "") + (now ? " now" : "") + (past ? " past" : "") + off + '"' + sup + ">" +
+          (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + (thin(p) ? "" : "<span>" + esc(r.s) + (room(r) ? " · " + esc(room(r).replace("Room ", "")) : "") + "</span>") +
           (now ? "<em>Now</em>" : "") + chips + "</div>";
       });
     });
     return head(sd) + h + "</div>";
   }
+
+  // ---- Month calendar (2026-12-09): mark holidays, INSET and other days off ----
+  function month() {
+    var t = new Date(), m = new Date(t.getFullYear(), t.getMonth() + mon, 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0);
+    var start = new Date(m.getFullYear(), m.getMonth(), 1 - (m.getDay() + 6) % 7), today = iso(t);
+    var h = '<div class="md-mon"><div class="md-mgrid">' + DAYS.map(function (n) { return '<div class="md-mh">' + n.slice(0, 3) + "</div>"; }).join("");
+    for (var dt = start; dt <= last || (dt.getDay() + 6) % 7 !== 0; dt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1)) {
+      var wd = (dt.getDay() + 6) % 7;
+      if (wd > 4) continue;
+      var day = iso(dt), o = offOn(dt), inM = dt.getMonth() === m.getMonth();
+      var sel = msel && msel.from <= day && day <= msel.to;
+      var nm = (meets || []).filter(function (x) { return x.dt === day; }).length, nc = (covers || []).filter(function (x) { return x.dt === day; }).length;
+      h += '<button type="button" class="md-md' + (inM ? "" : " out") + (day === today ? " td" : "") + (sel ? " sel" : "") + (o ? " off " + o.k : "") + '" data-md="' + day + '"><b>' + dt.getDate() + "</b>" +
+        (o ? "<span>" + esc(offName(o)) + "</span>" : "") +
+        (nm ? '<i class="md-dot meet">' + nm + " meeting" + (nm > 1 ? "s" : "") + "</i>" : "") + (nc ? '<i class="md-dot sup">' + nc + " cover" + (nc > 1 ? "s" : "") + "</i>" : "") + "</button>";
+    }
+    h += "</div>" + monthSide() + "</div>";
+    return head({}) + h;
+  }
+  function nice(day) { var d = fromIso(day); return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3); }
+  function monthSide() {
+    var h = '<div class="md-mside">';
+    if (msel) {
+      var hit = (offs || []).filter(function (o) { return !(o.to < msel.from || o.from > msel.to); });
+      h += "<h2>" + esc(nice(msel.from) + (msel.to !== msel.from ? " to " + nice(msel.to) : "")) + "</h2>" +
+        (msel.to === msel.from ? '<p class="md-sub">Tap another day to pick a run of days.</p>' : "") +
+        '<div class="md-kinds" role="group" aria-label="What is it">' + ["hol", "inset", "other"].map(function (k) { return '<button type="button" class="' + k + '" data-mk="' + k + '" aria-pressed="' + (mk === k) + '">' + OFFNAME[k].replace(" day", "") + "</button>"; }).join("") + "</div>" +
+        '<label class="md-lab">Name <small>(if you like)</small><input id="mf-t" maxlength="60" placeholder="e.g. Christmas holiday"></label>' +
+        '<div class="md-btns"><button type="button" class="tc-btn" data-act="addoff">' + (I.checkcircle || "") + "<span>Mark " + (msel.to === msel.from ? "this day" : "these days") + "</span></button>" +
+        '<button type="button" class="md-cancel" data-act="openday">Open this day</button></div>' +
+        (hit.length ? '<p class="md-sub" style="margin-top:12px">Already marked:</p>' + hit.map(function (o) { return '<div class="md-mi ' + o.k + '"><div><b>' + esc(offName(o)) + "</b><span>" + esc(nice(o.from) + (o.to !== o.from ? " to " + nice(o.to) : "")) + '</span></div><button type="button" class="md-del" data-deloff="' + esc(o.id) + '">Remove</button></div>'; }).join("") : "");
+    } else {
+      var up = (offs || []).filter(function (o) { return o.to >= iso(new Date()); }).sort(function (a, b) { return a.from.localeCompare(b.from); }).slice(0, 5);
+      h += "<h2>Holidays and INSET</h2><p class=\"md-sub\">Tap a day on the calendar to mark it. Marked days show no lessons.</p>" +
+        (up.length ? up.map(function (o) { return '<div class="md-mi ' + o.k + '"><div><b>' + esc(offName(o)) + "</b><span>" + esc(nice(o.from) + (o.to !== o.from ? " to " + nice(o.to) : "")) + "</span></div></div>"; }).join("") : '<p class="md-none">Nothing marked yet.</p>');
+    }
+    return h + '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
+  }
+
+  // ---- Supply cover in a SUP slot ----
+  function coverView() {
+    var dt = fromIso(cover.dt), r = (rows || []).filter(function (x) { return x.d === (dt.getDay() + 6) % 7 && x.p === cover.p; })[0] || {}, c = coverOn(cover.dt, cover.p) || {};
+    return '<div class="md-set md-cov"><h1>Supply cover</h1><p class="md-sub">' + esc(DAYS[(dt.getDay() + 6) % 7] + " " + dt.getDate() + " " + MONTHS[dt.getMonth()] + ", " + label(cover.p) + (r.s ? ", " + r.s + " to " + r.e : "")) + "</p>" +
+      '<label class="md-lab">Class you are covering<input id="mf-g" maxlength="40" placeholder="e.g. 8x/Ma1" value="' + esc(c.g || "") + '"></label>' +
+      '<div class="md-two"><label class="md-lab">Room<input id="mf-r" maxlength="30" value="' + esc(c.r || "") + '"></label>' +
+      '<label class="md-lab">Note <small>(if you like)</small><input id="mf-n" maxlength="120" placeholder="e.g. work set on Teams" value="' + esc(c.n || "") + '"></label></div>' +
+      '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p>" +
+      '<div class="md-btns"><button type="button" class="tc-btn" data-act="savecov">' + (I.checkcircle || "") + "<span>Save cover</span></button>" +
+      (c.dt ? '<button type="button" class="md-del" data-act="delcov">Remove cover</button>' : "") +
+      '<button type="button" class="md-cancel" data-act="cancel">Cancel</button></div></div>';
+  }
+  function saveTT(body, after, done) {
+    var m = document.getElementById("md-msg");
+    if (m) m.textContent = "Saving...";
+    window.MBZA.call("POST", "/timetable", body).then(function (j) {
+      if (j && j.saved) { take(j.timetable); save(KEY, j.timetable); if (done) done(); msg = after || ""; draw(); msg = ""; }
+      else if (m) m.textContent = "That didn't save. Check you're signed in, then try again.";
+    }, function () { if (m) m.textContent = "That didn't save. Check you're signed in, then try again."; });
+  }
+  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; }
 
   function editor() {
     return '<div class="md-set"><h1>Add my timetable</h1>' +
@@ -235,36 +339,39 @@
     var h = '<div class="md-mini">';
     if (c.now) {
       var k = kind(c.now), m = Math.ceil(mins(c.now.e) - n), frac = Math.max(0, Math.min(1, (n - mins(c.now.s)) / Math.max(1, mins(c.now.e) - mins(c.now.s))));
-      h += '<div class="md-mnow ' + k + '"><span class="md-k">Now · ' + esc(label(c.now.p)) + "</span><b>" + esc(c.now.g ? name(c.now.g) : label(c.now.p)) + "</b>" +
+      h += '<div class="md-mnow ' + k + '"><span class="md-k">Now · ' + esc(label(c.now.p)) + "</span><b>" + esc(c.now.g ? title(c.now) : label(c.now.p)) + "</b>" +
         "<span>" + esc([room(c.now), m + " min left"].filter(Boolean).join(" · ")) + '</span><div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div></div>';
     } else {
       var first = list.filter(function (r) { return mins(r.s) > n && kind(r) !== "brk"; })[0];
       h += '<div class="md-mnow free"><span class="md-k">' + (sd.today ? "Free right now" : esc(DAYS[sd.d]) + " " + sd.date.getDate() + " " + MONTHS[sd.date.getMonth()]) + "</span><b>" +
-        (sd.today ? "No lesson" : first ? esc(name(first.g)) + " at " + esc(first.s) : "Nothing on") + "</b><span>" + (sd.today ? "" : "First thing that day") + "</span></div>";
+        (sd.today ? "No lesson" : first ? esc(title(first)) + " at " + esc(first.s) : "Nothing on") + "</b><span>" + (sd.today ? "" : "First thing that day") + "</span></div>";
       if (!sd.today && first) left = left.filter(function (r) { return r !== first; });
     }
-    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(name(c.next.g) || label(c.next.p)) + "</b><span>" + esc(room(c.next) || label(c.next.p)) + "</span></div>";
+    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(title(c.next) || label(c.next.p)) + "</b><span>" + esc(room(c.next) || label(c.next.p)) + "</span></div>";
     h += '<div class="md-mrest"><span class="md-k">' + (sd.today ? "Later today" : "Then") + "</span><div>" +
-      (left.length ? left.slice(0, 6).map(function (r) { return '<i class="' + kind(r) + '"><b>' + esc(r.s) + "</b> " + esc(name(r.g)) + "</i>"; }).join("") : "<em>Nothing else</em>") + "</div></div>";
+      (left.length ? left.slice(0, 6).map(function (r) { return '<i class="' + kind(r) + '"><b>' + esc(r.s) + "</b> " + esc(title(r)) + "</i>"; }).join("") : "<em>Nothing else</em>") + "</div></div>";
     h += '<a class="md-mopen" href="/my-day/">' + (I.calendar || "") + "<span>My timetable</span></a></div>";
     return h;
   }
 
   function fit() {   // the views fill the screen below the header, so there is no scroll bar
-    var box = root.querySelector(".md-list, .md-wk");
+    var box = root.querySelector(".md-list, .md-wk, .md-mgrid");
     if (!box) return;
     if (window.innerWidth <= 760) { box.style.height = ""; box.style.gridTemplateRows = "none"; box.style.gridAutoRows = "auto"; return; }   // phones: the list just runs down the page
     var top = box.getBoundingClientRect().top + window.scrollY;
-    box.style.height = Math.max(view === "week" ? 420 : 380, window.innerHeight - top - 14) + "px";
+    var n = box.children.length, least = view === "week" ? (box.style.gridTemplateRows.match(/[^.]1fr/g) || []).length * 50 + (box.style.gridTemplateRows.match(/\.6fr/g) || []).length * 30 + 70 : view === "month" ? 420 : n * 44 + 70;   // never squashed: a short screen scrolls instead
+    box.style.height = Math.max(least, window.innerHeight - top - 14) + "px";
   }
   function draw() {
     if (!owner()) { document.documentElement.classList.remove("is-owner"); root.innerHTML = ""; return; }
     document.documentElement.classList.add("is-owner");
     if (MINI) { root.innerHTML = rows && rows.length ? mini() : '<a class="md-mset-up" href="/my-day/">' + (I.calendar || "") + "<span>Set up my timetable</span></a>"; return; }
     var focus = document.activeElement && document.activeElement.id === "md-paste";
+    if (cover) { if (!/^mf-/.test((document.activeElement || {}).id || "")) root.innerHTML = coverView(); return; }
     if (meeting) { if (!root.contains(document.activeElement) || document.activeElement === document.body || !/^mf-/.test(document.activeElement.id)) root.innerHTML = meetingsView(); return; }
     if (editing || !rows || !rows.length) { if (!focus) root.innerHTML = editor(); return; }
-    root.innerHTML = view === "week" ? week() : today();
+    if (view === "month" && /^mf-/.test((document.activeElement || {}).id || "")) return;
+    root.innerHTML = view === "week" ? week() : view === "month" ? month() : today();
     fit();
   }
 
@@ -275,13 +382,60 @@
     fn();
     Object.keys(keep).forEach(function (id) { var el = document.getElementById(id); if (el) el.value = keep[id]; });
   }
+  function coverClick(el) { cover = { dt: el.dataset.dt, p: el.dataset.cover }; msg = ""; draw(); var f = document.getElementById("mf-g"); if (f) f.focus(); }
+  root.addEventListener("keydown", function (ev) { var el = ev.target.closest && ev.target.closest("[data-cover]"); if (el && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); coverClick(el); } });
   root.addEventListener("click", function (ev) {
+    var cv = ev.target.closest("[data-cover]");
+    if (cv) { coverClick(cv); return; }
     var b = ev.target.closest("button");
     if (!b) return;
-    if (b.dataset.v) { view = b.dataset.v; save(VIEW, view); draw(); return; }
+    if (b.dataset.v) { view = b.dataset.v; save(VIEW, view); if (view === "today") { pick = null; wk = 0; } msel = null; draw(); return; }
+    if (b.dataset.nav) {
+      var n = +b.dataset.nav;
+      if (view === "month") { mon += n; msel = null; }
+      else { wk += n; if (view === "today") { var cur = shownDay(); pick = iso(weekDate(cur.d)); } }
+      draw(); return;
+    }
+    if (b.dataset.day) { pick = b.dataset.day; draw(); return; }
+    if (b.dataset.open) { pick = b.dataset.open; view = "today"; draw(); return; }
+    if (b.dataset.md) {
+      var day = b.dataset.md;
+      if (msel && msel.from === msel.to && day > msel.from) msel.to = day; else msel = { from: day, to: day };
+      draw(); return;
+    }
+    if (b.dataset.mk) { mk = b.dataset.mk; root.querySelectorAll("[data-mk]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); return; }
+    if (b.dataset.act === "openday") {
+      var od = fromIso(msel.from);
+      if ((od.getDay() + 6) % 7 > 4) return;
+      pick = msel.from; view = "today"; msel = null;
+      var t0 = new Date(), w0 = weekDate(0, 0); wk = Math.round((new Date(od.getFullYear(), od.getMonth(), od.getDate() - (od.getDay() + 6) % 7) - w0) / 6048e5);
+      draw(); return;
+    }
+    if (b.dataset.act === "addoff") {
+      var tv = (document.getElementById("mf-t") || {}).value || "";
+      var keep = (offs || []).filter(function (o) { return o.to < msel.from || o.from > msel.to; });
+      saveTT({ days: keep.concat([{ id: Date.now().toString(36), from: msel.from, to: msel.to, k: mk, t: tv.trim() }]) }, "Marked.", function () { msel = null; });
+      return;
+    }
+    if (b.dataset.deloff) {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to remove"; return; }
+      saveTT({ days: (offs || []).filter(function (o) { return o.id !== b.dataset.deloff; }) }, "Removed.");
+      return;
+    }
+    if (b.dataset.act === "savecov" || b.dataset.act === "delcov") {
+      var gv = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+      var rest = (covers || []).filter(function (c) { return !(c.dt === cover.dt && c.p === cover.p); });
+      if (b.dataset.act === "savecov") {
+        if (!gv("mf-g")) { document.getElementById("md-msg").textContent = "Type the class you are covering."; return; }
+        rest.push({ dt: cover.dt, p: cover.p, g: gv("mf-g"), r: gv("mf-r"), n: gv("mf-n") });
+      }
+      if (document.activeElement) document.activeElement.blur();
+      saveTT({ covers: rest.filter(function (c) { return c.dt >= iso(new Date(Date.now() - 60 * 864e5)); }) }, "", function () { cover = null; });
+      return;
+    }
     var act = b.dataset.act;
     if (act === "edit") { editing = true; msg = ""; draw(); return; }
-    if (act === "cancel") { editing = false; meeting = false; draw(); return; }
+    if (act === "cancel") { editing = false; meeting = false; cover = null; if (document.activeElement) document.activeElement.blur(); draw(); return; }
     if (act === "meet") { meeting = true; msg = ""; draw(); return; }
     if (b.dataset.once) { mf.once = b.dataset.once === "1"; keepForm(function () { draw(); }); return; }
     if (b.dataset.w) { mf.w = +b.dataset.w; root.querySelectorAll("[data-w]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); return; }
@@ -330,14 +484,14 @@
   }
   view = load(VIEW) === "week" ? "week" : "today";
   var cached = load(KEY);
-  if (cached && Array.isArray(cached.rows)) { rows = cached.rows; meets = cached.meetings || []; }
+  if (cached && Array.isArray(cached.rows)) take(cached);
   draw();
   window.addEventListener("resize", fit);
-  setInterval(function () { if (!editing && !meeting) draw(); }, 30000);   // keep "now" and minutes left up to date
+  setInterval(function () { if (!editing && !meeting && !cover && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
   function sync() {
     if (!owner() || !window.MBZA) return;
     window.MBZA.call("GET", "/timetable").then(function (j) {
-      if (j && j._status === 200) { var t = j.timetable; rows = t ? t.rows : []; meets = t && t.meetings || []; save(KEY, t); draw(); }
+      if (j && j._status === 200) { var t = j.timetable; take(t); save(KEY, t); draw(); }
       else draw();
     }, function () { draw(); });
   }
