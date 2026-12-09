@@ -17,7 +17,7 @@
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
 //   /game/climb {code, used, x, y, best, bits} where the player is now
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
-import { selfQi } from "./games.mjs";
+import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
 
@@ -74,9 +74,8 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     if (!p) fail(403, "not_joined");
     const st = play(meta, p), n = Number(body.n);
     if (n !== st.n) fail(409, "already_answered");
-    const ch = Number(body.choice);
-    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
+    const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
     const got = right ? meta.settings.energy : 0;

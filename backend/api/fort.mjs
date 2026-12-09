@@ -19,7 +19,7 @@
 // Routes (games.mjs passes these on when the game's mode is "fort"):
 //   /game/state {code}   /game/answer {code, n, choice}   /game/buy {code, n, item, to}  item roll|fix|fort|throw
 //   host: /game/next (start, or end early), /game/weather {kind: blizzard|thaw|stop|go}, /game/kick, /game/end
-import { selfQi } from "./games.mjs";
+import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
 
@@ -179,9 +179,8 @@ export async function fortRoute({ path, body, code, meta, pid, isHost, games, fa
       if (!(await games.setAnswer(code, pid, n, ev))) fail(409, "already_answered");
       return { ok: true };
     }
-    const ch = Number(body.choice);
-    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
+    const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
     return { ok: true, right, c: q.c, why: q.why, energy: right ? RULES.rightEnergy : 0, points: right ? RULES.rightPoints : 0,

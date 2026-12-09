@@ -986,3 +986,19 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .g-wait .g-wait-t{font-weight:700;font-size:1.15rem;color:var(--accent)}
 .g-wait .g-wait-n{font-size:2rem;font-weight:700;margin:4px 0 12px}
 @media (prefers-reduced-motion:reduce){.game.g-qguard .g-qt,.game.g-qguard .ans{transition:none}}
+
+/* Standard settings in every game (2026-12-09): time to answer each question, toasts, pupil full screen, join QR */
+.game .g-qclock{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.game .g-qclock-bar{flex:1;height:10px;border-radius:999px;background:var(--g-bg2);border:1px solid var(--g-line);overflow:hidden}
+.game .g-qclock-bar i{display:block;height:100%;background:var(--g-hi);border-radius:inherit;transition:width .2s linear}
+.game .g-qclock.g-low .g-qclock-bar i{background:#ff9f43}
+.game .g-qclock-n{min-width:3ch;text-align:right;font-weight:700}
+.g-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:75;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:14px;
+  background:var(--surface);color:var(--fg);border:2px solid #ff9f43;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.g-wait .g-wait-z{color:#c0392b}
+.game .g-you .g-fsme{margin-left:6px;border:0;background:transparent;color:inherit;cursor:pointer;padding:4px;border-radius:8px;display:inline-flex}
+.game .g-you .g-fsme:hover,.game .g-you .g-fsme:focus-visible{background:var(--g-bg)}
+.game .g-steps .g-qr{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.game .g-steps .g-qr svg{width:clamp(64px,13vh,120px);height:auto;background:#fff;padding:4px;border-radius:8px}
+.game:has(#fs) .g-you .g-fsme{display:none}   /* the game has its own Full screen button */
+.game .opt>.g-chip{flex:none;white-space:nowrap}   /* On / Off never wraps onto two lines */
