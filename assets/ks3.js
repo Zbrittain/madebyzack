@@ -41,13 +41,30 @@
     if (done[a.getAttribute("data-k3done")]) a.classList.add("is-done");
   });
 
-  // Stuck? buttons
-  document.querySelectorAll(".k3-stuckbtn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var box = b.nextElementSibling, open = box.hidden;
-      box.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+  // Stuck? and Show me: open on top of the page, so the step never changes size. Close, tap outside or Esc.
+  var openPop = null;
+  function closePop() { if (!openPop) return; var b = openPop.btn; openPop.el.hidden = true; openPop = null; document.body.style.overflow = ""; b.focus(); }
+  document.querySelectorAll(".k3-popbtn").forEach(function (b) {
+    var pop = b.nextElementSibling;
+    document.body.appendChild(pop);   // out of the step, so nothing inside it moves
+    b.addEventListener("click", function () { closePop(); pop.hidden = false; openPop = { el: pop, btn: b }; document.body.style.overflow = "hidden"; pop.querySelector(".k3-popx").focus(); });
+    pop.addEventListener("click", function (ev) { if (ev.target === pop || ev.target.closest(".k3-popx")) closePop(); });
   });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closePop(); });
+
+  // Screen pictures: put the "Click here" label above or to the side when the ring is near an edge
+  function placeHot() {
+    document.querySelectorAll(".sc-box [data-hot]").forEach(function (h) {
+      var box = h.closest(".sc-box").getBoundingClientRect(), r = h.getBoundingClientRect();
+      if (!box.height) return;
+      h.classList.toggle("up", (r.bottom - box.top) / box.height > 0.78);
+      var fs = parseFloat(getComputedStyle(h).fontSize) || 12, lw = (h.getAttribute("data-hot").length * 0.62 + 1.6) * fs;
+      var menu = !!h.closest(".sc-menu");
+      h.classList.toggle("lft", menu ? r.right + lw + fs > box.right : r.left + r.width / 2 + lw / 2 > box.right - 4);
+      h.classList.toggle("rgt", !menu && r.left + r.width / 2 - lw / 2 < box.left + 4);
+    });
+  }
+  placeHot(); window.addEventListener("load", placeHot);
 
   // Read to me (uses the device's own voice; hidden where there isn't one)
   if ("speechSynthesis" in window) {

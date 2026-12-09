@@ -27,25 +27,34 @@
      "h": "Open Gmail",
      "do": "Go to gmail.com in your web browser.",
      "t": "Sign in with your school account if it asks.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-signin:account",
+     "verb": "Click here",
+     "cap": "Sign in with your school account."
     },
     {
      "h": "Find the inbox",
      "do": "Inbox is on the left. New emails are in bold.",
      "t": "Bold means you haven't read it yet.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-inbox:inbox",
+     "verb": "Inbox"
     },
     {
      "h": "Open an email",
      "do": "Click on an email to read it.",
      "mouse": "left",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-inbox:email",
+     "verb": "Click an email"
     },
     {
      "h": "Go back",
      "do": "Click the back arrow above the email.",
      "t": "You are back in the inbox.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-read:back",
+     "verb": "Click here"
     }
    ],
    "done": "You can read your emails."
@@ -58,8 +67,9 @@
      "h": "Click Compose",
      "do": "Click Compose at the top left.",
      "t": "A New message box opens at the bottom right.",
-     "look": "compose",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-inbox:compose",
+     "verb": "Click Compose"
     },
     {
      "h": "Who to",
@@ -70,19 +80,25 @@
        "It's red",
        "The address is wrong. Click it and check the spelling."
       ]
-     ]
+     ],
+     "screen": "gmail-compose-to:to",
+     "verb": "Type here"
     },
     {
      "h": "Subject",
      "do": "Click Subject. Type what the email is about.",
      "t": "Keep it short, like Homework question.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:subject",
+     "verb": "Click here"
     },
     {
      "h": "Write the message",
      "do": "Click the big space and type.",
      "t": "Start with Hi or Dear. End with your name.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:body",
+     "verb": "Type here"
     },
     {
      "h": "Send",
@@ -96,7 +112,9 @@
       "ctrl",
       "enter"
      ],
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:send",
+     "verb": "Click Send"
     }
    ],
    "done": "You sent an email."
@@ -108,30 +126,40 @@
     {
      "h": "Open the email",
      "do": "Click the email you want to answer.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-inbox:email",
+     "verb": "Click an email"
     },
     {
      "h": "Reply",
      "do": "Scroll to the bottom. Click Reply.",
      "t": "Only the person who sent it gets your reply.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-read:reply",
+     "verb": "Click Reply"
     },
     {
      "h": "Reply all",
      "do": "Reply all sends to everyone on the email.",
      "t": "Be careful. Only use it when everyone needs to see it.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-read:replyall",
+     "verb": "Reply all"
     },
     {
      "h": "Forward",
      "do": "Click Forward. Type a new address in To.",
      "t": "Forward sends the email on to someone new.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-read:forward",
+     "verb": "Click Forward"
     },
     {
      "h": "Send",
      "do": "Type your message and click Send.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:send",
+     "verb": "Click Send"
     }
    ],
    "done": "You can reply and forward."
@@ -143,14 +171,17 @@
     {
      "h": "Start an email",
      "do": "Click Compose. Fill in To and Subject.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-inbox:compose",
+     "verb": "Click Compose"
     },
     {
      "h": "Click the paperclip",
      "do": "At the bottom of the message box, click the paperclip.",
      "t": "Paperclip means attach.",
-     "look": "compose",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:clip",
+     "verb": "Click the paperclip"
     },
     {
      "h": "Pick the file",
@@ -161,19 +192,26 @@
        "I can't find my file",
        "Type its name in the search box at the top right of the window."
       ]
-     ]
+     ],
+     "screen": "file-open:open",
+     "verb": "Then click Open",
+     "cap": "Click your file first, then Open."
     },
     {
      "h": "Wait for it",
      "do": "Wait until the file name shows at the bottom of the email.",
      "t": "Big files take longer.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-attached:body",
+     "verb": "Your file shows here"
     },
     {
      "h": "Send",
      "do": "Write a short message and click Send.",
      "t": "Say what the file is, like: Here is my poster.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-attached:send",
+     "verb": "Click Send"
     }
    ],
    "done": "You sent a file."
@@ -186,13 +224,17 @@
      "h": "Clear subject",
      "do": "Subject: say what it's about.",
      "t": "Good: Year 8 homework question. Bad: hi.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:subject",
+     "verb": "Subject"
     },
     {
      "h": "Greeting",
      "do": "Start with Dear or Hi, then their name.",
      "t": "Dear Mr Smith,",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-compose:body",
+     "verb": "Dear ..."
     },
     {
      "h": "Short message",
@@ -224,7 +266,10 @@
      "h": "Check the sender",
      "do": "Point at the sender's name to see the real address.",
      "t": "Odd addresses, like support@g00gle-help.net, are fake.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-fake:sender",
+     "verb": "Point here",
+     "cap": "The real address is odd: gmai1-help.xyz, not google.com."
     },
     {
      "h": "Is it rushing you?",
@@ -240,7 +285,10 @@
      "h": "Report it",
      "do": "Click the three dots at the top right of the email. Click Report phishing.",
      "t": "Or tell your teacher.",
-     "stuck": []
+     "stuck": [],
+     "screen": "gmail-fake:report",
+     "verb": "Click Report phishing",
+     "cap": "First click the three dots at the top right."
     }
    ],
    "done": "You can spot and report fake emails."

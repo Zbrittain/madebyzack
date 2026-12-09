@@ -858,6 +858,8 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
       piles.className = "piles";
       piles.innerHTML = opts.map(function (o) { return '<div class="pile"><p class="pileh">' + o + '</p><ul></ul></div>'; }).join("");
       box.appendChild(piles);
+      // room for every card in either pile, so the piles never grow
+      piles.querySelectorAll(".pile ul").forEach(function (u) { u.style.height = (items.length * 0.55 + 2.6) + "em"; });
     }
     box.appendChild(score);
     function show() {
@@ -865,11 +867,12 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
       items.forEach(function (li, i) { li.classList.toggle("cur", i === cur); });
     }
     function tally() {
-      var done = box.querySelectorAll("li.right, li.wrong").length, right = box.querySelectorAll("li[data-a].right").length;
+      var done = items.filter(function (li) { return li.classList.contains("right") || li.classList.contains("wrong"); }).length,
+          right = items.filter(function (li) { return li.classList.contains("right"); }).length;
       var dots = deck ? '<span class="sdots" aria-hidden="true">' + items.map(function (li, i) {
         return '<i class="' + (li.classList.contains("right") ? "r" : li.classList.contains("wrong") ? "w" : i === cur ? "c" : "") + '"></i>';
       }).join("") + "</span>" : "";
-      var finished = done === items.length && (!deck || cur >= items.length);
+      var finished = done === items.length;
       score.innerHTML = !finished ? dots + "Card " + Math.min(cur + 1, items.length) + " of " + items.length :
         dots + "<b>" + right + " out of " + items.length + "</b>" + (right === items.length ? ". All correct!" : ". Check the ones in red, then try again.") +
         ' <button type="button" class="stepbtn again">' + mbzIcon(MBZ_AGAIN) + "<span>Try again</span></button>";
@@ -894,10 +897,10 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
           var chip = document.createElement("li");
           chip.className = ok ? "right" : "wrong";
           chip.textContent = li.querySelector(".sl").textContent;
+          chip.style.top = (pile.children.length * 0.55 + 0.4) + "em";   // cards stack like a real pile
           pile.appendChild(chip);
           var nb = li.querySelector(".snext");
-          nb.querySelector("span").textContent = cur + 1 < items.length ? "Next card" : "See my score";
-          nb.focus();
+          if (cur + 1 < items.length) nb.focus(); else nb.classList.add("last");   // the last card stays, with the score under it
         }
         tally();
       });
@@ -2730,8 +2733,8 @@ function mbzStepWire(box, draw) {
     }
     function start() {
       var order = shuffled(), next = 0;
-      box.innerHTML = '<p class="spdl">Tap the steps in the right order.</p><ol class="orddone"></ol><div class="ordpool">' +
-        order.map(function (i) { return '<button type="button" class="ordbtn" data-i="' + i + '">' + steps[i] + "</button>"; }).join("") +
+      box.innerHTML = '<p class="spdl">Tap the steps in the right order. Each one gets its number.</p><div class="ordpool">' +
+        order.map(function (i) { return '<button type="button" class="ordbtn" data-i="' + i + '"><span class="ordn"></span>' + steps[i] + "</button>"; }).join("") +
         '</div><p class="trsay ordsay" aria-live="polite">What happens first?</p>';
       var say = box.querySelector(".ordsay");
       box.querySelector(".ordpool").addEventListener("click", function (ev) {
@@ -2741,8 +2744,8 @@ function mbzStepWire(box, draw) {
           say.textContent = "Not yet. Something else has to happen before that.";
           return;
         }
-        var li = document.createElement("li"); li.innerHTML = steps[next]; box.querySelector(".orddone").appendChild(li);
-        b.remove(); next++;
+        // the right step stays where it is and gets its number, so the activity never changes size
+        b.classList.add("used"); b.disabled = true; b.querySelector(".ordn").textContent = next + 1; next++;
         if (next === steps.length) {
           say.innerHTML = "<b>All in the right order.</b> " + done + ' <button type="button" class="stepbtn again ordagain">' + mbzIcon(MBZ_AGAIN) + "<span>Try again</span></button>";
           box.querySelector(".ordagain").addEventListener("click", start);

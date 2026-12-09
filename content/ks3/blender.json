@@ -44,7 +44,9 @@
        "There's a big box in the middle",
        "That's the welcome box. Click General under New File, or click anywhere outside the box."
       ]
-     ]
+     ],
+     "screen": "blender-splash:general",
+     "verb": "Click General"
     },
     {
      "h": "Turn the view",
@@ -118,7 +120,10 @@
        "0 doesn't work",
        "It must be the 0 on the number pad on the right of the keyboard. No number pad? Click the small camera icon next to the coloured balls."
       ]
-     ]
+     ],
+     "screen": "blender:camera",
+     "verb": "Or this",
+     "cap": "Or click the camera icon."
     }
    ],
    "done": "You can turn, zoom and slide the view, and get back with Home."
@@ -137,7 +142,9 @@
        "Nothing went orange",
        "Click right on the grey cube, not the space around it."
       ]
-     ]
+     ],
+     "screen": "blender:cube",
+     "verb": "Click the cube"
     },
     {
      "h": "Move it",
@@ -249,7 +256,9 @@
      "kb": [
       "shift",
       "a"
-     ]
+     ],
+     "screen": "blender-add:",
+     "verb": "Mesh, then a shape"
     },
     {
      "h": "Copy a shape",
@@ -295,31 +304,36 @@
      "h": "Turn colours on",
      "do": "At the top right of the 3D area, click the third small ball.",
      "t": "This is Material Preview. Without it you only see grey.",
-     "look": "shading",
      "stuck": [
       [
        "Which ball?",
        "There are four small round buttons in a row at the top right. Click the third one."
       ]
-     ]
+     ],
+     "screen": "blender:shade2",
+     "verb": "Click the third ball"
     },
     {
      "h": "Pick a shape",
      "do": "Click the shape you want to colour.",
      "mouse": "left",
-     "stuck": []
+     "stuck": [],
+     "screen": "blender-mat0:cube",
+     "verb": "Click the shape"
     },
     {
      "h": "Open Material",
      "do": "On the right, click the red ball tab, then press New.",
      "t": "The tabs are a column of small icons down the right-hand panel. Material is near the bottom.",
-     "look": "material",
      "stuck": [
       [
        "I can't find a New button",
        "It might already have a material. You can skip to the next step."
       ]
-     ]
+     ],
+     "screen": "blender-mat0:new",
+     "verb": "Click New",
+     "cap": "The red ball tab is at the bottom of the column."
     },
     {
      "h": "Choose the colour",
@@ -330,7 +344,9 @@
        "All my shapes changed colour",
        "They share one material. Click the shape, then click the number next to the material name to make it its own."
       ]
-     ]
+     ],
+     "screen": "blender-mat:basecolor",
+     "verb": "Click this bar"
     }
    ],
    "done": "Your shape has its own colour."
@@ -347,7 +363,9 @@
       "A"
      ],
      "t": "A point light is like a light bulb.",
-     "stuck": []
+     "stuck": [],
+     "screen": "blender-addlight:",
+     "verb": "Light, then Point"
     },
     {
      "h": "Move it",
@@ -375,7 +393,10 @@
        "I can't see a difference",
        "Turn on the third ball at the top right (Material Preview)."
       ]
-     ]
+     ],
+     "screen": "blender-light:power",
+     "verb": "Make this bigger",
+     "cap": "The green bulb tab must be picked."
     }
    ],
    "done": "Your scene has a light you can move and brighten."
@@ -399,7 +420,9 @@
        "It's not in the menu",
        "Look inside Align View: it is the last item."
       ]
-     ]
+     ],
+     "screen": "blender-view:",
+     "verb": "Click this"
     },
     {
      "h": "Render",
@@ -423,7 +446,9 @@
      "h": "Save the picture",
      "do": "In the new window click Image, then Save As.",
      "t": "Pick your folder, name it, press Save Image. It saves a .png you can share.",
-     "stuck": []
+     "stuck": [],
+     "screen": "blender-render:saveas",
+     "verb": "Click Save As"
     }
    ],
    "done": "You have a finished picture of your scene."
@@ -441,7 +466,9 @@
       "A"
      ],
      "t": "It looks a bit bumpy.",
-     "stuck": []
+     "stuck": [],
+     "screen": "blender-add:",
+     "verb": "UV Sphere"
     },
     {
      "h": "Shade smooth",
@@ -453,7 +480,9 @@
        "The menu is different",
        "Make sure you right-click on the sphere itself, with your mouse over the 3D area."
       ]
-     ]
+     ],
+     "screen": "blender-right:",
+     "verb": "Click Shade Smooth"
     },
     {
      "h": "Make it rounder",

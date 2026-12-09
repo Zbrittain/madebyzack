@@ -27,8 +27,9 @@
      "h": "Find the three buttons",
      "do": "Look at the top right of any window.",
      "t": "Every window has them.",
-     "look": "winbtns",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop:max",
+     "verb": "These 3 buttons"
     },
     {
      "h": "Minimise",
@@ -40,19 +41,25 @@
        "Where did it go?",
        "Look at the taskbar at the bottom of the screen. Click its icon."
       ]
-     ]
+     ],
+     "screen": "desktop:min",
+     "verb": "Hide"
     },
     {
      "h": "Bring it back",
      "do": "Click the program's icon on the taskbar.",
      "t": "The window comes back.",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop:taskicon",
+     "verb": "Click the icon"
     },
     {
      "h": "Maximise",
      "do": "Click the square button.",
      "t": "The window fills the screen. Click it again to make it smaller.",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop:max",
+     "verb": "Full size"
     },
     {
      "h": "Close",
@@ -63,7 +70,9 @@
        "It asks 'Do you want to save?'",
        "Click Save if you want to keep your work."
       ]
-     ]
+     ],
+     "screen": "desktop:close",
+     "verb": "Close"
     },
     {
      "h": "Shortcut: close",
@@ -89,8 +98,9 @@
      "h": "Grab the title bar",
      "do": "Point at the top bar of a window, where its name is.",
      "t": "This is the title bar.",
-     "look": "titlebar",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop:titlebar",
+     "verb": "Point here"
     },
     {
      "h": "Drag it",
@@ -108,7 +118,9 @@
      "h": "Find the edge",
      "do": "Point at the edge of the window, or the bottom right corner.",
      "t": "The pointer turns into a double arrow.",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop:corner",
+     "verb": "Point at the corner"
     },
     {
      "h": "Resize",
@@ -125,7 +137,9 @@
      "h": "Double-click the title bar",
      "do": "Double-click the title bar.",
      "t": "It switches between full screen and smaller.",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop:titlebar",
+     "verb": "Double-click"
     }
    ],
    "done": "You can move windows and change their size."
@@ -143,9 +157,9 @@
      "h": "Snap left",
      "do": "Drag a window's title bar to the left edge of the screen. Let go.",
      "t": "It fills the left half.",
-     "look": "snap",
      "mouse": "left",
-     "stuck": []
+     "stuck": [],
+     "screen": "desktop-snap:"
     },
     {
      "h": "Pick the other one",
@@ -156,7 +170,9 @@
        "Nothing showed up",
        "Drag the other window to the right edge instead."
       ]
-     ]
+     ],
+     "screen": "desktop-snap:pick",
+     "verb": "Click one"
     },
     {
      "h": "Shortcut",
@@ -205,8 +221,8 @@
       "win",
       "e"
      ],
-     "look": "explorer",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer:"
     },
     {
      "h": "Open Documents",
@@ -217,14 +233,19 @@
        "I can't see Documents",
        "Scroll down the list on the left. Or click This PC first."
       ]
-     ]
+     ],
+     "screen": "explorer:p-documents",
+     "verb": "Click Documents"
     },
     {
      "h": "Make a new folder",
      "do": "Right-click an empty space. Click New, then Folder.",
      "t": "In Windows 11: New at the top left, then Folder.",
      "mouse": "right",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer-new:",
+     "verb": "Click Folder",
+     "cap": "Right-click an empty space first."
     },
     {
      "h": "Name it",
@@ -241,13 +262,17 @@
      "h": "Open it",
      "do": "Double-click the folder.",
      "t": "It's empty for now. Save your work here.",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer:f0",
+     "verb": "Double-click"
     },
     {
      "h": "Go back",
      "do": "Click the back arrow at the top left.",
      "t": "Or press Alt and the left arrow.",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer:back",
+     "verb": "Click back"
     }
    ],
    "done": "You made a folder for your work."
@@ -260,7 +285,9 @@
      "h": "Open Downloads",
      "do": "In File Explorer, click Downloads on the left.",
      "t": "Files from the internet go here.",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer-downloads:p-downloads",
+     "verb": "Click Downloads"
     },
     {
      "h": "Rename a file",
@@ -271,20 +298,26 @@
        "It asks about changing the extension",
        "Click No and only change the part before the dot."
       ]
-     ]
+     ],
+     "screen": "explorer-downloads:f0",
+     "verb": "Click once, then F2"
     },
     {
      "h": "Move it",
      "do": "Drag the file onto your Computing folder on the left.",
      "t": "Let go when the folder lights up.",
      "mouse": "left",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer-downloads:p-computing",
+     "verb": "Drop it here"
     },
     {
      "h": "Search",
      "do": "Click the search box at the top right of File Explorer. Type part of the file name.",
      "t": "Wait a few seconds for results.",
-     "stuck": []
+     "stuck": [],
+     "screen": "explorer-downloads:search",
+     "verb": "Click here"
     },
     {
      "h": "Delete a file",
