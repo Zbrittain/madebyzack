@@ -121,6 +121,23 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   x = await call("GET", "/timetable", null, ot.token); assert.equal(x.status, 403);
   const pu = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil8" }), nonce: "n1" });
   x = await call("GET", "/timetable", null, pu.token); assert.equal(x.status, 403);
+  assert.equal(ow.user.admin, true); assert.equal(ot.user.admin, undefined);
+  // ADMIN_EMAILS set: only those are admins; an admin email can sign in even if not on the teacher list
+  process.env.ADMIN_EMAILS = "head@school.org";
+  const hd = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "head1", email: "head@school.org", email_verified: true }) });
+  assert.equal(hd.user.role, "teacher"); assert.equal(hd.user.admin, true);
+  x = await call("GET", "/timetable", null, hd.token); assert.equal(x.timetable, null);
+  const z2 = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach1", email: "zack@school.org", email_verified: true }) });
+  assert.equal(z2.user.admin, undefined);
+  x = await call("GET", "/timetable", null, z2.token); assert.equal(x.status, 403);
+  delete process.env.ADMIN_EMAILS;
+  // Parents: role only, no features yet; a teacher stays a teacher
+  const pa = await call("POST", "/login", { provider: "google", parent: true, nonce: "n1", id_token: google({ sub: "mum1" }) });
+  assert.equal(pa.user.role, "parent");
+  x = await call("GET", "/timetable", null, pa.token); assert.equal(x.status, 403);
+  x = await call("GET", "/lessons", null, pa.token); assert.equal(x.status, 403);
+  const tp = await call("POST", "/login", { provider: "google", parent: true, nonce: "n1", id_token: google({ sub: "teach2" }) });
+  assert.equal(tp.user.role, "teacher");
 }
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
 console.log("All sign-in API tests passed");

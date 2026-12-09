@@ -7,6 +7,7 @@ Parameters:
   GoogleClientId: {Type: String, Default: ""}
   MicrosoftClientId: {Type: String, Default: ""}
   TeacherEmails: {Type: String, Default: ""}
+  AdminEmails: {Type: String, Default: ""}
   HostPin: {Type: String, Default: "", NoEcho: true}
   SiteOrigin: {Type: String, Default: "https://madebyzack.co.uk"}
 
@@ -85,6 +86,7 @@ Resources:
           GOOGLE_CLIENT_ID: !Ref GoogleClientId
           MICROSOFT_CLIENT_ID: !Ref MicrosoftClientId
           TEACHER_EMAILS: !Ref TeacherEmails
+          ADMIN_EMAILS: !Ref AdminEmails
           HOST_PIN: !Ref HostPin
       Code:
         # Placeholder; the workflow uploads the real code straight after

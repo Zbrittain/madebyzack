@@ -57,7 +57,7 @@
   function signedIn(user) {
     set(localStorage, KEY_USER, user);
     paintToolbar();
-    show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
+    show("in", { "acc-nick": user.nick, "acc-role": user.admin ? "Admin" : user.role === "teacher" ? "Teacher" : user.role === "parent" ? "Parent" : "Student" });
     var tl = document.getElementById("acc-tlinks"); if (tl) tl.hidden = user.role !== "teacher";
     nickConfirm(false);
     var tn = document.getElementById("acc-tname");   // teachers type their own name for games
