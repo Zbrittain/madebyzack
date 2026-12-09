@@ -1015,7 +1015,12 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .g-dotpath b{display:block;font-size:1.15rem}
 .g-dpi{width:56px;height:56px;border-radius:18px;background:var(--accent-soft,#ece3f8);color:var(--accent,#6a3fb0);display:flex;align-items:center;justify-content:center;flex:none}
 .g-dpi svg{width:30px;height:30px}
-.game .g-dotpath{width:min(100%,460px);box-sizing:border-box}
+.game .g-dotpath{box-sizing:border-box;min-width:0}
+.game .g-solo{width:min(100%,460px);display:flex;flex-direction:column;gap:12px}
+.game .g-soloh{font-size:1.1rem;margin:4px 0 0;color:var(--g-muted);text-align:center}
+.game .g-solo .g-practice{width:auto}
+/* Wide screens: join card on the left, "Play on your own" on the right, so it all fits without scrolling */
+@media (min-width:960px){.game .g-play{flex-direction:row;align-items:flex-start;justify-content:center;gap:28px}.game .g-soloh{text-align:left;margin-top:0}}
 
 /* Stop looking up answers (pupils' screens only, game.js guard, Zack 2026-12-09) */
 .game.g-nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

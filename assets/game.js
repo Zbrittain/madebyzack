@@ -410,19 +410,21 @@
       draw('<div class="g-play">' +
         (API ? '<form class="gcard g-joincard" id="joinform">' +
             '<div class="g-joinico">' + pad + "</div>" +
-            '<label for="code" class="g-big">Type the code</label>' +
-            '<p class="gm">The 6 numbers on the board</p>' +
+            '<label for="code" class="g-big">Join your teacher\'s game</label>' +
+            '<p class="gm">Type the 6 numbers on the board</p>' +
             '<div class="g-code">' + boxes + '<input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-describedby="joinmsg"></div>' +
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
             "</form>"
           : "") +
+        // Games to play on your own (Dotpath, later the typing game): CFG.solo from SOLO_GAMES in build.py
+        '<section class="g-solo" aria-labelledby="g-solo-h"><h2 id="g-solo-h" class="g-soloh">Play on your own</h2>' +
+          (CFG.solo || []).map(function (s) { return '<a class="gcard g-dotpath" href="' + esc(s[0]) + '"><span class="g-dpi">' + s[1] + '</span><span><b>' + esc(s[2]) + '</b><span class="gm">' + esc(s[3]) + "</span></span></a>"; }).join("") +
         '<details class="gcard g-practice"><summary>' + ICO.play + "Practise Bug Hunt on your own</summary>" +
         '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
         '<p class="gm">Fight the bug on your own with 10 questions. Nothing is saved.</p>' +
         '<label for="ptopic">Topic</label><select id="ptopic" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"><option value="all">All topics</option>' + topics + "</select>" +
         '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form></details>" +
-        // Dotpath lives here since it left the top menu (2026-12-09)
-        (CFG.dotIco ? '<a class="gcard g-dotpath" href="/play/dotpath/"><span class="g-dpi">' + CFG.dotIco + '</span><span><b>Dotpath</b><span class="gm">You are the computer: read the code and press the arrows. 200 levels.</span></span></a>' : "") + "</div>");
+          "</section></div>");
       var jf = document.getElementById("joinform");
       if (jf) {
         var inp = document.getElementById("code");
