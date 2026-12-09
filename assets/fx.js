@@ -3,11 +3,12 @@
      streak flame in the "You are..." bar (it watches the page for .ans and .g-fb, so every game gets it).
    - game.js calls countdown() when a game starts, finale() when it ends, and the join/pick pops.
    - Each game calls the small effects (fly, burst, float, stamp, banner, frost, cracks...) at its own moments.
-   Everything is short, never flashes, and does nothing at all if the device asks for less motion. */
+   Everything is short, never flashes, and does nothing at all with the site's Reduce motion setting on. */
 (function () {
   function still() {
-    return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.hidden ||
-      document.documentElement.getAttribute("data-motion") === "reduce";
+    // The site's own Reduce motion setting (or the teacher's calm option), not the computer's: school computers often
+    // have animations switched off for everyone, and pupils lost all the game animations (Zack, 2026-12-09)
+    return document.hidden || document.documentElement.getAttribute("data-motion") === "reduce" || !!document.querySelector(".game.calm");
   }
   // One layer over everything (inside the game when it's full screen, so effects still show)
   function layer() {

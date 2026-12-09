@@ -2,7 +2,7 @@
 //
 // Pupils answer at their own pace until the time runs out. Each right answer gives
 // the energy the teacher picked (settings.energy). Any movement uses energy: walking
-// uses 1 for every 2 m, and each jump (or double jump in the air) uses 5. Each bit
+// uses 1 for every 2 m, each jump uses 5 and each double jump in the air 10. Each bit
 // collected on the way gives 3 energy. Miss a ledge and you fall, maybe a long
 // way. The highest point you reached is your score.
 //
@@ -23,6 +23,8 @@ const GO_MS = 4000;
 
 export const START_ENERGY = 60;  // everyone starts with this much
 export const JUMP_COST = 5;      // energy for each jump (walking costs 1 for every 20 units)
+export const DOUBLE_COST = 10;   // energy for a double jump (Zack, 2026-12-09: double jumps should cost more). The height check below
+                                 // counts every 5 energy as a jump, so dearer double jumps only make it stricter for cheats, never for real players.
 export const BIT_ENERGY = 3;     // energy for each bit collected
 export const MAX_RISE = 200;    // the most one jump can climb (with a lift), in units (10 units = 1 metre); springs bounce for free, so there's extra room
 export const WORLD_W = 2400;    // the world's width in units

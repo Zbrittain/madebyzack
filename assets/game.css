@@ -119,8 +119,10 @@
 .game .review{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .game .review a{color:var(--g-hi)}
 .game:fullscreen{border-radius:0;overflow:auto;padding:clamp(18px,3vw,40px)}
-html[data-motion="reduce"] .game *,.game.calm *{animation:none!important;transition:none!important}
-@media (prefers-reduced-motion: reduce){.game *{animation:none!important;transition:none!important}}
+/* Games follow the site's own Reduce motion setting (and the teacher's calm option), not the computer's: school computers
+   often have animations switched off for everyone (Zack, 2026-12-09). Everything is short and never flashes. */
+html[data-motion="reduce"] .game *,.game.calm *,html[data-motion="reduce"] .mbzfx *{animation:none!important;transition:none!important}
+
 main.playwide{max-width:1200px}
 /* pixel characters in the lobby (assets/avatar.js) */
 .game .pl .av-px{width:40px;height:40px;border-radius:10px;background:#dbe9e5;overflow:hidden}
@@ -179,7 +181,7 @@ main.playwide{max-width:1200px}
 .game .g-mask .g-mw span.g-new{background:var(--g-hi);color:var(--g-hi-ink);border-radius:6px 6px 0 0;animation:fx-slot .7s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes fx-slot{0%{transform:perspective(300px) rotateX(-360deg) translateY(-6px);opacity:.2}70%{transform:perspective(300px) rotateX(15deg)}100%{transform:none}}
 @keyframes g-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.game .g-mask .g-mw span.g-new{animation:none}}
+html[data-motion="reduce"] .game .g-mask .g-mw span.g-new{animation:none}
 .game .g-hintbox{margin:4px 0 0;padding:8px 12px;border-radius:12px;background:var(--g-bg2);border-left:5px solid var(--g-hi);font-size:1.05rem}
 .game .g-gotit{color:#1f7a45}
 .game .g-penrow{display:flex;align-items:center;gap:10px}
@@ -189,7 +191,7 @@ main.playwide{max-width:1200px}
 /* The chosen colour pops out: bigger, with a white then black ring so it shows on any colour */
 .game .g-pal button{transition:transform .1s}
 .game .g-pal button[aria-pressed="true"]{transform:scale(1.7);border-radius:5px;outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #000,0 2px 6px 4px rgba(0,0,0,.35);position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){.game .g-pal button{transition:none}}
+html[data-motion="reduce"] .game .g-pal button{transition:none}
 .game .g-now{width:48px;height:48px;border-radius:50%;border:3px solid #000;box-shadow:0 0 0 2px #fff}
 .game .g-nowname{font-weight:600}
 .game .g-pal button:focus-visible{outline:3px solid var(--g-hi);outline-offset:1px}
@@ -262,7 +264,7 @@ main.playwide{max-width:1200px}
 .game .b-feed .t-ico{width:30px;height:30px;color:#8fd3ff;background:none}
 .game .g-mate.b-frozen .av{border-color:#8fd3ff;filter:saturate(.3) brightness(1.1)}
 .game li.b-frozen{opacity:.8}
-@media (prefers-reduced-motion:no-preference){.game .b-ice{animation:b-in .3s ease-out}@keyframes b-in{from{transform:scale(.95);opacity:0}}}
+.game .b-ice{animation:b-in .3s ease-out}@keyframes b-in{from{transform:scale(.95);opacity:0}}
 .game .g-login{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:600;padding:3px 10px;border-radius:999px;border:2px solid var(--g-hi);color:var(--g-hi)}
 .game .g-login.g-need{border-color:var(--g-warn);color:var(--g-warn)}
 
@@ -306,7 +308,7 @@ html.pr-noscroll{overflow:hidden}
 .game .pr-boardwrap{position:relative}
 .game .pr-board.pr-shake{animation:pr-shake .12s 12}
 @keyframes pr-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
-@media (prefers-reduced-motion:reduce){.game .pr-board.pr-shake{animation:none}}
+html[data-motion="reduce"] .game .pr-board.pr-shake{animation:none}
 .game .pr-boing{position:absolute;transform:translate(-50%,-100%);background:#ffd166;color:#2a1e00;font-weight:800;border-radius:8px;padding:2px 8px;pointer-events:none;animation:pr-up 1.4s ease-out forwards}
 @keyframes pr-up{to{transform:translate(-50%,-260%);opacity:0}}
 .game .pr-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;flex:none}
@@ -331,6 +333,7 @@ html.pr-noscroll{overflow:hidden}
 @keyframes c-nudge{0%,100%{box-shadow:0 0 0 0 var(--g-warn)}50%{box-shadow:0 0 0 5px var(--g-warn)}}
 .game .c-host{align-items:stretch}
 .game .c-tower{position:relative;min-height:440px;height:100%;border-radius:16px;overflow:hidden;border:3px solid var(--g-line)}
+.game .c-bands{position:absolute;inset:0}
 .game .c-band{position:absolute;left:0;right:0}
 .game .c-band span{position:absolute;top:6px;right:10px;font-weight:800;font-size:.85rem}
 .game .c-bits{display:inline-flex;align-items:center;gap:6px}
@@ -417,7 +420,7 @@ html.pr-noscroll{overflow:hidden}
 .game .f-card.f-t3{border-color:#c79bff}.game .f-card.f-t4{border-color:#ff5fd2}.game .f-card.f-t5{border-color:#ffd166;box-shadow:0 0 0 6px rgba(255,209,102,.35),0 10px 30px rgba(0,0,0,.4)}
 .game .f-card.f-lost{border-color:var(--g-warn)}.game .f-card.f-lost .f-size{color:var(--g-warn)}
 @keyframes f-pop{from{transform:translate(-50%,10px) scale(.9);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.game .f-card{animation:none}}
+html[data-motion="reduce"] .game .f-card{animation:none}
 .game .f-toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);z-index:3;background:var(--g-hi);color:var(--g-hi-ink);border-radius:14px;padding:10px 16px;font-size:1.05rem;width:max-content;max-width:calc(100% - 24px);text-align:center}
 .game .f-toast[hidden]{display:none}
 .game .f-bag{display:inline-flex;align-items:center;gap:8px}
@@ -456,7 +459,7 @@ html.pr-noscroll{overflow:hidden}
 .game .g-splash .g-big{font-size:clamp(2rem,6vw,3.4rem);margin:0}
 .game .g-splash-face .av,.game .g-splash-face svg{width:120px!important;height:120px!important}
 @keyframes g-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.game .g-splash{animation:none}}
+html[data-motion="reduce"] .game .g-splash{animation:none}
 .game .g-standwrap{position:absolute;inset:0;overflow:auto;background:var(--g-bg);border:3px solid var(--g-line);border-radius:14px;padding:14px}
 .game .g-standwrap[hidden]{display:none}
 .game .g-stand{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
@@ -542,7 +545,7 @@ html.pr-noscroll{overflow:hidden}
 .game .pp-list a{color:var(--g-muted);display:inline-flex;gap:4px;align-items:center}
 .game .pp-side a .ico,.game .pp-list a .ico{width:1em;height:1em}
 @media (max-width:560px){.game .pp-mapbox,.game .pp-mapbox:hover{width:calc(100% - 24px)}.game .pp-map{height:150px}}
-@media (prefers-reduced-motion:reduce){.game .pp-mapbox,.game .pp-map{transition:none}}
+html[data-motion="reduce"] .game .pp-mapbox,html[data-motion="reduce"] .game .pp-map{transition:none}
 .game .pp-maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .game .pp-mapchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:12px;padding:10px 14px;white-space:normal}
 .game .pp-mapchip[aria-pressed="true"]{background:var(--g-hi);color:var(--g-hi-ink);border-color:var(--g-hi)}.game .pp-mapchip[aria-pressed="true"] .gm{color:var(--g-hi-ink)}
@@ -577,7 +580,7 @@ html.pr-noscroll{overflow:hidden}
 .game .pp-hint .ico{width:1.1em;height:1.1em}
 .game .pp-hint-pop{animation:pp-pop .5s ease-out}
 @keyframes pp-pop{0%{transform:translateX(-50%) scale(.6);opacity:0}70%{transform:translateX(-50%) scale(1.08);opacity:1}100%{transform:translateX(-50%) scale(1)}}
-@media (prefers-reduced-motion:reduce){.game .pp-hint-pop{animation:none}}
+html[data-motion="reduce"] .game .pp-hint-pop{animation:none}
 @media (max-width:560px){.game .pp-hint{max-width:calc(100% - 24px);top:60px}}
 .game .pp-hintgiven{display:flex;align-items:center;gap:6px;margin:0}
 .game .pp-hintgiven .ico{width:1.1em;height:1.1em;color:var(--g-hi)}
@@ -681,10 +684,10 @@ html.g-focus main.playwide>.g-escape{flex:none}
 .game .f-side .g-lbl{color:var(--f-ink)}
 .game .f-awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .game .f-award{display:flex;flex-direction:column;gap:6px}
-@media (prefers-reduced-motion:no-preference){
+
   .game .f-splat{animation:f-splat .6s ease-out}
   .game .f-ouch{animation:f-ouch .8s ease-out}
-}
+
 @keyframes f-splat{30%{transform:scale(.9);background:#fff}100%{transform:none}}
 @keyframes f-ouch{30%{background:var(--g-bad);color:#2a0606}100%{background:var(--g-bg2)}}
 /* Fort Fight field (2026-12-08): players spread across the snow in staggered rows, not a grid (layout in fort.js scatter()) */
@@ -719,7 +722,7 @@ html.g-focus main.playwide>.g-escape{flex:none}
 .game .fx-shield .f-body,.game .f-tgt.f-safe .f-body{position:relative}
 .game .fx-shield .f-body::after,.game .f-tgt.f-safe .f-body::after{content:"";position:absolute;inset:-6px -10px;border-radius:50%;border:2px solid rgba(143,227,255,.9);
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(143,227,255,.2) 45%,rgba(143,227,255,.08) 70%)}
-@media (prefers-reduced-motion:no-preference){
+
   .game .fx-shield .f-body::after,.game .f-tgt.f-safe .f-body::after{animation:fx-bubble 2.4s ease-in-out infinite}
   .game .fx-shake{animation:fx-shake .4s ease-out}
   .game .fx-wob{animation:fx-wob .5s ease-out}
@@ -730,7 +733,7 @@ html.g-focus main.playwide>.g-escape{flex:none}
   .game .f-body svg{animation:fx-idle 3.2s ease-in-out infinite;transform-origin:50% 100%}
   .game .f-tgt:nth-child(3n+1) .f-body svg{animation-delay:-1.1s}.game .f-tgt:nth-child(3n+2) .f-body svg{animation-delay:-2.2s}
   .game button.f-tgt:not(:disabled):hover .f-body svg{animation:fx-hop .5s ease-in-out infinite alternate}
-}
+
 @keyframes fx-bubble{50%{transform:scale(1.05)}}
 @keyframes fx-shake{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 @keyframes fx-wob{25%{transform:rotate(-5deg) scale(.96)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
@@ -761,7 +764,7 @@ html.g-focus main.playwide>.g-escape{flex:none}
 .game .g-count[hidden]{display:none}
 .game .g-count b{font-size:clamp(5rem,22vh,12rem);line-height:1;color:#c0392b;animation:g-pop .3s ease-out}
 .game .g-count span{font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:700;background:#fff;border-radius:10px;padding:4px 12px}
-@media (prefers-reduced-motion:reduce){.game .g-count b{animation:none}}
+html[data-motion="reduce"] .game .g-count b{animation:none}
 
 /* How to join (host lobby, every game, 2026-12-08): three numbered steps, the code in big separate boxes */
 .game .g-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,12px)}
@@ -792,7 +795,7 @@ html.g-focus main.playwide>.g-escape{flex:none}
 .g-prize b{font-size:1.3rem}
 .g-prize.guest{border-color:#9aa5a3;background:#f3f6f5;color:#2b3433;font-size:1rem}
 .g-prize.out{opacity:0}
-@media (prefers-reduced-motion:reduce){.g-prize{transition:none}}
+html[data-motion="reduce"] .g-prize{transition:none}
 /* Fit the screen while a game is open (2026-12-08): game pictures shrink to the space left, so nothing needs scrolling */
 html.g-focus .game:not(:fullscreen) .c-cv{height:clamp(220px,calc(100dvh - 450px),600px)}
 html.g-focus .game:not(:fullscreen) .pr-board{height:clamp(240px,calc(100dvh - 400px),680px)}
@@ -886,11 +889,10 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 @keyframes fx-rise{from{transform:translateY(30px) scale(.6);opacity:0}}
 .game li.fx-rank{animation:fx-rank .45s ease-out backwards}
 @keyframes fx-rank{from{transform:translateX(-24px);opacity:0}}
-@media (prefers-reduced-motion:reduce){
-  .game .ans.fx-deal>*,.game .fx-qin,.game .g-fb.fx-ok,.game .g-fb.fx-ok .mf-tick path,.game .fx-no,.game .fx-pop,.fx-got,.game .fx-hop,.game .g-crew.fx-locked .g-lock,.game .players .pl.fx-join,
-  .game .g-you .fx-flame svg,.game .fx-drum,.game .fx-pwho,.game .fx-pstep,.game .fx-crown,.game li.fx-rank{animation:none}
-  .game .g-fb .mf-tick path{stroke-dashoffset:0}
-}
+
+  html[data-motion="reduce"] .game .ans.fx-deal>*,html[data-motion="reduce"] .game .fx-qin,html[data-motion="reduce"] .game .g-fb.fx-ok,html[data-motion="reduce"] .game .g-fb.fx-ok .mf-tick path,html[data-motion="reduce"] .game .fx-no,html[data-motion="reduce"] .game .fx-pop,html[data-motion="reduce"] .fx-got,html[data-motion="reduce"] .game .fx-hop,html[data-motion="reduce"] .game .g-crew.fx-locked .g-lock,html[data-motion="reduce"] .game .players .pl.fx-join,html[data-motion="reduce"] .game .g-you .fx-flame svg,html[data-motion="reduce"] .game .fx-drum,html[data-motion="reduce"] .game .fx-pwho,html[data-motion="reduce"] .game .fx-pstep,html[data-motion="reduce"] .game .fx-crown,html[data-motion="reduce"] .game li.fx-rank{animation:none}
+  html[data-motion="reduce"] .game .g-fb .mf-tick path,.game.calm .g-fb .mf-tick path{stroke-dashoffset:0}
+
 .mbzfx .mf-bug svg{width:70px;height:auto;display:block;overflow:visible}
 .mbzfx .mf-bug .body{fill:#ff6b6b}.mbzfx .mf-bug .legs{stroke:#2a1e3a;transform-origin:100px 100px;animation:mf-legs .12s linear 6 alternate}
 @keyframes mf-legs{to{transform:rotate(6deg)}}
@@ -900,7 +902,7 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .mbzfx .mf-bits{font:700 15px/1 ui-monospace,monospace;color:#3ee6a8;text-shadow:0 0 6px rgba(62,230,168,.8)}
 .game .b-ice{animation:fx-fizz .5s steps(5) 2}
 @keyframes fx-fizz{25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-1px)}}
-@media (prefers-reduced-motion:reduce){.game .b-ice{animation:none}}
+html[data-motion="reduce"] .game .b-ice{animation:none}
 .game .t-room{display:flex;gap:6px;align-items:flex-end;padding:10px;border-radius:14px;background:linear-gradient(#141022,#221a38);border:1px solid var(--g-line);min-height:92px;overflow:hidden}
 .game .t-rk{position:relative;width:38px;height:72px;border-radius:5px;background:linear-gradient(90deg,#2b2440,#3a3158 50%,#2b2440);border:2px solid #4b3f75;display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:6px}
 .game .t-rk.fx-new{animation:fx-rack .7s cubic-bezier(.2,.9,.3,1.25) backwards}
@@ -917,19 +919,19 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .game .t-item.fx-afford{animation:fx-afford 1.3s ease-out}
 @keyframes fx-afford{0%{box-shadow:0 0 0 0 rgba(255,209,102,.8)}60%{box-shadow:0 0 0 10px rgba(255,209,102,0);border-color:#ffd166}}
 .game .t-item:has(.t-buy:disabled){opacity:.7}
-@media (prefers-reduced-motion:reduce){.game .t-rk.fx-new,.game .t-led,.game .t-fan,.game .t-room.fx-surge .t-rk,.game .t-item.fx-afford{animation:none}}
+html[data-motion="reduce"] .game .t-rk.fx-new,html[data-motion="reduce"] .game .t-led,html[data-motion="reduce"] .game .t-fan,html[data-motion="reduce"] .game .t-room.fx-surge .t-rk,html[data-motion="reduce"] .game .t-item.fx-afford{animation:none}
 #pr-scorebox,#pr-hscore{position:relative;overflow:hidden;border-radius:999px}
 .fx-wave::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,var(--wave,#fff) 45%,rgba(255,255,255,.8) 50%,var(--wave,#fff) 55%,transparent 80%);opacity:.6;animation:fx-wave 1.2s ease-in-out;pointer-events:none}
 @keyframes fx-wave{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .game .c-energy.c-low .c-bar i{animation:fx-low 1.8s ease-in-out infinite}
 @keyframes fx-low{50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){.fx-wave::after,.game .c-energy.c-low .c-bar i{animation:none}}
+html[data-motion="reduce"] .fx-wave::after,html[data-motion="reduce"] .game .c-energy.c-low .c-bar i{animation:none}
 .game .f-card.fx-rare{box-shadow:0 0 0 3px #ffd166,0 0 30px rgba(255,209,102,.8);animation:fx-rare 1.2s ease-in-out 2}
 @keyframes fx-rare{50%{box-shadow:0 0 0 3px #ff5fd2,0 0 44px rgba(255,95,210,.8)}}
 .game .f-page.fx-newpage{animation:fx-page .7s cubic-bezier(.3,.7,.4,1.2) backwards;transform-origin:left center;box-shadow:0 0 0 2px var(--g-hi)}
 .game .f-page.fx-newpage:nth-child(n){animation-delay:.1s}
 @keyframes fx-page{from{transform:perspective(500px) rotateY(-85deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.game .f-card.fx-rare,.game .f-page.fx-newpage{animation:none}}
+html[data-motion="reduce"] .game .f-card.fx-rare,html[data-motion="reduce"] .game .f-page.fx-newpage{animation:none}
 .game .g-splash-in>*{animation:fx-rise .45s cubic-bezier(.2,.9,.3,1.3) backwards}
 .game .g-splash-in>:nth-child(2){animation-delay:.12s}.game .g-splash-in>:nth-child(3){animation-delay:.22s}
 .game .fx-drawer{position:relative;animation:fx-hop2 .8s cubic-bezier(.3,.7,.4,1.3) .2s backwards}
@@ -941,7 +943,7 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .game .fx-tile{display:inline-block;min-width:.9em;text-align:center;padding:.06em .12em;border-radius:8px;background:var(--g-bg2);border:2px solid var(--g-hi);animation:fx-tile .5s ease-out backwards}
 .game .fx-sp{display:inline-block;width:.4em}
 @keyframes fx-tile{from{transform:perspective(400px) rotateY(90deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.game .g-splash-in>*,.game .fx-drawer,.game .fx-drawer .fx-pencil,.game .g-got li.fx-gotin,.game .fx-tile{animation:none}}
+html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game .fx-drawer,html[data-motion="reduce"] .game .fx-drawer .fx-pencil,html[data-motion="reduce"] .game .g-got li.fx-gotin,html[data-motion="reduce"] .game .fx-tile{animation:none}
 .game .f-tgt.f-you{background:#fff8d6;border:3px solid #ffb703;box-shadow:0 0 0 4px rgba(255,183,3,.3),0 6px 14px rgba(0,0,0,.18);z-index:2}
 .game .f-tgt.f-you{color:#2a1e00}.game .f-tgt.f-you .f-nm{font-weight:800;color:#2a1e00}.game .f-tgt.f-you .f-pt{color:#2a1e00}
 .game .f-youtag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#ffb703;color:#2a1e00;font-weight:800;font-size:.8rem;border-radius:999px;padding:1px 10px;box-shadow:0 2px 0 rgba(0,0,0,.2);white-space:nowrap}

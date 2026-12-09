@@ -142,7 +142,7 @@
 
   // ---- the fishing game itself (one per page) ------------------------------------------
   var F = null, keys = { l: false, r: false }, view = "play";
-  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = document.documentElement.getAttribute("data-motion") === "reduce";   // the site's Reduce motion setting, not the computer's (see fx.js)
   function start(s, H) {
     var me = s.me || {};
     F = { H: H, dex: s.dex, me: { x: Math.max(DOCK - 2, me.x == null ? DOCK : me.x), face: 1, vx: 0 }, gear: me.gear || { bag: 64000, rod: 0, boat: 0, zone: 0 },

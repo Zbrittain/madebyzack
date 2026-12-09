@@ -117,7 +117,7 @@
   // ---- the game itself (one per page) ----------------------------------------------------
   var C = null;
   var keys = { l: false, r: false, d: false };
-  var calmMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calmMotion = document.documentElement.getAttribute("data-motion") === "reduce";   // the site's Reduce motion setting, not the computer's (see fx.js)
   function start(s, H) {
     var me = s.me || {}, team = me.team === 1 ? 1 : 0;
     C = { H: H, team: team, pair: pairOf(s), calm: !!s.settings.calm, base: me.base || 0, own: ownersOf(s), mine: {}, queue: [], others: {},
