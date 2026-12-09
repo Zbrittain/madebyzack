@@ -617,11 +617,11 @@
       root.classList.add("g-locked");
       if (!G.card) {
         G.card = document.createElement("div");
-        G.card.className = "g-wait"; G.card.setAttribute("role", "status");
-        G.card.innerHTML = '<p class="g-wait-t">Paused for a moment</p><p class="g-wait-n tabnum"></p>' +
-          '<p>You left the game or right-clicked, so answering is paused. Stay on this page to keep going.</p><p class="g-wait-z" hidden><b>Your next answer scores 0 points.</b></p>';
+        G.card.className = "g-pause"; G.card.setAttribute("role", "status");
+        G.card.innerHTML = '<p class="g-pause-t">Paused for a moment</p><p class="g-pause-n tabnum"></p>' +
+          '<p>You left the game or right-clicked, so answering is paused. Stay on this page to keep going.</p><p class="g-pause-z" hidden><b>Your next answer scores 0 points.</b></p>';
       }
-      G.card.querySelector(".g-wait-z").hidden = !G.zeroNote;
+      G.card.querySelector(".g-pause-z").hidden = !G.zeroNote;
       var holder = document.fullscreenElement || document.body;
       if (G.card.parentNode !== holder) holder.appendChild(G.card);
       G.card.hidden = false;
@@ -629,7 +629,7 @@
       var tick = function () {
         var left = Math.ceil((G.until - Date.now()) / 1000);
         if (left <= 0) { unlock(); return; }
-        G.card.querySelector(".g-wait-n").textContent = left + (left === 1 ? " second" : " seconds");
+        G.card.querySelector(".g-pause-n").textContent = left + (left === 1 ? " second" : " seconds");
       };
       tick(); G.timer = setInterval(tick, 250);
     }
