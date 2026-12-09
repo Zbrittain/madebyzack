@@ -477,7 +477,8 @@
       if (F) cancelAnimationFrame(F.raf);
       shownN = -1;
       H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-watch">Show the class board</button></div>' : "") +
-        '<div class="spread"><div id="f-hud" class="g-row c-hud"></div><span class="pill tabnum" id="tleft"></span></div>' +
+        '<div class="spread"><div id="f-hud" class="g-row c-hud"></div><span class="g-row"><span class="pill tabnum" id="tleft"></span>' +
+        (H.root.requestFullscreen ? '<button type="button" class="gbtn g-ghost g-small" id="c-fs">' + H.ICO.full + "Full screen</button>" : "") + "</span></div>" +
         '<div class="c-grid"><div class="c-play"><div class="c-empty" id="f-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep fishing.</div>' +
         '<div class="f-toast" id="f-toast" role="status" hidden></div>' +
         '<canvas id="f-cv" class="c-cv f-cv" role="img" aria-label="The sea. Use the arrow keys or the buttons to sail, and Space or Cast to fish."></canvas>' +
@@ -494,6 +495,12 @@
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
       var wb = H.root.querySelector("#f-watch");
       if (wb) wb.onclick = function () { view = "watch"; stop(); hostKey = ""; H.refresh(); };
+      var fs = H.root.querySelector("#c-fs");
+      if (fs) fs.onclick = function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else H.root.requestFullscreen().catch(function () {});
+        fs.blur();   // so Space casts instead of pressing the button again
+      };
       holdBtn(H.root.querySelector("#f-l"), function () { keys.l = true; }, function () { keys.l = false; });
       holdBtn(H.root.querySelector("#f-r"), function () { keys.r = true; }, function () { keys.r = false; });
       H.root.querySelector("#f-c").addEventListener("pointerdown", function (e) { e.preventDefault(); cast(); });
@@ -574,41 +581,70 @@
 
   // ---- the teacher's board: every boat on the sea --------------------------------------------
   var hostKey = "", clock = null;
-  function seaHTML(s, H) {
+  // The sea is drawn once; boats are added, moved (they glide, see .f-who in game.css) or removed in place
+  function seaHTML() {
     var bands = [0, 1, 2].map(function (z) {
       var a = (z === 0 ? DOCK : ZX[z]) / WW * 100, b = (z === 2 ? WW : ZX[z + 1]) / WW * 100;
       return '<div class="f-zone" style="left:' + a + "%;width:" + (b - a) + "%;background:linear-gradient(" + ZCOL[z].top + "," + ZCOL[z].deep + ')"><span>' + ["Coral reef", "Open sea", "Deep trench"][z] + "</span></div>"; }).join("");
-    var boats = (s.boats || []).map(function (b) {
-      return '<span class="f-who" style="left:' + (2 + 96 * Math.min(1, b.x / WW)) + '%" title="' + H.esc(b.nick) + '">' + H.face(b) + "</span>"; }).join("");
-    return '<div class="f-sea"><div class="f-dock"><span>Dock</span></div>' + bands + boats + "</div>";
+    return '<div class="f-sea"><div class="f-dock"><span>Dock</span></div>' + bands + "</div>";
+  }
+  function updateSea(sea, s, H) {
+    var have = {}, seen = {};
+    sea.querySelectorAll(".f-who").forEach(function (el) { have[el.getAttribute("data-pid")] = el; });
+    (s.boats || []).forEach(function (b) {
+      seen[b.pid] = 1;
+      var el = have[b.pid];
+      if (!el) { el = document.createElement("span"); el.className = "f-who"; el.setAttribute("data-pid", b.pid); el.title = b.nick; el.innerHTML = H.face(b); sea.appendChild(el); }
+      var l = (2 + 96 * Math.min(1, b.x / WW)) + "%";
+      if (el.style.left !== l) el.style.left = l;
+    });
+    Object.keys(have).forEach(function (id) { if (!seen[id]) have[id].remove(); });
+  }
+  // Every player, for the teacher: data sold, catches, right answers and energy left
+  function playersHTML(s, H) {
+    var list = s.top || [];
+    if (!list.length) return '<div class="gcard"><p class="gm">No one is fishing yet.</p></div>';
+    return '<div class="gcard"><p class="g-lbl">Every player (' + list.length + ')</p><ol class="g-top c-plist">' + list.map(function (t) {
+      var low = t.energy != null && t.energy < 4;
+      return "<li>" + H.nameHTML(t) + '<span class="tabnum c-pstat">' + fmt(t.sold) + " sold · " + t.caught + (t.caught === 1 ? " catch" : " catches") + " · " + t.right + "/" + t.n + " right" +
+        (t.energy != null ? ' · <span class="' + (low ? "c-low" : "") + '">' + t.energy + " energy</span>" : "") + "</span></li>";
+    }).join("") + "</ol></div>";
   }
   function host(s, H) {
     if (s.phase === "done") return hostDone(s, H);
     if (s.joined && view === "play") { hostKey = ""; clearInterval(clock); return student(s, H); }
     if (F) stop();
-    var key = [s.answered, s.players, s.total, (s.boats || []).map(function (b) { return b.pid + Math.round(b.x / 30); }).join(), (s.news || []).length].join("|");
-    if (key !== hostKey) {
+    // Build the board only when needed; after that, change just the parts that changed, so nothing flickers
+    var key = [s.joined ? 1 : 0, s.settings.energy, s.players].join("|");
+    if (key !== hostKey || !H.root.querySelector(".f-sea")) {
       hostKey = key;
-      var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
-      var leaders = s.settings.board ? (s.top || []).slice(0, 5).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.sold) + "</span></li>"; }).join("") : "";
-      var news = (s.news || []).slice(-3).map(function (n) { return "<li><b>" + H.esc(n.nick) + "</b> caught a <b>" + fmt(n.size) + "</b> " + H.esc(((s.dex && s.dex.fish[n.f]) || [0, "fish"])[1]) + "!</li>"; }).join("");
       H.draw(H.hostTop(s) + '<div class="hostq c-host"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
         '<p class="g-big">Answer questions to earn energy. Cast into the sea of data!</p>' +
         '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
-        '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div>' +
-        '<div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div><div><div class="g-big tabnum">' + fmt(s.total || 0) + '</div><div class="gm">caught by the class</div></div></div>' +
-        (news ? '<div class="gcard"><p class="g-lbl">Big catches</p><ul class="f-news">' + news + "</ul></div>" : "") +
-        (leaders ? '<div class="gcard"><p class="g-lbl">Top fishers (data sold)</p><ol class="g-top">' + leaders + "</ol></div>" : "") +
+        '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum" id="f-ans"></div><div class="gm">answers</div></div>' +
+        '<div><div class="g-big tabnum" id="f-pc"></div><div class="gm">right</div></div><div><div class="g-big tabnum" id="f-tot"></div><div class="gm">caught by the class</div></div></div>' +
+        '<div id="f-news"></div><div id="f-players"></div>' +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
         (s.joined ? '<button type="button" class="gbtn g-small" id="f-me">Back to my fishing</button>' : "") + "</div></div>" +
-        seaHTML(s, H) + "</div>");
+        seaHTML() + "</div>");
       var mb = H.root.querySelector("#f-me");
       if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
       var end = H.root.querySelector("#end");
       end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
     }
+    var set = function (sel, v) { var e = H.root.querySelector(sel); if (e && e.textContent !== String(v)) e.textContent = v; };
+    var html = function (sel, v) { var e = H.root.querySelector(sel); if (e && e.getAttribute("data-h") !== v) { var sc = e.querySelector(".c-plist"), top = sc ? sc.scrollTop : 0; e.setAttribute("data-h", v); e.innerHTML = v; sc = e.querySelector(".c-plist"); if (sc) sc.scrollTop = top; } };
+    set("#f-ans", s.answered || 0);
+    set("#f-pc", (s.answered ? Math.round(100 * s.right / s.answered) : 0) + "%");
+    set("#f-tot", fmt(s.total || 0));
+    var news = (s.news || []).slice(-3).map(function (n) { return "<li><b>" + H.esc(n.nick) + "</b> caught a <b>" + fmt(n.size) + "</b> " + H.esc(((s.dex && s.dex.fish[n.f]) || [0, "fish"])[1]) + "!</li>"; }).join("");
+    html("#f-news", news ? '<div class="gcard"><p class="g-lbl">Big catches</p><ul class="f-news">' + news + "</ul></div>" : "");
+    html("#f-players", playersHTML(s, H));
+    var sea = H.root.querySelector(".f-sea");
+    if (sea) updateSea(sea, s, H);
     clearInterval(clock);
-    clock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) t.textContent = H.mmss(left(H.poll.last)); }, 250);
+    var tick = function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) { var v = H.mmss(left(H.poll.last)); if (t.textContent !== v) t.textContent = v; } };
+    tick(); clock = setInterval(tick, 250);
   }
   function hostDone(s, H) {
     stop(); clearInterval(clock); hostKey = ""; view = "play";

@@ -190,7 +190,7 @@ export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   const out = { code: meta.pk.slice(2), mode: "fish", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: t, boss: { max: 0, hp: 0, zaps: 0 } };
   const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, sold: r.st.sold, caught: r.st.caught,
-                        kinds: Object.keys(r.st.book).length, right: r.st.right, n: r.st.answered });
+                        kinds: Object.keys(r.st.book).length, right: r.st.right, n: r.st.answered, ...(isHost ? { energy: r.st.energy } : {}) });
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined }));
   if (mine) {
     const st = mine.st;
