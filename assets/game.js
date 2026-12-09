@@ -433,6 +433,14 @@
     var signedIn = !!(token() && user);
 
     var urlCodeUsed = false;
+    // One "Play on your own" tile: a link, a button (attrs given) or a "Coming soon" card
+    function soloTile(s, attrs) {
+      var C = window.MBZ_CARDS, soon = !s[0] && !attrs, has = C && C.has(s[4]);
+      var inner = '<span class="g-tart">' + (has ? C.art(s[4]) : '<span class="g-dpi">' + s[1] + "</span>") + '</span><span class="g-tkind">' + esc(soon ? "Coming soon" : s[5] || "") + '</span><b class="g-tname">' + esc(s[2]) +
+        '</b><span class="g-tline">' + esc(s[3]) + "</span>" + (has ? '<span class="sr-only">' + C.steps(s[4]) + "</span>" : "");
+      var cls = 'class="g-tile g-s-' + esc(s[4]) + (soon ? " g-soon" : "") + '"';
+      return attrs ? "<button " + cls + " " + attrs + ">" + inner + "</button>" : soon ? "<div " + cls + ' tabindex="0">' + inner + "</div>" : "<a " + cls + ' href="' + esc(s[0]) + '">' + inner + "</a>";
+    }
     function joinScreen(msg) {
       stopPolling(); game = null; reportState = null; theme(null); lastKey = "";   // so a second game's lobby always shows, even with the same name
       var topics = (CFG.topics || []).map(function (t) { return '<option value="' + esc(t.subs.join(",")) + '">' + esc(t.code + " " + t.name) + "</option>"; }).join("");
@@ -449,16 +457,18 @@
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
             "</form>"
           : "") +
-        // Games to play on your own (Dotpath, Bug Hunt, later the typing game): CFG.solo from SOLO_GAMES in build.py
-        '<section class="g-solo" aria-labelledby="g-solo-h"><h2 id="g-solo-h" class="g-soloh">Play on your own</h2>' +
-          (CFG.solo || []).map(function (s) { return '<a class="gcard g-dotpath" href="' + esc(s[0]) + '"><span class="g-dpi">' + s[1] + '</span><span><b>' + esc(s[2]) + '</b><span class="gm">' + esc(s[3]) + "</span></span></a>"; }).join("") +
-        // Bug Hunt practice: a tile like the others (Zack, 2026-12-09); tapping it opens the topic picker
-        '<details class="gcard g-practice"><summary class="g-dotpath"><span class="g-dpi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M7.5 9L5 6.5M16.5 9L19 6.5M9 7a3 3 0 0 1 6 0"/></svg></span>' +
-          '<span><b>Bug Hunt</b><span class="gm">Zap the 404 bug with 10 questions on a topic you pick.</span></span></summary>' +
-        '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">' +
-        '<p class="gm">Practice on your own. Nothing is saved.</p>' +
+        // Games to play on your own: animated tiles like the Host picker (Zack, 2026-12-09), scenes from assets/gamecards.js.
+        // CFG.solo from SOLO_GAMES in build.py: [link, icon, name, short line, scene id, label]; no link = "Coming soon".
+        // Bug Hunt practice uses the Host screen's Bug Hunt scene; its tile opens the topic picker under the tiles.
+        '<section class="g-solo" aria-labelledby="g-solo-h"><h2 id="g-solo-h" class="g-soloh">Play on your own</h2><div class="g-tiles g-pick g-solot">' +
+          soloTile(["", "", "Bug Hunt", "Zap the 404 bug with 10 questions.", "bughunt", "Quiz"], 'type="button" id="bhtile" aria-expanded="false" aria-controls="practice"') +
+          (CFG.solo || []).filter(function (s) { return s[0]; }).map(function (s) { return soloTile(s); }).join("") +
+          (CFG.solo || []).filter(function (s) { return !s[0]; }).map(function (s) { return soloTile(s); }).join("") +
+        "</div>" +
+        '<form id="practice" class="gcard g-practice" hidden style="flex-direction:column;gap:10px">' +
+        '<b>Bug Hunt practice</b><p class="gm" style="margin:0">Practice on your own. Nothing is saved.</p>' +
         '<label for="ptopic">Topic</label><select id="ptopic" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"><option value="all">All topics</option>' + topics + "</select>" +
-        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form></details>" +
+        '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form>" +
           "</section></div>");
       var jf = document.getElementById("joinform");
       if (jf) {
@@ -501,6 +511,9 @@
         var fromLink = !urlCodeUsed && /^\d{6}$/.test(new URLSearchParams(location.search).get("code") || "");
         if (fromLink) { urlCodeUsed = true; inp.value = new URLSearchParams(location.search).get("code"); showCode(); history.replaceState(null, "", location.pathname); jf.requestSubmit(); }
       }
+      var bht = document.getElementById("bhtile"), pf = document.getElementById("practice");
+      bht.onclick = function () { var open = pf.hidden; pf.hidden = !open; pf.style.display = open ? "flex" : ""; bht.setAttribute("aria-expanded", open ? "true" : "false"); if (open) { pf.scrollIntoView({ block: "nearest", behavior: "smooth" }); document.getElementById("ptopic").focus(); } };
+      if (window.MBZ_CARDS) window.MBZ_CARDS.wire(root);
       document.getElementById("practice").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var v = document.getElementById("ptopic").value;
