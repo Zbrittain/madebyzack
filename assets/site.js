@@ -3168,15 +3168,7 @@ function mbzStepWire(box, draw) {
   try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") {
     document.documentElement.classList.add("is-teacher");
     if (u.admin || u.owner) document.documentElement.classList.add("is-owner");   // admins only: private timetable (/my-day/)
-    // Signed-in teachers: the Play tab becomes Host (Zack, 2026-12-07). Pupils keep Play and just type the code.
-    var fix = function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.mainnav a[href="/play/"], footer a[href="/play/"]'), function (a) {
-        a.setAttribute("href", "/play/host/");
-        var s = a.querySelector("span") || a; s.textContent = "Host";
-        if (/^\/play\/host\/?$/.test(location.pathname)) a.setAttribute("aria-current", "page");
-      });
-    };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+    // Teachers keep Play and also get a gold Host button at the far right (built in build.py NAV, CSS .t-nav). Zack, 2026-12-09.
   } } catch (e) {}
 })();
 

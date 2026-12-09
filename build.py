@@ -603,6 +603,9 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer: read the code and press the arrows. 200 levels."]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
+# Host (2026-12-09, Zack): gold, teachers only, the far right button. Play stays for teachers too. Not in the footer.
+if HAS_GAMES:
+    NAV.append(("host", "/play/host/", "Host", "users", "Teachers: host a live quiz game for your class."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -629,10 +632,10 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         nav = "gcse" if any(n.startswith(("GCSE", "KS4 GCSE")) for n, u in crumbs) else ""
     def navlink(key, href, label):
         cur = ' aria-current="page"' if nav == key else ""
-        cls = ' class="t-nav"' if key == "teach" else ""
+        cls = ' class="t-nav"' if key in ("teach", "host") else ""
         return f'<a href="{href}"{cls}{cur}>{label}</a>'
     mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV if k != "home")   # no Home button: the logo goes home (Zack, 2026-12-09)
-    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV if k != "teach")
+    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV if k not in ("teach", "host"))
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'
                   '<div class="hspanel" id="hspanel" hidden><p class="hsstatus" id="hsstatus" aria-live="polite"></p><ul class="hsres" id="hsres"></ul>'
@@ -1438,7 +1441,7 @@ def build_games():
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
-    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
+    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="host", head=head,
                               main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
 
 
