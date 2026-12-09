@@ -713,11 +713,11 @@
         ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
         ["draw", window.MBZ_DRAW ? MBZ_DRAW.art() : "", "Pixel Pictures", "One draws a keyword, everyone guesses.", "party", ["led"]],
         ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]],
-        // Code Bot is a solo puzzle page, not a live game: its tile just opens /play/code-bot/ (moved off the top menu 2026-12-08)
+        // Dotpath (was Code Bot) is a solo puzzle page, not a live game: its tile just opens /play/dotpath/
         ["codebot", '<svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" opacity=".35">' +
           '<path d="M10 20h100M10 40h100M10 60h100M30 8v64M60 8v64M90 8v64"/></g><rect x="20" y="30" width="20" height="20" rx="5" fill="#4fd1c0"/>' +
           '<path d="M45 40h30" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/><rect x="80" y="28" width="24" height="24" rx="4" fill="none" stroke="#f3cd5c" stroke-width="4"/>' +
-          '<path d="M86 36h12M86 44h12" stroke="#f3cd5c" stroke-width="3"/></svg>', "Code Bot", "Read the code, press the arrows.", "adventure", ["self", "noq"]]
+          '<path d="M86 36h12M86 44h12" stroke="#f3cd5c" stroke-width="3"/></svg>', "Dotpath", "Read the code, press the arrows.", "adventure", ["self", "noq"]]
       ];
       var TI = { clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
         flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
@@ -748,7 +748,7 @@
           b.hidden = !ok; if (ok) n++; });
         root.querySelector(".g-none").hidden = n > 0;
       }; });
-      root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { if (b.getAttribute("data-game") === "codebot") { location.href = "/play/code-bot/"; return; } setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
+      root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { if (b.getAttribute("data-game") === "codebot") { location.href = "/play/dotpath/"; return; } setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
     // Pupils pick a character in the lobby (one of each). The pick timer starts when the first pupil joins;
     // when it runs out, anyone who hasn't picked gets one and the game starts by itself.

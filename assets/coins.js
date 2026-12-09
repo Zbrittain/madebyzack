@@ -13,7 +13,7 @@
   var GAMES = { bughunt: "Bug Hunt", bounty: "Bug Hunt (own pace)", draw: "Pixel Pictures", tycoon: "Server Tycoon", climb: "Cloud Climb",
                 fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush" };
   var NAMES = { daily: "Visiting on a new day", streak: "3 days in a row bonus", page: "Reading a topic page", exam: "Opening mark schemes",
-                code: "Code Bot stars", gift: "Teacher gifts (badges)", game: "Games (old rule, before 9 Dec 2026)" };
+                code: "Dotpath stars", gift: "Teacher gifts (badges)", game: "Games (old rule, before 9 Dec 2026)" };
   var SHOP = { hat: "Hats", pet: "Pets", top: "Tops", bottom: "Bottoms", shoes: "Shoes", glasses: "Glasses", gadget: "Gadgets", hair: "Hair", eyes: "Eyes", mouth: "Mouths" };
   function nameOf(k) {
     if (k.indexOf("prize:") === 0) return "Game prize: " + (GAMES[k.slice(6)] || k.slice(6));
@@ -39,7 +39,7 @@
   function rules(X) {
     var list = [["Game prize", "+" + X.prizeTop + " for 1st place or the winning team, down to +" + X.prizeLow + " for last. Up to " + X.prizeDay + " a day. Signed-in players only."],
                 ["Reading a topic page", "+" + X.page + ", once per page"], ["Visiting on a new day", "+" + X.daily],
-                ["3 days in a row", "+" + X.streak3 + " bonus"], ["Code Bot", "+" + X.codeStar + " per new star, up to " + X.codeDay + " a day"],
+                ["3 days in a row", "+" + X.streak3 + " bonus"], ["Dotpath", "+" + X.codeStar + " per new star, up to " + X.codeDay + " a day"],
                 ["Teacher gift (badge)", "+25"]];
     return "<h2>The rules right now</h2><ul class=\"cl-rules\">" + list.map(function (r) { return "<li><b>" + esc(r[0]) + "</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>";
   }

@@ -591,8 +591,8 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    # Code Bot back in the top menu (Zack, 2026-12-08, after the rebuild). Also a tile on the teacher's Host game menu.
-    NAV.append(("codebot", "/play/code-bot/", "Code Bot", "route", "You are the computer: read the code and press the arrows. 200 levels."))
+    # Dotpath (was Code Bot; renamed by Zack 2026-12-09) in the top menu. Also a tile on the teacher's Host game menu.
+    NAV.append(("codebot", "/play/dotpath/", "Dotpath", "route", "You are the computer: read the code and press the arrows. 200 levels."))
 NAV.append(("code", "/code/", "Code", "terminal", "Write and run your own Python, or make a web page with HTML and CSS."))
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
@@ -902,7 +902,7 @@ def build_home():
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
     feats.insert(2, ("revise", "/revise/", "pen", "Exam", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
     if HAS_GAMES:
-        feats.append(("codebot", "/play/code-bot/", "route", "Code Bot", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Code Bot"))
+        feats.append(("codebot", "/play/dotpath/", "route", "Dotpath", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Dotpath"))
     feats.append(("code", "/code/", "terminal", "Code editor", "Write and run Python, or make a web page with HTML and CSS. Your work saves by itself.", "Start coding"))
     feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
     cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
@@ -1260,16 +1260,17 @@ def build_games():
 
 
 def build_codebot():
-    """Code Bot: /play/code-bot/ (rebuilt 2026-12-08). The pupil is the computer: read the Python, press the arrow keys.
+    """Dotpath (was Code Bot, renamed 2026-12-09): /play/dotpath/; /play/code-bot/ redirects there. Rebuilt 2026-12-08. The pupil is the computer: read the Python, press the arrow keys.
     Levels: content/games/codebot-levels.json (code + seq of dot colours). Engine assets/codebot-engine.js,
     page assets/codebot.js + codebot.css. backend/api/test-codebot.mjs checks every level."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
     data = json.dumps({"chapters": lv["chapters"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
-    body = f"""<div id="cb" class="game cb"><p>Loading Code Bot...</p><noscript>Code Bot needs JavaScript switched on.</noscript></div>
+    body = f"""<div id="cb" class="game cb"><p>Loading Dotpath...</p><noscript>Dotpath needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
-    write("/play/code-bot/", page("Code Bot", body, [("Home", "/"), ("Code Bot", None)], nav="codebot", head=head, main_cls="playwide",
-                                  desc="Code Bot: you are the computer. Read real Python code and press the arrow keys to follow it, through 200 levels of loops, if, while, variables and functions."))
+    redirect("/play/code-bot/", "/play/dotpath/", "Dotpath")
+    write("/play/dotpath/", page("Dotpath", body, [("Home", "/"), ("Dotpath", None)], nav="codebot", head=head, main_cls="playwide",
+                                  desc="Dotpath: you are the computer. Read real Python code and press the arrow keys to follow it, through 200 levels of loops, if, while, variables and functions."))
 
 
 def build_code():
