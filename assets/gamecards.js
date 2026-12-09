@@ -96,7 +96,7 @@
         quiz(),
         grad("gcTyBg", "#1f2b52", "#16203f"));
     },
-    // Paint Rush: answer, run along painting squares blue, jump up and paint more
+    // Paint Rush: answer, run along painting squares blue, jump up, paint more and punch the other team
     paint: function () {
       var sq = function (x, y, base, cls) { return '<rect class="' + (cls || "") + '" x="' + x + '" y="' + y + '" width="13" height="8" rx="1.5" fill="' + base + '"/>'; };
       var B = "#3e7bfa", O = "#ff9a1f", G = "#d7cfc4", row = "", i;
@@ -111,8 +111,11 @@
         '<g fill="#fff" opacity=".7"><ellipse cx="110" cy="24" rx="22" ry="8"/><ellipse cx="196" cy="40" rx="18" ry="6"/></g>' +
         '<rect x="12" y="126" width="224" height="14" fill="#8a7d6b"/><rect x="122" y="84" width="86" height="6" fill="#8a7d6b"/><rect x="16" y="78" width="58" height="6" fill="#8a7d6b"/>' +
         row +
-        kid(212, 76, O, "#a35a00") +
-        '<g class="a-run">' + kid(52, 118, B, "#1d4fb8") + "</g>" +
+        kid(186, 76, O, "#a35a00", "a-foe") +
+        '<g class="a-run">' + kid(52, 118, B, "#1d4fb8") +
+        '<g class="a-punch"><rect x="56" y="104" width="12" height="4" rx="2" fill="' + B + '"/><rect x="66" y="100" width="9" height="9" rx="3" fill="#f2c49b" stroke="' + INK + '" stroke-opacity=".5"/></g></g>' +
+        '<g class="a-pow"><path d="M184 44l4-9 3 8 8-5-4 8 9 1-8 4 5 7-8-3-2 8-3-8-7 4 3-7-8-2 8-3z" fill="#ffd23f" stroke="#b88600" stroke-width="1.2"/></g>' +
+        txt(186, 30, "POW!", 12, "#ffd23f", "a-pow") +
         bolt(92, 30, 1.3, "a-e1") + txt(110, 36, "+10", 13, "#ffd23f", "a-plus", "start") +
         quiz(),
         grad("gcPaintBg", "#ffe9cf", "#fff7ee"));
@@ -188,7 +191,7 @@
     bughunt: ["Answer questions", "Earn coins", "Zap the 404 bug"],
     fort: ["Answer for energy", "Build your fort", "Throw snowballs"],
     tycoon: ["Answer questions", "Earn bytes", "Buy more servers"],
-    paint: ["Answer for energy", "Run and jump", "Paint it your colour"],
+    paint: ["Answer for energy", "Run, jump and paint", "Punch the other team"],
     climb: ["Answer for energy", "Jump up the ledges", "Reach the cloud"],
     fish: ["Answer for energy", "Cast your line", "Catch big data fish"],
     draw: ["One pupil draws", "Everyone guesses", "Fast guesses win"],
