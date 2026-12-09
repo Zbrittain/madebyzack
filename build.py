@@ -1025,6 +1025,7 @@ def build_teach():
 <nav class="tc-doors" aria-label="Teacher tools">
 {door("c1", "#lessons", "book", "Lessons", "Ready-made and your own")}
 {door("c2", "/revise/", "file", "Exams", "Print or present a paper")}
+{door("c5", "/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms")}
 {door("c3", "/play/host/", "play", "Host a game", "Bug Hunt, Pixel Pictures and more")}
 {door("c6", "/coins/", "coin", "Brittcoins", "Where pupils' coins come from")}
 {door("c4", "/reports/", "checklist", "Reports", "Bugs and ideas you sent")}
@@ -1429,6 +1430,30 @@ def build_games():
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="play", head=head,
                               main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
+
+
+def build_fast_four():
+    """Fast Four (Zack, 2026-12-09): /teach/fast-four/. A 4 question starter quiz on last lesson's topic, made in
+    Google Forms. The page picks 4 questions from the game banks (assets/fastfour.js) and copies them as rows for
+    Zack's own Google Sheet (school account); the Apps Script in content/fast-four.gs (copied from the page once)
+    adds a Fast Four menu that makes the Forms quiz with answers, marks and feedback set. Run after build_games()."""
+    bank = json.load(open(os.path.join(OUT, "assets", "games", "bank.json"), encoding="utf-8"))
+    gcse = [dict(t, subs=[s for s in t["subs"] if s[0] in bank]) for t in teach_topics()]
+    ks3 = [{"code": t["code"], "name": t["name"], "ico": svg("book"), "col": TEACH_COLS[i % 6], "subs": [s for s in t["subs"] if s[0] in bank]}
+           for i, t in enumerate(json.load(open(os.path.join(ROOT, "content", "games", "bank-ks3.json"), encoding="utf-8")).get("_topics", []))]
+    groups = [{"k": "gcse", "name": "OCR GCSE", "topics": [t for t in gcse if t["subs"]]},
+              {"k": "ks3", "name": "KS3", "topics": [t for t in ks3 if t["subs"]]}]
+    code = open(os.path.join(ROOT, "content", "fast-four.gs"), encoding="utf-8").read()
+    cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,
+                      "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code"]}}, ensure_ascii=False).replace("</", "<\\/")
+    body = f'''<div class="tc-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Fast Four</h1><p>This part of the site is for teachers.</p></div></div>
+<p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to make Fast Four starter quizzes.</p></div>
+<div class="tc-in ff">
+<div class="tc-hero"><span class="tc-big">{svg("zap")}</span><div><h1>Fast Four</h1><p>A 4 question starter on last lesson, as a self-marking Google Forms quiz.</p></div></div>
+<div id="ff"></div>
+</div><script>window.MBZ_FF={cfg}</script><script src="/assets/fastfour.js?v={BUILD}" defer></script>'''
+    write("/teach/fast-four/", page("Fast Four", body, [("Home", "/"), ("Teach", "/teach/"), ("Fast Four", None)], nav="teach", index=False, main_cls="tcwide",
+                                    desc="Teachers: make a 4 question Google Forms starter quiz on last lesson's topic."))
 
 
 def build_codebot():
@@ -1960,6 +1985,7 @@ def main():
     build_privacy()
     build_search()
     build_games()
+    build_fast_four()   # after build_games: uses its bank.json
     build_codebot()
     build_code()
     build_learn()
