@@ -877,11 +877,12 @@
         flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
       var TAGS = { self: ["clock", "Own pace"], both: ["clock", "Own pace or teacher-led"], led: ["board", "Teacher-led"], teams: ["flag", "Teams"], noq: ["no", "No quiz questions"], login: ["lock", "Login needed"] };
       var tagHTML = function (t) { var d = TAGS[t]; return '<span class="g-tag g-tag-' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + TI[d[0]] + "</svg>" + d[1] + "</span>"; };
+      var C = window.MBZ_CARDS;   // animated scenes + "how it plays" steps (assets/gamecards.js)
       var card = function (g) {
         var id = g[0], k = KINDS[g[4]], tags = g[5].concat(NEEDS_LOGIN[id] ? ["login"] : []);
         return '<button type="button" class="g-tile g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' +
-          '<span class="g-tart">' + g[1] + '</span><span class="g-tkind">' + k.name + '</span><b class="g-tname">' + g[2] + '</b><span class="g-tline">' + g[3] + "</span>" +
-          '<span class="g-tags">' + tags.map(tagHTML).join("") + "</span></button>"; };
+          '<span class="g-tart">' + (C && C.has(id) ? C.art(id) : g[1]) + '</span><span class="g-tkind">' + k.name + '</span><b class="g-tname">' + g[2] + '</b><span class="g-tline">' + g[3] + "</span>" +
+          '<span class="g-tags">' + tags.map(tagHTML).join("") + "</span>" + (C ? '<span class="sr-only">' + C.steps(id) + "</span>" : "") + "</button>"; };
       var used = {}; GAMES.forEach(function (g) { used[g[4]] = 1; });
       var chips = '<button type="button" class="g-chip" data-f="" aria-pressed="true">All games</button>' +
         Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) {
@@ -889,6 +890,7 @@
         '<button type="button" class="g-chip" data-f="nologin" aria-pressed="false">No login needed</button>';
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
+        '<p class="gm g-small" style="margin-top:-6px">Point at a game to see how it plays.</p>' +
         '<div class="g-filters" role="group" aria-label="Show games">' + chips + "</div>" +
         '<div class="g-tiles g-pick">' + GAMES.map(card).join("") + "</div>" +
         '<p class="gm g-small g-none" hidden>No games match. Press All games.</p>' +
@@ -902,6 +904,7 @@
           b.hidden = !ok; if (ok) n++; });
         root.querySelector(".g-none").hidden = n > 0;
       }; });
+      if (C) C.wire(root);
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { if (b.getAttribute("data-game") === "codebot") { location.href = "/play/dotpath/"; return; } setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
     // Pupils pick a character in the lobby (one of each). The pick timer starts when the first pupil joins;
