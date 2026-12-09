@@ -911,6 +911,21 @@ def teach_topics():
             for i, t in enumerate(DATA["topics"])]
 
 
+def build_my_day():
+    """/my-day/ (Zack, 2026-12-09): Zack's private timetable. Only the site owner sees it (html.is-owner: the first
+    email in TEACHER_EMAILS, see isOwnerEmail in backend/api/index.mjs). The timetable is NOT in this public repo:
+    Zack pastes it once from his Google Sheet (Week_Calendar tab) and it is saved on his account (GET/POST /timetable).
+    Today view = a list of the day (mockup B), Week view = a board of the week (mockup C), both fit the screen.
+    Mockups: project files screenshots/timetable/. assets/myday.js"""
+    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye"]}).replace("</", "<\\/")
+    body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("calendar", "lg")}<div><h1>My timetable</h1><p>This page is private.</p></div></div>
+<p class="lede">It only shows for the site owner, signed in as a teacher. <a href="/account/?teacher">Sign in as a teacher</a>.</p></div>
+<div class="md-in"><div id="md"><p>Loading your timetable...</p></div></div>
+<script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'''
+    write("/my-day/", page("My timetable", body, (), nav="teach", index=False, main_cls="tcwide mdmain",
+                           desc="Private teacher timetable."))
+
+
 def build_teach():
     """Teach (2026-12-09, Zack picked layout A + the softer look; mockups in project files screenshots/teacher-section/).
     /teach/          gold teacher home: doors (Lessons, Exams, Host a game, Brittcoins, Reports) and the lessons list
@@ -1003,12 +1018,14 @@ def build_teach():
 {door("c3", "/play/host/", "play", "Host a game", "Bug Hunt, Pixel Pictures and more")}
 {door("c6", "/coins/", "coin", "Brittcoins", "Where pupils' coins come from")}
 {door("c4", "/reports/", "checklist", "Reports", "Bugs and ideas you sent")}
+{door("c5 tc-own", "/my-day/", "calendar", "My timetable", "Only you can see this")}
 </nav>
 <div class="tc-sec" id="lessons"><h2>Lessons</h2><a class="tc-btn" href="/teach/build/">{svg("plus")}<span>Build a lesson</span></a></div>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
     write("/teach/", page("Teach", body, [("Home", "/"), ("Teach", None)], nav="teach", index=False, main_cls="tcwide",
                           desc="Teachers: ready-made lessons, build your own lessons, present exams, host games."))
+    build_my_day()
     body = f'''{out}<div class="tc-in"><h1>Build a lesson</h1><div id="tc-build"><p>Loading...</p></div></div>{js}'''
     write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
                                 desc="Build a lesson from exam questions and animations."))

@@ -99,5 +99,20 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   const pl = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil9" }), nonce: "n1" });
   l = await call("GET", "/lessons", null, pl.token); assert.equal(l.status, 403);
 }
+// Owner's private timetable (/my-day/): only the first teacher email
+{
+  const ow = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach1", email: "zack@school.org", email_verified: true }) });
+  assert.equal(ow.user.owner, true);
+  let x = await call("GET", "/timetable", null, ow.token); assert.equal(x.timetable, null);
+  x = await call("POST", "/timetable", { rows: [{ d: 2, p: "4", s: "11:35", e: "12:25", g: "11a/Cp1", r: "G031" }, { d: 0, p: "Form AM", s: "8:25", e: "08:45", g: "<b>9B2", r: "" }] }, ow.token);
+  assert.equal(x.saved, true); assert.equal(x.timetable.rows[1].s, "08:25"); assert.equal(x.timetable.rows[1].g, "b9B2");
+  x = await call("GET", "/timetable", null, ow.token); assert.equal(x.timetable.rows.length, 2);
+  x = await call("POST", "/timetable", { rows: [{ d: 7, s: "1", e: "2" }] }, ow.token); assert.equal(x.status, 400);
+  const ot = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach2", email: "other@school.org", email_verified: true }) });
+  assert.equal(ot.user.owner, undefined);
+  x = await call("GET", "/timetable", null, ot.token); assert.equal(x.status, 403);
+  const pu = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil8" }), nonce: "n1" });
+  x = await call("GET", "/timetable", null, pu.token); assert.equal(x.status, 403);
+}
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
 console.log("All sign-in API tests passed");

@@ -136,6 +136,22 @@ export function isTeacherEmail(email) {
   const list = String(process.env.TEACHER_EMAILS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
   return !!email && list.includes(email);
 }
+// The site owner (Zack): OWNER_EMAIL if set, else the first email in TEACHER_EMAILS.
+// Only the owner gets the private "My timetable" page (/my-day/, Zack 2026-12-09).
+export function isOwnerEmail(email) {
+  const own = String(process.env.OWNER_EMAIL || process.env.TEACHER_EMAILS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean)[0];
+  return !!email && email === own;
+}
+// The owner's timetable: one week of rows {d: 0-4 (Mon-Fri), p: period, s/e: "HH:MM", g: class or job, r: room}.
+const TT_MAX = 120;
+const hhmm = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || "").trim()); if (!m || +m[1] > 23 || +m[2] > 59) throw new Problem(400, "bad_request"); return m[1].padStart(2, "0") + ":" + m[2]; };
+export function cleanTimetable(rows) {
+  if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
+  return rows.map((r) => {
+    if (!r || typeof r !== "object" || !(r.d >= 0 && r.d <= 4)) throw new Problem(400, "bad_request");
+    return { d: Math.floor(r.d), p: txt(r.p, 20), s: hhmm(r.s), e: hhmm(r.e), g: txt(r.g, 40), r: txt(r.r, 30) };
+  });
+}
 
 // ---- the handler -------------------------------------------------------------
 // deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
@@ -156,7 +172,7 @@ export function cleanLesson(l) {
 }
 
 export function makeHandler(deps) {
-  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...R.profile(item) });
+  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...(item.owner ? { owner: true } : {}), ...R.profile(item) });
   return async function handler(event) {
     try {
       const method = event.requestContext?.http?.method || "GET";
@@ -177,7 +193,10 @@ export function makeHandler(deps) {
         let item = await deps.db.get(uid);
         const isNew = !item;
         item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
-        if (body.teacher) item.role = "teacher";
+        if (body.teacher) {
+          item.role = "teacher";
+          if (isOwnerEmail(email)) item.owner = true; else delete item.owner;
+        }
         R.touchDay(item); R.teacherTopUp(item);
         const badges = R.checkBadges(item);
         await deps.db.put(item);
@@ -273,6 +292,15 @@ export function makeHandler(deps) {
         item.lessons = { at: now(), list: clean };
         await deps.db.put(item);
         return reply(200, { saved: true, at: item.lessons.at });
+      }
+      if (path === "/timetable" && (method === "GET" || method === "POST")) {   // the owner's private timetable (/my-day/)
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (item.role !== "teacher" || !item.owner) throw new Problem(403, "not_owner");
+        if (method === "GET") return reply(200, { timetable: item.tt || null });
+        item.tt = { at: now(), rows: cleanTimetable(body.rows) };
+        await deps.db.put(item);
+        return reply(200, { saved: true, timetable: item.tt });
       }
       if (path === "/game/guest" && method === "POST" && deps.games) {   // playing without signing in (see GUEST_PLAY)
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");
