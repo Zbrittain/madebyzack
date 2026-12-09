@@ -37,6 +37,24 @@
     return '<span class="cb-stars ' + (cls || "") + '" role="img" aria-label="' + n + " of 3 stars" + '">' + s + "</span>";
   }
   var MAPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
+  // full screen (Zack 2026-12-09): the whole Code Bot box fills the screen; Esc or the button leaves it
+  var FULL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  function fsBtn() {
+    if (!root.requestFullscreen) return "";
+    var on = document.fullscreenElement === root;
+    return '<button type="button" class="gbtn g-ghost g-small cb-fs">' + (on ? SMALL + "Exit full screen" : FULL + "Full screen") + "</button>";
+  }
+  function fsWire() {
+    root.querySelectorAll(".cb-fs").forEach(function (b) {
+      b.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(function () {}); };
+    });
+  }
+  document.addEventListener("fullscreenchange", function () {
+    root.querySelectorAll(".cb-fs").forEach(function (b) { b.outerHTML = fsBtn(); });
+    fsWire();
+    if (G) fitCode();
+  });
   var AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>';
 
   var G = null;   // the level being played
@@ -62,12 +80,13 @@
     root.innerHTML =
       '<div class="cb-bar"><a class="gbtn g-ghost g-small" href="#">' + MAPI + "Map</a>" +
       '<p class="cb-name"><b>Level ' + (i + 1) + '</b> <span class="gm">' + esc(chOf(l).name) + "</span></p>" +
-      '<button type="button" class="gbtn g-ghost g-small" id="cbagain">' + AGAIN + "Start again</button></div>" +
+      '<span class="cb-barr"><button type="button" class="gbtn g-ghost g-small" id="cbagain">' + AGAIN + "Start again</button>" + fsBtn() + "</span></div>" +
       (l.tip ? '<p class="cb-tip">' + esc(l.tip) + "</p>" : "") +
       '<div class="cb-play"><div class="cb-board" id="cbboard">' + board() + '</div>' +
       '<div class="cb-code" id="cbcode" style="--cbfs:' + fs + 'rem" aria-label="The code">' + code + "</div></div>" +
       '<p class="cb-say" id="cbsay" aria-live="polite"></p>' + pad;
     $("cbagain").onclick = function () { play(G.i); };
+    fsWire();
     root.querySelectorAll(".cb-key").forEach(function (b) { b.onclick = function () { press(b.getAttribute("data-d")); }; });
     fitCode();
     place(true); paint();
@@ -224,12 +243,13 @@
     }).join("");
     root.innerHTML =
       '<div class="cbm-head"><div><h1>Code Bot</h1><p class="gm">You are the computer. Read the code, then press the arrow keys to do what it says.</p></div>' +
-      (next >= 0 ? '<a class="gbtn cb-go" href="#' + LV[next].id + '">' + (done ? "Carry on: level " + (next + 1) : "Start level 1") + "</a>" : '<p class="cb-alldone">All ' + LV.length + " levels done! Go for 3 stars on each.</p>") + "</div>" +
+      '<span class="cb-barr">' + fsBtn() + (next >= 0 ? '<a class="gbtn cb-go" href="#' + LV[next].id + '">' + (done ? "Carry on: level " + (next + 1) : "Start level 1") + "</a>" : '<p class="cb-alldone">All ' + LV.length + " levels done! Go for 3 stars on each.</p>") + "</span></div>" +
       '<div class="cbm"><div class="cbm-map"><svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Map of all ' + LV.length + ' levels">' + svg + "</svg></div>" +
       '<div class="cbm-side"><div class="cbm-big"><div><b>' + done + '</b><span class="gm">levels done</span></div><div><b>' + got + '</b><span class="gm">stars</span></div></div>' +
       '<ol class="cbm-chs">' + side + "</ol>" +
       '<p class="gm cbm-key"><span class="cbm-k you"></span>You are here <span class="cbm-k done"></span>Done <span class="cbm-k star"></span>Star</p>' +
       (teacher() ? '<p class="gm cb-foot"><b>Teacher:</b> every level is open for you.</p>' : "") + '<p class="gm cb-foot">Tap a dot to play it. Progress is saved on this computer' + (account() ? " and on your account." : window.MBZ_SIGNIN === false ? "." : ". Sign in to earn Brittcoins for your stars.") + "</p></div></div>";
+    fsWire();
   }
 
   // ---- keys and pages --------------------------------------------------------------------------
@@ -245,7 +265,7 @@
   });
   function route() {
     var i = idx(location.hash.slice(1));
-    if (i >= 0 && open(i)) { play(i); window.scrollTo(0, Math.max(0, root.getBoundingClientRect().top + window.scrollY - 80)); }
+    if (i >= 0 && open(i)) { play(i); if (!document.fullscreenElement) window.scrollTo(0, Math.max(0, root.getBoundingClientRect().top + window.scrollY - 80)); }
     else progressMap();
   }
   window.addEventListener("hashchange", route);
