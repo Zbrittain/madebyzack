@@ -93,7 +93,7 @@
       }).join("") + "</ol></div>";
       h += '<div class="ff-step"><h2><span class="ff-n">3</span>Copy, paste, make</h2>' +
         '<button type="button" class="ff-btn big" data-act="copy">' + I.file + 'Copy for Google Sheets</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
-        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click cell <b>A1</b> and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Click the <b>Fast Four</b> menu, then <b>Make quiz</b>.</li><li>Share the pupil link it gives you.</li></ol></div>';
+        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click cell <b>A1</b> and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Click the <b>Fast Four</b> menu, then <b>Make quiz</b>.</li><li>Share the pupil link it gives you (it is also saved in cell I2).</li></ol></div>';
     } else if (S.subs.length) {
       h += '<div class="ff-step"><p>No questions for that yet. Try another part.</p></div>';
     }
@@ -102,8 +102,8 @@
       '<ol class="ff-how"><li>In your <b>school</b> Google account, make a new blank Google Sheet. Call it <b>Fast Four</b>.</li>' +
       "<li>In the sheet, click <b>Extensions</b>, then <b>Apps Script</b>. A code page opens.</li>" +
       '<li>Delete the few lines already there. Press this button, then paste into the code page:<br><button type="button" class="ff-btn" data-act="code">' + I.code + 'Copy the code</button><span class="ff-msg" id="ff-cmsg" role="status"></span></li>' +
-      "<li>Click the <b>Save</b> icon (the disk). You don't need to press Run. Close the code page.</li>" +
-      "<li>Go back to your sheet and reload it (<kbd>F5</kbd>). Wait a few seconds: a <b>Fast Four</b> menu appears at the top, after Help. The sheet stays empty until you paste questions in.</li>" +
+      "<li>Click the <b>Save</b> icon (the disk), then <b>Run</b>. Close the code page.</li>" +
+      "<li>Go back to your sheet. Cell A1 now says <b>Fast Four: ... press Ctrl + V</b>, so it is working. Reload the sheet (<kbd>F5</kbd>) and wait a few seconds: a <b>Fast Four</b> menu appears at the top, after Help.</li>" +
       "<li>The first time you click <b>Fast Four</b>, then <b>Make quiz</b>, Google asks for permission. Choose your account. If it says <b>Google hasn't verified this app</b>, click <b>Advanced</b>, then <b>Go to</b> the project, then <b>Allow</b>. This is normal for your own script. Then click Make quiz again.</li></ol>" +
       '<p class="ff-tip">If Extensions has no Apps Script, your school has switched it off. Ask IT to allow Google Apps Script for staff.</p>' +
       '<p class="ff-tip">You can type your own questions in the sheet too: title in A1, then one question per row: question, right answer, up to 3 wrong answers, why.</p></details>';

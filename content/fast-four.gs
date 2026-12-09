@@ -9,31 +9,29 @@
  * You can also type your own questions in the same layout.
  */
 
+var HINT_ = 'Fast Four: on MadeByZack.co.uk/teach/fast-four/ press Copy for Google Sheets, then click this cell and press Ctrl + V';
+
+// Adds the Fast Four menu when the sheet opens. If the sheet is empty, A1 says what to do.
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Fast Four')
-    .addItem('Make quiz', 'makeQuiz')
-    .addItem('Clear the sheet', 'clearSheet')
-    .addToUi();
+  try {
+    SpreadsheetApp.getUi().createMenu('Fast Four')
+      .addItem('Make quiz', 'makeQuiz')
+      .addItem('Clear the sheet', 'clearSheet')
+      .addToUi();
+  } catch (e) {}
+  var sh = SpreadsheetApp.getActiveSheet();
+  if (sh.getLastRow() === 0) sh.getRange('A1').setValue(HINT_);
 }
 
-// The website puts ' in front of answers like 00001101 so Sheets keeps them as text. Take it off again.
-function clean_(v) {
-  v = String(v == null ? '' : v).trim();
-  return v.charAt(0) === "'" ? v.slice(1).trim() : v;
-}
-
-function shuffle_(a) {
-  for (var i = a.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var t = a[i]; a[i] = a[j]; a[j] = t;
-  }
-  return a;
+// Shows a message as a pop-up in the sheet, or in the log when run from the code page.
+function say_(msg) {
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { console.log(msg); }
 }
 
 function makeQuiz() {
-  var ui = SpreadsheetApp.getUi();
   var rows = SpreadsheetApp.getActiveSheet().getDataRange().getDisplayValues();
-  var title = clean_(rows.length ? rows[0][0] : '') || 'Fast Four';
+  var title = clean_(rows.length ? rows[0][0] : '');
+  if (!title || title === HINT_) title = 'Fast Four';
   var qs = [];
   for (var r = 1; r < rows.length; r++) {
     var row = rows[r].map(clean_);
@@ -44,13 +42,13 @@ function makeQuiz() {
       if (o && !seen[o.toLowerCase()]) { seen[o.toLowerCase()] = 1; opts.push(o); }
     });
     if (!row[1] || opts.length < 2) {
-      ui.alert('Row ' + (r + 1) + ' needs a right answer in column B and at least one wrong answer in columns C to E.');
+      say_('Row ' + (r + 1) + ' needs a right answer in column B and at least one wrong answer in columns C to E.');
       return;
     }
     qs.push({ q: row[0], right: row[1], opts: opts, why: row[5] });
   }
   if (!qs.length) {
-    ui.alert('No questions yet.\n\nOn MadeByZack.co.uk/teach/fast-four/ pick last lesson\'s topic, press Copy, then click cell A1 here and paste.');
+    say_('No questions yet.\n\nOn MadeByZack.co.uk/teach/fast-four/ pick last lesson\'s topic, press Copy, then click cell A1 here and paste.');
     return;
   }
 
@@ -84,11 +82,33 @@ function makeQuiz() {
     '<p><a href="' + esc_(live) + '" target="_blank">Open the quiz</a> &nbsp;|&nbsp; ' +
     '<a href="' + esc_(form.getEditUrl()) + '" target="_blank">Edit it or see answers</a></p>' +
     '<p style="color:#666;font-size:14px">It is also saved in your Google Drive.</p></div>';
-  ui.showModalDialog(HtmlService.createHtmlOutput(html).setWidth(460).setHeight(270), 'Fast Four quiz made');
+  // Links also go in the sheet (column H), so they are there even without the pop-up
+  var sh = SpreadsheetApp.getActiveSheet();
+  sh.getRange('H1:I3').setValues([['Quiz made', form.getTitle()], ['Pupil link', live], ['Edit link', form.getEditUrl()]]);
+  try {
+    SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(460).setHeight(270), 'Fast Four quiz made');
+  } catch (e) { console.log('Quiz made. Pupil link: ' + live + '  (also in cell I2 of the sheet)'); }
+}
+
+
+// The website puts ' in front of answers like 00001101 so Sheets keeps them as text. Take it off again.
+function clean_(v) {
+  v = String(v == null ? '' : v).trim();
+  return v.charAt(0) === "'" ? v.slice(1).trim() : v;
+}
+
+function shuffle_(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
 }
 
 function clearSheet() {
-  SpreadsheetApp.getActiveSheet().clearContents();
+  var sh = SpreadsheetApp.getActiveSheet();
+  sh.clearContents();
+  sh.getRange('A1').setValue(HINT_);
 }
 
 function esc_(s) {
