@@ -236,7 +236,8 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 ## Site navigation
 
 - 2026-12-09 (Zack picked option B): no Home button in the top bar (logo goes home; footer keeps Home). Wide screens: one slim row, icon above word, every button outlined (CSS at the end of site.css). Sign in is the person icon only at every width. Light/dark back in the gear (Colours).
-- One NAV list in build.py. Items: Home, Study, Revise, Play, Code Bot. NO drop-downs. Nickname not in top bar.
+- One NAV list in build.py. Items: Study, Exam, Play, Code, Dotpath (+ Teach for teachers). NO drop-downs. Nickname not in top bar.
+- 2026-12-09 (Zack): Dotpath is on the top menu again (nav key "dotpath") and no longer a tile on the Host game picker (it is a solo puzzle, not a live game). Still a tile on /play/.
 - 2026-12-07: search improved (assets/site.js SYN): synonyms now work both ways ("=" first word = one way only), more student words (audio, music, photo, antivirus, latency, subprogram, int/str...), filler words (vs, difference, compare) ignored, and words not on the site are left out with a note instead of breaking the search. Test harness idea: run find() from site.js in node against _site/assets/search.json with a list of queries.
 - Header search shows best 6 matches in place. site.js adds .compact / .tiny when the header overflows.
 - 2026-12-09: search has All / KS3 / KS4 toggle buttons (search page and header results), remembered in localStorage mbz-searchlevel. Level = item "l" if set, else y "KS3" means KS3, everything else KS4. Visible "OCR GCSE" labels renamed "KS4 GCSE" (Zack); "OCR: <spec name>" lines and J277 codes kept.
