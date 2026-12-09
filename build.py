@@ -1281,11 +1281,11 @@ def build_account():
   <h2>{svg("key")}<span>Admin</span></h2>
   <p>Only you see this.</p>
   <div id="md-mini" class="md-in"></div>
-  <nav class="tc-pills" aria-label="Admin tools">
-    <a class="tc-pill" href="/my-day/">{svg("calendar")}<span>Timetable</span></a>
-    <a class="tc-pill" href="/reports/">{svg("checklist")}<span>Reports</span></a>
-    <a class="tc-pill" href="/teach/fast-four/">{svg("zap")}<span>Fast Four</span></a>
-    <a class="tc-pill" href="/coins/">{svg("coin")}<span>Brittcoins</span></a>
+  <nav class="ad-tiles" aria-label="Admin tools">
+    <a class="ad-tile" href="/my-day/">{svg("calendar")}<b>Timetable</b><span>Your week, cover and meetings</span></a>
+    <a class="ad-tile" href="/reports/">{svg("checklist")}<b>Reports</b><span>Bugs and ideas sent from the site</span></a>
+    <a class="ad-tile" href="/teach/fast-four/">{svg("zap")}<b>Fast Four</b><span>Starter quiz in Google Forms</span></a>
+    <a class="ad-tile" href="/coins/">{svg("coin")}<b>Brittcoins</b><span>Where pupils' coins come from</span></a>
   </nav>
 </section>
 <section class="keep">
@@ -1302,7 +1302,7 @@ def build_account():
   </div>
 </section>
 </div>{my_day_js()}"""
-    write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account", index=False,
+    write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account", index=False, main_cls="tcwide",
                             desc="Sign in to MadeByZack. No name or email is kept."))
 
 
