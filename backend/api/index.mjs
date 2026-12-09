@@ -157,6 +157,23 @@ export function cleanMeetings(list) {
     return dt ? { ...out, dt } : { ...out, w };
   });
 }
+// Supply cover in a SUP slot on one date (2026-12-09): {dt, p: period, g: class, r: room, n: note}
+const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
+export function cleanCovers(list) {
+  if (!Array.isArray(list) || list.length > 400) throw new Problem(400, "bad_request");
+  return list.map((c) => {
+    if (!c || !isDate(c.dt)) throw new Problem(400, "bad_request");
+    return { dt: c.dt, p: txt(c.p, 20), g: txt(c.g, 40), r: txt(c.r, 30), n: txt(c.n, 120) };
+  });
+}
+// Days off on the month calendar (2026-12-09): {id, from, to, k: hol | inset | other, t: name}
+export function cleanDays(list) {
+  if (!Array.isArray(list) || list.length > 150) throw new Problem(400, "bad_request");
+  return list.map((d) => {
+    if (!d || !isDate(d.from) || !isDate(d.to) || d.to < d.from) throw new Problem(400, "bad_request");
+    return { id: txt(d.id, 20), from: d.from, to: d.to, k: ["hol", "inset", "other"].includes(d.k) ? d.k : "other", t: txt(d.t, 60) };
+  });
+}
 export function cleanTimetable(rows) {
   if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
   return rows.map((r) => {
@@ -310,9 +327,10 @@ export function makeHandler(deps) {
         if (!item) throw new Problem(401, "signed_out");
         if (item.role !== "teacher" || !item.owner) throw new Problem(403, "not_owner");
         if (method === "GET") return reply(200, { timetable: item.tt || null });
-        if (body.rows == null && body.meetings == null) throw new Problem(400, "bad_request");
+        if (body.rows == null && body.meetings == null && body.covers == null && body.days == null) throw new Problem(400, "bad_request");
         const old = item.tt || {};
-        item.tt = { at: now(), rows: body.rows != null ? cleanTimetable(body.rows) : old.rows || [], meetings: body.meetings != null ? cleanMeetings(body.meetings) : old.meetings || [] };
+        item.tt = { at: now(), rows: body.rows != null ? cleanTimetable(body.rows) : old.rows || [], meetings: body.meetings != null ? cleanMeetings(body.meetings) : old.meetings || [],
+          covers: body.covers != null ? cleanCovers(body.covers) : old.covers || [], days: body.days != null ? cleanDays(body.days) : old.days || [] };
         await deps.db.put(item);
         return reply(200, { saved: true, timetable: item.tt });
       }

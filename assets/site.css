@@ -2535,12 +2535,10 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .is-teacher:not(.is-owner) .md-out{display:block}
 .is-owner .tc-door.tc-own{display:flex}.is-owner body:has(.mdmain) .foot,.is-owner body:has(.mdmain)>footer{display:none}
 .is-owner main.mdmain{padding-top:18px;padding-bottom:0}.is-owner .md-in{display:block}.is-owner .md-out{display:none}
-.md-in .y7{--c:#e9e1ff;--d:#6a3fb0}.md-in .y8{--c:#dcf2e8;--d:#1f7a4d}.md-in .y9{--c:#dcebff;--d:#2f62a8}.md-in .y10{--c:#ffe6d6;--d:#b8432d}.md-in .y11{--c:#fde4ee;--d:#b0336f}
-.md-in .free{--c:var(--chip);--d:var(--muted)}.md-in .misc{--c:#fff0c2;--d:#7a5600}.md-in .brk{--c:transparent;--d:var(--muted)}
-:root[data-mode="dark"] .md-in .y7{--c:#3a3058;--d:#cdb6ff}:root[data-mode="dark"] .md-in .y8{--c:#22423a;--d:#7fe0b0}:root[data-mode="dark"] .md-in .y9{--c:#253a55;--d:#9cc4ff}
-:root[data-mode="dark"] .md-in .y10{--c:#4a3328;--d:#ffb08f}:root[data-mode="dark"] .md-in .y11{--c:#4a2a3a;--d:#f59cc8}:root[data-mode="dark"] .md-in .misc{--c:#4a3f1c;--d:#f3cd5c}
-@media (prefers-color-scheme: dark){:root:not([data-mode]) .md-in .y7{--c:#3a3058;--d:#cdb6ff}:root:not([data-mode]) .md-in .y8{--c:#22423a;--d:#7fe0b0}:root:not([data-mode]) .md-in .y9{--c:#253a55;--d:#9cc4ff}
-:root:not([data-mode]) .md-in .y10{--c:#4a3328;--d:#ffb08f}:root:not([data-mode]) .md-in .y11{--c:#4a2a3a;--d:#f59cc8}:root:not([data-mode]) .md-in .misc{--c:#4a3f1c;--d:#f3cd5c}}
+.md-in .y7{--c:#fde0dd;--d:#b3261e}.md-in .y8{--c:#ffe8c7;--d:#9a5b00}.md-in .y9{--c:#d9f2e1;--d:#1f7a4d}.md-in .y10{--c:#dcebff;--d:#2f62a8}.md-in .y11{--c:#ebe1ff;--d:#6a3fb0}
+.md-in .sup{--c:#d5f3f3;--d:#0b7480}.md-in .free{--c:#e9e7ee;--d:#5d5470}.md-in .misc{--c:#f1ebe3;--d:#6b5a45}.md-in .meet{--c:#fde4f1;--d:#a2306e}.md-in .brk{--c:transparent;--d:var(--muted)}
+:root[data-mode="dark"] .md-in .y7{--c:#4a2523;--d:#ff9b92} :root[data-mode="dark"] .md-in .y8{--c:#4a3818;--d:#f6c46a} :root[data-mode="dark"] .md-in .y9{--c:#1f4030;--d:#7fe0a8} :root[data-mode="dark"] .md-in .y10{--c:#22385a;--d:#9cc4ff} :root[data-mode="dark"] .md-in .y11{--c:#3a3058;--d:#cdb6ff} :root[data-mode="dark"] .md-in .sup{--c:#163e42;--d:#6fdbe3} :root[data-mode="dark"] .md-in .free{--c:#2c2836;--d:#b8b0c8} :root[data-mode="dark"] .md-in .misc{--c:#3a3229;--d:#d9c4a6} :root[data-mode="dark"] .md-in .meet{--c:#47233a;--d:#f59cc8}
+@media (prefers-color-scheme: dark){:root:not([data-mode]) .md-in .y7{--c:#4a2523;--d:#ff9b92} :root:not([data-mode]) .md-in .y8{--c:#4a3818;--d:#f6c46a} :root:not([data-mode]) .md-in .y9{--c:#1f4030;--d:#7fe0a8} :root:not([data-mode]) .md-in .y10{--c:#22385a;--d:#9cc4ff} :root:not([data-mode]) .md-in .y11{--c:#3a3058;--d:#cdb6ff} :root:not([data-mode]) .md-in .sup{--c:#163e42;--d:#6fdbe3} :root:not([data-mode]) .md-in .free{--c:#2c2836;--d:#b8b0c8} :root:not([data-mode]) .md-in .misc{--c:#3a3229;--d:#d9c4a6} :root:not([data-mode]) .md-in .meet{--c:#47233a;--d:#f59cc8}}
 .md-hd{display:flex;align-items:center;gap:12px 16px;margin:0 0 12px;flex-wrap:wrap}
 .md-hd h1{margin:0;font-size:1.9rem}.md-sub{margin:2px 0 0;color:var(--muted);font-size:1.05rem}
 .md-tog{display:inline-flex;background:var(--chip);border-radius:999px;padding:5px;gap:4px}
@@ -2591,12 +2589,9 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 @media (max-width:760px){.md-it{grid-template-columns:64px 1fr auto;padding:10px 12px}.md-t b{display:block}.md-t span{margin:0}.md-br span{width:64px}.md-br{padding:4px 12px}.md-c{min-height:40px}.md-c.thin{min-height:24px}.md-pl,.md-rm{display:none}.md-g span{display:none}
 .md-wk{grid-template-columns:40px repeat(5,minmax(0,1fr));gap:3px}.md-c{padding:3px 5px}.md-c b{font-size:.8rem}.md-c span{display:none}.md-dh{font-size:.8rem}.md-sl{font-size:.75rem}}
 /* My timetable: Zack's own meetings (2026-12-09) */
-.md-in .meet{--c:#dcf1ee;--d:#0f7a72}
-:root[data-mode="dark"] .md-in .meet{--c:#173a37;--d:#4fd1c0}
-@media (prefers-color-scheme: dark){:root:not([data-mode]) .md-in .meet{--c:#173a37;--d:#4fd1c0}}
 .md-add{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--k-flash-soft);color:var(--k-flash);font:inherit;font-weight:700;cursor:pointer}
 .md-add svg{width:20px;height:20px}
-.md-mt{display:block;font-style:normal;font-size:.78rem;font-weight:700;color:#0f7a72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-mt{display:block;font-style:normal;font-size:.78rem;font-weight:700;color:var(--d,#a2306e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .md-c.meet .md-mt{font-size:.85rem}
 .md-mset{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .md-mset h1{margin:0}.md-mset h2{margin:0 0 12px}
@@ -2637,3 +2632,40 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .md-mset-up{flex-direction:row;display:inline-flex;margin:0 0 16px}
 @media (max-width:900px){.md-mini{grid-template-columns:1fr 1fr}.md-mrest{grid-column:1/-1}.md-mopen{grid-column:1/-1;flex-direction:row}}
 .is-owner .tc-in>.tc-hero{display:none}   /* the timetable card is the top of Teach for Zack */
+
+/* My timetable: day picker, supply cover, month calendar, half-screen fit (Zack, 2026-12-09) */
+.md-dnav{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:5px}
+.md-dnav>b{padding:0 10px;white-space:nowrap}
+.md-arr{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.md-arr svg{width:20px;height:20px}
+.md-dbtn{font:inherit;border:0;background:none;color:var(--fg);border-radius:14px;padding:4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:48px}
+.md-dbtn span{font-size:.8rem;color:var(--muted)}.md-dbtn.td b{color:var(--accent)}
+.md-dbtn[aria-pressed="true"]{background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.md-dbtn.off{text-decoration:line-through;opacity:.6}
+button.md-dh{font:inherit;font-weight:700;font-size:1.05rem;border:0;background:none;color:var(--fg);cursor:pointer}
+button.md-dh:hover{background:var(--accent-soft)}button.md-dh.td{background:var(--accent);color:var(--accent-ink)}
+.md-offc{display:block;font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-top:2px}
+.md-c.off{opacity:.35;filter:grayscale(.6)}
+[data-cover]{cursor:pointer}[data-cover]:hover{outline:3px solid var(--d);outline-offset:1px}
+.md-offday{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;border-radius:28px;background:var(--c,var(--chip));text-align:center}
+.md-offday svg{width:48px;height:48px}.md-offday b{font-size:2rem}.md-offday span{color:var(--muted)}
+.md-in .hol{--c:#d9f2e1;--d:#1f7a4d}.md-in .inset{--c:#ffe8c7;--d:#9a5b00}.md-in .other{--c:#e9e7ee;--d:#5d5470}
+:root[data-mode="dark"] .md-in .hol{--c:#1f4030;--d:#7fe0a8}:root[data-mode="dark"] .md-in .inset{--c:#4a3818;--d:#f6c46a}:root[data-mode="dark"] .md-in .other{--c:#2c2836;--d:#b8b0c8}
+.md-offc.hol,.md-offc.inset,.md-offc.other{background:var(--c);color:var(--d)}
+.md-mon{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:start}
+.md-mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);grid-template-rows:auto;gap:6px}
+.md-mh{text-align:center;font-weight:700;color:var(--muted);padding:4px}
+.md-md{font:inherit;text-align:left;border:2px solid transparent;background:var(--surface);color:var(--fg);border-radius:14px;padding:6px 10px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:0;overflow:hidden;box-shadow:0 2px 8px rgba(60,40,100,.05)}
+.md-md b{font-size:1.1rem}.md-md>span{font-size:.82rem;font-weight:700;color:var(--d)}
+.md-md.out{opacity:.45}.md-md.td{border-color:var(--accent)}
+.md-md.off{background:var(--c)}.md-md.sel{border-color:var(--d,var(--accent));box-shadow:0 0 0 3px var(--accent-soft)}
+.md-dot{font-style:normal;font-size:.74rem;font-weight:700;border-radius:999px;padding:0 8px;background:var(--c);color:var(--d);width:max-content}
+.md-mside{background:var(--surface);border-radius:24px;padding:18px 20px;box-shadow:var(--tc-shadow)}
+.md-mside h2{margin:0 0 6px}
+.md-kinds{display:flex;gap:8px;margin:12px 0}
+.md-kinds button{flex:1;font:inherit;font-weight:700;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--c);color:var(--d);cursor:pointer}
+.md-kinds button[aria-pressed="true"]{border-color:var(--d);box-shadow:0 0 0 3px var(--accent-soft)}
+.md-mi.hol,.md-mi.inset,.md-mi.other{border-left-color:var(--d)}
+.md-cov{max-width:640px}
+@media (max-width:1150px){.md-it{grid-template-columns:110px minmax(0,1fr) 110px 80px}.md-pl{display:none}.md-g span{display:none}.md-g b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.md-it.now .md-g b{font-size:1.5rem}.md-c b{font-size:.9rem}.md-c span{font-size:.72rem}.md-c{padding:3px 8px}.md-mon{grid-template-columns:1fr}.md-hd .md-priv{display:none}}
+@media (max-width:760px){.md-dnav{width:100%;justify-content:space-between}.md-dbtn{min-width:0;padding:4px 6px}}
