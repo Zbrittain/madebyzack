@@ -3,8 +3,9 @@
    Rows: {d: 0-4 Mon-Fri, p: period ("1", "Form AM", "Break PM"...), s/e: "HH:MM", g: class or job, r: room}.
    Today = a list of the day that fits the screen (mockup B). Week = a board of the whole week (mockup C). */
 (function () {
-  var root = document.getElementById("md");
+  var root = document.getElementById("md") || document.getElementById("md-mini");
   if (!root) return;
+  var MINI = root.id === "md-mini";   // the small card at the top of /teach/ (Zack, 2026-12-09)
   var C = window.MBZ_MD || {}, I = C.ico || {};
   var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -228,6 +229,27 @@
     }, function () { if (m) m.textContent = "That didn't save. Check you're signed in, then try again."; });
   }
 
+  function mini() {
+    var sd = schoolDay(), list = dayRows(sd.d, sd.date), n = sd.today ? nowMins() : -1, c = sd.today ? current() : {};
+    var left = list.filter(function (r) { return mins(r.s) > n && kind(r) !== "brk" && r !== c.next; });
+    var h = '<div class="md-mini">';
+    if (c.now) {
+      var k = kind(c.now), m = Math.ceil(mins(c.now.e) - n), frac = Math.max(0, Math.min(1, (n - mins(c.now.s)) / Math.max(1, mins(c.now.e) - mins(c.now.s))));
+      h += '<div class="md-mnow ' + k + '"><span class="md-k">Now · ' + esc(label(c.now.p)) + "</span><b>" + esc(c.now.g ? name(c.now.g) : label(c.now.p)) + "</b>" +
+        "<span>" + esc([room(c.now), m + " min left"].filter(Boolean).join(" · ")) + '</span><div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div></div>';
+    } else {
+      var first = list.filter(function (r) { return mins(r.s) > n && kind(r) !== "brk"; })[0];
+      h += '<div class="md-mnow free"><span class="md-k">' + (sd.today ? "Free right now" : esc(DAYS[sd.d]) + " " + sd.date.getDate() + " " + MONTHS[sd.date.getMonth()]) + "</span><b>" +
+        (sd.today ? "No lesson" : first ? esc(name(first.g)) + " at " + esc(first.s) : "Nothing on") + "</b><span>" + (sd.today ? "" : "First thing that day") + "</span></div>";
+      if (!sd.today && first) left = left.filter(function (r) { return r !== first; });
+    }
+    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(name(c.next.g) || label(c.next.p)) + "</b><span>" + esc(room(c.next) || label(c.next.p)) + "</span></div>";
+    h += '<div class="md-mrest"><span class="md-k">' + (sd.today ? "Later today" : "Then") + "</span><div>" +
+      (left.length ? left.slice(0, 6).map(function (r) { return '<i class="' + kind(r) + '"><b>' + esc(r.s) + "</b> " + esc(name(r.g)) + "</i>"; }).join("") : "<em>Nothing else</em>") + "</div></div>";
+    h += '<a class="md-mopen" href="/my-day/">' + (I.calendar || "") + "<span>My timetable</span></a></div>";
+    return h;
+  }
+
   function fit() {   // the views fill the screen below the header, so there is no scroll bar
     var box = root.querySelector(".md-list, .md-wk");
     if (!box) return;
@@ -238,6 +260,7 @@
   function draw() {
     if (!owner()) { document.documentElement.classList.remove("is-owner"); root.innerHTML = ""; return; }
     document.documentElement.classList.add("is-owner");
+    if (MINI) { root.innerHTML = rows && rows.length ? mini() : '<a class="md-mset-up" href="/my-day/">' + (I.calendar || "") + "<span>Set up my timetable</span></a>"; return; }
     var focus = document.activeElement && document.activeElement.id === "md-paste";
     if (meeting) { if (!root.contains(document.activeElement) || document.activeElement === document.body || !/^mf-/.test(document.activeElement.id)) root.innerHTML = meetingsView(); return; }
     if (editing || !rows || !rows.length) { if (!focus) root.innerHTML = editor(); return; }

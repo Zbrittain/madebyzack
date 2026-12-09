@@ -74,7 +74,8 @@
           '<div class="tc-lacts"><a href="/teach/build/#edit=' + encodeURIComponent(l.id) + '">' + I.pen + "<span>Change</span></a>" +
           '<button type="button" data-del="' + esc(l.id) + '" class="' + (del === l.id ? "sure" : "") + '">' + I.xcircle + "<span>" + (del === l.id ? "Tap again to delete" : "Delete") + "</span></button></div></div>";
       });
-      cards += '<a class="tc-lc tc-new" href="/teach/build/"><span class="tc-ic">' + I.plus + "</span>Build a new lesson</a>";
+      // Build a lesson sits first in the list (Zack, 2026-12-09: "make the lesson builder inside the link")
+      cards = '<a class="tc-lc tc-new" href="/teach/build/"><span class="tc-ic">' + I.plus + "</span>Build a new lesson</a>" + cards;
       h += '<div class="tc-cards">' + cards + "</div>";
       if (!f && BUILT.length) h += '<p class="muted small">Tap a topic to see a ready-made lesson for every part of it.</p>';
       if (!store.on()) h += '<p class="muted small">Your lessons are saved in this browser. <a href="/account/?teacher">Sign in as a teacher</a> to have them on any computer.</p>';
