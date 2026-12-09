@@ -17,6 +17,8 @@
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
 //   /game/climb {code, used, x, y, best, bits} where the player is now
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
+//   Teacher powers (Zack, 2026-12-09, like Paint Rush): /game/wind {code, dir} blows everyone left (-1) or right (1)
+//   for WIND_MS; /game/bounce {code, pid} bounces one player; /game/move {code, pid, x, y} drops a player somewhere new.
 import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
@@ -28,6 +30,7 @@ export const DOUBLE_COST = 10;   // energy for a double jump (Zack, 2026-12-09: 
 export const BIT_ENERGY = 3;     // energy for each bit collected
 export const MAX_RISE = 200;    // the most one jump can climb (with a lift), in units (10 units = 1 metre); springs bounce for free, so there's extra room
 export const WORLD_W = 2400;    // the world's width in units
+export const WIND_MS = 20000;   // how long a gust of wind blows
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 300 ? n : 60; };
 
@@ -96,7 +99,9 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
     // Never more energy than earned, never less than already used, and no higher than the jumps it pays for reach
     // (the last jump can cost less than JUMP_COST when energy runs low, hence the + 1)
     if (used < st.used || used > st.base + bits * BIT_ENERGY) fail(409, "bad_move");
-    if (best > (Math.floor(used / JUMP_COST) + 1) * MAX_RISE + 200 || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
+    // A teacher who moved this player up gave them that height for free
+    const gift = ((meta.moves || {})[pid] || {}).gift || 0;
+    if (best > (Math.floor(used / JUMP_COST) + 1) * MAX_RISE + 200 + gift || y > best || y < 0 || x < 0 || x > WORLD_W) fail(409, "bad_move");
     await games.setPos(code, pid, { used, x, y, best, bits });
     return { ok: true };
   }
@@ -109,6 +114,31 @@ export async function climbRoute({ path, body, code, meta, pid, isHost, games, f
       await games.updateMeta(code, { phase: "live", startAt: t + GO_MS, endsAt: t + GO_MS + meta.settings.minutes * 60000 }, "lobby", -1);
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
     return { ok: true };
+  }
+  if (path === "/game/wind") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const w = meta.wind || { n: 0, until: 0 };
+    if (Date.now() < w.until) return { ok: true, wind: w };   // one gust at a time
+    const wind = { n: w.n + 1, dir: Number(body.dir) < 0 ? -1 : 1, until: Date.now() + WIND_MS };
+    await games.updateMeta(code, { wind });
+    return { ok: true, wind };
+  }
+  if (path === "/game/bounce") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const who = String(body.pid || "").slice(0, 12), bounces = { ...(meta.bounces || {}) };
+    bounces[who] = (bounces[who] || 0) + 1;
+    await games.updateMeta(code, { bounces });
+    return { ok: true };
+  }
+  if (path === "/game/move") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const who = String(body.pid || "").slice(0, 12), x = Math.round(num(body.x)), y = Math.round(num(body.y));
+    if (!Number.isFinite(x) || !Number.isFinite(y)) fail(400, "bad_move");
+    const moves = { ...(meta.moves || {}) }, last = moves[who] || { n: 0, y: 0 };
+    const ny = Math.max(0, Math.min(20000, y));
+    moves[who] = { n: last.n + 1, x: Math.max(10, Math.min(WORLD_W - 10, x)), y: ny, gift: Math.max(last.gift || 0, ny) };
+    await games.updateMeta(code, { moves });
+    return { ok: true, move: moves[who] };
   }
   if (path === "/game/kick") {
     const who = String(body.pid || "").slice(0, 12);
@@ -131,12 +161,14 @@ export function climbView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               base: st.base, bits: st.bits, earned: st.earned, used: st.used, energy: st.energy, x: st.x, y: st.y, best: st.best };
+               base: st.base, bits: st.bits, earned: st.earned, used: st.used, energy: st.energy, x: st.x, y: st.y, best: st.best,
+               bounce: (meta.bounces || {})[pid] || 0, moved: (meta.moves || {})[pid] || null };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.best - a.st.best).map(pub);
   if (meta.phase === "live") {
     out.endsAt = meta.endsAt; out.startAt = meta.startAt;
+    if (meta.wind) out.wind = meta.wind;
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     if (mine) {

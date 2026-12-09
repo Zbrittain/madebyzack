@@ -284,7 +284,8 @@
     try { got = JSON.parse(localStorage.getItem("mbz-climb-" + code) || "{}"); } catch (e) {}
     C = { H: H, code: code, world: World(code, s.settings.nets), base: me.base || 0, bits: me.bits || 0, got: got, others: {},
           me: { x: me.x != null ? me.x : WW / 2, y: me.y || 0, vx: 0, vy: 0, ground: true, on: null, spent: me.used || 0, best: me.best || 0,
-                fallFrom: null, dbl: false, coyote: 0, face: 1, squash: 0 },
+                fallFrom: null, dbl: false, coyote: 0, face: 1, squash: 0, kx: 0 },
+          bounce: me.bounce || 0, moved: me.moved ? me.moved.n : 0, wind: null, windN: s.wind ? s.wind.n : 0, offset: s.offset || 0,
           cx: 0, cy: Math.max(0, (me.y || 0) - 150), sent: "", sending: false, sentAt: 0, msg: "", msgUntil: 0, raf: 0, t0: 0, last: 0, time: 0,
           buffer: 0, dust: [], seenCheck: {}, sprite: spriteFor(me) };
     C.cx = Math.max(0, Math.min(WW - VW, C.me.x - VW / 2));
@@ -359,11 +360,14 @@
     if ((keys.l || keys.r) && !want && C.time - (C.emptyAt || -9) > 3) { C.emptyAt = C.time; empty(); }
     p.vx = p.vx < want ? Math.min(want, p.vx + acc) : Math.max(want, p.vx - acc);
     if (want) p.face = want > 0 ? 1 : -1;
-    var carry = 0;
+    // Pushes that cost no energy: the teacher's wind, and a bounce from the teacher (slides you along, slowing down)
+    var carry = 0, wd = windDir();
+    p.kx *= Math.pow(0.2, dt); if (Math.abs(p.kx) < 5) p.kx = 0;
+    carry += (p.kx + wd * WIND) * dt;
     if (p.ground && p.on) {
       var q = p.on;
-      if (q.kind === "move") { carry = q.cx - (q.lastX == null ? q.cx : q.lastX); }
-      if (q.kind === "belt") carry = q.belt * dt;
+      if (q.kind === "move") { carry += q.cx - (q.lastX == null ? q.cx : q.lastX); }
+      if (q.kind === "belt") carry += q.belt * dt;
       if (q.kind === "lift") { p.y = q.cy; p.best = Math.max(p.best, Math.round(p.y)); }
       if (q.kind === "crumble") { if (!q.touch) q.touch = now; if (now - q.touch > 750) { q.goneUntil = now + 3000; q.touch = 0; rubble(q); } }
     }
@@ -416,10 +420,30 @@
     });
     C.dust = C.dust.filter(function (d) { d.life -= dt; d.x += d.vx * dt; d.y += d.vy * dt; d.vy -= 300 * dt; return d.life > 0; });
   }
+  // The teacher's wind: -1 blowing left, 1 right, 0 none
+  var WIND = 70;
+  function windDir() { var w = C.wind; return w && Date.now() + C.offset < w.until ? w.dir : 0; }
+  // The teacher clicked you on their board: a big bounce to one side
+  function bounced() {
+    var p = C.me, d = Math.random() < 0.5 ? -1 : 1;
+    p.kx = d * (260 + Math.random() * 160); p.vy = JV * (1 + Math.random() * 0.3); p.ground = false; p.on = null; p.dbl = false; p.coyote = 0;
+    p.fallFrom = null;
+    say("Boing! Your teacher bounced you!", 2000); puff(p.x, p.y, 12, "#ffd166");
+  }
+  // The teacher picked you up and dropped you somewhere else: you fall onto the ledge below
+  function movedTo(x, y) {
+    var p = C.me;
+    p.x = Math.max(PW / 2, Math.min(WW - PW / 2, x)); p.y = y + 20; p.vx = p.vy = p.kx = 0; p.ground = false; p.on = null; p.dbl = false; p.coyote = 0;
+    p.fallFrom = -1e9; p.best = Math.max(p.best, Math.round(y));
+    C.world.upTo(p.y + 1500);
+    C.cx = Math.max(0, Math.min(WW - VW, p.x - VW / 2)); C.cy = Math.max(0, p.y - 150);
+    say("Whoosh! Your teacher moved you!", 2200); puff(p.x, p.y, 12, "#8fd3ff");
+    C.sentAt = 0;
+  }
   function landOn(q) {
     var p = C.me;
     p.vy = 0; p.ground = true; p.on = q; p.dbl = false; p.coyote = 0;
-    var fell = (p.fallFrom == null ? q.cy : p.fallFrom) - q.cy;
+    var fell = (p.fallFrom == null || p.fallFrom < -1e8 ? q.cy : p.fallFrom) - q.cy;
     if (fell >= 150) say("Whoops! You fell " + m(fell) + " m. Don't look down!", 2200);
     if (fell > 30) { p.squash = 1; puff(p.x, q.cy, 6, "#d0d8e0"); }
     var before = p.best;
@@ -712,6 +736,17 @@
       x.fillStyle = "rgba(255,255,255,.55)"; x.fillRect(0, sy, hm % 500 ? 6 : 12, 2);
       if (hm % 500 === 0 && hm) { x.fillText(m(hm) + " m", 15, sy); }
     }
+    // Wind: streaks blowing across the screen
+    var wdir = windDir();
+    if (wdir) {
+      x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 2; x.lineCap = "round";
+      for (var wi = 0; wi < 14; wi++) {
+        var wy = ((wi * 97.3) % 1) * 0 + (wi + 0.5) * ch / 14, len = 40 + (wi * 37) % 50, sp = calm ? 0 : t * 420 * (0.7 + (wi % 3) * 0.2);
+        var wx = (((wi * 211 + sp * wdir) % (cw + 200)) + cw + 200) % (cw + 200) - 100;
+        x.beginPath(); x.moveTo(wx, wy); x.lineTo(wx + wdir * len, wy + Math.sin(wi) * 3); x.stroke();
+      }
+      x.lineCap = "butt";
+    }
     miniMap(x, cw, ch, vh, vw);
     // The next ledge is off the screen: a big arrow at the edge points to it
     if (aim) {
@@ -876,6 +911,12 @@
     }
     C.H = H;
     C.base = Math.max(C.base, me.base || 0);
+    // The teacher's powers
+    C.offset = s.offset || 0;
+    if ((me.bounce || 0) > C.bounce) { C.bounce = me.bounce; bounced(); }
+    if (me.moved && me.moved.n > C.moved) { C.moved = me.moved.n; movedTo(me.moved.x, me.moved.y); }
+    if (s.wind && s.wind.n > C.windN) { C.windN = s.wind.n; C.wind = s.wind; if (windDir()) say("Wind! It's blowing you " + (s.wind.dir < 0 ? "left" : "right") + ". Hold on!", 2600); }
+    else if (s.wind) C.wind = s.wind;
     // Where classmates are now
     var seen = {};
     (s.others || []).forEach(function (o) {
@@ -951,22 +992,65 @@
     return bands + lines;
   }
   function towerHTML(s, H) { return '<div class="c-tower" aria-label="Everyone on the map"><div class="c-bands"></div></div>'; }
+  var hostWind = null, hold = {};
+  // The wind buttons: off while a gust is blowing, with the seconds left
+  function windTick(H) {
+    var pill = H.root.querySelector("#c-wind"), off = H.poll.last ? H.poll.last.offset || 0 : 0;
+    if (!pill) return;
+    var secs = hostWind ? Math.ceil((hostWind.until - Date.now() - off) / 1000) : 0, on = secs > 0;
+    H.root.querySelector("#c-wl").disabled = H.root.querySelector("#c-wr").disabled = on;
+    pill.hidden = !on;
+    var txt = on ? "Blowing " + (hostWind.dir < 0 ? "left" : "right") + ": " + secs + " s" : "";
+    if (pill.textContent !== txt) pill.textContent = txt;
+  }
+  // Click a face to bounce that player; drag it to drop them somewhere new
+  function dragTower(el, H) {
+    var a = null;
+    el.addEventListener("pointerdown", function (e) {
+      var who = e.target.closest(".c-who"); if (!who) return;
+      e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {}
+      a = { who: who, pid: who.getAttribute("data-pid"), x0: e.clientX, y0: e.clientY, moved: false };
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!a) return;
+      if (!a.moved && Math.hypot(e.clientX - a.x0, e.clientY - a.y0) < 6) return;
+      a.moved = true; a.who.classList.add("c-drag");
+      var r = el.getBoundingClientRect();
+      a.fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); a.fy = Math.max(0, Math.min(1, (r.bottom - e.clientY) / r.height));
+      a.who.style.left = (a.fx * 100) + "%"; a.who.style.bottom = (a.fy * 100) + "%";
+    });
+    function up() {
+      if (!a) return;
+      var d = a; a = null; d.who.classList.remove("c-drag");
+      if (!d.moved) { H.call("/game/bounce", { code: H.poll.code, pid: d.pid }); d.who.classList.remove("c-boing"); void d.who.offsetWidth; d.who.classList.add("c-boing"); return; }
+      var hi = +el.getAttribute("data-hi") || 300, x = Math.round(((d.fx * 100 - 6) / 88) * WW), y = Math.round(d.fy * hi);
+      x = Math.max(10, Math.min(WW - 10, x));
+      hold[d.pid] = { x: x, y: y, until: Date.now() + 8000 };
+      d.who.removeAttribute("data-l");
+      H.call("/game/move", { code: H.poll.code, pid: d.pid, x: x, y: y });
+    }
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  }
   function updateTower(el, s, H) {
     var list = s.top || [], hi = towerHi(list), bandsEl = el.querySelector(".c-bands");
     if (el.getAttribute("data-hi") !== String(hi)) { el.setAttribute("data-hi", hi); bandsEl.innerHTML = bandsHTML(hi); }
     var spot = {}, keep = {};
     list.forEach(function (t) {
+      var hd = hold[t.pid];   // just dropped by the teacher: stay there until the pupil's screen catches up
+      if (hd && (Date.now() > hd.until || Math.abs(t.y - hd.y) < 60 && Math.abs(t.x - hd.x) < 200)) { delete hold[t.pid]; hd = null; }
+      if (hd) t = { pid: t.pid, nick: t.nick, look: t.look, x: hd.x, y: hd.y };
       var lane = 6 + 88 * Math.max(0, Math.min(1, (t.x || 0) / WW)), up = 100 * (t.y || 0) / hi;
       var k = Math.round(lane / 4) + "|" + Math.round(up / 3), n = spot[k] = (spot[k] || 0) + 1;
       var shift = n === 1 ? 0 : (n % 2 ? -1 : 1) * Math.floor(n / 2) * 42;   // 2nd to the right, 3rd to the left...
       var id = "cw-" + String(t.pid).replace(/[^\w-]/g, ""), who = el.querySelector("#" + id);
       keep[id] = 1;
       if (!who) {
-        who = document.createElement("span"); who.className = "c-who"; who.id = id;
+        who = document.createElement("span"); who.className = "c-who"; who.id = id; who.setAttribute("data-pid", t.pid);
         who.innerHTML = H.face(t) + '<b class="c-tag">' + H.esc(String(t.nick).split(" ")[0].slice(0, 7)) + "</b>";
         el.appendChild(who);
       }
       var b = up + "%", l = "calc(" + lane + "% + " + shift + "px)";
+      if (who.classList.contains("c-drag")) return;
       if (who.style.bottom !== b) who.style.bottom = b;
       if (who.getAttribute("data-l") !== l) { who.setAttribute("data-l", l); who.style.left = l; }
       who.title = t.nick + " · " + m(t.y) + " m";
@@ -997,6 +1081,9 @@
         '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
         '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum" id="c-ans"></div><div class="gm">answers</div></div>' +
         '<div><div class="g-big tabnum" id="c-pc"></div><div class="gm">right</div></div><div><div class="g-big tabnum">' + s.settings.energy + '</div><div class="gm">energy per right answer</div></div></div>' +
+        '<div class="gcard"><p class="g-lbl">Teacher powers</p><div class="g-row"><button type="button" class="gbtn" id="c-wl" style="white-space:nowrap">' + ICO.left + 'Wind left</button>' +
+        '<button type="button" class="gbtn" id="c-wr" style="white-space:nowrap">Wind right' + ICO.right + '</button><span class="pill tabnum" id="c-wind" hidden></span></div>' +
+        '<p class="gm g-small" style="margin-top:8px">Wind blows everyone one way for 20 seconds. Click a player on the map to bounce them, or drag them somewhere new.</p></div>' +
         '<div id="c-players"></div>' +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="end">End game</button>' +
         (s.joined ? '<button type="button" class="gbtn g-small" id="c-me">Back to my climb</button>' : "") + "</div></div>" +
@@ -1005,7 +1092,15 @@
       if (mb) mb.onclick = function () { view = "play"; hostKey = ""; H.refresh(); };
       var end = H.root.querySelector("#end");
       end.onclick = function () { if (end.getAttribute("data-sure")) H.act("/game/end"); else { end.setAttribute("data-sure", "1"); window.mbzSure(end); } };
+      [["#c-wl", -1], ["#c-wr", 1]].forEach(function (b) {
+        H.root.querySelector(b[0]).onclick = function () {
+          H.call("/game/wind", { code: H.poll.code, dir: b[1] }).then(function (r) { if (r && r.wind) { hostWind = r.wind; windTick(H); } });
+        };
+      });
+      dragTower(H.root.querySelector(".c-tower"), H);
     }
+    if (s.wind) hostWind = s.wind;
+    windTick(H);
     var set = function (sel, v) { var e = H.root.querySelector(sel); if (e && e.textContent !== String(v)) e.textContent = v; };
     set("#c-ans", s.answered);
     set("#c-pc", (s.answered ? Math.round(100 * s.right / s.answered) : 0) + "%");
@@ -1014,7 +1109,7 @@
     var tw = H.root.querySelector(".c-tower");
     if (tw) updateTower(tw, s, H);
     clearInterval(clock);
-    var tick = function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) { var v = H.mmss(left(H.poll.last)); if (t.textContent !== v) t.textContent = v; } };
+    var tick = function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last) { var v = H.mmss(left(H.poll.last)); if (t.textContent !== v) t.textContent = v; } windTick(H); };
     tick(); clock = setInterval(tick, 250);
   }
   function hostDone(s, H) {
@@ -1035,5 +1130,5 @@
     H.root.querySelector("#new").onclick = function () { H.back(); };
   }
 
-  window.MBZ_CLIMB = { student: student, host: host, art: art, World: World, physics: { reach: reach, can: can, gapOf: gapOf, RISE1: RISE1, RISE2: RISE2, DOUBLE_COST: DOUBLE_COST, JUMP_COST: JUMP_COST }, peek: function () { return C; }, reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; } };
+  window.MBZ_CLIMB = { student: student, host: host, art: art, World: World, physics: { reach: reach, can: can, gapOf: gapOf, RISE1: RISE1, RISE2: RISE2, DOUBLE_COST: DOUBLE_COST, JUMP_COST: JUMP_COST }, peek: function () { return C; }, reset: function () { stop(); clearInterval(clock); hostKey = ""; view = "play"; hostWind = null; hold = {}; } };
 })();

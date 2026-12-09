@@ -334,6 +334,10 @@ html[data-motion="reduce"] .game .pr-board.pr-shake{animation:none}
 .game .c-host{align-items:stretch}
 .game .c-tower{position:relative;min-height:440px;height:100%;border-radius:16px;overflow:hidden;border:3px solid var(--g-line)}
 .game .c-bands{position:absolute;inset:0}
+.game .c-tower .c-who{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.game .c-tower .c-who.c-drag{cursor:grabbing;transition:none;z-index:5;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.game .c-tower .c-who.c-boing{animation:c-boing .5s ease-out}
+@keyframes c-boing{30%{translate:0 -18px}60%{translate:0 0}80%{translate:0 -6px}}
 .game .c-band{position:absolute;left:0;right:0}
 .game .c-band span{position:absolute;top:6px;right:10px;font-weight:800;font-size:.85rem}
 .game .c-bits{display:inline-flex;align-items:center;gap:6px}
