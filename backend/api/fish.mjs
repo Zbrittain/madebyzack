@@ -31,7 +31,7 @@ const GO_MS = 4000;
 export const START_ENERGY = 20;
 export const EVENT_MS = 25000, BOTTLE_CHANCE = 0.04, SEA_KINDS = ["shark", "frenzy", "lucky"];
 const KB = 1, MB = 1e3, GB = 1e6, TB = 1e9, PB = 1e12;
-// Zones, nearest the dock first. cost = energy per cast; need = total sold to unlock
+// Zones, nearest the dock first. cost = energy per cast; need = its price in the shop
 export const ZONES = [
   { id: 0, name: "Coral reef", cost: 4, need: 0 },
   { id: 1, name: "Open sea", cost: 8, need: 150 * MB },
@@ -44,15 +44,23 @@ export const FISH = [
   [6, "Clownfish", 2, 16 * MB, 64 * GB], [7, "Pufferfish", 2, 256 * MB, 64 * GB], [8, "Octopus", 2, 1 * GB, 256 * GB], [9, "Turtle", 2, 4 * GB, 512 * GB],
   [10, "Swordfish", 3, 64 * GB, 2 * TB], [11, "Manta ray", 3, 128 * GB, 4 * TB], [12, "Shark", 3, 256 * GB, 16 * TB], [13, "Anglerfish", 3, 1 * TB, 64 * TB],
   [14, "Glitch fish", 4, 512 * GB, 128 * TB], [15, "Orca", 5, 1 * PB, 8 * PB],
+  // More creatures, each living in one part of the sea (Zack, 2026-12-09)
+  [16, "Starfish", 0, 8 * KB, 1 * MB], [17, "Seahorse", 1, 512 * KB, 16 * MB], [18, "Sea slug", 2, 8 * MB, 8 * GB],
+  [19, "Flying fish", 1, 4 * MB, 256 * MB], [20, "Electric eel", 2, 512 * MB, 128 * GB], [21, "Hammerhead", 3, 32 * GB, 1 * TB],
+  [22, "Blobfish", 2, 2 * GB, 512 * GB], [23, "Giant squid", 3, 512 * GB, 32 * TB], [24, "Gulper eel", 3, 256 * GB, 16 * TB],
+  [25, "Kraken", 5, 2 * PB, 16 * PB], [26, "Rubber duck", 4, 256 * MB, 64 * GB],
 ];
 export const TIERS = ["Common", "Uncommon", "Rare", "Epic", "Bonus", "Legendary"];
 // How often each fish bites in each zone (weights)
 const BITES = [
-  { 0: 22, 1: 20, 2: 20, 3: 16, 4: 12, 5: 5, 6: 4, 7: 1 },
-  { 2: 8, 3: 10, 4: 14, 5: 20, 6: 15, 7: 12, 8: 10, 9: 6, 10: 3, 11: 2 },
-  { 5: 6, 8: 14, 9: 14, 10: 20, 11: 15, 12: 14, 13: 12, 14: 4, 15: 0.06 },   // the orca: about 1 cast in 1600
+  { 0: 22, 1: 20, 2: 20, 3: 16, 4: 12, 5: 5, 6: 4, 7: 1, 16: 14, 17: 8, 18: 3, 26: 0.4 },
+  { 2: 8, 3: 10, 4: 14, 5: 20, 6: 15, 7: 12, 8: 10, 9: 6, 10: 3, 11: 2, 17: 3, 19: 12, 20: 6, 21: 2, 26: 0.5 },
+  { 5: 6, 8: 14, 9: 14, 10: 20, 11: 15, 12: 14, 13: 12, 14: 4, 15: 0.06, 22: 10, 23: 6, 24: 7, 25: 0.04 },   // orca and kraken: very rare
 ];
-// Unlocks, by total data sold. kind: bag (space in KB), rod (better rods catch rarer fish), boat (sails faster)
+// The harbour shop (Zack, 2026-12-09, replaces unlocking by total sold): sell fish to the fish dealer, then
+// spend what you've sold on upgrades. need = price; the first three (price 0) everyone has. Your score is still
+// everything you've ever sold, so shopping never costs you a place on the board.
+// kind: bag (space in KB), rod (better rods catch rarer fish), boat (sails faster), zone (a new place to fish)
 export const UNLOCKS = [
   { kind: "bag", name: "64 MB bag", size: 64 * MB, need: 0 },
   { kind: "rod", name: "Twig rod", level: 0, need: 0 },
@@ -76,9 +84,14 @@ export function cleanFishSettings(s) {
   return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy), surprises: !!s.surprises, theme: "fish", calm: false, timer: 0 };
 }
 
-// What a player has unlocked, from how much they've sold
-export function gear(sold) {
-  const got = UNLOCKS.filter((u) => sold >= u.need), best = (k) => got.filter((u) => u.kind === k).pop();
+// The teacher's own boat has everything (Zack, 2026-12-09: "unlock all levels for Mr Brittain for now to test it").
+// Set to false to make the teacher shop like everyone else.
+export const TEACHER_HAS_ALL = true;
+// Where you can sell and shop: the harbour, by the dock on the left (fish.js DOCK = 170, sell below 195)
+export const HARBOUR_X = 230;
+// What a player has, from the shop items they own (indexes into UNLOCKS); all = everything
+export function gear(owned, all) {
+  const got = UNLOCKS.filter((u, i) => all || u.need === 0 || (owned || []).includes(i)), best = (k) => got.filter((u) => u.kind === k).pop();
   return { bag: best("bag").size, rod: best("rod").level, boat: best("boat").level, zone: Math.max(0, ...got.filter((u) => u.kind === "zone").map((u) => u.zone)) };
 }
 
@@ -113,7 +126,7 @@ export function planSea(startAt, endsAt, rand = Math.random) {
 }
 
 // Replays one player's answers: how much energy they've earned. Their catch is in p.pos.
-export function play(meta, p, t = Date.now()) {
+export function play(meta, p, t = Date.now(), all = false) {
   const st = { right: 0, answered: 0, wrong: [], got: [] };
   const ev = p.ans || {}, n = Object.keys(ev).length;
   for (let i = 0; i < n; i++) {
@@ -136,14 +149,17 @@ export function play(meta, p, t = Date.now()) {
     if (lost) { st.bag -= lost; st.lost += lost; st.bite = { at: e.at, lost }; }
   });
   st.energy = Math.max(0, st.earned - st.used);
-  st.gear = gear(st.sold);
+  st.owned = pos.owned || []; st.spent = pos.spent || 0; st.all = !!all;
+  st.wallet = Math.max(0, st.sold - st.spent);
+  st.gear = gear(st.owned, st.all);
   return st;
 }
 const save = (st) => ({ used: st.used, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, last: st.last, brag: st.brag, caught: st.caught,
-                        bonus: st.bonus, sharkAt: st.sharkAt, bite: st.bite, lost: st.lost });
+                        bonus: st.bonus, sharkAt: st.sharkAt, bite: st.bite, lost: st.lost, owned: st.owned, spent: st.spent });
 const cleanX = (x) => { x = Math.round(Number(x)); return Number.isFinite(x) ? Math.max(0, Math.min(3000, x)) : null; };
 
 export async function fishRoute({ path, body, code, meta, pid, isHost, games, fail, now = Date.now }) {
+  const mineAll = TEACHER_HAS_ALL && !!isHost;
   const live = () => meta.phase === "live" && now() <= meta.endsAt + 3000;
   if (path === "/game/state") {
     const players = await games.players(code);
@@ -157,7 +173,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     if (!live()) fail(409, "too_late");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
-    const st = play(meta, p, now()), n = Number(body.n);
+    const st = play(meta, p, now(), mineAll), n = Number(body.n);
     if (n !== st.n) fail(409, "already_answered");
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
     const ch = choiceOf(body, q, fail);
@@ -165,17 +181,29 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     const right = ch === q.c, got = right ? meta.settings.energy : 0;
     return { ok: true, right, c: q.c, why: q.why, got, earned: st.earned + got };
   }
-  if (path === "/game/cast" || path === "/game/sell") {
+  if (path === "/game/cast" || path === "/game/sell" || path === "/game/buy") {
     if (!live()) fail(409, "too_late");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
-    const t = now(), st = play(meta, p, t), x = cleanX(body.x);
+    const t = now(), st = play(meta, p, t, mineAll), x = cleanX(body.x);
     if (x != null) st.x = x;
     if (path === "/game/sell") {
-      const sold = st.bag, before = st.sold;
+      const sold = st.bag;
       st.sold += st.bag; st.bag = 0;
       await games.setPos(code, pid, save(st));
-      return { ok: true, sold, total: st.sold, unlocked: newUnlocks(before, st.sold) };
+      return { ok: true, sold, total: st.sold, wallet: st.sold - st.spent };
+    }
+    if (path === "/game/buy") {
+      // The harbour shop: only at the harbour, only upgrades better than what you have, and only if you can pay
+      const i = Number(body.i), u = UNLOCKS[i];
+      if (!u || u.need === 0) fail(400, "bad_item");
+      if (st.x > HARBOUR_X) fail(409, "not_at_harbour");
+      if (!better(u, st.gear)) fail(409, "have_it");
+      if (st.wallet < u.need) fail(409, "too_dear");
+      st.owned = [...st.owned, i]; st.spent += u.need;
+      await games.setPos(code, pid, save(st));
+      st.gear = gear(st.owned, st.all);
+      return { ok: true, name: u.name, gear: st.gear, wallet: st.sold - st.spent, owned: st.owned };
     }
     if (Number(body.n) !== st.casts) fail(409, "already_cast");
     const zone = Number(body.zone);
@@ -192,7 +220,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
       return { ok: true, bottle: true, got, bag: st.bag, sold: st.sold, energy: st.energy - cost + got, used: st.used, casts: st.casts, cost };
     }
     // A lucky tide makes rare fish bite as if the rod were better
-    const fish = roll(zone, st.gear.rod + (going(meta, "lucky", t) ? 1.5 : 0)), f = FISH[fish.f], before = st.sold;
+    const fish = roll(zone, st.gear.rod + (going(meta, "lucky", t) ? 1.5 : 0)), f = FISH[fish.f];
     st.caught++;
     st.book[fish.f] = Math.max(st.book[fish.f] || 0, fish.size);
     // The orca is too big for any bag, so it's sold on the spot. Anything else has to fit in the space left.
@@ -204,7 +232,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     st.last = { f: fish.f, size: fish.size, kept };
     await games.setPos(code, pid, save(st));
     return { ok: true, f: fish.f, name: f[1], tier: f[2], size: fish.size, kept, bag: st.bag, sold: st.sold, energy: st.energy - cost, used: st.used, casts: st.casts, cost,
-             unlocked: newUnlocks(before, st.sold) };
+             wallet: st.sold - st.spent };
   }
   if (!isHost) fail(403, "host_only");
   if (path === "/game/next") {
@@ -236,14 +264,16 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
   if (path === "/game/end") { await games.updateMeta(code, { phase: "done" }); return { ok: true }; }
   fail(404, "not_found");
 }
-// The names of anything that selling just unlocked
-function newUnlocks(before, sold) {
-  return UNLOCKS.filter((u) => u.need > before && u.need <= sold).map((u) => u.name);
+// Is a shop item an upgrade on what this player has
+export function better(u, g) {
+  if (u.kind === "bag") return u.size > g.bag;
+  if (u.kind === "zone") return u.zone > g.zone;
+  return u.level > g[u.kind];
 }
 
 export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   const nq = meta.questions.length;
-  const rows = players.map((p) => ({ p, st: play(meta, p, t) }));
+  const rows = players.map((p) => ({ p, st: play(meta, p, t, TEACHER_HAS_ALL && isHost && p.sk === "p#" + pid) }));
   const mine = rows.find((r) => r.p.sk === "p#" + pid);
   const out = { code: meta.pk.slice(2), mode: "fish", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: t, boss: { max: 0, hp: 0, zaps: 0 } };
@@ -253,11 +283,12 @@ export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               earned: st.earned, used: st.used, energy: st.energy, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, gear: st.gear, caught: st.caught, bite: st.bite, lost: st.lost };
+               earned: st.earned, used: st.used, energy: st.energy, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, gear: st.gear, caught: st.caught, bite: st.bite, lost: st.lost,
+               wallet: st.wallet, owned: st.owned, all: st.all };
     out.n = st.n;
   }
   // The lists of fish, zones and unlocks, so the browser draws them the same way the server rolls them
-  if (mine || isHost) out.dex = { fish: FISH, zones: ZONES, unlocks: UNLOCKS, tiers: TIERS };
+  if (mine || isHost) out.dex = { fish: FISH, zones: ZONES, unlocks: UNLOCKS, tiers: TIERS, bites: BITES };
   const ranked = rows.slice().sort((a, b) => b.st.sold - a.st.sold).map(pub);
   if (meta.phase === "live") {
     out.endsAt = meta.endsAt; out.startAt = meta.startAt;

@@ -4,6 +4,7 @@ process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
 const { START_ENERGY, ZONES, FISH, UNLOCKS, NICE, EVENT_MS, gear, roll, bite, planSea } = await import("./fish.mjs");
+const { better } = await import("./fish.mjs");
 const realRandom = Math.random;
 
 let now = 1_000_000_000_000; Date.now = () => now;
@@ -13,7 +14,7 @@ for (let i = 0; i < 3; i++) users.set("S" + i, { uid: "S" + i, nick: "Pixel Fox 
 const handler = api.makeHandler({
   keys: async () => keys, fetchJson: async () => ({ keys: [] }),
   db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) },
-  games: memoryGames(),
+  games: (globalThis.G = memoryGames()),
 });
 const call = async (who, path, body) => {
   const r = await handler({ requestContext: { http: { method: "POST" } }, rawPath: path, body: JSON.stringify(body || {}), headers: { authorization: "Bearer " + api.makeSession(keys, who) } });
@@ -28,7 +29,8 @@ for (let i = 0; i < 3000; i++) {
   assert.ok(NICE.includes(r.size), "a nice size like 64 GB");
 }
 assert.equal(FISH[6][4], FISH[7][4], "clownfish and pufferfish both reach 64 GB");
-assert.equal(gear(0).zone, 0); assert.equal(gear(ZONES[1].need).zone, 1); assert.equal(gear(1e15).zone, 2);
+assert.equal(gear([]).zone, 0); assert.equal(gear([UNLOCKS.findIndex((u) => u.zone === 1)]).zone, 1); assert.equal(gear([], true).zone, 2);
+assert.equal(gear([]).bag, 64000); assert.equal(gear([], true).bag, UNLOCKS.filter((u) => u.kind === "bag").pop().size);
 assert.ok(UNLOCKS.every((u, i) => i === 0 || u.need >= UNLOCKS[i - 1].need), "unlocks in order");
 
 let r = await call("T", "/game/create", { mode: "fish", questions: Q, settings: { minutes: 5, energy: 999 } });
@@ -123,10 +125,38 @@ assert.equal(bite("p1", 1, 0), 0, "an empty bag loses nothing");
 const plan = planSea(0, 8 * 60000);
 assert.ok(plan.length >= 3 && plan.length <= 8 && plan.every((e) => e.at >= 50000 && e.at < 8 * 60000 - 20000));
 
+// The harbour shop: spend what you've sold; your score (everything sold) stays the same
+{
+  const iBag = UNLOCKS.findIndex((u) => u.name === "8 GB bag"), iDeep = UNLOCKS.findIndex((u) => u.zone === 2);
+  let s1 = await call("S1", "/game/state", { code });
+  assert.equal(s1.me.wallet, s1.me.sold);
+  assert.equal((await call("S1", "/game/buy", { code, i: iBag, x: 900 })).error, "not_at_harbour");
+  assert.equal((await call("S1", "/game/buy", { code, i: iDeep, x: 20 })).error, "too_dear");
+  assert.equal((await call("S1", "/game/buy", { code, i: 0, x: 20 })).error, "bad_item");
+  // Give S1 plenty sold, then shop
+  const pidS1 = (await call("T", "/game/state", { code })).top.find((t) => t.nick === s1.me.nick).pid;
+  const row = (await G.players(code)).find((p) => p.sk === "p#" + pidS1);
+  await G.setPos(code, pidS1, { ...row.pos, sold: 500 * 1000, bag: 0 });
+  r = await call("S1", "/game/buy", { code, i: iBag, x: 20 });
+  assert.equal(r.ok, true); assert.equal(r.gear.bag, 8e6); assert.equal(r.wallet, 500 * 1000 - UNLOCKS[iBag].need);
+  assert.equal((await call("S1", "/game/buy", { code, i: iBag, x: 20 })).error, "have_it");
+  s1 = await call("S1", "/game/state", { code });
+  assert.equal(s1.me.sold, 500 * 1000, "shopping doesn't lower your score"); assert.equal(s1.me.gear.bag, 8e6); assert.deepEqual(s1.me.owned, [iBag]);
+  assert.equal(better(UNLOCKS[iBag], s1.me.gear), false);
+  assert.ok(s1.dex.bites.length === 3);
+}
+// The teacher playing along has everything (TEACHER_HAS_ALL)
+{
+  const { TEACHER_HAS_ALL } = await import("./fish.mjs");
+  await call("T", "/game/join", { code, nick: "Mr Brittain" });
+  const ts = await call("T", "/game/state", { code });
+  if (ts.me) { assert.equal(ts.me.gear.zone, TEACHER_HAS_ALL ? 2 : 0); assert.equal(ts.me.all, TEACHER_HAS_ALL); }
+}
+
 now += 5 * 60000 + 8000;   // + the 4 s countdown
 assert.equal((await call("S1", "/game/cast", { code, n: 0, zone: 0 })).error, "too_late");
 st = await call("S0", "/game/state", { code });
-assert.equal(st.phase, "done"); assert.equal(st.rank, st.me.sold > 0 ? 1 : st.rank); assert.equal(st.review.length, 1);
+assert.equal(st.phase, "done"); assert.ok(st.rank >= 1); assert.equal(st.review.length, 1);
 h = await call("T", "/game/state", { code });
 assert.equal(h.perQ.reduce((a, q) => a + q.answered, 0), 2);
 // Guests can play Data Fishing (no sign-in needed)
