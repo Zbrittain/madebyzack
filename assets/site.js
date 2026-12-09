@@ -534,32 +534,57 @@ function mbzShow(t) {
     "Key points": '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
     Page: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
     Topic: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    KS3: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/>',
     Theme: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
   };
 
   // The best matches for q (null if there is nothing to search for).
+  // KS3 / KS4 filter (big buttons on the search page and in the header results). The choice is remembered.
+  var LEVELS = [["all", "All"], ["ks3", "KS3"], ["ks4", "KS4"]], level = "all";
+  try { level = localStorage.getItem("mbz-searchlevel") || "all"; } catch (e) {}
+  if (!LEVELS.some(function (l) { return l[0] === level; })) level = "all";
+  function levelOf(it) { return it.l || (it.y === "KS3" ? "ks3" : "ks4"); }
+  function levelName() { return level === "ks3" ? "KS3" : level === "ks4" ? "KS4" : ""; }
+  function levelBar(cls) {
+    return '<div class="' + cls + '" role="group" aria-label="Show results from">' + LEVELS.map(function (l) {
+      return '<button type="button" class="lvbtn" data-level="' + l[0] + '" aria-pressed="' + (l[0] === level) + '">' + l[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  var levelHooks = [];
+  function setLevel(v) {
+    level = v;
+    try { localStorage.setItem("mbz-searchlevel", v); } catch (e) {}
+    document.querySelectorAll(".lvbtn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === v)); });
+    levelHooks.forEach(function (f) { f(); });
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".lvbtn");
+    if (b) setLevel(b.getAttribute("data-level"));
+  });
+
   function find(q, max) {
     var pq = parse(q);
     if (!pq.parts.length) return null;
+    var pool = level === "all" ? index : index.filter(function (e) { return levelOf(e.it) === level; });
     var qkey = key(words(q).filter(function (w) { return !STOP[w]; }).join(" ") || q), fkey = key(q);
     var extra = words(q).filter(function (w) { return STOP[w] && w.length > 2; });
     // Leave out words that aren't on the site at all (e.g. "representation"), so the other words still work.
     if (pq.parts.length > 1) {
-      var keep = pq.parts.filter(function (p) { return index.some(function (e) { return scoreEntry(e, [p], " "); }); });
+      var keep = pq.parts.filter(function (p) { return pool.some(function (e) { return scoreEntry(e, [p], " "); }); });
       if (keep.length && keep.length < pq.parts.length) {
         pq.skipped = pq.parts.filter(function (p) { return keep.indexOf(p) < 0; }).map(function (p) { return p.label; });
         pq.parts = keep;
       }
     }
     var hits = [];
-    index.forEach(function (e) { var s = scoreEntry(e, pq.parts, qkey, fkey, extra); if (s) hits.push({ e: e, s: s }); });
+    pool.forEach(function (e) { var s = scoreEntry(e, pq.parts, qkey, fkey, extra); if (s) hits.push({ e: e, s: s }); });
     var loose = false;
     if (hits.length < 5 && pq.parts.length > 1) {
       // Not enough pages have every word: add the closest ones underneath.
       loose = !hits.length;
       var seen = {};
       hits.forEach(function (h) { seen[h.e.i] = 1; h.s += 1000; });
-      index.forEach(function (e) {
+      pool.forEach(function (e) {
         if (seen[e.i]) return;
         var s = 0, got = 0;
         pq.parts.forEach(function (p) { var v = scoreEntry(e, [p], " "); if (v) { s += v; got++; } });
@@ -589,7 +614,9 @@ function mbzShow(t) {
       var f = find(q, 20);
       if (!f) { list.innerHTML = ""; status.textContent = "Type a word to find topics, pages and key points."; return; }
       var hits = f.hits, pq = f.pq, re = f.re;
-      var msg = hits.length ? (hits.length === 20 ? "Best 20 matches" : hits.length + (hits.length === 1 ? " match" : " matches")) : "Nothing found. Try a different word, or one of these:";
+      var ln = levelName();
+      var msg = hits.length ? (hits.length === 20 ? "Best 20 matches" : hits.length + (hits.length === 1 ? " match" : " matches")) + (ln ? " in " + ln : "") :
+        ln ? "Nothing found in " + ln + ". Tap All to search everything, or try one of these:" : "Nothing found. Try a different word, or one of these:";
       if (hits.length && pq.fixes.length) msg = "Showing results for “" + pq.fixes.join(", ") + "”. " + msg;
       if (f.loose && hits.length) msg = "No page has all of those words, so here are the closest. " + msg;
       if (hits.length && pq.skipped) msg = "Left out “" + pq.skipped.join(", ") + "” (not used on the site). " + msg;
@@ -606,6 +633,8 @@ function mbzShow(t) {
       }).join("");
     }
     var timer = null;
+    form.insertAdjacentHTML("afterend", levelBar("lvbar"));
+    levelHooks.push(function () { if (index) run(); });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
     input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
     var q0 = new URLSearchParams(location.search).get("q");
@@ -620,6 +649,8 @@ function mbzShow(t) {
     var top = hs.closest(".top") || document.body, hq = document.getElementById("hsq"), panel = document.getElementById("hspanel"),
       res = document.getElementById("hsres"), st = document.getElementById("hsstatus"), all = document.getElementById("hsall"),
       btn = document.getElementById("hsbtn"), timer = null, failed = false;
+    panel.insertAdjacentHTML("afterbegin", levelBar("lvbar small"));
+    levelHooks.push(function () { if (!panel.hidden && hq.value.trim()) { hrun(); hq.focus(); } });
     function show(o) { panel.hidden = !o; }
     function opened() { return top.classList.contains("sopen"); }
     function openRow() { top.classList.add("sopen"); btn.setAttribute("aria-expanded", "true"); hq.focus(); if (hq.value.trim()) hrun(); }
@@ -637,7 +668,7 @@ function mbzShow(t) {
         return;
       }
       var f = find(q, 6), hits = f ? f.hits : [];
-      st.textContent = !hits.length ? "Nothing found. Try a different word, such as RAM or SQL." :
+      st.textContent = !hits.length ? (levelName() ? "Nothing found in " + levelName() + ". Tap All to search everything." : "Nothing found. Try a different word, such as RAM or SQL.") :
         f.pq.fixes.length ? "Showing results for “" + f.pq.fixes.join(", ") + "”." :
         f.pq.skipped ? "Left out “" + f.pq.skipped.join(", ") + "” (not used on the site)." : "";
       res.innerHTML = hits.map(function (h) {
