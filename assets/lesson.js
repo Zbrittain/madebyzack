@@ -38,7 +38,7 @@
     // Buttons that only change colour when pressed, so nothing moves
     var bar = document.createElement("div");
     bar.className = "ls-btns";
-    if (s.querySelector(".ls-show")) bar.innerHTML += '<button type="button" class="stepbtn ls-bshow" aria-pressed="false">' + mbzIcon(PLAY) + "<span>Show it</span></button>";
+    if (s.querySelector(".ls-show")) bar.innerHTML += '<button type="button" class="stepbtn ls-bshow" aria-pressed="false">' + mbzIcon(PLAY) + "<span>" + (s.getAttribute("data-show") || "Show it") + "</span></button>";
     bar.innerHTML += '<button type="button" class="stepbtn ls-bms" aria-pressed="false">' + mbzIcon(TICK) + "<span>Mark scheme</span></button>";
     s.insertBefore(bar, s.querySelector(".ls-show") || s.querySelector(".ls-ms"));
     var bs = bar.querySelector(".ls-bshow"), bm = bar.querySelector(".ls-bms");
@@ -123,11 +123,29 @@
     toggle(s, which);
     var on = s.querySelector(which === "show" ? ".ls-show" : ".ls-ms").hidden === false;
     b.setAttribute("aria-pressed", on ? "true" : "false");
+    fitSoon();
     if (on) s.querySelector(which === "show" ? ".ls-show" : ".ls-ms").scrollIntoView({ block: "nearest" });
   }
+  // Present: shrink a slide that is taller than the screen so nothing needs scrolling (Zack, 2026-12-09).
+  // On wide screens a question and its animation sit side by side first (CSS .ls-pres .showing).
+  function fit() {
+    if (!box || box.hidden) return;
+    var s = slides[cur], st = box.querySelector(".ls-stage"), ex = s.classList.contains("ls-ex");
+    s.style.zoom = ""; s.style.transform = ""; s.style.marginBottom = "";
+    var need = st.scrollHeight, have = st.clientHeight;
+    if (need <= have + 2) return;
+    var z = Math.max(0.5, Math.floor(have / need * 100) / 100);
+    // explanation slides hold a frame: zoom would change the page inside it, so scale the picture instead
+    if (ex) { s.style.transformOrigin = "top center"; s.style.transform = "scale(" + z + ")"; s.style.marginBottom = -Math.ceil(s.offsetHeight * (1 - z)) + "px"; }
+    else s.style.zoom = z;
+  }
+  function fitSoon() { fit(); setTimeout(fit, 80); setTimeout(fit, 450); }
+  window.addEventListener("resize", function () { if (box && !box.hidden) fitSoon(); });
+  window.addEventListener("mbz-fit", function () { if (box && !box.hidden) fitSoon(); });
   function putBack() {
     if (!ph) return;
     var s = slides[cur];
+    s.style.zoom = ""; s.style.transform = ""; s.style.marginBottom = "";
     ph.parentNode.replaceChild(s, ph);
     ph = null;
   }
@@ -146,11 +164,13 @@
     bs.disabled = !s.querySelector(".ls-show"); bm.disabled = !isQ;
     bs.classList.toggle("pr-none", bs.disabled); bm.classList.toggle("pr-none", bm.disabled);
     bs.setAttribute("aria-pressed", "false"); bm.setAttribute("aria-pressed", "false");
+    bs.lastChild.textContent = s.getAttribute("data-show") || "Show it";
     box.querySelector(".pr-grp").textContent = s.getAttribute("data-part") || "";
     box.querySelector(".pr-count").textContent = "Slide " + (i + 1) + " of " + slides.length;
     box.querySelector(".pr-prev").disabled = i === 0;
     box.querySelector(".pr-next").disabled = i === slides.length - 1;
     stage.scrollTop = 0;
+    fitSoon();
   }
   function open(i) {
     last = document.activeElement;

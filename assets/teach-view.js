@@ -17,8 +17,11 @@
       if (pool) pool.remove();
       return done();
     }
-    var needBank = L.s.some(function (x) { return typeof x === "string" && x.indexOf("q:") === 0; });
-    (needBank ? fetch(CFG.bank).then(function (r) { return r.json(); }).catch(function () { return {}; }) : Promise.resolve({})).then(function (bank) {
+    var need = function (k) { return L.s.some(function (x) { return typeof x === "string" && x.indexOf(k) === 0; }); };
+    var get = function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return {}; }); };
+    Promise.all([need("q:") || need("w:") ? get(CFG.bank) : {}, need("e:") ? get(CFG.tb) : {}]).then(function (got) {
+      var bank = got[0], ET = {};
+      (got[1].expl || []).forEach(function (x) { ET[x.id] = x.t; });
       var title = L.t || "My lesson", nq = 0, marks = 0;
       document.title = title + " · MadeByZack";
       document.getElementById("tv-title").textContent = title;
@@ -31,9 +34,17 @@
         var el = null;
         if (typeof x === "string" && x.indexOf("a:") === 0) {
           el = pool && pool.querySelector('[data-id="' + x.replace(/"/g, "") + '"]');
-        } else if (typeof x === "string" && x.indexOf("q:") === 0) {
+        } else if (typeof x === "string" && (x.indexOf("q:") === 0 || x.indexOf("w:") === 0)) {
           var bits = x.split(":"), q = (bank[bits[1]] || [])[+bits[2]];
-          if (q) el = bankSlide(q, bits[1]);
+          if (q) el = bankSlide(q, bits[1], bits[0] === "w" && q.bd);
+        } else if (typeof x === "string" && x.indexOf("e:") === 0) {
+          var eb = x.split(":"), url = (CFG.urls || {})[eb[1]];
+          if (url) {
+            el = document.createElement("section");
+            el.className = "ls-s ls-ex";
+            el.setAttribute("data-part", (eb[3] && eb[3][0] === "t" ? "Try it: " : eb[3] === "k" ? "Key points: " : "Explanation: ") + ((CFG.subs || {})[eb[1]] || eb[1]));
+            el.innerHTML = '<iframe class="ls-frame" data-e="' + esc(eb[2]) + '" src="' + url + "?embed=" + encodeURIComponent(eb[2]) + (eb[3] && eb[3] !== "k" ? "&part=" + eb[3] : "") + '" title="' + esc(ET[x] || "Explanation") + '"></iframe>';
+          }
         } else if (x && typeof x === "object") {
           el = document.createElement("section");
           el.className = "ls-s ls-title ls-own";
@@ -66,10 +77,33 @@
   });
   window.mbzLessonReady = ready;
 
+  // Worked examples: one step at a time
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".ls-we-next");
+    if (!b) return;
+    var next = b.parentNode.querySelector(".bd-step[hidden]");
+    if (next) next.hidden = false;
+    if (!b.parentNode.querySelector(".bd-step[hidden]")) { b.textContent = "Start again"; b.classList.add("again"); }
+    if (b.classList.contains("again") && !next) {
+      b.parentNode.querySelectorAll(".bd-step").forEach(function (li) { li.hidden = true; });
+      b.textContent = "Next step"; b.classList.remove("again");
+    }
+    window.dispatchEvent(new Event("mbz-fit"));
+  });
+  // Explanation frames say how tall they are, so they never scroll
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin || !ev.data || !ev.data.mbzEmbed) return;
+    document.querySelectorAll('.ls-frame[data-e="' + String(ev.data.mbzEmbed).replace(/"/g, "") + '"]').forEach(function (f) {
+      if (f.contentWindow === ev.source) f.style.height = ev.data.h + "px";
+    });
+    window.dispatchEvent(new Event("mbz-fit"));
+  });
+
   // An exam bank question as a lesson slide, in the same shape as the ready-made ones
-  function bankSlide(q, sub) {
+  function bankSlide(q, sub, worked) {
     var s = document.createElement("section");
-    s.className = "ls-s ls-q";
+    s.className = "ls-s ls-q" + (worked ? " ls-we" : "");
+    if (worked) s.setAttribute("data-show", "Worked example");
     s.setAttribute("data-part", (CFG.subs || {})[sub] || sub);
     var lines = Math.min(14, Math.max(2, q.m * 2));
     var ms = (q.b || "") + (q.ms || []).join("<br>"), guide = [];
@@ -79,6 +113,7 @@
     (q.ex || []).forEach(function (x) { guide.push("<b>Example answer</b> " + x); });
     s.innerHTML = '<div class="ls-qq"><div class="ls-part-q"><span class="ls-l"></span><div class="ls-qt">' + q.q + '</div><span class="ls-mk">[' + q.m + "]</span></div>" +
       '<div class="ls-lines" data-n="' + lines + '"></div></div>' +
+      (worked ? '<div class="ls-show" hidden><div class="ls-we-steps">' + q.bd.replace(/<li class="bd-step"/g, '<li class="bd-step" hidden') + '</div><button type="button" class="stepbtn main ls-we-next">Next step</button></div>' : "") +
       (q.bd ? '<div class="ls-bd" hidden>' + q.bd + "</div>" : "") +
       '<div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>' +
       "<tr><td></td><td>" + ms + "</td><td>" + q.m + "</td><td>" + guide.join("<br>") + "</td></tr></table></div>";
