@@ -1445,6 +1445,11 @@ def build_fast_four():
            for i, t in enumerate(json.load(open(os.path.join(ROOT, "content", "games", "bank-ks3.json"), encoding="utf-8")).get("_topics", []))]
     groups = [{"k": "gcse", "name": "OCR GCSE", "topics": [t for t in gcse if t["subs"]]},
               {"k": "ks3", "name": "KS3", "topics": [t for t in ks3 if t["subs"]]}]
+    # topic list for the Google Sheet's dropdowns (fast-four.gs fetches it): [code, name shown]
+    names = [[c, f"{c} {n}"] for t in groups[0]["topics"] for c, n in t["subs"]] + \
+            [[c, f"{t['name']}: {n}"] for t in groups[1]["topics"] for c, n in t["subs"]]
+    with open(os.path.join(OUT, "assets", "fastfour-topics.json"), "w", encoding="utf-8") as fh:
+        json.dump(names, fh, ensure_ascii=False)
     code = open(os.path.join(ROOT, "content", "fast-four.gs"), encoding="utf-8").read()
     cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,
                       "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code"]}}, ensure_ascii=False).replace("</", "<\\/")

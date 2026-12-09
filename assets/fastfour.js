@@ -55,7 +55,8 @@
     return /^[=+\-@"']|^[\d\s.,:\/%()£$eE+\-]+$|^(true|false)$/i.test(v) ? "'" + v : v;
   }
   function tsv() {
-    return [cell(title())].concat(S.qs.map(function (q) { return q.slice(0, 6).map(cell).join("\t"); })).join("\n");
+    var heads = ["Question", "Right answer", "Wrong answer", "Wrong answer", "Wrong answer", "Why (pupils see this after)"];
+    return [cell(title()), heads.join("\t")].concat(S.qs.map(function (q) { return q.slice(0, 6).map(cell).join("\t"); })).join("\n");
   }
   function copy(text, done) {
     function old() {
@@ -93,7 +94,8 @@
       }).join("") + "</ol></div>";
       h += '<div class="ff-step"><h2><span class="ff-n">3</span>Copy, paste, make</h2>' +
         '<button type="button" class="ff-btn big" data-act="copy">' + I.file + 'Copy for Google Sheets</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
-        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click cell <b>A1</b> and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Click the <b>Fast Four</b> menu, then <b>Make quiz</b>.</li><li>Share the pupil link it gives you (it is also saved in cell I2).</li></ol></div>';
+        '<p class="ff-tip">Easiest: your Fast Four sheet has its own <b>Get 4 questions</b> button, so you do not need this page. To use these 4 instead:</p>' +
+        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click the purple title cell (<b>A6</b>) and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Press <b>Make quiz</b>.</li><li>Share the pupil link it gives you.</li></ol></div>';
     } else if (S.subs.length) {
       h += '<div class="ff-step"><p>No questions for that yet. Try another part.</p></div>';
     }
@@ -102,11 +104,12 @@
       '<ol class="ff-how"><li>In your <b>school</b> Google account, make a new blank Google Sheet. Call it <b>Fast Four</b>.</li>' +
       "<li>In the sheet, click <b>Extensions</b>, then <b>Apps Script</b>. A code page opens.</li>" +
       '<li>Delete the few lines already there. Press this button, then paste into the code page:<br><button type="button" class="ff-btn" data-act="code">' + I.code + 'Copy the code</button><span class="ff-msg" id="ff-cmsg" role="status"></span></li>' +
-      "<li>Click the <b>Save</b> icon (the disk), then <b>Run</b>. Close the code page.</li>" +
-      "<li>Go back to your sheet. Cell A1 now says <b>Fast Four: ... press Ctrl + V</b>, so it is working. Reload the sheet (<kbd>F5</kbd>) and wait a few seconds: a <b>Fast Four</b> menu appears at the top, after Help.</li>" +
-      "<li>The first time you click <b>Fast Four</b>, then <b>Make quiz</b>, Google asks for permission. Choose your account. If it says <b>Google hasn't verified this app</b>, click <b>Advanced</b>, then <b>Go to</b> the project, then <b>Allow</b>. This is normal for your own script. Then click Make quiz again.</li></ol>" +
-      '<p class="ff-tip">If Extensions has no Apps Script, your school has switched it off. Ask IT to allow Google Apps Script for staff.</p>' +
-      '<p class="ff-tip">You can type your own questions in the sheet too: title in A1, then one question per row: question, right answer, up to 3 wrong answers, why.</p></details>';
+      "<li>Click the <b>Save</b> icon (the disk), then <b>Run</b> (it runs <b>setUp</b>).</li>" +
+      "<li>Google asks for permission, once. Choose your school account. If it says <b>Google hasn't verified this app</b>, click <b>Advanced</b>, then <b>Go to</b> the project, then <b>Allow</b>. This is normal for your own script.</li>" +
+      "<li>Go back to your sheet. It is now styled, with a topic box, <b>Get 4 questions</b> and <b>Make quiz</b> buttons, and a <b>How to use</b> tab. Close the code page.</li></ol>" +
+      '<p class="ff-tip">Already set up the first version? Do steps 3 to 6 again (select all the old code and paste over it). Your sheet is restyled and your questions are kept.</p>' +
+      '<p class="ff-tip">Other teachers: share your sheet with them. They open it and use <b>File, Make a copy</b>, which copies the buttons too.</p>' +
+      '<p class="ff-tip">If Extensions has no Apps Script, your school has switched it off. Ask IT to allow Google Apps Script for staff.</p></details>';
     box.innerHTML = h;
   }
 
@@ -128,7 +131,7 @@
         if (ok) {
           var used = load(USED, []).concat(S.qs.map(function (q) { return q[0]; }));
           save(USED, used.slice(-400));
-          m.textContent = "Copied. Now click cell A1 in your Fast Four sheet and paste.";
+          m.textContent = "Copied. Now click the purple title cell (A6) in your Fast Four sheet and paste.";
         } else m.textContent = "Copying didn't work in this browser. Try Chrome or Edge.";
       });
       return;
