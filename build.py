@@ -922,7 +922,7 @@ def teach_topics():
 
 
 def my_day_js():
-    """The scripts for the owner's timetable (full page /my-day/, and the small card at the top of /teach/)."""
+    """The scripts for the admin's timetable (full page /my-day/, and the small card in the Admin area of /account/)."""
     ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle"]}).replace("</", "<\\/")
     return f'<script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
@@ -1026,22 +1026,15 @@ def build_teach():
     js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
 <p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
-    md_js = my_day_js()
-    door = lambda c, href, icon, t, sub: f'<a class="tc-door {c}" href="{href}"><span class="tc-ic">{svg(icon)}</span><b>{t}</b><span>{sub}</span></a>'
+    pill = lambda href, icon, t: f'<a class="tc-pill" href="{href}">{svg(icon)}<span>{t}</span></a>'
+    # Slim top row (Zack 2026-12-09: the big coloured doors were a waste of space). Timetable, Reports, Fast Four
+    # and Brittcoins moved to the Admin area on /account/ (admins only).
     body = f'''{out}<div class="tc-in">
-<div class="tc-hero"><span class="tc-big">{svg("monitor")}</span><div><h1>Teach</h1><p>Everything for running lessons, in one place.</p></div></div>
-<div id="md-mini" class="md-in"></div>
-<nav class="tc-doors" aria-label="Teacher tools">
-{door("c1", "#lessons", "book", "Lessons", "Ready-made and your own")}
-{door("c2", "/revise/", "file", "Exams", "Print or present a paper")}
-{door("c5", "/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms")}
-{door("c3", "/play/host/", "play", "Host a game", "Bug Hunt, Pixel Pictures and more")}
-{door("c6", "/coins/", "coin", "Brittcoins", "Where pupils' coins come from")}
-{door("c4", "/reports/", "checklist", "Reports", "Bugs and ideas you sent")}
-</nav>
+<div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1>
+<nav class="tc-pills" aria-label="Teacher tools">{pill("/revise/", "file", "Exams")}{pill("/play/host/", "play", "Host a game")}</nav></div>
 <div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
 <div id="tc-list"><p>Loading lessons...</p></div>
-</div>{js}{md_js}'''
+</div>{js}'''
     write("/teach/", page("Teach", body, [("Home", "/"), ("Teach", None)], nav="teach", index=False, main_cls="tcwide",
                           desc="Teachers: ready-made lessons, build your own lessons, present exams, host games."))
     build_my_day()
@@ -1276,7 +1269,6 @@ def build_account():
   <p class="accnew" id="acc-new" hidden>Welcome! This is your nickname.</p>
   <span class="rolepill" id="acc-role">Student</span>
   <p class="nick" id="acc-nick"></p>
-  <p class="acc-tlinks" id="acc-tlinks" hidden><a href="/reports/">Reports</a> <span aria-hidden="true">|</span> <a href="/coins/">Brittcoin log</a></p>
   <div class="accbtns" id="acc-btns">
     {REROLL}    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
@@ -1287,6 +1279,17 @@ def build_account():
     <p class="accmsg" id="acc-tname-msg" role="status" hidden></p>
   </form>
 {NICKCONFIRM}</section>
+<section class="acc-admin" id="acc-admin" hidden>
+  <h2>{svg("key")}<span>Admin</span></h2>
+  <p>Only you see this.</p>
+  <div id="md-mini" class="md-in"></div>
+  <nav class="tc-pills" aria-label="Admin tools">
+    <a class="tc-pill" href="/my-day/">{svg("calendar")}<span>Timetable</span></a>
+    <a class="tc-pill" href="/reports/">{svg("checklist")}<span>Reports</span></a>
+    <a class="tc-pill" href="/teach/fast-four/">{svg("zap")}<span>Fast Four</span></a>
+    <a class="tc-pill" href="/coins/">{svg("coin")}<span>Brittcoins</span></a>
+  </nav>
+</section>
 <section class="keep">
   <h2>What we keep about you</h2>
   <ul class="keeplist">{keep_html}</ul>
@@ -1300,7 +1303,7 @@ def build_account():
     <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></div>
   </div>
 </section>
-</div>"""
+</div>{my_day_js()}"""
     write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account", index=False,
                             desc="Sign in to MadeByZack. No name or email is kept."))
 
@@ -1465,9 +1468,9 @@ def build_fast_four():
     code = code.replace("var TOPIC_LIST_ = null;", "var TOPIC_LIST_ = " + json.dumps(names, ensure_ascii=False) + ";", 1)
     cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,
                       "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code"]}}, ensure_ascii=False).replace("</", "<\\/")
-    body = f'''<div class="tc-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Fast Four</h1><p>This part of the site is for teachers.</p></div></div>
-<p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to make Fast Four starter quizzes.</p></div>
-<div class="tc-in ff">
+    body = f'''<div class="tc-out ad-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Fast Four</h1><p>This part of the site is for the site admin.</p></div></div>
+<p class="lede">Find it in the Admin area of <a href="/account/?teacher">your account</a>.</p></div>
+<div class="tc-in ad-in ff">
 <div class="tc-hero"><span class="tc-big">{svg("zap")}</span><div><h1>Fast Four</h1><p>A 4 question starter on last lesson, as a self-marking Google Forms quiz.</p></div></div>
 <div id="ff"></div>
 </div><script>window.MBZ_FF={cfg}</script><script src="/assets/fastfour.js?v={BUILD}" defer></script>'''

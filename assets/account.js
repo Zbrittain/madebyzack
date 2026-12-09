@@ -58,7 +58,7 @@
     set(localStorage, KEY_USER, user);
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.admin ? "Admin" : user.role === "teacher" ? "Teacher" : user.role === "parent" ? "Parent" : "Student" });
-    var tl = document.getElementById("acc-tlinks"); if (tl) tl.hidden = user.role !== "teacher";
+    var ad = document.getElementById("acc-admin"); if (ad) ad.hidden = !(user.role === "teacher" && (user.admin || user.owner));   // Admin area (Zack only)
     nickConfirm(false);
     var tn = document.getElementById("acc-tname");   // teachers type their own name for games
     if (tn) { tn.hidden = user.role !== "teacher"; var ti = document.getElementById("acc-tname-in"); if (ti && !ti.value) ti.value = user.nick; }
@@ -67,6 +67,7 @@
     set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
     paintToolbar();
     show("out");
+    var ad = document.getElementById("acc-admin"); if (ad) ad.hidden = true;
     var m = document.getElementById("acc-msg");
     if (m) { m.textContent = msg || ""; m.hidden = !msg; }
   }
