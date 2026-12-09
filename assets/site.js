@@ -733,7 +733,7 @@ function mbzShow(t) {
   }
   fit();
   window.addEventListener("resize", fit);
-  if (window.MutationObserver) new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["data-size", "data-spacing", "data-font"] });
+  if (window.MutationObserver) new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["data-size", "data-spacing", "data-font", "class"] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
