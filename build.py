@@ -624,7 +624,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         cur = ' aria-current="page"' if nav == key else ""
         cls = ' class="t-nav"' if key == "teach" else ""
         return f'<a href="{href}"{cls}{cur}>{label}</a>'
-    mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV)
+    mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV if k != "home")   # no Home button: the logo goes home (Zack, 2026-12-09)
     foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV if k != "teach")
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'

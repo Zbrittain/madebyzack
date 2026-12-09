@@ -2637,3 +2637,19 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .md-mset-up{flex-direction:row;display:inline-flex;margin:0 0 16px}
 @media (max-width:900px){.md-mini{grid-template-columns:1fr 1fr}.md-mrest{grid-column:1/-1}.md-mopen{grid-column:1/-1;flex-direction:row}}
 .is-owner .tc-in>.tc-hero{display:none}   /* the timetable card is the top of Teach for Zack */
+
+/* Top bar, option B (Zack picked 2026-12-09): no Home button (the logo goes home), one slim row on wide screens with
+   the icon above the word, each button outlined so it reads as a button. Sign in is the person icon only. */
+.top .topbar{padding-block:7px}
+.acctool{min-width:42px;width:42px;padding:0}
+.acctool .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:960px){
+.top:not(.compact) .mainnav{justify-content:center;gap:6px;margin-left:12px}
+.top:not(.compact) .mainnav a{flex-direction:column;justify-content:center;gap:2px;min-width:74px;padding:4px 12px;font-size:.84rem;line-height:1.15;border:1px solid var(--line);background:var(--bg)}
+.top:not(.compact) .mainnav a:hover{border-color:var(--accent)}
+.top:not(.compact) .mainnav a[aria-current="page"]{border-color:var(--accent)}
+.top:not(.compact) .mainnav .ico{width:1.25rem;height:1.25rem}
+}
+.top .mainnav a.t-nav{border-color:var(--gold-line)}
+.is-teacher .top .mainnav a.t-nav{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line);box-shadow:none}
+.is-teacher .top .mainnav a.t-nav[aria-current="page"]{background:var(--gold-soft);color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
