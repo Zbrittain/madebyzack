@@ -58,6 +58,7 @@
     set(localStorage, KEY_USER, user);
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
+    var tl = document.getElementById("acc-tlinks"); if (tl) tl.hidden = user.role !== "teacher";
     nickConfirm(false);
   }
   function signedOut(msg) {

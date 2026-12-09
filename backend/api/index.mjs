@@ -17,6 +17,7 @@
 //   POST   /pin       {badge}  the badge shown next to your nickname       -> {user}
 //   POST   /gifts/open         open gifts from a teacher                   -> {user, opened, badges}
 //   POST   /gift      {nick, badge}  teachers only: give a badge          -> {given}
+//   POST   /coins/summary            teachers only: the Brittcoin log added up -> {summary} (rewards.mjs coinSummary)
 //
 // Teachers use the teacher sign-in (/account/?teacher), which sends
 // {teacher: true} and asks Google for the email address too. The email is
@@ -213,6 +214,12 @@ export function makeHandler(deps) {
         await deps.db.put(item);
         return reply(200, { user: publicUser(item), gained, badges, opened });
       }
+      if (path === "/coins/summary" && method === "POST") {   // the Brittcoin log over every student (docs/brittcoins.md)
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (item.role !== "teacher") throw new Problem(403, "not_teacher");
+        return reply(200, { summary: R.coinSummary(deps.db.all ? await deps.db.all() : []), catalog: R.CAT.xp });
+      }
       if (path === "/game/guest" && method === "POST" && deps.games) {   // playing without signing in (see GUEST_PLAY)
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");
         const nick = newNick();
@@ -258,6 +265,14 @@ export async function handler(event) {
         get: async (uid) => (await doc.send(new GetCommand({ TableName, Key: { uid } }))).Item,
         put: async (item) => doc.send(new PutCommand({ TableName, Item: item })),
         remove: async (uid) => doc.send(new DeleteCommand({ TableName, Key: { uid } })),
+        all: async () => {   // the Brittcoin log page: only the fields it adds up
+          const out = []; let start;
+          do {
+            const r = await doc.send(new ScanCommand({ TableName, ProjectionExpression: "#r, xp, spent, earned, spentOn, #l", ExpressionAttributeNames: { "#r": "role", "#l": "log" }, ExclusiveStartKey: start }));
+            out.push(...r.Items); start = r.LastEvaluatedKey;
+          } while (start);
+          return out;
+        },
         findByNick: async (nick) => {   // small table, so a filtered scan is fine
           const out = []; let start;
           do {

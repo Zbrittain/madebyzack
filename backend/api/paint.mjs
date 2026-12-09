@@ -209,6 +209,9 @@ export function paintView(meta, players, { isHost, pid }) {
     const own = owners(meta, players);
     out.own = [pack(own[0]), pack(own[1])];
     out.teamSize = [0, 1].map((t) => rows.filter((r) => r.st.team === t).length);
+    // Which team won (more squares), for the Brittcoin prize in games.mjs
+    const n0 = (own[0] || []).length, n1 = (own[1] || []).length;
+    if (meta.phase === "done" && mine && n0 !== n1) out.teamWon = mine.st.team === (n0 > n1 ? 0 : 1);
   }
   if (meta.phase === "live") {
     out.endsAt = meta.endsAt;

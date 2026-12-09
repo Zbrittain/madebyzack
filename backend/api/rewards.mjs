@@ -41,8 +41,28 @@ export function touchDay(rec, ms = Date.now()) {
   } else rec.streak = 1;
   rec.day = d;
   // XP for coming back each day, plus a bonus every third day in a row
-  const n = (CAT.xp.daily || 0) + (rec.streak % 3 === 0 ? CAT.xp.streak3 : 0);
+  return credit(rec, "daily", CAT.xp.daily || 0, ms) + (rec.streak % 3 === 0 ? credit(rec, "streak", CAT.xp.streak3 || 0, ms) : 0);
+}
+
+// ---- The Brittcoin log (docs/brittcoins.md) ---------------------------------
+// Every Brittcoin given out goes through credit() and every one spent through buy(). Each record keeps
+// running totals by source (earned, spentOn) and its last LOG_KEEP entries (log: [unix seconds, source, amount, ref]).
+// Teachers can see everything added up at /coins/ (coinSummary below), to keep prices and rewards balanced.
+export const LOG_KEEP = 40;
+const SOURCE_RE = /^[a-z]{2,10}(:[a-z0-9]{1,12})?$/;
+function logLine(rec, ms, source, n, ref) {
+  const line = [Math.floor(ms / 1000), source, n];
+  if (ref) line.push(String(ref).slice(0, 24));
+  rec.log = arr(rec.log).concat([line]).slice(-LOG_KEEP);
+}
+export function credit(rec, source, n, ms = Date.now(), ref) {
+  n = Math.floor(n);
+  if (!(n > 0)) return 0;
   rec.xp = (rec.xp || 0) + n;
+  if (rec.role === "teacher") return n;   // teachers have near-unlimited Brittcoins: keep them out of the log
+  rec.earned = rec.earned && typeof rec.earned === "object" ? rec.earned : {};
+  rec.earned[source] = (rec.earned[source] || 0) + n;
+  logLine(rec, ms, source, n, ref);
   return n;
 }
 
@@ -56,14 +76,14 @@ export function teacherTopUp(rec) {
 
 function daily(rec, ms) {
   const d = ukDay(ms);
-  if (!rec.daily || rec.daily.d !== d) rec.daily = { d, exam: 0, game: 0 };
+  if (!rec.daily || rec.daily.d !== d) rec.daily = { d, exam: 0, game: 0, prize: 0 };
   return rec.daily;
 }
 
 // Something the student did on the site. Returns the XP it earned.
 export function award(rec, body, ms = Date.now()) {
   const X = CAT.xp;
-  const add = (n) => { rec.xp = (rec.xp || 0) + n; return n; };
+  const add = (n) => credit(rec, body.kind, n, ms, body.ref);
   switch (body.kind) {
     case "page": {
       const code = String(body.ref || "");
@@ -83,7 +103,7 @@ export function award(rec, body, ms = Date.now()) {
       dl.exam += n;
       return add(n);
     }
-    case "game": {
+    case "game": {   // the browser says a game finished: counts for badges only (the Brittcoins come from gamePrize)
       const right = Math.max(0, Math.min(60, Math.floor(Number(body.right) || 0)));
       const total = Math.max(0, Math.min(60, Math.floor(Number(body.total) || 0)));
       if (total < 3) return 0;   // too short a game to count
@@ -92,10 +112,7 @@ export function award(rec, body, ms = Date.now()) {
       if (body.win === true && body.practice !== true) rec.teamwin = 1;
       if (rec.games > 1 && right > (rec.bestScore || 0)) rec.bestBeat = 1;
       rec.bestScore = Math.max(rec.bestScore || 0, right);
-      const dl = daily(rec, ms);
-      const n = Math.max(0, Math.min(X.gameBase + X.gameRight * right, X.gameMax, X.gameDay - dl.game));
-      dl.game += n;
-      return add(n);
+      return 0;
     }
     case "code": {   // Code Bot: Brittcoins for each new star on a level (assets/codebot.js)
       const ref = String(body.ref || ""), stars = Math.floor(Number(body.stars) || 0);
@@ -176,6 +193,57 @@ export function buy(rec, key, id) {
   if (left < it[2]) throw new RewardProblem(403, "not_enough_xp");
   rec.owned = arr(rec.owned).concat(key + ":" + id);
   rec.spent = (rec.spent || 0) + it[2];
+  if (rec.role !== "teacher") {
+    rec.spentOn = rec.spentOn && typeof rec.spentOn === "object" ? rec.spentOn : {};
+    rec.spentOn[key] = (rec.spentOn[key] || 0) + it[2];
+    logLine(rec, Date.now(), "buy:" + key, -it[2], id);
+  }
+}
+
+// ---- Prizes for finishing a live game (games.mjs gives them out) -------------
+// 1st place gets prizeTop, last gets prizeLow, everyone in between is spread evenly (rounded to 5).
+// In team games (and when the class beats the bug in Bug Hunt) every winner gets prizeTop.
+// A game on your own (1 player) only gets prizeLow. At most prizeDay a day from game prizes.
+export function prizeFor(place, of, won) {
+  const X = CAT.xp, top = X.prizeTop, low = X.prizeLow;
+  if (won && of > 1) return top;
+  if (!(place >= 1) || !(of > 1)) return low;
+  const n = top - ((Math.min(place, of) - 1) * (top - low)) / (of - 1);
+  return Math.max(low, Math.min(top, Math.round(n / 5) * 5));
+}
+// Pays one game's prize onto a signed-in player's record. Each game code only pays once.
+// Returns what they got: {coins, place, of, won, capped}.
+export function gamePrize(rec, { code, mode, place, of, won }, ms = Date.now()) {
+  rec.prized = arr(rec.prized);
+  if (rec.prized.includes(code)) return null;
+  rec.prized = rec.prized.concat(code).slice(-30);
+  const want = prizeFor(place, of, won), dl = daily(rec, ms);
+  const n = Math.max(0, Math.min(want, (CAT.xp.prizeDay || 0) - (dl.prize || 0)));
+  dl.prize = (dl.prize || 0) + n;
+  touchDay(rec, ms);
+  credit(rec, "prize:" + String(mode || "game").replace(/[^a-z]/g, "").slice(0, 12), n, ms, code);
+  return { coins: n, place, of, won: !!won, capped: n < want };
+}
+
+// ---- Adding up the log over every student (teachers only, /coins/) ----------
+export function coinSummary(recs) {
+  const out = { students: 0, active30: 0, earned: {}, spentOn: {}, before: 0, unspent: 0, recent: [] };
+  const since = Date.now() / 1000 - 30 * 86400;
+  for (const r of recs) {
+    if (!r || r.role === "teacher") continue;
+    out.students++;
+    let logged = 0;
+    for (const [k, v] of Object.entries(r.earned || {})) if (SOURCE_RE.test(k) && v > 0) { out.earned[k] = (out.earned[k] || 0) + v; logged += v; }
+    for (const [k, v] of Object.entries(r.spentOn || {})) if (/^[a-z]{1,10}$/.test(k) && v > 0) out.spentOn[k] = (out.spentOn[k] || 0) + v;
+    out.before += Math.max(0, (r.xp || 0) - logged);    // earned before the log started (2026-12-09)
+    out.unspent += Math.max(0, (r.xp || 0) - (r.spent || 0));
+    const log = arr(r.log);
+    if (log.some((l) => l[0] >= since)) out.active30++;
+    out.recent.push(...log.filter((l) => Array.isArray(l) && l[0] >= since).map((l) => [l[0], l[1], l[2]]));
+  }
+  out.recent.sort((a, b) => b[0] - a[0]);
+  out.recent = out.recent.slice(0, 200);
+  return out;
 }
 
 export function pin(rec, badge) {
@@ -194,7 +262,7 @@ export function addGift(rec, badge) {
 export function openGifts(rec, ms = Date.now()) {
   const opened = arr(rec.gifts);
   rec.badges = rec.badges || {};
-  for (const b of opened) { rec.badges[b] = rec.badges[b] || Math.floor(ms / 1000); rec.xp = (rec.xp || 0) + GIFT_XP; }
+  for (const b of opened) { rec.badges[b] = rec.badges[b] || Math.floor(ms / 1000); credit(rec, "gift", GIFT_XP, ms, b); }
   rec.gifts = [];
   return opened;
 }

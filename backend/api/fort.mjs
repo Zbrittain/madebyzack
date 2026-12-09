@@ -280,6 +280,7 @@ export function fortView(meta, players, { isHost, pid }) {
       const got = new Set(mine.st.got);
       out.review = [...new Set(mine.st.wrong)].filter((qi) => !got.has(qi)).map((qi) => { const q = meta.questions[qi]; return { q: q.q, t: q.t, a: q.a[q.c], why: q.why }; });
       out.rank = ranked.findIndex((r) => r.pid === pid) + 1;
+      if (w.teams && out.teamPoints && out.teamPoints[0] !== out.teamPoints[1]) out.teamWon = w.teams[pid] === (out.teamPoints[0] > out.teamPoints[1] ? 0 : 1);
     }
   }
   return out;

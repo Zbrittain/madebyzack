@@ -2132,3 +2132,18 @@ a.k3-card:hover{border-color:var(--accent)}
   .k3-edgrid{grid-template-columns:1fr}
   .k3-ask li{flex:1 1 40%}
 }
+
+/* /coins/ Brittcoin log (assets/coins.js) */
+.cl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.cl-tile{border:2px solid var(--line, #d7dedc);border-radius:14px;padding:14px;display:grid;gap:4px;background:var(--surface)}
+.cl-tile b{font-size:1.6rem}
+.cl-tile span{color:var(--muted, #5b6664);font-size:.95rem}
+.cl-bars{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:8px}
+.cl-bars li{display:grid;grid-template-columns:minmax(140px,16em) 1fr 7.5em;gap:12px;align-items:center}
+.cl-track{height:14px;border-radius:7px;background:var(--line, #e3e8e7);overflow:hidden}
+.cl-fill{display:block;height:100%;background:#e0a82e;border-radius:7px}
+.cl-num{text-align:right}
+.cl-num small{color:var(--muted, #5b6664)}
+.cl-empty{color:var(--muted, #5b6664)}
+.acc-tlinks{margin:6px 0 0}
+@media (max-width:560px){.cl-bars li{grid-template-columns:1fr auto}.cl-track{grid-column:1 / -1;grid-row:2}}
