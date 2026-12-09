@@ -324,7 +324,7 @@
     if (fitBusy) return; fitBusy = true;
     requestAnimationFrame(function () {
       fitBusy = false;
-      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status"); });
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap"); });
       var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
       if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
@@ -560,10 +560,40 @@
       root.classList.toggle("g-nocopy", !!(g && g.copy));
       root.classList.toggle("g-qguard", !!(g && (g.blur || g.hover)));
       root.classList.toggle("g-qhide", !!(g && g.hover));
+      fsGate();
       if (!g) { root.classList.remove("g-qout"); unlock(); return; }
       if (!G.until) { try { var u = +sessionStorage.getItem(gKey()); if (u > Date.now()) lockUntil(u); } catch (e) {} }   // a reload doesn't skip the wait
       if (G.lastX == null) root.classList.add("g-qout"); else gZone(G.lastX, G.lastY);
     }
+    // Full screen only (teacher switch guard.full, Zack 2026-12-09): until the pupil goes full screen the game is blurred
+    // and can't be clicked or played with keys, and a card asks them to go full screen. Leaving full screen counts as
+    // leaving the game (penalty: the teacher's wait and 0 points rules). Browsers without full screen (iPhone) are let off.
+    var FS = { card: null };
+    function canFs() { return !!(root.requestFullscreen && document.fullscreenEnabled !== false); }
+    function fsGate() {
+      var need = !!(G.g && G.g.full && canFs() && document.fullscreenElement !== root);
+      root.classList.toggle("g-nofs", need);
+      if (!need) { if (FS.card) FS.card.hidden = true; return; }
+      if (!FS.card) {
+        FS.card = document.createElement("div"); FS.card.className = "g-fsgate"; FS.card.setAttribute("role", "dialog"); FS.card.setAttribute("aria-label", "Go full screen to play");
+        FS.card.innerHTML = '<p class="g-fsgate-t">' + ICO.full + "Go full screen to play</p><p>Your teacher has set this game to full screen only.</p>" +
+          '<button type="button" class="gbtn">' + ICO.full + "Go full screen</button><p class=\"gm g-small\">Leaving full screen counts as leaving the game.</p>";
+        FS.card.querySelector("button").onclick = function () { root.requestFullscreen().catch(function () {}); };
+        document.body.appendChild(FS.card);
+      }
+      FS.card.hidden = false;
+    }
+    document.addEventListener("fullscreenchange", function () {
+      var left = G.g && G.g.full && !document.fullscreenElement;
+      fsGate();
+      if (left) penalty();
+      // The wait card has to sit inside whatever is full screen, or it can't be seen
+      if (G.card && !G.card.hidden) { var h = document.fullscreenElement || document.body; if (G.card.parentNode !== h) h.appendChild(G.card); }
+    });
+    // While blurred, no answering with keys or moving in the platform games
+    window.addEventListener("keydown", function (ev) {
+      if (root.classList.contains("g-nofs") && !(ev.target.closest && ev.target.closest(".g-fsgate"))) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+    }, true);
     // The question area: the question text and the answers, plus a little room around them
     function gZone(x, y) {
       G.lastX = x; G.lastY = y;
@@ -681,7 +711,7 @@
         MBZFX.role("pupil");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
         if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
-        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, false); }, 60);
+        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, false, s); }, 60);
       }
       youBar(s);
       var M = modeOf(s);
@@ -911,16 +941,20 @@
       return '<div class="gcard"><p class="g-lbl">Time to pick a character</p><div class="g-seg">' + [[0, "No timer"], [30, "30s"], [60, "1 min"], [90, "90s"], [120, "2 min"], [180, "3 min"]].map(function (o) {
         return '<button type="button" class="g-chip" data-set="pickSecs" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
         '<p class="gm g-small" style="margin-top:8px">' + (v ? "Starts when the first pupil joins. When it runs out, anyone who hasn't picked gets a character and the game starts by itself. You can add time in the lobby."
-          : "Pupils pick a character while they wait, and you start the game when you're ready.") + "</p></div>" + namesOpt() + guardOpt();
+          : "Pupils pick a character while they wait, and you start the game when you're ready.") + "</p></div>" + namesOpt() + endOpt() + guardOpt();
     }
     // Stop looking up answers (every quiz game, Zack 2026-12-09): pupils use Google AI Overview and Lens on the questions.
     // Only on pupils' screens, never the board. The server keeps these as meta.guard (games.mjs cleanGuard).
     function guardOpt() {
-      if (setup.game === "draw" || setup.game === "geo") return "";
       var pen = setup.guardPen == null ? 5 : +setup.guardPen, tog = function (k, title, tip) {
+        var on = k === "guardFull" ? setup[k] !== false : !!setup[k];
         return '<div class="opt"><span><b>' + title + '</b><br><span class="gm g-small">' + tip + '</span></span>' +
-          '<button type="button" class="g-chip" data-tog="' + k + '" aria-pressed="' + !!setup[k] + '">' + (setup[k] ? "On" : "Off") + "</button></div>"; };
-      return '<div class="gcard"><p class="g-lbl">Stop looking up answers</p>' +
+          '<button type="button" class="g-chip" data-tog="' + k + '" aria-pressed="' + on + '">' + (on ? "On" : "Off") + "</button></div>"; };
+      // Full screen only (Zack, 2026-12-09): the game is blurred until the pupil goes full screen. Leaving full screen
+      // counts as leaving the game, so it gets the same wait and 0 points rules as switching tab.
+      var full = tog("guardFull", "Pupils must play in full screen", "The game stays blurred until a pupil goes full screen. Leaving full screen counts as leaving the game.");
+      if (setup.game === "draw" || setup.game === "geo") return '<div class="gcard"><p class="g-lbl">Stop looking up answers</p>' + full + "</div>";
+      return '<div class="gcard"><p class="g-lbl">Stop looking up answers</p>' + full +
         '<p class="gm g-small" style="margin:0 0 6px"><b>Wait time for leaving the game or right-clicking</b></p><div class="g-seg">' +
         [[0, "None"], [3, "3s"], [5, "5s"], [10, "10s"]].map(function (o) {
           return '<button type="button" class="g-chip" data-set="guardPen" data-v="' + o[0] + '" aria-pressed="' + (pen === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
@@ -943,7 +977,16 @@
     }
     function guardOf() {
       return { pen: setup.guardPen == null ? 5 : +setup.guardPen, blur: !!setup.guardBlur, hover: !!setup.guardHover, copy: !!setup.guardCopy,
-               zero: !!setup.guardZero, qsecs: +setup.guardSecs || 0 };
+               zero: !!setup.guardZero, qsecs: +setup.guardSecs || 0, full: setup.guardFull !== false };
+    }
+    // End of the game (Zack, 2026-12-09): pupils see the podium and their own places, or just "look at the board"
+    function endOpt() {
+      var board = setup.endShow === "board";
+      return '<div class="gcard"><p class="g-lbl">At the end, pupils\' screens show</p><div class="g-seg">' +
+        '<button type="button" class="g-chip" data-set="endShow" data-v="podium" aria-pressed="' + !board + '">The podium and their places</button>' +
+        '<button type="button" class="g-chip" data-set="endShow" data-v="board" aria-pressed="' + board + '">"Look at the board"</button></div>' +
+        '<p class="gm g-small" style="margin-top:8px">' + (board ? "Pupils are told to look at the board, so the winners are a surprise. They can open their own results after."
+          : "Pupils see the same podium as the board, plus where they came in each award.") + "</p></div>";
     }
     // Pupils' names (every game): random friendly names, or pupils type their own (checked for rude words on the server)
     function namesOpt() {
@@ -1229,13 +1272,13 @@
       mountTopics(TOPICS, isDraw, function () { avail(); if (pv && pv.open) fill(); });
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
           var words = [];
           setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], hint: x[5] || "", t: sub }); }); });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: { full: setup.guardFull !== false }, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
         });
       }
       var enIn = document.getElementById("energy");
@@ -1268,12 +1311,12 @@
         var m = Math.round(+mins.value);
         if (m >= 1 && m <= 60) { setup.minutes = m; save(); } else mins.value = setup.minutes || 8;
       };
-      root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = k === "geoMove" ? setup[k] === false : !setup[k]; save(); }; });
+      root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = k === "geoMove" || k === "guardFull" ? setup[k] === false : !setup[k]; save(); }; });
       // Pin Point: the teacher's browser finds random Street View places, then the game is made with them
       function geoGame() {
         var rounds = setup.geoRounds || 5, msgEl = document.getElementById("setmsg");
         return window.MBZ_PIN.findPlaces(setup.geoMap || "world", rounds, function (t) { if (msgEl) msgEl.textContent = t; }).then(function (places) {
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", mode: "geo", places: places, settings: { rounds: rounds, secs: setup.geoSecs == null ? 90 : setup.geoSecs, map: setup.geoMap || "world", move: setup.geoMove !== false, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: { full: setup.guardFull !== false }, mode: "geo", places: places, settings: { rounds: rounds, secs: setup.geoSecs == null ? 90 : setup.geoSecs, map: setup.geoMap || "world", move: setup.geoMove !== false, board: setup.board } });
         }, function (e) { return { _status: 0, error: (e && e.message) || "maps_load" }; });
       }
       document.getElementById("create").onclick = function () {
@@ -1281,13 +1324,13 @@
         document.getElementById("setmsg").textContent = "Setting up...";
         (isGeo ? geoGame() : isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
-          if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
-          if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm } });
-          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise } });
-          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
-          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
-          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", guard: guardOf(), questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
+          if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
+          if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm } });
+          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise } });
+          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
+          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
           put("mbz-hosting", { code: r.code, at: Date.now() }); autoShown = {}; lastHp = null;
@@ -1381,7 +1424,7 @@
         MBZFX.role("host");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
         if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
-        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true); }, 60);
+        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true, s); }, 60);
       }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);
       // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own

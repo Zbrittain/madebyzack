@@ -332,7 +332,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); out.idle = meta.idle === r; }
   }
   if (isHost || meta.settings.board || meta.phase === "done") {
-    const top = rows.slice().sort((a, b) => b.points - a.points).map((x) => ({ nick: x.nick, look: x.look, gold: x.gold, points: x.points, got: x.got }));
+    const top = rows.slice().sort((a, b) => b.points - a.points).map((x) => ({ pid: x.pid, nick: x.nick, look: x.look, gold: x.gold, points: x.points, got: x.got }));
     if (isHost) out.top = top;
     else if (meta.settings.board) out.top = top.slice(0, meta.phase === "done" ? 3 : 5);
   }

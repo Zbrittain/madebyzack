@@ -145,7 +145,8 @@
   // 3, 2, 1, GO! when a game starts. ms = how long until the server starts the clock, so GO lands
   // exactly then. Nothing can be clicked or typed until GO, so nobody gets a head start.
   var counting = 0;
-  function swallow(e) { if (Date.now() < counting) { e.preventDefault(); e.stopImmediatePropagation(); } }
+  // (the "Go full screen" card can still be used: getting ready isn't a head start)
+  function swallow(e) { if (Date.now() < counting && !(e.target && e.target.closest && e.target.closest(".g-fsgate"))) { e.preventDefault(); e.stopImmediatePropagation(); } }
   ["keydown", "keyup", "pointerdown", "mousedown", "click", "touchstart"].forEach(function (n) { window.addEventListener(n, swallow, true); });
   function countdown(ms) {
     ms = ms == null ? 3600 : Math.min(4500, ms);
@@ -203,7 +204,7 @@
   }
 
   // ---- the end of a game: a podium for the top 3, scores count up, confetti for the winner ----
-  function finale(root, isHost) {
+  function finale(root, isHost, s) {
     if (!root) return;
     var list = [].filter.call(root.querySelectorAll("ol.g-top, ol.g-lb"), function (o) { return !o.closest("details") && o.children.length; })[0];
     // Big numbers count up from 0
@@ -213,27 +214,144 @@
       var to = +m[1].replace(/,/g, ""), rest = m[2];
       countTo(el, 0, to, 1100, function (v) { return Math.round(v).toLocaleString("en-GB") + rest; });
     });
+    var shown = podium(root, isHost, s);   // the big podium (with or without motion)
     if (still()) return;
-    if (!list) { if (isHost) confetti(40); return; }
+    if (!list) { if (isHost && !shown) confetti(40); return; }
     var lis = [].slice.call(list.children);
-    if (isHost && lis.length >= 2) {
-      var steps = [lis[1], lis[0], lis[2]], place = [2, 1, 3], card = list.closest(".gcard") || list;
-      var html = '<div class="fx-podium" aria-hidden="true"><p class="fx-drum">Drumroll...</p><div class="fx-pod">' + steps.map(function (li, i) {
-        if (!li) return '<div class="fx-pp fx-p' + place[i] + ' fx-empty"></div>';
-        var who = li.querySelector(".g-who"), pts = li.querySelector(".g-who ~ .tabnum, .tabnum:last-child");
-        return '<div class="fx-pp fx-p' + place[i] + '"><div class="fx-pwho">' + (place[i] === 1 ? '<span class="fx-crown">♛</span>' : "") + (who ? who.outerHTML : "") +
-          (pts ? '<span class="fx-ppts tabnum">' + pts.textContent + "</span>" : "") + '</div><div class="fx-pstep"><b>' + place[i] + "</b></div></div>";
-      }).join("") + "</div></div>";
-      card.insertAdjacentHTML("beforebegin", html);
-      setTimeout(function () { var pod = root.querySelector(".fx-podium"); confetti(70); if (pod) sparkle(pod.querySelector(".fx-p1") || pod, 12); }, 2300);
-    } else if (isHost) confetti(50);
-    lis.forEach(function (li, i) { li.classList.add("fx-rank"); li.style.animationDelay = (isHost ? 2.4 : 0.2) + (Math.min(lis.length, 8) - 1 - Math.min(i, 7)) * 0.12 + "s"; });
-    if (!isHost) {
+    lis.forEach(function (li, i) { li.classList.add("fx-rank"); li.style.animationDelay = 0.2 + (Math.min(lis.length, 8) - 1 - Math.min(i, 7)) * 0.12 + "s"; });
+    if (!isHost && !shown) {
       var mine = list.querySelector(".g-me"), li = mine && mine.closest("li"), pos = lis.indexOf(li);
       if (pos === 0) { confetti(70); stamp("Winner!", null, "mf-gold", 2000); }
       else if (pos > 0 && pos < 3) confetti(35);
       else sparkle(list, 10);
     }
+  }
+
+  // ---- the podium at the end (Zack, 2026-12-09, picked design A) ---------------------------------
+  // s.podium (games.mjs / podium.mjs): up to three boards (each game's own score, most right, best accuracy), each
+  // with its top 6. Characters stand on gold, silver and bronze steps and crowns in the same colours drop onto their
+  // heads. The teacher switches boards with the buttons at the top. Pupils see the same podium and where they came
+  // in each, or (teacher's setting endShow "board") a "Look at the board" screen. "See the results" hides it; a small
+  // Podium button brings it back.
+  var NAMES = { bughunt: "Most zaps", bounty: "Most coins", climb: "Highest climb", fish: "Most sold", tycoon: "Most bytes", paint: "Most squares" };
+  function kb(v) { var u = ["KB", "MB", "GB", "TB", "PB"], i = 0; while (v >= 1000 && i < 4) { v /= 1000; i++; } return (v >= 100 || Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1)) + " " + u[i]; }
+  function big(v) { v = Math.round(v || 0); return v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "m" : v.toLocaleString("en-GB"); }
+  function valText(mode, k, r) {
+    if (k === "right") return r.right + " right";
+    if (k === "acc") return Math.round(100 * r.right / r.n) + "%";
+    var v = r.v || 0;
+    if (mode === "bughunt") return v + (v === 1 ? " zap" : " zaps");
+    if (mode === "bounty") return big(v) + (v === 1 ? " coin" : " coins");
+    if (mode === "climb") return Math.max(0, Math.floor(v / 10)) + " m";
+    if (mode === "fish") return kb(v);
+    if (mode === "tycoon") return big(v) + " bytes";
+    if (mode === "paint") return v + (v === 1 ? " square" : " squares");
+    return big(v) + (v === 1 ? " point" : " points");
+  }
+  function boardName(mode, b) { return b.k === "right" ? "Most right" : b.k === "acc" ? "Best accuracy" : NAMES[mode] || "Most points"; }
+  function boardTip(mode, b) {
+    return b.k === "right" ? "Who got the most questions right" : b.k === "acc" ? "Fewest mistakes (players who answered " + b.min + " or more)" : "Who scored the most";
+  }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var MEDAL = { 1: ["#ffd166", "#fff1b8", "#c9902a"], 2: ["#e2e8ef", "#ffffff", "#98a5b5"], 3: ["#e59d63", "#f7c9a0", "#a6612b"] };
+  // A pixel crown, drawn like the characters (outlined squares)
+  function crownSVG(place) {
+    var c = MEDAL[place], W = 13, H = 10, cells = {}, out = "";
+    for (var y = 1; y < H - 1; y++) for (var x = 1; x < W - 1; x++) {
+      var sx = x - 1, sy = y - 1, on = sy >= 4;
+      [1, 5, 9].forEach(function (cx) { if (sy < 4 && Math.abs(sx - cx) <= sy / 2 + 0.01) on = true; });
+      if (on) cells[x + "," + y] = sy === 7 ? c[2] : sy <= 1 || sy === 4 ? c[1] : c[0];
+    }
+    cells["6,6"] = "#e0566b"; cells["3,6"] = cells["9,6"] = "#3fb8a9";   // gems
+    for (var y2 = 0; y2 < H; y2++) for (var x2 = 0; x2 < W; x2++) {
+      var k = x2 + "," + y2, f = cells[k];
+      if (!f && (cells[x2 + "," + (y2 - 1)] || cells[x2 + "," + (y2 + 1)] || cells[(x2 - 1) + "," + y2] || cells[(x2 + 1) + "," + y2])) f = "#2b2433";
+      if (f) out += '<rect x="' + x2 + '" y="' + y2 + '" width="1" height="1" fill="' + f + '"/>';
+    }
+    return '<svg class="fx-crownpx" viewBox="0 0 13 10" shape-rendering="crispEdges" aria-hidden="true">' + out + "</svg>";
+  }
+  // The character, plus where the top of its head is (so the crown sits on it, whatever hat or hair it has)
+  var VIEW = [3, -1, 26, 38];
+  function figure(look) {
+    var A = window.MBZA;
+    if (!A) return { svg: "", top: 0.2, cx: 0.5 };
+    if (!look || typeof look !== "object") look = {};   // no character picked (teacher playing along): the plain one
+    var inner = A.draw(look), re = /<rect x="(\d+)" y="(\d+)" width="(\d+)"[^>]*fill="([^"]+)"/g, m, top = 99, rows = {};
+    while ((m = re.exec(inner))) {
+      var x = +m[1], y = +m[2], w = +m[3];
+      if (x >= 29 || /rgba/.test(m[4])) continue;   // the pet's corner and the ground shadow
+      if (y < top) top = y;
+      (rows[y] = rows[y] || []).push([x, x + w]);
+    }
+    var xs = []; for (var yy = top; yy < top + 3; yy++) (rows[yy] || []).forEach(function (r) { xs.push(r[0], r[1]); });
+    var cx = xs.length ? (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2 : 16;
+    return { svg: '<svg viewBox="' + VIEW.join(" ") + '" shape-rendering="crispEdges" aria-hidden="true">' + inner + "</svg>",
+             top: (top - VIEW[1]) / VIEW[3], cx: (cx - VIEW[0]) / VIEW[2] };
+  }
+  function podiumHTML(s, k, me) {
+    var P = s.podium, mode = P.mode, b = P.boards.filter(function (x) { return x.k === k; })[0] || P.boards[0], rows = b.rows;
+    var tabs = P.boards.length > 1 ? '<div class="fx-pdtabs" role="group" aria-label="Choose an award">' + P.boards.map(function (x) {
+      return '<button type="button" class="fx-pdtab" data-k="' + x.k + '" aria-pressed="' + (x.k === b.k) + '">' + boardName(mode, x) + "</button>"; }).join("") + "</div>" : "";
+    var top3 = rows.filter(function (r) { return r.place <= 3; }).slice(0, 3);
+    while (top3.length < 3) top3.push(null);
+    var steps = [top3[1], top3[0], top3[2]].map(function (r, i) {
+      var place = r ? Math.min(r.place, 3) : [2, 1, 3][i], f = r ? figure(r.look) : null, you = r && me && r.nick === me;
+      if (!r) return '<div class="fx-pdcol fx-pd' + [2, 1, 3][i] + ' fx-pdnone"><div class="fx-pdstep"></div></div>';
+      return '<div class="fx-pdcol fx-pd' + place + (you ? " fx-pdyou" : "") + '"><div class="fx-pdwho">' +
+        '<div class="fx-pdfig">' + f.svg + '<span class="fx-pdcrown" style="left:' + (f.cx * 100).toFixed(1) + "%;top:" + (f.top * 100).toFixed(1) + '%">' + crownSVG(place) + "</span></div>" +
+        '<span class="fx-pdname">' + esc(r.nick) + (you ? ' <b class="fx-pdme">You</b>' : "") + "</span>" +
+        '<span class="fx-pdval tabnum">' + valText(mode, b.k, r) + "</span></div>" +
+        '<div class="fx-pdstep"><b>' + place + "</b></div></div>";
+    }).join("");
+    var rest = rows.filter(function (r) { return r.place > 3 || top3.indexOf(r) < 0; }).filter(function (r) { return top3.indexOf(r) < 0; }).slice(0, 3);
+    var next = rest.length ? '<div class="fx-pdnext"><span class="fx-pdlbl">Next up</span>' + rest.map(function (r) {
+      var f = figure(r.look);
+      return '<span class="fx-pdchip' + (me && r.nick === me ? " fx-pdyou" : "") + '"><span class="fx-pdmini">' + f.svg + "</span><b>" + r.place + "</b> " + esc(r.nick) + ' <span class="fx-pdsub tabnum">' + valText(mode, b.k, r) + "</span></span>";
+    }).join("") + "</div>" : "";
+    return { tabs: tabs, tip: boardTip(mode, b), steps: steps, next: next, k: b.k };
+  }
+  function ord(n) { var t = n % 100, u = n % 10; return n + (t > 10 && t < 14 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"); }
+  function podium(root, isHost, s) {
+    if (!s || !s.podium || !s.podium.boards || !s.podium.boards.length || !s.podium.boards[0].rows.length) return false;
+    if (s.settings && (s.settings.calm || s.settings.board === false)) return false;   // no rankings in calm mode or with the leaderboard off
+    var old = root.querySelector(".fx-pdwrap"); if (old) old.remove();
+    var me = !isHost && s.me ? s.me.nick : null, look = !isHost && s.endShow === "board";
+    var wrap = document.createElement("div");
+    wrap.className = "fx-pdwrap"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", look ? "Look at the board" : "The winners");
+    var k = s.podium.boards[0].k;
+    function mineHTML() {
+      var mine = s.podium.mine; if (!mine) return "";
+      var bits = s.podium.boards.filter(function (b) { return mine[b.k]; }).map(function (b) {
+        return '<span class="fx-pdchip fx-pdmine"><span class="fx-pdlbl">' + boardName(s.podium.mode, b) + "</span><b>" + ord(mine[b.k]) + "</b></span>"; });
+      return bits.length ? '<div class="fx-pdnext"><span class="fx-pdlbl">You came</span>' + bits.join("") + "</div>" : "";
+    }
+    function paint(again) {
+      if (look) {
+        var f = figure(s.me && s.me.look);
+        wrap.innerHTML = '<div class="fx-pd fx-pdlook"><div class="fx-pdfig fx-pdbob">' + f.svg + '</div><h2 class="fx-pdh">Look at the board!</h2>' +
+          '<p class="fx-pdtip">Your teacher is showing who won.</p><button type="button" class="gbtn g-ghost fx-pdclose">See my results</button></div>';
+      } else {
+        var h = podiumHTML(s, k, me);
+        wrap.innerHTML = '<div class="fx-pd' + (again ? " fx-pdagain" : "") + '"><h2 class="fx-pdh">' + (isHost ? "Game over! Here are your winners" : "Game over!") + "</h2>" + h.tabs +
+          '<p class="fx-pdtip">' + h.tip + '</p><div class="fx-pdpod">' + h.steps + "</div>" + h.next + (isHost ? "" : mineHTML()) +
+          '<div class="fx-pdbtns"><button type="button" class="gbtn fx-pdclose">' + (isHost ? "See the full results" : "See my results") + "</button></div></div>";
+      }
+      wrap.querySelectorAll(".fx-pdtab").forEach(function (t) { t.onclick = function () { k = t.getAttribute("data-k"); paint(true); cheer(true); }; });
+      wrap.querySelector(".fx-pdclose").onclick = function () { wrap.classList.add("fx-pdshut"); };
+    }
+    function cheer(again) {
+      if (still() || look) return;
+      setTimeout(function () { if (wrap.classList.contains("fx-pdshut")) return; var g = wrap.querySelector(".fx-pd1 .fx-pdcrown"); confetti(again ? 35 : 70); if (g) sparkle(g, 10); }, again ? 1300 : 2600);
+    }
+    paint(false);
+    var open = document.createElement("button");
+    open.type = "button"; open.className = "fx-pdopen"; open.textContent = look ? "Look at the board" : "Podium";
+    open.onclick = function () { wrap.classList.remove("fx-pdshut"); if (!look) { paint(true); cheer(true); } };
+    wrap.appendChild(open);
+    root.appendChild(wrap);
+    cheer(false);
+    if (!isHost && !look && s.podium.mine && s.podium.mine.points === 1 && !still()) setTimeout(function () { stamp("Winner!", null, "mf-gold", 2000); }, 2800);
+    return true;
   }
 
   // ---- the lobby ----------------------------------------------------------------------------

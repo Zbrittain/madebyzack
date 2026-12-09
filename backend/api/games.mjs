@@ -36,6 +36,7 @@ import { fishRoute, cleanFishSettings } from "./fish.mjs";
 import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { randomName, cleanName, nameKey } from "./names.mjs";
+import { buildPodium, podiumFor, rowsFromTop } from "./podium.mjs";
 import { CREW } from "./crew.mjs";
 import * as R from "./rewards.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
@@ -110,7 +111,7 @@ export function cleanGuard(g) {
   const pen = Math.round(Number(g.pen));
   const qsecs = Math.round(Number(g.qsecs));   // seconds to answer each question at their own pace (0 = no limit)
   return { pen: pen >= 0 && pen <= 60 ? pen : 5, blur: g.blur !== false, hover: !!g.hover, copy: g.copy !== false,
-           zero: !!g.zero, qsecs: qsecs >= 5 && qsecs <= 300 ? qsecs : 0 };
+           zero: !!g.zero, qsecs: qsecs >= 5 && qsecs <= 300 ? qsecs : 0, full: !!g.full };
 }
 
 // A pupil's answer. {skip: true} means no answer: the time per question ran out, or the pupil left the game and the
@@ -153,16 +154,16 @@ export function score(meta, players) {
   for (let i = 0; i < nq; i++) perQ.push({ answered: 0, right: 0, counts: [0, 0, 0, 0] });
   let zaps = 0;
   const rows = players.map((p) => {
-    let right = 0, run = 0, z = 0;
+    let right = 0, run = 0, z = 0, n = 0;
     for (let i = 0; i <= upto && i < nq; i++) {
       const ch = p.ans ? p.ans[i] : undefined;
       if (ch === undefined) { run = 0; continue; }
-      perQ[i].answered++; perQ[i].counts[ch]++;
+      n++; perQ[i].answered++; perQ[i].counts[ch]++;
       if (ch === meta.questions[i].c) { perQ[i].right++; right++; run++; z += run % 3 === 0 ? 2 : 1; }
       else run = 0;
     }
     zaps += z;
-    return { pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold, right, zaps: z, run };
+    return { pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold, right, zaps: z, run, n };
   });
   const healed = (meta.heals || []).reduce((a, b) => a + b, 0);
   const hp = Math.max(0, (meta.bossMax || 1) - zaps + healed);
@@ -201,8 +202,10 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
       const item = { pk: "g#" + c, sk: "meta", host: uid, mode: paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
-      if (!draw && !geo) item.guard = cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
+      // Pixel Pictures and Pin Point only use the full screen rule
+      item.guard = draw || geo ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
       if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
+      if (body.endShow === "board") item.endShow = "board";   // teacher switch: pupils' screens say "look at the board" at the end
       if (draw) item.words = words;
       if (geo) item.places = places;
       if (await games.createMeta(item)) return { code: c };
@@ -295,6 +298,11 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
   // Game over: Brittcoins for signed-in players, by finishing place (see prize below and docs/brittcoins.md)
   if (path === "/game/state" && out && out.phase === "done" && !isHost) out.prize = await prize({ out, meta, code, pid, uid, keys, users, games });
+  // The podium at the end (podium.mjs), built once and kept on the game; pupils also get their own places
+  if (path === "/game/state" && out && out.phase === "done") {
+    try { out.podium = podiumFor(await podiumOf(meta, code, games), isHost ? null : pid); } catch (e) { out.podium = null; }
+    if (!isHost) out.endShow = meta.endShow || "podium";
+  }
   // Every state says whether this browser is the host, so a host page can drop a saved game that isn't its own
   if (path === "/game/state" && out) { out.amHost = isHost; out.typed = !!meta.typed; if (meta.guard && !isHost) out.guard = meta.guard; }
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
@@ -305,6 +313,21 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
                  ends: meta.pickEnds || 0, secs: meta.pickSecs || 0, unpicked: isHost ? (out.names || []).filter((n) => !n.look).length : undefined };
   }
   return out;
+}
+
+async function podiumOf(meta, code, games) {
+  if (meta.podium) return meta.podium;
+  let rows;
+  if (meta.mode === "bughunt") rows = score(meta, await games.players(code)).rows.map((r) => Object.assign({}, r, { v: r.zaps }));
+  else {
+    const host = await modeRoute({ path: "/game/state", body: {}, code, meta, pid: null, isHost: true, games });
+    rows = rowsFromTop(meta.mode, host && host.top, meta.questions && meta.questions.length);
+  }
+  const gone = new Set(meta.kicked || []);
+  const p = buildPodium(meta.mode, rows.filter((r) => !gone.has(r.pid)));
+  await games.updateMeta(code, { podium: p });
+  meta.podium = p;
+  return p;
 }
 
 // Brittcoins at the end of a game: 1st place 100 down to 10 for last, the whole winning team 100 (rewards.mjs prizeFor).
