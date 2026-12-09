@@ -876,6 +876,7 @@ def build_revise():
     body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Exams</h1></div>
 <p class="lede">Ready to print, present or do on screen. Questions are picked fresh from {n_q}, so no two papers are the same.</p>
 <div id="rv" class="rv"><p>Loading...</p></div>
+<p class="tzone t-show"><span class="tonly">{svg("key")}Teacher only</span><span>Ready-made lessons: exam questions with animations, to show the class.</span><a href="/lessons/">Lessons</a></p>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
     write("/revise/", page("Exam", body, [("Home", "/"), ("Exam", None)], nav="revise",
@@ -884,6 +885,38 @@ def build_revise():
 HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "WebSite", "name": "MadeByZack", "url": SITE + "/",
     "description": "OCR GCSE Computer Science (J277) revision and classroom quiz games."}) + "</script>")
+
+
+# Ready-made lessons (2026-12-09): teacher slides made of exam-style questions, each with a "Show it" animation
+# (any site interactive) and an OCR-style mark scheme. Slides live in content/lessons/<slug>.html (see the note
+# at the top of exam-skills.html); assets/lesson.js runs the page, the full screen Present view and the PowerPoint.
+LESSONS = [
+    {"slug": "exam-skills", "title": "Exam skills: algorithms, logic and the CPU", "icon": "target",
+     "desc": "Exam-style questions on searching, sorting, trace tables, logic gates, Boolean expressions, CPU registers and CPU performance, each with an animation and a mark scheme."},
+]
+
+
+def build_lessons():
+    cards = []
+    for ls in LESSONS:
+        text = open(os.path.join(ROOT, "content", "lessons", ls["slug"] + ".html"), encoding="utf-8").read()
+        text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+        text = re.sub(r'(<section class="ls-s ls-part"[^>]*data-icon="([a-z]+)"[^>]*>\s*<h2)>', lambda m: m.group(1).replace(f' data-icon="{m.group(2)}"', "") + f' class="hi">{badge(m.group(2))}', text)
+        n_q = text.count('class="ls-s ls-q"')
+        marks = sum(int(m) for m in re.findall(r'<span class="ls-mk">\[(\d+)\]</span>', text))
+        body = f'''<div class="h1i">{badge(ls["icon"], "lg")}<h1>{e(ls["title"])}</h1></div>
+<p class="lede">{n_q} exam-style questions, {marks} marks. Answer, watch it happen, then mark it.</p>
+<p class="tzone ls-bar"><span class="tonly">{svg("key")}Teacher only</span><span>Show it full screen, one question at a time.</span></p>
+<div class="ls" id="ls" data-title="{e(ls["title"])}">
+{text}
+</div>
+<script src="/assets/lesson.js?v={BUILD}" defer></script>'''
+        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Lessons", "/lessons/"), (ls["title"], None)], nav="revise", desc=ls["desc"]))
+        cards.append(f'<a class="ls-card" href="/lessons/{ls["slug"]}/">{badge(ls["icon"])}<span><b>{e(ls["title"])}</b><span>{n_q} questions, {marks} marks</span></span></a>')
+    body = f'''<div class="h1i">{badge("book", "lg")}<h1>Lessons</h1></div>
+<p class="lede">Ready-made lessons of exam-style questions. Teachers can show them full screen or download them as PowerPoint.</p>
+<div class="ls-cards">{"".join(cards)}</div>'''
+    write("/lessons/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="revise", desc="Ready-made GCSE Computer Science lessons of exam-style questions with animations and mark schemes."))
 
 
 def build_home():
@@ -1672,6 +1705,7 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_revise()
+    build_lessons()
     build_reports()
     build_coins()
     build_course()

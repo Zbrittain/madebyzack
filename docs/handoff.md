@@ -236,6 +236,10 @@ PR #84: `.stepcount` ("Step X of Y") gets dots via window.mbzStepMeter; code in 
 - Older: ?teachernotes=on highlight tool opens issues in private repo Zbrittain/madebyzack-notes (PR #52).
 - PR #122: gold Report button (teachers only, assets/reports.js), /reports/ list, API backend/api/reports.mjs (stored in madebyzack-games pk "reports"). Claude can't read them directly: Zack presses "Copy this list for Claude" on /reports/ and pastes it.
 
+## Lessons (/lessons/)
+
+- 2026-12-09: ready-made teacher lessons of exam-style questions. Slides in content/lessons/<slug>.html (list in LESSONS in build.py), run by assets/lesson.js. Each question: OCR style parts with [n] marks and answer lines, Show it (a live site interactive, e.g. data-algo, data-logic, data-cpu, trace stepper), Mark scheme (OCR table). Teachers get Present (moves each slide into full screen so animations work; keys S, M, arrows) and Download PowerPoint (worked steps from .ls-bd). Gold teacher-only link on the Exam page. First lesson: Exam skills (searches, sorts, trace table, logic, registers, CPU performance).
+
 ## Interactives (assets/site.js)
 
 `data-stepper`, `data-explore`, `data-sort`, `.reveal`, `data-speed`, `data-topo`, `data-cpu`, `data-units`, `data-fsize`, `data-pixels`, `data-sound`, `data-lossy`, `data-crack`, `data-sqli`, `data-caesar`, `data-trace` (via tracer.py), `data-logic`, `data-ttfill`, `data-algo`, `data-race`, `data-flow`, `data-bug`, `data-ops`, `data-cond`, `data-cast`, `data-str`, `data-arr`, `data-sql`, `data-dice`, `data-order`, `data-xlate`, `data-justify`, `data-storlab`, `data-vmem`, `data-badd`, `data-chars`, `data-numq="bin|hex"` (2026-12-07, endless binary/hex conversion practice with Show me how and streak, on 1.2.4), `data-access`, `data-hear` (2026-12-06: play music at different bit depths/sample rates; plays a 40 s clip of Monkeys Spinning Monkeys (Kevin MacLeod, CC BY 4.0, credited) from assets/audio via data-src, "Play your own song" stays on the device; Crab Rave not hosted, copyright). Example page: content/subtopics/1.3.1.html.
