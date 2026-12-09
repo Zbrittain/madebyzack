@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
-const { START_ENERGY, ZONES, FISH, UNLOCKS, NICE, gear, roll } = await import("./fish.mjs");
+const { START_ENERGY, ZONES, FISH, UNLOCKS, NICE, EVENT_MS, gear, roll, bite, planSea } = await import("./fish.mjs");
+const realRandom = Math.random;
 
 let now = 1_000_000_000_000; Date.now = () => now;
 const keys = api.deriveKeys("test-secret");
@@ -52,7 +53,9 @@ r = await answer("S0", false); assert.equal(r.got, 0);
 
 // Casting: the server picks the fish, uses energy, and won't cast twice for one press or in a locked zone
 assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 1 })).error, "locked");
+Math.random = () => 0.5;   // a fish, not a bottle
 r = await call("S0", "/game/cast", { code, n: 0, zone: 0, x: 300 });
+Math.random = realRandom;
 assert.equal(r.ok, true); assert.ok(FISH[r.f]); assert.equal(r.energy, START_ENERGY + 30 - ZONES[0].cost); assert.equal(r.casts, 1);
 assert.equal((await call("S0", "/game/cast", { code, n: 0, zone: 0 })).error, "already_cast");
 let casts = 1, energy = r.energy;
@@ -73,6 +76,52 @@ assert.equal(h.top.length, 2); assert.ok(h.top[0].sold >= h.top[1].sold); assert
 // Other pupils never see the answer
 const s1 = await call("S1", "/game/state", { code });
 assert.equal(s1.q.c, undefined);
+
+// Sea events: only the teacher can start them
+assert.equal((await call("S1", "/game/sea", { code, k: "shark" })).error, "host_only");
+assert.equal((await call("T", "/game/sea", { code, k: "storm" })).error, "bad_event");
+// A message in a bottle gives energy instead of a fish
+Math.random = () => 0.01;
+r = await call("S1", "/game/cast", { code, n: 0, zone: 0, x: 400 });
+Math.random = realRandom;
+assert.equal(r.bottle, true); assert.equal(r.got, 15); assert.equal(r.energy, START_ENERGY - ZONES[0].cost + 15);
+// Fish frenzy: casts cost half
+assert.equal((await call("T", "/game/sea", { code, k: "frenzy" })).ok, true);
+assert.equal((await call("S1", "/game/state", { code })).sea[0].k, "frenzy");
+Math.random = () => 0.5;
+r = await call("S1", "/game/cast", { code, n: 1, zone: 0, x: 400 });
+assert.equal(r.cost, ZONES[0].cost / 2); assert.equal(r.energy, START_ENERGY - ZONES[0].cost + 15 - ZONES[0].cost / 2);
+let n1 = 2; energy = r.energy;
+while (energy >= ZONES[0].cost / 2) { r = await call("S1", "/game/cast", { code, n: n1++, zone: 0 }); energy = r.energy; }
+Math.random = realRandom;
+now += EVENT_MS;
+// Shark attack: takes some of the bag (the same answer on every screen), never data already sold
+let before = await call("S1", "/game/state", { code });
+const bagBefore = before.me.bag, soldS1 = before.me.sold;
+assert.ok(bagBefore > 0, "S1 has fish in the bag");
+assert.equal((await call("T", "/game/sea", { code, k: "shark" })).ok, true);
+assert.equal((await call("T", "/game/sea", { code, k: "shark" })).busy, true, "one shark at a time");
+const sharkAt = now;
+let after = await call("S1", "/game/state", { code });
+const again = await call("S1", "/game/state", { code });
+assert.equal(after.me.bag, again.me.bag, "the same bite every time");
+assert.equal(after.me.sold, soldS1, "sold data is safe");
+assert.ok(after.me.bag <= bagBefore && after.me.bag >= bagBefore * 0.4 - 1, "loses at most 60%");
+if (after.me.bag < bagBefore) { assert.equal(after.me.bite.at, sharkAt); assert.equal(after.me.lost, bagBefore - after.me.bag); }
+assert.equal(after.sea.some((e) => e.k === "shark"), true);
+// ... and it sticks once they sell
+r = await call("S1", "/game/sell", { code, x: 20 });
+assert.equal(r.sold, after.me.bag);
+after = await call("S1", "/game/state", { code });
+assert.equal(after.me.sold, soldS1 + r.sold);
+// About 7 in 10 boats get bitten, losing 30-60%
+let bit = 0;
+for (let i = 0; i < 2000; i++) { const l = bite("p" + i, 12345, 1000); if (l) { bit++; assert.ok(l >= 300 && l <= 600); } }
+assert.ok(bit > 1250 && bit < 1550, "about 70% bitten: " + bit);
+assert.equal(bite("p1", 1, 0), 0, "an empty bag loses nothing");
+// Sea surprises: planned through the game, not too near the end
+const plan = planSea(0, 8 * 60000);
+assert.ok(plan.length >= 3 && plan.length <= 8 && plan.every((e) => e.at >= 50000 && e.at < 8 * 60000 - 20000));
 
 now += 5 * 60000 + 8000;   // + the 4 s countdown
 assert.equal((await call("S1", "/game/cast", { code, n: 0, zone: 0 })).error, "too_late");

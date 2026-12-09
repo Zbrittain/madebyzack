@@ -14,12 +14,22 @@
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
 //   /game/cast {code, n, zone, x}       n = how many casts this player has made (stops a double cast)
 //   /game/sell {code, x}                sell everything in the bag (at the dock)
+//   /game/sea {code, k}                 host: a sea event now (k = shark, frenzy or lucky)
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
+//
+// Sea events (Zack, 2026-12-09): a SHARK ATTACK bites boats with fish in their bag (about 7 in 10
+// boats, each loses 30-60% of what's in the bag; data already sold is always safe). A FISH FRENZY
+// halves the cost of casting, and a LUCKY TIDE makes rare fish bite more, both for EVENT_MS. The
+// teacher has a button for each; the "Sea surprises" setting also plans random ones every minute or
+// two (meta.sea, made at Start). Bites are worked out from the player and the shark's time, so every
+// screen gets the same answer without saving anything extra. Now and then a cast brings up a message
+// in a bottle instead of a fish: free energy.
 import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
 
 export const START_ENERGY = 20;
+export const EVENT_MS = 25000, BOTTLE_CHANCE = 0.04, SEA_KINDS = ["shark", "frenzy", "lucky"];
 const KB = 1, MB = 1e3, GB = 1e6, TB = 1e9, PB = 1e12;
 // Zones, nearest the dock first. cost = energy per cast; need = total sold to unlock
 export const ZONES = [
@@ -63,7 +73,7 @@ const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 10
 
 export function cleanFishSettings(s) {
   s = s || {};
-  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy), theme: "fish", calm: false, timer: 0 };
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy), surprises: !!s.surprises, theme: "fish", calm: false, timer: 0 };
 }
 
 // What a player has unlocked, from how much they've sold
@@ -84,8 +94,26 @@ export function roll(zone, rod, rand = Math.random) {
   return { f: id, size: sizes[Math.min(sizes.length - 1, Math.floor(Math.pow(rand(), 1.6 - 0.2 * rod) * sizes.length))] };
 }
 
+// Sea events going on at time t
+const going = (meta, k, t) => (meta.sea || []).some((e) => e.k === k && e.at <= t && t < e.at + EVENT_MS);
+export const castCost = (meta, zone, t) => going(meta, "frenzy", t) ? Math.ceil(ZONES[zone].cost / 2) : ZONES[zone].cost;
+function hashOf(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+// Does this shark bite this player, and how much of the bag does it take (0 = swam past)
+export function bite(pid, at, bag) {
+  const h = hashOf(pid + "@" + at);
+  if (!bag || h % 100 >= 70) return 0;
+  return Math.floor(bag * (30 + (Math.floor(h / 100) % 31)) / 100);
+}
+// The random events for a game with "Sea surprises" on: the first about a minute in, then every 60-110 s
+export function planSea(startAt, endsAt, rand = Math.random) {
+  const out = [];
+  for (let t = startAt + 50000 + rand() * 30000; t < endsAt - 20000; t += 60000 + rand() * 50000)
+    out.push({ k: SEA_KINDS[Math.floor(rand() * SEA_KINDS.length)], at: Math.round(t), by: "sea" });
+  return out;
+}
+
 // Replays one player's answers: how much energy they've earned. Their catch is in p.pos.
-export function play(meta, p) {
+export function play(meta, p, t = Date.now()) {
   const st = { right: 0, answered: 0, wrong: [], got: [] };
   const ev = p.ans || {}, n = Object.keys(ev).length;
   for (let i = 0; i < n; i++) {
@@ -96,14 +124,23 @@ export function play(meta, p) {
   }
   st.n = n;
   const pos = p.pos || {};
-  st.earned = START_ENERGY + st.right * meta.settings.energy;
+  st.earned = START_ENERGY + st.right * meta.settings.energy + (pos.bonus || 0);
   st.used = pos.used || 0; st.casts = pos.casts || 0; st.bag = pos.bag || 0; st.sold = pos.sold || 0;
   st.book = pos.book || {}; st.x = pos.x == null ? 60 : pos.x; st.last = pos.last || null; st.brag = pos.brag || null; st.caught = pos.caught || 0;
+  st.bonus = pos.bonus || 0; st.sharkAt = pos.sharkAt || 0; st.bite = pos.bite || null; st.lost = pos.lost || 0;
+  // Sharks since this player's last save, in time order
+  const pid = String(p.sk || "").slice(2);
+  (meta.sea || []).filter((e) => e.k === "shark" && e.at > st.sharkAt && e.at <= t).sort((a, b) => a.at - b.at).forEach((e) => {
+    const lost = bite(pid, e.at, st.bag);
+    st.sharkAt = e.at;
+    if (lost) { st.bag -= lost; st.lost += lost; st.bite = { at: e.at, lost }; }
+  });
   st.energy = Math.max(0, st.earned - st.used);
   st.gear = gear(st.sold);
   return st;
 }
-const save = (st) => ({ used: st.used, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, last: st.last, brag: st.brag, caught: st.caught });
+const save = (st) => ({ used: st.used, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, last: st.last, brag: st.brag, caught: st.caught,
+                        bonus: st.bonus, sharkAt: st.sharkAt, bite: st.bite, lost: st.lost });
 const cleanX = (x) => { x = Math.round(Number(x)); return Number.isFinite(x) ? Math.max(0, Math.min(3000, x)) : null; };
 
 export async function fishRoute({ path, body, code, meta, pid, isHost, games, fail, now = Date.now }) {
@@ -120,7 +157,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     if (!live()) fail(409, "too_late");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
-    const st = play(meta, p), n = Number(body.n);
+    const st = play(meta, p, now()), n = Number(body.n);
     if (n !== st.n) fail(409, "already_answered");
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
     const ch = choiceOf(body, q, fail);
@@ -132,7 +169,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     if (!live()) fail(409, "too_late");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
-    const st = play(meta, p), x = cleanX(body.x);
+    const t = now(), st = play(meta, p, t), x = cleanX(body.x);
     if (x != null) st.x = x;
     if (path === "/game/sell") {
       const sold = st.bag, before = st.sold;
@@ -144,9 +181,19 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     const zone = Number(body.zone);
     if (!ZONES[zone]) fail(400, "bad_zone");
     if (zone > st.gear.zone) fail(409, "locked");
-    if (st.energy < ZONES[zone].cost) fail(409, "no_energy");
-    const fish = roll(zone, st.gear.rod), f = FISH[fish.f], before = st.sold;
-    st.used += ZONES[zone].cost; st.casts++; st.caught++;
+    const cost = castCost(meta, zone, t);
+    if (st.energy < cost) fail(409, "no_energy");
+    st.used += cost; st.casts++;
+    // A message in a bottle: free energy instead of a fish
+    if (Math.random() < BOTTLE_CHANCE) {
+      const got = Math.max(5, Math.round(meta.settings.energy / 2));
+      st.bonus += got; st.last = { bottle: got };
+      await games.setPos(code, pid, save(st));
+      return { ok: true, bottle: true, got, bag: st.bag, sold: st.sold, energy: st.energy - cost + got, used: st.used, casts: st.casts, cost };
+    }
+    // A lucky tide makes rare fish bite as if the rod were better
+    const fish = roll(zone, st.gear.rod + (going(meta, "lucky", t) ? 1.5 : 0)), f = FISH[fish.f], before = st.sold;
+    st.caught++;
     st.book[fish.f] = Math.max(st.book[fish.f] || 0, fish.size);
     // The orca is too big for any bag, so it's sold on the spot. Anything else has to fit in the space left.
     let kept = "bag";
@@ -156,7 +203,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     if (f[2] >= 3 && kept !== "too_big" && kept !== "bag_full") st.brag = { f: fish.f, size: fish.size, at: now() };
     st.last = { f: fish.f, size: fish.size, kept };
     await games.setPos(code, pid, save(st));
-    return { ok: true, f: fish.f, name: f[1], tier: f[2], size: fish.size, kept, bag: st.bag, sold: st.sold, energy: st.energy - ZONES[zone].cost, used: st.used, casts: st.casts,
+    return { ok: true, f: fish.f, name: f[1], tier: f[2], size: fish.size, kept, bag: st.bag, sold: st.sold, energy: st.energy - cost, used: st.used, casts: st.casts, cost,
              unlocked: newUnlocks(before, st.sold) };
   }
   if (!isHost) fail(403, "host_only");
@@ -165,8 +212,19 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
       const players = await games.players(code);
       if (!players.length) fail(409, "no_players");
       const t = now();
-      await games.updateMeta(code, { phase: "live", startAt: t + GO_MS, endsAt: t + GO_MS + meta.settings.minutes * 60000 }, "lobby", -1);
+      const startAt = t + GO_MS, endsAt = startAt + meta.settings.minutes * 60000;
+      await games.updateMeta(code, { phase: "live", startAt, endsAt, sea: meta.settings.surprises ? planSea(startAt, endsAt) : [] }, "lobby", -1);
     } else if (meta.phase === "live") await games.updateMeta(code, { phase: "done" }, "live", meta.qi);
+    return { ok: true };
+  }
+  if (path === "/game/sea") {
+    if (meta.phase !== "live") fail(409, "too_late");
+    const k = String(body.k || "");
+    if (!SEA_KINDS.includes(k)) fail(400, "bad_event");
+    const t = now(), sea = meta.sea || [];
+    // One of each kind at a time (a shark every 8 seconds at most)
+    if (sea.some((e) => e.k === k && e.at <= t && t - e.at < (k === "shark" ? 8000 : EVENT_MS))) return { ok: true, busy: true };
+    await games.updateMeta(code, { sea: [...sea, { k, at: t, by: "teacher" }].slice(-60) });
     return { ok: true };
   }
   if (path === "/game/kick") {
@@ -185,17 +243,17 @@ function newUnlocks(before, sold) {
 
 export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   const nq = meta.questions.length;
-  const rows = players.map((p) => ({ p, st: play(meta, p) }));
+  const rows = players.map((p) => ({ p, st: play(meta, p, t) }));
   const mine = rows.find((r) => r.p.sk === "p#" + pid);
   const out = { code: meta.pk.slice(2), mode: "fish", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: t, boss: { max: 0, hp: 0, zaps: 0 } };
   const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, sold: r.st.sold, caught: r.st.caught,
-                        kinds: Object.keys(r.st.book).length, right: r.st.right, n: r.st.answered, ...(isHost ? { energy: r.st.energy } : {}) });
+                        kinds: Object.keys(r.st.book).length, right: r.st.right, n: r.st.answered, ...(isHost ? { energy: r.st.energy, bag: r.st.bag, lost: r.st.lost } : {}) });
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined }));
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               earned: st.earned, used: st.used, energy: st.energy, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, gear: st.gear, caught: st.caught };
+               earned: st.earned, used: st.used, energy: st.energy, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, gear: st.gear, caught: st.caught, bite: st.bite, lost: st.lost };
     out.n = st.n;
   }
   // The lists of fish, zones and unlocks, so the browser draws them the same way the server rolls them
@@ -203,6 +261,8 @@ export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   const ranked = rows.slice().sort((a, b) => b.st.sold - a.st.sold).map(pub);
   if (meta.phase === "live") {
     out.endsAt = meta.endsAt; out.startAt = meta.startAt;
+    // What's happening on the sea now: a frenzy or lucky tide (with when it ends), or a shark in the last 5 seconds
+    out.sea = (meta.sea || []).filter((e) => e.at <= t && t < e.at + (e.k === "shark" ? 5000 : EVENT_MS)).map((e) => ({ k: e.k, at: e.at, until: e.at + (e.k === "shark" ? 5000 : EVENT_MS), by: e.by }));
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     out.total = rows.reduce((a, r) => a + r.st.sold, 0);
