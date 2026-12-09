@@ -187,7 +187,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 
 ## Login
 
-- 2026-12-07 (Zack): top bar button next to the gear is "Teacher login" (/account/?teacher) while student sign-in is off; a signed-in teacher still gets their face there. Colours (Auto/Light/Dark) removed from Settings: colours now always follow the device (old saved theme ignored).
+- 2026-12-07 (Zack): top bar button next to the gear is "Teacher login" (/account/?teacher) while student sign-in is off; a signed-in teacher still gets their face there. Colours (Auto/Light/Dark) removed from Settings: colours now always follow the device (old saved theme ignored). 2026-12-09: Colours (Auto/Light/Dark) back in the settings gear at Zack's request, saved as "look" in mbz-settings (HEAD_JS + site.js apply()).
 - 2026-12-07 (Zack): top bar no longer shows the character face or Brittcoins (avatar.js paint), just the person icon with the green signed-in dot, linking to /account/.
 - /account/ + assets/account.js: Google OIDC, scope "openid" only for students. Lambda backend/api/index.mjs (London eu-west-2), DynamoDB madebyzack-users stores HMAC uid, nick, optional role, TTL. Secret in SSM /madebyzack/secret: never change it.
 - Teachers: /account/?teacher asks for email, checked against TEACHER_EMAILS variable (never stored). After editing the variable, re-run "Deploy sign-in API".
