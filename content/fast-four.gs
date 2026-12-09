@@ -12,6 +12,7 @@ var SITE_ = 'https://madebyzack.co.uk';
 var MAIN_ = 'Fast Four', HELP_ = 'How to use', TOPICS_ = 'Topics', USED_ = 'Used', FOLDER_ = 'Fast Four quizzes';
 // The website fills this in when you press Copy the code (null here = fetch it from the website)
 var TOPIC_LIST_ = null;
+var BUTTONS_ = null;   // the button pictures (the website fills these in too)
 var TITLE_ROW_ = 6, HEAD_ROW_ = 7, FIRST_ = 8, LAST_ = 30;   // the quiz table: title, headings, questions
 var HEADS_ = ['Question', 'Right answer', 'Wrong answer', 'Wrong answer', 'Wrong answer', 'Why (pupils see this after)'];
 var PURPLE_ = '#6d3bc7', SOFT_ = '#f1ecfb', GREEN_ = '#e3f4ea', RED_ = '#fbeaea', GOLD_ = '#fdf3d7';
@@ -62,11 +63,16 @@ function setUp() {
   }
 
   // buttons (pictures with a script attached)
+  // buttons: pictures with a script attached. Built into this code, so they never depend on the website.
   [['ff-get', 4, 'getQuestions'], ['ff-make', 6, 'makeQuiz']].forEach(function (b) {
     var srcs = [SITE_ + '/assets/images/', 'https://raw.githubusercontent.com/Zbrittain/madebyzack/main/assets/images/'];
+    if (BUTTONS_ && BUTTONS_[b[0]]) srcs.unshift(Utilities.newBlob(Utilities.base64Decode(BUTTONS_[b[0]]), 'image/png', b[0] + '.png'));
     for (var i = 0; i < srcs.length; i++) {
-      try { sh.insertImage(srcs[i] + b[0] + '.png', b[1], 4, 6, 8).setWidth(230).setHeight(46).assignScript(b[2]); return; }
-      catch (e) { console.log('Button not added from ' + srcs[i] + ': ' + e); }
+      try {
+        var src = typeof srcs[i] === 'string' ? srcs[i] + b[0] + '.png' : srcs[i];
+        sh.insertImage(src, b[1], 4, 6, 8).setWidth(230).setHeight(46).assignScript(b[2]);
+        return;
+      } catch (e) { console.log('Button not added (' + i + '): ' + e); }
     }
   });
   sh.getRange('D5:F5').merge().setValue('Buttons not working? Use the Fast Four menu at the top.').setFontSize(9).setFontColor('#888888').setHorizontalAlignment('center');
