@@ -102,8 +102,8 @@
       '<ol class="ff-how"><li>In your <b>school</b> Google account, make a new blank Google Sheet. Call it <b>Fast Four</b>.</li>' +
       "<li>In the sheet, click <b>Extensions</b>, then <b>Apps Script</b>. A code page opens.</li>" +
       '<li>Delete the few lines already there. Press this button, then paste into the code page:<br><button type="button" class="ff-btn" data-act="code">' + I.code + 'Copy the code</button><span class="ff-msg" id="ff-cmsg" role="status"></span></li>' +
-      "<li>Click the <b>Save</b> icon (the disk), then close the code page.</li>" +
-      "<li>Reload the sheet. A <b>Fast Four</b> menu appears at the top, after Help.</li>" +
+      "<li>Click the <b>Save</b> icon (the disk). You don't need to press Run. Close the code page.</li>" +
+      "<li>Go back to your sheet and reload it (<kbd>F5</kbd>). Wait a few seconds: a <b>Fast Four</b> menu appears at the top, after Help. The sheet stays empty until you paste questions in.</li>" +
       "<li>The first time you click <b>Fast Four</b>, then <b>Make quiz</b>, Google asks for permission. Choose your account. If it says <b>Google hasn't verified this app</b>, click <b>Advanced</b>, then <b>Go to</b> the project, then <b>Allow</b>. This is normal for your own script. Then click Make quiz again.</li></ol>" +
       '<p class="ff-tip">If Extensions has no Apps Script, your school has switched it off. Ask IT to allow Google Apps Script for staff.</p>' +
       '<p class="ff-tip">You can type your own questions in the sheet too: title in A1, then one question per row: question, right answer, up to 3 wrong answers, why.</p></details>';
