@@ -1056,7 +1056,7 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .game .g-you .g-fsme:hover,.game .g-you .g-fsme:focus-visible{background:var(--g-bg)}
 .game .g-steps .g-qr{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
 .game .g-steps .g-qr svg{width:clamp(64px,13vh,120px);height:auto;background:#fff;padding:4px;border-radius:8px}
-.game:has(#fs) .g-you .g-fsme{display:none}   /* the game has its own Full screen button */
+.game:has(#fs, #c-fs, #pp-fs, #dfs) .g-you .g-fsme{display:none}   /* the game already shows its own Full screen button */
 .game .opt>.g-chip{flex:none;white-space:nowrap}   /* On / Off never wraps onto two lines */
 /* Data Fishing teacher board (2026-12-09): every player as cards across the bottom, and shark fins for a shark attack */
 .game .f-pstrip{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;max-height:300px;overflow:auto}
@@ -1209,3 +1209,4 @@ html[data-motion="reduce"] .game .gc-st:not(.gc-s0){position:static;opacity:1;fo
 html[data-motion="reduce"] .game .gc-s0,html[data-motion="reduce"] .game .gc-dots{display:none}
 @media (prefers-reduced-motion:reduce){.game .g-pick .g-tart{height:auto}.game .g-pick .g-tart>.gc-how{position:static;height:auto!important;padding:6px 10px;display:flex;flex-direction:column;gap:3px}
   .game .gc-st:not(.gc-s0){position:static;opacity:1;font-size:.85rem}.game .gc-s0,.game .gc-dots{display:none}}
+.game:has(#pr-full) #fs{display:none}   /* Paint Rush board has its own Full screen (board layout) */
