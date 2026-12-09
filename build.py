@@ -919,7 +919,8 @@ def build_my_day():
     Mockups: project files screenshots/timetable/. assets/myday.js"""
     ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye"]}).replace("</", "<\\/")
     body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("calendar", "lg")}<div><h1>My timetable</h1><p>This page is private.</p></div></div>
-<p class="lede">It only shows for the site owner, signed in as a teacher. <a href="/account/?teacher">Sign in as a teacher</a>.</p></div>
+<p class="lede">It only shows for the site owner, signed in as a teacher. <a href="/account/?teacher">Sign in as a teacher</a>.
+If this is your page and you were already signed in, sign out and sign in again once.</p></div>
 <div class="md-in"><div id="md"><p>Loading your timetable...</p></div></div>
 <script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'''
     write("/my-day/", page("My timetable", body, (), nav="teach", index=False, main_cls="tcwide mdmain",
