@@ -339,6 +339,24 @@
   if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
   window.addEventListener("resize", fit);
   document.addEventListener("fullscreenchange", fit);
+  // The "i" pop-ups on the setup screens: one at a time, under the button, kept inside the window (no scroll bars)
+  var tipEl = null;
+  function closeTip() { if (tipEl) { tipEl.remove(); tipEl = null; } }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".g-info");
+    if (!b) { if (tipEl && !(ev.target.closest && ev.target.closest(".g-tip"))) closeTip(); return; }
+    ev.preventDefault(); ev.stopPropagation();
+    var same = tipEl && tipEl._for === b; closeTip(); if (same) return;
+    tipEl = document.createElement("div"); tipEl.className = "g-tip"; tipEl.setAttribute("role", "tooltip"); tipEl._for = b;
+    tipEl.textContent = b.getAttribute("data-tip");
+    document.body.appendChild(tipEl);
+    var r = b.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var x = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    var y = r.bottom + 8 + h > window.innerHeight - 8 ? Math.max(8, r.top - h - 8) : r.bottom + 8;
+    tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
+  }, true);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeTip(); });
+  window.addEventListener("scroll", closeTip, true);
   // Pupils' own Full screen button (in the You bar), so they can focus on the game
   document.addEventListener("click", function (ev) {
     if (!ev.target.closest || !ev.target.closest(".g-fsme")) return;
@@ -619,7 +637,7 @@
         G.card = document.createElement("div");
         G.card.className = "g-pause"; G.card.setAttribute("role", "status");
         G.card.innerHTML = '<p class="g-pause-t">Paused for a moment</p><p class="g-pause-n tabnum"></p>' +
-          '<p>You left the game or right-clicked, so answering is paused. Stay on this page to keep going.</p><p class="g-pause-z" hidden><b>Your next answer scores 0 points.</b></p>';
+          '<p>You left the game or right-clicked, so answering is paused. Stay on this page to keep going.</p><p class="g-pause-z" hidden><b>Your next answer scores 0 points.</b></p><p class="g-pause-k" hidden></p>';
       }
       G.card.querySelector(".g-pause-z").hidden = !G.zeroNote;
       var holder = document.fullscreenElement || document.body;
@@ -641,7 +659,21 @@
     function penalty() {
       if (!G.g) return;
       if (G.g.zero) { SKIP.zero = true; G.zeroNote = true; }
-      if (G.g.pen > 0 || G.g.zero) lockUntil(Date.now() + Math.max(G.g.pen, G.g.zero ? 3 : 0) * 1000);
+      if (G.g.pen > 0 || G.g.zero || G.g.kick) lockUntil(Date.now() + Math.max(G.g.pen, G.g.zero || G.g.kick ? 3 : 0) * 1000);
+      if (G.g.kick) strike();
+    }
+    // Remove after leaving N times (teacher switch guard.kick): one strike per time away (switching tab fires blur
+    // and visibilitychange together, so strikes less than 2 seconds apart count once). The server takes them out.
+    function strike() {
+      var now = Date.now(), code = poll.code || myCode;
+      if (!code || now - (G.lastStrike || 0) < 2000) return;
+      G.lastStrike = now;
+      call("/game/strike", { code: code }).then(function (r) {
+        if (!r || !r.ok) return;
+        if (r.out) { unlock(); stopPolling(); var yb = root.querySelector(".g-you"); if (yb) yb.remove(); put("mbz-game", null); guardSet({}); joinScreen("You left the game " + r.max + " times, so you are out of this game."); return; }
+        var w = G.card && G.card.querySelector(".g-pause-k");
+        if (w) { w.hidden = false; w.textContent = "You have left the game " + r.strikes + " of " + r.max + " times. At " + r.max + " you are out of the game."; }
+      });
     }
     window.addEventListener("blur", penalty);
     document.addEventListener("visibilitychange", function () { if (document.hidden) penalty(); });
@@ -932,68 +964,69 @@
       if (C) C.wire(root);
       root.querySelectorAll("[data-game]").forEach(function (b) { b.onclick = function () { setup.game = b.getAttribute("data-game"); put("mbz-host-setup", setup); setupScreen(); }; });
     }
+    // Every game's setup has the same sections after its own "Game" cards (Zack, 2026-12-09: clear sections, an "i"
+    // beside each switch for its explanation): Joining and the end, Stop looking up answers, Penalties for leaving.
+    function sec(t) { return '<h3 class="g-sec">' + t + "</h3>"; }
+    function info(t) { return '<button type="button" class="g-info" data-tip="' + esc(t) + '" aria-label="What does this do?">i</button>'; }
+    function lbl(t, tip) { return '<p class="g-lbl">' + t + (tip ? info(tip) : "") + "</p>"; }
+    function segOf(k, v, opts) {
+      return '<div class="g-seg">' + opts.map(function (o) {
+        return '<button type="button" class="g-chip" data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
+    }
+    function tog(k, title, tip, on) {
+      on = on == null ? !!setup[k] : on;
+      return '<div class="opt"><span><b>' + title + "</b>" + info(tip) + "</span>" +
+        '<button type="button" class="g-chip" data-tog="' + k + '" aria-pressed="' + on + '">' + (on ? "On" : "Off") + "</button></div>";
+    }
     // Pupils pick a character in the lobby (one of each). The pick timer starts when the first pupil joins;
     // when it runs out, anyone who hasn't picked gets one and the game starts by itself.
     function pickOpt() {
       var v = setup.pickSecs == null ? 60 : +setup.pickSecs;
-      return '<div class="gcard"><p class="g-lbl">Time to pick a character</p><div class="g-seg">' + [[0, "No timer"], [30, "30s"], [60, "1 min"], [90, "90s"], [120, "2 min"], [180, "3 min"]].map(function (o) {
-        return '<button type="button" class="g-chip" data-set="pickSecs" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
-        '<p class="gm g-small" style="margin-top:8px">' + (v ? "Starts when the first pupil joins. When it runs out, anyone who hasn't picked gets a character and the game starts by itself. You can add time in the lobby."
-          : "Pupils pick a character while they wait, and you start the game when you're ready.") + "</p></div>" + namesOpt() + endOpt() + guardOpt();
+      return sec("Joining and the end") +
+        '<div class="gcard">' + lbl("Time to pick a character", "Starts when the first pupil joins. When it runs out, anyone who hasn't picked gets a character and the game starts by itself. You can add time in the lobby. With No timer, you start the game when you're ready.") +
+        segOf("pickSecs", v, [[0, "No timer"], [30, "30s"], [60, "1 min"], [90, "90s"], [120, "2 min"], [180, "3 min"]]) + "</div>" +
+        namesOpt() + endOpt() + guardOpt();
     }
-    // Stop looking up answers (every quiz game, Zack 2026-12-09): pupils use Google AI Overview and Lens on the questions.
+    // Stop looking up answers (every game, Zack 2026-12-09): pupils use Google AI Overview and Lens on the questions.
     // Only on pupils' screens, never the board. The server keeps these as meta.guard (games.mjs cleanGuard).
+    // Pixel Pictures and Pin Point have no quiz questions, so they get full screen and Remove only.
     function guardOpt() {
-      var pen = setup.guardPen == null ? 5 : +setup.guardPen, tog = function (k, title, tip) {
-        var on = k === "guardFull" ? setup[k] !== false : !!setup[k];
-        return '<div class="opt"><span><b>' + title + '</b><br><span class="gm g-small">' + tip + '</span></span>' +
-          '<button type="button" class="g-chip" data-tog="' + k + '" aria-pressed="' + on + '">' + (on ? "On" : "Off") + "</button></div>"; };
-      // Full screen only (Zack, 2026-12-09): the game is blurred until the pupil goes full screen. Leaving full screen
-      // counts as leaving the game, so it gets the same wait and 0 points rules as switching tab.
-      var full = tog("guardFull", "Pupils must play in full screen", "The game stays blurred until a pupil goes full screen. Leaving full screen counts as leaving the game.");
-      if (setup.game === "draw" || setup.game === "geo") return '<div class="gcard"><p class="g-lbl">Stop looking up answers</p>' + full + "</div>";
-      return '<div class="gcard"><p class="g-lbl">Stop looking up answers</p>' + full +
-        '<p class="gm g-small" style="margin:0 0 6px"><b>Wait time for leaving the game or right-clicking</b></p><div class="g-seg">' +
-        [[0, "None"], [3, "3s"], [5, "5s"], [10, "10s"]].map(function (o) {
-          return '<button type="button" class="g-chip" data-set="guardPen" data-v="' + o[0] + '" aria-pressed="' + (pen === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
-        '<label class="g-mins">or type seconds <input type="number" id="gpen" min="0" max="60" step="1" inputmode="numeric" value="' + pen + '"></label>' +
-        '<p class="gm g-small" style="margin-top:8px">' + (pen ? "If a pupil switches tab, opens another app or right-clicks, they can't answer for " + pen + " seconds. They see a calm countdown."
-          : "Nothing happens when a pupil leaves the game.") + "</p>" +
+      var noq = setup.game === "draw" || setup.game === "geo";
+      var pen = setup.guardPen == null ? 5 : +setup.guardPen, kick = +setup.guardKick || 0;
+      var full = tog("guardFull", "Pupils must play in full screen", "The game stays blurred until a pupil goes full screen. Leaving full screen counts as leaving the game.", setup.guardFull !== false);
+      var look = '<div class="gcard">' + full + (noq ? "" :
         tog("guardBlur", "Blur the question when the mouse leaves it", "The question and answers go blurry when the mouse moves away from them.") +
         tog("guardHover", "Only show the question while the mouse is on it", "The question is hidden until the pupil points at it. Stronger than blur.") +
-        tog("guardCopy", "No selecting or copying", "Pupils can't highlight, copy or right-click the question (this stops Google's \"Search for\" menu).") +
-        tog("guardZero", "0 points for leaving the game", "If a pupil switches tab, opens another app or right-clicks, their next answer scores 0, even if it is right.") + "</div>" + qsecsOpt();
+        tog("guardCopy", "No selecting or copying", "Pupils can't highlight, copy or right-click the question. This stops Google's \"Search for\" menu.")) + "</div>";
+      var away = "Leaving the game means switching tab, opening another app, right-clicking or leaving full screen.";
+      var pens = '<div class="gcard">' + (noq ? "" :
+        lbl("Wait before they can answer again", away + " A calm countdown shows, and answers are locked until it ends.") +
+        segOf("guardPen", pen, [[0, "None"], [3, "3s"], [5, "5s"], [10, "10s"]]) +
+        '<label class="g-mins">or type seconds <input type="number" id="gpen" min="0" max="60" step="1" inputmode="numeric" value="' + pen + '"></label>' +
+        tog("guardZero", "0 points for their next answer", away + " Their next answer scores 0, even if it is right.")) +
+        lbl("Take them out of the game", away + " They see a warning each time. When they reach the number you pick, they are out of this game and can't join it again.") +
+        segOf("guardKick", kick, [[0, "Never"], [2, "After 2 times"], [3, "After 3 times"], [5, "After 5 times"]]) + "</div>";
+      return sec("Stop looking up answers") + look + sec("Penalties for leaving the game") + pens + (noq ? "" : qsecsOpt());
     }
     // Time to answer each question (own-pace quiz games; teacher-led Bug Hunt has its own timer)
     function qsecsOpt() {
       if (setup.game === "bughunt" && setup.pace === "teacher") return "";
-      var v = +setup.guardSecs || 0;
-      return '<div class="gcard"><p class="g-lbl">Time to answer each question</p><div class="g-seg">' + [[0, "No limit"], [10, "10s"], [20, "20s"], [30, "30s"], [60, "1 min"]].map(function (o) {
-        return '<button type="button" class="g-chip" data-set="guardSecs" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
-        '<p class="gm g-small" style="margin-top:8px">' + (v ? "A bar shows the time left. If it runs out, that question scores no points and the next one comes up."
-          : "Pupils can take as long as they need on each question.") + "</p></div>";
+      return sec("Time limit") + '<div class="gcard">' + lbl("Time to answer each question", "A bar shows the time left. If it runs out, that question scores no points and the next one comes up. No limit lets pupils take as long as they need.") +
+        segOf("guardSecs", +setup.guardSecs || 0, [[0, "No limit"], [10, "10s"], [20, "20s"], [30, "30s"], [60, "1 min"]]) + "</div>";
     }
     function guardOf() {
       return { pen: setup.guardPen == null ? 5 : +setup.guardPen, blur: !!setup.guardBlur, hover: !!setup.guardHover, copy: !!setup.guardCopy,
-               zero: !!setup.guardZero, qsecs: +setup.guardSecs || 0, full: setup.guardFull !== false };
+               zero: !!setup.guardZero, qsecs: +setup.guardSecs || 0, full: setup.guardFull !== false, kick: +setup.guardKick || 0 };
     }
     // End of the game (Zack, 2026-12-09): pupils see the podium and their own places, or just "look at the board"
     function endOpt() {
-      var board = setup.endShow === "board";
-      return '<div class="gcard"><p class="g-lbl">At the end, pupils\' screens show</p><div class="g-seg">' +
-        '<button type="button" class="g-chip" data-set="endShow" data-v="podium" aria-pressed="' + !board + '">The podium and their places</button>' +
-        '<button type="button" class="g-chip" data-set="endShow" data-v="board" aria-pressed="' + board + '">"Look at the board"</button></div>' +
-        '<p class="gm g-small" style="margin-top:8px">' + (board ? "Pupils are told to look at the board, so the winners are a surprise. They can open their own results after."
-          : "Pupils see the same podium as the board, plus where they came in each award.") + "</p></div>";
+      return '<div class="gcard">' + lbl("At the end, pupils' screens show", "The podium: pupils see the same podium as the board, plus where they came in each award. Look at the board: the winners are a surprise, and pupils can open their own results after.") +
+        segOf("endShow", setup.endShow === "board" ? "board" : "podium", [["podium", "The podium and their places"], ["board", "\"Look at the board\""]]) + "</div>";
     }
     // Pupils' names (every game): random friendly names, or pupils type their own (checked for rude words on the server)
     function namesOpt() {
-      var typed = setup.names === "typed";
-      return '<div class="gcard"><p class="g-lbl">Pupils\' names</p><div class="g-seg">' +
-        '<button type="button" class="g-chip" data-set="names" data-v="random" aria-pressed="' + !typed + '">Random names</button>' +
-        '<button type="button" class="g-chip" data-set="names" data-v="typed" aria-pressed="' + typed + '">Pupils type their own</button></div>' +
-        '<p class="gm g-small" style="margin-top:8px">' + (typed ? "Names are checked for rude words (including spaced out and look-alike spellings). Click a name in the lobby to remove that pupil: they can join again with a different name, and the removed name is blocked."
-          : "Everyone gets a random name, like Turbo Pixel.") + "</p></div>";
+      return '<div class="gcard">' + lbl("Pupils' names", "Random names: everyone gets a friendly name, like Turbo Pixel. Typed names are checked for rude words, including spaced out and look-alike spellings. Click a name in the lobby to remove that pupil: they can join again with a different name, and the removed name is blocked.") +
+        segOf("names", setup.names === "typed" ? "typed" : "random", [["random", "Random names"], ["typed", "Pupils type their own"]]) + "</div>";
     }
     // The topic picker, the same for every game. Two sections (GCSE and KS3), each a list of topic
     // cards with icons like the topic pages. Open a card to tick its sub topics one by one, or press
@@ -1091,6 +1124,24 @@
       if (!tpCounts[kind]) (isDraw ? drawWords() : bank()).then(function (b) {
         var c = tpCounts[kind] = {}; Object.keys(b).forEach(function (k) { if (Array.isArray(b[k])) c[k] = b[k].length; });
         if (document.getElementById("tpick") === el) mountTopics(TOPICS, isDraw, changed);
+      });
+    }
+    // Same look for every game's own settings: a "Game" heading over them, and each switch's grey explanation moved
+    // into an "i" pop-up (the shared sections below are already built that way)
+    function tidySetup() {
+      var col = root.querySelector(".setup > div:last-child");
+      if (!col) return;
+      if (!(col.firstElementChild && col.firstElementChild.classList.contains("g-sec"))) col.insertAdjacentHTML("afterbegin", sec("Game"));
+      col.querySelectorAll(".opt > span:first-child").forEach(function (sp) {
+        var tip = sp.querySelector(".gm.g-small"), b = sp.querySelector("b");
+        if (!tip || !b || sp.querySelector(".g-info")) return;
+        var br = sp.querySelector("br"); if (br) br.remove();
+        b.insertAdjacentHTML("afterend", info(tip.textContent)); tip.remove();
+      });
+      col.querySelectorAll(".gcard > p.gm.g-small:not([id])").forEach(function (p) {
+        var l = p.parentNode.querySelector(".g-lbl");
+        if (!l || l.querySelector(".g-info") || !p.previousElementSibling || !p.previousElementSibling.classList.contains("g-seg")) return;
+        l.insertAdjacentHTML("beforeend", info(p.textContent)); p.remove();
       });
     }
     function setupScreen(msg) {
@@ -1270,6 +1321,7 @@
         if (pv.open) fill();
       }
       mountTopics(TOPICS, isDraw, function () { avail(); if (pv && pv.open) fill(); });
+      tidySetup();
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
         var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" ? v : +v; save(); }; });
