@@ -11,7 +11,7 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ORDER = ["Pre-School", "Form AM", "1", "2", "Break AM", "3", "4", "Form PM", "Break PM", "5", "6", "Post-School"];
   var KEY = "mbz-tt", VIEW = "mbz-tt-view";
-  var rows = null, meets = [], covers = [], offs = [], view = "today", editing = false, meeting = false, msg = "";
+  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
   var wk = 0, pick = null, cover = null, mon = 0, msel = null, mk = "hol";   // week shown, day picked, cover being edited, month shown, days picked on the month
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -132,6 +132,7 @@
       '<button type="button" data-v="month" aria-pressed="' + (view === "month") + '">Month</button></div>' + dnav() +
       '<span class="md-priv" title="Only you can see this">' + (I.eye || "") + "Only you</span>" +
       '<button type="button" class="md-add" data-act="meet">' + (I.plus || "") + "<span>Meetings</span></button>" +
+      (sow && sow.length ? '<button type="button" class="md-add md-les" data-act="lessons">' + (I.book || "") + "<span>Lessons</span></button>" : "") +
       '<button type="button" class="md-edit" data-act="edit" title="Change my timetable">' + (I.pen || "") + '<span class="sr">Change my timetable</span></button></div>';
   }
   function current() {   // {now, next} for today, if school is on
@@ -172,7 +173,7 @@
       h += '<div class="md-it ' + k + (past ? " past" : "") + (now ? " now" : "") + '"' + sup + ">" +
         '<div class="md-t"><b>' + esc(r.s) + "</b><span>" + esc(r.e) + "</span></div>" +
         '<div class="md-pl">' + esc(label(r.p)) + "</div>" +
-        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" +
+        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : lessonText(r.g, sd.date) ? '<span class="md-lsn">' + esc(lessonText(r.g, sd.date)) + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" +
         (now ? '<div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div><p class="md-left">' + left + " minute" + (left === 1 ? "" : "s") + " left</p>" : "") + "</div>" +
         '<div class="md-rm">' + esc(room(r)) + "</div>" +
         (now ? '<span class="md-tag">Now</span>' : past ? '<span class="md-done">' + (I.checkcircle || "") + "Done</span>" : "<span></span>") + "</div>";
@@ -220,7 +221,12 @@
         if (wd > 4) past = false;
         var sup = isSup(r) && !off ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(weekDate(d)) + '" title="Add or change the cover"' : "";
         h += '<div class="md-c ' + k + (thin(p) ? " thin" : "") + (d === tdi ? " td" : "") + (now ? " now" : "") + (past ? " past" : "") + off + '"' + sup + ">" +
-          (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + (thin(p) ? "" : "<span>" + esc(r.s) + (room(r) ? " · " + esc(room(r).replace("Room ", "")) : "") + "</span>") +
+          (function () {
+            var ls = !thin(p) && lessonText(r.g, weekDate(d)), rm = room(r) ? " · " + esc(room(r).replace("Room ", "")) : "";
+            if (thin(p)) return (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + '<span class="md-tt">' + esc(r.s) + "</span>";
+            if (ls) return '<div class="md-cl"><b>' + esc(title(r)) + '</b><span>' + esc(r.s) + "</span></div>" + '<i class="md-ls">' + esc(ls) + "</i>";   // a lesson: class and time on one line, the lesson below
+            return (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + "<span>" + esc(r.s) + rm + "</span>";
+          })() +
           (now ? "<em>Now</em>" : "") + chips + "</div>";
       });
     });
@@ -285,7 +291,48 @@
       else if (m) m.textContent = "That didn't save. Check you're signed in, then try again.";
     }, function () { if (m) m.textContent = "That didn't save. Check you're signed in, then try again."; });
   }
-  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; }
+  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; }
+
+  // ---- Lesson of the week (2026-12-09): each class moves one lesson on in its year's scheme of work every school week ----
+  function monday(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - (dt.getDay() + 6) % 7); }
+  function weekOff(m) { for (var i = 0; i < 5; i++) if (!offOn(new Date(m.getFullYear(), m.getMonth(), m.getDate() + i))) return false; return true; }
+  function sowFor(g) { var y = year(g); return y ? (sow || []).filter(function (x) { return x.y === y; }) : []; }
+  function lessonFor(g, dt) {
+    var list = sowFor(g);
+    if (!list.length || !/\//.test(g || "")) return null;
+    var pl = (plan || []).filter(function (x) { return x.g === g; })[0];
+    if (!pl) return { unset: true };
+    var m0 = monday(fromIso(pl.wk)), mt = monday(dt), n = 0, step = mt > m0 ? 7 : -7, m = m0;
+    for (var k = 0; k < 120 && iso(m) !== iso(mt); k++) {
+      m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + step);
+      if (!weekOff(step > 0 ? m : new Date(m.getFullYear(), m.getMonth(), m.getDate() - step))) n += step > 0 ? 1 : -1;
+    }
+    var i = Math.max(0, Math.min(list.length - 1, pl.i + n));
+    return { i: i, x: list[i], last: pl.i + n >= list.length };
+  }
+  function lessonText(g, dt) {
+    var L = lessonFor(g, dt);
+    if (!L || L.unset) return "";
+    return "L" + L.x.l + " " + L.x.n + (L.last ? " (end of unit)" : "");
+  }
+  function lessonsView() {
+    var groups = [], m = monday(new Date());
+    if ((new Date().getDay() + 6) % 7 > 4) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
+    (rows || []).forEach(function (r) { if (/\//.test(r.g || "") && year(r.g) && groups.indexOf(r.g) < 0) groups.push(r.g); });
+    groups.sort(function (a, b) { return year(a) - year(b) || a.localeCompare(b); });
+    var h = '<div class="md-set md-less"><div class="md-hd"><div><h1>Lesson of the week</h1><p class="md-sub">Week of ' + m.getDate() + " " + MONTHS[m.getMonth()] + ". Each class moves on one lesson every school week (holiday weeks are skipped).</p></div>" +
+      '<button type="button" class="md-cancel" data-act="cancel" style="margin-left:auto">Done</button></div><div class="md-lgrid">';
+    groups.forEach(function (g) {
+      var list = sowFor(g), L = lessonFor(g, m), k = kind({ g: g });
+      h += '<div class="md-lrow ' + k + '"><b>' + esc(g) + "</b>";
+      if (!list.length) h += '<span class="md-lnone">No Year ' + year(g) + " lessons in your scheme of work yet</span>";
+      else h += '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="-1" title="Back one lesson">' + I.arrowleft + '<span class="sr">Back one lesson</span></button>' +
+        '<span class="md-lname">' + (L && !L.unset ? "<em>" + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) : "<em>Not set</em>Tap the arrow to pick this week's lesson") + "</span>" +
+        '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="1" title="On one lesson">' + I.arrowright + '<span class="sr">On one lesson</span></button>';
+      h += "</div>";
+    });
+    return h + '</div><p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
+  }
 
   function editor() {
     return '<div class="md-set"><h1>Add my timetable</h1>' +
@@ -340,6 +387,7 @@
     if (c.now) {
       var k = kind(c.now), m = Math.ceil(mins(c.now.e) - n), frac = Math.max(0, Math.min(1, (n - mins(c.now.s)) / Math.max(1, mins(c.now.e) - mins(c.now.s))));
       h += '<div class="md-mnow ' + k + '"><span class="md-k">Now · ' + esc(label(c.now.p)) + "</span><b>" + esc(c.now.g ? title(c.now) : label(c.now.p)) + "</b>" +
+        (lessonText(c.now.g, new Date()) ? '<span class="md-lsn">' + esc(lessonText(c.now.g, new Date())) + "</span>" : "") +
         "<span>" + esc([room(c.now), m + " min left"].filter(Boolean).join(" · ")) + '</span><div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div></div>';
     } else {
       var first = list.filter(function (r) { return mins(r.s) > n && kind(r) !== "brk"; })[0];
@@ -347,7 +395,7 @@
         (sd.today ? "No lesson" : first ? esc(title(first)) + " at " + esc(first.s) : "Nothing on") + "</b><span>" + (sd.today ? "" : "First thing that day") + "</span></div>";
       if (!sd.today && first) left = left.filter(function (r) { return r !== first; });
     }
-    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(title(c.next) || label(c.next.p)) + "</b><span>" + esc(room(c.next) || label(c.next.p)) + "</span></div>";
+    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(title(c.next) || label(c.next.p)) + "</b><span>" + esc(lessonText(c.next.g, new Date()) || room(c.next) || label(c.next.p)) + "</span></div>";
     h += '<div class="md-mrest"><span class="md-k">' + (sd.today ? "Later today" : "Then") + "</span><div>" +
       (left.length ? left.slice(0, 6).map(function (r) { return '<i class="' + kind(r) + '"><b>' + esc(r.s) + "</b> " + esc(title(r)) + "</i>"; }).join("") : "<em>Nothing else</em>") + "</div></div>";
     h += '<a class="md-mopen" href="/my-day/">' + (I.calendar || "") + "<span>My timetable</span></a></div>";
@@ -367,6 +415,7 @@
     document.documentElement.classList.add("is-owner");
     if (MINI) { root.innerHTML = rows && rows.length ? mini() : '<a class="md-mset-up" href="/my-day/">' + (I.calendar || "") + "<span>Set up my timetable</span></a>"; return; }
     var focus = document.activeElement && document.activeElement.id === "md-paste";
+    if (lessons) { root.innerHTML = lessonsView(); return; }
     if (cover) { if (!/^mf-/.test((document.activeElement || {}).id || "")) root.innerHTML = coverView(); return; }
     if (meeting) { if (!root.contains(document.activeElement) || document.activeElement === document.body || !/^mf-/.test(document.activeElement.id)) root.innerHTML = meetingsView(); return; }
     if (editing || !rows || !rows.length) { if (!focus) root.innerHTML = editor(); return; }
@@ -435,8 +484,17 @@
     }
     var act = b.dataset.act;
     if (act === "edit") { editing = true; msg = ""; draw(); return; }
-    if (act === "cancel") { editing = false; meeting = false; cover = null; if (document.activeElement) document.activeElement.blur(); draw(); return; }
+    if (act === "cancel") { editing = false; meeting = false; cover = null; lessons = false; if (document.activeElement) document.activeElement.blur(); draw(); return; }
     if (act === "meet") { meeting = true; msg = ""; draw(); return; }
+    if (act === "lessons") { lessons = true; msg = ""; draw(); return; }
+    if (b.dataset.les) {
+      var g = b.dataset.les, list = sowFor(g), m = monday(new Date());
+      if ((new Date().getDay() + 6) % 7 > 4) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
+      var L = lessonFor(g, m), i = L && !L.unset ? L.i + +b.dataset.step : 0;
+      i = Math.max(0, Math.min(list.length - 1, i));
+      saveTT({ plan: (plan || []).filter(function (x) { return x.g !== g; }).concat([{ g: g, i: i, wk: iso(m) }]) });
+      return;
+    }
     if (b.dataset.once) { mf.once = b.dataset.once === "1"; keepForm(function () { draw(); }); return; }
     if (b.dataset.w) { mf.w = +b.dataset.w; root.querySelectorAll("[data-w]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); return; }
     if (b.dataset.del) {
@@ -466,6 +524,14 @@
 
   // One-time link from Claude: /my-day/#tt=<rows> (the timetable rides in the # part, which never reaches any server
   // and is not in the site files). It is kept on this device until Zack is signed in as owner, then saved to his account.
+  var s0 = /[#&]sow=([\w-]+)/.exec(location.hash);
+  if (s0) {
+    try {
+      var sw = JSON.parse(decodeURIComponent(escape(atob(s0[1].replace(/-/g, "+").replace(/_/g, "/")))));
+      if (Array.isArray(sw)) save("mbz-sow-pending", sw.map(function (r) { return { y: r[0], u: r[1], un: r[2], l: r[3], n: r[4] }; }));
+    } catch (e) {}
+    if (!/#tt=/.test(location.hash)) history.replaceState(null, "", location.pathname);
+  }
   var m0 = /#tt=([\w-]+)/.exec(location.hash);
   if (m0) {
     try {
@@ -475,10 +541,13 @@
     history.replaceState(null, "", location.pathname);
   }
   function pending() {
-    var p = load("mbz-tt-pending");
-    if (!p || !owner() || !window.MBZA) return false;
-    window.MBZA.call("POST", "/timetable", { rows: p }).then(function (j) {
-      if (j && j.saved) { save("mbz-tt-pending", null); rows = j.timetable.rows; meets = j.timetable.meetings || []; save(KEY, j.timetable); editing = false; draw(); }
+    var p = load("mbz-tt-pending"), sp = load("mbz-sow-pending");
+    if ((!p && !sp) || !owner() || !window.MBZA) return false;
+    var body = {};
+    if (p) body.rows = p;
+    if (sp) body.sow = sp;
+    window.MBZA.call("POST", "/timetable", body).then(function (j) {
+      if (j && j.saved) { save("mbz-tt-pending", null); save("mbz-sow-pending", null); take(j.timetable); rows = j.timetable.rows; meets = j.timetable.meetings || []; save(KEY, j.timetable); editing = false; draw(); }
     });
     return true;
   }
@@ -487,7 +556,7 @@
   if (cached && Array.isArray(cached.rows)) take(cached);
   draw();
   window.addEventListener("resize", fit);
-  setInterval(function () { if (!editing && !meeting && !cover && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
+  setInterval(function () { if (!editing && !meeting && !cover && !lessons && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
   function sync() {
     if (!owner() || !window.MBZA) return;
     window.MBZA.call("GET", "/timetable").then(function (j) {

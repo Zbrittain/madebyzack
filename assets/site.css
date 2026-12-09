@@ -2684,3 +2684,19 @@ button.md-dh:hover{background:var(--accent-soft)}button.md-dh.td{background:var(
 .top .mainnav a.t-nav{border-color:var(--gold-line)}
 .is-teacher .top .mainnav a.t-nav{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line);box-shadow:none}
 .is-teacher .top .mainnav a.t-nav[aria-current="page"]{background:var(--gold-soft);color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* My timetable: lesson of the week + times on thin slots (Zack, 2026-12-09) */
+.md-c.thin{flex-direction:row;align-items:center;gap:8px}.md-c.thin .md-tt{font-size:.78rem;color:var(--muted)}
+.md-c.thin .md-mt{flex:1;min-width:0}
+.md-ls{font-style:normal;font-size:.74rem;font-weight:600;color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.md-g .md-lsn{color:var(--d);font-weight:600}
+.md-mnow .md-lsn{color:var(--d);font-weight:700}
+.md-les{background:var(--k-learn-soft);color:var(--k-learn)}
+.md-lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
+.md-lrow{display:grid;grid-template-columns:90px 40px 1fr 40px;align-items:center;gap:10px;background:var(--surface);border-left:10px solid var(--c);border-radius:16px;padding:8px 12px;box-shadow:0 3px 10px rgba(60,40,100,.06)}
+.md-lrow>b{font-size:1.1rem}.md-lrow .md-arr{background:var(--c);color:var(--d)}
+.md-lname{display:flex;flex-direction:column;font-weight:600;min-width:0}.md-lname em{font-style:normal;font-size:.78rem;color:var(--muted);font-weight:600}
+.md-lnone{grid-column:2/-1;color:var(--muted)}
+.md-less{max-width:none}
+@media (max-width:1150px){.md-g .md-lsn{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.md-lgrid{grid-template-columns:1fr}}
+.md-cl{display:flex;align-items:baseline;gap:8px;min-width:0}.md-cl b{min-width:0}.md-cl span{flex:none}

@@ -114,6 +114,8 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   x = await call("POST", "/timetable", { covers: [{ dt: "2026-12-10", p: "3", g: "8x/Ma1", r: "S12" }], days: [{ id: "h1", from: "2026-12-21", to: "2027-01-01", k: "hol", t: "Christmas" }] }, ow.token);
   assert.equal(x.timetable.covers[0].g, "8x/Ma1"); assert.equal(x.timetable.days[0].k, "hol"); assert.equal(x.timetable.meetings.length, 2);
   x = await call("POST", "/timetable", { days: [{ from: "2026-12-21", to: "2026-12-01" }] }, ow.token); assert.equal(x.status, 400);
+  x = await call("POST", "/timetable", { sow: [{ y: 9, u: "3", un: "Blender Animation", l: "1", n: "Move" }], plan: [{ g: "9a/Cp3", i: 3, wk: "2026-12-07" }] }, ow.token);
+  assert.equal(x.timetable.sow[0].y, 9); assert.equal(x.timetable.plan[0].i, 3); assert.equal(x.timetable.days.length, 1);
   const ot = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach2", email: "other@school.org", email_verified: true }) });
   assert.equal(ot.user.owner, undefined);
   x = await call("GET", "/timetable", null, ot.token); assert.equal(x.status, 403);
