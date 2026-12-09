@@ -55,7 +55,7 @@ def gmail_inbox(spot, verb, compose=False):
                f'<div class="gm-f"{_hot(spot, "subject", verb)}><small>Subject</small>{"<i>Homework question</i>" if compose not in ("empty", "to") else ""}</div>'
                f'<div class="gm-body"{_hot(spot, "body", verb)}>{"Dear Mrs Patel," if compose not in ("empty", "to") else ""}{att}</div>'
                f'<div class="gm-bar"><span class="gm-send"{_hot(spot, "send", verb)}>Send</span><span class="gm-tools">A&nbsp;&nbsp;<span{clip}>&#128206;</span>&nbsp;&nbsp;&#128279;&nbsp;&nbsp;&#9786;&nbsp;&nbsp;&#128444;</span><span class="gm-bin">&#128465;</span></div></div>')
-    return _browser("mail.google.com", "Inbox - Gmail", f'<div class="gm">{_gmail_top(spot, verb)}<div class="gm-row">{_gmail_side(spot, verb)}{main}</div>{win}</div>')
+    return _browser("mail.google.com", "Inbox - Gmail", f'<div class="gml">{_gmail_top(spot, verb)}<div class="gm-row">{_gmail_side(spot, verb)}{main}</div>{win}</div>')
 
 def gmail_read(spot, verb, fake=False):
     who, addr, subj = ("Mrs Patel", "mrs.patel@school.org", "Homework for Friday") if not fake else ("Gmail Team", "security-alert@gmai1-help.xyz", "Your account will close today!")
@@ -73,7 +73,7 @@ def gmail_read(spot, verb, fake=False):
         menu = ('<ul class="sc-menu gm-menu"><li>Reply</li><li>Forward</li><li>Delete this message</li><li>Block "Gmail Team"</li>'
                 f'<li data-hot="{e(verb)}">Report phishing</li><li>Print</li></ul>')
     main += menu + "</div>"
-    return _browser("mail.google.com", f"{subj} - Gmail", f'<div class="gm">{_gmail_top(spot, verb)}<div class="gm-row">{_gmail_side(spot, verb)}{main}</div></div>')
+    return _browser("mail.google.com", f"{subj} - Gmail", f'<div class="gml">{_gmail_top(spot, verb)}<div class="gm-row">{_gmail_side(spot, verb)}{main}</div></div>')
 
 def gmail_signin(spot, verb):
     return _browser("gmail.com", "Gmail", f'<div class="gm-signin"><b>Sign in</b><span>to continue to Gmail</span>'

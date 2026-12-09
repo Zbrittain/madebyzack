@@ -2764,7 +2764,7 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .sc-nav{color:#555;letter-spacing:.3em}.sc-url{flex:1;background:#eef1f5;border-radius:99px;padding:.3em 1em;font-size:.85em}
 .sc-page{flex:1;position:relative;min-height:0}
 /* gmail */
-.gm{height:100%;display:flex;flex-direction:column;background:#f6f8fc;position:relative}
+.gml{height:100%;display:flex;flex-direction:column;background:#f6f8fc;position:relative}
 .gm-top{display:flex;align-items:center;gap:1em;padding:.5em 1em}
 .gm-burger{color:#444}.gm-name{font-size:1.2em;color:#444;width:6.5em}
 .gm-search{flex:1;background:#e9eef6;border-radius:99px;padding:.55em 1.2em;color:#555}
