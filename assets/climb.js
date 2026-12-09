@@ -851,7 +851,7 @@
       // The teacher playing along gets their usual top bar, and a button back to the class board
       H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="c-watch">Show the class board</button></div>' : "") +
         '<div class="spread"><div id="c-hud" class="g-row c-hud"></div><span class="g-row"><span class="pill tabnum" id="tleft"></span>' +
-        (H.root.requestFullscreen ? '<button type="button" class="gbtn g-ghost g-small" id="c-fs">' + H.ICO.full + "Full screen</button>" : "") + "</span></div>" +
+        (H.root.requestFullscreen && !H.hostTop ? '<button type="button" class="gbtn g-ghost g-small" id="c-fs">' + H.ICO.full + "Full screen</button>" : "") + "</span></div>" +
         '<div class="c-grid"><div class="c-play"><div class="c-empty" id="c-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep moving.</div><div class="c-empty c-lowwarn" id="c-lowwarn" role="status" hidden><b>Energy low: <span class="tabnum"></span> left.</b> Answer a question to top up.</div><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="c-l" aria-label="Walk left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="c-j" aria-label="Jump">' + ICO.jump + "Jump</button>" +
