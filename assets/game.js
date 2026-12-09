@@ -449,12 +449,14 @@
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
             "</form>"
           : "") +
-        // Games to play on your own (Dotpath, later the typing game): CFG.solo from SOLO_GAMES in build.py
+        // Games to play on your own (Dotpath, Bug Hunt, later the typing game): CFG.solo from SOLO_GAMES in build.py
         '<section class="g-solo" aria-labelledby="g-solo-h"><h2 id="g-solo-h" class="g-soloh">Play on your own</h2>' +
           (CFG.solo || []).map(function (s) { return '<a class="gcard g-dotpath" href="' + esc(s[0]) + '"><span class="g-dpi">' + s[1] + '</span><span><b>' + esc(s[2]) + '</b><span class="gm">' + esc(s[3]) + "</span></span></a>"; }).join("") +
-        '<details class="gcard g-practice"><summary>' + ICO.play + "Practise Bug Hunt on your own</summary>" +
-        '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' +
-        '<p class="gm">Fight the bug on your own with 10 questions. Nothing is saved.</p>' +
+        // Bug Hunt practice: a tile like the others (Zack, 2026-12-09); tapping it opens the topic picker
+        '<details class="gcard g-practice"><summary class="g-dotpath"><span class="g-dpi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M7.5 9L5 6.5M16.5 9L19 6.5M9 7a3 3 0 0 1 6 0"/></svg></span>' +
+          '<span><b>Bug Hunt</b><span class="gm">Zap the 404 bug with 10 questions on a topic you pick.</span></span></summary>' +
+        '<form id="practice" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">' +
+        '<p class="gm">Practice on your own. Nothing is saved.</p>' +
         '<label for="ptopic">Topic</label><select id="ptopic" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"><option value="all">All topics</option>' + topics + "</select>" +
         '<div><button class="gbtn" type="submit">' + ICO.play + "Start practice</button></div></form></details>" +
           "</section></div>");

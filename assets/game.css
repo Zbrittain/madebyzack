@@ -1019,6 +1019,7 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .game .g-solo{width:min(100%,460px);display:flex;flex-direction:column;gap:12px}
 .game .g-soloh{font-size:1.1rem;margin:4px 0 0;color:var(--g-muted);text-align:center}
 .game .g-solo .g-practice{width:auto}
+.game .g-practice summary.g-dotpath{color:inherit}
 /* Wide screens: join card on the left, "Play on your own" on the right, so it all fits without scrolling */
 @media (min-width:960px){.game .g-play{flex-direction:row;align-items:flex-start;justify-content:center;gap:28px}.game .g-soloh{text-align:left;margin-top:0}}
 
