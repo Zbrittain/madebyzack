@@ -4074,3 +4074,27 @@ function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
     fresh();
   });
 })();
+
+// Embed (2026-12-09): /gcse/.../<sub>/?embed=<section id> shows only that section, for explanation slides in
+// Teach lessons (the lesson shows it in a frame). Tells the lesson its height so the frame never scrolls.
+(function () {
+  var m = /[?&]embed=([\w-]+)/.exec(location.search);
+  if (!m) return;
+  var sec = document.getElementById(m[1]), main = document.getElementById("main");
+  if (!sec || !main) return;
+  for (var el = sec; el && el !== main && el.parentNode; el = el.parentNode) {
+    Array.prototype.forEach.call(el.parentNode.children, function (c) { if (c !== el && c.tagName !== "SCRIPT") c.style.display = "none"; });
+  }
+  // &part=i the explanation only, &part=t2 the second Try it only (each with the section heading)
+  var part = (/[?&]part=(\w+)/.exec(location.search) || [])[1] || "", tn = 0;
+  if (part === "i" || /^t\d+$/.test(part)) Array.prototype.forEach.call(sec.children, function (c) {
+    var tb = c.classList.contains("tryblock"); if (tb) tn++;
+    var keep = c.tagName === "H2" || (part === "i" ? !tb && !c.classList.contains("more") : tb && "t" + tn === part);
+    if (!keep) c.style.display = "none";
+  });
+  function tell() { try { parent.postMessage({ mbzEmbed: m[1], h: Math.ceil(main.getBoundingClientRect().height) + 24 }, location.origin); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(tell).observe(main);
+  tell(); window.addEventListener("load", tell);
+  // links open in the whole tab, not inside the slide
+  document.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest("a[href]"); if (a && !a.hash) a.target = "_top"; });
+})();
