@@ -1,0 +1,356 @@
+<!-- Lesson: exam skills. Each <section class="ls-s"> is one slide. Kinds: ls-title, ls-part (section divider), ls-q (exam question).
+     In a question: .ls-qq is the question (marks in [n] as <span class="ls-mk">), .ls-lines data-n = answer lines,
+     .ls-show = the "Show it" animation (any site interactive), .ls-bd = worked steps (used for PowerPoint), .ls-ms = mark scheme. -->
+
+<section class="ls-s ls-title" data-part="Start">
+  <h2>Exam skills: algorithms, logic and the CPU</h2>
+  <p>Real exam-style questions. Try each one, watch it happen, then mark it.</p>
+  <div class="ls-plan">
+    <div><icon name="search"><b>1. Searching and sorting</b><span>2.1.3</span></div>
+    <div><icon name="checklist"><b>2. Trace tables</b><span>2.1.2</span></div>
+    <div><icon name="gate"><b>3. Logic and Boolean</b><span>2.4.1</span></div>
+    <div><icon name="cpu"><b>4. Inside the CPU</b><span>1.1.1 and 1.1.2</span></div>
+  </div>
+</section>
+
+<section class="ls-s ls-part" data-part="Searching and sorting" data-icon="search">
+  <h2>Part 1: Searching and sorting</h2>
+  <p>Show every stage. Most marks are for the steps, not just the final answer.</p>
+</section>
+
+<section class="ls-s ls-q" data-part="Searching and sorting">
+  <div class="ls-qq">
+    <p>A sorted list of numbers is shown.</p>
+    <p class="ls-list">3 &nbsp; 8 &nbsp; 12 &nbsp; 17 &nbsp; 23 &nbsp; 31 &nbsp; 40 &nbsp; 52 &nbsp; 61</p>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>State why the list must be in order to use a binary search.</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>Show the stages of a binary search to find the number 52.</p><span class="ls-mk">[3]</span></div>
+    <div class="ls-lines" data-n="4"></div>
+  </div>
+  <div class="ls-show" hidden><div class="sim" data-algo="binary" data-list="3 8 12 17 23 31 40 52 61" data-target="52"></div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Find the middle</p><p>The middle item is <b>23</b>. 52 is bigger than 23.</p></li>
+    <li class="bd-step"><p class="bd-h">Throw away the left half</p><p>Discard 23 and everything before it. Left: 31 40 52 61.</p></li>
+    <li class="bd-step"><p class="bd-h">New middle</p><p>The middle is <b>40</b> (or 52 if you round up). 52 is bigger, so discard 40 and before it.</p></li>
+    <li class="bd-step"><p class="bd-h">Found</p><p>Left: 52 61. The middle is <b>52</b>. Found it.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>It works by throwing away half the list, which only works if items are in order / it compares with the middle to decide which half the item is in</td><td>1</td><td>NE: "so it works"</td></tr>
+    <tr><td>(b)</td><td>Compare 52 with the middle item, 23<br>52 is bigger, so discard 23 and the left half<br>Compare with the new middle, 40, and discard the left half again<br>Compare with 52: found</td><td>3</td><td>Max 3. Allow 52 as the second middle (rounding up). Must show the numbers compared, not just describe binary search.</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Searching and sorting">
+  <div class="ls-qq">
+    <p>A list of numbers is <b>not</b> in order.</p>
+    <p class="ls-list">9 &nbsp; 2 &nbsp; 7 &nbsp; 4 &nbsp; 6 &nbsp; 1</p>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>Describe how a linear search would find the number 4.</p><span class="ls-mk">[2]</span></div>
+    <div class="ls-lines" data-n="3"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>State how many items are checked to find 4.</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="1"></div>
+    <div class="ls-part-q"><span class="ls-l">(c)</span><p>Give <b>one</b> reason why a binary search could not be used on this list.</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+  </div>
+  <div class="ls-show" hidden><div class="sim" data-algo="linear" data-list="9 2 7 4 6 1" data-target="4"></div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Start at the first item</p><p>Check 9. Is it 4? No.</p></li>
+    <li class="bd-step"><p class="bd-h">Move to the next item</p><p>Check 2, then 7. Neither is 4.</p></li>
+    <li class="bd-step"><p class="bd-h">Found</p><p>Check 4. Found after <b>4 checks</b>.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>Start at the first item and compare it with 4<br>If it is not 4, move to the next item and repeat until 4 is found (or the end of the list)</td><td>2</td><td>Allow an answer that lists the items checked: 9, 2, 7, 4</td></tr>
+    <tr><td>(b)</td><td>4</td><td>1</td><td></td></tr>
+    <tr><td>(c)</td><td>The list is not sorted / not in order</td><td>1</td><td></td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Searching and sorting">
+  <div class="ls-qq">
+    <p>A bubble sort is used to put this list into ascending order.</p>
+    <p class="ls-list">5 &nbsp; 1 &nbsp; 4 &nbsp; 2 &nbsp; 8</p>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>Show the list after each pass of the bubble sort.</p><span class="ls-mk">[3]</span></div>
+    <div class="ls-lines" data-n="4"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>Explain how the bubble sort knows when the list is sorted.</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+  </div>
+  <div class="ls-show" hidden><div class="sim" data-algo="bubble" data-list="5 1 4 2 8"></div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Pass 1</p><p>Compare pairs, swap if the left one is bigger: <b>1 4 2 5 8</b>. 8 is now at the end.</p></li>
+    <li class="bd-step"><p class="bd-h">Pass 2</p><p>4 and 2 swap: <b>1 2 4 5 8</b>.</p></li>
+    <li class="bd-step"><p class="bd-h">Pass 3</p><p>No swaps this pass: <b>1 2 4 5 8</b>, so it stops.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>Pass 1: 1 4 2 5 8<br>Pass 2: 1 2 4 5 8<br>Pass 3: 1 2 4 5 8 (no swaps)</td><td>3</td><td>1 mark per correct pass. Follow through one wrong pass.</td></tr>
+    <tr><td>(b)</td><td>A whole pass is made with no swaps</td><td>1</td><td>NE: "when it is in order"</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Searching and sorting">
+  <div class="ls-qq">
+    <p>An insertion sort is used to put this list into ascending order.</p>
+    <p class="ls-list">6 &nbsp; 3 &nbsp; 5 &nbsp; 1</p>
+    <div class="ls-part-q"><span class="ls-l"></span><p>Show the stages of the insertion sort.</p><span class="ls-mk">[3]</span></div>
+    <div class="ls-lines" data-n="4"></div>
+  </div>
+  <div class="ls-show" hidden><div class="sim" data-algo="insertion" data-list="6 3 5 1"></div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Insert 3</p><p>3 is smaller than 6, so it moves in front: <b>3 6 | 5 1</b></p></li>
+    <li class="bd-step"><p class="bd-h">Insert 5</p><p>5 goes between 3 and 6: <b>3 5 6 | 1</b></p></li>
+    <li class="bd-step"><p class="bd-h">Insert 1</p><p>1 is the smallest, so it goes at the start: <b>1 3 5 6</b></p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td></td><td>3 6 5 1<br>3 5 6 1<br>1 3 5 6</td><td>3</td><td>1 mark per correct stage, in order. Allow the starting list shown as well.</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Searching and sorting">
+  <div class="ls-qq">
+    <p>A merge sort is used to sort this list.</p>
+    <p class="ls-list">7 &nbsp; 3 &nbsp; 9 &nbsp; 2 &nbsp; 5 &nbsp; 1 &nbsp; 8 &nbsp; 4</p>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>Show how a merge sort would sort this list into ascending order.</p><span class="ls-mk">[4]</span></div>
+    <div class="ls-lines" data-n="6"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>Give <b>one</b> advantage of a merge sort compared to a bubble sort.</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+  </div>
+  <div class="ls-show" hidden><div class="sim" data-algo="merge" data-list="7 3 9 2 5 1 8 4"></div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Split until every list has 1 item</p><p>7 3 9 2 | 5 1 8 4, then 7 3 | 9 2 | 5 1 | 8 4, then 7 | 3 | 9 | 2 | 5 | 1 | 8 | 4</p></li>
+    <li class="bd-step"><p class="bd-h">Merge pairs</p><p><b>3 7 | 2 9 | 1 5 | 4 8</b></p></li>
+    <li class="bd-step"><p class="bd-h">Merge again</p><p><b>2 3 7 9 | 1 4 5 8</b></p></li>
+    <li class="bd-step"><p class="bd-h">Last merge</p><p><b>1 2 3 4 5 7 8 9</b></p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>Split the list down into single items<br>Merge into pairs: 3 7 / 2 9 / 1 5 / 4 8<br>Merge into fours: 2 3 7 9 / 1 4 5 8<br>Final merge: 1 2 3 4 5 7 8 9</td><td>4</td><td>1 mark each. The split mark needs the list to reach single items.</td></tr>
+    <tr><td>(b)</td><td>It is quicker / more efficient on large lists</td><td>1</td><td>NE: "it is better". Do not accept "uses less memory".</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-part" data-part="Trace tables" data-icon="checklist">
+  <h2>Part 2: Trace tables</h2>
+  <p>One new row each time a variable changes. Work through the code one line at a time.</p>
+</section>
+
+<section class="ls-s ls-q" data-part="Trace tables">
+  <div class="ls-qq">
+    <p>A program is shown.</p>
+<pre class="code-ex" data-static>x = 3
+y = 1
+while x &gt; 0:
+    y = y * 2
+    x = x - 1
+print(y)</pre>
+    <div class="ls-part-q"><span class="ls-l"></span><p>Complete the trace table for this program.</p><span class="ls-mk">[4]</span></div>
+    <table class="tbl tt-ex"><tr><th>x</th><th>y</th><th>Output</th></tr><tr><td>3</td><td>1</td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+  </div>
+  <div class="ls-show" hidden>
+<pre class="code-ex">x = 3
+y = 1
+while x &gt; 0:
+    y = y * 2
+    x = x - 1
+print(y)</pre>
+  </div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">First time round</p><p>x is 3, so the loop runs. y = 1 × 2 = <b>2</b>, x = <b>2</b></p></li>
+    <li class="bd-step"><p class="bd-h">Second time</p><p>x is 2. y = <b>4</b>, x = <b>1</b></p></li>
+    <li class="bd-step"><p class="bd-h">Third time</p><p>x is 1. y = <b>8</b>, x = <b>0</b></p></li>
+    <li class="bd-step"><p class="bd-h">Loop stops</p><p>x &gt; 0 is now False. The program prints <b>8</b>.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td></td><td><table class="tbl tt-ex"><tr><th>x</th><th>y</th><th>Output</th></tr><tr><td>3</td><td>1</td><td></td></tr><tr><td>2</td><td>2</td><td></td></tr><tr><td>1</td><td>4</td><td></td></tr><tr><td>0</td><td>8</td><td></td></tr><tr><td></td><td></td><td>8</td></tr></table></td><td>4</td><td>1 mark for each correct row after the first. Allow y and x changes on separate rows. Output 8 on its own row or the last row.</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-part" data-part="Logic and Boolean" data-icon="gate">
+  <h2>Part 3: Logic and Boolean</h2>
+  <p>AND needs both. OR needs at least one. NOT flips it.</p>
+</section>
+
+<section class="ls-s ls-q" data-part="Logic and Boolean">
+  <div class="ls-qq">
+    <div class="ls-part-q"><span class="ls-l"></span><p>Complete the truth table for <b class="mono">P = A AND NOT B</b></p><span class="ls-mk">[4]</span></div>
+    <table class="tbl tt-ex"><tr><th>A</th><th>B</th><th>P</th></tr><tr><td>0</td><td>0</td><td></td></tr><tr><td>0</td><td>1</td><td></td></tr><tr><td>1</td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr></table>
+  </div>
+  <div class="ls-show" hidden>
+  <div class="sim logic" data-logic="A AND NOT B" data-out="P" data-cols="NOT B" data-table="find">
+    <svg class="dia lgc" viewBox="0 0 340 150" role="img" aria-label="Logic circuit for P = A AND NOT B. A goes into an AND gate. B goes through a NOT gate into the same AND gate, which lights bulb P.">
+      <path class="lw" data-w="A" d="M80 40 H190"/><path class="lw" data-w="B" d="M80 110 H110"/>
+      <path class="lw" data-w="NOT B" d="M160 110 H172 V85 H190"/><path class="lw" data-w="A AND NOT B" d="M252 62.5 H270"/>
+      <path class="gt" data-w="NOT B" d="M110 92 L148 110 L110 128 Z"/><circle class="gt" data-w="NOT B" cx="154" cy="110" r="6"/><text class="gn" x="124" y="114" text-anchor="middle" style="font-size:10px">NOT</text>
+      <path class="gt" data-w="A AND NOT B" d="M185 25 H215 A37.5 37.5 0 0 1 215 100 H185 Z"/><text class="gn" x="214" y="67" text-anchor="middle">AND</text>
+      <text class="lv" data-w="A" x="110" y="31">0</text><text class="lv" data-w="B" x="94" y="101">0</text><text class="lv" data-w="NOT B" x="178" y="80">1</text>
+      <g class="lsw" data-in="A" transform="translate(34 40)"></g><g class="lsw" data-in="B" transform="translate(34 110)"></g>
+      <g class="lamp bulb" data-w="A AND NOT B" transform="translate(270 62.5)"></g><text class="swl" x="280" y="94" text-anchor="middle">P</text>
+    </svg>
+  </div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Work out NOT B first</p><p>NOT B flips B: 1, 0, 1, 0</p></li>
+    <li class="bd-step"><p class="bd-h">Then A AND NOT B</p><p>Both must be 1. That only happens when A = 1 and B = 0.</p></li>
+    <li class="bd-step"><p class="bd-h">Answer</p><p>P = 0, 0, 1, 0</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td></td><td><table class="tbl tt-ex"><tr><th>A</th><th>B</th><th>P</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></td><td>4</td><td>1 mark per correct row</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Logic and Boolean">
+  <div class="ls-qq">
+    <div class="ls-part-q"><span class="ls-l"></span><p>Draw a logic diagram for <b class="mono">P = (A AND B) OR NOT C</b></p><span class="ls-mk">[3]</span></div>
+    <div class="ls-box"></div>
+  </div>
+  <div class="ls-show" hidden>
+  <div class="sim logic" data-logic="(A AND B) OR NOT C" data-out="P" data-cols="A AND B|NOT C" data-table="none">
+    <svg class="dia lgc" viewBox="0 0 390 195" role="img" aria-label="Logic circuit for P = (A AND B) OR NOT C. A and B go into an AND gate. C goes through a NOT gate. Both outputs go into an OR gate, which lights bulb P.">
+      <path class="lw" data-w="A" d="M80 40 H142"/><path class="lw" data-w="B" d="M80 95 H142"/><path class="lw" data-w="C" d="M80 165 H140"/>
+      <path class="lw" data-w="A AND B" d="M207 67.5 H224 V90 H256"/><path class="lw" data-w="NOT C" d="M190 165 H224 V140 H256"/>
+      <path class="lw" data-w="(A AND B) OR NOT C" d="M325 115 H334"/>
+      <path class="gt" data-w="A AND B" d="M135 25 H165 A42.5 42.5 0 0 1 165 110 H135 Z"/><text class="gn" x="166" y="72" text-anchor="middle">AND</text>
+      <path class="gt" data-w="NOT C" d="M135 145 L178 165 L135 185 Z"/><circle class="gt" data-w="NOT C" cx="184" cy="165" r="6"/><text class="gn" x="151" y="169" text-anchor="middle" style="font-size:10px">NOT</text>
+      <path class="gt" data-w="(A AND B) OR NOT C" d="M244 75 Q309 75 326 115 Q309 155 244 155 Q264 115 244 75 Z"/><text class="gn" x="284" y="120" text-anchor="middle">OR</text>
+      <text class="lv" data-w="A" x="110" y="31">0</text><text class="lv" data-w="B" x="110" y="86">0</text><text class="lv" data-w="C" x="110" y="156">0</text>
+      <text class="lv" data-w="A AND B" x="216" y="58">0</text><text class="lv" data-w="NOT C" x="206" y="156">1</text>
+      <g class="lsw" data-in="A" transform="translate(34 40)"></g><g class="lsw" data-in="B" transform="translate(34 95)"></g><g class="lsw" data-in="C" transform="translate(34 165)"></g>
+      <g class="lamp bulb" data-w="(A AND B) OR NOT C" transform="translate(334 115)"></g><text class="swl" x="344" y="146" text-anchor="middle">P</text>
+    </svg>
+  </div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Brackets first</p><p>A and B go into an <b>AND</b> gate.</p></li>
+    <li class="bd-step"><p class="bd-h">NOT C</p><p>C goes through a <b>NOT</b> gate.</p></li>
+    <li class="bd-step"><p class="bd-h">Join them</p><p>Both outputs go into an <b>OR</b> gate, which gives P.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td></td><td>AND gate with inputs A and B<br>NOT gate with input C<br>OR gate with the outputs of the AND and NOT gates as its inputs, output P</td><td>3</td><td>Gates must be the correct shapes. Ignore missing labels on the output. Do not award the OR mark if extra gates are drawn.</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Logic and Boolean">
+  <div class="ls-qq">
+    <p>A fire alarm (F) rings when the system is switched on (O) <b>and</b> either the smoke detector (S) <b>or</b> the heat sensor (H) is triggered.</p>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>Write a Boolean expression for F.</p><span class="ls-mk">[3]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>State how many rows the truth table for F needs. Explain why.</p><span class="ls-mk">[2]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+  </div>
+  <div class="ls-show" hidden>
+  <div class="sim logic" data-logic="(S OR H) AND O" data-out="F" data-in="S:Smoke|H:Heat|O:On" data-cols="S OR H" data-table="find" data-walk data-table-from="5"
+    data-on="The alarm rings!" data-off="The alarm is quiet." data-done="&lt;b&gt;Done.&lt;/b&gt; The alarm rings in 3 rows: whenever the system is on and there is smoke, heat or both.">
+    <ol class="walkcaps">
+      <li><b>Step 1: find the logic words.</b> The question says <b>and</b>, and <b>either … or</b>.</li>
+      <li><b>Step 2: name the inputs.</b> S is the smoke detector, H is the heat sensor and O is the on switch. The output is F.</li>
+      <li><b>Step 3: brackets first.</b> Smoke OR heat sets it off, so write <b>(S OR H)</b>. That's an OR gate.</li>
+      <li><b>Step 4: add the rest.</b> The system must also be on, so join the brackets to O with AND: <b>F = (S OR H) AND O</b>.</li>
+      <li><b>Step 5: the truth table.</b> 3 inputs give 2 × 2 × 2 = 8 rows. Count up in binary for the inputs.</li>
+    </ol>
+    <p class="lexpr"><span data-from="3">F = (S OR H)</span><span data-from="4"> AND O</span></p>
+    <svg class="dia lgc" viewBox="0 0 390 210" role="img" aria-label="Logic circuit for F = (S OR H) AND O. The smoke detector S and heat sensor H go into an OR gate. Its output and the on switch O go into an AND gate, which rings the alarm bell F.">
+      <g data-from="3"><path class="lw" data-w="S" d="M80 38 H140"/><path class="lw" data-w="H" d="M80 98 H140"/>
+        <path class="gt" data-w="S OR H" d="M128 22 Q194 22 212 68 Q194 114 128 114 Q148 68 128 22 Z"/><text class="gn" x="168" y="73" text-anchor="middle">OR</text>
+        <text class="lv" data-w="S" x="108" y="29">0</text><text class="lv" data-w="H" x="108" y="89">0</text></g>
+      <g data-from="4"><path class="lw" data-w="S OR H" d="M212 68 H228 V88 H252"/><path class="lw" data-w="O" d="M80 168 H228 V148 H252"/>
+        <path class="lw" data-w="(S OR H) AND O" d="M314 118 H326"/>
+        <path class="gt" data-w="(S OR H) AND O" d="M246 78 H275 A40 40 0 0 1 275 158 H246 Z"/><text class="gn" x="274" y="123" text-anchor="middle">AND</text>
+        <text class="lv" data-w="O" x="108" y="159">0</text><text class="lv" data-w="S OR H" x="220" y="59">0</text>
+        <g class="lamp bell" data-w="(S OR H) AND O" transform="translate(326 118)"></g><text class="swl" x="343" y="154" text-anchor="middle">Alarm F</text></g>
+      <g data-from="2"><g class="lsw" data-in="S" transform="translate(34 38)"></g><g class="lsw" data-in="H" transform="translate(34 98)"></g><g class="lsw" data-in="O" transform="translate(34 168)"></g></g>
+    </svg>
+  </div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Find the logic words</p><p>"and", "either ... or"</p></li>
+    <li class="bd-step"><p class="bd-h">Brackets first</p><p>Smoke or heat: <b>(S OR H)</b></p></li>
+    <li class="bd-step"><p class="bd-h">Add the rest</p><p><b>F = (S OR H) AND O</b></p></li>
+    <li class="bd-step"><p class="bd-h">Rows</p><p>3 inputs, so 2 × 2 × 2 = <b>8 rows</b></p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>F = (S OR H) AND O<br>1 mark: S OR H<br>1 mark: AND O<br>1 mark: brackets in the right place / fully correct</td><td>3</td><td>Allow O AND (S OR H). Allow symbols: ∧ ∨ ¬. Do not accept S OR H AND O without brackets for the third mark.</td></tr>
+    <tr><td>(b)</td><td>8 rows<br>Because there are 3 inputs and 2³ = 8 / each input can be 0 or 1</td><td>2</td><td></td></tr></table></div>
+</section>
+
+<section class="ls-s ls-part" data-part="Inside the CPU" data-icon="cpu">
+  <h2>Part 4: Inside the CPU</h2>
+  <p>Name the register, then say what it holds. "Address" or "data" is often the mark.</p>
+</section>
+
+<section class="ls-s ls-q" data-part="Inside the CPU">
+  <div class="ls-qq">
+    <p>The CPU uses registers during the fetch-execute cycle.</p>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>State the purpose of the program counter (PC).</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>Describe how the MAR and MDR are used during the <b>fetch</b> stage.</p><span class="ls-mk">[4]</span></div>
+    <div class="ls-lines" data-n="5"></div>
+  </div>
+  <div class="ls-show" hidden>
+  <div class="stepper cpustep" data-stepper>
+  <div class="cpud">
+    <div class="cpubox"><span class="cpul">CPU</span>
+      <div class="regs4">
+        <div class="reg" data-at="1 2 4"><b>PC</b><span class="sv" data-at="1 2 3">0</span><span class="sv" data-at="4 5 6">1</span></div>
+        <div class="reg" data-at="2"><b>MAR</b><span class="sv" data-at="1">–</span><span class="sv" data-at="2 3 4 5 6">0</span></div>
+        <div class="reg" data-at="3"><b>MDR</b><span class="sv" data-at="1 2">–</span><span class="sv" data-at="3 4 5 6">ADD 7</span></div>
+        <div class="reg" data-at="6"><b>ACC</b><span class="sv" data-at="1 2 3 4 5">5</span><span class="sv" data-at="6">12</span></div>
+      </div>
+      <div class="units2"><div class="unit" data-at="5"><b>Control unit</b><span>decodes</span></div><div class="unit" data-at="6"><b>ALU</b><span>does the maths</span></div></div>
+    </div>
+    <div class="ram"><span class="cpul">RAM</span>
+      <div class="cell" data-at="2 3"><i>0</i>ADD 7</div><div class="cell"><i>1</i>STORE 9</div><div class="cell"><i>2</i>…</div>
+    </div>
+  </div>
+  <ol class="stepcaps">
+    <li>The <b>program counter (PC)</b> holds the address of the next instruction: 0.</li>
+    <li><b>Fetch:</b> the address in the PC is copied into the <b>MAR</b>.</li>
+    <li><b>Fetch:</b> the instruction at that address, ADD 7, is copied from RAM into the <b>MDR</b>.</li>
+    <li><b>Fetch:</b> the PC goes up by 1, ready for the next instruction.</li>
+    <li><b>Decode:</b> the <b>control unit</b> works out what ADD 7 means.</li>
+    <li><b>Execute:</b> the <b>ALU</b> adds 7 to the 5 in the <b>accumulator</b>, giving 12. Then the cycle starts again.</li>
+  </ol>
+  </div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">PC</p><p>Holds the <b>address</b> of the next instruction.</p></li>
+    <li class="bd-step"><p class="bd-h">PC to MAR</p><p>The address in the PC is copied into the <b>MAR</b>.</p></li>
+    <li class="bd-step"><p class="bd-h">Memory to MDR</p><p>The instruction at that address is fetched from RAM into the <b>MDR</b>.</p></li>
+    <li class="bd-step"><p class="bd-h">PC + 1</p><p>The PC goes up by 1, ready for the next instruction.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>Holds the address of the next instruction to be fetched</td><td>1</td><td>NE: "holds the next instruction" (it holds the address)</td></tr>
+    <tr><td>(b)</td><td>The address in the PC is copied to the MAR<br>The MAR holds the address of the memory location to fetch from<br>The instruction/data at that address is sent from RAM to the MDR<br>The MDR holds the instruction/data that has been fetched</td><td>4</td><td>Max 4. Do not credit decode/execute points.</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Inside the CPU">
+  <div class="ls-qq">
+    <div class="ls-part-q"><span class="ls-l"></span><p>Complete the table by writing the name of the register for each description.</p><span class="ls-mk">[4]</span></div>
+    <table class="tbl ls-tab"><tr><th>Description</th><th>Register</th></tr>
+      <tr><td>Holds the address of the next instruction</td><td></td></tr>
+      <tr><td>Holds the address of where data is to be fetched from or written to</td><td></td></tr>
+      <tr><td>Holds the data or instruction that has been fetched from memory</td><td></td></tr>
+      <tr><td>Stores the results of calculations done by the ALU</td><td></td></tr></table>
+  </div>
+  <div class="ls-show" hidden>
+  <div class="sim" data-order data-done="That is one full fetch-execute cycle. Then it starts again with the next instruction."><ol><li>The address in the PC is copied to the MAR</li><li>The instruction at that address is copied into the MDR</li><li>The PC goes up by 1</li><li>The control unit decodes the instruction</li><li>The instruction is executed</li></ol></div>
+  </div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td></td><td>Program counter (PC)<br>Memory address register (MAR)<br>Memory data register (MDR)<br>Accumulator (ACC)</td><td>4</td><td>1 mark each. Allow the short names. Allow "memory buffer register" for MDR.</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-q" data-part="Inside the CPU">
+  <div class="ls-qq">
+    <p>A games company is choosing a CPU for a new games console.</p>
+    <table class="tbl ls-tab"><tr><th></th><th>CPU X</th><th>CPU Y</th></tr><tr><td>Clock speed</td><td>3.6 GHz</td><td>2.8 GHz</td></tr><tr><td>Cores</td><td>4</td><td>8</td></tr><tr><td>Cache</td><td>8 MB</td><td>16 MB</td></tr></table>
+    <div class="ls-part-q"><span class="ls-l">(a)</span><p>State what is meant by clock speed.</p><span class="ls-mk">[1]</span></div>
+    <div class="ls-lines" data-n="2"></div>
+    <div class="ls-part-q"><span class="ls-l">(b)</span><p>Explain how the larger cache in CPU Y could improve performance.</p><span class="ls-mk">[2]</span></div>
+    <div class="ls-lines" data-n="3"></div>
+    <div class="ls-part-q"><span class="ls-l">(c)</span><p>Explain why CPU Y, with twice as many cores, may <b>not</b> run a program twice as fast.</p><span class="ls-mk">[2]</span></div>
+    <div class="ls-lines" data-n="3"></div>
+  </div>
+  <div class="ls-show" hidden><div data-cpu></div></div>
+  <div class="ls-bd" hidden><ol>
+    <li class="bd-step"><p class="bd-h">Clock speed</p><p>How many fetch-execute cycles per second. 3.6 GHz = 3.6 billion a second.</p></li>
+    <li class="bd-step"><p class="bd-h">Cache</p><p>Very fast memory on the CPU. Bigger cache: more data kept close, fewer slow trips to RAM.</p></li>
+    <li class="bd-step"><p class="bd-h">Cores</p><p>Some programs can't be split into parts, and cores must share work and wait for each other.</p></li>
+  </ol></div>
+  <div class="ls-ms" hidden><table class="tbl ls-mst"><tr><th>Q</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr>
+    <tr><td>(a)</td><td>The number of fetch-execute cycles the CPU can carry out per second</td><td>1</td><td>Allow "instructions per second". NE: "how fast the CPU is"</td></tr>
+    <tr><td>(b)</td><td>More data/instructions can be stored in the cache<br>so the CPU needs to fetch from (slower) RAM less often / cache is faster to access than RAM</td><td>2</td><td>Second mark must explain why that is faster</td></tr>
+    <tr><td>(c)</td><td>Not all programs can be split into tasks for different cores / some tasks depend on the result of others<br>Cores have to communicate / share work, which takes time / the program may not be written to use multiple cores</td><td>2</td><td>Any two</td></tr></table></div>
+</section>
+
+<section class="ls-s ls-title" data-part="End">
+  <h2>Well done</h2>
+  <p>Look back at your answers. Which one would you get full marks on now?</p>
+  <div class="ls-plan">
+    <div><icon name="thumbup"><b>Got it</b><span>I can do this in the exam</span></div>
+    <div><icon name="target"><b>Nearly</b><span>I need one more go</span></div>
+    <div><icon name="book"><b>Not yet</b><span>I'll revise this topic</span></div>
+  </div>
+</section>
