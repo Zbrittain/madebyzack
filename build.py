@@ -1436,7 +1436,7 @@ def build_codebot():
     Levels: content/games/codebot-levels.json (code + seq of dot colours). Engine assets/codebot-engine.js,
     page assets/codebot.js + codebot.css. backend/api/test-codebot.mjs checks every level."""
     lv = json.load(open(os.path.join(ROOT, "content", "games", "codebot-levels.json"), encoding="utf-8"))
-    data = json.dumps({"chapters": lv["chapters"], "levels": lv["levels"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"chapters": lv["chapters"], "levels": lv["levels"], "pictures": lv.get("pictures", {}), "palette": lv.get("palette", {})}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/codebot.css?v={BUILD}">'
     body = f"""<div id="cb" class="game cb"><p>Loading Dotpath...</p><noscript>Dotpath needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
