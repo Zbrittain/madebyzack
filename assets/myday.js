@@ -133,7 +133,7 @@
       '<span class="md-priv" title="Only you can see this">' + (I.eye || "") + "Only you</span>" +
       '<button type="button" class="md-add" data-act="meet">' + (I.plus || "") + "<span>Meetings</span></button>" +
       (sow && sow.length ? '<button type="button" class="md-add md-les" data-act="lessons">' + (I.book || "") + "<span>Lessons</span></button>" : "") +
-      '<button type="button" class="md-edit" data-act="edit" title="Change my timetable">' + (I.pen || "") + '<span class="sr">Change my timetable</span></button></div>';
+      '<button type="button" class="md-add md-editbtn" data-act="edit" title="Fill in or change my timetable">' + (I.pen || "") + "<span>Edit</span></button></div>";
   }
   function current() {   // {now, next} for today, if school is on
     var t = new Date(), wd = (t.getDay() + 6) % 7;
@@ -334,6 +334,128 @@
     return h + '</div><p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
   }
 
+  // ---- Edit my timetable on the page (Zack, 2026-12-09): class buttons paint slots, tap a slot to edit it, Times panel ----
+  var ed = null;   // {rows, sel, room: {class: room}, pop: "d|p", times: false, dirty}
+  var TEMPLATE = [["Pre-School", "08:15", "08:25"], ["Form AM", "08:25", "08:45"], ["1", "08:45", "09:35"], ["2", "09:35", "10:25"], ["Break AM", "10:25", "10:45"], ["3", "10:45", "11:35"],
+    ["4", "11:35", "12:25"], ["Form PM", "12:25", "12:55"], ["Break PM", "12:55", "13:25"], ["5", "13:25", "14:15"], ["6", "14:15", "15:05"], ["Post-School", "15:05", "16:00"]];
+  var SPECIAL = [["PPA", "PPA"], ["SUP", "Supply"], ["Duty", "Duty"]];
+  function edStart() {
+    var rs = (rows || []).map(function (r) { return Object.assign({}, r); });
+    if (!rs.length) DAYS.forEach(function (n, d) { TEMPLATE.forEach(function (t) { rs.push({ d: d, p: t[0], s: t[1], e: t[2], g: "", r: "" }); }); });
+    var room = {}, count = {};
+    rs.forEach(function (r) { if (r.g && r.r && !/^(n\/a|venue)$/i.test(r.r)) { var k = r.g + "|" + r.r; count[k] = (count[k] || 0) + 1; if (!room[r.g] || count[k] > count[r.g + "|" + room[r.g]]) room[r.g] = r.r; } });
+    ed = { rows: rs, sel: null, room: room, pop: null, times: false, dirty: false, extra: [] };
+  }
+  function edClasses() {
+    var list = [];
+    ed.rows.concat(ed.extra.map(function (g) { return { g: g }; })).forEach(function (r) { var g = (r.g || "").trim(); if (g && !SPECIAL.some(function (x) { return x[0] === g; }) && list.indexOf(g) < 0) list.push(g); });
+    return list.sort(function (a, b) { return (year(a) || 99) - (year(b) || 99) || a.localeCompare(b); });
+  }
+  function edKeys() {
+    var keys = TEMPLATE.map(function (t) { return t[0]; });
+    ed.rows.forEach(function (r) { if (!keys.some(function (k) { return k.toLowerCase() === r.p.toLowerCase(); })) keys.push(r.p); });
+    return keys;
+  }
+  function edRow(d, p) { return ed.rows.filter(function (r) { return r.d === d && r.p.toLowerCase() === p.toLowerCase(); })[0]; }
+  function edMake(d, p) {   // a missing slot gets the times other days use for it
+    var like = ed.rows.filter(function (r) { return r.p.toLowerCase() === p.toLowerCase() && (d === 4) === (r.d === 4); })[0] || ed.rows.filter(function (r) { return r.p.toLowerCase() === p.toLowerCase(); })[0];
+    var t = TEMPLATE.filter(function (x) { return x[0] === p; })[0] || [p, "09:00", "10:00"];
+    var r = { d: d, p: p, s: like ? like.s : t[1], e: like ? like.e : t[2], g: "", r: "" };
+    ed.rows.push(r); return r;
+  }
+  function editView() {
+    var h = '<div class="md-hd"><div><h1>Edit my timetable</h1><p class="md-sub">' + (ed.times ? "Change when each part of the day starts and ends." : ed.sel != null ? "Now tap every slot where " + esc(ed.sel ? name(ed.sel) : "nothing") + " goes." : "Pick a class, then tap the slots it goes in. Or tap a slot to change it.") + "</p></div>" +
+      '<button type="button" class="md-add md-times" data-act="times" aria-pressed="' + ed.times + '">' + (I.clock || "") + "<span>Times</span></button>" +
+      '<button type="button" class="tc-btn" data-act="edsave"' + (ed.dirty ? "" : " disabled") + ">" + (I.checkcircle || "") + "<span>Save changes</span></button>" +
+      '<button type="button" class="md-cancel" data-act="edcancel">' + (ed.dirty ? "Cancel" : "Done") + "</button></div>";
+    if (ed.times) return h + timesView();
+    h += '<div class="md-pal" role="group" aria-label="Pick what to put in slots">' + edClasses().map(function (g) {
+      return '<button type="button" class="md-chip ' + kind({ g: g }) + '" data-sel="' + esc(g) + '" aria-pressed="' + (ed.sel === g) + '">' + esc(g) + "</button>";
+    }).join("") + SPECIAL.map(function (x) { return '<button type="button" class="md-chip ' + kind({ g: x[0] }) + '" data-sel="' + x[0] + '" aria-pressed="' + (ed.sel === x[0]) + '">' + x[1] + "</button>"; }).join("") +
+      '<button type="button" class="md-chip clear" data-sel="" aria-pressed="' + (ed.sel === "") + '">' + (I.xcircle || "") + "Empty</button>" +
+      '<span class="md-newc"><input id="mf-new" maxlength="40" placeholder="New class, e.g. 10b/Cp1" aria-label="New class"><button type="button" class="md-arr" data-act="newclass" title="Add class">' + (I.plus || "") + "</button></span>";
+    if (ed.sel && !SPECIAL.some(function (x) { return x[0] === ed.sel; })) h += '<label class="md-selroom">Room for ' + esc(ed.sel) + '<input id="mf-room" maxlength="30" value="' + esc(ed.room[ed.sel] || "") + '"></label>';
+    h += "</div>";
+    if (ed.pop) h += popView();
+    var keys = edKeys(), thin = function (p) { return !/^\d+$/.test(p); };
+    h += '<div class="md-wk md-edwk" style="grid-template-rows:auto ' + keys.map(function (p) { return thin(p) ? "minmax(32px,auto)" : "minmax(52px,auto)"; }).join(" ") + '">';
+    h += "<div></div>" + DAYS.map(function (n) { return '<div class="md-dh">' + n + "</div>"; }).join("");
+    keys.forEach(function (p) {
+      h += '<div class="md-sl">' + esc(short(p)) + "</div>";
+      DAYS.forEach(function (n, d) {
+        var r = edRow(d, p) || { p: p, s: "", g: "" }, k = r.g ? kind(r) : "empty";
+        h += '<button type="button" class="md-c ed ' + k + (thin(p) ? " thin" : "") + (ed.pop === d + "|" + p ? " pop" : "") + '" data-slot="' + d + "|" + esc(p) + '">' +
+          (r.g ? "<b>" + esc(name(r.g)) + "</b>" : '<b class="md-plus">' + (I.plus || "+") + "</b>") + '<span class="md-tt">' + esc(r.s) + (r.r && !thin(p) && !/^(n\/a|venue)$/i.test(r.r) ? " · " + esc(r.r) : "") + "</span></button>";
+      });
+    });
+    return h + '</div><p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + '</p><p class="md-sub"><button type="button" class="md-linkbtn" data-act="edit-paste">Or paste it from a spreadsheet</button></p>';
+  }
+  function popView() {
+    var pp = ed.pop.split("|"), d = +pp[0], p = pp.slice(1).join("|"), r = edRow(d, p) || { g: "", r: "", s: "", e: "" };
+    return '<div class="md-pop"><b>' + esc(DAYS[d] + ", " + label(p)) + (r.s ? " <span>" + esc(r.s + " to " + r.e) + "</span>" : "") + "</b>" +
+      '<label class="md-lab">Class or job<input id="mf-g" list="md-cls" maxlength="40" value="' + esc(r.g || "") + '"></label><datalist id="md-cls">' +
+      edClasses().concat(SPECIAL.map(function (x) { return x[0]; })).map(function (g) { return '<option value="' + esc(g) + '">'; }).join("") + "</datalist>" +
+      '<label class="md-lab">Room<input id="mf-r" maxlength="30" value="' + esc(/^(n\/a|venue)$/i.test(r.r || "") ? "" : r.r || "") + '"></label>' +
+      '<div class="md-btns"><button type="button" class="tc-btn" data-act="popok">' + (I.checkcircle || "") + '<span>OK</span></button><button type="button" class="md-del" data-act="popclear">Empty it</button><button type="button" class="md-cancel" data-act="popclose">Close</button></div></div>';
+  }
+  function timesView() {
+    var keys = edKeys(), h = '<div class="md-times-t"><div class="md-th"></div><div class="md-th">Monday to Thursday</div><div class="md-th">Friday</div>';
+    keys.forEach(function (p, i) {
+      var a = edRow(0, p) || edRow(1, p) || {}, f = edRow(4, p) || {};
+      h += '<div class="md-sl">' + esc(label(p)) + "</div>" +
+        '<div class="md-tp"><input type="time" id="mf-ts' + i + '" value="' + esc(a.s || "") + '" aria-label="' + esc(label(p)) + ' starts, Monday to Thursday"><span>to</span><input type="time" id="mf-te' + i + '" value="' + esc(a.e || "") + '" aria-label="' + esc(label(p)) + ' ends, Monday to Thursday"></div>' +
+        '<div class="md-tp"><input type="time" id="mf-fs' + i + '" value="' + esc(f.s || "") + '" aria-label="' + esc(label(p)) + ' starts, Friday"><span>to</span><input type="time" id="mf-fe' + i + '" value="' + esc(f.e || "") + '" aria-label="' + esc(label(p)) + ' ends, Friday"></div>';
+    });
+    return h + '</div><div class="md-btns" style="margin-top:12px"><button type="button" class="tc-btn" data-act="timesok">' + (I.checkcircle || "") + '<span>Use these times</span></button></div><p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p>";
+  }
+  function edClick(b) {
+    var a = b.dataset.act, v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+    if (b.dataset.sel != null) { keepRoom(); ed.sel = ed.sel === b.dataset.sel ? null : b.dataset.sel; ed.pop = null; draw(); return true; }
+    if (b.dataset.slot) {
+      var pp = b.dataset.slot.split("|"), d = +pp[0], p = pp.slice(1).join("|");
+      if (ed.sel != null) {
+        keepRoom();
+        var r = edRow(d, p) || edMake(d, p);
+        if (r.g === ed.sel && ed.sel) { r.g = ""; r.r = ""; }   // tap again to take it off
+        else { r.g = ed.sel; r.r = ed.sel && !SPECIAL.some(function (x) { return x[0] === ed.sel; }) ? ed.room[ed.sel] || "" : ""; }
+        ed.dirty = true;
+      } else ed.pop = ed.pop === b.dataset.slot ? null : b.dataset.slot;
+      draw(); return true;
+    }
+    if (a === "newclass") { var g = v("mf-new"); if (g && ed.extra.indexOf(g) < 0) ed.extra.push(g); if (g) ed.sel = g; draw(); return true; }
+    if (a === "popok" || a === "popclear") {
+      var q = ed.pop.split("|"), r2 = edRow(+q[0], q.slice(1).join("|")) || edMake(+q[0], q.slice(1).join("|"));
+      r2.g = a === "popok" ? v("mf-g") : ""; r2.r = a === "popok" ? v("mf-r") : "";
+      if (r2.g && r2.r) ed.room[r2.g] = ed.room[r2.g] || r2.r;
+      ed.pop = null; ed.dirty = true; draw(); return true;
+    }
+    if (a === "popclose") { ed.pop = null; draw(); return true; }
+    if (a === "times") { ed.times = !ed.times; ed.pop = null; ed.sel = null; draw(); return true; }
+    if (a === "timesok") {
+      var bad = false;
+      edKeys().forEach(function (p, i) {
+        [[[0, 1, 2, 3], "mf-ts", "mf-te"], [[4], "mf-fs", "mf-fe"]].forEach(function (g) {
+          var st = v(g[1] + i), en = v(g[2] + i);
+          if (!st && !en) return;
+          if (!/^\d\d:\d\d$/.test(st) || !/^\d\d:\d\d$/.test(en) || mins(en) <= mins(st)) { bad = true; return; }
+          g[0].forEach(function (d) { var r = edRow(d, p) || edMake(d, p); r.s = st; r.e = en; });
+        });
+      });
+      if (bad) { document.getElementById("md-msg").textContent = "Check the times: each part must end after it starts."; return true; }
+      ed.times = false; ed.dirty = true; msg = "Times changed. Press Save changes to keep them."; draw(); msg = ""; return true;
+    }
+    if (a === "edsave") {
+      keepRoom();
+      var out = ed.rows.filter(function (r) { return r.s && r.e; }).map(function (r) { return { d: r.d, p: r.p, s: r.s, e: r.e, g: r.g || "", r: r.r || "" }; });
+      saveTT({ rows: out }, "Saved.", function () { ed = null; });
+      return true;
+    }
+    if (a === "edcancel") { ed = null; draw(); return true; }
+    if (a === "edit-paste") { ed = null; editing = true; draw(); return true; }
+    return false;
+  }
+  function keepRoom() { var el = document.getElementById("mf-room"); if (el && ed.sel) ed.room[ed.sel] = el.value.trim(); }
+
   function editor() {
     return '<div class="md-set"><h1>Add my timetable</h1>' +
       '<p class="md-sub">Your timetable is saved on your account. It never goes into the public website files.</p>' +
@@ -403,8 +525,8 @@
   }
 
   function fit() {   // the views fill the screen below the header, so there is no scroll bar
-    var box = root.querySelector(".md-list, .md-wk, .md-mgrid");
-    if (!box) return;
+    var box = root.querySelector(".md-list, .md-wk, .md-mgrid");   // (.md-edwk is a .md-wk too)
+    if (!box || box.classList.contains("md-edwk")) return;   // editing: slots keep a comfortable size
     if (window.innerWidth <= 760) { box.style.height = ""; box.style.gridTemplateRows = "none"; box.style.gridAutoRows = "auto"; return; }   // phones: the list just runs down the page
     var top = box.getBoundingClientRect().top + window.scrollY;
     var n = box.children.length, least = view === "week" ? (box.style.gridTemplateRows.match(/[^.]1fr/g) || []).length * 50 + (box.style.gridTemplateRows.match(/\.6fr/g) || []).length * 30 + 70 : view === "month" ? 420 : n * 44 + 70;   // never squashed: a short screen scrolls instead
@@ -418,7 +540,9 @@
     if (lessons) { root.innerHTML = lessonsView(); return; }
     if (cover) { if (!/^mf-/.test((document.activeElement || {}).id || "")) root.innerHTML = coverView(); return; }
     if (meeting) { if (!root.contains(document.activeElement) || document.activeElement === document.body || !/^mf-/.test(document.activeElement.id)) root.innerHTML = meetingsView(); return; }
-    if (editing || !rows || !rows.length) { if (!focus) root.innerHTML = editor(); return; }
+    if (editing) { if (!focus) root.innerHTML = editor(); return; }
+    if ((!rows || !rows.length) && !ed) edStart();
+    if (ed) { if (!/^mf-/.test((document.activeElement || {}).id || "")) { root.innerHTML = editView(); fit(); } return; }
     if (view === "month" && /^mf-/.test((document.activeElement || {}).id || "")) return;
     root.innerHTML = view === "week" ? week() : view === "month" ? month() : today();
     fit();
@@ -483,8 +607,9 @@
       return;
     }
     var act = b.dataset.act;
-    if (act === "edit") { editing = true; msg = ""; draw(); return; }
-    if (act === "cancel") { editing = false; meeting = false; cover = null; lessons = false; if (document.activeElement) document.activeElement.blur(); draw(); return; }
+    if (ed && edClick(b)) return;
+    if (act === "edit") { edStart(); msg = ""; draw(); return; }
+    if (act === "cancel") { editing = false; if (!rows || !rows.length) ed = null; meeting = false; cover = null; lessons = false; if (document.activeElement) document.activeElement.blur(); draw(); return; }
     if (act === "meet") { meeting = true; msg = ""; draw(); return; }
     if (act === "lessons") { lessons = true; msg = ""; draw(); return; }
     if (b.dataset.les) {
@@ -556,7 +681,7 @@
   if (cached && Array.isArray(cached.rows)) take(cached);
   draw();
   window.addEventListener("resize", fit);
-  setInterval(function () { if (!editing && !meeting && !cover && !lessons && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
+  setInterval(function () { if (!editing && !ed && !meeting && !cover && !lessons && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
   function sync() {
     if (!owner() || !window.MBZA) return;
     window.MBZA.call("GET", "/timetable").then(function (j) {

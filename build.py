@@ -923,7 +923,7 @@ def teach_topics():
 
 def my_day_js():
     """The scripts for the owner's timetable (full page /my-day/, and the small card at the top of /teach/)."""
-    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book"]}).replace("</", "<\\/")
+    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle"]}).replace("</", "<\\/")
     return f'<script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
 
@@ -933,7 +933,7 @@ def build_my_day():
     Zack pastes it once from his Google Sheet (Week_Calendar tab) and it is saved on his account (GET/POST /timetable).
     Today view = a list of the day (mockup B), Week view = a board of the week (mockup C), both fit the screen.
     Mockups: project files screenshots/timetable/. assets/myday.js"""
-    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book"]}).replace("</", "<\\/")
+    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle"]}).replace("</", "<\\/")
     body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("calendar", "lg")}<div><h1>My timetable</h1><p>This page is private.</p></div></div>
 <p class="lede">It only shows for the site owner, signed in as a teacher. <a href="/account/?teacher">Sign in as a teacher</a>.
 If this is your page and you were already signed in, sign out and sign in again once.</p></div>
