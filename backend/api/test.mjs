@@ -89,5 +89,15 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   c = await call("GET", "/code"); assert.equal(c.status, 401);
   c = await call("POST", "/xp", { kind: "code", ref: "b1", stars: 2 }, lr.token); assert.deepEqual(c.user.progress.code, { b1: 2 });   // editor work and Code Bot stars kept apart
 }
+// Teacher lessons (/teach/)
+{
+  const tl = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach1", email: "zack@school.org", email_verified: true }) });
+  let l = await call("GET", "/lessons", null, tl.token); assert.equal(l.lessons, null);
+  l = await call("POST", "/lessons", { list: [{ id: "a1", t: "Year 10 <b>CPU</b>", top: "1.1", s: ["a:exam-skills:1", "q:1.1.1:3", { h: "Plenary", p: "Talk to a partner" }], at: 5 }] }, tl.token); assert.equal(l.saved, true);
+  l = await call("GET", "/lessons", null, tl.token); assert.equal(l.lessons.list[0].t, "Year 10 bCPU/b"); assert.equal(l.lessons.list[0].s.length, 3);
+  l = await call("POST", "/lessons", { list: [{ id: "x", s: ["<script>"] }] }, tl.token); assert.equal(l.status, 400);
+  const pl = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil9" }), nonce: "n1" });
+  l = await call("GET", "/lessons", null, pl.token); assert.equal(l.status, 403);
+}
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
 console.log("All sign-in API tests passed");

@@ -4,6 +4,9 @@
    Present MOVES each slide into the full screen view and back again, so the live animations keep working.
    Keys in Present: left/right or space to move, S show it, M mark scheme, Esc to close. */
 (function () {
+  // Teach lessons (/teach/lesson/): teach-view.js puts the slides together first, then hands over here.
+  if (window.mbzLessonReady) window.mbzLessonReady.then(start); else start();
+  function start() {
   var root = document.getElementById("ls");
   if (!root) return;
   var slides = Array.prototype.slice.call(root.querySelectorAll(".ls-s"));
@@ -178,7 +181,7 @@
       var q = s.querySelector(".ls-qq").cloneNode(true);
       q.querySelectorAll(".ls-lines,.ls-box").forEach(function (x) { x.remove(); });
       q.querySelectorAll(".ls-part-q").forEach(function (d) {
-        var p = document.createElement("p"), l = d.querySelector(".ls-l"), t = d.querySelector("p"), m = d.querySelector(".ls-mk");
+        var p = document.createElement("p"), l = d.querySelector(".ls-l"), t = d.querySelector(".ls-qt") || d.querySelector("p"), m = d.querySelector(".ls-mk");
         p.innerHTML = (l && l.textContent ? "<b>" + l.textContent + "</b> " : "") + t.innerHTML + " <b>" + m.textContent + "</b>";
         d.parentNode.replaceChild(p, d);
       });
@@ -215,5 +218,6 @@
     var sc = document.createElement("script"), b = document.querySelector("script[data-build]");
     sc.src = "/assets/slides.js?v=" + (b ? b.getAttribute("data-build") : ""); sc.onload = run;
     document.head.appendChild(sc);
+  }
   }
 })();
