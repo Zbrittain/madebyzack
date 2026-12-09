@@ -64,6 +64,350 @@
    "Using a loop to count each lap",
    "Writing out the steps for one lap",
    "Only the details that matter to the game are kept."
+  ],
+  [
+   "What are the three parts of computational thinking in the OCR course?",
+   "Abstraction, decomposition and algorithmic thinking",
+   "Input, process and output, plus storage",
+   "Sequence, selection and iteration",
+   "Searching, sorting and testing",
+   "These are the three named in the spec."
+  ],
+  [
+   "Which is an example of decomposition?",
+   "Splitting a school website into pages",
+   "Hiding the details of how a car engine works",
+   "Writing the steps to make toast",
+   "Drawing a flowchart of a loop",
+   "Breaking a big problem into parts."
+  ],
+  [
+   "Which is an example of abstraction?",
+   "A tube map leaving out the real distances",
+   "Splitting homework into separate tasks",
+   "Testing a program with boundary data",
+   "Writing code in Python",
+   "Only the useful details are kept."
+  ],
+  [
+   "Why is abstraction useful?",
+   "It makes a problem simpler to solve",
+   "It makes a program run more slowly",
+   "It adds more detail to the problem",
+   "It removes the need for any testing",
+   "Unneeded detail is ignored."
+  ],
+  [
+   "Why is decomposition useful?",
+   "Smaller parts are easier to solve and test",
+   "It makes the program into one long part",
+   "It removes the need for any planning",
+   "It hides the details of the problem",
+   "Each part can be tackled on its own."
+  ],
+  [
+   "A game shows a car as a coloured box with a speed. What is this?",
+   "Abstraction",
+   "Decomposition",
+   "Iteration",
+   "Validation",
+   "Details like the engine are left out."
+  ],
+  [
+   "A team splits a game into menus, levels and scoring. What is this?",
+   "Decomposition",
+   "Abstraction",
+   "Selection",
+   "Encryption",
+   "The big problem is broken up."
+  ],
+  [
+   "Which detail would you abstract away in a weather app?",
+   "The colour of the clouds in each photo",
+   "The temperature for each day",
+   "The chance of rain each hour",
+   "The wind speed and direction",
+   "Keep only what users need."
+  ],
+  [
+   "Which is the BEST definition of abstraction?",
+   "Removing details that aren't needed to solve the problem",
+   "Breaking a problem into smaller, simpler problems",
+   "Writing a clear series of steps to solve a problem",
+   "Checking a program works by running test data",
+   "Focus on what matters."
+  ],
+  [
+   "Why might a big project be decomposed for a team?",
+   "Different people can work on different parts",
+   "So the whole team writes the same code",
+   "So nobody needs to talk to each other",
+   "So the project needs no testing at all",
+   "Work can be shared out."
+  ],
+  [
+   "What does an algorithm need to be?",
+   "A clear, ordered set of steps",
+   "A program written in Python",
+   "A drawing of the screen layout",
+   "A list of all the variables used",
+   "Algorithms can be in pseudocode or flowcharts."
+  ],
+  [
+   "A map app finds the quickest route. Which detail is abstracted away?",
+   "The names of the shops along the road",
+   "The length of each road",
+   "Which roads are one way",
+   "The speed limit on each road",
+   "Only routing details matter."
+  ],
+  [
+   "Which is an example of pattern recognition helping a programmer?",
+   "Spotting that several parts work the same way",
+   "Removing the colours from the user interface",
+   "Splitting a program into separate files",
+   "Testing every value with normal data",
+   "Repeated patterns can share code."
+  ],
+  [
+   "A recipe tells you to 'chop an onion' without explaining how. What is this?",
+   "Abstraction",
+   "Decomposition",
+   "Iteration",
+   "Casting",
+   "The detail of chopping is hidden."
+  ],
+  [
+   "Which question helps with decomposition?",
+   "What smaller tasks make up this problem?",
+   "Which details can I ignore here?",
+   "What data type should I use?",
+   "What is the output of this line?",
+   "It identifies sub-problems."
+  ],
+  [
+   "Which question helps with abstraction?",
+   "Which details can I ignore here?",
+   "What smaller tasks make up this problem?",
+   "Which loop should I use here?",
+   "How many inputs does it need?",
+   "Keep only what is relevant."
+  ],
+  [
+   "Writing 'Step 1: input the number, Step 2: double it, Step 3: output it' is...",
+   "Algorithmic thinking",
+   "Abstraction",
+   "Decomposition",
+   "Validation",
+   "Ordered steps to solve a problem."
+  ],
+  [
+   "In a school timetable program, what might be abstracted away?",
+   "The colour of each teacher's car",
+   "The room for each lesson",
+   "The time each lesson starts",
+   "The subject being taught",
+   "Irrelevant details are removed."
+  ],
+  [
+   "Which is a benefit of breaking code into sub programs?",
+   "Each part can be written and tested separately",
+   "The program never needs to be tested",
+   "The code can only be used once",
+   "Variables become global everywhere",
+   "Decomposition makes code manageable."
+  ],
+  [
+   "A football game uses a simple model of how the ball moves. What is this?",
+   "Abstraction of real physics",
+   "Decomposition of the pitch",
+   "Validation of the score",
+   "Iteration of the players",
+   "Real physics is simplified."
+  ],
+  [
+   "Which is NOT a part of computational thinking?",
+   "Encryption",
+   "Abstraction",
+   "Decomposition",
+   "Algorithmic thinking",
+   "Encryption is a security method."
+  ],
+  [
+   "Why do programmers plan an algorithm before coding?",
+   "To be clear about the steps before writing code",
+   "So the program runs faster on the CPU",
+   "So they don't need to test it later",
+   "Because computers can only run plans",
+   "Planning reduces mistakes."
+  ],
+  [
+   "What is a sub problem?",
+   "A smaller part of a bigger problem",
+   "A problem with the computer's hardware",
+   "An error in the code's syntax",
+   "A problem that can't be solved",
+   "Found by decomposition."
+  ],
+  [
+   "A sat nav shows roads as simple lines. Why?",
+   "Only the routes matter to the driver",
+   "Roads really are thin lines",
+   "Photos of roads are illegal",
+   "Lines are harder to understand",
+   "Abstraction keeps what's useful."
+  ],
+  [
+   "Which is the correct match?",
+   "Decomposition: splitting into smaller parts",
+   "Abstraction: splitting into smaller parts",
+   "Decomposition: removing detail",
+   "Algorithmic thinking: removing detail",
+   "Know the three terms."
+  ],
+  [
+   "Making a cup of tea is split into boil water, add teabag, pour, add milk. This is...",
+   "Decomposition",
+   "Abstraction",
+   "Selection",
+   "Validation",
+   "One task split into steps."
+  ],
+  [
+   "What makes a good algorithm?",
+   "Clear steps that always solve the problem",
+   "As many steps as possible",
+   "Steps that can be done in any order",
+   "Steps written only in binary",
+   "It must be precise and correct."
+  ],
+  [
+   "Which part of computational thinking does a flowchart mostly show?",
+   "Algorithmic thinking",
+   "Abstraction",
+   "Decomposition",
+   "Encryption",
+   "It shows the steps."
+  ],
+  [
+   "A program to book cinema tickets ignores the film's plot. Why?",
+   "It isn't needed to book a seat",
+   "The plot is too long to store",
+   "Plots can't be stored as text",
+   "The law says it must be removed",
+   "Abstraction removes irrelevant detail."
+  ],
+  [
+   "Decomposing a problem should continue until...",
+   "Each part is simple enough to solve",
+   "There are exactly ten parts",
+   "The parts can't be named",
+   "The problem has no parts left",
+   "Stop when parts are manageable."
+  ],
+  [
+   "Which of these uses abstraction?",
+   "An icon of a bin for deleting files",
+   "A full photo of a real dustbin",
+   "A video of someone emptying a bin",
+   "A long text about recycling",
+   "A simple symbol stands for the idea."
+  ],
+  [
+   "What is the output of good algorithmic thinking?",
+   "A step-by-step solution",
+   "A list of unneeded details",
+   "A set of smaller problems",
+   "A finished computer game",
+   "It produces an algorithm."
+  ],
+  [
+   "Which describes abstraction in a computer game character?",
+   "Storing only health, position and score",
+   "Storing every cell of the character's body",
+   "Storing every thought the character might have",
+   "Storing the real weight of a human",
+   "Only useful data is kept."
+  ],
+  [
+   "Which helps reuse code in different programs?",
+   "Decomposing into general sub programs",
+   "Writing everything in one long block",
+   "Using only global variables",
+   "Avoiding any functions",
+   "Small general parts can be reused."
+  ],
+  [
+   "A teacher breaks marking into reading, checking and recording. What is this?",
+   "Decomposition",
+   "Abstraction",
+   "Iteration",
+   "Casting",
+   "Splitting a task up."
+  ],
+  [
+   "Which is a sign an algorithm is poor?",
+   "It doesn't always give the right answer",
+   "It has a clear set of steps written in order",
+   "It solves the problem",
+   "It ends when finished",
+   "Algorithms must be correct."
+  ],
+  [
+   "A model of the solar system ignores the sizes of moons. This is...",
+   "Abstraction",
+   "Decomposition",
+   "Selection",
+   "Sorting",
+   "A simpler model."
+  ],
+  [
+   "When planning a quiz app, which is decomposition?",
+   "Questions, scoring and results screen as parts",
+   "Ignoring the font of the questions",
+   "Writing the steps to check an answer",
+   "Choosing only multiple choice",
+   "Splitting the app into parts."
+  ],
+  [
+   "What is the main purpose of computational thinking?",
+   "Solving problems in a way a computer can carry out",
+   "Making computers run with less electricity",
+   "Writing code without any planning",
+   "Learning to type more quickly",
+   "It prepares solutions for computers."
+  ],
+  [
+   "Which is algorithmic thinking in a maze game?",
+   "Working out the moves to reach the exit",
+   "Removing the colours of the walls",
+   "Splitting the maze into four quarters",
+   "Choosing the size of the screen",
+   "Steps to solve the problem."
+  ],
+  [
+   "A school app shows a pupil's timetable but not every teacher's lunch break. This is...",
+   "Abstraction",
+   "Decomposition",
+   "Iteration",
+   "Casting",
+   "Irrelevant details are left out."
+  ],
+  [
+   "A programmer breaks 'online shop' into basket, payment and delivery. This is...",
+   "Decomposition",
+   "Abstraction",
+   "Validation",
+   "Selection",
+   "One big problem, smaller parts."
+  ],
+  [
+   "Which is the LEAST useful detail for a program that finds the fastest bus route?",
+   "The colour of each bus",
+   "The time each bus leaves",
+   "Where each bus stops",
+   "How long each journey takes",
+   "Abstraction removes it."
   ]
  ],
  "2.1.2": [
@@ -134,7 +478,7 @@
   [
    "What is a logic error?",
    "The program runs but gives the wrong result",
-   "The program won't run at all",
+   "The program won't run because a rule is broken",
    "A keyword is spelt wrongly",
    "A bracket has been left out",
    "For example using > instead of <."
@@ -146,6 +490,334 @@
    "6",
    "9",
    "3 × 2 = 6, then 6 + 1 = 7."
+  ],
+  [
+   "Which flowchart symbol shows a decision?",
+   "Diamond",
+   "Rectangle",
+   "Parallelogram",
+   "Rounded rectangle",
+   "Decisions have Yes/No branches."
+  ],
+  [
+   "Which flowchart symbol shows input or output?",
+   "Parallelogram",
+   "Diamond",
+   "Rectangle",
+   "Circle",
+   "e.g. INPUT name, OUTPUT total."
+  ],
+  [
+   "Which flowchart symbol shows a process?",
+   "Rectangle",
+   "Diamond",
+   "Parallelogram",
+   "Oval",
+   "e.g. total = total + 1."
+  ],
+  [
+   "Which flowchart symbol shows the start or end?",
+   "Rounded rectangle (terminal)",
+   "Parallelogram (input/output)",
+   "Parallelogram",
+   "Rectangle",
+   "Every flowchart starts and stops."
+  ],
+  [
+   "What does a 'subroutine' symbol in a flowchart look like?",
+   "A rectangle with double lines at the sides",
+   "A diamond with a Yes arrow and a No arrow",
+   "A plain parallelogram",
+   "A circle with an arrow",
+   "It shows a call to a sub program."
+  ],
+  [
+   "What do the arrows in a flowchart show?",
+   "The order the steps happen in",
+   "The size of each variable",
+   "Where the data is stored",
+   "Which steps are optional",
+   "Flow lines show direction."
+  ],
+  [
+   "Why is pseudocode useful?",
+   "It plans code without worrying about exact syntax",
+   "It can be run directly by the computer without translating",
+   "It can be run directly by the CPU",
+   "It needs no logic at all",
+   "Focus on the logic, not the language."
+  ],
+  [
+   "What are inputs in a program?",
+   "Data that goes into the program",
+   "Results shown to the user",
+   "Calculations done on the data",
+   "Errors found when testing",
+   "e.g. a typed name or a sensor value."
+  ],
+  [
+   "What are outputs in a program?",
+   "Information the program gives back",
+   "Data the user types in",
+   "Variables used inside loops",
+   "Comments written in the code",
+   "e.g. text on screen or a sound."
+  ],
+  [
+   "In a program that calculates the area of a rectangle, what are the inputs?",
+   "The width and height",
+   "The area",
+   "The formula",
+   "The units",
+   "Area is the output."
+  ],
+  [
+   "In a program that calculates the area of a rectangle, what is the output?",
+   "The area",
+   "The width",
+   "The height",
+   "The input box",
+   "Width x height = area."
+  ],
+  [
+   "What does a trace table track?",
+   "The values of variables as the code runs",
+   "The time each line takes to run",
+   "The number of lines in a program",
+   "The names of the programmers",
+   "It helps find logic errors."
+  ],
+  [
+   "Why use a trace table?",
+   "To check what an algorithm does step by step",
+   "To translate the algorithm into machine code",
+   "To translate code into binary",
+   "To draw a flowchart automatically",
+   "Shows how values change."
+  ],
+  [
+   "x = 5, then x = x + 3, then x = x * 2. What is x?",
+   "16",
+   "13",
+   "11",
+   "10",
+   "5 + 3 = 8, 8 x 2 = 16."
+  ],
+  [
+   "total = 0. A loop adds 1, 2 and 3 to total. What is total?",
+   "6",
+   "3",
+   "5",
+   "123",
+   "0 + 1 + 2 + 3 = 6."
+  ],
+  [
+   "a = 4, b = 7. temp = a, a = b, b = temp. What are a and b?",
+   "a = 7, b = 4",
+   "a = 4, b = 7",
+   "a = 7, b = 7",
+   "a = 4, b = 4",
+   "This swaps the values."
+  ],
+  [
+   "What kind of error is 'pritn(\"Hi\")'?",
+   "Syntax error",
+   "Logic error",
+   "Runtime error",
+   "No error",
+   "The keyword is misspelt."
+  ],
+  [
+   "A program uses > instead of < and gives the wrong answer. What error is this?",
+   "Logic error",
+   "Syntax error",
+   "Hardware error",
+   "Network error",
+   "It runs but gives the wrong result."
+  ],
+  [
+   "Which type of error does the translator find?",
+   "Syntax error",
+   "Logic error",
+   "Design error",
+   "User error",
+   "It can't translate code that breaks the rules."
+  ],
+  [
+   "Why are logic errors harder to find than syntax errors?",
+   "The program still runs, so no error message is shown",
+   "The program won't run at all, so it is hard to test",
+   "They only happen in Python",
+   "They are always in the first line",
+   "Testing is needed to find them."
+  ],
+  [
+   "In a structure diagram, what does the top box show?",
+   "The whole problem",
+   "The first line of code",
+   "The final output",
+   "A single variable",
+   "Lower boxes are the sub problems."
+  ],
+  [
+   "What does 'refining' an algorithm mean?",
+   "Improving it to fix problems or work better",
+   "Translating it into machine code for the CPU",
+   "Translating it to machine code",
+   "Printing it out",
+   "Make it more efficient or correct."
+  ],
+  [
+   "Which line would be a process?",
+   "score = score + 10",
+   "INPUT name",
+   "OUTPUT 'Well done'",
+   "IF age > 18",
+   "A calculation or assignment."
+  ],
+  [
+   "Which line would be a decision?",
+   "IF score > 50 THEN",
+   "score = 0",
+   "OUTPUT score",
+   "INPUT score",
+   "Decisions branch on a condition."
+  ],
+  [
+   "What is the output of: x = 10, IF x > 5 THEN print('big') ELSE print('small')?",
+   "big",
+   "small",
+   "10",
+   "5",
+   "10 is greater than 5."
+  ],
+  [
+   "What is the output of: for i = 1 to 3: print(i * 2)?",
+   "2 4 6",
+   "1 2 3",
+   "2 3 4",
+   "3 6 9",
+   "Each i is doubled."
+  ],
+  [
+   "count = 0, while count < 3: count = count + 1. What is count at the end?",
+   "3",
+   "2",
+   "4",
+   "0",
+   "It stops when count reaches 3."
+  ],
+  [
+   "An algorithm should output the bigger of two numbers but outputs the smaller. Which tool helps most?",
+   "A trace table",
+   "A compiler",
+   "A firewall",
+   "A defragmenter",
+   "Track the values to find the logic error."
+  ],
+  [
+   "Which is a correct way to show an algorithm?",
+   "Pseudocode or a flowchart",
+   "A screenshot of a website",
+   "A photo of the computer",
+   "A list of file names",
+   "Both describe the steps."
+  ],
+  [
+   "Which of these is NOT a flowchart symbol?",
+   "Star",
+   "Diamond",
+   "Parallelogram",
+   "Rectangle",
+   "Stars aren't used."
+  ],
+  [
+   "What happens at a decision symbol?",
+   "The flow takes one of two paths",
+   "The program stops completely",
+   "A value is printed",
+   "Data is typed in",
+   "Usually Yes or No."
+  ],
+  [
+   "What is the purpose of comments in code?",
+   "To explain what the code does to humans",
+   "To make the program run faster",
+   "To fix syntax errors automatically",
+   "To store variable values",
+   "The translator ignores them."
+  ],
+  [
+   "What would a trace table show for 'x = 2, x = x * x'?",
+   "x goes from 2 to 4",
+   "x goes from 2 to 2",
+   "x goes from 2 to 8",
+   "x stays at 0",
+   "2 x 2 = 4."
+  ],
+  [
+   "What does 'input, process, output' describe?",
+   "The basic structure of most programs",
+   "The order of the fetch cycle",
+   "The layers of a network",
+   "The steps of binary search",
+   "Get data, work on it, show results."
+  ],
+  [
+   "In a flowchart, how is a loop shown?",
+   "An arrow going back to an earlier step",
+   "A circle around the whole chart",
+   "A dotted line under the chart",
+   "A second start symbol",
+   "The flow returns to repeat."
+  ],
+  [
+   "A program should print 1 to 10 but prints 1 to 9. What type of error?",
+   "Logic error",
+   "Syntax error",
+   "Hardware fault",
+   "Network error",
+   "The loop's range is wrong."
+  ],
+  [
+   "Which of these has a syntax error in Python?",
+   "print(\"Hello\"",
+   "print(\"Hello\")",
+   "x = 5",
+   "y = x + 1",
+   "A bracket is missing."
+  ],
+  [
+   "What is the first step before writing an algorithm?",
+   "Understand the problem and its inputs and outputs",
+   "Choose a programming language and start typing the code",
+   "Write the test plan",
+   "Compile the code",
+   "You must know what it needs to do."
+  ],
+  [
+   "Which is a good reason to use a flowchart instead of pseudocode?",
+   "It shows the flow of steps visually",
+   "It runs on the computer directly",
+   "It is always shorter",
+   "It never has errors",
+   "Pictures can be easier to follow."
+  ],
+  [
+   "What does a 'pre-defined process' (subroutine) symbol show in a flowchart?",
+   "A call to a separate sub program",
+   "The start of the whole flowchart",
+   "A question with Yes or No answers",
+   "Data being typed in",
+   "Its steps are drawn elsewhere."
+  ],
+  [
+   "n = 3. n = n * n. n = n - 1. What is n?",
+   "8",
+   "9",
+   "5",
+   "6",
+   "3 x 3 = 9, 9 - 1 = 8."
   ]
  ],
  "2.1.3": [
@@ -228,6 +900,334 @@
    "2",
    "3",
    "It checks 4, 8, 2, then finds 9."
+  ],
+  [
+   "Which search checks each item in order?",
+   "Linear search",
+   "Binary search",
+   "Merge search",
+   "Bubble search",
+   "It starts at the first item."
+  ],
+  [
+   "Which search can work on an unsorted list?",
+   "Linear search",
+   "Binary search",
+   "Both need sorted lists",
+   "Neither can",
+   "Binary search needs the list sorted."
+  ],
+  [
+   "In binary search, which item is checked first?",
+   "The middle item",
+   "The first item",
+   "The last item",
+   "A random item",
+   "Then half the list is discarded."
+  ],
+  [
+   "After checking the middle item in binary search, what happens if the target is smaller?",
+   "The right half is discarded",
+   "The left half is discarded",
+   "The search starts again from the start",
+   "The list is sorted again",
+   "Search the left half next."
+  ],
+  [
+   "What happens to the list size each step of a binary search?",
+   "It halves",
+   "It goes down by 1",
+   "It doubles",
+   "It stays the same",
+   "That's why it's fast."
+  ],
+  [
+   "Binary search on [2, 5, 8, 12, 16, 23, 38] for 23. What is the first item checked?",
+   "12",
+   "2",
+   "38",
+   "16",
+   "12 is the middle item."
+  ],
+  [
+   "Linear search on [3, 9, 1, 7] for 1. How many comparisons?",
+   "3",
+   "1",
+   "2",
+   "4",
+   "Check 3, 9, then 1."
+  ],
+  [
+   "Which search is simpler to code?",
+   "Linear search",
+   "Binary search",
+   "They are exactly the same",
+   "Neither can be coded",
+   "Just loop through each item."
+  ],
+  [
+   "Why is binary search faster on a large sorted list?",
+   "It removes half the remaining items each time",
+   "It checks every single item from the very start",
+   "It starts at the last item",
+   "It sorts the list as it goes",
+   "Far fewer comparisons."
+  ],
+  [
+   "What is the worst case for a linear search of 100 items?",
+   "100 comparisons",
+   "1 comparison",
+   "7 comparisons",
+   "50 comparisons",
+   "The item is last or not there."
+  ],
+  [
+   "About how many comparisons does binary search need for 1000 sorted items at most?",
+   "About 10",
+   "About 500",
+   "About 1000",
+   "About 100",
+   "2 to the power 10 is 1024."
+  ],
+  [
+   "In bubble sort, what is compared?",
+   "Pairs of items next to each other",
+   "The first and last items",
+   "Every item with the middle item",
+   "Items picked at random",
+   "Swap them if they're in the wrong order."
+  ],
+  [
+   "After one pass of bubble sort (ascending), where is the largest item?",
+   "At the end of the list",
+   "At the start of the list",
+   "In the middle",
+   "It could be anywhere",
+   "It 'bubbles' to the end."
+  ],
+  [
+   "What is one pass of bubble sort on [5, 1, 4]?",
+   "[1, 4, 5]",
+   "[5, 4, 1]",
+   "[1, 5, 4]",
+   "[4, 1, 5]",
+   "5/1 swap, 5/4 swap."
+  ],
+  [
+   "Which is an advantage of bubble sort?",
+   "Simple to understand and code",
+   "Fastest sort for large lists",
+   "Needs no comparisons",
+   "Only works on sorted lists",
+   "It's easy, but slow."
+  ],
+  [
+   "Which is a disadvantage of bubble sort?",
+   "Slow on large lists",
+   "Uses huge amounts of memory",
+   "Can only sort numbers",
+   "Needs the list already sorted",
+   "Many passes are needed."
+  ],
+  [
+   "What is the first step of merge sort?",
+   "Split the list in half repeatedly until single items",
+   "Compare the first two items and swap if needed",
+   "Find the middle item and check it",
+   "Move the largest item to the end",
+   "Divide, then merge back."
+  ],
+  [
+   "In merge sort, how are two sorted lists combined?",
+   "Compare the front items and take the smaller each time",
+   "Put the second list on the end of the first list",
+   "Swap the middle items",
+   "Take items at random",
+   "This builds a sorted list."
+  ],
+  [
+   "Merge [2, 7] and [3, 5]. What is the result?",
+   "[2, 3, 5, 7]",
+   "[2, 7, 3, 5]",
+   "[3, 5, 2, 7]",
+   "[7, 5, 3, 2]",
+   "Take the smallest front item each time."
+  ],
+  [
+   "Which is a disadvantage of merge sort?",
+   "It uses more memory for the split lists",
+   "It is very slow on large lists",
+   "It can't sort words",
+   "It only works with 8 items",
+   "Extra lists take space."
+  ],
+  [
+   "How does insertion sort build the sorted list?",
+   "Takes each item and puts it in the right place in the sorted part",
+   "Compares neighbouring pairs and swaps them until no swaps are needed",
+   "Swaps pairs until no swaps happen",
+   "Picks the middle item each time",
+   "Like sorting playing cards in your hand."
+  ],
+  [
+   "Which sort is efficient for small or nearly sorted lists?",
+   "Insertion sort",
+   "Merge sort only",
+   "Binary sort",
+   "Linear sort",
+   "Few moves are needed."
+  ],
+  [
+   "Insertion sort on [4, 2, 6]. What does the list look like after placing 2?",
+   "[2, 4, 6]",
+   "[4, 2, 6]",
+   "[6, 4, 2]",
+   "[2, 6, 4]",
+   "2 is inserted before 4."
+  ],
+  [
+   "Which sorts need the whole list compared in pairs again and again?",
+   "Bubble sort",
+   "Merge sort",
+   "Binary search",
+   "Linear search",
+   "It keeps passing through."
+  ],
+  [
+   "Which algorithm is a search, not a sort?",
+   "Binary search",
+   "Merge sort",
+   "Bubble sort",
+   "Insertion sort",
+   "Searches find items."
+  ],
+  [
+   "Which algorithm is a sort, not a search?",
+   "Insertion sort",
+   "Linear search",
+   "Binary search",
+   "Database search",
+   "Sorts put items in order."
+  ],
+  [
+   "Which needs the data sorted first?",
+   "Binary search",
+   "Linear search",
+   "Bubble sort",
+   "Insertion sort",
+   "It relies on order to discard halves."
+  ],
+  [
+   "A list of 8 names is not in order. Which search must be used?",
+   "Linear search",
+   "Binary search",
+   "Merge search",
+   "Bubble search",
+   "Binary search needs sorted data."
+  ],
+  [
+   "Binary search on [1, 3, 5, 7, 9] for 9. Which items are checked?",
+   "5, 7, 9",
+   "1, 3, 5, 7, 9",
+   "9 only",
+   "5, 9",
+   "Middle 5, then middle of [7, 9]."
+  ],
+  [
+   "Why might linear search be fine for a list of 10 items?",
+   "Few comparisons are needed anyway",
+   "Binary search can't be used on numbers",
+   "Linear search is always fastest",
+   "Short lists can't be sorted",
+   "Small lists are quick either way."
+  ],
+  [
+   "What does 'ascending order' mean?",
+   "Smallest to largest",
+   "Largest to smallest",
+   "Random order",
+   "Alphabetical backwards",
+   "e.g. 1, 2, 3 or A, B, C."
+  ],
+  [
+   "What does 'descending order' mean?",
+   "Largest to smallest",
+   "Smallest to largest",
+   "Random order",
+   "The order they were typed",
+   "e.g. 9, 5, 2."
+  ],
+  [
+   "Merge sort uses which approach?",
+   "Divide and conquer",
+   "Trial and error",
+   "Guess and check",
+   "One pass only",
+   "Split, solve, combine."
+  ],
+  [
+   "Bubble sort on [3, 2, 1]. How many swaps in the first pass?",
+   "2",
+   "1",
+   "3",
+   "0",
+   "3/2 swap then 3/1 swap: [2, 1, 3]."
+  ],
+  [
+   "Which is the best sort for a very large list?",
+   "Merge sort",
+   "Bubble sort",
+   "Linear sort",
+   "Binary sort",
+   "Merge sort is much quicker on big data."
+  ],
+  [
+   "Which algorithm would a phone's contacts app most likely use to find a name in a sorted list?",
+   "Binary search",
+   "Bubble sort",
+   "Linear sort",
+   "Merge search",
+   "The list is already in order."
+  ],
+  [
+   "What is the result of fully sorting ['dog', 'ant', 'cat'] alphabetically?",
+   "['ant', 'cat', 'dog']",
+   "['dog', 'cat', 'ant']",
+   "['cat', 'ant', 'dog']",
+   "['ant', 'dog', 'cat']",
+   "A, C, D."
+  ],
+  [
+   "In merge sort, what size are the lists at the bottom of the split?",
+   "1 item each",
+   "2 items each",
+   "Half the list",
+   "The same as the full list",
+   "A single item is already sorted."
+  ],
+  [
+   "Which description fits linear search?",
+   "Check each item until found or the end is reached",
+   "Check the middle item and throw away half the list",
+   "Split the list and merge it back",
+   "Swap neighbouring items",
+   "Simple, one by one."
+  ],
+  [
+   "Bubble sort on [4, 3, 2, 1] (ascending). What is the list after the first pass?",
+   "[3, 2, 1, 4]",
+   "[1, 2, 3, 4]",
+   "[3, 4, 2, 1]",
+   "[4, 3, 1, 2]",
+   "4 moves along to the end."
+  ],
+  [
+   "Which algorithm could be described as 'divide and conquer'?",
+   "Merge sort",
+   "Bubble sort",
+   "Linear search",
+   "Insertion sort",
+   "Split, sort, merge."
   ]
  ],
  "2.2.1": [
@@ -342,6 +1342,302 @@
    "Adds 5 to x",
    "Prints x five times",
    "== is used for comparing."
+  ],
+  [
+   "What is 20 MOD 6?",
+   "2",
+   "3",
+   "6",
+   "14",
+   "20 = 3 x 6 + 2, remainder 2."
+  ],
+  [
+   "What is 20 DIV 6?",
+   "3",
+   "2",
+   "3.33",
+   "14",
+   "DIV gives the whole number part."
+  ],
+  [
+   "What is 15 MOD 5?",
+   "0",
+   "3",
+   "5",
+   "1",
+   "5 goes into 15 exactly."
+  ],
+  [
+   "What is 3 ^ 2 in OCR reference language?",
+   "9",
+   "6",
+   "5",
+   "1",
+   "^ means 'to the power of'."
+  ],
+  [
+   "What does == mean in OCR reference language?",
+   "Is equal to (comparison)",
+   "Store a value in a variable",
+   "Is not equal to",
+   "Add two values together",
+   "= assigns, == compares."
+  ],
+  [
+   "Which operator means 'greater than or equal to'?",
+   ">=",
+   "=>",
+   ">>",
+   "=<",
+   "e.g. age >= 18."
+  ],
+  [
+   "What does the OR operator do?",
+   "True if at least one condition is true",
+   "True only if both conditions are true",
+   "Reverses true and false",
+   "True only if both are false",
+   "e.g. day == 'Sat' OR day == 'Sun'."
+  ],
+  [
+   "What does the NOT operator do?",
+   "Reverses a Boolean value",
+   "Compares two numbers",
+   "Joins two strings",
+   "Divides two numbers",
+   "NOT True = False."
+  ],
+  [
+   "age = 15. What is the result of age > 12 AND age < 16?",
+   "True",
+   "False",
+   "15",
+   "Error",
+   "Both conditions are true."
+  ],
+  [
+   "x = 4. What is x > 5 OR x == 4?",
+   "True",
+   "False",
+   "4",
+   "Error",
+   "x == 4 is true."
+  ],
+  [
+   "Why use a constant for VAT_RATE?",
+   "It shouldn't change while the program runs",
+   "Constants can be changed by the user",
+   "Constants run faster than all code",
+   "Variables can't store decimals",
+   "Also makes the code easier to update."
+  ],
+  [
+   "What does assignment do?",
+   "Stores a value in a variable",
+   "Compares two values",
+   "Prints a value",
+   "Deletes a variable",
+   "e.g. name = 'Sam'."
+  ],
+  [
+   "Which loop is best when you know how many times to repeat?",
+   "A for loop",
+   "A while loop",
+   "An if statement",
+   "A switch statement",
+   "Count-controlled."
+  ],
+  [
+   "Which loop is best for 'keep asking until the password is right'?",
+   "A while or do until loop",
+   "A for loop from 1 to 10",
+   "An if statement",
+   "A switch statement",
+   "Condition-controlled."
+  ],
+  [
+   "What is the difference between while and do...until?",
+   "do...until always runs at least once",
+   "while always runs at least once",
+   "They are exactly the same",
+   "do...until can't use conditions",
+   "The condition is checked at the end."
+  ],
+  [
+   "for i = 0 to 4: print(i). How many numbers are printed?",
+   "5",
+   "4",
+   "3",
+   "6",
+   "0, 1, 2, 3, 4."
+  ],
+  [
+   "for i = 2 to 10 step 2: print(i). What is printed?",
+   "2 4 6 8 10",
+   "2 3 4 5 6",
+   "1 2 3 4 5",
+   "2 4 6 8",
+   "Step 2 counts up by 2."
+  ],
+  [
+   "What does 'step -1' do in a for loop?",
+   "Counts down by 1",
+   "Counts up by 1",
+   "Stops the loop",
+   "Skips every other number",
+   "e.g. for i = 5 to 1 step -1."
+  ],
+  [
+   "x = 0. while x < 10: x = x + 4. What is x at the end?",
+   "12",
+   "10",
+   "8",
+   "16",
+   "0, 4, 8, 12: stops when 12."
+  ],
+  [
+   "What is nested selection?",
+   "An if statement inside another if statement",
+   "A loop that never ends",
+   "Two variables with the same name",
+   "A function inside a print statement",
+   "e.g. checking age, then checking ID."
+  ],
+  [
+   "What is a nested loop?",
+   "A loop inside another loop",
+   "A loop that runs once",
+   "A loop with no condition",
+   "Two loops one after the other",
+   "Used for grids and tables."
+  ],
+  [
+   "for i = 1 to 3: for j = 1 to 2: print('*'). How many stars?",
+   "6",
+   "5",
+   "3",
+   "2",
+   "3 x 2 = 6."
+  ],
+  [
+   "What does a switch/case statement do?",
+   "Chooses between many options based on one value",
+   "Repeats a block of code a set number of times",
+   "Swaps the values of two variables",
+   "Ends the program early",
+   "Tidier than many elseif lines."
+  ],
+  [
+   "What is printed? score = 70. if score >= 80 then print('A') elseif score >= 60 then print('B') else print('C') endif",
+   "B",
+   "A",
+   "C",
+   "AB",
+   "70 is not >= 80 but is >= 60."
+  ],
+  [
+   "In OCR reference language, how do you get input into a variable called name?",
+   "name = input('Enter your name')",
+   "input = name('Enter your name')",
+   "print(name = 'Enter your name')",
+   "name == input('Enter your name')",
+   "input() returns what is typed."
+  ],
+  [
+   "Which shows sequence?",
+   "Lines of code run one after another",
+   "Code that repeats until a condition",
+   "Code that chooses a path",
+   "Code that stops the program",
+   "The simplest structure."
+  ],
+  [
+   "Which shows selection?",
+   "if temperature > 30 then",
+   "for i = 1 to 10",
+   "while lives > 0",
+   "total = total + 1",
+   "A decision is made."
+  ],
+  [
+   "Which shows iteration?",
+   "while lives > 0",
+   "if lives == 0 then",
+   "lives = 3",
+   "print(lives)",
+   "Code repeats."
+  ],
+  [
+   "What is 7 MOD 2 used to check?",
+   "Whether a number is odd",
+   "Whether a number is big",
+   "Whether a number is prime",
+   "Whether a number is negative",
+   "An odd number MOD 2 is 1."
+  ],
+  [
+   "What is 9 / 2 in OCR reference language?",
+   "4.5",
+   "4",
+   "1",
+   "5",
+   "/ gives the full division result."
+  ],
+  [
+   "Which operator gives the remainder?",
+   "MOD",
+   "DIV",
+   "^",
+   "/",
+   "MOD = modulus."
+  ],
+  [
+   "Which is a correct Boolean condition?",
+   "lives > 0 AND time < 60",
+   "lives + 0 time 60",
+   "lives = > 0",
+   "lives AND",
+   "Conditions give True or False."
+  ],
+  [
+   "x = 5, y = x, x = 9. What is y?",
+   "5",
+   "9",
+   "14",
+   "0",
+   "y copied the old value of x."
+  ],
+  [
+   "What happens if a while loop's condition never becomes false?",
+   "It loops forever (infinite loop)",
+   "It runs once and stops",
+   "It gives a syntax error",
+   "It runs backwards",
+   "Make sure something changes the condition."
+  ],
+  [
+   "What is a counter variable used for?",
+   "Keeping track of how many times something happens",
+   "Storing a value that must never change while running",
+   "Holding a constant value",
+   "Ending the program",
+   "e.g. count = count + 1."
+  ],
+  [
+   "What is 11 MOD 3?",
+   "2",
+   "3",
+   "1",
+   "8",
+   "11 = 3 x 3 + 2."
+  ],
+  [
+   "What is 11 DIV 3?",
+   "3",
+   "2",
+   "3.67",
+   "4",
+   "Whole part only."
   ]
  ],
  "2.2.2": [
@@ -424,6 +1720,334 @@
    "Integer",
    "Real",
    "It is either true or false."
+  ],
+  [
+   "What is the integer data type?",
+   "Whole numbers, positive or negative",
+   "Numbers with a decimal point",
+   "True or False values",
+   "A string of characters",
+   "e.g. -3, 0, 42."
+  ],
+  [
+   "What is the real (float) data type?",
+   "Numbers with a decimal point",
+   "Whole numbers only",
+   "Single characters",
+   "True or False values",
+   "e.g. 3.14."
+  ],
+  [
+   "What is the Boolean data type?",
+   "True or False",
+   "Whole numbers",
+   "Text",
+   "Decimals",
+   "Named after George Boole."
+  ],
+  [
+   "What is the string data type?",
+   "A sequence of characters",
+   "A whole number",
+   "A decimal number",
+   "A True or False value",
+   "e.g. 'Hello'."
+  ],
+  [
+   "What is the character data type?",
+   "A single letter, digit or symbol",
+   "A whole sentence of words and spaces",
+   "A whole number",
+   "A decimal number",
+   "e.g. 'A' or '?'."
+  ],
+  [
+   "Which data type should store someone's age in years?",
+   "Integer",
+   "Real",
+   "Boolean",
+   "Character",
+   "Ages in years are whole numbers."
+  ],
+  [
+   "Which data type should store a price like 4.99?",
+   "Real",
+   "Integer",
+   "Boolean",
+   "Character",
+   "It has a decimal part."
+  ],
+  [
+   "Which data type should store a postcode?",
+   "String",
+   "Integer",
+   "Real",
+   "Boolean",
+   "It has letters and spaces."
+  ],
+  [
+   "Which data type should store whether a pupil has paid?",
+   "Boolean",
+   "String",
+   "Real",
+   "Integer",
+   "Paid or not: True or False."
+  ],
+  [
+   "Which data type should store a grade like 'B'?",
+   "Character",
+   "Integer",
+   "Real",
+   "Boolean",
+   "One character."
+  ],
+  [
+   "Why should a phone number be a string, not an integer?",
+   "Leading zeros would be lost and no maths is done",
+   "Strings use less memory than integers",
+   "Integers can't be longer than 5 digits",
+   "Strings can be added up more easily",
+   "07... would become 7..."
+  ],
+  [
+   "What does str(25) return?",
+   "'25'",
+   "25",
+   "2.5",
+   "True",
+   "It converts to a string."
+  ],
+  [
+   "What does int('8') return?",
+   "8",
+   "'8'",
+   "8.0",
+   "'int8'",
+   "It converts to an integer."
+  ],
+  [
+   "What does float('2') return?",
+   "2.0",
+   "'2'",
+   "2",
+   "'2.0'",
+   "It converts to a real."
+  ],
+  [
+   "What is '3' + '4' when both are strings?",
+   "'34'",
+   "7",
+   "'7'",
+   "Error",
+   "Strings are joined."
+  ],
+  [
+   "What is int('3') + int('4')?",
+   "7",
+   "'34'",
+   "34",
+   "'7'",
+   "Integers are added."
+  ],
+  [
+   "Why does input() often need casting?",
+   "input() returns a string",
+   "input() returns a Boolean",
+   "input() returns nothing",
+   "input() returns a float",
+   "Convert to int to do maths."
+  ],
+  [
+   "age = input('Age?'). What data type is age?",
+   "String",
+   "Integer",
+   "Real",
+   "Boolean",
+   "input() always gives a string."
+  ],
+  [
+   "Which is the correct way to read a whole number from the user?",
+   "num = int(input('Number?'))",
+   "num = input(int('Number?'))",
+   "num = str(input('Number?'))",
+   "num = input('Number?') + 0",
+   "Cast the input to int."
+  ],
+  [
+   "What happens if you try int('hello')?",
+   "An error, because it isn't a number",
+   "It returns 0 because letters count as zero",
+   "It returns 5",
+   "It returns 'hello'",
+   "Can't convert letters to an integer."
+  ],
+  [
+   "Which value is a Boolean?",
+   "False",
+   "'False'",
+   "0.5",
+   "'F'",
+   "No quotes: it's a Boolean."
+  ],
+  [
+   "Which value is a string?",
+   "'123'",
+   "123",
+   "12.3",
+   "True",
+   "Quotes make it a string."
+  ],
+  [
+   "Which value is a real?",
+   "7.0",
+   "7",
+   "'7'",
+   "True",
+   "It has a decimal point."
+  ],
+  [
+   "Why choose the right data type?",
+   "So data is stored and processed correctly",
+   "So the program looks colourful",
+   "So variables have shorter names",
+   "So the program needs no testing",
+   "e.g. you can't add strings like numbers."
+  ],
+  [
+   "Which data type would store the temperature 21.5?",
+   "Real",
+   "Integer",
+   "Character",
+   "Boolean",
+   "It has a decimal."
+  ],
+  [
+   "Which data type would store the number of pupils in a class?",
+   "Integer",
+   "Real",
+   "String",
+   "Boolean",
+   "You can't have half a pupil."
+  ],
+  [
+   "What does bool('True') return in OCR reference language?",
+   "True",
+   "'True'",
+   "1.0",
+   "Error",
+   "Converts a string to Boolean."
+  ],
+  [
+   "Which takes up the least memory?",
+   "Boolean",
+   "String",
+   "Real",
+   "A long string",
+   "It only needs one bit in theory."
+  ],
+  [
+   "What is the data type of the result of 7 / 2?",
+   "Real",
+   "Integer",
+   "Boolean",
+   "Character",
+   "7 / 2 = 3.5."
+  ],
+  [
+   "What is the data type of the result of 7 DIV 2?",
+   "Integer",
+   "Real",
+   "String",
+   "Boolean",
+   "7 DIV 2 = 3."
+  ],
+  [
+   "What is the data type of 5 > 3?",
+   "Boolean",
+   "Integer",
+   "String",
+   "Real",
+   "Comparisons give True or False."
+  ],
+  [
+   "A program asks 'Do you want to play again? (Y/N)'. Which data type best stores the answer?",
+   "Character",
+   "Integer",
+   "Real",
+   "Array",
+   "One letter."
+  ],
+  [
+   "Which is a valid integer?",
+   "-42",
+   "4.2",
+   "'42'",
+   "True",
+   "Negative whole numbers are integers."
+  ],
+  [
+   "Which casting is needed to print 'Score: ' + score where score is 10?",
+   "str(score)",
+   "int(score)",
+   "float(score)",
+   "bool(score)",
+   "Join strings with strings."
+  ],
+  [
+   "What does str(3.5) + '!' give?",
+   "'3.5!'",
+   "4.5",
+   "3.5!",
+   "Error",
+   "3.5 becomes a string first."
+  ],
+  [
+   "Which is a sensible data type for a username?",
+   "String",
+   "Integer",
+   "Boolean",
+   "Real",
+   "Usernames contain letters."
+  ],
+  [
+   "A variable stores 'is the door locked?'. Which data type?",
+   "Boolean",
+   "String",
+   "Real",
+   "Integer",
+   "Locked: True or False."
+  ],
+  [
+   "What would int(7.9) give in most languages?",
+   "7",
+   "8",
+   "7.9",
+   "'7'",
+   "It cuts off the decimal part."
+  ],
+  [
+   "What is the data type of the value 'A'?",
+   "Character (or string)",
+   "Boolean, because it is one letter",
+   "Real",
+   "Boolean",
+   "One character in quotes."
+  ],
+  [
+   "Which data type should store how many goals a team scored?",
+   "Integer",
+   "Real",
+   "String",
+   "Boolean",
+   "Goals are whole numbers."
+  ],
+  [
+   "What does str(10) + str(5) give?",
+   "'105'",
+   "15",
+   "'15'",
+   "105",
+   "The strings are joined."
   ]
  ],
  "2.2.3": [
@@ -538,6 +2162,302 @@
    "Gives a random whole number from 1 to 5",
    "Gives 6 different random numbers",
    "It works like rolling a dice."
+  ],
+  [
+   "What does .upper do to 'hello'?",
+   "'HELLO'",
+   "'H'",
+   "5",
+   "'OLLEH'",
+   "Converts to capitals."
+  ],
+  [
+   "What does .lower do to 'GCSE'?",
+   "'gcse'",
+   "'g'",
+   "4",
+   "'escg'",
+   "Converts to lower case."
+  ],
+  [
+   "What is 'Comp' + 'uter'?",
+   "'Computer'",
+   "'Comp uter'",
+   "'uterComp'",
+   "Error",
+   "Concatenation joins strings."
+  ],
+  [
+   "What does 'Python'.length return?",
+   "6",
+   "5",
+   "7",
+   "'Python'",
+   "P-y-t-h-o-n."
+  ],
+  [
+   "What does 'Python'.substring(2, 3) return?",
+   "'tho'",
+   "'yth'",
+   "'th'",
+   "'hon'",
+   "Start at index 2, take 3 characters."
+  ],
+  [
+   "What does ASC('A') return?",
+   "65",
+   "'A'",
+   "1",
+   "97",
+   "The ASCII code of A."
+  ],
+  [
+   "What does CHR(66) return?",
+   "'B'",
+   "66",
+   "'A'",
+   "'C'",
+   "The character with code 66."
+  ],
+  [
+   "What is the main purpose of an array?",
+   "Store many values under one name",
+   "Store one value that never changes",
+   "Repeat code many times",
+   "Make decisions in code",
+   "e.g. names[0], names[1]..."
+  ],
+  [
+   "names = ['Ali', 'Bea', 'Cal']. What is names[1]?",
+   "'Bea'",
+   "'Ali'",
+   "'Cal'",
+   "Error",
+   "Indexes start at 0."
+  ],
+  [
+   "scores = [5, 8, 2]. What is scores[2]?",
+   "2",
+   "8",
+   "5",
+   "Error",
+   "Index 2 is the third item."
+  ],
+  [
+   "What is a 2D array best for?",
+   "Data in rows and columns, like a grid",
+   "A single value that never changes, like a constant",
+   "One long sentence",
+   "A True or False value",
+   "e.g. a seating plan."
+  ],
+  [
+   "grid[1, 2] in a 2D array means...",
+   "Row 1, column 2 (counting from 0)",
+   "Item 1 and item 2 added together",
+   "The first 2 rows",
+   "Column 1 only",
+   "Two indexes for two dimensions."
+  ],
+  [
+   "What does 'return' do in a function?",
+   "Sends a value back to where it was called",
+   "Ends the whole program and closes the window",
+   "Prints a value on screen",
+   "Starts the function again",
+   "The caller can use the value."
+  ],
+  [
+   "Why are local variables good practice?",
+   "They can't be changed accidentally by other parts of the code",
+   "They can be used and changed by any part of the program",
+   "They can be used anywhere in the program",
+   "They run faster than any other code",
+   "They keep sub programs independent."
+  ],
+  [
+   "What does the SQL keyword FROM do?",
+   "Says which table to use",
+   "Says which fields to show",
+   "Filters the records",
+   "Sorts the results",
+   "e.g. SELECT name FROM pupils."
+  ],
+  [
+   "What does SELECT name, age FROM pupils WHERE age > 14 do?",
+   "Shows names and ages of pupils older than 14",
+   "Deletes every pupil who is older than 14",
+   "Shows every field for all pupils",
+   "Adds a new pupil aged 14",
+   "SELECT fields, FROM table, WHERE condition."
+  ],
+  [
+   "Which SQL wildcard means 'all fields'?",
+   "*",
+   "%",
+   "#",
+   "?",
+   "SELECT * shows every field."
+  ],
+  [
+   "What is a record in a database?",
+   "All the data about one item, like one row",
+   "One piece of data, like one column",
+   "The whole database",
+   "A type of query",
+   "e.g. one pupil's details."
+  ],
+  [
+   "What is a field in a database?",
+   "One piece of data about each item, like a column",
+   "All the data about one item, like a single row",
+   "The whole table",
+   "A database program",
+   "e.g. surname."
+  ],
+  [
+   "Which line opens a file in OCR reference language?",
+   "myFile = open('scores.txt')",
+   "myFile = new('scores.txt')",
+   "open = myFile('scores.txt')",
+   "print('scores.txt')",
+   "Then read or write it."
+  ],
+  [
+   "Which reads one line from a file?",
+   "myFile.readLine()",
+   "myFile.writeLine()",
+   "myFile.close()",
+   "myFile.open()",
+   "Reads the next line."
+  ],
+  [
+   "Which writes a line to a file?",
+   "myFile.writeLine('Hello')",
+   "myFile.readLine('Hello')",
+   "print('Hello')",
+   "myFile.close('Hello')",
+   "Adds a line of text."
+  ],
+  [
+   "What does myFile.endOfFile() check?",
+   "Whether the end of the file has been reached",
+   "Whether the file is saved in the right folder",
+   "Whether the file is open",
+   "Whether the file is a text file",
+   "Used in a while loop to read every line."
+  ],
+  [
+   "Why should a file be closed?",
+   "So the data is saved and others can use it",
+   "So the file is deleted from the disk to save space",
+   "So the file is deleted",
+   "So the file becomes read only",
+   "Closing finishes the write."
+  ],
+  [
+   "What does random(1, 10) give?",
+   "A random integer from 1 to 10",
+   "Always 1",
+   "Always 10",
+   "A random decimal from 0 to 1",
+   "Both ends included."
+  ],
+  [
+   "Why use random numbers in a program?",
+   "For games like dice rolls and quizzes",
+   "To make the code easier to read and understand",
+   "To fix syntax errors",
+   "To store passwords",
+   "Adds unpredictability."
+  ],
+  [
+   "Which is the correct way to start a function in OCR reference language?",
+   "function area(w, h)",
+   "procedure area(w, h) return",
+   "def area[w, h]",
+   "start area(w, h)",
+   "End with endfunction."
+  ],
+  [
+   "Which line ends a procedure in OCR reference language?",
+   "endprocedure",
+   "endfunction",
+   "return",
+   "stop",
+   "Procedures and functions have their own end words."
+  ],
+  [
+   "How many items are in array data[10]?",
+   "10",
+   "9",
+   "11",
+   "1",
+   "Indexes 0 to 9."
+  ],
+  [
+   "What is the index of the last item in an array of 5 items?",
+   "4",
+   "5",
+   "0",
+   "6",
+   "Indexes 0, 1, 2, 3, 4."
+  ],
+  [
+   "What does a for loop with i = 0 to names.length - 1 do?",
+   "Visits every item in the names array",
+   "Visits only the first item in the names array",
+   "Deletes the names array",
+   "Sorts the names array",
+   "Index of each item in turn."
+  ],
+  [
+   "word = 'cat'. What is word.substring(0, 1)?",
+   "'c'",
+   "'a'",
+   "'ca'",
+   "'t'",
+   "Start 0, length 1."
+  ],
+  [
+   "Which of these is a benefit of using sub programs?",
+   "Code can be reused without being rewritten",
+   "Every variable in the program becomes global",
+   "Variables become global",
+   "The code gets longer",
+   "Write once, call many times."
+  ],
+  [
+   "What does 'Hello'.substring(1, 3) return?",
+   "'ell'",
+   "'Hel'",
+   "'llo'",
+   "'el'",
+   "Start at index 1, take 3."
+  ],
+  [
+   "Which SQL query shows only the surname field from a table called pupils?",
+   "SELECT surname FROM pupils",
+   "SELECT pupils FROM surname",
+   "FROM pupils SHOW surname",
+   "SELECT * FROM surname",
+   "SELECT field FROM table."
+  ],
+  [
+   "nums = [3, 6, 9]. What is nums[0] + nums[2]?",
+   "12",
+   "9",
+   "15",
+   "6",
+   "3 + 9 = 12."
+  ],
+  [
+   "What is passed into a function when it is called?",
+   "Arguments (values for its parameters)",
+   "Comments that explain what the function does",
+   "Breakpoints",
+   "Constants only",
+   "e.g. area(4, 5)."
   ]
  ],
  "2.3.1": [
@@ -620,6 +2540,334 @@
    "Validation only works on numbers",
    "Users can turn validation off",
    "Validation checks rules, not truth."
+  ],
+  [
+   "Which check would stop someone entering 'abc' as their age?",
+   "Type check",
+   "Length check",
+   "Presence check",
+   "Format check on email",
+   "Age must be a number."
+  ],
+  [
+   "Which check suits a password that must be at least 8 characters?",
+   "Length check",
+   "Range check",
+   "Type check",
+   "Presence check only",
+   "Count the characters."
+  ],
+  [
+   "Which check suits 'mark must be 0 to 100'?",
+   "Range check",
+   "Length check",
+   "Presence check",
+   "Format check",
+   "Lower and upper limit."
+  ],
+  [
+   "Which check suits making sure a surname box isn't empty?",
+   "Presence check",
+   "Range check",
+   "Type check",
+   "Length check of 0",
+   "Data must be entered."
+  ],
+  [
+   "Why validate input?",
+   "To reduce errors and stop invalid data being used",
+   "To make the program look nicer and easier to use",
+   "To make the program run faster",
+   "To encrypt the data",
+   "Garbage in, garbage out."
+  ],
+  [
+   "Which is an example of authentication in a program?",
+   "Asking for a username and password",
+   "Checking a mark is from 0 to 100",
+   "Adding comments to code",
+   "Using a for loop",
+   "Confirms identity."
+  ],
+  [
+   "Why limit the number of login attempts?",
+   "To slow down brute-force attacks",
+   "To make logging in faster",
+   "To save storage space",
+   "To make passwords shorter",
+   "Lock out after several failures."
+  ],
+  [
+   "What does 'anticipating misuse' mean?",
+   "Planning for users entering unexpected or harmful input",
+   "Expecting the program to crash every time it is used",
+   "Writing code for one user only",
+   "Removing all validation",
+   "Think about how it could go wrong."
+  ],
+  [
+   "Which is an example of anticipating misuse?",
+   "Handling a user typing letters where a number is expected",
+   "Giving all the variables short names like a and b",
+   "Using a for loop instead of while",
+   "Printing a welcome message",
+   "Stop the program crashing."
+  ],
+  [
+   "What makes code maintainable?",
+   "Comments, sensible names and indentation",
+   "Very short variable names like x and y",
+   "Writing everything on one line",
+   "Avoiding sub programs",
+   "Others can understand and change it."
+  ],
+  [
+   "Why use meaningful variable names?",
+   "So the code is easier to understand",
+   "So the program uses less memory",
+   "So the code runs faster",
+   "So validation isn't needed",
+   "e.g. totalScore not t."
+  ],
+  [
+   "Why indent code?",
+   "To show the structure, like what is inside a loop",
+   "To make the program run faster by grouping lines",
+   "To stop syntax errors",
+   "To encrypt the code",
+   "Indentation shows blocks."
+  ],
+  [
+   "What are comments for?",
+   "Explaining code to other programmers",
+   "Running extra code",
+   "Storing data",
+   "Fixing errors automatically",
+   "The computer ignores them."
+  ],
+  [
+   "Why use sub programs for maintainability?",
+   "Code is split into small, named parts that are easy to fix",
+   "Every variable can be used anywhere in the program",
+   "Variables become global",
+   "Testing is no longer needed",
+   "Easy to find and change one part."
+  ],
+  [
+   "Can validation make sure data is correct?",
+   "No, only that it is sensible",
+   "Yes, it always guarantees accuracy",
+   "Yes, if a range check is used",
+   "Only for numbers",
+   "A valid but wrong birthday still passes."
+  ],
+  [
+   "Why ask a user to type their email address twice?",
+   "To check for typing mistakes",
+   "To make it more secure",
+   "To check the email is real",
+   "To make the form longer",
+   "This is verification."
+  ],
+  [
+   "Which input would a range check reject for 1 to 10?",
+   "11",
+   "10",
+   "1",
+   "5",
+   "11 is above the upper limit."
+  ],
+  [
+   "Which input would a length check of 'exactly 4 digits' reject?",
+   "123",
+   "1234",
+   "0001",
+   "9999",
+   "Only 3 digits."
+  ],
+  [
+   "What is input sanitisation?",
+   "Removing or escaping harmful characters from input",
+   "Turning all of the input into capital letters first",
+   "Deleting all user input",
+   "Converting input to capitals",
+   "Helps stop SQL injection."
+  ],
+  [
+   "What is a 'look-up' check?",
+   "Checking the input is in a list of allowed values",
+   "Checking the input has no spaces or symbols",
+   "Checking the input is a decimal",
+   "Checking the input has no spaces",
+   "e.g. a valid class code."
+  ],
+  [
+   "Which check would catch an email without an @ symbol?",
+   "Format check",
+   "Range check",
+   "Length check",
+   "Type check",
+   "Email must follow a pattern."
+  ],
+  [
+   "What should a program do with invalid input?",
+   "Show a helpful message and ask again",
+   "Crash so that the user knows something went wrong",
+   "Accept it anyway",
+   "Delete all saved data",
+   "Validation loops until valid."
+  ],
+  [
+   "Which loop is often used for validation?",
+   "A while loop that repeats until input is valid",
+   "A for loop that runs exactly once for each input",
+   "A nested for loop",
+   "No loop is needed",
+   "Keep asking until it's right."
+  ],
+  [
+   "What is the purpose of defensive design?",
+   "Making programs reliable and hard to misuse",
+   "Making programs look attractive",
+   "Making programs run on old computers",
+   "Making programs as short as possible",
+   "Plan for problems in advance."
+  ],
+  [
+   "Which is part of defensive design?",
+   "Validating inputs",
+   "Removing comments",
+   "Using random variable names",
+   "Ignoring errors",
+   "Along with authentication and maintainability."
+  ],
+  [
+   "Why give users limited access to parts of a program?",
+   "To stop them changing things they shouldn't",
+   "So the program uses less memory on the computer",
+   "To use less storage",
+   "To make code shorter",
+   "Access levels protect data."
+  ],
+  [
+   "What could happen if a program doesn't validate a quantity field?",
+   "A negative or huge order could be accepted",
+   "The program will always run faster",
+   "The screen will turn off",
+   "Nothing at all",
+   "Invalid data causes problems."
+  ],
+  [
+   "Which is the clearest variable name for a pupil's test score?",
+   "testScore",
+   "x",
+   "ts1",
+   "a",
+   "Meaningful names help maintainability."
+  ],
+  [
+   "Which check suits a date of birth entered as DD/MM/YYYY?",
+   "Format check",
+   "Presence check only",
+   "Length check of 1",
+   "Type check for Boolean",
+   "The pattern matters."
+  ],
+  [
+   "Why might a program use a CAPTCHA?",
+   "To check a human, not a bot, is using it",
+   "To check the password is long",
+   "To make the screen easier to read",
+   "To check data is in range",
+   "Stops automated misuse."
+  ],
+  [
+   "What is a 'whitelist' of inputs?",
+   "A list of the only inputs allowed",
+   "A list of inputs that are banned",
+   "A list of users with white screens",
+   "A list of errors found",
+   "Only approved values are accepted."
+  ],
+  [
+   "Which is NOT a validation check?",
+   "Double entry of a password",
+   "A range check on a mark",
+   "Presence check",
+   "Length check",
+   "Double entry is verification."
+  ],
+  [
+   "Which helps another programmer understand a function?",
+   "A comment explaining what it does",
+   "Removing all the spaces",
+   "Using one-letter names",
+   "Making it as long as possible",
+   "Comments explain purpose."
+  ],
+  [
+   "What does 'robust' mean for a program?",
+   "It copes with errors and unexpected input",
+   "It is written in a strong language",
+   "It runs only on fast computers",
+   "It has no comments",
+   "It doesn't crash easily."
+  ],
+  [
+   "Which check stops someone entering 2 digits for a 4 digit PIN?",
+   "Length check",
+   "Presence check",
+   "Range check",
+   "Look-up check",
+   "PIN must be exactly 4 characters."
+  ],
+  [
+   "Which check ensures a month is between 1 and 12?",
+   "Range check",
+   "Format check",
+   "Length check",
+   "Presence check",
+   "Lower and upper limit."
+  ],
+  [
+   "Why do programs hide passwords as you type them?",
+   "So people nearby can't see them",
+   "So the password is validated",
+   "So the password is shorter",
+   "So the program runs faster",
+   "Helps stop shoulder surfing."
+  ],
+  [
+   "What is a 'secure' way to store user passwords in a program?",
+   "Store them hashed, not as plain text",
+   "Store them in a text file anyone can open",
+   "Print them on the screen",
+   "Store them in a variable called password",
+   "Hashing protects them if stolen."
+  ],
+  [
+   "What should a login program do after 3 wrong passwords?",
+   "Lock the account or make the user wait",
+   "Show the correct password so the user can log in",
+   "Let the user in anyway",
+   "Delete the account's data",
+   "Stops brute-force guessing."
+  ],
+  [
+   "Which is the best comment for 'total = total + price'?",
+   "# add this item's price to the running total",
+   "# this line adds one number to another number",
+   "# line 5",
+   "# this is code",
+   "Comments should explain why or what."
+  ],
+  [
+   "Why is it bad to use magic numbers like 0.2 in code?",
+   "Their meaning is unclear and hard to update",
+   "Computers can't store decimal numbers in variables",
+   "They cause syntax errors",
+   "Computers can't store 0.2",
+   "Use a named constant like VAT_RATE."
   ]
  ],
  "2.3.2": [
@@ -702,6 +2950,326 @@
    "Hardware error",
    "Network error",
    "The code runs but gives the wrong result."
+  ],
+  [
+   "What is the main purpose of testing?",
+   "To find errors and check the program meets its requirements",
+   "To make the program shorter by removing lines of code",
+   "To make code harder to read",
+   "To stop users using the program",
+   "Make sure it works."
+  ],
+  [
+   "When is iterative testing done?",
+   "During development, as each part is written",
+   "Only after the program is finished",
+   "Only by the users",
+   "Never",
+   "Test, fix, repeat."
+  ],
+  [
+   "When is final testing done?",
+   "When the program is complete",
+   "Before any code is written",
+   "Only on the first line",
+   "Every second",
+   "Checks the whole program works."
+  ],
+  [
+   "What is a test plan?",
+   "A list of tests, the data to use and the expected results",
+   "A list of every variable used, with its data type and starting value",
+   "The program's source code",
+   "A list of variable names",
+   "Planned before testing."
+  ],
+  [
+   "What is 'expected result' in a test plan?",
+   "What the program should do with that test data",
+   "What the program actually did when the test was run",
+   "The number of tests",
+   "The name of the tester",
+   "Compare it with the actual result."
+  ],
+  [
+   "For 'age must be 13 to 19', which is normal data?",
+   "16",
+   "13",
+   "20",
+   "'sixteen'",
+   "A typical valid value."
+  ],
+  [
+   "For 'age must be 13 to 19', which is boundary data?",
+   "19",
+   "16",
+   "25",
+   "'abc'",
+   "At the edge of the valid range."
+  ],
+  [
+   "For 'age must be 13 to 19', which is invalid data?",
+   "25",
+   "13",
+   "16",
+   "19",
+   "Right type, but outside the range."
+  ],
+  [
+   "For 'age must be 13 to 19', which is erroneous data?",
+   "'abc'",
+   "25",
+   "13",
+   "16",
+   "The wrong data type."
+  ],
+  [
+   "What is the difference between invalid and erroneous data?",
+   "Invalid is the right type but rejected; erroneous is the wrong type",
+   "Invalid data is a wrong type; erroneous data is just outside the range",
+   "Erroneous data is always accepted",
+   "Invalid data is always a string",
+   "e.g. 25 vs 'abc' for an age."
+  ],
+  [
+   "Why test with boundary data?",
+   "Errors often happen at the edges, like < instead of <=",
+   "Boundary data is the type of input users enter most",
+   "It is quicker than normal data",
+   "It never finds any errors",
+   "Checks the limits are right."
+  ],
+  [
+   "What type of error is shown when a program tries to divide by zero while running?",
+   "Runtime error",
+   "Syntax error",
+   "Logic error",
+   "Design error",
+   "It crashes while running."
+  ],
+  [
+   "What type of error is 'if x > 5' missing 'then' in OCR reference language?",
+   "Syntax error",
+   "Logic error",
+   "Runtime error",
+   "Boundary error",
+   "The code breaks the language rules."
+  ],
+  [
+   "A program calculates an average by dividing by the wrong number. What error?",
+   "Logic error",
+   "Syntax error",
+   "Hardware error",
+   "Validation error",
+   "It runs but gives a wrong answer."
+  ],
+  [
+   "What should happen when a test fails?",
+   "The error is fixed and the test is run again",
+   "The test is deleted from the test plan",
+   "The program is released anyway",
+   "The data is changed to pass",
+   "Retest after fixing."
+  ],
+  [
+   "Which test data checks a program rejects bad input?",
+   "Invalid and erroneous data",
+   "Only normal data",
+   "Only boundary data",
+   "No data",
+   "Make sure validation works."
+  ],
+  [
+   "What is 'black box' testing?",
+   "Testing inputs and outputs without looking at the code",
+   "Testing every line of the code using a trace table",
+   "Reading every line of code",
+   "Testing only the hardware",
+   "Focus on what it does."
+  ],
+  [
+   "What is 'white box' testing?",
+   "Testing using knowledge of the code",
+   "Testing with no code at all",
+   "Testing on a white screen",
+   "Only testing the user interface",
+   "Test each path through the code."
+  ],
+  [
+   "What is alpha testing?",
+   "Testing done in-house by the developers",
+   "Testing by the public after release",
+   "Testing only the first letter",
+   "Testing with random data",
+   "Before release."
+  ],
+  [
+   "What is beta testing?",
+   "Testing by real users before full release",
+   "Testing by the developers before anyone else sees it",
+   "Testing the CPU",
+   "Testing with no users",
+   "Finds problems in real use."
+  ],
+  [
+   "A password must be 8 to 12 characters. Which is boundary data?",
+   "A 12 character password",
+   "A 10 character password",
+   "A 20 character password",
+   "An empty password",
+   "12 is the upper limit."
+  ],
+  [
+   "A password must be 8 to 12 characters. Which is invalid data?",
+   "A 5 character password",
+   "An 8 character password",
+   "A 10 character password",
+   "A 12 character password",
+   "Too short."
+  ],
+  [
+   "What is the actual result in a test?",
+   "What the program really did",
+   "What it should have done",
+   "The test data",
+   "The test number",
+   "Compared with the expected result."
+  ],
+  [
+   "Why is it good to test as you go?",
+   "Errors are found early when they are easier to fix",
+   "It means no final testing will be needed at the end",
+   "It makes the program longer",
+   "It removes all logic errors",
+   "Iterative testing saves time."
+  ],
+  [
+   "Which tool helps find a logic error?",
+   "A trace table or debugger",
+   "A compiler error list",
+   "A spellchecker",
+   "A firewall",
+   "Follow the values step by step."
+  ],
+  [
+   "Quantity must be 1 to 99. Which test set is best?",
+   "50, 1, 99, 0, 100, 'ten'",
+   "50, 51, 52, 53, 54, 55",
+   "1, 1, 1, 1",
+   "'a', 'b', 'c'",
+   "Normal, boundary, invalid, erroneous."
+  ],
+  [
+   "What does it mean if the expected and actual results match?",
+   "The test has passed",
+   "The test has failed",
+   "The program has a syntax error",
+   "The program needs no other tests",
+   "Record it as a pass."
+  ],
+  [
+   "Which error would a translator report?",
+   "Syntax error",
+   "Logic error",
+   "An error in the test plan",
+   "A boundary error",
+   "Logic errors need testing."
+  ],
+  [
+   "A loop should run 10 times but runs 11. What is this an example of?",
+   "An off-by-one logic error",
+   "A syntax error",
+   "A hardware error",
+   "An invalid data error",
+   "Common with < and <=."
+  ],
+  [
+   "Why should testing use more than normal data?",
+   "To check the program copes with all kinds of input",
+   "Normal data never shows any errors, so it is pointless",
+   "It makes the test plan shorter",
+   "So the program runs faster",
+   "Users make mistakes."
+  ],
+  [
+   "Which is a runtime error?",
+   "The program crashes when a file doesn't exist",
+   "A missing bracket stops it translating",
+   "A total is calculated wrongly",
+   "A comment is spelt wrongly",
+   "Happens while running."
+  ],
+  [
+   "What should a tester do with erroneous data like 'abc' in a number box?",
+   "Check the program rejects it without crashing",
+   "Check the program saves 'abc' as a number of 0",
+   "Expect 'abc' to be saved",
+   "Skip that test",
+   "It should be handled safely."
+  ],
+  [
+   "What is 'regression testing'?",
+   "Re-running old tests after changes to check nothing broke",
+   "Testing a program by running it backwards from the end",
+   "Testing only the first version",
+   "Removing old tests",
+   "Changes can cause new bugs."
+  ],
+  [
+   "Who should be involved in final (acceptance) testing?",
+   "The client or end users",
+   "Only the CPU",
+   "Nobody",
+   "Only the compiler",
+   "They check it meets their needs."
+  ],
+  [
+   "Grade boundaries: 70+ is a pass. Which value is most important to test for a < vs <= mistake?",
+   "70",
+   "85",
+   "40",
+   "100",
+   "The exact boundary."
+  ],
+  [
+   "What is a debugger used for?",
+   "Finding and fixing errors by stepping through code",
+   "Writing new features into the program automatically",
+   "Encrypting the program",
+   "Compressing the program",
+   "Watch variables as it runs."
+  ],
+  [
+   "Which is TRUE about testing?",
+   "It can show errors are present but can't prove there are none",
+   "Once all of the tests pass, the program can't have any errors",
+   "It is only done once",
+   "It is done before planning",
+   "No test plan covers everything."
+  ],
+  [
+   "What should be recorded after each test?",
+   "The actual result and whether it passed",
+   "Only the names of the tests that failed",
+   "Only the failed tests' names",
+   "Nothing",
+   "Evidence of testing."
+  ],
+  [
+   "A score must be 0 to 10. Which is erroneous data?",
+   "'seven'",
+   "7",
+   "11",
+   "0",
+   "Wrong data type."
+  ],
+  [
+   "Why might a program pass all tests but still fail for users?",
+   "Users may do things the tests didn't cover",
+   "Tests always cover everything",
+   "Users never make mistakes",
+   "Programs can't fail after testing",
+   "Testing has limits."
   ]
  ],
  "2.4.1": [
@@ -792,6 +3360,318 @@
    "NOT",
    "None",
    "Both conditions must be true."
+  ],
+  [
+   "What does an AND gate output when both inputs are 0?",
+   "0",
+   "1",
+   "2",
+   "It depends on the clock",
+   "AND needs both inputs to be 1."
+  ],
+  [
+   "What does an OR gate output when both inputs are 1?",
+   "1",
+   "0",
+   "2",
+   "It can't be worked out",
+   "OR is 1 if at least one input is 1."
+  ],
+  [
+   "What does a NOT gate output when its input is 0?",
+   "1",
+   "0",
+   "2",
+   "It has no output",
+   "NOT reverses the input."
+  ],
+  [
+   "How many inputs does a NOT gate have?",
+   "1",
+   "2",
+   "3",
+   "4",
+   "It inverts one input."
+  ],
+  [
+   "How many inputs does a standard AND gate have in GCSE questions?",
+   "2",
+   "1",
+   "3",
+   "4",
+   "AND and OR take two inputs."
+  ],
+  [
+   "Which gate gives 1 only if both inputs are 1?",
+   "AND",
+   "OR",
+   "NOT",
+   "None of them",
+   "Both must be true."
+  ],
+  [
+   "Which gate gives 0 only if both inputs are 0?",
+   "OR",
+   "AND",
+   "NOT",
+   "None of them",
+   "Any 1 gives 1."
+  ],
+  [
+   "Which gate has a triangle with a small circle at the tip?",
+   "NOT",
+   "AND",
+   "OR",
+   "XOR",
+   "The circle shows inversion."
+  ],
+  [
+   "Which gate is shaped like a D?",
+   "AND",
+   "OR",
+   "NOT",
+   "A triangle",
+   "Flat back, round front."
+  ],
+  [
+   "Which gate has a curved back and a pointed front?",
+   "OR",
+   "AND",
+   "NOT",
+   "A rectangle",
+   "Like a shield or arrowhead."
+  ],
+  [
+   "A = 1, B = 1. What is A AND B?",
+   "1",
+   "0",
+   "2",
+   "11",
+   "Both are 1."
+  ],
+  [
+   "A = 0, B = 1. What is A OR B?",
+   "1",
+   "0",
+   "2",
+   "01",
+   "One input is 1."
+  ],
+  [
+   "A = 1. What is NOT A?",
+   "0",
+   "1",
+   "2",
+   "-1",
+   "NOT flips the value."
+  ],
+  [
+   "A = 1, B = 0. What is (A AND B) OR A?",
+   "1",
+   "0",
+   "2",
+   "10",
+   "A AND B = 0, 0 OR 1 = 1."
+  ],
+  [
+   "A = 0, B = 0. What is NOT (A OR B)?",
+   "1",
+   "0",
+   "2",
+   "00",
+   "A OR B = 0, NOT 0 = 1."
+  ],
+  [
+   "A = 1, B = 1. What is NOT A AND B?",
+   "0",
+   "1",
+   "2",
+   "11",
+   "NOT A = 0, 0 AND 1 = 0."
+  ],
+  [
+   "A = 0, B = 1, C = 1. What is A OR (B AND C)?",
+   "1",
+   "0",
+   "2",
+   "011",
+   "B AND C = 1, 0 OR 1 = 1."
+  ],
+  [
+   "A = 1, B = 0, C = 0. What is (A AND B) OR C?",
+   "0",
+   "1",
+   "2",
+   "100",
+   "0 OR 0 = 0."
+  ],
+  [
+   "How many rows does a truth table for 4 inputs have?",
+   "16",
+   "8",
+   "4",
+   "32",
+   "2 to the power 4."
+  ],
+  [
+   "What is the Boolean expression for an alarm when door open OR window open?",
+   "D OR W",
+   "D AND W",
+   "NOT D",
+   "NOT (D OR W)",
+   "Either one triggers it."
+  ],
+  [
+   "A car starts only if the key is in AND the brake is pressed. Which expression?",
+   "K AND B",
+   "K OR B",
+   "NOT K",
+   "K AND NOT B",
+   "Both conditions needed."
+  ],
+  [
+   "A light is on when it is NOT daytime. Which expression?",
+   "L = NOT D",
+   "L = D",
+   "L = D AND D",
+   "L = D OR D",
+   "NOT reverses daytime."
+  ],
+  [
+   "What is the output of an AND gate whose output feeds a NOT gate, with inputs 1 and 1?",
+   "0",
+   "1",
+   "2",
+   "11",
+   "1 AND 1 = 1, NOT 1 = 0."
+  ],
+  [
+   "What is the output of an OR gate whose output feeds a NOT gate, with inputs 0 and 1?",
+   "0",
+   "1",
+   "2",
+   "10",
+   "0 OR 1 = 1, NOT 1 = 0."
+  ],
+  [
+   "In a truth table, what does the output column show?",
+   "The result for each combination of inputs",
+   "How many logic gates are used in the circuit",
+   "The name of each gate",
+   "The time taken",
+   "Every combination is listed."
+  ],
+  [
+   "What do 1 and 0 represent in logic?",
+   "True and False (on and off)",
+   "Hot and cold (high and low)",
+   "Big and small",
+   "Input and output",
+   "Binary states."
+  ],
+  [
+   "Which expression matches 'P is true only when A and B are both false'?",
+   "P = NOT (A OR B)",
+   "P = A AND B",
+   "P = A OR B",
+   "P = NOT A OR B",
+   "Check every row."
+  ],
+  [
+   "In an AND truth table with 2 inputs, how many rows give 1?",
+   "1",
+   "2",
+   "3",
+   "4",
+   "Only 1 AND 1."
+  ],
+  [
+   "In an OR truth table with 2 inputs, how many rows give 1?",
+   "3",
+   "1",
+   "2",
+   "4",
+   "Only 0 OR 0 gives 0."
+  ],
+  [
+   "In a NOT truth table, how many rows are there?",
+   "2",
+   "1",
+   "4",
+   "8",
+   "Input 0 or 1."
+  ],
+  [
+   "What symbol is often used for AND in OCR Boolean expressions?",
+   "∧",
+   "∨",
+   "¬",
+   "+",
+   "OCR also accepts the word AND."
+  ],
+  [
+   "What symbol is often used for OR in OCR Boolean expressions?",
+   "∨",
+   "∧",
+   "¬",
+   "x",
+   "OCR also accepts the word OR."
+  ],
+  [
+   "What symbol is often used for NOT in OCR Boolean expressions?",
+   "¬",
+   "∧",
+   "∨",
+   "=",
+   "OCR also accepts the word NOT."
+  ],
+  [
+   "Why are logic gates important in computers?",
+   "CPUs are built from millions of them",
+   "They store files permanently",
+   "They connect to the internet",
+   "They power the screen",
+   "Gates process binary signals."
+  ],
+  [
+   "A = 1, B = 1, C = 0. What is A AND B AND C?",
+   "0",
+   "1",
+   "2",
+   "110",
+   "C is 0."
+  ],
+  [
+   "A = 0, B = 0, C = 1. What is A OR B OR C?",
+   "1",
+   "0",
+   "2",
+   "001",
+   "C is 1."
+  ],
+  [
+   "A sprinkler turns on if it is hot AND NOT raining. H = 1, R = 1. Is it on?",
+   "No (0)",
+   "Yes (1)",
+   "Only if H = 0",
+   "It can't be worked out",
+   "NOT R = 0, so 1 AND 0 = 0."
+  ],
+  [
+   "What is the first row of a 2-input truth table usually?",
+   "A = 0, B = 0",
+   "A = 1, B = 1",
+   "A = 1, B = 0",
+   "A = 2, B = 2",
+   "Count up in binary."
+  ],
+  [
+   "What is a logic circuit?",
+   "Logic gates connected together",
+   "A loop in a program",
+   "A cable in a network",
+   "A type of memory",
+   "Outputs feed into other gates."
   ]
  ],
  "2.5.1": [
@@ -874,6 +3754,334 @@
    "Assembly",
    "Binary",
    "Python, Java and C# are high-level languages."
+  ],
+  [
+   "Which is a low-level language?",
+   "Assembly language",
+   "Python, a high-level language",
+   "Java",
+   "C#",
+   "Close to machine code."
+  ],
+  [
+   "Which is an advantage of high-level languages?",
+   "Easier to read, write and debug",
+   "Run directly on the CPU without translating",
+   "Give direct control of the hardware",
+   "Are written in binary",
+   "Closer to English."
+  ],
+  [
+   "Which is an advantage of low-level languages?",
+   "Direct control of hardware and memory",
+   "Easy for beginners to learn",
+   "The same code runs on any CPU",
+   "They use English words like 'print'",
+   "Good for drivers and embedded systems."
+  ],
+  [
+   "Why do high-level languages need translating?",
+   "The CPU only understands machine code",
+   "They are too short to run",
+   "They are written in binary",
+   "They contain no instructions",
+   "A compiler or interpreter is needed."
+  ],
+  [
+   "Which translator turns the whole program into machine code at once?",
+   "Compiler",
+   "Interpreter",
+   "Assembler",
+   "Debugger",
+   "It makes an executable file."
+  ],
+  [
+   "Which translator translates and runs one line at a time?",
+   "Interpreter",
+   "Compiler",
+   "Assembler",
+   "Linker",
+   "It stops at the first error."
+  ],
+  [
+   "Which translator converts assembly language into machine code?",
+   "Assembler",
+   "Compiler",
+   "Interpreter",
+   "Editor",
+   "Assembly is low-level."
+  ],
+  [
+   "What does a compiler produce?",
+   "An executable file",
+   "A web page",
+   "A flowchart",
+   "A test plan",
+   "It can be run without the compiler."
+  ],
+  [
+   "Which is a disadvantage of a compiler?",
+   "Errors are only reported after the whole program is compiled",
+   "The finished program runs more slowly every time it runs",
+   "The source code must be shared to run it",
+   "It can't translate high-level code",
+   "Can be slower to find errors."
+  ],
+  [
+   "Which is a disadvantage of an interpreter?",
+   "The program runs more slowly",
+   "It makes an executable file",
+   "It hides the source code",
+   "It can't find errors",
+   "Each line is translated each time it runs."
+  ],
+  [
+   "Why is an interpreter useful when learning to code?",
+   "Errors are shown straight away, line by line",
+   "It makes the finished program run much faster",
+   "It hides errors from beginners",
+   "It needs no source code",
+   "Quick feedback."
+  ],
+  [
+   "Why do companies distribute compiled programs?",
+   "Users don't need the translator and can't easily see the code",
+   "Compiled programs can never contain any bugs or errors",
+   "Compiled programs never have bugs",
+   "Interpreters are illegal",
+   "Protects the source code."
+  ],
+  [
+   "Which translator is needed every time the program is run?",
+   "Interpreter",
+   "Compiler",
+   "Assembler",
+   "None",
+   "It translates as it runs."
+  ],
+  [
+   "Which language would a device driver most likely be written in?",
+   "A low-level language",
+   "A spreadsheet formula",
+   "HTML only",
+   "Plain English",
+   "Needs direct hardware control."
+  ],
+  [
+   "What is an opcode in assembly?",
+   "The instruction part, like ADD or LDA",
+   "The data or memory address the instruction uses",
+   "A comment in the code",
+   "A type of variable",
+   "The operand is the data part."
+  ],
+  [
+   "What is source code?",
+   "The code written by the programmer",
+   "The machine code made by a compiler",
+   "The binary inside the CPU",
+   "A list of errors",
+   "Before translation."
+  ],
+  [
+   "Is machine code specific to a type of CPU?",
+   "Yes, different CPUs have different instruction sets",
+   "No, every CPU runs exactly the same machine code",
+   "Only for phones",
+   "Only for old computers",
+   "Low-level code isn't portable."
+  ],
+  [
+   "Which is TRUE about high-level languages?",
+   "One line can become many machine code instructions",
+   "Each line is exactly one machine code instruction",
+   "They can't use variables",
+   "They are harder to read than binary",
+   "They are more abstract."
+  ],
+  [
+   "Which is TRUE about assembly language?",
+   "Each instruction usually matches one machine code instruction",
+   "It is the easiest language for beginners to learn",
+   "It runs on every CPU",
+   "It uses English sentences",
+   "Mnemonics like ADD and SUB."
+  ],
+  [
+   "Which would run faster once translated: compiled or interpreted code?",
+   "Compiled code",
+   "Interpreted code",
+   "They are always the same",
+   "Neither will run",
+   "It is already machine code."
+  ],
+  [
+   "What happens when an interpreter finds an error?",
+   "It stops at that line and reports it",
+   "It skips the error and carries on",
+   "It compiles the whole program",
+   "It deletes the line",
+   "Earlier lines have already run."
+  ],
+  [
+   "Why might a games console game be written partly in a low-level language?",
+   "To make it run as fast as possible",
+   "To make the code easier to read",
+   "Because high-level languages can't do graphics",
+   "To avoid translating it",
+   "Speed and control."
+  ],
+  [
+   "Which describes a mnemonic in assembly language?",
+   "A short code like LDA for an instruction",
+   "A long sentence written in plain English",
+   "A binary number",
+   "A type of compiler",
+   "Easier to remember than binary."
+  ],
+  [
+   "What is portability?",
+   "Code running on different types of computer",
+   "How quickly the code runs on a very fast computer",
+   "How fast code runs",
+   "How many errors code has",
+   "High-level code is more portable."
+  ],
+  [
+   "Which needs the least translating?",
+   "Assembly language",
+   "Python, a high-level language",
+   "Java",
+   "C#",
+   "It is close to machine code."
+  ],
+  [
+   "Which translator would you use to make an .exe file from C++?",
+   "Compiler",
+   "Interpreter",
+   "Assembler",
+   "Debugger",
+   "Compilers make executables."
+  ],
+  [
+   "What is an executable file?",
+   "A file the computer can run directly",
+   "A file of source code that must be translated first",
+   "A text document",
+   "A file that can't run",
+   "e.g. a .exe file."
+  ],
+  [
+   "Which is a reason to use an interpreter for a website's scripts?",
+   "Code can run on many devices without compiling for each",
+   "Interpreted scripts always run faster than compiled programs do",
+   "It hides all the code",
+   "It makes no errors",
+   "e.g. JavaScript in browsers."
+  ],
+  [
+   "Which language level is easiest to debug?",
+   "High-level",
+   "Machine code",
+   "Assembly",
+   "Binary",
+   "Readable code and good tools."
+  ],
+  [
+   "What does 'translator' mean in programming?",
+   "A program that turns source code into machine code",
+   "A person who rewrites code from one language to another",
+   "A cable between computers",
+   "A type of variable",
+   "Compilers, interpreters, assemblers."
+  ],
+  [
+   "Which is NOT a translator?",
+   "A debugger",
+   "A compiler",
+   "An interpreter",
+   "An assembler",
+   "A debugger helps find errors."
+  ],
+  [
+   "Why don't people write programs in machine code?",
+   "It is very hard to read and write binary",
+   "Machine code programs can't run on modern CPUs",
+   "It is illegal",
+   "It runs too slowly",
+   "High-level is far easier."
+  ],
+  [
+   "Which is closest to the hardware?",
+   "Machine code",
+   "Assembly",
+   "Python",
+   "Scratch",
+   "The CPU runs it directly."
+  ],
+  [
+   "Which translator would a developer use to test small changes quickly?",
+   "An interpreter",
+   "A compiler for each change",
+   "An assembler",
+   "No translator",
+   "Run straight away."
+  ],
+  [
+   "Which statement about compilers is TRUE?",
+   "The compiled program can run without the compiler",
+   "The compiler must be installed to run the program",
+   "Compilers run code line by line",
+   "Compilers only work on assembly",
+   "That's why programs can be shared."
+  ],
+  [
+   "What does high-level code use instead of binary?",
+   "Words and symbols people understand",
+   "Only the numbers 0 and 1 written as long strings",
+   "Pictures of hardware",
+   "Electrical signals",
+   "e.g. if, while, print."
+  ],
+  [
+   "Which pair is matched correctly?",
+   "Assembler: assembly to machine code",
+   "Compiler: machine code to Python",
+   "Interpreter: binary to English",
+   "Assembler: Python to Java",
+   "Know the three translators."
+  ],
+  [
+   "Which language type is used for most apps today?",
+   "High-level",
+   "Machine code",
+   "Assembly",
+   "Binary",
+   "Faster to develop."
+  ],
+  [
+   "What is the job of a linker after compiling?",
+   "Joins compiled code with library code into one program",
+   "Translates one line of high-level code at a time",
+   "Runs code line by line",
+   "Finds logic errors",
+   "Extension: it builds the final executable."
+  ],
+  [
+   "Which type of language is Scratch?",
+   "High-level",
+   "Machine code",
+   "Assembly",
+   "Low-level",
+   "Blocks are far from machine code."
+  ],
+  [
+   "Which translator is best when you need the program to run fast for users?",
+   "Compiler",
+   "Interpreter",
+   "Debugger",
+   "Editor",
+   "Compiled code runs quicker."
   ]
  ],
  "2.5.2": [
@@ -940,6 +4148,350 @@
    "Breakpoint",
    "Run-time environment",
    "Many IDEs have a translator built in."
+  ],
+  [
+   "Which is an example of an IDE?",
+   "IDLE or Visual Studio Code",
+   "Microsoft Paint",
+   "Google Chrome",
+   "Windows Explorer",
+   "IDEs are made for programming."
+  ],
+  [
+   "What does the editor in an IDE do?",
+   "Lets you write and change code",
+   "Runs the CPU faster",
+   "Sends emails",
+   "Stores data in a database",
+   "With features like line numbers."
+  ],
+  [
+   "What does auto-indentation do?",
+   "Indents code automatically to show structure",
+   "Deletes extra spaces so the code takes up less room",
+   "Translates code",
+   "Fixes logic errors",
+   "Helps readability."
+  ],
+  [
+   "What does auto-completion do?",
+   "Suggests the rest of a word or command as you type",
+   "Runs the whole program as soon as you start typing",
+   "Runs the program automatically",
+   "Saves the file every second",
+   "Saves time and reduces typos."
+  ],
+  [
+   "What do line numbers help with?",
+   "Finding where an error is",
+   "Making the program run faster",
+   "Encrypting the code",
+   "Compressing the code",
+   "Error messages give line numbers."
+  ],
+  [
+   "What does an error diagnostics tool do?",
+   "Shows errors and where they are",
+   "Creates new errors to test",
+   "Deletes the program",
+   "Speeds up the computer",
+   "Helps fix bugs."
+  ],
+  [
+   "What is a breakpoint?",
+   "A point where the program pauses so you can inspect it",
+   "The line where the program always crashes with an error",
+   "The last line of a program",
+   "A type of loop",
+   "Used in debugging."
+  ],
+  [
+   "What does 'watching' a variable mean?",
+   "Seeing its value change as the program runs",
+   "Giving the variable a new and clearer name",
+   "Giving the variable a new name",
+   "Making the variable a constant",
+   "Helps find logic errors."
+  ],
+  [
+   "What does stepping through code do?",
+   "Runs the program one line at a time",
+   "Runs the whole program at once",
+   "Skips every other line",
+   "Translates the program",
+   "See exactly what happens."
+  ],
+  [
+   "What does the run-time environment do?",
+   "Lets the program run inside the IDE so it can be tested",
+   "Writes the code for you so you don't have to type it all yourself",
+   "Deletes old programs",
+   "Connects to the internet",
+   "Shows output and errors."
+  ],
+  [
+   "Which IDE feature helps spot mistyped keywords?",
+   "Syntax highlighting",
+   "Breakpoints",
+   "Line numbers",
+   "Run-time environment",
+   "Keywords change colour."
+  ],
+  [
+   "Which IDE feature helps find a logic error?",
+   "Stepping through code and watching variables",
+   "Syntax highlighting and automatic indentation",
+   "Syntax highlighting only",
+   "Line numbers only",
+   "See values change step by step."
+  ],
+  [
+   "What does 'pretty printing' do?",
+   "Formats code neatly with colours and indents",
+   "Prints the code on paper in a nice font",
+   "Makes the program output colourful",
+   "Compresses the code",
+   "Improves readability."
+  ],
+  [
+   "Which IDE tool translates the source code?",
+   "Compiler or interpreter",
+   "Editor",
+   "Line numbers",
+   "Auto-completion",
+   "IDEs include translators."
+  ],
+  [
+   "Why do programmers use IDEs?",
+   "To write, test and debug code more easily",
+   "To browse the web and download extra programs",
+   "To edit photos",
+   "To make phone calls",
+   "Everything in one place."
+  ],
+  [
+   "What does bracket matching do?",
+   "Highlights the pair of an opening bracket",
+   "Adds an extra bracket wherever one is missing",
+   "Removes all brackets",
+   "Counts the brackets",
+   "Helps avoid syntax errors."
+  ],
+  [
+   "Which IDE feature would stop the code at line 20 so you can check variables?",
+   "A breakpoint",
+   "Syntax highlighting",
+   "Auto-completion",
+   "Line numbering",
+   "Pause and inspect."
+  ],
+  [
+   "Which IDE feature helps when you forget a function's name?",
+   "Auto-completion",
+   "Breakpoints",
+   "Error diagnostics",
+   "Run-time environment",
+   "It suggests names."
+  ],
+  [
+   "What is a 'bug'?",
+   "An error in a program",
+   "An insect inside a computer",
+   "A type of virus",
+   "A part of the IDE",
+   "Debugging removes bugs."
+  ],
+  [
+   "What does debugging mean?",
+   "Finding and fixing errors",
+   "Writing new features",
+   "Compressing code",
+   "Deleting a program",
+   "IDE tools help with this."
+  ],
+  [
+   "Which shows output when you run code in an IDE?",
+   "The console or output window",
+   "The file explorer window",
+   "The web browser",
+   "The task bar",
+   "Shows print results and errors."
+  ],
+  [
+   "Which IDE feature helps beginners see code blocks clearly?",
+   "Auto-indentation",
+   "Breakpoints",
+   "Translator",
+   "Line numbers",
+   "Blocks are indented."
+  ],
+  [
+   "What could error diagnostics show for 'prnt(x)'?",
+   "That prnt is not defined, on that line",
+   "That the program ran correctly",
+   "The value of x",
+   "A list of variables",
+   "It finds the error."
+  ],
+  [
+   "How does syntax highlighting help?",
+   "Different parts of the code are shown in different colours",
+   "It automatically corrects any spelling mistakes in the code",
+   "It makes code run faster",
+   "It hides comments",
+   "Spot mistakes easily."
+  ],
+  [
+   "What is the purpose of a code editor's search and replace?",
+   "Find and change text in the code quickly",
+   "Search the internet for code that can be copied",
+   "Replace the CPU",
+   "Find viruses",
+   "e.g. renaming a variable."
+  ],
+  [
+   "What does 'Run' do in an IDE?",
+   "Translates and runs the program",
+   "Saves the file and closes the IDE window",
+   "Prints the code",
+   "Closes the IDE",
+   "See if it works."
+  ],
+  [
+   "Which IDE tool is most like a trace table?",
+   "A variable watch window",
+   "Syntax highlighting",
+   "Auto-completion",
+   "The editor's font",
+   "Shows values as code runs."
+  ],
+  [
+   "Which feature tells you about a missing bracket before running?",
+   "Error diagnostics / syntax checking",
+   "Breakpoints placed on every line of the program",
+   "Watch window",
+   "Run-time environment",
+   "It checks as you type."
+  ],
+  [
+   "Why are line numbers useful in a team?",
+   "People can point to exact lines when discussing code",
+   "They make the code run faster when it is translated",
+   "They stop syntax errors",
+   "They hide code",
+   "Easy to refer to."
+  ],
+  [
+   "Which is NOT a feature of an IDE?",
+   "A firewall",
+   "An editor",
+   "A translator",
+   "Error diagnostics",
+   "Firewalls are security tools."
+  ],
+  [
+   "What does a crash report or stack trace show?",
+   "Where the program was when it crashed",
+   "The total size of the program in bytes",
+   "The colour of the editor",
+   "Who wrote the program",
+   "Helps find runtime errors."
+  ],
+  [
+   "Which IDE feature can automatically close brackets and quotes?",
+   "The editor's auto-completion",
+   "The compiler or interpreter",
+   "The breakpoint",
+   "The watch window",
+   "Reduces syntax errors."
+  ],
+  [
+   "Can an IDE find every logic error automatically?",
+   "No, the programmer must test to find them",
+   "Yes, error diagnostics find every logic error",
+   "Only in Python",
+   "Only with breakpoints",
+   "Logic errors still run without messages."
+  ],
+  [
+   "What does a 'step over' button do?",
+   "Runs the next line without going inside a sub program",
+   "Runs every line of a sub program one at a time",
+   "Deletes the line",
+   "Restarts the IDE",
+   "Steps through code."
+  ],
+  [
+   "Which IDE feature would help find where a variable becomes negative?",
+   "Watching the variable while stepping through",
+   "Turning on syntax highlighting for every line",
+   "Auto-indentation",
+   "Bracket matching",
+   "See when it changes."
+  ],
+  [
+   "Which IDE helps with all of: editing, translating, running and debugging?",
+   "Any IDE",
+   "A web browser",
+   "A word processor",
+   "A spreadsheet",
+   "That's what integrated means."
+  ],
+  [
+   "What is a code 'snippet' in an IDE?",
+   "A ready-made piece of code you can insert",
+   "A line of code that has been broken by an error",
+   "A small error message",
+   "A tiny program file",
+   "Saves typing."
+  ],
+  [
+   "What happens to code inside a comment when the program runs?",
+   "It is ignored",
+   "It runs first",
+   "It runs twice",
+   "It causes an error",
+   "Comments are for people."
+  ],
+  [
+   "Why might an IDE underline code in red?",
+   "It has spotted a likely error",
+   "The code is very important",
+   "The code has run correctly",
+   "The code is a comment",
+   "Error diagnostics."
+  ],
+  [
+   "What is the console in an IDE used for?",
+   "Showing output and typing input while the program runs",
+   "Writing comments and notes about how the code works",
+   "Storing backups",
+   "Changing the font",
+   "Interact with the running program."
+  ],
+  [
+   "Which IDE feature reduces typos in long variable names?",
+   "Auto-completion",
+   "Breakpoints",
+   "Line numbers",
+   "Watch window",
+   "Pick the name from a list."
+  ],
+  [
+   "What does a 'step into' button do in a debugger?",
+   "Goes inside a sub program to run it line by line",
+   "Skips over the sub program and moves to the next line",
+   "Stops the whole program",
+   "Deletes the sub program",
+   "See what happens inside it."
+  ],
+  [
+   "What does an IDE's 'find' feature help with?",
+   "Locating every use of a word or variable",
+   "Finding lost files on the computer",
+   "Finding viruses",
+   "Finding Wi-Fi networks",
+   "Useful in long programs."
   ]
  ]
 }
