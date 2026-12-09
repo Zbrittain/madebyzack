@@ -146,6 +146,7 @@
       '<button type="button" class="rp-x" aria-label="Close">' + ico("close") + "</button></div>" +
       '<h2 id="rp-h">Report on this page</h2>' +
       '<p class="rp-page"></p>' +
+      '<div class="rp-cols"><div class="rp-left">' +
       '<fieldset class="rp-kinds"><legend>What is it?</legend>' +
       '<button type="button" class="rp-kind" data-kind="bug" aria-pressed="false">' + ico("bug") + "<b>A bug</b><span>Something is wrong or broken</span></button>" +
       '<button type="button" class="rp-kind" data-kind="idea" aria-pressed="false">' + ico("idea") + "<b>An addition</b><span>Something to add or improve</span></button></fieldset>" +
@@ -155,19 +156,23 @@
       '<div class="rp-shotside"><b>Saved with it</b><p class="rp-where"></p>' +
       '<button type="button" class="rp-unsec rp-noshot" hidden>Remove picture</button>' +
       '<button type="button" class="rp-unsec rp-grab" hidden>Take the picture another way</button></div></div>' +
-      '<label for="rp-text" class="rp-lbl">Describe it</label>' +
+      '</div><div class="rp-right"><label for="rp-text" class="rp-lbl">Describe it</label>' +
       '<textarea id="rp-text" rows="5" placeholder="What did you spot, or what should be added?"></textarea>' +
-      '<p class="rp-msg" role="status" aria-live="polite"></p>' +
+      '<p class="rp-msg" role="status" aria-live="polite"></p></div></div>' +
       '<div class="rp-row"><a class="rp-all" href="/reports/">' + ico("list") + "<span>See all reports</span></a>" +
       '<button type="button" class="stepbtn rp-cancel">Cancel</button>' +
       '<button type="button" class="stepbtn rp-save">Save report</button></div></div>';
     wrap.querySelector(".rp-page").textContent = pageName;
     if (section && section !== pageName) { var sp = wrap.querySelector(".rp-sec"); sp.hidden = false; sp.querySelector("b").textContent = section; }
-    if (quote) { var q = wrap.querySelector(".rp-q"); q.hidden = false; q.textContent = quote; }
+    if (quote) { var q = wrap.querySelector(".rp-q"); q.hidden = false; q.textContent = quote; q.title = quote; }
     var where = whereNow(), shot = "", view = window.innerWidth + "x" + window.innerHeight;
     var page = (location.pathname + location.search + location.hash).slice(0, 300);
     wrap.querySelector(".rp-where").textContent = (where ? where + "\n" : "") + "Address: " + page;
+    wrap.querySelector(".rp-where").title = wrap.querySelector(".rp-where").textContent;
     document.body.appendChild(wrap);
+    // always fits the screen with no scroll bar: if the content is too tall, the pop-up's text shrinks a little
+    var fit = function () { if (window.mbzFit) window.mbzFit(wrap.querySelector(".rp-box")); };
+    fit(); window.addEventListener("resize", fit);
     var pic = wrap.querySelector(".rp-pic"), noshot = wrap.querySelector(".rp-noshot"), grab = wrap.querySelector(".rp-grab");
     function gotShot(u) {
       if (!wrap.isConnected) return;
@@ -190,7 +195,7 @@
       });
     });
     wrap.querySelector(".rp-unsec").addEventListener("click", function () { section = ""; wrap.querySelector(".rp-sec").hidden = true; });
-    function close() { wrap.remove(); document.removeEventListener("keydown", onKey, true); if (last && last.focus) last.focus(); }
+    function close() { wrap.remove(); window.removeEventListener("resize", fit); document.removeEventListener("keydown", onKey, true); if (last && last.focus) last.focus(); }
     function onKey(e) {
       if (e.key === "Escape") { e.stopPropagation(); close(); }
       if (e.key === "Tab") {   // keep the keyboard inside the pop-up
@@ -214,7 +219,7 @@
             wrap.querySelector(".rp-box").innerHTML =
               '<div class="rp-done">' + ico("tick") + "<h2>Report saved</h2><p>You can see it, and tick it off, on the reports list.</p>" +
               '<div class="rp-row"><a class="rp-all" href="/reports/">' + ico("list") + '<span>See all reports</span></a><button type="button" class="stepbtn rp-ok">Close</button></div></div>';
-            var ok = wrap.querySelector(".rp-ok"); ok.addEventListener("click", close); ok.focus();
+            fit(); var ok = wrap.querySelector(".rp-ok"); ok.addEventListener("click", close); ok.focus();
           } else {
             save.disabled = false;
             msg.textContent = j._status === 413 ? "The picture was too big to save. Press Remove picture, then save again." : j._status === 401 ? "You've been signed out. Sign in again as a teacher, then try again." :

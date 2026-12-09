@@ -27,12 +27,20 @@
   form.addEventListener("change", function (ev) {
     var el = ev.target, v = el.type === "checkbox" ? (el.checked ? el.value : "") : el.value;
     if (v) s[el.name] = v; else delete s[el.name];
-    apply(); save();
+    apply(); save(); fitPanel();
   });
-  document.getElementById("setreset").addEventListener("click", function () { s = {}; apply(); save(); sync(); });
+  document.getElementById("setreset").addEventListener("click", function () { s = {}; apply(); save(); sync(); fitPanel(); });
+  // no scroll bar: the panel may use the space down to the bottom of the screen; if it still doesn't fit, its text shrinks a little
+  function fitPanel() {
+    if (panel.hidden || !window.mbzFit) return;
+    panel.style.maxHeight = "";
+    panel.style.maxHeight = Math.max(200, window.innerHeight - panel.getBoundingClientRect().top - 12) + "px";
+    window.mbzFit(panel);
+  }
+  window.addEventListener("resize", fitPanel);
   function open(o) {
     panel.hidden = !o; btn.setAttribute("aria-expanded", o);
-    if (o) { sync(); var f = form.querySelector("input:checked") || form.querySelector("input"); if (f) f.focus(); }
+    if (o) { sync(); fitPanel(); var f = form.querySelector("input:checked") || form.querySelector("input"); if (f) f.focus(); }
   }
   btn.addEventListener("click", function () { open(panel.hidden); });
   document.addEventListener("click", function (ev) { if (!panel.hidden && !panel.contains(ev.target) && !btn.contains(ev.target)) open(false); });
@@ -3656,7 +3664,21 @@ document.addEventListener("click", function (ev) {
     var c = box.querySelector(".pr-bdn");
     if (c) c.textContent = "Step " + n + " of " + st.length;
     if (st[n - 1]) st[n - 1].scrollIntoView({ block: "nearest" });
+    prFit();
   }
+  // no scroll bar (Zack, 2026-12-09): if the question plus open help is too tall, its text shrinks a little to fit
+  function prFit() {
+    var b = box && box.querySelector(".pr-body");
+    if (!b || box.hidden) return;
+    var open = b.querySelector(".pr-hint:not([hidden]),.pr-ms:not([hidden]),.pr-bd:not([hidden])");
+    b.classList.toggle("pr-split", !!open && window.innerWidth >= 1000 && window.innerWidth > window.innerHeight * 1.2);
+    b.classList.remove("pr-wide");
+    if (!window.mbzFit) return;
+    window.mbzFit(b, 0.55);
+    // a very long mark scheme (e.g. 8 marks, with bands): it takes the whole screen, in two columns
+    if (open && b.style.overflowY === "auto" && b.classList.contains("pr-split")) { b.classList.add("pr-wide"); window.mbzFit(b, 0.55); }
+  }   // Present text starts very big, so it may shrink further
+  window.addEventListener("resize", prFit);
   function shown() { return bdSteps().filter(function (li) { return !li.hidden; }).length; }
   function fwd() { var st = bdSteps(); if (st.length && shown() < st.length) bdShow(shown() + 1); else go(cur + 1); }
   function back() { var st = bdSteps(); if (st.length && shown() > 1) bdShow(shown() - 1); else go(cur - 1); }
@@ -3666,6 +3688,7 @@ document.addEventListener("click", function (ev) {
     panel.hidden = !panel.hidden;
     btn.setAttribute("aria-pressed", panel.hidden ? "false" : "true");
     if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
+    prFit();
   }
   function fill(sel, src) {
     var el = box.querySelector(sel);
@@ -3699,6 +3722,7 @@ document.addEventListener("click", function (ev) {
     box.querySelector(".pr-prev").disabled = i === 0;
     box.querySelector(".pr-next").disabled = i === qs.length - 1;
     box.querySelector(".pr-body").scrollTop = 0;
+    prFit();
     if (window.mbzStepMeter && !c.getAttribute("data-meter")) { c.setAttribute("data-meter", "1"); window.mbzStepMeter(c); }
   }
   // Download slides: a PowerPoint (also opens in Google Slides) made by assets/slides.js. Each question,
@@ -4164,3 +4188,21 @@ function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   // links open in the whole tab, not inside the slide
   document.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest("a[href]"); if (a && !a.hash) a.target = "_top"; });
 })();
+
+// mbzFit(box): make a pop-up fit its space with no scroll bar (Zack hates scroll bars, 2026-12-09).
+// The box should have overflow:hidden and a max-height. If its content is still too tall (small screen, big text
+// setting), the text inside it is made a little smaller, step by step, down to 70% (or min). Only as a last resort does it scroll.
+window.mbzFit = function (box, min) {
+  min = min || 0.7;
+  if (!box) return;
+  function over() {
+    if (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) return true;
+    var b = box.getBoundingClientRect().bottom, kids = box.querySelectorAll("*");
+    for (var i = 0; i < kids.length; i++) { var r = kids[i].getBoundingClientRect(); if (r.height && r.bottom > b + 1) return true; }
+    return false;
+  }
+  box.style.fontSize = ""; box.style.overflowY = "";
+  var k = 1;
+  while (over() && k > min + 0.01) { k = Math.round((k - 0.05) * 100) / 100; box.style.fontSize = k + "em"; }
+  if (over()) box.style.overflowY = "auto";
+};

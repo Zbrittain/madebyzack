@@ -116,6 +116,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - 2026-12-06: theme changed from green to plum "circuit board" (Zack picked option 2 of 3). Light: bg #f5f2f9, accent #6a3fb0; dark: bg #17131f, accent #b892f0; teal pop #0f8a7e / #4fd1c0. Learn = accent purple, flash cards now teal (was purple). Circuit line under the home hero (.hero::after, --circuit-svg). Games default theme now plum with teal highlight. Logo icon.png recoloured purple.
 - 2026-12-06: "Higher contrast" setting (site.css, [data-contrast="high"]) recoloured from old green to plum/teal: light accent #4a2386, flash #08534d; dark black bg, accent #d4bbff, flash #7ff0e0. All text pairs 7:1+.
 - Wants genuinely visual, interactive content with minimal text.
+- 2026-12-09: RULE: Zack hates scroll bars. Pop-ups and panels must fit their space with no scroll bar, staying readable. Use `window.mbzFit(box, min)` (end of site.js): box has overflow hidden + a max-height; it shrinks the box's text in steps (use em, not rem, inside) and only scrolls as a last resort. Used by the Report pop-up (two columns on wide screens), the settings panel (two columns from 700px) and exam Present mode (open hint/mark scheme sits beside the question; very long mark schemes go full width in two columns).
 
 ## Exam question help buttons
 
