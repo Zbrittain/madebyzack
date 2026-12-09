@@ -536,9 +536,9 @@ def section_extras(sid, keys, shared=()):
     words = ""
     if kw:
         cards = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{b}</span></button>' for a, b in kw)
-        words = (f'<div class="kwbox"><h3 class="kwh">{icon("flash")}<span>Key words</span></h3>'
+        words = (f'<div class="kwbox blk b-words">{blk_head("words")}'
                  f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{cards}</div></div>')
-    return f'<div class="more"><h3 class="moreh">{icon("learn")}<span>Key points</span></h3>{"".join(kp)}{words}</div>', qs
+    return f'<div class="more blk b-points">{blk_head("points")}{"".join(kp)}</div>{words}', qs
 
 
 # ---- layout -----------------------------------------------------------------
@@ -709,7 +709,7 @@ def try_blocks(text):
         end = _element_end(text, j)
         lead = f'<p class="trylead">{m.group(2)}</p>' if m.group(2) else ""
         out.append(text[pos:m.start()])
-        out.append(f'<div class="tryblock"><p class="tryh">{svg("play")}<span>Try it</span></p>{lead}{text[j:end]}</div>')
+        out.append(f'<div class="tryblock blk b-try">{blk_head("try", "p")}{lead}{text[j:end]}</div>')
         pos = end
     out.append(text[pos:])
     return "".join(out)
@@ -962,7 +962,7 @@ def build_teach():
             body = html[m.end():secs[n + 1].start() if n + 1 < len(secs) else html.find("</main>")]
             name = tag(m.group(2))
             expl.append({"id": f"e:{c}:{m.group(1)}:i", "t": name, "sub": c, "k": "e"})
-            tries = body.count('class="tryblock"')
+            tries = len(re.findall(r'class="tryblock[ "]', body))
             for i in range(tries):
                 expl.append({"id": f"e:{c}:{m.group(1)}:t{i + 1}", "t": f"{name}: Try it" + (f" {i + 1}" if tries > 1 else ""), "sub": c, "k": "t"})
             for k in re.finditer(r'<div class="kpc" id="(c-[\w-]+)"[^>]*>(.*?)</h\d>', body, flags=re.S):
@@ -1119,6 +1119,12 @@ def build_subtopic(i, t, st):
         body = parts[j + 1]
         if ACTIVITY.search(body) or "data-trace" in code_blocks(body):
             active.add(sid)
+        h2 = body.find("</h2>")
+        if h2 >= 0:   # every section starts with its Explain part (block colours match KS3, Zack 2026-12-09)
+            body = body[:h2 + 5] + blk_head("explain", "p") + body[h2 + 5:]
+        body = re.sub(r'<p class="tip"><b>(?:Common mistake|Watch out):</b>\s*(.*?)</p>',
+                      lambda m: blk("watch", f"<p>{m.group(1)[:1].upper()}{m.group(1)[1:]}</p>"), body, flags=re.S)
+        body = body.replace('<div class="real">', '<div class="real b-life" data-blk="life">')
         cut = body.rfind("</section>")
         more, qs = section_extras(sid, by_sec.get(sid, []), shared_sec.get(sid, []))
         out.append(parts[j] + body[:cut] + more + body[cut:])
@@ -1152,7 +1158,7 @@ def build_subtopic(i, t, st):
     exam = exam_practice(groups)
     body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
 <div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
-<p class="howto">{svg("bulb")}<span>Each section has pictures and things to try, then its <b>key points</b> and <b>key words</b>. <b>Exam practice</b> is at the end of the page.</span></p>
+{block_key([k for k in ["explain", "try", "watch", "life", "points", "words", "exam"] if k in ("explain", "exam") or f'b-{k}' in content])}
 {toc(items_toc)}
 <div class="overview">{content}
 {also}
@@ -1547,7 +1553,7 @@ def k3_card_url(slug, n=None):
 
 def k3_sorter(tr):
     items = "".join(f'<li data-a="{e(a)}" data-why="{e(w)}"><icon name="{i}" sm>{e(t)}</li>' for t, a, w, i in tr["items"])
-    return f'<p class="tryit">Try it</p><p class="lead">{e(tr["q"])} Sort each one.</p><div class="sorter" data-sort data-opts="{e(tr["opts"])}"><ul>{items}</ul></div>'
+    return f'<p class="k3-lead">{e(tr["q"])}</p><div class="sorter" data-sort data-opts="{e(tr["opts"])}"><ul>{items}</ul></div>'
 
 MOUSE = {"left": ("Click the left button", 'M8 3h4v6H3V8a5 5 0 0 1 5-5z'), "right": ("Click the right button", 'M12 3h4a5 5 0 0 1 5 5v1h-9z'),
          "middle": ("Hold the wheel down and move", 'M10.5 4.5h3v4h-3z'), "scroll": ("Roll the wheel", 'M10.5 4.5h3v4h-3z')}
@@ -1708,7 +1714,24 @@ def k3_step(slug, n, i, s, total, lesson):
 <div class="k3-stuckbox" hidden><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div></div>''')
     return f'<section class="k3-step" id="step-{i}" data-step="{i}"><span class="k3-bign" aria-hidden="true">{i}</span><div class="k3-sb">{"".join(parts)}</div></section>'
 
-K3_ROUTE = [("book", "Learn it"), ("eye", "Watch an example"), ("puzzle", "Have a go"), ("checkcircle", "Check"), ("tag", "Key words")]
+# The block kinds used on KS3 and KS4 topic pages, in this order, each with its own colour (CSS --b-<kind>) and icon.
+# Zack, 2026-12-09: the same blocks on both, with Exam practice called Challenge on KS3.
+BLOCKS = {"explain": ("book", "Explain"), "example": ("eye", "Worked example"), "try": ("puzzle", "Try it"),
+          "watch": ("warning", "Watch out"), "life": ("globe", "Real life"), "points": ("checklist", "Key points"),
+          "words": ("tag", "Key words"), "exam": ("pen", "Exam practice"), "challenge": ("target", "Challenge")}
+
+def blk_head(kind, tag="h3", label=None):
+    ic, name = BLOCKS[kind]
+    return f'<{tag} class="bh b-{kind}"><span class="bh-ic">{svg(ic)}</span><span>{e(label or name)}</span></{tag}>'
+
+def block_key(kinds):
+    """A row of small coloured labels showing which colour means what."""
+    return '<ol class="k3-route bkey" aria-label="Colour key">' + "".join(f'<li class="b-{k}">{svg(BLOCKS[k][0])}<span>{BLOCKS[k][1]}</span></li>' for k in kinds) + "</ol>"
+
+def blk(kind, inner, id_=""):
+    i = f' id="{id_}"' if id_ else ""
+    return f'<div class="blk b-{kind}"{i} data-blk="{kind}">{blk_head(kind)}{inner}</div>'
+
 K3_WIDGET = {"binary": '<div class="sim" data-binary data-targets="5,9,13,20"></div>', "pixels": '<div class="sim" data-pixels></div>',
              "crack": '<div class="sim" data-crack></div>', "speed": '<div class="speed" data-speed></div>'}
 K3_WIDGET_LEAD = {"binary": "Tap the bits to make each number.", "pixels": "Paint a picture. Watch the binary change.",
@@ -1717,48 +1740,52 @@ K3_WIDGET_LEAD = {"binary": "Tap the bits to make each number.", "pixels": "Pain
 def k3_say(text, label="Read to me"):
     return f'<button type="button" class="k3-say" data-k3say="{e(text)}" hidden>{svg("sound")}<span>{label}</span></button>'
 
-def k3_part(icon_, title, inner, n):
-    return f'<div class="k3-part"><h3 class="k3-ph"><span class="k3-pn">{n}</span>{svg(icon_)}<span>{e(title)}</span></h3>{inner}</div>'
-
 def k3_learn_year(t, y):
     d = t["y"][str(y)]
     goals = "".join(f'<li>{svg("checkcircle")}<span>{e(g)}</span></li>' for g in d["goals"])
     parts = []
-    # 1 Learn it: picture cards
+    # Explain: picture cards
     cards = "".join(f'<li>{badge(ic)}<div><b>{e(h)}</b><span>{e(tx)}</span>{k3_say(h + ". " + tx)}</div></li>' for ic, h, tx in d.get("learn", []))
     look = f'<figure class="k3-fig">{LOOKS[d["look"]]}</figure>' if d.get("look") in LOOKS else ""
-    parts.append(("book", "Learn it", f'<ul class="k3-learn">{cards}</ul>{look}'))
-    # 2 Worked examples: one step at a time
+    parts.append(("explain", f'<ul class="k3-learn">{cards}</ul>{look}'))
+    # Worked example: every step shows at once as a numbered strip (Zack, 2026-12-09: no tapping to reveal)
     exs = ""
-    for n, x in enumerate(d.get("ex", []), 1):
-        steps = "".join(f'<li hidden>{e(st)}</li>' for st in x["steps"])
-        exs += (f'<div class="k3-ex" data-k3ex><p class="k3-exq"><span class="k3-exn">Example {n}</span>{e(x["q"])}</p><ol>{steps}</ol>'
-                f'<p class="k3-exa" hidden>{svg("checkcircle")}<span>{e(x["a"])}</span></p>'
-                f'<button type="button" class="btn k3-exbtn">{svg("eye")}<span>Show the first step</span></button></div>')
+    for x in d.get("ex", []):
+        steps = "".join(f'<li style="--i:{n}"><span class="k3-sn">{n + 1}</span><span class="k3-st">{e(st)}</span></li>' for n, st in enumerate(x["steps"]))
+        say = x["q"] + " " + " ".join(f"Step {n}. {st}" for n, st in enumerate(x["steps"], 1)) + " So: " + x["a"]
+        exs += (f'<div class="k3-ex" data-k3ex><p class="k3-exq">{e(x["q"])}</p><ol class="k3-strip">{steps}</ol>'
+                f'<p class="k3-exa" style="--i:{len(x["steps"])}">{svg("checkcircle")}<span>{e(x["a"])}</span></p>{k3_say(say)}</div>')
     if exs:
-        parts.append(("eye", "Watch an example", exs))
-    # 3 Have a go: sort, order, widget
+        parts.append(("example", exs))
+    # Try it: sort (one card at a time), put in order, something to play with
     go = ""
     if d.get("try"):
         go += k3_sorter(d["try"])
     if d.get("order"):
         o = d["order"]
-        go += f'<p class="tryit">Put it in order</p><p class="lead">{e(o["q"])}</p><div class="sim" data-order data-done="{e(o["done"])}"><ol>{"".join(f"<li>{e(x)}</li>" for x in o["steps"])}</ol></div>'
+        go += f'<p class="k3-lead">{e(o["q"])}</p><div class="sim" data-order data-done="{e(o["done"])}"><ol>{"".join(f"<li>{e(x)}</li>" for x in o["steps"])}</ol></div>'
     if d.get("widget") in K3_WIDGET:
-        go += f'<p class="tryit">Play with it</p><p class="lead">{e(K3_WIDGET_LEAD[d["widget"]])}</p>{K3_WIDGET[d["widget"]]}'
+        go += f'<p class="k3-lead">{e(K3_WIDGET_LEAD[d["widget"]])}</p>{K3_WIDGET[d["widget"]]}'
     if go:
-        parts.append(("puzzle", "Have a go", go))
-    # 4 Check: quick quiz
+        parts.append(("try", go))
+    if d.get("watch"):
+        parts.append(("watch", '<ul class="bl-list">' + "".join(f'<li>{svg("warning")}<span>{e(w)}</span></li>' for w in d["watch"]) + "</ul>"))
+    if d.get("life"):
+        parts.append(("life", '<ul class="bl-life">' + "".join(f'<li>{badge(ic)}<span>{e(tx)}</span></li>' for ic, tx in d["life"]) + "</ul>"))
+    if d.get("points"):
+        parts.append(("points", '<ul class="bl-list">' + "".join(f'<li>{svg("checkcircle")}<span>{e(p_)}</span></li>' for p_ in d["points"]) + "</ul>"
+                      + k3_say(" ".join(d["points"]))))
+    kw = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{e(b)}</span></button>' for a, b in d["words"])
+    parts.append(("words", f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{kw}</div>'))
     qs = "".join(f'<div class="q" data-answer="{e(a)}"><p><b>{n}.</b> {e(q)}</p><div class="opts">{"".join(f"<button>{e(o)}</button>" for o in opts)}</div><p class="fb" aria-live="polite"></p></div>'
                  for n, (q, opts, a) in enumerate(d.get("quiz", []), 1))
     if qs:
-        parts.append(("checkcircle", "Check", f'<p class="muted small">Tap the right answer.</p><div class="k3-quiz">{qs}</div>'))
-    # 5 Key words
-    kw = "".join(f'<button type="button" class="reveal kwr"><span class="rq">{e(a)}</span><span class="ra">{e(b)}</span></button>' for a, b in d["words"])
-    parts.append(("tag", "Key words", f'<p class="muted small">Say what each one means, then tap to check.</p><div class="reveals">{kw}</div>'))
-    body = "".join(k3_part(ic, ti, inner, n) for n, (ic, ti, inner) in enumerate(parts, 1))
+        parts.append(("challenge", f'<p class="muted small">Tap the right answer.</p><div class="k3-quiz">{qs}</div>'))
+    route = "".join(f'<li class="b-{k}">{svg(BLOCKS[k][0])}<span>{BLOCKS[k][1]}</span></li>' for k, _ in parts)
+    body = "".join(blk(k, inner) for k, inner in parts)
     return (f'<section class="ov k3-ysec" id="year-{y}" data-k3y="{y}"><h2><span class="k3-yr y{y}">Year {y}</span></h2>'
-            f'<h3 class="k3-goalh">By the end you can</h3><ul class="k3-goals">{goals}</ul>{body}</section>')
+            f'<div class="k3-aim"><p class="k3-goalh">{svg("target")}<span>By the end you can</span></p><ul class="k3-goals">{goals}</ul></div>'
+            f'<ol class="k3-route" aria-label="On this page">{route}</ol>{body}</section>')
 
 def build_study():
     """The Study tab: two big buttons, KS3 or KS4 GCSE (Zack, 2026-12-08)."""
@@ -1815,7 +1842,6 @@ def build_ks3():
 <div class="h1i">{badge(t["icon"], "lg")}<h1>{e(t["name"])}</h1></div>
 <p class="lede">{e(t["line"])}.</p>
 <div class="k3-yfilter" role="group" aria-label="Pick your year" data-k3only>{yb}</div>
-<ol class="k3-route" aria-label="How this page works">{"".join(f'<li>{svg(ic)}<span>{lab}</span></li>' for ic, lab in K3_ROUTE)}</ol>
 <div class="overview">{"".join(secs)}</div>
 <nav class="pager">{lk(prev, "prev", "Previous")}{lk(nxt, "next", "Next")}</nav>"""
         write(f'/ks3/learn/{t["slug"]}/', page(t["name"], body, [("Home", "/"), ("KS3", "/ks3/"), (t["name"], None)], nav="gcse", head=KS3_JS,
