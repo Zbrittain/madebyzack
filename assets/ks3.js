@@ -26,17 +26,15 @@
     showYear(want);
   }
 
-  // Worked examples: one step at a time, then the answer
-  document.querySelectorAll("[data-k3ex]").forEach(function (box) {
-    var btn = box.querySelector(".k3-exbtn"), lab = btn.querySelector("span"), steps = box.querySelectorAll("ol li"), ans = box.querySelector(".k3-exa"), n = 0;
-    btn.addEventListener("click", function () {
-      if (n < steps.length) { steps[n].hidden = false; n++; }
-      else if (ans.hidden) { ans.hidden = false; }
-      else { steps.forEach(function (li) { li.hidden = true; }); ans.hidden = true; n = 0; }
-      lab.textContent = n === 0 ? "Show the first step" : (n < steps.length ? "Show the next step" : (ans.hidden ? "Show the answer" : "Start again"));
-      box.classList.toggle("is-done", !ans.hidden);
-    });
-  });
+  // Worked examples: all steps show at once; they gently play in, one after another, when you scroll to them
+  var exs = document.querySelectorAll("[data-k3ex]");
+  var calm = document.documentElement.getAttribute("data-motion") === "reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (exs.length && "IntersectionObserver" in window && !calm) {
+    var eo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("play"); eo.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    exs.forEach(function (x) { x.classList.add("anim"); eo.observe(x); });
+  }
 
   // Done ticks on the card lists
   document.querySelectorAll("[data-k3done]").forEach(function (a) {

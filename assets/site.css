@@ -9,6 +9,8 @@
   --gold:#7a5600; --gold-soft:#fdf3d4; --gold-line:#d9ad2b;
   --k-quiz:#2f62a8; --k-quiz-soft:#e2ecf8;
   --k-flash:#0f7a72; --k-flash-soft:#dcf1ee;
+  /* Block colours, the same on KS3 and KS4 pages (Zack, 2026-12-09) */
+  --b-explain:#1f7a4d; --b-example:#0f7a72; --b-try:#2f62a8; --b-watch:#b8432d; --b-life:#b0336f; --b-points:#6a3fb0; --b-words:#9a3fb8; --b-exam:#9a5b00;
   --circuit:#b9a3dc; --circuit-dot:#0f8a7e;
   --f-body:"Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -24,6 +26,7 @@
     --gold:#f3cd5c; --gold-soft:#30270e; --gold-line:#a8861f;
     --k-quiz:#8cb6ef; --k-quiz-soft:#1c2c42;
     --k-flash:#4fd1c0; --k-flash-soft:#173a37;
+    --b-explain:#5fd39a; --b-example:#4fd1c0; --b-try:#8cb6ef; --b-watch:#ff9a85; --b-life:#f28cc4; --b-points:#b892f0; --b-words:#e3a0f7; --b-exam:#f0c071;
     --circuit:#4a3d63; --circuit-dot:#4fd1c0;
     color-scheme:dark;
 }
@@ -38,6 +41,7 @@
     --gold:#f3cd5c; --gold-soft:#30270e; --gold-line:#a8861f;
     --k-quiz:#8cb6ef; --k-quiz-soft:#1c2c42;
     --k-flash:#4fd1c0; --k-flash-soft:#173a37;
+    --b-explain:#5fd39a; --b-example:#4fd1c0; --b-try:#8cb6ef; --b-watch:#ff9a85; --b-life:#f28cc4; --b-points:#b892f0; --b-words:#e3a0f7; --b-exam:#f0c071;
     --circuit:#4a3d63; --circuit-dot:#4fd1c0;
     color-scheme:dark;
   }
@@ -765,14 +769,12 @@ svg.dia .factpic .lbl{font-size:13px}
 .howto .ico{flex:none;width:1.2rem;height:1.2rem;margin-top:.15em;color:var(--accent)}
 .howto b{color:var(--fg);font-weight:600}
 /* Key points and key words under each section; exam questions together at the end */
-.more{margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line)}
 .moreh,.kwh{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--k-learn)}
 .moreh .ico,.kwh .ico{width:1.1rem;height:1.1rem}
 .kwh{color:var(--k-flash)}
-.kwbox{margin-top:20px}
 .kwbox > .muted.small{margin:-6px 0 10px}
 .eqg{font-size:1rem;margin:10px 0 -4px;color:var(--k-exam)}
-.kpc{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k-learn);border-radius:12px;padding:14px 18px;scroll-margin-top:24px}
+.kpc{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--b-points);border-radius:12px;padding:14px 18px;scroll-margin-top:24px}
 .kpc + .kpc{margin-top:12px}
 .kpc > h3{font-size:1.08rem;margin:0 0 .4em}
 .kpc > *:last-child{margin-bottom:0}
@@ -944,7 +946,6 @@ svg.dia .si.bad{color:var(--bad)}
 ul.pc.gets li::before{display:none}
 .sorter .sbtns{flex-wrap:wrap}.sorter .sbtns button{flex:1 1 auto;padding:0 10px}
 /* ---- Try it: one clear box per activity -------------------------------- */
-.tryblock{margin:18px 0 6px;padding:14px 16px 16px;border:2px solid var(--k-quiz);border-radius:16px;background:var(--surface);box-shadow:0 3px 0 var(--k-quiz-soft)}
 .tryh{display:flex;align-items:center;gap:8px;margin:-14px -16px 12px;padding:8px 16px;border-radius:13px 13px 0 0;background:var(--k-quiz);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 :root[data-mode="dark"] .tryh{color:#0d1a2a}
 .tryh .ico{width:1.1rem;height:1.1rem}
@@ -2057,10 +2058,6 @@ html.presenting{overflow:hidden}
 .k3-pic .ico{width:48px;height:48px;stroke:#fff}
 .k3-pb{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}.k3-pb b{font-size:1.08rem}
 .k3-pl{color:var(--muted);margin-top:6px}.k3-cnt{margin-top:6px;font-size:.85rem;font-weight:600;color:var(--accent)}
-.k3-goalh{margin:6px 0 8px;font-size:1rem}
-.k3-goals{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
-.k3-goals li{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line)}
-.k3-goals .ico{color:var(--good);flex:0 0 auto;width:1.3rem;height:1.3rem;margin-top:2px}
 .k3-ysec h2 .k3-yr{font-size:1.1rem;padding:3px 14px}
 .k3-head{display:flex;gap:16px;align-items:center;margin:6px 0 8px}
 .k3-head .k3-pic{width:72px;height:72px;border-radius:18px;flex:0 0 auto}.k3-head .k3-pic .ico{width:40px;height:40px}
@@ -2168,7 +2165,6 @@ a.k3-card:hover{border-color:var(--accent)}
 /* KS3 Learn pages: route strip, numbered parts, picture cards, worked examples, quiz (2026-12-08) */
 .k3-route{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 14px;counter-reset:r}
 .k3-route li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);font-size:.9rem;font-weight:500}
-.k3-route .ico{width:1.05rem;height:1.05rem;color:var(--accent)}
 .k3-part{margin:22px 0 0;padding-top:18px;border-top:1.5px dashed var(--line)}
 .k3-ph{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:0 0 12px}
 .k3-ph .ico{width:1.3rem;height:1.3rem;color:var(--accent)}
@@ -2180,16 +2176,7 @@ a.k3-card:hover{border-color:var(--accent)}
 .k3-learn span{line-height:1.5}
 .k3-learn .k3-say{margin-top:6px;font-size:.8rem;padding:4px 10px}
 .k3-look.k3-wide{max-width:420px}
-.k3-ex{padding:14px 16px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);margin:0 0 12px}
-.k3-ex.is-done{border-color:var(--good)}
-.k3-exq{font-weight:600;margin:0 0 8px;display:flex;flex-direction:column;gap:4px}
-.k3-exn{font-size:.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
-.k3-ex ol{margin:0 0 10px;padding-left:1.6rem;display:grid;gap:6px}
-.k3-ex ol li{padding:6px 10px;border-radius:10px;background:var(--accent-soft);animation:k3in .25s ease}
-.k3-exa{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--good);margin:0 0 10px}
-.k3-exa .ico{width:1.3rem;height:1.3rem;flex:0 0 auto}
 @keyframes k3in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.k3-ex ol li{animation:none}}
 .k3-quiz{display:grid;gap:12px}
 .k3-quiz .q{padding:12px 14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line)}
 .k3-quiz .q p{margin:0 0 8px}
@@ -2425,3 +2412,92 @@ html.embed section.ov{margin:0}
 .ls-we-next{margin-top:12px}
 /* In Present the frame is wide: the section flows into two columns so it fits the screen */
 .ls-pres .ls-stage>.ls-ex{max-width:none}
+
+/* ---- Block colours (2026-12-09): the same kinds of block on KS3 and KS4 topic pages ----------------------
+   Explain green, Worked example teal, Try it blue, Watch out coral, Real life pink, Key points purple,
+   Key words lilac, Exam practice / Challenge amber. Each block: a coloured label with its icon, then a thin
+   coloured line down the left. No heavy boxes. */
+.b-explain{--bc:var(--b-explain)}.b-example{--bc:var(--b-example)}.b-try{--bc:var(--b-try)}.b-watch{--bc:var(--b-watch)}
+.b-life{--bc:var(--b-life)}.b-points{--bc:var(--b-points)}.b-words{--bc:var(--b-words)}.b-exam,.b-challenge{--bc:var(--b-exam)}
+.bh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bc)}
+.bh-ic{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:10px;background:color-mix(in srgb,var(--bc) 16%,transparent);flex:0 0 auto}
+.bh-ic .ico{width:1.15rem;height:1.15rem;color:var(--bc)}
+.blk{margin:26px 0 0;padding:2px 0 2px 18px;border-left:4px solid var(--bc);border-radius:2px;scroll-margin-top:24px}
+.blk > *:last-child{margin-bottom:0}
+.ov > p.bh.b-explain{margin-top:-2px}
+.blk.tryblock{padding:14px 16px 16px 18px;background:color-mix(in srgb,var(--bc) 6%,transparent);border-radius:4px 14px 14px 4px}
+.blk.tryblock > .bh{margin:0 0 10px}
+.tryblock .sim,.tryblock .speed{border:0;padding:0;background:none}
+.blk.b-watch{background:color-mix(in srgb,var(--bc) 7%,transparent);border-radius:4px 12px 12px 4px;padding:12px 16px 12px 18px}
+.blk.b-watch > p{margin:0}
+.kpc{border-left-color:var(--b-points)}
+/* colour key under the page title, and the KS3 route strip, use the same colours */
+.k3-route li{border-color:color-mix(in srgb,var(--bc,var(--line)) 45%,transparent)}
+.k3-route li .ico{width:1.05rem;height:1.05rem;color:var(--bc,var(--accent))}
+.bkey{margin:4px 0 18px}.bkey li{font-size:.85rem;padding:4px 10px}
+/* On this page: each part's icon in its block colour */
+.toc-n .toc-sub li .ico{color:var(--bc)}
+.toc.toc-n .toc-sub a.on{background:color-mix(in srgb,var(--bc) 14%,transparent);color:var(--fg)}
+.toc-exam .ico{color:var(--b-exam)}
+/* KS3: goals as a calm line of ticks, not boxes */
+.k3-aim{margin:4px 0 16px}
+.k3-goalh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.95rem;font-weight:600;color:var(--muted)}
+.k3-goalh .ico{width:1.15rem;height:1.15rem;color:var(--good)}
+.k3-goals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.k3-goals li{display:flex;gap:8px;align-items:flex-start;padding:2px 0;font-weight:500}
+.k3-goals .ico{color:var(--good);flex:0 0 auto;width:1.15rem;height:1.15rem;margin-top:3px}
+.k3-lead{font-size:1.08rem;font-weight:600;margin:16px 0 10px}
+.blk .k3-lead:first-of-type{margin-top:0}
+/* KS3 worked example: numbered steps joined by a line, all on show, answer at the end */
+.k3-ex{margin:0 0 22px}
+.k3-ex:last-child{margin-bottom:0}
+.k3-exq{font-weight:600;font-size:1.08rem;margin:0 0 12px}
+.k3-strip{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;position:relative}
+.k3-strip li{position:relative;display:flex;flex-direction:column;gap:8px;line-height:1.45}
+.k3-strip li:not(:last-child)::after{content:"";position:absolute;top:1.05rem;left:2.6rem;right:-6px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--b-example) 35%,transparent)}
+.k3-sn{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--b-example);color:var(--bg);font-weight:700;font-size:1.05rem}
+.k3-exa{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--good);margin:0 0 8px;padding:6px 14px;border-radius:99px;background:color-mix(in srgb,var(--good) 12%,transparent)}
+.k3-exa .ico{width:1.2rem;height:1.2rem;flex:0 0 auto}
+.k3-ex .k3-say{display:flex;font-size:.8rem;padding:4px 10px}
+.k3-ex.anim .k3-strip li,.k3-ex.anim .k3-exa{opacity:0;transform:translateY(6px)}
+.k3-ex.anim.play .k3-strip li,.k3-ex.anim.play .k3-exa{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--i) * .55s)}
+@media (max-width:560px){
+  .k3-strip{grid-template-columns:1fr;gap:10px}
+  .k3-strip li{flex-direction:row;align-items:center;gap:12px}
+  .k3-strip li:not(:last-child)::after{top:2.3rem;left:1rem;right:auto;width:3px;height:calc(100% - 1.6rem)}
+  .k3-sn{flex:0 0 auto}
+}
+/* Watch out, Key points: short lines with an icon; Real life: picture + sentence */
+.bl-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bl-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.bl-list .ico{flex:0 0 auto;width:1.2rem;height:1.2rem;margin-top:3px;color:var(--bc)}
+.blk.b-points .k3-say{margin-top:10px;font-size:.8rem;padding:4px 10px}
+.bl-life{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bl-life li{display:flex;gap:12px;align-items:center;line-height:1.45}
+.bl-life .ib{background:color-mix(in srgb,var(--b-life) 14%,transparent);color:var(--b-life)}
+/* Sort as a deck: one card at a time, with two piles underneath */
+.sorter.deck ul{display:block}
+.sorter.deck > ul > li{display:none}
+.sorter.deck > ul > li.cur{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;padding:22px 18px;border-width:2px;border-radius:18px;max-width:460px;margin:0 auto;box-shadow:0 4px 0 color-mix(in srgb,var(--b-try) 18%,transparent);animation:k3in .25s ease}
+.sorter.deck .sl{flex-direction:column;font-size:1.15rem;font-weight:600}
+.sorter.deck .sl .ib{width:3.2rem;height:3.2rem}.sorter.deck .sl .ib .ico{width:1.8rem;height:1.8rem}
+.sorter.deck .sbtns{gap:10px;flex-wrap:wrap;justify-content:center}
+.sorter.deck .sbtns button{min-width:120px;min-height:50px;font-size:1.05rem}
+.sorter.deck .snext{display:none}
+.sorter.deck li.right .snext,.sorter.deck li.wrong .snext{display:inline-flex}
+.piles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px auto 0;max-width:560px}
+.pileh{margin:0 0 6px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center}
+.pile ul{display:flex!important;flex-wrap:wrap;gap:6px;justify-content:center;min-height:30px;padding:6px;border-radius:12px;border:1.5px dashed var(--line)}
+.pile li{font-size:.85rem;padding:3px 10px;border-radius:99px;background:var(--chip);border:1.5px solid var(--good);animation:k3in .25s ease}
+.pile li.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.sorter.deck .sortscore{text-align:center}
+.sdots{display:flex;justify-content:center;gap:6px;margin:0 0 2px;line-height:1}
+.sdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.sdots i.c{background:var(--b-try)}.sdots i.r{background:var(--good)}.sdots i.w{background:var(--bad)}
+html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"] .pile li{animation:none}
+.b-words .reveal.kwr{border-color:color-mix(in srgb,var(--bc) 70%,transparent)}
+.b-words .reveal.kwr[aria-expanded="true"]{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,transparent)}
+.b-words .reveal.kwr .rhint{color:var(--bc)}
+.k3-goals{flex-direction:column;gap:4px}
+.real.b-life{background:color-mix(in srgb,var(--bc) 8%,transparent);border-left-color:var(--bc)}
+.real.b-life .rlab{color:var(--bc)}.real.b-life > .ib{color:var(--bc)}

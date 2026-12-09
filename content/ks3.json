@@ -162,7 +162,26 @@
        "Your teacher"
       ]
      ],
-     "widget": "crack"
+     "widget": "crack",
+     "points": [
+      "Keep your name, address, school and passwords private.",
+      "If something upsets you: screenshot, block, tell.",
+      "Three random words make a strong password."
+     ],
+     "watch": [
+      "A private message is not really private. It can be screenshotted and shared.",
+      "Changing one letter, like Password1 to Password2, does not make a new strong password."
+     ],
+     "life": [
+      [
+       "phone",
+       "Game chats and apps ask for your age and location. You can say no."
+      ],
+      [
+       "users",
+       "Friends of friends online are still strangers."
+      ]
+     ]
     },
     "8": {
      "goals": [
@@ -311,6 +330,25 @@
         "Deletes their account"
        ],
        "Stops someone contacting you"
+      ]
+     ],
+     "points": [
+      "What you post can last for years.",
+      "Check who wrote a story before you believe it.",
+      "Block stops them. Report tells the app."
+     ],
+     "watch": [
+      "Deleting a post does not delete it everywhere. Someone may have saved it.",
+      "Lots of likes and shares does not mean a story is true."
+     ],
+     "life": [
+      [
+       "building",
+       "Colleges and employers can look up what you posted."
+      ],
+      [
+       "play",
+       "Videos with shocking titles are often clickbait to earn money."
       ]
      ]
     },
@@ -461,6 +499,25 @@
         "Ask the sender why they sent it"
        ],
        "Not share it and tell a trusted adult"
+      ]
+     ],
+     "points": [
+      "Free apps are paid for with your data.",
+      "Groomers build a fake friendship and ask for secrets.",
+      "Under 18 nude pictures are illegal, even of yourself."
+     ],
+     "watch": [
+      "Someone being nice and kind online does not mean they are who they say.",
+      "Asking you to keep a secret from adults is a warning sign, not a sign of trust."
+     ],
+     "life": [
+      [
+       "search",
+       "Search for trainers once and see trainer adverts for days."
+      ],
+      [
+       "shield",
+       "CEOP and Childline help young people who are worried."
       ]
      ]
     }
@@ -620,6 +677,25 @@
        ],
        "All the web pages"
       ]
+     ],
+     "points": [
+      "A network is computers joined to share things.",
+      "The router joins your network to the internet.",
+      "The internet is the network. The web is the pages."
+     ],
+     "watch": [
+      "The internet and the web are not the same thing.",
+      "Wi-Fi is not the internet. It is one way to join a network."
+     ],
+     "life": [
+      [
+       "home",
+       "Your home router joins your phone, TV and games console."
+      ],
+      [
+       "printer",
+       "At school, many computers share one printer over the network."
+      ]
      ]
     },
     "8": {
@@ -765,6 +841,25 @@
        ],
        "192.168.0.5"
       ]
+     ],
+     "points": [
+      "LAN is one site. WAN joins sites far apart.",
+      "Files travel in small packets.",
+      "An IP address tells packets where to go."
+     ],
+     "watch": [
+      "Packets do not all take the same route. They join back together at the end.",
+      "A school with many buildings on one site is still a LAN."
+     ],
+     "life": [
+      [
+       "globe",
+       "The internet is the biggest WAN in the world."
+      ],
+      [
+       "image",
+       "A photo you send is split into hundreds of packets."
+      ]
      ]
     },
     "9": {
@@ -909,7 +1004,26 @@
        "A cable"
       ]
      ],
-     "widget": "speed"
+     "widget": "speed",
+     "points": [
+      "DNS turns a web address into an IP address.",
+      "Wired is faster and more reliable. Wireless lets you move.",
+      "Bandwidth is how much data per second."
+     ],
+     "watch": [
+      "Bandwidth is not the same as speed of light. It is how much data fits through each second.",
+      "More people on the same Wi-Fi share the bandwidth, so each gets less."
+     ],
+     "life": [
+      [
+       "router",
+       "Walls and distance from the router slow your Wi-Fi."
+      ],
+      [
+       "play",
+       "Streaming in 4K needs more bandwidth than normal video."
+      ]
+     ]
     }
    }
   },
@@ -1066,6 +1180,25 @@
        ],
        "They fix security holes"
       ]
+     ],
+     "points": [
+      "Phishing tricks you into giving passwords.",
+      "Virus, worm and trojan are kinds of malware.",
+      "Updates and antivirus keep you safer."
+     ],
+     "watch": [
+      "A virus needs you to open a file. A worm spreads on its own.",
+      "A message from a friend's account can still be phishing if their account was hacked."
+     ],
+     "life": [
+      [
+       "mail",
+       "Fake parcel texts asking you to pay a small fee are phishing."
+      ],
+      [
+       "cog",
+       "Phones install security updates every month."
+      ]
      ]
     },
     "9": {
@@ -1211,7 +1344,26 @@
        "Blocks traffic that isn't allowed"
       ]
      ],
-     "widget": "crack"
+     "widget": "crack",
+     "points": [
+      "Brute force tries millions of passwords.",
+      "Backups beat ransomware.",
+      "Two-factor needs your password and a code."
+     ],
+     "watch": [
+      "Paying ransomware does not mean you get your files back.",
+      "A short password with symbols can be weaker than a long one without."
+     ],
+     "life": [
+      [
+       "phone",
+       "Banks and games send a code to your phone when you log in."
+      ],
+      [
+       "building",
+       "Hospitals and schools have been hit by ransomware."
+      ]
+     ]
     }
    }
   },
@@ -1371,6 +1523,25 @@
        ],
        "CPU"
       ]
+     ],
+     "points": [
+      "Input puts data in. Output shows the result.",
+      "The CPU does the working out.",
+      "Storage keeps files when the power is off."
+     ],
+     "watch": [
+      "A touch screen is input and output at the same time.",
+      "The CPU is not the whole computer box. It is one small chip inside."
+     ],
+     "life": [
+      [
+       "phone",
+       "Your phone camera is input, its screen is output."
+      ],
+      [
+       "printer",
+       "A printer is output: it puts your work on paper."
+      ]
      ]
     },
     "8": {
@@ -1519,6 +1690,25 @@
         "A faster mouse"
        ],
        "More RAM"
+      ]
+     ],
+     "points": [
+      "RAM is short-term and empties without power.",
+      "Storage is long-term and much bigger.",
+      "SSDs are faster and tougher than hard drives."
+     ],
+     "watch": [
+      "More storage does not make a computer faster. More RAM can.",
+      "RAM and storage are both measured in GB, but do different jobs."
+     ],
+     "life": [
+      [
+       "laptop",
+       "Too many tabs open fills the RAM and slows the laptop."
+      ],
+      [
+       "ssd",
+       "Most new laptops use an SSD so they start up quickly."
       ]
      ]
     }
@@ -1682,6 +1872,25 @@
        ],
        "Keep files tidy"
       ]
+     ],
+     "points": [
+      "Hardware you can touch. Software you can't.",
+      "The operating system runs the computer.",
+      "Clear file names and folders keep work tidy."
+     ],
+     "watch": [
+      "A file called Document1 is hard to find later. Name it clearly.",
+      "Saving in the wrong folder is the most common reason work goes missing."
+     ],
+     "life": [
+      [
+       "phone",
+       "Your phone runs Android or iOS."
+      ],
+      [
+       "folder",
+       "Put each subject's work in its own folder."
+      ]
      ]
     },
     "8": {
@@ -1830,6 +2039,25 @@
         "Only the maker can change it"
        ],
        "Anyone can see the code"
+      ]
+     ],
+     "points": [
+      "System software runs the computer.",
+      "Application software does a job for you.",
+      "Open source code is free to see and change."
+     ],
+     "watch": [
+      "Open source does not always mean free to use for anything. Check the licence.",
+      "Antivirus is system software (a utility), not an application."
+     ],
+     "life": [
+      [
+       "globe",
+       "Firefox and Linux are open source."
+      ],
+      [
+       "shield",
+       "Windows comes with its own antivirus utility."
       ]
      ]
     }
@@ -1990,7 +2218,26 @@
        "5"
       ]
      ],
-     "widget": "binary"
+     "widget": "binary",
+     "points": [
+      "Computers use 0s and 1s because of switches.",
+      "8 bits make a byte.",
+      "Use 128 64 32 16 8 4 2 1 to turn binary into a number."
+     ],
+     "watch": [
+      "Read the place values from the right: 1, 2, 4, 8, and so on.",
+      "1 KB is 1000 bytes, not 1000 bits."
+     ],
+     "life": [
+      [
+       "image",
+       "A photo on your phone is a few megabytes."
+      ],
+      [
+       "text",
+       "Every letter you type is stored as a byte."
+      ]
+     ]
     },
     "9": {
      "goals": [
@@ -2135,7 +2382,26 @@
        "A sharper picture and a bigger file"
       ]
      ],
-     "widget": "pixels"
+     "widget": "pixels",
+     "points": [
+      "1 + 1 in binary is 10: write 0, carry 1.",
+      "Pictures are grids of pixels.",
+      "Letters are stored as ASCII numbers."
+     ],
+     "watch": [
+      "Don't forget the carry when two 1s meet.",
+      "More pixels gives a sharper picture but a bigger file."
+     ],
+     "life": [
+      [
+       "monitor",
+       "Screens are measured in pixels, like 1920 by 1080."
+      ],
+      [
+       "text",
+       "Emoji are stored as numbers too."
+      ]
+     ]
     }
    }
   },
@@ -2293,6 +2559,25 @@
        ],
        "A list of steps to solve a problem"
       ]
+     ],
+     "points": [
+      "An algorithm is a list of steps.",
+      "Sequence, selection and iteration.",
+      "Flowcharts show an algorithm as a picture."
+     ],
+     "watch": [
+      "Steps in the wrong order give the wrong result.",
+      "A loop needs a way to stop, or it goes on forever."
+     ],
+     "life": [
+      [
+       "list",
+       "A recipe is an algorithm."
+      ],
+      [
+       "traffic",
+       "Traffic lights use selection and iteration."
+      ]
      ]
     },
     "8": {
@@ -2439,6 +2724,25 @@
        ],
        "Debugging"
       ]
+     ],
+     "points": [
+      "Decomposition breaks a big problem into small ones.",
+      "Abstraction leaves out what doesn't matter.",
+      "Diamond shapes ask a yes or no question."
+     ],
+     "watch": [
+      "A diamond needs two arrows out: Yes and No.",
+      "Debugging means testing step by step, not guessing."
+     ],
+     "life": [
+      [
+       "route",
+       "Maps leave out detail: that is abstraction."
+      ],
+      [
+       "play",
+       "Game makers split a game into small jobs."
+      ]
      ]
     },
     "9": {
@@ -2583,6 +2887,25 @@
         "5 checks"
        ],
        "10 checks"
+      ]
+     ],
+     "points": [
+      "Linear search checks each item in turn.",
+      "Binary search needs a list in order.",
+      "Bubble sort swaps pairs until no swaps are left."
+     ],
+     "watch": [
+      "Binary search does not work on a list that is not in order.",
+      "One pass of bubble sort is not always enough."
+     ],
+     "life": [
+      [
+       "book",
+       "Finding a word in a dictionary is like a binary search."
+      ],
+      [
+       "search",
+       "Looking for your friend in a queue is a linear search."
       ]
      ]
     }
@@ -2747,6 +3070,25 @@
        ],
        "No, it can be wrong"
       ]
+     ],
+     "points": [
+      "AI is a program that seems clever.",
+      "AI learns from lots of examples.",
+      "AI can be wrong, so check it."
+     ],
+     "watch": [
+      "AI does not think or feel like a person.",
+      "An AI is only as good as the examples it learned from."
+     ],
+     "life": [
+      [
+       "phone",
+       "Face unlock on a phone uses AI."
+      ],
+      [
+       "mail",
+       "Spam filters use AI to spot junk email."
+      ]
      ]
     },
     "8": {
@@ -2895,6 +3237,25 @@
         "Model"
        ],
        "Prompt"
+      ]
+     ],
+     "points": [
+      "An LLM guesses the next word again and again.",
+      "AI can make things up (hallucinate).",
+      "Use AI to learn, not to hand in its work."
+     ],
+     "watch": [
+      "A confident answer from AI can still be wrong.",
+      "Copying AI work and calling it yours is plagiarism."
+     ],
+     "life": [
+      [
+       "text",
+       "Chatbots help write emails and summaries."
+      ],
+      [
+       "checkcircle",
+       "Ask AI to quiz you before a test."
       ]
      ]
     },
@@ -3045,6 +3406,25 @@
         "Oil and coal"
        ],
        "Electricity and water"
+      ]
+     ],
+     "points": [
+      "Unfair training data makes unfair AI.",
+      "Deepfakes look real but are fake.",
+      "AI changes jobs and uses lots of energy."
+     ],
+     "watch": [
+      "A video looking real is not proof it is real.",
+      "AI is not neutral. It copies the bias in its data."
+     ],
+     "life": [
+      [
+       "image",
+       "Fake celebrity adverts are often deepfakes."
+      ],
+      [
+       "zap",
+       "AI data centres use as much power as small towns."
       ]
      ]
     }
@@ -3199,6 +3579,25 @@
         "The gap between old and new computers"
        ],
        "The gap between people with and without tech"
+      ]
+     ],
+     "points": [
+      "The Data Protection Act keeps your data safe.",
+      "Hacking is a crime under the Computer Misuse Act.",
+      "Recycle or repair old devices."
+     ],
+     "watch": [
+      "Guessing a friend's password and logging in is still hacking.",
+      "E-waste is not just rubbish. It holds harmful metals."
+     ],
+     "life": [
+      [
+       "mail",
+       "Websites must ask before sending you marketing emails."
+      ],
+      [
+       "leaf",
+       "Phone shops take old phones to recycle."
       ]
      ]
     }

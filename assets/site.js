@@ -143,7 +143,9 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   var pos = nav.querySelector(".toc-pos");
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
   var P = {
-    learn: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/>',
+    life: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    watch: '<path d="M12 4 3 20h18z M12 10v4 M12 17v.5"/>',
+    explain: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/>',
     try: '<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 14a2 2 0 0 1 3.2-2.4L9 13"/>',
     points: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
     words: '<path d="M4 7h12v12H4zM8 4h12v12"/>'
@@ -151,10 +153,12 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   // Each section's parts, found on the page (ids added so the links can jump to them)
   var parts = targets.map(function (sec, si) {
     if (!sec || !sec.classList.contains("ov")) return [];
-    var list = [{ el: sec, name: "How it works", k: "learn" }];
+    var list = [{ el: sec, name: "Explain", k: "explain" }];
     var tries = [].slice.call(sec.querySelectorAll(".tryblock"));
     if (!tries.length) { var one = sec.querySelector(".sim, [data-trace]"); if (one) tries = [one]; }
     tries.forEach(function (t, i) { list.push({ el: t, name: tries.length > 1 ? "Try it " + (i + 1) : "Try it", k: "try" }); });
+    var watch = sec.querySelector(".blk.b-watch"); if (watch) list.push({ el: watch, name: "Watch out", k: "watch" });
+    var life = sec.querySelector(".b-life"); if (life) list.push({ el: life, name: "Real life", k: "life" });
     var more = sec.querySelector(".more"); if (more) list.push({ el: more, name: "Key points", k: "points" });
     var kw = sec.querySelector(".kwbox"); if (kw) list.push({ el: kw, name: "Key words", k: "words" });
     list.forEach(function (p, i) { if (i && !p.el.id) p.el.id = sec.id + "-part" + i; });
@@ -188,7 +192,7 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
       openFor = want;
       var ps = want >= 0 ? parts[want] : [];
       sub.innerHTML = ps.map(function (p) {
-        return '<li><a href="#' + p.el.id + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + P[p.k] + "</svg><span>" + p.name + "</span></a></li>";
+        return '<li class="b-' + p.k + '"><a href="#' + p.el.id + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + P[p.k] + "</svg><span>" + p.name + "</span></a></li>";
       }).join("");
       if (ps.length) links[want].parentNode.appendChild(sub); else if (sub.parentNode) sub.parentNode.removeChild(sub);
       nav.classList.toggle("has-sub", ps.length > 0);
@@ -830,25 +834,45 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
 })();
 
 // Sort it: <div data-sort data-opts="LAN|WAN"><ul><li data-a="LAN" data-why="...">label</li>..</ul></div>
+// Shown as a deck (Zack, 2026-12-09: the long list wasted the page): one card at a time, tap an answer,
+// read why, then Next. Sorted cards collect in a small pile under each answer.
 (function () {
   document.querySelectorAll("[data-sort]").forEach(function (box) {
-    var opts = box.getAttribute("data-opts").split("|"), items = box.querySelectorAll("li[data-a]");
+    var opts = box.getAttribute("data-opts").split("|"), items = [].slice.call(box.querySelectorAll("li[data-a]"));
+    var deck = items.length > 2, cur = 0;
     var score = document.createElement("p");
     score.className = "sortscore";
     score.setAttribute("aria-live", "polite");
+    var piles = document.createElement("div");
+    if (deck) {
+      box.classList.add("deck");
+      piles.className = "piles";
+      piles.innerHTML = opts.map(function (o) { return '<div class="pile"><p class="pileh">' + o + '</p><ul></ul></div>'; }).join("");
+      box.appendChild(piles);
+    }
     box.appendChild(score);
+    function show() {
+      if (!deck) return;
+      items.forEach(function (li, i) { li.classList.toggle("cur", i === cur); });
+    }
     function tally() {
-      var done = box.querySelectorAll("li.right, li.wrong").length, right = box.querySelectorAll("li.right").length;
-      score.innerHTML = done < items.length ? done + " of " + items.length + " done" :
-        "<b>" + right + " out of " + items.length + "</b>" + (right === items.length ? ". All correct!" : ". Check the ones in red, then try again.") +
+      var done = box.querySelectorAll("li.right, li.wrong").length, right = box.querySelectorAll("li[data-a].right").length;
+      var dots = deck ? '<span class="sdots" aria-hidden="true">' + items.map(function (li, i) {
+        return '<i class="' + (li.classList.contains("right") ? "r" : li.classList.contains("wrong") ? "w" : i === cur ? "c" : "") + '"></i>';
+      }).join("") + "</span>" : "";
+      var finished = done === items.length && (!deck || cur >= items.length);
+      score.innerHTML = !finished ? dots + "Card " + Math.min(cur + 1, items.length) + " of " + items.length :
+        dots + "<b>" + right + " out of " + items.length + "</b>" + (right === items.length ? ". All correct!" : ". Check the ones in red, then try again.") +
         ' <button type="button" class="stepbtn again">' + mbzIcon(MBZ_AGAIN) + "<span>Try again</span></button>";
+      if (!deck) score.innerHTML = done < items.length ? done + " of " + items.length + " done" : score.innerHTML;
     }
     items.forEach(function (li) {
       var label = li.innerHTML;
       li.innerHTML = '<span class="sl">' + label + '</span><span class="sbtns">' +
         opts.map(function (o) { return '<button type="button" data-o="' + o + '">' + o + "</button>"; }).join("") +
-        '</span><span class="sfb"></span>';
+        '</span><span class="sfb"></span>' + (deck ? '<button type="button" class="btn snext"><span>Next card</span></button>' : "");
       li.addEventListener("click", function (ev) {
+        if (ev.target.closest(".snext")) { cur++; show(); tally(); var nx = items[cur] && items[cur].querySelector("button[data-o]"); if (nx) nx.focus(); return; }
         var b = ev.target.closest("button[data-o]");
         if (!b || li.classList.contains("right") || li.classList.contains("wrong")) return;
         var ok = b.getAttribute("data-o") === li.getAttribute("data-a");
@@ -856,6 +880,16 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
         b.classList.add("picked");
         li.querySelectorAll("button[data-o]").forEach(function (x) { x.disabled = true; if (x.getAttribute("data-o") === li.getAttribute("data-a")) x.classList.add("answer"); });
         li.querySelector(".sfb").textContent = (ok ? "Yes! " : "Not quite. The answer is " + li.getAttribute("data-a") + ". ") + (li.getAttribute("data-why") || "");
+        if (deck) {
+          var pile = piles.querySelectorAll(".pile ul")[opts.indexOf(li.getAttribute("data-a"))];
+          var chip = document.createElement("li");
+          chip.className = ok ? "right" : "wrong";
+          chip.textContent = li.querySelector(".sl").textContent;
+          pile.appendChild(chip);
+          var nb = li.querySelector(".snext");
+          nb.querySelector("span").textContent = cur + 1 < items.length ? "Next card" : "See my score";
+          nb.focus();
+        }
         tally();
       });
     });
@@ -866,9 +900,10 @@ var MBZ_LEFT = '<path d="M19 12H5M11 6l-6 6 6 6"/>', MBZ_RIGHT = '<path d="M5 12
         li.querySelector(".sfb").textContent = "";
         li.querySelectorAll("button[data-o]").forEach(function (x) { x.disabled = false; x.classList.remove("picked", "answer"); });
       });
-      tally();
+      piles.querySelectorAll(".pile ul").forEach(function (u) { u.innerHTML = ""; });
+      cur = 0; show(); tally();
     });
-    tally();
+    show(); tally();
   });
 })();
 
@@ -4120,7 +4155,7 @@ function mbzRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   var part = (/[?&]part=(\w+)/.exec(location.search) || [])[1] || "", tn = 0;
   if (part === "i" || /^t\d+$/.test(part)) Array.prototype.forEach.call(sec.children, function (c) {
     var tb = c.classList.contains("tryblock"); if (tb) tn++;
-    var keep = c.tagName === "H2" || (part === "i" ? !tb && !c.classList.contains("more") : tb && "t" + tn === part);
+    var keep = c.tagName === "H2" || (part === "i" ? !tb && !c.classList.contains("more") && !c.classList.contains("kwbox") : tb && "t" + tn === part);
     if (!keep) c.style.display = "none";
   });
   function tell() { try { parent.postMessage({ mbzEmbed: m[1], h: Math.ceil(main.getBoundingClientRect().height) + 24 }, location.origin); } catch (e) {} }
