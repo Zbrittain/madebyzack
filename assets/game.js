@@ -312,7 +312,40 @@
     if (st) root.appendChild(st);
     if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
     if (you) root.insertBefore(you, root.firstChild);
+    tidyPlay();
     fit(true);
+  }
+  // The character grid in the lobby: the biggest tiles that let all the characters fit in the space left, so it
+  // never needs a scroll bar (each tile is 26:38, like the characters)
+  function fitCrew() {
+    var g = root.querySelector(".g-crewgrid");
+    if (!g || !document.documentElement.classList.contains("g-focus")) { if (g) g.style.gridTemplateColumns = ""; return; }
+    var n = g.children.length, gap = 8, W = g.clientWidth, top = g.getBoundingClientRect().top - root.getBoundingClientRect().top;
+    var after = 0; for (var e = g.nextElementSibling; e; e = e.nextElementSibling) after += e.offsetHeight + 12;
+    var cs = getComputedStyle(root), H = root.clientHeight - parseFloat(cs.paddingBottom) - top - after - 6;
+    if (!n || W < 50 || H < 60) return;
+    var best = 40;
+    for (var w = 120; w >= 40; w -= 2) { var cols = Math.max(1, Math.floor((W + gap) / (w + gap))), rows = Math.ceil(n / cols); if (rows * (w * 38 / 26 + gap) - gap <= H) { best = w; break; } }
+    g.style.gridTemplateColumns = "repeat(auto-fill, " + best + "px)";
+    g.style.justifyContent = "center";
+  }
+  window.addEventListener("resize", function () { fitCrew(); });
+  // Make room on the play screens (2026-12-09): the long "how to play" line under the play field becomes a
+  // "How to play" pop-up button by the clock, and the teacher's "Show the class board" button moves into the top bar.
+  function tidyPlay() {
+    var help = root.querySelector(".c-help"), clock = root.querySelector("#tleft");
+    if (help && clock && !root.querySelector(".g-howto")) {
+      clock.insertAdjacentHTML("beforebegin", '<button type="button" class="g-info g-howto" data-tip="' + esc(help.textContent) + '">How to play</button>');
+    }
+    // The pupil's "You are ..." pill sits at the left of the energy row instead of on its own row
+    var you = root.querySelector(":scope > .g-you"), hud = root.querySelector(":scope > .g-you + .spread");
+    root.classList.toggle("g-youin", !!(you && hud));
+    if (you && hud) root.style.setProperty("--youw", (you.offsetWidth + 14) + "px");
+    fitCrew();
+    var watch = root.querySelector("#c-watch, #f-watch"), top = root.querySelector(".spread .g-row");
+    if (watch && top && watch.parentNode !== top && watch.parentNode.classList.contains("g-row") && watch.parentNode.children.length === 1) {
+      var row = watch.parentNode; top.insertBefore(watch, top.firstChild); row.remove();
+    }
   }
   // Fit to the screen (Zack, 2026-12-08: "I have to scroll to see them"). While a game is open its box is one
   // screen tall; if a lobby, menu or results screen is taller than that (small laptop, big text setting),
@@ -350,7 +383,7 @@
     var same = tipEl && tipEl._for === b; closeTip(); if (same) return;
     tipEl = document.createElement("div"); tipEl.className = "g-tip"; tipEl.setAttribute("role", "tooltip"); tipEl._for = b;
     tipEl.textContent = b.getAttribute("data-tip");
-    document.body.appendChild(tipEl);
+    (document.fullscreenElement || document.body).appendChild(tipEl);
     var r = b.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
     var x = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
     var y = r.bottom + 8 + h > window.innerHeight - 8 ? Math.max(8, r.top - h - 8) : r.bottom + 8;
@@ -520,7 +553,7 @@
       var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>" +
         '<button type="button" class="g-fsme" title="Full screen" aria-label="Full screen">' + ICO.full + "</button>";
       if (!el) { el = document.createElement("p"); el.className = "g-you"; root.insertBefore(el, root.firstChild); }
-      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); if (window.MBZFX) MBZFX.flame(); }
+      if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); if (window.MBZFX) MBZFX.flame(); tidyPlay(); }
     }
     // Lobby: pick a character. One of each per game; ones other players have are locked.
     var picking = false, pickMsg = "";
@@ -1210,8 +1243,8 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[20, "20"], [40, "40"], [60, "60"], [100, "100"], [150, "150"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="300" step="1" inputmode="numeric" value="' + energy + '"></label>' +
+          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[60, "60"], [100, "100"], [200, "200"], [500, "500"], [1000, "1000"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="5000" step="1" inputmode="numeric" value="' + energy + '"></label>' +
           '<p class="gm g-small" style="margin-top:8px">Less energy means more questions to reach the top. 60 is about 3 or 4 ledges. Everyone starts with 60.</p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Safety floors</b><br><span class="gm g-small">On: a floor every 100 m catches anyone who falls. Off: one slip can send them right back down.</span></span>' +
           '<button type="button" class="g-chip" data-tog="nonets" aria-pressed="' + !setup.nonets + '">' + (setup.nonets ? "Off" : "On") + "</button></div>" +
@@ -1229,8 +1262,8 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[20, "20"], [40, "40"], [60, "60"], [100, "100"], [150, "150"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="300" step="1" inputmode="numeric" value="' + (setup.energy || 60) + '"></label>' +
+          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[60, "60"], [100, "100"], [200, "200"], [500, "500"], [1000, "1000"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="5000" step="1" inputmode="numeric" value="' + (setup.energy || 60) + '"></label>' +
           '<p class="gm g-small" style="margin-top:8px">Everyone starts with 60. Running the whole width of the map uses about 130.</p></div>' +
           '<div class="gcard"><p class="g-lbl">4. Team colours</p><div class="g-seg pr-pairs">' + pairChips + '</div><p class="gm g-small" style="margin-top:8px">Each colour has its own pattern too, so nobody has to rely on colour.</p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">On: once a square is painted it stays that colour, so nobody can paint over the other team.</span></span>' +
@@ -1248,8 +1281,8 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("fenergy", [[10, "10"], [15, "15"], [20, "20"], [30, "30"], [50, "50"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="fenergy" min="5" max="100" step="1" inputmode="numeric" value="' + (setup.fenergy || 20) + '"></label>' +
+          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("fenergy", [[20, "20"], [50, "50"], [100, "100"], [250, "250"], [500, "500"]]) +
+          '<label class="g-mins">or type a number <input type="number" id="fenergy" min="5" max="2000" step="1" inputmode="numeric" value="' + (setup.fenergy || 20) + '"></label>' +
           '<p class="gm g-small" style="margin-top:8px">A cast uses 4 energy at the reef, 8 in the open sea and 14 in the deep trench. Everyone starts with 20.</p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Sea surprises</b><br><span class="gm g-small">On: every minute or two something happens by itself: a shark attack (sharks bite fish still in the bag, never sold data), a fish frenzy (casting costs half) or a lucky tide (rare fish bite more).</span></span>' +
           '<button type="button" class="g-chip" data-tog="fishSurprise" aria-pressed="' + !!setup.fishSurprise + '">' + (setup.fishSurprise ? "On" : "Off") + "</button></div>" +
@@ -1339,12 +1372,12 @@
       var enIn = document.getElementById("energy");
       if (enIn) enIn.onchange = function () {
         var v = Math.round(+enIn.value);
-        if (v >= 5 && v <= 300) { setup.energy = v; save(); } else enIn.value = setup.energy || 60;
+        if (v >= 5 && v <= 5000) { setup.energy = v; save(); } else enIn.value = setup.energy || 60;
       };
       var feIn = document.getElementById("fenergy");
       if (feIn) feIn.onchange = function () {
         var v = Math.round(+feIn.value);
-        if (v >= 5 && v <= 100) { setup.fenergy = v; save(); } else feIn.value = setup.fenergy || 20;
+        if (v >= 5 && v <= 2000) { setup.fenergy = v; save(); } else feIn.value = setup.fenergy || 20;
       };
       var grIn = document.getElementById("georounds");
       if (grIn) grIn.onchange = function () {
