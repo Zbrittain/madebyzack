@@ -10,6 +10,8 @@
 
 var SITE_ = 'https://madebyzack.co.uk';
 var MAIN_ = 'Fast Four', HELP_ = 'How to use', TOPICS_ = 'Topics', USED_ = 'Used', FOLDER_ = 'Fast Four quizzes';
+// The website fills this in when you press Copy the code (null here = fetch it from the website)
+var TOPIC_LIST_ = null;
 var TITLE_ROW_ = 6, HEAD_ROW_ = 7, FIRST_ = 8, LAST_ = 30;   // the quiz table: title, headings, questions
 var HEADS_ = ['Question', 'Right answer', 'Wrong answer', 'Wrong answer', 'Wrong answer', 'Why (pupils see this after)'];
 var PURPLE_ = '#6d3bc7', SOFT_ = '#f1ecfb', GREEN_ = '#e3f4ea', RED_ = '#fbeaea', GOLD_ = '#fdf3d7';
@@ -47,14 +49,17 @@ function setUp() {
     var rule = SpreadsheetApp.newDataValidation().requireValueInRange(tp.getRange('B1:B' + tp.getLastRow()), true).setAllowInvalid(false).build();
     sh.getRange('B4').setDataValidation(rule); sh.getRange('B5').setDataValidation(rule);
   } else {
-    sh.getRange('B4').setValue('(topics did not load: paste from the website instead)');
+    sh.getRange('B4').setValue('(topics did not load: Fast Four menu > Set up again)');
   }
 
   // buttons (pictures with a script attached)
-  try {
-    sh.insertImage(SITE_ + '/assets/images/ff-get.png', 4, 4, 6, 8).setWidth(230).setHeight(46).assignScript('getQuestions');
-    sh.insertImage(SITE_ + '/assets/images/ff-make.png', 6, 4, 6, 8).setWidth(230).setHeight(46).assignScript('makeQuiz');
-  } catch (e) { console.log('Buttons not added: ' + e); }
+  [['ff-get', 4, 'getQuestions'], ['ff-make', 6, 'makeQuiz']].forEach(function (b) {
+    var srcs = [SITE_ + '/assets/images/', 'https://raw.githubusercontent.com/Zbrittain/madebyzack/main/assets/images/'];
+    for (var i = 0; i < srcs.length; i++) {
+      try { sh.insertImage(srcs[i] + b[0] + '.png', b[1], 4, 6, 8).setWidth(230).setHeight(46).assignScript(b[2]); return; }
+      catch (e) { console.log('Button not added from ' + srcs[i] + ': ' + e); }
+    }
+  });
   sh.getRange('D5:F5').merge().setValue('Buttons not working? Use the Fast Four menu at the top.').setFontSize(9).setFontColor('#888888').setHorizontalAlignment('center');
 
   // quiz table
@@ -91,14 +96,40 @@ function styleTable_(sh) {
 
 // The topic list from the website, kept on a hidden Topics tab (code, name)
 function loadTopics_(ss) {
-  try {
-    var t = JSON.parse(UrlFetchApp.fetch(SITE_ + '/assets/fastfour-topics.json').getContentText());
-    var sh = ss.getSheetByName(TOPICS_) || ss.insertSheet(TOPICS_);
-    sh.clear();
-    sh.getRange(1, 1, t.length, 2).setNumberFormat('@').setValues(t);
-    sh.hideSheet();
-    return true;
-  } catch (e) { console.log('Topics not loaded: ' + e); return false; }
+  var t = TOPIC_LIST_;
+  if (!t) try { t = JSON.parse(fetch_('/assets/fastfour-topics.json')); } catch (e) { console.log('Topics not loaded: ' + e); return false; }
+  var sh = ss.getSheetByName(TOPICS_) || ss.insertSheet(TOPICS_);
+  sh.clear();
+  sh.getRange(1, 1, t.length, 2).setNumberFormat('@').setValues(t);
+  sh.hideSheet();
+  return true;
+}
+
+// Gets a file from MadeByZack.co.uk (tries the site's GitHub address if the main one is blocked)
+function fetch_(path) {
+  var urls = [SITE_ + path, 'https://zbrittain.github.io' + path], err = '';
+  for (var i = 0; i < urls.length; i++) {
+    try {
+      var r = UrlFetchApp.fetch(urls[i], { muteHttpExceptions: true, followRedirects: true });
+      if (r.getResponseCode() === 200) return r.getContentText();
+      err = 'code ' + r.getResponseCode();
+    } catch (e) { err = String(e.message || e); }
+  }
+  throw new Error(err);
+}
+
+// Questions: the website, or the question files kept on GitHub
+function bank_() {
+  try { return JSON.parse(fetch_('/assets/games/bank.json')); } catch (e) {}
+  var bank = {}, raw = 'https://raw.githubusercontent.com/Zbrittain/madebyzack/main/content/games/', err = '';
+  ['bank-1.json', 'bank-2.json', 'bank-ks3.json'].forEach(function (f) {
+    try {
+      var b = JSON.parse(UrlFetchApp.fetch(raw + f).getContentText());
+      Object.keys(b).forEach(function (k) { if (k.charAt(0) !== '_') bank[k] = b[k]; });
+    } catch (e) { err = String(e.message || e); }
+  });
+  if (!Object.keys(bank).length) throw new Error(err);
+  return bank;
 }
 
 function helpSheet_(ss) {
@@ -170,8 +201,11 @@ function getQuestions() {
   tp.getRange(1, 1, tp.getLastRow(), 2).getDisplayValues().forEach(function (r) { map[r[1]] = r[0]; });
   var codes = names.map(function (n) { return map[n]; }).filter(Boolean);
   var bank;
-  try { bank = JSON.parse(UrlFetchApp.fetch(SITE_ + '/assets/games/bank.json').getContentText()); }
-  catch (e) { say_("Couldn't reach MadeByZack.co.uk. Check the internet, or paste questions from the website instead."); return; }
+  try { bank = bank_(); }
+  catch (e) {
+    say_("Couldn't get questions from MadeByZack.co.uk (your school may block it).\n\nInstead: on MadeByZack.co.uk/teach/fast-four/ pick the topic, press Copy for Google Sheets, click the purple title cell (A6) here and press Ctrl + V. Then Make quiz.\n\nDetails: " + e.message);
+    return;
+  }
   var used = usedList_(ss), pools = codes.map(function (c) {
     var all = shuffle_((bank[c] || []).slice());
     var fresh = all.filter(function (q) { return used.indexOf(q[0]) < 0; });

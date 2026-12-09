@@ -1451,6 +1451,8 @@ def build_fast_four():
     with open(os.path.join(OUT, "assets", "fastfour-topics.json"), "w", encoding="utf-8") as fh:
         json.dump(names, fh, ensure_ascii=False)
     code = open(os.path.join(ROOT, "content", "fast-four.gs"), encoding="utf-8").read()
+    # the topic list goes into the copied code, so the sheet's dropdowns work even if the school blocks the site
+    code = code.replace("var TOPIC_LIST_ = null;", "var TOPIC_LIST_ = " + json.dumps(names, ensure_ascii=False) + ";", 1)
     cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,
                       "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code"]}}, ensure_ascii=False).replace("</", "<\\/")
     body = f'''<div class="tc-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Fast Four</h1><p>This part of the site is for teachers.</p></div></div>
