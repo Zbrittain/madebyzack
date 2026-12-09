@@ -16,8 +16,17 @@ var TITLE_ROW_ = 6, HEAD_ROW_ = 7, FIRST_ = 8, LAST_ = 30;   // the quiz table: 
 var HEADS_ = ['Question', 'Right answer', 'Wrong answer', 'Wrong answer', 'Wrong answer', 'Why (pupils see this after)'];
 var PURPLE_ = '#6d3bc7', SOFT_ = '#f1ecfb', GREEN_ = '#e3f4ea', RED_ = '#fbeaea', GOLD_ = '#fdf3d7';
 
+// Makes Google show the permission box for anything not allowed yet (Google lets people untick some permissions).
+var SCOPES_ = ['https://www.googleapis.com/auth/script.external_request', 'https://www.googleapis.com/auth/forms',
+  'https://www.googleapis.com/auth/drive',
+  'https://www.googleapis.com/auth/script.container.ui'];
+function askPermission_() {
+  if (typeof ScriptApp !== 'undefined' && ScriptApp.requireScopes) ScriptApp.requireScopes(ScriptApp.AuthMode.FULL, SCOPES_);
+}
+
 // ---------- Set up (run once from the code page) ----------
 function setUp() {
+  askPermission_();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(MAIN_) || ss.getSheets()[0].setName(MAIN_);
   ss.setActiveSheet(sh);
@@ -193,6 +202,7 @@ function main_() {
 
 // ---------- Get 4 questions from MadeByZack ----------
 function getQuestions() {
+  askPermission_();
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = main_(), tp = ss.getSheetByName(TOPICS_);
   if (!tp) { say_('Fast Four is not set up yet. Use Fast Four > Set up again.'); return; }
   var names = [sh.getRange('B4').getDisplayValue(), sh.getRange('B5').getDisplayValue()].filter(String);
@@ -272,6 +282,7 @@ function folder_() {
 }
 
 function makeQuiz() {
+  askPermission_();
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = main_();
   var quiz = readQuiz_(sh);
   if (quiz.bad) { say_('Row ' + quiz.bad + ' needs a right answer (green column) and at least one wrong answer (red columns).'); return; }
