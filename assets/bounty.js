@@ -55,7 +55,7 @@
       ? '<div class="b-ice" role="status"><svg ' + S + ' class="b-flake">' + ICONS[2].slice(ICONS[2].indexOf(">") + 1) +
         '<p class="g-big">Frozen!</p><p>' + (me.frozenBy ? H.esc(me.frozenBy) + " froze you. " : "") + 'You can answer again in <b id="thaw" class="tabnum"></b>.</p>' +
         '<p class="gm g-small">Tip: get ahead of them, or save up for a shield and a double zap.</p></div>'
-      : '<p class="g-big">' + H.esc(s.q.q) + "</p>" +
+      : '<p class="g-big g-qt">' + H.esc(s.q.q) + "</p>" +
         '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
         H.answersHTML(s.q, { buttons: true }) + '<div id="tfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Three in a row earns a bonus.</p>';
     H.draw('<div class="spread"><span class="t-bytes" aria-live="polite">' + H.face(me) + coins(me.coins) + " coins</span>" +
