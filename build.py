@@ -599,6 +599,9 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 # Dotpath (was Code Bot): back on the top menu 2026-12-09 (Zack), off the Host game picker. Still a tile on Play.
 if HAS_GAMES:
     NAV.append(("dotpath", "/play/dotpath/", "Dotpath", "route", "You are the computer: read the code and press the arrow keys to follow it."))
+# Games pupils play on their own (no teacher, no code): tiles on /play/ under "Play on your own".
+# Add a new one (e.g. the typing game) as one more entry: [link, icon, name, one line].
+SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer: read the code and press the arrows. 200 levels."]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
 
@@ -1426,7 +1429,7 @@ def build_games():
         draw_topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in terms]})
         subs.update({c: {"name": n, "short": n, "url": ""} for c, n in t["subs"]})
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
-                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "dotIco": svg("route"), "mapsKey": MAPS_KEY})
+                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "solo": SOLO_GAMES, "mapsKey": MAPS_KEY})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
