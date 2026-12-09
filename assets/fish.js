@@ -6,10 +6,14 @@
    pupil's own character in it), the fish and the cards, and sends casts and sales.
    Sizes are in kilobytes, and 1 MB = 1000 KB. */
 (function () {
-  var WW = 3000, DOCK = 170, SPEEDS = [150, 210, 280];
-  // Where each zone starts, left to right (the dock is at the far left)
-  var ZX = [DOCK, 1150, 2150];
-  var ZCOL = [{ top: "#29c5d6", deep: "#0d7d92", bed: "#f0d9a0" }, { top: "#1e7fd0", deep: "#0b3f80", bed: "#7a8aa8" }, { top: "#123f78", deep: "#050d24", bed: "#2a2f45" }];
+  var WW = 3950, DOCK = 170, SPEEDS = [170, 250, 340];
+  // Where each zone starts, left to right (the harbour is at the far left). 5 zones since 2026-12-09.
+  var ZX = [DOCK, 950, 1700, 2450, 3200], NZ = ZX.length;
+  var ZNAMES = ["Coral reef", "Kelp forest", "Open sea", "Shipwreck", "Deep trench"];
+  var ZCOL = [{ top: "#29c5d6", deep: "#0d7d92", bed: "#f0d9a0" }, { top: "#1fa58c", deep: "#0b5e4a", bed: "#c9b98a" }, { top: "#1e7fd0", deep: "#0b3f80", bed: "#7a8aa8" },
+              { top: "#185a8c", deep: "#08263f", bed: "#4d5566" }, { top: "#123f78", deep: "#050d24", bed: "#2a2f45" }];
+  function zS(z) { return z === 0 ? 0 : ZX[z]; }
+  function zE(z) { return z >= NZ - 1 ? WW : ZX[z + 1]; }
   var TIER_COL = ["#cfd8dc", "#7ee081", "#4cc9f0", "#c79bff", "#ff5fd2", "#ffd166"];
 
   function fmt(kb) {
@@ -20,7 +24,7 @@
   }
   function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var a = hash(seed); return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  function zoneOf(x) { return x < ZX[1] ? 0 : x < ZX[2] ? 1 : 2; }
+  function zoneOf(x) { for (var z = NZ - 1; z > 0; z--) if (x >= ZX[z]) return z; return 0; }
 
   // ---- drawing fish (each kind has its own shape and colours) --------------------------------
   // Drawn facing right, centred on 0,0, about 40 units long
@@ -74,6 +78,8 @@
       fishShape(x, "#7d8fa3", "#eef2f6", 20, 7);
       x.fillStyle = "#7d8fa3"; x.beginPath(); x.moveTo(-4, -6); x.lineTo(2, -17); x.lineTo(6, -6); x.fill();
       x.strokeStyle = "#4a5866"; x.lineWidth = 1; for (i = 0; i < 3; i++) { x.beginPath(); x.moveTo(8 + i * 2, -3); x.lineTo(8 + i * 2, 2); x.stroke(); }
+      x.fillStyle = "#3a1d24"; x.beginPath(); x.moveTo(20, 1); x.lineTo(11, 3.5); x.lineTo(19, 4); x.fill();   // great white: a toothy grin
+      x.fillStyle = "#fff"; for (i = 0; i < 3; i++) { x.beginPath(); x.moveTo(13 + i * 2, 3.3); x.lineTo(14 + i * 2, 2); x.lineTo(15 + i * 2, 3.5); x.fill(); }
       eye(x, 14, -2, 1.7);
     } else if (id === 13) {   // anglerfish with a glowing lure
       x.strokeStyle = "#5c4a3a"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(4, -10); x.quadraticCurveTo(14, -22, 20, -12); x.stroke();
@@ -152,6 +158,67 @@
       ell(x, -2, 4, 14, 8, "#ffd23f"); ell(x, 7, -7, 7.5, 7, "#ffd23f"); x.fillStyle = "#ff8c1a"; x.beginPath(); x.moveTo(13, -7); x.lineTo(20, -5); x.lineTo(13, -3); x.fill();
       ell(x, -4, 2, 6, 3.5, "#f5bd1f"); eye(x, 9, -9, 1.6);
     }
+    // ---- round 3 (2026-12-09): a third shark and stranger creatures ----
+    else if (id === 27) {   // tiger shark: dark stripes, tail sweeping
+      x.rotate(Math.sin(t * 5) * 0.05);
+      fishShape(x, "#7f8c7a", "#eef0e6", 20, 6.5);
+      x.save(); x.beginPath(); x.ellipse(0, 0, 20, 6.5, 0, 0, 7); x.clip(); x.fillStyle = "rgba(40,45,35,.55)";
+      for (i = -14; i < 10; i += 5) { x.beginPath(); x.moveTo(i, -7); x.lineTo(i + 2.5, -7); x.lineTo(i + 1, 1); x.fill(); } x.restore();
+      x.fillStyle = "#7f8c7a"; x.beginPath(); x.moveTo(-4, -6); x.lineTo(1, -17); x.lineTo(6, -6); x.fill();
+      x.strokeStyle = "#4a5440"; x.lineWidth = 1; for (i = 0; i < 3; i++) { x.beginPath(); x.moveTo(8 + i * 2, -3); x.lineTo(8 + i * 2, 2); x.stroke(); }
+      eye(x, 14, -2, 1.7);
+    } else if (id === 28) {   // lionfish: stripes and spiky fins that fan out and back
+      var fan = 0.7 + 0.3 * Math.sin(t * 4);
+      x.strokeStyle = "#ffd6cc"; x.lineWidth = 1.3;
+      for (i = 0; i < 7; i++) { var la = -Math.PI * (0.25 + i * 0.09); x.beginPath(); x.moveTo(-2 + i, -4); x.lineTo(-2 + i + Math.cos(la) * 16 * fan, -4 + Math.sin(la) * 16 * fan); x.stroke(); }
+      for (i = 0; i < 4; i++) { la = Math.PI * (0.55 + i * 0.12); x.beginPath(); x.moveTo(2, 4); x.lineTo(2 + Math.cos(la) * 15 * fan, 4 + Math.sin(la) * 15 * fan); x.stroke(); }
+      fishShape(x, "#d64933", "#f6d5cc", 14, 6.5);
+      x.save(); x.beginPath(); x.ellipse(0, 0, 14, 6.5, 0, 0, 7); x.clip(); x.fillStyle = "#fff4ee"; for (i = -10; i < 12; i += 5) x.fillRect(i, -7, 1.8, 14); x.restore();
+      eye(x, 9, -1.5, 2);
+    } else if (id === 29) {   // moray eel: green and spotty, mouth opening and shutting
+      var mo = Math.abs(Math.sin(t * 3)) * 0.35;
+      x.strokeStyle = "#3f7d3a"; x.lineWidth = 9; x.lineCap = "round"; x.beginPath();
+      for (i = -26; i <= 6; i += 2) { var my = Math.sin(i / 7 + t * 4) * 3; if (i === -26) x.moveTo(i, my); else x.lineTo(i, my); } x.stroke();
+      x.fillStyle = "#d4e157"; for (i = -22; i < 4; i += 5) ell(x, i, Math.sin(i / 7 + t * 4) * 3 + (i % 2 ? -2 : 2), 1.2, 1.2, "#d4e157");
+      x.save(); x.translate(6, Math.sin(6 / 7 + t * 4) * 3);
+      x.fillStyle = "#3f7d3a"; x.beginPath(); x.moveTo(0, -4.5); x.lineTo(13, -2 - mo * 8); x.lineTo(13, 0); x.lineTo(0, 0); x.fill();
+      x.beginPath(); x.moveTo(0, 0); x.lineTo(13, 0.5); x.lineTo(13, 2 + mo * 8); x.lineTo(0, 4.5); x.fill();
+      x.fillStyle = "#fff"; for (i = 0; i < 3; i++) { x.beginPath(); x.moveTo(5 + i * 3, -1 - mo * 3); x.lineTo(6 + i * 3, 1); x.lineTo(7 + i * 3, -1 - mo * 3); x.fill(); }
+      eye(x, 4, -3, 1.5); x.restore();
+    } else if (id === 30) {   // sunfish: a huge flat round fish, top and bottom fins flapping in turn
+      var sf = Math.sin(t * 3) * 0.3;
+      x.fillStyle = "#9aa7b4";
+      x.save(); x.rotate(sf); x.beginPath(); x.moveTo(-6, -10); x.lineTo(-2, -26); x.lineTo(4, -10); x.fill(); x.restore();
+      x.save(); x.rotate(-sf); x.beginPath(); x.moveTo(-6, 10); x.lineTo(-2, 26); x.lineTo(4, 10); x.fill(); x.restore();
+      ell(x, 0, 0, 16, 14, "#aab6c2"); x.fillStyle = "#8d99a6"; x.beginPath(); x.moveTo(-14, -8); x.quadraticCurveTo(-22, 0, -14, 8); x.fill();
+      ell(x, 2, 4, 12, 7, "#c9d3dc"); eye(x, 9, -4, 2.2); ell(x, 15, 1, 1.5, 1.2, "#5d6975");
+    } else if (id === 31) {   // lanternfish: a little dark fish with a row of glowing lights
+      fishShape(x, "#2d3a55", "#45557a", 13, 4.5);
+      var lg = 0.5 + 0.5 * Math.sin(t * 5);
+      for (i = -9; i <= 7; i += 4) { ell(x, i, 2.5, 2.4, 2.4, "rgba(100,220,255," + (0.25 * lg) + ")"); ell(x, i, 2.5, 1.1, 1.1, "rgba(150,240,255," + (0.6 + 0.4 * lg) + ")"); }
+      ell(x, 11, -2, 2.6, 2.6, "rgba(100,220,255," + (0.3 * lg) + ")"); eye(x, 9, -1.5, 1.8);
+    } else if (id === 32) {   // barreleye: a see-through head, with green eyes that turn to look up
+      fishShape(x, "#3b2e4a", "#5a4870", 16, 5.5);
+      x.fillStyle = "rgba(200,240,255,.25)"; x.strokeStyle = "rgba(220,250,255,.7)"; x.lineWidth = 1;
+      x.beginPath(); x.ellipse(8, -6, 9, 8, 0, Math.PI, 0); x.fill(); x.stroke();
+      var look = Math.sin(t * 1.5) > 0 ? -1 : 0;
+      ell(x, 6, -5 + look * 2, 2.2, 3, "#5cff8a"); ell(x, 11, -5 + look * 2, 2.2, 3, "#5cff8a"); ell(x, 6, -6 + look * 3, 1, 1, "#0b3d1a"); ell(x, 11, -6 + look * 3, 1, 1, "#0b3d1a");
+      ell(x, 15, 0, 1.4, 1, "#a99bc0");
+    } else if (id === 33) {   // treasure chest: the lid opens and gold shines out
+      x.rotate(-wob); var lid = 0.2 + 0.5 * Math.abs(Math.sin(t * 2));
+      x.fillStyle = "rgba(255,215,0," + (0.25 + lid * 0.4) + ")"; x.beginPath(); x.moveTo(-12, -6); x.lineTo(-20, -24); x.lineTo(20, -24); x.lineTo(12, -6); x.fill();
+      x.fillStyle = "#ffd166"; ell(x, -4, -7, 4, 2.5, "#ffd166"); ell(x, 4, -8, 4, 2.5, "#ffc233");
+      x.fillStyle = "#8a5a2b"; rr(x, -14, -6, 28, 16, 3); x.fill(); x.fillStyle = "#c9a227"; x.fillRect(-14, -1, 28, 2.5); x.fillRect(-2, -6, 4, 16);
+      x.save(); x.translate(-14, -6); x.rotate(-lid); x.fillStyle = "#6b4420"; rr(x, 0, -8, 28, 8, 4); x.fill(); x.fillStyle = "#c9a227"; x.fillRect(12, -8, 4, 8); x.restore();
+    } else if (id === 34) {   // leafy sea dragon: a seahorse cousin covered in waving leaves
+      x.rotate(-wob);
+      x.strokeStyle = "#c8b13c"; x.lineWidth = 4.5; x.lineCap = "round"; x.beginPath(); x.moveTo(14, -6); x.quadraticCurveTo(0, 2, -10, 0); x.quadraticCurveTo(-20, -2, -22, 6); x.stroke();
+      ell(x, 15, -7, 4.5, 3.5, "#d8c24a"); x.fillStyle = "#d8c24a"; x.fillRect(17, -8, 8, 2.5);
+      x.fillStyle = "#8bc34a";
+      [[6, -2, -1], [0, 1, 1], [-8, 0, -1], [-16, 0, 1], [-4, 1, -1], [10, -4, 1]].forEach(function (L, k) {
+        var wv = Math.sin(t * 3 + k) * 0.35; x.save(); x.translate(L[0], L[1]); x.rotate(L[2] * (0.9 + wv)); x.beginPath(); x.ellipse(0, -7, 2.6, 6.5, 0, 0, 7); x.fill(); x.restore(); });
+      eye(x, 16, -8, 1.5);
+    }
     x.restore();
   }
   // A small picture of a fish, as an <canvas> data URL (for the catch card and the fish book)
@@ -212,11 +279,11 @@
     // Fish swimming in the sea, just for show
     var R = rng("sea");
     // Fish swimming about: only kinds that can really be caught in that part of the sea, and they stay there
-    for (var i = 0; i < 36; i++) { var z = i % 3, a = zoneL(z), b = zoneR(z); F.fishes.push({ z: z, a: a, b: b, x: a + R() * (b - a), d: 0.35 + R() * 0.55, v: (R() < 0.5 ? -1 : 1) * (14 + R() * 20), id: pickDeco(z, R) }); }
+    for (var i = 0; i < 12 * NZ; i++) { var z = i % NZ, a = zoneL(z), b = zoneR(z); F.fishes.push({ z: z, a: a, b: b, x: a + R() * (b - a), d: 0.35 + R() * 0.55, v: (R() < 0.5 ? -1 : 1) * (14 + R() * 20), id: pickDeco(z, R) }); }
     F.raf = requestAnimationFrame(frame);
   }
   function zoneL(z) { return z === 0 ? DOCK + 40 : ZX[z] + 15; }
-  function zoneR(z) { return z === 2 ? WW - 20 : ZX[z + 1] - 15; }
+  function zoneR(z) { return z >= NZ - 1 ? WW - 20 : ZX[z + 1] - 15; }
   // A fish for the scenery, as likely as it is to bite there (from the server's own table, dex.bites)
   function pickDeco(z, R) {
     var b = (F && F.dex && F.dex.bites && F.dex.bites[z]) || { 0: 1, 1: 1, 2: 1 }, ids = Object.keys(b), tot = 0, r;
@@ -236,17 +303,17 @@
     el.innerHTML = html; el.hidden = false; if (window.MBZFX) MBZFX.bump(el, "fx-pop", 600);
     clearTimeout(F.toastT); F.toastT = setTimeout(function () { if (el) el.hidden = true; }, ms || 4500);
   }
-  function zones() { return (F && F.dex && F.dex.zones) || [{ name: "Coral reef", cost: 4, need: 0 }, { name: "Open sea", cost: 8, need: 0 }, { name: "Deep trench", cost: 14, need: 0 }]; }
+  function zones() { return (F && F.dex && F.dex.zones) || ZNAMES.map(function (n) { return { name: n, cost: 4, need: 0 }; }); }
 
   function frame(ts) {
     if (!F) return;
     var dt = Math.min(1 / 30, F.last ? (ts - F.last) / 1000 : 0); F.last = ts; F.time += dt;
     var cv = F.H.root.querySelector("#f-cv");
-    if (cv) { step(dt); paint(cv); }
+    if (cv) { step(dt); paint(cv); holdTick(ts); }
     F.raf = requestAnimationFrame(frame);
   }
   function step(dt) {
-    var p = F.me, lim = DOCK + 25, maxX = (F.gear.zone >= 2 ? WW : ZX[F.gear.zone + 1]) - 40;
+    var p = F.me, lim = DOCK + 25, maxX = zE(F.gear.zone) - 40;
     var want = F.line ? 0 : ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * SPEEDS[F.gear.boat || 0];
     p.vx += (want - p.vx) * Math.min(1, dt * 6);
     if (want) p.face = want > 0 ? 1 : -1;
@@ -255,7 +322,8 @@
     if (nx < maxX - 30) F.lockSaid = false;
     p.x = nx;
     // At the dock: sell everything in the bag
-    if (p.x < lim && F.bag > 0 && !F.selling) sell();
+    // At the harbour: the Hold to sell and Hold to open shop buttons appear (selling is no longer automatic)
+    harbourButtons();
     F.fishes.forEach(function (f) { f.x += f.v * dt; if ((f.x < f.a && f.v < 0) || (f.x > f.b && f.v > 0)) f.v = -f.v; });
     if (F.line) { F.line.t += dt; }
   }
@@ -264,7 +332,7 @@
   function cast() {
     if (!F || F.busy || F.line) return;
     var p = F.me;
-    if (p.x < lim()) { say("Sail out a little to fish. This is the dock, where you sell.", 1800); return; }
+    if (p.x < lim()) { say("Sail out a little to fish. At the harbour, hold Sell or Shop.", 1800); return; }
     var z = zoneOf(p.x), Z = zones()[z];
     if (F.energy < costOf(z)) { empty(costOf(z)); return; }
     if (F.bag >= F.gear.bag) { say("Your bag is full! Sail back to the dock to sell.", 2400); return; }
@@ -286,15 +354,40 @@
       // Let the bobber sit a moment, then the fish comes up
       var wait = Math.max(0, (calm ? 0.2 : 0.9) - F.line.t);
       // Epic, Bonus and Legendary catches fight on the line first
-      var fight = !r.bottle && r.tier >= 3 && !calm ? 1.4 : 0;
-      if (fight) say(r.tier >= 5 ? "Something HUGE is on the line! Hold on..." : "It's a big one! Reeling in...", fight * 1000 + 300);
-      setTimeout(function () { if (!F) return; F.line.got = r; F.line.t = 0; F.line.fight = fight; setTimeout(function () { if (!F) return; F.line = null; F.busy = false; showCard(r); hud(); }, (calm ? 100 : 650) + fight * 1000); }, wait * 1000);
+      // Legendary (the orca and the kraken) fight longest: the sea goes dark and shakes, then it rises in golden light
+      var legend = !r.bottle && r.tier >= 5, fight = !r.bottle && r.tier >= 3 && !calm ? (legend ? 2.8 : 1.4) : 0;
+      if (fight) say(legend ? "Something ENORMOUS is on the line! Hold on..." : "It's a big one! Reeling in...", fight * 1000 + 300);
+      if (legend && !calm) F.shakeUntil = Date.now() + fight * 1000;
+      setTimeout(function () { if (!F) return; F.line.got = r; F.line.t = 0; F.line.fight = fight; F.line.legend = legend && !calm; setTimeout(function () { if (!F) return; F.line = null; F.busy = false; showCard(r); hud(); }, (calm ? 100 : legend ? 1300 : 650) + fight * 1000); }, wait * 1000);
       hud();
     }).catch(function () { if (F) { F.busy = false; F.line = null; } });
   }
   function empty(cost) {
     if (F.energy <= 0) { hud(); nudge(); return; }
     say("Not enough energy to cast here (" + cost + " needed). Answer a question, or fish nearer the dock.", 2600); nudge();
+  }
+  // Hold to sell / hold to open the shop: the button's border fills clockwise while it's held (Zack, 2026-12-09)
+  var HOLD_MS = 700;
+  function harbourButtons() {
+    var w = F.H.root.querySelector("#f-harbour"); if (!w) return;
+    var here = atHarbour() && !F.line;
+    if (w.hidden === here) w.hidden = !here;
+    if (!here && F.hold) holdEnd(F.hold.kind);
+    var sb = w.querySelector("#f-sellb"), v = F.bag > 0 ? "Hold to sell " + fmt(F.bag) : "Bag empty";
+    var lab = sb.querySelector("b"); if (lab.textContent !== v) lab.textContent = v;
+    sb.setAttribute("aria-disabled", F.bag > 0 && !F.selling ? "false" : "true");
+  }
+  function holdStart(kind) {
+    if (!F || F.hold || !atHarbour()) return;
+    if (kind === "sell" && (F.bag <= 0 || F.selling)) { say(F.bag > 0 ? "Selling..." : "Your bag is empty. Go and catch some fish!", 1600); return; }
+    F.hold = { kind: kind, t0: performance.now() };
+  }
+  function holdEnd(kind) { if (F && F.hold && (!kind || F.hold.kind === kind)) { ring(F.hold.kind, 0); F.hold = null; } }
+  function ring(kind, v) { var b = F && F.H.root.querySelector(kind === "sell" ? "#f-sellb" : "#f-shopb"); if (b) b.style.setProperty("--p", v); }
+  function holdTick(ts) {
+    if (!F.hold) return;
+    var pr = Math.min(1, (performance.now() - F.hold.t0) / HOLD_MS); ring(F.hold.kind, pr);
+    if (pr >= 1) { var k = F.hold.kind; F.hold = null; setTimeout(function () { ring(k, 0); }, 150); if (k === "sell") sell(); else panel("shop"); }
   }
   function sell() {
     F.selling = true;
@@ -338,6 +431,7 @@
     clearTimeout(F.cardT); F.cardT = setTimeout(hideCard, r.tier >= 3 ? 4200 : 2600);
     // Rare catches: a glow, a big stamp and a ripple across the sea. New kinds: a note about the fish book
     var FX = window.MBZFX, cv = F.H.root.querySelector("canvas");
+    if (FX && cv && r.tier >= 5) { FX.banner("LEGENDARY!", cv, "You caught " + (r.name || "a legend") + "!"); FX.confetti(120); setTimeout(function () { FX.confetti(80); }, 700); }
     if (FX && cv && r.tier >= 3 && r.kept !== "too_big" && r.kept !== "bag_full") {
       FX.bump(el, "fx-rare", 2600);
       FX.stamp(F.H.esc(String(tiers[r.tier] || "Rare")).toUpperCase() + "!", FX.at(cv, 0.15), r.tier >= 5 ? "mf-gold" : "mf-pink", 2000);
@@ -356,7 +450,8 @@
     var cx = Math.max(0, Math.min(WW - vw, p.x - vw / 2));
     F.cx = F.cx == null ? cx : F.cx + (cx - F.cx) * 0.12; cx = F.cx;
     var sea = vh * 0.34;   // the water line, from the top
-    x.setTransform(dpr * k, 0, 0, dpr * k, -dpr * k * cx, 0);
+    var shk = F.shakeUntil > now && !calm ? 3 * dpr * Math.min(1, (F.shakeUntil - now) / 600 + 0.3) : 0;
+    x.setTransform(dpr * k, 0, 0, dpr * k, -dpr * k * cx + (Math.random() - 0.5) * shk * 2, (Math.random() - 0.5) * shk * 2);
     // Sky
     var g = x.createLinearGradient(0, 0, 0, sea); g.addColorStop(0, "#8fd3ff"); g.addColorStop(1, "#d9f2ff");
     x.fillStyle = g; x.fillRect(cx, 0, vw, sea);
@@ -364,8 +459,8 @@
     for (var c = Math.floor(cx * 0.4 / 260) - 1; c < (cx * 0.4 + vw) / 260 + 1; c++) { var R = rng("c" + c), ccx = c * 260 + R() * 120 + cx * 0.6, ccy = 10 + R() * sea * 0.4;
       [[0, 0, 12], [14, 3, 15], [30, 0, 11]].forEach(function (b) { x.beginPath(); x.arc(ccx + b[0], ccy + b[1], b[2], 0, 7); x.fill(); }); }
     // Water: each zone darker and deeper than the one before
-    for (var z = 0; z < 3; z++) {
-      var x0 = z === 0 ? 0 : ZX[z], x1 = z === 2 ? WW : ZX[z + 1];
+    for (var z = 0; z < NZ; z++) {
+      var x0 = zS(z), x1 = zE(z);
       if (x1 < cx || x0 > cx + vw) continue;
       var wg = x.createLinearGradient(0, sea, 0, vh); wg.addColorStop(0, ZCOL[z].top); wg.addColorStop(1, ZCOL[z].deep);
       x.fillStyle = wg; x.fillRect(x0, sea, x1 - x0, vh - sea);
@@ -383,6 +478,34 @@
       var qy = bedY(qx, sea, vh), col = ["#ff7aa2", "#ffb347", "#9b6bff", "#43d18b"][q % 4];
       x.strokeStyle = col; x.lineWidth = 4; x.lineCap = "round";
       x.beginPath(); x.moveTo(qx, qy); x.lineTo(qx, qy - 22); x.moveTo(qx, qy - 10); x.lineTo(qx - 8, qy - 20); x.moveTo(qx, qy - 14); x.lineTo(qx + 7, qy - 26); x.stroke();
+    }
+    // Kelp forest: tall swaying kelp
+    for (q = Math.floor(cx / 46); q < (cx + vw) / 46 + 1; q++) {
+      var kx = q * 46 + rng("k" + q)() * 30; if (kx < ZX[1] + 20 || kx > ZX[2] - 60) continue;
+      var ky = bedY(kx, sea, vh), kh = (ky - sea) * (0.55 + rng("kh" + q)() * 0.35), sw2 = calm ? 0 : Math.sin(t * 1.3 + q) * 8;
+      x.strokeStyle = q % 2 ? "#2e8b57" : "#3cb371"; x.lineWidth = 5; x.lineCap = "round";
+      x.beginPath(); x.moveTo(kx, ky); x.quadraticCurveTo(kx + sw2, ky - kh / 2, kx + sw2 * 1.6, ky - kh); x.stroke();
+      x.fillStyle = "#3cb371"; for (var lf = 1; lf < 5; lf++) { var lt = lf / 5, lx = kx + sw2 * 1.6 * lt * lt, ly = ky - kh * lt; x.beginPath(); x.ellipse(lx + (lf % 2 ? 6 : -6), ly, 7, 3, lf % 2 ? 0.5 : -0.5, 0, 7); x.fill(); }
+    }
+    // Shipwreck: a sunken ship on the sea bed, with barrels and a treasure glint
+    var wx0 = ZX[3] + 260;
+    if (wx0 > cx - 260 && wx0 < cx + vw + 60) {
+      var wy0 = bedY(wx0, sea, vh);
+      x.save(); x.translate(wx0, wy0 + 4); x.rotate(-0.12);
+      x.fillStyle = "#5b3a24"; x.beginPath(); x.moveTo(-110, -30); x.lineTo(110, -38); x.lineTo(84, 6); x.lineTo(-90, 6); x.closePath(); x.fill();
+      x.strokeStyle = "#3d2616"; x.lineWidth = 2; for (var pl = -24; pl < 6; pl += 9) { x.beginPath(); x.moveTo(-100, pl); x.lineTo(100, pl - 5); x.stroke(); }
+      x.fillStyle = "#1c120a"; [[-50, -16], [-10, -18], [30, -20]].forEach(function (h) { x.beginPath(); x.arc(h[0], h[1], 5, 0, 7); x.fill(); });
+      x.fillStyle = "#4a2f1d"; x.fillRect(-8, -110, 7, 76); x.save(); x.rotate(0.5); x.fillRect(30, -100, 5, 52); x.restore();
+      x.fillStyle = "rgba(220,220,200,.35)"; x.beginPath(); x.moveTo(-1, -104); x.lineTo(40, -80); x.lineTo(-1, -50); x.fill();
+      x.restore();
+      x.fillStyle = "#6b4420"; rr(x, wx0 + 120, wy0 - 14, 14, 16, 3); x.fill(); rr(x, wx0 - 150, wy0 - 12, 14, 16, 3); x.fill();
+      if (!calm && Math.sin(t * 2) > 0.7) { x.fillStyle = "#ffe066"; x.beginPath(); x.arc(wx0 + 60, wy0 - 30, 2 + Math.sin(t * 9), 0, 7); x.fill(); }
+    }
+    // Deep trench: glowing specks in the dark
+    if (cx + vw > ZX[4]) for (q = 0; q < 40; q++) {
+      var R3 = rng("d" + q), dx = ZX[4] + R3() * (WW - ZX[4]); if (dx < cx || dx > cx + vw) continue;
+      var dy = sea + (vh - sea) * (0.3 + R3() * 0.6), gl = 0.4 + 0.6 * Math.abs(Math.sin(t * (0.5 + R3()) + q));
+      x.fillStyle = "rgba(120,255,230," + (calm ? 0.5 : gl * 0.7) + ")"; x.beginPath(); x.arc(dx, dy, 1.6, 0, 7); x.fill();
     }
     // Fish swimming about
     F.fishes.forEach(function (f) {
@@ -419,7 +542,6 @@
       x.fillStyle = "#4cc9f0"; rr(x, 76, sea - 42, 50, 32, 4); x.fill(); x.fillStyle = "#1d3557"; x.beginPath(); x.moveTo(71, sea - 40); x.lineTo(101, sea - 58); x.lineTo(131, sea - 40); x.fill();
       x.fillStyle = "#fff6d5"; x.fillRect(84, sea - 34, 14, 12); x.fillStyle = "#8a5a2b"; x.fillRect(104, sea - 32, 12, 22);
       x.fillStyle = "#ffd166"; rr(x, 80, sea - 70, 42, 12, 4); x.fill(); x.fillStyle = "#2a1e00"; x.font = "800 8px Lexend, system-ui, sans-serif"; x.fillText("SHOP", 91, sea - 61);
-      if (p.x < 230 && !F.busy) { x.fillStyle = "rgba(10,20,40,.6)"; rr(x, 70, sea + 22, 100, 18, 8); x.fill(); x.fillStyle = "#fff"; x.font = "600 9px Lexend, system-ui, sans-serif"; x.fillText("Press B for the shop", 77, sea + 34); }
     }
     // Waves along the top of the water
     x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 2; x.beginPath();
@@ -459,7 +581,16 @@
         x.fillStyle = "#ff6b6b"; x.beginPath(); x.arc(bx, (c >= 1 ? sea - 1 + Math.sin(t * 8) * 1.5 : by), 3.5, 0, 7); x.fill();
       } else {
         // A big fish fights first: the line jerks about, the fish thrashes just under the water and splashes
-        if (L.fight && L.t < L.fight) {
+        if (L.fight && L.t < L.fight && L.legend) {
+          // A legend: everything dims, a giant shadow circles under the boat, the line strains
+          var lt2 = L.t / L.fight, ang = L.t * 2.2, gx = hx + Math.cos(ang) * 60, gy = sea + 50 + Math.sin(ang) * 18;
+          x.fillStyle = "rgba(0,0,30," + (0.35 * Math.min(1, lt2 * 2)) + ")"; x.fillRect(cx, 0, vw, vh);
+          x.beginPath(); x.moveTo(tipX + Math.sin(L.t * 40) * 2, tipY + 6); x.lineTo(gx, gy); x.stroke();
+          x.save(); x.globalAlpha = 0.45; x.translate(gx, gy); x.scale(2.4, 2.4); x.filter = "brightness(0)";
+          drawFish(x, L.got.f, 0, 0, 1, Math.sin(ang) > 0 ? -1 : 1, t); x.restore(); x.filter = "none";
+          if (Math.random() < 0.5) F.splash.push({ x: hx + (Math.random() - 0.5) * 120, y: sea, vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 60, life: 0.6, c: "#bfe9ff" });
+          if (!L.rings || L.t - L.rings > 0.25) { L.rings = L.t; ripple(gx, sea, 5, "rgba(255,255,255,.8)"); }
+        } else if (L.fight && L.t < L.fight) {
           var ft = L.t, sx = hx + Math.sin(ft * 17) * 14 + Math.sin(ft * 5) * 8, sy = sea + 14 + Math.sin(ft * 11) * 4;
           x.beginPath(); x.moveTo(tipX + Math.sin(ft * 30) * 1.5, tipY + Math.abs(Math.sin(ft * 13)) * 4); x.lineTo(sx, sy); x.stroke();
           if (Math.random() < 0.35) F.splash.push({ x: sx + (Math.random() - 0.5) * 20, y: sea, vx: (Math.random() - 0.5) * 90, vy: -60 - Math.random() * 80, life: 0.5, c: "#bfe9ff" });
@@ -468,12 +599,17 @@
           drawFish(x, L.got.f, 0, 0, 0.9, Math.sin(ft * 3) > 0 ? 1 : -1, t * 2); x.restore();
         } else {
         // A bite: the float dips under, then the fish comes up and leaps out with a splash
-        var u = L.t - (L.fight || 0), dip = u < 0.15 ? 6 * Math.sin(u / 0.15 * Math.PI) : 0, rise = Math.min(1, u / 0.35);
+        var u = (L.t - (L.fight || 0)) / (L.legend ? 1.8 : 1), dip = u < 0.15 ? 6 * Math.sin(u / 0.15 * Math.PI) : 0, rise = Math.min(1, u / 0.35);
         var fy = u < 0.35 || calm ? depth - (depth - sea + 10) * rise : sea - 10 - 34 * Math.sin(Math.min(1, (u - 0.35) / 0.3) * Math.PI);
         if (u >= 0.35 && !L.splashed && !calm) { L.splashed = true; ripple(hx, sea, 12, "#bfe9ff"); }
         x.beginPath(); x.moveTo(tipX, tipY); x.lineTo(hx, Math.min(sea, fy)); x.lineTo(hx, fy); x.stroke();
         if (u < 0.35) { x.fillStyle = "#ff6b6b"; x.beginPath(); x.arc(hx, sea - 1 + dip, 3.5, 0, 7); x.fill(); }
-        x.save(); x.translate(hx, fy + 8); if (u >= 0.35 && !calm) x.rotate(p.face * (0.6 - Math.min(1, (u - 0.35) / 0.3) * 1.2));
+        if (L.legend) {   // golden light rays behind the legend as it comes up
+          x.save(); x.translate(hx, Math.min(sea, fy)); x.rotate(t * 0.6);
+          for (var ry = 0; ry < 12; ry++) { x.rotate(Math.PI / 6); x.fillStyle = "rgba(255,215,90," + (0.22 * Math.min(1, u * 3)) + ")"; x.beginPath(); x.moveTo(0, 0); x.lineTo(-14, -170); x.lineTo(14, -170); x.fill(); }
+          x.restore();
+        }
+        x.save(); x.translate(hx, fy + 8); if (L.legend) x.scale(1.7, 1.7); if (u >= 0.35 && !calm) x.rotate(p.face * (0.6 - Math.min(1, (u - 0.35) / 0.3) * 1.2));
         if (L.got.bottle) drawBottle(x); else drawFish(x, L.got.f, 0, 0, 0.9, p.face, t);
         x.restore();
         }
@@ -501,7 +637,7 @@
     // Where you are on the whole sea: a strip along the bottom
     var sw = Math.min(cw - 24, 260), sx = cw - sw - 12, sy = ch - 18;
     x.fillStyle = "rgba(10,20,40,.55)"; rr(x, sx - 4, sy - 6, sw + 8, 14, 7); x.fill();
-    for (z = 0; z < 3; z++) { var a = (z === 0 ? 0 : ZX[z]) / WW * sw, b = (z === 2 ? WW : ZX[z + 1]) / WW * sw; x.fillStyle = z > F.gear.zone ? "#555" : ZCOL[z].top; x.fillRect(sx + a, sy - 2, b - a, 6); }
+    for (z = 0; z < NZ; z++) { var a = zS(z) / WW * sw, b = zE(z) / WW * sw; x.fillStyle = z > F.gear.zone ? "#555" : ZCOL[z].top; x.fillRect(sx + a, sy - 2, b - a, 6); }
     x.fillStyle = "#ffd166"; x.fillRect(sx, sy - 2, DOCK / WW * sw, 6);
     x.fillStyle = "#fff"; x.beginPath(); x.arc(sx + p.x / WW * sw, sy + 1, 4, 0, 7); x.fill();
   }
@@ -528,9 +664,9 @@
     x.restore();
   }
   function bedY(xx, sea, vh) {
-    var d = xx < DOCK ? 0.35 : xx < ZX[1] ? 0.45 + 0.1 * Math.sin(xx / 90) * 0.5 : xx < ZX[2] ? 0.7 : 0.93;
-    if (xx >= ZX[1] - 120 && xx < ZX[1]) d = 0.45 + (0.25 * (xx - ZX[1] + 120) / 120);
-    if (xx >= ZX[2] - 120 && xx < ZX[2]) d = 0.7 + (0.23 * (xx - ZX[2] + 120) / 120);
+    // Each zone deeper than the one before, with a slope down into the next
+    var DEP = [0.45, 0.6, 0.72, 0.82, 0.94], z = zoneOf(xx), d = xx < DOCK ? 0.35 : DEP[z] + (z === 0 ? 0.05 * Math.sin(xx / 90) : 0);
+    if (z < NZ - 1 && xx >= ZX[z + 1] - 120) d = DEP[z] + (DEP[z + 1] - DEP[z]) * (xx - ZX[z + 1] + 120) / 120;
     return sea + (vh - sea) * d + Math.sin(xx / 37) * 3;
   }
   function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
@@ -570,7 +706,7 @@
     var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + " of " + ((F.dex && F.dex.fish.length) || 16);
     // Redraw an open shop or fish book only when something in it changed (so buttons don't flicker)
     var pn = F.H.root.querySelector("#f-panel");
-    if (pn && !pn.hidden) { var pk = [pn.getAttribute("data-show"), F.wallet, atHarbour(), F.gear.bag, F.gear.zone, F.gear.rod, F.gear.boat, Object.keys(F.book).length].join("|"); if (pn._k !== pk) { pn._k = pk; panel(pn.getAttribute("data-show")); } }
+    if (pn && !pn.hidden) { var pk = [pn.getAttribute("data-show"), F.wallet, atHarbour(), F.all, F.gear.bag, F.gear.zone, F.gear.rod, F.gear.boat, Object.keys(F.book).length].join("|"); if (pn._k !== pk) { pn._k = pk; panel(pn.getAttribute("data-show")); } }
   }
   function ripple(px, py, k, c) {
     if (calm || !F) return;
@@ -582,6 +718,19 @@
   function atHarbour() { return F && F.me.x < 230; }
   function shopOpen() { var el = F && F.H.root.querySelector("#f-panel"); return !!el && !el.hidden && el.getAttribute("data-show") === "shop"; }
   function better(u) { var g = F.gear; return u.kind === "bag" ? u.size > g.bag : u.kind === "zone" ? u.zone > g.zone : u.level > g[u.kind]; }
+  // A picture for each shop item: the water and creatures of a place, or a bag, rod or boat (bigger and brighter each level)
+  function shopPic(u) {
+    var lv = u.kind === "bag" ? Math.round(Math.log(u.size / 4000) / Math.log(8)) : u.level || 0, col = ["#a3b1c2", "#4cc9f0", "#c79bff", "#ffd166", "#ff5fd2", "#7ee081"][Math.min(5, lv)];
+    if (u.kind === "zone") {
+      var b = (F.dex && F.dex.bites && F.dex.bites[u.zone]) || {}, ids = Object.keys(b).map(Number).filter(function (id) { return F.dex.fish[id] && F.dex.fish[id][2] < 4; });
+      ids.sort(function (p, q) { return F.dex.fish[q][2] - F.dex.fish[p][2]; });
+      return '<div class="f-ipic" style="background:linear-gradient(' + ZCOL[u.zone].top + "," + ZCOL[u.zone].deep + ')">' + ids.slice(0, 3).map(function (id) { return '<img src="' + fishPic(id) + '" alt="">'; }).join("") + "</div>";
+    }
+    var svg = u.kind === "bag" ? '<path d="M14 18h20l3 22H11z" fill="' + col + '"/><path d="M18 18c0-6 12-6 12 0" fill="none" stroke="' + col + '" stroke-width="3"/><text x="24" y="34" text-anchor="middle" font-size="7" font-weight="800" fill="#1b2a3a">' + fmt(u.size).replace(" ", "") + "</text>" :
+      u.kind === "rod" ? '<path d="M10 40L38 8" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/><path d="M38 8v22" stroke="#fff" stroke-width="1"/><circle cx="16" cy="34" r="4" fill="#1b2a3a"/><circle cx="38" cy="31" r="2.5" fill="#ff6b6b"/>' :
+      '<path d="M6 28h36l-6 10H12z" fill="' + col + '"/><rect x="18" y="18" width="12" height="10" rx="2" fill="#fff"/>' + (lv >= 2 ? '<ellipse cx="24" cy="41" rx="16" ry="2.5" fill="#7ee0ff" opacity=".8"/>' : lv >= 1 ? '<path d="M42 30l5-2v6z" fill="#fff"/>' : '<path d="M30 20l10 6" stroke="#8a5a2b" stroke-width="2"/>');
+    return '<div class="f-ipic f-ipic-' + u.kind + '"><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">' + svg + "</svg></div>";
+  }
   function panel(which) {
     var el = F.H.root.querySelector("#f-panel"), esc = F.H.esc, dex = F.dex || { fish: [], unlocks: [], tiers: [] };
     var keep = el.getAttribute("data-show") === which ? el.scrollTop : 0;
@@ -596,19 +745,26 @@
         '<span class="gm g-small tabnum">' + (got ? "Best " + fmt(F.book[f[0]]) : fmt(f[3]) + " to " + fmt(f[4])) + "</span>" +
         (where ? '<span class="gm g-small">' + esc(where) + "</span>" : "") + "</div>"; }).join("") + "</div>";
     else {
-      var here = atHarbour();
+      // The shop: picture cards in groups. Places to fish show their water and the best creatures found there.
+      var here = atHarbour(), host = !!F.H.hostTop;
+      var groups = [["zone", "Places to fish"], ["bag", "Bags: carry more before you sell"], ["rod", "Rods: rarer fish bite more"], ["boat", "Boats: sail faster"]];
       el.innerHTML = head("Harbour shop") +
-        '<p class="f-wallet"><b class="tabnum">' + fmt(F.wallet) + "</b> to spend" + (F.all ? ' <span class="gm g-small">(Teacher test: you have everything)</span>' : "") + "</p>" +
-        (here ? "" : '<p class="gm g-small">Sail back to the harbour on the left to buy things.</p>') +
-        '<ul class="f-shop">' + dex.unlocks.map(function (u, i) {
-          if (!u.need) return "";
-          var up = better(u), can = up && here && F.wallet >= u.need;
-          var btn = !up ? '<span class="f-own">&#10003; ' + (F.owned.indexOf(i) >= 0 ? "Bought" : "You have this or better") + "</span>" :
-            '<button type="button" class="gbtn g-small" data-buy="' + i + '"' + (can ? "" : " disabled") + ">Buy " + fmt(u.need) + "</button>";
-          var short = up && F.wallet < u.need ? '<span class="gm g-small tabnum">' + fmt(u.need - F.wallet) + " more needed</span>" : "";
-          return '<li class="' + (up ? "" : "f-got") + '"><span><b>' + esc(u.name) + '</b> <span class="gm g-small">' + KIND_SAY[u.kind] + "</span></span>" +
-            '<span class="g-row" style="gap:8px">' + short + btn + "</span></li>"; }).join("") + "</ul>";
+        '<div class="f-shophead"><span class="f-coin" aria-hidden="true"></span><span><b class="tabnum">' + fmt(F.wallet) + "</b> to spend</span>" +
+        (here ? "" : '<span class="pill g-small">Sail back to the harbour to buy</span>') + "</div>" +
+        groups.map(function (g) {
+          var items = dex.unlocks.map(function (u, i) { return { u: u, i: i }; }).filter(function (o) { return o.u.kind === g[0] && o.u.need > 0; });
+          return '<p class="g-lbl f-sgroup">' + g[1] + '</p><div class="f-items">' + items.map(function (o) {
+            var u = o.u, up = better(u), can = up && here && F.wallet >= u.need;
+            var foot = !up ? '<span class="f-own">&#10003; ' + (F.owned.indexOf(o.i) >= 0 ? "Bought" : "You have this") + "</span>" :
+              '<button type="button" class="gbtn g-small" data-buy="' + o.i + '"' + (can ? "" : " disabled") + ">" + (F.wallet >= u.need ? "Buy" : fmt(u.need - F.wallet) + " more") + "</button>";
+            return '<div class="f-item' + (up ? "" : " f-owned") + '">' + shopPic(u) + "<b>" + esc(u.name) + '</b><span class="f-price tabnum">' + fmt(u.need) + "</span>" + foot + "</div>";
+          }).join("") + "</div>";
+        }).join("") +
+        (host ? '<div class="f-teach"><span><b>Teacher test</b><br><span class="gm g-small">Give your own boat everything, to try every part of the sea. Pupils are not affected.</span></span>' +
+          '<button type="button" class="gbtn g-small' + (F.all ? "" : " g-ghost") + '" id="f-testall" aria-pressed="' + F.all + '">' + (F.all ? "On" : "Off") + "</button></div>" : "");
       el.querySelectorAll("[data-buy]").forEach(function (b) { b.onclick = function () { buy(Number(b.getAttribute("data-buy")), b); }; });
+      var ta = el.querySelector("#f-testall");
+      if (ta) ta.onclick = function () { ta.disabled = true; F.H.call("/game/testall", { code: F.H.poll.code, on: !F.all }).then(function (r) { if (!F) return; if (r.ok) F.all = r.on; F.H.refresh(); setTimeout(function () { if (F) panel("shop"); }, 600); }); };
     }
     el.querySelector("[data-close]").onclick = function () { el.hidden = true; var c = F.H.root.querySelector("#f-c"); if (c) c.focus(); };
     el.hidden = false; el.scrollTop = keep;
@@ -631,8 +787,8 @@
     var k = ev.key;
     if (k === "ArrowLeft" || k === "a" || k === "A") { keys.l = true; ev.preventDefault(); }
     else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; ev.preventDefault(); }
-    else if (k === " " || k === "ArrowDown" || k === "s" || k === "S") { ev.preventDefault(); if (!ev.repeat) cast(); }
-    else if ((k === "b" || k === "B") && !ev.repeat) { if (shopOpen()) F.H.root.querySelector("#f-panel").hidden = true; else panel("shop"); }
+    else if (k === " " || k === "ArrowDown" || k === "s" || k === "S" || (k === "Enter" && ev.target && ev.target.id === "f-sellb")) { ev.preventDefault(); if (!ev.repeat) { if (atHarbour() && !shopOpen()) holdStart("sell"); else cast(); } }
+    else if ((k === "b" || k === "B" || (k === "Enter" && ev.target && ev.target.id === "f-shopb")) && !ev.repeat) { ev.preventDefault(); if (shopOpen()) F.H.root.querySelector("#f-panel").hidden = true; else if (atHarbour()) holdStart("shop"); else panel("shop"); }
     else if (k === "+" || k === "=") zoomBy(1.15);
     else if (k === "-" || k === "_") zoomBy(1 / 1.15);
     else if (k === "Escape") { var pn = F.H.root.querySelector("#f-panel"); if (pn) pn.hidden = true; }
@@ -642,6 +798,8 @@
     if (k === "ArrowLeft" || k === "a" || k === "A") keys.l = false;
     if (k === "ArrowRight" || k === "d" || k === "D") keys.r = false;
     if (F && k === " ") ev.preventDefault();
+    if (F && (k === " " || k === "ArrowDown" || k === "s" || k === "S" || k === "Enter")) holdEnd("sell");
+    if (F && (k === "b" || k === "B" || k === "Enter")) holdEnd("shop");
   }, true);
   window.addEventListener("blur", function () { keys.l = keys.r = false; });
   // Zoom in and out of your boat: the mouse wheel over the sea, the + and - keys, or the buttons on the sea
@@ -667,6 +825,8 @@
         '<div class="f-toast" id="f-toast" role="status" hidden></div>' +
         '<div class="f-stage"><canvas id="f-cv" class="c-cv f-cv" role="img" aria-label="The sea. Use the arrow keys or the buttons to sail, and Space or Cast to fish."></canvas>' +
         '<div class="f-zoom"><button type="button" class="gbtn g-ghost g-small" id="f-zin" aria-label="Zoom in">+</button><button type="button" class="gbtn g-ghost g-small" id="f-zout" aria-label="Zoom out">&minus;</button></div>' +
+        '<div class="f-harbour" id="f-harbour" hidden><button type="button" class="f-hold" id="f-sellb">' + ICO.cast + '<b>Hold to sell</b></button>' +
+        '<button type="button" class="f-hold f-hold2" id="f-shopb">' + ICO.lock + "<b>Hold to open shop</b></button></div>" +
         '<div class="gcard f-panel" id="f-panel" hidden></div></div>' +
         '<div class="f-card" id="f-card" role="status" hidden></div>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="f-l" aria-label="Sail left">' + ICO.left + "</button>" +
@@ -674,7 +834,7 @@
         '<button type="button" class="gbtn g-ghost" id="f-r" aria-label="Sail right">' + ICO.right + "</button></div>" +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-book">' + ICO.book + "Fish book <b></b></button>" +
         '<button type="button" class="gbtn g-ghost g-small" id="f-gear">' + ICO.lock + "Shop</button></div>" +
-        '<p class="gm g-small c-help">Arrow keys (or A and D) to sail. Space to cast. Each cast uses energy: more in deeper water. Sail back to the harbour on the left: the fish dealer buys your catch, then spend it in the shop (B) on bigger bags, better rods, faster boats and new places to fish. Scroll or press + and - to zoom.</p></div>' +
+        '<p class="gm g-small c-help">Arrow keys (or A and D) to sail. Space to cast. Each cast uses energy: more in deeper water. Sail back to the harbour on the left and hold Sell (or Space) to sell your catch to the fish dealer, then hold Shop (or B) to spend it on bigger bags, better rods, faster boats and new places to fish. Scroll or press + and - to zoom.</p></div>' +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
@@ -692,6 +852,12 @@
       var toggle = function (which) { var pn = H.root.querySelector("#f-panel"); if (!pn.hidden && pn.getAttribute("data-show") === which) pn.hidden = true; else panel(which); };
       H.root.querySelector("#f-book").onclick = function () { toggle("book"); };
       H.root.querySelector("#f-gear").onclick = function () { toggle("shop"); };
+      [["#f-sellb", "sell"], ["#f-shopb", "shop"]].forEach(function (hb) {
+        var b = H.root.querySelector(hb[0]);
+        b.addEventListener("pointerdown", function (e) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} holdStart(hb[1]); });
+        ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { b.addEventListener(n, function () { holdEnd(hb[1]); }); });
+        b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
       var cvz = H.root.querySelector("#f-cv");
       cvz.addEventListener("wheel", function (ev) { ev.preventDefault(); zoomBy(ev.deltaY < 0 ? 1.1 : 1 / 1.1); }, { passive: false });
       H.root.querySelector("#f-zin").onclick = function () { zoomBy(1.2); };
@@ -796,9 +962,9 @@
   var hostKey = "", clock = null;
   // The sea is drawn once; boats are added, moved (they glide, see .f-who in game.css) or removed in place
   function seaHTML() {
-    var bands = [0, 1, 2].map(function (z) {
-      var a = (z === 0 ? DOCK : ZX[z]) / WW * 100, b = (z === 2 ? WW : ZX[z + 1]) / WW * 100;
-      return '<div class="f-zone" style="left:' + a + "%;width:" + (b - a) + "%;background:linear-gradient(" + ZCOL[z].top + "," + ZCOL[z].deep + ')"><span>' + ["Coral reef", "Open sea", "Deep trench"][z] + "</span></div>"; }).join("");
+    var bands = ZX.map(function (zx, z) {
+      var a = (z === 0 ? DOCK : ZX[z]) / WW * 100, b = zE(z) / WW * 100;
+      return '<div class="f-zone" style="left:' + a + "%;width:" + (b - a) + "%;background:linear-gradient(" + ZCOL[z].top + "," + ZCOL[z].deep + ')"><span>' + ZNAMES[z] + "</span></div>"; }).join("");
     return '<div class="f-sea f-wide"><div class="f-dock"><span>Dock</span></div>' + bands + "</div>";
   }
   function updateSea(sea, s, H) {
