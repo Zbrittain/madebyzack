@@ -187,7 +187,10 @@
       "ctrl",
       "c"
      ],
-     "stuck": []
+     "stuck": [],
+     "screen": "notepad-sel:",
+     "verb": "Picked text",
+     "cap": "Pick text by dragging the mouse over it."
     },
     {
      "h": "Paste",
@@ -229,7 +232,9 @@
       "ctrl",
       "a"
      ],
-     "stuck": []
+     "stuck": [],
+     "screen": "notepad-sel:",
+     "verb": "Everything picked"
     },
     {
      "h": "Find a word",
@@ -309,7 +314,9 @@
       "left",
       "right"
      ],
-     "stuck": []
+     "stuck": [],
+     "screen": "notepad-sel:",
+     "verb": "Picked with Shift"
     },
     {
      "h": "Delete a whole word",

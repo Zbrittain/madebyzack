@@ -7,6 +7,7 @@ content lives in content/pages/<topic>/<concept>.html (optional).
 import hashlib, html, json, os, re, shutil
 from icons import ICONS, badge, svg
 from icons import ICONS as ICON_SET
+from ks3_screens import screen as k3_screen
 from tracer import trace_code
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1754,30 +1755,41 @@ def k3_keyboard(ids, cap=""):
     cap = f'<figcaption>{e(cap)}</figcaption>' if cap else ""
     return f'<figure class="k3-kb" aria-hidden="true"><div class="k3-kbd">{"".join(rows)}</div>{cap}</figure>'
 
+def k3_pop(ic, label, inner, cls="k3-showp"):
+    """A button that opens its help on top of the page (a pop-up), so the step it sits in never changes size."""
+    return (f'<div class="{cls}"><button type="button" class="btn ghost k3-popbtn" aria-haspopup="dialog">{svg(ic)}<span>{e(label)}</span></button>'
+            f'<div class="k3-pop" hidden><div class="k3-popin" role="dialog" aria-label="{e(label)}"><p class="k3-poph">{svg(ic)}<b>{e(label)}</b>'
+            f'<button type="button" class="btn k3-popx">Close</button></p>{inner}</div></div></div>')
+
 def k3_step(slug, n, i, s, total, lesson):
     say = " ".join(x for x in (s["h"] + ".", s["do"], s.get("t", "")) if x)
     parts = [f'<div class="k3-top"><p class="k3-of">Step {i} of {total}</p><button type="button" class="k3-say" data-k3say="{e(say)}" hidden>{svg("sound")}<span>Read to me</span></button></div>'
              f'<h2>{e(s["h"])}</h2><p class="k3-do">{e(s["do"])}</p>']
+    if s.get("screen"):   # a picture of the real screen with a ring round where to click (Zack, 2026-12-09)
+        parts.append(k3_screen(s["screen"], s.get("verb", "Click here"), s.get("cap", "")))
     if s.get("keys"):
         parts.append('<p class="k3-keys">' + '<span class="k3-then">then</span>'.join(f"<kbd>{e(k)}</kbd>" for k in s["keys"]) + "</p>")
-    if s.get("kb") or s.get("mouse"):   # pictures sit behind one "Show me" button (Zack, 2026-12-08: not in your face)
+    if s.get("kb") and slug == "keyboard":   # on the keyboard cards the keyboard IS the picture, so it shows straight away
+        parts.append(k3_keyboard(s["kb"], s.get("kbcap", "")))
+        if s.get("mouse"):
+            parts.append(k3_pop("target", "Show me the mouse", k3_mouse(s["mouse"])))
+    elif s.get("kb") or s.get("mouse"):   # pictures open on top of the page, so the step never changes size
         pic = (k3_keyboard(s["kb"], s.get("kbcap", "")) if s.get("kb") else "") + (k3_mouse(s["mouse"]) if s.get("mouse") else "")
         what = "the keys" if s.get("kb") and not s.get("mouse") else ("the mouse" if not s.get("kb") else "the keys and mouse")
-        parts.append(f'<details class="k3-show"><summary>{svg("keyboard" if s.get("kb") else "target")}<span>Show me {what}</span></summary>{pic}</details>')
+        parts.append(k3_pop("keyboard" if s.get("kb") else "target", f"Show me {what}", pic))
     if s.get("blocks"):
         parts.append(k3_blocks(s["blocks"]))
     if s.get("code"):
         inp = f' data-inputs="{e(s["inputs"])}"' if s.get("inputs") else ""
         static = "" if slug == "python" else " data-static"
         parts.append(f'<p class="k3-lk">Type this</p><pre class="code-ex"{inp}{static}>{e(s["code"])}</pre>')
-    if s.get("look") in LOOKS:
+    if s.get("look") in LOOKS and not s.get("screen"):
         parts.append(f'<figure class="k3-fig"><p class="k3-lk">{"Look at this" if s["look"] == "tag" else "It should look a bit like this"}</p>{LOOKS[s["look"]]}</figure>')
     if s.get("t"):
         parts.append(f'<p class="k3-t">{e(s["t"])}</p>')
     stuck = s.get("stuck") or []
     sq = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in stuck)
-    parts.append(f'''<div class="k3-stuck"><button type="button" class="btn ghost k3-stuckbtn" aria-expanded="false">{svg("bulb")}<span>Stuck?</span></button>
-<div class="k3-stuckbox" hidden><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div></div>''')
+    parts.append(k3_pop("bulb", "Stuck?", f'<div class="k3-stuckbox"><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div>', "k3-stuck"))
     return f'<section class="k3-step" id="step-{i}" data-step="{i}"><span class="k3-bign" aria-hidden="true">{i}</span><div class="k3-sb">{"".join(parts)}</div></section>'
 
 # The block kinds used on KS3 and KS4 topic pages, in this order, each with its own colour (CSS --b-<kind>) and icon.
