@@ -32,6 +32,8 @@ export function memoryReports() {
 export async function reportRoute({ path, body, user, store }) {
   if (!user) throw new ReportProblem(401, "signed_out");
   if (user.role !== "teacher") throw new ReportProblem(403, "not_teacher");
+  // any teacher can send a report; only admins (Zack) can see and sort the list (admin area, 2026-12-09)
+  if (path !== "/reports/add" && !(user.admin || user.owner)) throw new ReportProblem(403, "not_admin");
   if (path === "/reports/add") {
     const kind = String(body.kind || "");
     const text = clip(body.text, 3000);

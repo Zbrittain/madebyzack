@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const api = await import("./index.mjs");
 const { memoryReports } = await import("./reports.mjs");
 const keys = api.deriveKeys("test-secret");
-const users = new Map([["T", { uid: "T", nick: "Logic Owl 11", role: "teacher" }], ["S", { uid: "S", nick: "Pixel Fox 2" }]]);
+const users = new Map([["T", { uid: "T", nick: "Logic Owl 11", role: "teacher", admin: true }], ["T2", { uid: "T2", nick: "Byte Bee 3", role: "teacher" }], ["S", { uid: "S", nick: "Pixel Fox 2" }]]);
 const handler = api.makeHandler({
   keys: async () => keys, fetchJson: async () => ({ keys: [] }),
   db: { get: async (u) => users.get(u) && { ...users.get(u) }, put: async (i) => users.set(i.uid, i), remove: async (u) => users.delete(u) },
@@ -24,6 +24,9 @@ assert.equal(r.report.by, "Logic Owl 11");
 await new Promise((ok) => setTimeout(ok, 3));
 r = await call("T", "/reports/add", { kind: "idea", text: "Add a RAM game", page: "javascript:alert(1)" });
 assert.equal(r.report.page, "/");
+r = await call("T2", "/reports/list"); assert.equal(r.status, 403);
+r = await call("T2", "/reports/add", { kind: "bug", text: "y" }); assert.equal(r.added, true);
+await call("T", "/reports/delete", { id: r.report.id });
 r = await call("T", "/reports/list"); assert.equal(r.reports.length, 2); assert.equal(r.reports[0].kind, "idea");
 r = await call("T", "/reports/done", { id: first, done: true }); assert.equal(r.status, 200);
 r = await call("T", "/reports/list"); assert.equal(r.reports[1].id, first); assert.equal(r.reports[1].done, 1);

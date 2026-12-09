@@ -17,7 +17,7 @@
 //   POST   /pin       {badge}  the badge shown next to your nickname       -> {user}
 //   POST   /gifts/open         open gifts from a teacher                   -> {user, opened, badges}
 //   POST   /gift      {nick, badge}  teachers only: give a badge          -> {given}
-//   POST   /coins/summary            teachers only: the Brittcoin log added up -> {summary} (rewards.mjs coinSummary)
+//   POST   /coins/summary            admins only: the Brittcoin log added up -> {summary} (rewards.mjs coinSummary)
 //
 // Teachers use the teacher sign-in (/account/?teacher), which sends
 // {teacher: true} and asks Google for the email address too. The email is
@@ -138,8 +138,8 @@ export function isTeacherEmail(email) {
 }
 // Admins (Zack 2026-12-09): ADMIN_EMAILS, comma separated, set by Zack in GitHub. If it is empty,
 // the admin is OWNER_EMAIL, else the first email in TEACHER_EMAILS (the site owner, Zack).
-// Admins get everything teachers get, plus admin-only bits. For now that is only the private
-// timetable (/my-day/, Zack: "only add the timetable role to the admin for now").
+// Admins get everything teachers get, plus the Admin area on /account/: timetable (/my-day/),
+// Reports list (/reports/), Fast Four, Brittcoin log (/coins/) (Zack 2026-12-09). Any teacher can still send a report.
 const emailList = (v) => String(v || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
 export function isAdminEmail(email) {
   let list = emailList(process.env.ADMIN_EMAILS);
@@ -313,7 +313,7 @@ export function makeHandler(deps) {
       if (path === "/coins/summary" && method === "POST") {   // the Brittcoin log over every student (docs/brittcoins.md)
         const item = await deps.db.get(readSession(keys, auth));
         if (!item) throw new Problem(401, "signed_out");
-        if (item.role !== "teacher") throw new Problem(403, "not_teacher");
+        if (!isAdmin(item)) throw new Problem(403, "not_admin");   // admin area only (Zack 2026-12-09)
         return reply(200, { summary: R.coinSummary(deps.db.all ? await deps.db.all() : []), catalog: R.CAT.xp });
       }
       if (path === "/code" && (method === "GET" || method === "POST")) {   // the code editor's saved work (/code/): one Python, one HTML, one CSS
@@ -384,7 +384,7 @@ export function makeHandler(deps) {
       if (path === "/reports/sheetlink" && method === "POST" && deps.reports) {   // the feed link, for a signed-in teacher only
         const user = await deps.db.get(readSession(keys, auth));
         if (!user) throw new Problem(401, "signed_out");
-        if (user.role !== "teacher") throw new Problem(403, "not_teacher");
+        if (!isAdmin(user)) throw new Problem(403, "not_admin");
         const base = "https://" + (event.requestContext?.domainName || event.headers?.host || "");
         return reply(200, { link: base + "/reports/sheet?k=" + sheetKey(keys.session) });
       }

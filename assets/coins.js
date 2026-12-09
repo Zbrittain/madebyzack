@@ -6,8 +6,8 @@
   if (!box) return;
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   var u = load("mbz-user");
-  if (!u || u.role !== "teacher" || !load("mbz-session") || !window.mbzReports) {
-    box.innerHTML = '<p class="cl-empty">This page is for teachers. <a href="/account/?teacher">Sign in as a teacher</a> to see the Brittcoin log.</p>';
+  if (!u || u.role !== "teacher" || !(u.admin || u.owner) || !load("mbz-session") || !window.mbzReports) {
+    box.innerHTML = '<p class="cl-empty">This page is for the site admin. <a href="/account/?teacher">Sign in</a> to see the Brittcoin log.</p>';
     return;
   }
   var GAMES = { bughunt: "Bug Hunt", bounty: "Bug Hunt (own pace)", draw: "Pixel Pictures", tycoon: "Server Tycoon", climb: "Cloud Climb",

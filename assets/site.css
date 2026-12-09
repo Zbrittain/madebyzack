@@ -2631,7 +2631,7 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .md-mopen svg,.md-mset-up svg{width:28px;height:28px}
 .md-mset-up{flex-direction:row;display:inline-flex;margin:0 0 16px}
 @media (max-width:900px){.md-mini{grid-template-columns:1fr 1fr}.md-mrest{grid-column:1/-1}.md-mopen{grid-column:1/-1;flex-direction:row}}
-.is-owner .tc-in>.tc-hero{display:none}   /* the timetable card is the top of Teach for Zack */
+
 
 /* My timetable: day picker, supply cover, month calendar, half-screen fit (Zack, 2026-12-09) */
 .md-dnav{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:5px}
@@ -2943,3 +2943,20 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .md-linkbtn{font:inherit;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
 .tc-btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
 @media (max-width:1150px){.md-pop{grid-template-columns:1fr 1fr}.md-pop>b,.md-pop .md-btns{grid-column:1/-1}.md-selroom{margin-left:0}}
+/* ===== Teach top row + Admin area (2026-12-09, Zack: big coloured doors were a waste of space).
+   One slim row: title left, small pill buttons right. Admin area on /account/ (admins only, html.is-owner). ===== */
+.tc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:4px 0 18px}
+.tc-top h1{display:flex;align-items:center;gap:10px;margin:0;font-size:1.6rem}
+.tc-top h1 svg{width:28px;height:28px;color:var(--gold)}
+.tc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.tc-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:600;font-size:.98rem}
+.tc-pill:hover{border-color:var(--accent);color:var(--accent)}
+.tc-pill svg{width:18px;height:18px;flex:none}
+.acc-admin{margin:16px 0 0;padding:18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--gold-line)}
+.acc-admin h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1.25rem;color:var(--gold)}
+.acc-admin h2 svg{width:20px;height:20px}
+.acc-admin>p{margin:2px 0 12px;color:var(--muted)}
+.acc-admin .md-in{display:block;margin:0 0 12px}
+.acc-admin .tc-pills{justify-content:flex-start}
+.is-teacher:not(.is-owner) .ad-in{display:none!important}.is-teacher:not(.is-owner) .ad-out{display:block!important}
+.acc-admin .tc-pills{display:grid;grid-template-columns:repeat(2,1fr)}.acc-admin .tc-pill{justify-content:center}
