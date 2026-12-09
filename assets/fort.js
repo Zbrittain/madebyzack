@@ -201,7 +201,7 @@
       H.draw('<div class="spread"><span class="g-row"><span class="f-title">' + H.face(me) + "Fort Fight</span>" + (me.team != null ? '<span class="pill f-team f-t' + me.team + '">' + teamName(s, me.team) + "</span>" : "") + "</span>" +
         '<span class="g-row"><span id="frun"></span><span class="pill tabnum f-pts" id="fpts"></span><span id="fen"></span><span class="pill tabnum" id="fleft"></span></span></div>' +
         '<div id="fwx"></div>' +
-        '<div class="f-grid"><div class="f-left"><div class="gcard"><p class="g-big">' + H.esc(s.q.q) + "</p>" +
+        '<div class="f-grid"><div class="f-left"><div class="gcard"><p class="g-big g-qt">' + H.esc(s.q.q) + "</p>" +
         '<div style="margin-top:8px"><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div></div>" +
         H.answersHTML(s.q, { buttons: true }) + '<div id="ffb"></div>' +
         '<div id="fshop"></div><p class="gm g-small">Press 1 to 4 to answer. Wrong answers lose nothing. 3 right in a row makes a giant ' + L.ball + ".</p></div>" +

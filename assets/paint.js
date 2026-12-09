@@ -573,7 +573,7 @@
     if (busy || s.n === shownN) return;
     shownN = s.n;
     var box = H.root.querySelector("#c-q");
-    box.innerHTML = '<p class="g-lbl">Answer to earn energy</p><p class="g-big c-qtext">' + H.esc(s.q.q) + "</p>" +
+    box.innerHTML = '<p class="g-lbl">Answer to earn energy</p><p class="g-big c-qtext g-qt">' + H.esc(s.q.q) + "</p>" +
       '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
       H.answersHTML(s.q, { buttons: true }) + '<div id="cfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Each right answer gives you ' +
       s.settings.energy + " energy.</p>";

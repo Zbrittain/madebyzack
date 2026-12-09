@@ -57,7 +57,7 @@
     H.draw('<div class="spread"><span class="t-bytes tabnum" aria-live="polite">' + H.face(me) + fmt(me.bytes) + " bytes</span>" +
       '<span class="pill tabnum">' + me.right + " right · " + fmt(me.perRight) + " per answer</span>" +
       '<span class="pill tabnum" id="tleft"></span></div>' +
-      '<div class="t-grid"><div class="t-q"><p class="g-big">' + H.esc(s.q.q) + "</p>" +
+      '<div class="t-grid"><div class="t-q"><p class="g-big g-qt">' + H.esc(s.q.q) + "</p>" +
       '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
       H.answersHTML(s.q, { buttons: true }) + '<div id="tfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Three right in a row earns double.</p></div>' +
       '<div class="t-shop">' + rackHTML(me, was && was.racks != null && Math.min(6, 1 + me.lv[0] + me.lv[1] + me.lv[2]) > was.racks) + '<p class="g-lbl">Upgrades</p>' + shopHTML(s, H) + "</div></div>");

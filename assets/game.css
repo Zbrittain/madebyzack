@@ -965,3 +965,22 @@ html.g-focus .game:not(:fullscreen) .g-crewgrid{max-height:max(200px,calc(100dvh
 .g-dpi{width:56px;height:56px;border-radius:18px;background:var(--accent-soft,#ece3f8);color:var(--accent,#6a3fb0);display:flex;align-items:center;justify-content:center;flex:none}
 .g-dpi svg{width:30px;height:30px}
 .game .g-dotpath{width:min(100%,460px);box-sizing:border-box}
+
+/* Stop looking up answers (pupils' screens only, game.js guard, Zack 2026-12-09) */
+.game.g-nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.game.g-qguard .g-qt,.game.g-qguard .ans{transition:filter .2s ease,opacity .2s ease}
+.game.g-qguard.g-qout .g-qt,.game.g-qguard.g-qout .ans{filter:blur(12px);opacity:.6}
+.game.g-qhide.g-qout .g-qt{filter:none;opacity:1;color:transparent;position:relative;min-height:3.2em;
+  border:2px dashed var(--g-line);border-radius:14px}
+.game.g-qhide.g-qout .g-qt::after{content:"Point your mouse here to see the question";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--g-muted);font-size:1.05rem;font-weight:600}
+.game.g-qhide.g-qout .ans{filter:blur(18px);opacity:.15}
+.game.g-locked .ans{opacity:.4;pointer-events:none}
+.g-wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(420px,calc(100vw - 32px));
+  background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-align:center;
+  box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.g-wait[hidden]{display:none}
+.g-wait p{margin:0 0 10px}
+.g-wait .g-wait-t{font-weight:700;font-size:1.15rem;color:var(--accent)}
+.g-wait .g-wait-n{font-size:2rem;font-weight:700;margin:4px 0 12px}
+@media (prefers-reduced-motion:reduce){.game.g-qguard .g-qt,.game.g-qguard .ans{transition:none}}

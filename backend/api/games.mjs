@@ -102,6 +102,15 @@ function cleanSettings(s) {
            theme: calm ? "calm" : "circuit", title: str(s.title, 80) };
 }
 
+// Stop pupils looking up answers (Zack, 2026-12-09), set by the teacher for every quiz game and used on pupils' screens
+// (game.js guard): pen = seconds a pupil can't answer after leaving the game or right-clicking (0 to 60), blur = the
+// question blurs when the mouse leaves it, hover = the question only shows while the mouse is on it, copy = no selecting.
+export function cleanGuard(g) {
+  g = g || {};
+  const pen = Math.round(Number(g.pen));
+  return { pen: pen >= 0 && pen <= 60 ? pen : 5, blur: g.blur !== false, hover: !!g.hover, copy: g.copy !== false };
+}
+
 // ---- scoring (worked out from the answers each time, so nothing drifts) -----
 // Students at their own pace: answers are kept in the order given, each as question*4 + choice.
 // Each player starts at a different place in the question list and works through it in order.
@@ -180,6 +189,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
       const item = { pk: "g#" + c, sk: "meta", host: uid, mode: paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
+      if (!draw && !geo) item.guard = cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
       if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
       if (draw) item.words = words;
       if (geo) item.places = places;
@@ -274,7 +284,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   // Game over: Brittcoins for signed-in players, by finishing place (see prize below and docs/brittcoins.md)
   if (path === "/game/state" && out && out.phase === "done" && !isHost) out.prize = await prize({ out, meta, code, pid, uid, keys, users, games });
   // Every state says whether this browser is the host, so a host page can drop a saved game that isn't its own
-  if (path === "/game/state" && out) { out.amHost = isHost; out.typed = !!meta.typed; }
+  if (path === "/game/state" && out) { out.amHost = isHost; out.typed = !!meta.typed; if (meta.guard && !isHost) out.guard = meta.guard; }
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
   if (path === "/game/state" && out && out.phase === "lobby") {
     const taken = await games.claims(code);

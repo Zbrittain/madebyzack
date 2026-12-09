@@ -46,6 +46,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - 2026-12-06: mist switched OFF site-wide (Zack): MIST_ON = false in assets/site.js. It was blurring the Pin Point host screen when going full screen. Set true to bring it back.
 - 2026-12-07: mist back ON for pupils playing Pin Point only (on() in site.js: /play/ student screen with data-g="geo"). Host screen and all other pages stay off.
 - 2026-12-07: Pin Point pupils' mist is stricter (geo() in site.js): Street View and the map are fully hidden (html.pp-hidden), not just blurred; it also hides when the mouse leaves #game (comes back when the mouse returns, checked by position because misted elements ignore the mouse), on keydown of Ctrl, Alt, Windows/Cmd or Print Screen (the start of every screenshot shortcut), and on print. In full screen the card goes inside the game so Carry on still shows. A browser can't stop the screenshot itself or a phone photo.
+- 2026-12-09: quiz games (not Pixel Pictures or Pin Point) have host switches under "Stop looking up answers" (game.js guardOpt / guard in student(), games.mjs cleanGuard, meta.guard, sent to pupils only): wait time 0/3/5/10s or typed (0-60) after leaving the page or right-clicking (answers locked, calm countdown card, survives reload), blur question when the mouse leaves it (default on), only show the question while the mouse is on it, no selecting/copying (default on). Question text has class g-qt; zone = .g-qt + .ans. Separate from the site.js mist.
 
 ## Character creator
 
