@@ -105,6 +105,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 ## Data Fishing
 
 - PR #113 (live 2026-12-02): mode "fish", backend/api/fish.mjs (server rolls catches), assets/fish.js, test-fish.mjs. Right answers give energy; deeper casts cost more. Fish worth KB up to a rare PB orca; overlapping size ranges per species; zones reef/open sea/deep trench; bag, dock, Fish book, unlocks. 1 GB = 1000 MB. No login needed.
+- 2026-12-09 (Zack: "menu is consistent across all games"): brought in line with Cloud Climb / Paint Rush. Pupil top row has the Full screen button (#c-fs). Teacher board built once and updated in place (no flicker; boats glide, kept by data-pid), with an "Every player" list (sold, catches, right, energy; server sends energy to the host only). When changing one game's menus/bars, match the others.
 
 ## Design looks
 
