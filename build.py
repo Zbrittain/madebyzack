@@ -1460,7 +1460,7 @@ def build_fast_four():
     code = open(os.path.join(ROOT, "content", "fast-four.gs"), encoding="utf-8").read()
     # the topic list goes into the copied code, so the sheet's dropdowns work even if the school blocks the site
     import base64
-    btns = {n: base64.b64encode(open(os.path.join(ROOT, "assets", "images", n + ".png"), "rb").read()).decode() for n in ["ff-get", "ff-make"]}
+    btns = {n: base64.b64encode(open(os.path.join(ROOT, "assets", "images", n + ".png"), "rb").read()).decode() for n in ["ff-get", "ff-make", "ff-set"]}
     code = code.replace("var BUTTONS_ = null;", "var BUTTONS_ = " + json.dumps(btns) + ";", 1)
     code = code.replace("var TOPIC_LIST_ = null;", "var TOPIC_LIST_ = " + json.dumps(names, ensure_ascii=False) + ";", 1)
     cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,

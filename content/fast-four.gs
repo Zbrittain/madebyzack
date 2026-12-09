@@ -6,6 +6,7 @@
  * adds the topic lists, the Get 4 questions and Make quiz buttons, and a "How to use" tab.
  * Questions come from MadeByZack.co.uk. You can also type or paste your own (see the How to use tab).
  * Every quiz is saved in a "Fast Four quizzes" folder in your Google Drive.
+ * Make a set: up to 12 Fast Fours on one topic at once, no question repeated, in their own folder.
  */
 
 var SITE_ = 'https://madebyzack.co.uk';
@@ -13,7 +14,7 @@ var MAIN_ = 'Fast Four', HELP_ = 'How to use', TOPICS_ = 'Topics', USED_ = 'Used
 // The website fills this in when you press Copy the code (null here = fetch it from the website)
 var TOPIC_LIST_ = null;
 var BUTTONS_ = null;   // the button pictures (the website fills these in too)
-var TITLE_ROW_ = 6, HEAD_ROW_ = 7, FIRST_ = 8, LAST_ = 30;   // the quiz table: title, headings, questions
+var TITLE_ROW_ = 7, HEAD_ROW_ = 8, FIRST_ = 9, LAST_ = 31, MAXSET_ = 12;   // the quiz table: title, headings, questions
 var HEADS_ = ['Question', 'Right answer', 'Wrong answer', 'Wrong answer', 'Wrong answer', 'Why (pupils see this after)'];
 var PURPLE_ = '#6d3bc7', SOFT_ = '#f1ecfb', GREEN_ = '#e3f4ea', RED_ = '#fbeaea', GOLD_ = '#fdf3d7';
 
@@ -64,18 +65,26 @@ function setUp() {
 
   // buttons (pictures with a script attached)
   // buttons: pictures with a script attached. Built into this code, so they never depend on the website.
-  [['ff-get', 4, 'getQuestions'], ['ff-make', 6, 'makeQuiz']].forEach(function (b) {
+  [['ff-get', 4, 4, 'getQuestions'], ['ff-make', 6, 4, 'makeQuiz'], ['ff-set', 4, 6, 'makeSet']].forEach(function (b) {
     var srcs = [SITE_ + '/assets/images/', 'https://raw.githubusercontent.com/Zbrittain/madebyzack/main/assets/images/'];
     if (BUTTONS_ && BUTTONS_[b[0]]) srcs.unshift(Utilities.newBlob(Utilities.base64Decode(BUTTONS_[b[0]]), 'image/png', b[0] + '.png'));
     for (var i = 0; i < srcs.length; i++) {
       try {
         var src = typeof srcs[i] === 'string' ? srcs[i] + b[0] + '.png' : srcs[i];
-        sh.insertImage(src, b[1], 4, 6, 8).setWidth(230).setHeight(46).assignScript(b[2]);
+        sh.insertImage(src, b[1], b[2], 6, 8).setWidth(230).setHeight(46).assignScript(b[3]);
         return;
       } catch (e) { console.log('Button not added (' + i + '): ' + e); }
     }
   });
   sh.getRange('D5:F5').merge().setValue('Buttons not working? Use the Fast Four menu at the top.').setFontSize(9).setFontColor('#888888').setHorizontalAlignment('center');
+
+  // make a set: how many Fast Fours (1 to 12) on the chosen topic, each with 4 different questions
+  sh.getRange('A6').setValue('Or make a set: how many Fast Fours?').setFontWeight('bold').setHorizontalAlignment('right');
+  sh.getRange('B6:C6').merge().setValue('4').setBackground('#fff2df').setFontWeight('bold').setHorizontalAlignment('center')
+    .setBorder(true, true, true, true, null, null, '#e3b26b', SpreadsheetApp.BorderStyle.SOLID)
+    .setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'], true).setAllowInvalid(false).build());
+  sh.getRange('F6').setValue('Up to 12, all different questions, saved in their own folder.').setFontSize(9).setFontColor('#888888');
+  sh.setRowHeight(6, 50);
 
   // quiz table
   sh.getRange(TITLE_ROW_, 1, LAST_ - TITLE_ROW_ + 1, 6).setNumberFormat('@');   // keep 00001101 as typed
@@ -85,6 +94,8 @@ function setUp() {
   sh.getRange('H4:I4').merge().setValue('Last quiz made').setBackground(PURPLE_).setFontColor('#ffffff').setFontWeight('bold');
   sh.getRange('H5:H9').setValues([['Title'], ['Pupil link'], ['Edit link'], ['Folder'], ['Made']]).setFontWeight('bold').setFontColor('#4a3d66');
   sh.getRange('H5:I9').setBackground(SOFT_).setBorder(true, true, true, true, true, true, '#d8cdf0', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange('H11:I11').merge().setValue('Last set made').setBackground('#c47814').setFontColor('#ffffff').setFontWeight('bold');
+  sh.getRange('H12:I' + (13 + MAXSET_)).setBackground('#fff8ee').setBorder(true, true, true, true, true, true, '#efd3a8', SpreadsheetApp.BorderStyle.SOLID);
 
   if (keep.qs.length) writeQuiz_(sh, keep.title, keep.qs.map(function (x) { return [x.q, x.right].concat(x.wrong, [x.why]); }));
   else sh.getRange(TITLE_ROW_, 1).setValue('Pick a topic, then press Get 4 questions');
@@ -159,6 +170,10 @@ function helpSheet_(ss) {
     ['2', "Press Get 4 questions. Don't like them? Press it again, or type over any question or answer."],
     ['3', 'Press Make quiz. A box shows the pupil link, with buttons to open the quiz or show it in your Drive folder.'],
     ['4', 'Share the pupil link (Google Classroom, a QR code, or on the board). Pupils see their score, the right answers and a short "why" when they submit.'],
+    ['', 'Make a set (several Fast Fours at once)'],
+    ['1', 'Pick the topic, then choose how many Fast Fours (1 to 12) in the orange box.'],
+    ['2', 'Press Make a set. Each quiz has 4 different questions: no question appears twice in the set.'],
+    ['3', 'They are saved in their own folder inside "Fast Four quizzes", named after the topic and date, with the quizzes numbered 01, 02, 03 in order. The links are listed on the right under "Last set made".'],
     ['', 'Good to know'],
     ['•', 'Green column = the right answer. Red columns = wrong answers. The order is shuffled in the quiz.'],
     ['•', 'Type your own questions in the table if you like: question, right answer, up to 3 wrong answers, and why. Use as many rows as you need.'],
@@ -166,7 +181,7 @@ function helpSheet_(ss) {
     ['•', 'Questions already used in a quiz are not picked again until most of that topic has been used.'],
     ['•', "Pupils' school email addresses are recorded, so you can see who answered (Responses tab in the form)."],
     ['•', 'Buttons not working (for example on a tablet)? Use the Fast Four menu at the top of the sheet instead.'],
-    ['•', 'No questions from the website? Go to MadeByZack.co.uk/teach/fast-four/, press Copy for Google Sheets, click the purple title cell (A6) on the Fast Four tab and press Ctrl + V.'],
+    ['•', 'No questions from the website? Go to MadeByZack.co.uk/teach/fast-four/, press Copy for Google Sheets, click the purple title cell (A7) on the Fast Four tab and press Ctrl + V.'],
     ['', 'For other teachers'],
     ['•', 'Easiest: open this sheet, then File > Make a copy. The copy has everything, including the buttons. The first time you press a button, Google asks for permission (see below).'],
     ['•', 'Or start fresh: make a blank Google Sheet, Extensions > Apps Script, paste the code from MadeByZack.co.uk/teach/fast-four/ (Copy the code), Save, then Run.'],
@@ -191,6 +206,7 @@ function onOpen() {
     SpreadsheetApp.getUi().createMenu('Fast Four')
       .addItem('Get 4 questions', 'getQuestions')
       .addItem('Make quiz', 'makeQuiz')
+      .addItem('Make a set (1 to 12 quizzes)', 'makeSet')
       .addSeparator()
       .addItem('Clear the questions', 'clearSheet')
       .addItem('Set up again', 'setUp')
@@ -207,21 +223,31 @@ function main_() {
 }
 
 // ---------- Get 4 questions from MadeByZack ----------
-function getQuestions() {
-  askPermission_();
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = main_(), tp = ss.getSheetByName(TOPICS_);
-  if (!tp) { say_('Fast Four is not set up yet. Use Fast Four > Set up again.'); return; }
+// The chosen topics: {names, codes}, or null (after saying what is wrong)
+function chosen_(ss, sh) {
+  var tp = ss.getSheetByName(TOPICS_);
+  if (!tp) { say_('Fast Four is not set up yet. Use Fast Four > Set up again.'); return null; }
   var names = [sh.getRange('B4').getDisplayValue(), sh.getRange('B5').getDisplayValue()].filter(String);
-  if (!names.length) { say_("Pick last lesson's topic in the yellow box first."); return; }
+  if (!names.length) { say_("Pick last lesson's topic in the yellow box first."); return null; }
   var map = {};
   tp.getRange(1, 1, tp.getLastRow(), 2).getDisplayValues().forEach(function (r) { map[r[1]] = r[0]; });
-  var codes = names.map(function (n) { return map[n]; }).filter(Boolean);
-  var bank;
-  try { bank = bank_(); }
+  return { names: names, codes: names.map(function (n) { return map[n]; }).filter(Boolean) };
+}
+
+function getBank_() {
+  try { return bank_(); }
   catch (e) {
-    say_("Couldn't get questions from MadeByZack.co.uk (your school may block it).\n\nInstead: on MadeByZack.co.uk/teach/fast-four/ pick the topic, press Copy for Google Sheets, click the purple title cell (A6) here and press Ctrl + V. Then Make quiz.\n\nDetails: " + e.message);
-    return;
+    say_("Couldn't get questions from MadeByZack.co.uk (your school may block it).\n\nInstead: on MadeByZack.co.uk/teach/fast-four/ pick the topic, press Copy for Google Sheets, click the purple title cell (A7) here and press Ctrl + V. Then Make quiz.\n\nDetails: " + e.message);
+    return null;
   }
+}
+
+function getQuestions() {
+  askPermission_();
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = main_();
+  var ch = chosen_(ss, sh); if (!ch) return;
+  var names = ch.names, codes = ch.codes;
+  var bank = getBank_(); if (!bank) return;
   var used = usedList_(ss), pools = codes.map(function (c) {
     var all = shuffle_((bank[c] || []).slice());
     var fresh = all.filter(function (q) { return used.indexOf(q[0]) < 0; });
@@ -287,6 +313,95 @@ function folder_() {
   return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_);
 }
 
+// Makes one quiz form from questions [{q, right, opts, why}] and saves it in the folder (default: Fast Four quizzes)
+function buildForm_(name, qs, folder) {
+  var form = FormApp.create(name);
+  form.setIsQuiz(true)
+    .setDescription(qs.length + ' quick questions on last lesson. Do your best, then press Submit and View score.')
+    .setProgressBar(false)
+    .setConfirmationMessage('Done! Press View score to see how you did.');
+  try { form.setShuffleQuestions(true); } catch (e) {}
+  // Record who answered (school accounts). Older and newer Google versions use different settings.
+  try { form.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED); }
+  catch (e) { try { form.setCollectEmail(true); } catch (e2) {} }
+  qs.forEach(function (x) {
+    var item = form.addMultipleChoiceItem().setTitle(x.q).setRequired(true).setPoints(1);
+    item.setChoices(shuffle_(x.opts.slice()).map(function (o) { return item.createChoice(o, o === x.right); }));
+    item.setFeedbackForCorrect(FormApp.createFeedback().setText('Correct!' + (x.why ? ' ' + x.why : '')).build());
+    item.setFeedbackForIncorrect(FormApp.createFeedback().setText('The answer is: ' + x.right + '.' + (x.why ? ' ' + x.why : '')).build());
+  });
+  // New forms start unpublished (Google change, 2026). Publish so pupils can answer it.
+  try { form.setPublished(true); } catch (e) {}
+  try { form.setAcceptingResponses(true); } catch (e) {}
+  var live = form.getPublishedUrl();
+  try { live = form.shortenFormUrl(live); } catch (e) {}
+  var folderUrl = '';
+  try { var f = folder || folder_(); DriveApp.getFileById(form.getId()).moveTo(f); folderUrl = f.getUrl(); }
+  catch (e) { console.log('Not moved to folder: ' + e); }
+  return { form: form, live: live, folderUrl: folderUrl };
+}
+
+// A bank question [question, right, wrong, wrong, wrong, why] as {q, right, opts, why}
+function toQ_(a) {
+  var seen = {}, opts = [];
+  a.slice(1, 5).forEach(function (o) { o = String(o || ''); if (o && !seen[o.toLowerCase()]) { seen[o.toLowerCase()] = 1; opts.push(o); } });
+  return { q: String(a[0]), right: String(a[1]), opts: opts, why: String(a[5] || '') };
+}
+
+function remember_(ss, sh, qs) {
+  var u = ss.getSheetByName(USED_);
+  if (!u) { u = ss.insertSheet(USED_); u.hideSheet(); ss.setActiveSheet(sh); }
+  u.getRange(u.getLastRow() + 1, 1, qs.length, 1).setNumberFormat('@').setValues(qs.map(function (x) { return [x.q]; }));
+}
+
+// ---------- Make a set: 1 to 12 Fast Fours on one topic, no question repeated, in their own folder ----------
+function makeSet() {
+  askPermission_();
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = main_();
+  var ch = chosen_(ss, sh); if (!ch) return;
+  var n = parseInt(sh.getRange('B6').getDisplayValue(), 10);
+  if (!(n >= 1)) n = 1;
+  if (n > MAXSET_) n = MAXSET_;
+  var bank = getBank_(); if (!bank) return;
+  var used = usedList_(ss), all = [];
+  ch.codes.forEach(function (c) { all = all.concat(bank[c] || []); });
+  var seen = {}; all = all.filter(function (q) { if (seen[q[0]]) return false; seen[q[0]] = 1; return true; });
+  // new questions first, then ones used before; every question at most once in the set
+  var pool = shuffle_(all.filter(function (q) { return used.indexOf(q[0]) < 0; }))
+    .concat(shuffle_(all.filter(function (q) { return used.indexOf(q[0]) >= 0; })));
+  var most = Math.floor(pool.length / 4), note = '';
+  if (!most) { say_('No questions for that topic yet.'); return; }
+  if (n > most) { note = 'That topic only has enough questions for ' + most + ' different Fast Fours, so ' + most + ' were made.\n\n'; n = most; }
+
+  var tz = Session.getScriptTimeZone(), topic = ch.names.join(' and ');
+  var parent = folder_(), fname = topic + ' – ' + Utilities.formatDate(new Date(), tz, 'd MMM yyyy'), k = 2;
+  while (parent.getFoldersByName(fname).hasNext()) fname = topic + ' – ' + Utilities.formatDate(new Date(), tz, 'd MMM yyyy') + ' (' + (k++) + ')';
+  var sub = parent.createFolder(fname), links = [], every = [];
+  for (var i = 0; i < n; i++) {
+    ss.toast('Making Fast Four ' + (i + 1) + ' of ' + n + '...', 'Fast Four', 20);
+    var qs = pool.slice(i * 4, i * 4 + 4).map(toQ_);
+    var name = (i + 1 < 10 ? '0' : '') + (i + 1) + ' Fast Four: ' + topic;
+    var made = buildForm_(name, qs, sub);
+    links.push([name, made.live]);
+    every = every.concat(qs);
+  }
+  remember_(ss, sh, every);
+
+  // list the set in the sheet (Last set made)
+  var box = sh.getRange('H12:I' + (13 + MAXSET_));
+  box.clearContent();
+  sh.getRange('H12:I13').setValues([['Folder', sub.getUrl()], ['Made', Utilities.formatDate(new Date(), tz, 'EEE d MMM, HH:mm')]]);
+  sh.getRange(14, 8, links.length, 2).setValues(links.map(function (l) { return [l[0].slice(0, 2), l[1]]; }));
+
+  var html = '<div style="font:15px/1.5 Arial,sans-serif"><p>' + esc_(note).replace(/\n/g, '<br>') + '<b>' + n + ' Fast Fours</b> made on ' + esc_(topic) + ', each with 4 different questions.</p>' +
+    '<p><a href="' + esc_(sub.getUrl()) + '" target="_blank" style="display:inline-block;padding:9px 14px;border-radius:20px;background:#c47814;color:#fff;text-decoration:none;font-weight:bold">Open the folder</a></p>' +
+    '<ol style="padding-left:20px;margin:0">' + links.map(function (l) { return '<li><a href="' + esc_(l[1]) + '" target="_blank">' + esc_(l[0].slice(3)) + '</a></li>'; }).join('') + '</ol>' +
+    '<p style="color:#666;font-size:13px">Folder: "' + esc_(fname) + '" inside "' + FOLDER_ + '". The pupil links are also on the right of the sheet.</p></div>';
+  try {
+    SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(480).setHeight(Math.min(560, 230 + n * 22)), 'Fast Four set made');
+  } catch (e) { console.log(n + ' Fast Fours made in ' + sub.getUrl()); }
+}
+
 function makeQuiz() {
   askPermission_();
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = main_();
@@ -298,39 +413,11 @@ function makeQuiz() {
   ss.toast('Making your quiz...', 'Fast Four', 10);
 
   var tz = Session.getScriptTimeZone();
-  var form = FormApp.create(title + ' (' + Utilities.formatDate(new Date(), tz, 'd MMM') + ')');
-  form.setIsQuiz(true)
-    .setDescription(qs.length + ' quick questions on last lesson. Do your best, then press Submit and View score.')
-    .setProgressBar(false)
-    .setConfirmationMessage('Done! Press View score to see how you did.');
-  try { form.setShuffleQuestions(true); } catch (e) {}
-  // Record who answered (school accounts). Older and newer Google versions use different settings.
-  try { form.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED); }
-  catch (e) { try { form.setCollectEmail(true); } catch (e2) {} }
-
-  qs.forEach(function (x) {
-    var item = form.addMultipleChoiceItem().setTitle(x.q).setRequired(true).setPoints(1);
-    item.setChoices(shuffle_(x.opts.slice()).map(function (o) { return item.createChoice(o, o === x.right); }));
-    item.setFeedbackForCorrect(FormApp.createFeedback().setText('Correct!' + (x.why ? ' ' + x.why : '')).build());
-    item.setFeedbackForIncorrect(FormApp.createFeedback().setText('The answer is: ' + x.right + '.' + (x.why ? ' ' + x.why : '')).build());
-  });
-
-  // New forms start unpublished (Google change, 2026). Publish so pupils can answer it.
-  try { form.setPublished(true); } catch (e) {}
-  try { form.setAcceptingResponses(true); } catch (e) {}
-
-  var live = form.getPublishedUrl();
-  try { live = form.shortenFormUrl(live); } catch (e) {}
-
-  // save it in the Fast Four quizzes folder
-  var folderUrl = '';
-  try { var f = folder_(); DriveApp.getFileById(form.getId()).moveTo(f); folderUrl = f.getUrl(); }
-  catch (e) { console.log('Not moved to folder: ' + e); }
+  var made = buildForm_(title + ' (' + Utilities.formatDate(new Date(), tz, 'd MMM') + ')', qs, null);
+  var form = made.form, live = made.live, folderUrl = made.folderUrl;
 
   // remember the questions used, so Get 4 questions picks new ones next time
-  var u = ss.getSheetByName(USED_);
-  if (!u) { u = ss.insertSheet(USED_); u.hideSheet(); ss.setActiveSheet(sh); }
-  u.getRange(u.getLastRow() + 1, 1, qs.length, 1).setNumberFormat('@').setValues(qs.map(function (x) { return [x.q]; }));
+  remember_(ss, sh, qs);
 
   // links in the sheet (Last quiz made), so they are there even without the pop-up
   if (sh.getRange('H5').getDisplayValue() === 'Title') {

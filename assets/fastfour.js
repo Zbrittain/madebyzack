@@ -95,7 +95,7 @@
       h += '<div class="ff-step"><h2><span class="ff-n">3</span>Copy, paste, make</h2>' +
         '<button type="button" class="ff-btn big" data-act="copy">' + I.file + 'Copy for Google Sheets</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
         '<p class="ff-tip">Easiest: your Fast Four sheet has its own <b>Get 4 questions</b> button, so you do not need this page. To use these 4 instead:</p>' +
-        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click the purple title cell (<b>A6</b>) and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Press <b>Make quiz</b>.</li><li>Share the pupil link it gives you.</li></ol></div>';
+        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click the purple title cell (<b>A7</b>) and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Press <b>Make quiz</b>.</li><li>Share the pupil link it gives you.</li></ol></div>';
     } else if (S.subs.length) {
       h += '<div class="ff-step"><p>No questions for that yet. Try another part.</p></div>';
     }
@@ -106,7 +106,7 @@
       '<li>Delete the few lines already there. Press this button, then paste into the code page:<br><button type="button" class="ff-btn" data-act="code">' + I.code + 'Copy the code</button><span class="ff-msg" id="ff-cmsg" role="status"></span></li>' +
       "<li>Click the <b>Save</b> icon (the disk), then <b>Run</b> (it runs <b>setUp</b>).</li>" +
       "<li>Google asks for permission, once. Choose your school account. If it says <b>Google hasn't verified this app</b>, click <b>Advanced</b>, then <b>Go to</b> the project, then <b>Allow</b>. This is normal for your own script.</li>" +
-      "<li>Go back to your sheet. It is now styled, with a topic box, <b>Get 4 questions</b> and <b>Make quiz</b> buttons, and a <b>How to use</b> tab. Close the code page.</li></ol>" +
+      "<li>Go back to your sheet. It is now styled, with a topic box, <b>Get 4 questions</b>, <b>Make quiz</b> and <b>Make a set</b> buttons (up to 12 quizzes at once, all different, in their own folder), and a <b>How to use</b> tab. Close the code page.</li></ol>" +
       '<p class="ff-tip">Already set up the first version? Do steps 3 to 6 again (select all the old code and paste over it). Your sheet is restyled and your questions are kept.</p>' +
       '<p class="ff-tip">Other teachers: share your sheet with them. They open it and use <b>File, Make a copy</b>, which copies the buttons too.</p>' +
       '<p class="ff-tip">If Extensions has no Apps Script, your school has switched it off. Ask IT to allow Google Apps Script for staff.</p></details>';
@@ -131,7 +131,7 @@
         if (ok) {
           var used = load(USED, []).concat(S.qs.map(function (q) { return q[0]; }));
           save(USED, used.slice(-400));
-          m.textContent = "Copied. Now click the purple title cell (A6) in your Fast Four sheet and paste.";
+          m.textContent = "Copied. Now click the purple title cell (A7) in your Fast Four sheet and paste.";
         } else m.textContent = "Copying didn't work in this browser. Try Chrome or Edge.";
       });
       return;
