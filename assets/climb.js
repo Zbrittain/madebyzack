@@ -8,7 +8,7 @@
   // ---- the world ------------------------------------------------------------------
   // A wide world (2400 units across, 10 units = 1 metre) that scrolls sideways and up. The route
   // winds across it: runs of ledges, then a climb at the edge, then back the other way.
-  var JUMP_COST = 5, DOUBLE_COST = 10, WALK_COST = 20, BIT_ENERGY = 3, LOW = 15;   // energy: the server (climb.mjs) uses the same numbers
+  var JUMP_COST = 5, DOUBLE_COST = 10, WALK_COST = 20, BIT_ENERGY = 3, LOW = 20;   // energy: the server (climb.mjs) uses the same numbers
   var CHECK = 1000;   // a checkpoint every 100 m, at the start of each new area
   var WW = 2400, VW = 420, G = 1300, JV = Math.sqrt(2 * G * 78), JV2 = JV * 0.86, SPRING = JV * 1.55, WALK = 165, PW = 18, SW = 24, SH = 36;
   // Areas of the world, every 100 m (1000 units). After the Cloud comes space, forever.
@@ -309,7 +309,7 @@
     C.me.spent = Math.min(earned(), C.me.spent + n);
     var now = energy();
     if (now <= 0 && before > 0) empty();
-    else if (now < LOW && before >= LOW) say("Energy low. Answer a question soon!", 1800);
+    else if (now < LOW && before >= LOW) { say("Energy low. Answer a question soon!", 1800); nudge(); }   // warn before it runs out (Zack, 2026-12-09)
     if (Math.ceil(now) !== Math.ceil(before)) hud();
   }
   // Out of energy: say so straight away (not when the next jump fails), and point at the question
@@ -811,6 +811,8 @@
     el.querySelector(".c-bits b").textContent = C.bits + (C.bits === 1 ? " bit" : " bits");
     el.querySelector(".c-h").textContent = "Height " + m(C.me.y) + " m";
     el.querySelector(".c-b").textContent = "Best " + m(C.me.best) + " m";
+    var lw = C.H.root.querySelector("#c-lowwarn");
+    if (lw) { lw.hidden = !(e > 0 && e < LOW); var ls = lw.querySelector("span"); if (ls.textContent !== String(e)) ls.textContent = e; }
     var w = C.H.root.querySelector("#c-empty");
     if (w) w.hidden = e > 0;
   }
@@ -850,7 +852,7 @@
       H.draw((H.hostTop ? H.hostTop(s) + '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="c-watch">Show the class board</button></div>' : "") +
         '<div class="spread"><div id="c-hud" class="g-row c-hud"></div><span class="g-row"><span class="pill tabnum" id="tleft"></span>' +
         (H.root.requestFullscreen ? '<button type="button" class="gbtn g-ghost g-small" id="c-fs">' + H.ICO.full + "Full screen</button>" : "") + "</span></div>" +
-        '<div class="c-grid"><div class="c-play"><div class="c-empty" id="c-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep moving.</div><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
+        '<div class="c-grid"><div class="c-play"><div class="c-empty" id="c-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep moving.</div><div class="c-empty c-lowwarn" id="c-lowwarn" role="status" hidden><b>Energy low: <span class="tabnum"></span> left.</b> Answer a question to top up.</div><canvas id="c-cv" class="c-cv" role="img" aria-label="The climbing world. Use the arrow keys or the buttons to move and jump."></canvas>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="c-l" aria-label="Walk left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="c-j" aria-label="Jump">' + ICO.jump + "Jump</button>" +
         '<button type="button" class="gbtn g-ghost" id="c-r" aria-label="Walk right">' + ICO.right + "</button></div>" +
