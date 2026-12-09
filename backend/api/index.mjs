@@ -209,6 +209,8 @@ export function cleanTimetable(rows) {
 // deps: {keys(), fetchJson(url), db: {get(uid), put(item), setNick(uid, nick), remove(uid)}}
 // Saved editor code: up to 30,000 characters per file (three files stay well under the 400 KB DynamoDB item limit)
 const CODE_MAX = 30000;
+// Type Trek progress (/type/, assets/type.js): one small object per user, kept as sent (the page merges copies)
+const TYPING_MAX = 40000;
 
 // Teacher lessons (/teach/): only slide ids and short text are kept, so the whole list stays small.
 const LESSONS_MAX = 100, LESSONS_BYTES = 120000;
@@ -335,6 +337,17 @@ export function makeHandler(deps) {
         item.src = { ...(item.src || {}), ...code, at: now() };
         await deps.db.put(item);
         return reply(200, { saved: true, at: item.src.at });
+      }
+      if (path === "/typing" && (method === "GET" || method === "POST")) {   // Type Trek progress (/type/): lessons, tests, medals, game scores
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (method === "GET") return reply(200, { typing: item.typing || null });
+        const t = body.typing;
+        if (!t || typeof t !== "object" || Array.isArray(t)) throw new Problem(400, "bad_request");
+        if (JSON.stringify(t).length > TYPING_MAX) throw new Problem(413, "too_big");
+        item.typing = t;
+        await deps.db.put(item);
+        return reply(200, { saved: true });
       }
       if (path === "/lessons" && (method === "GET" || method === "POST")) {   // a teacher's own lessons (/teach/): {at, list}, list = [{id, t, top, s, at}]
         const item = await deps.db.get(readSession(keys, auth));

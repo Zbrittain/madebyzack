@@ -602,7 +602,7 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 # Add a new one (e.g. the typing game) as one more entry: [link, icon, name, one line].
 # [link, icon, name, short line, scene id in assets/gamecards.js, label]. No link = a "Coming soon" tile.
 SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer. 200 levels.", "codebot", "Logic puzzle"],
-              ["", svg("keyboard"), "Typing game", "Learn the keys, then race.", "typing", ""]]
+              ["/type/", svg("keyboard"), "Type Trek", "Learn the keys, then race.", "typing", "Typing"]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
 # Host (2026-12-09, Zack): gold, teachers only, the far right button. Play stays for teachers too. Not in the footer.
@@ -1436,9 +1436,10 @@ def build_games():
         draw_topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in terms]})
         subs.update({c: {"name": n, "short": n, "url": ""} for c, n in t["subs"]})
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
-                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "solo": SOLO_GAMES, "mapsKey": MAPS_KEY})
-    head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">'
-    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
+                      "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "solo": SOLO_GAMES, "mapsKey": MAPS_KEY,
+                      "typing": f"/assets/typing/data.json?v={BUILD}"})
+    head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/type.css?v={BUILD}">'
+    js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/race.js?v={BUILD}" defer></script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
@@ -1493,6 +1494,102 @@ def build_codebot():
     redirect("/play/code-bot/", "/play/dotpath/", "Dotpath")
     write("/play/dotpath/", page("Dotpath", body, [("Home", "/"), ("Play", "/play/"), ("Dotpath", None)], nav="play", head=head, main_cls="playwide",
                                   desc="Dotpath: you are the computer. Read real Python code and press the arrow keys to follow it, through 200 levels of loops, if, while, variables and functions."))
+
+
+def typing_level(s):
+    """How hard a sentence is to type, 3 to 10 before spreading out (build_typing): long words, long sentences,
+    punctuation, numbers and symbols all make it harder."""
+    words = s.split()
+    letters = [re.sub(r"[^A-Za-z]", "", w) for w in words]
+    avg = sum(len(w) for w in letters) / max(1, len(words))
+    punct = len(re.findall(r"[,;:'\"()\-!?]", s))
+    digits = len(re.findall(r"\d", s))
+    sym = len(re.findall(r"[{}\[\]<>=_/#@&*%$£+|\\^~`]", s))
+    caps = max(0, len(re.findall(r"[A-Z]", s)) - 1)
+    return (avg - 3.5) * 1.3 + len(words) / 6 + punct * 0.45 + digits * 0.25 + sym * 0.8 + caps * 0.3
+
+
+def build_typing():
+    """Type Trek (Zack, 2026-12-09): /type/ = Lessons, Typing tests, Games (assets/type.js, typegames.js, typekit.js,
+    type.css). Lessons: content/typing/lessons.json. Text: content/typing/text.json (common words, Everyday sentences,
+    Python and HTML lines) plus topic packs made here from the site itself: KS3 (content/ks3.json Learn pages) and
+    GCSE (each topic's pages and question bank reasons). Every sentence gets a level: 3 to 10 spread evenly by how
+    hard it is to type (typing_level); levels 1 and 2 are lower case words (pack "w" lists). Written to
+    /assets/typing/data.json, fetched by the page and by the hosted Class race / Class test (race.js)."""
+    T = json.load(open(os.path.join(ROOT, "content", "typing", "text.json"), encoding="utf-8"))
+    lessons = json.load(open(os.path.join(ROOT, "content", "typing", "lessons.json"), encoding="utf-8"))
+    ok = re.compile(r"^[A-Za-z0-9 .,;:'\"()\-!?{}\[\]<>=_/#@&*%$£+|\\^~`\n]+$")
+    def clean(s):
+        s = strip(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("–", "-").replace("—", "-").replace("…", "...")
+        s = re.sub(r"\s+", " ", s).strip()
+        return s if ok.match(s) and 4 <= len(s.split()) <= 40 and s[0].isupper() and s[-1] in ".!?" else ""
+    def sentences(text):
+        return [c for c in (clean(x) for x in re.split(r"(?<=[.!?])\s+(?=[A-Z\"])", strip(text))) if c]
+    packs = []
+    def add(pid, name, group, sents, fixed=None):
+        seen, out = set(), []
+        for s in sents:
+            if s and s not in seen:
+                seen.add(s); out.append(s)
+        if not out: return
+        words = sorted({w for s in out for w in re.findall(r"[a-z]+", s.lower()) if 2 <= len(w) <= 8 and re.fullmatch(r"[a-z]+", w)})
+        packs.append({"id": pid, "name": name, "group": group, "s": out, "w": words, "fixed": fixed})
+    add("everyday", "Everyday", "everyday", [clean(s) for s in T["everyday"]])
+    # KS3: each Learn topic (every year's picture cards, key words, key points, real life)
+    ks3 = json.load(open(os.path.join(ROOT, "content", "ks3.json"), encoding="utf-8"))
+    for t in ks3["learn"]:
+        bits = []
+        for y in sorted((t.get("y") or {}).keys()):
+            Y = t["y"][y]
+            for c in Y.get("learn", []): bits += sentences(c[2] if len(c) > 2 else "")
+            for w in Y.get("words", []): bits += sentences(f"{w[0]} means {w[1][0].lower() + w[1][1:]}" if w[1][:1].isupper() and not w[1][:2].isupper() else f"{w[0]}: {w[1]}")
+            for p in Y.get("points", []): bits += sentences(p if isinstance(p, str) else " ".join(x for x in p if isinstance(x, str)))
+            for p in Y.get("life", []): bits += sentences(p[-1] if isinstance(p, list) else p)
+            for p in Y.get("watch", []): bits += sentences(p if isinstance(p, str) else p[-1])
+        add("ks3-" + t["slug"], t["name"], "ks3", bits)
+    # GCSE: each topic's pages, plus the reasons in its question bank
+    bank = {}
+    for f in sorted(os.listdir(os.path.join(ROOT, "content", "games"))):
+        if f.startswith("bank") and f.endswith(".json"):
+            for k, v in json.load(open(os.path.join(ROOT, "content", "games", f), encoding="utf-8")).items():
+                if not k.startswith("_"): bank[k] = v
+    for t in DATA["topics"]:
+        bits = []
+        for st in t["subtopics"]:
+            p = os.path.join(ROOT, "content", "subtopics", st["code"] + ".html")
+            if os.path.exists(p):
+                h = open(p, encoding="utf-8").read()
+                h = re.sub(r'<div class="spec".*?</div>\s*</div>', " ", h, flags=re.S)
+                for m in re.findall(r"<p[^>]*>(.*?)</p>", h, flags=re.S): bits += sentences(m)
+            for q in bank.get(st["code"], []): bits += sentences(q[5] if len(q) > 5 else "")
+        add("gcse-" + t["code"], t["name"], "gcse", bits)
+    add("py", "Python code", "code", T["py"], 9)
+    add("html", "HTML code", "code", T["html"], 9)
+    for p in packs:
+        if p["group"] == "code":
+            p["s"] = [[s, p["fixed"]] for s in p["s"]]
+    # Spread the levels: every sentence's difficulty, ranked, split into 8 equal bands = levels 3 to 10
+    allS = sorted({s for p in packs if p["group"] != "code" for s in p["s"]}, key=typing_level)
+    lvl = {s: 3 + min(7, i * 8 // max(1, len(allS))) for i, s in enumerate(allS)}
+    for p in packs:
+        if p["group"] != "code": p["s"] = [[s, lvl[s]] for s in p["s"]]
+        p.pop("fixed", None)
+        if p["group"] == "code": p["w"] = []
+    words = sorted({w.lower() for w in T["words"] if re.fullmatch(r"[a-z]+", w.lower())}, key=lambda w: (len(w), w))
+    data = {"words": words, "packs": packs, "lessons": lessons["units"]}
+    os.makedirs(os.path.join(OUT, "assets", "typing"), exist_ok=True)
+    with open(os.path.join(OUT, "assets", "typing", "data.json"), "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    cfg = json.dumps({"data": f"/assets/typing/data.json?v={BUILD}", "api": AUTH.get("api", ""),
+                      "packs": [{"id": p["id"], "name": p["name"], "group": p["group"], "n": len(p["s"])} for p in packs],
+                      "ico": {k: svg(k) for k in ["keyboard", "book", "play", "zap", "star", "arrowleft", "speaker", "check", "trophy", "clock", "award", "printer", "eye", "eyeoff", "refresh", "lock"] if k in ICON_SET}},
+                     ensure_ascii=False).replace("</", "<\\/")
+    head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/type.css?v={BUILD}">'
+    body = f"""<div id="tt" class="game tt"><p>Loading Type Trek...</p><noscript>Type Trek needs JavaScript switched on.</noscript></div>
+<script>window.MBZ_TYPE={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/typegames.js?v={BUILD}" defer></script><script src="/assets/type.js?v={BUILD}" defer></script>"""
+    write("/type/", page("Type Trek", body, [("Home", "/"), ("Play", "/play/"), ("Type Trek", None)], nav="play", head=head, main_cls="playwide",
+                         desc="Type Trek: learn to type, from finding the keys to touch typing. Lessons with a keyboard that shows you where, typing tests with badges, and typing games."))
+    print(f"Type Trek: {len(packs)} text packs, {sum(len(p['s']) for p in packs)} sentences, {len(words)} words")
 
 
 def build_code():
@@ -2023,6 +2120,7 @@ def main():
     build_games()
     build_fast_four()   # after build_games: uses its bank.json
     build_codebot()
+    build_typing()
     build_code()
     build_learn()
     write_seo_files()

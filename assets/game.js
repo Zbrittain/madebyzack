@@ -250,7 +250,7 @@
   var reportState = null;
   (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {
     var s = poll.last || reportState; if (!s) return "";
-    var NAMES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bounty" };
+    var NAMES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bounty", race: "Class race" };
     var st = s.settings || {}, out = [];
     out.push("Game: " + (NAMES[s.mode || "bughunt"] || s.mode) + (s.practice ? " (practice on own)" : "") + (ROLE === "host" ? ", teacher's screen" : ", pupil's screen"));
     out.push("Mode: " + (s.practice || s.pace === "self" || st.pace === "self" ? "own pace" : "teacher-led") + (st.title ? ", set: " + st.title : "") + (s.code ? ", game code " + s.code : ""));
@@ -291,7 +291,7 @@
                            stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT, paint: window.MBZ_PAINT })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT, paint: window.MBZ_PAINT, race: window.MBZ_RACE })[s.mode] : null;
   }
   // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
   var NEEDS_LOGIN = {}; // e.g. { climb: true } to force sign-in again
@@ -585,6 +585,8 @@
       var c = s.crew || { taken: [], mine: null }, mine = s.me || {}, taken = {};
       (c.taken || []).forEach(function (i) { taken[i] = 1; });
       var t = pickLeft(s);
+      // Class race: after the character comes a car or motorbike (race.js ridesHTML, /game/ride)
+      var rideStep = s.mode === "race" && s.rides && c.mine != null && !pickChar && window.MBZ_RACE && window.MBZ_TK;
       var grid = CREW.map(function (look, i) {
         var mineHere = c.mine === i, lock = taken[i] && !mineHere;
         return '<button type="button" class="g-crew" data-c="' + i + '" aria-pressed="' + mineHere + '"' + (lock ? " disabled" : "") +
@@ -597,21 +599,34 @@
         (t != null ? '<div class="g-picktime"><div class="timer" aria-hidden="true"><i></i></div><p class="gm" id="picktl" role="status"></p></div>'
                    : '<p class="gm">Look at the board. Your teacher starts the game soon. ' + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>") +
         '<p role="status" class="g-pickmsg">' + esc(pickMsg) + "</p>" +
-        '<div class="g-crewgrid" role="group" aria-label="Characters">' + grid + "</div>" +
+        (rideStep ? '<p class="g-big">Now pick your ride</p><p class="gm g-small">Every car and bike is just as fast: typing decides who wins. <button type="button" class="gbtn g-ghost g-small" id="rideback">Change character</button></p>' + window.MBZ_RACE.ridesHTML(s, esc)
+                  : '<div class="g-crewgrid" role="group" aria-label="Characters">' + grid + "</div>") +
         (s.mode === "draw" ? '<label class="g-row gcard" style="cursor:pointer"><input type="checkbox" id="nodraw"' + (mine.nodraw ? " checked" : "") + "> I'd rather not draw (I'll just guess)</label>" : ""));
       pickTick(s);
       if (window.MBZFX) MBZFX.picks(root, c.mine, c.taken);
       root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
         var i = +b.getAttribute("data-c");
+        if (i === c.mine && pickChar) { pickChar = false; lastKey = ""; onState(s); return; }
         if (picking || i === c.mine) return;
         picking = true; pickMsg = "";
         call("/game/pick", { code: poll.code, c: i }).then(function (r) {
-          picking = false; pickMsg = r._status === 200 ? "" : errText(r.error); lastKey = ""; refresh(onState);
+          picking = false; pickMsg = r._status === 200 ? "" : errText(r.error); lastKey = ""; if (r._status === 200) pickChar = false; refresh(onState);
         }, function () { picking = false; pickMsg = "Can't reach the game server. Try again."; lastKey = ""; if (poll.last) onState(poll.last); });
       }; });
       var nd = document.getElementById("nodraw");
       if (nd) nd.onchange = function () { call("/game/nodraw", { code: poll.code, on: nd.checked }); };
+      var rb = document.getElementById("rideback");
+      if (rb) rb.onclick = function () { pickChar = true; lastKey = ""; onState(s); };
+      root.querySelectorAll("[data-ride]").forEach(function (b) { b.onclick = function () {
+        var i = +b.getAttribute("data-ride");
+        if (picking || (s.rides && s.rides.mine === i)) return;
+        picking = true; pickMsg = "";
+        call("/game/ride", { code: poll.code, r: i }).then(function (r) {
+          picking = false; pickMsg = r._status === 200 ? "" : errText(r.error); lastKey = ""; refresh(onState);
+        }, function () { picking = false; pickMsg = "Can't reach the game server. Try again."; lastKey = ""; if (poll.last) onState(poll.last); });
+      }; });
     }
+    var pickChar = false;   // Class race: the pupil went back from the rides to change character
     function refreshLocal() { game.state().then(function (s) { onState(s); }); }
 
     // Stop looking up answers (Zack, 2026-12-09). The teacher's switches arrive as s.guard (games.mjs cleanGuard):
@@ -799,7 +814,7 @@
       youBar(s);
       var M = modeOf(s);
       if (s.phase === "lobby" && !s.practice) {
-        var pk = ["lobby", (s.crew && s.crew.taken || []).slice().sort().join(), s.crew && s.crew.mine, s.crew && s.crew.ends, s.players, s.me && s.me.nick, s.me && s.me.nodraw, pickMsg, !!CREW].join("|");
+        var pk = ["lobby", (s.crew && s.crew.taken || []).slice().sort().join(), s.crew && s.crew.mine, s.rides ? (s.rides.taken || []).join() + "/" + s.rides.mine : "", pickChar, s.crew && s.crew.ends, s.players, s.me && s.me.nick, s.me && s.me.nodraw, pickMsg, !!CREW].join("|");
         if (pk !== lastKey) { lastKey = pk; pickScreen(s); } else pickTick(s);
         return;
       }
@@ -979,7 +994,8 @@
         ["climb", window.MBZ_CLIMB ? MBZ_CLIMB.art() : "", "Cloud Climb", "Jump your way up to the cloud.", "adventure", ["self"]],
         ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
         ["draw", window.MBZ_DRAW ? MBZ_DRAW.art() : "", "Pixel Pictures", "One draws a keyword, everyone guesses.", "party", ["led"]],
-        ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]]
+        ["geo", window.MBZ_PIN ? MBZ_PIN.art() : "", "Pin Point", "Guess where in the world you are.", "party", ["led", "noq"]],
+        ["race", window.MBZ_RACE ? MBZ_RACE.art() : "", "Class race", "Type the words to race cars and bikes.", "race", ["self", "noq"]]
       ];
       var TI = { clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
         flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
@@ -1040,9 +1056,9 @@
     }
     // Stop looking up answers (every game, Zack 2026-12-09): pupils use Google AI Overview and Lens on the questions.
     // Only on pupils' screens, never the board. The server keeps these as meta.guard (games.mjs cleanGuard).
-    // Pixel Pictures and Pin Point have no quiz questions, so they get full screen and Remove only.
+    // Pixel Pictures, Pin Point and the Class race have no quiz questions, so they get full screen and Remove only.
     function guardOpt() {
-      var noq = setup.game === "draw" || setup.game === "geo";
+      var noq = setup.game === "draw" || setup.game === "geo" || setup.game === "race";
       var pen = setup.guardPen == null ? 5 : +setup.guardPen, kick = +setup.guardKick || 0;
       var full = tog("guardFull", "Pupils must play in full screen", "The game stays blurred until a pupil goes full screen. Leaving full screen counts as leaving the game.", setup.guardFull !== false);
       var look = '<div class="gcard">' + full + (noq ? "" :
@@ -1057,7 +1073,7 @@
         tog("guardZero", "0 points for their next answer", away + " Their next answer scores 0, even if it is right.")) +
         lbl("Take them out of the game", away + " They see a warning each time. When they reach the number you pick, they are out of this game and can't join it again.") +
         segOf("guardKick", kick, [[0, "Never"], [2, "After 2 times"], [3, "After 3 times"], [5, "After 5 times"]]) + "</div>";
-      return sec("Stop looking up answers") + look + sec("Penalties for leaving the game") + pens + (noq ? "" : qsecsOpt());
+      return sec(setup.game === "race" ? "Keep them in the game" : "Stop looking up answers") + look + sec("Penalties for leaving the game") + pens + (noq ? "" : qsecsOpt());
     }
     // Time to answer each question (own-pace quiz games; teacher-led Bug Hunt has its own timer)
     function qsecsOpt() {
@@ -1208,11 +1224,32 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort", isPa = setup.game === "paint";
-      var gname = isPa ? "Paint Rush" : isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort", isPa = setup.game === "paint", isRa = setup.game === "race";
+      var gname = isRa ? (setup.raceKind === "test" ? "Class test" : "Class race") : isPa ? "Paint Rush" : isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
       var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
-      if (isGeo) {
+      if (isRa) {
+        // Class race / Class test (race.js, backend/api/race.mjs): the text comes from Type Trek's typing data
+        var rk = setup.raceKind === "test" ? "test" : "race";
+        if (!setup.raceTopic) setup.raceTopic = "any";
+        if (!setup.raceLevel) setup.raceLevel = 3;
+        if (!setup.raceWords) setup.raceWords = 40;
+        if (!setup.raceMins) setup.raceMins = 2;
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">No questions in this one: it\'s typing, from <a href="/type/">Type Trek</a>. Everyone types the same text. A wrong key turns red and must be fixed before they can go on, so speed only comes from typing well.</p>' +
+          '<div class="setup"><div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">1. Race or test</p>' + seg("raceKind", [["race", "Class race"], ["test", "Class test"]]) +
+          '<p class="gm g-small" style="margin-top:8px">' + (rk === "race" ? "Pupils pick a character, then a car or motorbike. First to the end of the text wins. Everyone sees the cars on the board." : "Everyone types for the time you set. You get a results table: words a minute and accuracy for every pupil.") + "</p></div>" +
+          '<div class="gcard"><p class="g-lbl">2. Topic</p>' + seg("raceTopic", [["any", "Any topic"], ["everyday", "Everyday"], ["ks3", "KS3 topics"], ["gcse", "GCSE topics"], ["code", "Code"]]) + "</div>" +
+          '<div class="gcard"><p class="g-lbl">3. Level</p>' + seg("raceLevel", [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"], [9, "9"], [10, "10"]]) +
+          '<p class="gm g-small" style="margin-top:8px">1 = start of Year 7 (short words, no capitals). 5 = Year 9 (sentences, commas, numbers). 10 = expert (long words, symbols).</p></div></div>' +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          (rk === "race" ? '<div class="gcard"><p class="g-lbl">4. Race length</p>' + seg("raceWords", [[20, "20 words"], [40, "40 words"], [60, "60 words"], [80, "80 words"]]) + '<p class="gm g-small" style="margin-top:8px">The race also stops after 5 minutes.</p></div>'
+            : '<div class="gcard"><p class="g-lbl">4. Test length</p>' + seg("raceMins", [[1, "1 min"], [2, "2 min"], [3, "3 min"], [5, "5 min"]]) + "</div>") +
+          '<div class="gcard"><div class="opt"><span><b>Show speeds</b><br><span class="gm g-small">' + (rk === "race" ? "Words a minute next to each car." : "Pupils see the top 5 while they type, and the top 3 at the end.") + "</span></span>" +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isGeo) {
         var P = window.MBZ_PIN || { MAPS: {}, hasKey: function () { return false; } };
         var mapCards = Object.keys(P.MAPS).map(function (k) {
           var m = P.MAPS[k];
@@ -1375,7 +1412,7 @@
       tidySetup();
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" || k === "raceKind" || k === "raceTopic" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
@@ -1416,6 +1453,22 @@
       };
       root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = k === "geoMove" || k === "guardFull" ? setup[k] === false : !setup[k]; save(); }; });
       // Pin Point: the teacher's browser finds random Street View places, then the game is made with them
+      // Class race / Class test: the teacher's browser picks the text from Type Trek's data
+      function raceGame() {
+        var TK = window.MBZ_TK;
+        if (!TK) return Promise.resolve({ _status: 0, error: "server" });
+        var rk = setup.raceKind === "test" ? "test" : "race", topic = setup.raceTopic || "any", lvl = setup.raceLevel || 3;
+        return TK.data(CFG.typing).then(function () {
+          var words = rk === "race" ? setup.raceWords || 40 : Math.round((setup.raceMins || 2) * 75);
+          var text = TK.passage({ pack: topic === "any" ? "" : topic, level: lvl, words: words + 5, seed: Date.now() });
+          if (topic === "code") text = text.split("\n").slice(0, Math.max(4, Math.round(words / 4))).join("\n");
+          else text = text.split(" ").slice(0, words).join(" ");
+          var names = { any: "Any topic", everyday: "Everyday", ks3: "KS3 topics", gcse: "GCSE topics", code: "Code" };
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium",
+            guard: { full: setup.guardFull !== false, kick: +setup.guardKick || 0 }, mode: "race", text: text,
+            settings: { kind: rk, level: lvl, topic: names[topic] || "", minutes: rk === "race" ? 5 : setup.raceMins || 2, board: !!setup.board } });
+        }, function () { return { _status: 0, error: "server" }; });
+      }
       function geoGame() {
         var rounds = setup.geoRounds || 5, msgEl = document.getElementById("setmsg");
         return window.MBZ_PIN.findPlaces(setup.geoMap || "world", rounds, function (t) { if (msgEl) msgEl.textContent = t; }).then(function (places) {
@@ -1423,9 +1476,9 @@
         }, function (e) { return { _status: 0, error: (e && e.message) || "maps_load" }; });
       }
       document.getElementById("create").onclick = function () {
-        if (!setup.subs.length && !isGeo) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
+        if (!setup.subs.length && !isGeo && !isRa) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
-        (isGeo ? geoGame() : isDraw ? drawGame() : bank().then(function (b) {
+        (isGeo ? geoGame() : isRa ? raceGame() : isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
           if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm, pvp: !!setup.paintPvp } });
@@ -1534,7 +1587,7 @@
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
       var solo = canPlay && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush", race: s.settings && s.settings.kind === "test" ? "Class test" : "Class race" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {

@@ -233,7 +233,7 @@
   // heads. The teacher switches boards with the buttons at the top. Pupils see the same podium and where they came
   // in each, or (teacher's setting endShow "board") a "Look at the board" screen. "See the results" hides it; a small
   // Podium button brings it back.
-  var NAMES = { bughunt: "Most zaps", bounty: "Most coins", climb: "Highest climb", fish: "Most sold", tycoon: "Most bytes", paint: "Most squares" };
+  var NAMES = { bughunt: "Most zaps", bounty: "Most coins", climb: "Highest climb", fish: "Most sold", tycoon: "Most bytes", paint: "Most squares", race: "Fastest typists" };
   function kb(v) { var u = ["KB", "MB", "GB", "TB", "PB"], i = 0; while (v >= 1000 && i < 4) { v /= 1000; i++; } return (v >= 100 || Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1)) + " " + u[i]; }
   function big(v) { v = Math.round(v || 0); return v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "m" : v.toLocaleString("en-GB"); }
   function valText(mode, k, r) {
@@ -243,6 +243,7 @@
     if (mode === "bughunt") return v + (v === 1 ? " zap" : " zaps");
     if (mode === "bounty") return big(v) + (v === 1 ? " coin" : " coins");
     if (mode === "climb") return Math.max(0, Math.floor(v / 10)) + " m";
+    if (mode === "race") return v + " wpm";
     if (mode === "fish") return kb(v);
     if (mode === "tycoon") return big(v) + " bytes";
     if (mode === "paint") return v + (v === 1 ? " square" : " squares");

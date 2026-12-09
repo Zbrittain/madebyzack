@@ -83,6 +83,12 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   const lr = await call("POST", "/login", { provider: "google", id_token: google({ sub: "coder1" }), nonce: "n1" });
   let c = await call("GET", "/code", null, lr.token); assert.equal(c.code, null);
   c = await call("POST", "/code", { py: "print(1)", html: "<p>hi</p>" }, lr.token); assert.equal(c.saved, true);
+  // Type Trek progress
+  let ty = await call("GET", "/typing", null, lr.token); assert.equal(ty.typing, null);
+  ty = await call("POST", "/typing", { typing: { v: 1, les: { h1: 3 } } }, lr.token); assert.equal(ty.saved, true);
+  ty = await call("GET", "/typing", null, lr.token); assert.equal(ty.typing.les.h1, 3);
+  ty = await call("POST", "/typing", { typing: "nope" }, lr.token); assert.equal(ty.error, "bad_request");
+  ty = await call("POST", "/typing", { typing: { big: "x".repeat(50000) } }, lr.token); assert.equal(ty.error, "too_big");
   c = await call("POST", "/code", { css: "p{}" }, lr.token);
   c = await call("GET", "/code", null, lr.token); assert.equal(c.code.py, "print(1)"); assert.equal(c.code.css, "p{}");
   c = await call("POST", "/code", { py: "x".repeat(30001) }, lr.token); assert.equal(c.status, 413);

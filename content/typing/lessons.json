@@ -1,0 +1,92 @@
+{
+  "_about": "Type Trek lessons (/type/). Each unit has lessons in order. kind: find = press the key shown (keys = key ids, 'shift' means either Shift); drill = new letter keys, lines are made from them and every key learned before; type = type the text given; words = words using the keys learned so far (or all keys with all: true); pack = a passage from the typing data (pack id, level, words); combo = Ctrl shortcuts (key, name, what it does), pressed for real; show = steps to try, with keys lit, then Done. say = the short lines read out at the start. hide = no keyboard picture (eyes up).",
+  "units": [
+    {"name": "Meet the keyboard", "lessons": [
+      {"id": "k1", "name": "Letters A to M", "kind": "find", "keys": "a b c d e f g h i j k l m", "n": 20, "say": ["Letters are in three rows, not in ABC order.", "Look at the big letter. Find it on the keyboard. Press it."]},
+      {"id": "k2", "name": "Letters N to Z", "kind": "find", "keys": "n o p q r s t u v w x y z", "n": 20, "say": ["Find each letter and press it.", "Try to remember where it was for next time."]},
+      {"id": "k3", "name": "Space and Enter", "kind": "find", "keys": "space enter space enter a s", "n": 12, "say": ["Space is the long bar at the bottom. It makes a gap between words.", "Enter is on the right. It starts a new line."]},
+      {"id": "k4", "name": "Backspace, Shift, Tab and Caps Lock", "kind": "find", "keys": "backspace shift tab caps backspace shift", "n": 12, "say": ["Backspace rubs out the letter before the cursor.", "Shift makes capital letters. There is one on each side.", "Caps Lock turns capitals on. Press it again to turn them off.", "Tab jumps to the next box."]},
+      {"id": "k5", "name": "Arrow keys", "kind": "find", "keys": "up down left right", "n": 12, "say": ["The arrow keys move the cursor without typing anything."]},
+      {"id": "k6", "name": "Capital letters", "kind": "type", "text": "Sam Ali Mia Leo Zoe Tom Ben Ava", "say": ["Hold Shift down, press the letter, then let go of Shift."]},
+      {"id": "k7", "name": "Numbers", "kind": "find", "keys": "1 2 3 4 5 6 7 8 9 0", "n": 15, "say": ["The numbers are in the row above the letters."]},
+      {"id": "k8", "name": "Full stops and other marks", "kind": "type", "text": "Hi. Yes, ok. Why? Go! a@b.com it's", "say": ["Full stop and comma are next to M.", "A question mark needs Shift and the key with the slash on it.", "@ needs Shift and the key next to L and ;."]}
+    ]},
+    {"name": "Get ready", "lessons": [
+      {"id": "r1", "name": "Sit like a typist", "kind": "show", "steps": [
+        ["Sit up straight with your feet flat on the floor.", []],
+        ["Keep the keyboard in front of you, near the edge of the desk.", []],
+        ["Relax your shoulders. Your wrists float above the desk.", []],
+        ["Look at the screen, not at your hands.", []]]},
+      {"id": "r2", "name": "Find the bumps", "kind": "find", "keys": "f j", "n": 16, "say": ["Feel the F and J keys. They have small bumps.", "Your pointer fingers rest on the bumps. This is called home."]},
+      {"id": "r3", "name": "Home row hands", "kind": "type", "text": "asdf jkl; asdf jkl; fdsa ;lkj a s d f j k l ;", "say": ["Left hand on A S D F. Right hand on J K L and the semicolon.", "Your thumbs rest on Space."]}
+    ]},
+    {"name": "Home row", "lessons": [
+      {"id": "h1", "name": "F and J", "kind": "drill", "new": "fj", "say": ["Use your pointer fingers.", "Try not to look down."]},
+      {"id": "h2", "name": "D and K", "kind": "drill", "new": "dk", "say": ["Use your middle fingers."]},
+      {"id": "h3", "name": "S and L", "kind": "drill", "new": "sl", "say": ["Use your ring fingers."]},
+      {"id": "h4", "name": "A and ;", "kind": "drill", "new": "a;", "say": ["Use your little fingers."]},
+      {"id": "h5", "name": "G and H", "kind": "drill", "new": "gh", "say": ["Reach in with your pointer fingers.", "Then go straight back home."]},
+      {"id": "h6", "name": "Home row words", "kind": "words", "n": 25, "say": ["Real words, using only the home row."]}
+    ]},
+    {"name": "Top row", "lessons": [
+      {"id": "t1", "name": "E and I", "kind": "drill", "new": "ei", "say": ["Reach up with your middle fingers.", "Come back home after each one."]},
+      {"id": "t2", "name": "R and U", "kind": "drill", "new": "ru", "say": ["Reach up with your pointer fingers."]},
+      {"id": "t3", "name": "T and Y", "kind": "drill", "new": "ty", "say": ["Your pointer fingers reach up and in."]},
+      {"id": "t4", "name": "W and O", "kind": "drill", "new": "wo", "say": ["Reach up with your ring fingers."]},
+      {"id": "t5", "name": "Q and P", "kind": "drill", "new": "qp", "say": ["Reach up with your little fingers."]},
+      {"id": "t6", "name": "Top row words", "kind": "words", "n": 30, "say": ["Words using the home row and the top row."]}
+    ]},
+    {"name": "Bottom row", "lessons": [
+      {"id": "b1", "name": "V and M", "kind": "drill", "new": "vm", "say": ["Reach down with your pointer fingers."]},
+      {"id": "b2", "name": "C and comma", "kind": "drill", "new": "c,", "say": ["Reach down with your middle fingers."]},
+      {"id": "b3", "name": "X and full stop", "kind": "drill", "new": "x.", "say": ["Reach down with your ring fingers."]},
+      {"id": "b4", "name": "B and N", "kind": "drill", "new": "bn", "say": ["Your pointer fingers reach down and in."]},
+      {"id": "b5", "name": "Z and /", "kind": "drill", "new": "z/", "say": ["Reach down with your little fingers."]},
+      {"id": "b6", "name": "Every letter", "kind": "words", "n": 30, "say": ["You know every letter now. Well done!"]}
+    ]},
+    {"name": "Capitals", "lessons": [
+      {"id": "c1", "name": "Left Shift", "kind": "type", "text": "Jo Kim Lou Mo Nia Pip Ian Uma Yas Hal", "say": ["For a capital you type with your right hand, hold the LEFT Shift with your left little finger."]},
+      {"id": "c2", "name": "Right Shift", "kind": "type", "text": "Ali Sam Dev Fay Gus Tia Rex Eve Wes Zac", "say": ["For a capital you type with your left hand, hold the RIGHT Shift with your right little finger."]},
+      {"id": "c3", "name": "Names and places", "kind": "type", "text": "London Paris Wales Leeds York Rome Cardiff Dublin Spain Kent", "say": ["Names of people and places start with a capital."]},
+      {"id": "c4", "name": "Sentences", "kind": "type", "text": "I like pizza. We walk to school. The dog ran to the park. My friend is called Sam.", "say": ["A sentence starts with a capital and ends with a full stop."]}
+    ]},
+    {"name": "Numbers and symbols", "lessons": [
+      {"id": "n1", "name": "1 to 5", "kind": "type", "text": "1 2 3 4 5 12 34 45 51 123 345 54 321", "say": ["Reach up from the home row. 1 is your left little finger."]},
+      {"id": "n2", "name": "6 to 0", "kind": "type", "text": "6 7 8 9 0 67 89 90 06 678 890 987 60", "say": ["6 and 7 use your right pointer finger. 0 is your right little finger."]},
+      {"id": "n3", "name": "Question and exclamation marks", "kind": "type", "text": "Yes, I can. Can you? Wow! Stop. Is it ready? Go now!", "say": ["? is Shift and /. ! is Shift and 1."]},
+      {"id": "n4", "name": "Apostrophes and speech marks", "kind": "type", "text": "It's mine. Don't go. I can't wait. She said \"hello\" to me.", "say": ["The apostrophe is next to the semicolon.", "Speech marks need Shift and 2."]},
+      {"id": "n5", "name": "Email addresses", "kind": "type", "text": "sam@school.com mia.lee@mail.co.uk ben_2@site.org", "say": ["@ is Shift and the apostrophe key.", "The underscore is Shift and the minus key."]},
+      {"id": "n6", "name": "Dashes, brackets and colons", "kind": "type", "text": "Time: 9:30 (Monday) - room 12. Bring: pens (black) - and a ruler.", "say": ["Colon is Shift and the semicolon key.", "Brackets are Shift and 9, and Shift and 0."]}
+    ]},
+    {"name": "Shortcuts", "lessons": [
+      {"id": "s1", "name": "Copy and paste", "kind": "combo", "keys": [["c", "Copy", "Copies what you have selected."], ["v", "Paste", "Puts the copy where the cursor is."]], "say": ["Hold Ctrl with your left little finger, then tap the letter."]},
+      {"id": "s2", "name": "Cut", "kind": "combo", "keys": [["x", "Cut", "Takes away what you selected, ready to paste somewhere else."], ["c", "Copy", "Copies what you have selected."], ["v", "Paste", "Puts the copy where the cursor is."]], "say": ["Cut is like copy, but it removes the words too."]},
+      {"id": "s3", "name": "Undo and redo", "kind": "combo", "keys": [["z", "Undo", "Takes back the last thing you did."], ["y", "Redo", "Puts it back again."]], "say": ["Made a mistake? Ctrl and Z undoes it."]},
+      {"id": "s4", "name": "Save", "kind": "combo", "keys": [["s", "Save", "Saves your work. Do it often!"]], "say": ["Save often, so you never lose your work."]},
+      {"id": "s5", "name": "Select all", "kind": "combo", "keys": [["a", "Select all", "Selects everything in the box or on the page."], ["c", "Copy", "Copies what you have selected."]], "say": ["Ctrl and A selects everything at once."]},
+      {"id": "s6", "name": "Bold, italic and underline", "kind": "combo", "keys": [["b", "Bold", "Makes words thick and dark."], ["i", "Italic", "Makes words lean over."], ["u", "Underline", "Puts a line under words."]], "say": ["These work in Word, Google Docs and email."]},
+      {"id": "s7", "name": "Find a word", "kind": "combo", "keys": [["f", "Find", "Finds a word on the page."]], "say": ["Looking for something on a long page? Ctrl and F finds it."]},
+      {"id": "s8", "name": "Windows shortcuts", "kind": "show", "steps": [
+        ["Show the desktop: hold the Windows key and tap D.", ["win", "d"]],
+        ["Switch windows: hold Alt and tap Tab.", ["alt-l", "tab"]],
+        ["Screenshot part of the screen: hold Windows and Shift, then tap S.", ["win", "shift-l", "s"]],
+        ["Lock the computer when you walk away: hold Windows and tap L.", ["win", "l"]]]}
+    ]},
+    {"name": "Speed and flow", "lessons": [
+      {"id": "f1", "name": "Short words", "kind": "words", "all": true, "min": 2, "max": 4, "n": 30, "say": ["Short, common words. Keep a steady rhythm."]},
+      {"id": "f2", "name": "Longer words", "kind": "words", "all": true, "min": 5, "max": 8, "n": 25, "say": ["Longer words. Slow and right beats fast and wrong."]},
+      {"id": "f3", "name": "Simple sentences", "kind": "pack", "pack": "everyday", "level": 3, "words": 30, "say": ["Remember capitals and full stops."]},
+      {"id": "f4", "name": "Eyes up", "kind": "words", "all": true, "min": 2, "max": 6, "n": 30, "hide": true, "say": ["No keyboard picture this time.", "Keep your eyes on the screen."]},
+      {"id": "f5", "name": "Longer sentences", "kind": "pack", "pack": "everyday", "level": 4, "words": 40, "say": ["Commas too. You can do it."]},
+      {"id": "f6", "name": "Quick fire", "kind": "words", "all": true, "min": 2, "max": 5, "n": 40, "hide": true, "say": ["Lots of short words. Go for it!"]}
+    ]},
+    {"name": "Real typing", "lessons": [
+      {"id": "x1", "name": "Write an email", "kind": "type", "text": "Hi Miss Khan, I have finished my homework and saved it in my folder. Please could you check it? Thank you, Sam", "say": ["Emails start with a greeting and end with your name."]},
+      {"id": "x2", "name": "A short story", "kind": "pack", "pack": "everyday", "level": 5, "words": 45, "say": ["Type the story. Try not to look at your hands."]},
+      {"id": "x3", "name": "Computing facts", "kind": "pack", "pack": "ks3", "level": 5, "words": 45, "say": ["Facts from your computing lessons."]},
+      {"id": "x4", "name": "Python code", "kind": "pack", "pack": "py", "level": 9, "words": 25, "say": ["Code has lots of symbols. Take your time.", "Press Enter at the end of each line."]},
+      {"id": "x5", "name": "HTML code", "kind": "pack", "pack": "html", "level": 9, "words": 25, "say": ["HTML tags use the less than and greater than keys, with Shift."]},
+      {"id": "x6", "name": "Final check", "kind": "pack", "pack": "everyday", "level": 5, "words": 70, "hide": true, "say": ["Your final check. No keyboard picture.", "Aim for 3 stars!"]}
+    ]}
+  ]
+}

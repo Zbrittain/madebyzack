@@ -7,7 +7,7 @@
 
 // Which field holds the main score in each game's host list (out.top)
 export const SCORE = { bughunt: "zaps", bounty: "coins", climb: "best", fish: "sold", tycoon: "bytes", paint: "painted",
-                       fort: "points", geo: "points", draw: "points" };
+                       fort: "points", geo: "points", draw: "points", race: "wpm" };
 
 const MIN_ACC = 10;
 

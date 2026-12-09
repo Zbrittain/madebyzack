@@ -35,6 +35,7 @@ import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
 import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
+import { raceRoute, cleanRaceSettings, cleanRaceText, RIDE_BASE } from "./race.mjs";
 import { randomName, cleanName, nameKey } from "./names.mjs";
 import { buildPodium, podiumFor, rowsFromTop } from "./podium.mjs";
 import { CREW } from "./crew.mjs";
@@ -67,7 +68,7 @@ async function giveCrew(games, code, p) {
   if (p.crew != null) return p;
   const taken = await games.claims(code), pid = p.sk.slice(2);
   // Already holds one (the claim is the truth, even if this copy of the player is behind): use it
-  const held = Object.keys(taken).find((k) => taken[k] === pid);
+  const held = Object.keys(taken).find((k) => taken[k] === pid && Number(k) < RIDE_BASE);   // (rides in the Class race are claims too)
   if (held != null) { p.crew = Number(held); p.look = CREW[p.crew]; return p; }
   const free = CREW.map((_, i) => i).filter((i) => taken[i] == null);
   for (let k = free.length - 1; k > 0; k--) { const j = crypto.randomInt(k + 1); [free[k], free[j]] = [free[j], free[k]]; }
@@ -191,27 +192,30 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (!ANYONE_HOSTS && user.role !== "teacher") fail(403, "teacher_only");
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
-    const questions = draw || geo ? [] : cleanQuestions(body.questions);
+    const race = body.mode === "race";   // Class race / Class test (race.mjs) gets the text to type, no questions
+    const questions = draw || geo || race ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
     const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
     const fort = body.mode === "fort";       // Fort Fight (fort.mjs)
     const paint = body.mode === "paint";     // Paint Rush (paint.mjs)
-    const settings = paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const settings = race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     const places = geo ? cleanPlaces(body.places, fail) : undefined;
+    const text = race ? cleanRaceText(body.text, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       // Pixel Pictures and Pin Point only use the full screen rule
-      item.guard = draw || geo ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
+      item.guard = draw || geo || race ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
       if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
       if (body.endShow === "board") item.endShow = "board";   // teacher switch: pupils' screens say "look at the board" at the end
       if (draw) item.words = words;
       if (geo) item.places = places;
+      if (race) item.text = text;
       if (await games.createMeta(item)) return { code: c };
     }
     fail(500, "server");
@@ -275,7 +279,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     // Let go of every other character this player holds. Uses the claims, not p.crew, so a quick
     // double swap can never leave a character locked with nobody on it.
     const taken = await games.claims(code);
-    for (const k of Object.keys(taken)) if (taken[k] === pid && Number(k) !== c) await games.release(code, Number(k), pid);
+    for (const k of Object.keys(taken)) if (taken[k] === pid && Number(k) !== c && Number(k) < RIDE_BASE) await games.release(code, Number(k), pid);
     p.crew = c; p.look = CREW[c];
     await games.putPlayer(p);
     return { ok: true, c };
@@ -327,8 +331,8 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
   if (path === "/game/state" && out && out.phase === "lobby") {
     const taken = await games.claims(code);
-    const mine = Object.keys(taken).find((k) => taken[k] === pid);
-    out.crew = { taken: Object.keys(taken).map(Number), mine: mine == null ? null : Number(mine),
+    const mine = Object.keys(taken).find((k) => taken[k] === pid && Number(k) < RIDE_BASE);
+    out.crew = { taken: Object.keys(taken).map(Number).filter((k) => k < RIDE_BASE), mine: mine == null ? null : Number(mine),
                  ends: meta.pickEnds || 0, secs: meta.pickSecs || 0, unpicked: isHost ? (out.names || []).filter((n) => !n.look).length : undefined };
   }
   return out;
@@ -381,6 +385,7 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "fort") return fortRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "paint") return paintRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "race") return raceRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");

@@ -1,0 +1,412 @@
+/* Type Trek games (typegames.js): window.MBZ_TG. Played from /type/#games (type.js), on your own.
+   Key Hunt (letters on balloons), Word Rain (words fall from the sky), Fruit Slice (type the word to slice the fruit),
+   Zombie Defence (type the word to bonk the zombie before it reaches your fort) and Ghost Race (race your car against
+   a ghost car going at your best speed). The word games only use the letters the pupil has learned (opts.keys).
+   Typing: start a word by typing its first letter (the most urgent word with that letter is picked), then finish it.
+   A wrong letter shakes the box. Backspace or Esc lets go of the word. Drawn on a canvas, 960 x 540, cartoon style. */
+(function () {
+  var TK = window.MBZ_TK;
+  if (!TK) return;
+  var W = 960, H = 540, reduce = false;
+  try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "reduce"; } catch (e) {}
+  var esc = TK.esc, cur = null;   // the game running now
+
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function circ(c, x, y, r, col) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = col; c.fill(); }
+  // A word in a white pill; the typed part goes purple
+  function label(c, w, typed, x, y, active) {
+    c.font = "700 22px 'JetBrains Mono', ui-monospace, monospace";
+    var tw = c.measureText(w).width, pw = tw + 22;
+    x = Math.max(pw / 2 + 6, Math.min(W - pw / 2 - 6, x));
+    c.fillStyle = active ? "#fff7c2" : "rgba(255,255,255,.95)"; rr(c, x - pw / 2, y - 17, pw, 34, 12); c.fill();
+    if (active) { c.lineWidth = 3; c.strokeStyle = "#6d4aff"; c.stroke(); }
+    c.textBaseline = "middle"; c.textAlign = "left";
+    var a = w.slice(0, typed), b = w.slice(typed), sx = x - tw / 2;
+    c.fillStyle = "#6d4aff"; c.fillText(a, sx, y + 1);
+    c.fillStyle = "#1e1b2e"; c.fillText(b, sx + c.measureText(a).width, y + 1);
+  }
+  // Little bits that fly out (pops, juice, stars)
+  function burst(G, x, y, cols, n, sp, grav) {
+    if (reduce) n = Math.min(n, 4);
+    for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, v = (0.4 + Math.random()) * (sp || 220); G.parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.7 + Math.random() * 0.4, t: 0, r: 3 + Math.random() * 4, col: cols[i % cols.length], g: grav == null ? 500 : grav }); }
+  }
+  function drawParts(G, c, dt) {
+    G.parts = G.parts.filter(function (p) { p.t += dt; return p.t < p.life; });
+    G.parts.forEach(function (p) { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; c.globalAlpha = Math.max(0, 1 - p.t / p.life); circ(c, p.x, p.y, p.r, p.col); });
+    c.globalAlpha = 1;
+    G.texts = (G.texts || []).filter(function (t) { t.t += dt; return t.t < 0.9; });
+    G.texts.forEach(function (t) { c.globalAlpha = 1 - t.t / 0.9; c.font = "800 26px Lexend, sans-serif"; c.textAlign = "center"; c.fillStyle = t.col || "#fff"; c.strokeStyle = "rgba(0,0,0,.5)"; c.lineWidth = 4; c.strokeText(t.s, t.x, t.y - t.t * 50); c.fillText(t.s, t.x, t.y - t.t * 50); });
+    c.globalAlpha = 1;
+  }
+  function heart(c, x, y, s, on) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(-10, -2, -6, -12, 0, -6); c.bezierCurveTo(6, -12, 10, -2, 0, 6); c.closePath();
+    c.fillStyle = on ? "#ff5d73" : "rgba(255,255,255,.25)"; c.fill(); c.restore();
+  }
+  function hud(G, c) {
+    c.font = "700 22px Lexend, sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillStyle = "rgba(0,0,0,.35)"; rr(c, 12, 12, 220, 40, 12); c.fill();
+    c.fillStyle = "#fff"; c.fillText("Score " + G.score, 26, 33);
+    for (var i = 0; i < G.maxLives; i++) heart(c, W - 30 - i * 30, 32, 1.2, i < G.lives);
+    if (G.combo > 1) { c.fillStyle = "#ffd166"; c.fillText("Combo x" + G.combo, 250, 33); }
+  }
+
+  // ---- words -----------------------------------------------------------------------------------------------
+  function wordPool(keys, min, max) {
+    var w = TK.wordsFrom(keys || "", min, max);
+    if (w.length < 12) w = w.concat(TK.nonsense(keys || "asdfjkl", 30, TK.rng(Date.now())));
+    return w;
+  }
+
+  // ---- the word games share this: targets that move, typed by their first letter ----------------------------
+  function wordGame(spec) {
+    return function (G) {
+      G.targets = []; G.active = null; G.spawnT = 0.4; G.time = 0; G.combo = 1; G.lastHit = -9;
+      G.pool = wordPool(G.keys, spec.min || 2, spec.max || 7);
+      G.key = function (ch) {
+        var t = G.active;
+        if (!t) {
+          var c = G.targets.filter(function (x) { return !x.dead && x.w[0] === ch; }).sort(spec.urgent);
+          if (!c.length) return G.miss();
+          t = G.active = c[0]; t.typed = 0;
+        }
+        if (t.w[t.typed] === ch) {
+          t.typed++; G.right++;
+          if (t.typed >= t.w.length) {
+            t.dead = true; G.active = null;
+            G.combo = G.time - G.lastHit < 1.6 ? Math.min(5, G.combo + 1) : 1; G.lastHit = G.time;
+            var pts = t.w.length * 10 * G.combo; G.score += pts; G.words++;
+            G.texts.push({ s: "+" + pts, x: t.x, y: t.y - 30, t: 0, col: "#ffe17a" });
+            spec.hit(G, t);
+          }
+        } else G.miss();
+      };
+      G.letGo = function () { if (G.active) G.active.typed = 0; G.active = null; };
+      G.step = function (dt, c) {
+        G.time += dt;
+        var lvl = 1 + G.time / 40;   // gets faster bit by bit
+        G.spawnT -= dt;
+        var max = spec.maxOn ? spec.maxOn(G) : 6;
+        if (G.spawnT <= 0 && G.targets.filter(function (t) { return !t.dead; }).length < max) {
+          var used = {}; G.targets.forEach(function (t) { if (!t.dead) used[t.w[0]] = 1; });
+          var pick = G.pool.filter(function (w) { return !used[w[0]]; });
+          var w = (pick.length ? pick : G.pool)[Math.floor(Math.random() * (pick.length ? pick.length : G.pool.length))];
+          G.targets.push(spec.make(G, w, lvl));
+          G.spawnT = (spec.gap || 2.2) / Math.sqrt(lvl) / G.speed;
+        }
+        spec.draw(G, c, dt, lvl);
+        G.targets = G.targets.filter(function (t) { return !t.gone; });
+      };
+    };
+  }
+
+  // Word Rain: words fall in raindrops; pop them before they splash on the grass
+  var rain = wordGame({
+    max: 6, gap: 2.4,
+    urgent: function (a, b) { return b.y - a.y; },
+    make: function (G, w, lvl) { return { w: w, typed: 0, x: 80 + Math.random() * (W - 160), y: -30, v: (34 + Math.random() * 16) * Math.sqrt(lvl) * G.speed }; },
+    hit: function (G, t) { burst(G, t.x, t.y, ["#9fd8ff", "#cfeaff", "#ffffff"], 16, 200); t.gone = true; },
+    draw: function (G, c, dt) {
+      var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5b8fd6"); g.addColorStop(1, "#a9d2f5"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      [[120, 70], [420, 50], [760, 80]].forEach(function (p, i) { var x = (p[0] + G.time * (8 + i * 3)) % (W + 200) - 100; c.fillStyle = "rgba(255,255,255,.8)"; circ(c, x, p[1], 28, "rgba(255,255,255,.8)"); circ(c, x + 30, p[1] + 6, 22, "rgba(255,255,255,.8)"); circ(c, x - 28, p[1] + 8, 20, "rgba(255,255,255,.8)"); });
+      c.fillStyle = "#6fc26a"; c.fillRect(0, H - 50, W, 50); c.fillStyle = "#5aad57"; for (var i = 0; i < W; i += 18) { c.beginPath(); c.moveTo(i, H - 50); c.lineTo(i + 6, H - 62); c.lineTo(i + 12, H - 50); c.fill(); }
+      G.targets.forEach(function (t) {
+        if (t.dead) return;
+        t.y += t.v * dt;
+        c.save(); c.translate(t.x, t.y - 30);
+        c.beginPath(); c.moveTo(0, -26); c.bezierCurveTo(16, -4, 18, 8, 0, 14); c.bezierCurveTo(-18, 8, -16, -4, 0, -26); c.fillStyle = "#3a8fe0"; c.fill();
+        circ(c, -5, 0, 4, "rgba(255,255,255,.6)"); c.restore();
+        label(c, t.w, t.typed, t.x, t.y, t === G.active);
+        if (t.y > H - 50) { t.gone = true; if (G.active === t) G.active = null; G.hurt(); burst(G, t.x, H - 50, ["#3a8fe0", "#9fd8ff"], 10, 160); }
+      });
+    }
+  });
+
+  // Fruit Slice: fruit is thrown up; type its word to slice it before it falls
+  var FRUITS = [
+    { k: "apple", c: "#e23b3b", in: "#fff4d6", r: 34 }, { k: "orange", c: "#ff9a1f", in: "#ffc16b", r: 34 }, { k: "melon", c: "#2f9e4f", in: "#ff5a6e", r: 44 },
+    { k: "lemon", c: "#ffd93b", in: "#fff3a6", r: 30 }, { k: "plum", c: "#7b3fa0", in: "#f2c46b", r: 28 }, { k: "kiwi", c: "#8a5a2b", in: "#7cc142", r: 28 }];
+  function fruitShape(c, f, half) {
+    c.save();
+    if (half) { c.beginPath(); c.rect(half < 0 ? -60 : 0, -60, 60, 120); c.clip(); }
+    if (f.k === "lemon") { c.beginPath(); c.ellipse(0, 0, f.r * 1.2, f.r, 0, 0, Math.PI * 2); c.fillStyle = f.c; c.fill(); }
+    else if (f.k === "melon") { c.beginPath(); c.ellipse(0, 0, f.r * 1.15, f.r, 0, 0, Math.PI * 2); c.fillStyle = f.c; c.fill(); c.strokeStyle = "#1f7a3a"; c.lineWidth = 5; for (var i = -2; i <= 2; i++) { c.beginPath(); c.ellipse(i * 12, 0, 4, f.r * 0.95, 0, 0, Math.PI * 2); c.stroke(); } }
+    else circ(c, 0, 0, f.r, f.c);
+    if (half) {   // the cut face
+      c.beginPath(); c.ellipse(0, 0, 8, f.r * 0.92, 0, 0, Math.PI * 2); c.fillStyle = f.in; c.fill();
+      if (f.k === "melon" || f.k === "kiwi") { c.fillStyle = "#222"; for (var j = -2; j <= 2; j++) circ(c, 0, j * 10, 2, "#222"); }
+    } else {
+      circ(c, -f.r * 0.35, -f.r * 0.35, f.r * 0.22, "rgba(255,255,255,.35)");
+      if (f.k === "apple" || f.k === "orange" || f.k === "plum") { c.strokeStyle = "#5a3a1a"; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -f.r + 2); c.lineTo(2, -f.r - 10); c.stroke(); c.beginPath(); c.ellipse(9, -f.r - 6, 9, 4, -0.5, 0, Math.PI * 2); c.fillStyle = "#4caf50"; c.fill(); }
+    }
+    c.restore();
+  }
+  var fruit = wordGame({
+    max: 6, gap: 2.1,
+    urgent: function (a, b) { return (b.vy > 0 ? b.y + 400 : b.y) - (a.vy > 0 ? a.y + 400 : a.y); },
+    maxOn: function () { return 4; },
+    make: function (G, w, lvl) {
+      var f = FRUITS[Math.floor(Math.random() * FRUITS.length)], x = 140 + Math.random() * (W - 280);
+      var up = 560 + Math.random() * 60, t = 2 * up / 260;   // up speed and how long it's in the air
+      return { w: w, typed: 0, f: f, x: x, y: H + 40, vx: (W / 2 - x) / t * 0.6, vy: -up, g: 260 * Math.min(1.8, lvl * G.speed * 0.9), rot: 0, vr: (Math.random() - 0.5) * 2 };
+    },
+    hit: function (G, t) {
+      G.halves.push({ f: t.f, x: t.x, y: t.y, vx: -90, vy: t.vy * 0.3 - 80, rot: t.rot, vr: -3, side: -1, t: 0 }, { f: t.f, x: t.x, y: t.y, vx: 90, vy: t.vy * 0.3 - 80, rot: t.rot, vr: 3, side: 1, t: 0 });
+      G.splats.push({ x: t.x, y: t.y, c: t.f.in, t: 0, r: t.f.r * 1.3 });
+      G.slash = { x: t.x, y: t.y, t: 0 };
+      burst(G, t.x, t.y, [t.f.in, t.f.c], 14, 240); t.gone = true;
+    },
+    draw: function (G, c, dt) {
+      G.halves = G.halves || []; G.splats = G.splats || [];
+      c.fillStyle = "#7a4a2a"; c.fillRect(0, 0, W, H);
+      for (var i = 0; i < 6; i++) { c.fillStyle = i % 2 ? "#845232" : "#6f4326"; c.fillRect(0, i * 90, W, 90); c.fillStyle = "rgba(0,0,0,.15)"; c.fillRect(0, i * 90 + 88, W, 2); }
+      G.splats = G.splats.filter(function (s) { s.t += dt; return s.t < 4; });
+      G.splats.forEach(function (s) { c.globalAlpha = 0.45 * (1 - s.t / 4); circ(c, s.x, s.y, s.r, s.c); circ(c, s.x + s.r * 0.8, s.y + 10, s.r * 0.3, s.c); circ(c, s.x - s.r * 0.7, s.y - 12, s.r * 0.25, s.c); });
+      c.globalAlpha = 1;
+      G.halves = G.halves.filter(function (h) { h.t += dt; return h.y < H + 80; });
+      G.halves.forEach(function (h) { h.vy += 600 * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.rot += h.vr * dt; c.save(); c.translate(h.x, h.y); c.rotate(h.rot); fruitShape(c, h.f, h.side); c.restore(); });
+      G.targets.forEach(function (t) {
+        if (t.dead) return;
+        t.vy += t.g * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.rot += t.vr * dt;
+        c.save(); c.translate(t.x, t.y); c.rotate(t.rot); fruitShape(c, t.f, 0); c.restore();
+        label(c, t.w, t.typed, t.x, t.y - t.f.r - 26, t === G.active);
+        if (t.vy > 0 && t.y > H + 50) { t.gone = true; if (G.active === t) G.active = null; G.hurt(); }
+      });
+      if (G.slash) { G.slash.t += dt; var s = G.slash, a = Math.min(1, s.t / 0.1); c.strokeStyle = "rgba(255,255,255," + (1 - s.t / 0.35) + ")"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(s.x - 70, s.y + 50); c.lineTo(s.x - 70 + 140 * a, s.y + 50 - 100 * a); c.stroke(); if (s.t > 0.35) G.slash = null; }
+    }
+  });
+
+  // Zombie Defence: friendly cartoon zombies shuffle towards your fort; type their word to bonk them
+  function zombieShape(c, z, t) {
+    var step = Math.sin(t * 6 + z.ph) * 6;
+    c.save(); c.translate(z.x, z.y);
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(0, 4, 26, 6, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#4a4a6a"; c.fillRect(-12 + step * 0.5, -30, 9, 32); c.fillRect(3 - step * 0.5, -30, 9, 32);
+    c.fillStyle = z.shirt; rr(c, -18, -72, 36, 46, 10); c.fill();
+    c.fillStyle = "#8fc27a"; c.fillRect(-40, -66 + step * 0.3, 26, 10); c.fillRect(-40, -52 - step * 0.3, 24, 10);
+    circ(c, 0, -90, 22, "#8fc27a");
+    circ(c, -8, -94, 6, "#fff"); circ(c, 8, -92, 7, "#fff"); circ(c, -9, -93, 2.5, "#222"); circ(c, 7, -91, 3, "#222");
+    c.strokeStyle = "#3d5a33"; c.lineWidth = 3; c.beginPath(); c.moveTo(-8, -78); c.lineTo(8, -80); c.stroke();
+    c.fillStyle = "#6a9a58"; c.fillRect(-16, -112, 8, 6); c.fillRect(2, -114, 10, 5);
+    c.restore();
+  }
+  var zombie = wordGame({
+    max: 7, gap: 2.6,
+    urgent: function (a, b) { return a.x - b.x; },
+    make: function (G, w, lvl) {
+      var lanes = [300, 380, 460], y = lanes[Math.floor(Math.random() * 3)];
+      return { w: w, typed: 0, x: W + 10, y: y, v: (24 + Math.random() * 10) * Math.sqrt(lvl) * G.speed, ph: Math.random() * 6, shirt: ["#c2418c", "#3b82c4", "#e0662b", "#7a9a1e", "#8e5cc9"][Math.floor(Math.random() * 5)] };
+    },
+    hit: function (G, t) { burst(G, t.x, t.y - 80, ["#ffd166", "#ffffff", "#8fc27a"], 18, 230, 200); G.texts.push({ s: "BONK!", x: t.x, y: t.y - 130, t: 0, col: "#ffd166" }); t.gone = true; },
+    draw: function (G, c, dt) {
+      var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#26305e"); g.addColorStop(0.55, "#4a5a8c"); g.addColorStop(0.56, "#5f8a4e"); g.addColorStop(1, "#4b7340"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      circ(c, 820, 86, 52, "rgba(255,246,207,.12)"); circ(c, 820, 86, 36, "#fff6cf"); circ(c, 808, 78, 7, "rgba(0,0,0,.06)"); circ(c, 830, 98, 5, "rgba(0,0,0,.06)");
+      [[100, 60], [300, 110], [520, 50], [650, 130], [900, 160]].forEach(function (s) { circ(c, s[0], s[1], 2, "#fff"); });
+      // the fort
+      c.fillStyle = "#9a8f84"; c.fillRect(0, 200, 120, H - 200); for (var i = 0; i < 4; i++) c.fillRect(i * 32, 180, 22, 22);
+      c.strokeStyle = "rgba(0,0,0,.15)"; c.lineWidth = 2; for (var y = 220; y < H; y += 30) { c.beginPath(); c.moveTo(0, y); c.lineTo(120, y); c.stroke(); }
+      var cracks = G.maxLives - G.lives; c.strokeStyle = "#3d3630"; c.lineWidth = 3;
+      for (var k = 0; k < cracks; k++) { c.beginPath(); c.moveTo(118, 260 + k * 80); c.lineTo(96, 280 + k * 80); c.lineTo(106, 300 + k * 80); c.lineTo(86, 318 + k * 80); c.stroke(); }
+      // you, on the fort
+      circ(c, 60, 150, 20, "#f2c6a0"); c.fillStyle = "#6d4aff"; rr(c, 40, 168, 40, 14, 6); c.fill(); c.fillStyle = "#3b82c4"; c.beginPath(); c.arc(60, 145, 21, Math.PI, 0); c.fill();
+      circ(c, 66, 150, 3, "#222");
+      G.targets.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (t) {
+        if (t.dead) return;
+        t.x -= t.v * dt;
+        zombieShape(c, t, G.time);
+        label(c, t.w, t.typed, t.x, t.y - 136, t === G.active);
+        if (t.x < 150) { t.gone = true; if (G.active === t) G.active = null; G.hurt(); burst(G, 130, t.y - 60, ["#9a8f84", "#6a6058"], 12, 180); }
+      });
+    }
+  });
+
+  // Key Hunt: letters on balloons float up; press the letter to pop it
+  function keyhunt(G) {
+    G.targets = []; G.spawnT = 0.5; G.time = 0; G.combo = 1; G.lastHit = -9;
+    var letters = (G.keys || "abcdefghijklmnopqrstuvwxyz").replace(/[^a-z]/g, "").split("");
+    var cols = ["#e2425c", "#e07b16", "#2e9e5b", "#2f7fd0", "#8a55e6", "#c2418c"];
+    G.key = function (ch) {
+      var c = G.targets.filter(function (t) { return !t.dead && t.w === ch; }).sort(function (a, b) { return a.y - b.y; });
+      if (!c.length) return G.miss();
+      var t = c[0]; t.dead = true; G.right++;
+      G.combo = G.time - G.lastHit < 1.2 ? Math.min(5, G.combo + 1) : 1; G.lastHit = G.time;
+      G.score += 10 * G.combo; G.words++;
+      burst(G, t.x, t.y, [t.c, "#fff"], 14, 220); G.texts.push({ s: "POP!", x: t.x, y: t.y - 40, t: 0, col: "#fff" });
+      t.gone = true;
+    };
+    G.letGo = function () {};
+    G.step = function (dt, c) {
+      G.time += dt;
+      var lvl = 1 + G.time / 30;
+      G.spawnT -= dt;
+      if (G.spawnT <= 0 && G.targets.length < 7) {
+        G.targets.push({ w: letters[Math.floor(Math.random() * letters.length)], x: 80 + Math.random() * (W - 160), y: H + 50, v: (55 + Math.random() * 20) * Math.sqrt(lvl) * G.speed, c: cols[Math.floor(Math.random() * cols.length)], ph: Math.random() * 6 });
+        G.spawnT = 1.6 / Math.sqrt(lvl) / G.speed;
+      }
+      var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffd9a8"); g.addColorStop(1, "#ffeedd"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#f5c38a"; for (var i = 0; i < 8; i++) { c.beginPath(); c.arc(i * 140 + 40, H + 30, 90, 0, Math.PI * 2); c.fill(); }
+      G.targets.forEach(function (t) {
+        if (t.dead) return;
+        t.y -= t.v * dt; var sx = t.x + Math.sin(G.time * 2 + t.ph) * 10;
+        c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(sx, t.y + 38); c.quadraticCurveTo(sx - 8, t.y + 60, sx, t.y + 80); c.stroke();
+        c.beginPath(); c.ellipse(sx, t.y, 32, 38, 0, 0, Math.PI * 2); c.fillStyle = t.c; c.fill();
+        c.beginPath(); c.moveTo(sx - 5, t.y + 42); c.lineTo(sx + 5, t.y + 42); c.lineTo(sx, t.y + 36); c.fill();
+        circ(c, sx - 11, t.y - 14, 7, "rgba(255,255,255,.45)");
+        c.font = "800 34px Lexend, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff"; c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 4;
+        c.strokeText(t.w.toUpperCase(), sx, t.y + 2); c.fillText(t.w.toUpperCase(), sx, t.y + 2);
+        if (t.y < -50) { t.gone = true; G.hurt(); }
+      });
+      G.targets = G.targets.filter(function (t) { return !t.gone; });
+    };
+  }
+
+  // ---- the frame every canvas game runs in --------------------------------------------------------------------
+  var SPEEDS = [["Easy", 0.7], ["Normal", 1], ["Hard", 1.35]];
+  function runCanvas(id, el, o, setup) {
+    var g = byId[id], lives = id === "keys" || id === "rain" ? 5 : 3;
+    el.innerHTML = '<div class="tt-h"><div><h1>' + esc(g.name) + '</h1><p class="gm">' + esc(g.how) + "</p></div>" +
+      '<span class="tt-pill">Best: <b id="tg-best">' + (o.best || 0) + "</b></span></div>" +
+      '<div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over"></div></div>' +
+      '<p class="tt-buf" id="tg-buf" aria-live="polite"></p>';
+    var cv = el.querySelector("canvas"), c = cv.getContext("2d"), over = el.querySelector("#tg-over"), buf = el.querySelector("#tg-buf");
+    var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
+    var G = null, raf = 0, last = 0, speedI = 1, paused = false;
+    function start() {
+      G = { keys: o.keys, speed: SPEEDS[speedI][1], score: 0, lives: lives, maxLives: lives, right: 0, wrong: 0, words: 0, parts: [], texts: [], over: false };
+      G.miss = function () { G.wrong++; G.combo = 1; buf.classList.remove("bad"); void buf.offsetWidth; buf.classList.add("bad"); };
+      G.hurt = function () { G.lives--; G.combo = 1; if (G.lives <= 0) end(); };
+      setup(G);
+      over.hidden = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+      document.addEventListener("keydown", onKey, true);
+    }
+    function frame(ts) {
+      if (!G || G.over) return;
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+      if (paused) dt = 0;
+      G.step(dt, c); drawParts(G, c, dt); hud(G, c);
+      var a = G.active; buf.textContent = a ? a.w.slice(0, a.typed) : "";
+      if (paused) { c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "800 40px Lexend, sans-serif"; c.textAlign = "center"; c.fillText("Paused: click here or press a key", W / 2, H / 2); }
+      raf = requestAnimationFrame(frame);
+    }
+    function onKey(e) {
+      if (!G || G.over || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (paused) { paused = false; e.preventDefault(); return; }
+      if (e.key === "Backspace" || e.key === "Escape") { e.preventDefault(); G.letGo(); return; }
+      var k = e.key.length === 1 ? e.key.toLowerCase() : "";
+      if (!k) return;
+      e.preventDefault();
+      if (/[a-z;,./']/.test(k)) G.key(k);
+    }
+    function end() {
+      G.over = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey, true);
+      var acc = G.right + G.wrong ? Math.round(100 * G.right / (G.right + G.wrong)) : 100;
+      var best = o.onEnd ? o.onEnd(G.score) : G.score;
+      el.querySelector("#tg-best").textContent = best;
+      over.hidden = false;
+      over.innerHTML = "<div><h2>" + (G.score >= best && G.score > 0 ? "New best score!" : "Game over") + '</h2><p style="font-size:2rem;font-weight:800">' + G.score + "</p>" +
+        "<p>" + G.words + " " + (id === "keys" ? "balloons popped" : "words") + " · " + acc + "% right</p>" +
+        '<div class="tt-row" style="justify-content:center"><button type="button" class="gbtn" id="tg-again">Play again</button><a class="gbtn" href="#games" style="background:transparent;color:#fff;border:2px solid #fff">All games</a></div></div>';
+      over.querySelector("#tg-again").onclick = function () { start(); };
+    }
+    function startScreen() {
+      over.hidden = false;
+      over.innerHTML = '<div><h2>' + esc(g.name) + "</h2><p>" + esc(g.how) + '</p><p class="g-small">' + (o.keys ? "Using the letters you've learned." : "Using every letter.") + '</p><div class="tt-row" style="justify-content:center">' +
+        SPEEDS.map(function (s, i) { return '<button type="button" class="gbtn" data-sp="' + i + '"' + (i === 1 ? ' style="outline:3px solid #ffd166"' : "") + ">" + s[0] + "</button>"; }).join("") + '</div><p class="g-small">Press Enter for Normal</p></div>';
+      over.querySelectorAll("[data-sp]").forEach(function (b) { b.onclick = function () { speedI = +b.getAttribute("data-sp"); document.removeEventListener("keydown", ent, true); start(); }; });
+      // a still first frame behind the menu
+      var G0 = { keys: o.keys, speed: 1, score: 0, lives: lives, maxLives: lives, parts: [], texts: [], miss: function () {}, hurt: function () {} }; setup(G0); G0.step(0, c);
+    }
+    function ent(e) { if (e.key === "Enter") { e.preventDefault(); document.removeEventListener("keydown", ent, true); start(); } }
+    document.addEventListener("keydown", ent, true);
+    cv.onclick = function () { paused = false; };
+    function vis() { if (document.hidden && G && !G.over) paused = true; }
+    document.addEventListener("visibilitychange", vis);
+    startScreen();
+    return function () { cancelAnimationFrame(raf); if (G) G.over = true; document.removeEventListener("keydown", onKey, true); document.removeEventListener("keydown", ent, true); document.removeEventListener("visibilitychange", vis); };
+  }
+
+  // ---- Ghost Race: your car against a ghost going at your best speed ---------------------------------------------
+  function ghostRace(el, o) {
+    var ride = o.ride || 0, pace = 0, stopper = null, lvl = 3;
+    var ghostWpm = o.best || 0;
+    function pick() {
+      var paces = (ghostWpm ? [[ghostWpm, "Your best: " + ghostWpm + " wpm"]] : []).concat([[10, "Steady: 10 wpm"], [15, "Quick: 15 wpm"], [20, "Fast: 20 wpm"], [30, "Speedy: 30 wpm"], [40, "Turbo: 40 wpm"]]);
+      if (!pace) pace = paces[0][0];
+      el.innerHTML = '<div class="tt-h"><div><h1>Ghost Race</h1><p class="gm">Pick your ride and the ghost to race. Type the words to drive. Finish first!</p></div></div>' +
+        '<div class="gcard"><p class="g-lbl">Race against</p><div class="tt-chips">' + paces.map(function (p) { return '<button type="button" class="tt-chip" data-p="' + p[0] + '" aria-pressed="' + (p[0] === pace) + '">' + esc(p[1]) + "</button>"; }).join("") + "</div>" +
+        '<p class="g-lbl" style="margin-top:12px">Text level</p><div class="tt-chips">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<button type="button" class="tt-chip" data-l="' + n + '" aria-pressed="' + (n === lvl) + '">' + n + "</button>"; }).join("") + "</div></div>" +
+        '<div class="gcard"><p class="g-lbl">Your ride</p><div class="tt-rides">' + Array.apply(null, Array(TK.RIDES)).map(function (_, i) {
+          return '<button type="button" class="tt-ridebtn" data-r="' + i + '" aria-pressed="' + (i === ride) + '">' + TK.ride(i, 96) + "<span>" + esc(TK.RIDE_NAME(i)) + "</span></button>"; }).join("") + "</div></div>" +
+        '<div class="tt-row"><button type="button" class="gbtn" id="go">Race!</button></div>';
+      el.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { pace = +b.getAttribute("data-p"); pick(); }; });
+      el.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { lvl = +b.getAttribute("data-l"); pick(); }; });
+      el.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { ride = +b.getAttribute("data-r"); if (o.setRide) o.setRide(ride); el.querySelectorAll("[data-r]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }; });
+      el.querySelector("#go").onclick = race;
+    }
+    function race() {
+      var text = lvl <= 2 && o.keys ? TK.wordLine(o.keys, 30, Date.now(), 2, 6) : TK.passage({ level: lvl, words: 40, seed: Date.now() });
+      if (lvl > 2) text = text.split(" ").slice(0, 40).join(" ");
+      var chars = text.length, ghostMs = chars / 5 / pace * 60000, t0 = 0, raf = 0, done = false;
+      el.innerHTML = '<div class="tt-h"><h1>Ghost Race</h1><span class="tt-pill tabnum" id="gr-t">Start typing to go!</span></div>' +
+        '<div class="tt-race"><div class="tt-lane"><div class="tt-car" id="gr-me">' + TK.ride(ride, 86) + "<span>You</span></div></div>" +
+        '<div class="tt-lane"><div class="tt-car ghost" id="gr-gh">' + TK.ride((ride + 7) % TK.RIDES, 86) + "<span>Ghost " + pace + " wpm</span></div></div></div>" +
+        '<div id="gr-ty"></div><div class="tt-row"><button type="button" class="gbtn g-ghost g-small" id="gr-quit">Stop</button></div>';
+      var me = el.querySelector("#gr-me"), gh = el.querySelector("#gr-gh"), tl = el.querySelector("#gr-t");
+      function place(car, f) { car.style.left = "calc(" + (Math.min(1, f) * 100) + "% - " + Math.min(1, f) * 130 + "px)"; }
+      var ty = TK.typer(el.querySelector("#gr-ty"), text, {
+        onKey: function (st) { if (!t0) { t0 = st.t0; tick(); } place(me, st.pos / chars); },
+        onDone: function (st) { finish(st); }
+      });
+      function tick() {
+        if (done) return;
+        var f = (Date.now() - t0) / ghostMs; place(gh, f);
+        var s = Math.floor((Date.now() - t0) / 1000); tl.textContent = Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
+        raf = requestAnimationFrame(tick);
+      }
+      function finish(st) {
+        done = true; cancelAnimationFrame(raf); place(me, 1);
+        var won = st.ms < ghostMs, best = o.onEnd ? o.onEnd(st.wpm) : st.wpm;
+        ghostWpm = best;
+        if (window.MBZFX && won && MBZFX.confetti) try { MBZFX.confetti(); } catch (e) {}
+        el.insertAdjacentHTML("beforeend", '<div class="gcard tt-done"><h2>' + (won ? "You beat the ghost!" : "The ghost won this time.") + '</h2><p class="g-big tabnum">' + st.wpm + " wpm · " + st.acc + "% right</p>" +
+          '<p class="gm">Your best: ' + best + ' wpm. Next time the ghost can race at your best speed.</p><div class="tt-row" style="justify-content:center"><button type="button" class="gbtn" id="gr-again">Race again</button><a class="gbtn g-ghost" href="#games">All games</a></div></div>');
+        el.querySelector("#gr-again").onclick = function () { pace = best; pick(); };
+      }
+      el.querySelector("#gr-quit").onclick = function () { done = true; cancelAnimationFrame(raf); ty.stop(); pick(); };
+      stopper = function () { done = true; cancelAnimationFrame(raf); ty.stop(); };
+    }
+    pick();
+    return function () { if (stopper) stopper(); };
+  }
+
+  // ---- little pictures for the game cards ----------------------------------------------------------------------
+  function svgWrap(bg, inner) { return '<svg viewBox="0 0 240 130" width="100%" height="130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="130" fill="' + bg + '"/>' + inner + "</svg>"; }
+  function pill(x, y, t, on) { var w = t.length * 9 + 16; return '<rect x="' + (x - w / 2) + '" y="' + (y - 11) + '" width="' + w + '" height="22" rx="8" fill="' + (on ? "#fff7c2" : "#fff") + '"' + (on ? ' stroke="#6d4aff" stroke-width="2"' : "") + '/><text x="' + x + '" y="' + (y + 5) + '" font-family="monospace" font-weight="700" font-size="14" text-anchor="middle" fill="#1e1b2e">' + t + "</text>"; }
+  var ART = {
+    keys: function () { return svgWrap("#ffe6c7", [[60, 60, "#ff5d73", "F"], [120, 45, "#4fb3ff", "J"], [180, 70, "#6fcf74", "K"]].map(function (b) { return '<ellipse cx="' + b[0] + '" cy="' + b[1] + '" rx="22" ry="26" fill="' + b[2] + '"/><path d="M' + b[0] + " " + (b[1] + 26) + "q-6 14 0 30" + '" stroke="#0005" fill="none"/><text x="' + b[0] + '" y="' + (b[1] + 8) + '" font-family="Lexend,sans-serif" font-weight="800" font-size="24" text-anchor="middle" fill="#fff">' + b[3] + "</text>"; }).join("")); },
+    rain: function () { return svgWrap("#7fb2e8", '<rect y="108" width="240" height="22" fill="#6fc26a"/><path d="M70 30c8 12 10 18 0 22c-10-4-8-10 0-22z" fill="#3a8fe0"/><path d="M170 50c8 12 10 18 0 22c-10-4-8-10 0-22z" fill="#3a8fe0"/>' + pill(70, 68, "sad") + pill(170, 88, "flask", true)); },
+    fruit: function () { return svgWrap("#7a4a2a", '<circle cx="80" cy="64" r="26" fill="#e23b3b"/><path d="M80 38l2-10" stroke="#5a3a1a" stroke-width="4"/><ellipse cx="90" cy="30" rx="8" ry="4" fill="#4caf50"/><g transform="translate(170 70) rotate(-20)"><path d="M0-30a30 30 0 0 0 0 60z" fill="#2f9e4f"/><ellipse cx="0" cy="0" rx="7" ry="27" fill="#ff5a6e"/></g><path d="M130 100l70-60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' + pill(80, 112, "apple")); },
+    zombie: function () { return svgWrap("#3a4a7c", '<rect y="90" width="240" height="40" fill="#5f8a4e"/><rect x="0" y="40" width="40" height="90" fill="#9a8f84"/><g transform="translate(150 118)"><rect x="-12" y="-30" width="9" height="30" fill="#4a4a6a"/><rect x="3" y="-30" width="9" height="30" fill="#4a4a6a"/><rect x="-18" y="-70" width="36" height="44" rx="9" fill="#c2418c"/><rect x="-40" y="-64" width="26" height="9" fill="#8fc27a"/><rect x="-40" y="-50" width="24" height="9" fill="#8fc27a"/><circle cy="-88" r="20" fill="#8fc27a"/><circle cx="-7" cy="-92" r="5" fill="#fff"/><circle cx="7" cy="-90" r="6" fill="#fff"/><circle cx="-8" cy="-91" r="2" fill="#222"/><circle cx="6" cy="-89" r="2.5" fill="#222"/></g>' + pill(150, 14, "brains")); },
+    ghost: function () { return svgWrap("#7ec27b", '<rect y="20" width="240" height="40" fill="#55525f"/><rect y="70" width="240" height="40" fill="#55525f"/><g transform="translate(40 18) scale(.6)">' + TK.ride(0, 100).replace(/^<svg[^>]*>|<\/svg>$/g, "") + '</g><g opacity=".5" transform="translate(110 68) scale(.6)">' + TK.ride(17, 100).replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</g>"); }
+  };
+  var list = [
+    { id: "keys", name: "Key Hunt", line: "Pop the balloons by pressing their letter.", how: "Press the letter on a balloon to pop it before it floats away.", unit: "points", art: ART.keys, run: keyhunt },
+    { id: "rain", name: "Word Rain", line: "Pop the raindrops before they land.", how: "Type the word on a raindrop to pop it before it splashes on the grass.", unit: "points", art: ART.rain, run: rain },
+    { id: "fruit", name: "Fruit Slice", line: "Type the word to slice the fruit in the air.", how: "Fruit flies up. Type its word to slice it before it drops. Quick slices make combos.", unit: "points", art: ART.fruit, run: fruit },
+    { id: "zombie", name: "Zombie Defence", line: "Bonk the silly zombies before they reach your fort.", how: "Zombies shuffle towards your fort. Type the word above a zombie to bonk it.", unit: "points", art: ART.zombie, run: zombie },
+    { id: "ghost", name: "Ghost Race", line: "Pick a car or motorbike and race a ghost.", how: "Type to drive. Beat the ghost car to the finish.", unit: "wpm", art: ART.ghost }
+  ];
+  var byId = {}; list.forEach(function (g) { byId[g.id] = g; });
+  var stopper = null;
+  function stop() { if (stopper) { try { stopper(); } catch (e) {} stopper = null; } }
+  function play(id, el, o) {
+    stop();
+    var g = byId[id];
+    if (!g) return;
+    stopper = id === "ghost" ? ghostRace(el, o || {}) : runCanvas(id, el, o || {}, g.run);
+  }
+  function doorArt() {
+    return '<svg viewBox="0 0 240 150" width="240" aria-hidden="true"><rect y="86" width="240" height="44" fill="#55525f"/><path d="M0 108h240" stroke="#fff" stroke-width="3" stroke-dasharray="20 14"/>' +
+      '<g transform="translate(26 70) scale(.9)">' + TK.ride(2, 100).replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</g>" + pill(160, 40, "zoom", true) + pill(80, 30, "apple") + "</svg>";
+  }
+  window.MBZ_TG = { list: list, get: function (id) { return byId[id]; }, play: play, stop: stop, doorArt: doorArt };
+})();
