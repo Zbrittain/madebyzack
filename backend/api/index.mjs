@@ -136,12 +136,19 @@ export function isTeacherEmail(email) {
   const list = String(process.env.TEACHER_EMAILS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
   return !!email && list.includes(email);
 }
-// The site owner (Zack): OWNER_EMAIL if set, else the first email in TEACHER_EMAILS.
-// Only the owner gets the private "My timetable" page (/my-day/, Zack 2026-12-09).
-export function isOwnerEmail(email) {
-  const own = String(process.env.OWNER_EMAIL || process.env.TEACHER_EMAILS || "").toLowerCase().split(/[\s,;]+/).filter(Boolean)[0];
-  return !!email && email === own;
+// Admins (Zack 2026-12-09): ADMIN_EMAILS, comma separated, set by Zack in GitHub. If it is empty,
+// the admin is OWNER_EMAIL, else the first email in TEACHER_EMAILS (the site owner, Zack).
+// Admins get everything teachers get, plus admin-only bits. For now that is only the private
+// timetable (/my-day/, Zack: "only add the timetable role to the admin for now").
+const emailList = (v) => String(v || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+export function isAdminEmail(email) {
+  let list = emailList(process.env.ADMIN_EMAILS);
+  if (!list.length) list = emailList(process.env.OWNER_EMAIL || process.env.TEACHER_EMAILS).slice(0, 1);
+  return !!email && list.includes(email);
 }
+export const isOwnerEmail = isAdminEmail;   // old name
+// Admin flag on a user record ("owner" is the old name, kept until they next sign in).
+export const isAdmin = (item) => !!(item && item.role === "teacher" && (item.admin || item.owner));
 // The owner's timetable: one week of rows {d: 0-4 (Mon-Fri), p: period, s/e: "HH:MM", g: class or job, r: room}.
 const TT_MAX = 120;
 const hhmm = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || "").trim()); if (!m || +m[1] > 23 || +m[2] > 59) throw new Problem(400, "bad_request"); return m[1].padStart(2, "0") + ":" + m[2]; };
@@ -217,7 +224,8 @@ export function cleanLesson(l) {
 }
 
 export function makeHandler(deps) {
-  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...(item.owner ? { owner: true } : {}), ...R.profile(item) });
+  // Four kinds of user: student, teacher, admin (a teacher with the admin flag), parent (for later, no features yet).
+  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...(isAdmin(item) ? { admin: true, owner: true } : {}), ...R.profile(item) });
   return async function handler(event) {
     try {
       const method = event.requestContext?.http?.method || "GET";
@@ -232,7 +240,7 @@ export function makeHandler(deps) {
 
       if (method === "POST" && path === "/login") {
         const { sub, email } = await verifyIdToken(body.provider, body.id_token, body.nonce, deps.fetchJson);
-        if (body.teacher && !isTeacherEmail(email)) throw new Problem(403, "not_teacher");
+        if (body.teacher && !isTeacherEmail(email) && !isAdminEmail(email)) throw new Problem(403, "not_teacher");
         const uid = anonId(keys, body.provider, sub);
         const expires = now() + KEEP_DAYS * DAY;
         let item = await deps.db.get(uid);
@@ -240,7 +248,10 @@ export function makeHandler(deps) {
         item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
         if (body.teacher) {
           item.role = "teacher";
-          if (isOwnerEmail(email)) item.owner = true; else delete item.owner;
+          delete item.owner;
+          if (isAdminEmail(email)) item.admin = true; else delete item.admin;
+        } else if (body.parent && item.role !== "teacher") {
+          item.role = "parent";   // parent or carer (adult, ticked on the sign-in page); no parent features yet
         }
         R.touchDay(item); R.teacherTopUp(item);
         const badges = R.checkBadges(item);
@@ -341,7 +352,7 @@ export function makeHandler(deps) {
       if (path === "/timetable" && (method === "GET" || method === "POST")) {   // the owner's private timetable (/my-day/)
         const item = await deps.db.get(readSession(keys, auth));
         if (!item) throw new Problem(401, "signed_out");
-        if (item.role !== "teacher" || !item.owner) throw new Problem(403, "not_owner");
+        if (!isAdmin(item)) throw new Problem(403, "not_owner");
         if (method === "GET") return reply(200, { timetable: item.tt || null });
         if (["rows", "meetings", "covers", "days", "sow", "plan"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
         const old = item.tt || {};

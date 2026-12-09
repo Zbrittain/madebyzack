@@ -3167,7 +3167,7 @@ function mbzStepWire(box, draw) {
 (function () {
   try { var u = JSON.parse(localStorage.getItem("mbz-user") || "null"); if (u && u.role === "teacher") {
     document.documentElement.classList.add("is-teacher");
-    if (u.owner) document.documentElement.classList.add("is-owner");   // Zack only: his private timetable (/my-day/)
+    if (u.admin || u.owner) document.documentElement.classList.add("is-owner");   // admins only: private timetable (/my-day/)
     // Signed-in teachers: the Play tab becomes Host (Zack, 2026-12-07). Pupils keep Play and just type the code.
     var fix = function () {
       Array.prototype.forEach.call(document.querySelectorAll('.mainnav a[href="/play/"], footer a[href="/play/"]'), function (a) {
