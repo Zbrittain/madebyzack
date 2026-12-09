@@ -185,6 +185,57 @@
         '<g class="a-pin"><path d="M168 56c-8-10-10-14-10-18a10 10 0 0 1 20 0c0 4-2 8-10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="168" cy="38" r="3.5" fill="#fff"/></g>' +
         txt(200, 116, "300 km", 12, "#fff", "a-km"),
         "");
+    },
+    // Dotpath (/play/dotpath/, a "Play on your own" tile): read the code, press the arrows, reach the star.
+    // Beat 1: the highlight reads down the 3 lines. Beats 2-3: each line runs again, its arrow key goes down and the bot moves.
+    codebot: function () {
+      var key = function (x, cls, d) {
+        return '<g transform="translate(' + x + ',100)"><g class="' + cls + '"><rect width="26" height="24" rx="6" fill="#fff" stroke="#cfc4ea" stroke-width="2"/>' +
+          '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>'; };
+      var line = function (y, dot, word) {
+        return '<circle cx="20" cy="' + y + '" r="4.5" fill="' + dot + '"/>' +
+          '<text x="30" y="' + (y + 4.5) + '" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="' + INK + '">' + word + "</text>"; };
+      var cells = "";
+      for (var cx = 0; cx < 3; cx++) for (var cy = 0; cy < 2; cy++)
+        cells += '<rect x="' + (112 + cx * 44) + '" y="' + (30 + cy * 44) + '" width="40" height="40" rx="8" fill="' + ((cx + cy) % 2 ? "#e2daf4" : "#f7f4fc") + '"/>';
+      return svg("codebot",
+        '<rect width="240" height="140" fill="#efe8fb"/>' +
+        '<rect x="6" y="8" width="96" height="78" rx="10" fill="#fff" stroke="#cfc4ea" stroke-width="2"/>' +
+        '<rect class="a-hl" x="10" y="12" width="88" height="20" rx="6" fill="#ffe9a8"/>' +
+        line(22, "#e5484d", "right()") + line(44, "#30a46c", "up()") + line(66, "#3e8ed0", "right()") +
+        key(14, "a-kl", "M17 12H9m3-4-4 4 4 4") + key(42, "a-ku", "M13 17V8m-4 4 4-4 4 4") + key(70, "a-kr", "M9 12h8m-3-4 4 4-4 4") +
+        cells +
+        '<path d="M132 94h44v-44h44" fill="none" stroke="#b9aadf" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>' +
+        '<g transform="translate(220,50)"><g class="a-goal"><path d="M0 -13l3.8 7.7 8.5 1.2-6.2 6 1.5 8.4L0 6.3l-7.6 4 1.5-8.4-6.2-6 8.5-1.2z" fill="#ffd23f" stroke="#b88600" stroke-width="1.6" stroke-linejoin="round"/></g></g>' +
+        '<g transform="translate(132,94)"><g class="a-bot"><circle r="14" fill="#8e4ec6"/><rect x="-8" y="-6" width="16" height="9" rx="4" fill="#fff"/>' +
+        '<circle cx="-3.5" cy="-1.5" r="2" fill="' + INK + '"/><circle cx="3.5" cy="-1.5" r="2" fill="' + INK + '"/></g></g>',
+        "");
+    },
+    // Typing game (coming soon, a "Play on your own" tile): keys light up, the word fills in, the car races to the flag
+    typing: function () {
+      var keys = "", lit = { "1,0": "a-k1", "2,5": "a-k2", "2,2": "a-k3" };   // r, a, m
+      [[18, 10], [24, 9], [33, 7]].forEach(function (r, ri) {
+        for (var i = 0; i < r[1]; i++) {
+          var c = lit[ri + "," + i];
+          keys += '<rect' + (c ? ' class="' + c + '"' : "") + ' x="' + (r[0] + i * 19) + '" y="' + (84 + ri * 17) + '" width="16" height="14" rx="3.5" fill="#fff" stroke="#bfe0d0" stroke-width="1.5"/>';
+        }
+      });
+      var road = "", flag = "";
+      for (var rx = 0; rx < 280; rx += 30) road += '<path d="M' + rx + ' 52h14"/>';
+      for (var fy = 0; fy < 8; fy++) flag += '<rect x="' + (fy % 2 ? 3 : 0) + '" y="' + fy * 4 + '" width="3" height="4" fill="' + INK + '"/>';
+      return svg("typing",
+        '<rect width="240" height="140" fill="#e6f6ef"/>' +
+        '<rect x="0" y="34" width="240" height="36" fill="#5d6779"/><g class="a-road" stroke="#fff" stroke-width="3" stroke-linecap="round">' + road + "</g>" +
+        '<rect x="0" y="30" width="240" height="4" fill="#30a46c"/><rect x="0" y="70" width="240" height="4" fill="#30a46c"/>' +
+        '<g transform="translate(222,36)"><rect width="6" height="32" fill="#fff"/>' + flag + "</g>" +
+        '<g transform="translate(40,52)"><g class="a-car"><rect x="-22" y="-9" width="44" height="16" rx="7" fill="#e5484d"/><path d="M-10 -9l5-8h14l6 8z" fill="#ff8a8e"/><path d="M-6 -10l3-5h6v5zM5 -10v-5h3l4 5z" fill="#cdeefc"/>' +
+        '<circle cx="-12" cy="8" r="5" fill="' + INK + '"/><circle cx="12" cy="8" r="5" fill="' + INK + '"/><circle cx="-12" cy="8" r="2" fill="#c9c2dc"/><circle cx="12" cy="8" r="2" fill="#c9c2dc"/></g></g>' +
+        '<rect x="8" y="6" width="96" height="22" rx="8" fill="#fff" stroke="#bfe0d0" stroke-width="1.5"/>' +
+        '<text x="18" y="22" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="15" fill="#b5acc9">ram</text>' +
+        '<text x="18" y="22" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="15" fill="#1f7a4d"><tspan class="a-t1">r</tspan><tspan class="a-t2">a</tspan><tspan class="a-t3">m</tspan></text>' +
+        '<rect x="12" y="78" width="204" height="58" rx="9" fill="#d2ecdf"/>' + keys +
+        txt(124, 22, "+1 word", 13, "#ffd23f", "a-plus", "start"),
+        "");
     }
   };
   var STEPS = {
@@ -195,7 +246,9 @@
     climb: ["Answer for energy", "Jump up the ledges", "Reach the cloud"],
     fish: ["Answer for energy", "Cast your line", "Catch big data fish"],
     draw: ["One pupil draws", "Everyone guesses", "Fast guesses win"],
-    geo: ["Look around", "Drop a pin", "Closest wins"]
+    geo: ["Look around", "Drop a pin", "Closest wins"],
+    codebot: ["Read the code", "Press the arrows", "Reach the star"],
+    typing: ["Learn the keys", "Type the words", "Race to the flag"]
   };
 
   // The art box for one tile: scene + "how it plays" strip

@@ -600,7 +600,9 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 # Dotpath (was Code Bot): taken off the top menu again 2026-12-09 (Zack): only a tile on Play ("Play on your own").
 # Games pupils play on their own (no teacher, no code): tiles on /play/ under "Play on your own".
 # Add a new one (e.g. the typing game) as one more entry: [link, icon, name, one line].
-SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer: read the code and press the arrows. 200 levels."]]
+# [link, icon, name, short line, scene id in assets/gamecards.js, label]. No link = a "Coming soon" tile.
+SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer. 200 levels.", "codebot", "Logic puzzle"],
+              ["", svg("keyboard"), "Typing game", "Learn the keys, then race.", "typing", ""]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
 # Host (2026-12-09, Zack): gold, teachers only, the far right button. Play stays for teachers too. Not in the footer.

@@ -1215,6 +1215,35 @@ html[data-motion="reduce"] .game .f-fin{animation:none}
 @keyframes gc-ku{0%,50%{transform:none;opacity:1}52%,58%{transform:translateY(2px);opacity:.6}60%,100%{transform:none;opacity:1}}
 @keyframes gc-goal{0%,80%{transform:none}85%{transform:scale(1.5) rotate(20deg)}90%,100%{transform:scale(1.15)}}
 
+/* Typing game (coming soon tile on /play/): beat 1 keys light one by one, beat 2 the word types in, beat 3 the car races */
+.game .g-tile:is(:hover,:focus-visible,.gc-play) .gc-typing :is(.a-k1,.a-k2,.a-k3,.a-t1,.a-t2,.a-t3,.a-car,.a-road){animation:var(--gc-a) var(--gc-t) infinite both}
+.game .gc-typing .a-k1{--gc-a:gc-k1}.game .gc-typing .a-k2{--gc-a:gc-k2}.game .gc-typing .a-k3{--gc-a:gc-k3}
+.game .gc-typing .a-t1{--gc-a:gc-t1}.game .gc-typing .a-t2{--gc-a:gc-t2}.game .gc-typing .a-t3{--gc-a:gc-t3}
+.game .gc-typing .a-car{--gc-a:gc-car}.game .gc-typing .a-road{--gc-a:gc-road}.game .gc-typing .a-plus{--gc-a:gc-tplus}
+@keyframes gc-k1{0%,3%,11%,37%,45%,100%{fill:#fff}4%,10%,38%,44%{fill:#4fd1c0}}
+@keyframes gc-k2{0%,12%,20%,45%,53%,100%{fill:#fff}13%,19%,46%,52%{fill:#4fd1c0}}
+@keyframes gc-k3{0%,21%,29%,53%,61%,100%{fill:#fff}22%,28%,54%,60%{fill:#4fd1c0}}
+@keyframes gc-t1{0%,37%{opacity:0}38%,96%{opacity:1}100%{opacity:0}}
+@keyframes gc-t2{0%,45%{opacity:0}46%,96%{opacity:1}100%{opacity:0}}
+@keyframes gc-t3{0%,53%{opacity:0}54%,96%{opacity:1}100%{opacity:0}}
+@keyframes gc-tplus{0%,60%{opacity:0;transform:translateY(6px)}63%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes gc-car{0%,66%{transform:none;opacity:1}90%{transform:translateX(150px);opacity:1}94%{transform:translateX(162px);opacity:0}95%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes gc-road{0%,66%{transform:none}90%,100%{transform:translateX(-60px)}}
+
+/* "Play on your own" tiles on /play/ (Zack, 2026-12-09): same animated tiles as the Host picker, two across */
+.game .g-solo{width:min(100%,520px)}
+.game .g-solot{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.game .g-solot{grid-template-columns:1fr}}
+.game .g-solot .g-tile{text-decoration:none;color:var(--g-fg)}
+.game .g-solot .g-tart{height:170px}.game .g-solot .g-tart>svg.gc{height:130px!important}
+.game .g-solot .g-tname{font-size:1.15rem}
+.game .g-solot .g-tline{font-size:.95rem}
+.game .g-s-bughunt{--gk:#e5484d}.game .g-s-codebot{--gk:#8e4ec6}.game .g-s-typing{--gk:#30a46c}
+.game .g-solot .g-soon{cursor:default;border-style:dashed}
+.game .g-solot .g-soon .g-tkind{color:var(--g-muted)}
+.game .g-solot #bhtile[aria-expanded="true"]{border-color:var(--gk);box-shadow:0 0 0 2px var(--gk)}
+.game .g-solo #practice{width:auto}
+
 /* No motion: nothing moves; the strip lists all 3 steps instead */
 @media (prefers-reduced-motion:reduce){.game .gc [class*="a-"],.game .gc-st,.game .gc-dots i{animation:none!important}}
 html[data-motion="reduce"] .game .g-pick .g-tart{height:auto}
