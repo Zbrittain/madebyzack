@@ -108,7 +108,19 @@ function cleanSettings(s) {
 export function cleanGuard(g) {
   g = g || {};
   const pen = Math.round(Number(g.pen));
-  return { pen: pen >= 0 && pen <= 60 ? pen : 5, blur: g.blur !== false, hover: !!g.hover, copy: g.copy !== false };
+  const qsecs = Math.round(Number(g.qsecs));   // seconds to answer each question at their own pace (0 = no limit)
+  return { pen: pen >= 0 && pen <= 60 ? pen : 5, blur: g.blur !== false, hover: !!g.hover, copy: g.copy !== false,
+           zero: !!g.zero, qsecs: qsecs >= 5 && qsecs <= 300 ? qsecs : 0 };
+}
+
+// A pupil's answer. {skip: true} means no answer: the time per question ran out, or the pupil left the game and the
+// teacher's "Stop looking up answers" rule says that question scores 0. It is kept as a wrong answer (any choice that
+// isn't the right one), so every game counts it as wrong with no points, and the stats stay the same shape.
+export function choiceOf(body, q, fail) {
+  if (body.skip === true) return (q.c + 1) % 4;
+  const ch = Number(body.choice);
+  if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
+  return ch;
 }
 
 // ---- scoring (worked out from the answers each time, so nothing drifts) -----
@@ -330,21 +342,21 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");
-    const ch = Number(body.choice), n = Number(body.n);
-    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
+    const n = Number(body.n);
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
     if (n !== Object.keys(p.ans || {}).length) fail(409, "already_answered");
     const qi = selfQi(pid, n, meta.questions.length), q = meta.questions[qi];
+    const ch = choiceOf(body, q, fail);
     const ok = await games.setAnswer(code, pid, n, qi * 4 + ch, 0);
     if (!ok) fail(409, "already_answered");
     return { ok: true, right: ch === q.c, c: q.c, why: q.why };
   }
 
   if (path === "/game/answer") {
-    const qi = Number(body.qi), ch = Number(body.choice);
+    const qi = Number(body.qi);
     if (meta.phase !== "question" || qi !== meta.qi) fail(409, "too_late");
-    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
+    const ch = choiceOf(body, meta.questions[qi], fail);
     const t = meta.settings.timer;
     if (t && nowMs() > meta.qStart + (t + 2) * 1000) fail(409, "too_late");   // 2 seconds' grace for slow networks
     const p = await games.getPlayer(code, pid);

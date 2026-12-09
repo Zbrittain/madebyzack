@@ -14,7 +14,7 @@
 //   /game/answer {code, n, choice}   n = how many things this player has done so far
 //   /game/buy {code, n, item}        item 0, 1 or 2
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
-import { selfQi } from "./games.mjs";
+import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
 
@@ -86,9 +86,8 @@ export async function tycoonRoute({ path, body, code, meta, pid, isHost, games, 
       if (!(await games.setAnswer(code, pid, n, "u" + k))) fail(409, "already_answered");
       return { ok: true };
     }
-    const ch = Number(body.choice);
-    if (!(ch >= 0 && ch <= 3)) fail(400, "bad_choice");
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
+    const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c, run = right ? st.run + 1 : 0;
     return { ok: true, right, c: q.c, why: q.why,

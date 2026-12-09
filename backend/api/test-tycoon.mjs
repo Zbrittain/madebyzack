@@ -42,6 +42,10 @@ st = await call("S0", "/game/state", { code }); assert.equal(st.me.bytes, 4); as
 assert.equal((await call("S0", "/game/answer", { code, n: 2, choice: 0 })).error, "already_answered");
 assert.equal((await call("S0", "/game/buy", { code, n: 3, item: 0 })).error, "too_poor");
 for (let i = 0; i < 6; i++) await answer("S0", true);
+// No answer (time per question ran out, or the 0-points rule after leaving the game): counts as wrong, no bytes
+r = await call("S1", "/game/answer", { code, n: 0, skip: true }); assert.equal(r.right, false); assert.equal(r.bytes, 0);
+assert.equal((await call("S1", "/game/answer", { code, n: 1 })).error, "bad_choice");
+st = await call("S1", "/game/state", { code }); assert.equal(st.n, 1);
 st = await call("S0", "/game/state", { code }); assert.equal(st.me.bytes, 12);   // 1+1+2 three times
 r = await call("S0", "/game/buy", { code, n: st.n, item: 0 }); assert.equal(r.ok, true);
 st = await call("S0", "/game/state", { code }); assert.equal(st.me.bytes, 2); assert.deepEqual(st.me.lv, [1, 0, 0]); assert.equal(st.me.perRight, 2);
@@ -51,7 +55,7 @@ st = await call("S0", "/game/state", { code }); assert.equal(st.me.bytes, 0); as
 r = await answer("S0", false); assert.equal(r.bytes, 0);
 // Students see no leaderboard (off by default); the teacher sees everyone
 assert.equal(st.top, undefined);
-const h = await call("T", "/game/state", { code }); assert.equal(h.top.length, 2); assert.equal(h.answered, 11); assert.equal(h.right, 9);
+const h = await call("T", "/game/state", { code }); assert.equal(h.top.length, 2); assert.equal(h.answered, 12); assert.equal(h.right, 9);   // includes S1's no-answer
 assert.equal(h.q, undefined);
 // Time runs out
 now += 5 * 60000 + 6500;   // + the 4 s countdown

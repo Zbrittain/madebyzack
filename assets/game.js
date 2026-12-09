@@ -27,7 +27,12 @@
   // (mbz-host-guest), so a pupil tab in the same browser is a different person, not the host (Zack, 2026-12-06).
   var GUEST_KEY = ROLE === "host" ? "mbz-host-guest" : "mbz-guest";
   function token() { return get("mbz-session") || get(GUEST_KEY); }
+  // SKIP.next: the next answer is sent as "no answer" (time per question ran out). SKIP.zero: the pupil left the game
+  // and the teacher's rule says their next answer scores 0. The server counts both as wrong (games.mjs choiceOf).
+  var SKIP = { next: false, zero: false };
   function call(path, body, method) {
+    if (path === "/game/answer" && (SKIP.next || SKIP.zero)) {
+      if (SKIP.zero && !SKIP.next && SKIP.onZero) SKIP.onZero(); body = Object.assign({}, body, { skip: true }); delete body.choice; SKIP.next = SKIP.zero = false; }
     var h = { "content-type": "application/json" }, t = token();
     if (t) h.authorization = "Bearer " + t;
     return fetch(API + path, { method: method || "POST", headers: h, body: method === "GET" ? undefined : JSON.stringify(body || {}) })
@@ -334,6 +339,11 @@
   if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
   window.addEventListener("resize", fit);
   document.addEventListener("fullscreenchange", fit);
+  // Pupils' own Full screen button (in the You bar), so they can focus on the game
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest || !ev.target.closest(".g-fsme")) return;
+    if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen().catch(function () {});
+  });
   function timeLeft(s) {
     if (s.pace === "self") return s.phase === "live" ? Math.max(0, (s.endsAt - (Date.now() + (s.offset || 0))) / 1000) : null;
     if (!s.settings.timer || s.phase !== "question") return null;
@@ -486,7 +496,8 @@
     function youBar(s) {
       var el = root.querySelector(".g-you"), me = s && s.me;
       if (!me || !me.nick || s.phase === "lobby" || s.practice) { if (el) el.remove(); return; }
-      var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>";
+      var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>" +
+        '<button type="button" class="g-fsme" title="Full screen" aria-label="Full screen">' + ICO.full + "</button>";
       if (!el) { el = document.createElement("p"); el.className = "g-you"; root.insertBefore(el, root.firstChild); }
       if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); if (window.MBZFX) MBZFX.flame(); }
     }
@@ -578,8 +589,9 @@
         G.card = document.createElement("div");
         G.card.className = "g-wait"; G.card.setAttribute("role", "status");
         G.card.innerHTML = '<p class="g-wait-t">Paused for a moment</p><p class="g-wait-n tabnum"></p>' +
-          '<p>You left the game or right-clicked, so answering is paused. Stay on this page to keep going.</p>';
+          '<p>You left the game or right-clicked, so answering is paused. Stay on this page to keep going.</p><p class="g-wait-z" hidden><b>Your next answer scores 0 points.</b></p>';
       }
+      G.card.querySelector(".g-wait-z").hidden = !G.zeroNote;
       var holder = document.fullscreenElement || document.body;
       if (G.card.parentNode !== holder) holder.appendChild(G.card);
       G.card.hidden = false;
@@ -596,7 +608,11 @@
       try { sessionStorage.removeItem(gKey()); } catch (e) {}
       if (G.card) G.card.hidden = true;
     }
-    function penalty() { if (G.g && G.g.pen > 0) lockUntil(Date.now() + G.g.pen * 1000); }
+    function penalty() {
+      if (!G.g) return;
+      if (G.g.zero) { SKIP.zero = true; G.zeroNote = true; }
+      if (G.g.pen > 0 || G.g.zero) lockUntil(Date.now() + Math.max(G.g.pen, G.g.zero ? 3 : 0) * 1000);
+    }
     window.addEventListener("blur", penalty);
     document.addEventListener("visibilitychange", function () { if (document.hidden) penalty(); });
     document.addEventListener("contextmenu", function (ev) {
@@ -609,7 +625,48 @@
     });
     // While paused, answers can't be clicked or picked with the 1 to 4 keys (moving in the platform games still works)
     window.addEventListener("keydown", function (ev) { if (G.until && /^[1-4]$/.test(ev.key)) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
-    window.addEventListener("click", function (ev) { if (G.until && ev.target.closest && ev.target.closest(".ans")) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+    window.addEventListener("click", function (ev) { if (G.until && !QC.forcing && ev.target.closest && ev.target.closest(".ans")) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+    // Time to answer each question (teacher's setting guard.qsecs, own-pace games only). A bar above the answers
+    // runs down; it pauses while answering is paused. At zero the question counts as no answer (wrong, no points)
+    // and the game moves on as it does after a wrong answer.
+    var QC = { key: "", ends: 0, done: false, el: null, last: 0, forcing: false };
+    function qClock() {
+      var s = poll.last, secs = G.g && G.g.qsecs, now = Date.now();
+      var teacherLed = s && (s.pace === "teacher" || s.phase === "question");
+      var ans = secs && !teacherLed ? root.querySelector(".ans") : null;
+      var btn = ans && ans.querySelector("button[data-i]:not([disabled])");
+      if (G.until && QC.ends) QC.ends += now - (QC.last || now);
+      QC.last = now;
+      if (QC.timedOut) root.querySelectorAll(".ans .g-picked").forEach(function (e) { e.classList.remove("g-picked"); });   // they didn't pick it
+      if (!btn) { if (QC.el) { QC.el.remove(); QC.el = null; } return; }
+      var qt = root.querySelector(".g-qt"), key = (s && s.n) + "|" + (qt ? qt.textContent : ans.textContent);
+      if (key !== QC.key) {
+        var start = s && s.startAt ? s.startAt - (s.offset || 0) : now;
+        QC.key = key; QC.done = false; QC.timedOut = false; QC.ends = Math.max(now, start) + secs * 1000;
+      }
+      if (!QC.el || !QC.el.isConnected || QC.el.nextSibling !== ans) {
+        if (QC.el) QC.el.remove();
+        QC.el = document.createElement("div"); QC.el.className = "g-qclock";
+        QC.el.innerHTML = '<span class="g-qclock-bar"><i></i></span><span class="g-qclock-n tabnum" aria-hidden="true"></span>';
+        ans.parentNode.insertBefore(QC.el, ans);
+      }
+      var left = Math.max(0, (QC.ends - now) / 1000);
+      QC.el.querySelector("i").style.width = (100 * left / secs) + "%";
+      QC.el.querySelector(".g-qclock-n").textContent = Math.ceil(left) + "s";
+      QC.el.classList.toggle("g-low", left <= 5);
+      if (left <= 0 && !QC.done && !G.until) {
+        QC.done = true; QC.timedOut = true; SKIP.next = true; QC.forcing = true;
+        try { btn.click(); } finally { QC.forcing = false; }
+        toast("Time's up. No points for that one.");
+      }
+    }
+    setInterval(qClock, 200);
+    SKIP.onZero = function () { G.zeroNote = false; toast("0 points for that one, because you left the game."); };
+    function toast(t) {
+      var el = document.createElement("div"); el.className = "g-toast"; el.setAttribute("role", "status"); el.textContent = t;
+      (document.fullscreenElement || document.body).appendChild(el);
+      setTimeout(function () { el.remove(); }, 2600);
+    }
 
     var lastKey = "", fbShowing = false, pupilPhase = null;
     function onState(s, prev, err) {
@@ -872,10 +929,21 @@
           : "Nothing happens when a pupil leaves the game.") + "</p>" +
         tog("guardBlur", "Blur the question when the mouse leaves it", "The question and answers go blurry when the mouse moves away from them.") +
         tog("guardHover", "Only show the question while the mouse is on it", "The question is hidden until the pupil points at it. Stronger than blur.") +
-        tog("guardCopy", "No selecting or copying", "Pupils can't highlight, copy or right-click the question (this stops Google's \"Search for\" menu).") + "</div>";
+        tog("guardCopy", "No selecting or copying", "Pupils can't highlight, copy or right-click the question (this stops Google's \"Search for\" menu).") +
+        tog("guardZero", "0 points for leaving the game", "If a pupil switches tab, opens another app or right-clicks, their next answer scores 0, even if it is right.") + "</div>" + qsecsOpt();
+    }
+    // Time to answer each question (own-pace quiz games; teacher-led Bug Hunt has its own timer)
+    function qsecsOpt() {
+      if (setup.game === "bughunt" && setup.pace === "teacher") return "";
+      var v = +setup.guardSecs || 0;
+      return '<div class="gcard"><p class="g-lbl">Time to answer each question</p><div class="g-seg">' + [[0, "No limit"], [10, "10s"], [20, "20s"], [30, "30s"], [60, "1 min"]].map(function (o) {
+        return '<button type="button" class="g-chip" data-set="guardSecs" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
+        '<p class="gm g-small" style="margin-top:8px">' + (v ? "A bar shows the time left. If it runs out, that question scores no points and the next one comes up."
+          : "Pupils can take as long as they need on each question.") + "</p></div>";
     }
     function guardOf() {
-      return { pen: setup.guardPen == null ? 5 : +setup.guardPen, blur: !!setup.guardBlur, hover: !!setup.guardHover, copy: !!setup.guardCopy };
+      return { pen: setup.guardPen == null ? 5 : +setup.guardPen, blur: !!setup.guardBlur, hover: !!setup.guardHover, copy: !!setup.guardCopy,
+               zero: !!setup.guardZero, qsecs: +setup.guardSecs || 0 };
     }
     // Pupils' names (every game): random friendly names, or pupils type their own (checked for rude words on the server)
     function namesOpt() {
@@ -1354,7 +1422,8 @@
         draw(top + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">' +
           '<ol class="g-steps" aria-label="How to join">' +
           '<li><span class="g-stepn">1</span><span class="g-stepico">' + ICO.globe + '</span><div><p class="g-steplbl">Go to</p>' +
-            '<button type="button" class="g-url" id="copyjoin" title="Copy a join link with the code in it">' + esc(CFG.joinUrl || location.host + "/play") + "</button></div></li>" +
+            '<button type="button" class="g-url" id="copyjoin" title="Copy a join link with the code in it">' + esc(CFG.joinUrl || location.host + "/play") + "</button></div>" +
+            (window.MBZQR ? '<span class="g-qr" title="Scan to join">' + window.MBZQR("https://madebyzack.co.uk/play/?code=" + s.code) + '<span class="gm g-small">or scan</span></span>' : "") + "</li>" +
           '<li><span class="g-stepn">2</span><span class="g-stepico">' + ICO.keys + '</span><div><p class="g-steplbl">Type the code</p>' +
             '<p class="g-digits tabnum" aria-label="Game code ' + esc(s.code.split("").join(" ")) + '">' + digits + "</p></div></li>" +
           '<li><span class="g-stepn">3</span><span class="g-stepico">' + ICO.person + '</span><div><p class="g-steplbl">' + (s.typed ? "Type your name, then pick a character" : "Pick a character") + "</p></div></li>" +
