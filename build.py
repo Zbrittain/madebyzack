@@ -545,7 +545,7 @@ def section_extras(sid, keys, shared=()):
 # ---- settings menu (text size, colours, reading options) ---------------------
 HEAD_JS = """<script>(function(){var d=document.documentElement,s={};d.classList.add("js");try{s=JSON.parse(localStorage.getItem("mbz-settings")||"{}");if(!s.size&&localStorage.getItem("mbz-big")==="1")s.size="4"}catch(e){}
 ["size","font","spacing","motion","contrast","tint"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,s[k])});
-d.setAttribute("data-mode",(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+d.setAttribute("data-mode",s.look==="light"||s.look==="dark"?s.look:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 if(s.font==="easy"){var l=document.createElement("link");l.rel="stylesheet";l.id="easyfont";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";document.head.appendChild(l)}})()</script>"""
 
 GEAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
@@ -560,6 +560,7 @@ SETTINGS_HTML = (
     f'<div class="settings"><button type="button" class="tool setbtn" id="setbtn" aria-expanded="false" aria-controls="setpanel" title="Settings">{GEAR}<span class="sr">Settings</span></button>'
     '<div class="setpanel" id="setpanel" role="dialog" aria-label="Settings" hidden><form id="setform">'
     + _seg("size", "Text size", [(v, f'<span class="sz sz{i}" aria-hidden="true">A</span><span class="sr">{n}</span>') for i, (v, n) in enumerate(_SIZES, 1)])
+    + _seg("look", "Colours", [("", "Auto"), ("light", "Light"), ("dark", "Dark")], "Auto follows your device.")
     + _seg("tint", "Page tint", [("", "None"), ("cream", "Cream"), ("blue", "Blue"), ("yellow", "Yellow")], "Some people find a tinted page easier to read. Light colours only.")
     + _seg("font", "Font", [("", "Standard"), ("easy", "Easy-read")])
     + _seg("spacing", "Spacing", [("", "Normal"), ("wide", "Wider")])

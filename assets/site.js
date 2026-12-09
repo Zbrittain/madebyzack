@@ -9,7 +9,8 @@
   if (!s.size && d.getAttribute("data-size")) s.size = d.getAttribute("data-size");
   function apply() {
     KEYS.forEach(function (k) { if (s[k]) d.setAttribute("data-" + k, s[k]); else d.removeAttribute("data-" + k); });
-    d.setAttribute("data-mode", dark && dark.matches ? "dark" : "light");   // colours follow the device (theme choice removed 2026-12-07)
+    // Colours: Auto follows the device, or Light / Dark (back by Zack's request 2026-12-09, saved as "look")
+    d.setAttribute("data-mode", s.look === "light" || s.look === "dark" ? s.look : (dark && dark.matches ? "dark" : "light"));
     if (s.font === "easy" && !document.getElementById("easyfont")) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "easyfont";
       l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
