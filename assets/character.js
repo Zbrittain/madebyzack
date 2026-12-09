@@ -352,7 +352,7 @@
   // ---- ways to earn, teacher gifts ---------------------------------------------------------
   var X = CAT.xp;
   $("cc-earn").innerHTML = [["book", "Read a topic page to the end", "+" + X.page + " Brittcoins"], ["check", "Visit on a new day", "+" + X.daily + " Brittcoins"],
-    ["bug", "Finish a Bug Hunt game", "+" + X.gameBase + " Brittcoins, plus " + X.gameRight + " for each right answer"], ["flame", "Learn 3 days in a row", "+" + X.streak3 + " Brittcoins"]]
+    ["bug", "Play a class game", "+" + X.prizeTop + " Brittcoins for 1st place (or the winning team), down to +" + X.prizeLow + " for everyone else"], ["flame", "Learn 3 days in a row", "+" + X.streak3 + " Brittcoins"]]
     .map(function (w) { return '<div class="cc-ew"><span class="cc-ib">' + ico(w[0]) + "</span><span>" + w[1] + "<small>" + w[2] + "</small></span></div>"; }).join("");
   if (user && user.role === "teacher") {
     $("cc-teacher").hidden = false; $("cc-teachlink").hidden = false;

@@ -58,6 +58,7 @@
     set(localStorage, KEY_USER, user);
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.role === "teacher" ? "Teacher" : "Student" });
+    var tl = document.getElementById("acc-tlinks"); if (tl) tl.hidden = user.role !== "teacher";
     nickConfirm(false);
     var tn = document.getElementById("acc-tname");   // teachers type their own name for games
     if (tn) { tn.hidden = user.role !== "teacher"; var ti = document.getElementById("acc-tname-in"); if (ti && !ti.value) ti.value = user.nick; }

@@ -37,6 +37,7 @@ import { paintRoute, cleanPaintSettings } from "./paint.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { randomName, cleanName, nameKey } from "./names.mjs";
 import { CREW } from "./crew.mjs";
+import * as R from "./rewards.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 4000;
 
@@ -270,6 +271,8 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   }
 
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
+  // Game over: Brittcoins for signed-in players, by finishing place (see prize below and docs/brittcoins.md)
+  if (path === "/game/state" && out && out.phase === "done" && !isHost) out.prize = await prize({ out, meta, code, pid, uid, keys, users, games });
   // Every state says whether this browser is the host, so a host page can drop a saved game that isn't its own
   if (path === "/game/state" && out) { out.amHost = isHost; out.typed = !!meta.typed; }
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
@@ -280,6 +283,28 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
                  ends: meta.pickEnds || 0, secs: meta.pickSecs || 0, unpicked: isHost ? (out.names || []).filter((n) => !n.look).length : undefined };
   }
   return out;
+}
+
+// Brittcoins at the end of a game: 1st place 100 down to 10 for last, the whole winning team 100 (rewards.mjs prizeFor).
+// Only signed-in players get them; guests are told signed-in players earn them. Paid once per game: the player's row
+// remembers it (so later checks are cheap) and so does the user's record (rewards.mjs gamePrize).
+async function prize({ out, meta, code, pid, uid, keys, users, games }) {
+  if (isGuest(uid)) return { guest: true };
+  const p = await games.getPlayer(code, pid);
+  if (!p) return null;
+  if (p.prize) return p.prize;
+  const players = await games.players(code), hostRow = "p#" + playerId(keys, code, meta.host);
+  const gone = new Set((meta.kicked || []).map((k) => "p#" + k));
+  const of = Math.max(1, players.filter((q) => q.sk !== hostRow && !gone.has(q.sk)).length);
+  const place = Number(out.rank || (out.me && out.me.place)) || of;
+  const won = out.teamWon === true || (meta.mode === "bughunt" && out.win === true);
+  const rec = await users.get(uid);
+  if (!rec) return null;
+  const got = R.gamePrize(rec, { code, mode: meta.mode, place, of, won });
+  if (got) { R.checkBadges(rec); await users.put(rec); }
+  p.prize = got || { coins: 0, place, of, won, before: true };
+  await games.putPlayer(p);
+  return p.prize;
 }
 
 // Each game's own routes; Bug Hunt (teacher led or the older own-pace version) is below
@@ -420,6 +445,7 @@ export function view(meta, players, { isHost, pid }) {
     out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).map((r) => ({ pid: r.pid, nick: r.nick, look: r.look, gold: r.gold, zaps: r.zaps, right: r.right }));
   if (meta.phase === "done") {
     out.win = s.hp <= 0;
+    if (me) out.rank = 1 + s.rows.filter((r) => r.zaps > me.zaps).length;   // for the Brittcoin prize
     if (isHost) out.perQ = meta.questions.map((q, i) => ({ q: q.q, t: q.t, answered: s.perQ[i].answered, right: s.perQ[i].right }));
     if (isHost || meta.settings.board) out.top = s.rows.slice().sort((a, b) => b.zaps - a.zaps).slice(0, isHost ? 60 : 3)
       .map((r) => ({ nick: r.nick, look: r.look, gold: r.gold, zaps: r.zaps, right: r.right }));

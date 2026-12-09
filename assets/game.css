@@ -783,6 +783,16 @@ html.g-focus main.playwide>.g-escape{flex:none}
 .game .g-nameinp:focus{outline:none;border-color:var(--g-hi)}
 .game .g-namecard .gm{margin:0}
 .game .g-code .g-cbox:nth-child(3){margin-right:clamp(8px,2vw,18px)}   /* 3 + 3, like the board */
+
+/* Brittcoins at the end of a game (game.js prizeNote) */
+.g-prize{position:fixed;top:max(16px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;
+  max-width:calc(100vw - 32px);padding:12px 20px;border-radius:16px;border:3px solid #e0a82e;background:#fff8e1;color:#3d2c00;font:inherit;font-size:1.15rem;
+  box-shadow:0 8px 28px rgba(0,0,0,.2);cursor:pointer;transition:opacity .5s}
+.g-prize .bcoin{width:28px;height:28px;flex:none}
+.g-prize b{font-size:1.3rem}
+.g-prize.guest{border-color:#9aa5a3;background:#f3f6f5;color:#2b3433;font-size:1rem}
+.g-prize.out{opacity:0}
+@media (prefers-reduced-motion:reduce){.g-prize{transition:none}}
 /* Fit the screen while a game is open (2026-12-08): game pictures shrink to the space left, so nothing needs scrolling */
 html.g-focus .game:not(:fullscreen) .c-cv{height:clamp(220px,calc(100dvh - 450px),600px)}
 html.g-focus .game:not(:fullscreen) .pr-board{height:clamp(240px,calc(100dvh - 400px),680px)}

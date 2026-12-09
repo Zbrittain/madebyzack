@@ -811,13 +811,22 @@ def build_search():
 def build_reports():
     """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
     body = f'''<h1>Reports {TONLY}</h1>
-<p class="lede">Bugs and additions saved with the gold <b>Report</b> button at the bottom of each page. Tick one when it's sorted.</p>
+<p class="lede">Bugs and additions saved with the gold <b>Report</b> button at the bottom of each page. Tick one when it's sorted. See also the <a href="/coins/">Brittcoin log</a>.</p>
 <p class="rpl-empty" id="rpl-msg" role="status" hidden></p>
 <div id="rpl"></div>
 <script src="/assets/reports-list.js?v={BUILD}" defer></script>'''
     write("/reports/", page("Reports", body, [("Home", "/"), ("Reports", None)], nav="account",
                             index=False, desc="Teacher only list of bug and idea reports."))
 
+
+def build_coins():
+    """/coins/: teacher only Brittcoin log, every award added up by source and every purchase by item type (assets/coins.js, docs/brittcoins.md)."""
+    body = f'''<h1>Brittcoin log {TONLY}</h1>
+<p class="lede">Where students' Brittcoins come from and what they spend them on, added up over every account. Use it to keep prices and rewards balanced.</p>
+<div id="coins"></div>
+<script src="/assets/coins.js?v={BUILD}" defer></script>'''
+    write("/coins/", page("Brittcoin log", body, [("Home", "/"), ("Brittcoin log", None)], nav="account",
+                            index=False, desc="Teacher only log of Brittcoin rewards and spending."))
 
 def rich(h):
     """Question or mark scheme HTML for the exam builder: icons drawn, code shown plain with line numbers."""
@@ -1085,6 +1094,7 @@ def build_account():
   <p class="accnew" id="acc-new" hidden>Welcome! This is your nickname.</p>
   <span class="rolepill" id="acc-role">Student</span>
   <p class="nick" id="acc-nick"></p>
+  <p class="acc-tlinks" id="acc-tlinks" hidden><a href="/reports/">Reports</a> <span aria-hidden="true">|</span> <a href="/coins/">Brittcoin log</a></p>
   <div class="accbtns" id="acc-btns">
     {REROLL}    <button type="button" class="btn ghost" id="acc-signout">{svg("arrowout")}<span>Sign out</span></button>
   </div>
@@ -1662,6 +1672,7 @@ def main():
     build_home()
     build_revise()
     build_reports()
+    build_coins()
     build_course()
     build_ks3()
     build_study()

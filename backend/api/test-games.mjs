@@ -80,6 +80,17 @@ assert.equal(st.top[0].right, 2);
 const s0 = await call("S0", "/game/state", { code });
 assert.equal(s0.me.right, 2); assert.equal(s0.review.length, 1); assert.equal(s0.review[0].a, "B"); assert.ok(s0.top.length <= 3); assert.equal(s0.perQ, undefined);
 r = await call("S4", "/game/join", { code }); assert.equal(r.error, "game_over");
+// Brittcoin prizes: signed-in players get them once, by place (Bug Hunt not beaten here)
+{
+  const xp0 = users.get("S0").xp || 0;
+  assert.ok(s0.prize && s0.prize.coins > 0 && s0.prize.place >= 1 && s0.prize.of === 3, JSON.stringify(s0.prize));
+  assert.equal((users.get("S0").xp || 0), xp0);   // already paid by the first done state
+  const again = await call("S0", "/game/state", { code }); assert.deepEqual(again.prize, s0.prize);
+  assert.equal(users.get("S0").xp || 0, xp0);      // not paid twice
+  assert.ok(users.get("S0").log.some((l) => l[1] === "prize:bughunt"));
+  assert.equal(st.prize, undefined);               // the host gets nothing
+  console.log("Game prize tests passed");
+}
 
 // Calm mode: no timer, no leaderboard for students, calm theme
 r = await call("T", "/game/create", { questions: Q(2), settings: { calm: true, timer: 30, board: true } });
@@ -173,6 +184,8 @@ console.log("All game API tests passed");
   const gs = await call("T", "/game/state", { code: made.code }); assert.equal(gs.names.length, 1); assert.ok(gs.names[0].nick);
   const me = await handler({ requestContext: { http: { method: "GET" } }, rawPath: "/me", headers: { authorization: "Bearer " + gj.token } });
   assert.equal(me.statusCode, 401, "a guest token isn't a sign-in");
+  await call("T", "/game/end", { code: made.code });
+  assert.deepEqual((await gcall("/game/state", { code: made.code })).prize, { guest: true });   // guests: no Brittcoins
   console.log("Guest play tests passed");
 }
 

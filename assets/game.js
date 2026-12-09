@@ -33,8 +33,30 @@
     return fetch(API + path, { method: method || "POST", headers: h, body: method === "GET" ? undefined : JSON.stringify(body || {}) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         j._status = r.status;
+        if (path === "/game/state" && j.prize) prizeNote(j);
         return j;
       }); });
+  }
+  // Brittcoins at the end of a game (games.mjs prize): shown once per game, in a banner that stays a while
+  var prizeShown = {};
+  function ordinal(n) { var t = n % 100, u = n % 10; return n + (t > 10 && t < 14 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"); }
+  function prizeNote(s) {
+    var p = s.prize, key = s.code || "x";
+    if (prizeShown[key]) return;
+    prizeShown[key] = 1;
+    var coinIco = window.MBZA && window.MBZA.coin ? window.MBZA.coin() : "", html;
+    if (p.guest) html = "<span>Signed-in players earn Brittcoins for playing games.</span>";
+    else if (p.coins > 0) html = coinIco + "<b>+" + p.coins + " Brittcoins</b><span>" +
+      (p.won ? "Your team won!" : p.of > 1 ? "You came " + ordinal(p.place) + " out of " + p.of + "." : "Well played!") + "</span>";
+    else if (p.capped) html = coinIco + "<span>You've had all of today's game Brittcoins. More tomorrow!</span>";
+    else return;
+    var el = document.createElement("button");
+    el.type = "button"; el.className = "g-prize" + (p.guest ? " guest" : "");
+    el.setAttribute("aria-live", "polite");
+    el.innerHTML = html;
+    el.addEventListener("click", function () { el.remove(); });
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 500); }, p.guest ? 6000 : 10000);
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var SHAPE = {
