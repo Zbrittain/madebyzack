@@ -13,7 +13,8 @@
 //   /game/state {code}
 //   /game/answer {code, n, choice}      n = how many questions this player has answered
 //   /game/cast {code, n, zone, x}       n = how many casts this player has made (stops a double cast)
-//   /game/sell {code, x}                sell everything in the bag (at the dock)
+//   /game/sell {code, x}                start selling everything in the bag (at the dock); it counts as sold after sellMs
+//                                       (2 s + up to 5 s for a full bag). No casting until it's done (Zack, 2026-12-09)
 //   /game/sea {code, k}                 host: a sea event now (k = shark, frenzy or lucky)
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 //
@@ -29,6 +30,8 @@ import { selfQi, choiceOf } from "./games.mjs";
 const GO_MS = 4000;
 
 export const START_ENERGY = 20;
+export const SELL_MS = 2000, SELL_FULL_MS = 5000;
+export const sellMs = (amount, bag) => Math.round(SELL_MS + SELL_FULL_MS * Math.min(1, amount / Math.max(1, bag)));
 export const EVENT_MS = 25000, BOTTLE_CHANCE = 0.04, SEA_KINDS = ["shark", "frenzy", "lucky"];
 const KB = 1, MB = 1e3, GB = 1e6, TB = 1e9, PB = 1e12;
 // Zones, nearest the dock first. cost = energy per cast; need = its price in the shop
@@ -149,13 +152,15 @@ export function play(meta, p, t = Date.now(), all = false) {
     if (lost) { st.bag -= lost; st.lost += lost; st.bite = { at: e.at, lost }; }
   });
   st.energy = Math.max(0, st.earned - st.used);
-  st.owned = pos.owned || []; st.spent = pos.spent || 0; st.all = !!all;
+  st.owned = pos.owned || []; st.spent = pos.spent || 0; st.all = !!all; st.selling = pos.selling || null;
+  // A sale that has finished counts as sold (worked out from the time, so nothing extra is saved)
+  if (st.selling && t >= st.selling.until) { st.sold += st.selling.amount; st.selling = null; }
   st.wallet = Math.max(0, st.sold - st.spent);
   st.gear = gear(st.owned, st.all);
   return st;
 }
 const save = (st) => ({ used: st.used, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, last: st.last, brag: st.brag, caught: st.caught,
-                        bonus: st.bonus, sharkAt: st.sharkAt, bite: st.bite, lost: st.lost, owned: st.owned, spent: st.spent });
+                        bonus: st.bonus, sharkAt: st.sharkAt, bite: st.bite, lost: st.lost, owned: st.owned, spent: st.spent, selling: st.selling });
 const cleanX = (x) => { x = Math.round(Number(x)); return Number.isFinite(x) ? Math.max(0, Math.min(3000, x)) : null; };
 
 export async function fishRoute({ path, body, code, meta, pid, isHost, games, fail, now = Date.now }) {
@@ -188,10 +193,12 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     const t = now(), st = play(meta, p, t, mineAll), x = cleanX(body.x);
     if (x != null) st.x = x;
     if (path === "/game/sell") {
-      const sold = st.bag;
-      st.sold += st.bag; st.bag = 0;
+      if (st.selling) fail(409, "selling");
+      if (!st.bag) fail(409, "empty");
+      const ms = sellMs(st.bag, st.gear.bag);
+      st.selling = { amount: st.bag, at: t, until: t + ms }; st.bag = 0;
       await games.setPos(code, pid, save(st));
-      return { ok: true, sold, total: st.sold, wallet: st.sold - st.spent };
+      return { ok: true, amount: st.selling.amount, until: st.selling.until, ms, total: st.sold, wallet: st.sold - st.spent };
     }
     if (path === "/game/buy") {
       // The harbour shop: only at the harbour, only upgrades better than what you have, and only if you can pay
@@ -205,6 +212,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
       st.gear = gear(st.owned, st.all);
       return { ok: true, name: u.name, gear: st.gear, wallet: st.sold - st.spent, owned: st.owned };
     }
+    if (st.selling) fail(409, "selling");
     if (Number(body.n) !== st.casts) fail(409, "already_cast");
     const zone = Number(body.zone);
     if (!ZONES[zone]) fail(400, "bad_zone");
@@ -284,7 +292,7 @@ export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
                earned: st.earned, used: st.used, energy: st.energy, casts: st.casts, bag: st.bag, sold: st.sold, book: st.book, x: st.x, gear: st.gear, caught: st.caught, bite: st.bite, lost: st.lost,
-               wallet: st.wallet, owned: st.owned, all: st.all };
+               wallet: st.wallet, owned: st.owned, all: st.all, selling: st.selling };
     out.n = st.n;
   }
   // The lists of fish, zones and unlocks, so the browser draws them the same way the server rolls them

@@ -67,10 +67,17 @@ assert.equal((await call("S0", "/game/cast", { code, n: casts, zone: 0 })).error
 st = await call("S0", "/game/state", { code });
 assert.equal(st.me.casts, casts); assert.ok(Object.keys(st.me.book).length >= 1); assert.equal(st.me.x, 300);
 const inBag = st.me.bag, soldBefore = st.me.sold;
+// Selling takes time: the bag empties now, it counts as sold when the sale is done, and no casting until then
 r = await call("S0", "/game/sell", { code, x: 20 });
-assert.equal(r.sold, inBag); assert.equal(r.total, soldBefore + inBag);
+assert.equal(r.amount, inBag); assert.ok(r.ms >= 2000 && r.ms <= 7000);
+assert.equal((await call("S0", "/game/sell", { code, x: 20 })).error, "selling");
+assert.equal((await call("S0", "/game/cast", { code, n: casts, zone: 0, x: 300 })).error, "selling");
 st = await call("S0", "/game/state", { code });
-assert.equal(st.me.bag, 0); assert.equal(st.me.x, 20);
+assert.equal(st.me.bag, 0); assert.equal(st.me.x, 20); assert.equal(st.me.sold, soldBefore); assert.ok(st.me.selling);
+now += r.ms;
+st = await call("S0", "/game/state", { code });
+assert.equal(st.me.sold, soldBefore + inBag); assert.equal(st.me.selling, null);
+assert.equal((await call("S0", "/game/sell", { code, x: 20 })).error, "empty");
 
 // The teacher sees everyone, most data first, and the boats
 let h = await call("T", "/game/state", { code });
@@ -113,9 +120,10 @@ if (after.me.bag < bagBefore) { assert.equal(after.me.bite.at, sharkAt); assert.
 assert.equal(after.sea.some((e) => e.k === "shark"), true);
 // ... and it sticks once they sell
 r = await call("S1", "/game/sell", { code, x: 20 });
-assert.equal(r.sold, after.me.bag);
+assert.equal(r.amount, after.me.bag);
+now += r.ms;
 after = await call("S1", "/game/state", { code });
-assert.equal(after.me.sold, soldS1 + r.sold);
+assert.equal(after.me.sold, soldS1 + r.amount);
 // About 7 in 10 boats get bitten, losing 30-60%
 let bit = 0;
 for (let i = 0; i < 2000; i++) { const l = bite("p" + i, 12345, 1000); if (l) { bit++; assert.ok(l >= 300 && l <= 600); } }
@@ -136,7 +144,7 @@ assert.ok(plan.length >= 3 && plan.length <= 8 && plan.every((e) => e.at >= 5000
   // Give S1 plenty sold, then shop
   const pidS1 = (await call("T", "/game/state", { code })).top.find((t) => t.nick === s1.me.nick).pid;
   const row = (await G.players(code)).find((p) => p.sk === "p#" + pidS1);
-  await G.setPos(code, pidS1, { ...row.pos, sold: 500 * 1000, bag: 0 });
+  await G.setPos(code, pidS1, { ...row.pos, sold: 500 * 1000, bag: 0, selling: null });
   r = await call("S1", "/game/buy", { code, i: iBag, x: 20 });
   assert.equal(r.ok, true); assert.equal(r.gear.bag, 8e6); assert.equal(r.wallet, 500 * 1000 - UNLOCKS[iBag].need);
   assert.equal((await call("S1", "/game/buy", { code, i: iBag, x: 20 })).error, "have_it");

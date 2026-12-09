@@ -207,6 +207,7 @@
           others: {}, line: null, splash: [], bookSeen: Object.assign({}, me.book || {}), msg: "", msgUntil: 0, busy: false, raf: 0, last: 0, time: 0, seenNews: {}, selling: false, sentX: null, fishes: [],
           wallet: me.wallet || 0, owned: me.owned || [], all: !!me.all, zoom: 1,
           sea: s.sea || [], off: s.offset || 0, seenSea: {}, biteSeen: me.bite ? me.bite.at : 0, sharkUntil: 0, chomp: 0 };
+    if (me.selling) F.sale = { amount: me.selling.amount, end: me.selling.until - F.off, ms: me.selling.until - me.selling.at };
     // Events already going on when the page opens don't get a banner again
     F.sea.forEach(function (e) { F.seenSea[e.k + e.at] = 1; });
     // Fish swimming in the sea, just for show
@@ -253,9 +254,13 @@
     var nx = Math.max(DOCK - 2, Math.min(maxX, p.x + p.vx * dt));   // the boat stops beside the dock
     if (nx >= maxX && want > 0 && !F.lockSaid) { F.lockSaid = true; var z = zones()[F.gear.zone + 1]; if (z) say("Locked: buy " + z.name + " in the harbour shop (" + fmt(z.need) + ").", 2600); }
     if (nx < maxX - 30) F.lockSaid = false;
+    // Selling takes a few seconds: the boat waits at the dock until the dealer has finished
+    if (F.sale && nx > lim - 2) { nx = lim - 2; p.vx = 0; if (keys.r && !F.waitSaid) { F.waitSaid = true; say("Wait for the fish dealer to finish!", 1500); } }
+    if (!keys.r) F.waitSaid = false;
     p.x = nx;
     // At the dock: sell everything in the bag
-    if (p.x < lim && F.bag > 0 && !F.selling) sell();
+    if (p.x < lim && F.bag > 0 && !F.selling && !F.sale) sell();
+    if (F.sale && Date.now() >= F.sale.end) saleDone();
     F.fishes.forEach(function (f) { f.x += f.v * dt; if ((f.x < f.a && f.v < 0) || (f.x > f.b && f.v > 0)) f.v = -f.v; });
     if (F.line) { F.line.t += dt; }
   }
@@ -265,6 +270,7 @@
     if (!F || F.busy || F.line) return;
     var p = F.me;
     if (p.x < lim()) { say("Sail out a little to fish. This is the dock, where you sell.", 1800); return; }
+    if (F.sale) { say("Wait for the fish dealer to finish!", 1500); return; }
     var z = zoneOf(p.x), Z = zones()[z];
     if (F.energy < costOf(z)) { empty(costOf(z)); return; }
     if (F.bag >= F.gear.bag) { say("Your bag is full! Sail back to the dock to sell.", 2400); return; }
@@ -276,6 +282,7 @@
         F.busy = false; F.line = null;
         if (r.error === "no_energy") empty(costOf(z));
         else if (r.error === "locked") say("That zone is still locked.");
+        else if (r.error === "selling") say("Wait for the fish dealer to finish!");
         else if (r.error === "already_cast" && F.H.poll.last && F.H.poll.last.me) { F.casts = F.H.poll.last.me.casts; say("Try that again."); }
         else if (r.error === "too_late") say("Time's up!");
         return;
@@ -296,19 +303,27 @@
     if (F.energy <= 0) { hud(); nudge(); return; }
     say("Not enough energy to cast here (" + cost + " needed). Answer a question, or fish nearer the dock.", 2600); nudge();
   }
+  // Selling: the bag goes to the dealer now, and the data counts once the sale is done (2 to 7 seconds)
   function sell() {
     F.selling = true;
-    var was = F.bag;
     F.H.call("/game/sell", { code: F.H.poll.code, x: Math.round(F.me.x) }).then(function (r) {
       if (!F) return;
       F.selling = false;
       if (r._status !== 200) return;
-      F.bag = 0; F.sold = r.total; if (r.wallet != null) F.wallet = r.wallet;
-      say("The fish dealer paid you " + fmt(r.sold || was) + "! Spend it in the shop.", 2200);
+      F.bag = 0; F.sale = { amount: r.amount, end: Date.now() + r.ms, ms: r.ms };
+      say("The fish dealer is weighing " + fmt(r.amount) + "...", r.ms);
+      hud();
+    }).catch(function () { if (F) F.selling = false; });
+  }
+  function saleDone() {
+    var amt = F.sale.amount; F.sale = null;
+    F.sold += amt; F.wallet += amt;
+    say("The fish dealer paid you " + fmt(amt) + "! Spend it in the shop.", 2200);
+    {
       var cv = F.H.root.querySelector("#f-cv") || F.H.root.querySelector("canvas");
       if (window.MBZFX && cv) { MBZFX.stamp("Sold!", MBZFX.at(cv, -0.15), "mf-gold mf-small", 1100); MBZFX.sparkle(MBZFX.at(cv, -0.15), 10); }
       hud(); if (shopOpen()) panel("shop");
-    }).catch(function () { if (F) F.selling = false; });
+    }
   }
   function bought(name) {
     toast("<b>Bought!</b> " + F.H.esc(name));
@@ -414,7 +429,15 @@
       drawFish(x, 2, 22, sea - 25, 0.45, 1, 0); drawFish(x, 5, 36, sea - 26, 0.45, -1, 0);
       ell(x, 52, sea - 32, 5, 5, "#f1c27d"); x.fillStyle = "#2b59c3"; x.fillRect(47, sea - 27, 10, 6); x.fillStyle = "#333"; x.fillRect(47, sea - 39, 10, 3);   // the dealer
       ell(x, 53.5, sea - 32, 0.9, 0.9, "#111");
-      x.fillStyle = "#1d3557"; rr(x, 8, sea - 64, 58, 13, 4); x.fill(); x.fillStyle = "#fff"; x.font = "800 8px Lexend, system-ui, sans-serif"; x.fillText("FISH DEALER", 11, sea - 55);
+      x.fillStyle = "#1d3557"; rr(x, 8, sea - 64, 58, 13, 4); x.fill(); x.fillStyle = "#fff"; x.font = "800 8px Lexend, system-ui, sans-serif";
+      if (!F.sale) x.fillText("FISH DEALER", 11, sea - 55);
+      else {
+        // A sale going on: the sign becomes a bar filling up, and crates of data go from the boat to the stall
+        var sp = Math.max(0, Math.min(1, 1 - (F.sale.end - now) / F.sale.ms));
+        x.fillStyle = "#06d6a0"; rr(x, 10, sea - 62, Math.max(6, 54 * sp), 9, 3); x.fill();
+        x.fillStyle = "#fff"; x.font = "800 7px Lexend, system-ui, sans-serif"; x.textAlign = "center"; x.fillText("SELLING " + Math.max(1, Math.ceil((F.sale.end - now) / 1000)) + " s", 37, sea - 55); x.textAlign = "left";
+        for (var cr = 0; cr < 3; cr++) { var crx = 140 - ((cr / 3 + (calm ? 0 : t * 0.45)) % 1) * 70; x.fillStyle = ["#4cc9f0", "#ffd166", "#7ee081"][cr]; rr(x, crx, sea - 20, 10, 10, 2); x.fill(); }
+      }
       // The shop hut
       x.fillStyle = "#4cc9f0"; rr(x, 76, sea - 42, 50, 32, 4); x.fill(); x.fillStyle = "#1d3557"; x.beginPath(); x.moveTo(71, sea - 40); x.lineTo(101, sea - 58); x.lineTo(131, sea - 40); x.fill();
       x.fillStyle = "#fff6d5"; x.fillRect(84, sea - 34, 14, 12); x.fillStyle = "#8a5a2b"; x.fillRect(104, sea - 32, 12, 22);
@@ -674,7 +697,7 @@
         '<button type="button" class="gbtn g-ghost" id="f-r" aria-label="Sail right">' + ICO.right + "</button></div>" +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-book">' + ICO.book + "Fish book <b></b></button>" +
         '<button type="button" class="gbtn g-ghost g-small" id="f-gear">' + ICO.lock + "Shop</button></div>" +
-        '<p class="gm g-small c-help">Arrow keys (or A and D) to sail. Space to cast. Each cast uses energy: more in deeper water. Sail back to the harbour on the left: the fish dealer buys your catch, then spend it in the shop (B) on bigger bags, better rods, faster boats and new places to fish. Scroll or press + and - to zoom.</p></div>' +
+        '<p class="gm g-small c-help">Arrow keys (or A and D) to sail. Space to cast. Each cast uses energy: more in deeper water. Sail back to the harbour on the left: the fish dealer buys your catch (it takes a few seconds), then spend it in the shop (B) on bigger bags, better rods, faster boats and new places to fish. Scroll or press + and - to zoom.</p></div>' +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
@@ -705,7 +728,9 @@
     if (!F.busy && !F.selling) {
       F.energy = me.energy != null ? me.energy : F.energy; F.bag = me.bag != null ? me.bag : F.bag; F.sold = Math.max(F.sold, me.sold || 0);
       if (me.gear) F.gear = me.gear; if (me.casts != null) F.casts = Math.max(F.casts, me.casts);
-      if (me.wallet != null && !F.buying) F.wallet = me.wallet; if (me.owned) F.owned = me.owned; F.all = !!me.all;
+      if (me.wallet != null && !F.buying && !F.sale) F.wallet = me.wallet;
+      // A sale this screen didn't start (the page was reloaded): carry on showing it
+      if (me.selling && !F.sale && me.selling.until - F.off > Date.now()) F.sale = { amount: me.selling.amount, end: me.selling.until - F.off, ms: me.selling.until - me.selling.at }; if (me.owned) F.owned = me.owned; F.all = !!me.all;
     }
     var seen = {};
     (s.others || []).forEach(function (o) {
