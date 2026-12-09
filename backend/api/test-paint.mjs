@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
-const { START_ENERGY, MAP_W, MAP_H, TILE, MAX_ADD, spawnX } = await import("./paint.mjs");
+const { START_ENERGY, MAP_W, MAP_H, TILE, MAX_ADD, spawnX, PUNCH_COST, SAFE_MS } = await import("./paint.mjs");
 
 let now = 1_000_000_000_000; Date.now = () => now;
 const keys = api.deriveKeys("test-secret");
@@ -118,4 +118,41 @@ now += 6 * 60000;
 st = await call(blue, "/game/state", { code });
 assert.equal(st.phase, "done"); assert.ok(st.rank >= 1);
 assert.equal((await call(blue, "/game/paint", { code, used: 20, x: bx, y: 32, add: [] })).error, "too_late");
+// Punching: only when the teacher switches it on, only the other team, close by, costs energy, safe time after
+r = await call("T", "/game/create", { mode: "paint", questions: Q, settings: { minutes: 5 } });
+const c3 = r.code;
+await call("S0", "/game/join", { code: c3 }); await call("S1", "/game/join", { code: c3 });
+await call("T", "/game/next", { code: c3 }); now += 5000;
+let s0 = await call("S0", "/game/state", { code: c3 });
+assert.equal((await call("S0", "/game/punch", { code: c3, pid: s0.others[0].pid })).error, "no_pvp");
+r = await call("T", "/game/create", { mode: "paint", questions: Q, settings: { minutes: 5, pvp: true } });
+const c4 = r.code;
+for (const w of ["S0", "S1", "S2"]) await call(w, "/game/join", { code: c4 });
+await call("T", "/game/next", { code: c4 }); now += 5000;
+const sts = {}; for (const w of ["S0", "S1", "S2"]) sts[w] = await call(w, "/game/state", { code: c4 });
+assert.equal(sts.S0.settings.pvp, true);
+const pidOf = (w) => sts[Object.keys(sts).find((k) => k !== w)].others.find((o) => o.nick === sts[w].me.nick).pid;
+const ws = ["S0", "S1", "S2"], tA = sts.S0.me.team;
+const mate = ws.find((w) => w !== "S0" && sts[w].me.team === tA), foe = ws.find((w) => sts[w].me.team !== tA);
+if (mate) assert.equal((await call("S0", "/game/punch", { code: c4, pid: pidOf(mate) })).error, "same_team");
+// Too far: still in their own bases
+assert.equal((await call("S0", "/game/punch", { code: c4, pid: pidOf(foe) })).error, "too_far");
+await call("S0", "/game/paint", { code: c4, used: 10, x: 80 * TILE, y: 32, add: [] });
+await call(foe, "/game/paint", { code: c4, used: 10, x: 83 * TILE, y: 32, add: [] });
+r = await call("S0", "/game/punch", { code: c4, pid: pidOf(foe) });
+assert.equal(r.ok, true); assert.equal(r.energy, START_ENERGY - 10 - PUNCH_COST);
+let sf = await call(foe, "/game/state", { code: c4 });
+assert.equal(sf.me.hit.n, 1); assert.equal(sf.me.hit.dir, 1);
+s0 = await call("S0", "/game/state", { code: c4 });
+assert.equal(s0.me.energy, START_ENERGY - 10 - PUNCH_COST); assert.equal(s0.others.find((o) => o.nick === sf.me.nick).safe, true);
+// Punch energy can't be used again for moving
+assert.equal((await call("S0", "/game/paint", { code: c4, used: START_ENERGY - PUNCH_COST + 1, x: 80 * TILE, y: 32, add: [] })).error, "bad_move");
+now += 1000;
+assert.equal((await call("S0", "/game/punch", { code: c4, pid: pidOf(foe) })).error, "safe", "safe for a moment after a punch");
+now += SAFE_MS;
+assert.equal((await call("S0", "/game/punch", { code: c4, pid: pidOf(foe) })).ok, true);
+now += SAFE_MS;
+// Out of energy: no more punches
+await call("S0", "/game/paint", { code: c4, used: START_ENERGY - 2 * PUNCH_COST - 5, x: 80 * TILE, y: 32, add: [] });
+assert.equal((await call("S0", "/game/punch", { code: c4, pid: pidOf(foe) })).error, "no_energy");
 console.log("paint tests passed");

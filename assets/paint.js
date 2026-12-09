@@ -11,6 +11,7 @@
   var JUMP_COST = 5, WALK_COST = 20, LOW = 15, MAX_ADD = 80;
   // How often this browser tells the server where you are, and asks where everyone else is (ms).
   // Other games ask every 1.2 s; that made classmates drift about here (Zack, 2026-12-07).
+  var PUNCH_COST = 15, PUNCH_RANGE = 40;   // the server (paint.mjs) checks the cost and gives some slack on distance
   var SEND_MS = 600, SEND_FAST = 120, POLL_MS = 500, POLL_NORMAL = 1200;
   var G = 1300, JV = Math.sqrt(2 * G * 92), JV2 = JV * 0.86, WALK = 170, PW = 14, BH = 30, VW = 520;
   var EMPTY = 0, LEDGE = 1, WALL = 2, BASE = 3;   // ledges can be jumped up through; walls can't
@@ -123,17 +124,19 @@
     C = { H: H, team: team, pair: pairOf(s), calm: !!s.settings.calm, base: me.base || 0, own: ownersOf(s), mine: {}, queue: [], others: {},
           me: { x: me.x != null ? me.x : (team ? MW - 6 : 6) * TS, y: me.y || 2 * TS, vx: 0, vy: 0, ground: true, spent: me.used || 0,
                 dbl: false, coyote: 0, face: team ? -1 : 1, squash: 0, dropUntil: 0, kx: 0 },
+          pvp: !!s.settings.pvp, punchCost: me.punchCost || 0, hitN: me.hit ? me.hit.n : 0, punchAt: -9, fistUntil: 0, stunUntil: 0,
           quake: s.quake || 0, bounce: me.bounce || 0, moved: me.moved ? me.moved.n : 0, shakeUntil: 0,
           cx: 0, cy: 0, sending: false, sentAt: 0, sentKey: "", msg: "", msgUntil: 0, raf: 0, last: 0, time: 0, buffer: 0, dust: [],
           painted: me.painted || 0, sprite: spriteFor(me), mini: null, miniAt: 0 };
     C.cx = Math.max(0, Math.min(MW * TS - VW, C.me.x - VW / 2)); C.cy = Math.max(0, C.me.y - 120);
     C.raf = requestAnimationFrame(frame);
   }
-  function energy() { return C ? Math.max(0, C.base - C.me.spent) : 0; }
-  function used() { return Math.min(C.base, Math.ceil(C.me.spent - 1e-6)); }
+  // Energy spent on punches is kept apart from moving (the server counts punches itself)
+  function energy() { return C ? Math.max(0, C.base - C.punchCost - C.me.spent) : 0; }
+  function used() { return Math.max(0, Math.min(C.base - C.punchCost, Math.ceil(C.me.spent - 1e-6))); }
   function spend(n) {
     var before = energy();
-    C.me.spent = Math.min(C.base, C.me.spent + n);
+    C.me.spent = Math.max(C.me.spent, Math.min(C.base - C.punchCost, C.me.spent + n));
     var now = energy();
     if (now <= 0 && before > 0) empty();
     else if (now < LOW && before >= LOW) say("Energy low. Answer a question soon!", 1800);
@@ -181,7 +184,7 @@
 
   function step(dt) {
     var p = C.me, t = C.time, drop = t < p.dropUntil;
-    var want = energy() > 0 ? ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * WALK : 0, acc = (p.ground ? 1900 : 1200) * dt;
+    var want = energy() > 0 && C.time >= C.stunUntil ? ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * WALK : 0, acc = (p.ground ? 1900 : 1200) * dt;
     if ((keys.l || keys.r) && !want && C.time - (C.emptyAt || -9) > 3) { C.emptyAt = C.time; empty(); }
     p.vx = p.vx < want ? Math.min(want, p.vx + acc) : Math.max(want, p.vx - acc);
     if (want) p.face = want > 0 ? 1 : -1;
@@ -262,6 +265,39 @@
     p.vy = JV * (0.9 + Math.random() * 0.5); p.ground = false; p.dbl = false; p.squash = 0;
     say("Boing! Your teacher bounced you!", 2000);
     puff(p.x, p.y, 12, "#ffd166");
+  }
+  // Punching (a teacher setting): F or E hits the nearest player on the other team right next to you and knocks
+  // them back. It costs PUNCH_COST energy. Anyone just punched is safe for a moment (shown faded).
+  function punch() {
+    if (!C || !C.pvp || C.time - C.punchAt < 0.7) return;
+    var p = C.me, best = null, bd = 1e9;
+    if (energy() < PUNCH_COST) { say("A punch needs " + PUNCH_COST + " energy. Answer a question!", 1800); nudge(); return; }
+    Object.keys(C.others).forEach(function (id) {
+      var o = C.others[id], dx = o.dx - p.x, dy = o.dy - p.y;
+      if (o.team === C.team || Math.abs(dx) > PUNCH_RANGE || Math.abs(dy) > 30) return;
+      var d = Math.abs(dx) + (dx * p.face < 0 ? 20 : 0);   // in front of you first
+      if (d < bd) { bd = d; best = { id: id, o: o }; }
+    });
+    C.punchAt = C.time; C.fistUntil = C.time + 0.2;
+    if (!best) { say("Get right next to someone on the other team to punch", 1500); return; }
+    if (best.o.safe) { say(best.o.nick.split(" ")[0] + " is safe for a moment", 1400); return; }
+    p.face = best.o.dx >= p.x ? 1 : -1;
+    var cost = PUNCH_COST; C.punchCost += cost; hud();
+    best.o.dx += p.face * 14; puff(best.o.dx, best.o.dy + 20, 8, "#ffffff");
+    C.H.call("/game/punch", { code: C.H.poll.code, pid: best.id }).then(function (r) {
+      if (!C) return;
+      if (r._status === 200) { say("Pow! You punched " + best.o.nick.split(" ")[0] + "!", 1200); best.o.safe = true; return; }
+      C.punchCost -= cost; hud();
+      say(r.error === "safe" ? best.o.nick.split(" ")[0] + " is safe for a moment" : r.error === "too_far" ? "Too far away. Get closer!" : r.error === "no_energy" ? "Not enough energy" : "Missed!", 1400);
+    }).catch(function () { if (C) { C.punchCost -= cost; hud(); } });
+  }
+  // Someone on the other team punched you: knocked back, and dizzy for a moment
+  function punched(hit) {
+    var p = C.me;
+    p.kx = (hit.dir || 1) * 380; p.vy = 320; p.ground = false; p.dbl = false;
+    C.stunUntil = C.time + 0.5;
+    say("Oof! " + String(hit.by || "Someone").split(" ")[0] + " punched you!", 1800);
+    puff(p.x, p.y + 20, 12, "#ffffff");
   }
   // The teacher picked you up on their board and dropped you somewhere else
   function movedTo(x, y) {
@@ -404,8 +440,9 @@
       o.walk = o.g && Math.abs(o.vx) > 10 ? (o.walk || 0) + dt : 0;
       if (o.dy < cy - 60 || o.dy > cy + vh + 20 || o.dx < cx - 40 || o.dx > cx + vw + 40) return;
       x.save(); x.translate(sx(o.dx), sy(o.dy)); x.scale(k * 0.9, k * 0.9);
+      if (C.pvp && o.safe) x.globalAlpha = 0.55;
       sprite(x, o.img, 0, 0, o.f || 1, 0, o.walk, !o.g, pair[o.team].c);
-      x.restore();
+      x.restore(); x.globalAlpha = 1;
       tag(x, String(o.nick || "").split(" ")[0].slice(0, 9), sx(o.dx), sy(o.dy) - (HH + 18) * k * 0.9, "rgba(31,42,72,.8)", "#fff");
     });
     C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; var z = d.big ? 6 : 4; x.fillRect(sx(d.x) - z / 2, sy(d.y) - z / 2, z, z); });
@@ -414,6 +451,11 @@
     if (p.vx && p.ground) C.walk = (C.walk || 0) + dt; else C.walk = 0;
     x.save(); x.translate(sx(p.x), sy(p.y)); x.scale(k, k);
     sprite(x, C.sprite, 0, 0, p.face, p.squash, C.walk, !p.ground, pair[C.team].c);
+    if (C.time < C.fistUntil) {   // a fist shooting out in front
+      var fx = p.face * (HW / 2 + 4 + 10 * (1 - (C.fistUntil - C.time) / 0.2));
+      x.fillStyle = "#1f2a48"; rr(x, fx - 7, -22, 14, 12, 4); x.fill();
+      x.fillStyle = pair[C.team].c; rr(x, fx - 5, -20, 10, 8, 3); x.fill();
+    }
     x.restore();
     tag(x, "You", sx(p.x), sy(p.y) - (HH + 18) * k, "#fff", "#1f2a48");
     miniMap(x, cw, ch, vw, vh);
@@ -497,6 +539,7 @@
     else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; ev.preventDefault(); }
     else if (k === " " || k === "ArrowUp" || k === "w" || k === "W") { ev.preventDefault(); if (!ev.repeat) jump(); }
     else if (k === "ArrowDown" || k === "s" || k === "S") { ev.preventDefault(); if (!ev.repeat) dropDown(); }
+    else if (k === "f" || k === "F" || k === "e" || k === "E") { ev.preventDefault(); if (!ev.repeat) punch(); }
     else if (k === "PageDown" || k === "PageUp") ev.preventDefault();
   }, true);
   document.addEventListener("keyup", function (ev) {
@@ -529,6 +572,7 @@
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="c-l" aria-label="Run left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="c-j" aria-label="Jump">' + ICO.jump + "Jump</button>" +
         '<button type="button" class="gbtn g-ghost" id="c-r" aria-label="Run right">' + ICO.right + "</button></div>" +
+        (s.settings.pvp ? '<div class="g-row"><button type="button" class="gbtn pr-punch" id="pr-punch">Punch (' + PUNCH_COST + ' energy)</button><span class="gm g-small">Press F or E next to someone on the other team to knock them back. Anyone just punched is safe for 3 seconds.</span></div>' : "") +
         '<p class="gm g-small c-help">Run over squares to paint them your team\'s colour. Walls get painted when you touch them. Arrow keys or WASD to move, Space or W to jump, and again in the air to double jump. Down or S drops through a ledge. Running uses a little energy, each jump uses ' + JUMP_COST + ".</p></div>" +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
@@ -544,6 +588,8 @@
       holdBtn(H.root.querySelector("#c-l"), function () { keys.l = true; }, function () { keys.l = false; });
       holdBtn(H.root.querySelector("#c-r"), function () { keys.r = true; }, function () { keys.r = false; });
       H.root.querySelector("#c-j").addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });
+      var pb = H.root.querySelector("#pr-punch");
+      if (pb) pb.addEventListener("pointerdown", function (e) { e.preventDefault(); punch(); });
       clearInterval(stClock);
       stClock = setInterval(function () { var t = H.root.querySelector("#tleft"); if (t && H.poll.last && H.poll.last.phase === "live") t.textContent = H.mmss(left(H.poll.last)) + " left"; }, 250);
       say("You're on Team " + C.pair[C.team].name + ". Paint the map!", 2600);
@@ -551,6 +597,8 @@
     C.H = H; H.poll.every = POLL_MS;
     if ((s.quake || 0) > C.quake) { C.quake = s.quake; quake(); }
     if ((me.bounce || 0) > C.bounce) { C.bounce = me.bounce; bounce(); }
+    if (me.hit && me.hit.n > C.hitN) { C.hitN = me.hit.n; punched(me.hit); }
+    if (me.punchCost != null && !C.punchBusy) C.punchCost = Math.max(C.punchCost, me.punchCost);
     if (me.moved && me.moved.n > C.moved) { C.moved = me.moved.n; movedTo(me.moved.x, me.moved.y); }
     C.base = Math.max(C.base, me.base || 0);
     // The server's map: once it has a square you painted, stop holding it locally
@@ -566,7 +614,7 @@
       var c = C.others[o.pid];
       if (!c) c = C.others[o.pid] = { dx: o.x, dy: o.y, img: spriteFor(o), nick: o.nick, at: Date.now() };
       if (c.x !== o.x || c.y !== o.y || c.vx !== (o.vx || 0)) c.at = Date.now() - 150;   // about how old the news is
-      c.x = o.x; c.y = o.y; c.team = o.team === 1 ? 1 : 0; c.vx = o.vx || 0; c.vy = o.vy || 0; c.f = o.f || 1; c.g = o.g !== 0;
+      c.x = o.x; c.y = o.y; c.team = o.team === 1 ? 1 : 0; c.vx = o.vx || 0; c.vy = o.vy || 0; c.f = o.f || 1; c.g = o.g !== 0; c.safe = !!o.safe;
     });
     Object.keys(C.others).forEach(function (id) { if (!seen[id]) delete C.others[id]; });
     hud(); score();

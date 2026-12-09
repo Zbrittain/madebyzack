@@ -27,7 +27,11 @@ export const JUMP_COST = 5;      // energy for each jump (walking costs 1 for ev
 export const MAP_W = 160, MAP_H = 60, TILE = 16;   // squares across and up, and units per square
 export const MAX_ADD = 80;       // squares one update can paint
 export const REACH = 40;         // squares painted must be this close (in squares) to where you are
-export const COLOURS = 4;        // team colour pairs to pick from (the list is in paint.js)
+export const COLOURS = 4;
+// Punching (Zack, 2026-12-09): a teacher setting. A punch knocks a player on the other team back and costs
+// PUNCH_COST energy. Someone just punched is safe for SAFE_MS, so nobody gets picked on. Kept in the game's
+// meta as "pu#<pid>" {n, at} (punches thrown) and "hit#<pid>" {n, dir, at, by} (last time punched).
+export const PUNCH_COST = 15, SAFE_MS = 3000, PUNCH_GAP = 700, PUNCH_REACH = 10;   // reach in squares, loose because positions are a moment old        // team colour pairs to pick from (the list is in paint.js)
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 300 ? n : 60; };
 
@@ -35,7 +39,7 @@ export function cleanPaintSettings(s) {
   s = s || {};
   const colours = Math.round(Number(s.colours));
   return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy),
-           colours: colours >= 0 && colours < COLOURS ? colours : 0, calm: !!s.calm, theme: "paint", timer: 0 };
+           colours: colours >= 0 && colours < COLOURS ? colours : 0, calm: !!s.calm, pvp: !!s.pvp, theme: "paint", timer: 0 };
 }
 
 // Replays one player's answers: how much energy they've earned
@@ -56,7 +60,9 @@ export function play(meta, p) {
   st.x = pos.x == null ? null : pos.x; st.y = pos.y || 0;
   st.painted = pos.count || 0;
   st.vx = pos.vx || 0; st.vy = pos.vy || 0; st.f = pos.f || 1; st.g = pos.g === 0 ? 0 : 1;
-  st.energy = Math.max(0, st.base - st.used);
+  const pu = meta["pu#" + String(p.sk || "").slice(2)] || {};
+  st.punches = pu.n || 0; st.punchCost = st.punches * PUNCH_COST;
+  st.energy = Math.max(0, st.base - st.used - st.punchCost);
   return st;
 }
 const num = (v) => { v = Number(v); return Number.isFinite(v) ? v : NaN; };
@@ -128,7 +134,7 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
     const used = Math.round(num(body.used)), x = Math.round(num(body.x)), y = Math.round(num(body.y));
     if (![used, x, y].every(Number.isFinite)) fail(400, "bad_move");
     // Never more energy than earned, never less than already used, and inside the map
-    if (used < st.used || used > st.base || x < 0 || x > MAP_W * TILE || y < 0 || y > MAP_H * TILE) fail(409, "bad_move");
+    if (used < st.used || used > st.base - st.punchCost || x < 0 || x > MAP_W * TILE || y < 0 || y > MAP_H * TILE) fail(409, "bad_move");
     const add = Array.isArray(body.add) ? body.add.slice(0, MAX_ADD + 1) : [];
     if (add.length > MAX_ADD) fail(409, "bad_move");
     const cx = x / TILE, cy = y / TILE, ox = (st.x == null ? spawnX(st.team) : st.x) / TILE, oy = st.y / TILE;
@@ -149,6 +155,25 @@ export async function paintRoute({ path, body, code, meta, pid, isHost, games, f
     const clip = (v, n) => Math.max(-n, Math.min(n, Math.round(num(v)) || 0));
     await games.setPos(code, pid, { used, x, y, team: st.team, paint, count, vx: clip(body.vx, 400), vy: clip(body.vy, 1200), f: body.f < 0 ? -1 : 1, g: body.g ? 1 : 0 });
     return { ok: true };
+  }
+  if (path === "/game/punch") {
+    if (!live()) fail(409, "too_late");
+    if (!meta.settings.pvp) fail(403, "no_pvp");
+    const p = await games.getPlayer(code, pid);
+    if (!p) fail(403, "not_joined");
+    const st = play(meta, p), now = Date.now(), pu = meta["pu#" + pid] || { n: 0, at: 0 };
+    if (st.team == null) fail(409, "no_team");
+    if (st.energy < PUNCH_COST) fail(409, "no_energy");
+    if (now - pu.at < PUNCH_GAP) fail(409, "too_soon");
+    const who = String(body.pid || "").slice(0, 12), q = who && who !== pid ? await games.getPlayer(code, who) : null;
+    if (!q) fail(404, "no_target");
+    const qt = play(meta, q), hit = meta["hit#" + who] || { n: 0, at: 0 };
+    if (qt.team == null || qt.team === st.team) fail(409, "same_team");
+    if (now - hit.at < SAFE_MS) fail(409, "safe");
+    if (Math.abs((st.x ?? 0) - (qt.x ?? 0)) > PUNCH_REACH * TILE || Math.abs(st.y - qt.y) > PUNCH_REACH * TILE / 2) fail(409, "too_far");
+    const dir = (qt.x ?? 0) >= (st.x ?? 0) ? 1 : -1;
+    await games.updateMeta(code, { ["pu#" + pid]: { n: pu.n + 1, at: now }, ["hit#" + who]: { n: hit.n + 1, dir, at: now, by: p.nick } });
+    return { ok: true, energy: st.energy - PUNCH_COST };
   }
   if (!isHost) fail(403, "host_only");
   if (path === "/game/next") {
@@ -213,7 +238,7 @@ export function paintView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, right: st.right, n: st.answered,
-               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0, moved: (meta.moves || {})[pid] || null };
+               base: st.base, used: st.used, energy: st.energy, team: st.team, x: st.x, y: st.y, painted: st.painted, bounce: (meta.bounces || {})[pid] || 0, punches: st.punches, punchCost: st.punchCost, hit: meta["hit#" + pid] || null, moved: (meta.moves || {})[pid] || null };
     out.n = st.n;
   }
   const ranked = rows.slice().sort((a, b) => b.st.painted - a.st.painted).map(pub);
@@ -232,7 +257,7 @@ export function paintView(meta, players, { isHost, pid }) {
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     if (mine) {
       const qi = selfQi(pid, mine.st.answered, nq), q = meta.questions[qi]; out.q = { q: q.q, a: q.a, t: q.t };
-      out.others = rows.filter((r) => r !== mine && r.st.team != null).slice(0, 40).map((r) => ({ pid: r.p.sk.slice(2), look: r.p.look || null, nick: r.p.nick, team: r.st.team, x: r.st.x, y: r.st.y, vx: r.st.vx, vy: r.st.vy, f: r.st.f, g: r.st.g }));
+      out.others = rows.filter((r) => r !== mine && r.st.team != null).slice(0, 40).map((r) => ({ pid: r.p.sk.slice(2), look: r.p.look || null, nick: r.p.nick, team: r.st.team, x: r.st.x, y: r.st.y, vx: r.st.vx, vy: r.st.vy, f: r.st.f, g: r.st.g, safe: Date.now() - ((meta["hit#" + r.p.sk.slice(2)] || {}).at || 0) < SAFE_MS }));
     }
   }
   if (isHost) out.top = ranked;
