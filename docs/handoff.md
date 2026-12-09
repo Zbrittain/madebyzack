@@ -90,6 +90,12 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - 2026-12-08: top menu "Code" opens /code/: Python (Skulpt 1.2.0 vendored in assets/vendor/skulpt, MIT, loaded only when Python opens; input() shows an answer box; turtle works) and HTML/CSS with live preview, tag/bracket checker, plain-English Python errors with the line marked red, symbol buttons for hard keys, Examples, Download, Open a file, Start again (press twice). Files: assets/code.js, code.css, build_code() in build.py. Saves in localStorage (mbz-code-py/html/css); signed in it also saves to the account via GET/POST /code (item.code, 30,000 chars per file). Links /code/#python and /code/#html open one editor.
 - 2026-12-08 (Zack): Python got a Variables tracker (name, value, kind, gold "changed") and a Step button (Next line / Run to the end, blue "runs next" line). Uses Skulpt debugging mode (breakpoints on every <stdin> line; frame globals $gbl, function locals $tmps). Layout redone as one editor window (Zack found the separate boxes too table-like): run bar on top, code left, Output/Drawing tabs + Variables right, Examples/Download/Open/Start again along the bottom.
 
+- 2026-12-09: the editor moved to /code/editor/ (old /code/#python and /code/#html links are sent there). /code/ is now the Code home.
+
+## Code lessons (/code/)
+- 2026-12-09 (Zack picked mockups A + B, "as clear and user friendly as possible"): /code/ = language tiles (Python, HTML, CSS; OCR Reference and SQL "Coming soon") + a path of numbered lessons ("Start here" on the next one, ticks on done ones). Each lesson /code/<language>/<slug>/ = steps on the left, the real editor on the right (code.js lesson mode via window.MBZ_LESSON: own starting code, saved per lesson in the browser only, no Examples/Open). assets/learn.js ticks a step by itself when its check passes and lights the next; Hint, Show me (with "Put it in the code box"), "I've done it" for steps with no check, Read to me.
+- Lessons live in content/learn.json. Step check: code / html / css = regex on the code (html and css ignore case); out / notout = regex on what the program printed (typed answers included), only from a run after that step lit up. Lesson `vars: true` shows the Variables panel. Launch: 13 Python, 6 HTML, 5 CSS.
+
 ## Content depth
 
 2026-11-29: content must go to exam depth (what OCR questions actually ask), while staying visual, chunked, SEN friendly. 1.4 Network security was the depth sample (PR #15).
