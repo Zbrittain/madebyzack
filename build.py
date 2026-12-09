@@ -647,6 +647,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(/[?&]embed=/.test(location.search))document.documentElement.classList.add("embed")</script>
 <title>{e(doc_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" href="/assets/images/icon-64.png">
@@ -948,10 +949,47 @@ def build_teach():
     redirect("/lessons/", "/teach/#lessons", "Teach")
     topics = teach_topics()
     ready = [{"slug": ls["slug"], "t": ls["title"], "n": ls["n"], "m": ls["marks"], "top": ls["top"]} for ls in LESSONS]
+    # Explanations: every overview section of every sub topic page (shown in the lesson in a frame, ?embed=<id>)
+    # Each section is cut into slide-sized parts: the explanation (i), each Try it activity (t1, t2..), each Key points card (k).
+    # The lesson shows a part in a frame: <sub page>?embed=<id>&part=<part> (site.js "Embed").
+    expl = []
+    tag = lambda h: re.sub(r"<[^>]+>", "", h).strip()
+    for t, st in SUBS:
+        c = st["code"]
+        html = open(os.path.join(OUT, sub_url(c).strip("/"), "index.html"), encoding="utf-8").read()
+        secs = list(re.finditer(r'<section class="ov" id="([\w-]+)"><h2[^>]*>(.*?)</h2>', html, flags=re.S))
+        for n, m in enumerate(secs):
+            body = html[m.end():secs[n + 1].start() if n + 1 < len(secs) else html.find("</main>")]
+            name = tag(m.group(2))
+            expl.append({"id": f"e:{c}:{m.group(1)}:i", "t": name, "sub": c, "k": "e"})
+            tries = body.count('class="tryblock"')
+            for i in range(tries):
+                expl.append({"id": f"e:{c}:{m.group(1)}:t{i + 1}", "t": f"{name}: Try it" + (f" {i + 1}" if tries > 1 else ""), "sub": c, "k": "t"})
+            for k in re.finditer(r'<div class="kpc" id="(c-[\w-]+)"[^>]*>(.*?)</h\d>', body, flags=re.S):
+                expl.append({"id": f"e:{c}:{k.group(1)}:k", "t": f"Key points: {tag(re.sub(r'.*<h[1-6][^>]*>', '', k.group(2), flags=re.S))}", "sub": c, "k": "k"})
+    # Ready-made lesson for every sub topic: its explanations, up to 2 worked examples, up to 4 exam questions
+    rbank = json.load(open(os.path.join(OUT, "assets", "revise-bank.json"), encoding="utf-8"))
+    built = []
+    for t, st in SUBS:
+        c = st["code"]; qs = rbank.get(c, [])
+        ex = []
+        for x in expl:   # each section's explanation and its first Try it
+            if x["sub"] == c and (x["k"] == "e" or x["id"].endswith(":t1")) and len(ex) < 8: ex.append(x["id"])
+        we = [f"w:{c}:{i}" for i, q in enumerate(qs) if q.get("bd")]
+        we = we[:1] + we[len(we) // 2:len(we) // 2 + 1] if len(we) > 2 else we
+        plain = [(i, q) for i, q in enumerate(qs) if not q.get("bd")]
+        pick = []
+        for lo, hi in [(1, 2), (2, 3), (3, 5), (6, 9)]:
+            got = [i for i, q in plain if lo <= q["m"] <= hi and f"q:{c}:{i}" not in pick]
+            if got: pick.append(f"q:{c}:{got[len(got) // 2]}")
+        a = [x["id"] for x in anim if x["sub"] == c][:2]
+        slides = ex + we + a + pick
+        if len(slides) >= 3:
+            built.append({"t": f"{c} {PLAIN.get(c, st['name']).split(':')[0]}", "top": t["code"], "sub": c, "s": slides})
     with open(os.path.join(OUT, "assets", "teach-bank.json"), "w", encoding="utf-8") as fh:
-        json.dump({"anim": anim}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"anim": anim, "expl": expl, "built": built}, fh, ensure_ascii=False, separators=(",", ":"))
     cfg = json.dumps({"topics": topics, "ready": ready, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
-                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder"]}},
+                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder", "bulb", "stairs", "eye", "list"]}},
                      ensure_ascii=False).replace("</", "<\\/")
     js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
@@ -974,7 +1012,8 @@ def build_teach():
     body = f'''{out}<div class="tc-in"><h1>Build a lesson</h1><div id="tc-build"><p>Loading...</p></div></div>{js}'''
     write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
                                 desc="Build a lesson from exam questions and animations."))
-    view_cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "subs": {c: n for t in topics for c, n in t["subs"]}}, ensure_ascii=False)
+    view_cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "subs": {c: n for t in topics for c, n in t["subs"]},
+                           "urls": {st["code"]: sub_url(st["code"]) for t, st in SUBS}, "tb": f"/assets/teach-bank.json?v={BUILD}"}, ensure_ascii=False)
     body = f'''<div class="h1i">{badge("book", "lg")}<h1 id="tv-title">Lesson</h1></div>
 <p class="lede" id="tv-lede"></p>
 <p class="tzone ls-bar"><span class="tonly">{svg("key")}Teacher only</span><span>Show it full screen, one question at a time.</span><a class="tv-edit" href="/teach/build/">{svg("pen")}<span>Edit a copy</span></a></p>
@@ -1773,7 +1812,6 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_revise()
-    build_teach()
     build_reports()
     build_coins()
     build_course()
@@ -1781,6 +1819,7 @@ def main():
     build_study()
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
+    build_teach()   # after the sub topic pages: their sections become explanation slides
     build_redirects()
     build_account()
     if AUTH.get("api"):

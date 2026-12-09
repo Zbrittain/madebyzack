@@ -45,21 +45,28 @@
     });
     return '<div class="tc-topics" role="group" aria-label="Topic">' + h + "</div>";
   }
+  var KIND = { a: ["play", "Animation"], e: ["bulb", "Explanation"], t: ["eye", "Try it"], k: ["list", "Key points"], w: ["stairs", "Worked example"] };
   function thumb(top, n, anim) {
     return '<div class="tc-thumb ' + col(top) + '"><div class="tc-sl"><span class="h"></span><span class="r"><span class="tc-mi ' + col(top) + '">' + ico(top) + '</span><span class="ls"><span></span><span></span><span></span></span></span></div>' +
-      (anim ? '<span class="tc-anim">' + I.play + "Animation</span>" : "") + (n ? '<span class="tc-count">' + n + "</span>" : "") + "</div>";
+      (anim && KIND[anim === true ? "a" : anim] ? '<span class="tc-anim">' + I[KIND[anim === true ? "a" : anim][0]] + KIND[anim === true ? "a" : anim][1] + "</span>" : "") + (n ? '<span class="tc-count">' + n + "</span>" : "") + "</div>";
   }
 
   // ================= /teach/: the lessons list =================
   var list = document.getElementById("tc-list");
   if (list) {
-    var f = "", del = "";
+    var f = "", del = "", BUILT = [], added = {};
+    fetch(C.anim).then(function (r) { return r.json(); }).then(function (j) { BUILT = j.built || []; draw(); }).catch(function () {});
     var draw = function () {
       var mine = store.get().list.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
       var h = topicRow(f, true), cards = "";
       (C.ready || []).forEach(function (r) {
         if (f && r.top !== f) return;
         cards += '<div class="tc-lc"><a href="/lessons/' + r.slug + '/">' + thumb(r.top, r.n) + '<div class="tc-body"><b>' + esc(r.t) + '</b><div class="tc-meta"><span class="tc-tag r">Ready-made</span>' + r.n + " questions · " + r.m + " marks</div></div></a></div>";
+      });
+      if (f) BUILT.forEach(function (l, i) {
+        if (l.top !== f) return;
+        cards += '<div class="tc-lc"><a href="' + link(l) + '">' + thumb(l.top, l.s.length) + '<div class="tc-body"><b>' + esc(l.t) + '</b><div class="tc-meta"><span class="tc-tag r">Ready-made</span>' + l.s.length + " slides</div></div></a>" +
+          '<div class="tc-lacts"><button type="button" data-copy="' + i + '"' + (added[i] ? " disabled" : "") + ">" + (added[i] ? I.checkcircle + "<span>Added to my lessons</span>" : I.plus + "<span>Add to my lessons</span>") + "</button></div></div>";
       });
       mine.forEach(function (l) {
         if (f && l.top !== f) return;
@@ -69,12 +76,21 @@
       });
       cards += '<a class="tc-lc tc-new" href="/teach/build/"><span class="tc-ic">' + I.plus + "</span>Build a new lesson</a>";
       h += '<div class="tc-cards">' + cards + "</div>";
+      if (!f && BUILT.length) h += '<p class="muted small">Tap a topic to see a ready-made lesson for every part of it.</p>';
       if (!store.on()) h += '<p class="muted small">Your lessons are saved in this browser. <a href="/account/?teacher">Sign in as a teacher</a> to have them on any computer.</p>';
       list.innerHTML = h;
     };
     list.addEventListener("click", function (ev) {
       var t = ev.target.closest(".tc-t");
       if (t) { f = t.getAttribute("data-top"); del = ""; draw(); return; }
+      var cp = ev.target.closest("[data-copy]");
+      if (cp) {
+        var b0 = BUILT[+cp.getAttribute("data-copy")];
+        var all = store.get().list;
+        all.unshift({ id: "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: b0.t, top: b0.top, s: b0.s.slice(), at: now() });
+        added[+cp.getAttribute("data-copy")] = 1;
+        store.save(all.slice(0, 100)); draw(); return;
+      }
       var d = ev.target.closest("[data-del]");
       if (d) {
         var id = d.getAttribute("data-del");
@@ -96,6 +112,10 @@
     if (x && typeof x === "object") return { t: x.h || "Your own slide", top: S.top || S.topic, own: true, m: 0 };
     return ITEMS[x] || { t: "Slide", top: "", m: 0 };
   }
+  function kindText(x) {
+    var mk = " · " + x.m + (x.m === 1 ? " mark" : " marks");
+    return x.k === "e" ? "Explanation from " + x.sub : x.k === "t" ? "Activity to do together, from " + x.sub : x.k === "k" ? "Key points to remember, from " + x.sub : x.k === "w" ? "Worked example, step by step" + mk : x.k === "a" ? "Exam question with animation" + mk : "Exam question" + mk;
+  }
   function marks() { return S.s.reduce(function (n, x) { return n + (slideInfo(x).m || 0); }, 0); }
   function keepDraft() { try { localStorage.setItem("mbz-teach-draft", JSON.stringify({ id: S.id, t: S.t, top: S.top, s: S.s })); } catch (e) {} }
   function has(id) { return S.s.indexOf(id) >= 0; }
@@ -104,12 +124,14 @@
     fetch(C.anim).then(function (r) { return r.json(); }).catch(function () { return { anim: [] }; }),
     fetch(C.bank).then(function (r) { return r.json(); }).catch(function () { return {}; })
   ]).then(function (res) {
-    ANIM = res[0].anim || []; BANK = res[1] || {};
-    ANIM.forEach(function (a) { ITEMS[a.id] = { id: a.id, t: a.t, sub: a.sub, top: topOf(a.sub), m: a.m, anim: true }; });
+    ANIM = (res[0].anim || []).concat(res[0].expl || []); BANK = res[1] || {};
+    (res[0].anim || []).forEach(function (a) { ITEMS[a.id] = { id: a.id, t: a.t, sub: a.sub, top: topOf(a.sub), m: a.m, k: "a", n: 0 }; });
+    (res[0].expl || []).forEach(function (a, n) { ITEMS[a.id] = { id: a.id, t: a.t, sub: a.sub, top: topOf(a.sub), m: 0, k: a.k, n: n }; });
     Object.keys(BANK).forEach(function (sub) {
       BANK[sub].forEach(function (q, i) {
         var t = strip(q.q); if (t.length > 120) t = t.slice(0, 117).replace(/\s+\S*$/, "") + "...";
-        ITEMS["q:" + sub + ":" + i] = { id: "q:" + sub + ":" + i, t: t, sub: sub, top: topOf(sub), m: q.m };
+        ITEMS["q:" + sub + ":" + i] = { id: "q:" + sub + ":" + i, t: t, sub: sub, top: topOf(sub), m: q.m, k: "q", n: i };
+        if (q.bd) ITEMS["w:" + sub + ":" + i] = { id: "w:" + sub + ":" + i, t: t, sub: sub, top: topOf(sub), m: q.m, k: "w", n: i };
       });
     });
     var h = location.hash, m;
@@ -132,7 +154,7 @@
     }).join('<li class="tc-line" aria-hidden="true"></li>') + "</ol>";
   }
   function strip_() {
-    var films = S.s.map(function (x, i) { var f = slideInfo(x); return '<div class="tc-fs"><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : ico(f.top)) + "</span><span class='ft'>" + esc(f.t) + "</span></div>"; }).join("");
+    var films = S.s.map(function (x, i) { var f = slideInfo(x); return '<div class="tc-fs"><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : f.k && KIND[f.k] ? I[KIND[f.k][0]] : ico(f.top)) + "</span><span class='ft'>" + esc(f.t) + "</span></div>"; }).join("");
     return '<div class="tc-strip"><div class="lbl">Your lesson<span>' + S.s.length + (S.s.length === 1 ? " slide" : " slides") + " · " + marks() + ' marks</span></div><div class="tc-film">' + films +
       '<div class="tc-fs empty">' + (S.s.length ? "tap + to add more" : "tap + on a slide to add it") + '</div></div><button type="button" class="tc-next" data-step="2"' + (S.s.length ? "" : " disabled") + ">Next: put in order</button></div>";
   }
@@ -144,30 +166,33 @@
       var subs = (t.subs || []).filter(function (p) { return (BANK[p[0]] || []).length || ANIM.some(function (a) { return a.sub === p[0]; }); });
       h += '<div class="tc-chips" role="group" aria-label="Sub topic"><button type="button" data-sub="" class="' + (S.sub ? "" : "on") + '">All of ' + esc(t.name || "") + "</button>" +
         subs.map(function (p) { return '<button type="button" data-sub="' + p[0] + '" class="' + (S.sub === p[0] ? "on" : "") + '">' + p[0] + " " + esc(p[1]) + "</button>"; }).join("") + "</div>";
-      h += '<div class="tc-chips" role="group" aria-label="Kind"><button type="button" data-kind="" class="' + (S.kind ? "" : "on") + '">Everything</button><button type="button" data-kind="a" class="' + (S.kind === "a" ? "on" : "") + '">' + I.play + 'With animation</button><button type="button" data-kind="q" class="' + (S.kind === "q" ? "on" : "") + '">' + I.file + "Exam questions</button></div>";
+      h += '<div class="tc-chips" role="group" aria-label="Kind"><button type="button" data-kind="" class="' + (S.kind ? "" : "on") + '">Everything</button>' +
+        [["e", "bulb", "Explanations"], ["t", "eye", "Try it activities"], ["k", "list", "Key points"], ["w", "stairs", "Worked examples"], ["q", "file", "Exam questions"], ["a", "play", "With animation"]].map(function (k) {
+          return '<button type="button" data-kind="' + k[0] + '" class="' + (S.kind === k[0] ? "on" : "") + '">' + I[k[1]] + k[2] + "</button>";
+        }).join("") + "</div>";
       var cards = '<div class="tc-pc tc-ownc">' + (S.own ?
         '<form class="tc-ownf"><label>Heading<input name="h" maxlength="120" required placeholder="e.g. Starter: talk to a partner"></label><label>Text (optional)<textarea name="p" maxlength="1500" rows="3"></textarea></label><div class="tc-row"><button class="stepbtn main" type="submit">' + I.plus + '<span>Add slide</span></button><button type="button" class="stepbtn" data-own="0">Cancel</button></div></form>' :
         '<button type="button" class="tc-ownb" data-own="1"><span class="tc-ic">' + I.text + "</span><b>Your own slide</b><span>A heading and some text: a starter, a task, a plenary</span></button>") + "</div>";
       var shown = Object.keys(ITEMS).map(function (k) { return ITEMS[k]; }).filter(function (x) {
-        return x.top === S.topic && (!S.sub || x.sub === S.sub) && (!S.kind || (S.kind === "a") === !!x.anim);
-      }).sort(function (a, b) { return (b.anim ? 1 : 0) - (a.anim ? 1 : 0); });
+        return x.top === S.topic && (!S.sub || x.sub === S.sub) && (!S.kind || S.kind === x.k);
+      }).sort(function (a, b) { var o = { e: 0, t: 0, k: 0, w: 1, a: 2, q: 3 }; return (a.sub < b.sub ? -1 : a.sub > b.sub ? 1 : 0) || o[a.k] - o[b.k] || a.n - b.n; });
       shown.forEach(function (x) {
         var on = has(x.id);
-        cards += '<button type="button" class="tc-pc' + (on ? " in" : "") + '" data-add="' + x.id + '" aria-pressed="' + on + '">' + thumb(x.top, 0, x.anim) +
-          '<span class="tc-add" aria-hidden="true">' + (on ? I.checkcircle : I.plus) + '</span><span class="tc-body"><b>' + esc(x.t) + '</b><span class="tc-meta">' + (x.anim ? "With animation" : "Exam question") + " · " + x.m + (x.m === 1 ? " mark" : " marks") + (on ? " · <b>Added</b>" : "") + "</span></span></button>";
+        cards += '<button type="button" class="tc-pc' + (on ? " in" : "") + '" data-add="' + x.id + '" aria-pressed="' + on + '">' + thumb(x.top, 0, x.k) +
+          '<span class="tc-add" aria-hidden="true">' + (on ? I.checkcircle : I.plus) + '</span><span class="tc-body"><b>' + esc(x.t) + '</b><span class="tc-meta">' + kindText(x) + (on ? " · <b>Added</b>" : "") + "</span></span></button>";
       });
       if (!shown.length) cards += '<p class="muted">Nothing here yet. Try another topic.</p>';
       h += '<div class="tc-pick">' + cards + "</div>" + strip_();
     } else if (S.step === 2) {
       h += '<p class="lede">Move slides with the up and down buttons. A title slide is added at the start for you.</p><ol class="tc-order">' + S.s.map(function (x, i) {
         var f = slideInfo(x);
-        return '<li><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : ico(f.top)) + '</span><span class="tc-ot"><b>' + esc(f.t) + "</b><span>" + (f.own ? "Your own slide" : f.anim ? "With animation · " + f.m + " marks" : "Exam question · " + f.m + " marks") + "</span></span>" +
+        return '<li><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : f.k && KIND[f.k] ? I[KIND[f.k][0]] : ico(f.top)) + '</span><span class="tc-ot"><b>' + esc(f.t) + "</b><span>" + (f.own ? "Your own slide" : kindText(f)) + "</span></span>" +
           '<span class="tc-ud"><button type="button" data-up="' + i + '"' + (i ? "" : " disabled") + ' aria-label="Move up">' + I.chevdown + '</button><button type="button" data-down="' + i + '"' + (i < S.s.length - 1 ? "" : " disabled") + ' aria-label="Move down">' + I.chevdown + '</button><button type="button" data-rm="' + i + '" aria-label="Remove">' + I.xcircle + "</button></span></li>";
       }).join("") + "</ol>" +
         '<div class="tc-row"><button type="button" class="stepbtn" data-step="1">' + I.plus + '<span>Add more slides</span></button><button type="button" class="stepbtn main" data-step="3"' + (S.s.length ? "" : " disabled") + "><span>Next: save it</span></button></div>";
     } else {
       if (!S.top) S.top = bestTop();
-      var stack = S.s.map(function (x, i) { var f = slideInfo(x); return '<li><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : ico(f.top)) + "</span><b>" + esc(f.t) + "</b></li>"; }).join("");
+      var stack = S.s.map(function (x, i) { var f = slideInfo(x); return '<li><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : f.k && KIND[f.k] ? I[KIND[f.k][0]] : ico(f.top)) + "</span><b>" + esc(f.t) + "</b></li>"; }).join("");
       h += '<div class="tc-two"><div><label class="tc-lab" for="tc-name">Lesson name</label><input id="tc-name" class="tc-in-name" maxlength="120" placeholder="e.g. Year 10: Von Neumann recap" value="' + esc(S.t) + '">' +
         '<p class="tc-lab">Topic</p>' + topicRow(S.top) +
         (S.saved ?
