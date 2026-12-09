@@ -587,7 +587,7 @@ def crumb_nav(crumbs):
 # header (a row of buttons under the bar on phones) and in the footer. No drop-downs: each button just opens its page. Add a card for it in build_home too.
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
-       ("gcse", "/study/", "Study", "book", "Pick KS3 (Years 7 to 9) or OCR GCSE (Years 10 and 11)."),
+       ("gcse", "/study/", "Study", "book", "Pick KS3 (Years 7 to 9) or KS4 GCSE (Years 10 and 11)."),
        ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
@@ -618,7 +618,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         back = f'<a class="backbtn" href="{parent}">{svg("arrowleft")}<span>Back</span></a>'
         crumb_html = f'<div class="locbar">{back}<div class="trail">{crumb_nav(crumbs)}</div></div>'
     if nav is None:
-        nav = "gcse" if any(n.startswith("GCSE") for n, u in crumbs) else ""
+        nav = "gcse" if any(n.startswith(("GCSE", "KS4 GCSE")) for n, u in crumbs) else ""
     def navlink(key, href, label):
         cur = ' aria-current="page"' if nav == key else ""
         cls = ' class="t-nav"' if key == "teach" else ""
@@ -669,7 +669,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
 {crumb_html}
 {body}
 </main>
-<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for KS3 Computing and OCR GCSE Computer Science (J277).</p></footer>
+<footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for KS3 Computing and KS4 GCSE Computer Science (J277).</p></footer>
 <script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 <script>(function(){{try{{var m=/[?&]teachernotes=(on|off)/.exec(location.search);if(m)localStorage.setItem("mbz-teachernotes",m[1]==="on"?"1":"0");if(localStorage.getItem("mbz-teachernotes")==="1"){{var t=document.createElement("script");t.src="/assets/notes.js?v={BUILD}";document.body.appendChild(t)}}}}catch(e){{}}}})()</script>
 </body>
@@ -733,7 +733,7 @@ def code_blocks(text):
     return re.sub(r'<pre class="code-ex"([^>]*)>(.*?)</pre>', one, text, flags=re.S)
 
 SITE = "https://madebyzack.co.uk"
-DEFAULT_DESC = "Free OCR GCSE Computer Science (J277) revision: visual notes, interactives, exam questions with mark schemes, and live quiz games for the classroom."
+DEFAULT_DESC = "Free KS4 GCSE Computer Science (J277) revision: visual notes, interactives, exam questions with mark schemes, and live quiz games for the classroom."
 SITEMAP = []   # pages Google should find, filled in by write()
 
 
@@ -791,7 +791,7 @@ def build_search():
         idx.append({"y": "Topic", "t": t["name"], "c": f'Paper {t["paper"]}', "u": f'/gcse/#{t["id"]}', "n": t["code"],
                     "b": " ".join(f'{PLAIN[st["code"]]} {st["name"]}' for st in t["subtopics"])})
     for t, st in SUBS:
-        idx.append({"y": "Page", "t": PLAIN[st["code"]], "c": f'OCR: {st["name"]}', "u": sub_url(st["code"]),
+        idx.append({"y": "Page", "t": PLAIN[st["code"]], "c": f'KS4 GCSE: {st["name"]}', "u": sub_url(st["code"]),
                     "n": st["code"], "b": st["name"] + " " + st.get("summary", ""), "s": ov_sections(st["code"]),
                     "q": qtext(QUESTIONS.get(st["code"], []))})
     for k in order:
@@ -887,7 +887,7 @@ def build_revise():
 
 HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "WebSite", "name": "MadeByZack", "url": SITE + "/",
-    "description": "OCR GCSE Computer Science (J277) revision and classroom quiz games."}) + "</script>")
+    "description": "KS4 GCSE Computer Science (J277) revision and classroom quiz games."}) + "</script>")
 
 
 # Ready-made lessons (2026-12-09): teacher slides made of exam-style questions, each with a "Show it" animation
@@ -1036,7 +1036,7 @@ def build_home():
              ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
     how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
     # What's on this site: one card per feature, so students and teachers can see where everything is.
-    feats = [("gcse", "/study/", "book", "Study", f"KS3 topics and skill cards, or all {n_over} OCR GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
+    feats = [("gcse", "/study/", "book", "Study", f"KS3 topics and skill cards, or all {n_over} KS4 GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
@@ -1051,7 +1051,7 @@ def build_home():
     body = f"""
 <section class="hero">
   <h1>Computer Science, one idea at a time</h1>
-  <p class="lede">Short pages, clear pictures and exam practice for OCR GCSE Computer Science.</p>
+  <p class="lede">Short pages, clear pictures and exam practice for KS4 GCSE Computer Science.</p>
   <p class="whoami" id="whoami" hidden>{badge("user", "sm")}<span>Signed in as <b id="whoami-nick"></b></span><a href="/account/">Your account</a></p>
   {search_form()}
 </section>
@@ -1064,7 +1064,7 @@ def build_home():
   <h2>Courses</h2>
   <div class="courses">
     <a class="course go" href="/gcse/">{badge("cpu", "lg")}
-      <span class="cbody"><span class="eyebrow">KS4 · OCR J277</span><span class="cardtitle">GCSE Computer Science</span>
+      <span class="cbody"><span class="eyebrow">KS4 · OCR J277</span><span class="cardtitle">KS4 GCSE Computer Science</span>
       <span class="stats"><span><b>{len(DATA["topics"])}</b> topics</span><span><b>{n_over}</b> pages</span><span><b>{n_q}</b> exam questions</span></span></span>
       <span class="gobtn">Start GCSE</span></a>
     <a class="course go" href="/ks3/">{badge("book", "lg")}
@@ -1082,7 +1082,7 @@ def build_home():
   <ol class="how">{how}</ol>
   <p class="hometip">{GEAR} Text too small, or the colours hard to read? Use the settings button at the top of every page.</p>
 </section>"""
-    write("/", page("Home", body, nav="home", full_title="MadeByZack: OCR GCSE Computer Science (J277) revision and quiz games",
+    write("/", page("Home", body, nav="home", full_title="MadeByZack: KS4 GCSE Computer Science (J277) revision and quiz games",
                      head=HOME_LD))
 
 # Anything in a page section that students can tap, sort, step through or play with.
@@ -1158,9 +1158,9 @@ def build_subtopic(i, t, st):
 {also}
 {exam}</div>
 <nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
-    write(sub_url(code), page(f'{code} {PLAIN[code]}', body, [("Home", "/"), ("GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/#{t["id"]}'), (code, None)],
-                              full_title=f'{code} {PLAIN[code]} · OCR GCSE Computer Science',
-                              desc=f'{code} {st["name"]}: {st.get("summary", "")} OCR GCSE Computer Science (J277) notes, interactives and exam questions with mark schemes.'))
+    write(sub_url(code), page(f'{code} {PLAIN[code]}', body, [("Home", "/"), ("KS4 GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/#{t["id"]}'), (code, None)],
+                              full_title=f'{code} {PLAIN[code]} · KS4 GCSE Computer Science',
+                              desc=f'{code} {st["name"]}: {st.get("summary", "")} KS4 GCSE Computer Science (J277) notes, interactives and exam questions with mark schemes.'))
 
 
 def sub_card(t, st):
@@ -1181,12 +1181,12 @@ def build_course():
 <ul class="subcards">{"".join(sub_card(t, st) for st in t["subtopics"])}</ul></li>''')
         parts.append(f'<section class="paper" id="paper-{p}"><h2><span class="eyebrow">Paper {p}</span>{e(pname)}</h2><ol class="tgroups">{"".join(rows)}</ol></section>')
     body = f"""{course_switch("gcse")}
-<h1>GCSE Computer Science</h1>
+<h1>KS4 GCSE Computer Science</h1>
 <p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
 {"".join(parts)}"""
-    write("/gcse/", page("GCSE Computer Science", body, [("Home", "/"), ("Study", "/study/"), ("GCSE", None)], full_title="OCR GCSE Computer Science (J277): every topic · MadeByZack",
-                          desc="Every OCR GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
+    write("/gcse/", page("KS4 GCSE Computer Science", body, [("Home", "/"), ("Study", "/study/"), ("KS4 GCSE", None)], full_title="KS4 GCSE Computer Science (J277): every topic · MadeByZack",
+                          desc="Every KS4 GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
 GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/>'
@@ -1291,7 +1291,7 @@ def build_character():
 def build_privacy():
     """Privacy notice (also the privacy policy link Google asks for)."""
     body = """<h1>Privacy</h1>
-<p class="lede">MadeByZack is a free revision site for OCR GCSE Computer Science. You can use every page without signing in, and we don't use adverts or tracking cookies.</p>
+<p class="lede">MadeByZack is a free revision site for KS4 GCSE Computer Science. You can use every page without signing in, and we don't use adverts or tracking cookies.</p>
 <h2>If you sign in</h2>
 <p>You can sign in with a Google account. We ask Google only to confirm who is signing in. We don't ask for, receive or keep your name, email address or photo.</p>
 <p>We keep only:</p>
@@ -1538,7 +1538,7 @@ def k3_years(ys):
 
 CUR = ' aria-current="page"'
 def course_switch(cur):
-    tabs = [("gcse", "/gcse/", "GCSE", "Years 10 and 11"), ("ks3", "/ks3/", "KS3", "Years 7 to 9")]
+    tabs = [("gcse", "/gcse/", "KS4 GCSE", "Years 10 and 11"), ("ks3", "/ks3/", "KS3", "Years 7 to 9")]
     return ('<nav class="k3-switch" aria-label="Pick a course">' + "".join(
         f'<a href="{h}"{CUR if k == cur else ""}><b>{l}</b><span>{s}</span></a>' for k, h, l, s in tabs) + "</nav>")
 
@@ -1761,17 +1761,17 @@ def k3_learn_year(t, y):
             f'<h3 class="k3-goalh">By the end you can</h3><ul class="k3-goals">{goals}</ul>{body}</section>')
 
 def build_study():
-    """The Study tab: two big buttons, KS3 or OCR GCSE (Zack, 2026-12-08)."""
+    """The Study tab: two big buttons, KS3 or KS4 GCSE (Zack, 2026-12-08)."""
     n_k3 = sum(1 for p in KS3["make"] for c in KS3_CARDS[p["slug"]]["lessons"] if c.get("steps"))
     big = [("/ks3/", "book", "KS3", "Years 7, 8 and 9", f'{len(KS3["learn"])} topics · {n_k3} skill cards', "#2e8a62"),
-           ("/gcse/", "cpu", "OCR GCSE", "Years 10 and 11 · J277", f'{len(SUBS)} topic pages · exam questions', "#5b4bc4")]
+           ("/gcse/", "cpu", "KS4 GCSE", "Years 10 and 11 · J277", f'{len(SUBS)} topic pages · exam questions', "#5b4bc4")]
     btns = "".join(f'<a class="st-big" href="{h}" style="--pc:{c}"><span class="st-ic">{svg(i)}</span><span class="st-t">{e(t)}</span>'
                    f'<span class="st-s">{e(s_)}</span><span class="st-n">{e(n)}</span><span class="st-go">Start {e(t)}{svg("arrowright")}</span></a>' for h, i, t, s_, n, c in big)
     body = f"""<h1>Study</h1>
 <p class="lede">Which course are you on?</p>
 <div class="st-pick">{btns}</div>"""
-    write("/study/", page("Study", body, [("Home", "/"), ("Study", None)], nav="gcse", full_title="Study: KS3 Computing or OCR GCSE Computer Science · MadeByZack",
-                          desc="Pick your course: KS3 Computing (Years 7 to 9) or OCR GCSE Computer Science J277 (Years 10 and 11)."))
+    write("/study/", page("Study", body, [("Home", "/"), ("Study", None)], nav="gcse", full_title="Study: KS3 Computing or KS4 GCSE Computer Science · MadeByZack",
+                          desc="Pick your course: KS3 Computing (Years 7 to 9) or KS4 GCSE Computer Science J277 (Years 10 and 11)."))
 
 def build_ks3():
     crumbs0 = [("Home", "/"), ("Study", "/study/"), ("KS3", None)]
