@@ -1,7 +1,12 @@
-/* Teacher reports. Teachers (signed in through /account/?teacher) get a small gold "Report" button at the bottom
-   of every page. It opens a pop-up to record a bug, or an idea for something to add, on that page. Reports are
-   saved by the sign-in API (backend/api/reports.mjs) and listed at /reports/, where they can be ticked off.
-   If some text is highlighted when Report is pressed, it is saved with the report. */
+/* Teacher reports. Teachers (signed in through /account/?teacher) open the Report pop-up with Alt+R (Option+R on a Mac)
+   on any page, or with "Report a bug or idea" in the settings gear. (It was a floating gold button until 2026-12-09:
+   Zack found it got in the way.) The pop-up records a bug, or an idea for something to add, on that page.
+   Saved with each report: the full page address, highlighted text, the part of the page, a small screenshot of what
+   was on screen (html2canvas-pro, assets/vendor, loaded only when the pop-up opens; the browser's "share your screen"
+   picker is the fallback) and "where": exactly what was showing, from window.mbzReportInfo. Any page script can push a
+   function onto window.mbzReportInfo that returns a line (or lines) such as "Game: Bug Hunt, question 3 of 10"
+   (game.js, lesson.js, learn.js, codebot.js do). Reports are saved by the sign-in API (backend/api/reports.mjs) and
+   listed at /reports/, where they can be ticked off. */
 (function () {
   var me = document.currentScript, API = String((me && me.getAttribute("data-api")) || "").replace(/\/+$/, "");
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -25,12 +30,93 @@
   window.mbzReports = call;
   if (location.pathname.indexOf("/reports/") === 0) return;   // the list page has no Report button
 
-  var fab = document.createElement("button");
-  fab.type = "button"; fab.className = "rp-fab";
-  fab.innerHTML = ico("flag") + "<span>Report</span>";
-  fab.setAttribute("aria-label", "Teacher only: report a bug or an idea for this page");
-  fab.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep any highlighted text
-  document.body.appendChild(fab);
+  if (window.top !== window.self) return;   // not inside embedded slides
+  function start() {
+    var s = window.getSelection(), quote = "", node = null;
+    if (document.querySelector(".rp-wrap")) return;
+    if (s && !s.isCollapsed && !(s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest(".rp-box"))) {
+      quote = s.toString().trim().slice(0, 1500); node = s.anchorNode;
+    }
+    open(quote, sectionAt(node));
+  }
+  window.mbzReportOpen = start;
+  // Alt+R (Option+R on a Mac): e.code, because Option+R types a symbol on a Mac
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === "KeyR") { e.preventDefault(); e.stopPropagation(); start(); }
+  }, true);
+  // a quiet way in for touch screens: an item at the bottom of the settings gear
+  var form = document.getElementById("setform");
+  if (form) {
+    var gi = document.createElement("button");
+    gi.type = "button"; gi.className = "rp-gear";
+    gi.innerHTML = ico("flag") + "<span>Report a bug or idea <small>Teacher only. Shortcut: Alt+R</small></span>";
+    gi.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep any highlighted text
+    gi.addEventListener("click", function () { var b = document.getElementById("setbtn"); if (b && b.getAttribute("aria-expanded") === "true") b.click(); start(); });
+    form.appendChild(gi);
+  }
+
+  // exactly what was on screen: lines from the page's own scripts (window.mbzReportInfo), plus open pop-ups
+  function whereNow() {
+    var out = [];
+    (window.mbzReportInfo || []).forEach(function (f) {
+      try { var v = f(); if (v) out = out.concat(v); } catch (e) {}
+    });
+    var dlg = document.querySelector("[role=dialog]:not([hidden]):not(.rp-box):not(#setpanel) h2, .present:not([hidden]) h2");
+    if (dlg && dlg.offsetParent !== null) out.push("Pop-up open: " + dlg.textContent.trim().slice(0, 120));
+    return out.filter(Boolean).map(function (x) { return String(x).replace(/\s+/g, " ").trim(); }).join("\n").slice(0, 1200);
+  }
+
+  // ---- screenshot ----------------------------------------------------------------------------------------
+  var MAXW = 1000, MAXLEN = 300000;   // picture at most 1000 px wide, about 220 KB
+  function squash(canvas) {
+    var w = canvas.width, h = canvas.height, k = Math.min(1, MAXW / w), c = document.createElement("canvas");
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0, c.width, c.height);
+    var q = 0.62, url = c.toDataURL("image/jpeg", q);
+    while (url.length > MAXLEN && q > 0.25) { q -= 0.12; url = c.toDataURL("image/jpeg", q); }
+    if (url.length > MAXLEN) { c.width = Math.round(c.width / 2); c.height = Math.round(c.height / 2); c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height); url = c.toDataURL("image/jpeg", 0.5); }
+    return url.length <= MAXLEN && url.indexOf("data:image/jpeg") === 0 ? url : "";
+  }
+  var libP = null;
+  function lib() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (!libP) libP = new Promise(function (ok, no) {
+      var sc = document.createElement("script");
+      sc.src = "/assets/vendor/html2canvas-pro.min.js";
+      sc.onload = function () { window.html2canvas ? ok(window.html2canvas) : no(); };
+      sc.onerror = function () { libP = null; no(); };
+      document.head.appendChild(sc);
+    });
+    return libP;
+  }
+  // the part of the page in view, drawn from the page itself (no prompt). The pop-up is left out of the picture.
+  function snapPage() {
+    return lib().then(function (h2c) {
+      var bg = getComputedStyle(document.body).backgroundColor;
+      return h2c(document.body, {
+        x: window.scrollX, y: window.scrollY, width: window.innerWidth, height: window.innerHeight,
+        windowWidth: document.documentElement.clientWidth, windowHeight: window.innerHeight,
+        scale: Math.min(1, MAXW / window.innerWidth), useCORS: true, logging: false,
+        backgroundColor: bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#ffffff",
+        ignoreElements: function (el) { return el.classList && (el.classList.contains("rp-wrap") || el.classList.contains("rp-gear")); }
+      });
+    }).then(squash);
+  }
+  // fallback: the browser asks which tab or screen to share, then one frame is kept
+  function snapScreen(wrap) {
+    var md = navigator.mediaDevices;
+    if (!md || !md.getDisplayMedia) return Promise.reject();
+    wrap.style.visibility = "hidden";
+    return md.getDisplayMedia({ video: { displaySurface: "browser" }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" }).then(function (stream) {
+      var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.srcObject = stream;
+      return v.play().then(function () { return new Promise(function (ok) { setTimeout(ok, 350); }); }).then(function () {
+        var c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
+        c.getContext("2d").drawImage(v, 0, 0);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        return squash(c);
+      }, function (e) { stream.getTracks().forEach(function (t) { t.stop(); }); throw e; });
+    }).then(function (u) { wrap.style.visibility = ""; return u; }, function (e) { wrap.style.visibility = ""; throw e; });
+  }
 
   // the heading of the part of the page in view (or around the highlighted text)
   function sectionAt(node) {
@@ -46,13 +132,6 @@
   }
 
   var last = null;
-  fab.addEventListener("click", function () {
-    var s = window.getSelection(), quote = "", node = null;
-    if (s && !s.isCollapsed && !(s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest(".rp-box"))) {
-      quote = s.toString().trim().slice(0, 1500); node = s.anchorNode;
-    }
-    open(quote, sectionAt(node));
-  });
 
   function open(quote, section) {
     last = document.activeElement;
@@ -72,6 +151,10 @@
       '<button type="button" class="rp-kind" data-kind="idea" aria-pressed="false">' + ico("idea") + "<b>An addition</b><span>Something to add or improve</span></button></fieldset>" +
       '<p class="rp-sec" hidden><span>Part of the page:</span> <b></b> <button type="button" class="rp-unsec">Remove</button></p>' +
       '<blockquote class="rp-q" hidden></blockquote>' +
+      '<div class="rp-shot"><div class="rp-pic"><span class="rp-wait">Taking a picture of the page...</span></div>' +
+      '<div class="rp-shotside"><b>Saved with it</b><p class="rp-where"></p>' +
+      '<button type="button" class="rp-unsec rp-noshot" hidden>Remove picture</button>' +
+      '<button type="button" class="rp-unsec rp-grab" hidden>Take the picture another way</button></div></div>' +
       '<label for="rp-text" class="rp-lbl">Describe it</label>' +
       '<textarea id="rp-text" rows="5" placeholder="What did you spot, or what should be added?"></textarea>' +
       '<p class="rp-msg" role="status" aria-live="polite"></p>' +
@@ -81,7 +164,21 @@
     wrap.querySelector(".rp-page").textContent = pageName;
     if (section && section !== pageName) { var sp = wrap.querySelector(".rp-sec"); sp.hidden = false; sp.querySelector("b").textContent = section; }
     if (quote) { var q = wrap.querySelector(".rp-q"); q.hidden = false; q.textContent = quote; }
+    var where = whereNow(), shot = "", view = window.innerWidth + "x" + window.innerHeight;
+    var page = (location.pathname + location.search + location.hash).slice(0, 300);
+    wrap.querySelector(".rp-where").textContent = (where ? where + "\n" : "") + "Address: " + page;
     document.body.appendChild(wrap);
+    var pic = wrap.querySelector(".rp-pic"), noshot = wrap.querySelector(".rp-noshot"), grab = wrap.querySelector(".rp-grab");
+    function gotShot(u) {
+      if (!wrap.isConnected) return;
+      shot = u || "";
+      pic.innerHTML = shot ? '<img alt="Picture of the page as it was">' : '<span class="rp-wait">No picture</span>';
+      if (shot) pic.querySelector("img").src = shot;
+      noshot.hidden = !shot; grab.hidden = !!shot || !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+    }
+    snapPage().then(gotShot, function () { gotShot(""); });
+    noshot.addEventListener("click", function () { gotShot(""); });
+    grab.addEventListener("click", function () { snapScreen(wrap).then(gotShot, function () { gotShot(""); }); });
     var ta = wrap.querySelector("textarea"), msg = wrap.querySelector(".rp-msg"), save = wrap.querySelector(".rp-save");
     var kinds = wrap.querySelectorAll(".rp-kind");
     kinds[0].focus();
@@ -111,7 +208,7 @@
       if (!kind) { msg.textContent = "Pick A bug or An addition first."; kinds[0].focus(); return; }
       if (!text) { msg.textContent = "Type a few words about it first."; ta.focus(); return; }
       save.disabled = true; msg.textContent = "Saving...";
-      call("/reports/add", { kind: kind, text: text, page: location.pathname + location.hash, title: pageName, section: section, quote: quote })
+      call("/reports/add", { kind: kind, text: text, page: page, title: pageName, section: section, quote: quote, where: where, view: view, shot: shot })
         .then(function (j) {
           if (j._status === 200) {
             wrap.querySelector(".rp-box").innerHTML =
@@ -120,7 +217,7 @@
             var ok = wrap.querySelector(".rp-ok"); ok.addEventListener("click", close); ok.focus();
           } else {
             save.disabled = false;
-            msg.textContent = j._status === 401 ? "You've been signed out. Sign in again as a teacher, then try again." :
+            msg.textContent = j._status === 413 ? "The picture was too big to save. Press Remove picture, then save again." : j._status === 401 ? "You've been signed out. Sign in again as a teacher, then try again." :
               j._status === 403 ? "Only teachers can save reports." : "That didn't save. Please try again.";
           }
         }, function () { save.disabled = false; msg.textContent = "That didn't save. Check the internet connection and try again."; });

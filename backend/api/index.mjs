@@ -337,7 +337,7 @@ export async function handler(event) {
         },
       },
       games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
-      reports: dynamoReports(doc, { UpdateCommand, QueryCommand, PutCommand, DeleteCommand }),
+      reports: dynamoReports(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });
   }
   return realHandler(event);
@@ -368,6 +368,10 @@ function dynamoReports(doc, C) {
       } catch (e) { if (e && e.name === "ConditionalCheckFailedException") return false; throw e; }
     },
     remove: async (id) => { await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "reports", sk: id } })); },
+    // screenshots: pk "reportshots", same sk as the report
+    addShot: async (id, img) => { await doc.send(new C.PutCommand({ TableName, Item: { pk: "reportshots", sk: id, img } })); },
+    getShot: async (id) => { const r = await doc.send(new C.GetCommand({ TableName, Key: { pk: "reportshots", sk: id } })); return (r.Item && r.Item.img) || null; },
+    removeShot: async (id) => { await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "reportshots", sk: id } })); },
   };
 }
 

@@ -51,6 +51,10 @@
   var at = Math.min(+store.get(KEY, "0") || 0, steps.length);
   var state = { py: null, html: null, css: null, out: "", runs: 0 }, startRun = 0;
 
+  (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {   // for the gold Report pop-up (assets/reports.js)
+    var li = steps[at];
+    return "Code lesson " + cfg.id + ", step " + Math.min(at + 1, steps.length) + " of " + steps.length + (li ? ": " + li.textContent.trim().replace(/\s+/g, " ").slice(0, 200) : " (all done)");
+  });
   function show() {
     steps.forEach(function (li, i) {
       li.classList.toggle("done", i < at); li.classList.toggle("now", i === at);

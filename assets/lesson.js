@@ -149,6 +149,15 @@
     ph.parentNode.replaceChild(s, ph);
     ph = null;
   }
+  (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {   // for the gold Report pop-up (assets/reports.js)
+    var open = !!(ph && box && !box.hidden), s = open ? slides[cur] : null, at = cur;
+    if (!s) {   // not presenting: the slide nearest the top of the screen
+      for (var i = 0; i < slides.length; i++) if (slides[i].getBoundingClientRect().top < innerHeight * 0.4) { s = slides[i]; at = i; }
+    }
+    if (!s) return "";
+    var h = s.querySelector("h2,h3,.ls-qt,p");
+    return "Lesson slide " + (at + 1) + " of " + slides.length + (open ? " (Present mode)" : "") + (h ? ": " + (h.innerText || h.textContent).trim().replace(/\s+/g, " ").slice(0, 200) : "");
+  });
   function show(i) {
     if (i < 0 || i >= slides.length) return;
     putBack();
