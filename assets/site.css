@@ -2960,3 +2960,20 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .acc-admin .tc-pills{justify-content:flex-start}
 .is-teacher:not(.is-owner) .ad-in{display:none!important}.is-teacher:not(.is-owner) .ad-out{display:block!important}
 .acc-admin .tc-pills{display:grid;grid-template-columns:repeat(2,1fr)}.acc-admin .tc-pill{justify-content:center}
+/* Signed-in account page uses wide screens (Zack 2026-12-09): account card left, Admin area right (admins),
+   or "What we keep" right (everyone else). */
+@media (min-width:900px){
+.account.wide{max-width:none;display:grid;grid-template-columns:minmax(340px,400px) 1fr;gap:20px 24px;align-items:start}
+.account.wide>.acard{grid-column:1;grid-row:1}
+.account.wide>.acc-admin{grid-column:2;grid-row:1;margin:0;padding:24px 28px;align-self:stretch}
+.account.wide>.keep{grid-column:2;grid-row:1;margin:0;padding:24px 28px;border-radius:20px;background:var(--surface);border:1px solid var(--line);align-self:stretch}
+.account.wide:has(>.acc-admin:not([hidden]))>.keep{grid-column:1/-1;grid-row:2;padding:18px 24px}
+.account.wide:has(>.acc-admin:not([hidden]))>.keep .keeplist{display:grid;grid-template-columns:repeat(3,1fr)}
+.account.wide>.accdelete{grid-column:1/-1;margin-top:4px}
+}
+.ad-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ad-tile{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-decoration:none}
+.ad-tile:hover{border-color:var(--gold);background:var(--gold-soft)}
+.ad-tile svg{grid-row:1/3;width:26px;height:26px;color:var(--gold)}
+.ad-tile b{font-size:1.05rem}.ad-tile span{color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.ad-tiles{grid-template-columns:1fr}}
