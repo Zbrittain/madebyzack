@@ -145,6 +145,18 @@ export function isOwnerEmail(email) {
 // The owner's timetable: one week of rows {d: 0-4 (Mon-Fri), p: period, s/e: "HH:MM", g: class or job, r: room}.
 const TT_MAX = 120;
 const hhmm = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || "").trim()); if (!m || +m[1] > 23 || +m[2] > 59) throw new Problem(400, "bad_request"); return m[1].padStart(2, "0") + ":" + m[2]; };
+// Zack's own meetings (2026-12-09): every week on a day (w 0-4) or once on a date (dt "YYYY-MM-DD").
+export function cleanMeetings(list) {
+  if (!Array.isArray(list) || list.length > 60) throw new Problem(400, "bad_request");
+  return list.map((m) => {
+    if (!m || typeof m !== "object") throw new Problem(400, "bad_request");
+    const dt = /^\d{4}-\d{2}-\d{2}$/.test(m.dt || "") ? m.dt : "";
+    const w = m.w >= 0 && m.w <= 4 ? Math.floor(m.w) : -1;
+    if (!dt && w < 0) throw new Problem(400, "bad_request");
+    const out = { id: txt(m.id, 20), t: txt(m.t, 60) || "Meeting", s: hhmm(m.s), e: hhmm(m.e), r: txt(m.r, 30) };
+    return dt ? { ...out, dt } : { ...out, w };
+  });
+}
 export function cleanTimetable(rows) {
   if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
   return rows.map((r) => {
@@ -298,7 +310,9 @@ export function makeHandler(deps) {
         if (!item) throw new Problem(401, "signed_out");
         if (item.role !== "teacher" || !item.owner) throw new Problem(403, "not_owner");
         if (method === "GET") return reply(200, { timetable: item.tt || null });
-        item.tt = { at: now(), rows: cleanTimetable(body.rows) };
+        if (body.rows == null && body.meetings == null) throw new Problem(400, "bad_request");
+        const old = item.tt || {};
+        item.tt = { at: now(), rows: body.rows != null ? cleanTimetable(body.rows) : old.rows || [], meetings: body.meetings != null ? cleanMeetings(body.meetings) : old.meetings || [] };
         await deps.db.put(item);
         return reply(200, { saved: true, timetable: item.tt });
       }

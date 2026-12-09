@@ -2590,3 +2590,25 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .md-cancel{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:12px 22px;min-height:52px;cursor:pointer}
 @media (max-width:760px){.md-it{grid-template-columns:64px 1fr auto;padding:10px 12px}.md-t b{display:block}.md-t span{margin:0}.md-br span{width:64px}.md-br{padding:4px 12px}.md-c{min-height:40px}.md-c.thin{min-height:24px}.md-pl,.md-rm{display:none}.md-g span{display:none}
 .md-wk{grid-template-columns:40px repeat(5,minmax(0,1fr));gap:3px}.md-c{padding:3px 5px}.md-c b{font-size:.8rem}.md-c span{display:none}.md-dh{font-size:.8rem}.md-sl{font-size:.75rem}}
+/* My timetable: Zack's own meetings (2026-12-09) */
+.md-in .meet{--c:#dcf1ee;--d:#0f7a72}
+:root[data-mode="dark"] .md-in .meet{--c:#173a37;--d:#4fd1c0}
+@media (prefers-color-scheme: dark){:root:not([data-mode]) .md-in .meet{--c:#173a37;--d:#4fd1c0}}
+.md-add{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--k-flash-soft);color:var(--k-flash);font:inherit;font-weight:700;cursor:pointer}
+.md-add svg{width:20px;height:20px}
+.md-mt{display:block;font-style:normal;font-size:.78rem;font-weight:700;color:#0f7a72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-c.meet .md-mt{font-size:.85rem}
+.md-mset{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.md-mset h1{margin:0}.md-mset h2{margin:0 0 12px}
+.md-mi{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:10px 16px;margin-top:10px;border-left:10px solid #9fd9d2;box-shadow:0 3px 10px rgba(60,40,100,.06)}
+.md-mi div{flex:1}.md-mi b{display:block;font-size:1.1rem}.md-mi span{color:var(--muted)}
+.md-del{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--bad);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.md-mform{background:var(--surface);border-radius:24px;padding:20px 22px;box-shadow:var(--tc-shadow)}
+.md-lab{display:block;font-weight:700;margin:0 0 12px}.md-lab small{font-weight:500;color:var(--muted)}
+.md-lab input{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:1.05rem;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.md-when{margin:0 0 12px}
+.md-days{display:flex;gap:8px;margin:0 0 12px}
+.md-days button{flex:1;font:inherit;font-weight:700;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.md-days button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.md-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.md-mset{grid-template-columns:1fr}.md-add span{display:none}}
