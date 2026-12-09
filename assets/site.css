@@ -2612,3 +2612,28 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .md-days button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .md-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:760px){.md-mset{grid-template-columns:1fr}.md-add span{display:none}}
+/* Teach page, smaller doors + the owner's timetable card at the top (Zack, 2026-12-09) */
+.tc-doors{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 26px}
+.tc-door{flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-radius:18px}
+.tc-door .tc-ic{width:42px;height:42px;border-radius:13px;margin:0;flex:none}.tc-door .tc-ic svg{width:22px;height:22px}
+.tc-door b{font-size:1.02rem;display:block}
+.tc-door span:last-child{display:none}
+.tc-in>.tc-hero{padding:14px 20px;margin:0 0 16px;border-radius:22px}
+.tc-in>.tc-hero .tc-big{width:56px;height:56px;border-radius:18px}.tc-in>.tc-hero .tc-big svg{width:30px;height:30px}
+.tc-in>.tc-hero h1{font-size:1.6rem}
+.md-mini{display:grid;grid-template-columns:1.4fr 1fr 1.6fr auto;gap:12px;margin:0 0 16px;align-items:stretch}
+.md-mini>div{border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.md-mnow{background:var(--c);box-shadow:var(--tc-shadow)}
+.md-mnow b{font-size:1.7rem;line-height:1.15}.md-mnow>span:not(.md-k){color:var(--muted);font-weight:600}
+.md-mnow .md-bar{margin-top:6px}
+.md-mnext{background:var(--surface);border-left:10px solid var(--c);box-shadow:var(--tc-shadow)}.md-mnext b{font-size:1.3rem}.md-mnext>span:not(.md-k){color:var(--muted)}
+.md-k{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--d,var(--muted))}
+.md-mrest{background:var(--surface);box-shadow:var(--tc-shadow)}.md-mrest .md-k{color:var(--muted)}
+.md-mrest>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.md-mrest i{font-style:normal;background:var(--c);border-radius:999px;padding:4px 10px;font-size:.88rem;white-space:nowrap}.md-mrest i b{font-weight:700}
+.md-mrest em{color:var(--muted)}
+.md-mopen,.md-mset-up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;padding:12px 16px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);font-weight:700;text-decoration:none;text-align:center}
+.md-mopen svg,.md-mset-up svg{width:28px;height:28px}
+.md-mset-up{flex-direction:row;display:inline-flex;margin:0 0 16px}
+@media (max-width:900px){.md-mini{grid-template-columns:1fr 1fr}.md-mrest{grid-column:1/-1}.md-mopen{grid-column:1/-1;flex-direction:row}}
+.is-owner .tc-in>.tc-hero{display:none}   /* the timetable card is the top of Teach for Zack */

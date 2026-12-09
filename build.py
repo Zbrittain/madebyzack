@@ -911,6 +911,12 @@ def teach_topics():
             for i, t in enumerate(DATA["topics"])]
 
 
+def my_day_js():
+    """The scripts for the owner's timetable (full page /my-day/, and the small card at the top of /teach/)."""
+    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus"]}).replace("</", "<\\/")
+    return f'<script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
+
+
 def build_my_day():
     """/my-day/ (Zack, 2026-12-09): Zack's private timetable. Only the site owner sees it (html.is-owner: the first
     email in TEACHER_EMAILS, see isOwnerEmail in backend/api/index.mjs). The timetable is NOT in this public repo:
@@ -1010,20 +1016,21 @@ def build_teach():
     js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
 <p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
+    md_js = my_day_js()
     door = lambda c, href, icon, t, sub: f'<a class="tc-door {c}" href="{href}"><span class="tc-ic">{svg(icon)}</span><b>{t}</b><span>{sub}</span></a>'
     body = f'''{out}<div class="tc-in">
 <div class="tc-hero"><span class="tc-big">{svg("monitor")}</span><div><h1>Teach</h1><p>Everything for running lessons, in one place.</p></div></div>
+<div id="md-mini" class="md-in"></div>
 <nav class="tc-doors" aria-label="Teacher tools">
 {door("c1", "#lessons", "book", "Lessons", "Ready-made and your own")}
 {door("c2", "/revise/", "file", "Exams", "Print or present a paper")}
 {door("c3", "/play/host/", "play", "Host a game", "Bug Hunt, Pixel Pictures and more")}
 {door("c6", "/coins/", "coin", "Brittcoins", "Where pupils' coins come from")}
 {door("c4", "/reports/", "checklist", "Reports", "Bugs and ideas you sent")}
-{door("c5 tc-own", "/my-day/", "calendar", "My timetable", "Only you can see this")}
 </nav>
-<div class="tc-sec" id="lessons"><h2>Lessons</h2><a class="tc-btn" href="/teach/build/">{svg("plus")}<span>Build a lesson</span></a></div>
+<div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
 <div id="tc-list"><p>Loading lessons...</p></div>
-</div>{js}'''
+</div>{js}{md_js}'''
     write("/teach/", page("Teach", body, [("Home", "/"), ("Teach", None)], nav="teach", index=False, main_cls="tcwide",
                           desc="Teachers: ready-made lessons, build your own lessons, present exams, host games."))
     build_my_day()
