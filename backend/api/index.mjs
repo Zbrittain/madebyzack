@@ -29,7 +29,7 @@
 import crypto from "node:crypto";
 import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
 import * as R from "./rewards.mjs";
-import { reportRoute, ReportProblem } from "./reports.mjs";
+import { reportRoute, ReportProblem, reportsCsv, sheetKey, keyOk, shotBytes } from "./reports.mjs";
 
 const DAY = 86400;
 export const KEEP_DAYS = 365;          // a record unused for a year deletes itself
@@ -278,6 +278,26 @@ export function makeHandler(deps) {
         if (!GUEST_PLAY) throw new Problem(403, "guests_off");
         const nick = newNick();
         return reply(200, { token: makeSession(keys, `guest:${crypto.randomBytes(9).toString("base64url")}:${nick}`), nick });
+      }
+      if ((path === "/reports/sheet" || path === "/reports/pic") && method === "GET" && deps.reports) {   // Zack's Google Sheet (IMPORTDATA), see reports.mjs
+        const q = event.queryStringParameters || {};
+        if (!keyOk(sheetKey(keys.session), q.k)) throw new Problem(403, "bad_key");
+        const base = "https://" + (event.requestContext?.domainName || event.headers?.host || "");
+        if (path === "/reports/sheet") {
+          const csv = reportsCsv(await deps.reports.list(), (id) => base + "/reports/pic?k=" + encodeURIComponent(q.k) + "&id=" + encodeURIComponent(id));
+          return { statusCode: 200, headers: { "content-type": "text/csv; charset=utf-8", "cache-control": "no-store" }, body: csv };
+        }
+        if (!/^r#\d{13}#[A-Za-z0-9_-]{6,12}$/.test(String(q.id || ""))) throw new Problem(400, "bad_request");
+        const pic = shotBytes(await deps.reports.getShot(q.id));
+        if (!pic) throw new Problem(404, "not_found");
+        return { statusCode: 200, headers: { "content-type": pic.type, "cache-control": "private, max-age=86400" }, body: pic.b64, isBase64Encoded: true };
+      }
+      if (path === "/reports/sheetlink" && method === "POST" && deps.reports) {   // the feed link, for a signed-in teacher only
+        const user = await deps.db.get(readSession(keys, auth));
+        if (!user) throw new Problem(401, "signed_out");
+        if (user.role !== "teacher") throw new Problem(403, "not_teacher");
+        const base = "https://" + (event.requestContext?.domainName || event.headers?.host || "");
+        return reply(200, { link: base + "/reports/sheet?k=" + sheetKey(keys.session) });
       }
       if (path.startsWith("/reports/") && method === "POST" && deps.reports) {   // teacher bug and idea reports, see reports.mjs
         const user = await deps.db.get(readSession(keys, auth));

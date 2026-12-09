@@ -42,4 +42,19 @@ r = await call("T", "/reports/delete", { id: withShot }); assert.equal(r.status,
 r = await call("T", "/reports/shot", { id: withShot }); assert.equal(r.status, 404);
 r = await call("T", "/reports/delete", { id: first }); assert.equal(r.status, 200);
 r = await call("T", "/reports/list"); assert.equal(r.reports.length, 1);
+// Google Sheet feed
+const get = (path, q) => handler({ requestContext: { http: { method: "GET" }, domainName: "api.test" }, rawPath: path, queryStringParameters: q, headers: {} });
+r = await call("S", "/reports/sheetlink"); assert.equal(r.status, 403);
+r = await call("T", "/reports/sheetlink"); assert.equal(r.status, 200); assert.ok(r.link.includes("/reports/sheet?k="));
+const k = new URL(r.link).searchParams.get("k");
+let g = await get("/reports/sheet", { k: "wrong" }); assert.equal(g.statusCode, 403);
+g = await get("/reports/sheet", {}); assert.equal(g.statusCode, 403);
+await call("T", "/reports/add", { kind: "bug", text: "Says \"hi\", then\n=breaks", page: "/x/", shot: img });
+g = await get("/reports/sheet", { k }); assert.equal(g.statusCode, 200); assert.match(g.headers["content-type"], /text\/csv/);
+const lines = g.body.trim().split("\n"); assert.ok(lines[0].startsWith("Date,Type,Report"));
+assert.ok(g.body.includes('"Says ""hi"", then\n=breaks"')); assert.ok(g.body.includes("https://madebyzack.co.uk/x/"));
+const pic = /https:\/\/api\.test\/reports\/pic\?[^,\n]+/.exec(g.body)[0];
+const pq = Object.fromEntries(new URL(pic).searchParams);
+g = await get("/reports/pic", pq); assert.equal(g.statusCode, 200); assert.equal(g.isBase64Encoded, true); assert.equal(g.headers["content-type"], "image/jpeg");
+g = await get("/reports/pic", { ...pq, k: "nope" }); assert.equal(g.statusCode, 403);
 console.log("reports: all good");

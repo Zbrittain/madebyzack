@@ -50,12 +50,13 @@
   }
   function paint() {
     var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
-    box.innerHTML = filters() + (list.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("list") + 'Copy this list for Claude</button> <span class="rpl-copied" role="status" aria-live="polite"></span></p>' : "") + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
+    box.innerHTML = filters() + (list.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("list") + 'Copy this list for Claude</button> <button type="button" class="rpl-f rpl-sheet">' + ico("list") + 'Copy the Google Sheet formula</button> <span class="rpl-copied" role="status" aria-live="polite"></span></p>' : "") + (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
       '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. On any page, press Alt+R (Option+R on a Mac), or use Report in the settings gear, to add one.") + "</p>");
   }
   function find(id) { for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; }
   box.addEventListener("click", function (e) {
     if (e.target.closest(".rpl-copy")) { copyList(); return; }
+    if (e.target.closest(".rpl-sheet")) { copySheet(); return; }
     var f = e.target.closest(".rpl-f");
     if (f) { if (f.dataset.k) show.kind = f.dataset.k; if (f.dataset.s) show.state = f.dataset.s; paint(); return; }
     var li = e.target.closest("li[data-id]"); if (!li) return;
@@ -82,6 +83,20 @@
       call("/reports/delete", { id: r.id }).then(function (j) { if (j._status !== 200) { msg("That didn't delete. Please refresh the page."); } });
     }
   });
+  // the formula for cell A1 of Zack's Google Sheet: it pulls in every report and refreshes about once an hour
+  function copySheet() {
+    var out = box.querySelector(".rpl-copied");
+    call("/reports/sheetlink", {}).then(function (j) {
+      if (j._status !== 200 || !j.link) { if (out) out.textContent = "Couldn't get the sheet link. Please try again."; return; }
+      copyText('=IMPORTDATA("' + j.link + '")', "Copied. Paste it into cell A1 of the Google Sheet.");
+    }, function () { if (out) out.textContent = "Couldn't get the sheet link. Please try again."; });
+  }
+  function copyText(txt, okMsg) {
+    var out = box.querySelector(".rpl-copied");
+    function done(ok) { if (out) out.textContent = ok ? okMsg : "Couldn't copy. Please try again."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+    else { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { done(document.execCommand("copy")); } catch (e) { done(false); } t.remove(); }
+  }
   // plain text of the reports on show, with full page links, to paste into a Claude chat
   function copyList() {
     var list = all.filter(function (r) { return (show.kind === "all" || r.kind === show.kind) && (show.state === "all" || (show.state === "done") === !!r.done); });
