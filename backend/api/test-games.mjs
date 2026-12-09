@@ -170,6 +170,10 @@ console.log("All game API tests passed");
   Date.now = realNow;
   v = await call("T", "/game/state", { code: c }); assert.equal(v.phase, "done"); assert.ok(v.perQ.some((q) => q.answered));
   const s1 = await call("S1", "/game/state", { code: c }); assert.equal(s1.review.length <= 1, true);
+  // The podium: the same boards for everyone, each pupil gets their own places, the teacher gets none
+  assert.equal(v.podium.boards[0].k, "points"); assert.equal(v.podium.boards[0].rows[0].v, 5); assert.equal(v.podium.mine, null);
+  assert.equal(s1.podium.mine.points, 2); assert.equal(s1.endShow, "podium"); assert.equal(v.endShow, undefined);
+  assert.ok(s1.podium.boards.some((b) => b.k === "right"));
   console.log("Own pace games: ok");
 }
 
@@ -311,13 +315,13 @@ console.log("All game API tests passed");
 
 // Stop looking up answers: the teacher's switches reach pupils, not the board; odd values are tidied
 {
-  const g = await call("T", "/game/create", { mode: "tycoon", questions: Q(3), guard: { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20 } });
+  const g = await call("T", "/game/create", { mode: "tycoon", questions: Q(3), guard: { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20, full: true } });
   await call("S0", "/game/join", { code: g.code });
   let st = await call("S0", "/game/state", { code: g.code });
-  assert.deepEqual(st.guard, { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20 });
+  assert.deepEqual(st.guard, { pen: 10, blur: false, hover: true, copy: true, zero: true, qsecs: 20, full: true });
   st = await call("T", "/game/state", { code: g.code }); assert.equal(st.guard, undefined, "never on the board");
   const g2 = await call("T", "/game/create", { questions: Q(3), guard: { pen: 999, qsecs: 2 } });
   await call("S0", "/game/join", { code: g2.code });
-  st = await call("S0", "/game/state", { code: g2.code }); assert.deepEqual(st.guard, { pen: 5, blur: true, hover: false, copy: true, zero: false, qsecs: 0 });
+  st = await call("S0", "/game/state", { code: g2.code }); assert.deepEqual(st.guard, { pen: 5, blur: true, hover: false, copy: true, zero: false, qsecs: 0, full: false });
   console.log("look-up guard ok");
 }
