@@ -592,8 +592,10 @@ NAV = [("home", "/", "Home", "home", "The start page."),
        ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
-    # Dotpath (was Code Bot): off the top menu since 2026-12-09 (whole-site menu plan); a big tile on Play and the Host menu.
 NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS step by step, or write your own code in the editor."))
+# Dotpath (was Code Bot): back on the top menu 2026-12-09 (Zack), off the Host game picker. Still a tile on Play.
+if HAS_GAMES:
+    NAV.append(("dotpath", "/play/dotpath/", "Dotpath", "route", "You are the computer: read the code and press the arrow keys to follow it."))
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
 
@@ -1466,7 +1468,7 @@ def build_codebot():
     body = f"""<div id="cb" class="game cb"><p>Loading Dotpath...</p><noscript>Dotpath needs JavaScript switched on.</noscript></div>
 <script>window.MBZ_CODEBOT={data}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/codebot-engine.js?v={BUILD}" defer></script><script src="/assets/codebot.js?v={BUILD}" defer></script>"""
     redirect("/play/code-bot/", "/play/dotpath/", "Dotpath")
-    write("/play/dotpath/", page("Dotpath", body, [("Home", "/"), ("Play", "/play/"), ("Dotpath", None)], nav="play", head=head, main_cls="playwide",
+    write("/play/dotpath/", page("Dotpath", body, [("Home", "/"), ("Play", "/play/"), ("Dotpath", None)], nav="dotpath", head=head, main_cls="playwide",
                                   desc="Dotpath: you are the computer. Read real Python code and press the arrow keys to follow it, through 200 levels of loops, if, while, variables and functions."))
 
 

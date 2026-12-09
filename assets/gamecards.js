@@ -182,24 +182,6 @@
         '<g class="a-pin"><path d="M168 56c-8-10-10-14-10-18a10 10 0 0 1 20 0c0 4-2 8-10 18z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="168" cy="38" r="3.5" fill="#fff"/></g>' +
         txt(200, 116, "300 km", 12, "#fff", "a-km"),
         "");
-    },
-    // Dotpath: read the code, press the arrows, the bot reaches the goal
-    codebot: function () {
-      var key = function (x, d, cls) { return '<g class="' + cls + '"><rect x="' + x + '" y="112" width="20" height="18" rx="4" fill="#fff" stroke="#9fb4c8" stroke-width="1.5"/><path d="' + d + '" fill="' + INK + '"/></g>'; };
-      var grid = "";
-      for (var c = 0; c <= 5; c++) grid += '<path d="M' + (110 + c * 22) + ' 16v66"/>';
-      for (var r = 0; r <= 3; r++) grid += '<path d="M110 ' + (16 + r * 22) + 'h110"/>';
-      return svg("codebot",
-        '<rect width="240" height="140" fill="#e3f6f2"/>' +
-        '<rect x="10" y="14" width="88" height="80" rx="10" fill="#1f2a3a"/>' +
-        '<rect class="a-hl" x="14" y="24" width="80" height="16" rx="4" fill="#4fd1c0" opacity=".3"/>' +
-        '<g font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700"><text x="20" y="36" fill="#ffd23f">right(2)</text><text x="20" y="58" fill="#ff9ec4">up(2)</text><text x="20" y="80" fill="#ffd23f">right(2)</text></g>' +
-        '<g stroke="#9fd8cc" stroke-width="1.5" fill="none">' + grid + "</g>" +
-        '<g class="a-goal"><path d="M209 22l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#ffd23f" stroke="#b88600" stroke-width="1.5"/></g>' +
-        '<g class="a-bot"><rect x="114" y="64" width="14" height="14" rx="4" fill="#0e9fb8"/><circle cx="118.5" cy="70" r="1.8" fill="#fff"/><circle cx="123.5" cy="70" r="1.8" fill="#fff"/></g>' +
-        key(130, "M137 121l6-4v8z", "a-kl") + key(154, "M164 118l4 6h-8z", "a-ku") + key(178, "M191 121l-6-4v8z", "a-kr") +
-        '<g class="a-spark" fill="#ffd23f"><path d="M226 10l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M196 46l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g>',
-        "");
     }
   };
   var STEPS = {
@@ -210,8 +192,7 @@
     climb: ["Answer for energy", "Jump up the ledges", "Reach the cloud"],
     fish: ["Answer for energy", "Cast your line", "Catch big data fish"],
     draw: ["One pupil draws", "Everyone guesses", "Fast guesses win"],
-    geo: ["Look around", "Drop a pin", "Closest wins"],
-    codebot: ["Read the code", "Press the arrows", "Reach the star"]
+    geo: ["Look around", "Drop a pin", "Closest wins"]
   };
 
   // The art box for one tile: scene + "how it plays" strip
