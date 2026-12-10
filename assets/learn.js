@@ -33,7 +33,8 @@
       tiles.forEach(function (t) { t.setAttribute("aria-pressed", t.getAttribute("data-lang") === id ? "true" : "false"); });
       home.querySelectorAll(".lx-path").forEach(function (p) { p.hidden = p.getAttribute("data-path") !== id; });
       store.set("mbz-learn-lang", id);
-      if (location.hash !== "#learn-" + id) history.replaceState(null, "", "#learn-" + id);
+      // only when a language is clicked: written on page load, site.js saw the #learn-... and jumped down to that heading
+      if (scroll && location.hash !== "#learn-" + id) history.replaceState(null, "", "#learn-" + id);
       if (scroll) { var p = home.querySelector('[data-path="' + id + '"]'); if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     }
     tiles.forEach(function (t) { t.onclick = function () { pick(t.getAttribute("data-lang"), true); }; });
