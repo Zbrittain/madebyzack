@@ -311,3 +311,20 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .lx-ed .ce-fs{flex:none;min-height:320px;max-height:440px}
 .eq-lv4{color:var(--accent);border-color:var(--accent)}
 .ce-tb.ce-done{background:var(--accent-soft);border-color:var(--good);color:var(--good);font-weight:700}
+
+/* Code sections: Lessons / Toolbox / Editor (Zack, 2026-12-10) */
+.cx-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 20px}
+.cx-switch>a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;line-height:1.25}
+.cx-switch>a>svg{width:1.9rem;height:1.9rem;flex:none;color:var(--accent)}
+.cx-switch b{display:block;font-size:1.15rem}
+.cx-switch a span span{font-size:.88rem;color:var(--muted)}
+.cx-switch a:hover{border-color:var(--accent)}
+.cx-switch a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
+.cx-switch a[aria-current="page"] b{color:var(--accent)}
+@media (max-width:640px){.cx-switch{gap:6px}.cx-switch>a{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.cx-switch a span span{display:none}}
+.cx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 18px}
+.cx-big{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:24px;border:4px solid transparent;color:#2a2340;text-decoration:none}
+.cx-big:hover{border-color:var(--accent)}
+.cx-big b{display:block;font-size:1.25rem}
+.cx-big .lx-badge{flex:none}
+.cx-big.c4{background:#dcecff}.cx-big.c5{background:#fde8f0}

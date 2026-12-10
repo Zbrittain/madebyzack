@@ -1617,6 +1617,7 @@ def build_code():
     doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
              f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
     body = f"""<div id="ce" class="ce" data-sk="/assets/vendor/skulpt/">
+{code_switch("editor")}
 <h1>Code editor</h1>
 <p class="ce-where"></p>
 <div class="ce-pick" role="group" aria-label="Pick an editor">{doors}</div>
@@ -1639,6 +1640,14 @@ TOOLBOX_HTML_CATS = ["text", "lists", "links", "tables", "forms", "page"]
 TOOLBOX_COUNT = {"html": sum(1 for x in TOOLBOX["items"] if x["cat"] in TOOLBOX_HTML_CATS), "css": sum(1 for x in TOOLBOX["items"] if x["cat"] not in TOOLBOX_HTML_CATS)}
 TIER_N = {"Starter": 1, "Core": 2, "Challenge": 3, "GCSE": 4}
 TIER_LINE = {"Starter": "Start here: the basics", "Core": "Next steps", "Challenge": "For when you're flying", "GCSE": "KS4: files and text (OCR 2.2.3)"}
+
+def code_switch(cur):
+    """Three clear sections of Code (Zack, 2026-12-10): Lessons, Toolbox, Editor. Shown at the top of each one."""
+    tabs = [("lessons", "/code/", "book", "Lessons", "Learn step by step"),
+            ("toolbox", "/code/toolbox/", "box", "Toolbox", "Ready-made examples to copy"),
+            ("editor", "/code/editor/", "terminal", "Editor", "Write your own code")]
+    return ('<nav class="cx-switch" aria-label="Code sections">' + "".join(
+        f'<a href="{h}" class="cx-{k}"{CUR if k == cur else ""}>{svg(i)}<span><b>{l}</b><span>{s}</span></span></a>' for k, h, i, l, s in tabs) + "</nav>")
 
 def build_toolbox():
     """/code/toolbox/: ready-made HTML and CSS examples (content/code-toolbox.json), in categories and levels
@@ -1669,8 +1678,11 @@ def build_toolbox():
                     for k, n in [("all", "All"), ("1", "Starter"), ("2", "Core"), ("3", "Challenge")])
     data = json.dumps([{"t": x["title"], "h": x["html"], "c": x["css"]} for x in TOOLBOX["items"]], ensure_ascii=False).replace("</", "<\\/")
     body = f"""<div class="tb">
-<div class="lx-hero"><span class="lx-big">{svg("box")}</span><div><h1>HTML and CSS toolbox</h1><p>{e(TOOLBOX["intro"])}</p></div>
+{code_switch("toolbox")}
+<div class="lx-hero"><span class="lx-big">{svg("box")}</span><div><h1>Toolbox</h1><p>{e(TOOLBOX["intro"])}</p></div>
 <a class="lx-pill" href="/code/editor/#html">{svg("terminal")}<span>Open the editor</span></a></div>
+<div class="cx-two"><a class="cx-big c4" href="#t-html"><span class="lx-badge">&lt;/&gt;</span><span><b>HTML toolbox</b>{TOOLBOX_COUNT["html"]} examples: what is on the page</span></a>
+<a class="cx-big c5" href="#t-css"><span class="lx-badge">{{ }}</span><span><b>CSS toolbox</b>{TOOLBOX_COUNT["css"]} examples: how it looks</span></a></div>
 <div class="tb-bar"><span class="tb-barh">Level:</span><div class="tb-lvs" role="group" aria-label="Show examples for">{lvbtn}</div>
 <a class="tb-jump" href="#t-html">HTML</a><a class="tb-jump" href="#t-css">CSS</a></div>
 <p class="tb-how">{svg("bulb")}<span><b>How to use it:</b> press <b>Copy</b>, then paste into Notepad or the editor with <b>Ctrl</b> and <b>V</b>. Or press <b>Try it in the editor</b>. Then change the words, colours and numbers to make it yours.</span></p>
@@ -1708,9 +1720,8 @@ def build_learn():
         paths.append(f'<section class="lx-path" data-path="{L["id"]}" id="learn-{L["id"]}"><h2>{e(L["name"])} lessons <span class="lx-count" data-count="{L["id"]}" data-total="{len(ls)}"></span></h2>'
                      f'<ol class="lx-stones">{stones}</ol></section>')
     body = f"""<div class="lx-home">
-<div class="lx-hero"><span class="lx-big">{svg("code")}</span><div><h1>Code</h1><p>Learn a language one small step at a time.</p></div>
-<a class="lx-pill" href="/code/editor/">{svg("terminal")}<span>Open the editor</span></a></div>
-<a class="lx-tbbanner" href="/code/toolbox/">{svg("box")}<span><b>HTML and CSS toolbox</b>{len(TOOLBOX["items"])} ready-made examples in Starter, Core and Challenge levels. Copy them into your own page.</span></a>
+{code_switch("lessons")}
+<div class="lx-hero"><span class="lx-big">{svg("book")}</span><div><h1>Code lessons</h1><p>Learn a language one small step at a time, with the editor right next to each lesson.</p></div></div>
 <p class="lx-pickh">1. Pick a language</p>
 <div class="lx-langs" role="group" aria-label="Pick a language">{"".join(tiles)}</div>
 <p class="lx-pickh">2. Pick a lesson. Start with number 1.</p>
