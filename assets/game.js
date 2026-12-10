@@ -1615,7 +1615,7 @@
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
       var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush", race: s.settings && s.settings.kind === "test" ? "Class test" : "Class race" }[s.mode] || "Bug Hunt") + "</span>" +
         // The join code, big and clear in every game (Zack, 2026-12-10). Click it or press Alt+J for the full join card.
-        '<button type="button" class="g-joinpill" data-joincard title="Show how to join (Alt+J)">' + ICO.globe + "<span>" + esc(CFG.joinUrl || location.host + "/play") + '</span><span class="g-jcode tabnum">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + '</span><kbd>Alt+J</kbd></button>' +
+        '<button type="button" class="g-joinpill" data-joincard title="Show how to join">' + ICO.globe + "<span>" + esc(CFG.joinUrl || location.host + "/play") + '</span><span class="g-jcode tabnum">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + '</span></button>' +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -1774,7 +1774,7 @@
         '<div class="g-jc-row"><div><p class="g-steplbl">1. Go to</p><p class="g-jc-url">' + esc(CFG.joinUrl || location.host + "/play") + "</p>" +
         '<p class="g-steplbl">2. Type the code</p><p class="g-digits tabnum">' + code.split("").map(function (d, i) { return '<span class="g-dig' + (i === 3 ? " g-gap" : "") + '">' + esc(d) + "</span>"; }).join("") + "</p></div>" +
         (window.MBZQR ? '<div class="g-jc-qr">' + window.MBZQR(link) + '<span>or scan</span></div>' : "") + "</div>" +
-        '<p class="gm g-small">Click anywhere or press Alt+J to hide this.</p></div>';
+        '<p class="gm g-small">Click anywhere to hide this.</p></div>';
       if (JC.el.parentNode !== root) root.appendChild(JC.el);
       JC.el.hidden = false;
     }
