@@ -175,6 +175,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 ## Game topic picker
 
 PR #111: every game setup uses game.js topicsCard() + mountTopics(). GCSE and KS3 tabs, topic cards with icons, no dropdowns, picked list with Clear. New games must use it.
+- 2026-12-10 (Zack: "gross and confusing", jumped to the top on each tick): rebuilt. Course tabs GCSE / KS3 first; a game uses ONE course (switching with picks asks, then clears; old mixed saved picks are trimmed). One fixed summary line (count, questions, Clear), no picked-chip list. Each group (GCSE topic, or KS3 year) is a card with an All tick and sub topics as tick chips in a wrapping grid. Ticks update in place (sync()), never redraw, so the page never moves.
 
 ## GCSE topic map
 
