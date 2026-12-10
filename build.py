@@ -1596,7 +1596,7 @@ def build_code():
     Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
     (POST /code). /code/editor/#python and /code/editor/#html open one editor straight away (old /code/#python links
     are sent there by learn.js on the Code home page)."""
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image"]}
     head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
     doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
              f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
@@ -1702,7 +1702,7 @@ def build_learn():
 </div>"""
     write("/code/", page("Code", body, [("Home", "/"), ("Code", None)], nav="code", head=js, main_cls="playwide",
                          desc="Learn Python, HTML and CSS one small step at a time, with the code editor right next to each lesson."))
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image"]}
     for L in LEARN["langs"]:
         ls = L["lessons"]
         for i, x in enumerate(ls):

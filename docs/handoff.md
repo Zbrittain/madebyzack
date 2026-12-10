@@ -107,6 +107,8 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 - 2026-12-10 (Zack: add files for text file manipulation, with sample files): Python editor has a **Files** tab (beside Output): file chips, + New file, Sample files (content/code-files.json: names.txt, scores.csv, shopping.txt, words.txt, pets.csv, story.txt; build passes them as window.MBZ_CODE_FILES), Upload, edit in place, Download, Delete (press twice). Saved in localStorage mbz-code-files (lessons: mbz-learn-<id>-files), NOT on the account. open() works via Skulpt's own file support: nonreadopen + fileopen/filewrite hooks in code.js; a hidden textarea per file exists only while running (Skulpt looks files up by element id), fileOpen() fills the data from our store and fixes Skulpt's dropped last line. "r", "w" (wipes), "a", with, for line in file, read/readline/readlines all work. After a run that wrote, Output says which files changed. Plain-English errors for missing file, closed file, writing a number. Examples list has Read a file / Write a file.
 
+- 2026-12-10 (Zack): "Save as picture" button in both editors (code.js codePng): the code box as a 2x PNG with the same colours, line numbers and a window bar with the file name.
+
 ## Code lessons (/code/)
 - 2026-12-09 (Zack picked mockups A + B, "as clear and user friendly as possible"): /code/ = language tiles (Python, HTML, CSS; OCR Reference and SQL "Coming soon") + a path of numbered lessons ("Start here" on the next one, ticks on done ones). Each lesson /code/<language>/<slug>/ = steps on the left, the real editor on the right (code.js lesson mode via window.MBZ_LESSON: own starting code, saved per lesson in the browser only, no Examples/Open). assets/learn.js ticks a step by itself when its check passes and lights the next; Hint, Show me (with "Put it in the code box"), "I've done it" for steps with no check, Read to me.
 - Lessons live in content/learn.json. Step check: code / html / css = regex on the code (html and css ignore case); out / notout = regex on what the program printed (typed answers included), only from a run after that step lit up. Lesson `vars: true` shows the Variables panel. Launch: 13 Python, 6 HTML, 5 CSS.
@@ -114,6 +116,8 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - 2026-12-10 (Zack: menu Code button kept jumping to the HTML heading): learn.js wrote #learn-<lang> into the address on page load, then site.js's arrive-at-#target code scrolled to it. Now the hash is only written when a language tile is clicked; the remembered language (mbz-learn-lang) still opens, without scrolling.
 
 - 2026-12-10 (Zack: KS4 Python lessons with help as they go, like HTML): Python lessons now have tiers Starter (1-4), Core (5-10), Challenge (11-13) and a new **GCSE** tier (TIER_N 4, .eq-lv4, "KS4: files and text (OCR 2.2.3)") with 7 file lessons: Read a file, Read line by line, Write a file, Add to a file, Split a line (CSV), Search a file, Top score. Lesson "txt": [sample file names] = starting files. New step check "file": {name: regex} (needs a run after the step lit, like out). KS3 also still has the 7 Python skill cards (content/ks3/python.json).
+
+- 2026-12-10 (Zack: too easy for pupils): NO Copy buttons on lesson pages with the editor (site.js skips .lx-les). Toolbox and Study pages keep them.
 
 ## Content depth
 

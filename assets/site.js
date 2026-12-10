@@ -4226,7 +4226,7 @@ window.mbzFit = function (box, min) {
   }
   function add(root) {
     (root || document).querySelectorAll("pre.code-ex, pre.lx-code, ol.trcode").forEach(function (el) {
-      if (el.closest(".cp-wrap, [data-mist], .game, .ce, .present") || el.matches(".mtcode, .tpcode, .xlcode")) return;
+      if (el.closest(".cp-wrap, [data-mist], .game, .ce, .present, .lx-les") || el.matches(".mtcode, .tpcode, .xlcode")) return;
       var w = document.createElement("div");
       w.className = "cp-wrap";
       el.parentNode.insertBefore(w, el);

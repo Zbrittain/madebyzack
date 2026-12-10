@@ -218,6 +218,37 @@
     a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
+  // "Save as picture": the code box as a PNG (same colours, line numbers), for worksheets, slides and evidence
+  function codePng(ed, title, fname) {
+    var hl = ed.ta.parentNode.querySelector(".ce-hl"), cs = getComputedStyle(ed.ta);
+    var lines = [[]], base = getComputedStyle(hl).color || "#e6edf3";
+    hl.childNodes.forEach(function (n) {
+      var col = n.nodeType === 1 ? getComputedStyle(n).color : base;
+      String(n.textContent).split("\n").forEach(function (part, i) { if (i) lines.push([]); if (part) lines[lines.length - 1].push([part.replace(/\t/g, "    "), col]); });
+    });
+    while (lines.length > 1 && !lines[lines.length - 1].map(function (s) { return s[0]; }).join("").trim()) lines.pop();
+    var fs = 18, lh = 28, pad = 22, font = fs + "px " + cs.fontFamily, sc = 2;
+    var c = document.createElement("canvas"), x = c.getContext("2d"); x.font = font;
+    var gw = x.measureText(String(lines.length)).width + 30, w = 0;
+    lines.forEach(function (l) { var t = l.map(function (s) { return s[0]; }).join(""); w = Math.max(w, x.measureText(t).width); });
+    var W = Math.ceil(Math.max(420, gw + w + pad * 2)), top = 46, H = top + pad + lines.length * lh + pad - 6;
+    c.width = W * sc; c.height = H * sc; x = c.getContext("2d"); x.scale(sc, sc);
+    x.fillStyle = "#121417"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#1d2126"; x.fillRect(0, 0, W, top);
+    ["#ff5f57", "#febc2e", "#28c840"].forEach(function (k, i) { x.fillStyle = k; x.beginPath(); x.arc(20 + i * 20, top / 2, 6, 0, 7); x.fill(); });
+    x.font = "600 15px " + getComputedStyle(document.body).fontFamily; x.fillStyle = "#c9d1d9"; x.textBaseline = "middle";
+    x.fillText(title, 90, top / 2);
+    x.font = font; x.textBaseline = "alphabetic";
+    lines.forEach(function (l, i) {
+      var y = top + pad + i * lh + fs;
+      x.fillStyle = "#6e7681"; x.textAlign = "right"; x.fillText(String(i + 1), gw - 14, y); x.textAlign = "left";
+      var cx = gw + 6; l.forEach(function (s) { x.fillStyle = s[1]; x.fillText(s[0], cx, y); cx += x.measureText(s[0]).width; });
+    });
+    c.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
+  }
   function openFile(accept, cb) {
     var f = document.createElement("input"); f.type = "file"; f.accept = accept;
     f.onchange = function () { var file = f.files[0]; if (!file) return; var r = new FileReader(); r.onload = function () { cb(String(r.result), file.name); }; r.readAsText(file); };
@@ -278,7 +309,7 @@
       '<div class="ce-fs" data-panel="files" hidden></div>' +
       '<div class="ce-vars"><div class="ce-vh">' + ic("box") + "<b>Variables</b><span>what each one holds</span></div><div class=\"ce-vt\"><p class=\"ce-vnone\">Variables show here when your program runs.</p></div></div>" +
       "</div></div>" +
-      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Save as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
       '<div class="ce-err" hidden></div>';
     var $ = function (s) { return pane.querySelector(s); };
     var out = $(".ce-out"), errBox = $(".ce-err"), savedEl = $(".ce-saved"), turt = $(".ce-turtle"), status = $(".ce-status"), vt = $(".ce-vt");
@@ -563,6 +594,7 @@
     });
     $("[data-clear]").onclick = function () { if (!running) { out.innerHTML = ""; vt.innerHTML = '<p class="ce-vnone">Variables show here when your program runs.</p>'; } errBox.hidden = true; ed.mark(0); };
     $("[data-dl]").onclick = function () { download("my-program.py", ed.get(), "text/x-python"); };
+    $("[data-png]").onclick = function () { codePng(ed, "my-program.py", "my-program.png"); };
     if (!LES) $("[data-open]").onclick = function () { openFile(".py,.txt", function (t) { ed.set(t); keep("py", t); }); };
     twice($("[data-reset]"), "Start again", function () { if (running) stop(); ed.set(PY_START); keep("py", PY_START); if (LES) { fs = startFiles(); fsCur = null; saveFs(); drawFiles(); } out.innerHTML = ""; errBox.hidden = true; tell("mbz:typed", { py: PY_START }); });
     if (LES) return;
@@ -636,7 +668,7 @@
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
       '<div class="ce-wright"><div class="ce-tabs"><span class="ce-tabname">' + ic("globe") + '<span>Your web page</span></span><span class="ce-keys">changes as you type</span><button type="button" class="ce-clear" data-big>Full screen</button></div>' +
       '<iframe class="ce-view" title="Your web page" sandbox="allow-scripts allow-modals allow-popups"></iframe></div></div>' +
-      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Save as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
       '<div class="ce-check" aria-live="polite"></div>';
     var fname = { textContent: "" };
     var files = { html: load("html", HTML_START), css: load("css", CSS_START) }, cur = LES && LES.file === "css" ? "css" : "html";
@@ -667,6 +699,7 @@
     }
     pane.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { sw(b.getAttribute("data-f")); ed.ta.focus(); }; });
     pane.querySelector("[data-dl]").onclick = function () { download("my-page.html", doc(), "text/html"); };
+    pane.querySelector("[data-png]").onclick = function () { codePng(ed, cur === "css" ? "style.css" : "my-page.html", cur === "css" ? "my-css.png" : "my-html.png"); };
     if (LES) root.mbzSet = function (v, f) { f = f || cur; files[f] = v; keep(f, v); sw(f); };
     if (!LES) pane.querySelector("[data-open]").onclick = function () { openFile(".html,.htm,.css,.txt", function (txt, n) {
       var f = /\.css$/i.test(n) ? "css" : "html";
