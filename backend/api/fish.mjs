@@ -80,6 +80,7 @@ export const UNLOCKS = [
   { kind: "boat", name: "Rowing boat", level: 0, need: 0 },
   { kind: "bag", name: "32 MB bag", size: 32 * MB, need: 2 * MB },
   { kind: "zone", name: "Kelp forest", zone: 1, need: ZONES[1].need },
+  { kind: "rod", name: "Bamboo rod", level: 0.5, need: 4 * MB },   // a cheap first rod, so the tutorial can ask for one early
   { kind: "boat", name: "Speedboat", level: 1, need: 8 * MB },
   { kind: "bag", name: "256 MB bag", size: 256 * MB, need: 12 * MB },
   { kind: "zone", name: "Open sea", zone: 2, need: ZONES[2].need },
