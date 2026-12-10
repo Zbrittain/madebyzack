@@ -18,7 +18,8 @@
     speak: ic('<path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>'),
     again: ic('<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>'),
     trophy: ic('<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 3M16 6h3a3 3 0 01-3 3M12 13v4M8 20h8M9 17h6"/>'),
-    eye: I.eye || "", eyeoff: I.eyeoff || ""
+    eye: I.eye || "", eyeoff: I.eyeoff || "",
+    full: ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')
   };
   var D = null, UNITS = [], LESSONS = [], BYID = {};
 
@@ -87,11 +88,20 @@
 
   // ---- screens ---------------------------------------------------------------------------------------------
   var stopNow = null;   // the current screen's clean-up (key listeners, timers)
+  // Every screen gets the same top row as the other games on the site: Back on the left (if the screen has one),
+  // Full screen on the right (same icon and button as the hosted games; it makes the whole Type Trek box full screen).
+  function fsLabel() { return document.fullscreenElement ? ICO.full + "Exit full screen" : ICO.full + "Full screen"; }
   function draw(html) {
     if (stopNow) { try { stopNow(); } catch (e) {} stopNow = null; }
     if (window.MBZ_TG && MBZ_TG.stop) MBZ_TG.stop();
-    root.innerHTML = html;
+    var back = "";
+    if (html.indexOf('<a class="gbtn g-ghost g-small tt-back"') === 0) { var e = html.indexOf("</a>") + 4; back = html.slice(0, e); html = html.slice(e); }
+    var fs = root.requestFullscreen && document.fullscreenEnabled !== false ? '<button type="button" class="gbtn g-ghost g-small" id="tt-fs">' + fsLabel() + "</button>" : "";
+    root.innerHTML = '<div class="tt-toprow">' + back + '<span style="flex:1"></span>' + fs + "</div>" + html;
+    var b = root.querySelector("#tt-fs");
+    if (b) b.onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else root.requestFullscreen().catch(function () {}); b.blur(); };
   }
+  document.addEventListener("fullscreenchange", function () { var b = root.querySelector("#tt-fs"); if (b) b.innerHTML = fsLabel(); });
   function go(h) { if (location.hash === "#" + h) route(); else location.hash = h; }
   function backBtn(to, label) { return '<a class="gbtn g-ghost g-small tt-back" href="#' + to + '">' + ICO.back + esc(label || "Back") + "</a>"; }
   function legend() { return '<div class="tt-legend">' + TK.FINGERS.slice(0, 8).map(function (f, i) { return '<span><span class="tt-fing" style="background:' + TK.FCOL[i] + '"></span>' + f.replace(" finger", "") + "</span>"; }).join("") + "</div>"; }

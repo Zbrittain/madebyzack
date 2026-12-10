@@ -45,6 +45,8 @@
 
 /* ---- the page ---- */
 .tt{gap:20px}
+.tt-toprow{display:flex;align-items:center;gap:10px;min-height:40px}
+.tt-toprow .tt-back{align-self:center}
 .tt svg.ico,.tt .gbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tt-brand{display:flex;align-items:center;gap:14px}
@@ -141,10 +143,9 @@
 .tt-gbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(100%,calc((100dvh - 125px) * 16 / 9))}
 /* Always 16:9 and never taller than the window (the old max-height squashed it) */
 .tt-stage{position:relative;border-radius:16px;overflow:hidden;background:#111;width:min(100%,calc((100dvh - 125px) * 16 / 9));min-width:min(100%,480px);aspect-ratio:16/9}
-.tt-gwrap:fullscreen{background:#0d0b16;justify-content:center;padding:10px;color:#fff}
-.tt-gwrap:fullscreen .tt-stage,.tt-gwrap:fullscreen .tt-gbar{width:min(100vw - 20px,calc((100vh - 110px) * 16 / 9))}
-.tt-gwrap:fullscreen .gbtn.g-ghost{color:#fff;border-color:#fff8}
-.tt-gwrap:fullscreen .gm{color:#ccc}
+/* Full screen (the whole Type Trek box, like the hosted games): the game fits the screen under the top rows */
+.tt:fullscreen .tt-gwrap{min-height:0}
+.tt:fullscreen .tt-stage,.tt:fullscreen .tt-gbar{width:min(100%,calc((100dvh - 190px) * 16 / 9))}
 .tt-gart svg{display:block}
 .tt-stage canvas{width:100%;height:100%;display:block}
 .tt-buf{font-family:var(--f-mono);font-size:1.6rem;min-height:2.2rem;text-align:center;letter-spacing:2px}

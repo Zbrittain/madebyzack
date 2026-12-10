@@ -276,7 +276,6 @@
   // 16:9 shape and fits the window (it was squashed on short laptop screens); Full screen fills the screen.
   var SPEEDS = [["easy", "Easy", 0.7], ["normal", "Normal", 1], ["hard", "Hard", 1.35]];
   var LENGTHS = [["lives", "Until I run out of lives"], ["t60", "1 minute"], ["t120", "2 minutes"], ["t300", "5 minutes"], ["p300", "Get 300 points"], ["p1000", "Get 1000 points"]];
-  var FS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   function opts() { try { return JSON.parse(localStorage.getItem("mbz-type-game") || "{}"); } catch (e) { return {}; } }
   function runCanvas(id, el, o, setup) {
     var g = byId[id], lives = id === "keys" || id === "rain" ? 5 : 3, raf = 0, G = null, paused = false, last = 0;
@@ -314,19 +313,17 @@
     function play() {
       document.removeEventListener("keydown", ent, true);
       el.innerHTML = '<div class="tt-gwrap" id="tg-wrap"><div class="tt-gbar"><b>' + esc(g.name) + '</b><span class="gm g-small">' + esc(SPEEDS.filter(function (x) { return x[0] === cfg.sp; })[0][1] + " · " + LENGTHS.filter(function (x) { return x[0] === cfg.len; })[0][1]) + "</span>" +
-        '<span style="flex:1"></span><button type="button" class="gbtn g-ghost g-small" id="tg-fs">' + FS + 'Full screen</button><button type="button" class="gbtn g-ghost g-small" id="tg-menu">Change game</button></div>' +
+        '<span style="flex:1"></span><button type="button" class="gbtn g-ghost g-small" id="tg-menu">Change game</button></div>' +
         '<div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over" hidden></div></div>' +
         '<p class="tt-buf" id="tg-buf" aria-live="polite"></p></div>';
       wrap = el.querySelector("#tg-wrap"); cv = el.querySelector("canvas"); c = cv.getContext("2d"); over = el.querySelector("#tg-over"); buf = el.querySelector("#tg-buf");
       var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
-      el.querySelector("#tg-menu").onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); menu(); };
-      el.querySelector("#tg-fs").onclick = function () {
-        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
-        else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(function () {});
-        this.blur();
-      };
+      el.querySelector("#tg-menu").onclick = menu;
       cv.onclick = function () { paused = false; };
-      try { window.scrollTo(0, wrap.getBoundingClientRect().top + window.scrollY - 8); } catch (e) {}
+      try {   // the game at the top of the window (or of the full screen box)
+        var fsEl = document.fullscreenElement;
+        if (fsEl) fsEl.scrollTop += wrap.getBoundingClientRect().top - 8; else window.scrollTo(0, wrap.getBoundingClientRect().top + window.scrollY - 8);
+      } catch (e) {}
       start();
     }
     function start() {
@@ -371,13 +368,13 @@
         "<p>" + G.words + " " + (id === "keys" ? "balloons popped" : "words") + " · " + acc + "% right" + (G.len && G.missed ? " · " + G.missed + " missed" : "") + "</p>" +
         '<div class="tt-row" style="justify-content:center"><button type="button" class="gbtn" id="tg-again">Play again</button><button type="button" class="gbtn" id="tg-ch" style="background:transparent;color:#fff;border:2px solid #fff">Change game</button></div></div>';
       over.querySelector("#tg-again").onclick = function () { start(); };
-      over.querySelector("#tg-ch").onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); menu(); };
+      over.querySelector("#tg-ch").onclick = menu;
     }
     function stopGame() { cancelAnimationFrame(raf); if (G) G.over = true; G = null; document.removeEventListener("keydown", onKey, true); }
     function vis() { if (document.hidden && G && !G.over) paused = true; }
     document.addEventListener("visibilitychange", vis);
     menu();
-    return function () { stopGame(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); document.removeEventListener("keydown", ent, true); document.removeEventListener("visibilitychange", vis); };
+    return function () { stopGame(); document.removeEventListener("keydown", ent, true); document.removeEventListener("visibilitychange", vis); };
   }
 
   // ---- Ghost Race: your car against a ghost going at your best speed ---------------------------------------------
