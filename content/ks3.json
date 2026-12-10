@@ -3693,6 +3693,17 @@
    "line": "Formulas, SUM, IF, charts"
   },
   {
+   "slug": "inkscape",
+   "name": "Inkscape skill cards",
+   "tool": "Inkscape",
+   "icon": "pen",
+   "colour": "#2b7a8c",
+   "years": [
+    8
+   ],
+   "line": "Shapes, colours, paths and vector pictures"
+  },
+  {
    "slug": "blender",
    "name": "Blender 5 skill cards",
    "tool": "Blender 5.x",

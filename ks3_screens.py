@@ -124,8 +124,14 @@ def blender(spot, verb, tab="object", shading=1, menu="", selected=True, light=F
     out = "".join(f'<li>{"&nbsp;&nbsp;" if n != "Collection" else ""}<span{_hot(spot, "out-" + n.lower(), verb)}>{n}</span></li>' for n in ["Collection", "Camera", "Cube", "Light"])
     drop = ""
     if menu == "add":
+        items = ["Plane", "Cube", "Circle", "UV Sphere", "Ico Sphere", "Cylinder", "Cone"]
+        want = {"plane": "Plane", "cube": "Cube", "cylinder": "Cylinder", "cone": "Cone", "ico": "Ico Sphere"}.get(spot, "UV Sphere")
         drop = ('<ul class="sc-menu bl-menu" style="left:26%;top:22%"><li class="on">Mesh &#9656;</li><li>Curve</li><li>Light &#9656;</li><li>Camera</li></ul>'
-                f'<ul class="sc-menu bl-menu" style="left:47%;top:22%"><li>Plane</li><li>Cube</li><li>Circle</li><li data-hot="{e(verb)}">UV Sphere</li><li>Cylinder</li><li>Cone</li></ul>')
+                '<ul class="sc-menu bl-menu" style="left:47%;top:22%">' + "".join(f'<li{_hot(want, i, verb)}>{i}</li>' for i in items) + "</ul>")
+    elif menu == "lastop":   # the small "Adjust Last Operation" box at the bottom left after adding a shape
+        what = spot or "vertices"
+        drop = (f'<div class="bl-lastop"><b>&#9662; Add Cone</b><div class="bl-prow"><small>Vertices</small><span class="bl-num"{_hot(what, "vertices", verb)}>4</span></div>'
+                f'<div class="bl-prow"><small>Radius 1</small><span class="bl-num">1 m</span></div><div class="bl-prow"><small>Depth</small><span class="bl-num">2 m</span></div></div>')
     elif menu == "light":
         drop = ('<ul class="sc-menu bl-menu" style="left:26%;top:22%"><li>Mesh &#9656;</li><li>Curve</li><li class="on">Light &#9656;</li><li>Camera</li></ul>'
                 '<ul class="sc-menu bl-menu" style="left:47%;top:34%">' + "".join(f'<li{_hot(spot or "point", k.lower(), verb)}>{k}</li>' for k in ("Point", "Sun", "Spot", "Area")) + "</ul>")
@@ -219,6 +225,92 @@ def desktop(spot, verb, snap=False):
     return f'<div class="wn-desk"><div class="wn-float">{_win("Notepad", "<div class=np-text>Hello</div>", spot, verb)}</div>{_taskbar(spot, verb)}</div>'
 
 # ---- views a step can name ---------------------------------------------------------------------
+
+# ---- Inkscape 1.4 (Zack, 2026-12-10: Y8 vector graphics unit) ------------------------------------
+INK_TOOLS = [("select", "&#11009;", "Selector (S)"), ("node", "&#9671;", "Node (N)"), ("rect", "&#9645;", "Rectangle (R)"), ("ellipse", "&#9711;", "Ellipse (E)"),
+             ("star", "&#9734;", "Star (*)"), ("pen", "&#10002;", "Pen (B)"), ("pencil", "&#9998;", "Pencil (P)"), ("text", "A", "Text (T)"),
+             ("fill", "&#9832;", "Paint bucket"), ("zoom", "&#128269;", "Zoom")]
+INK_MENUS = ["File", "Edit", "View", "Layer", "Object", "Path", "Text", "Filters", "Extensions", "Help"]
+INK_PAL = ["#000000", "#ffffff", "#808080", "#e5484d", "#ff8a3d", "#f2c94c", "#3fb950", "#2bb3b0", "#3f7ee0", "#a46be0", "#e05aa8", "#8b5a2b",
+           "#ffd6d6", "#ffe8c2", "#fff6c2", "#d9f5dd", "#d6eaff", "#eadcff"]
+INK_CONTROLS = {
+    "select": '<span>X <b>120</b></span><span>Y <b>80</b></span><span>W <b>90</b></span><span>H <b>60</b></span>',
+    "rect": '<span>W <b>90</b></span><span>H <b>60</b></span><span{rx}>Rx <b>0</b></span><span>Ry <b>0</b></span>',
+    "ellipse": '<span>Rx <b>40</b></span><span>Ry <b>30</b></span><span{arc}>Start <b>0</b>&#176; End <b>0</b>&#176;</span>',
+    "star": '<span{poly}>&#11040; Polygon</span><span class="on">&#9734; Star</span><span{corners}>Corners <b>5</b></span><span>Spoke ratio <b>0.5</b></span>',
+    "pen": '<span>Mode: <b>Regular B&#233;zier</b></span><span>Shape: <b>None</b></span>',
+    "pencil": '<span>Smoothing <b{smooth}>40</b></span>',
+    "node": '<span>Insert node</span><span>Delete node</span><span>Join</span><span>Break</span>',
+    "text": '<span{font}>Font <b>Sans</b></span><span{size}>Size <b>30</b></span><span>B</span><span>I</span>',
+}
+INK_DIALOGS = {
+    "fill": lambda h: (f'<b class="ik-dh">Fill and Stroke</b><div class="ik-dtabs"><span class="on"{h("filltab")}>Fill</span><span{h("stroketab")}>Stroke paint</span><span{h("styletab")}>Stroke style</span></div>'
+                       f'<div class="ik-ptypes"><i>&#10005;</i><i class="on"{h("flat")}>&#9632;</i><i>&#9638;</i><i>&#9673;</i></div>'
+                       f'<div class="ik-wheel"{h("wheel")}></div><div class="ik-prow"><small>RGBA</small><span class="ik-in"{h("rgba")}>3f7ee0ff</span></div>'
+                       f'<div class="ik-prow"><small>Width</small><span class="ik-in"{h("width")}>4 px</span></div>'),
+    "align": lambda h: (f'<b class="ik-dh">Align and Distribute</b><div class="ik-prow"><small>Relative to</small><span class="ik-in"{h("relative")}>Page</span></div>'
+                        '<small>Align</small><div class="ik-abtns">' + "".join(f'<i{h(k)}>{g}</i>' for k, g in [("aleft", "&#9703;"), ("acenter", "&#9707;"), ("aright", "&#9704;"), ("atop", "&#9700;"), ("amiddle", "&#9636;"), ("abottom", "&#9701;")]) + "</div>"
+                        '<small>Distribute</small><div class="ik-abtns">' + "".join(f'<i{h(k)}>{g}</i>' for k, g in [("dh", "&#8660;"), ("dv", "&#8661;")]) + "</div>"),
+    "xml": lambda h: (f'<b class="ik-dh">XML Editor</b><ul class="ik-xml"><li>&lt;svg:svg&gt;</li><li>&nbsp;&nbsp;&lt;svg:g id="layer1"&gt;</li>'
+                      f'<li class="on"{h("node")}>&nbsp;&nbsp;&nbsp;&nbsp;&lt;svg:circle id="circle1"&gt;</li><li>&nbsp;&nbsp;&nbsp;&nbsp;&lt;svg:rect id="rect1"&gt;</li></ul>'
+                      f'<div class="ik-attrs"><span>cx</span><span>120</span><span>cy</span><span>90</span><span>r</span><span{h("r")}>40</span>'
+                      f'<span>style</span><span{h("style")}>fill:#e5484d;stroke:#000</span></div>'),
+    "export": lambda h: (f'<b class="ik-dh">Export</b><div class="ik-dtabs"><span class="on">Single Image</span><span>Batch</span></div>'
+                         f'<div class="ik-abtns ik-what"><i>Document</i><i class="on"{h("page")}>Page</i><i{h("selection")}>Selection</i></div>'
+                         f'<div class="ik-prow"><small>DPI</small><span class="ik-in">96</span></div>'
+                         f'<div class="ik-prow"><small>File</small><span class="ik-in ik-file"{h("file")}>badge.png &#128193;</span></div>'
+                         f'<div class="ik-prow"><small>Type</small><span class="ik-in"{h("type")}>PNG</span></div>'
+                         f'<span class="ik-btn"{h("export")}>Export</span>'),
+    "trace": lambda h: (f'<b class="ik-dh">Trace Bitmap</b><div class="ik-dtabs"><span class="on"{h("single")}>Single scan</span><span{h("multi")}>Multiple scans</span></div>'
+                        f'<div class="ik-prow"><small>Detection</small><span class="ik-in">Brightness cutoff</span></div>'
+                        f'<div class="ik-prow"><small>Threshold</small><span class="ik-in"{h("threshold")}>0.45</span></div>'
+                        f'<span class="ik-btn"{h("apply")}>Apply</span>'),
+}
+INK_DROPS = {
+    "file": ["New", "Open...", "Save", "Save As...", "Import...", "Export..."],
+    "object": ["Fill and Stroke...", "Align and Distribute...", "Group", "Ungroup", "Raise to Top", "Lower to Bottom"],
+    "path": ["Object to Path", "Stroke to Path", "Union", "Difference", "Intersection", "Trace Bitmap..."],
+    "edit": ["Undo", "Redo", "Copy", "Paste", "Duplicate", "Select All", "XML Editor..."],
+}
+INK_ART = {
+    "none": "",
+    "shapes": '<i class="ik-o ik-r" style="left:20%;top:22%;width:26%;height:30%"></i><i class="ik-o ik-c" style="left:52%;top:30%;width:22%;height:36%"></i>',
+    "rect": '<i class="ik-o ik-r sel" style="left:30%;top:26%;width:36%;height:38%"></i>',
+    "rround": '<i class="ik-o ik-r sel" style="left:30%;top:26%;width:36%;height:38%;border-radius:1.4em"></i>',
+    "circle": '<i class="ik-o ik-c sel" style="left:36%;top:22%;width:26%;height:44%"></i>',
+    "star": '<i class="ik-o ik-s sel" style="left:34%;top:18%;width:30%;height:50%"></i>',
+    "group": '<i class="ik-o ik-c" style="left:22%;top:30%;width:18%;height:30%"></i><i class="ik-o ik-r" style="left:42%;top:30%;width:18%;height:30%"></i><i class="ik-o ik-s" style="left:62%;top:28%;width:16%;height:34%"></i><i class="ik-selbox" style="left:20%;top:26%;width:60%;height:38%"></i>',
+    "overlap": '<i class="ik-o ik-r" style="left:28%;top:24%;width:28%;height:38%"></i><i class="ik-o ik-c sel" style="left:44%;top:34%;width:24%;height:40%"></i>',
+    "path": '<svg class="ik-svg" viewBox="0 0 100 62"><polyline points="20,48 38,16 58,40 80,14" fill="none" stroke="#111" stroke-width="1.2"/><g fill="#fff" stroke="#111" stroke-width=".8"><rect x="18" y="46" width="4" height="4"/><rect x="36" y="14" width="4" height="4"/><rect x="56" y="38" width="4" height="4"/><rect x="78" y="12" width="4" height="4"/></g></svg>',
+    "nodes": '<svg class="ik-svg" viewBox="0 0 100 62"><path d="M28,50 L36,14 L68,18 L76,50 Z" fill="#a8d8ff" stroke="#111" stroke-width="1"/><g fill="#ccc" stroke="#111" stroke-width=".7"><rect x="26" y="48" width="4" height="4" transform="rotate(45 28 50)"/><rect x="66" y="16" width="4" height="4" transform="rotate(45 68 18)"/><rect x="74" y="48" width="4" height="4" transform="rotate(45 76 50)"/></g><rect x="34" y="12" width="4" height="4" transform="rotate(45 36 14)" fill="#ff8a3d" stroke="#111" stroke-width=".7"/></svg>',
+    "text": '<span class="ik-txt">My Badge<i></i></span>',
+    "photo": '<i class="ik-photo" style="left:18%;top:20%;width:30%;height:44%"></i><i class="ik-o ik-c" style="left:58%;top:26%;width:20%;height:34%;background:#f29e17"></i>',
+}
+
+
+def inkscape(spot, verb, tool="select", menu="", dialog="", art="shapes"):
+    h = lambda k: _hot(spot, k, verb)
+    menus = "".join(f'<span{h("m-" + m.lower())}>{m}</span>' for m in INK_MENUS)
+    ctrl = INK_CONTROLS.get(tool, "")
+    for k in ("rx", "arc", "poly", "corners", "smooth", "font", "size"):
+        ctrl = ctrl.replace("{" + k + "}", h(k))
+    tools = "".join(f'<i class="{"on" if k == tool else ""}" title="{t}"{h("t-" + k)}>{g}</i>' for k, g, t in INK_TOOLS)
+    pal = "".join(f'<i style="background:{c}"{h("pal") if c == "#3f7ee0" else ""}></i>' for c in INK_PAL)
+    drop = ""
+    if menu in INK_DROPS:
+        x = {"file": 1, "edit": 5, "object": 20, "path": 26}.get(menu, 10)
+        want = spot.replace("i-", "") if spot.startswith("i-") else ""
+        items = "".join(f'<li{" data-hot=" + chr(34) + e(verb) + chr(34) if it.lower().rstrip(".") .replace(" ", "") == want else ""}>{it}</li>' for it in INK_DROPS[menu])
+        drop = f'<ul class="sc-menu ik-menu" style="left:{x}%;top:7.5%">{items}</ul>'
+    dock = f'<div class="ik-dock">{INK_DIALOGS[dialog](h)}</div>' if dialog in INK_DIALOGS else ""
+    return (f'<div class="ik"><div class="ik-menus">{menus}</div><div class="ik-ctrl"><b>{dict((k, t) for k, g, t in INK_TOOLS).get(tool, "")}</b>{ctrl}</div>'
+            f'<div class="ik-row"><div class="ik-tools">{tools}</div><div class="ik-canvas"{h("canvas")}><div class="ik-page"{h("page")}>{INK_ART.get(art, "")}</div></div>{dock}'
+            f'<div class="ik-cmds"><i>&#128190;</i><i>&#128194;</i><i>&#8634;</i><i>&#8635;</i><i>&#9881;</i></div></div>'
+            f'<div class="ik-pal">{pal}</div>'
+            f'<div class="ik-status"><span class="ik-fs"{h("fillind")}><small>Fill:</small><i style="background:#3f7ee0"></i><small>Stroke:</small><i style="background:#1b3d73"></i></span>'
+            f'<span>Rectangle in layer <b>Layer 1</b>. Click selection to toggle scale/rotation handles.</span><span class="ik-z"{h("zoom")}>Z: 100%</span></div>{drop}</div>')
+
+
 VIEWS = {
     "gmail-signin": gmail_signin,
     "gmail-inbox": gmail_inbox,
@@ -232,6 +324,7 @@ VIEWS = {
     "blender": blender,
     "blender-add": lambda s, v: blender(s, v, menu="add"),
     "blender-addlight": lambda s, v: blender(s, v, menu="light"),
+    "blender-lastop": lambda s, v: blender(s, v, menu="lastop"),
     "blender-view": lambda s, v: blender(s, v, menu="view"),
     "blender-right": lambda s, v: blender(s, v, menu="right"),
     "blender-mat0": lambda s, v: blender(s, v, tab="material", shading=2),
@@ -246,6 +339,26 @@ VIEWS = {
     "blender-sidebar": lambda s, v: blender(s, v, sidebar=True),
     "blender-output": lambda s, v: blender(s, v, tab="output", selected=False),
     "blender-rendermenu": lambda s, v: blender(s, v, menu="render", selected=False),
+    "inkscape": inkscape,
+    "inkscape-rect": lambda s, v: inkscape(s, v, tool="rect", art="rect"),
+    "inkscape-rround": lambda s, v: inkscape(s, v, tool="rect", art="rround"),
+    "inkscape-ellipse": lambda s, v: inkscape(s, v, tool="ellipse", art="circle"),
+    "inkscape-star": lambda s, v: inkscape(s, v, tool="star", art="star"),
+    "inkscape-fill": lambda s, v: inkscape(s, v, dialog="fill", art="rect"),
+    "inkscape-file": lambda s, v: inkscape(s, v, menu="file", art="none"),
+    "inkscape-object": lambda s, v: inkscape(s, v, menu="object", art="overlap"),
+    "inkscape-path": lambda s, v: inkscape(s, v, menu="path", art="overlap"),
+    "inkscape-edit": lambda s, v: inkscape(s, v, menu="edit", art="rect"),
+    "inkscape-group": lambda s, v: inkscape(s, v, art="group"),
+    "inkscape-align": lambda s, v: inkscape(s, v, dialog="align", art="group"),
+    "inkscape-pen": lambda s, v: inkscape(s, v, tool="pen", art="path"),
+    "inkscape-node": lambda s, v: inkscape(s, v, tool="node", art="nodes"),
+    "inkscape-pencil": lambda s, v: inkscape(s, v, tool="pencil", art="path"),
+    "inkscape-text": lambda s, v: inkscape(s, v, tool="text", art="text"),
+    "inkscape-export": lambda s, v: inkscape(s, v, dialog="export", art="text"),
+    "inkscape-xml": lambda s, v: inkscape(s, v, dialog="xml", art="shapes"),
+    "inkscape-photo": lambda s, v: inkscape(s, v, art="photo"),
+    "inkscape-trace": lambda s, v: inkscape(s, v, dialog="trace", art="photo"),
     "explorer": explorer,
     "explorer-new": lambda s, v: explorer(s, v, menu=True),
     "explorer-downloads": lambda s, v: explorer(s, v, place="Downloads"),
@@ -260,3 +373,20 @@ def screen(ref, verb="Click here", caption=""):
     inner = VIEWS[view](spot, verb)
     cap = f'<figcaption>{e(caption)}</figcaption>' if caption else ""
     return f'<figure class="sc" data-screen="{e(view)}"><div class="sc-box">{inner}</div>{cap}</figure>'
+
+
+def shot(img, hot=None, verb="Click here", caption="", alt=""):
+    """A real screenshot (assets/ks3/<img>) with an optional ring: hot = [left, top, width, height] in % of the picture."""
+    ring = ""
+    if hot:
+        x, y, w, h = hot
+        ring = f'<span class="shot-ring" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" data-hot="{e(verb)}"></span>'
+    cap = f'<figcaption>{e(caption)}</figcaption>' if caption else ""
+    return (f'<figure class="sc shot"><div class="sc-box"><img src="/assets/ks3/{e(img)}" alt="{e(alt or caption or verb)}" loading="lazy" decoding="async">{ring}</div>{cap}</figure>')
+
+
+def pic(p):
+    """One picture in a step: {"screen": "view:spot"} (a drawn screen) or {"img": "blender/x.webp", "hot": [...]} (a real screenshot)."""
+    if p.get("img"):
+        return shot(p["img"], p.get("hot"), p.get("verb", "Click here"), p.get("cap", ""), p.get("alt", ""))
+    return screen(p["screen"], p.get("verb", "Click here"), p.get("cap", ""))

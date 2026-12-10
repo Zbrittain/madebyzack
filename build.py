@@ -7,7 +7,8 @@ content lives in content/pages/<topic>/<concept>.html (optional).
 import hashlib, html, json, os, re, shutil
 from icons import ICONS, badge, svg
 from icons import ICONS as ICON_SET
-from ks3_screens import screen as k3_screen
+from ks3_screens import screen as k3_screen, pic as k3_pic
+from ks3_art import ART as K3_ART
 from tracer import trace_code
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1921,36 +1922,54 @@ def k3_pop(ic, label, inner, cls="k3-showp"):
             f'<div class="k3-pop" hidden><div class="k3-popin" role="dialog" aria-label="{e(label)}"><p class="k3-poph">{svg(ic)}<b>{e(label)}</b>'
             f'<button type="button" class="btn k3-popx">Close</button></p>{inner}</div></div></div>')
 
+def k3_pics(s):
+    """The pictures for a step, in order: "pics" (a list, for a process shown in 2 or 3 pictures) or the older single "screen"."""
+    ps = s.get("pics") or ([{"screen": s["screen"], "verb": s.get("verb", "Click here"), "cap": s.get("cap", "")}] if s.get("screen") else [])
+    if not ps:
+        return ""
+    many = len(ps) > 1
+    inner = '<span class="k3-then k3-pthen" aria-hidden="true">then</span>'.join(f'<div class="k3-pic1">{k3_pic(x)}</div>' for x in ps)
+    return f'<div class="k3-pics{" many n" + str(len(ps)) if many else ""}">{inner}</div>'
+
 def k3_step(slug, n, i, s, total, lesson):
+    """One step. Zack, 2026-12-10: picture first and big, then a short instruction with the keys, then the help buttons.
+    ks3.js shows the steps one at a time with Back and Next."""
     say = " ".join(x for x in (s["h"] + ".", s["do"], s.get("t", "")) if x)
-    parts = [f'<div class="k3-top"><p class="k3-of">Step {i} of {total}</p><button type="button" class="k3-say" data-k3say="{e(say)}" hidden>{svg("sound")}<span>Read to me</span></button></div>'
-             f'<h2>{e(s["h"])}</h2><p class="k3-do">{e(s["do"])}</p>']
-    if s.get("screen"):   # a picture of the real screen with a ring round where to click (Zack, 2026-12-09)
-        parts.append(k3_screen(s["screen"], s.get("verb", "Click here"), s.get("cap", "")))
+    pics = k3_pics(s)
+    if not pics and (s.get("kb") or s.get("mouse")) and slug != "keyboard":
+        # no screen picture: the keyboard (and mouse) with the keys lit up IS the picture
+        pics = ('<div class="k3-pics k3-kbpic">' + (k3_keyboard(s["kb"], s.get("kbcap", "")) if s.get("kb") else "")
+                + (k3_mouse(s["mouse"]) if s.get("mouse") else "") + "</div>")
+        s = {k: v for k, v in s.items() if k not in ("kb", "mouse")}
+    parts = [pics, '<div class="k3-sb">', f'<h2><span class="vh">Step {i}: </span>{e(s["h"])}</h2><p class="k3-do">{e(s["do"])}</p>']
     if s.get("keys"):
         parts.append('<p class="k3-keys">' + '<span class="k3-then">then</span>'.join(f"<kbd>{e(k)}</kbd>" for k in s["keys"]) + "</p>")
+    tools = [f'<button type="button" class="k3-say" data-k3say="{e(say)}" hidden>{svg("sound")}<span>Read to me</span></button>']
     if s.get("kb") and slug == "keyboard":   # on the keyboard cards the keyboard IS the picture, so it shows straight away
         parts.append(k3_keyboard(s["kb"], s.get("kbcap", "")))
         if s.get("mouse"):
-            parts.append(k3_pop("target", "Show me the mouse", k3_mouse(s["mouse"])))
+            tools.append(k3_pop("target", "Show me the mouse", k3_mouse(s["mouse"])))
     elif s.get("kb") or s.get("mouse"):   # pictures open on top of the page, so the step never changes size
         pic = (k3_keyboard(s["kb"], s.get("kbcap", "")) if s.get("kb") else "") + (k3_mouse(s["mouse"]) if s.get("mouse") else "")
         what = "the keys" if s.get("kb") and not s.get("mouse") else ("the mouse" if not s.get("kb") else "the keys and mouse")
-        parts.append(k3_pop("keyboard" if s.get("kb") else "target", f"Show me {what}", pic))
+        tools.append(k3_pop("keyboard" if s.get("kb") else "target", f"Show me {what}", pic))
     if s.get("blocks"):
         parts.append(k3_blocks(s["blocks"]))
     if s.get("code"):
         inp = f' data-inputs="{e(s["inputs"])}"' if s.get("inputs") else ""
         static = "" if slug == "python" else " data-static"
         parts.append(f'<p class="k3-lk">Type this</p><pre class="code-ex"{inp}{static}>{e(s["code"])}</pre>')
-    if s.get("look") in LOOKS and not s.get("screen"):
+    if s.get("look") in LOOKS and not (s.get("screen") or s.get("pics")):
         parts.append(f'<figure class="k3-fig"><p class="k3-lk">{"Look at this" if s["look"] == "tag" else "It should look a bit like this"}</p>{LOOKS[s["look"]]}</figure>')
     if s.get("t"):
         parts.append(f'<p class="k3-t">{e(s["t"])}</p>')
+    if s.get("card"):   # a challenge step that uses a skill card: link to it by name
+        parts.append(f'<p class="k3-uses"><a href="{k3_card_url(slug, s["card"])}">{svg("bulb")}<span>Need help? Open the card <b>{e(KS3_CARDS[slug]["lessons"][s["card"] - 1]["title"])}</b></span></a></p>')
     stuck = s.get("stuck") or []
     sq = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in stuck)
-    parts.append(k3_pop("bulb", "Stuck?", f'<div class="k3-stuckbox"><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div>', "k3-stuck"))
-    return f'<section class="k3-step" id="step-{i}" data-step="{i}"><span class="k3-bign" aria-hidden="true">{i}</span><div class="k3-sb">{"".join(parts)}</div></section>'
+    tools.append(k3_pop("bulb", "Stuck?", f'<div class="k3-stuckbox"><ul class="k3-qa">{sq}</ul><p class="k3-more">Still stuck? Check <a href="{k3_card_url(slug)}#help">common questions</a>, then ask a partner.</p></div>', "k3-stuck"))
+    parts.append(f'<div class="k3-tools">{"".join(tools)}</div></div>')
+    return f'<section class="k3-step" id="step-{i}" data-step="{i}" aria-label="Step {i} of {total}">{"".join(parts)}</section>'
 
 # The block kinds used on KS3 and KS4 topic pages, in this order, each with its own colour (CSS --b-<kind>) and icon.
 # Zack, 2026-12-09: the same blocks on both, with Exam practice called Challenge on KS3.
@@ -2094,29 +2113,48 @@ def build_ks3():
         order = [n for pt in parts for n in pt["cards"]]
         shown = {n: i for i, n in enumerate(order, 1)}
         def tile(n):
+            # Zack, 2026-12-10: a picture tile, not a list row. No numbers, no long aim: the picture and the title say it.
             c = cards[n - 1]
-            ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
+            badge_ = ('<span class="k3-ext k3-chal">Challenge</span>' if c.get("result") else
+                      '<span class="k3-ext">Extension</span>' if c.get("ext") else "")
+            art = K3_ART.get(c.get("result") or c.get("art") or "", "")
+            if not art:
+                st0 = next((st for st in c.get("steps", []) if st.get("screen") or st.get("pics")), None)
+                art = k3_pics(st0) if st0 else svg(p["icon"])
             if c.get("steps"):
-                return (f'<li><a class="k3-card" href="{k3_card_url(slug, n)}" data-k3done="{slug}/{n}"><span class="k3-num">{shown[n]}</span><span class="k3-cb"><b>{e(c["title"])}</b>'
-                        f'<span>{e(c["aim"])}</span><span class="k3-meta">{len(c["steps"])} steps{ext}</span></span><span class="k3-tick" aria-hidden="true">{svg("checkcircle")}</span></a></li>')
-            return (f'<li><div class="k3-card soon"><span class="k3-num">{shown[n]}</span><span class="k3-cb"><b>{e(c["title"])}</b><span>{e(c["aim"])}</span>'
-                    f'<span class="k3-meta">Coming soon{ext}</span></span></div></li>')
-        tiles = [(f'<li class="k3-grp"><h2>{e(pt["h"])}</h2></li>' if pt["h"] else "") + "".join(tile(n) for n in pt["cards"]) for pt in parts]
+                return (f'<li><a class="k3-tile{" big" if c.get("result") else ""}" href="{k3_card_url(slug, n)}" data-k3done="{slug}/{n}" title="{e(c["aim"])}">'
+                        f'<span class="k3-thumb" aria-hidden="true">{art}</span><span class="k3-tt"><b>{e(c["title"])}</b>{badge_}</span>'
+                        f'<span class="k3-tick" aria-hidden="true">{svg("checkcircle")}</span></a></li>')
+            return (f'<li><div class="k3-tile soon"><span class="k3-thumb" aria-hidden="true">{art}</span><span class="k3-tt"><b>{e(c["title"])}</b>'
+                    f'<span class="k3-ext">Coming soon</span></span></div></li>')
+        grouped = bool(data.get("parts"))
+        if grouped:
+            tabs = "".join(f'<li><a class="k3-ltab{" chal" if pt.get("kicker") == "Make it!" else ""}" href="#part-{j}" data-k3part="{j}" role="tab" aria-controls="part-{j}"><span class="k3-lpic">{svg(pt.get("icon", "book"))}</span>'
+                           f'<span class="k3-lt"><small>{e(pt.get("kicker", ""))}</small><b>{e(pt.get("short", pt["h"]))}</b></span>'
+                           f'<span class="k3-lprog" data-k3prog="{" ".join(f"{slug}/{m}" for m in pt["cards"] if cards[m - 1].get("steps"))}"></span></a></li>'
+                           for j, pt in enumerate(parts, 1))
+            tiles = [f'<ul class="k3-lessons" role="tablist" aria-label="Pick a lesson">{tabs}</ul>'] + [
+                f'<section class="k3-lpanel" id="part-{j}" role="tabpanel"><h2>{e(pt["h"])}</h2>{("<p class=" + chr(34) + "muted" + chr(34) + ">" + e(pt["line"]) + "</p>") if pt.get("line") else ""}'
+                f'<ul class="k3-tiles">{"".join(tile(n) for n in pt["cards"])}</ul></section>' for j, pt in enumerate(parts, 1)]
+        else:
+            tiles = [f'<ul class="k3-tiles">{"".join(tile(n) for n in order)}</ul>']
         part_of = {n: pt["h"] for pt in parts for n in pt["cards"]}
-        help_ = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in data.get("help", []))
+        part_link = {n: (f'#part-{j}' if pt["h"] else "") for j, pt in enumerate(parts, 1) for n in pt["cards"]}
+        help_ = "".join(f'<li><details><summary><b>{e(q)}</b></summary><span>{e(a)}</span></details></li>' for q, a in data.get("help", []))
         body = f"""<p class="eyebrow">KS3 · Make</p>
 <div class="k3-head" style="--pc:{p["colour"]}"><span class="k3-pic">{svg(p["icon"])}</span><div><h1>{e(p["name"])}</h1>{k3_years(p["years"])}</div></div>
 <p class="lede">{e(data["setup"])}</p>
+<div class="k3-set{" grouped" if grouped else ""}">{"".join(tiles)}</div>
 {k3_ask()}
-<ul class="k3-cards">{"".join(tiles)}</ul>
-<section class="k3-help" id="help"><h2 class="hi">{badge("bulb", "sm")}<span>Common questions</span></h2><p class="muted">Check here before you put your hand up.</p><ul class="k3-qa">{help_}</ul></section>"""
-        write(k3_card_url(slug), page(p["name"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], None)], nav="gcse", head=KS3_JS,
+<section class="k3-help" id="help"><h2 class="hi">{badge("bulb", "sm")}<span>Common questions</span></h2><p class="muted">Check here before you put your hand up. Tap a question to see the answer.</p><ul class="k3-qa k3-qad">{help_}</ul></section>"""
+        write(k3_card_url(slug), page(p["name"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], None)], nav="gcse", head=KS3_JS, main_cls="k3wide",
                                       full_title=f'{p["name"]} · KS3 Computing · MadeByZack', desc=f'{p["name"]}: short step-by-step KS3 Computing tasks. {p["line"]}.'))
         for n, c in enumerate(cards, 1):
             if not c.get("steps"):
                 continue
             steps = c["steps"]
-            slist = "".join(f'<li><a href="#step-{i}" data-k3go="{i}"><span class="k3-sn">{i}</span><span>{e(s["h"])}</span></a></li>' for i, s in enumerate(steps, 1))
+            slist = "".join(f'<li><a href="#step-{i}" data-k3go="{i}"><span class="k3-dot" aria-hidden="true">{svg("checkcircle")}</span><span>{e(s["h"])}</span></a></li>' for i, s in enumerate(steps, 1))
+            slist += f'<li><a href="#step-done" data-k3go="done"><span class="k3-dot" aria-hidden="true">{svg("thumbup")}</span><span>Finished</span></a></li>'
             panels = "".join(k3_step(slug, n, i, s, len(steps), c) for i, s in enumerate(steps, 1))
             nxt = next((m for m in order[shown[n]:] if cards[m - 1].get("steps")), None)
             nxt_btn = f'<a class="gobtn" href="{k3_card_url(slug, nxt)}">Next card: {e(cards[nxt - 1]["title"])}</a>' if nxt else ""
@@ -2124,14 +2162,18 @@ def build_ks3():
                     f'<p class="k3-do">{e(c.get("done", "Well done."))}</p><button type="button" class="btn k3-markdone" data-k3mark>{svg("checkcircle")}<span>Tick this card as done</span></button>'
                     f'<div class="k3-nav">{nxt_btn}<a class="btn ghost" href="{k3_card_url(slug)}">All {e(p["tool"])} cards</a></div></section>')
             ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
-            body = f"""<p class="eyebrow">{e(p["name"])} · {e(part_of[n] + " · ") if part_of[n] else ""}Card {shown[n]}{ext}</p>
-<h1>{e(c["title"])}</h1>
-<p class="lede">{e(c["aim"])}</p>
-{k3_ask()}
+            goal = ""
+            if c.get("result"):   # challenges: a big picture of what you will make
+                goal = f'<figure class="k3-goal"><p class="k3-lk">You will make this</p>{K3_ART.get(c["result"], "")}</figure>'
+            body = f"""<p class="eyebrow"><a href="{k3_card_url(slug)}{part_link[n]}">{e(p["name"])}{e(" · " + part_of[n]) if part_of[n] else ""}</a>{ext}</p>
+<div class="k3-chead"><div><h1>{e(c["title"])}</h1><p class="lede">{e(c["aim"])}</p></div>{goal}</div>
 <div class="k3-steps" data-k3card="{slug}/{n}">
 <nav class="k3-slist" aria-label="Steps"><ol>{slist}</ol></nav>
-<div class="k3-panels">{panels}{done}</div></div>"""
-            write(k3_card_url(slug, n), page(c["title"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], k3_card_url(slug)), (f"Card {shown[n]}", None)], nav="gcse", head=KS3_JS,
+<div class="k3-panels">{panels}{done}</div>
+<div class="k3-stepnav" hidden><button type="button" class="btn ghost k3-back">{svg("arrowleft")}<span>Back</span></button>
+<button type="button" class="btn k3-next"><span>Next</span>{svg("arrowright")}</button></div>
+<p class="k3-allp" hidden><button type="button" class="k3-all">Show all the steps on one page</button></p></div>"""
+            write(k3_card_url(slug, n), page(c["title"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], k3_card_url(slug)), (c["title"], None)], nav="gcse", head=KS3_JS, main_cls="k3wide",
                                              full_title=f'{c["title"]} · {p["name"]} · MadeByZack', desc=f'{p["name"]}, card {n}: {c["aim"]}'))
 
 def k3_ask():

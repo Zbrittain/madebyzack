@@ -1,0 +1,1528 @@
+{
+ "setup": "Short Inkscape skill cards in the same order as the Year 8 vector graphics unit (six lessons). Pick a lesson, then a card. Written for Inkscape 1.4.",
+ "help": [
+  [
+   "My shape didn't appear",
+   "Check you dragged, not just clicked. And check the right tool is picked (it is blue)."
+  ],
+  [
+   "I can't pick my shape",
+   "Press S for the Selector (the arrow), then click the shape."
+  ],
+  [
+   "Everything went wrong",
+   "Press Ctrl and Z to undo, as many times as you need."
+  ],
+  [
+   "I lost my page",
+   "Press 5 to see the whole page again."
+  ],
+  [
+   "My colour went on the outline",
+   "Click a colour to fill. Shift and click colours the outline."
+  ],
+  [
+   "How do I save?",
+   "Ctrl and S. It saves an .svg file. To put it in a document, use the card Save as a picture (PNG)."
+  ],
+  [
+   "The tools at the top changed",
+   "They change for each tool. That's normal."
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Start a drawing",
+   "aim": "Open Inkscape, make a new drawing, zoom and save.",
+   "art": "inkscape-open",
+   "steps": [
+    {
+     "h": "Open Inkscape",
+     "do": "Open Inkscape. Click New Document on the welcome screen.",
+     "t": "The white rectangle is your page.",
+     "pics": [
+      {
+       "screen": "inkscape:page",
+       "verb": "Your page"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "See the whole page",
+     "do": "Press 5.",
+     "keys": [
+      "5"
+     ],
+     "t": "5 zooms to fit the whole page on the screen.",
+     "kb": [
+      "5"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Zoom in and out",
+     "do": "Hold Ctrl and roll the mouse wheel.",
+     "keys": [
+      "Ctrl"
+     ],
+     "t": "Roll the wheel on its own to move up and down.",
+     "kb": [
+      "ctrl"
+     ],
+     "mouse": "scroll",
+     "stuck": []
+    },
+    {
+     "h": "Save it",
+     "do": "Click File, then Save As. Type a name and click Save.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "S"
+     ],
+     "t": "It saves as an .svg file, a vector picture.",
+     "pics": [
+      {
+       "screen": "inkscape-file:i-saveas",
+       "verb": "Click Save As"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can open, zoom and save in Inkscape."
+  },
+  {
+   "title": "Rectangles and squares",
+   "aim": "Draw rectangles, squares and rounded corners.",
+   "art": "inkscape-rect",
+   "steps": [
+    {
+     "h": "Pick the rectangle tool",
+     "do": "Click the rectangle tool, or press R.",
+     "keys": [
+      "R"
+     ],
+     "kb": [
+      "r"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape:t-rect",
+       "verb": "Click this tool"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Draw it",
+     "do": "Drag on the page, then let go.",
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape-rect:page",
+       "verb": "Drag here"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Make a square",
+     "do": "Hold Ctrl while you drag.",
+     "keys": [
+      "Ctrl"
+     ],
+     "t": "Ctrl keeps the sides the same.",
+     "kb": [
+      "ctrl"
+     ],
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Round the corners",
+     "do": "Change Rx at the top to 20.",
+     "t": "Or drag the small circle on the top right corner.",
+     "pics": [
+      {
+       "screen": "inkscape-rect:rx",
+       "verb": "Type a number here"
+      }
+     ],
+     "stuck": [
+      [
+       "Nothing happens",
+       "Click your shape first with the Selector (the arrow at the top of the tools)."
+      ]
+     ]
+    }
+   ],
+   "done": "You can draw rectangles and squares."
+  },
+  {
+   "title": "Circles and ellipses",
+   "aim": "Draw ovals, circles and pie shapes.",
+   "art": "inkscape-ellipse",
+   "steps": [
+    {
+     "h": "Pick the ellipse tool",
+     "do": "Click the ellipse tool, or press E.",
+     "keys": [
+      "E"
+     ],
+     "kb": [
+      "e"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape:t-ellipse",
+       "verb": "Click this tool"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Draw it",
+     "do": "Drag on the page. Hold Ctrl to make a perfect circle.",
+     "keys": [
+      "Ctrl"
+     ],
+     "kb": [
+      "ctrl"
+     ],
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Make a pie shape",
+     "do": "Change Start to 45 at the top.",
+     "t": "Try a pizza with a slice missing.",
+     "pics": [
+      {
+       "screen": "inkscape-ellipse:arc",
+       "verb": "Change Start and End"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can draw circles, ovals and pie shapes."
+  },
+  {
+   "title": "Stars and polygons",
+   "aim": "Draw stars and shapes with lots of sides.",
+   "art": "inkscape-star",
+   "steps": [
+    {
+     "h": "Pick the star tool",
+     "do": "Click the star tool, or press Shift and 8 (*).",
+     "keys": [
+      "Shift",
+      "8"
+     ],
+     "kb": [
+      "shift",
+      "8"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape:t-star",
+       "verb": "Click this tool"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Star or polygon",
+     "do": "At the top, pick Star or Polygon.",
+     "pics": [
+      {
+       "screen": "inkscape-star:poly",
+       "verb": "Polygon or Star"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "How many corners",
+     "do": "Change Corners. 3 makes a triangle, 6 a hexagon.",
+     "pics": [
+      {
+       "screen": "inkscape-star:corners",
+       "verb": "Change Corners"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Draw it",
+     "do": "Drag on the page. Hold Ctrl to keep it straight.",
+     "keys": [
+      "Ctrl"
+     ],
+     "kb": [
+      "ctrl"
+     ],
+     "mouse": "left",
+     "stuck": []
+    }
+   ],
+   "done": "You can draw stars and polygons."
+  },
+  {
+   "title": "Fill and outline colours",
+   "aim": "Colour the inside and the outline of a shape.",
+   "art": "inkscape-fill",
+   "steps": [
+    {
+     "h": "Pick a shape",
+     "do": "Press S, then click your shape.",
+     "keys": [
+      "S"
+     ],
+     "kb": [
+      "s"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape:t-select",
+       "verb": "The Selector"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Fill colour",
+     "do": "Click a colour at the bottom.",
+     "t": "Fill is the colour inside.",
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape:pal",
+       "verb": "Click a colour"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Outline colour",
+     "do": "Hold Shift and click a colour.",
+     "keys": [
+      "Shift"
+     ],
+     "t": "The outline is called the stroke.",
+     "kb": [
+      "shift"
+     ],
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape:pal",
+       "verb": "Shift and click"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Any colour",
+     "do": "Press Shift, Ctrl and F. Pick a colour on the rainbow.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "F"
+     ],
+     "t": "Stroke style changes how thick the outline is.",
+     "pics": [
+      {
+       "screen": "inkscape-fill:wheel",
+       "verb": "Pick a colour"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Check it",
+     "do": "Look at the bottom left. It shows the fill and outline colours.",
+     "pics": [
+      {
+       "screen": "inkscape:fillind",
+       "verb": "Fill and Stroke"
+      }
+     ],
+     "stuck": [
+      [
+       "Nothing happens",
+       "Click your shape first with the Selector (the arrow at the top of the tools)."
+      ]
+     ]
+    }
+   ],
+   "done": "You can colour fills and outlines."
+  },
+  {
+   "title": "Move, size and turn",
+   "aim": "Move a shape, make it bigger and turn it.",
+   "art": "inkscape-resize",
+   "steps": [
+    {
+     "h": "Move it",
+     "do": "Press S. Drag the shape to move it.",
+     "keys": [
+      "S"
+     ],
+     "kb": [
+      "s"
+     ],
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape:t-select",
+       "verb": "The Selector"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Make it bigger",
+     "do": "Drag a corner arrow. Hold Ctrl to keep its shape.",
+     "keys": [
+      "Ctrl"
+     ],
+     "kb": [
+      "ctrl"
+     ],
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Turn it",
+     "do": "Click the shape again. The arrows change. Drag a corner arrow to turn it.",
+     "t": "Click again to go back to the size arrows.",
+     "mouse": "left",
+     "stuck": [
+      [
+       "I made a mistake",
+       "Press Ctrl and Z to undo. You can do it lots of times."
+      ]
+     ]
+    }
+   ],
+   "done": "You can move, resize and rotate."
+  },
+  {
+   "title": "Copy and duplicate",
+   "aim": "Make copies of a shape quickly.",
+   "art": "inkscape-dup",
+   "steps": [
+    {
+     "h": "Duplicate",
+     "do": "Click a shape. Press Ctrl and D.",
+     "keys": [
+      "Ctrl",
+      "D"
+     ],
+     "t": "The copy sits exactly on top. Drag it to see both.",
+     "kb": [
+      "ctrl",
+      "d"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-edit:i-duplicate",
+       "verb": "Or click Duplicate"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Copy and paste",
+     "do": "Press Ctrl and C, then Ctrl and V.",
+     "keys": [
+      "Ctrl",
+      "C",
+      "Ctrl",
+      "V"
+     ],
+     "t": "The copy appears where your mouse is.",
+     "kb": [
+      "ctrl",
+      "c",
+      "v"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Delete",
+     "do": "Click a shape and press Delete.",
+     "keys": [
+      "Delete"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can copy, duplicate and delete."
+  },
+  {
+   "title": "In front or behind",
+   "aim": "Put shapes in front of or behind each other.",
+   "art": "inkscape-order",
+   "steps": [
+    {
+     "h": "Pick a shape",
+     "do": "Click the shape you want to move forward or back.",
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape-object:canvas",
+       "verb": "Click a shape"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Bring to the front",
+     "do": "Click Object, then Raise to Top. Or press Home.",
+     "keys": [
+      "Home"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-object:i-raisetotop",
+       "verb": "Click Raise to Top"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Send to the back",
+     "do": "Click Object, then Lower to Bottom. Or press End.",
+     "keys": [
+      "End"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-object:i-lowertobottom",
+       "verb": "Click Lower to Bottom"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "One step at a time",
+     "do": "Press Page Up or Page Down to move it one place.",
+     "keys": [
+      "Page Up",
+      "Page Down"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can put shapes in front or behind."
+  },
+  {
+   "title": "Group shapes",
+   "aim": "Join shapes so they move together, like a face.",
+   "art": "inkscape-group",
+   "steps": [
+    {
+     "h": "Pick them all",
+     "do": "Drag a box around the shapes. Or Shift-click each one.",
+     "keys": [
+      "Shift"
+     ],
+     "kb": [
+      "shift"
+     ],
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape-group:page",
+       "verb": "Drag round them"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Group them",
+     "do": "Press Ctrl and G.",
+     "keys": [
+      "Ctrl",
+      "G"
+     ],
+     "t": "Now they move and resize as one.",
+     "kb": [
+      "ctrl",
+      "g"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-object:i-group",
+       "verb": "Or click Group"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Change one part",
+     "do": "Double-click the group to go inside. Click one part.",
+     "t": "Press Esc, then click outside to leave the group.",
+     "stuck": []
+    },
+    {
+     "h": "Ungroup",
+     "do": "Press Shift, Ctrl and G.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "G"
+     ],
+     "kb": [
+      "shift",
+      "ctrl",
+      "g"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-object:i-ungroup",
+       "verb": "Or click Ungroup"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can group and ungroup shapes."
+  },
+  {
+   "title": "Line things up",
+   "aim": "Line shapes up neatly, or centre them on the page.",
+   "art": "inkscape-align",
+   "steps": [
+    {
+     "h": "Pick the shapes",
+     "do": "Drag a box around them, or Shift-click each one.",
+     "keys": [
+      "Shift"
+     ],
+     "kb": [
+      "shift"
+     ],
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Open Align",
+     "do": "Press Shift, Ctrl and A.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "A"
+     ],
+     "kb": [
+      "shift",
+      "ctrl",
+      "a"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-object:i-alignanddistribute",
+       "verb": "Or click this"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Line them up",
+     "do": "Click Centre on vertical axis.",
+     "t": "Try the other buttons too.",
+     "pics": [
+      {
+       "screen": "inkscape-align:acenter",
+       "verb": "Click this"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Space them out",
+     "do": "Click Distribute to make the gaps the same.",
+     "pics": [
+      {
+       "screen": "inkscape-align:dh",
+       "verb": "Make gaps equal"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can line shapes up neatly."
+  },
+  {
+   "title": "Join and cut shapes",
+   "aim": "Join two shapes into one, or cut one shape out of another.",
+   "art": "inkscape-combine",
+   "steps": [
+    {
+     "h": "Overlap two shapes",
+     "do": "Draw two shapes that overlap.",
+     "pics": [
+      {
+       "screen": "inkscape-path:canvas",
+       "verb": "Make them overlap"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Join them (union)",
+     "do": "Pick both shapes. Click Path, then Union.",
+     "keys": [
+      "Ctrl",
+      "+"
+     ],
+     "t": "Ctrl and + does the same.",
+     "pics": [
+      {
+       "screen": "inkscape-path:i-union",
+       "verb": "Click Union"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Cut a hole (difference)",
+     "do": "Undo. Pick both again. Click Path, then Difference.",
+     "keys": [
+      "Ctrl",
+      "-"
+     ],
+     "t": "The top shape cuts a hole in the bottom one.",
+     "pics": [
+      {
+       "screen": "inkscape-path:i-difference",
+       "verb": "Click Difference"
+      }
+     ],
+     "stuck": [
+      [
+       "The wrong shape got cut",
+       "The shape on top does the cutting. Use Raise to Top first."
+      ]
+     ]
+    }
+   ],
+   "done": "You can join and cut shapes."
+  },
+  {
+   "title": "Straight lines with the pen",
+   "aim": "Draw your own shapes with straight lines.",
+   "art": "inkscape-pen",
+   "steps": [
+    {
+     "h": "Pick the pen",
+     "do": "Click the pen tool, or press B.",
+     "keys": [
+      "B"
+     ],
+     "kb": [
+      "b"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-pen:t-pen",
+       "verb": "Click the pen"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Click, click, click",
+     "do": "Click on the page. Move and click again. Keep going.",
+     "t": "Each click makes a corner called a node.",
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape-pen:page",
+       "verb": "Click to add corners"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Finish",
+     "do": "Press Enter. Or click the first point to close the shape.",
+     "keys": [
+      "Enter"
+     ],
+     "t": "A closed shape can be filled with colour.",
+     "kb": [
+      "enter"
+     ],
+     "stuck": [
+      [
+       "It keeps adding lines",
+       "Press Enter or Esc to stop."
+      ]
+     ]
+    }
+   ],
+   "done": "You can draw shapes with straight lines."
+  },
+  {
+   "title": "Curves with the pen",
+   "aim": "Draw smooth curves.",
+   "art": "inkscape-curve",
+   "steps": [
+    {
+     "h": "Pick the pen",
+     "do": "Press B.",
+     "keys": [
+      "B"
+     ],
+     "kb": [
+      "b"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Click and drag",
+     "do": "Click to start. For the next point, click and drag.",
+     "t": "Dragging bends the line into a curve.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Finish",
+     "do": "Press Enter.",
+     "keys": [
+      "Enter"
+     ],
+     "kb": [
+      "enter"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Change the curve",
+     "do": "Press N and click the curve. Drag the round handles.",
+     "keys": [
+      "N"
+     ],
+     "t": "Handles change how much it bends.",
+     "kb": [
+      "n"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-node:t-node",
+       "verb": "The node tool"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can draw curves."
+  },
+  {
+   "title": "Change a shape with nodes",
+   "aim": "Move the corners of a shape to make a new shape.",
+   "art": "inkscape-nodes",
+   "steps": [
+    {
+     "h": "Pick the node tool",
+     "do": "Press N. Click your shape.",
+     "keys": [
+      "N"
+     ],
+     "t": "Small squares or diamonds appear. These are nodes.",
+     "kb": [
+      "n"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-node:t-node",
+       "verb": "Click this tool"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Move a node",
+     "do": "Drag a node to a new place.",
+     "mouse": "left",
+     "pics": [
+      {
+       "screen": "inkscape-node:page",
+       "verb": "Drag a node"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a node",
+     "do": "Double-click on a line.",
+     "t": "Now you have a new corner to move.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Remove a node",
+     "do": "Click a node and press Delete.",
+     "keys": [
+      "Delete"
+     ],
+     "stuck": [
+      [
+       "No nodes appear on my rectangle",
+       "Rectangles and circles need turning into a path first. Use the card Turn a shape into a path."
+      ]
+     ]
+    }
+   ],
+   "done": "You can change shapes with nodes."
+  },
+  {
+   "title": "Turn a shape into a path",
+   "aim": "Turn a rectangle, circle or star into a path, so you can change every corner.",
+   "art": "inkscape-topath",
+   "steps": [
+    {
+     "h": "Pick the shape",
+     "do": "Press S and click it.",
+     "keys": [
+      "S"
+     ],
+     "kb": [
+      "s"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Object to Path",
+     "do": "Click Path, then Object to Path.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "C"
+     ],
+     "t": "Or press Shift, Ctrl and C.",
+     "pics": [
+      {
+       "screen": "inkscape-path:i-objecttopath",
+       "verb": "Click Object to Path"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Change it",
+     "do": "Press N. Now you can drag every node.",
+     "keys": [
+      "N"
+     ],
+     "kb": [
+      "n"
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can turn shapes into paths."
+  },
+  {
+   "title": "Draw freehand",
+   "aim": "Draw like a pencil on paper.",
+   "art": "inkscape-pencil",
+   "steps": [
+    {
+     "h": "Pick the pencil",
+     "do": "Press P.",
+     "keys": [
+      "P"
+     ],
+     "kb": [
+      "p"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-pencil:t-pencil",
+       "verb": "Click the pencil"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Draw",
+     "do": "Drag on the page to draw a line.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Smoother lines",
+     "do": "Change Smoothing at the top to 60 before you draw.",
+     "t": "Higher numbers make smoother, simpler lines.",
+     "pics": [
+      {
+       "screen": "inkscape-pencil:smooth",
+       "verb": "Change this"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can draw freehand.",
+   "ext": true
+  },
+  {
+   "title": "Add text",
+   "aim": "Add words and change the font and size.",
+   "art": "inkscape-text",
+   "steps": [
+    {
+     "h": "Pick the text tool",
+     "do": "Press T.",
+     "keys": [
+      "T"
+     ],
+     "kb": [
+      "t"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-text:t-text",
+       "verb": "Click this tool"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Type",
+     "do": "Click on the page and type.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Font and size",
+     "do": "Pick all the text (Ctrl and A). Change Font and Size at the top.",
+     "keys": [
+      "Ctrl",
+      "A"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-text:size",
+       "verb": "Change the size"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "Press Esc, then click a colour at the bottom.",
+     "keys": [
+      "Esc"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape:pal",
+       "verb": "Click a colour"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You can add and style text."
+  },
+  {
+   "title": "Save as a picture (PNG)",
+   "aim": "Export your drawing as a picture you can put in a document.",
+   "art": "inkscape-export",
+   "steps": [
+    {
+     "h": "Open Export",
+     "do": "Press Shift, Ctrl and E.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "E"
+     ],
+     "kb": [
+      "shift",
+      "ctrl",
+      "e"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-file:i-export",
+       "verb": "Or click File, Export"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "What to save",
+     "do": "Click Page for the whole page, or Selection for just the shapes you picked.",
+     "pics": [
+      {
+       "screen": "inkscape-export:page",
+       "verb": "Page or Selection"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Name and folder",
+     "do": "Click the folder icon. Pick your folder and type a name.",
+     "pics": [
+      {
+       "screen": "inkscape-export:file",
+       "verb": "Click the folder"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Export",
+     "do": "Check it says PNG. Click Export.",
+     "t": "A PNG is a bitmap picture made of pixels.",
+     "pics": [
+      {
+       "screen": "inkscape-export:export",
+       "verb": "Click Export"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You saved your drawing as a picture."
+  },
+  {
+   "title": "Badge",
+   "aim": "Design a round badge with a star.",
+   "art": "inkscape-badge",
+   "steps": [
+    {
+     "h": "Outer circle",
+     "do": "Press E. Hold Ctrl and drag a big circle. Click blue at the bottom.",
+     "keys": [
+      "E",
+      "Ctrl"
+     ],
+     "kb": [
+      "e",
+      "ctrl"
+     ],
+     "card": 3,
+     "stuck": []
+    },
+    {
+     "h": "Inner circle",
+     "do": "Press Ctrl and D to copy it. Hold Ctrl and Shift and drag a corner in to make it smaller. Click white.",
+     "keys": [
+      "Ctrl",
+      "D"
+     ],
+     "kb": [
+      "ctrl",
+      "d"
+     ],
+     "card": 7,
+     "stuck": []
+    },
+    {
+     "h": "The star",
+     "do": "Press Shift and 8. Draw a star in the middle. Click yellow.",
+     "keys": [
+      "Shift",
+      "8"
+     ],
+     "kb": [
+      "shift",
+      "8"
+     ],
+     "card": 4,
+     "stuck": []
+    },
+    {
+     "h": "Line it up",
+     "do": "Drag a box around everything. Press Shift, Ctrl and A. Centre them both ways.",
+     "pics": [
+      {
+       "screen": "inkscape-align:acenter",
+       "verb": "Centre them"
+      }
+     ],
+     "card": 10,
+     "stuck": []
+    },
+    {
+     "h": "Group and save",
+     "do": "Press Ctrl and G. Then export it as a PNG.",
+     "keys": [
+      "Ctrl",
+      "G"
+     ],
+     "t": "Extra: add your name with the text tool.",
+     "kb": [
+      "ctrl",
+      "g"
+     ],
+     "card": 18,
+     "stuck": []
+    }
+   ],
+   "done": "You designed a badge!",
+   "result": "inkscape-badge"
+  },
+  {
+   "title": "App icon",
+   "aim": "Design an app icon with a rounded square and a tick.",
+   "art": "inkscape-icon",
+   "steps": [
+    {
+     "h": "Rounded square",
+     "do": "Press R. Hold Ctrl and drag a square. Change Rx to 30. Click green.",
+     "keys": [
+      "R",
+      "Ctrl"
+     ],
+     "kb": [
+      "r",
+      "ctrl"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-rect:rx",
+       "verb": "Rx 30"
+      }
+     ],
+     "card": 2,
+     "stuck": []
+    },
+    {
+     "h": "The tick",
+     "do": "Press B. Click three points to make a tick shape. Press Enter.",
+     "keys": [
+      "B",
+      "Enter"
+     ],
+     "kb": [
+      "b",
+      "enter"
+     ],
+     "card": 12,
+     "stuck": []
+    },
+    {
+     "h": "Make the tick thick and white",
+     "do": "Shift-click white at the bottom. Press Shift, Ctrl and F. In Stroke style, make Width 20.",
+     "pics": [
+      {
+       "screen": "inkscape-fill:styletab",
+       "verb": "Stroke style"
+      }
+     ],
+     "card": 5,
+     "stuck": []
+    },
+    {
+     "h": "Group and save",
+     "do": "Pick both. Press Ctrl and G. Export as a PNG.",
+     "keys": [
+      "Ctrl",
+      "G"
+     ],
+     "t": "Extra: make an icon for your own app idea.",
+     "kb": [
+      "ctrl",
+      "g"
+     ],
+     "card": 18,
+     "stuck": []
+    }
+   ],
+   "done": "You designed an app icon!",
+   "result": "inkscape-icon"
+  },
+  {
+   "title": "See the code (markup)",
+   "aim": "Look at the code that makes your vector picture.",
+   "art": "inkscape-markup",
+   "steps": [
+    {
+     "h": "Draw a circle",
+     "do": "Draw a circle and give it a colour.",
+     "card": 3,
+     "stuck": []
+    },
+    {
+     "h": "Open the XML Editor",
+     "do": "Press Shift, Ctrl and X.",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "X"
+     ],
+     "kb": [
+      "shift",
+      "ctrl",
+      "x"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-edit:i-xmleditor",
+       "verb": "Or Edit, XML Editor"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Find your circle",
+     "do": "Click your circle. Its line lights up in the XML Editor.",
+     "t": "The words and numbers describe the shape: where it is, its size and colour.",
+     "pics": [
+      {
+       "screen": "inkscape-xml:node",
+       "verb": "Your circle"
+      }
+     ],
+     "stuck": []
+    }
+   ],
+   "done": "You have seen the markup of a vector picture."
+  },
+  {
+   "title": "Change the code",
+   "aim": "Change a shape by changing its code.",
+   "art": "inkscape-markup",
+   "steps": [
+    {
+     "h": "Pick your shape",
+     "do": "Click your circle. Open the XML Editor (Shift, Ctrl and X).",
+     "keys": [
+      "Shift",
+      "Ctrl",
+      "X"
+     ],
+     "kb": [
+      "shift",
+      "ctrl",
+      "x"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Change the size",
+     "do": "Click the number next to r. Type a bigger number. Press Enter.",
+     "keys": [
+      "Enter"
+     ],
+     "t": "r is the radius: from the middle to the edge.",
+     "pics": [
+      {
+       "screen": "inkscape-xml:r",
+       "verb": "Change r"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Change the colour",
+     "do": "Click the style line. Change fill:#e5484d to fill:green. Press Enter.",
+     "keys": [
+      "Enter"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-xml:style",
+       "verb": "Change the fill"
+      }
+     ],
+     "stuck": [
+      [
+       "Nothing changed",
+       "Check you spelt it exactly, with the colon and no spaces."
+      ]
+     ]
+    }
+   ],
+   "done": "You changed a picture by changing its code.",
+   "ext": true
+  },
+  {
+   "title": "Zoom in: bitmap or vector?",
+   "aim": "See why vector pictures stay sharp and bitmap photos go blocky.",
+   "art": "inkscape-zoom",
+   "steps": [
+    {
+     "h": "Bring in a photo",
+     "do": "Press Ctrl and I. Pick a photo and click Open, then OK.",
+     "keys": [
+      "Ctrl",
+      "I"
+     ],
+     "kb": [
+      "ctrl",
+      "i"
+     ],
+     "pics": [
+      {
+       "screen": "inkscape-file:i-import",
+       "verb": "Or File, Import"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Draw next to it",
+     "do": "Draw a circle next to the photo.",
+     "pics": [
+      {
+       "screen": "inkscape-photo:page",
+       "verb": "Photo and circle"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Zoom right in",
+     "do": "Hold Ctrl and roll the mouse wheel to zoom in a lot.",
+     "keys": [
+      "Ctrl"
+     ],
+     "t": "The photo goes blocky: you can see the pixels. The circle stays sharp.",
+     "kb": [
+      "ctrl"
+     ],
+     "mouse": "scroll",
+     "stuck": []
+    },
+    {
+     "h": "Why?",
+     "do": "A bitmap stores every pixel. A vector stores shapes as instructions, so it is drawn sharp at any size.",
+     "stuck": []
+    }
+   ],
+   "done": "You know the difference between bitmap and vector."
+  },
+  {
+   "title": "Trace a bitmap",
+   "aim": "Turn a photo or drawing into a vector picture.",
+   "art": "inkscape-trace",
+   "steps": [
+    {
+     "h": "Pick the photo",
+     "do": "Click your photo.",
+     "mouse": "left",
+     "stuck": []
+    },
+    {
+     "h": "Open Trace Bitmap",
+     "do": "Click Path, then Trace Bitmap.",
+     "pics": [
+      {
+       "screen": "inkscape-path:i-tracebitmap",
+       "verb": "Click Trace Bitmap"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Trace it",
+     "do": "Pick Single scan. Click Apply.",
+     "t": "Try Multiple scans for colours.",
+     "pics": [
+      {
+       "screen": "inkscape-trace:apply",
+       "verb": "Click Apply"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "See it",
+     "do": "Drag the new picture off the photo.",
+     "t": "Zoom in: the traced picture stays sharp.",
+     "mouse": "left",
+     "stuck": []
+    }
+   ],
+   "done": "You turned a bitmap into a vector.",
+   "ext": true
+  }
+ ],
+ "kind": "cards",
+ "parts": [
+  {
+   "h": "Lesson 1: Draw and change shapes",
+   "kicker": "Lesson 1",
+   "short": "Shapes",
+   "icon": "box",
+   "cards": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "h": "Lesson 2: Lots of shapes",
+   "kicker": "Lesson 2",
+   "short": "Lots of shapes",
+   "icon": "layers",
+   "cards": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "h": "Lesson 3: Paths",
+   "kicker": "Lesson 3",
+   "short": "Paths",
+   "icon": "pen",
+   "cards": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "h": "Lesson 4: Make a product",
+   "kicker": "Lesson 4",
+   "short": "Make a product",
+   "icon": "wrench",
+   "cards": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "h": "Lesson 5: Behind the scenes (markup)",
+   "kicker": "Lesson 5",
+   "short": "The code",
+   "icon": "code",
+   "cards": [
+    21,
+    22
+   ]
+  },
+  {
+   "h": "Lesson 6: Bitmap or vector?",
+   "kicker": "Lesson 6",
+   "short": "Bitmap or vector",
+   "icon": "image",
+   "cards": [
+    23,
+    24
+   ]
+  }
+ ]
+}

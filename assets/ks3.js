@@ -41,6 +41,32 @@
     if (done[a.getAttribute("data-k3done")]) a.classList.add("is-done");
   });
 
+  // Lesson tabs on a card set (Zack, 2026-12-10): pick a lesson, see only its cards. Progress shows as dots.
+  var ltabs = document.querySelectorAll("[data-k3part]");
+  if (ltabs.length) {
+    var setKey = "mbz-ks3-part:" + location.pathname;
+    ltabs.forEach(function (t) {
+      var pr = t.querySelector("[data-k3prog]"), ids = (pr.getAttribute("data-k3prog") || "").split(" ").filter(Boolean);
+      var got = ids.filter(function (k) { return done[k]; }).length;
+      pr.innerHTML = ids.map(function (k) { return '<i class="' + (done[k] ? "on" : "") + '"></i>'; }).join("");
+      pr.setAttribute("aria-label", got + " of " + ids.length + " cards done");
+      if (ids.length && got === ids.length) t.classList.add("all-done");
+    });
+    var pickPart = function (j, push) {
+      ltabs.forEach(function (t) {
+        var on = t.getAttribute("data-k3part") === String(j);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.classList.toggle("on", on);
+        document.getElementById("part-" + t.getAttribute("data-k3part")).hidden = !on;
+      });
+      store.set(setKey, String(j));
+      if (push && history.replaceState) history.replaceState(null, "", "#part-" + j);
+    };
+    ltabs.forEach(function (t) { t.addEventListener("click", function (ev) { ev.preventDefault(); pickPart(t.getAttribute("data-k3part"), true); }); });
+    var hm = /^#part-(\d+)$/.exec(location.hash), saved = store.get(setKey, null);
+    pickPart(hm ? hm[1] : (saved && document.getElementById("part-" + saved) ? saved : ltabs[0].getAttribute("data-k3part")), false);
+  }
+
   // Stuck? and Show me: open on top of the page, so the step never changes size. Close, tap outside or Esc.
   var openPop = null;
   function closePop() { if (!openPop) return; var b = openPop.btn; openPop.el.hidden = true; openPop = null; document.body.style.overflow = ""; b.focus(); }
@@ -95,16 +121,54 @@
     };
     if (mk) mk.addEventListener("click", function () { if (done[key]) delete done[key]; else done[key] = 1; store.set("mbz-ks3-done", done); paint(); });
     paint();
+    // One step at a time (Zack, 2026-12-10: the long list was hard to follow). Back / Next buttons, the step names
+    // across the top (ticked once seen), arrow keys, and "Show all the steps on one page" for printing or teachers.
     var links = wrap.querySelectorAll(".k3-slist a");
-    if ("IntersectionObserver" in window && links.length) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var id = en.target.id;
-          links.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#" + id); });
-        });
-      }, { rootMargin: "-30% 0px -60% 0px" });
-      wrap.querySelectorAll(".k3-step").forEach(function (s) { io.observe(s); });
+    var panels = Array.prototype.slice.call(wrap.querySelectorAll(".k3-step, .k3-donebox"));
+    var nav = wrap.querySelector(".k3-stepnav"), back = wrap.querySelector(".k3-back"), next = wrap.querySelector(".k3-next");
+    var allp = wrap.querySelector(".k3-allp"), all = false, cur = 0, seen = {};
+    function idx(id) { for (var i = 0; i < panels.length; i++) if (panels[i].id === id) return i; return -1; }
+    function show(i, focus) {
+      cur = Math.max(0, Math.min(panels.length - 1, i));
+      seen[cur] = 1;
+      panels.forEach(function (p, j) { p.hidden = !all && j !== cur; });
+      links.forEach(function (a, j) { a.classList.toggle("is-on", j === cur); a.classList.toggle("seen", !!seen[j] && j !== cur); a.setAttribute("aria-current", j === cur ? "step" : "false"); });
+      back.disabled = cur === 0;
+      next.hidden = cur === panels.length - 1;
+      var last = cur === panels.length - 2;
+      next.querySelector("span").textContent = last ? "Finish" : "Next";
+      if (window.speechSynthesis) { speechSynthesis.cancel(); document.querySelectorAll(".k3-say.on").forEach(function (x) { x.classList.remove("on"); }); }
+      if (!all && focus && history.replaceState) history.replaceState(null, "", "#" + panels[cur].id);
+      if (focus) {
+        var top = wrap.getBoundingClientRect().top + window.scrollY - 80;
+        if (window.scrollY > top) window.scrollTo(0, top);
+        var h = panels[cur].querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+      }
+      if (typeof placeHot === "function") placeHot();
+    }
+    function setAll(on) {
+      all = on;
+      wrap.classList.toggle("k3-allon", on);
+      nav.hidden = on;
+      allp.querySelector("button").textContent = on ? "Show one step at a time" : "Show all the steps on one page";
+      if (on) panels.forEach(function (p) { p.hidden = false; }); else show(cur);
+    }
+    if (panels.length && nav) {
+      wrap.classList.add("k3-one");
+      nav.hidden = false; allp.hidden = false;
+      back.onclick = function () { show(cur - 1, true); };
+      next.onclick = function () { show(cur + 1, true); };
+      allp.querySelector("button").onclick = function () { setAll(!all); };
+      links.forEach(function (a, j) { a.addEventListener("click", function (ev) { if (all) return; ev.preventDefault(); show(j, true); }); });
+      document.addEventListener("keydown", function (ev) {
+        if (all || ev.altKey || ev.ctrlKey || ev.metaKey || document.querySelector(".k3-pop:not([hidden])")) return;
+        var t = ev.target; if (t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
+        if (ev.key === "ArrowRight") { show(cur + 1, true); ev.preventDefault(); }
+        else if (ev.key === "ArrowLeft") { show(cur - 1, true); ev.preventDefault(); }
+      });
+      var start = idx((location.hash || "").slice(1));
+      show(start < 0 ? 0 : start, false);
+      window.addEventListener("beforeprint", function () { if (!all) { setAll(true); window.addEventListener("afterprint", function f() { setAll(false); window.removeEventListener("afterprint", f); }); } });
     }
   }
 })();
