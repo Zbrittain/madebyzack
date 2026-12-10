@@ -177,6 +177,24 @@ console.log("Draw the term tests passed");
     h = await call("T", "/game/state", { code: c3 });
     assert.equal(h.drawer.pid, want[round], "drawers go in the teacher's order");
   }
+  // New joiners go to the bottom and nobody else moves (Zack 2026-12-10)
+  {
+    const r4 = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5 } }); const c4 = r4.code;
+    await call("S0", "/game/join", { code: c4 }); now += 1000; await call("S1", "/game/join", { code: c4 });
+    let before = (await call("T", "/game/state", { code: c4 })).order;
+    for (let i = 2; i < 6; i++) {
+      now += 1000; users.set("S" + i, users.get("S" + i) || { uid: "S" + i, nick: "Pixel Fox " + (20 + i) });
+      await call("S" + i, "/game/join", { code: c4 });
+      const ord = (await call("T", "/game/state", { code: c4 })).order;
+      assert.deepEqual(ord.slice(0, before.length), before, "earlier players stay where they were");
+      assert.equal(ord.length, before.length + 1); before = ord;
+    }
+    // Starting without changing it mixes everyone into an order that then stays fixed
+    await call("T", "/game/next", { code: c4 });
+    const h4 = await call("T", "/game/state", { code: c4 });
+    assert.equal(h4.order.length, 6, "everyone is still lined up");
+    assert.equal(h4.order[5], h4.drawer.pid, "whoever is drawing goes to the bottom");
+  }
   console.log("Drawing order tests passed");
 }
 // Start timer and boing (Zack 2026-12-07)

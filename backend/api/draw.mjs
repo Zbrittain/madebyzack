@@ -138,15 +138,17 @@ export function startBy(meta) {
 // Pupils who'd rather not draw (they ticked it, or the teacher did) are skipped
 export const willDraw = (meta, p) => !p.nodraw && !(meta.noDraw || []).includes(p.sk.slice(2));
 // Who draws next, in order: the teacher's list (meta.order) first, then everyone else who
-// will draw, fewest drawings first, in a mixed-up order that stays the same for the game.
+// will draw, fewest drawings first, then in the order they joined, so new joiners go to the end and
+// nobody moves about on the teacher's list (Zack 2026-12-10). The game mixes the order up once, at the
+// start, unless the teacher has changed it (see /game/next).
 export function upcoming(meta, players) {
   const willing = players.filter((p) => willDraw(meta, p)).map((p) => p.sk.slice(2));
   const ids = willing.length ? willing : players.map((p) => p.sk.slice(2));
   const counts = {}; ids.forEach((i) => { counts[i] = 0; });
   (meta.drawers || []).forEach((d) => { if (d in counts) counts[d]++; });
-  const mix = (i) => crypto.createHash("sha1").update(meta.pk + i).digest().readUInt32BE(0);
+  const joinedAt = {}; players.forEach((p) => { joinedAt[p.sk.slice(2)] = p.joined || 0; });
   const set = (meta.order || []).filter((i, k, a) => i in counts && a.indexOf(i) === k);
-  const rest = ids.filter((i) => !set.includes(i)).sort((a, b) => counts[a] - counts[b] || mix(a) - mix(b));
+  const rest = ids.filter((i) => !set.includes(i)).sort((a, b) => counts[a] - counts[b] || joinedAt[a] - joinedAt[b] || (a < b ? -1 : 1));
   return set.concat(rest);
 }
 function pickDrawer(meta, players) {
@@ -249,7 +251,14 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     if (meta.phase === "lobby") {
       if (players.length < 2) fail(409, "need_two");
       if (!players.some((p) => willDraw(meta, p))) fail(409, "no_drawers");
-      await games.updateMeta(code, roundFields(meta, players, 0, Date.now()), "lobby", -1);
+      // Mix the order up once at the start, unless the teacher set it in the lobby
+      let m = meta;
+      if (!(meta.order || []).length) {
+        const ids = upcoming(meta, players);
+        for (let i = ids.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+        m = { ...meta, order: ids };
+      }
+      await games.updateMeta(code, roundFields(m, players, 0, Date.now()), "lobby", -1);
     } else await advance(code, meta, players, games, true);
     return { ok: true };
   }

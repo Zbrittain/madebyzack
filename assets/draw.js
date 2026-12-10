@@ -532,7 +532,7 @@
     if (sd && sd.getAttribute("data-h") !== sdh) { sd.innerHTML = sdh; sd.setAttribute("data-h", sdh); }
     setGot(H, s);
     var wl = H.root.querySelector("#dwholist"), wh = whoHTML(s, H, true);
-    if (wl && wl.getAttribute("data-h") !== wh) { wl.innerHTML = wh; wl.setAttribute("data-h", wh); }
+    if (wl && wl.getAttribute("data-h") !== wh) { wl.innerHTML = wh; wl.setAttribute("data-h", wh); refocus(wl); }
     var lb = H.root.querySelector("#dboard"), lbh = "";
     if (s.phase === "reveal" && s.settings.board) lbh = '<p class="g-lbl">Top scores</p><ol class="g-top">' + (s.top || []).slice(0, 5).map(function (t) {
       return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + t.points + "</span></li>"; }).join("") + "</ol>";
@@ -579,9 +579,23 @@
 
   // The teacher's drawing order: who draws next, top first, with up and down buttons to change it,
   // and a switch for pupils who won't draw (they go to the bottom, not numbered)
+  // After the teacher moves someone, the next update or two from the server can still have the old order, which made
+  // rows jump back and forth. For 6 seconds the list keeps the teacher's order, and the button they used keeps focus.
+  var hold = { until: 0, order: [], focus: null };
+  function held() { return Date.now() < hold.until; }
+  function shownOrder(s) {
+    var o = s.order || [];
+    if (!held()) return o;
+    return hold.order.filter(function (id) { return o.indexOf(id) >= 0; }).concat(o.filter(function (id) { return hold.order.indexOf(id) < 0; }));
+  }
+  function refocus(el) {
+    if (!el || !hold.focus || !held()) return;
+    var b = el.querySelector('li[data-id="' + hold.focus.id + '"] ' + hold.focus.sel);
+    if (b && !b.disabled && document.activeElement !== b) b.focus();
+  }
   function whoHTML(s, H, counts) {
     var byId = {}; (s.names || []).forEach(function (n) { byId[n.pid] = n; });
-    var order = (s.order || []).filter(function (id) { return byId[id] && !byId[id].nodraw; });
+    var order = shownOrder(s).filter(function (id) { return byId[id] && !byId[id].nodraw; });
     var rest = (s.names || []).filter(function (n) { return order.indexOf(n.pid) < 0; });
     function row(n, k) {
       var drew = counts && k == null ? '<span class="gm g-small tabnum">' + (n.drew ? "drew " + n.drew : "not drawn") + "</span>" : "";
@@ -593,12 +607,15 @@
         : '<button type="button" class="g-chip g-mv" data-nodraw="' + H.esc(n.pid) + '" aria-pressed="true" aria-label="' + H.esc(n.nick) + ' won\'t draw" title="Won\'t draw">' + CROSS + "</button>";
       return '<li data-id="' + H.esc(n.pid) + '"' + tip + ">" + (k == null ? "" : '<span class="g-ord tabnum">' + (k + 1) + "</span>") + H.nameHTML(n) + drew + moves + sw + "</li>";
     }
-    return (order.length ? '<p class="gm g-small">Who draws next, from the top. Use the arrows to change the order, or the cross if someone won\'t draw.</p>' : "") +
+    var lobby = s.phase === "lobby";
+    return (order.length ? '<p class="gm g-small">Who draws next, from the top. Use the arrows to change the order, or the cross if someone won\'t draw.' +
+      (lobby ? " New players join at the bottom. If you don't change it, the order is mixed up when the game starts." : " New players join at the bottom.") + "</p>" : "") +
       '<ul class="g-who-list g-order" data-order="' + H.esc(order.join(",")) + '">' + order.map(function (id, k) { return row(byId[id], k); }).join("") + "</ul>" +
       (rest.length ? '<p class="g-lbl" style="margin-top:10px">Won\'t draw</p><ul class="g-who-list">' + rest.map(function (n) { return row(n, null); }).join("") + "</ul>" : "");
   }
   function bindWho(el, H) {
     if (!el) return;
+    refocus(el);
     el.addEventListener("click", function (ev) {
       var mv = ev.target.closest("[data-move]");
       if (mv) {
@@ -613,6 +630,7 @@
           li.querySelectorAll("[data-move]").forEach(function (x) { x.setAttribute("data-move", i); x.disabled = (x.getAttribute("data-by") === "-1" && i === 0) || (x.getAttribute("data-by") === "1" && i === order.length - 1); });
         });
         var f = ul.children[j].querySelector('[data-by="' + mv.getAttribute("data-by") + '"]'); if (f && !f.disabled) f.focus();
+        hold = { until: Date.now() + 6000, order: order.slice(), focus: { id: order[j], sel: '[data-by="' + mv.getAttribute("data-by") + '"]' } };
         H.act("/game/order", { order: order });
         return;
       }
@@ -624,5 +642,5 @@
     });
   }
 
-  window.MBZ_DRAW = { who: whoHTML, bindWho: bindWho, student: student, host: host, art: art, reset: function () { cur.key = ""; clearInterval(clock); clearInterval(pen.flush); } };
+  window.MBZ_DRAW = { who: whoHTML, orderKey: function (s) { return shownOrder(s).join(); }, bindWho: bindWho, student: student, host: host, art: art, reset: function () { cur.key = ""; clearInterval(clock); clearInterval(pen.flush); } };
 })();

@@ -1659,7 +1659,7 @@
       if (s.phase === "question" && !autoShown[s.qi] && ((s.answered >= s.players && s.players > 0) || (tl != null && tl <= 0))) {
         autoShown[s.qi] = true; act("/game/next");
       }
-      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + n.nick + (n.nodraw ? "x" : "") + (n.look ? "+" : ""); }).join(), (s.order || []).join(), s.crew && s.crew.ends].join("|");
+      var key = [s.phase, s.qi, s.players, s.answered, s.boss.hp, askKick, (s.names || []).map(function (n) { return n.pid + n.nick + (n.nodraw ? "x" : "") + (n.look ? "+" : ""); }).join(), (M && M.orderKey ? M.orderKey(s) : (s.order || []).join()), s.crew && s.crew.ends].join("|");
       if (s.phase === "lobby") autoStart(s);
       if (key === lastKey && s.phase === "lobby") { hostPickTick(s); return; }
       if (key === lastKey) { var bar = root.querySelector(".timer i"), t = root.querySelector("#tleft");
