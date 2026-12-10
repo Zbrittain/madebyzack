@@ -218,8 +218,9 @@
     a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
-  // "Save as picture": the code box as a PNG (same colours, line numbers), for worksheets, slides and evidence
-  function codePng(ed, title, fname) {
+  // "Copy as picture": the code box as a PNG (same colours, line numbers) on the clipboard, to paste into
+  // worksheets, slides and evidence. Browsers that can't copy pictures download the PNG instead.
+  function codePng(ed, title, fname, btn) {
     var hl = ed.ta.parentNode.querySelector(".ce-hl"), cs = getComputedStyle(ed.ta);
     var lines = [[]], base = getComputedStyle(hl).color || "#e6edf3";
     hl.childNodes.forEach(function (n) {
@@ -244,10 +245,18 @@
       x.fillStyle = "#6e7681"; x.textAlign = "right"; x.fillText(String(i + 1), gw - 14, y); x.textAlign = "left";
       var cx = gw + 6; l.forEach(function (s) { x.fillStyle = s[1]; x.fillText(s[0], cx, y); cx += x.measureText(s[0]).width; });
     });
-    c.toBlob(function (b) {
-      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname;
-      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    }, "image/png");
+    var lbl = btn.querySelector("span");
+    function say(t) { lbl.textContent = t; btn.classList.add("ce-done"); clearTimeout(btn._t); btn._t = setTimeout(function () { lbl.textContent = "Copy as picture"; btn.classList.remove("ce-done"); }, 2500); }
+    var blob = new Promise(function (ok) { c.toBlob(ok, "image/png"); });
+    function save() {
+      blob.then(function (b) {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname;
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        say("Saved as a picture file");
+      });
+    }
+    if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) { save(); return; }
+    navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () { say("Copied! Paste with Ctrl V"); }, save);
   }
   function openFile(accept, cb) {
     var f = document.createElement("input"); f.type = "file"; f.accept = accept;
@@ -309,7 +318,7 @@
       '<div class="ce-fs" data-panel="files" hidden></div>' +
       '<div class="ce-vars"><div class="ce-vh">' + ic("box") + "<b>Variables</b><span>what each one holds</span></div><div class=\"ce-vt\"><p class=\"ce-vnone\">Variables show here when your program runs.</p></div></div>" +
       "</div></div>" +
-      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Save as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Copy as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
       '<div class="ce-err" hidden></div>';
     var $ = function (s) { return pane.querySelector(s); };
     var out = $(".ce-out"), errBox = $(".ce-err"), savedEl = $(".ce-saved"), turt = $(".ce-turtle"), status = $(".ce-status"), vt = $(".ce-vt");
@@ -594,7 +603,7 @@
     });
     $("[data-clear]").onclick = function () { if (!running) { out.innerHTML = ""; vt.innerHTML = '<p class="ce-vnone">Variables show here when your program runs.</p>'; } errBox.hidden = true; ed.mark(0); };
     $("[data-dl]").onclick = function () { download("my-program.py", ed.get(), "text/x-python"); };
-    $("[data-png]").onclick = function () { codePng(ed, "my-program.py", "my-program.png"); };
+    $("[data-png]").onclick = function () { codePng(ed, "my-program.py", "my-program.png", this); };
     if (!LES) $("[data-open]").onclick = function () { openFile(".py,.txt", function (t) { ed.set(t); keep("py", t); }); };
     twice($("[data-reset]"), "Start again", function () { if (running) stop(); ed.set(PY_START); keep("py", PY_START); if (LES) { fs = startFiles(); fsCur = null; saveFs(); drawFiles(); } out.innerHTML = ""; errBox.hidden = true; tell("mbz:typed", { py: PY_START }); });
     if (LES) return;
@@ -668,7 +677,7 @@
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
       '<div class="ce-wright"><div class="ce-tabs"><span class="ce-tabname">' + ic("globe") + '<span>Your web page</span></span><span class="ce-keys">changes as you type</span><button type="button" class="ce-clear" data-big>Full screen</button></div>' +
       '<iframe class="ce-view" title="Your web page" sandbox="allow-scripts allow-modals allow-popups"></iframe></div></div>' +
-      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Save as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Copy as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
       '<div class="ce-check" aria-live="polite"></div>';
     var fname = { textContent: "" };
     var files = { html: load("html", HTML_START), css: load("css", CSS_START) }, cur = LES && LES.file === "css" ? "css" : "html";
@@ -699,7 +708,7 @@
     }
     pane.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { sw(b.getAttribute("data-f")); ed.ta.focus(); }; });
     pane.querySelector("[data-dl]").onclick = function () { download("my-page.html", doc(), "text/html"); };
-    pane.querySelector("[data-png]").onclick = function () { codePng(ed, cur === "css" ? "style.css" : "my-page.html", cur === "css" ? "my-css.png" : "my-html.png"); };
+    pane.querySelector("[data-png]").onclick = function () { codePng(ed, cur === "css" ? "style.css" : "my-page.html", cur === "css" ? "my-css.png" : "my-html.png", this); };
     if (LES) root.mbzSet = function (v, f) { f = f || cur; files[f] = v; keep(f, v); sw(f); };
     if (!LES) pane.querySelector("[data-open]").onclick = function () { openFile(".html,.htm,.css,.txt", function (txt, n) {
       var f = /\.css$/i.test(n) ? "css" : "html";

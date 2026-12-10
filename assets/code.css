@@ -310,3 +310,4 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .ce-linkbtn{font:inherit;color:#ffd479;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .lx-ed .ce-fs{flex:none;min-height:320px;max-height:440px}
 .eq-lv4{color:var(--accent);border-color:var(--accent)}
+.ce-tb.ce-done{background:var(--accent-soft);border-color:var(--good);color:var(--good);font-weight:700}
