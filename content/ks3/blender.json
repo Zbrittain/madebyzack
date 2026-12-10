@@ -1,5 +1,5 @@
 {
- "setup": "Short Blender skill cards, in the same order as the Year 9 3D animation unit (Raspberry Pi / Teach Computing, six lessons). Do them in order, or the ones your teacher picks. Written for Blender 5 (older versions look almost the same).",
+ "setup": "Short Blender skill cards in the same order as the Year 9 3D animation unit (six lessons), plus 5 challenges. Pick a lesson, then a card. Written for Blender 5.3.",
  "help": [
   [
    "My keys don't do anything!",
@@ -138,7 +138,8 @@
      "cap": "Or click the camera icon."
     }
    ],
-   "done": "You can turn, zoom and slide the view, and get back with Home."
+   "done": "You can turn, zoom and slide the view, and get back with Home.",
+   "art": "blender-look"
   },
   {
    "title": "Move, size and turn",
@@ -241,7 +242,8 @@
      ]
     }
    ],
-   "done": "You can move (G), size (S) and turn (R) shapes."
+   "done": "You can move (G), size (S) and turn (R) shapes.",
+   "art": "blender-move"
   },
   {
    "title": "Add, copy and delete shapes",
@@ -306,7 +308,8 @@
      ]
     }
    ],
-   "done": "You can add, copy and delete shapes."
+   "done": "You can add, copy and delete shapes.",
+   "art": "blender-add"
   },
   {
    "title": "Give a shape a colour",
@@ -361,7 +364,8 @@
      "verb": "Click this bar"
     }
    ],
-   "done": "Your shape has its own colour."
+   "done": "Your shape has its own colour.",
+   "art": "blender-colour"
   },
   {
    "title": "Add a light",
@@ -411,7 +415,8 @@
      "cap": "The green bulb tab must be picked."
     }
    ],
-   "done": "Your scene has a light you can move and brighten."
+   "done": "Your scene has a light you can move and brighten.",
+   "art": "blender-light"
   },
   {
    "title": "Take a picture (render)",
@@ -463,7 +468,8 @@
      "verb": "Click Save As"
     }
    ],
-   "done": "You have a finished picture of your scene."
+   "done": "You have a finished picture of your scene.",
+   "art": "blender-render"
   },
   {
    "title": "Smooth shapes",
@@ -516,7 +522,8 @@
      ]
     }
    ],
-   "done": "You can make shapes smooth and round."
+   "done": "You can make shapes smooth and round.",
+   "art": "blender-smooth"
   },
   {
    "title": "Build a simple room",
@@ -555,7 +562,8 @@
      "stuck": []
     }
    ],
-   "done": "You built a small room."
+   "done": "You built a small room.",
+   "art": "blender-room"
   },
   {
    "title": "Name your shapes",
@@ -611,7 +619,8 @@
      ]
     }
    ],
-   "done": "Your shapes have names you can find."
+   "done": "Your shapes have names you can find.",
+   "art": "blender-name"
   },
   {
    "title": "Join shapes together (parenting)",
@@ -681,7 +690,8 @@
      ]
     }
    ],
-   "done": "You can join shapes so they move together."
+   "done": "You can join shapes so they move together.",
+   "art": "blender-parent"
   },
   {
    "title": "Make it move (keyframes)",
@@ -759,7 +769,8 @@
      ]
     }
    ],
-   "done": "You made your first animation with keyframes."
+   "done": "You made your first animation with keyframes.",
+   "art": "blender-keys"
   },
   {
    "title": "Make it spin",
@@ -830,7 +841,8 @@
      "verb": "Set End here"
     }
    ],
-   "done": "Your shape spins at a steady speed."
+   "done": "Your shape spins at a steady speed.",
+   "art": "blender-spin"
   },
   {
    "title": "Edit Mode: points, lines and faces",
@@ -916,7 +928,8 @@
      ]
     }
    ],
-   "done": "You know vertices, edges and faces, and can change them."
+   "done": "You know vertices, edges and faces, and can change them.",
+   "art": "blender-edit"
   },
   {
    "title": "Pull out a face (extrude)",
@@ -984,7 +997,8 @@
      ]
     }
    ],
-   "done": "You can extrude faces to build new shapes."
+   "done": "You can extrude faces to build new shapes.",
+   "art": "blender-extrude"
   },
   {
    "title": "Add a loop cut",
@@ -1044,7 +1058,8 @@
      ]
     }
    ],
-   "done": "You can add loop cuts for more detail."
+   "done": "You can add loop cuts for more detail.",
+   "art": "blender-loop"
   },
   {
    "title": "Colour one face",
@@ -1104,7 +1119,8 @@
      "verb": "Click Assign"
     }
    ],
-   "done": "Your shape has more than one colour."
+   "done": "Your shape has more than one colour.",
+   "art": "blender-faceclr"
   },
   {
    "title": "Soft pulling (proportional editing)",
@@ -1190,7 +1206,8 @@
      ]
     }
    ],
-   "done": "You can make smooth, natural shapes."
+   "done": "You can make smooth, natural shapes.",
+   "art": "blender-soft"
   },
   {
    "title": "Cut with the knife",
@@ -1246,7 +1263,8 @@
      ]
     }
    ],
-   "done": "You can cut faces with the knife."
+   "done": "You can cut faces with the knife.",
+   "art": "blender-knife"
   },
   {
    "title": "Add more pieces (subdivide)",
@@ -1300,7 +1318,8 @@
      ]
     }
    ],
-   "done": "You can subdivide shapes for more detail."
+   "done": "You can subdivide shapes for more detail.",
+   "art": "blender-subdiv"
   },
   {
    "title": "Sun and spot lights",
@@ -1359,7 +1378,8 @@
      "verb": "Change this"
     }
    ],
-   "done": "You can use point, sun and spot lights."
+   "done": "You can use point, sun and spot lights.",
+   "art": "blender-lights"
   },
   {
    "title": "Move the camera with your view",
@@ -1418,7 +1438,8 @@
      ]
     }
    ],
-   "done": "You can line up the camera exactly."
+   "done": "You can line up the camera exactly.",
+   "art": "blender-camlock"
   },
   {
    "title": "Make a video",
@@ -1489,7 +1510,8 @@
      "verb": "Click this"
     }
    ],
-   "done": "You made a video of your animation."
+   "done": "You made a video of your animation.",
+   "art": "blender-video"
   },
   {
    "title": "Project: bouncing ball",
@@ -1569,7 +1591,566 @@
      ]
     }
    ],
-   "done": "You made a bouncing ball film from start to end."
+   "done": "You made a bouncing ball film from start to end.",
+   "art": "blender-bounce"
+  },
+  {
+   "title": "Snowman",
+   "aim": "Make a snowman from three balls and a carrot nose.",
+   "result": "blender-snowman",
+   "steps": [
+    {
+     "h": "Clear the cube",
+     "do": "Click the cube. Press X, then click Delete.",
+     "keys": [
+      "X"
+     ],
+     "kb": [
+      "x"
+     ],
+     "card": 3,
+     "stuck": []
+    },
+    {
+     "h": "Add a big ball",
+     "do": "Press Shift and A. Click Mesh, then UV Sphere.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:",
+       "verb": "Mesh, then UV Sphere"
+      }
+     ],
+     "card": 3,
+     "stuck": []
+    },
+    {
+     "h": "Make it smooth",
+     "do": "Right-click the ball. Click Shade Smooth.",
+     "mouse": "right",
+     "pics": [
+      {
+       "screen": "blender-right:",
+       "verb": "Click Shade Smooth"
+      }
+     ],
+     "card": 7,
+     "stuck": []
+    },
+    {
+     "h": "Copy it for the middle",
+     "do": "Press Shift and D, then Z. Move up and click. Press S and make it smaller.",
+     "keys": [
+      "Shift",
+      "D",
+      "Z",
+      "S"
+     ],
+     "kb": [
+      "shift",
+      "d",
+      "z",
+      "s"
+     ],
+     "card": 2,
+     "stuck": [
+      [
+       "I moved the wrong shape",
+       "Press Ctrl and Z to undo. Then click the shape you want first."
+      ]
+     ]
+    },
+    {
+     "h": "Add the head",
+     "do": "Do it again: Shift and D, then Z, move up, click. Press S to make it smaller.",
+     "keys": [
+      "Shift",
+      "D",
+      "Z",
+      "S"
+     ],
+     "kb": [
+      "shift",
+      "d",
+      "z",
+      "s"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Carrot nose",
+     "do": "Add a Cone. Press S to make it small. Press R, then X, type 90 and press Enter. Press G to move it onto the face.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "R",
+      "X"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cone",
+       "verb": "Mesh, then Cone"
+      }
+     ],
+     "card": 2,
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "Make the balls white and the nose orange.",
+     "t": "Extra: add tiny black balls for eyes and buttons, and a cylinder hat.",
+     "pics": [
+      {
+       "screen": "blender-mat:basecolor",
+       "verb": "Pick a colour"
+      }
+     ],
+     "card": 4,
+     "stuck": []
+    }
+   ],
+   "done": "You made a snowman!"
+  },
+  {
+   "title": "Little house",
+   "aim": "Make a house with a pointy roof and a door.",
+   "result": "blender-house",
+   "steps": [
+    {
+     "h": "The walls",
+     "do": "The cube is your house. Press S, then Z, and make it a bit shorter. Click.",
+     "keys": [
+      "S",
+      "Z"
+     ],
+     "kb": [
+      "s",
+      "z"
+     ],
+     "pics": [
+      {
+       "screen": "blender:cube",
+       "verb": "Click the cube"
+      }
+     ],
+     "card": 2,
+     "stuck": []
+    },
+    {
+     "h": "Add a roof",
+     "do": "Press Shift and A. Click Mesh, then Cone.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cone",
+       "verb": "Mesh, then Cone"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Make the roof pointy",
+     "do": "Open the small box at the bottom left. Change Vertices to 4.",
+     "t": "Now the cone is a pyramid.",
+     "pics": [
+      {
+       "screen": "blender-lastop:vertices",
+       "verb": "Type 4 here"
+      }
+     ],
+     "stuck": [
+      [
+       "The box has gone",
+       "It closes if you click something else. Delete the cone (X) and add it again."
+      ]
+     ]
+    },
+    {
+     "h": "Put the roof on top",
+     "do": "Press R, then Z, type 45, press Enter. Press G, then Z, and move it on top. Press S to fit.",
+     "keys": [
+      "R",
+      "Z",
+      "G",
+      "S"
+     ],
+     "kb": [
+      "r",
+      "z",
+      "g",
+      "s"
+     ],
+     "card": 2,
+     "stuck": []
+    },
+    {
+     "h": "Add a door",
+     "do": "Add a Cube. Press S to make it small, then S and Z to make it tall. Press G to move it to the front.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "Z",
+      "G"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cube",
+       "verb": "Mesh, then Cube"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "Yellow walls, red roof, brown door.",
+     "t": "Extra: add windows, and a cylinder for a chimney.",
+     "pics": [
+      {
+       "screen": "blender-mat:basecolor",
+       "verb": "Pick a colour"
+      }
+     ],
+     "card": 4,
+     "stuck": []
+    }
+   ],
+   "done": "You built a house!"
+  },
+  {
+   "title": "Christmas tree",
+   "aim": "Make a tree from a trunk, three cones and a star.",
+   "result": "blender-tree",
+   "steps": [
+    {
+     "h": "Clear the cube",
+     "do": "Click the cube. Press X, then click Delete.",
+     "keys": [
+      "X"
+     ],
+     "kb": [
+      "x"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "The trunk",
+     "do": "Add a Cylinder. Press S to make it thinner, then S and Z to make it short.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "Z"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cylinder",
+       "verb": "Mesh, then Cylinder"
+      }
+     ],
+     "card": 3,
+     "stuck": []
+    },
+    {
+     "h": "The bottom of the tree",
+     "do": "Add a Cone. Press G, then Z, and move it up onto the trunk.",
+     "keys": [
+      "Shift",
+      "A",
+      "G",
+      "Z"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cone",
+       "verb": "Mesh, then Cone"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Two more layers",
+     "do": "Press Shift and D, then Z, move up and click. Press S to make it smaller. Do it again.",
+     "keys": [
+      "Shift",
+      "D",
+      "Z",
+      "S"
+     ],
+     "kb": [
+      "shift",
+      "d",
+      "z",
+      "s"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "The star",
+     "do": "Add an Ico Sphere. Press S to make it small and G to put it on top.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "G"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:ico",
+       "verb": "Mesh, then Ico Sphere"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "Brown trunk, green cones, yellow star.",
+     "t": "Extra: add tiny coloured balls as decorations. Press A to pick everything, then Shift and D to make a forest.",
+     "pics": [
+      {
+       "screen": "blender-mat:basecolor",
+       "verb": "Pick a colour"
+      }
+     ],
+     "card": 4,
+     "stuck": []
+    }
+   ],
+   "done": "You made a Christmas tree!"
+  },
+  {
+   "title": "Rocket launch",
+   "aim": "Build a rocket, then make it take off.",
+   "result": "blender-rocket",
+   "steps": [
+    {
+     "h": "The body",
+     "do": "Click the cube, press X, Delete. Add a Cylinder. Press S, then Z, and make it tall.",
+     "keys": [
+      "X",
+      "Shift",
+      "A",
+      "S",
+      "Z"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cylinder",
+       "verb": "Mesh, then Cylinder"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "The nose",
+     "do": "Add a Cone. Press G, then Z, and put it on top.",
+     "keys": [
+      "Shift",
+      "A",
+      "G",
+      "Z"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cone",
+       "verb": "Mesh, then Cone"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "A fin",
+     "do": "Add a Cube. Press S to make it small. Press S, then X, to make it thin. Move it to the bottom of the rocket.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "X",
+      "G"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cube",
+       "verb": "Mesh, then Cube"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "More fins",
+     "do": "Press Shift and D to copy the fin. Move it to the other side.",
+     "keys": [
+      "Shift",
+      "D"
+     ],
+     "kb": [
+      "shift",
+      "d"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "White body, red nose and fins.",
+     "pics": [
+      {
+       "screen": "blender-mat:basecolor",
+       "verb": "Pick a colour"
+      }
+     ],
+     "card": 4,
+     "stuck": []
+    },
+    {
+     "h": "Join it together",
+     "do": "Click a fin. Hold Shift and click the other fin and the nose. Shift-click the body last. Press Ctrl and P, then Object.",
+     "keys": [
+      "Ctrl",
+      "P"
+     ],
+     "kb": [
+      "ctrl",
+      "p"
+     ],
+     "card": 10,
+     "stuck": [
+      [
+       "Only the body moves",
+       "The body must be clicked last. Try again."
+      ]
+     ]
+    },
+    {
+     "h": "Take off!",
+     "do": "At frame 1, click the body and press I. Go to frame 60. Press G, then Z, move it high, and press I. Press Space to watch.",
+     "keys": [
+      "I",
+      "G",
+      "Z",
+      "I",
+      "Space"
+     ],
+     "pics": [
+      {
+       "screen": "blender-time:playhead",
+       "verb": "Frame 1, then frame 60"
+      }
+     ],
+     "card": 11,
+     "stuck": []
+    }
+   ],
+   "done": "Your rocket takes off!"
+  },
+  {
+   "title": "Robot",
+   "aim": "Build a robot from boxes and balls.",
+   "result": "blender-robot",
+   "steps": [
+    {
+     "h": "The body",
+     "do": "The cube is the body. Press S, then Z, and make it taller.",
+     "keys": [
+      "S",
+      "Z"
+     ],
+     "kb": [
+      "s",
+      "z"
+     ],
+     "pics": [
+      {
+       "screen": "blender:cube",
+       "verb": "Click the cube"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "The head",
+     "do": "Press Shift and D, then Z. Move it on top and click. Press S to make it smaller.",
+     "keys": [
+      "Shift",
+      "D",
+      "Z",
+      "S"
+     ],
+     "kb": [
+      "shift",
+      "d",
+      "z",
+      "s"
+     ],
+     "stuck": []
+    },
+    {
+     "h": "The eyes",
+     "do": "Add a UV Sphere. Make it tiny with S. Move it to the front of the head. Shift and D for the second eye.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "G"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:",
+       "verb": "Mesh, then UV Sphere"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Arms and legs",
+     "do": "Add a Cube. Press S to make it thin, then S and Z to make it long. Shift and D to copy it for each arm and leg.",
+     "keys": [
+      "Shift",
+      "A",
+      "S",
+      "Z"
+     ],
+     "pics": [
+      {
+       "screen": "blender-add:cube",
+       "verb": "Mesh, then Cube"
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Colour it",
+     "do": "Grey body, green eyes. Push Metallic up to 1 to make it shiny.",
+     "pics": [
+      {
+       "screen": "blender-mat:basecolor",
+       "verb": "Pick a colour"
+      }
+     ],
+     "card": 4,
+     "stuck": []
+    },
+    {
+     "h": "Name the parts",
+     "do": "Rename the parts: Body, Head, Left arm.",
+     "t": "Then you can find each part easily. Extra: make the head turn with keyframes (R, then Z).",
+     "pics": [
+      {
+       "screen": "blender:out-cube",
+       "verb": "Double-click a name"
+      }
+     ],
+     "card": 9,
+     "stuck": []
+    }
+   ],
+   "done": "You built a robot!"
   }
  ],
  "kind": "cards",
@@ -1581,7 +2162,10 @@
     2,
     3,
     4
-   ]
+   ],
+   "kicker": "Lesson 1",
+   "short": "Move and colour",
+   "icon": "box"
   },
   {
    "h": "Lesson 2: Animation, names, parenting",
@@ -1590,7 +2174,10 @@
     10,
     11,
     12
-   ]
+   ],
+   "kicker": "Lesson 2",
+   "short": "Make it move",
+   "icon": "play"
   },
   {
    "h": "Lesson 3: Complex models and colours",
@@ -1599,7 +2186,10 @@
     14,
     15,
     16
-   ]
+   ],
+   "kicker": "Lesson 3",
+   "short": "Change the shape",
+   "icon": "pen"
   },
   {
    "h": "Lesson 4: Organic modelling",
@@ -1608,7 +2198,10 @@
     18,
     19,
     7
-   ]
+   ],
+   "kicker": "Lesson 4",
+   "short": "Natural shapes",
+   "icon": "leaf"
   },
   {
    "h": "Lesson 5: Lights, camera, render",
@@ -1617,7 +2210,10 @@
     20,
     21,
     6
-   ]
+   ],
+   "kicker": "Lesson 5",
+   "short": "Light and camera",
+   "icon": "bulb"
   },
   {
    "h": "Lesson 6: Project",
@@ -1625,6 +2221,23 @@
     22,
     23,
     8
+   ],
+   "kicker": "Lesson 6",
+   "short": "Make a film",
+   "icon": "monitor"
+  },
+  {
+   "h": "Challenges: make something",
+   "kicker": "Make it!",
+   "short": "5 challenges",
+   "icon": "target",
+   "line": "Make a real thing, step by step. Start with the snowman. Each step links to the card that helps.",
+   "cards": [
+    24,
+    25,
+    26,
+    27,
+    28
    ]
   }
  ]

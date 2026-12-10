@@ -3028,3 +3028,152 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .cp-btn .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cp-btn.on{background:#1b5e3a;border-color:#3fb27f;color:#fff}
 @media print{.cp-btn{display:none}}
+
+/* KS3 skill cards, one step at a time, picture first (Zack, 2026-12-10) */
+.k3-steps.k3-one,.k3-steps.k3-allon{grid-template-columns:1fr}
+.k3-one .k3-slist,.k3-allon .k3-slist{position:static;padding:6px;border-radius:999px;overflow-x:auto}
+.k3-one .k3-slist ol,.k3-allon .k3-slist ol{display:flex;gap:4px;flex-wrap:nowrap}
+.k3-one .k3-slist a,.k3-allon .k3-slist a{white-space:nowrap;border-radius:999px;padding:7px 14px 7px 8px;font-size:.95rem}
+.k3-slist .k3-dot{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;border:2.5px solid var(--line);align-items:center;justify-content:center;flex:none;background:var(--bg)}
+.k3-slist .k3-dot .ico{width:1.05rem;height:1.05rem;opacity:0}
+.k3-slist a.is-on .k3-dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.k3-slist a.seen .k3-dot{border-color:var(--good);background:var(--good);color:#fff}
+.k3-slist a.seen .k3-dot .ico{opacity:1}
+.k3-slist a[data-k3go="done"] .k3-dot .ico{opacity:1;color:var(--muted)}
+.k3-slist a.is-on[data-k3go="done"] .k3-dot .ico{color:#fff}
+.k3-step{flex-direction:column;gap:14px;padding:16px}
+.k3-step h2{margin:0 0 6px;font-size:1.5rem}
+.k3-step h2:focus{outline:none}
+.k3-step .k3-do{font-size:1.35rem;margin:0 0 10px}
+.k3-pics{display:flex;align-items:center;gap:10px}
+.k3-pic1{flex:1;min-width:0}
+.k3-pics .sc{max-width:none;margin:0}
+.k3-pics.many .sc figcaption{font-size:.9rem}
+.k3-pthen{flex:none;font-weight:700;font-size:1rem;color:var(--fg);background:var(--accent-soft);border-radius:999px;padding:6px 12px}
+@media (max-width:900px){.k3-pics.many{flex-direction:column;align-items:stretch}.k3-pthen{align-self:center}}
+.k3-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.k3-tools .k3-say{margin:0}
+.k3-tools > div{display:contents}
+.k3-uses a{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--accent-soft);color:var(--fg);text-decoration:none}
+.k3-uses .ico{width:1.2rem;height:1.2rem;color:var(--accent)}
+.k3-stepnav{position:sticky;bottom:0;z-index:20;display:flex;justify-content:space-between;gap:12px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.k3-stepnav .btn{min-height:56px;font-size:1.2rem;padding:10px 26px;display:inline-flex;align-items:center;gap:8px}
+.k3-stepnav .k3-next{margin-left:auto;min-width:180px;justify-content:center}
+.k3-stepnav .btn:disabled{opacity:.35;cursor:default}
+.k3-stepnav .ico{width:1.3rem;height:1.3rem}
+.k3-allp{text-align:center;margin:4px 0 0}
+.k3-all{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:8px}
+.k3-chead{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.k3-chead h1{margin-bottom:4px}
+.k3-goal{margin:0;flex:0 1 300px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:8px 12px 12px;text-align:center}
+.k3-goal svg{width:100%;height:auto;max-height:220px}
+.k3-goal .k3-lk{margin:0 0 4px}
+.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{text-decoration:underline}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* real screenshots */
+.sc.shot .sc-box{position:relative;line-height:0;border-radius:12px;overflow:visible;background:#1d1d1d}
+.sc.shot img{width:100%;height:auto;border-radius:12px;display:block}
+.shot-ring{position:absolute;display:block;border-radius:.5em;line-height:1.2}
+@media print{.k3-stepnav,.k3-allp{display:none}.k3-step{break-inside:avoid}}
+
+/* KS3 card sets: lesson tabs and picture tiles (Zack, 2026-12-10: "looks like a big list") */
+.k3-lessons{list-style:none;margin:6px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.k3-ltab{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 10px 12px;border-radius:20px;border:2.5px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;height:100%;box-sizing:border-box;position:relative}
+.k3-ltab:hover{border-color:var(--accent)}
+.k3-ltab.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.k3-lpic{width:3.1rem;height:3.1rem;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-ink,#fff)}
+.k3-lpic .ico{width:1.8rem;height:1.8rem}
+.k3-lt{display:flex;flex-direction:column;line-height:1.25}
+.k3-lt small{font-size:.8rem;color:var(--muted);font-weight:600}
+.k3-lt b{font-size:1.02rem}
+.k3-lprog{display:flex;gap:4px;justify-content:center;min-height:10px}
+.k3-lprog i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.k3-lprog i.on{background:var(--good)}
+.k3-ltab.all-done::after{content:"";position:absolute;top:8px;right:8px;width:14px;height:14px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--surface)}
+.k3-lpanel > h2{margin:4px 0 12px}
+.k3-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.k3-tile{display:flex;flex-direction:column;height:100%;box-sizing:border-box;border-radius:20px;border:2.5px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}
+a.k3-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.k3-tile.soon{opacity:.6}
+.k3-thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:#f3f1f8;border-bottom:2px solid var(--line);overflow:hidden;padding:8px;box-sizing:border-box}
+html[data-theme="dark"] .k3-thumb{background:#e9e6f2}
+.k3-thumb > svg{width:100%;height:100%}
+.k3-thumb > svg.ico{width:40%;height:40%;color:var(--accent)}
+.k3-thumb .k3-pics{width:100%;pointer-events:none}
+.k3-thumb .sc{margin:0}.k3-thumb .sc-box{box-shadow:none}
+.k3-thumb [data-hot]{animation:none}.k3-thumb [data-hot]::after{display:none}
+.k3-thumb .k3-pthen,.k3-thumb .k3-pic1 + .k3-pthen ~ *{display:none}
+.k3-tt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px 14px 14px}
+.k3-tt b{font-size:1.08rem;line-height:1.3}
+.k3-tile .k3-tick{position:absolute;top:8px;right:8px;width:2rem;height:2rem;border-radius:50%;background:var(--good);color:#fff;display:none;align-items:center;justify-content:center}
+.k3-tile .k3-tick .ico{width:1.4rem;height:1.4rem}
+.k3-tile.is-done .k3-tick{display:flex}
+.k3-tile.is-done{border-color:var(--good)}
+.k3-tile.big .k3-thumb{background:linear-gradient(#eaf3ff,#f8fbff)}
+.k3-chal{background:#ffe8c2 !important;color:#8a4b00 !important}
+.k3-set{margin-top:6px}
+.k3-tt .k3-ext{margin-left:0}
+.k3-kbpic{flex-wrap:wrap;justify-content:center;gap:16px;padding:14px;border-radius:16px;background:var(--bg);border:2px solid var(--line)}
+.k3-kbpic .k3-kb{flex:1 1 420px;margin:0;max-width:760px}
+.k3-kbpic .k3-mouse{margin:0}
+.k3-kbpic .k3-mouse svg{width:64px;height:80px}
+.bl-lastop{position:absolute;left:1.5%;bottom:4%;width:30%;background:#303030;border:1px solid #555;border-radius:.4em;padding:.4em .6em;display:flex;flex-direction:column;gap:.35em;color:#ddd;z-index:4}
+main.k3wide{max-width:1120px}
+.k3-one .k3-slist,.k3-allon .k3-slist{border-radius:22px;overflow:visible}
+.k3-one .k3-slist ol,.k3-allon .k3-slist ol{flex-wrap:wrap}
+.k3-qad details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.k3-qad details summary::-webkit-details-marker{display:none}
+.k3-qad details summary::after{content:"+";font-weight:700;font-size:1.3rem;color:var(--accent);flex:none}
+.k3-qad details[open] summary::after{content:"\2212"}
+.k3-qad details[open] summary{margin-bottom:6px}
+.k3-ltab.chal .k3-lpic{background:#e8890c}
+.k3-ltab.chal{border-style:dashed}
+.k3-lessons{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+
+/* Inkscape 1.4 screen pictures (ks3_screens.inkscape, 2026-12-10) */
+.ik{background:#f0f0f0;color:#222;display:flex;flex-direction:column;position:relative}
+.ik-menus{display:flex;gap:1em;padding:.3em .8em;background:#fafafa;border-bottom:1px solid #d6d6d6;font-size:.9em}
+.ik-ctrl{display:flex;gap:1.1em;align-items:center;padding:.3em .8em;background:#ececec;border-bottom:1px solid #d6d6d6;font-size:.82em;white-space:nowrap;overflow:hidden}
+.ik-ctrl > b{color:#555;font-weight:600;min-width:8em}
+.ik-ctrl b{font-weight:400;background:#fff;border:1px solid #c8c8c8;border-radius:.25em;padding:0 .4em}
+.ik-ctrl span.on{background:#dfe8f7;border-radius:.25em;padding:0 .3em}
+.ik-row{flex:1;display:flex;min-height:0}
+.ik-tools{display:flex;flex-direction:column;gap:.18em;padding:.3em .25em;background:#ececec;border-right:1px solid #d6d6d6}
+.ik-tools i{width:1.7em;height:1.6em;display:flex;align-items:center;justify-content:center;font-style:normal;border-radius:.25em;font-size:.95em}
+.ik-tools i.on{background:#c9d9f2}
+.ik-canvas{flex:1;position:relative;background:#e4e4e4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ik-page{position:relative;width:68%;height:82%;background:#fff;box-shadow:0 .1em .4em rgba(0,0,0,.25)}
+.ik-o{position:absolute;display:block}
+.ik-r{background:#3f7ee0;border:.18em solid #1b3d73}
+.ik-c{background:#e5484d;border:.18em solid #8b1d20;border-radius:50%}
+.ik-s{background:#f2c94c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ik-o.sel{outline:.1em dashed #333;outline-offset:.35em}
+.ik-selbox{position:absolute;display:block;border:.1em dashed #333}
+.ik-svg{position:absolute;inset:8% 6%;width:88%;height:84%}
+.ik-txt{position:absolute;left:24%;top:34%;font:700 2.4em Georgia,serif;color:#a46be0}
+.ik-txt i{display:inline-block;width:.06em;height:1em;background:#111;vertical-align:-.1em;margin-left:.05em}
+.ik-photo{position:absolute;display:block;background:linear-gradient(160deg,#8ac6ff 0 45%,#5aa05a 45% 70%,#3b7d3b 70%)}
+.ik-dock{width:30%;background:#f7f7f7;border-left:1px solid #d6d6d6;padding:.5em .6em;display:flex;flex-direction:column;gap:.45em;font-size:.82em;overflow:hidden}
+.ik-dh{font-size:1.05em}
+.ik-dtabs{display:flex;gap:.3em}.ik-dtabs span{padding:.15em .45em;border-radius:.3em;background:#e6e6e6}.ik-dtabs span.on{background:#c9d9f2}
+.ik-ptypes,.ik-abtns{display:flex;gap:.3em;flex-wrap:wrap}
+.ik-ptypes i,.ik-abtns i{font-style:normal;min-width:1.6em;height:1.5em;padding:0 .3em;display:flex;align-items:center;justify-content:center;background:#e6e6e6;border-radius:.25em}
+.ik-ptypes i.on,.ik-abtns i.on{background:#c9d9f2}
+.ik-wheel{height:4.5em;border-radius:.4em;background:linear-gradient(to right,red,#ff0,lime,cyan,blue,#f0f,red)}
+.ik-prow{display:flex;justify-content:space-between;align-items:center;gap:.4em}
+.ik-in{background:#fff;border:1px solid #c8c8c8;border-radius:.25em;padding:.05em .45em}
+.ik-btn{align-self:flex-end;background:#3f7ee0;color:#fff;border-radius:.3em;padding:.2em 1em}
+.ik-xml{font-family:Consolas,monospace;font-size:.9em}.ik-xml li{padding:.08em .2em}.ik-xml li.on{background:#c9d9f2}
+.ik-attrs{display:grid;grid-template-columns:auto 1fr;gap:.2em .5em;font-family:Consolas,monospace;font-size:.9em;background:#fff;border:1px solid #d6d6d6;padding:.3em}
+.ik-cmds{display:flex;flex-direction:column;gap:.3em;padding:.3em .2em;background:#ececec;border-left:1px solid #d6d6d6;font-size:.8em}
+.ik-cmds i{font-style:normal}
+.ik-pal{display:flex;gap:.12em;padding:.2em .4em;background:#ececec;border-top:1px solid #d6d6d6}
+.ik-pal i{flex:1;height:1.1em;border:1px solid #bbb}
+.ik-status{display:flex;align-items:center;gap:1em;padding:.2em .6em;background:#fafafa;border-top:1px solid #d6d6d6;font-size:.75em;white-space:nowrap;overflow:hidden}
+.ik-fs{display:flex;align-items:center;gap:.3em}.ik-fs i{width:1.6em;height:.9em;border:1px solid #888}
+.ik-z{margin-left:auto}
+.ik-menu{background:#fff;color:#222;border:1px solid #c8c8c8;box-shadow:0 .2em .6em rgba(0,0,0,.2)}
+@media (min-width:900px){
+  .k3-step:has(> .k3-pics:not(.many)){display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);align-items:start;gap:22px}
+  .k3-step:has(> .k3-pics:not(.many)) .k3-do{font-size:1.3rem}
+}
