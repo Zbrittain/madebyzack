@@ -923,24 +923,40 @@ def teach_topics():
             for i, t in enumerate(DATA["topics"])]
 
 
+MD_ICONS = ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
+
+
+def md_cfg():
+    """Settings for assets/myday.js: icons, and (2026-12-10) the things a teacher can pick for a lesson:
+    ready-made lessons, GCSE topic pages, KS3 pages, code lessons and teacher tools."""
+    gcse = [{"c": t["code"], "n": t["name"], "s": [[c, n, sub_url(c)] for c, n in t["subs"]]} for t in teach_topics()]
+    k3 = json.load(open(os.path.join(ROOT, "content", "ks3.json"), encoding="utf-8"))
+    ks3 = [[t["name"], f'/ks3/learn/{t["slug"]}/', t.get("years", [])] for t in k3.get("learn", [])]
+    ks3 += [[p["name"], k3_card_url(p["slug"]), p.get("years", [])] for p in k3.get("make", [])]
+    code = [[f'{L["name"]}: {x["title"]}', f'/code/{L["id"]}/{x["slug"]}/'] for L in json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))["langs"] for x in L.get("lessons", [])]
+    tools = [["Exam builder", "/revise/", "exam"], ["Fast Four starter", "/teach/fast-four/", "exam"], ["Host a game", "/play/host/", "game"],
+             ["Type Trek typing", "/type/", "game"], ["Dotpath", "/play/dotpath/", "game"], ["Code editor", "/code/", "page"]]
+    cfg = {"ico": {k: svg(k) for k in MD_ICONS}, "gcse": gcse, "ks3": ks3, "code": code, "tools": tools,
+           "ready": [[ls["title"], f'/lessons/{ls["slug"]}/'] for ls in LESSONS], "tb": f"/assets/teach-bank.json?v={BUILD}"}
+    return json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
+
+
 def my_day_js():
-    """The scripts for the admin's timetable (full page /my-day/, and the small card in the Admin area of /account/)."""
-    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle"]}).replace("</", "<\\/")
-    return f'<script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
+    """The scripts for the timetable (full page /my-day/, and the small card in the Admin area of /account/)."""
+    return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
 
 def build_my_day():
-    """/my-day/ (Zack, 2026-12-09): Zack's private timetable. Only the site owner sees it (html.is-owner: the first
-    email in TEACHER_EMAILS, see isOwnerEmail in backend/api/index.mjs). The timetable is NOT in this public repo:
-    Zack pastes it once from his Google Sheet (Week_Calendar tab) and it is saved on his account (GET/POST /timetable).
-    Today view = a list of the day (mockup B), Week view = a board of the week (mockup C), both fit the screen.
-    Mockups: project files screenshots/timetable/. assets/myday.js"""
-    ico = json.dumps({k: svg(k) for k in ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle"]}).replace("</", "<\\/")
-    body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("calendar", "lg")}<div><h1>My timetable</h1><p>This page is private.</p></div></div>
-<p class="lede">It only shows for the site owner, signed in as a teacher. <a href="/account/?teacher">Sign in as a teacher</a>.
-If this is your page and you were already signed in, sign out and sign in again once.</p></div>
+    """/my-day/: each teacher's own private timetable (Zack's at first, 2026-12-09; every teacher since 2026-12-10).
+    Html.is-teacher shows it. The timetable is NOT in this public repo: it is saved on the teacher's account
+    (GET/POST /timetable). Day view = a list of the day (mockup B), Week view = a board of the week (mockup C).
+    Tap a class to pick a lesson or materials for it (resources, tt.res). Scheme of work view: units and lessons
+    per year, with resources for each lesson. Mockups: project files screenshots/timetable/. assets/myday.js"""
+    body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("calendar", "lg")}<div><h1>My timetable</h1><p>This page is for teachers.</p></div></div>
+<p class="lede">Each teacher has their own private timetable here. <a href="/account/?teacher">Sign in as a teacher</a>.
+If you were already signed in, sign out and sign in again once.</p></div>
 <div class="md-in"><div id="md"><p>Loading your timetable...</p></div></div>
-<script>window.MBZ_MD={{"ico":{ico}}}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'''
+{my_day_js()}'''
     write("/my-day/", page("My timetable", body, (), nav="teach", index=False, main_cls="tcwide mdmain",
                            desc="Private teacher timetable."))
 
@@ -1033,7 +1049,7 @@ def build_teach():
     door = lambda href, icon, t, d, cls="": f'<a class="tc-door{cls}" href="{href}">{badge(icon)}<div class="tc-dtx"><b>{t}</b><div>{d}</div></div></a>'
     body = f'''{out}<div class="tc-in">
 <div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1></div>
-<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/account/#acc-admin", "shield", "Admin", "Timetable, reports, Fast Four and Brittcoins.", " tc-admin")}</nav>
+<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/my-day/", "calendar", "My timetable", "Your classes, with a lesson and materials for each.")}{door("/account/#acc-admin", "shield", "Admin", "Timetable, reports, Fast Four and Brittcoins.", " tc-admin")}</nav>
 <div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''

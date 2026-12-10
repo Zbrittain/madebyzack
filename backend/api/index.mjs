@@ -197,6 +197,21 @@ export function cleanPlan(list) {
     return { g: txt(x.g, 40), i: Math.floor(x.i), wk: x.wk };
   });
 }
+// Resources picked for a lesson (2026-12-10, Zack: every teacher can pick a lesson or materials for a class):
+// {w: where, k: kind, t: title, u: link}. w = "c|<class>|<YYYY-MM-DD>|<period>" (one class on one day and period)
+// or "s|<year>|<unit>|<lesson>" (a scheme of work lesson, so every class of that year gets it on that lesson).
+// u = a site address ("/gcse/..."), a web link (https://, e.g. a PowerPoint on OneDrive) or a site lesson ("built:1.2.4", "mine:<id>").
+const RES_KINDS = ["lesson", "topic", "exam", "game", "link", "page"];
+export function cleanRes(list) {
+  if (!Array.isArray(list) || list.length > 800) throw new Problem(400, "bad_request");
+  return list.map((x) => {
+    if (!x || typeof x !== "object") throw new Problem(400, "bad_request");
+    const w = txt(x.w, 90), u = String(x.u == null ? "" : x.u).slice(0, 600);
+    if (!/^(c\|[^|]{1,40}\|\d{4}-\d{2}-\d{2}\|[^|]{1,20}|s\|\d{1,2}\|[^|]{0,10}\|[^|]{0,10})$/.test(w)) throw new Problem(400, "bad_request");
+    if (!/^(\/(?!\/)[^\s<>"]*|https:\/\/[^\s<>"]+|(built|mine):[\w.-]{1,40})$/.test(u)) throw new Problem(400, "bad_request");
+    return { w, k: RES_KINDS.includes(x.k) ? x.k : "link", t: txt(x.t, 100) || "Resource", u };
+  });
+}
 export function cleanTimetable(rows) {
   if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
   return rows.map((r) => {
@@ -362,17 +377,18 @@ export function makeHandler(deps) {
         await deps.db.put(item);
         return reply(200, { saved: true, at: item.lessons.at });
       }
-      if (path === "/timetable" && (method === "GET" || method === "POST")) {   // the owner's private timetable (/my-day/)
+      if (path === "/timetable" && (method === "GET" || method === "POST")) {   // each teacher's own private timetable (/my-day/)
         const item = await deps.db.get(readSession(keys, auth));
         if (!item) throw new Problem(401, "signed_out");
-        if (!isAdmin(item)) throw new Problem(403, "not_owner");
+        if (item.role !== "teacher") throw new Problem(403, "teachers_only");   // every teacher since 2026-12-10 (was admins only)
         if (method === "GET") return reply(200, { timetable: item.tt || null });
-        if (["rows", "meetings", "covers", "days", "sow", "plan"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
+        if (["rows", "meetings", "covers", "days", "sow", "plan", "res"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
         const old = item.tt || {};
         item.tt = { at: now(), rows: body.rows != null ? cleanTimetable(body.rows) : old.rows || [], meetings: body.meetings != null ? cleanMeetings(body.meetings) : old.meetings || [],
           covers: body.covers != null ? cleanCovers(body.covers) : old.covers || [], days: body.days != null ? cleanDays(body.days) : old.days || [],
-          sow: body.sow != null ? cleanSow(body.sow) : old.sow || [], plan: body.plan != null ? cleanPlan(body.plan) : old.plan || [] };
-        if (JSON.stringify(item.tt).length > 150000) throw new Problem(413, "too_big");
+          sow: body.sow != null ? cleanSow(body.sow) : old.sow || [], plan: body.plan != null ? cleanPlan(body.plan) : old.plan || [],
+          res: body.res != null ? cleanRes(body.res) : old.res || [] };
+        if (JSON.stringify(item.tt).length > 250000) throw new Problem(413, "too_big");
         await deps.db.put(item);
         return reply(200, { saved: true, timetable: item.tt });
       }
