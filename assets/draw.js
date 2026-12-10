@@ -149,10 +149,19 @@
       "</div></div>";
   }
   var PENCIL = '<svg class="fx-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#ffd166" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#3a2a00"/><path d="M15 5.6l3.4 3.4" stroke="#3a2a00" stroke-width="1.4"/></svg>';
-  var SPLASH_MS = 3000;   // the card shows for the first 3 of the 5 seconds before drawing starts
+  // The card shows for 3 seconds from when this screen first sees the new round. It used to show only in a 2 second
+  // window worked out from the server's clock, so on slow school wifi pupils often never saw it (Zack 2026-12-10).
+  // Shown up to 8 s into the drawing; a late drawer gets it for 2 s so they don't lose drawing time. Tap to close.
+  var SPLASH_MS = 3000;
+  function splashShow(s, H) {
+    if (s.phase !== "draw" || s.myGot !== undefined || now(s) > s.roundStart + 8000) return;
+    cur.splashUntil = Date.now() + (s.amDrawer && now(s) > s.roundStart ? 2000 : SPLASH_MS);
+    H.root.insertAdjacentHTML("beforeend", splashHTML(s, H));
+    var sp = H.root.querySelector("#dsplash"); if (sp) sp.onclick = function () { sp.remove(); };
+  }
   function splashTick(s, H) {
     var sp = H.root.querySelector("#dsplash"); if (!sp || !s) return;
-    if (s.phase !== "draw" || now(s) > s.roundStart - (5000 - SPLASH_MS)) sp.remove();
+    if (s.phase !== "draw" || Date.now() > (cur.splashUntil || 0)) sp.remove();
   }
   function gotList(H, s) {
     return (s.gotIt || []).map(function (p) { return '<li>' + H.nameHTML(p) + "</li>"; }).join("");
@@ -224,7 +233,7 @@
     if (key !== cur.key) {
       resetRound(H, s, key);
       if (s.amDrawer) drawerScreen(s, H); else guesserScreen(s, H);
-      if (s.phase === "draw" && now(s) < s.roundStart - (5000 - SPLASH_MS)) H.root.insertAdjacentHTML("beforeend", splashHTML(s, H));
+      splashShow(s, H);
       bindFull(H);
       cur.board = Board(H.root.querySelector("#board"));
       feed(s, false);
@@ -411,7 +420,7 @@
     var head = H.root.querySelector("#dhead"), html;
     if (s.phase === "draw") {
       // Once you've got it the word stays hidden, so people sitting nearby can't copy it from your screen
-      html = '<p class="g-who-draws">' + H.nameHTML(s.drawer) + " is drawing</p>" + (s.myGot !== undefined
+      html = '<p class="g-who-draws">' + H.face(s.drawer || {}) + "<span><b>" + H.esc((s.drawer || {}).nick || "Someone") + "</b> is drawing</span></p>" + (s.myGot !== undefined
         ? '<p class="g-bigword g-gotit">You got it! Keep it secret.</p>' : maskHTML(s.mask) + hintHTML(s, H));
     } else html = revealHTML(s, H);
     if (head.getAttribute("data-h") !== html) { head.innerHTML = html; head.setAttribute("data-h", html); }
@@ -497,7 +506,7 @@
     } else feed(s, true);
     cur.last = s;
     var head = H.root.querySelector("#dhead"), html;
-    if (s.phase === "draw") html = '<p class="g-who-draws">' + H.nameHTML(s.drawer) + " is drawing</p>" +
+    if (s.phase === "draw") html = '<p class="g-who-draws">' + H.face(s.drawer || {}) + "<span><b>" + H.esc((s.drawer || {}).nick || "Someone") + "</b> is drawing</span></p>" +
       '<div id="hmask">' + maskHTML(s.mask, true) + "</div>" +
       '<p class="gm g-small">Click a blank to show that letter to everyone.</p>' + hintHTML(s, H) +
       (s.hasHint && !s.hint ? '<button type="button" class="gbtn g-small" id="dhint">' + BULB + "Show a hint to everyone</button> " : "") +

@@ -195,7 +195,10 @@ html[data-motion="reduce"] .game .g-pal button{transition:none}
 .game .g-now{width:48px;height:48px;border-radius:50%;border:3px solid #000;box-shadow:0 0 0 2px #fff}
 .game .g-nowname{font-weight:600}
 .game .g-pal button:focus-visible{outline:3px solid var(--g-hi);outline-offset:1px}
-.game .g-who-draws{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.game .g-who-draws{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:1.15rem;
+  padding:6px 16px 6px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);align-self:flex-start}
+.game .g-who-draws .av,.game .g-who-draws svg{width:40px!important;height:40px!important;border-radius:50%;background:var(--surface)}
+.game .g-splash{cursor:pointer}
 .game .g-got{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .game .g-got li.g-lbl{margin:0}
 .game .g-guess input{font:inherit;font-size:1.2rem;flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:3px solid var(--g-line);background:var(--g-bg2);color:var(--g-fg)}
