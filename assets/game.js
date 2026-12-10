@@ -678,8 +678,26 @@
     // Full screen only (teacher switch guard.full, Zack 2026-12-09): until the pupil goes full screen the game is blurred
     // and can't be clicked or played with keys, and a card asks them to go full screen. Leaving full screen counts as
     // leaving the game (penalty: the teacher's wait and 0 points rules). Browsers without full screen (iPhone) are let off.
-    var FS = { card: null };
-    function canFs() { return !!(root.requestFullscreen && document.fullscreenEnabled !== false); }
+    // Some school computers block full screen (settings or a monitoring app): the browser says no, or goes full screen
+    // and straight back out. Then the pupil is let off on this computer instead of being stuck behind the card, and that
+    // quick exit isn't counted as leaving the game (Zack 2026-12-10: button "did nothing", pupils got strikes).
+    var FS = { card: null, blocked: false, at: 0 };
+    try { FS.blocked = sessionStorage.getItem("mbz-fs-blocked") === "1"; } catch (e) {}
+    function canFs() { return !!(root.requestFullscreen && document.fullscreenEnabled !== false) && !FS.blocked; }
+    function fsBlocked() {
+      if (FS.blocked) return;
+      FS.blocked = true;
+      try { sessionStorage.setItem("mbz-fs-blocked", "1"); } catch (e) {}
+      fsGate();
+      toast("This computer won't go full screen, so you can play without it.");
+    }
+    function goFs() {
+      FS.at = Date.now();
+      var p;
+      try { p = root.requestFullscreen(); } catch (e) { fsBlocked(); return; }
+      if (p && p.catch) p.catch(fsBlocked);
+      setTimeout(function () { if (document.fullscreenElement !== root) fsBlocked(); }, 1500);
+    }
     function fsGate() {
       var need = !!(G.g && G.g.full && canFs() && document.fullscreenElement !== root);
       root.classList.toggle("g-nofs", need);
@@ -688,13 +706,14 @@
         FS.card = document.createElement("div"); FS.card.className = "g-fsgate"; FS.card.setAttribute("role", "dialog"); FS.card.setAttribute("aria-label", "Go full screen to play");
         FS.card.innerHTML = '<p class="g-fsgate-t">' + ICO.full + "Go full screen to play</p><p>Your teacher has set this game to full screen only.</p>" +
           '<button type="button" class="gbtn">' + ICO.full + "Go full screen</button><p class=\"gm g-small\">Leaving full screen counts as leaving the game.</p>";
-        FS.card.querySelector("button").onclick = function () { root.requestFullscreen().catch(function () {}); };
+        FS.card.querySelector("button").onclick = goFs;
         document.body.appendChild(FS.card);
       }
       FS.card.hidden = false;
     }
     document.addEventListener("fullscreenchange", function () {
       var left = G.g && G.g.full && !document.fullscreenElement;
+      if (left && FS.at && Date.now() - FS.at < 1500) { fsBlocked(); left = false; }   // thrown straight back out
       fsGate();
       if (left) penalty();
       // The wait card has to sit inside whatever is full screen, or it can't be seen
@@ -748,8 +767,12 @@
       try { sessionStorage.removeItem(gKey()); } catch (e) {}
       if (G.card) G.card.hidden = true;
     }
+    // Reloading the page (F5) or closing it isn't leaving the game, so it never counts
+    var unloading = false;
+    window.addEventListener("beforeunload", function () { unloading = true; });
+    window.addEventListener("pagehide", function () { unloading = true; });
     function penalty() {
-      if (!G.g) return;
+      if (!G.g || unloading) return;
       if (G.g.zero) { SKIP.zero = true; G.zeroNote = true; }
       if (G.g.pen > 0 || G.g.zero || G.g.kick) lockUntil(Date.now() + Math.max(G.g.pen, G.g.zero || G.g.kick ? 3 : 0) * 1000);
       if (G.g.kick) strike();
@@ -769,9 +792,16 @@
     }
     window.addEventListener("blur", penalty);
     document.addEventListener("visibilitychange", function () { if (document.hidden) penalty(); });
+    // A long press on a touch screen or with a pen (drawing, "Hold to see my word") also fires contextmenu: that isn't
+    // a right-click, so it never counts. Neither does a right-click on the drawing board (nothing to look up there).
+    var lastPtr = { type: "", at: 0 };
+    document.addEventListener("pointerdown", function (ev) { lastPtr = { type: ev.pointerType, at: Date.now() }; }, true);
     document.addEventListener("contextmenu", function (ev) {
       if (!G.g) return;
       if (G.g.copy) ev.preventDefault();
+      var pt = ev.pointerType || (Date.now() - lastPtr.at < 2000 ? lastPtr.type : "");
+      if (pt === "touch" || pt === "pen") return;
+      if (ev.target.closest && ev.target.closest("canvas, #board, .g-hold, [aria-pressed]")) return;
       penalty();
     });
     ["copy", "cut", "dragstart", "selectstart"].forEach(function (k) {
