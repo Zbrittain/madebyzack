@@ -92,15 +92,16 @@
     if (c.code) ok = ok && test(c.code, state.py);
     if (c.html) ok = ok && test(c.html, state.html, true);
     if (c.css) ok = ok && test(c.css, state.css, true);
-    if (c.out || c.notout) {
+    if (c.out || c.notout || c.file) {
       ok = ok && state.runs > startRun;   // the output must come from a run after this step lit up
       if (c.out) ok = ok && test(c.out, state.out);
       if (c.notout) ok = ok && !test(c.notout, state.out);
+      if (c.file) Object.keys(c.file).forEach(function (n) { ok = ok && test(c.file[n], (state.files || {})[n]); });   // what a text file holds (Python Files tab)
     }
     if (ok) pass(at);
   }
   ce.addEventListener("mbz:typed", function (ev) { state.py = ev.detail.py; check(); });
-  ce.addEventListener("mbz:ran", function (ev) { state.py = ev.detail.py; state.out = ev.detail.out || ""; state.runs++; check(); });
+  ce.addEventListener("mbz:ran", function (ev) { state.py = ev.detail.py; state.out = ev.detail.out || ""; state.files = ev.detail.files || {}; state.runs++; check(); });
   ce.addEventListener("mbz:page", function (ev) { state.html = ev.detail.html; state.css = ev.detail.css; check(); });
   ce.addEventListener("mbz:ready", function () {
     paintCode();

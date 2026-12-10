@@ -283,3 +283,30 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .ce-tried > svg{width:1.3rem;height:1.3rem;color:var(--accent);flex:none}
 .ce-tried > span{flex:1;min-width:200px}
 .ce-tried a.ce-tb{text-decoration:none}
+
+/* Files tab (Python): text files the program can open, read and write */
+.ce-fs{flex:1 1 0;min-height:200px;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ce-fsn{font-weight:400;color:var(--muted)}
+.ce-fsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ce-fchip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-family:var(--f-mono);font-size:.95rem;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:44px}
+.ce-fchip .ico{width:1.05rem;height:1.05rem;color:var(--accent)}
+.ce-fchip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.ce-fnew{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ce-fnew label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.ce-fnew input{font:inherit;font-family:var(--f-mono);padding:8px 10px;border:2px solid var(--line);border-radius:10px;min-width:220px;background:var(--surface);color:var(--fg)}
+.ce-fmsg{flex-basis:100%;margin:0;color:var(--bad);font-weight:600}
+.ce-fmsg:empty{display:none}
+.ce-fsam{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ce-fsam .ce-exh{margin:0 0 8px}
+.ce-fhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ce-fhead b{font-family:var(--f-mono);font-size:1.05rem}
+.ce-fhead code{color:var(--muted);font-size:.9rem;margin-right:auto}
+.ce-fta{flex:1 1 auto;min-height:180px;font-family:var(--f-mono);font-size:1.05rem;line-height:1.5;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#121417;color:#e6edf3;resize:vertical;tab-size:4}
+.ce-fta:focus{outline:2px solid var(--accent)}
+.ce-fhelp{margin:0;font-size:.88rem;color:var(--muted)}
+.ce-fnone{margin:0}
+.ce-fsnote{display:flex;align-items:center;gap:8px;margin-top:8px;color:#9fd3ff}
+.ce-fsnote .ico{width:1.1rem;height:1.1rem;flex:none}
+.ce-linkbtn{font:inherit;color:#ffd479;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.lx-ed .ce-fs{flex:none;min-height:320px;max-height:440px}
+.eq-lv4{color:var(--accent);border-color:var(--accent)}
