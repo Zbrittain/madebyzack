@@ -490,13 +490,16 @@
     var lk = learnedKeys();
     draw(backBtn("games", "All games") + '<div id="gm"></div>');
     G.play(id, root.querySelector("#gm"), {
-      keys: lk.length >= 8 ? lk : "", best: P.games[id] || 0, ride: P.ride || 0, ghost: P.ghost || null,
+      keys: lk.length >= 8 ? lk : "", best: P.games[id] || 0, ride: P.ride || 0,
+      bestFor: function (k) { return P.games[k] || 0; },
       setRide: function (i) { P.ride = i; save(); },
-      onEnd: function (score, extra) {
-        if (score > (P.games[id] || 0)) { P.games[id] = score; }
-        if (extra && extra.ghost) P.ghost = extra.ghost;
+      // key: which best (a game can be played on lives, for a time or to a points goal); low: smaller is better (goal times)
+      onEnd: function (score, key, low) {
+        key = typeof key === "string" ? key : id;
+        var b = P.games[key];
+        if (low ? score > 0 && (!b || score < b) : score > (b || 0)) P.games[key] = score;
         save();
-        return P.games[id];
+        return P.games[key] || 0;
       }
     });
   }

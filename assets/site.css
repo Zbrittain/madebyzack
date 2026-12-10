@@ -2314,9 +2314,10 @@ a.k3-card:hover{border-color:var(--accent)}
 .tc-sec{display:flex;align-items:center;gap:14px;margin:0 0 14px;flex-wrap:wrap}.tc-sec h2{margin:0}
 .tc-btn{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 6px 16px rgba(90,50,170,.25)}
 .tc-btn svg{width:22px;height:22px}
-.tc-topics{display:flex;gap:10px 14px;margin:0 0 18px;flex-wrap:wrap}
-.tc-t{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;font:inherit;font-size:.88rem;text-align:center;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer}
-.tc-t i{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--p-ink)}
+/* One row on a laptop (Zack's report 2026-12-10: they wrapped onto two rows); they share the width and shrink a little */
+.tc-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:10px 6px;margin:0 0 18px}
+.tc-t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font:inherit;font-size:.84rem;line-height:1.2;text-align:center;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer}
+.tc-t i{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--p-ink)}
 .tc-t i svg{width:28px;height:28px}
 .tc-t.on{color:var(--accent);font-weight:700}.tc-t.on i{outline:4px solid var(--accent);outline-offset:3px}
 .tc-t:focus-visible{outline:3px solid var(--accent);border-radius:14px}
@@ -2949,6 +2950,12 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .tc-top h1{display:flex;align-items:center;gap:10px;margin:0;font-size:1.6rem}
 .tc-top h1 svg{width:28px;height:28px;color:var(--gold)}
 .tc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.tc-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 22px}
+.tc-door{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none;box-shadow:var(--tc-shadow)}
+.tc-door:hover{border-color:var(--accent)}
+.tc-dtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tc-dtx b{font-size:1.12rem}.tc-dtx div{color:var(--muted);font-size:.9rem;line-height:1.35}
+.tc-door.tc-admin{display:none}.is-owner .tc-door.tc-admin{display:flex}
 .tc-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:600;font-size:.98rem}
 .tc-pill:hover{border-color:var(--accent);color:var(--accent)}
 .tc-pill svg{width:18px;height:18px;flex:none}

@@ -605,9 +605,7 @@ SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer.
               ["/type/", svg("keyboard"), "Type Trek", "Learn the keys, then race.", "typing", "Typing"]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
-# Host (2026-12-09, Zack): gold, teachers only, the far right button. Play stays for teachers too. Not in the footer.
-if HAS_GAMES:
-    NAV.append(("host", "/play/host/", "Host", "users", "Teachers: host a live quiz game for your class."))
+# Host: no longer a top menu button (Zack's report, 2026-12-10). Teachers reach it from the Teach page's big choices.
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
@@ -1029,12 +1027,12 @@ def build_teach():
     js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
 <p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
-    pill = lambda href, icon, t: f'<a class="tc-pill" href="{href}">{svg(icon)}<span>{t}</span></a>'
-    # Slim top row (Zack 2026-12-09: the big coloured doors were a waste of space). Timetable, Reports, Fast Four
-    # and Brittcoins moved to the Admin area on /account/ (admins only).
+    # Clear choices at the top (Zack's report, 2026-12-10): Lessons, Exams, Host a game, and Admin for admins
+    # (html.is-owner). One compact row, not the old big doors. Host left the top menu: it lives here now.
+    door = lambda href, icon, t, d, cls="": f'<a class="tc-door{cls}" href="{href}">{badge(icon)}<div class="tc-dtx"><b>{t}</b><div>{d}</div></div></a>'
     body = f'''{out}<div class="tc-in">
-<div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1>
-<nav class="tc-pills" aria-label="Teacher tools">{pill("/revise/", "file", "Exams")}{pill("/play/host/", "play", "Host a game")}</nav></div>
+<div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1></div>
+<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/account/#acc-admin", "shield", "Admin", "Timetable, reports, Fast Four and Brittcoins.", " tc-admin")}</nav>
 <div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
@@ -1444,7 +1442,7 @@ def build_games():
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
-    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Play", "/play/"), ("Host", None)], nav="host", head=head,
+    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Teach", "/teach/"), ("Host a game", None)], nav="teach", head=head,
                               main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
 
 

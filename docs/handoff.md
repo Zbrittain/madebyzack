@@ -28,6 +28,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - Standing order (2026-11-29): after each batch, review pages for mistakes; focus on exam questions, hints, mark schemes. See Standing work orders.
 - Navigation (PR #58): one NAV list in build.py drives header, phone Menu, footer and home cards.
 - 2026-12-09: Type Trek typing (lessons, tests, games, hosted Class race / Class test). See the Type Trek section.
+- 2026-12-10 (Zack's reports): Host is no longer a top menu button. /teach/ top = four clear choices in one row: Lessons, Exams, Host a game, Admin (admins only, .is-owner; links /account/#acc-admin). /play/host/ breadcrumb Home > Teach > Host a game, menu highlights Teach. Lesson topic buttons on /teach/ share one row (grid auto-fit) instead of wrapping.
 - Teacher Report button (PR #122): gold Report pop-up on every page, list at /reports/ with done ticks. Teacher Present mode for exam questions live.
 
 ## Analytics
@@ -183,6 +184,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Games (assets/typegames.js, canvas 960x540): Key Hunt (letter balloons), Word Rain, Fruit Slice, Zombie Defence (friendly cartoon zombies, BONK!), Ghost Race (your car/bike vs a ghost at your best speed or a pace). Word games only use letters from finished drill lessons (8+), else every letter. Easy/Normal/Hard.
 - Progress: localStorage mbz-type; signed in also GET/POST /typing (index.mjs, item.typing, 40 KB max), copies merged best-of-each (type.js merge).
 - Hosted (teacher Host picker "Class race", mode "race", backend/api/race.mjs, assets/race.js, test-race.mjs): Class race (pupils pick a character, THEN a car or motorbike, one of each per game; rides are claims c#(1000 + n), RIDE_BASE, and games.mjs ignores them for characters; first to the end of the text wins, 5 min cap) or Class test (1/2/3/5 min, ranked by wpm then accuracy, results table). Teacher picks topic group and level; the host's browser picks the text (TK.passage) and sends it with /game/create. Pupils send {c, e} about once a second (/game/type); server refuses going backwards or more than 22 letters a second. Setup hides the question-only guard options (like Pin Point). Podium board "Fastest typists" (wpm).
+- 2026-12-10 (Zack's reports): canvas games now start with choices: Words (My letters / Everyday / KS3 computing words / GCSE computing words, from the packs' w lists), Difficulty (Easy/Normal/Hard), How long (lives, 1/2/5 minutes, 300/1000 points; points goal best = quickest time). The picture always keeps 16:9 and fits the window (width = min(100%, (100dvh - 125px) x 16/9); the old max-height squashed it); Full screen button (the .tt-gwrap). Fruit is thrown so its highest point stays on screen, 3-4 s in the air. Bests per choice: P.games[id] (lives) or id-t60 / id-p300 etc.
 - Ideas not built yet: Firewall game, Word Rain / Zombie battles as hosted games, tricky-keys practice lesson made from each pupil's mistakes, KS3 page link.
 
 ## Live quiz games

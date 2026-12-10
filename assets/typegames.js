@@ -46,13 +46,21 @@
     c.font = "700 22px Lexend, sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
     c.fillStyle = "rgba(0,0,0,.35)"; rr(c, 12, 12, 220, 40, 12); c.fill();
     c.fillStyle = "#fff"; c.fillText("Score " + G.score, 26, 33);
-    for (var i = 0; i < G.maxLives; i++) heart(c, W - 30 - i * 30, 32, 1.2, i < G.lives);
+    if (G.len && G.len.k === "t") { c.fillStyle = "rgba(0,0,0,.35)"; rr(c, W - 132, 12, 120, 40, 12); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; var l = Math.max(0, Math.ceil(G.len.v - G.time)); c.fillText(Math.floor(l / 60) + ":" + ("0" + l % 60).slice(-2), W - 72, 33); c.textAlign = "left"; }
+    else if (G.len && G.len.k === "p") { c.fillStyle = "rgba(0,0,0,.35)"; rr(c, W - 192, 12, 180, 40, 12); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText("Goal " + G.len.v, W - 102, 33); c.textAlign = "left"; }
+    else for (var i = 0; i < G.maxLives; i++) heart(c, W - 30 - i * 30, 32, 1.2, i < G.lives);
     if (G.combo > 1) { c.fillStyle = "#ffd166"; c.fillText("Combo x" + G.combo, 250, 33); }
   }
 
   // ---- words -----------------------------------------------------------------------------------------------
-  function wordPool(keys, min, max) {
-    var w = TK.wordsFrom(keys || "", min, max);
+  function wordPool(keys, min, max, cat) {
+    var w;
+    if (cat === "ks3" || cat === "gcse") {   // words from the KS3 or GCSE topic pages
+      var seen = {}; w = [];
+      ((TK.D() || {}).packs || []).forEach(function (p) { if (p.group === cat) (p.w || []).forEach(function (x) { if (!seen[x] && x.length >= Math.max(3, min) && x.length <= max) { seen[x] = 1; w.push(x); } }); });
+      if (w.length >= 12) return w;
+    }
+    w = TK.wordsFrom(cat === "mine" ? keys || "" : "", min, max);
     if (w.length < 12) w = w.concat(TK.nonsense(keys || "asdfjkl", 30, TK.rng(Date.now())));
     return w;
   }
@@ -61,7 +69,7 @@
   function wordGame(spec) {
     return function (G) {
       G.targets = []; G.active = null; G.spawnT = 0.4; G.time = 0; G.combo = 1; G.lastHit = -9;
-      G.pool = wordPool(G.keys, spec.min || 2, spec.max || 7);
+      G.pool = wordPool(G.keys, spec.min || 2, spec.max || 7, G.cat);
       G.key = function (ch) {
         var t = G.active;
         if (!t) {
@@ -145,9 +153,11 @@
     urgent: function (a, b) { return (b.vy > 0 ? b.y + 400 : b.y) - (a.vy > 0 ? a.y + 400 : a.y); },
     maxOn: function () { return 4; },
     make: function (G, w, lvl) {
+      // Thrown so the highest point stays on screen (word and all), and it's in the air for 3 to 4 seconds
       var f = FRUITS[Math.floor(Math.random() * FRUITS.length)], x = 140 + Math.random() * (W - 280);
-      var up = 560 + Math.random() * 60, t = 2 * up / 260;   // up speed and how long it's in the air
-      return { w: w, typed: 0, f: f, x: x, y: H + 40, vx: (W / 2 - x) / t * 0.6, vy: -up, g: 260 * Math.min(1.8, lvl * G.speed * 0.9), rot: 0, vr: (Math.random() - 0.5) * 2 };
+      var g = 230 * G.speed * Math.min(1.7, Math.sqrt(lvl)), top = 110 + Math.random() * 120;
+      var up = Math.sqrt(2 * g * (H + 40 - top)), t = 2 * up / g, land = 140 + Math.random() * (W - 280);
+      return { w: w, typed: 0, f: f, x: x, y: H + 40, vx: (land - x) / t, vy: -up, g: g, rot: 0, vr: (Math.random() - 0.5) * 2 };
     },
     hit: function (G, t) {
       G.halves.push({ f: t.f, x: t.x, y: t.y, vx: -90, vy: t.vy * 0.3 - 80, rot: t.rot, vr: -3, side: -1, t: 0 }, { f: t.f, x: t.x, y: t.y, vx: 90, vy: t.vy * 0.3 - 80, rot: t.rot, vr: 3, side: 1, t: 0 });
@@ -193,7 +203,9 @@
     max: 7, gap: 2.6,
     urgent: function (a, b) { return a.x - b.x; },
     make: function (G, w, lvl) {
-      var lanes = [300, 380, 460], y = lanes[Math.floor(Math.random() * 3)];
+      // the path with the most room at the right, so two zombies (and their words) never start on top of each other
+      var lanes = TK.shuffle([300, 380, 460], Math.random), y = lanes[0], room = -1;
+      lanes.forEach(function (ly) { var r = Math.min.apply(null, [999].concat(G.targets.filter(function (t) { return !t.dead && t.y === ly; }).map(function (t) { return W - t.x; }))); if (r > room) { room = r; y = ly; } });
       return { w: w, typed: 0, x: W + 10, y: y, v: (24 + Math.random() * 10) * Math.sqrt(lvl) * G.speed, ph: Math.random() * 6, shirt: ["#c2418c", "#3b82c4", "#e0662b", "#7a9a1e", "#8e5cc9"][Math.floor(Math.random() * 5)] };
     },
     hit: function (G, t) { burst(G, t.x, t.y - 80, ["#ffd166", "#ffffff", "#8fc27a"], 18, 230, 200); G.texts.push({ s: "BONK!", x: t.x, y: t.y - 130, t: 0, col: "#ffd166" }); t.gone = true; },
@@ -222,7 +234,7 @@
   // Key Hunt: letters on balloons float up; press the letter to pop it
   function keyhunt(G) {
     G.targets = []; G.spawnT = 0.5; G.time = 0; G.combo = 1; G.lastHit = -9;
-    var letters = (G.keys || "abcdefghijklmnopqrstuvwxyz").replace(/[^a-z]/g, "").split("");
+    var letters = (G.cat === "mine" && G.keys ? G.keys : "abcdefghijklmnopqrstuvwxyz").replace(/[^a-z]/g, "").split("");
     var cols = ["#e2425c", "#e07b16", "#2e9e5b", "#2f7fd0", "#8a55e6", "#c2418c"];
     G.key = function (ch) {
       var c = G.targets.filter(function (t) { return !t.dead && t.w === ch; }).sort(function (a, b) { return a.y - b.y; });
@@ -260,20 +272,68 @@
   }
 
   // ---- the frame every canvas game runs in --------------------------------------------------------------------
-  var SPEEDS = [["Easy", 0.7], ["Normal", 1], ["Hard", 1.35]];
+  // Choices first (words, difficulty, length: Zack's report 2026-12-10), then the game. The picture always keeps its
+  // 16:9 shape and fits the window (it was squashed on short laptop screens); Full screen fills the screen.
+  var SPEEDS = [["easy", "Easy", 0.7], ["normal", "Normal", 1], ["hard", "Hard", 1.35]];
+  var LENGTHS = [["lives", "Until I run out of lives"], ["t60", "1 minute"], ["t120", "2 minutes"], ["t300", "5 minutes"], ["p300", "Get 300 points"], ["p1000", "Get 1000 points"]];
+  var FS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  function opts() { try { return JSON.parse(localStorage.getItem("mbz-type-game") || "{}"); } catch (e) { return {}; } }
   function runCanvas(id, el, o, setup) {
-    var g = byId[id], lives = id === "keys" || id === "rain" ? 5 : 3;
-    el.innerHTML = '<div class="tt-h"><div><h1>' + esc(g.name) + '</h1><p class="gm">' + esc(g.how) + "</p></div>" +
-      '<span class="tt-pill">Best: <b id="tg-best">' + (o.best || 0) + "</b></span></div>" +
-      '<div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over"></div></div>' +
-      '<p class="tt-buf" id="tg-buf" aria-live="polite"></p>';
-    var cv = el.querySelector("canvas"), c = cv.getContext("2d"), over = el.querySelector("#tg-over"), buf = el.querySelector("#tg-buf");
-    var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
-    var G = null, raf = 0, last = 0, speedI = 1, paused = false;
+    var g = byId[id], lives = id === "keys" || id === "rain" ? 5 : 3, raf = 0, G = null, paused = false, last = 0;
+    var cfg = Object.assign({ cat: o.keys ? "mine" : "every", sp: "normal", len: "lives" }, opts());
+    if (!o.keys && cfg.cat === "mine") cfg.cat = "every";
+    var cats = id === "keys" ? [["mine", "My letters"], ["every", "All letters"]] : [["mine", "My letters"], ["every", "Everyday words"], ["ks3", "KS3 computing words"], ["gcse", "GCSE computing words"]];
+    if (!o.keys) cats = cats.filter(function (c) { return c[0] !== "mine"; });
+    if (!cats.some(function (c) { return c[0] === cfg.cat; })) cfg.cat = cats[0][0];
+    function keyName() { return cfg.len === "lives" ? id : id + "-" + cfg.len; }
+    function bestText() {
+      var b = (o.bestFor && o.bestFor(keyName())) || 0;
+      if (!b) return "No best score yet for this choice.";
+      return cfg.len.charAt(0) === "p" ? "Quickest to " + cfg.len.slice(1) + " points: " + Math.floor(b / 60) + ":" + ("0" + b % 60).slice(-2) : "Best: " + b + " points";
+    }
+    function chips(list, cur, k) { return '<div class="tt-chips">' + list.map(function (x) { return '<button type="button" class="tt-chip" data-' + k + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>"; }
+    // 1. the choices
+    function menu() {
+      stopGame();
+      el.innerHTML = '<div class="tt-h"><div><h1>' + esc(g.name) + '</h1><p class="gm">' + esc(g.how) + "</p></div></div>" +
+        '<div class="tt-cols"><div class="gcard" style="display:flex;flex-direction:column;gap:12px">' +
+        '<div><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + "</p>" + chips(cats, cfg.cat, "cat") + (o.keys ? "" : '<p class="gm g-small" style="margin-top:6px">Finish some lessons and "My letters" uses just the keys you have learned.</p>') + "</div>" +
+        '<div><p class="g-lbl">Difficulty</p>' + chips(SPEEDS, cfg.sp, "sp") + "</div>" +
+        '<div><p class="g-lbl">How long</p>' + chips(LENGTHS, cfg.len, "len") + "</div>" +
+        '<div class="tt-row"><button type="button" class="gbtn" id="tg-go">Play</button><span class="gm g-small">or press Enter</span></div></div>' +
+        '<div class="gcard tt-gart" style="padding:0;overflow:hidden">' + g.art() + '<p style="padding:10px 14px" class="tt-stat">' + bestText() + "</p></div></div>";
+      el.querySelectorAll("[data-cat],[data-sp],[data-len]").forEach(function (b) {
+        b.onclick = function () { ["cat", "sp", "len"].forEach(function (k) { if (b.hasAttribute("data-" + k)) cfg[k] = b.getAttribute("data-" + k); }); try { localStorage.setItem("mbz-type-game", JSON.stringify(cfg)); } catch (e) {} menu(); };
+      });
+      el.querySelector("#tg-go").onclick = play;
+      document.addEventListener("keydown", ent, true);
+    }
+    function ent(e) { if (e.key === "Enter" && !G) { e.preventDefault(); play(); } }
+    // 2. the game
+    var cv, c, over, buf, wrap;
+    function play() {
+      document.removeEventListener("keydown", ent, true);
+      el.innerHTML = '<div class="tt-gwrap" id="tg-wrap"><div class="tt-gbar"><b>' + esc(g.name) + '</b><span class="gm g-small">' + esc(SPEEDS.filter(function (x) { return x[0] === cfg.sp; })[0][1] + " · " + LENGTHS.filter(function (x) { return x[0] === cfg.len; })[0][1]) + "</span>" +
+        '<span style="flex:1"></span><button type="button" class="gbtn g-ghost g-small" id="tg-fs">' + FS + 'Full screen</button><button type="button" class="gbtn g-ghost g-small" id="tg-menu">Change game</button></div>' +
+        '<div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over" hidden></div></div>' +
+        '<p class="tt-buf" id="tg-buf" aria-live="polite"></p></div>';
+      wrap = el.querySelector("#tg-wrap"); cv = el.querySelector("canvas"); c = cv.getContext("2d"); over = el.querySelector("#tg-over"); buf = el.querySelector("#tg-buf");
+      var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
+      el.querySelector("#tg-menu").onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); menu(); };
+      el.querySelector("#tg-fs").onclick = function () {
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(function () {});
+        this.blur();
+      };
+      cv.onclick = function () { paused = false; };
+      try { window.scrollTo(0, wrap.getBoundingClientRect().top + window.scrollY - 8); } catch (e) {}
+      start();
+    }
     function start() {
-      G = { keys: o.keys, speed: SPEEDS[speedI][1], score: 0, lives: lives, maxLives: lives, right: 0, wrong: 0, words: 0, parts: [], texts: [], over: false };
+      var lv = cfg.len.charAt(0) === "t" ? { k: "t", v: +cfg.len.slice(1) } : cfg.len.charAt(0) === "p" ? { k: "p", v: +cfg.len.slice(1) } : null;
+      G = { keys: o.keys, cat: cfg.cat, len: lv, speed: SPEEDS.filter(function (x) { return x[0] === cfg.sp; })[0][2], score: 0, lives: lives, maxLives: lives, right: 0, wrong: 0, words: 0, missed: 0, parts: [], texts: [], over: false };
       G.miss = function () { G.wrong++; G.combo = 1; buf.classList.remove("bad"); void buf.offsetWidth; buf.classList.add("bad"); };
-      G.hurt = function () { G.lives--; G.combo = 1; if (G.lives <= 0) end(); };
+      G.hurt = function () { G.combo = 1; G.missed++; if (G.len) { G.score = Math.max(0, G.score - 20); return; } G.lives--; if (G.lives <= 0) end(); };
       setup(G);
       over.hidden = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
       document.addEventListener("keydown", onKey, true);
@@ -284,13 +344,15 @@
       if (paused) dt = 0;
       G.step(dt, c); drawParts(G, c, dt); hud(G, c);
       var a = G.active; buf.textContent = a ? a.w.slice(0, a.typed) : "";
-      if (paused) { c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "800 40px Lexend, sans-serif"; c.textAlign = "center"; c.fillText("Paused: click here or press a key", W / 2, H / 2); }
+      if (paused) { c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "800 40px Lexend, sans-serif"; c.textAlign = "center"; c.fillText("Paused: press a key to carry on", W / 2, H / 2); }
+      if (G.len && G.len.k === "t" && G.time >= G.len.v) return end();
+      if (G.len && G.len.k === "p" && G.score >= G.len.v) return end();
       raf = requestAnimationFrame(frame);
     }
     function onKey(e) {
       if (!G || G.over || e.ctrlKey || e.metaKey || e.altKey) return;
       if (paused) { paused = false; e.preventDefault(); return; }
-      if (e.key === "Backspace" || e.key === "Escape") { e.preventDefault(); G.letGo(); return; }
+      if (e.key === "Backspace" || e.key === "Escape") { if (e.key === "Backspace") e.preventDefault(); G.letGo(); return; }
       var k = e.key.length === 1 ? e.key.toLowerCase() : "";
       if (!k) return;
       e.preventDefault();
@@ -299,29 +361,23 @@
     function end() {
       G.over = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey, true);
       var acc = G.right + G.wrong ? Math.round(100 * G.right / (G.right + G.wrong)) : 100;
-      var best = o.onEnd ? o.onEnd(G.score) : G.score;
-      el.querySelector("#tg-best").textContent = best;
+      var goal = G.len && G.len.k === "p", secs = Math.round(G.time), t = Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2);
+      // Points goal: the best is the quickest time (stored as seconds, smaller is better)
+      var best = o.onEnd ? o.onEnd(goal ? secs : G.score, keyName(), goal) : G.score;
+      var isBest = goal ? best === secs : G.score >= best && G.score > 0;
       over.hidden = false;
-      over.innerHTML = "<div><h2>" + (G.score >= best && G.score > 0 ? "New best score!" : "Game over") + '</h2><p style="font-size:2rem;font-weight:800">' + G.score + "</p>" +
-        "<p>" + G.words + " " + (id === "keys" ? "balloons popped" : "words") + " · " + acc + "% right</p>" +
-        '<div class="tt-row" style="justify-content:center"><button type="button" class="gbtn" id="tg-again">Play again</button><a class="gbtn" href="#games" style="background:transparent;color:#fff;border:2px solid #fff">All games</a></div></div>';
+      over.innerHTML = "<div><h2>" + (goal ? "Goal reached!" : G.len ? "Time's up!" : "Game over") + "</h2>" +
+        '<p style="font-size:2rem;font-weight:800">' + (goal ? t : G.score) + "</p>" + (isBest ? '<p class="tt-stat" style="color:#ffd166">New best!</p>' : '<p class="g-small">Best: ' + (goal ? Math.floor(best / 60) + ":" + ("0" + best % 60).slice(-2) : best) + "</p>") +
+        "<p>" + G.words + " " + (id === "keys" ? "balloons popped" : "words") + " · " + acc + "% right" + (G.len && G.missed ? " · " + G.missed + " missed" : "") + "</p>" +
+        '<div class="tt-row" style="justify-content:center"><button type="button" class="gbtn" id="tg-again">Play again</button><button type="button" class="gbtn" id="tg-ch" style="background:transparent;color:#fff;border:2px solid #fff">Change game</button></div></div>';
       over.querySelector("#tg-again").onclick = function () { start(); };
+      over.querySelector("#tg-ch").onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); menu(); };
     }
-    function startScreen() {
-      over.hidden = false;
-      over.innerHTML = '<div><h2>' + esc(g.name) + "</h2><p>" + esc(g.how) + '</p><p class="g-small">' + (o.keys ? "Using the letters you've learned." : "Using every letter.") + '</p><div class="tt-row" style="justify-content:center">' +
-        SPEEDS.map(function (s, i) { return '<button type="button" class="gbtn" data-sp="' + i + '"' + (i === 1 ? ' style="outline:3px solid #ffd166"' : "") + ">" + s[0] + "</button>"; }).join("") + '</div><p class="g-small">Press Enter for Normal</p></div>';
-      over.querySelectorAll("[data-sp]").forEach(function (b) { b.onclick = function () { speedI = +b.getAttribute("data-sp"); document.removeEventListener("keydown", ent, true); start(); }; });
-      // a still first frame behind the menu
-      var G0 = { keys: o.keys, speed: 1, score: 0, lives: lives, maxLives: lives, parts: [], texts: [], miss: function () {}, hurt: function () {} }; setup(G0); G0.step(0, c);
-    }
-    function ent(e) { if (e.key === "Enter") { e.preventDefault(); document.removeEventListener("keydown", ent, true); start(); } }
-    document.addEventListener("keydown", ent, true);
-    cv.onclick = function () { paused = false; };
+    function stopGame() { cancelAnimationFrame(raf); if (G) G.over = true; G = null; document.removeEventListener("keydown", onKey, true); }
     function vis() { if (document.hidden && G && !G.over) paused = true; }
     document.addEventListener("visibilitychange", vis);
-    startScreen();
-    return function () { cancelAnimationFrame(raf); if (G) G.over = true; document.removeEventListener("keydown", onKey, true); document.removeEventListener("keydown", ent, true); document.removeEventListener("visibilitychange", vis); };
+    menu();
+    return function () { stopGame(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); document.removeEventListener("keydown", ent, true); document.removeEventListener("visibilitychange", vis); };
   }
 
   // ---- Ghost Race: your car against a ghost going at your best speed ---------------------------------------------
