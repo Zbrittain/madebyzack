@@ -1,5 +1,7 @@
-/* My timetable (/my-day/), Zack only (html.is-owner). See build_my_day() in build.py.
-   The timetable lives on Zack's account (GET/POST /timetable), never in the public site files.
+/* My timetable (/my-day/), every teacher has their own (Zack only until 2026-12-10). See build_my_day() in build.py.
+   The timetable lives on the teacher's account (GET/POST /timetable), never in the public site files.
+   Resources (2026-12-10): tap a class to pick a lesson or materials for it on that day and period, or pick them for a
+   scheme of work lesson so every class of that year gets them. Kept in tt.res {w, k, t, u} (see cleanRes in the API).
    Rows: {d: 0-4 Mon-Fri, p: period ("1", "Form AM", "Break PM"...), s/e: "HH:MM", g: class or job, r: room}.
    Today = a list of the day that fits the screen (mockup B). Week = a board of the whole week (mockup C). */
 (function () {
@@ -11,13 +13,13 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ORDER = ["Pre-School", "Form AM", "1", "2", "Break AM", "3", "4", "Form PM", "Break PM", "5", "6", "Post-School"];
   var KEY = "mbz-tt", VIEW = "mbz-tt-view";
-  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
+  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], res = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
   var wk = 0, pick = null, cover = null, mon = 0, msel = null, mk = "hol";   // week shown, day picked, cover being edited, month shown, days picked on the month
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function save(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function owner() { var u = load("mbz-user"); return !!(u && u.role === "teacher" && (u.admin || u.owner)); }
+  function owner() { var u = load("mbz-user"); return !!(u && u.role === "teacher"); }   // every teacher (was admins only)
   function mins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : 0; }
   function nowMins() { var d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
 
@@ -132,7 +134,7 @@
       '<button type="button" data-v="month" aria-pressed="' + (view === "month") + '">Month</button></div>' + dnav() +
       '<span class="md-priv" title="Only you can see this">' + (I.eye || "") + "Only you</span>" +
       '<button type="button" class="md-add" data-act="meet">' + (I.plus || "") + "<span>Meetings</span></button>" +
-      (sow && sow.length ? '<button type="button" class="md-add md-les" data-act="lessons">' + (I.book || "") + "<span>Lessons</span></button>" : "") +
+      '<button type="button" class="md-add md-les" data-act="lessons">' + (I.book || "") + "<span>Scheme of work</span></button>" +
       '<button type="button" class="md-add md-editbtn" data-act="edit" title="Fill in or change my timetable">' + (I.pen || "") + "<span>Edit</span></button></div>";
   }
   function current() {   // {now, next} for today, if school is on
@@ -169,11 +171,12 @@
         return;
       }
       var left = Math.ceil(mins(r.e) - n), frac = Math.max(0, Math.min(1, (n - mins(r.s)) / Math.max(1, mins(r.e) - mins(r.s))));
-      var sup = isSup(r) ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(sd.date) + '" title="Add or change the cover"' : "";
-      h += '<div class="md-it ' + k + (past ? " past" : "") + (now ? " now" : "") + '"' + sup + ">" +
+      var sup = isSup(r) ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(sd.date) + '" title="Add or change the cover"' : isClass(r) ? slotAttr(r.g, iso(sd.date), r.p) : "";
+      var chips = isClass(r) ? chipsFor(r.g, iso(sd.date), r.p, past ? "" : "add") : "";
+      h += '<div class="md-it ' + k + (past ? " past" : "") + (now ? " now" : "") + (chips ? " has-rs" : "") + '"' + sup + ">" +
         '<div class="md-t"><b>' + esc(r.s) + "</b><span>" + esc(r.e) + "</span></div>" +
         '<div class="md-pl">' + esc(label(r.p)) + "</div>" +
-        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : lessonText(r.g, sd.date) ? '<span class="md-lsn">' + esc(lessonText(r.g, sd.date)) + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" +
+        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : lessonText(r.g, sd.date) ? '<span class="md-lsn">' + esc(lessonText(r.g, sd.date)) + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" + chips +
         (now ? '<div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div><p class="md-left">' + left + " minute" + (left === 1 ? "" : "s") + " left</p>" : "") + "</div>" +
         '<div class="md-rm">' + esc(room(r)) + "</div>" +
         (now ? '<span class="md-tag">Now</span>' : past ? '<span class="md-done">' + (I.checkcircle || "") + "Done</span>" : "<span></span>") + "</div>";
@@ -219,7 +222,8 @@
         if (!r || !shown(r)) { h += "<div></div>"; return; }
         var k = kind(r), now = same(c.now, r) && d === wd, past = d < wd || (d === wd && nowMins() >= mins(r.e));
         if (wd > 4) past = false;
-        var sup = isSup(r) && !off ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(weekDate(d)) + '" title="Add or change the cover"' : "";
+        var sup = isSup(r) && !off ? ' role="button" tabindex="0" data-cover="' + esc(r.p) + '" data-dt="' + iso(weekDate(d)) + '" title="Add or change the cover"' : isClass(r) && !off && !thin(p) ? slotAttr(r.g, iso(weekDate(d)), r.p) : "";
+        var nres = isClass(r) && !thin(p) ? resFor(r.g, iso(weekDate(d)), r.p).length : 0;
         h += '<div class="md-c ' + k + (thin(p) ? " thin" : "") + (d === tdi ? " td" : "") + (now ? " now" : "") + (past ? " past" : "") + off + '"' + sup + ">" +
           (function () {
             var ls = !thin(p) && lessonText(r.g, weekDate(d)), rm = room(r) ? " · " + esc(room(r).replace("Room ", "")) : "";
@@ -227,7 +231,7 @@
             if (ls) return '<div class="md-cl"><b>' + esc(title(r)) + '</b><span>' + esc(r.s) + "</span></div>" + '<i class="md-ls">' + esc(ls) + "</i>";   // a lesson: class and time on one line, the lesson below
             return (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + "<span>" + esc(r.s) + rm + "</span>";
           })() +
-          (now ? "<em>Now</em>" : "") + chips + "</div>";
+          (now ? "<em>Now</em>" : "") + (nres ? '<i class="md-rc" title="' + nres + ' picked for this lesson">' + (I.link || "") + nres + "</i>" : "") + chips + "</div>";
       });
     });
     return head(sd) + h + "</div>";
@@ -291,7 +295,7 @@
       else if (m) m.textContent = "That didn't save. Check you're signed in, then try again.";
     }, function () { if (m) m.textContent = "That didn't save. Check you're signed in, then try again."; });
   }
-  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; }
+  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; res = t && t.res || []; }
 
   // ---- Lesson of the week (2026-12-09): each class moves one lesson on in its year's scheme of work every school week ----
   function monday(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - (dt.getDay() + 6) % 7); }
@@ -315,23 +319,264 @@
     if (!L || L.unset) return "";
     return "L" + L.x.l + " " + L.x.n + (L.last ? " (end of unit)" : "");
   }
-  function lessonsView() {
-    var groups = [], m = monday(new Date());
-    if ((new Date().getDay() + 6) % 7 > 4) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
-    (rows || []).forEach(function (r) { if (/\//.test(r.g || "") && year(r.g) && groups.indexOf(r.g) < 0) groups.push(r.g); });
-    groups.sort(function (a, b) { return year(a) - year(b) || a.localeCompare(b); });
-    var h = '<div class="md-set md-less"><div class="md-hd"><div><h1>Lesson of the week</h1><p class="md-sub">Week of ' + m.getDate() + " " + MONTHS[m.getMonth()] + ". Each class moves on one lesson every school week (holiday weeks are skipped).</p></div>" +
-      '<button type="button" class="md-cancel" data-act="cancel" style="margin-left:auto">Done</button></div><div class="md-lgrid">';
-    groups.forEach(function (g) {
-      var list = sowFor(g), L = lessonFor(g, m), k = kind({ g: g });
-      h += '<div class="md-lrow ' + k + '"><b>' + esc(g) + "</b>";
-      if (!list.length) h += '<span class="md-lnone">No Year ' + year(g) + " lessons in your scheme of work yet</span>";
-      else h += '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="-1" title="Back one lesson">' + I.arrowleft + '<span class="sr">Back one lesson</span></button>' +
-        '<span class="md-lname">' + (L && !L.unset ? "<em>" + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) : "<em>Not set</em>Tap the arrow to pick this week's lesson") + "</span>" +
-        '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="1" title="On one lesson">' + I.arrowright + '<span class="sr">On one lesson</span></button>';
-      h += "</div>";
+  // ---- Resources (2026-12-10, Zack: every teacher can pick a lesson or materials for a class on a day and period,
+  // from the timetable or the scheme of work). tt.res {w, k, t, u}: w = "c|class|date|period" or "s|year|unit|lesson".
+  var slot = null, pickW = null, pto = "c", ptab = "lessons", ptop = "", pk3 = null, sowY = 0, sowEd = -1, sowPick = -1, opts = [], BANK = null, MINE = null;
+  var KICO = { lesson: "book", topic: "layers", exam: "file", game: "play", link: "link", page: "monitor" };
+  function isClass(r) { return !r.mt && !isSup(r) && /^(y\d+|misc)$/.test(kind(r)) && !/^duty$/i.test((r.g || "").trim()); }
+  function slotAttr(g, dt, p) { return ' role="button" tabindex="0" data-sg="' + esc(g) + '" data-sdt="' + dt + '" data-sp="' + esc(p) + '" title="Pick a lesson or materials for this class"'; }
+  function cKey(g, dt, p) { return "c|" + g + "|" + dt + "|" + p; }
+  function sKey(x) { return "s|" + x.y + "|" + x.u + "|" + x.l; }
+  function resAt(w) { return (res || []).filter(function (x) { return x.w === w; }); }
+  function sowAt(g, dt) { var L = lessonFor(g, fromIso(dt)); return L && !L.unset ? L : null; }
+  function resFor(g, dt, p) { var L = sowAt(g, dt); return resAt(cKey(g, dt, p)).concat(L ? resAt(sKey(L.x)) : []); }
+  function encode(l) { return btoa(unescape(encodeURIComponent(JSON.stringify({ t: l.t, top: l.top, s: l.s })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function mineList() { try { var v = JSON.parse(localStorage.getItem("mbz-teach-lessons") || "null"); return v && Array.isArray(v.list) ? v.list : []; } catch (e) { return []; } }
+  function lessonOf(u) {
+    if (/^built:/.test(u)) return (BANK && BANK.built || []).filter(function (l) { return l.sub === u.slice(6); })[0] || null;
+    if (/^mine:/.test(u)) return (MINE || mineList()).filter(function (l) { return l.id === u.slice(5); })[0] || null;
+    return null;
+  }
+  function href(u) { if (!/^(built|mine):/.test(u)) return u; var l = lessonOf(u); return l ? "/teach/lesson/#d=" + encode(l) : "/teach/"; }
+  function host(u) { var m = /^https:\/\/([^\/?#]+)/.exec(u); return m ? m[1].replace(/^www\./, "") : ""; }
+  function chip(x) {
+    return '<a class="md-rs" href="' + esc(href(x.u)) + '" target="_blank" rel="noopener"' + (/^(built|mine):/.test(x.u) ? ' data-lsn="' + esc(x.u) + '"' : "") + ">" +
+      (I[KICO[x.k]] || I.link || "") + "<span>" + esc(x.t) + "</span>" + (/^https:/.test(x.u) ? "<small>" + esc(host(x.u)) + "</small>" : "") + "</a>";
+  }
+  function openLesson(a) { a.href = href(a.dataset.lsn); }   // the lesson may have loaded since the page was drawn
+  function chipsFor(g, dt, p, add) {
+    var list = resFor(g, dt, p);
+    if (!list.length) return add ? '<span class="md-rsadd">' + (I.plus || "") + "Pick a lesson or materials</span>" : "";
+    return '<div class="md-rsl">' + list.slice(0, 3).map(chip).join("") + (list.length > 3 ? '<span class="md-rsmore">+' + (list.length - 3) + " more</span>" : "") + "</div>";
+  }
+  function loadBank() {
+    if (!owner()) return;
+    if (!BANK && C.tb) fetch(C.tb).then(function (r) { return r.json(); }).then(function (j) { BANK = j; if (slot || lessons) draw(); }).catch(function () {});
+    if (!MINE && window.MBZA) window.MBZA.call("GET", "/lessons").then(function (j) { if (j && Array.isArray(j.list)) { MINE = j.list; if (slot || lessons) draw(); } }, function () {});
+  }
+  function slotClick(el) { slot = { g: el.dataset.sg, dt: el.dataset.sdt, p: el.dataset.sp }; pto = "c"; msg = ""; draw(); window.scrollTo(0, 0); }
+  function resList(w, empty) {
+    var h = "";
+    (res || []).forEach(function (x, i) { if (x.w === w) h += '<div class="md-ri">' + chip(x) + '<button type="button" class="md-del" data-rdel="' + i + '">Remove</button></div>'; });
+    return h || '<p class="md-none">' + esc(empty) + "</p>";
+  }
+
+  function slotView() {
+    var dt = fromIso(slot.dt), d = (dt.getDay() + 6) % 7, r = (rows || []).filter(function (x) { return x.d === d && x.p === slot.p && x.g === slot.g; })[0] || {};
+    var L = sowAt(slot.g, slot.dt), here = cKey(slot.g, slot.dt, slot.p), y = year(slot.g);
+    var h = '<div class="md-set md-slot ' + kind({ g: slot.g }) + '"><div class="md-hd"><div><h1>' + esc(slot.g) + '</h1><p class="md-sub">' +
+      esc(DAYS[d] + " " + dt.getDate() + " " + MONTHS[dt.getMonth()] + ", " + label(slot.p) + (r.s ? ", " + r.s + " to " + r.e : "") + (room(r) ? " · " + room(r) : "")) + "</p></div>" +
+      '<button type="button" class="md-cancel" data-act="slotdone" style="margin-left:auto">Done</button></div>';
+    h += '<div class="md-sgrid"><div class="md-scol"><h2>For this lesson</h2>' + resList(here, "Nothing picked yet. Choose a lesson or materials on the right.");
+    if (L) h += '<h2 class="md-h2s">From your scheme of work</h2><p class="md-sowl"><em>' + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) + "</p>" +
+      resList(sKey(L.x), "Nothing picked for this lesson in the scheme of work yet.");
+    else h += '<p class="md-sub md-h2s">' + (sowFor(slot.g).length ? "Set where this class is up to, and the lesson from your scheme of work shows here." : y ? "Plan Year " + y + " lessons ahead in a scheme of work." : "") +
+      ' <button type="button" class="md-linkbtn" data-act="lessons">Open scheme of work</button></p>';
+    h += '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
+    h += picker({ w: here }, L ? { w: sKey(L.x), t: "Every Year " + L.x.y + " class on lesson " + L.x.l } : null, y);
+    return h + "</div></div>";
+  }
+
+  function picker(main, alt, y) {
+    opts = [];
+    pickW = alt && pto === "s" ? alt.w : main.w;
+    var have = resAt(pickW).map(function (x) { return x.u; });
+    var item = function (o) {
+      opts.push(o);
+      var on = have.indexOf(o.u) >= 0;
+      return '<button type="button" class="md-po' + (on ? " on" : "") + '" data-padd="' + (opts.length - 1) + '"' + (on ? " disabled" : "") + ">" + (I[on ? "checkcircle" : KICO[o.k]] || "") +
+        "<span>" + esc(o.t) + (o.sub ? "<small>" + esc(o.sub) + "</small>" : "") + "</span></button>";
+    };
+    var topRow = function () {
+      return '<div class="md-ptops">' + (C.gcse || []).map(function (t) { return '<button type="button" data-ptop="' + esc(t.c) + '" aria-pressed="' + (ptop === t.c) + '" title="' + esc(t.n) + '">' + esc(t.c) + " " + esc(t.n) + "</button>"; }).join("") + "</div>";
+    };
+    var h = '<div class="md-pick"><h2>' + esc(main.t || "Add a lesson or materials") + "</h2>";
+    if (alt) h += '<div class="md-tog md-pto" role="group" aria-label="Add to"><button type="button" data-pto="c" aria-pressed="' + (pto !== "s") + '">Just this lesson</button><button type="button" data-pto="s" aria-pressed="' + (pto === "s") + '">' + esc(alt.t) + "</button></div>";
+    h += '<div class="md-ptabs" role="group" aria-label="What to add">' + [["lessons", "Lessons", "book"], ["topics", "Topic pages", "layers"], ["tools", "Activities", "play"], ["link", "My own link", "link"]].map(function (t) {
+      return '<button type="button" data-ptab="' + t[0] + '" aria-pressed="' + (ptab === t[0]) + '">' + (I[t[2]] || "") + "<span>" + t[1] + "</span></button>";
+    }).join("") + '</div><div class="md-plist">';
+    if (ptab === "lessons") {
+      var mine = MINE || mineList();
+      h += "<h3>Ready-made lessons</h3>" + (C.ready || []).map(function (r) { return item({ k: "lesson", t: r[0], u: r[1], sub: "Exam questions" }); }).join("");
+      if (mine.length) h += "<h3>My lessons</h3>" + mine.map(function (l) { return item({ k: "lesson", t: l.t, u: "mine:" + l.id, sub: "Made by you" }); }).join("");
+      h += "<h3>A ready-made lesson for each GCSE topic</h3>" + topRow();
+      if (ptop) h += !BANK ? '<p class="md-none">Loading...</p>' : (BANK.built || []).filter(function (l) { return l.top === ptop; }).map(function (l) { return item({ k: "lesson", t: l.t, u: "built:" + l.sub, sub: l.s.length + " slides" }); }).join("");
+      else h += '<p class="md-none">Tap a topic above.</p>';
+      h += '<p class="md-sub"><a href="/teach/build/" target="_blank" rel="noopener">Build a new lesson</a>, then come back here to pick it.</p>';
+    } else if (ptab === "topics") {
+      var k3 = pk3 == null ? y >= 7 && y <= 9 : pk3;
+      h += '<div class="md-tog md-pk3" role="group" aria-label="Course"><button type="button" data-pk3="0" aria-pressed="' + !k3 + '">GCSE</button><button type="button" data-pk3="1" aria-pressed="' + k3 + '">KS3</button></div>';
+      if (k3) {
+        var fit = (C.ks3 || []).filter(function (t) { return !(y >= 7 && y <= 9) || !t[2].length || t[2].indexOf(y) >= 0; });
+        h += (y >= 7 && y <= 9 ? "<h3>For Year " + y + "</h3>" : "") + fit.map(function (t) { return item({ k: "topic", t: t[0], u: t[1], sub: "KS3" }); }).join("");
+      } else {
+        h += topRow();
+        (C.gcse || []).forEach(function (t) {
+          if (ptop && t.c !== ptop) return;
+          h += "<h3>" + esc(t.c + " " + t.n) + "</h3>" + t.s.map(function (s) { return item({ k: "topic", t: s[0] + " " + s[1], u: s[2], sub: "Topic page" }); }).join("");
+        });
+      }
+    } else if (ptab === "tools") {
+      h += "<h3>Exams, starters and games</h3>" + (C.tools || []).map(function (t) { return item({ k: t[2], t: t[0], u: t[1] }); }).join("");
+      h += "<h3>Code lessons</h3>" + (C.code || []).map(function (t) { return item({ k: "page", t: t[0], u: t[1] }); }).join("");
+    } else {
+      h += '<label class="md-lab">Name<input id="mf-lt" maxlength="100" placeholder="e.g. Lesson 3 slides"></label>' +
+        '<label class="md-lab">Link<input id="mf-lu" maxlength="600" placeholder="https://..."></label>' +
+        '<p class="md-sub">Your PowerPoint: in OneDrive or Google Drive press <b>Share</b>, then <b>Copy link</b>, and paste it here. Any website or page of this site works too.</p>' +
+        '<div class="md-btns"><button type="button" class="tc-btn" data-act="addlink">' + (I.plus || "") + "<span>Add link</span></button></div>";
+    }
+    return h + "</div></div>";
+  }
+
+  function addRes(x) {
+    var old = iso(new Date(Date.now() - 120 * 864e5));   // single lessons more than 4 months ago are let go
+    var keep = (res || []).filter(function (r) { var m = /^c\|.*\|(\d{4}-\d\d-\d\d)\|[^|]*$/.exec(r.w); return !m || m[1] >= old; });
+    if (keep.length >= 800) { var el = document.getElementById("md-msg"); if (el) el.textContent = "That's the most you can keep. Remove some first."; return; }
+    saveTT({ res: keep.concat([x]) }, "Added " + x.t + ".");
+  }
+
+  // ---- Scheme of work (2026-12-10): units and lessons for each year, made on the page; pick resources for each lesson ----
+  function sowYears() {
+    var ys = [];
+    (rows || []).forEach(function (r) { var y = /\//.test(r.g || "") ? year(r.g) : 0; if (y && ys.indexOf(y) < 0) ys.push(y); });
+    (sow || []).forEach(function (x) { if (ys.indexOf(x.y) < 0) ys.push(x.y); });
+    return ys.length ? ys.sort(function (a, b) { return a - b; }) : [7, 8, 9, 10, 11];
+  }
+  function classesOf(y) { var gs = []; (rows || []).forEach(function (r) { if (/\//.test(r.g || "") && year(r.g) === y && gs.indexOf(r.g) < 0) gs.push(r.g); }); return gs.sort(); }
+  function upcoming(y) {   // when each class reaches each lesson: {index in the year: [{g, dt, p}]}, from this week on
+    var out = {}, m0 = monday(new Date());
+    if ((new Date().getDay() + 6) % 7 > 4) m0 = new Date(m0.getFullYear(), m0.getMonth(), m0.getDate() + 7);
+    classesOf(y).forEach(function (g) {
+      var seen = {}, mine = (rows || []).filter(function (r) { return r.g === g; }).sort(function (a, b) { return a.d - b.d || mins(a.s) - mins(b.s); });
+      for (var w = 0; w < 30; w++) {
+        var m = new Date(m0.getFullYear(), m0.getMonth(), m0.getDate() + 7 * w), L = lessonFor(g, m);
+        if (!L || L.unset || seen[L.i]) continue;
+        var sl = mine.filter(function (r) { return !offOn(new Date(m.getFullYear(), m.getMonth(), m.getDate() + r.d)); })[0];
+        if (!sl) continue;
+        seen[L.i] = 1;
+        (out[L.i] = out[L.i] || []).push({ g: g, dt: iso(new Date(m.getFullYear(), m.getMonth(), m.getDate() + sl.d)), p: sl.p });
+      }
     });
-    return h + '</div><p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
+    return out;
+  }
+  function sowView() {
+    var ys = sowYears();
+    if (ys.indexOf(sowY) < 0) sowY = ys[0];
+    var list = [], units = [], up = upcoming(sowY);
+    (sow || []).forEach(function (x, gi) { if (x.y === sowY) list.push({ x: x, gi: gi, i: list.length }); });
+    list.forEach(function (o) { var u = units.filter(function (z) { return z.u === o.x.u; })[0]; if (!u) units.push(u = { u: o.x.u, un: o.x.un, ls: [] }); u.ls.push(o); });
+    var h = '<div class="md-set md-less md-sow"><div class="md-hd"><div><h1>Scheme of work</h1><p class="md-sub">Plan each year\'s lessons. What you pick for a lesson here shows for every class in that year when they reach it.</p></div>' +
+      '<button type="button" class="md-cancel" data-act="cancel" style="margin-left:auto">Done</button></div>';
+    h += '<div class="md-tog md-ytabs" role="group" aria-label="Year">' + ys.map(function (y) { return '<button type="button" class="y' + Math.min(y, 11) + '" data-sowy="' + y + '" aria-pressed="' + (y === sowY) + '">Year ' + y + "</button>"; }).join("") + "</div>";
+    h += '<div class="md-sgrid md-sowgrid"><div class="md-sowmain y' + Math.min(sowY, 11) + '">';
+    if (!units.length) h += '<p class="md-none">No Year ' + sowY + " lessons yet. Add your first unit below.</p>";
+    units.forEach(function (u, ui) {
+      h += '<div class="md-unit"><h2><span>Unit ' + esc(u.u) + "</span>" + esc(u.un) + "</h2>";
+      u.ls.forEach(function (o) {
+        if (sowEd === o.gi) {
+          h += '<div class="md-srow ed"><b class="md-sn">L' + esc(o.x.l) + '</b><input id="mf-sn" maxlength="100" value="' + esc(o.x.n) + '" aria-label="Lesson name">' +
+            '<button type="button" class="tc-btn" data-act="sowsave">' + (I.checkcircle || "") + '<span>Save</span></button><button type="button" class="md-del" data-act="sowdel">Delete</button><button type="button" class="md-cancel" data-act="sowedx">Cancel</button></div>';
+          return;
+        }
+        var rs = resAt(sKey(o.x)), cl = up[o.i] || [];
+        h += '<div class="md-srow' + (sowPick === o.gi ? " pk" : "") + '"><b class="md-sn">L' + esc(o.x.l) + '</b><div class="md-sbody"><span class="md-sname">' + esc(o.x.n) + "</span>" +
+          (rs.length ? '<div class="md-rsl">' + rs.map(chip).join("") + "</div>" : "") +
+          (cl.length ? '<div class="md-scl">' + cl.map(function (c) { var dt = fromIso(c.dt); return '<button type="button" class="md-scls ' + kind({ g: c.g }) + '"' + slotAttr(c.g, c.dt, c.p) + ">" + esc(c.g) + " <small>" + esc(DAYS[(dt.getDay() + 6) % 7].slice(0, 3) + " " + dt.getDate() + " " + MONTHS[dt.getMonth()].slice(0, 3)) + "</small></button>"; }).join("") + "</div>" : "") +
+          '</div><div class="md-sacts"><button type="button" class="md-add" data-sowpick="' + o.gi + '">' + (I.plus || "") + '<span>Pick</span></button><button type="button" class="md-arr" data-sowed="' + o.gi + '" title="Rename or delete">' + (I.pen || "") + '<span class="sr">Rename or delete</span></button></div></div>';
+      });
+      h += '<div class="md-sadd"><input id="mf-nl' + ui + '" maxlength="100" placeholder="New lesson name" aria-label="New lesson in unit ' + esc(u.u) + '"><button type="button" class="md-add" data-sowaddl="' + ui + '">' + (I.plus || "") + "<span>Add lesson</span></button></div></div>";
+    });
+    h += '<div class="md-sadd md-saddu"><input id="mf-nu" maxlength="80" placeholder="New unit name, e.g. Networks" aria-label="New unit name"><button type="button" class="md-add" data-act="sowaddu">' + (I.plus || "") + "<span>Add unit</span></button></div>";
+    h += '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
+    var pk = sow[sowPick];
+    if (pk && pk.y === sowY) {
+      h += '<div class="md-sowside"><div class="md-hd"><h2>' + esc("Lesson " + pk.l + ": " + pk.n) + '</h2><button type="button" class="md-cancel" data-act="sowpickx" style="margin-left:auto">Close</button></div>' +
+        resList(sKey(pk), "Nothing picked yet.") + picker({ w: sKey(pk), t: "Add a lesson or materials" }, null, sowY) + "</div>";
+    } else {
+      var m = monday(new Date()), gs = classesOf(sowY);
+      if ((new Date().getDay() + 6) % 7 > 4) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
+      h += '<div class="md-sowside"><h2>Where each class is up to</h2><p class="md-sub">This week. Each class moves on one lesson every school week (holiday weeks are skipped).</p><div class="md-lgrid">';
+      if (!gs.length) h += '<p class="md-none">No Year ' + sowY + " classes on your timetable.</p>";
+      gs.forEach(function (g) {
+        var L = lessonFor(g, m);
+        h += '<div class="md-lrow ' + kind({ g: g }) + '"><b>' + esc(g) + "</b>";
+        if (!list.length) h += '<span class="md-lnone">Add lessons first</span>';
+        else h += '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="-1" title="Back one lesson">' + I.arrowleft + '<span class="sr">Back one lesson</span></button>' +
+          '<span class="md-lname">' + (L && !L.unset ? "<em>" + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) : "<em>Not set</em>Tap the arrow to pick this week's lesson") + "</span>" +
+          '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="1" title="On one lesson">' + I.arrowright + '<span class="sr">On one lesson</span></button>';
+        h += "</div>";
+      });
+      h += "</div></div>";
+    }
+    return h + "</div></div>";
+  }
+  function shiftPlan(k, by) {   // a lesson went in or out at place k of this year's list: classes past it keep their lesson
+    var m = monday(new Date());
+    return (plan || []).map(function (x) {
+      var L = year(x.g) === sowY && lessonFor(x.g, m), at = L && !L.unset ? L.i : -1;
+      return at >= k + (by < 0 ? 1 : 0) ? { g: x.g, i: Math.max(0, x.i + by), wk: x.wk } : x;
+    });
+  }
+  function resClick(b) {
+    var a = b.dataset.act, v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+    var say = function (t) { var el = document.getElementById("md-msg"); if (el) el.textContent = t; };
+    if (a === "slotdone") { slot = null; pickW = null; msg = ""; draw(); return true; }
+    if (b.dataset.pto) { pto = b.dataset.pto; draw(); return true; }
+    if (b.dataset.ptab) { ptab = b.dataset.ptab; draw(); return true; }
+    if (b.dataset.ptop != null) { ptop = ptop === b.dataset.ptop ? "" : b.dataset.ptop; draw(); return true; }
+    if (b.dataset.pk3) { pk3 = b.dataset.pk3 === "1"; draw(); return true; }
+    if (b.dataset.padd) { var o = opts[+b.dataset.padd]; if (o && pickW) addRes({ w: pickW, k: o.k, t: o.t, u: o.u }); return true; }
+    if (a === "addlink") {
+      var t = v("mf-lt"), u = v("mf-lu"), site = /^https?:\/\/(?:www\.)?madebyzack\.co\.uk(\/[^\s]*)?$/i.exec(u);
+      if (site) u = site[1] || "/";
+      else if (/^www\./i.test(u)) u = "https://" + u;
+      else if (/^http:\/\//i.test(u)) u = "https://" + u.slice(7);
+      if (!/^(https:\/\/[^\s<>"]+\.[^\s<>"]+|\/(?!\/)[^\s<>"]*)$/.test(u) || u.length > 600) { say("That link doesn't look right. Copy it from the Share button or the address bar."); return true; }
+      if (document.activeElement) document.activeElement.blur();
+      addRes({ w: pickW, k: "link", t: t || host(u) || "Link", u: u });
+      return true;
+    }
+    if (b.dataset.rdel) { var ri = +b.dataset.rdel; saveTT({ res: (res || []).filter(function (x, j) { return j !== ri; }) }, "Removed."); return true; }
+    if (b.dataset.sowy) { sowY = +b.dataset.sowy; sowEd = -1; sowPick = -1; draw(); return true; }
+    if (b.dataset.sowpick) { sowPick = +b.dataset.sowpick === sowPick ? -1 : +b.dataset.sowpick; sowEd = -1; draw(); return true; }
+    if (a === "sowpickx") { sowPick = -1; draw(); return true; }
+    if (b.dataset.sowed) { sowEd = +b.dataset.sowed; sowPick = -1; draw(); var f = document.getElementById("mf-sn"); if (f) f.focus(); return true; }
+    if (a === "sowedx") { sowEd = -1; draw(); return true; }
+    var yi = function (gi) { var n = 0; for (var i = 0; i < gi; i++) if (sow[i].y === sowY) n++; return n; };
+    if (a === "sowsave") {
+      var nn = v("mf-sn"); if (!nn) { say("Give the lesson a name."); return true; }
+      var s2 = sow.slice(); s2[sowEd] = Object.assign({}, s2[sowEd], { n: nn });
+      if (document.activeElement) document.activeElement.blur();
+      saveTT({ sow: s2 }, "Saved.", function () { sowEd = -1; });
+      return true;
+    }
+    if (a === "sowdel") {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return true; }
+      var gone = sow[sowEd], k0 = yi(sowEd);
+      saveTT({ sow: sow.filter(function (x, i) { return i !== sowEd; }), plan: shiftPlan(k0, -1), res: (res || []).filter(function (x) { return x.w !== sKey(gone); }) }, "Deleted.", function () { sowEd = -1; });
+      return true;
+    }
+    if (b.dataset.sowaddl != null) {
+      var ui = +b.dataset.sowaddl, nm = v("mf-nl" + ui), us = [];
+      (sow || []).forEach(function (x) { if (x.y === sowY && us.indexOf(x.u) < 0) us.push(x.u); });
+      var uu = us[ui], last = -1, top = 0, un = "";
+      if (!nm) { say("Type the new lesson's name first."); return true; }
+      (sow || []).forEach(function (x, i) { if (x.y === sowY && x.u === uu) { last = i; un = x.un; top = Math.max(top, parseInt(x.l, 10) || 0); } });
+      var s3 = sow.slice(); s3.splice(last + 1, 0, { y: sowY, u: uu, un: un, l: String(top + 1), n: nm });
+      if (document.activeElement) document.activeElement.blur();
+      saveTT({ sow: s3, plan: shiftPlan(yi(last) + 1, 1) }, "Added " + nm + ".");
+      return true;
+    }
+    if (a === "sowaddu") {
+      var nu = v("mf-nu"), mx = 0, end = -1;
+      if (!nu) { say("Type the new unit's name first."); return true; }
+      (sow || []).forEach(function (x, i) { if (x.y === sowY) { mx = Math.max(mx, parseInt(x.u, 10) || 0); end = i; } });
+      var s4 = sow.slice(); s4.splice(end < 0 ? s4.length : end + 1, 0, { y: sowY, u: String(mx + 1), un: nu, l: "1", n: "Lesson 1" });
+      if (document.activeElement) document.activeElement.blur();
+      saveTT({ sow: s4 }, "Added " + nu + ". Rename Lesson 1 with the pen button.");
+      return true;
+    }
+    return false;
   }
 
   // ---- Edit my timetable on the page (Zack, 2026-12-09): class buttons paint slots, tap a slot to edit it, Times panel ----
@@ -533,15 +778,15 @@
     box.style.height = Math.max(least, window.innerHeight - top - 14) + "px";
   }
   function draw() {
-    if (!owner()) { document.documentElement.classList.remove("is-owner"); root.innerHTML = ""; return; }
-    document.documentElement.classList.add("is-owner");
+    if (!owner()) { root.innerHTML = ""; return; }
     if (MINI) { root.innerHTML = rows && rows.length ? mini() : '<a class="md-mset-up" href="/my-day/">' + (I.calendar || "") + "<span>Set up my timetable</span></a>"; return; }
     var focus = document.activeElement && document.activeElement.id === "md-paste";
-    if (lessons) { root.innerHTML = lessonsView(); return; }
+    if (slot || lessons) { if (!/^mf-/.test((document.activeElement || {}).id || "")) root.innerHTML = slot ? slotView() : sowView(); return; }
     if (cover) { if (!/^mf-/.test((document.activeElement || {}).id || "")) root.innerHTML = coverView(); return; }
     if (meeting) { if (!root.contains(document.activeElement) || document.activeElement === document.body || !/^mf-/.test(document.activeElement.id)) root.innerHTML = meetingsView(); return; }
     if (editing) { if (!focus) root.innerHTML = editor(); return; }
-    if ((!rows || !rows.length) && !ed) edStart();
+    if (rows === null) { root.innerHTML = "<p>Loading your timetable...</p>"; return; }   // wait for the account before offering a blank timetable
+    if (!rows.length && !ed) edStart();
     if (ed) { if (!/^mf-/.test((document.activeElement || {}).id || "")) { root.innerHTML = editView(); fit(); } return; }
     if (view === "month" && /^mf-/.test((document.activeElement || {}).id || "")) return;
     root.innerHTML = view === "week" ? week() : view === "month" ? month() : today();
@@ -556,10 +801,17 @@
     Object.keys(keep).forEach(function (id) { var el = document.getElementById(id); if (el) el.value = keep[id]; });
   }
   function coverClick(el) { cover = { dt: el.dataset.dt, p: el.dataset.cover }; msg = ""; draw(); var f = document.getElementById("mf-g"); if (f) f.focus(); }
-  root.addEventListener("keydown", function (ev) { var el = ev.target.closest && ev.target.closest("[data-cover]"); if (el && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); coverClick(el); } });
+  root.addEventListener("keydown", function (ev) {
+    var el = ev.target.closest && ev.target.closest("[data-cover], [data-sg]");
+    if (el && el === ev.target && el.tagName !== "BUTTON" && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); el.dataset.sg != null ? slotClick(el) : coverClick(el); }
+  });
   root.addEventListener("click", function (ev) {
+    var lk = ev.target.closest("a");
+    if (lk) { if (lk.dataset.lsn) openLesson(lk); return; }   // a resource: open it, don't open the class
     var cv = ev.target.closest("[data-cover]");
     if (cv) { coverClick(cv); return; }
+    var so = ev.target.closest("[data-sg]");
+    if (so) { slotClick(so); return; }
     var b = ev.target.closest("button");
     if (!b) return;
     if (b.dataset.v) { view = b.dataset.v; save(VIEW, view); if (view === "today") { pick = null; wk = 0; } msel = null; draw(); return; }
@@ -608,10 +860,11 @@
     }
     var act = b.dataset.act;
     if (ed && edClick(b)) return;
+    if ((slot || lessons) && resClick(b)) return;
     if (act === "edit") { edStart(); msg = ""; draw(); return; }
-    if (act === "cancel") { editing = false; if (!rows || !rows.length) ed = null; meeting = false; cover = null; lessons = false; if (document.activeElement) document.activeElement.blur(); draw(); return; }
+    if (act === "cancel") { editing = false; if (!rows || !rows.length) ed = null; meeting = false; cover = null; lessons = false; slot = null; pickW = null; sowPick = -1; sowEd = -1; if (document.activeElement) document.activeElement.blur(); draw(); return; }
     if (act === "meet") { meeting = true; msg = ""; draw(); return; }
-    if (act === "lessons") { lessons = true; msg = ""; draw(); return; }
+    if (act === "lessons") { lessons = true; slot = null; pickW = null; msg = ""; draw(); return; }
     if (b.dataset.les) {
       var g = b.dataset.les, list = sowFor(g), m = monday(new Date());
       if ((new Date().getDay() + 6) % 7 > 4) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
@@ -681,14 +934,14 @@
   if (cached && Array.isArray(cached.rows)) take(cached);
   draw();
   window.addEventListener("resize", fit);
-  setInterval(function () { if (!editing && !ed && !meeting && !cover && !lessons && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
+  setInterval(function () { if (!editing && !ed && !meeting && !cover && !lessons && !slot && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
   function sync() {
-    if (!owner() || !window.MBZA) return;
+    if (!owner() || !window.MBZA) { if (rows === null) { rows = []; draw(); } return; }
     window.MBZA.call("GET", "/timetable").then(function (j) {
       if (j && j._status === 200) { var t = j.timetable; take(t); save(KEY, t); draw(); }
-      else draw();
-    }, function () { draw(); });
+      else { if (rows === null) rows = []; draw(); }
+    }, function () { if (rows === null) rows = []; draw(); });
   }
-  function start() { if (!pending()) sync(); }
+  function start() { if (!pending()) sync(); loadBank(); }
   if (window.MBZA) start(); else window.addEventListener("load", start);
 })();

@@ -2531,12 +2531,11 @@ html[data-motion="reduce"] .sorter.deck > ul > li.cur,html[data-motion="reduce"]
 .real.b-life{background:color-mix(in srgb,var(--bc) 8%,transparent);border-left-color:var(--bc)}
 .real.b-life .rlab{color:var(--bc)}.real.b-life > .ib{color:var(--bc)}
 
-/* ===== My timetable (/my-day/), Zack only (html.is-owner), 2026-12-09. Today = day list (mockup B), Week = week board (mockup C).
+/* ===== My timetable (/my-day/), every teacher (html.is-teacher; Zack only until 2026-12-10), 2026-12-09. Today = day list (mockup B), Week = week board (mockup C).
    Both fill the screen below the header (myday.js fit()), so there is no scroll bar. ===== */
 .tc-door.tc-own,.md-in{display:none}
-.is-teacher:not(.is-owner) .md-out{display:block}
-.is-owner .tc-door.tc-own{display:flex}.is-owner body:has(.mdmain) .foot,.is-owner body:has(.mdmain)>footer{display:none}
-.is-owner main.mdmain{padding-top:18px;padding-bottom:0}.is-owner .md-in{display:block}.is-owner .md-out{display:none}
+.is-teacher .tc-door.tc-own{display:flex}.is-teacher body:has(.mdmain) .foot,.is-teacher body:has(.mdmain)>footer{display:none}
+.is-teacher main.mdmain{padding-top:18px;padding-bottom:0}.is-teacher .md-in{display:block}.is-teacher .md-out{display:none}
 .md-in .y7{--c:#fde0dd;--d:#b3261e}.md-in .y8{--c:#ffe8c7;--d:#9a5b00}.md-in .y9{--c:#d9f2e1;--d:#1f7a4d}.md-in .y10{--c:#dcebff;--d:#2f62a8}.md-in .y11{--c:#ebe1ff;--d:#6a3fb0}
 .md-in .sup{--c:#d5f3f3;--d:#0b7480}.md-in .free{--c:#e9e7ee;--d:#5d5470}.md-in .misc{--c:#f1ebe3;--d:#6b5a45}.md-in .meet{--c:#fde4f1;--d:#a2306e}.md-in .brk{--c:transparent;--d:var(--muted)}
 :root[data-mode="dark"] .md-in .y7{--c:#4a2523;--d:#ff9b92} :root[data-mode="dark"] .md-in .y8{--c:#4a3818;--d:#f6c46a} :root[data-mode="dark"] .md-in .y9{--c:#1f4030;--d:#7fe0a8} :root[data-mode="dark"] .md-in .y10{--c:#22385a;--d:#9cc4ff} :root[data-mode="dark"] .md-in .y11{--c:#3a3058;--d:#cdb6ff} :root[data-mode="dark"] .md-in .sup{--c:#163e42;--d:#6fdbe3} :root[data-mode="dark"] .md-in .free{--c:#2c2836;--d:#b8b0c8} :root[data-mode="dark"] .md-in .misc{--c:#3a3229;--d:#d9c4a6} :root[data-mode="dark"] .md-in .meet{--c:#47233a;--d:#f59cc8}
@@ -3176,3 +3175,52 @@ main.k3wide{max-width:1120px}
   .k3-step:has(> .k3-pics:not(.many)){display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);align-items:start;gap:22px}
   .k3-step:has(> .k3-pics:not(.many)) .k3-do{font-size:1.3rem}
 }
+/* ===== Lessons and materials on the timetable (2026-12-10, every teacher): tap a class to pick a lesson or materials
+   for that day and period; Scheme of work view plans each year. assets/myday.js (slotView, picker, sowView). ===== */
+.md-in [data-sg]{cursor:pointer}.md-in .md-it[data-sg]:hover,.md-in .md-c[data-sg]:hover{box-shadow:0 0 0 2px var(--d)}
+.md-rsl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;min-width:0}
+.md-rs{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:.88rem;line-height:1.2}
+.md-rs:hover{border-color:var(--d,var(--accent));color:var(--d,var(--accent))}
+.md-rs svg{width:16px;height:16px;flex:none;color:var(--d,var(--accent))}.md-rs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.md-rs small{color:var(--muted);font-weight:500;white-space:nowrap}
+.md-it.now .md-rs{background:var(--surface)}
+.md-g .md-rsadd{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;color:var(--muted);font-size:.85rem;font-weight:600}
+.md-g .md-rsadd svg{width:14px;height:14px}.md-it:not(:hover):not(:focus) .md-rsadd{opacity:.65}
+.md-rsmore{align-self:center;color:var(--muted);font-size:.85rem;font-weight:600}
+.md-g .md-rsl span,.md-g .md-rsmore{margin-left:0}
+.md-rc{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:.75rem;font-weight:700;color:var(--d);position:absolute;bottom:4px;right:8px}
+.md-rc svg{width:12px;height:12px}
+.md-slot,.md-sow{max-width:none}
+.md-sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+.md-scol h2,.md-pick h2,.md-sowside h2{margin:0 0 10px;font-size:1.25rem}.md-h2s{margin-top:22px!important}
+.md-slot .md-hd h1{color:var(--d)}
+.md-sowl{margin:0 0 10px;font-weight:700}.md-sowl em{display:block;font-style:normal;color:var(--muted);font-weight:600;font-size:.9rem}
+.md-ri{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.md-ri .md-rs{font-size:1rem;padding:8px 14px}
+.md-pick,.md-sowside{background:var(--surface);border-radius:24px;padding:18px 20px;box-shadow:var(--tc-shadow)}
+.md-pto{margin:0 0 12px;flex-wrap:wrap}.md-pto button,.md-pk3 button,.md-ytabs button{font:inherit;font-weight:600;border:0;background:none;color:var(--fg);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.md-pto button[aria-pressed=true],.md-pk3 button[aria-pressed=true]{background:var(--surface);box-shadow:0 2px 6px rgba(60,40,100,.15);color:var(--accent)}
+.md-ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}
+.md-ptabs button{display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-weight:600;font-size:.9rem;padding:10px 6px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.md-ptabs button svg{width:22px;height:22px}.md-ptabs button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.md-plist h3{margin:14px 0 8px;font-size:1rem;color:var(--muted)}.md-plist h3:first-child{margin-top:4px}
+.md-plist{display:block}.md-plist .md-pk3{margin:0 0 8px}
+.md-po{display:inline-flex;align-items:center;gap:8px;text-align:left;font:inherit;font-weight:600;font-size:.95rem;margin:0 6px 6px 0;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;max-width:100%}
+.md-po svg{width:18px;height:18px;flex:none;color:var(--accent)}.md-po small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.md-po:hover{border-color:var(--accent)}.md-po.on{background:var(--accent-soft);border-color:var(--accent);cursor:default}
+.md-ptops{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.md-ptops button{font:inherit;font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.md-ptops button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.md-ytabs{margin:0 0 14px;flex-wrap:wrap}.md-ytabs button[aria-pressed=true]{background:var(--c);color:var(--d);box-shadow:0 2px 6px rgba(60,40,100,.15)}
+.md-sowgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.md-unit{margin:0 0 18px}.md-unit h2{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:1.25rem}.md-unit h2 span{color:var(--d);font-size:.95rem}
+.md-srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--surface);border-left:10px solid var(--c);border-radius:16px;padding:8px 12px;margin:0 0 6px;box-shadow:0 3px 10px rgba(60,40,100,.06)}
+.md-srow.pk{box-shadow:0 0 0 3px var(--d)}.md-sn{color:var(--d);font-size:1.05rem}.md-sname{font-weight:700;font-size:1.05rem}
+.md-srow.ed{grid-template-columns:52px minmax(0,1fr) auto auto auto}.md-srow.ed input,.md-sadd input{font:inherit;padding:9px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
+.md-scl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.md-scls{font:inherit;font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:999px;border:0;background:var(--c);color:var(--d);cursor:pointer}.md-scls small{font-weight:500}
+.md-sacts{display:flex;gap:6px;align-items:center}.md-sacts .md-add{min-height:40px;padding:6px 14px}
+.md-sadd{display:flex;gap:8px;margin:6px 0 0 62px}.md-sadd input{flex:1}.md-saddu{margin:18px 0 0}
+.md-sowside .md-lgrid{grid-template-columns:1fr}.md-sowside .md-hd{margin-bottom:8px}.md-sowside .md-pick{box-shadow:none;padding:12px 0 0}
+@media (max-width:1000px){.md-sgrid,.md-sowgrid{grid-template-columns:1fr}.md-ptabs{grid-template-columns:repeat(2,1fr)}.md-sadd{margin-left:0}}
+@media (max-width:1150px){.md-g .md-rsl{flex-wrap:nowrap;overflow:hidden}}

@@ -105,7 +105,7 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   const pl = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil9" }), nonce: "n1" });
   l = await call("GET", "/lessons", null, pl.token); assert.equal(l.status, 403);
 }
-// Owner's private timetable (/my-day/): only the first teacher email
+// Private timetable (/my-day/): every teacher has their own (2026-12-10), pupils and parents can't
 {
   const ow = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach1", email: "zack@school.org", email_verified: true }) });
   assert.equal(ow.user.owner, true);
@@ -124,7 +124,12 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   assert.equal(x.timetable.sow[0].y, 9); assert.equal(x.timetable.plan[0].i, 3); assert.equal(x.timetable.days.length, 1);
   const ot = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach2", email: "other@school.org", email_verified: true }) });
   assert.equal(ot.user.owner, undefined);
-  x = await call("GET", "/timetable", null, ot.token); assert.equal(x.status, 403);
+  x = await call("GET", "/timetable", null, ot.token); assert.equal(x.timetable, null);   // their own, empty, not Zack's
+  x = await call("POST", "/timetable", { res: [{ w: "c|9a/Cp3|2026-12-14|3", k: "lesson", t: "Binary <b>", u: "built:1.2.4" }, { w: "s|9|3|1", k: "link", t: "My slides", u: "https://onedrive.live.com/x?a=1" }, { w: "c|9a/Cp3|2026-12-14|3", k: "topic", t: "CPU", u: "/gcse/x/1.1.1/" }] }, ot.token);
+  assert.equal(x.saved, true); assert.equal(x.timetable.res.length, 3); assert.equal(x.timetable.res[0].t, "Binary b");
+  for (const bad of [{ w: "x|1", u: "/a/" }, { w: "s|9|3|1", u: "javascript:alert(1)" }, { w: "s|9|3|1", u: "//evil.com" }, { w: "s|9|3|1", u: "http://x.com" }])
+    { x = await call("POST", "/timetable", { res: [bad] }, ot.token); assert.equal(x.status, 400); }
+  x = await call("GET", "/timetable", null, ow.token); assert.equal(x.timetable.res.length, 0); assert.equal(x.timetable.rows.length, 2);
   const pu = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil8" }), nonce: "n1" });
   x = await call("GET", "/timetable", null, pu.token); assert.equal(x.status, 403);
   assert.equal(ow.user.admin, true); assert.equal(ot.user.admin, undefined);
@@ -135,7 +140,7 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   x = await call("GET", "/timetable", null, hd.token); assert.equal(x.timetable, null);
   const z2 = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "teach1", email: "zack@school.org", email_verified: true }) });
   assert.equal(z2.user.admin, undefined);
-  x = await call("GET", "/timetable", null, z2.token); assert.equal(x.status, 403);
+  x = await call("GET", "/timetable", null, z2.token); assert.equal(x.timetable.rows.length, 2);   // not admin any more, still a teacher
   delete process.env.ADMIN_EMAILS;
   // Parents: role only, no features yet; a teacher stays a teacher
   const pa = await call("POST", "/login", { provider: "google", parent: true, nonce: "n1", id_token: google({ sub: "mum1" }) });
