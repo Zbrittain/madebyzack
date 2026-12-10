@@ -51,7 +51,8 @@
        "show": "print(\"Sam\")\nprint(\"I like football\")\n"
       }
      ],
-     "py": "# Type your code here\n"
+     "py": "# Type your code here\n",
+     "tier": "Starter"
     },
     {
      "slug": "variables",
@@ -99,7 +100,8 @@
       }
      ],
      "py": "",
-     "vars": true
+     "vars": true,
+     "tier": "Starter"
     },
     {
      "slug": "ask-a-question",
@@ -134,7 +136,8 @@
        "hint": "The green box shows up in Output when the program asks."
       }
      ],
-     "py": ""
+     "py": "",
+     "tier": "Starter"
     },
     {
      "slug": "numbers",
@@ -177,7 +180,8 @@
        "show": "age = int(input(\"How old are you? \"))\nprint(\"Next year you will be\", age + 1)\nprint(\"Double your age is\", age * 2)\n"
       }
      ],
-     "py": ""
+     "py": "",
+     "tier": "Starter"
     },
     {
      "slug": "if",
@@ -218,7 +222,8 @@
        "hint": "10 is not more than 12, so the print line is skipped."
       }
      ],
-     "py": "age = int(input(\"How old are you? \"))\n"
+     "py": "age = int(input(\"How old are you? \"))\n",
+     "tier": "Core"
     },
     {
      "slug": "else",
@@ -256,7 +261,8 @@
        }
       }
      ],
-     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\n"
+     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\n",
+     "tier": "Core"
     },
     {
      "slug": "elif",
@@ -288,7 +294,8 @@
        }
       }
      ],
-     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n"
+     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n",
+     "tier": "Core"
     },
     {
      "slug": "for-loops",
@@ -326,7 +333,8 @@
        "show": "for i in range(10):\n    print(\"Hi\")\n"
       }
      ],
-     "py": ""
+     "py": "",
+     "tier": "Core"
     },
     {
      "slug": "counting",
@@ -363,7 +371,8 @@
       }
      ],
      "py": "",
-     "vars": true
+     "vars": true,
+     "tier": "Core"
     },
     {
      "slug": "while-loops",
@@ -403,7 +412,8 @@
        }
       }
      ],
-     "py": "password = \"\"\n"
+     "py": "password = \"\"\n",
+     "tier": "Core"
     },
     {
      "slug": "lists",
@@ -443,7 +453,8 @@
       }
      ],
      "py": "",
-     "vars": true
+     "vars": true,
+     "tier": "Challenge"
     },
     {
      "slug": "random",
@@ -474,7 +485,8 @@
        }
       }
      ],
-     "py": ""
+     "py": "",
+     "tier": "Challenge"
     },
     {
      "slug": "functions",
@@ -512,6 +524,379 @@
         "out": "(Hi[\\s\\S]*){3}"
        },
        "show": "def hello(name):\n    print(\"Hi\", name)\n\nhello(\"Sam\")\nhello(\"Ali\")\nhello(\"Jo\")\n"
+      }
+     ],
+     "py": "",
+     "tier": "Challenge"
+    },
+    {
+     "slug": "read-file",
+     "title": "Read a file",
+     "short": "Open a text file and show it",
+     "chip": "open(\"names.txt\")",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [
+      "names.txt"
+     ],
+     "intro": "Programs can keep data in <b>text files</b>, so it is still there next time. To use a file you <b>open</b> it, <b>read</b> it, then <b>close</b> it.",
+     "steps": [
+      {
+       "t": "Press the <b>Files</b> tab next to Output. Look at <b>names.txt</b>. It has one name on each line.",
+       "hint": "The Files tab is at the top of the box under the code, next to Output."
+      },
+      {
+       "t": "Type this line. It opens the file so Python can read it. <b>\"r\"</b> means read.",
+       "code": "file = open(\"names.txt\", \"r\")",
+       "check": {
+        "code": "\\w+\\s*=\\s*open\\s*\\(\\s*[\"\\']names\\.txt[\"\\']\\s*,\\s*[\"\\']r[\"\\']\\s*\\)"
+       },
+       "hint": "Copy it exactly. The file name goes inside speech marks, then a comma, then \"r\".",
+       "show": "file = open(\"names.txt\", \"r\")\n"
+      },
+      {
+       "t": "Add these two lines underneath. <b>read()</b> gets everything in the file. <b>close()</b> shuts it.",
+       "code": "print(file.read())\nfile.close()",
+       "check": {
+        "code": "\\.read\\s*\\(\\s*\\)[\\s\\S]*\\.close\\s*\\(\\s*\\)"
+       },
+       "hint": "Use the same name as line 1 (file), then a full stop.",
+       "show": "file = open(\"names.txt\", \"r\")\nprint(file.read())\nfile.close()\n"
+      },
+      {
+       "t": "Press <b>Run</b>. You should see all 10 names.",
+       "check": {
+        "out": "Amira[\\s\\S]*Jay"
+       },
+       "hint": "If it says it can't find the file, check the spelling of names.txt."
+      },
+      {
+       "t": "In the <b>Files</b> tab, add your own name at the bottom of names.txt. Press <b>Run</b> again.",
+       "check": {
+        "out": "Jay\\s*\\n\\s*\\S"
+       },
+       "hint": "Click at the end of Jay in the Files tab, press Enter, type your name. Then press Run."
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "read-lines",
+     "title": "Read line by line",
+     "short": "Use a for loop on a file",
+     "chip": "for line in file:",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [
+      "names.txt"
+     ],
+     "intro": "A <b>for</b> loop can go through a file one line at a time. Each line ends with a hidden <b>new line</b> mark, so we take it off with <b>strip()</b>.",
+     "steps": [
+      {
+       "t": "Type this to open the file.",
+       "code": "file = open(\"names.txt\", \"r\")",
+       "check": {
+        "code": "open\\s*\\(\\s*[\"\\']names\\.txt"
+       },
+       "show": "file = open(\"names.txt\", \"r\")\n"
+      },
+      {
+       "t": "Add a loop that says hello to each name.",
+       "code": "for line in file:\n    print(\"Hello\", line.strip())",
+       "check": {
+        "code": "for\\s+\\w+\\s+in\\s+\\w+\\s*:\\s*\\n[ \\t]+print[\\s\\S]*strip\\s*\\(\\s*\\)"
+       },
+       "hint": "Remember the colon : at the end of the for line, and move the print line in.",
+       "show": "file = open(\"names.txt\", \"r\")\nfor line in file:\n    print(\"Hello\", line.strip())\n"
+      },
+      {
+       "t": "Add <b>file.close()</b> at the end, right at the left edge (not moved in). Press <b>Run</b>.",
+       "check": {
+        "code": "\\n\\w+\\.close\\s*\\(\\s*\\)",
+        "out": "Hello Amira[\\s\\S]*Hello Jay"
+       },
+       "hint": "close() is not part of the loop, so it starts at the left edge.",
+       "show": "file = open(\"names.txt\", \"r\")\nfor line in file:\n    print(\"Hello\", line.strip())\nfile.close()\n"
+      },
+      {
+       "t": "Now count the names. Make <b>count = 0</b> before the loop, add 1 inside the loop, and print the count at the end.",
+       "check": {
+        "code": "count\\s*=\\s*0[\\s\\S]*count\\s*=\\s*count\\s*\\+\\s*1|count\\s*\\+=\\s*1",
+        "out": "\\b10\\b"
+       },
+       "hint": "Inside the loop add: count = count + 1. After the loop: print(\"There are\", count, \"names\")",
+       "show": "count = 0\nfile = open(\"names.txt\", \"r\")\nfor line in file:\n    print(\"Hello\", line.strip())\n    count = count + 1\nfile.close()\nprint(\"There are\", count, \"names\")\n"
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "write-file",
+     "title": "Write a file",
+     "short": "Save words into a new file",
+     "chip": "open(\"diary.txt\", \"w\")",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [],
+     "intro": "<b>\"w\"</b> means write. It makes a new file, or <b>wipes</b> the file if it is already there. <b>write()</b> puts words in it.",
+     "steps": [
+      {
+       "t": "Type this to make a new file called diary.txt.",
+       "code": "file = open(\"diary.txt\", \"w\")",
+       "check": {
+        "code": "open\\s*\\(\\s*[\"\\']diary\\.txt[\"\\']\\s*,\\s*[\"\\']w[\"\\']"
+       },
+       "show": "file = open(\"diary.txt\", \"w\")\n"
+      },
+      {
+       "t": "Write one line into it. <b>\\n</b> means start a new line.",
+       "code": "file.write(\"Today I learned Python.\\n\")",
+       "check": {
+        "code": "\\.write\\s*\\("
+       },
+       "hint": "The \\n goes inside the speech marks, at the end.",
+       "show": "file = open(\"diary.txt\", \"w\")\nfile.write(\"Today I learned Python.\\n\")\n"
+      },
+      {
+       "t": "Add <b>file.close()</b>. Press <b>Run</b>, then look in the <b>Files</b> tab.",
+       "check": {
+        "file": {
+         "diary.txt": "\\S"
+        }
+       },
+       "hint": "If you don't close the file, it may not save properly.",
+       "show": "file = open(\"diary.txt\", \"w\")\nfile.write(\"Today I learned Python.\\n\")\nfile.close()\n"
+      },
+      {
+       "t": "Add a second <b>write</b> line before close(). Press <b>Run</b>. Now the file has 2 lines.",
+       "check": {
+        "file": {
+         "diary.txt": ".+\\n.+"
+        }
+       },
+       "hint": "Each line needs its own \\n at the end, or they join together.",
+       "show": "file = open(\"diary.txt\", \"w\")\nfile.write(\"Today I learned Python.\\n\")\nfile.write(\"Tomorrow I will learn more.\\n\")\nfile.close()\n"
+      },
+      {
+       "t": "Press <b>Run</b> again and look at the file. Still 2 lines, not 4. Why? Because <b>\"w\"</b> wipes the file first.",
+       "hint": "Next lesson: how to add to a file without wiping it."
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "append",
+     "title": "Add to a file",
+     "short": "Append without wiping",
+     "chip": "open(\"names.txt\", \"a\")",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [
+      "names.txt"
+     ],
+     "intro": "<b>\"a\"</b> means append: add to the end of the file and keep what is already there.",
+     "steps": [
+      {
+       "t": "Ask for a name.",
+       "code": "name = input(\"Type a name: \")",
+       "check": {
+        "code": "\\w+\\s*=\\s*input\\s*\\("
+       },
+       "show": "name = input(\"Type a name: \")\n"
+      },
+      {
+       "t": "Open names.txt to <b>append</b>.",
+       "code": "file = open(\"names.txt\", \"a\")",
+       "check": {
+        "code": "open\\s*\\(\\s*[\"\\']names\\.txt[\"\\']\\s*,\\s*[\"\\']a[\"\\']"
+       },
+       "show": "name = input(\"Type a name: \")\nfile = open(\"names.txt\", \"a\")\n"
+      },
+      {
+       "t": "Write the name with a new line, close the file, and say it is saved.",
+       "code": "file.write(name + \"\\n\")\nfile.close()\nprint(\"Saved!\")",
+       "check": {
+        "code": "\\.write\\s*\\(\\s*\\w+\\s*\\+\\s*[\"\\']\\\\n[\"\\']\\s*\\)"
+       },
+       "hint": "Join the name and \"\\n\" with a +.",
+       "show": "name = input(\"Type a name: \")\nfile = open(\"names.txt\", \"a\")\nfile.write(name + \"\\n\")\nfile.close()\nprint(\"Saved!\")\n"
+      },
+      {
+       "t": "Press <b>Run</b> and type a name. Then look at the end of names.txt in the <b>Files</b> tab.",
+       "check": {
+        "out": "Saved",
+        "file": {
+         "names.txt": "Jay\\n.+\\n"
+        }
+       },
+       "hint": "The new name is at the very bottom."
+      },
+      {
+       "t": "Run it once more with another name. Both new names stay. That is the difference between <b>\"a\"</b> and <b>\"w\"</b>.",
+       "check": {
+        "file": {
+         "names.txt": "Jay\\n.+\\n.+\\n"
+        }
+       }
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "csv",
+     "title": "Split a line",
+     "short": "Read data split by commas",
+     "chip": "line.split(\",\")",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [
+      "scores.csv"
+     ],
+     "intro": "A <b>CSV</b> file keeps data in columns split by commas, like <b>Amira,18</b>. <b>split(\",\")</b> cuts a line into a list: <b>[\"Amira\", \"18\"]</b>.",
+     "steps": [
+      {
+       "t": "Look at <b>scores.csv</b> in the <b>Files</b> tab. Then type this.",
+       "code": "file = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    print(parts)",
+       "check": {
+        "code": "split\\s*\\(\\s*[\"\\'],[\"\\']\\s*\\)"
+       },
+       "hint": "Each line becomes a list with 2 items.",
+       "show": "file = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    print(parts)\n"
+      },
+      {
+       "t": "Press <b>Run</b>. Each line shows as a list.",
+       "check": {
+        "out": "\\[\\s*'Amira'\\s*,\\s*'18'\\s*\\]"
+       }
+      },
+      {
+       "t": "Change the print to show the name and the score on their own: <b>parts[0]</b> is the name, <b>parts[1]</b> is the score.",
+       "code": "    print(parts[0], \"got\", parts[1])",
+       "check": {
+        "out": "Amira got 18"
+       },
+       "hint": "Lists start at 0, so the first item is parts[0].",
+       "show": "file = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    print(parts[0], \"got\", parts[1])\n"
+      },
+      {
+       "t": "Add up all the scores. Make <b>total = 0</b> at the top. In the loop add <b>int(parts[1])</b> to it. Print the total at the end. Close the file.",
+       "check": {
+        "out": "\\b121\\b"
+       },
+       "hint": "Scores are read as text, so int() turns them into numbers first.",
+       "show": "total = 0\nfile = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    print(parts[0], \"got\", parts[1])\n    total = total + int(parts[1])\nfile.close()\nprint(\"Total:\", total)\n"
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "search-file",
+     "title": "Search a file",
+     "short": "Find out if something is in a file",
+     "chip": "if line.strip() == name:",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [
+      "names.txt"
+     ],
+     "intro": "To find something, read each line and check it. A <b>found</b> variable remembers if we saw it.",
+     "steps": [
+      {
+       "t": "Ask for a name and set found to False.",
+       "code": "name = input(\"Who are you looking for? \")\nfound = False",
+       "check": {
+        "code": "found\\s*=\\s*False"
+       },
+       "show": "name = input(\"Who are you looking for? \")\nfound = False\n"
+      },
+      {
+       "t": "Open names.txt and loop through it. If a line matches, set found to True.",
+       "code": "file = open(\"names.txt\", \"r\")\nfor line in file:\n    if line.strip() == name:\n        found = True\nfile.close()",
+       "check": {
+        "code": "if\\s+\\w+\\.strip\\s*\\(\\s*\\)\\s*==\\s*\\w+\\s*:\\s*\\n[ \\t]+found\\s*=\\s*True"
+       },
+       "hint": "The if line goes inside the loop, and found = True goes inside the if.",
+       "show": "name = input(\"Who are you looking for? \")\nfound = False\nfile = open(\"names.txt\", \"r\")\nfor line in file:\n    if line.strip() == name:\n        found = True\nfile.close()\n"
+      },
+      {
+       "t": "After the loop, print a message for found and not found.",
+       "code": "if found:\n    print(name, \"is in the file\")\nelse:\n    print(name, \"is not in the file\")",
+       "check": {
+        "code": "if\\s+found[\\s\\S]*else\\s*:"
+       },
+       "show": "name = input(\"Who are you looking for? \")\nfound = False\nfile = open(\"names.txt\", \"r\")\nfor line in file:\n    if line.strip() == name:\n        found = True\nfile.close()\n\nif found:\n    print(name, \"is in the file\")\nelse:\n    print(name, \"is not in the file\")\n"
+      },
+      {
+       "t": "Press <b>Run</b> and type <b>Grace</b>.",
+       "check": {
+        "out": "Grace is in the file"
+       },
+       "hint": "Capital G. Names must match exactly."
+      },
+      {
+       "t": "Run it again and type a name that is <b>not</b> in the file.",
+       "check": {
+        "out": "is not in the file"
+       }
+      }
+     ],
+     "py": ""
+    },
+    {
+     "slug": "top-score",
+     "title": "Top score",
+     "short": "Find the best and save it",
+     "chip": "if score > best:",
+     "tier": "GCSE",
+     "vars": true,
+     "txt": [
+      "scores.csv"
+     ],
+     "intro": "Put it all together: read <b>scores.csv</b>, find the highest score, then write the winner into a new file.",
+     "steps": [
+      {
+       "t": "Start with best = 0 and an empty winner.",
+       "code": "best = 0\nwinner = \"\"",
+       "check": {
+        "code": "best\\s*=\\s*0"
+       },
+       "show": "best = 0\nwinner = \"\"\n"
+      },
+      {
+       "t": "Read each line, split it and turn the score into a number.",
+       "code": "file = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    score = int(parts[1])",
+       "check": {
+        "code": "int\\s*\\(\\s*\\w+\\s*\\[\\s*1\\s*\\]\\s*\\)"
+       },
+       "show": "best = 0\nwinner = \"\"\nfile = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    score = int(parts[1])\n"
+      },
+      {
+       "t": "Still inside the loop: if this score beats best, remember it. Close the file after the loop.",
+       "code": "    if score > best:\n        best = score\n        winner = parts[0]\nfile.close()",
+       "check": {
+        "code": "if\\s+score\\s*>\\s*best\\s*:"
+       },
+       "hint": "The if is moved in once (inside the for). The two lines under it are moved in twice.",
+       "show": "best = 0\nwinner = \"\"\nfile = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    score = int(parts[1])\n    if score > best:\n        best = score\n        winner = parts[0]\nfile.close()\n"
+      },
+      {
+       "t": "Print the winner. Press <b>Run</b>. Press <b>Step</b> if you want to watch best change.",
+       "code": "print(winner, \"won with\", best)",
+       "check": {
+        "out": "Chloe won with 20"
+       },
+       "show": "best = 0\nwinner = \"\"\nfile = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    score = int(parts[1])\n    if score > best:\n        best = score\n        winner = parts[0]\nfile.close()\nprint(winner, \"won with\", best)\n"
+      },
+      {
+       "t": "Save the winner into <b>winner.txt</b>. Press <b>Run</b> and check the Files tab.",
+       "code": "out = open(\"winner.txt\", \"w\")\nout.write(winner + \",\" + str(best) + \"\\n\")\nout.close()",
+       "check": {
+        "file": {
+         "winner.txt": "Chloe,20"
+        }
+       },
+       "hint": "str() turns the number into words so it can be written.",
+       "show": "best = 0\nwinner = \"\"\nfile = open(\"scores.csv\", \"r\")\nfor line in file:\n    parts = line.strip().split(\",\")\n    score = int(parts[1])\n    if score > best:\n        best = score\n        winner = parts[0]\nfile.close()\nprint(winner, \"won with\", best)\n\nout = open(\"winner.txt\", \"w\")\nout.write(winner + \",\" + str(best) + \"\\n\")\nout.close()\n"
       }
      ],
      "py": ""

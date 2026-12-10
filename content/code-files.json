@@ -1,0 +1,32 @@
+[
+ {
+  "name": "names.txt",
+  "desc": "10 first names, one on each line",
+  "text": "Amira\nBen\nChloe\nDev\nEmma\nFinn\nGrace\nHassan\nIzzy\nJay\n"
+ },
+ {
+  "name": "scores.csv",
+  "desc": "Names and test scores, split by commas",
+  "text": "Amira,18\nBen,12\nChloe,20\nDev,9\nEmma,15\nFinn,17\nGrace,11\nHassan,19\n"
+ },
+ {
+  "name": "shopping.txt",
+  "desc": "A shopping list",
+  "text": "bread\nmilk\neggs\napples\ncheese\nrice\n"
+ },
+ {
+  "name": "words.txt",
+  "desc": "Computing words for a guessing game",
+  "text": "python\nbinary\nvariable\nprocessor\nnetwork\nalgorithm\nkeyboard\nmemory\n"
+ },
+ {
+  "name": "pets.csv",
+  "desc": "Pets: name, animal and age",
+  "text": "Biscuit,dog,4\nLuna,cat,2\nNibbles,hamster,1\nRex,dog,9\nSkye,rabbit,3\nTiger,cat,7\n"
+ },
+ {
+  "name": "story.txt",
+  "desc": "A short story to count words and letters in",
+  "text": "The robot woke up early on Monday.\nIt switched on the lights and made a cup of tea.\nThen it sat at the computer and wrote a program.\nThe program said hello to everyone in the school.\n"
+ }
+]

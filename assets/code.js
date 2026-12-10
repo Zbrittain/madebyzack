@@ -55,6 +55,8 @@
     ["If and else", "if", 'mark = int(input("Type a mark out of 10: "))\n\nif mark >= 5:\n    print("Well done, you passed!")\nelse:\n    print("Keep trying!")\n'],
     ["Count with a loop", "for", '# a for loop repeats code\nfor number in range(1, 11):\n    print(number)\n\nprint("Done!")\n'],
     ["Guess the number", "while", 'import random\n\nsecret = random.randint(1, 10)\nguess = 0\n\nwhile guess != secret:\n    guess = int(input("Guess my number (1 to 10): "))\n    if guess < secret:\n        print("Too low")\n    elif guess > secret:\n        print("Too high")\n\nprint("You got it!")\n'],
+    ["Read a file", "open()", '# read a text file (see the Files tab)\nfile = open("names.txt", "r")\n\nfor line in file:\n    print("Hello", line.strip())\n\nfile.close()\n', ["names.txt"]],
+    ["Write a file", "write()", '# make a new file (it shows in the Files tab)\nfile = open("my-list.txt", "w")\nfile.write("Bread\\n")\nfile.write("Milk\\n")\nfile.close()\n\nprint("Saved! Look in the Files tab.")\n'],
     ["Draw a shape", "turtle", '# turtle draws pictures\nimport turtle\n\npen = turtle.Turtle()\npen.color("purple")\npen.pensize(4)\n\nfor side in range(4):\n    pen.forward(120)\n    pen.right(90)\n']
   ];
   var HTML_START = "<h1>My web page</h1>\n<p>Write your words here.</p>\n";
@@ -269,9 +271,11 @@
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
       '<div class="ce-wright"><div class="ce-tabs" role="tablist"><button type="button" role="tab" data-tab="out" aria-selected="true">' + ic("terminal") + "<span>Output</span></button>" +
       '<button type="button" role="tab" data-tab="draw" aria-selected="false" hidden>' + ic("pen") + "<span>Drawing</span></button>" +
+      '<button type="button" role="tab" data-tab="files" aria-selected="false">' + ic("folder") + '<span>Files <span class="ce-fsn"></span></span></button>' +
       '<button type="button" class="ce-clear" data-clear>Clear</button></div>' +
       '<div class="ce-out" data-panel="out" role="log" aria-live="polite" tabindex="0"><p class="ce-hint">Press <b>Run</b> and what your program prints shows up here. Press <b>Step</b> to run it one line at a time.</p></div>' +
       '<div class="ce-turtle" data-panel="draw" hidden><div id="ce-turtle-c"></div></div>' +
+      '<div class="ce-fs" data-panel="files" hidden></div>' +
       '<div class="ce-vars"><div class="ce-vh">' + ic("box") + "<b>Variables</b><span>what each one holds</span></div><div class=\"ce-vt\"><p class=\"ce-vnone\">Variables show here when your program runs.</p></div></div>" +
       "</div></div>" +
       '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
@@ -336,7 +340,7 @@
     }
 
     // ---- the variable tracker: reads the program's variables at each line (Skulpt debugging mode) ----
-    var KIND = { int: "integer", float: "float (decimal)", str: "string (text)", bool: "Boolean", list: "list", dict: "dictionary", tuple: "tuple", NoneType: "nothing yet" };
+    var KIND = { int: "integer", float: "float (decimal)", str: "string (text)", bool: "Boolean", list: "list", dict: "dictionary", tuple: "tuple", NoneType: "nothing yet", file: "file" };
     function grab(obj, into, scope) {
       Object.keys(obj || {}).forEach(function (k) {
         if (k.charAt(0) === "$" || k.indexOf("__") === 0) return;
@@ -344,6 +348,7 @@
         var tp = v.tp$name || (v.ob$type && v.ob$type.prototype && v.ob$type.prototype.tp$name) || "";
         if (!KIND[tp]) return;   // skip functions, modules and turtles
         var r; try { r = Sk.misceval.objectRepr(v); r = typeof r === "string" ? r : r.v; } catch (e) { r = "?"; }
+        if (tp === "file") r = v.name + (v.closed ? " (closed)" : { r: " (reading)", w: " (writing)", a: " (adding)" }[String(Sk.ffi.remapToJs(v.mode) || "r").charAt(0)] || "");
         if (r.length > 120) r = r.slice(0, 117) + "...";
         into.push({ name: Sk.unfixReserved ? Sk.unfixReserved(k) : k, val: r, kind: KIND[tp], scope: scope });
       });
@@ -420,11 +425,12 @@
         var tc = document.getElementById("ce-turtle-c"); tc.innerHTML = "";
         var w = Math.max(300, Math.min(560, (turt.clientWidth || 560) - 4));
         Sk.TurtleGraphics = { target: "ce-turtle-c", width: w, height: Math.round(w * 0.75) };
-        printed = "";
+        printed = ""; wrote = {}; fsMount();
         Sk.configure({
           output: function (s) { printed += s; addText(s); },
           read: function (x) { if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[x] === undefined) throw "File not found: '" + x + "'"; return Sk.builtinFiles.files[x]; },
           inputfun: askInput, inputfunTakesPrompt: true,
+          nonreadopen: true, fileopen: fileOpen, filewrite: fileWrite,
           __future__: Sk.python3, yieldLimit: 50, execLimit: null, killableWhile: true, killableFor: true,
           debugging: true, breakpoints: function (f) { return /^<stdin>/.test(f); }
         });
@@ -435,14 +441,14 @@
         out.innerHTML = ""; showError({ title: "Python couldn't load", help: "Check the internet connection, then press Run again." }); throw null;
       }).then(function (mod) {
         if (mod && mod.$d) { var list = []; grab(mod.$d, list, ""); showVars({ vars: list }); }
-        setRunning(false);
-        tell("mbz:ran", { py: code, out: printed, ok: true });
+        setRunning(false); fsDone();
+        tell("mbz:ran", { py: code, out: printed, ok: true, files: fs });
         var d = document.createElement("div"); d.className = "ce-end"; d.innerHTML = ic("checkcircle") + "<span>Your program finished.</span>"; out.appendChild(d); out.scrollTop = out.scrollHeight;
       }, function (err) {
         if (onLine.last) showVars(readVars(onLine.last));
-        setRunning(false);
+        setRunning(false); fsDone();
         if (err === null) return;
-        tell("mbz:ran", { py: code, out: printed, ok: false });
+        tell("mbz:ran", { py: code, out: printed, ok: false, files: fs });
         if (err && err.message === "mbz-stop") {
           if (lines > 3000) showError({ title: "Your program printed too much", help: "It printed over 3,000 lines, so it was stopped. Is there a loop that never ends?" });
           else addText("Stopped.", "ce-note");
@@ -451,6 +457,89 @@
         showError(explain(err, code));
       });
     }
+    // ---- Files: text files the program can open(), read and write. Kept in this browser (per lesson in lessons).
+    // Skulpt finds a file by a page element with that id, so each file gets a hidden textarea while the program
+    // runs; fileOpen() then fills the file from our store (so a page element can never be read by mistake).
+    var FSKEY = LES ? "mbz-learn-" + LES.id + "-files" : "mbz-code-files", SAMPLES = window.MBZ_CODE_FILES || [];
+    function sample(n) { for (var i = 0; i < SAMPLES.length; i++) if (SAMPLES[i].name === n) return SAMPLES[i]; return null; }
+    function startFiles() { var o = {}; ((LES && LES.txt) || []).forEach(function (n) { var x = sample(n); if (x) o[n] = x.text; }); return o; }
+    var fs = (function () { try { var v = JSON.parse(store.get(FSKEY, "null")); if (v && typeof v === "object") return v; } catch (e) {} return startFiles(); })();
+    var fsCur = null, wrote = {}, fsHost = null;
+    function saveFs() { store.set(FSKEY, JSON.stringify(fs)); }
+    function addSample(n) { var x = sample(n); if (x) { fs[n] = x.text; fsCur = n; saveFs(); } }
+    function fsMount() {
+      if (fsHost) fsHost.remove();
+      fsHost = document.createElement("div"); fsHost.hidden = true; fsHost.setAttribute("aria-hidden", "true");
+      Object.keys(fs).forEach(function (n) { var t = document.createElement("textarea"); t.id = n; fsHost.appendChild(t); });
+      document.body.insertBefore(fsHost, document.body.firstChild);
+    }
+    function fileOpen(f) {
+      var n = f.name, m = String(Sk.ffi.remapToJs(f.mode) || "r");
+      if (/^[wa]/.test(m)) {
+        if (m.charAt(0) === "w" || !(n in fs)) fs[n] = m.charAt(0) === "w" ? "" : (fs[n] || "");
+        wrote[n] = 1;
+        if (!document.getElementById(n) || document.getElementById(n).parentNode !== fsHost) { var t = document.createElement("textarea"); t.id = n; fsHost.insertBefore(t, fsHost.firstChild); }
+        return;
+      }
+      if (!(n in fs)) throw new Sk.builtin.IOError("[Errno 2] No such file or directory: '" + n + "'");
+      f.data$ = fs[n]; f.pos$ = 0; f.currentLine = 0;
+      f.lineList = fs[n].match(/[^\n]*\n|[^\n]+$/g) || [];
+    }
+    function fileWrite(f, s) {
+      if (!(s instanceof Sk.builtin.str)) throw new Sk.builtin.TypeError("write() argument must be str, not " + Sk.abstr.typeName(s));
+      fs[f.name] = (fs[f.name] || "") + s.v; wrote[f.name] = 1;
+      if (Object.keys(fs).length > 60 || fs[f.name].length > 200000) throw new Sk.builtin.IOError("Too much written to files (the limit is 60 files of 200,000 letters)");
+    }
+    function fsDone() {
+      if (fsHost) { fsHost.remove(); fsHost = null; }
+      var w = Object.keys(wrote);
+      if (!w.length) return;
+      saveFs(); if (w.indexOf(fsCur) < 0) fsCur = w[0]; drawFiles();
+      var d = document.createElement("div"); d.className = "ce-note ce-fsnote";
+      d.innerHTML = ic("folder") + "<span>Your program changed " + w.map(function (n) { return "<b>" + esc(n) + "</b>"; }).join(", ") + '. <button type="button" class="ce-linkbtn">See it in the Files tab</button></span>';
+      d.querySelector("button").onclick = function () { tab("files"); };
+      out.appendChild(d); out.scrollTop = out.scrollHeight;
+    }
+    var fsP = $(".ce-fs"), fsN = $(".ce-fsn");
+    function drawFiles() {
+      var names = Object.keys(fs);
+      if (!fsCur || !(fsCur in fs)) fsCur = names[0] || null;
+      fsN.textContent = names.length ? "(" + names.length + ")" : "";
+      fsP.innerHTML = '<div class="ce-fsbar" role="group" aria-label="Your files">' + names.map(function (n) {
+          return '<button type="button" class="ce-fchip" data-fopen="' + esc(n) + '" aria-pressed="' + (n === fsCur ? "true" : "false") + '">' + ic("file") + "<span>" + esc(n) + "</span></button>"; }).join("") +
+        '<button type="button" class="ce-tb" data-fnew>+ New file</button><button type="button" class="ce-tb" data-fsam>' + ic("book") + '<span>Sample files</span></button><button type="button" class="ce-tb" data-fup>' + ic("folder") + "<span>Upload</span></button></div>" +
+        '<form class="ce-fnew" hidden><label>Name of the new file <input type="text" spellcheck="false" autocomplete="off" placeholder="my-file.txt"></label><button type="submit" class="ce-run ce-small">Make it</button><p class="ce-fmsg"></p></form>' +
+        '<div class="ce-fsam" hidden><p class="ce-exh">Pick a file to add. Your code can then open it.</p><div class="ce-exl">' + SAMPLES.map(function (x, i) {
+          return '<button type="button" data-sam="' + i + '"><b>' + esc(x.name) + "</b><span>" + esc(x.desc) + "</span></button>"; }).join("") + "</div></div>" +
+        (fsCur ? '<div class="ce-fhead"><b>' + esc(fsCur) + '</b><code>open("' + esc(fsCur) + '")</code><button type="button" class="ce-tb" data-fdl>' + ic("file") + '<span>Download</span></button><button type="button" class="ce-tb" data-fdel>' + ic("xcircle") + "<span>Delete</span></button></div>" +
+          '<textarea class="ce-fta" spellcheck="false" wrap="off" aria-label="What is in ' + esc(fsCur) + '"></textarea><p class="ce-fhelp">You can type in the file too. It saves on this computer by itself.</p>'
+          : '<p class="ce-hint ce-fnone">No files yet. Press <b>Sample files</b> to add one, or <b>+ New file</b> to make your own. Then use <code>open("names.txt")</code> in your code.</p>');
+      var q = function (s) { return fsP.querySelector(s); };
+      fsP.querySelectorAll("[data-fopen]").forEach(function (b) { b.onclick = function () { fsCur = b.getAttribute("data-fopen"); drawFiles(); }; });
+      var nf = q(".ce-fnew"), sp = q(".ce-fsam");
+      q("[data-fnew]").onclick = function () { sp.hidden = true; nf.hidden = !nf.hidden; if (!nf.hidden) nf.querySelector("input").focus(); };
+      q("[data-fsam]").onclick = function () { nf.hidden = true; sp.hidden = !sp.hidden; };
+      nf.onsubmit = function (ev) {
+        ev.preventDefault();
+        var v = nf.querySelector("input").value.trim(), msg = nf.querySelector(".ce-fmsg");
+        if (v && !/\.\w+$/.test(v)) v += ".txt";
+        if (!/^[\w\- ]+\.\w+$/.test(v)) { msg.textContent = "Use letters, numbers, - or _ for the name, like scores.txt"; return; }
+        if (v in fs) { msg.textContent = "There is already a file called " + v + "."; return; }
+        fs[v] = ""; fsCur = v; saveFs(); drawFiles(); var ta = q(".ce-fta"); if (ta) ta.focus();
+      };
+      sp.querySelectorAll("[data-sam]").forEach(function (b) { b.onclick = function () { addSample(SAMPLES[+b.getAttribute("data-sam")].name); drawFiles(); }; });
+      q("[data-fup]").onclick = function () { openFile(".txt,.csv,.json,.md", function (t, n) { n = n.replace(/[^\w\-. ]/g, "_"); fs[n] = t.replace(/\r\n?/g, "\n"); fsCur = n; saveFs(); drawFiles(); }); };
+      if (!fsCur) return;
+      var ta = q(".ce-fta"); ta.value = fs[fsCur];
+      ta.oninput = function () { fs[fsCur] = ta.value; saveFs(); };
+      q("[data-fdl]").onclick = function () { download(fsCur, fs[fsCur], "text/plain"); };
+      var del = q("[data-fdel]");
+      del.onclick = function () {
+        if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.classList.add("ce-sure"); del.querySelector("span").textContent = "Press again to delete it"; return; }
+        delete fs[fsCur]; fsCur = null; saveFs(); drawFiles();
+      };
+    }
+    drawFiles();
     function showError(x) {
       errBox.innerHTML = '<div class="ce-eh">' + ic("warning") + "<b>" + esc(x.title) + "</b></div><p>" + x.help + "</p>" +
         (x.raw ? '<p class="ce-raw">Python said: <code>' + esc(x.raw) + "</code></p>" : "");
@@ -475,14 +564,14 @@
     $("[data-clear]").onclick = function () { if (!running) { out.innerHTML = ""; vt.innerHTML = '<p class="ce-vnone">Variables show here when your program runs.</p>'; } errBox.hidden = true; ed.mark(0); };
     $("[data-dl]").onclick = function () { download("my-program.py", ed.get(), "text/x-python"); };
     if (!LES) $("[data-open]").onclick = function () { openFile(".py,.txt", function (t) { ed.set(t); keep("py", t); }); };
-    twice($("[data-reset]"), "Start again", function () { if (running) stop(); ed.set(PY_START); keep("py", PY_START); out.innerHTML = ""; errBox.hidden = true; tell("mbz:typed", { py: PY_START }); });
+    twice($("[data-reset]"), "Start again", function () { if (running) stop(); ed.set(PY_START); keep("py", PY_START); if (LES) { fs = startFiles(); fsCur = null; saveFs(); drawFiles(); } out.innerHTML = ""; errBox.hidden = true; tell("mbz:typed", { py: PY_START }); });
     if (LES) return;
     var exB = $("[data-exbtn]"), exP = $(".ce-ex");
     exB.setAttribute("aria-expanded", "false");
     exB.onclick = function () { exP.hidden = !exP.hidden; exB.setAttribute("aria-expanded", exP.hidden ? "false" : "true"); };
     exP.querySelectorAll("[data-ex]").forEach(function (b) { b.onclick = function () {
       if (running) stop();
-      var x = PY_EX[+b.getAttribute("data-ex")]; ed.set(x[2]); keep("py", x[2]); exP.hidden = true; exB.setAttribute("aria-expanded", "false"); errBox.hidden = true; ed.ta.focus(); }; });
+      var x = PY_EX[+b.getAttribute("data-ex")]; (x[3] || []).forEach(function (n) { if (!(n in fs)) addSample(n); }); ed.set(x[2]); keep("py", x[2]); exP.hidden = true; exB.setAttribute("aria-expanded", "false"); errBox.hidden = true; ed.ta.focus(); }; });
   }
   // Python errors in plain English. Returns {title, help, line, raw}.
   function explain(err, code) {
@@ -508,10 +597,12 @@
       var nm = (/'([^']+)'/.exec(msg) || [])[1] || "";
       help = "Python doesn't know the name " + q(nm || "here") + ". Check:<ul><li>the spelling (capital letters matter)</li><li>you made the variable <i>before</i> this line</li><li>words to show on screen are inside speech marks <b>\" \"</b></li></ul>";
       if (/^(Print|PRINT|Input|INPUT|pritn|prnt|imput)$/.test(nm)) help = "Did you mean " + q(nm.toLowerCase().indexOf("p") === 0 ? "print" : "input") + "? Python commands are all small letters.";
+    } else if (name === "TypeError" && /write\(\) argument/.test(msg)) {
+      help = "You can only write words (strings) to a file. Turn a number into words first with " + q("str(number)") + ".";
     } else if (name === "TypeError") {
       if (/str|concaten/.test(msg) && /int|float/.test(msg)) help = "You are mixing words and numbers. To join a number onto words, use " + q("str(number)") + ", or use a comma in print. To do maths with an answer from input(), use " + q("int(input(...))") + ".";
       else help = "Two things here don't go together, for example a word and a number. Check what each variable holds.";
-    } else if (name === "ValueError") {
+    } else if (name === "ValueError" && !/closed file/.test(msg)) {
       help = /int\(\)|literal/.test(msg) ? "The program wanted a whole number, but got something else (like a word or a decimal). Run it again and type a number." : "A value here is not the right kind. Check what you typed.";
     } else if (name === "ZeroDivisionError") {
       help = "You can't divide by zero. Check the number after the <b>/</b>.";
@@ -523,6 +614,11 @@
       help = "That command doesn't work on this kind of value. Check the spelling of the word after the full stop <b>.</b>";
     } else if (name === "TimeoutError" || /time limit/i.test(raw)) {
       help = "Your program ran for too long. Is there a loop that never ends?";
+    } else if (name === "IOError" || name === "OSError" || name === "FileNotFoundError") {
+      var fnm = (/'([^']+)'\s*$/.exec(msg) || [])[1];
+      help = fnm ? "Python can't find a file called " + q(fnm) + ". Open the <b>Files</b> tab and check the name is exactly the same, including <b>.txt</b> and capital letters." : "Something went wrong with a file. Check its name in the <b>Files</b> tab.";
+    } else if (name === "ValueError" && /closed file/.test(msg)) {
+      help = "The file was already closed. Do all the reading or writing <i>before</i> " + q("file.close()") + ".";
     } else if (name === "ImportError" || name === "ModuleNotFoundError") {
       help = "That module isn't available here. You can use " + q("random") + ", " + q("math") + ", " + q("time") + " and " + q("turtle") + ".";
     }

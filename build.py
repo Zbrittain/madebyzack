@@ -1608,19 +1608,21 @@ def build_code():
 <section id="ce-html" class="ce-pane" aria-label="HTML and CSS editor" hidden></section>
 <noscript><p>The code editor needs JavaScript switched on.</p></noscript>
 </div>
-<script>window.MBZ_CODE_ICONS={json.dumps(icons)}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
+<script>window.MBZ_CODE_ICONS={json.dumps(icons)};window.MBZ_CODE_FILES={CODE_FILES_JS}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
     write("/code/editor/", page("Code editor", body, [("Home", "/"), ("Code", "/code/"), ("Editor", None)], nav="code", head=head, main_cls="playwide",
                          desc="Write and run Python in your browser, or make a web page with HTML and CSS and see it change as you type."))
 
 
 LEARN = json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))
+CODE_FILES = json.load(open(os.path.join(ROOT, "content", "code-files.json"), encoding="utf-8"))   # sample text files for the Python Files tab
+CODE_FILES_JS = json.dumps(CODE_FILES, ensure_ascii=False).replace("</", "<\\/")
 
 
 TOOLBOX = json.load(open(os.path.join(ROOT, "content", "code-toolbox.json"), encoding="utf-8"))
 TOOLBOX_HTML_CATS = ["text", "lists", "links", "tables", "forms", "page"]
 TOOLBOX_COUNT = {"html": sum(1 for x in TOOLBOX["items"] if x["cat"] in TOOLBOX_HTML_CATS), "css": sum(1 for x in TOOLBOX["items"] if x["cat"] not in TOOLBOX_HTML_CATS)}
-TIER_N = {"Starter": 1, "Core": 2, "Challenge": 3}
-TIER_LINE = {"Starter": "Start here: the basics", "Core": "Next steps", "Challenge": "For when you're flying"}
+TIER_N = {"Starter": 1, "Core": 2, "Challenge": 3, "GCSE": 4}
+TIER_LINE = {"Starter": "Start here: the basics", "Core": "Next steps", "Challenge": "For when you're flying", "GCSE": "KS4: files and text (OCR 2.2.3)"}
 
 def build_toolbox():
     """/code/toolbox/: ready-made HTML and CSS examples (content/code-toolbox.json), in categories and levels
@@ -1706,7 +1708,7 @@ def build_learn():
         for i, x in enumerate(ls):
             lid = f'{L["id"]}-{x["slug"]}'
             cfg = {"id": lid, "lang": L["lang"], "py": x.get("py", ""), "html": x.get("html", ""), "css": x.get("css", ""), "file": x.get("file", "html"),
-                   "files": x.get("files"), "steps": [{k: st[k] for k in ("check", "show") if k in st} for st in x["steps"]],
+                   "files": x.get("files"), "txt": x.get("txt"), "steps": [{k: st[k] for k in ("check", "show") if k in st} for st in x["steps"]],
                    "next": f'/code/{L["id"]}/{ls[i + 1]["slug"]}/' if i + 1 < len(ls) else None}
             steps = ""
             for n, st in enumerate(x["steps"], 1):
@@ -1744,7 +1746,7 @@ def build_learn():
 <div class="lx-toast" role="status" aria-live="polite"></div>
 <nav class="pager">{lk(prev, "prev", "Previous lesson")}{lk(nxt, "next", "Next lesson")}</nav>
 </div>
-<script>window.MBZ_LESSON={json.dumps(cfg)};window.MBZ_CODE_ICONS={json.dumps(icons)}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
+<script>window.MBZ_LESSON={json.dumps(cfg)};window.MBZ_CODE_ICONS={json.dumps(icons)};window.MBZ_CODE_FILES={CODE_FILES_JS}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
             write(f'/code/{L["id"]}/{x["slug"]}/', page(f'{x["title"]}: {L["name"]} lesson', body, [("Home", "/"), ("Code", "/code/"), (L["name"], f'/code/#learn-{L["id"]}'), (x["title"], None)],
                                                        nav="code", head=js, main_cls="playwide", desc=f'{L["name"]} lesson {i + 1}: {x["short"]}. Short steps with the code editor right next to them.'))
 
