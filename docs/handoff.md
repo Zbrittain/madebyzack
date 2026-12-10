@@ -117,6 +117,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 - 2026-12-10 (Zack: KS4 Python lessons with help as they go, like HTML): Python lessons now have tiers Starter (1-4), Core (5-10), Challenge (11-13) and a new **GCSE** tier (TIER_N 4, .eq-lv4, "KS4: files and text (OCR 2.2.3)") with 7 file lessons: Read a file, Read line by line, Write a file, Add to a file, Split a line (CSV), Search a file, Top score. Lesson "txt": [sample file names] = starting files. New step check "file": {name: regex} (needs a run after the step lit, like out). KS3 also still has the 7 Python skill cards (content/ks3/python.json).
 
+- 2026-12-10 (Zack: lessons and toolboxes should be clearer sections): Code has three sections, Lessons (/code/), Toolbox (/code/toolbox/), Editor (/code/editor/), with a big tab bar at the top of each (code_switch() in build.py, .cx-switch in code.css). /code/ hero is now "Code lessons" (old toolbox banner removed). Toolbox page title "Toolbox" with two big tiles, HTML toolbox and CSS toolbox (.cx-big). Lesson pages have no tab bar (kept calm).
 - 2026-12-10 (Zack: too easy for pupils): NO Copy buttons on lesson pages with the editor (site.js skips .lx-les). Toolbox and Study pages keep them.
 
 ## Content depth
