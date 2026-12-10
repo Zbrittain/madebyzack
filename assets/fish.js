@@ -274,7 +274,7 @@
     F = { H: H, dex: s.dex, me: { x: Math.max(DOCK - 2, me.x == null ? DOCK : me.x), face: 1, vx: 0 }, gear: me.gear || { bag: 64000, rod: 0, boat: 0, zone: 0 },
           energy: me.energy || 0, bag: me.bag || 0, sold: me.sold || 0, casts: me.casts || 0, book: me.book || {}, sprite: spriteFor(me),
           others: {}, line: null, splash: [], bookSeen: Object.assign({}, me.book || {}), msg: "", msgUntil: 0, busy: false, raf: 0, last: 0, time: 0, seenNews: {}, selling: false, sentX: null, fishes: [],
-          wallet: me.wallet || 0, owned: me.owned || [], all: !!me.all, zoom: 1,
+          wallet: me.wallet || 0, owned: me.owned || [], all: !!me.all, zoom: 1, startX: me.x || 0,
           sea: s.sea || [], off: s.offset || 0, seenSea: {}, biteSeen: me.bite ? me.bite.at : 0, sharkUntil: 0, chomp: 0 };
     // Events already going on when the page opens don't get a banner again
     F.sea.forEach(function (e) { F.seenSea[e.k + e.at] = 1; });
@@ -387,20 +387,63 @@
     el.hidden = false; if (window.MBZFX) MBZFX.bump(el, "fx-pop", 600);
     clearTimeout(F.fullT); F.fullT = setTimeout(function () { el.hidden = true; }, 4200);
   }
-  // One line over the sea saying what to do next, and a big arrow to the dock when the bag is full
+  // A step-by-step tutorial over the sea (Zack, 2026-12-10). Each step goes away once it's done, and after the last one
+  // the line disappears: "the rest is up to them". Progress is kept in this browser for this game code.
+  // Steps 4-6 make pupils buy these first, in order (the shop locks everything else): a new place, a bigger bag, a better rod.
+  var TUT_STEPS = 6;
+  function tutKey() { return "mbz-fish-tut:" + F.H.poll.code + ":" + (F.me.nick || ""); }
+  function tutLoad() { try { return Number(localStorage.getItem(tutKey())) || 0; } catch (e) { return 0; } }
+  function tutSave() { try { localStorage.setItem(tutKey(), String(F.tut)); } catch (e) {} }
+  // The shop item the tutorial wants bought now (an index into dex.unlocks), or -1
+  function tutTarget() {
+    if (!F || F.all || F.tut >= TUT_STEPS || !F.dex || !F.dex.unlocks) return -1;
+    var U = F.dex.unlocks, want = [function (u) { return u.kind === "zone"; }, function (u) { return u.kind === "bag" && u.need; }, function (u) { return u.kind === "rod" && u.need; }];
+    for (var w = Math.max(0, F.tut - 3); w < 3; w++) { var i = -1; for (var j = 0; j < U.length; j++) if (want[w](U[j])) { i = j; break; } if (i >= 0 && better(U[i])) return i; }
+    return -1;
+  }
+  function tutDone(g) {
+    var cap = F.gear.bag || 1;
+    return [
+      function () { return F.casts > 0 && F.moved; },
+      function () { return F.bagSt === "full" || F.bag >= 0.9 * cap || F.soldOnce; },
+      function () { return F.soldOnce; },
+      function () { return F.gear.zone >= 1; },
+      function () { return F.gear.bag > 4000; },
+      function () { return F.gear.rod > 0; },
+    ][g]();
+  }
+  function tutText(g) {
+    var U = (F.dex && F.dex.unlocks) || [], ti = tutTarget(), item = ti >= 0 ? U[ti] : null, need = item ? item.need - F.wallet : 0;
+    var buy = function (what) { return need > 0 ? "Catch and sell <b>" + fmt(need) + "</b> more, then buy " + what + " in the shop" : atHarbour() ? "Hold <b>Shop</b> and buy " + what : "Sail <b>left</b> to the harbour and buy " + what + " in the shop"; };
+    return [
+      "Press <b>Space</b> to cast. Sail with the <b>arrow keys</b> or <b>A</b> and <b>D</b>",
+      "Keep fishing until your bag is full",
+      atHarbour() ? "Hold <b>Sell</b> to sell your fish to the fish dealer" : "Sail <b>left</b> to the harbour and sell your fish",
+      buy("the <b>Kelp forest</b>, a new place to fish"),
+      buy("a <b>bigger bag</b>"),
+      buy("a <b>better rod</b> (rarer fish bite)"),
+    ][g];
+  }
   function guide() {
     var el = F.H.root.querySelector("#f-next"), go = F.H.root.querySelector("#f-goback"); if (!el) return;
-    var port = atHarbour(), z = zoneOf(F.me.x), cost = costOf(z), k, t;
-    if (port && F.bag > 0) { k = "sell"; t = "Hold <b>Sell</b> to swap your fish for coins"; }
-    else if (F.bagSt === "full") { k = "full"; t = "Bag full! Sail <b>left</b> to the dock to sell"; }
-    else if (port && F.wallet > 0 && !shopOpen()) { k = "shop"; t = "Hold <b>Shop</b> to spend your coins, or sail right to fish"; }
-    else if (port) { k = "out"; t = "Sail <b>right</b> to start fishing"; }
-    else if (F.energy < cost) { k = "energy"; t = "Answer a question to get energy"; }
-    else if (F.bagSt === "nearly") { k = "nearly"; t = "Bag nearly full: sail <b>left</b> to sell soon"; }
-    else { k = "cast"; t = "Press <b>Space</b> or <b>Cast</b> to catch a fish"; }
-    if (el.getAttribute("data-k") !== k) { el.setAttribute("data-k", k); el.innerHTML = '<span class="f-nextl">Next</span><span>' + t + "</span>"; }
+    var port = atHarbour();
+    if (Math.abs(F.me.x - F.startX) > 40) F.moved = true;
     var show = F.bagSt === "full" && !port;
     if (go && go.hidden === show) go.hidden = !show;
+    if (F.tut == null) F.tut = tutLoad();
+    if (F.all) { if (!el.hidden) el.hidden = true; return; }
+    // Tick off finished steps (several can finish at once, e.g. after a reload)
+    var was = F.tut;
+    while (F.tut < TUT_STEPS && tutDone(F.tut)) F.tut++;
+    if (F.tut !== was) {
+      tutSave();
+      if (window.MBZFX) { MBZFX.sparkle(el, 10); MBZFX.bump(el, "fx-pop", 500); }
+      if (F.tut >= TUT_STEPS) { el.setAttribute("data-k", "end"); el.innerHTML = '<span class="f-nextl">Done</span><span>That\'s the basics! The rest is up to you.</span>'; clearTimeout(F.tutT); F.tutT = setTimeout(function () { if (el) el.hidden = true; }, 4500); return; }
+    }
+    if (F.tut >= TUT_STEPS) return;
+    var t = tutText(F.tut), k = F.tut + "|" + t;
+    if (el.getAttribute("data-k") !== k) { el.setAttribute("data-k", k); el.innerHTML = '<span class="f-nextl">Step ' + (F.tut + 1) + " of " + TUT_STEPS + "</span><span>" + t + "</span>"; }
+    if (el.hidden) el.hidden = false;
   }
   function harbourButtons() {
     var w = F.H.root.querySelector("#f-harbour"); if (!w) return;
@@ -430,6 +473,7 @@
       if (!F) return;
       F.selling = false;
       if (r._status !== 200) return;
+      F.soldOnce = true;
       F.bag = 0; F.sold = r.total; if (r.wallet != null) F.wallet = r.wallet; F.lostFull = false;
       toast("<b>Sold for " + fmt(r.sold || was) + "!</b> It is in your Bank now.", 3000);
       var sb = F.H.root.querySelector("#f-sellb"), bank = F.H.root.querySelector(".f-bank");
@@ -748,7 +792,7 @@
     var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + " of " + ((F.dex && F.dex.fish.length) || 16);
     // Redraw an open shop or fish book only when something in it changed (so buttons don't flicker)
     var pn = F.H.root.querySelector("#f-panel");
-    if (pn && !pn.hidden) { var pk = [pn.getAttribute("data-show"), F.wallet, atHarbour(), F.all, F.gear.bag, F.gear.zone, F.gear.rod, F.gear.boat, Object.keys(F.book).length].join("|"); if (pn._k !== pk) { pn._k = pk; panel(pn.getAttribute("data-show")); } }
+    if (pn && !pn.hidden) { var pk = [pn.getAttribute("data-show"), F.wallet, atHarbour(), F.all, F.tut, F.gear.bag, F.gear.zone, F.gear.rod, F.gear.boat, Object.keys(F.book).length].join("|"); if (pn._k !== pk) { pn._k = pk; panel(pn.getAttribute("data-show")); } }
   }
   function ripple(px, py, k, c) {
     if (calm || !F) return;
@@ -762,7 +806,7 @@
   function better(u) { var g = F.gear; return u.kind === "bag" ? u.size > g.bag : u.kind === "zone" ? u.zone > g.zone : u.level > g[u.kind]; }
   // A picture for each shop item: the water and creatures of a place, or a bag, rod or boat (bigger and brighter each level)
   function shopPic(u) {
-    var lv = u.kind === "bag" ? Math.round(Math.log(u.size / 4000) / Math.log(8)) : u.level || 0, col = ["#a3b1c2", "#4cc9f0", "#c79bff", "#ffd166", "#ff5fd2", "#7ee081"][Math.min(5, lv)];
+    var lv = u.kind === "bag" ? Math.round(Math.log(u.size / 4000) / Math.log(8)) : u.level || 0, col = lv === 0.5 ? "#c8a165" : ["#a3b1c2", "#4cc9f0", "#c79bff", "#ffd166", "#ff5fd2", "#7ee081"][Math.min(5, Math.round(lv))];
     if (u.kind === "zone") {
       var b = (F.dex && F.dex.bites && F.dex.bites[u.zone]) || {}, ids = Object.keys(b).map(Number).filter(function (id) { return F.dex.fish[id] && F.dex.fish[id][2] < 4; });
       ids.sort(function (p, q) { return F.dex.fish[q][2] - F.dex.fish[p][2]; });
@@ -789,19 +833,20 @@
     else {
       // The shop: picture cards in groups. Places to fish show their water and the best creatures found there.
       var here = atHarbour(), host = !!F.H.hostTop;
-      var groups = [["zone", "Places to fish"], ["bag", "Bags: carry more before you sell"], ["rod", "Rods: rarer fish bite more"], ["boat", "Boats: sail faster"]];
+      var groups = [["zone", "Places to fish"], ["bag", "Bags: carry more"], ["rod", "Rods: rarer fish bite"], ["boat", "Boats: sail faster"]];
       el.innerHTML = head("Harbour shop") +
         '<div class="f-shophead"><span class="f-coin" aria-hidden="true"></span><span>Bank: <b class="tabnum">' + fmt(F.wallet) + "</b></span>" +
         (here ? "" : '<span class="pill g-small">Sail back to the harbour to buy</span>') + "</div>" +
-        groups.map(function (g) {
+        '<div class="f-groups">' + groups.map(function (g) {
           var items = dex.unlocks.map(function (u, i) { return { u: u, i: i }; }).filter(function (o) { return o.u.kind === g[0] && o.u.need > 0; });
-          return '<p class="g-lbl f-sgroup">' + g[1] + '</p><div class="f-items">' + items.map(function (o) {
-            var u = o.u, up = better(u), can = up && here && F.wallet >= u.need;
+          return '<div class="f-group"><p class="g-lbl f-sgroup">' + g[1] + '</p><div class="f-items">' + items.map(function (o) {
+            var u = o.u, up = better(u), tgt = tutTarget(), locked = tgt >= 0 && o.i !== tgt, can = up && here && F.wallet >= u.need && !locked;
             var foot = !up ? '<span class="f-own">&#10003; ' + (F.owned.indexOf(o.i) >= 0 ? "Bought" : "You have this") + "</span>" :
+              locked ? '<span class="gm g-small" title="Buy the ' + esc(dex.unlocks[tgt].name) + ' first">Locked</span>' :
               '<button type="button" class="gbtn g-small" data-buy="' + o.i + '"' + (can ? "" : " disabled") + ">" + (F.wallet >= u.need ? "Buy" : fmt(u.need - F.wallet) + " more") + "</button>";
-            return '<div class="f-item' + (up ? "" : " f-owned") + '">' + shopPic(u) + "<b>" + esc(u.name) + '</b><span class="f-price tabnum">' + fmt(u.need) + "</span>" + foot + "</div>";
-          }).join("") + "</div>";
-        }).join("") +
+            return '<div class="f-item' + (up ? "" : " f-owned") + (o.i === tutTarget() ? " f-target" : "") + (locked && up ? " f-locked" : "") + '">' + shopPic(u) + "<b>" + esc(u.name) + '</b><span class="f-price tabnum">' + fmt(u.need) + "</span>" + foot + "</div>";
+          }).join("") + "</div></div>";
+        }).join("") + "</div>" +
         (host ? '<div class="f-teach"><span><b>Teacher test</b><br><span class="gm g-small">Give your own boat everything, to try every part of the sea. Pupils are not affected.</span></span>' +
           '<button type="button" class="gbtn g-small' + (F.all ? "" : " g-ghost") + '" id="f-testall" aria-pressed="' + F.all + '">' + (F.all ? "On" : "Off") + "</button></div>" : "");
       el.querySelectorAll("[data-buy]").forEach(function (b) { b.onclick = function () { buy(Number(b.getAttribute("data-buy")), b); }; });
@@ -879,8 +924,7 @@
         '<button type="button" class="gbtn" id="f-c">' + ICO.cast + "Cast</button>" +
         '<button type="button" class="gbtn g-ghost" id="f-r" aria-label="Sail right">' + ICO.right + "</button></div>" +
         '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-book">' + ICO.book + "Fish book <b></b></button>" +
-        '<button type="button" class="gbtn g-ghost g-small" id="f-gear">' + ICO.lock + "Shop</button></div>" +
-        '<p class="gm g-small c-help">Arrow keys (or A and D) to sail. Space to cast. Each cast uses energy: more in deeper water. Sail back to the harbour on the left and hold Sell (or Space) to sell your catch to the fish dealer, then hold Shop (or B) to spend it on bigger bags, better rods, faster boats and new places to fish. Scroll or press + and - to zoom.</p></div>' +
+        '<button type="button" class="gbtn g-ghost g-small" id="f-gear">' + ICO.lock + "Shop</button></div></div>" +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}

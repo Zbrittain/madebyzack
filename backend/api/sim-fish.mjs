@@ -3,6 +3,8 @@
 // when the bag is nearly full or they could afford the next thing.
 import { ZONES, UNLOCKS, FISH, roll, gear, better, START_ENERGY } from "./fish.mjs";
 const ZX = [170, 950, 1700, 2450, 3200], SPEEDS = [170, 250, 340];
+// The tutorial (fish.js) makes pupils buy these first, in order: a new place, a bigger bag, a better rod
+const TUT = [UNLOCKS.findIndex((u) => u.kind === "zone"), UNLOCKS.findIndex((u) => u.kind === "bag" && u.need), UNLOCKS.findIndex((u) => u.kind === "rod" && u.need)];
 function game({ secsPerQ = 12, right = 0.7, energy = 20, minutes = 10, castSecs = 2.5 } = {}) {
   let t = 0, en = START_ENERGY, bag = 0, sold = 0, spent = 0, owned = [], x = 200, got = {}, lost = 0, casts = 0;
   const at = (z) => ZX[z] + 120;
@@ -10,10 +12,11 @@ function game({ secsPerQ = 12, right = 0.7, energy = 20, minutes = 10, castSecs 
   const shop = () => {
     let bought = true;
     while (bought) { bought = false; const g = gear(owned);
-      for (let i = 0; i < UNLOCKS.length; i++) { const u = UNLOCKS[i]; if (!u.need || !better(u, g) || sold - spent < u.need) continue;
+      const tut = TUT.find((i) => !owned.includes(i));
+      for (let i = 0; i < UNLOCKS.length; i++) { const u = UNLOCKS[i]; if (!u.need || !better(u, g) || sold - spent < u.need || (tut != null && i !== tut)) continue;
         owned.push(i); spent += u.need; if (u.kind === "zone") got[u.name] = Math.round(t); bought = true; break; } }
   };
-  const nextPrice = () => { const g = gear(owned); const u = UNLOCKS.find((u) => u.need && better(u, g)); return u ? u.need : Infinity; };
+  const nextPrice = () => { const g = gear(owned), tut = TUT.find((i) => !owned.includes(i)); const u = tut != null ? UNLOCKS[tut] : UNLOCKS.find((u) => u.need && better(u, g)); return u ? u.need : Infinity; };
   while (t < minutes * 60) {
     const g = gear(owned), z = g.zone, cost = ZONES[z].cost;
     if (en < cost) { t += secsPerQ; if (Math.random() < right) en += energy; continue; }

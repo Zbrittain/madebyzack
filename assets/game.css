@@ -1436,3 +1436,15 @@ html[data-motion="reduce"] .game .f-goback,html[data-motion="reduce"] .game .f-b
 .game .f-tenergy .c-bar{width:80px}
 .game .f-bag .f-bagbar{width:56px}
 @media (max-width:1250px){.game .f-tl i{display:none}.game .f-tile{padding:4px 10px 6px}.game .f-tenergy .c-bar{width:56px}.game .f-bag .f-bagbar{width:40px}}
+/* Data Fishing shop, compact (2026-12-10): groups sit side by side when they fit (rods and boats share a line), smaller cards */
+.game .f-groups{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}
+.game .f-group{flex:0 1 auto;min-width:0}
+.game .f-groups .f-sgroup{margin:8px 0 6px}
+.game .f-groups .f-items{display:flex;flex-wrap:wrap;gap:8px}
+.game .f-groups .f-item{width:132px;padding:8px;gap:2px}
+.game .f-groups .f-ipic{height:48px}
+.game .f-groups .f-ipic img{width:38px;height:28px}
+.game .f-groups .f-ipic svg{width:44px;height:44px}
+.game .f-groups .f-item b{font-size:.92rem;line-height:1.2}
+.game .f-item.f-target{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.45)}
+.game .f-item.f-locked{opacity:.55}
