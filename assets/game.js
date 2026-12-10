@@ -1207,9 +1207,10 @@
       return '<div class="gcard">' + lbl("Pupils' names", "Random names: everyone gets a friendly name, like Turbo Pixel. Typed names are checked for rude words, including spaced out and look-alike spellings. Click a name in the lobby to remove that pupil: they can join again with a different name, and the removed name is blocked.") +
         segOf("names", setup.names === "typed" ? "typed" : "random", [["random", "Random names"], ["typed", "Pupils type their own"]]) + "</div>";
     }
-    // The topic picker, the same for every game. Two sections (GCSE and KS3), each a list of topic
-    // cards with icons like the topic pages. Open a card to tick its sub topics one by one, or press
-    // "All". Picks from both sections are listed at the top, with how many questions they give.
+    // The topic picker, the same for every game (rebuilt 2026-12-10, Zack: "gross and confusing", jumped to the top on each tick).
+    // First pick the course (GCSE or KS3, never both in one game), then tick sub topics. Each group (a GCSE topic or a
+    // KS3 year) is one card: header with an "All" tick, sub topics as small tick chips that wrap. One fixed summary
+    // line on top (count, questions, Clear). Ticking only updates the page in place, so the page never moves.
     // New games should use topicsCard() and mountTopics() so the picker stays the same everywhere.
     var tpCounts = {};   // counts: tpCounts.q (questions) and tpCounts.w (Pixel Pictures words)
     function topicsCard() { return '<div class="gcard tp-wrap"><p class="g-lbl">1. Topics</p><div id="tpick"></div></div>'; }
@@ -1217,92 +1218,89 @@
     var TICK = '<svg class="tp-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     function mountTopics(TOPICS, isDraw, changed) {
       var el = document.getElementById("tpick"); if (!el) return;
-      var kind = isDraw ? "w" : "q", counts = tpCounts[kind] || {};
+      var kind = isDraw ? "w" : "q";
+      var isKs = function (c) { return /^Y/.test(c); };
       var has = function (c) { return setup.subs.indexOf(c) >= 0; };
-      var gc = TOPICS.filter(function (t) { return !/^Y/.test(t.code); }), ks = TOPICS.filter(function (t) { return /^Y/.test(t.code); });
-      // KS3: the same 11 topics in Year 7, 8 and 9, shown as one card per topic with a tick for each year
-      var krows = [];
-      ks.forEach(function (t) { t.subs.forEach(function (c) {
-        var n = +c.split(".")[1], r = krows[n] || (krows[n] = { n: n, name: (CFG.subs[c] || {}).name || c, cells: [] });
-        r.cells.push({ code: c, yr: t.name }); }); });
-      krows = krows.filter(Boolean);
-      var inGc = setup.subs.filter(function (c) { return !/^Y/.test(c); }).length, inKs = setup.subs.length - inGc;
-      var tab = setup.tab === "ks3" && ks.length ? "ks3" : setup.tab === "gcse" || !ks.length ? "gcse" : inKs && !inGc ? "ks3" : "gcse";
-      var cnt = function (c) { return counts[c] == null ? "" : counts[c] + (isDraw ? " words" : " Qs"); };
-      var row = function (code, ico, label) {
-        return '<button type="button" class="tp-row" data-sub="' + esc(code) + '" aria-pressed="' + has(code) + '">' +
-          '<span class="tp-box">' + TICK + "</span>" + (ico ? tpIco(ico, "tp-si") : "") + '<span class="tp-rname">' + label + "</span>" +
-          '<span class="tp-n tabnum" data-n="' + esc(code) + '">' + cnt(code) + "</span></button>"; };
-      // Every topic card is always open: its ticks show straight away, no dropdowns
-      var card = function (key, ico, title, codes, rows, what) {
-        var on = codes.filter(has).length, all = codes.length && on === codes.length;
-        return '<section class="tp-card' + (on ? " tp-some" : "") + '"><div class="tp-head">' +
-          '<div class="tp-open">' +
-          '<span class="tp-ib">' + tpIco(ico) + '</span><span class="tp-name"><b>' + title + '</b><span class="gm g-small">' +
-          (on ? on + " of " + codes.length + " picked" : what) + "</span></span></div>" +
-          '<button type="button" class="tp-all" data-many="' + esc(codes.join(" ")) + '" aria-pressed="' + all + '" aria-label="All of ' + title + '">' +
+      var gc = TOPICS.filter(function (t) { return !isKs(t.code); }), ks = TOPICS.filter(function (t) { return isKs(t.code); });
+      var inKs = setup.subs.filter(isKs).length, inGc = setup.subs.length - inKs;
+      var tab = !ks.length ? "gcse" : setup.tab === "ks3" || setup.tab === "gcse" ? setup.tab : inKs && !inGc ? "ks3" : "gcse";
+      setup.tab = tab;
+      // Never both courses in one game: drop any old picks from the other course
+      var before = setup.subs.length;
+      setup.subs = setup.subs.filter(function (c) { return tab === "ks3" ? isKs(c) : !isKs(c); });
+      if (setup.subs.length !== before) put("mbz-host-setup", setup);
+      var groups = tab === "ks3" ? ks : gc, order = [];
+      groups.forEach(function (t) { order = order.concat(t.subs); });
+      var short = function (c) { var s = CFG.subs[c] || {}; return esc(s.short || s.name || c); };
+      var chip = function (c) {
+        var ico = isKs(c) ? "ks3." + c.split(".")[1] : c;
+        return '<button type="button" class="tp-chip" data-sub="' + esc(c) + '" aria-pressed="' + has(c) + '" title="' + esc((CFG.subs[c] || {}).name || c) + '">' +
+          '<span class="tp-box">' + TICK + "</span>" + tpIco(ico, "tp-si") + '<span class="tp-cn">' + (isKs(c) ? "" : '<span class="tp-code">' + esc(c) + "</span> ") + short(c) + "</span></button>"; };
+      var card = function (t) {
+        var title = isKs(t.code) ? esc(t.name) : '<span class="tp-code">' + esc(t.code) + "</span> " + esc(t.name);
+        var ico = isKs(t.code) ? "ks3.1" : t.code;
+        return '<section class="tp-card" data-grp="' + esc(t.subs.join(" ")) + '"><div class="tp-head">' +
+          '<span class="tp-ib">' + (isKs(t.code) ? '<b class="tp-yr">' + esc(t.code.replace("Y", "")) + "</b>" : tpIco(ico)) + "</span>" +
+          '<span class="tp-name"><b>' + title + '</b><span class="gm g-small tp-of"></span></span>' +
+          '<button type="button" class="tp-all" data-many="' + esc(t.subs.join(" ")) + '" aria-pressed="false" aria-label="All of ' + esc(t.name) + '">' +
           '<span class="tp-box">' + TICK + "</span>All</button></div>" +
-          '<div class="tp-body">' + rows + "</div></section>"; };
-      var label = function (c) { var s = CFG.subs[c] || {}; return /^Y/.test(c) ? esc(c.split(".")[0].replace("Y", "Year ") + ": " + (s.name || c)) : esc(c + " " + (s.short || s.name || "")); };
-      var order = []; TOPICS.forEach(function (t) { order = order.concat(t.subs); });
-      var picked = setup.subs.filter(function (c) { return order.indexOf(c) >= 0; }).sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
-      var total = picked.reduce(function (a, c) { return a + (+counts[c] || 0); }, 0), word = isDraw ? " words" : " questions";
-      // The list of what's picked: a whole topic (or whole year) shows as one chip
-      function chips() {
-        var done = {}, out = "";
-        var x = function (attr, v, text) { return '<button type="button" class="g-chip" ' + attr + '="' + esc(v) + '" aria-pressed="true" aria-label="Remove ' + text + '">' + text + ' <span aria-hidden="true">&times;</span></button>'; };
-        TOPICS.forEach(function (t) {
-          if (t.subs.length > 1 && t.subs.every(has)) { t.subs.forEach(function (c) { done[c] = 1; }); out += x("data-many", t.subs.join(" "), esc((/^Y/.test(t.code) ? "" : t.code + " ") + t.name + ": all")); }
-          else t.subs.forEach(function (c) { if (has(c) && !done[c]) { done[c] = 1; out += x("data-sub", c, label(c)); } });
-        });
-        return out;
-      }
-      var html = '<div class="tp-sum" aria-live="polite">' +
-        (picked.length ? '<p><span><b>' + picked.length + (picked.length === 1 ? " sub topic" : " sub topics") + " picked</b>" + (tpCounts[kind] ? ", " + total + word : "") + "</span>" +
-          '<button type="button" class="gbtn g-ghost g-small" id="tpclear">Clear</button></p>' +
-          '<div class="tp-picked">' + chips() + "</div>"
-          : '<p class="gm">Nothing picked yet. Tick what you want to cover below.</p>') + "</div>";
+          '<div class="tp-chips">' + t.subs.map(chip).join("") + "</div></section>"; };
+      var html = "";
       if (ks.length) html += '<div class="tp-tabs" role="tablist" aria-label="Course">' +
-        [["gcse", "GCSE (J277)", inGc], ["ks3", "KS3 (Years 7 to 9)", inKs]].map(function (t) {
-          return '<button type="button" role="tab" class="tp-tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] +
-            (t[2] ? ' <span class="tp-badge tabnum">' + t[2] + "</span>" : "") + "</button>"; }).join("") + "</div>";
-      if (tab === "gcse") html += '<div class="tp-list">' + gc.map(function (t) {
-        return card(t.code, t.code, esc(t.code + " " + t.name), t.subs, t.subs.map(function (c) { return row(c, c, label(c)); }).join(""), t.subs.length + (t.subs.length === 1 ? " sub topic" : " sub topics")); }).join("") + "</div>";
-      else {
-        // KS3 as one table: a row per topic, a column per year. The column heads tick a whole year, "All" ticks a whole topic.
-        var box = function (attr, v, on, text, aria) {
-          return '<button type="button" class="tp-cell" ' + attr + '="' + esc(v) + '" aria-pressed="' + on + '"' + (aria ? ' aria-label="' + aria + '"' : "") + '>' +
-            '<span class="tp-box">' + TICK + "</span>" + (text ? '<span class="tp-ct">' + text + "</span>" : "") + "</button>"; };
-        html += '<div class="tp-ktab" role="group" aria-label="KS3 topics by year"><div class="tp-kr tp-kh"><span class="gm g-small">Tick a whole year, or single topics</span>' +
-          ks.map(function (t) { return box("data-many", t.subs.join(" "), t.subs.length && t.subs.every(has), esc(t.name), "All of " + esc(t.name)); }).join("") +
-          '<span class="tp-kall gm g-small">All years</span></div>' +
-          krows.map(function (r) {
-            var codes = r.cells.map(function (x) { return x.code; }), on = codes.filter(has).length;
-            return '<div class="tp-kr' + (on ? " tp-some" : "") + '"><span class="tp-kname"><span class="tp-ib">' + tpIco("ks3." + r.n) + "</span><b>" + esc(r.name) + "</b></span>" +
-              r.cells.map(function (x) { return box("data-sub", x.code, has(x.code), '<span class="tp-n tabnum" data-n="' + esc(x.code) + '">' + cnt(x.code) + "</span>", esc(x.yr + ": " + r.name)); }).join("") +
-              box("data-many", codes.join(" "), on === codes.length, "", "All years of " + esc(r.name)) + "</div>"; }).join("") + "</div>";
-      }
+        [["gcse", "GCSE (J277)"], ["ks3", "KS3 (Years 7 to 9)"]].map(function (t) {
+          return '<button type="button" role="tab" class="tp-tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
+        '<div class="tp-ask" id="tpask" hidden></div>';
+      html += '<div class="tp-sum" aria-live="polite"><span id="tpsumt"></span><button type="button" class="gbtn g-ghost g-small" id="tpclear">Clear</button></div>';
+      html += '<div class="tp-list">' + groups.map(card).join("") + "</div>";
       el.innerHTML = html;
-      function redraw(focus) {
-        put("mbz-host-setup", setup); mountTopics(TOPICS, isDraw, changed); changed();
-        var f = focus && el.querySelector(focus); if (f) f.focus();
+      // Update ticks, group headers and the summary in place (no redraw, so nothing moves)
+      function sync() {
+        var counts = tpCounts[kind] || {};
+        el.querySelectorAll("[data-sub]").forEach(function (b) { b.setAttribute("aria-pressed", has(b.getAttribute("data-sub"))); });
+        el.querySelectorAll(".tp-card").forEach(function (cd) {
+          var cs = cd.getAttribute("data-grp").split(" "), on = cs.filter(has).length;
+          cd.classList.toggle("tp-some", on > 0);
+          cd.querySelector(".tp-all").setAttribute("aria-pressed", on === cs.length);
+          cd.querySelector(".tp-of").textContent = on ? on + " of " + cs.length + " picked" : cs.length + (cs.length === 1 ? " sub topic" : " sub topics");
+        });
+        var picked = setup.subs.filter(function (c) { return order.indexOf(c) >= 0; });
+        var total = picked.reduce(function (a, c) { return a + (+counts[c] || 0); }, 0);
+        el.querySelector("#tpsumt").innerHTML = picked.length
+          ? "<b>" + picked.length + (picked.length === 1 ? " sub topic" : " sub topics") + " picked</b>" + (tpCounts[kind] ? ", " + total + (isDraw ? " words" : " questions") : "")
+          : '<span class="gm">Nothing picked yet. Tick topics below.</span>';
+        el.querySelector("#tpclear").hidden = !picked.length;
       }
-      var sel = function (attr, v) { return "[" + attr + '="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]'; };
-      el.querySelectorAll(".tp-row[data-sub],.tp-cell[data-sub],.tp-picked [data-sub]").forEach(function (b) { b.onclick = function () {
-        var c = b.getAttribute("data-sub"), i = setup.subs.indexOf(c), inList = !!b.closest(".tp-picked");
+      function save() { put("mbz-host-setup", setup); sync(); changed(); }
+      el.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
+        var c = b.getAttribute("data-sub"), i = setup.subs.indexOf(c);
         if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(c);
-        redraw(inList ? "#tpclear" : sel("data-sub", c)); }; });
+        save(); }; });
       el.querySelectorAll("[data-many]").forEach(function (b) { b.onclick = function () {
-        var v = b.getAttribute("data-many"), cs = v.split(" "), all = cs.every(has);
+        var cs = b.getAttribute("data-many").split(" "), all = cs.every(has);
         setup.subs = setup.subs.filter(function (c) { return cs.indexOf(c) < 0; });
         if (!all) setup.subs = setup.subs.concat(cs);
-        redraw(sel("data-many", v)); }; });
-      el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { setup.tab = b.getAttribute("data-tab"); redraw(sel("data-tab", setup.tab)); }; });
-      var cl = el.querySelector("#tpclear"); if (cl) cl.onclick = function () { setup.subs = []; redraw(".tp-tab[aria-selected=true]"); };
+        save(); }; });
+      el.querySelector("#tpclear").onclick = function () { setup.subs = []; save(); var t = el.querySelector(".tp-tab[aria-selected=true]") || el.querySelector(".tp-chip"); if (t) t.focus({ preventScroll: true }); };
+      // Switching course clears the picks (no mixing). If something is picked, ask first.
+      var ask = el.querySelector("#tpask");
+      function go(t) { setup.tab = t; setup.subs = []; put("mbz-host-setup", setup); mountTopics(TOPICS, isDraw, changed); changed();
+        var f = el.querySelector('.tp-tab[aria-selected=true]'); if (f) f.focus({ preventScroll: true }); }
+      el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () {
+        var t = b.getAttribute("data-tab"); if (t === tab) { ask.hidden = true; return; }
+        if (!setup.subs.length) { go(t); return; }
+        ask.innerHTML = "<span>Switch to " + (t === "ks3" ? "KS3" : "GCSE") + "? A game uses one course, so your " +
+          (tab === "ks3" ? "KS3" : "GCSE") + (setup.subs.length === 1 ? " pick" : " picks") + " will be cleared.</span>" +
+          '<span class="tp-askb"><button type="button" class="gbtn g-small" id="tpyes">Switch</button><button type="button" class="gbtn g-ghost g-small" id="tpno">Keep ' + (tab === "ks3" ? "KS3" : "GCSE") + "</button></span>";
+        ask.hidden = false;
+        ask.querySelector("#tpyes").onclick = function () { go(t); };
+        ask.querySelector("#tpno").onclick = function () { ask.hidden = true; };
+        ask.querySelector("#tpyes").focus({ preventScroll: true });
+      }; });
+      sync();
       // Question (or word) counts arrive once the bank has loaded
       if (!tpCounts[kind]) (isDraw ? drawWords() : bank()).then(function (b) {
         var c = tpCounts[kind] = {}; Object.keys(b).forEach(function (k) { if (Array.isArray(b[k])) c[k] = b[k].length; });
-        if (document.getElementById("tpick") === el) mountTopics(TOPICS, isDraw, changed);
+        if (document.getElementById("tpick") === el) sync();
       });
     }
     // Same look for every game's own settings: a "Game" heading over them, and each switch's grey explanation moved

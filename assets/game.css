@@ -357,52 +357,8 @@ html[data-motion="reduce"] .game .pr-board.pr-shake{animation:none}
 .game .c-pstat{font-size:.9rem;opacity:.9}
 .game .c-low{color:var(--g-warn);font-weight:800}
 /* The topic picker, shared by every game's setup screen: sections, topic cards with icons, big tick rows */
-.game .tp-wrap{display:flex;flex-direction:column;gap:12px}
-.game .tp-sum{border:2px dashed var(--g-line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
-.game .tp-sum p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0}
-.game .tp-sum .gbtn{margin-left:auto}
-.game .tp-picked{display:flex;flex-wrap:wrap;gap:6px}
-.game .tp-picked .g-chip{font-size:.85rem}
-.game .tp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--g-bg);border:2px solid var(--g-line);border-radius:14px;padding:4px}
-.game .tp-tab{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 8px;background:transparent;color:var(--g-fg);cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px}
-.game .tp-tab[aria-selected="true"]{background:var(--g-hi);color:var(--g-hi-ink)}
-.game .tp-badge{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--g-fg);color:var(--g-bg);font-size:.8rem;line-height:1.6}
-.game .tp-years{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.game .tp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;align-items:start}
-.game .tp-card{border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg);overflow:hidden}
-.game .tp-card.tp-some{border-color:var(--g-hi)}
-.game .tp-head{display:flex;align-items:stretch}
-.game .tp-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:var(--g-fg);padding:10px 12px;min-height:56px}
-.game .tp-ib{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--g-bg2);color:var(--g-hi);border:2px solid var(--g-line)}
-.game .tp-ib .ico{width:22px;height:22px}
-.game .tp-name{display:flex;flex-direction:column;min-width:0}
-.game .tp-name b{font-weight:600;line-height:1.25}
-.game .tp-all{font:inherit;font-weight:600;display:flex;align-items:center;gap:8px;border:0;border-left:2px solid var(--g-line);background:transparent;color:var(--g-fg);padding:0 14px;cursor:pointer;min-height:44px}
-.game .tp-years .tp-all{border:2px solid var(--g-line);border-radius:999px;padding:4px 14px 4px 8px}
-.game .tp-all:hover,.game .tp-row:hover{background:var(--g-bg2)}
-.game .tp-body{display:flex;flex-direction:column;border-top:2px solid var(--g-line);padding:6px}
-.game .tp-row{font:inherit;width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:10px;background:transparent;color:var(--g-fg);padding:8px;min-height:44px;cursor:pointer}
-.game .tp-rname{flex:1;min-width:0}
-.game .tp-n{color:var(--g-muted);font-size:.85rem;white-space:nowrap}
-.game .tp-si{width:20px;height:20px;color:var(--g-muted)}
-.game .tp-box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--g-line);display:grid;place-items:center;background:var(--g-bg2)}
-.game .tp-tick{width:18px;height:18px;fill:none;stroke:var(--g-hi-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .game [aria-pressed="true"]>.tp-box{background:var(--g-hi);border-color:var(--g-hi)}
 .game [aria-pressed="true"]>.tp-box .tp-tick{opacity:1}
-.game .tp-ktab{display:flex;flex-direction:column;gap:6px}
-.game .tp-kr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(64px,88px)) 56px;align-items:center;gap:4px;border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg);padding:4px 4px 4px 8px}
-.game .tp-kr.tp-some{border-color:var(--g-hi)}
-.game .tp-kh{border:0;background:transparent;padding-top:0;padding-bottom:0}
-.game .tp-kall{text-align:center;line-height:1.1}
-.game .tp-kname{display:flex;align-items:center;gap:10px;min-width:0}
-.game .tp-kname b{font-weight:600;line-height:1.25}
-.game .tp-kname .tp-ib{width:34px;height:34px}
-.game .tp-cell{font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:10px;background:transparent;color:var(--g-fg);padding:6px 2px;cursor:pointer;min-height:48px}
-.game .tp-cell:hover{background:var(--g-bg2)}
-.game .tp-kr .tp-cell[aria-pressed="true"]{background:color-mix(in srgb,var(--g-hi) 16%,transparent)}
-.game .tp-ct{font-size:.85rem;line-height:1.1;text-align:center}
-@media (max-width:520px){.game .tp-kr{grid-template-columns:minmax(0,1fr) repeat(3,40px) 40px;gap:2px;padding-left:8px}.game .tp-kh>.gm:first-child{visibility:hidden}.game .tp-kname .tp-ib,.game .tp-cell .tp-n{display:none}.game .tp-kname b{font-size:.9rem;overflow-wrap:anywhere}.game .tp-ct,.game .tp-kall{font-size:.75rem}}
-@media (max-width:520px){.game .tp-all{padding:0 10px}.game .tp-ib{width:34px;height:34px}.game .tp-tab{font-size:.9rem}}
 /* Cloud Climb energy: a number and a bar, amber when low, red when empty, plus a warning over the game */
 .game .c-energy{display:inline-flex;align-items:center;gap:10px;color:var(--g-hi)}
 .game .c-en{display:inline-flex;align-items:center;gap:6px;font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:800;white-space:nowrap}
@@ -1002,17 +958,6 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .game .f-youtag::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#ffb703}
 .game .f-tgt.f-mate{opacity:.85}
 .game .f-matetag{background:#6c7a89}
-/* KS3 table on a narrow setup column (Zack's bug, 2026-12-08): it follows the table's own width, not the window's.
-   Narrow: the topic name gets its own line above the year ticks, so nothing overlaps at any width or text size */
-.game .tp-ktab{container-type:inline-size}
-.game .tp-kname b{overflow-wrap:anywhere}
-@container (max-width:600px){
-  .game .tp-kr{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(48px,64px);row-gap:2px;padding:6px 6px 4px 10px}
-  .game .tp-kname,.game .tp-kh>.gm:first-child{grid-column:1/-1}
-  .game .tp-kh>.gm:first-child{visibility:visible}
-  .game .tp-kname .tp-ib{width:28px;height:28px}
-}
-
 /* Dotpath tile on the Play screen (2026-12-09) */
 .g-dotpath{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
 .g-dotpath b{display:block;font-size:1.15rem}
@@ -1451,3 +1396,35 @@ html[data-motion="reduce"] .game .f-goback,html[data-motion="reduce"] .game .f-b
 .game .f-groups .f-item b{font-size:.92rem;line-height:1.2}
 .game .f-item.f-target{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.45)}
 .game .f-item.f-locked{opacity:.55}
+.game .tp-wrap{display:flex;flex-direction:column;gap:12px}
+/* Topic picker (2026-12-10): course tabs, one fixed summary line, groups of tick chips */
+.game .tp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--g-bg);border:2px solid var(--g-line);border-radius:14px;padding:4px}
+.game .tp-tab{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 8px;background:transparent;color:var(--g-fg);cursor:pointer;min-height:44px}
+.game .tp-tab[aria-selected="true"]{background:var(--g-hi);color:var(--g-hi-ink)}
+.game .tp-ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px solid #e0a400;background:color-mix(in srgb,#ffb703 14%,var(--g-bg));border-radius:14px;padding:10px 12px}
+.game .tp-ask[hidden]{display:none}
+.game .tp-askb{display:flex;gap:8px;margin-left:auto}
+.game .tp-sum{display:flex;align-items:center;gap:8px 12px;min-height:44px;border:2px dashed var(--g-line);border-radius:14px;padding:4px 6px 4px 12px}
+.game .tp-sum .gbtn{margin-left:auto;white-space:nowrap}
+.game .tp-sum .gbtn[hidden]{display:none}
+.game .tp-list{display:flex;flex-direction:column;gap:10px}
+.game .tp-card{border:2px solid var(--g-line);border-radius:14px;background:var(--g-bg);padding:8px 8px 10px}
+.game .tp-card.tp-some{border-color:var(--g-hi)}
+.game .tp-head{display:flex;align-items:center;gap:10px;padding:0 2px 8px 4px}
+.game .tp-ib{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--g-bg2);color:var(--g-hi);border:2px solid var(--g-line)}
+.game .tp-ib .ico{width:20px;height:20px}
+.game .tp-yr{font-size:1.05rem}
+.game .tp-name{flex:1;min-width:0;display:flex;flex-direction:column}
+.game .tp-name b{font-weight:600;line-height:1.25}
+.game .tp-code{color:var(--g-muted);font-weight:600}
+.game .tp-all{font:inherit;font-weight:600;display:flex;align-items:center;gap:8px;border:2px solid var(--g-line);border-radius:999px;background:transparent;color:var(--g-fg);padding:4px 14px 4px 6px;cursor:pointer;min-height:40px}
+.game .tp-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:6px}
+.game .tp-chip{font:inherit;font-size:.92rem;display:flex;align-items:center;gap:8px;text-align:left;border:2px solid var(--g-line);border-radius:12px;background:var(--g-bg2);color:var(--g-fg);padding:6px 10px 6px 6px;min-height:44px;cursor:pointer}
+.game .tp-chip[aria-pressed="true"]{border-color:var(--g-hi);background:color-mix(in srgb,var(--g-hi) 14%,var(--g-bg))}
+.game .tp-chip:hover,.game .tp-all:hover{border-color:var(--g-hi)}
+.game .tp-cn{flex:1;min-width:0;line-height:1.2;overflow-wrap:anywhere}
+.game .tp-si{flex:0 0 auto;width:18px;height:18px;color:var(--g-muted)}
+.game .tp-box{flex:0 0 auto;width:24px;height:24px;border-radius:7px;border:2px solid var(--g-line);display:grid;place-items:center;background:var(--g-bg)}
+.game .tp-tick{width:16px;height:16px;fill:none;stroke:var(--g-hi-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.game [aria-pressed="true"]>.tp-box{background:var(--g-hi);border-color:var(--g-hi)}
+.game [aria-pressed="true"]>.tp-box .tp-tick{opacity:1}
