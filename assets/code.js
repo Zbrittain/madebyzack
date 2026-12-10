@@ -589,11 +589,30 @@
     };
     if (LES) { sw(cur); return; }
     var exB = pane.querySelector("[data-exbtn]"), exP = pane.querySelector(".ce-ex");
+    exP.querySelector(".ce-exh").insertAdjacentHTML("beforeend", ' <a href="/code/toolbox/">More examples in the HTML and CSS toolbox</a>');
     exB.setAttribute("aria-expanded", "false");
     exB.onclick = function () { exP.hidden = !exP.hidden; exB.setAttribute("aria-expanded", exP.hidden ? "false" : "true"); };
     exP.querySelectorAll("[data-ex]").forEach(function (b) { b.onclick = function () {
       var x = HTML_EX[+b.getAttribute("data-ex")]; files.html = x[2]; files.css = x[3];
       keep("html", x[2]); keep("css", x[3]); exP.hidden = true; exB.setAttribute("aria-expanded", "false"); sw("html"); }; });
+    // "Try it in the editor" on /code/toolbox/: load that example, and keep the pupil's own code for one Undo
+    var tried = null;
+    try { tried = JSON.parse(sessionStorage.getItem("mbz-code-try") || "null"); sessionStorage.removeItem("mbz-code-try"); } catch (e) {}
+    if (tried) {
+      var before = { html: files.html, css: files.css };
+      files.html = tried.html || ""; files.css = tried.css || ""; keep("html", files.html); keep("css", files.css);
+      var note = document.createElement("div");
+      note.className = "ce-tried"; note.setAttribute("role", "status");
+      note.innerHTML = ic("checkcircle") + "<span>Loaded <b>" + esc(tried.t || "an example") + "</b> from the Toolbox. Change it to make it yours.</span>" +
+        '<button type="button" class="ce-tb" data-undo>' + ic("cycle") + "<span>Undo: get my code back</span></button>" +
+        '<a class="ce-tb" href="/code/toolbox/">' + ic("box") + "<span>Back to the Toolbox</span></a>";
+      pane.insertBefore(note, pane.firstChild);
+      note.querySelector("[data-undo]").onclick = function () {
+        files.html = before.html; files.css = before.css; keep("html", files.html); keep("css", files.css); sw("html"); note.remove();
+      };
+      sw(tried.css && !tried.html.trim() ? "css" : "html");
+      return;
+    }
     update();
   }
 

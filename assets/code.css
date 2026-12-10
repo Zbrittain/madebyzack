@@ -233,3 +233,53 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .lx-ed .ce-err,.lx-ed .ce-check{margin-top:10px}
 .lx-step.done .lx-btns,.lx-step.done .lx-hintbox,.lx-step.done .lx-showbox{display:none}
 @media (max-width:600px){.lx-card{padding:16px 14px}.lx-step{padding:10px 8px;gap:10px}.lx-sn{width:40px;height:40px}}
+
+/* Starter / Core / Challenge headings in the lesson paths, and the Toolbox links (2026-12-10) */
+.lx-tierh{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.lx-tierh:first-child{margin-top:0}
+.lx-tierh .eq-lv{margin-left:0;font-size:.95rem;padding:3px 14px}
+.lx-tblink,.lx-tbbanner{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;border:2.5px dashed var(--line);color:var(--fg);text-decoration:none;width:100%;box-sizing:border-box}
+.lx-tblink:hover,.lx-tbbanner:hover{border-color:var(--accent)}
+.lx-tblink svg,.lx-tbbanner svg{width:1.6rem;height:1.6rem;flex:none;color:var(--accent)}
+.lx-tbbanner{border-style:solid;background:var(--surface);margin:-6px 0 22px}
+.lx-tbbanner b{display:block;font-size:1.1rem}
+.lx-tblink b{margin-right:6px}
+
+/* HTML and CSS toolbox (/code/toolbox/) */
+.tb-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;margin:0 0 14px;border-radius:18px;background:var(--surface);border:2px solid var(--line)}
+.tb-barh{font-weight:700}
+.tb-lvs{display:flex;flex-wrap:wrap;gap:6px}
+.tb-lv,.tb-jump{font:inherit;font-weight:600;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tb-lv[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+.tb-jump{margin-left:auto}.tb-jump + .tb-jump{margin-left:0}
+.tb-how{display:flex;gap:10px;align-items:flex-start;line-height:1.5;margin:0 0 20px}
+.tb-how svg{width:1.3rem;height:1.3rem;flex:none;margin-top:3px;color:var(--accent)}
+.tb-group{margin-top:26px;scroll-margin-top:80px}
+.tb-group > h2{margin-bottom:2px}
+.tb-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.tb-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--surface);border:2px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600}
+.tb-chip:hover{border-color:var(--accent)}
+.tb-chip svg,.tb-h svg{width:1.1rem;height:1.1rem;color:var(--accent)}
+.tb-cat{scroll-margin-top:80px}
+.tb-h{display:flex;align-items:center;gap:8px;font-size:1.25rem;margin:22px 0 10px}
+.tb-h svg{width:1.4rem;height:1.4rem}
+.tb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.tb-card{display:flex;flex-direction:column;padding:16px 18px;border-radius:20px;background:var(--surface);border:2px solid var(--line);min-width:0}
+.tb-card[hidden]{display:none}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tb-top h3{margin:0;font-size:1.12rem}
+.tb-top .eq-lv{margin-left:0;flex:none}
+.tb-what{margin:6px 0 0;color:var(--muted)}
+.tb-lbl{margin:12px 0 0;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tb-card pre.lx-code{margin-top:4px;font-size:.95rem}
+.tb-tip{display:flex;gap:8px;margin:10px 0 0;font-size:.95rem;line-height:1.45}
+.tb-tip svg{width:1.1rem;height:1.1rem;flex:none;margin-top:3px;color:var(--accent)}
+.tb-view{width:100%;height:170px;margin-top:4px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.tb-try{margin-top:12px;align-self:flex-start}
+.tb-none{margin:0}
+
+/* editor: an example loaded from the Toolbox, with Undo */
+.ce-tried{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;margin-bottom:10px;border-radius:14px;background:var(--accent-soft);border:2px solid var(--accent)}
+.ce-tried > svg{width:1.3rem;height:1.3rem;color:var(--accent);flex:none}
+.ce-tried > span{flex:1;min-width:200px}
+.ce-tried a.ce-tb{text-decoration:none}

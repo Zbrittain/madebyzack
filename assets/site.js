@@ -4203,3 +4203,53 @@ window.mbzFit = function (box, min) {
   while (over() && k > min + 0.01) { k = Math.round((k - 0.05) * 100) / 100; box.style.fontSize = k + "em"; }
   if (over()) box.style.overflowY = "auto";
 };
+
+// Copy buttons on code examples (Zack, 2026-12-10): every code block (topic pages, KS3 cards, code lessons, the
+// HTML and CSS toolbox) gets a small Copy button at its top right. Not in Exam practice or games (data-mist): those
+// stay hard to copy on purpose.
+(function () {
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>';
+  function textOf(el) {
+    if (el.matches("ol.trcode")) return Array.prototype.map.call(el.querySelectorAll("li"), function (li) { return li.textContent.replace(/ /g, " ").replace(/\s+$/, ""); }).join("\n");
+    return el.textContent.replace(/ /g, " ").replace(/\n+$/, "");
+  }
+  function copy(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); }
+      ta.remove();
+    });
+  }
+  function add(root) {
+    (root || document).querySelectorAll("pre.code-ex, pre.lx-code, ol.trcode").forEach(function (el) {
+      if (el.closest(".cp-wrap, [data-mist], .game, .ce, .present") || el.matches(".mtcode, .tpcode, .xlcode")) return;
+      var w = document.createElement("div");
+      w.className = "cp-wrap";
+      el.parentNode.insertBefore(w, el);
+      w.appendChild(el);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cp-btn";
+      b.innerHTML = ICON + "<span>Copy</span>";
+      b.setAttribute("aria-label", "Copy this code");
+      w.appendChild(b);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".cp-btn");
+    if (!b) return;
+    var el = b.parentNode.querySelector("pre, ol.trcode");
+    if (!el) return;
+    copy(textOf(el)).then(function () {
+      b.innerHTML = TICK + "<span>Copied!</span>"; b.classList.add("on");
+      clearTimeout(b._t); b._t = setTimeout(function () { b.innerHTML = ICON + "<span>Copy</span>"; b.classList.remove("on"); }, 1800);
+    }, function () { b.innerHTML = "<span>Select it and press Ctrl C</span>"; });
+  });
+  window.mbzAddCopy = add;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { add(); });
+  else add();
+  window.addEventListener("load", function () { add(); });   // step-through code is drawn after the page loads
+})();

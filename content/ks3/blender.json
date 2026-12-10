@@ -1,5 +1,5 @@
 {
- "setup": "Short Blender skill cards. Do them in any order, or the ones your teacher picks. Written for Blender 5 (older versions look almost the same).",
+ "setup": "Short Blender skill cards, in the same order as the Year 9 3D animation unit (Raspberry Pi / Teach Computing, six lessons). Do them in order, or the ones your teacher picks. Written for Blender 5 (older versions look almost the same).",
  "help": [
   [
    "My keys don't do anything!",
@@ -28,6 +28,18 @@
   [
    "A menu popped up and I don't want it",
    "Move the mouse away from it, or press Esc."
+  ],
+  [
+   "I pressed a number and my shapes vanished",
+   "In Object Mode the top number keys hide groups of shapes. Press Ctrl and Z. Press Tab first if you wanted points, lines or faces."
+  ],
+  [
+   "My animation doesn't move",
+   "You need at least two keyframes (yellow diamonds) on different frames, with the shape in a different place on each."
+  ],
+  [
+   "Where did my video go?",
+   "Look in Output Properties (printer tab): the Output box shows the folder."
   ]
  ],
  "lessons": [
@@ -544,7 +556,1076 @@
     }
    ],
    "done": "You built a small room."
+  },
+  {
+   "title": "Name your shapes",
+   "aim": "Give every shape a proper name, so you can find it in a big scene.",
+   "steps": [
+    {
+     "h": "Find the list",
+     "do": "Look at the top right. This list shows every shape in your scene.",
+     "t": "It is called the Outliner. Cube, Camera and Light are already in it.",
+     "stuck": [],
+     "screen": "blender:out-cube",
+     "verb": "The Outliner",
+     "cap": "Each line is one thing in your scene."
+    },
+    {
+     "h": "Rename it",
+     "do": "Double-click the word Cube in the list.",
+     "mouse": "left",
+     "t": "The name turns into a box you can type in.",
+     "stuck": [
+      [
+       "It just went blue",
+       "Click twice quickly, on the word itself."
+      ]
+     ],
+     "screen": "blender:out-cube",
+     "verb": "Double-click here"
+    },
+    {
+     "h": "Type a name",
+     "do": "Type a new name, like Table, then press Enter.",
+     "keys": [
+      "Enter"
+     ],
+     "t": "Use names that say what it is: Table, Leg 1, Lamp.",
+     "stuck": [],
+     "kb": [
+      "enter"
+     ]
+    },
+    {
+     "h": "Quick way",
+     "do": "Click a shape in the 3D area, then press F2.",
+     "keys": [
+      "F2"
+     ],
+     "t": "A small box pops up. Type the name and press Enter.",
+     "stuck": [
+      [
+       "F2 changes my screen brightness",
+       "Hold the Fn key and press F2. Or double-click the name in the list instead."
+      ]
+     ]
+    }
+   ],
+   "done": "Your shapes have names you can find."
+  },
+  {
+   "title": "Join shapes together (parenting)",
+   "aim": "Make one shape follow another, like a wheel that stays on a car.",
+   "steps": [
+    {
+     "h": "Pick the child",
+     "do": "Click the shape that should follow, like a wheel.",
+     "mouse": "left",
+     "t": "This is the child.",
+     "stuck": [],
+     "screen": "blender:cube",
+     "verb": "Click the child"
+    },
+    {
+     "h": "Then the parent",
+     "do": "Hold Shift and click the main shape, like the car body.",
+     "keys": [
+      "Shift"
+     ],
+     "mouse": "left",
+     "t": "The last one you click is the parent. It has a lighter orange outline.",
+     "stuck": [
+      [
+       "Only one shape is orange",
+       "Keep holding Shift while you click the second shape."
+      ]
+     ],
+     "kb": [
+      "shift"
+     ]
+    },
+    {
+     "h": "Join them",
+     "do": "Press Ctrl and P, then pick Object.",
+     "keys": [
+      "Ctrl",
+      "P"
+     ],
+     "t": "Now the child is joined to the parent.",
+     "stuck": [
+      [
+       "Nothing came up",
+       "Move the mouse over the 3D area first."
+      ]
+     ],
+     "kb": [
+      "ctrl",
+      "p"
+     ]
+    },
+    {
+     "h": "Test it",
+     "do": "Click only the parent and press G to move it.",
+     "keys": [
+      "G"
+     ],
+     "t": "The child moves with it. Moving the child on its own does not move the parent.",
+     "stuck": [
+      [
+       "I joined the wrong way round",
+       "Click the child, press Alt and P, pick Clear Parent, then try again. Parent last!"
+      ]
+     ],
+     "kb": [
+      "g"
+     ]
+    }
+   ],
+   "done": "You can join shapes so they move together."
+  },
+  {
+   "title": "Make it move (keyframes)",
+   "aim": "Make a shape move by saving where it is at two different times.",
+   "steps": [
+    {
+     "h": "Find the timeline",
+     "do": "Look at the bar at the bottom. The blue box shows the frame you are on.",
+     "t": "24 frames is about 1 second of film.",
+     "stuck": [],
+     "screen": "blender-time:playhead",
+     "verb": "The frame you are on",
+     "cap": "The yellow diamonds are keyframes."
+    },
+    {
+     "h": "Save the start",
+     "do": "Go to frame 1. Click your shape, then press I.",
+     "keys": [
+      "I"
+     ],
+     "t": "I stands for insert. A yellow diamond appears on the timeline. This is a keyframe.",
+     "stuck": [
+      [
+       "No diamond appeared",
+       "Your mouse must be over the 3D area when you press I. Check your shape is picked (orange)."
+      ]
+     ],
+     "kb": [
+      "i"
+     ]
+    },
+    {
+     "h": "Go to a later frame",
+     "do": "Drag the blue box to frame 24.",
+     "mouse": "left",
+     "t": "Or click the frame number and type 24.",
+     "stuck": [],
+     "screen": "blender-time:playhead",
+     "verb": "Drag this"
+    },
+    {
+     "h": "Move it and save again",
+     "do": "Press G to move the shape somewhere new. Then press I again.",
+     "keys": [
+      "G",
+      "I"
+     ],
+     "t": "A second diamond appears.",
+     "stuck": [
+      [
+       "It jumped back",
+       "You moved to a new frame without pressing I. Move it again, then press I."
+      ]
+     ],
+     "kb": [
+      "g",
+      "i"
+     ]
+    },
+    {
+     "h": "Play it",
+     "do": "Press Space to play. Press Space again to stop.",
+     "keys": [
+      "Space"
+     ],
+     "t": "Your shape glides from the first spot to the second.",
+     "stuck": [
+      [
+       "It plays too fast",
+       "That is normal in Blender. The video will be the right speed."
+      ]
+     ],
+     "kb": [
+      "space"
+     ]
+    }
+   ],
+   "done": "You made your first animation with keyframes."
+  },
+  {
+   "title": "Make it spin",
+   "aim": "Make a shape turn round and round smoothly.",
+   "ext": true,
+   "steps": [
+    {
+     "h": "Start frame",
+     "do": "Go to frame 1, click your shape and press I.",
+     "keys": [
+      "I"
+     ],
+     "t": "This saves where it starts.",
+     "stuck": [],
+     "kb": [
+      "i"
+     ]
+    },
+    {
+     "h": "Turn it",
+     "do": "Go to frame 48. Press R, then Z, type 360, press Enter, then press I.",
+     "keys": [
+      "R",
+      "Z",
+      "I"
+     ],
+     "t": "It will turn one full circle in 2 seconds.",
+     "stuck": [],
+     "kb": [
+      "r",
+      "z",
+      "i"
+     ]
+    },
+    {
+     "h": "Make the speed steady",
+     "do": "Hover over the timeline, press A, then T, then pick Linear.",
+     "keys": [
+      "A",
+      "T"
+     ],
+     "t": "Without this it speeds up and slows down. Linear keeps the same speed.",
+     "stuck": [
+      [
+       "No menu came up",
+       "Your mouse must be over the timeline at the bottom, not the 3D area."
+      ]
+     ],
+     "kb": [
+      "a",
+      "t"
+     ],
+     "screen": "blender-keyed:",
+     "verb": "Click Linear"
+    },
+    {
+     "h": "Play it",
+     "do": "Set End to 48 on the timeline, then press Space.",
+     "keys": [
+      "Space"
+     ],
+     "t": "Try a fan, a wheel or a planet.",
+     "stuck": [],
+     "kb": [
+      "space"
+     ],
+     "screen": "blender-time:end",
+     "verb": "Set End here"
+    }
+   ],
+   "done": "Your shape spins at a steady speed."
+  },
+  {
+   "title": "Edit Mode: points, lines and faces",
+   "aim": "Change the shape itself, not just where it is.",
+   "steps": [
+    {
+     "h": "Go into Edit Mode",
+     "do": "Click your shape, then press Tab.",
+     "keys": [
+      "Tab"
+     ],
+     "t": "You can now see the points on the corners. Tab again goes back to Object Mode.",
+     "stuck": [],
+     "kb": [
+      "tab"
+     ],
+     "screen": "blender-edit:mode",
+     "verb": "It says Edit Mode"
+    },
+    {
+     "h": "Points (vertices)",
+     "do": "Press 1 at the top of the keyboard, then click a corner.",
+     "keys": [
+      "1"
+     ],
+     "t": "A point is called a vertex.",
+     "stuck": [],
+     "kb": [
+      "1"
+     ],
+     "screen": "blender-edit:vert",
+     "verb": "Or click here"
+    },
+    {
+     "h": "Lines (edges)",
+     "do": "Press 2, then click a line.",
+     "keys": [
+      "2"
+     ],
+     "t": "A line between two points is called an edge.",
+     "stuck": [],
+     "kb": [
+      "2"
+     ],
+     "screen": "blender-edit:edge",
+     "verb": "Or click here"
+    },
+    {
+     "h": "Flat sides (faces)",
+     "do": "Press 3, then click a flat side.",
+     "keys": [
+      "3"
+     ],
+     "t": "A flat side is called a face.",
+     "stuck": [],
+     "kb": [
+      "3"
+     ],
+     "screen": "blender-edit:face",
+     "verb": "Or click here"
+    },
+    {
+     "h": "Change it",
+     "do": "Press G and move the mouse, then click.",
+     "keys": [
+      "G",
+      "Tab"
+     ],
+     "t": "Only the part you picked moves, so the shape changes. Press Tab when you're done.",
+     "stuck": [
+      [
+       "It's still orange dots",
+       "Move the mouse over the 3D area and press Tab again."
+      ],
+      [
+       "The whole shape moved",
+       "You are in Object Mode. Press Tab first."
+      ]
+     ],
+     "kb": [
+      "g",
+      "tab"
+     ]
+    }
+   ],
+   "done": "You know vertices, edges and faces, and can change them."
+  },
+  {
+   "title": "Pull out a face (extrude)",
+   "aim": "Grow new parts out of a shape, like the arm of a chair.",
+   "steps": [
+    {
+     "h": "Pick a face",
+     "do": "Press Tab, then 3, then click one face.",
+     "keys": [
+      "Tab",
+      "3"
+     ],
+     "t": "The face goes orange.",
+     "stuck": [],
+     "kb": [
+      "tab",
+      "3"
+     ],
+     "screen": "blender-edit:aface",
+     "verb": "Click a face"
+    },
+    {
+     "h": "Extrude",
+     "do": "Press E, then move the mouse. Click to finish.",
+     "keys": [
+      "E"
+     ],
+     "t": "E stands for extrude. A new block grows out of the face.",
+     "stuck": [
+      [
+       "It went the wrong way",
+       "Press Esc, then Ctrl and Z, and try again moving the mouse the other way."
+      ]
+     ],
+     "kb": [
+      "e"
+     ]
+    },
+    {
+     "h": "Do it again",
+     "do": "Press E again to grow another piece.",
+     "keys": [
+      "E"
+     ],
+     "t": "Try making an L shape, or a letter of your name.",
+     "stuck": [],
+     "kb": [
+      "e"
+     ]
+    },
+    {
+     "h": "Go back",
+     "do": "Press Tab to go back to Object Mode.",
+     "keys": [
+      "Tab"
+     ],
+     "stuck": [
+      [
+       "It's still orange dots",
+       "Move the mouse over the 3D area and press Tab again."
+      ]
+     ],
+     "kb": [
+      "tab"
+     ]
+    }
+   ],
+   "done": "You can extrude faces to build new shapes."
+  },
+  {
+   "title": "Add a loop cut",
+   "aim": "Cut a ring round a shape, so you have more places to change it.",
+   "steps": [
+    {
+     "h": "Go into Edit Mode",
+     "do": "Click your shape and press Tab.",
+     "keys": [
+      "Tab"
+     ],
+     "stuck": [],
+     "kb": [
+      "tab"
+     ]
+    },
+    {
+     "h": "Start the loop cut",
+     "do": "Press Ctrl and R, then move the mouse over a line.",
+     "keys": [
+      "Ctrl",
+      "R"
+     ],
+     "t": "A yellow ring shows where the cut will go.",
+     "stuck": [
+      [
+       "No yellow ring",
+       "Move the mouse slowly over the edges of the shape."
+      ]
+     ],
+     "kb": [
+      "ctrl",
+      "r"
+     ],
+     "screen": "blender-edit:loop",
+     "verb": "The yellow ring"
+    },
+    {
+     "h": "Cut it",
+     "do": "Click once, then right-click.",
+     "mouse": "left",
+     "t": "Right-click keeps the cut in the middle. Roll the wheel before clicking to add more cuts.",
+     "stuck": []
+    },
+    {
+     "h": "Use the new ring",
+     "do": "Press 3, click a new face and press E to pull it out.",
+     "keys": [
+      "3",
+      "E"
+     ],
+     "t": "Loop cuts give you more faces to extrude.",
+     "stuck": [],
+     "kb": [
+      "3",
+      "e"
+     ]
+    }
+   ],
+   "done": "You can add loop cuts for more detail."
+  },
+  {
+   "title": "Colour one face",
+   "aim": "Give different parts of one shape different colours, like a red roof on a house.",
+   "steps": [
+    {
+     "h": "Give it a colour first",
+     "do": "Use the card Give a shape a colour, so the shape has one material.",
+     "t": "This is the main colour.",
+     "stuck": []
+    },
+    {
+     "h": "Pick the face",
+     "do": "Press Tab, then 3, then click the face you want a new colour.",
+     "keys": [
+      "Tab",
+      "3"
+     ],
+     "stuck": [],
+     "kb": [
+      "tab",
+      "3"
+     ],
+     "screen": "blender-edit:aface",
+     "verb": "Click a face"
+    },
+    {
+     "h": "Add a second material",
+     "do": "In the Material tab, click the + on the right. Then click New.",
+     "t": "Now there are two materials in the list.",
+     "stuck": [],
+     "screen": "blender-facemat:plus",
+     "verb": "Click +"
+    },
+    {
+     "h": "Choose its colour",
+     "do": "Click the Base Color bar and pick a new colour.",
+     "stuck": [],
+     "screen": "blender-facemat:basecolor",
+     "verb": "Pick a colour"
+    },
+    {
+     "h": "Assign it",
+     "do": "Click Assign.",
+     "t": "Only the face you picked changes colour. Press Tab to go back.",
+     "stuck": [
+      [
+       "Nothing changed",
+       "Check the new material is the one picked (blue) in the list, then press Assign again."
+      ],
+      [
+       "I can't see colours",
+       "Turn on Material Preview: the third ball at the top right."
+      ]
+     ],
+     "screen": "blender-facemat:assign",
+     "verb": "Click Assign"
+    }
+   ],
+   "done": "Your shape has more than one colour."
+  },
+  {
+   "title": "Soft pulling (proportional editing)",
+   "aim": "Pull shapes into smooth, natural lumps, like hills, noses or a pillow.",
+   "steps": [
+    {
+     "h": "Make a flat ground",
+     "do": "Press Shift and A, then Mesh, then Grid. Press S and make it bigger.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "A grid has lots of points to pull.",
+     "stuck": [],
+     "kb": [
+      "shift",
+      "a"
+     ]
+    },
+    {
+     "h": "Turn soft pulling on",
+     "do": "Press Tab, then press O.",
+     "keys": [
+      "Tab",
+      "O"
+     ],
+     "t": "The small circle button at the top turns blue.",
+     "stuck": [],
+     "kb": [
+      "tab",
+      "o"
+     ],
+     "screen": "blender-edit:propedit",
+     "verb": "It turns blue"
+    },
+    {
+     "h": "Pick one point",
+     "do": "Press 1, then click one point in the middle.",
+     "keys": [
+      "1"
+     ],
+     "stuck": [],
+     "kb": [
+      "1"
+     ]
+    },
+    {
+     "h": "Pull it up",
+     "do": "Press G, then Z, and move the mouse up.",
+     "keys": [
+      "G",
+      "Z"
+     ],
+     "mouse": "scroll",
+     "t": "A circle shows how much is pulled. Roll the mouse wheel to make the circle bigger or smaller.",
+     "stuck": [
+      [
+       "Only one point moved",
+       "The circle is too small. Roll the wheel while you move."
+      ],
+      [
+       "Everything moved",
+       "The circle is too big. Roll the wheel the other way."
+      ]
+     ],
+     "kb": [
+      "g",
+      "z"
+     ]
+    },
+    {
+     "h": "Turn it off",
+     "do": "Click to finish, press O to turn it off, then Tab.",
+     "keys": [
+      "O",
+      "Tab"
+     ],
+     "t": "Leave it off when you don't need it, or everything you move will be soft.",
+     "stuck": [],
+     "kb": [
+      "o",
+      "tab"
+     ]
+    }
+   ],
+   "done": "You can make smooth, natural shapes."
+  },
+  {
+   "title": "Cut with the knife",
+   "aim": "Draw your own cuts across a face to add detail.",
+   "steps": [
+    {
+     "h": "Go into Edit Mode",
+     "do": "Click your shape and press Tab.",
+     "keys": [
+      "Tab"
+     ],
+     "stuck": [],
+     "kb": [
+      "tab"
+     ]
+    },
+    {
+     "h": "Get the knife",
+     "do": "Press K.",
+     "keys": [
+      "K"
+     ],
+     "t": "The mouse turns into a small knife.",
+     "stuck": [],
+     "kb": [
+      "k"
+     ]
+    },
+    {
+     "h": "Draw the cut",
+     "do": "Click on one edge, then click on another edge.",
+     "mouse": "left",
+     "t": "A green line shows the cut.",
+     "stuck": [],
+     "screen": "blender-edit:knife",
+     "verb": "The green cut line"
+    },
+    {
+     "h": "Finish",
+     "do": "Press Enter.",
+     "keys": [
+      "Enter"
+     ],
+     "t": "The new lines are now part of the shape. Press 3 and try moving a new face.",
+     "stuck": [
+      [
+       "I made a mistake",
+       "Press Esc to stop without cutting."
+      ]
+     ],
+     "kb": [
+      "enter"
+     ]
+    }
+   ],
+   "done": "You can cut faces with the knife."
+  },
+  {
+   "title": "Add more pieces (subdivide)",
+   "aim": "Split a shape into lots of smaller pieces, so you can add detail.",
+   "steps": [
+    {
+     "h": "Pick everything",
+     "do": "Press Tab, then A.",
+     "keys": [
+      "Tab",
+      "A"
+     ],
+     "t": "Everything goes orange.",
+     "stuck": [],
+     "kb": [
+      "tab",
+      "a"
+     ]
+    },
+    {
+     "h": "Subdivide",
+     "do": "Click Edge at the top, then Subdivide.",
+     "t": "Every face is split into smaller ones.",
+     "stuck": [],
+     "screen": "blender-edgemenu:",
+     "verb": "Click Subdivide"
+    },
+    {
+     "h": "Do more cuts",
+     "do": "Click the small Subdivide box at the bottom left and change Number of Cuts.",
+     "t": "Try 3. More cuts means more detail, but a slower computer.",
+     "stuck": [
+      [
+       "The box disappeared",
+       "It goes when you do anything else. Ctrl and Z, then Subdivide again."
+      ]
+     ]
+    },
+    {
+     "h": "Use the pieces",
+     "do": "Press O for soft pulling, pick a point and press G.",
+     "keys": [
+      "O",
+      "G"
+     ],
+     "t": "Now you can shape it like clay.",
+     "stuck": [],
+     "kb": [
+      "o",
+      "g"
+     ]
+    }
+   ],
+   "done": "You can subdivide shapes for more detail."
+  },
+  {
+   "title": "Sun and spot lights",
+   "aim": "Use different lights for daylight or a spotlight on stage.",
+   "steps": [
+    {
+     "h": "Add a sun",
+     "do": "Press Shift and A, then Light, then Sun.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "A sun lights everything from one direction, like daylight.",
+     "stuck": [],
+     "kb": [
+      "shift",
+      "a"
+     ],
+     "screen": "blender-addlight:sun",
+     "verb": "Light, then Sun"
+    },
+    {
+     "h": "Point the sun",
+     "do": "Press R and move the mouse to tilt it. Click to finish.",
+     "keys": [
+      "R"
+     ],
+     "t": "Where it is doesn't matter, only the way it points.",
+     "stuck": [],
+     "kb": [
+      "r"
+     ]
+    },
+    {
+     "h": "Add a spot light",
+     "do": "Shift and A, Light, Spot. Move it above a shape.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "A spot light makes a circle of light, like on a stage.",
+     "stuck": [],
+     "kb": [
+      "shift",
+      "a"
+     ],
+     "screen": "blender-addlight:spot",
+     "verb": "Light, then Spot"
+    },
+    {
+     "h": "Check the brightness",
+     "do": "Click the green bulb tab and change Power (or Strength for the sun).",
+     "t": "Turn on Material Preview to see the light.",
+     "stuck": [],
+     "screen": "blender-light:power",
+     "verb": "Change this"
+    }
+   ],
+   "done": "You can use point, sun and spot lights."
+  },
+  {
+   "title": "Move the camera with your view",
+   "aim": "Line up the camera exactly, like a film director.",
+   "steps": [
+    {
+     "h": "Look through the camera",
+     "do": "Press 0 on the number pad, or click the camera icon.",
+     "keys": [
+      "0"
+     ],
+     "t": "You see what the camera sees.",
+     "stuck": [],
+     "screen": "blender:camera",
+     "verb": "Or click this"
+    },
+    {
+     "h": "Open the sidebar",
+     "do": "Press N, then click the View tab.",
+     "keys": [
+      "N"
+     ],
+     "t": "A panel opens on the right of the 3D area.",
+     "stuck": [],
+     "kb": [
+      "n"
+     ],
+     "screen": "blender-sidebar:camlock",
+     "verb": "Tick this"
+    },
+    {
+     "h": "Lock the camera",
+     "do": "Tick Camera to View.",
+     "t": "Now turning and zooming the view moves the camera too.",
+     "stuck": [],
+     "screen": "blender-sidebar:camlock",
+     "verb": "Tick Camera to View"
+    },
+    {
+     "h": "Line up the shot",
+     "do": "Turn, zoom and slide the view until it looks right.",
+     "mouse": "middle",
+     "t": "Use the mouse wheel like on the Look around card.",
+     "stuck": []
+    },
+    {
+     "h": "Unlock it",
+     "do": "Untick Camera to View, then press N to close the sidebar.",
+     "keys": [
+      "N"
+     ],
+     "t": "Otherwise you will move the camera by accident.",
+     "stuck": [],
+     "kb": [
+      "n"
+     ]
+    }
+   ],
+   "done": "You can line up the camera exactly."
+  },
+  {
+   "title": "Make a video",
+   "aim": "Turn your animation into a video file you can share.",
+   "steps": [
+    {
+     "h": "Open Output",
+     "do": "On the right, click the printer tab.",
+     "t": "This is Output Properties.",
+     "stuck": [],
+     "screen": "blender-output:outputtab",
+     "verb": "Click this tab",
+     "cap": "It is the third tab down."
+    },
+    {
+     "h": "Set the length",
+     "do": "Change End to the last frame of your animation.",
+     "t": "24 frames is about 1 second.",
+     "stuck": [],
+     "screen": "blender-output:end",
+     "verb": "Change End"
+    },
+    {
+     "h": "Pick your folder",
+     "do": "Click the folder icon next to Output and pick your own folder.",
+     "t": "The video saves here.",
+     "stuck": [
+      [
+       "I can't find my video later",
+       "It saves in the folder shown in the Output box. The first time it may be C:\\tmp."
+      ]
+     ],
+     "screen": "blender-output:path",
+     "verb": "Click the folder"
+    },
+    {
+     "h": "Make it a video",
+     "do": "Set Media Type to Video, then Container to MPEG-4.",
+     "t": "MPEG-4 makes an .mp4 that plays on most computers.",
+     "stuck": [
+      [
+       "I can't see Media Type",
+       "Scroll down a little in the Output panel. In older Blender, set File Format to FFmpeg Video instead."
+      ]
+     ],
+     "screen": "blender-output:media",
+     "verb": "Pick Video"
+    },
+    {
+     "h": "Render it",
+     "do": "Click Render at the top, then Render Animation.",
+     "keys": [
+      "Ctrl",
+      "F12"
+     ],
+     "t": "Each frame is drawn one at a time, so wait until it reaches the end.",
+     "stuck": [
+      [
+       "It's taking ages",
+       "That's normal. Fewer frames or a smaller size is quicker."
+      ],
+      [
+       "It's all black",
+       "Add a light, and check the camera is pointing at your shapes."
+      ]
+     ],
+     "screen": "blender-rendermenu:",
+     "verb": "Click this"
+    }
+   ],
+   "done": "You made a video of your animation."
+  },
+  {
+   "title": "Project: bouncing ball",
+   "aim": "Put it all together: model, colour, animate, light and render.",
+   "ext": true,
+   "steps": [
+    {
+     "h": "Build the scene",
+     "do": "Add a plane for the floor and a UV Sphere for the ball. Shade Smooth the ball.",
+     "keys": [
+      "Shift",
+      "A"
+     ],
+     "t": "Give them both colours.",
+     "stuck": [],
+     "kb": [
+      "shift",
+      "a"
+     ]
+    },
+    {
+     "h": "Ball up high",
+     "do": "At frame 1, move the ball up and press I.",
+     "keys": [
+      "G",
+      "Z",
+      "I"
+     ],
+     "stuck": [],
+     "kb": [
+      "g",
+      "z",
+      "i"
+     ]
+    },
+    {
+     "h": "Ball on the floor",
+     "do": "At frame 12, move the ball down to touch the floor and press I.",
+     "keys": [
+      "G",
+      "Z",
+      "I"
+     ],
+     "stuck": [],
+     "kb": [
+      "g",
+      "z",
+      "i"
+     ]
+    },
+    {
+     "h": "Back up",
+     "do": "At frame 24, move it up again and press I. Set End to 24.",
+     "keys": [
+      "Space"
+     ],
+     "t": "Press Space to check it bounces.",
+     "stuck": [],
+     "kb": [
+      "space"
+     ]
+    },
+    {
+     "h": "Squash it",
+     "do": "At frame 12, press S then Z to make the ball a bit flatter, and press I.",
+     "keys": [
+      "S",
+      "Z",
+      "I"
+     ],
+     "t": "Squash makes a bounce look real. Add a light and line up the camera, then use the Make a video card.",
+     "stuck": [],
+     "kb": [
+      "s",
+      "z",
+      "i"
+     ]
+    }
+   ],
+   "done": "You made a bouncing ball film from start to end."
   }
  ],
- "kind": "cards"
+ "kind": "cards",
+ "parts": [
+  {
+   "h": "Lesson 1: Move, rotate, scale, colour",
+   "cards": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "h": "Lesson 2: Animation, names, parenting",
+   "cards": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "h": "Lesson 3: Complex models and colours",
+   "cards": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "h": "Lesson 4: Organic modelling",
+   "cards": [
+    17,
+    18,
+    19,
+    7
+   ]
+  },
+  {
+   "h": "Lesson 5: Lights, camera, render",
+   "cards": [
+    5,
+    20,
+    21,
+    6
+   ]
+  },
+  {
+   "h": "Lesson 6: Project",
+   "cards": [
+    22,
+    23,
+    8
+   ]
+  }
+ ]
 }

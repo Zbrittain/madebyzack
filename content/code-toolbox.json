@@ -1,0 +1,480 @@
+{
+ "intro": "Ready-made bits of HTML and CSS. Copy them, try them in the editor, then change them to make them your own.",
+ "cats": [
+  [
+   "text",
+   "Words",
+   "text"
+  ],
+  [
+   "lists",
+   "Lists",
+   "list"
+  ],
+  [
+   "links",
+   "Links and pictures",
+   "link"
+  ],
+  [
+   "tables",
+   "Tables",
+   "grid"
+  ],
+  [
+   "forms",
+   "Forms and buttons",
+   "checklist"
+  ],
+  [
+   "page",
+   "Page parts",
+   "layers"
+  ],
+  [
+   "colour",
+   "Colour",
+   "pen"
+  ],
+  [
+   "fonts",
+   "Text style",
+   "text"
+  ],
+  [
+   "boxes",
+   "Boxes",
+   "box"
+  ],
+  [
+   "pick",
+   "Picking what to style",
+   "target"
+  ],
+  [
+   "layout",
+   "Layout",
+   "window"
+  ],
+  [
+   "effects",
+   "Moving and effects",
+   "zap"
+  ]
+ ],
+ "items": [
+  {
+   "cat": "text",
+   "tier": 1,
+   "title": "Headings",
+   "what": "Big titles and smaller sub-headings. h1 is the biggest, h6 the smallest.",
+   "html": "<h1>My big title</h1>\n<h2>A smaller heading</h2>\n<h3>An even smaller one</h3>",
+   "css": ""
+  },
+  {
+   "cat": "text",
+   "tier": 1,
+   "title": "Paragraphs",
+   "what": "Each paragraph of writing goes in its own p tag.",
+   "html": "<p>This is my first paragraph.</p>\n<p>This is my second paragraph.</p>",
+   "css": ""
+  },
+  {
+   "cat": "text",
+   "tier": 1,
+   "title": "Bold, italic and new lines",
+   "what": "strong makes words bold, em makes them italic, br starts a new line.",
+   "html": "<p>This is <strong>really</strong> important.</p>\n<p>I <em>love</em> pizza.</p>\n<p>Roses are red,<br>violets are blue.</p>",
+   "css": ""
+  },
+  {
+   "cat": "text",
+   "tier": 2,
+   "title": "A quote",
+   "what": "blockquote is for words someone else said.",
+   "html": "<blockquote>\n  Computers are good at following instructions.\n</blockquote>\n<p>- A wise teacher</p>",
+   "css": "blockquote {\n  border-left: 6px solid teal;\n  padding-left: 15px;\n  font-style: italic;\n}"
+  },
+  {
+   "cat": "text",
+   "tier": 2,
+   "title": "Notes for yourself (comments)",
+   "what": "Comments don't show on the page. Use them to explain your code.",
+   "html": "<!-- This is a comment. Nobody sees it on the page. -->\n<h1>My page</h1>",
+   "css": "/* This is a comment in CSS */\nh1 {\n  color: purple;\n}"
+  },
+  {
+   "cat": "text",
+   "tier": 2,
+   "title": "Highlight and small print",
+   "what": "mark highlights words like a pen, small makes them smaller.",
+   "html": "<p>Homework is due <mark>on Friday</mark>.</p>\n<p><small>Ask your teacher if you are stuck.</small></p>",
+   "css": ""
+  },
+  {
+   "cat": "lists",
+   "tier": 1,
+   "title": "Bullet list",
+   "what": "ul is an unordered list: dots, not numbers.",
+   "html": "<ul>\n  <li>Bread</li>\n  <li>Milk</li>\n  <li>Apples</li>\n</ul>",
+   "css": ""
+  },
+  {
+   "cat": "lists",
+   "tier": 1,
+   "title": "Numbered list",
+   "what": "ol is an ordered list: 1, 2, 3.",
+   "html": "<ol>\n  <li>Open Notepad</li>\n  <li>Type your code</li>\n  <li>Save as .html</li>\n</ol>",
+   "css": ""
+  },
+  {
+   "cat": "lists",
+   "tier": 2,
+   "title": "A list inside a list",
+   "what": "Put a whole new ul inside an li.",
+   "html": "<ul>\n  <li>Fruit\n    <ul>\n      <li>Apples</li>\n      <li>Bananas</li>\n    </ul>\n  </li>\n  <li>Drinks</li>\n</ul>",
+   "css": ""
+  },
+  {
+   "cat": "lists",
+   "tier": 3,
+   "title": "List with no dots",
+   "what": "Take the dots away and space it out. Good for menus.",
+   "html": "<ul class=\"clean\">\n  <li>Home</li>\n  <li>Games</li>\n  <li>Contact</li>\n</ul>",
+   "css": ".clean {\n  list-style: none;\n  padding: 0;\n}\n\n.clean li {\n  padding: 8px;\n  border-bottom: 1px solid #ccc;\n}"
+  },
+  {
+   "cat": "links",
+   "tier": 1,
+   "title": "A link",
+   "what": "a makes a link. href says where it goes.",
+   "html": "<a href=\"https://www.bbc.co.uk/bitesize\">BBC Bitesize</a>",
+   "css": ""
+  },
+  {
+   "cat": "links",
+   "tier": 1,
+   "title": "A picture",
+   "what": "img shows a picture. alt describes it for people who can't see it. No closing tag.",
+   "html": "<img src=\"/icon.png\" alt=\"The MadeByZack logo\" width=\"150\">",
+   "css": "",
+   "tip": "Change /icon.png to the name of your own picture, like cat.jpg. Keep the picture in the same folder as your page."
+  },
+  {
+   "cat": "links",
+   "tier": 2,
+   "title": "Link that opens a new tab",
+   "what": "target=\"_blank\" opens the link in a new tab.",
+   "html": "<a href=\"https://www.bbc.co.uk/bitesize\" target=\"_blank\">BBC Bitesize (new tab)</a>",
+   "css": ""
+  },
+  {
+   "cat": "links",
+   "tier": 2,
+   "title": "A picture you can click",
+   "what": "Put an img inside an a.",
+   "html": "<a href=\"https://madebyzack.co.uk\">\n  <img src=\"/icon.png\" alt=\"Go to MadeByZack\" width=\"100\">\n</a>",
+   "css": ""
+  },
+  {
+   "cat": "links",
+   "tier": 2,
+   "title": "Link to your other page",
+   "what": "Link to another file in the same folder.",
+   "html": "<a href=\"page2.html\">Go to page 2</a>",
+   "css": "",
+   "tip": "Both files must be saved in the same folder."
+  },
+  {
+   "cat": "links",
+   "tier": 3,
+   "title": "Jump to part of the page",
+   "what": "Give a tag an id, then link to it with #.",
+   "html": "<a href=\"#bottom\">Jump to the bottom</a>\n<p style=\"height:600px\">Lots of writing...</p>\n<h2 id=\"bottom\">The bottom</h2>",
+   "css": ""
+  },
+  {
+   "cat": "tables",
+   "tier": 2,
+   "title": "A simple table",
+   "what": "tr is a row, th is a header cell, td is a normal cell.",
+   "html": "<table>\n  <tr>\n    <th>Day</th>\n    <th>Lesson</th>\n  </tr>\n  <tr>\n    <td>Monday</td>\n    <td>Computing</td>\n  </tr>\n  <tr>\n    <td>Tuesday</td>\n    <td>Maths</td>\n  </tr>\n</table>",
+   "css": "table {\n  border-collapse: collapse;\n}\n\nth, td {\n  border: 2px solid black;\n  padding: 10px;\n}\n\nth {\n  background-color: lightblue;\n}"
+  },
+  {
+   "cat": "tables",
+   "tier": 3,
+   "title": "Stripy table",
+   "what": "Every other row gets a colour with nth-child.",
+   "html": "<table>\n  <tr><th>Name</th><th>Score</th></tr>\n  <tr><td>Sam</td><td>12</td></tr>\n  <tr><td>Ali</td><td>15</td></tr>\n  <tr><td>Jo</td><td>9</td></tr>\n  <tr><td>Kai</td><td>14</td></tr>\n</table>",
+   "css": "table {\n  border-collapse: collapse;\n  width: 300px;\n}\n\nth, td {\n  padding: 8px;\n  text-align: left;\n}\n\nth {\n  background-color: teal;\n  color: white;\n}\n\ntr:nth-child(even) {\n  background-color: #e0f2f1;\n}"
+  },
+  {
+   "cat": "tables",
+   "tier": 3,
+   "title": "Merge cells",
+   "what": "colspan makes a cell stretch across columns.",
+   "html": "<table border=\"1\">\n  <tr>\n    <th colspan=\"2\">My week</th>\n  </tr>\n  <tr>\n    <td>Monday</td>\n    <td>Football</td>\n  </tr>\n</table>",
+   "css": ""
+  },
+  {
+   "cat": "forms",
+   "tier": 1,
+   "title": "A button",
+   "what": "A button people can click.",
+   "html": "<button>Click me</button>",
+   "css": "button {\n  font-size: 20px;\n  padding: 10px 20px;\n  background-color: orange;\n  border: none;\n  border-radius: 8px;\n}"
+  },
+  {
+   "cat": "forms",
+   "tier": 2,
+   "title": "Text box with a label",
+   "what": "label says what the box is for.",
+   "html": "<label for=\"name\">Your name</label>\n<input type=\"text\" id=\"name\" placeholder=\"Type here\">",
+   "css": ""
+  },
+  {
+   "cat": "forms",
+   "tier": 2,
+   "title": "Drop-down menu",
+   "what": "select with an option for each choice.",
+   "html": "<label for=\"year\">Your year</label>\n<select id=\"year\">\n  <option>Year 7</option>\n  <option>Year 8</option>\n  <option>Year 9</option>\n</select>",
+   "css": ""
+  },
+  {
+   "cat": "forms",
+   "tier": 2,
+   "title": "Tick boxes and choices",
+   "what": "checkbox lets you tick many. radio lets you pick one.",
+   "html": "<p>Which do you like?</p>\n<label><input type=\"checkbox\"> Games</label>\n<label><input type=\"checkbox\"> Music</label>\n\n<p>Pick one:</p>\n<label><input type=\"radio\" name=\"pet\"> Cat</label>\n<label><input type=\"radio\" name=\"pet\"> Dog</label>",
+   "css": ""
+  },
+  {
+   "cat": "forms",
+   "tier": 3,
+   "title": "A whole sign-up form",
+   "what": "Labels, boxes and a button, tidied with CSS.",
+   "html": "<form class=\"signup\">\n  <h2>Join the club</h2>\n  <label for=\"n\">Name</label>\n  <input type=\"text\" id=\"n\">\n  <label for=\"e\">Email</label>\n  <input type=\"email\" id=\"e\">\n  <button type=\"button\">Join</button>\n</form>",
+   "css": ".signup {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  width: 250px;\n  padding: 20px;\n  background-color: #f3e8ff;\n  border-radius: 12px;\n}\n\n.signup input {\n  padding: 8px;\n}\n\n.signup button {\n  padding: 10px;\n  background-color: purple;\n  color: white;\n  border: none;\n  border-radius: 8px;\n}"
+  },
+  {
+   "cat": "page",
+   "tier": 2,
+   "title": "Boxes to group things (div)",
+   "what": "div is an empty box. Use it to group tags so you can style them together.",
+   "html": "<div class=\"note\">\n  <h2>Remember</h2>\n  <p>Save your work often.</p>\n</div>",
+   "css": ".note {\n  background-color: lightyellow;\n  border: 2px solid gold;\n  padding: 15px;\n}"
+  },
+  {
+   "cat": "page",
+   "tier": 3,
+   "title": "Page sections",
+   "what": "header, nav, main and footer split a page into parts.",
+   "html": "<header>\n  <h1>My site</h1>\n</header>\n<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Games</a>\n</nav>\n<main>\n  <p>Welcome to my site.</p>\n</main>\n<footer>\n  <p>Made by me</p>\n</footer>",
+   "css": "header, footer {\n  background-color: #333;\n  color: white;\n  padding: 10px;\n}\n\nnav {\n  background-color: #ddd;\n  padding: 10px;\n}\n\nmain {\n  padding: 10px;\n}"
+  },
+  {
+   "cat": "page",
+   "tier": 3,
+   "title": "A full web page",
+   "what": "The whole page with head and body, ready to save as .html.",
+   "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>My page</title>\n  <style>\n    body { font-family: Arial; }\n  </style>\n</head>\n<body>\n  <h1>Hello!</h1>\n  <p>This is my page.</p>\n</body>\n</html>",
+   "css": "",
+   "tip": "The title shows on the browser tab. CSS can go inside the style tag."
+  },
+  {
+   "cat": "colour",
+   "tier": 1,
+   "title": "Text colour",
+   "what": "color changes the colour of the words.",
+   "html": "<h1>Hello</h1>\n<p>Some words.</p>",
+   "css": "h1 {\n  color: purple;\n}\n\np {\n  color: teal;\n}"
+  },
+  {
+   "cat": "colour",
+   "tier": 1,
+   "title": "Background colour",
+   "what": "background-color colours behind everything.",
+   "html": "<h1>Hello</h1>",
+   "css": "body {\n  background-color: lavender;\n}"
+  },
+  {
+   "cat": "colour",
+   "tier": 2,
+   "title": "Exact colours (hex codes)",
+   "what": "A # and 6 letters or numbers gives an exact colour.",
+   "html": "<h1>Hex colours</h1>\n<p>Like #ff6600</p>",
+   "css": "h1 {\n  color: #ff6600;\n}\n\nbody {\n  background-color: #fff8e7;\n}",
+   "tip": "Search \"colour picker\" in your browser to find hex codes."
+  },
+  {
+   "cat": "colour",
+   "tier": 3,
+   "title": "Rainbow background (gradient)",
+   "what": "linear-gradient fades from one colour to another.",
+   "html": "<h1>Gradient</h1>",
+   "css": "body {\n  background: linear-gradient(to right, hotpink, orange);\n  color: white;\n}"
+  },
+  {
+   "cat": "fonts",
+   "tier": 1,
+   "title": "Text size and font",
+   "what": "font-size makes words bigger. font-family changes the style.",
+   "html": "<p>Big friendly words.</p>",
+   "css": "p {\n  font-size: 30px;\n  font-family: Arial;\n}"
+  },
+  {
+   "cat": "fonts",
+   "tier": 1,
+   "title": "Centre words",
+   "what": "text-align: center puts words in the middle.",
+   "html": "<h1>In the middle</h1>",
+   "css": "h1 {\n  text-align: center;\n}"
+  },
+  {
+   "cat": "fonts",
+   "tier": 2,
+   "title": "Fancy text",
+   "what": "Underline, capitals, bold and space between letters.",
+   "html": "<h1>Fancy title</h1>\n<p>A link-style line</p>",
+   "css": "h1 {\n  text-transform: uppercase;\n  letter-spacing: 5px;\n}\n\np {\n  text-decoration: underline;\n  font-weight: bold;\n}"
+  },
+  {
+   "cat": "fonts",
+   "tier": 2,
+   "title": "Font families that work everywhere",
+   "what": "These fonts are on almost every computer.",
+   "html": "<p class=\"a\">Arial</p>\n<p class=\"b\">Georgia</p>\n<p class=\"c\">Courier New</p>\n<p class=\"d\">Comic Sans MS</p>",
+   "css": ".a { font-family: Arial, sans-serif; }\n.b { font-family: Georgia, serif; }\n.c { font-family: \"Courier New\", monospace; }\n.d { font-family: \"Comic Sans MS\", cursive; }"
+  },
+  {
+   "cat": "boxes",
+   "tier": 1,
+   "title": "A border",
+   "what": "border: thickness, style, colour.",
+   "html": "<p>I have a border.</p>",
+   "css": "p {\n  border: 3px solid purple;\n}",
+   "tip": "Try dashed or dotted instead of solid."
+  },
+  {
+   "cat": "boxes",
+   "tier": 2,
+   "title": "Space inside and outside",
+   "what": "padding is space inside the border. margin is space outside it.",
+   "html": "<p>Padding and margin</p>",
+   "css": "p {\n  border: 3px solid teal;\n  padding: 20px;\n  margin: 30px;\n}"
+  },
+  {
+   "cat": "boxes",
+   "tier": 2,
+   "title": "Round corners and shadow",
+   "what": "border-radius rounds corners. box-shadow adds a shadow.",
+   "html": "<div class=\"card\">A nice card</div>",
+   "css": ".card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 15px;\n  box-shadow: 0 4px 10px grey;\n  width: 200px;\n}"
+  },
+  {
+   "cat": "boxes",
+   "tier": 2,
+   "title": "Round picture",
+   "what": "border-radius: 50% makes a square picture a circle.",
+   "html": "<img src=\"/icon.png\" alt=\"Logo\" class=\"round\">",
+   "css": ".round {\n  width: 120px;\n  height: 120px;\n  border-radius: 50%;\n  border: 4px solid gold;\n}"
+  },
+  {
+   "cat": "boxes",
+   "tier": 3,
+   "title": "Centre a box on the page",
+   "what": "A width plus margin: auto puts the box in the middle.",
+   "html": "<div class=\"middle\">I am in the middle</div>",
+   "css": ".middle {\n  width: 250px;\n  margin: 20px auto;\n  padding: 20px;\n  background-color: lightblue;\n  text-align: center;\n}"
+  },
+  {
+   "cat": "pick",
+   "tier": 2,
+   "title": "Classes",
+   "what": "Style only some tags: class in the HTML, a full stop in the CSS.",
+   "html": "<p>Normal</p>\n<p class=\"star\">Special</p>\n<p>Normal</p>",
+   "css": ".star {\n  color: gold;\n  background-color: black;\n}"
+  },
+  {
+   "cat": "pick",
+   "tier": 2,
+   "title": "ids",
+   "what": "Style one single tag: id in the HTML, # in the CSS.",
+   "html": "<h1 id=\"title\">The only title</h1>",
+   "css": "#title {\n  color: crimson;\n  font-size: 50px;\n}"
+  },
+  {
+   "cat": "pick",
+   "tier": 2,
+   "title": "Style lots at once",
+   "what": "Put a comma between tags to give them the same style.",
+   "html": "<h1>One</h1>\n<h2>Two</h2>\n<h3>Three</h3>",
+   "css": "h1, h2, h3 {\n  color: darkgreen;\n  font-family: Georgia;\n}"
+  },
+  {
+   "cat": "pick",
+   "tier": 2,
+   "title": "Hover",
+   "what": "Change something while the mouse is on it.",
+   "html": "<button>Hover on me</button>",
+   "css": "button {\n  background-color: orange;\n  font-size: 20px;\n  padding: 10px 20px;\n}\n\nbutton:hover {\n  background-color: gold;\n  cursor: pointer;\n}"
+  },
+  {
+   "cat": "layout",
+   "tier": 3,
+   "title": "Side by side (flex)",
+   "what": "display: flex puts the boxes inside in a row.",
+   "html": "<div class=\"row\">\n  <div class=\"card\">One</div>\n  <div class=\"card\">Two</div>\n  <div class=\"card\">Three</div>\n</div>",
+   "css": ".row {\n  display: flex;\n  gap: 15px;\n}\n\n.card {\n  flex: 1;\n  background-color: lightblue;\n  padding: 20px;\n  border-radius: 10px;\n}"
+  },
+  {
+   "cat": "layout",
+   "tier": 3,
+   "title": "A menu bar",
+   "what": "A row of links across the top.",
+   "html": "<nav class=\"menu\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Games</a>\n  <a href=\"#\">About</a>\n</nav>",
+   "css": ".menu {\n  display: flex;\n  gap: 10px;\n  background-color: #333;\n  padding: 10px;\n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n  padding: 8px 14px;\n  border-radius: 6px;\n}\n\n.menu a:hover {\n  background-color: #555;\n}"
+  },
+  {
+   "cat": "layout",
+   "tier": 3,
+   "title": "Centre anything",
+   "what": "Flex can put something right in the middle of a box.",
+   "html": "<div class=\"stage\">\n  <p>Dead centre</p>\n</div>",
+   "css": ".stage {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n  background-color: #eee;\n}"
+  },
+  {
+   "cat": "layout",
+   "tier": 3,
+   "title": "A grid of cards",
+   "what": "display: grid makes neat rows and columns.",
+   "html": "<div class=\"grid\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n  <div>4</div>\n  <div>5</div>\n  <div>6</div>\n</div>",
+   "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 10px;\n}\n\n.grid div {\n  background-color: plum;\n  padding: 20px;\n  text-align: center;\n  border-radius: 8px;\n}"
+  },
+  {
+   "cat": "effects",
+   "tier": 3,
+   "title": "Smooth grow",
+   "what": "transform makes it bigger, transition makes it smooth.",
+   "html": "<div class=\"box\">Hover on me</div>",
+   "css": ".box {\n  width: 150px;\n  padding: 20px;\n  background-color: hotpink;\n  transition: 0.5s;\n}\n\n.box:hover {\n  transform: scale(1.2) rotate(5deg);\n}"
+  },
+  {
+   "cat": "effects",
+   "tier": 3,
+   "title": "Animation that plays by itself",
+   "what": "@keyframes says what happens. animation plays it.",
+   "html": "<div class=\"ball\"></div>",
+   "css": ".ball {\n  width: 60px;\n  height: 60px;\n  border-radius: 50%;\n  background-color: orange;\n  animation: bounce 1s infinite alternate;\n}\n\n@keyframes bounce {\n  from { transform: translateY(0); }\n  to { transform: translateY(100px); }\n}"
+  },
+  {
+   "cat": "effects",
+   "tier": 3,
+   "title": "See-through",
+   "what": "opacity: 1 is solid, 0 is invisible.",
+   "html": "<p class=\"ghost\">I am a bit see-through</p>",
+   "css": ".ghost {\n  opacity: 0.4;\n  font-size: 30px;\n}"
+  }
+ ]
+}

@@ -87,11 +87,21 @@ def file_open(spot, verb):
             f'<span class="sc-btn blue"{_hot(spot, "open", verb)}>Open</span><span class="sc-btn">Cancel</span></div></div>')
 
 # ---- Blender -------------------------------------------------------------------------------
-def _bl_props(spot, verb, tab):
+def _bl_props(spot, verb, tab, mode="Object"):
     tabs = [("tool", "#8a8a8a"), ("render", "#8a8a8a"), ("output", "#8a8a8a"), ("view", "#8a8a8a"), ("scene", "#8a8a8a"), ("world", "#d0433a"),
             ("object", "#e6993a"), ("modifier", "#4a8cd0"), ("data", "#43a047"), ("material", "#d0433a")]
     col = "".join(f'<span class="bl-tab{" on" if k == tab else ""}"{_hot(spot, k + "tab", verb)} style="--c:{c}"></span>' for k, c in tabs)
-    if tab == "material" and spot in ("new", "materialtab"):
+    if tab == "output":
+        panel = (f'<div class="bl-pp"><div class="bl-prow"><small>Frame Start</small><span class="bl-num">1</span></div>'
+                 f'<div class="bl-prow"><small>End</small><span class="bl-num"{_hot(spot, "end", verb)}>48</span></div>'
+                 f'<div class="bl-prow"><small>Output</small><span class="bl-num bl-path"{_hot(spot, "path", verb)}>/tmp/ &#128193;</span></div>'
+                 f'<div class="bl-prow"><small>Media Type</small><span class="bl-num"{_hot(spot, "media", verb)}>Video</span></div>'
+                 f'<div class="bl-prow"><small>Container</small><span class="bl-num"{_hot(spot, "container", verb)}>MPEG-4</span></div></div>')
+    elif tab == "material" and mode == "Edit":
+        panel = (f'<div class="bl-pp"><div class="bl-slots"><span>&#9679; Material</span><span class="on">&#9679; Material.001</span><i{_hot(spot, "plus", verb)}>+</i></div>'
+                 f'<div class="bl-abtn"><span{_hot(spot, "assign", verb)}>Assign</span><span>Select</span><span>Deselect</span></div>'
+                 f'<div class="bl-prow"><small>Base Color</small><span class="bl-col b"{_hot(spot, "basecolor", verb)}></span></div></div>')
+    elif tab == "material" and spot in ("new", "materialtab"):
         panel = f'<div class="bl-pp"><div class="bl-slot">Material</div><span class="bl-new"{_hot(spot, "new", verb)}>+ New</span></div>'
     elif tab == "material":
         panel = (f'<div class="bl-pp"><div class="bl-slot">Material.001</div><div class="bl-prow"><small>Surface</small> Principled BSDF</div>'
@@ -104,31 +114,60 @@ def _bl_props(spot, verb, tab):
         panel = '<div class="bl-pp"><div class="bl-prow"><small>Location X</small><span class="bl-num">0 m</span></div><div class="bl-prow"><small>Location Y</small><span class="bl-num">0 m</span></div><div class="bl-prow"><small>Location Z</small><span class="bl-num">0 m</span></div></div>'
     return f'<div class="bl-props"><div class="bl-tabs">{col}</div>{panel}</div>'
 
-def blender(spot, verb, tab="object", shading=1, menu="", selected=True, light=False):
+def blender(spot, verb, tab="object", shading=1, menu="", selected=True, light=False, mode="Object", time=False, sidebar=False):
     balls = "".join(f'<span class="bl-ball{" on" if i == shading else ""}"{_hot(spot, "shade" + str(i), verb)}></span>' for i in range(4))
-    menus = "".join(f'<span{_hot(spot, "m-" + m.lower(), verb)}>{m}</span>' for m in ["View", "Select", "Add", "Object"])
-    out = "".join(f'<li>{n}</li>' for n in ["Collection", "&nbsp;&nbsp;Camera", "&nbsp;&nbsp;Cube", "&nbsp;&nbsp;Light"])
+    names = ["View", "Select", "Add", "Mesh", "Edge", "Face"] if mode == "Edit" else ["View", "Select", "Add", "Object"]
+    menus = "".join(f'<span{_hot(spot, "m-" + m.lower(), verb)}>{m}</span>' for m in names)
+    if mode == "Edit":
+        menus += ('<span class="bl-selm">' + "".join(f'<i class="{k}{" on" if k == "face" else ""}"{_hot(spot, k, verb)}><s></s></i>' for k in ("vert", "edge", "face")) + "</span>"
+                  + f'<span class="bl-prop"{_hot(spot, "propedit", verb)}>&#9673;</span>')
+    out = "".join(f'<li>{"&nbsp;&nbsp;" if n != "Collection" else ""}<span{_hot(spot, "out-" + n.lower(), verb)}>{n}</span></li>' for n in ["Collection", "Camera", "Cube", "Light"])
     drop = ""
     if menu == "add":
         drop = ('<ul class="sc-menu bl-menu" style="left:26%;top:22%"><li class="on">Mesh &#9656;</li><li>Curve</li><li>Light &#9656;</li><li>Camera</li></ul>'
                 f'<ul class="sc-menu bl-menu" style="left:47%;top:22%"><li>Plane</li><li>Cube</li><li>Circle</li><li data-hot="{e(verb)}">UV Sphere</li><li>Cylinder</li><li>Cone</li></ul>')
     elif menu == "light":
         drop = ('<ul class="sc-menu bl-menu" style="left:26%;top:22%"><li>Mesh &#9656;</li><li>Curve</li><li class="on">Light &#9656;</li><li>Camera</li></ul>'
-                f'<ul class="sc-menu bl-menu" style="left:47%;top:34%"><li data-hot="{e(verb)}">Point</li><li>Sun</li><li>Spot</li><li>Area</li></ul>')
+                '<ul class="sc-menu bl-menu" style="left:47%;top:34%">' + "".join(f'<li{_hot(spot or "point", k.lower(), verb)}>{k}</li>' for k in ("Point", "Sun", "Spot", "Area")) + "</ul>")
     elif menu == "view":
         drop = ('<ul class="sc-menu bl-menu" style="left:2%;top:13%"><li>Sidebar</li><li>Frame All</li><li class="on">Align View &#9656;</li><li>Cameras &#9656;</li></ul>'
                 f'<ul class="sc-menu bl-menu" style="left:23%;top:30%"><li data-hot="{e(verb)}">Align Active Camera to View</li><li>Align View to Active</li></ul>')
+    elif menu == "edge":
+        drop = f'<ul class="sc-menu bl-menu" style="left:34%;top:13%"><li>Extrude Edges</li><li>Bevel Edges</li><li data-hot="{e(verb)}">Subdivide</li><li>Bridge Edge Loops</li></ul>'
+    elif menu == "keyed":
+        drop = f'<ul class="sc-menu bl-menu" style="left:30%;top:52%"><li>Constant</li><li data-hot="{e(verb)}">Linear</li><li>Bezier</li></ul>'
     elif menu == "right":
         drop = f'<ul class="sc-menu bl-menu" style="left:52%;top:46%"><li>Object</li><li data-hot="{e(verb)}">Shade Smooth</li><li>Shade Flat</li><li>Duplicate Objects</li><li>Delete</li></ul>'
-    view = (f'<div class="bl-vp{" solid" if shading == 1 else " mat"}"><div class="bl-vph"><span class="bl-mode">Object Mode</span>{menus}<span class="bl-shade">{balls}</span></div>'
-            f'<div class="bl-grid"></div><div class="bl-cube{" sel" if selected else ""}"{_hot(spot, "cube", verb)}></div>'
+    cube = f'<div class="bl-cube{" sel" if selected else ""}{" edit" if mode == "Edit" else ""}"{_hot(spot, "cube", verb)}>' + ('<i></i><i></i><i></i><i></i><b' + _hot(spot, "aface", verb) + '></b>' if mode == "Edit" else "") + "</div>"
+    if spot == "loop":
+        cube += f'<div class="bl-loop" data-hot="{e(verb)}"></div>'
+    if spot == "knife":
+        cube += f'<div class="bl-knife" data-hot="{e(verb)}"></div>'
+    side_n = ""
+    if sidebar:
+        side_n = (f'<div class="bl-npanel"><div class="bl-ntabs"><span>Item</span><span>Tool</span><span class="on">View</span></div><b>View Lock</b>'
+                  f'<label><span class="bl-chk"{_hot(spot, "camlock", verb)}></span>Camera to View</label><label><span class="bl-chk"></span>Lock to 3D Cursor</label></div>')
+    view = (f'<div class="bl-vp{" solid" if shading == 1 else " mat"}"><div class="bl-vph"><span class="bl-mode{" ed" if mode == "Edit" else ""}"{_hot(spot, "mode", verb)}>{mode} Mode</span>{menus}<span class="bl-shade">{balls}</span></div>'
+            f'<div class="bl-grid"></div>{cube}'
             + ('<div class="bl-light"></div>' if light else "")
             + f'<div class="bl-giz"><span class="x">X</span><span class="y">Y</span><span class="z">Z</span></div>'
             f'<div class="bl-vtools"><span>&#128269;</span><span>&#9995;</span><span{_hot(spot, "camera", verb)}>&#127909;</span></div>'
-            f'<div class="bl-empty"{_hot(spot, "viewport", verb)}></div>{drop}</div>')
-    top = '<div class="bl-top"><span class="bl-logo">&#9679;</span><span>File</span><span>Edit</span><span>Render</span><span>Window</span><span>Help</span><span class="bl-ws on">Layout</span><span class="bl-ws">Modeling</span><span class="bl-ws">Shading</span></div>'
-    side = f'<div class="bl-right"><ul class="bl-out">{out}</ul>{_bl_props(spot, verb, tab)}</div>'
-    return f'<div class="bl">{top}<div class="bl-row">{view}{side}</div><div class="bl-time">&#9654; Frame 1</div></div>'
+            f'<div class="bl-empty"{_hot(spot, "viewport", verb)}></div>{side_n}{drop}</div>')
+    rmenu = ""
+    if menu == "render":
+        rmenu = f'<ul class="sc-menu bl-menu" style="left:14%;top:7%"><li>Render Image <small>F12</small></li><li data-hot="{e(verb)}">Render Animation <small>Ctrl F12</small></li><li>View Render</li></ul>'
+    top = (f'<div class="bl-top"><span class="bl-logo">&#9679;</span><span>File</span><span>Edit</span><span{_hot(spot, "m-render", verb)}>Render</span><span>Window</span><span>Help</span>'
+           '<span class="bl-ws on">Layout</span><span class="bl-ws">Modeling</span><span class="bl-ws">Shading</span><span class="bl-ws">Animation</span></div>')
+    side = f'<div class="bl-right"><ul class="bl-out">{out}</ul>{_bl_props(spot, verb, tab, mode)}</div>'
+    if time:
+        ticks = "".join(f'<span style="left:{4 + i * 3.6:.1f}%">{i * 10 if i else 1}</span>' for i in range(0, 26) if i % 2 == 0)
+        keys = "".join(f'<i style="left:{4 + f / 10 * 3.6:.1f}%"></i>' for f in (1, 12, 24))
+        tl = (f'<div class="bl-time big"><div class="bl-tlh"><span{_hot(spot, "play", verb)}>&#9654;</span><span>Start <b>1</b></span>'
+              f'<span{_hot(spot, "end", verb)}>End <b>24</b></span><span class="bl-cur">Frame <b>12</b></span></div>'
+              f'<div class="bl-tlr">{ticks}{keys}<em style="left:{4 + 1.2 * 3.6:.1f}%"{_hot(spot, "playhead", verb)}>12</em></div></div>')
+    else:
+        tl = '<div class="bl-time">&#9654; Frame 1</div>'
+    return f'<div class="bl">{top}<div class="bl-row">{view}{side}</div>{tl}{rmenu}</div>'
 
 def blender_splash(spot, verb):
     return (f'<div class="bl"><div class="bl-top"><span class="bl-logo">&#9679;</span><span>File</span><span>Edit</span></div><div class="bl-row"><div class="bl-vp"><div class="bl-grid"></div></div></div>'
@@ -199,6 +238,14 @@ VIEWS = {
     "blender-mat": lambda s, v: blender(s, v, tab="material", shading=2),
     "blender-light": lambda s, v: blender(s, v, tab="data", light=True, selected=False),
     "blender-render": blender_render,
+    "blender-edit": lambda s, v: blender(s, v, mode="Edit"),
+    "blender-edgemenu": lambda s, v: blender(s, v, mode="Edit", menu="edge"),
+    "blender-facemat": lambda s, v: blender(s, v, tab="material", shading=2, mode="Edit"),
+    "blender-time": lambda s, v: blender(s, v, time=True),
+    "blender-keyed": lambda s, v: blender(s, v, time=True, menu="keyed"),
+    "blender-sidebar": lambda s, v: blender(s, v, sidebar=True),
+    "blender-output": lambda s, v: blender(s, v, tab="output", selected=False),
+    "blender-rendermenu": lambda s, v: blender(s, v, menu="render", selected=False),
     "explorer": explorer,
     "explorer-new": lambda s, v: explorer(s, v, menu=True),
     "explorer-downloads": lambda s, v: explorer(s, v, place="Downloads"),

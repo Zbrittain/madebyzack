@@ -1615,6 +1615,54 @@ def build_code():
 LEARN = json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))
 
 
+TOOLBOX = json.load(open(os.path.join(ROOT, "content", "code-toolbox.json"), encoding="utf-8"))
+TOOLBOX_HTML_CATS = ["text", "lists", "links", "tables", "forms", "page"]
+TOOLBOX_COUNT = {"html": sum(1 for x in TOOLBOX["items"] if x["cat"] in TOOLBOX_HTML_CATS), "css": sum(1 for x in TOOLBOX["items"] if x["cat"] not in TOOLBOX_HTML_CATS)}
+TIER_N = {"Starter": 1, "Core": 2, "Challenge": 3}
+TIER_LINE = {"Starter": "Start here: the basics", "Core": "Next steps", "Challenge": "For when you're flying"}
+
+def build_toolbox():
+    """/code/toolbox/: ready-made HTML and CSS examples (content/code-toolbox.json), in categories and levels
+    (Starter / Core / Challenge). Each one: the code (with Copy buttons from site.js), a live picture of it, and
+    "Try it in the editor" (assets/toolbox.js hands the code to /code/editor/ through sessionStorage)."""
+    cats = {c[0]: c for c in TOOLBOX["cats"]}
+    lv = {1: "Starter", 2: "Core", 3: "Challenge"}
+    def card(i, x):
+        code = ""
+        if x["html"]:
+            code += f'<p class="tb-lbl">HTML</p><pre class="lx-code tb-code" data-l="html">{e(x["html"])}</pre>'
+        if x["css"]:
+            code += f'<p class="tb-lbl">CSS</p><pre class="lx-code tb-code" data-l="css">{e(x["css"])}</pre>'
+        tip = f'<p class="tb-tip">{svg("bulb")}<span>{e(x["tip"])}</span></p>' if x.get("tip") else ""
+        return (f'<li class="tb-card" data-tier="{x["tier"]}" id="tb-{i}"><div class="tb-top"><h3>{e(x["title"])}</h3><span class="eq-lv eq-lv{x["tier"]}">{lv[x["tier"]]}</span></div>'
+                f'<p class="tb-what">{e(x["what"])}</p>{code}{tip}'
+                f'<p class="tb-lbl">What it looks like</p><iframe class="tb-view" title="What {e(x["title"])} looks like" sandbox="" data-i="{i}"></iframe>'
+                f'<button type="button" class="btn ghost tb-try" data-try="{i}">{svg("terminal")}<span>Try it in the editor</span></button></li>')
+    def group(gid, title, line, ids):
+        chips = "".join(f'<a class="tb-chip" href="#c-{c}">{svg(cats[c][2])}<span>{e(cats[c][1])}</span></a>' for c in ids)
+        secs = ""
+        for c in ids:
+            items = "".join(card(i, x) for i, x in enumerate(TOOLBOX["items"]) if x["cat"] == c)
+            secs += f'<section class="tb-cat" id="c-{c}"><h3 class="tb-h">{svg(cats[c][2])}<span>{e(cats[c][1])}</span></h3><ul class="tb-grid">{items}</ul><p class="tb-none muted" hidden>None at this level. Pick another level above.</p></section>'
+        return f'<section class="tb-group" id="{gid}"><h2>{e(title)}</h2><p class="muted">{e(line)}</p><nav class="tb-chips" aria-label="{e(title)} topics">{chips}</nav>{secs}</section>'
+    css_cats = [c[0] for c in TOOLBOX["cats"] if c[0] not in TOOLBOX_HTML_CATS]
+    lvbtn = "".join(f'<button type="button" class="tb-lv" data-lv="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>'
+                    for k, n in [("all", "All"), ("1", "Starter"), ("2", "Core"), ("3", "Challenge")])
+    data = json.dumps([{"t": x["title"], "h": x["html"], "c": x["css"]} for x in TOOLBOX["items"]], ensure_ascii=False).replace("</", "<\\/")
+    body = f"""<div class="tb">
+<div class="lx-hero"><span class="lx-big">{svg("box")}</span><div><h1>HTML and CSS toolbox</h1><p>{e(TOOLBOX["intro"])}</p></div>
+<a class="lx-pill" href="/code/editor/#html">{svg("terminal")}<span>Open the editor</span></a></div>
+<div class="tb-bar"><span class="tb-barh">Level:</span><div class="tb-lvs" role="group" aria-label="Show examples for">{lvbtn}</div>
+<a class="tb-jump" href="#t-html">HTML</a><a class="tb-jump" href="#t-css">CSS</a></div>
+<p class="tb-how">{svg("bulb")}<span><b>How to use it:</b> press <b>Copy</b>, then paste into Notepad or the editor with <b>Ctrl</b> and <b>V</b>. Or press <b>Try it in the editor</b>. Then change the words, colours and numbers to make it yours.</span></p>
+{group("t-html", "HTML: what is on the page", "Tags for words, lists, links, pictures, tables and forms.", TOOLBOX_HTML_CATS)}
+{group("t-css", "CSS: how it looks", "Rules for colours, text, boxes, layout and movement.", css_cats)}
+</div>
+<script>window.MBZ_TOOLBOX={data}</script><script src="/assets/toolbox.js?v={BUILD}" defer></script>"""
+    write("/code/toolbox/", page("HTML and CSS toolbox", body, [("Home", "/"), ("Code", "/code/"), ("Toolbox", None)], nav="code",
+                                 head=f'<link rel="stylesheet" href="/assets/code.css?v={BUILD}">', main_cls="playwide",
+                                 desc="Ready-made HTML and CSS examples in Starter, Core and Challenge levels: copy them, see what they look like and try them in the editor."))
+
 def build_learn():
     """Code home /code/ (language tiles + a path of small lessons) and lesson pages /code/<language>/<slug>/:
     steps on the left, the real editor (code.js in lesson mode, window.MBZ_LESSON) on the right; assets/learn.js
@@ -1628,14 +1676,22 @@ def build_learn():
                      f'<span class="lx-badge">{L["badge"]}</span><b>{e(L["name"])}</b><span>{e(L["line"])}</span></button>')
         if soon:
             continue
-        stones = "".join(f'<li><a class="lx-stone" href="/code/{L["id"]}/{x["slug"]}/" data-id="{L["id"]}-{x["slug"]}"><span class="lx-n">{i}</span>'
-                         f'<span class="lx-now">Start here</span><b>{e(x["title"])}</b><span class="lx-short">{e(x["short"])}</span><code>{e(x["chip"])}</code></a></li>'
-                         for i, x in enumerate(ls, 1))
+        stones, tier = "", None
+        for i, x in enumerate(ls, 1):
+            if x.get("tier") and x["tier"] != tier:   # Starter / Core / Challenge headings (same names and colours as exam practice)
+                tier = x["tier"]
+                stones += f'<li class="lx-tierh"><span class="eq-lv eq-lv{TIER_N[tier]}">{tier}</span><span class="muted">{e(TIER_LINE[tier])}</span></li>'
+            stones += (f'<li><a class="lx-stone" href="/code/{L["id"]}/{x["slug"]}/" data-id="{L["id"]}-{x["slug"]}"><span class="lx-n">{i}</span>'
+                       f'<span class="lx-now">Start here</span><b>{e(x["title"])}</b><span class="lx-short">{e(x["short"])}</span><code>{e(x["chip"])}</code></a></li>')
+        if L["id"] in ("html", "css"):
+            stones += (f'<li class="lx-tierh"><a class="lx-tblink" href="/code/toolbox/#{"t-html" if L["id"] == "html" else "t-css"}">{svg("box")}'
+                       f'<span><b>More in the Toolbox</b> {TOOLBOX_COUNT[L["id"]]} ready-made {L["name"]} examples to copy and change</span></a></li>')
         paths.append(f'<section class="lx-path" data-path="{L["id"]}" id="learn-{L["id"]}"><h2>{e(L["name"])} lessons <span class="lx-count" data-count="{L["id"]}" data-total="{len(ls)}"></span></h2>'
                      f'<ol class="lx-stones">{stones}</ol></section>')
     body = f"""<div class="lx-home">
 <div class="lx-hero"><span class="lx-big">{svg("code")}</span><div><h1>Code</h1><p>Learn a language one small step at a time.</p></div>
 <a class="lx-pill" href="/code/editor/">{svg("terminal")}<span>Open the editor</span></a></div>
+<a class="lx-tbbanner" href="/code/toolbox/">{svg("box")}<span><b>HTML and CSS toolbox</b>{len(TOOLBOX["items"])} ready-made examples in Starter, Core and Challenge levels. Copy them into your own page.</span></a>
 <p class="lx-pickh">1. Pick a language</p>
 <div class="lx-langs" role="group" aria-label="Pick a language">{"".join(tiles)}</div>
 <p class="lx-pickh">2. Pick a lesson. Start with number 1.</p>
@@ -2032,15 +2088,21 @@ def build_ks3():
     for p in KS3["make"]:
         data, slug = KS3_CARDS[p["slug"]], p["slug"]
         cards = data["lessons"]
-        tiles = []
-        for n, c in enumerate(cards, 1):
+        # "parts" (optional) groups the cards under headings, e.g. the lessons of a unit. Card addresses stay /<n>/ (the
+        # order in the file), so new cards are always added at the end; the number shown is the place in the reading order.
+        parts = data.get("parts") or [{"h": "", "cards": list(range(1, len(cards) + 1))}]
+        order = [n for pt in parts for n in pt["cards"]]
+        shown = {n: i for i, n in enumerate(order, 1)}
+        def tile(n):
+            c = cards[n - 1]
             ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
             if c.get("steps"):
-                tiles.append(f'<li><a class="k3-card" href="{k3_card_url(slug, n)}" data-k3done="{slug}/{n}"><span class="k3-num">{n}</span><span class="k3-cb"><b>{e(c["title"])}</b>'
-                             f'<span>{e(c["aim"])}</span><span class="k3-meta">{len(c["steps"])} steps{ext}</span></span><span class="k3-tick" aria-hidden="true">{svg("checkcircle")}</span></a></li>')
-            else:
-                tiles.append(f'<li><div class="k3-card soon"><span class="k3-num">{n}</span><span class="k3-cb"><b>{e(c["title"])}</b><span>{e(c["aim"])}</span>'
-                             f'<span class="k3-meta">Coming soon{ext}</span></span></div></li>')
+                return (f'<li><a class="k3-card" href="{k3_card_url(slug, n)}" data-k3done="{slug}/{n}"><span class="k3-num">{shown[n]}</span><span class="k3-cb"><b>{e(c["title"])}</b>'
+                        f'<span>{e(c["aim"])}</span><span class="k3-meta">{len(c["steps"])} steps{ext}</span></span><span class="k3-tick" aria-hidden="true">{svg("checkcircle")}</span></a></li>')
+            return (f'<li><div class="k3-card soon"><span class="k3-num">{shown[n]}</span><span class="k3-cb"><b>{e(c["title"])}</b><span>{e(c["aim"])}</span>'
+                    f'<span class="k3-meta">Coming soon{ext}</span></span></div></li>')
+        tiles = [(f'<li class="k3-grp"><h2>{e(pt["h"])}</h2></li>' if pt["h"] else "") + "".join(tile(n) for n in pt["cards"]) for pt in parts]
+        part_of = {n: pt["h"] for pt in parts for n in pt["cards"]}
         help_ = "".join(f'<li><b>{e(q)}</b><span>{e(a)}</span></li>' for q, a in data.get("help", []))
         body = f"""<p class="eyebrow">KS3 · Make</p>
 <div class="k3-head" style="--pc:{p["colour"]}"><span class="k3-pic">{svg(p["icon"])}</span><div><h1>{e(p["name"])}</h1>{k3_years(p["years"])}</div></div>
@@ -2056,20 +2118,20 @@ def build_ks3():
             steps = c["steps"]
             slist = "".join(f'<li><a href="#step-{i}" data-k3go="{i}"><span class="k3-sn">{i}</span><span>{e(s["h"])}</span></a></li>' for i, s in enumerate(steps, 1))
             panels = "".join(k3_step(slug, n, i, s, len(steps), c) for i, s in enumerate(steps, 1))
-            nxt = next((m for m in range(n + 1, len(cards) + 1) if cards[m - 1].get("steps")), None)
+            nxt = next((m for m in order[shown[n]:] if cards[m - 1].get("steps")), None)
             nxt_btn = f'<a class="gobtn" href="{k3_card_url(slug, nxt)}">Next card: {e(cards[nxt - 1]["title"])}</a>' if nxt else ""
             done = (f'<section class="k3-donebox" id="step-done"><div class="k3-big">{svg("checkcircle")}</div><h2>All done?</h2>'
                     f'<p class="k3-do">{e(c.get("done", "Well done."))}</p><button type="button" class="btn k3-markdone" data-k3mark>{svg("checkcircle")}<span>Tick this card as done</span></button>'
                     f'<div class="k3-nav">{nxt_btn}<a class="btn ghost" href="{k3_card_url(slug)}">All {e(p["tool"])} cards</a></div></section>')
             ext = '<span class="k3-ext">Extension</span>' if c.get("ext") else ""
-            body = f"""<p class="eyebrow">{e(p["name"])} · Card {n}{ext}</p>
+            body = f"""<p class="eyebrow">{e(p["name"])} · {e(part_of[n] + " · ") if part_of[n] else ""}Card {shown[n]}{ext}</p>
 <h1>{e(c["title"])}</h1>
 <p class="lede">{e(c["aim"])}</p>
 {k3_ask()}
 <div class="k3-steps" data-k3card="{slug}/{n}">
 <nav class="k3-slist" aria-label="Steps"><ol>{slist}</ol></nav>
 <div class="k3-panels">{panels}{done}</div></div>"""
-            write(k3_card_url(slug, n), page(c["title"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], k3_card_url(slug)), (f"Card {n}", None)], nav="gcse", head=KS3_JS,
+            write(k3_card_url(slug, n), page(c["title"], body, [("Home", "/"), ("KS3", "/ks3/"), (p["name"], k3_card_url(slug)), (f"Card {shown[n]}", None)], nav="gcse", head=KS3_JS,
                                              full_title=f'{c["title"]} · {p["name"]} · MadeByZack', desc=f'{p["name"]}, card {n}: {c["aim"]}'))
 
 def k3_ask():
@@ -2121,6 +2183,7 @@ def main():
     build_typing()
     build_code()
     build_learn()
+    build_toolbox()
     write_seo_files()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")

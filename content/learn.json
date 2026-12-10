@@ -555,7 +555,8 @@
      "css": "",
      "files": [
       "html"
-     ]
+     ],
+     "tier": "Starter"
     },
     {
      "slug": "paragraphs",
@@ -584,7 +585,8 @@
      "css": "",
      "files": [
       "html"
-     ]
+     ],
+     "tier": "Starter"
     },
     {
      "slug": "smaller-headings",
@@ -613,7 +615,8 @@
      "css": "",
      "files": [
       "html"
-     ]
+     ],
+     "tier": "Starter"
     },
     {
      "slug": "lists",
@@ -642,7 +645,8 @@
      "css": "",
      "files": [
       "html"
-     ]
+     ],
+     "tier": "Starter"
     },
     {
      "slug": "pictures",
@@ -671,7 +675,8 @@
      "css": "",
      "files": [
       "html"
-     ]
+     ],
+     "tier": "Starter"
     },
     {
      "slug": "links",
@@ -692,6 +697,166 @@
       }
      ],
      "html": "<h1>Useful links</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ],
+     "tier": "Starter"
+    },
+    {
+     "slug": "bold-italic",
+     "title": "Bold and italic",
+     "short": "Make words stand out",
+     "chip": "<strong>",
+     "tier": "Core",
+     "intro": "<b>&lt;strong&gt;</b> makes words bold and important. <b>&lt;em&gt;</b> makes them slanted (italic).",
+     "steps": [
+      {
+       "t": "Make a word bold. Put <b>&lt;strong&gt;</b> before it and <b>&lt;/strong&gt;</b> after it.",
+       "code": "<p>This is <strong>really</strong> important.</p>",
+       "check": {
+        "html": "<strong>[\\s\\S]+</strong>"
+       },
+       "hint": "The word goes between the two tags."
+      },
+      {
+       "t": "Now make a word italic with <b>&lt;em&gt;</b>.",
+       "code": "<p>I <em>love</em> pizza.</p>",
+       "check": {
+        "html": "<em>[\\s\\S]+</em>"
+       }
+      },
+      {
+       "t": "Break a line in two with <b>&lt;br&gt;</b>. It has no closing tag.",
+       "code": "<p>Roses are red,<br>violets are blue.</p>",
+       "check": {
+        "html": "<br\\s*/?>"
+       },
+       "show": "<p>This is <strong>really</strong> important.</p>\n<p>I <em>love</em> pizza.</p>\n<p>Roses are red,<br>violets are blue.</p>\n"
+      }
+     ],
+     "html": "<h1>My page</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "tables",
+     "title": "Tables",
+     "short": "Rows and columns",
+     "chip": "<table>",
+     "tier": "Core",
+     "intro": "A table is made of rows, <b>&lt;tr&gt;</b>. Each row has cells, <b>&lt;td&gt;</b>. Header cells use <b>&lt;th&gt;</b>.",
+     "steps": [
+      {
+       "t": "Type a table with one row of two cells.",
+       "code": "<table>\n  <tr>\n    <td>Monday</td>\n    <td>Computing</td>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<tr[^>]*>[\\s\\S]*<td[^>]*>[\\s\\S]*</table>"
+       },
+       "hint": "tr = table row, td = table data (a cell)."
+      },
+      {
+       "t": "Add a header row at the top, with <b>&lt;th&gt;</b> cells: Day and Lesson.",
+       "code": "  <tr>\n    <th>Day</th>\n    <th>Lesson</th>\n  </tr>",
+       "check": {
+        "html": "<th[^>]*>[\\s\\S]+</th>[\\s\\S]*<th[^>]*>"
+       }
+      },
+      {
+       "t": "Add one more row for Tuesday. Then add <b>border=\"1\"</b> inside the table tag to see the lines.",
+       "check": {
+        "html": "(<tr[\\s\\S]*){3}[\\s\\S]*"
+       },
+       "hint": "Copy the Monday row and change the words.",
+       "show": "<table border=\"1\">\n  <tr>\n    <th>Day</th>\n    <th>Lesson</th>\n  </tr>\n  <tr>\n    <td>Monday</td>\n    <td>Computing</td>\n  </tr>\n  <tr>\n    <td>Tuesday</td>\n    <td>Maths</td>\n  </tr>\n</table>\n"
+      }
+     ],
+     "html": "<h1>My timetable</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "forms",
+     "title": "Boxes to type in",
+     "short": "Text boxes, buttons and menus",
+     "chip": "<input>",
+     "tier": "Core",
+     "intro": "Forms let people type and pick things. <b>&lt;label&gt;</b> says what a box is for. <b>&lt;input&gt;</b> is the box.",
+     "steps": [
+      {
+       "t": "Type a label and a text box.",
+       "code": "<label>Your name</label>\n<input type=\"text\">",
+       "check": {
+        "html": "<input[^>]*type\\s*=\\s*\"?text"
+       },
+       "hint": "input has no closing tag."
+      },
+      {
+       "t": "Add a button.",
+       "code": "<button>Send</button>",
+       "check": {
+        "html": "<button[^>]*>[\\s\\S]+</button>"
+       }
+      },
+      {
+       "t": "Add a drop-down menu with <b>&lt;select&gt;</b>. Each choice is an <b>&lt;option&gt;</b>.",
+       "code": "<select>\n  <option>Year 7</option>\n  <option>Year 8</option>\n  <option>Year 9</option>\n</select>",
+       "check": {
+        "html": "<select[^>]*>[\\s\\S]*<option[\\s\\S]*</select>"
+       },
+       "show": "<label>Your name</label>\n<input type=\"text\">\n<select>\n  <option>Year 7</option>\n  <option>Year 8</option>\n  <option>Year 9</option>\n</select>\n<button>Send</button>\n"
+      }
+     ],
+     "html": "<h1>Join the club</h1>\n",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "sections",
+     "title": "Page sections",
+     "short": "Header, menu, main part and footer",
+     "chip": "<header>",
+     "tier": "Challenge",
+     "intro": "Real web pages are split into parts: <b>&lt;header&gt;</b> at the top, <b>&lt;nav&gt;</b> for the menu, <b>&lt;main&gt;</b> for the content and <b>&lt;footer&gt;</b> at the bottom.",
+     "steps": [
+      {
+       "t": "Put your heading inside a header.",
+       "code": "<header>\n  <h1>My site</h1>\n</header>",
+       "check": {
+        "html": "<header[^>]*>[\\s\\S]*<h1[\\s\\S]*</header>"
+       }
+      },
+      {
+       "t": "Add a menu of links inside <b>&lt;nav&gt;</b>, under the header.",
+       "code": "<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Games</a>\n</nav>",
+       "check": {
+        "html": "<nav[^>]*>[\\s\\S]*<a\\s[\\s\\S]*</nav>"
+       }
+      },
+      {
+       "t": "Add a main part with a paragraph.",
+       "code": "<main>\n  <p>Welcome to my site.</p>\n</main>",
+       "check": {
+        "html": "<main[^>]*>[\\s\\S]+</main>"
+       }
+      },
+      {
+       "t": "Add a footer at the bottom.",
+       "code": "<footer>\n  <p>Made by me</p>\n</footer>",
+       "check": {
+        "html": "<footer[^>]*>[\\s\\S]+</footer>"
+       },
+       "hint": "These tags don't change the look by themselves. They tell browsers and screen readers what each part is.",
+       "show": "<header>\n  <h1>My site</h1>\n</header>\n<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Games</a>\n</nav>\n<main>\n  <p>Welcome to my site.</p>\n</main>\n<footer>\n  <p>Made by me</p>\n</footer>\n"
+      }
+     ],
+     "html": "",
      "css": "",
      "files": [
       "html"
@@ -733,7 +898,8 @@
      ],
      "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
      "css": "",
-     "file": "css"
+     "file": "css",
+     "tier": "Starter"
     },
     {
      "slug": "background",
@@ -758,7 +924,8 @@
      ],
      "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
      "css": "h1 {\n  color: purple;\n}\n",
-     "file": "css"
+     "file": "css",
+     "tier": "Starter"
     },
     {
      "slug": "text-size",
@@ -785,7 +952,8 @@
      ],
      "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
      "css": "body {\n  background-color: lavender;\n}\n",
-     "file": "css"
+     "file": "css",
+     "tier": "Starter"
     },
     {
      "slug": "centre",
@@ -812,7 +980,8 @@
      ],
      "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
      "css": "h1 {\n  color: purple;\n}\n",
-     "file": "css"
+     "file": "css",
+     "tier": "Starter"
     },
     {
      "slug": "boxes",
@@ -846,6 +1015,154 @@
      ],
      "html": "<h1>My page</h1>\n<p>Hello!</p>\n",
      "css": "",
+     "file": "css",
+     "tier": "Core"
+    },
+    {
+     "slug": "classes",
+     "title": "Classes",
+     "short": "Style just some tags",
+     "chip": ".class",
+     "tier": "Core",
+     "intro": "A <b>class</b> is a name you give to some tags. In CSS, a full stop then the name styles only those tags.",
+     "steps": [
+      {
+       "t": "In the CSS, type this rule.",
+       "code": ".star {\n  color: gold;\n  background-color: black;\n}",
+       "check": {
+        "css": "\\.star\\s*\\{[^}]*color\\s*:"
+       }
+      },
+      {
+       "t": "Click the <b>HTML</b> tab. Add <b>class=\"star\"</b> inside the second &lt;p&gt; tag.",
+       "code": "<p class=\"star\">I am the star!</p>",
+       "check": {
+        "html": "<p[^>]*class\\s*=\\s*\"[^\"]*star"
+       },
+       "hint": "Only the tag with the class changes."
+      },
+      {
+       "t": "Give one more tag the same class.",
+       "check": {
+        "html": "(class\\s*=\\s*\"[^\"]*star[\\s\\S]*){2}"
+       },
+       "hint": "You can use a class as many times as you like."
+      }
+     ],
+     "html": "<h1>My page</h1>\n<p>A normal line.</p>\n<p>Make me special.</p>\n<p>Another normal line.</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "hover",
+     "title": "Hover",
+     "short": "Change when the mouse is on it",
+     "chip": ":hover",
+     "tier": "Core",
+     "intro": "<b>:hover</b> after a tag name makes a rule that only works while the mouse is on top of it.",
+     "steps": [
+      {
+       "t": "Style the button.",
+       "code": "button {\n  background-color: orange;\n  font-size: 20px;\n  padding: 10px 20px;\n}",
+       "check": {
+        "css": "button\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add a hover rule. Then put your mouse on the button on your page.",
+       "code": "button:hover {\n  background-color: gold;\n}",
+       "check": {
+        "css": "button:hover\\s*\\{[^}]*\\w"
+       }
+      },
+      {
+       "t": "Make the mouse turn into a pointing hand.",
+       "code": "  cursor: pointer;",
+       "check": {
+        "css": "cursor\\s*:\\s*pointer"
+       },
+       "show": "button {\n  background-color: orange;\n  font-size: 20px;\n  padding: 10px 20px;\n}\n\nbutton:hover {\n  background-color: gold;\n  cursor: pointer;\n}\n"
+      }
+     ],
+     "html": "<h1>Press me</h1>\n<button>Click me</button>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "side-by-side",
+     "title": "Side by side",
+     "short": "Put boxes in a row with flex",
+     "chip": "flex",
+     "tier": "Challenge",
+     "intro": "<b>display: flex</b> puts everything inside a box in a row. <b>gap</b> adds space between them.",
+     "steps": [
+      {
+       "t": "Make the row.",
+       "code": ".row {\n  display: flex;\n}",
+       "check": {
+        "css": "\\.row\\s*\\{[^}]*display\\s*:\\s*flex"
+       }
+      },
+      {
+       "t": "Add space between the cards.",
+       "code": "  gap: 20px;",
+       "check": {
+        "css": "\\.row\\s*\\{[^}]*gap\\s*:\\s*\\d+"
+       }
+      },
+      {
+       "t": "Style each card.",
+       "code": ".card {\n  background-color: lightblue;\n  padding: 20px;\n  border-radius: 10px;\n}",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*padding"
+       }
+      },
+      {
+       "t": "Make every card the same width.",
+       "code": "  flex: 1;",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*flex\\s*:\\s*1"
+       },
+       "show": ".row {\n  display: flex;\n  gap: 20px;\n}\n\n.card {\n  background-color: lightblue;\n  padding: 20px;\n  border-radius: 10px;\n  flex: 1;\n}\n"
+      }
+     ],
+     "html": "<h1>My favourite things</h1>\n<div class=\"row\">\n  <div class=\"card\">Football</div>\n  <div class=\"card\">Drawing</div>\n  <div class=\"card\">Games</div>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "smooth",
+     "title": "Smooth changes",
+     "short": "Grow and spin with transition",
+     "chip": "transition",
+     "tier": "Challenge",
+     "intro": "<b>transform</b> can make things bigger or turn them. <b>transition</b> makes the change smooth instead of instant.",
+     "steps": [
+      {
+       "t": "Make the box grow when the mouse is on it.",
+       "code": ".box:hover {\n  transform: scale(1.3);\n}",
+       "check": {
+        "css": "\\.box:hover\\s*\\{[^}]*transform\\s*:\\s*scale"
+       }
+      },
+      {
+       "t": "Make it smooth. Add this inside the <b>.box</b> rule.",
+       "code": "  transition: 0.5s;",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*transition\\s*:"
+       }
+      },
+      {
+       "t": "Make it turn too. Change the transform line.",
+       "code": "  transform: scale(1.3) rotate(10deg);",
+       "check": {
+        "css": "rotate\\(\\s*-?\\d+deg\\s*\\)"
+       },
+       "show": ".box {\n  background-color: hotpink;\n  width: 150px;\n  padding: 20px;\n  transition: 0.5s;\n}\n\n.box:hover {\n  transform: scale(1.3) rotate(10deg);\n}\n"
+      }
+     ],
+     "html": "<h1>Hover on the box</h1>\n<div class=\"box\">Hello!</div>\n",
+     "css": ".box {\n  background-color: hotpink;\n  width: 150px;\n  padding: 20px;\n}\n",
      "file": "css"
     }
    ]
