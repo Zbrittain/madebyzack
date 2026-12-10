@@ -461,8 +461,9 @@
     // One "Play on your own" tile: a link, a button (attrs given) or a "Coming soon" card
     function soloTile(s, attrs) {
       var C = window.MBZ_CARDS, soon = !s[0] && !attrs, has = C && C.has(s[4]);
-      var inner = '<span class="g-tart">' + (has ? C.art(s[4]) : '<span class="g-dpi">' + s[1] + "</span>") + '</span><span class="g-tkind">' + esc(soon ? "Coming soon" : s[5] || "") + '</span><b class="g-tname">' + esc(s[2]) +
-        '</b><span class="g-tline">' + esc(s[3]) + "</span>" + (has ? '<span class="sr-only">' + C.steps(s[4]) + "</span>" : "");
+      var inner = '<span class="g-tart">' + (has ? C.art(s[4]) : '<span class="g-dpi">' + s[1] + "</span>") + '</span><span class="g-ttext"><span class="g-tkind">' + esc(soon ? "Coming soon" : s[5] || "") + '</span><b class="g-tname">' + esc(s[2]) +
+        '</b><span class="g-tline">' + esc(s[3]) + "</span>" + (has ? '<span class="sr-only">' + C.steps(s[4]) + "</span>" : "") + "</span>" +
+        '<span class="g-go" aria-hidden="true">' + (soon ? "Coming soon" : attrs ? "Pick a topic" : "Play") + "</span>";
       var cls = 'class="g-tile g-s-' + esc(s[4]) + (soon ? " g-soon" : "") + '"';
       return attrs ? "<button " + cls + " " + attrs + ">" + inner + "</button>" : soon ? "<div " + cls + ' tabindex="0">' + inner + "</div>" : "<a " + cls + ' href="' + esc(s[0]) + '">' + inner + "</a>";
     }
@@ -482,10 +483,10 @@
             '<button class="gbtn g-joinbtn" type="submit">Join game</button><p id="joinmsg" role="status">' + esc(msg || "") + "</p>" +
             "</form>"
           : "") +
-        // Games to play on your own: animated tiles like the Host picker (Zack, 2026-12-09), scenes from assets/gamecards.js.
+        // Games to play on your own: a list of rows, picture + name + Play (Zack picked layout B, 2026-12-10), scenes from assets/gamecards.js.
         // CFG.solo from SOLO_GAMES in build.py: [link, icon, name, short line, scene id, label]; no link = "Coming soon".
         // Bug Hunt practice uses the Host screen's Bug Hunt scene; its tile opens the topic picker under the tiles.
-        '<section class="g-solo" aria-labelledby="g-solo-h"><h2 id="g-solo-h" class="g-soloh">Play on your own</h2><div class="g-tiles g-pick g-solot">' +
+        '<section class="g-solo" aria-labelledby="g-solo-h"><h2 id="g-solo-h" class="g-soloh">Play on your own</h2><div class="g-pick g-solot">' +
           soloTile(["", "", "Bug Hunt", "Zap the 404 bug with 10 questions.", "bughunt", "Quiz"], 'type="button" id="bhtile" aria-expanded="false" aria-controls="practice"') +
           (CFG.solo || []).filter(function (s) { return s[0]; }).map(function (s) { return soloTile(s); }).join("") +
           (CFG.solo || []).filter(function (s) { return !s[0]; }).map(function (s) { return soloTile(s); }).join("") +

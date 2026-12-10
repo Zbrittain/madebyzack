@@ -1230,19 +1230,26 @@ html[data-motion="reduce"] .game .f-fin{animation:none}
 @keyframes gc-car{0%,66%{transform:none;opacity:1}90%{transform:translateX(150px);opacity:1}94%{transform:translateX(162px);opacity:0}95%{transform:none;opacity:0}100%{transform:none;opacity:1}}
 @keyframes gc-road{0%,66%{transform:none}90%,100%{transform:translateX(-60px)}}
 
-/* "Play on your own" tiles on /play/ (Zack, 2026-12-09): same animated tiles as the Host picker, two across */
-.game .g-solo{width:min(100%,520px)}
-.game .g-solot{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:420px){.game .g-solot{grid-template-columns:1fr}}
-.game .g-solot .g-tile{text-decoration:none;color:var(--g-fg)}
-.game .g-solot .g-tart{height:170px}.game .g-solot .g-tart>svg.gc{height:130px!important}
-.game .g-solot .g-tname{font-size:1.15rem}
+/* "Play on your own" on /play/ (Zack picked layout B, 2026-12-10): one row per game, picture + words + a Play pill.
+   The picture is the Host picker's scene (still until hovered). Wide screens: the join card stays in view as you scroll. */
+.game .g-solo{width:min(100%,640px)}
+.game .g-solot{display:flex;flex-direction:column;gap:12px}
+.game .g-solot .g-tile{flex-direction:row;align-items:center;gap:16px;text-decoration:none;color:var(--g-fg);padding:10px 14px 10px 10px}
+.game .g-solot .g-tart{width:180px;height:104px;flex:none;margin:0}
+.game .g-solot .g-tart>svg.gc{height:100%!important}
+.game .g-solot .gc-how{display:none}
+.game .g-solot .g-ttext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.game .g-solot .g-tname{font-size:1.2rem}
 .game .g-solot .g-tline{font-size:.95rem}
-.game .g-s-bughunt{--gk:#e5484d}.game .g-s-codebot{--gk:#8e4ec6}.game .g-s-typing{--gk:#30a46c}
+.game .g-go{flex:none;padding:10px 18px;border-radius:12px;background:var(--gk);color:#fff;font-weight:700;white-space:nowrap}
+.game .g-s-bughunt{--gk:#d93d42}.game .g-s-codebot{--gk:#8e4ec6}.game .g-s-typing{--gk:#2b8a5a}
 .game .g-solot .g-soon{cursor:default;border-style:dashed}
 .game .g-solot .g-soon .g-tkind{color:var(--g-muted)}
+.game .g-solot .g-soon .g-go{background:color-mix(in srgb,var(--g-fg) 10%,transparent);color:var(--g-muted)}
 .game .g-solot #bhtile[aria-expanded="true"]{border-color:var(--gk);box-shadow:0 0 0 2px var(--gk)}
 .game .g-solo #practice{width:auto}
+@media (max-width:560px){.game .g-solot .g-tile{flex-wrap:wrap}.game .g-solot .g-tart{width:120px;height:80px}.game .g-solot .g-ttext{flex:1 1 140px}.game .g-go{flex:1 1 100%;text-align:center}}
+@media (min-width:960px){.game .g-joincard{position:sticky;top:16px}}
 
 /* No motion: nothing moves; the strip lists all 3 steps instead */
 @media (prefers-reduced-motion:reduce){.game .gc [class*="a-"],.game .gc-st,.game .gc-dots i{animation:none!important}}
