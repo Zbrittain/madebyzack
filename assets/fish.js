@@ -255,6 +255,8 @@
       '<g transform="translate(126 128)"><path d="M14 0l-9-7v14z" fill="#ff8c1a"/><ellipse cx="0" cy="0" rx="14" ry="8" fill="#ff8c1a"/><rect x="-5" y="-8" width="4" height="16" fill="#fff"/><circle cx="-10" cy="-2" r="2" fill="#111"/></g></svg>';
   }
   var ICO = {
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>',
+    bigleft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>',
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -324,6 +326,7 @@
     // At the dock: sell everything in the bag
     // At the harbour: the Hold to sell and Hold to open shop buttons appear (selling is no longer automatic)
     harbourButtons();
+    guide();
     F.fishes.forEach(function (f) { f.x += f.v * dt; if ((f.x < f.a && f.v < 0) || (f.x > f.b && f.v > 0)) f.v = -f.v; });
     if (F.line) { F.line.t += dt; }
   }
@@ -335,7 +338,7 @@
     if (p.x < lim()) { say("Sail out a little to fish. At the harbour, hold Sell or Shop.", 1800); return; }
     var z = zoneOf(p.x), Z = zones()[z];
     if (F.energy < costOf(z)) { empty(costOf(z)); return; }
-    if (F.bag >= F.gear.bag) { say("Your bag is full! Sail back to the dock to sell.", 2400); return; }
+    if (F.bag >= F.gear.bag) { fullPop(true); return; }
     F.busy = true; F.line = { t: 0, z: z, got: null };
     hideCard();
     F.H.call("/game/cast", { code: F.H.poll.code, n: F.casts, zone: z, x: Math.round(p.x) }).then(function (r) {
@@ -349,6 +352,7 @@
         return;
       }
       F.casts = r.casts; F.energy = r.energy; F.bag = r.bag; F.sold = r.sold; F.sentX = p.x;
+      if (r.kept === "bag_full") F.lostFull = r.bag || 1;
       if (r.got) F.fullAt = 0;
       if (!r.bottle) { r.isNew = F.book[r.f] == null; F.book[r.f] = Math.max(F.book[r.f] || 0, r.size); }
       // Let the bobber sit a moment, then the fish comes up
@@ -358,7 +362,7 @@
       var legend = !r.bottle && r.tier >= 5, fight = !r.bottle && r.tier >= 3 && !calm ? (legend ? 2.8 : 1.4) : 0;
       if (fight) say(legend ? "Something ENORMOUS is on the line! Hold on..." : "It's a big one! Reeling in...", fight * 1000 + 300);
       if (legend && !calm) F.shakeUntil = Date.now() + fight * 1000;
-      setTimeout(function () { if (!F) return; F.line.got = r; F.line.t = 0; F.line.fight = fight; F.line.legend = legend && !calm; setTimeout(function () { if (!F) return; F.line = null; F.busy = false; showCard(r); hud(); }, (calm ? 100 : legend ? 1300 : 650) + fight * 1000); }, wait * 1000);
+      setTimeout(function () { if (!F) return; F.line.got = r; F.line.t = 0; F.line.fight = fight; F.line.legend = legend && !calm; setTimeout(function () { if (!F) return; F.line = null; F.busy = false; showCard(r); hud(); if (F.popLater) { F.popLater = false; setTimeout(function () { if (F) fullPop(false); }, 1800); } }, (calm ? 100 : legend ? 1300 : 650) + fight * 1000); }, wait * 1000);
       hud();
     }).catch(function () { if (F) { F.busy = false; F.line = null; } });
   }
@@ -368,12 +372,42 @@
   }
   // Hold to sell / hold to open the shop: the button's border fills clockwise while it's held (Zack, 2026-12-09)
   var HOLD_MS = 700;
+  // How full the bag is: "nearly" from 75%, "full" when it is full or the last fish didn't fit (Zack, 2026-12-10:
+  // pupils didn't know to go back, so a pop-up and a big arrow point them to the dock)
+  function bagState() {
+    var r = F.gear.bag ? F.bag / F.gear.bag : 0, st = F.bag > 0 && (r >= 1 || (F.lostFull && F.bag >= F.lostFull)) ? "full" : r >= 0.75 ? "nearly" : "";
+    var t = F.H.root.querySelector(".f-bag"); if (t && t.getAttribute("data-st") !== st) t.setAttribute("data-st", st);
+    if (st === "full" && F.bagSt !== "full") { if (F.busy) F.popLater = true; else fullPop(false); }   // after the catch card has had a moment
+    F.bagSt = st;
+  }
+  function fullPop(again) {
+    var el = F.H.root.querySelector("#f-full"); if (!el) return;
+    if (again && !el.hidden) return;
+    hideCard();
+    el.hidden = false; if (window.MBZFX) MBZFX.bump(el, "fx-pop", 600);
+    clearTimeout(F.fullT); F.fullT = setTimeout(function () { el.hidden = true; }, 4200);
+  }
+  // One line over the sea saying what to do next, and a big arrow to the dock when the bag is full
+  function guide() {
+    var el = F.H.root.querySelector("#f-next"), go = F.H.root.querySelector("#f-goback"); if (!el) return;
+    var port = atHarbour(), z = zoneOf(F.me.x), cost = costOf(z), k, t;
+    if (port && F.bag > 0) { k = "sell"; t = "Hold <b>Sell</b> to swap your fish for coins"; }
+    else if (F.bagSt === "full") { k = "full"; t = "Bag full! Sail <b>left</b> to the dock to sell"; }
+    else if (port && F.wallet > 0 && !shopOpen()) { k = "shop"; t = "Hold <b>Shop</b> to spend your coins, or sail right to fish"; }
+    else if (port) { k = "out"; t = "Sail <b>right</b> to start fishing"; }
+    else if (F.energy < cost) { k = "energy"; t = "Answer a question to get energy"; }
+    else if (F.bagSt === "nearly") { k = "nearly"; t = "Bag nearly full: sail <b>left</b> to sell soon"; }
+    else { k = "cast"; t = "Press <b>Space</b> or <b>Cast</b> to catch a fish"; }
+    if (el.getAttribute("data-k") !== k) { el.setAttribute("data-k", k); el.innerHTML = '<span class="f-nextl">Next</span><span>' + t + "</span>"; }
+    var show = F.bagSt === "full" && !port;
+    if (go && go.hidden === show) go.hidden = !show;
+  }
   function harbourButtons() {
     var w = F.H.root.querySelector("#f-harbour"); if (!w) return;
     var here = atHarbour() && !F.line;
     if (w.hidden === here) w.hidden = !here;
     if (!here && F.hold) holdEnd(F.hold.kind);
-    var sb = w.querySelector("#f-sellb"), v = F.bag > 0 ? "Hold to sell " + fmt(F.bag) : "Bag empty";
+    var sb = w.querySelector("#f-sellb"), v = F.bag > 0 ? "Hold to sell your fish (" + fmt(F.bag) + ")" : "Nothing to sell yet";
     var lab = sb.querySelector("b"); if (lab.textContent !== v) lab.textContent = v;
     sb.setAttribute("aria-disabled", F.bag > 0 && !F.selling ? "false" : "true");
   }
@@ -396,8 +430,10 @@
       if (!F) return;
       F.selling = false;
       if (r._status !== 200) return;
-      F.bag = 0; F.sold = r.total; if (r.wallet != null) F.wallet = r.wallet;
-      say("The fish dealer paid you " + fmt(r.sold || was) + "! Spend it in the shop.", 2200);
+      F.bag = 0; F.sold = r.total; if (r.wallet != null) F.wallet = r.wallet; F.lostFull = false;
+      toast("<b>Sold for " + fmt(r.sold || was) + "!</b> It is in your Bank now.", 3000);
+      var sb = F.H.root.querySelector("#f-sellb"), bank = F.H.root.querySelector(".f-bank");
+      if (window.MBZFX && sb && bank) MBZFX.fly(sb, bank, '<span class="f-coin mf-fcoin"></span>', { n: 6, ms: 700, stagger: 70 });
       var cv = F.H.root.querySelector("#f-cv") || F.H.root.querySelector("canvas");
       if (window.MBZFX && cv) { MBZFX.stamp("Sold!", MBZFX.at(cv, -0.15), "mf-gold mf-small", 1100); MBZFX.sparkle(MBZFX.at(cv, -0.15), 10); }
       hud(); if (shopOpen()) panel("shop");
@@ -693,14 +729,18 @@
   function hud() {
     if (!F) return;
     var el = F.H.root.querySelector("#f-hud"); if (!el) return;
-    if (!el.querySelector(".c-energy")) el.innerHTML = '<span class="c-energy"><span class="c-en tabnum">' + ICO.bolt + '<b></b></span><span class="c-bar" aria-hidden="true"><i></i></span></span>' +
-      '<span class="pill tabnum f-bag"><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span><b></b></span><span class="pill tabnum f-bank" title="Your bank: what you can spend in the shop"><span class="f-coin" aria-hidden="true"></span>Bank <b></b></span>';
+    // Three clear chunks, each with a label saying what it is for (Zack, 2026-12-10: pupils mixed up the bag and the bank)
+    if (!el.querySelector(".c-energy")) el.innerHTML =
+      '<span class="f-tile f-tenergy"><span class="f-tl">Energy <i>to cast</i></span><span class="c-energy"><span class="c-en tabnum">' + ICO.bolt + '<b></b></span><span class="c-bar" aria-hidden="true"><i></i></span></span></span>' +
+      '<span class="f-tile f-bag"><span class="f-tl">Bag <i>fish to sell</i></span><span class="f-tv">' + ICO.bag + '<b class="tabnum"></b><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span></span></span>' +
+      '<span class="f-tile f-bank"><span class="f-tl">Bank <i>to spend in the shop</i></span><span class="f-tv"><span class="f-coin" aria-hidden="true"></span><b class="tabnum"></b></span></span>';
     var e = F.energy, full = Math.max(F.fullAt || 0, e); F.fullAt = full;
-    el.querySelector(".c-en b").textContent = e + " energy";
+    el.querySelector(".c-en b").textContent = e;
     el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < 8 ? " c-low" : "");
     el.querySelector(".c-energy .c-bar i").style.width = (full ? 100 * e / full : 0) + "%";
-    el.querySelector(".f-bag b").textContent = "Bag " + fmt(F.bag) + " of " + fmt(F.gear.bag);
+    el.querySelector(".f-bag b").textContent = fmt(F.bag) + " of " + fmt(F.gear.bag);
     el.querySelector(".f-bagbar i").style.width = Math.min(100, 100 * F.bag / F.gear.bag) + "%";
+    bagState();
     // Pupils see their bank (what they can spend), not their running total (Zack, 2026-12-09)
     var bk = el.querySelector(".f-bank b"), bv = fmt(F.wallet);
     if (bk.textContent !== bv) { bk.textContent = bv; if (F.bankShown != null && window.MBZFX) MBZFX.bump(el.querySelector(".f-bank"), "fx-pop", 500); F.bankShown = bv; }
@@ -827,7 +867,11 @@
         '<div class="f-toast" id="f-toast" role="status" hidden></div>' +
         '<div class="f-stage"><canvas id="f-cv" class="c-cv f-cv" role="img" aria-label="The sea. Use the arrow keys or the buttons to sail, and Space or Cast to fish."></canvas>' +
         '<div class="f-zoom"><button type="button" class="gbtn g-ghost g-small" id="f-zin" aria-label="Zoom in">+</button><button type="button" class="gbtn g-ghost g-small" id="f-zout" aria-label="Zoom out">&minus;</button></div>' +
-        '<div class="f-harbour" id="f-harbour" hidden><button type="button" class="f-hold" id="f-sellb">' + ICO.cast + '<b>Hold to sell</b></button>' +
+        '<div class="f-next" id="f-next" role="status"></div>' +
+        '<div class="f-goback" id="f-goback" hidden aria-hidden="true">' + ICO.bigleft + '<span>Dock</span></div>' +
+        '<div class="f-full" id="f-full" role="alert" hidden><span class="f-fullico">' + ICO.bag + '</span><b>Your bag is full!</b>' +
+        '<span>Sail back to the dock to sell your fish. Then spend your coins in the shop.</span></div>' +
+        '<div class="f-harbour" id="f-harbour" hidden><button type="button" class="f-hold" id="f-sellb">' + ICO.bag + '<b>Hold to sell</b></button>' +
         '<button type="button" class="f-hold f-hold2" id="f-shopb">' + ICO.lock + "<b>Hold to open shop</b></button></div>" +
         '<div class="gcard f-panel" id="f-panel" hidden></div></div>' +
         '<div class="f-card" id="f-card" role="status" hidden></div>' +

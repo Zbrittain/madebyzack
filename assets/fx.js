@@ -148,6 +148,12 @@
   // (the "Go full screen" card can still be used: getting ready isn't a head start)
   function swallow(e) { if (Date.now() < counting && !(e.target && e.target.closest && e.target.closest(".g-fsgate"))) { e.preventDefault(); e.stopImmediatePropagation(); } }
   ["keydown", "keyup", "pointerdown", "mousedown", "click", "touchstart"].forEach(function (n) { window.addEventListener(n, swallow, true); });
+  // While the Exit pop-up is open (game.js askExit), keys only work the pop-up: no casting, jumping or answering behind it
+  ["keydown", "keyup"].forEach(function (n) { window.addEventListener(n, function (e) {
+    var ask = document.querySelector(".g-exitask:not([hidden])"); if (!ask) return;
+    if (n === "keydown" && e.key === "Escape") { ask.hidden = true; e.preventDefault(); }
+    e.stopImmediatePropagation();
+  }, true); });
   function countdown(ms) {
     ms = ms == null ? 3600 : Math.min(4500, ms);
     if (ms < 250) return none;

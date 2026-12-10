@@ -1042,7 +1042,7 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .g-pause .g-pause-n{font-size:2rem;font-weight:700;margin:4px 0 12px}
 html[data-motion="reduce"] .game.g-qguard .g-qt,html[data-motion="reduce"] .game.g-qguard .ans{transition:none}
 /* Full screen only (guard.full): the game is blurred and can't be used until the pupil goes full screen */
-.game.g-nofs>*:not(.g-you){filter:blur(16px);opacity:.55;pointer-events:none;user-select:none}
+.game.g-nofs>*:not(.g-you):not(.g-keep){filter:blur(16px);opacity:.55;pointer-events:none;user-select:none}
 .g-fsgate{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:75;width:min(440px,calc(100vw - 32px));
   background:var(--surface);color:var(--fg);border:2px solid var(--accent);border-radius:20px;padding:24px;text-align:center;
   box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -1363,3 +1363,76 @@ html.g-focus .game>.c-grid>.c-play>.f-stage>.c-cv{flex:1 1 0;min-height:0;height
 .game .g-jc-row .g-dig{width:clamp(56px,min(8vw,11vh),110px);height:clamp(72px,min(11vw,15vh),140px);font-size:clamp(2.6rem,min(6vw,9vh),5rem)}
 .game .g-jc-qr{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
 .game .g-jc-qr svg{width:clamp(140px,22vh,260px);height:auto;background:#fff;padding:8px;border-radius:12px}
+
+/* One set of game buttons in every game (2026-12-10): Full screen + Exit in the top right corner of the game box.
+   The game's first top row leaves room for them (--ctrlw set in game.js placeCtrl). Old per-game buttons hidden. */
+.game{position:relative}
+.game>.g-ctrl{position:absolute;top:clamp(10px,1.6vw,20px);right:clamp(10px,1.6vw,20px);z-index:40;display:flex;gap:8px}
+.game>.g-ctrl[hidden]{display:none}
+.game .g-ctrlrow{padding-right:var(--ctrlw,0)}
+.game .g-cbtn{font:inherit;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  background:var(--g-bg2);color:var(--g-fg);border:2px solid var(--g-line);box-shadow:0 2px 0 rgba(0,0,0,.15);min-height:40px}
+.game .g-cbtn:hover,.game .g-cbtn:focus-visible{border-color:var(--g-hi)}
+.game .g-cbtn .ico{width:1.15em;height:1.15em}
+.game .g-cexit{border-color:var(--g-bad);color:var(--g-fg)}
+.game .g-cexit:hover,.game .g-cexit:focus-visible{background:var(--g-bad);color:#2a0a0a;border-color:var(--g-bad)}
+.game:has(>.g-ctrl:not([hidden])) :is(#fs,#c-fs,#pp-fs,#dfs,#tt-fs,.g-fsme){display:none!important}
+html.g-focus main.playwide>.g-escape{display:none}
+/* Exit asks first */
+.game>.g-exitask{position:absolute;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,6,20,.55);backdrop-filter:blur(3px);border-radius:inherit}
+.game>.g-exitask[hidden]{display:none}
+.g-exitbox{background:var(--g-bg2);color:var(--g-fg);border:2px solid var(--g-line);border-radius:20px;padding:26px 28px;width:min(440px,calc(100% - 32px));text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:10px}
+.g-exitico{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--g-bad);color:#2a0a0a}
+.g-exitico .ico{width:28px;height:28px}
+.g-exitt{margin:0;font-size:1.4rem;font-weight:700}
+.g-exitp{margin:0;color:var(--g-muted)}
+.g-exitrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.g-exitrow .gbtn{font:inherit;font-weight:600;padding:12px 20px}
+.game .g-exitrow .g-exityes{background:var(--g-bad);border-color:var(--g-bad);color:#2a0a0a}
+/* Loose help lines under the answers become one tidy "Tip" chunk (2026-12-10: "not just text written around") */
+.game .ans~p.gm{display:flex;align-items:center;gap:10px;margin:4px 0 0;padding:8px 12px;border-radius:12px;background:var(--g-bg2);border:1px dashed var(--g-line);font-size:.85rem;line-height:1.35}
+.game .ans~p.gm::before{content:"Tip";flex:none;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--g-hi);color:var(--g-hi-ink)}
+
+/* Data Fishing (2026-12-10): the top bar is three labelled chunks (Energy, Bag, Bank), a "Next" line over the sea
+   says what to do, and a pop-up + big arrow send pupils back to the dock when the bag is full */
+.game #f-hud{gap:10px;align-items:stretch}
+.game .f-tile{display:inline-flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 14px 8px;border-radius:14px;background:var(--g-bg2);border:2px solid var(--g-line);min-width:0}
+.game .f-tl{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g-muted);white-space:nowrap}
+.game .f-tl i{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;opacity:.85}
+.game .f-tv{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;white-space:nowrap}
+.game .f-tv>svg{width:22px;height:22px;flex:none}
+.game .f-tenergy .c-en{font-size:1.4rem}
+.game .f-bag .f-bagbar{width:70px;height:10px}
+.game .f-bag[data-st="nearly"]{border-color:var(--g-warn)}
+.game .f-bag[data-st="nearly"] .f-bagbar i{background:var(--g-warn)}
+.game .f-bag[data-st="full"]{border-color:var(--g-bad);background:color-mix(in srgb,var(--g-bad) 22%,var(--g-bg2));animation:f-throb 1.4s ease-in-out infinite}
+.game .f-bag[data-st="full"] .f-bagbar i{background:var(--g-bad)}
+.game .f-bag[data-st="full"] .f-tl::after{content:"FULL";margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--g-bad);color:#2a0a0a;letter-spacing:.05em}
+.game .f-bank.f-tile{background:#fff4cc;border-color:#e0b84a;color:#5a4300}
+.game .f-bank.f-tile .f-tl{color:#7a5d00}
+.game .f-bank .f-tv b{font-size:1.2rem}
+@keyframes f-throb{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--g-bad) 35%,transparent)}}
+.game .f-next{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;max-width:calc(100% - 140px);
+  background:rgba(8,30,48,.86);color:#fff;border-radius:999px;padding:7px 16px 7px 7px;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+.game .f-next b{color:#ffd166}
+.game .f-next .f-nextl{flex:none;background:#ffd166;color:#2a1e00;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.game .f-next[data-k="full"]{background:#b3261e}
+.game .f-next[data-k="full"] b{color:#fff}
+.game .f-next[data-k="energy"]{background:#5b2ea6}
+.game .f-goback{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:#ff5a4f;color:#fff;border-radius:18px;padding:12px 14px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;animation:f-nudgeleft 1s ease-in-out infinite}
+.game .f-goback[hidden]{display:none}
+.game .f-goback svg{width:44px;height:44px}
+@keyframes f-nudgeleft{50%{transform:translate(-10px,-50%)}}
+.game .f-full{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  width:min(380px,calc(100% - 40px));background:#fff;color:#2a1a1a;border:4px solid #ff5a4f;border-radius:20px;padding:18px 22px;box-shadow:0 14px 40px rgba(0,0,0,.35);pointer-events:none}
+.game .f-full[hidden]{display:none}
+.game .f-full b{font-size:1.4rem;color:#b3261e}
+.game .f-fullico{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#ff5a4f;color:#fff}
+.game .f-fullico svg{width:30px;height:30px}
+.mbzfx .mf-fcoin{display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffd166 45%,#c9a227);box-shadow:inset 0 0 0 2px #b8860b}
+html[data-motion="reduce"] .game .f-goback,html[data-motion="reduce"] .game .f-bag[data-st="full"]{animation:none}
+.game .f-toast{top:62px;bottom:auto}   /* under the Next line, so it never hides the harbour buttons */
+.game .f-tenergy .c-bar{width:80px}
+.game .f-bag .f-bagbar{width:56px}
+@media (max-width:1250px){.game .f-tl i{display:none}.game .f-tile{padding:4px 10px 6px}.game .f-tenergy .c-bar{width:56px}.game .f-bag .f-bagbar{width:40px}}

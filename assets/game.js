@@ -306,9 +306,63 @@
     root.setAttribute("data-g", g || "circuit");
     root.classList.toggle("calm", !!(s && s.settings && s.settings.calm));
   }
+  // One set of game buttons in EVERY game (Zack, 2026-12-10: "a consistent full screen and exit button"):
+  // Full screen and Exit, always in the top right corner, inside the game box so they still show in full screen.
+  // Exit always asks first in a pop-up. The game's first top row gets room on its right for them (.g-ctrlrow).
+  var CTRL = { el: null, ask: null };
+  var EXIT_ICO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>';
+  var SHRINK_ICO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  function fsLabel() { return document.fullscreenElement ? SHRINK_ICO + "<span>Exit full screen</span>" : ICO.full + "<span>Full screen</span>"; }
+  function placeCtrl() {
+    var on = !!poll.code;
+    if (!on) { if (CTRL.el) CTRL.el.hidden = true; askExit(false); return; }
+    if (!CTRL.el) {
+      CTRL.el = document.createElement("div"); CTRL.el.className = "g-ctrl g-keep";
+      CTRL.el.innerHTML = (root.requestFullscreen && document.fullscreenEnabled !== false ? '<button type="button" class="g-cbtn g-cfs">' + fsLabel() + "</button>" : "") +
+        '<button type="button" class="g-cbtn g-cexit">' + EXIT_ICO + "<span>Exit</span></button>";
+      var fb = CTRL.el.querySelector(".g-cfs");
+      if (fb) fb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else root.requestFullscreen().catch(function () {}); fb.blur(); };
+      CTRL.el.querySelector(".g-cexit").onclick = function () { askExit(true); };
+      document.addEventListener("fullscreenchange", function () { if (fb) fb.innerHTML = fsLabel(); });
+    }
+    CTRL.el.hidden = false;
+    if (CTRL.el.parentNode !== root) root.appendChild(CTRL.el);
+    var rows = root.querySelectorAll(".g-ctrlrow"); for (var i = 0; i < rows.length; i++) rows[i].classList.remove("g-ctrlrow");
+    var row = root.querySelector(":scope > .spread, :scope > .g-you + .spread");
+    if (row) row.classList.add("g-ctrlrow");
+    ctrlRoom(parseFloat(row && row.style.zoom) || 1);
+  }
+  // The room the top row leaves for the buttons (divided by the row's zoom, as fit() may shrink or grow the screen)
+  function ctrlRoom(z) { if (CTRL.el && !CTRL.el.hidden) root.style.setProperty("--ctrlw", Math.ceil((CTRL.el.offsetWidth + 12) / (z || 1)) + "px"); }
+  function askExit(open) {
+    if (!open) { if (CTRL.ask) CTRL.ask.hidden = true; return; }
+    if (!CTRL.ask) {
+      var host = ROLE === "host";
+      CTRL.ask = document.createElement("div"); CTRL.ask.className = "g-exitask g-keep"; CTRL.ask.setAttribute("role", "dialog"); CTRL.ask.setAttribute("aria-modal", "true"); CTRL.ask.setAttribute("aria-label", host ? "End the game?" : "Leave the game?");
+      CTRL.ask.innerHTML = '<div class="g-exitbox"><span class="g-exitico">' + EXIT_ICO + "</span>" +
+        '<p class="g-exitt">' + (host ? "End the game for everyone?" : "Leave this game?") + "</p>" +
+        '<p class="g-exitp">' + (host ? "Every pupil's game stops and you go back to the game menu." : "You will stop playing. Check with your teacher first.") + "</p>" +
+        '<div class="g-exitrow"><button type="button" class="gbtn g-ghost g-exitno">' + (host ? "Keep playing" : "Stay in the game") + "</button>" +
+        '<button type="button" class="gbtn g-exityes">' + (host ? "Yes, end the game" : "Yes, leave") + "</button></div></div>";
+      CTRL.ask.addEventListener("click", function (ev) { if (ev.target === CTRL.ask) askExit(false); });
+      CTRL.ask.querySelector(".g-exitno").onclick = function () { askExit(false); };
+      CTRL.ask.querySelector(".g-exityes").onclick = function () {
+        var c = poll.code;
+        put(host ? "mbz-hosting" : "mbz-game", null); stopPolling();
+        var done = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); location.href = location.pathname; };
+        if (host && c) call("/game/end", { code: c }).then(done, done); else done();
+      };
+      window.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && CTRL.ask && !CTRL.ask.hidden) { ev.preventDefault(); askExit(false); } }, true);
+    }
+    if (CTRL.ask.parentNode !== root) root.appendChild(CTRL.ask);
+    CTRL.ask.hidden = false;
+    CTRL.ask.querySelector(".g-exitno").focus();
+  }
   function draw(html) {
     var st = root.querySelector(".status"), you = root.querySelector(".g-you"), fx = root.querySelector(".fx-layer"), jc = root.querySelector(":scope > .g-joincard-big");
+    var keep = [].slice.call(root.querySelectorAll(":scope > .g-keep"));   // the game buttons and the Exit pop-up
     root.innerHTML = html;
+    keep.forEach(function (k) { root.appendChild(k); });
     if (st) root.appendChild(st);
     if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
     if (jc) root.appendChild(jc);   // the big join card stays open
@@ -334,6 +388,7 @@
   // Make room on the play screens (2026-12-09): the long "how to play" line under the play field becomes a
   // "How to play" pop-up button by the clock, and the teacher's "Show the class board" button moves into the top bar.
   function tidyPlay() {
+    placeCtrl();
     var help = root.querySelector(".c-help"), clock = root.querySelector("#tleft");
     if (help && clock && !root.querySelector(".g-howto")) {
       clock.insertAdjacentHTML("beforebegin", '<button type="button" class="g-info g-howto" data-tip="' + esc(help.textContent) + '">How to play</button>');
@@ -342,6 +397,8 @@
     var you = root.querySelector(":scope > .g-you"), hud = root.querySelector(":scope > .g-you + .spread");
     root.classList.toggle("g-youin", !!(you && hud));
     if (you && hud) root.style.setProperty("--youw", (you.offsetWidth + 14) + "px");
+    // The You pill grows when the streak flame appears, so keep the room beside it up to date
+    if (you && !you._ro && window.ResizeObserver) { you._ro = new ResizeObserver(function () { if (you.offsetWidth) root.style.setProperty("--youw", (you.offsetWidth + 14) + "px"); }); you._ro.observe(you); }
     fitCrew();
     var watch = root.querySelector("#c-watch, #f-watch"), top = root.querySelector(".spread .g-row");
     if (watch && top && watch.parentNode !== top && watch.parentNode.classList.contains("g-row") && watch.parentNode.children.length === 1) {
@@ -359,14 +416,14 @@
     if (fitBusy) return; fitBusy = true;
     requestAnimationFrame(function () {
       fitBusy = false;
-      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big"); });
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big") && !k.classList.contains("g-keep"); });
       var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
-      if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
+      if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; ctrlRoom(1); }
       if (off) return;
       var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       var have = root.clientHeight - pad, need = root.scrollHeight - pad;
-      var set = function (v) { z = v; kids.forEach(function (k) { k.style.zoom = v === 1 ? "" : v; }); };
+      var set = function (v) { z = v; kids.forEach(function (k) { k.style.zoom = v === 1 ? "" : v; }); ctrlRoom(v); };
       // How tall the content really is (scrollHeight can't be less than the box)
       var used = function () {
         if (!kids.length) return 0;
@@ -591,8 +648,7 @@
     function youBar(s) {
       var el = root.querySelector(".g-you"), me = s && s.me;
       if (!me || !me.nick || s.phase === "lobby" || s.practice) { if (el) el.remove(); return; }
-      var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>" +
-        '<button type="button" class="g-fsme" title="Full screen" aria-label="Full screen">' + ICO.full + "</button>";
+      var html = '<span class="g-youface">' + (me.look && typeof me.look === "object" && window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, me.look) : face(me)) + '</span><span>You are <b>' + esc(me.nick) + "</b></span>";
       if (!el) { el = document.createElement("p"); el.className = "g-you"; root.insertBefore(el, root.firstChild); }
       if (el.getAttribute("data-h") !== html) { el.innerHTML = html; el.setAttribute("data-h", html); if (window.MBZFX) MBZFX.flame(); tidyPlay(); }
     }
@@ -1826,31 +1882,13 @@
     boot();
   }
 
-  // A way out that always works (Zack, 2026-12-06: got stuck in a Pin Point game). Sits above the game, outside
-  // the part that is redrawn every second, and shows whenever a game is open. Click twice: a host ends the game
-  // for everyone; a pupil just leaves. Either way the saved game is forgotten and the page starts fresh.
+  // The old "Leave this game" bar above the game was replaced by the Exit button in the game's corner (placeCtrl).
   (function () {
-    var bar = document.createElement("div");
-    bar.className = "g-escape"; bar.hidden = true;
-    bar.innerHTML = '<button type="button" class="backbtn g-escbtn"></button><span class="g-escnote"></span>';
-    root.parentNode.insertBefore(bar, root);   // above the game, like the site's Back button
-    var btn = bar.firstChild, note = bar.lastChild, sure = false;
-    var arrow = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-    var label = ROLE === "host" ? "Back to the game menu" : "Leave this game";
-    function reset() { sure = false; btn.classList.remove("g-sure"); btn.innerHTML = arrow + "<span>" + label + "</span>"; note.textContent = ROLE === "host" ? "This ends the game for everyone." : ""; }
-    reset();
-    btn.onclick = function () {
-      if (!sure) { sure = true; btn.classList.add("g-sure"); note.textContent = ROLE === "host" ? "Click it again to end the game for everyone." : "Click it again to leave."; setTimeout(reset, 4000); return; }
-      var c = poll.code;
-      put(ROLE === "host" ? "mbz-hosting" : "mbz-game", null); stopPolling();
-      var done = function () { location.href = location.pathname; };
-      if (ROLE === "host" && c) call("/game/end", { code: c }).then(done, done); else done();
-    };
     // While a game is open, the page becomes the game: no site header or footer, and the game fits the window
     // exactly, so nothing scrolls (scrolling over a map would zoom it instead). Zack, 2026-12-06.
     var focusOn = false;
     setInterval(function () {
-      bar.hidden = !poll.code;
+      if (!!poll.code !== !!(CTRL.el && !CTRL.el.hidden)) placeCtrl();
       var want = !!poll.code;
       if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); fit(true); }
     }, 500);
