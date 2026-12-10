@@ -307,10 +307,11 @@
     root.classList.toggle("calm", !!(s && s.settings && s.settings.calm));
   }
   function draw(html) {
-    var st = root.querySelector(".status"), you = root.querySelector(".g-you"), fx = root.querySelector(".fx-layer");
+    var st = root.querySelector(".status"), you = root.querySelector(".g-you"), fx = root.querySelector(".fx-layer"), jc = root.querySelector(":scope > .g-joincard-big");
     root.innerHTML = html;
     if (st) root.appendChild(st);
     if (fx) root.appendChild(fx);   // animations (fort.js) keep playing across redraws
+    if (jc) root.appendChild(jc);   // the big join card stays open
     if (you) root.insertBefore(you, root.firstChild);
     tidyPlay();
     fit(true);
@@ -358,16 +359,40 @@
     if (fitBusy) return; fitBusy = true;
     requestAnimationFrame(function () {
       fitBusy = false;
-      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap"); });
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big"); });
       var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
       if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; }
       if (off) return;
       var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       var have = root.clientHeight - pad, need = root.scrollHeight - pad;
-      if (need <= have + 2) return;
-      z = Math.max(0.55, Math.floor(z * have / need * 100) / 100);
-      kids.forEach(function (k) { k.style.zoom = z; });
+      var set = function (v) { z = v; kids.forEach(function (k) { k.style.zoom = v === 1 ? "" : v; }); };
+      // How tall the content really is (scrollHeight can't be less than the box)
+      var used = function () {
+        if (!kids.length) return 0;
+        var t = Infinity, b = 0;
+        kids.forEach(function (k) { if (getComputedStyle(k).position === "absolute") return; var r = k.getBoundingClientRect(); if (r.height) { t = Math.min(t, r.top); b = Math.max(b, r.bottom); } });
+        return b > t ? b - t : 0;
+      };
+      if (need <= have + 2) {
+        // Lots of room left (a big screen or full screen): make everything bigger so the screen is used
+        // (Zack, 2026-12-10), up to 1.6 times, then step back until nothing spills over
+        if (!kids.length) return;
+        var u = used();
+        // Shrunk earlier for something that has gone (an animation, a long question): start again from full size
+        if (z !== 1) { if (u && u < have * 0.85) { set(1); fitFresh = true; fit(); } return; }
+        if (!u || u > have * 0.85) return;
+        set(Math.min(1.6, Math.floor(have / u * 0.97 * 100) / 100));
+        for (var i = 0; i < 12 && z > 1 && (root.scrollHeight - pad > have + 2 || root.scrollWidth > root.clientWidth + 2); i++) set(Math.max(1, Math.round((z - 0.05) * 100) / 100));
+        return;
+      }
+      set(Math.max(0.55, Math.floor(z * have / need * 100) / 100));
+      // Shrinking makes things wider, so they often get shorter too: grow back while everything still fits
+      var fits = function () { return root.scrollHeight - pad <= have + 2 && root.scrollWidth <= root.clientWidth + 2; };
+      for (var j = 0; j < 20 && z < 1; j++) {
+        var was = z; set(Math.min(1, Math.round((z + 0.03) * 100) / 100));
+        if (!fits()) { set(was); break; }
+      }
     });
   }
   if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
@@ -1587,7 +1612,9 @@
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
       var solo = canPlay && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush", race: s.settings && s.settings.kind === "test" ? "Class test" : "Class race" }[s.mode] || "Bug Hunt") + ' · code <b class="tabnum">' + esc(s.code) + "</b></span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush", race: s.settings && s.settings.kind === "test" ? "Class test" : "Class race" }[s.mode] || "Bug Hunt") + "</span>" +
+        // The join code, big and clear in every game (Zack, 2026-12-10). Click it or press Alt+J for the full join card.
+        '<button type="button" class="g-joinpill" data-joincard title="Show how to join (Alt+J)">' + ICO.globe + "<span>" + esc(CFG.joinUrl || location.host + "/play") + '</span><span class="g-jcode tabnum">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + '</span><kbd>Alt+J</kbd></button>' +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="fs">' + ICO.full + "Full screen</button></span></div>";
       if (M && s.phase !== "lobby") {
@@ -1730,6 +1757,31 @@
       var fs = document.getElementById("fs");
       if (fs) fs.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen().catch(function () {}); };
     }
+    // The big join card over the game (host only): Alt+J or the join pill shows and hides it. It stays open
+    // through redraws until it is closed, and sits inside the full screen box when the board is full screen.
+    var JC = { el: null, open: false };
+    function joinCard(open) {
+      var s = poll.last, code = s && s.code;
+      JC.open = open == null ? !JC.open : !!open;
+      if (!JC.open || !code || s.phase === "done") { JC.open = false; if (JC.el) JC.el.hidden = true; return; }
+      if (!JC.el) {
+        JC.el = document.createElement("div"); JC.el.className = "g-joincard-big"; JC.el.setAttribute("role", "dialog"); JC.el.setAttribute("aria-label", "How to join");
+        JC.el.addEventListener("click", function () { joinCard(false); });
+      }
+      var link = "https://madebyzack.co.uk/play/?code=" + code;
+      JC.el.innerHTML = '<div class="g-jc-in"><p class="g-jc-t">Join the game</p>' +
+        '<div class="g-jc-row"><div><p class="g-steplbl">1. Go to</p><p class="g-jc-url">' + esc(CFG.joinUrl || location.host + "/play") + "</p>" +
+        '<p class="g-steplbl">2. Type the code</p><p class="g-digits tabnum">' + code.split("").map(function (d, i) { return '<span class="g-dig' + (i === 3 ? " g-gap" : "") + '">' + esc(d) + "</span>"; }).join("") + "</p></div>" +
+        (window.MBZQR ? '<div class="g-jc-qr">' + window.MBZQR(link) + '<span>or scan</span></div>' : "") + "</div>" +
+        '<p class="gm g-small">Click anywhere or press Alt+J to hide this.</p></div>';
+      if (JC.el.parentNode !== root) root.appendChild(JC.el);
+      JC.el.hidden = false;
+    }
+    document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-joincard]")) joinCard(); });
+    window.addEventListener("keydown", function (ev) {
+      if (ev.altKey && (ev.code === "KeyJ" || (ev.key || "").toLowerCase() === "j") && poll.last && poll.last.amHost) { ev.preventDefault(); joinCard(); }
+      else if (ev.key === "Escape" && JC.open) joinCard(false);
+    });
     // Clickers and keyboards: Space, Enter, Page Down or the right arrow press the main button
     document.addEventListener("keydown", function (ev) {
       if (ev.defaultPrevented || ev.target.closest("input,select,textarea,button")) return;

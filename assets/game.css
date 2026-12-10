@@ -1340,3 +1340,20 @@ html.g-focus .game>.c-grid>.c-play>.f-stage>.c-cv{flex:1 1 0;min-height:0;height
 .game .f-bank{display:inline-flex;align-items:center;gap:6px;font-size:1.05rem;background:#fff4cc;color:#5a4300;border-color:#e0b84a}
 .game .f-bank b{font-size:1.15rem}
 .game .f-bank .f-coin{width:20px;height:20px}
+
+/* Join code on every teacher board (2026-12-10): a big pill in the top bar, and Alt+J (or a click) for the join card */
+.game .g-joinpill{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:clamp(1rem,1.6vw,1.35rem);cursor:pointer;
+  padding:6px 8px 6px 14px;border-radius:999px;border:2px solid var(--g-hi);background:var(--g-bg2);color:var(--g-fg)}
+.game .g-joinpill .ico{width:1.2em;height:1.2em}
+.game .g-joinpill .g-jcode{background:var(--g-hi);color:var(--g-hi-ink,#1b1b2f);border-radius:999px;padding:2px 14px;font-size:1.25em;font-weight:800;letter-spacing:.06em}
+.game .g-joinpill kbd{font:600 .7rem/1 inherit;font-family:inherit;opacity:.7;border:1px solid currentColor;border-radius:6px;padding:3px 6px}
+.game .g-joincard-big{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,10,25,.55);cursor:pointer}
+.game .g-joincard-big[hidden]{display:none}
+.game .g-jc-in{background:var(--g-bg2);color:var(--g-fg);border:3px solid var(--g-hi);border-radius:24px;padding:clamp(18px,3vw,40px);max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:14px}
+.game .g-jc-t{margin:0;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800}
+.game .g-jc-row{display:flex;gap:clamp(16px,3vw,40px);align-items:center;flex-wrap:wrap}
+.game .g-jc-row>div:first-child{display:flex;flex-direction:column;gap:10px}
+.game .g-jc-url{margin:0 0 8px;font-size:clamp(1.8rem,4.4vw,3.4rem);font-weight:800;background:var(--g-hi);color:var(--g-hi-ink,#1b1b2f);border-radius:14px;padding:6px 18px;width:max-content;max-width:100%}
+.game .g-jc-row .g-dig{width:clamp(56px,min(8vw,11vh),110px);height:clamp(72px,min(11vw,15vh),140px);font-size:clamp(2.6rem,min(6vw,9vh),5rem)}
+.game .g-jc-qr{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
+.game .g-jc-qr svg{width:clamp(140px,22vh,260px);height:auto;background:#fff;padding:8px;border-radius:12px}
