@@ -8,7 +8,7 @@
   var TK = window.MBZ_TK;
   if (!TK) return;
   var W = 960, H = 540, reduce = false;
-  try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "reduce"; } catch (e) {}
+  try { reduce = document.documentElement.getAttribute("data-motion") === "reduce"; } catch (e) {}
   var esc = TK.esc, cur = null;   // the game running now
 
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }

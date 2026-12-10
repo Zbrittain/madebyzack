@@ -98,7 +98,7 @@ main.playwide{max-width:1200px}
 .cc-delta.plus{color:var(--accent)}
 .cc-delta.minus{color:var(--warn)}
 .cc-delta.out{opacity:0;transform:translateY(-8px)}
-@media (prefers-reduced-motion:reduce){.cc-delta{transition:opacity .5s}.cc-delta.out{transform:none}}
+html[data-motion="reduce"] .cc-delta{transition:opacity .5s}html[data-motion="reduce"] .cc-delta.out{transform:none}
 .cc-free .cc-stepnav{display:none}
 .cc-free .cc-step .n{display:none}
 .cc-free .cc-step{padding:6px 16px}

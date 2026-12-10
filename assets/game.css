@@ -1040,7 +1040,7 @@ html[data-motion="reduce"] .game .g-splash-in>*,html[data-motion="reduce"] .game
 .g-pause p{margin:0 0 10px}
 .g-pause .g-pause-t{font-weight:700;font-size:1.15rem;color:var(--accent)}
 .g-pause .g-pause-n{font-size:2rem;font-weight:700;margin:4px 0 12px}
-@media (prefers-reduced-motion:reduce){.game.g-qguard .g-qt,.game.g-qguard .ans{transition:none}}
+html[data-motion="reduce"] .game.g-qguard .g-qt,html[data-motion="reduce"] .game.g-qguard .ans{transition:none}
 /* Full screen only (guard.full): the game is blurred and can't be used until the pupil goes full screen */
 .game.g-nofs>*:not(.g-you){filter:blur(16px);opacity:.55;pointer-events:none;user-select:none}
 .g-fsgate{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:75;width:min(440px,calc(100vw - 32px));
@@ -1252,13 +1252,12 @@ html[data-motion="reduce"] .game .f-fin{animation:none}
 @media (min-width:960px){.game .g-joincard{position:sticky;top:16px}}
 
 /* No motion: nothing moves; the strip lists all 3 steps instead */
-@media (prefers-reduced-motion:reduce){.game .gc [class*="a-"],.game .gc-st,.game .gc-dots i{animation:none!important}}
+html[data-motion="reduce"] .game .gc [class*="a-"],html[data-motion="reduce"] .game .gc-st,html[data-motion="reduce"] .game .gc-dots i{animation:none!important}
 html[data-motion="reduce"] .game .g-pick .g-tart{height:auto}
 html[data-motion="reduce"] .game .g-pick .g-tart>.gc-how{position:static;height:auto!important;padding:6px 10px;display:flex;flex-direction:column;gap:3px}
 html[data-motion="reduce"] .game .gc-st:not(.gc-s0){position:static;opacity:1;font-size:.85rem}
 html[data-motion="reduce"] .game .gc-s0,html[data-motion="reduce"] .game .gc-dots{display:none}
-@media (prefers-reduced-motion:reduce){.game .g-pick .g-tart{height:auto}.game .g-pick .g-tart>.gc-how{position:static;height:auto!important;padding:6px 10px;display:flex;flex-direction:column;gap:3px}
-  .game .gc-st:not(.gc-s0){position:static;opacity:1;font-size:.85rem}.game .gc-s0,.game .gc-dots{display:none}}
+html[data-motion="reduce"] .game .g-pick .g-tart{height:auto}html[data-motion="reduce"] .game .g-pick .g-tart>.gc-how{position:static;height:auto!important;padding:6px 10px;display:flex;flex-direction:column;gap:3px}html[data-motion="reduce"] .game .gc-st:not(.gc-s0){position:static;opacity:1;font-size:.85rem}html[data-motion="reduce"] .game .gc-s0,html[data-motion="reduce"] .game .gc-dots{display:none}
 .game:has(#pr-full) #fs{display:none}   /* Paint Rush board has its own Full screen (board layout) */
 
 /* Setup sections and "i" pop-ups (same in every game, 2026-12-09) */

@@ -28,7 +28,7 @@
 
   // Worked examples: all steps show at once; they gently play in, one after another, when you scroll to them
   var exs = document.querySelectorAll("[data-k3ex]");
-  var calm = document.documentElement.getAttribute("data-motion") === "reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var calm = document.documentElement.getAttribute("data-motion") === "reduce";
   if (exs.length && "IntersectionObserver" in window && !calm) {
     var eo = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("play"); eo.unobserve(en.target); } });

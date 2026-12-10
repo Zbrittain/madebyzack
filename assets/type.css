@@ -27,7 +27,7 @@
 .tk-arrows .tk-k:nth-child(3){grid-column:2;grid-row:2}
 .tk-arrows .tk-k:nth-child(4){grid-column:3;grid-row:2}
 :root[data-motion="reduce"] .tk-k.tk-next{animation:none}
-@media (prefers-reduced-motion:reduce){.tk-k.tk-next{animation:none}}
+html[data-motion="reduce"] .tk-k.tk-next{animation:none}
 
 /* ---- the typing box ---- */
 .tk-typer{background:var(--g-bg2);border:2px solid var(--g-line);border-radius:16px;padding:16px 18px}

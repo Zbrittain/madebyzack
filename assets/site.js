@@ -1075,7 +1075,7 @@ function mbzWhy(pros, cons) {
   return '<ul class="pc">' + pros.map(function (w) { return '<li class="pro">' + w + "</li>"; }).join("") +
     cons.map(function (w) { return '<li class="con">' + w + "</li>"; }).join("") + "</ul>";
 }
-var MBZ_STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var MBZ_STILL = document.documentElement.getAttribute("data-motion") === "reduce";   // the site's Reduce motion setting, not the computer's (school PCs switch animations off for everyone)
 
 // CPU race: <div data-cpu></div>. Choose clock speed, cores and cache, run a program, see how long it takes.
 (function () {

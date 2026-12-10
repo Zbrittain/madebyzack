@@ -71,7 +71,7 @@ a.cb-lv:hover{border-color:var(--accent)}
 .cb-yay{font-size:1.5rem;font-weight:600}
 .cb-donebtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 @media (max-width:760px){.cb-play{grid-template-columns:1fr;gap:18px}.cb-lvls,.cb-ch>p{padding-left:0;margin-left:0}}
-@media (prefers-reduced-motion:reduce){#cbbot,.cb-dot,.cb-key{transition:none}.cb-bot.shake{animation:none}}
+html[data-motion="reduce"] #cbbot,html[data-motion="reduce"] .cb-dot,html[data-motion="reduce"] .cb-key{transition:none}html[data-motion="reduce"] .cb-bot.shake{animation:none}
 
 /* My map: all levels as one winding trail (Zack 2026-12-08) */
 .cb-barr{display:flex;gap:8px;flex-wrap:wrap}
@@ -105,7 +105,7 @@ a.cb-lv:hover{border-color:var(--accent)}
 .cbm-k{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:8px}
 .cbm-k.you{border:3px dashed var(--accent)}.cbm-k.done{background:var(--cb-teal)}.cbm-k.star{background:#f2c14e;width:8px;height:8px}
 @media (max-width:860px){.cbm{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.cbm-you{animation:none}}
+html[data-motion="reduce"] .cbm-you{animation:none}
 .cb a.gbtn{text-decoration:none}
 .cbm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cbm-head h1{font-size:2rem}
@@ -120,7 +120,7 @@ a.cb-lv:hover{border-color:var(--accent)}
 .cb-bot.pop{animation:cbpop .32s ease-out}
 @keyframes cbpoof{to{transform:scale(0);opacity:0}}
 @keyframes cbpop{0%{transform:scale(0)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.cb-bot.poof,.cb-bot.pop{animation:none}}
+html[data-motion="reduce"] .cb-bot.poof,html[data-motion="reduce"] .cb-bot.pop{animation:none}
 /* full screen (2026-12-09) */
 .cb:fullscreen{display:flex;flex-direction:column;gap:16px}
 .cb:fullscreen .cb-play{flex:1;min-height:0}
