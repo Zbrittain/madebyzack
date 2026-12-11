@@ -246,3 +246,35 @@ html[data-motion="reduce"] .tt-car .tk-ride,html[data-motion="reduce"] .tt-car .
 @media (max-width:820px){.tt-playgrid{grid-template-columns:1fr}.tt-wside{display:none}.tt-bart{width:130px;height:80px}}
 .tt-rides8{grid-template-columns:repeat(4,1fr)}
 html[data-motion="reduce"] .tt-shelf .tt-game,html[data-motion="reduce"] .tt-shelf .tt-gart svg,html[data-motion="reduce"] .tt-tile,html[data-motion="reduce"] .tt-bigplay{transition:none;transform:none}
+
+/* Type Trek start screen, round 2 (Zack 2026-12-11): every tile the same size, name and sub line on one line each;
+   Words on its own full row; Difficulty, How long and Play side by side underneath so every row ends at the same edge */
+.tt-tiles{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.tt-tile{height:66px;min-height:0;padding:6px 8px;gap:3px}
+.tt-tile b,.tt-tile span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-trow2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(220px,2fr);gap:14px;align-items:stretch}
+.tt-trow2>.tt-trow{display:flex;flex-direction:column}
+.tt-trow2>.tt-trow>.tt-tiles{flex:1}
+.tt-tlen .tt-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tt-tsp .tt-tiles{grid-auto-rows:1fr}
+.tt-tsp .tt-tile{height:auto;min-height:66px}
+.tt-playcol{display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:flex-end;text-align:center}
+.tt-playcol .tt-bigplay{flex:1;min-width:0;width:100%;max-height:150px}
+@media (max-width:900px){.tt-trow2{grid-template-columns:1fr 1fr}.tt-playcol{grid-column:1/-1}.tt-tiles{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.tt-tlen .tt-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.tt-trow2{grid-template-columns:1fr}}
+/* Type Trek play screen, round 2 (Zack 2026-12-11: "white space, make the game bigger"): while a game is on, it uses
+   the whole width of the window, not just the page column, so the 16:9 picture can be as tall as the screen allows.
+   The word list runs the full height beside it. */
+.tt:not(:fullscreen) .tt-gwrap{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px);position:relative}
+.tt-playgrid{align-items:stretch}
+.tt-wside{display:flex;flex-direction:column;overflow:hidden}
+/* Class race pupil screen in full screen (Zack 2026-12-11: empty band at the bottom): the road and the typing box
+   share the whole height. The road gets taller (bigger car), the text gets bigger and shows 4 lines. */
+html.g-focus .game>#rc-road{flex:1 1 0;min-height:120px;max-height:42vh;justify-content:center}
+html.g-focus .game>#rc-road .tt-lane{flex:1 1 0;max-height:150px;min-height:64px}
+html.g-focus .game>#rc-road .tt-car{top:50%;transform:translateY(-50%)}
+html.g-focus .game>#rc-road .tt-car .tk-ride{width:clamp(86px,17vh,170px)!important}
+html.g-focus .game>#rc-road .tt-car span{font-size:clamp(.75rem,1.6vh,1rem)}
+html.g-focus .game>#rc-ty{flex:0 0 auto}
+html.g-focus .game>#rc-ty .tk-text{font-size:clamp(1.4rem,min(3vw,5.2vh),2.8rem);max-height:calc(1.75em * 4 + 4px)}
+html.g-focus .game>#rc-msg{margin:0}
