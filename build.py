@@ -616,6 +616,7 @@ SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer.
 TNAV = [("myday", "/my-day/", "My day", "calendar", "o"),
         ("teach", "/teach/", "Lessons", "book", ""),
         ("host", "/play/host/", "Games", "play", ""),
+        ("classes", "/classes/", "Classes", "users", ""),
         ("gcse", "/study/", "Library", "layers", "")]
 # Host: no longer a top menu button (Zack's report, 2026-12-10). Teachers reach it from the Teach page's big choices.
 
@@ -867,7 +868,8 @@ def build_settings():
 <p class="muted">Only you see this page.</p>
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
 <div id="md-mini" class="md-in"></div>
-</div>{my_day_js()}'''
+<section id="signups" class="su-box"></section>
+</div>{my_day_js()}<script src="/assets/classes.js?v={BUILD}" defer></script>'''
     write("/settings/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
                              desc="Admin tools."))
 
@@ -1406,6 +1408,15 @@ def build_character():
                               desc="Make your pixel character, earn Brittcoins and collect badges."))
 
 
+def build_join():
+    """/join/ sign-up (Zack, 2026-12-11) and /classes/ (teachers' classes and pupils). Drawn by assets/classes.js."""
+    js = f'<script src="/assets/classes.js?v={BUILD}" defer></script>'
+    write("/join/", page("Join", f'<div id="join-app" class="jt"><h1>Join MadeByZack</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Join", None)], nav="account",
+                         desc="Make a free MadeByZack account, for teachers and students."))
+    write("/classes/", page("Classes", f'<div id="classes-app" class="jt"><h1>Classes</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Classes", None)], nav="classes", index=False, main_cls="tcwide",
+                            desc="Your classes and pupils."))
+
+
 def build_privacy():
     """Privacy notice (also the privacy policy link Google asks for)."""
     body = """<h1>Privacy</h1>
@@ -1418,11 +1429,15 @@ def build_privacy():
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
 <li><b>Your character and progress.</b> How your pixel character looks, your Brittcoins (points), your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
 <li><b>Code you save in the code editor</b>, if you are signed in: your Python, HTML and CSS, so you can carry on at another computer. Don't type personal details (like your full name or address) into your code. If you are not signed in, your code stays only in this browser on this computer and is never sent to us.</li>
-<li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
+<li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list.</li>
+<li><b>Your class</b>, if you type a class code from your teacher. Your teacher then sees your nickname, character, Brittcoins, badges and the progress listed above. Nothing else. You can be taken out of a class, or delete your account, at any time.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
 <p>If you join a live game such as Bug Hunt, your nickname, answers, guesses that were right and any drawings are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>
 <p>Later, things you do on the site (such as quiz scores or progress) may be saved with your nickname. These are never sold, shared or used for adverts.</p>
+<h2>Teachers who sign up</h2>
+<p>Teachers who sign up at <a href="/join/">Join</a> give us their <b>name</b>, <b>email address</b> (from Google), <b>school and town</b>, and <b>what they teach</b>. We use these to check you are a teacher, to set up your account, and to contact you about it (for example sign-in problems, or billing if paid plans come later). We never sell or share them. If we don't approve a sign-up, its details are deleted. Delete your account at any time from <a href="/account/">Sign in</a>, and your details and classes go with it.</p>
+<p>Teachers see only what pupils in their own classes have done on this site, shown by nickname.</p>
 <h2>Where it is kept</h2>
 <p>On Amazon Web Services in London, UK, encrypted. Your browser keeps a sign-in token so you stay signed in for up to 30 days, and your settings (like text size) stay on your device.</p>
 <h2>Deleting it</h2>
@@ -1431,7 +1446,7 @@ def build_privacy():
 <p>Settings such as text size, and code in the code editor when you are not signed in, are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
-<p class="muted">Last updated 8 December 2026.</p>"""
+<p class="muted">Last updated 11 December 2026.</p>"""
     if not STUDENT_SIGNIN:
         body = body.replace("<h2>If you sign in</h2>", "<h2>Signing in is switched off</h2>\n<p>At the moment students can't sign in. Pupils use the site and its games as guests, and no account is made for them. Nobody needs to sign in to host or play games. Only teachers sign in, for teacher tools such as reports. The notes below say what would be kept if student sign-in is switched on again.</p>\n<h2>If you sign in</h2>")
     write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))
@@ -2452,6 +2467,7 @@ def main():
     if AUTH.get("api"):
         build_character()
     build_privacy()
+    build_join()
     build_search()
     build_games()
     build_fast_four()   # after build_games: uses its bank.json

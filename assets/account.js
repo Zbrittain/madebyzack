@@ -57,7 +57,7 @@
   function signedIn(user) {
     set(localStorage, KEY_USER, user);
     paintToolbar();
-    show("in", { "acc-nick": user.nick, "acc-role": user.admin ? "Admin" : user.role === "teacher" ? "Teacher" : user.role === "parent" ? "Parent" : "Student" });
+    show("in", { "acc-nick": user.nick, "acc-role": user.admin ? "Admin" : user.role === "teacher" ? "Teacher" : user.role === "pending" ? "Teacher (waiting for a check)" : user.role === "parent" ? "Parent" : "Student" });
     root.classList.add("wide");   // signed in: card and "What we keep" side by side (admin tools are on /settings/)
     nickConfirm(false);
     var tn = document.getElementById("acc-tname");   // teachers type their own name for games
@@ -78,8 +78,12 @@
   // Teacher sign-in lives at /account/?teacher: it also asks Google for the
   // email, which the API checks against the teacher list and then forgets.
   var teacherView = /[?&]teacher\b/.test(location.search);
+  var joinView = /[?&]join\b/.test(location.search);   // teacher sign-up from /join/: not on the list yet, so Zack checks them
   if (OFF && !teacherView && !get(localStorage, KEY_TOKEN) && !/(^#|&)(id_token|error)=/.test(location.hash)) { show("off"); return; }
   root.querySelectorAll("[data-view]").forEach(function (el) { el.hidden = el.getAttribute("data-view") !== (teacherView ? "teacher" : "student"); });
+  if (joinView && teacherView) root.querySelectorAll('[data-view="teacher"]').forEach(function (el) {
+    el.textContent = el.tagName === "H1" ? "Teacher sign-up" : "Sign in with your school Google account. Next you'll tell us your name and school, and we check new teachers once.";
+  });
   var URLS = {
     google: "https://accounts.google.com/o/oauth2/v2/auth"
   };
@@ -89,7 +93,7 @@
     if (!IDS[p]) { b.hidden = true; return; }
     b.addEventListener("click", function () {
       var back = new URLSearchParams(location.search).get("back") || "";
-      var pending = { provider: p, state: rand(), nonce: rand(), teacher: teacherView, back: /^\/[^\/\\]/.test(back) ? back : "" };
+      var pending = { provider: p, state: rand(), nonce: rand(), teacher: teacherView, signup: teacherView && joinView, back: /^\/[^\/\\]/.test(back) ? back : "" };
       set(sessionStorage, KEY_PENDING, pending);
       var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: teacherView ? "openid email" : "openid",
         nonce: pending.nonce, state: pending.state, prompt: "select_account" });
@@ -101,7 +105,8 @@
     access_denied: "Sign-in was cancelled. You can try again.",
     admin_policy_enforced: "That Google account can't sign in here. Try your own Google account.",
     consent_required: "That Google account can't sign in here. Try your own Google account.",
-    not_teacher: "That Google account isn't on the teacher list.",
+    not_teacher: "That Google account isn't a teacher account yet. New here? Sign up at madebyzack.co.uk/join",
+    no_email: "Google didn't share a checked email address, so we can't make a teacher account with it.",
     expired: "That took too long. Please try again."
   };
 
@@ -114,7 +119,7 @@
     if (hash.has("error")) { signedOut(FRIENDLY[hash.get("error")] || "Sign-in didn't work. Please try again."); return; }
     if (!pending || pending.state !== hash.get("state")) { signedOut("Sign-in didn't work. Please try again."); return; }
     show("busy");
-    call("POST", "/login", { provider: pending.provider, id_token: hash.get("id_token"), nonce: pending.nonce, teacher: !!pending.teacher }).then(function (r) {
+    call("POST", "/login", { provider: pending.provider, id_token: hash.get("id_token"), nonce: pending.nonce, teacher: !!pending.teacher, signup: !!pending.signup }).then(function (r) {
       if (!r.token) { signedOut(FRIENDLY[r.error] || "Sign-in didn't work. Please try again."); return; }
       set(localStorage, KEY_TOKEN, r.token);
       signedIn(r.user);
