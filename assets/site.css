@@ -3872,3 +3872,10 @@ button.fl-hf .ico{width:16px;height:16px}button.fl-hf[aria-pressed="true"]{backg
 .ls-pres .pr-top .pr-count{margin-left:auto}
 .fl-timer.fl-inpres .stepbtn{white-space:nowrap;padding:4px 8px}
 .fl-timer.fl-inpres .fl-tt{font-size:1.4rem;line-height:1.2}
+/* Lessons page: both tabs share topic list + cards (Zack's report, 2026-12-11) */
+.tl-build{margin-bottom:20px}
+.tl-shelf>.tc-cards{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tl-top.none{opacity:.55}
+.tc-tag.f{background:#e4f4e8;color:#24733a}
+.tl .tc-lacts>*{min-height:38px}
+.tl .tc-lacts [data-assign] span{font-size:.86rem}
