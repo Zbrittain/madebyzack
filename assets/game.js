@@ -317,21 +317,75 @@
   // Exit always asks first in a pop-up. The game's first top row gets room on its right for them (.g-ctrlrow).
   var CTRL = { el: null, ask: null };
   var EXIT_ICO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>';
+  var HOWICO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg>';
   var SHRINK_ICO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
   function fsLabel() { return document.fullscreenElement ? SHRINK_ICO + "<span>Exit full screen</span>" : ICO.full + "<span>Full screen</span>"; }
+  // How to play (Zack, 2026-12-11): the same 3 short steps for every game, on the lobby, on the board for 10 seconds
+  // when the game starts, and behind a "How to play" button in the top bar for pupils. sc = what the score means.
+  var HOW = {
+    bughunt: { n: "Bug Hunt", st: ["Read the question on the board.", "Pick your answer on your screen before the time runs out.", "Every right answer zaps the bug. Beat it together!"], sc: "1 right answer = 1 zap on the bug" },
+    bounty: { n: "Bug Hunt", st: ["Answer the questions at your own pace.", "Right answers squash bugs and earn coins. 3 in a row earns a bonus.", "Spend coins on power-ups like Freeze and Shield."], sc: "The most coins wins" },
+    tycoon: { n: "Server Tycoon", st: ["Answer questions to earn bytes.", "Spend bytes on servers and upgrades.", "Your servers keep earning bytes while you answer."], sc: "The most bytes wins" },
+    fort: { n: "Fort Fight", st: ["Answer questions to earn energy.", "Build your fort and make snowballs.", "Click a classmate's fort to throw. Wrong answers cost nothing."], sc: "The most points wins" },
+    climb: { n: "Cloud Climb", st: ["Answer questions to earn energy.", "Walk with the arrow keys. Space jumps (twice for a double jump).", "Follow the glowing dots and climb as high as you can."], sc: "The highest climb wins" },
+    paint: { n: "Paint Rush", st: ["Answer questions to earn energy.", "Run and jump over squares to paint them your team's colour.", "Cover more of the map than the other team."], sc: "The team with the most squares wins" },
+    fish: { n: "Data Fishing", st: ["Answer questions to earn energy.", "Sail with the arrow keys. Space casts your line.", "Sell your catch, then buy better gear."], sc: "The most data sold wins" },
+    draw: { n: "Pixel Pictures", st: ["One player draws a computing word.", "Everyone else types their guesses.", "Quicker right guesses score more points."], sc: "The most points wins" },
+    geo: { n: "Pin Point", st: ["Look around the place on the screen.", "Drop a pin on the map where you think it is.", "The closer your pin, the more points."], sc: "The most points wins" },
+    race: { n: "Class race", st: ["Type the text on your screen.", "A wrong key turns red: type the right one to keep going.", "The first to the finish wins."], sc: "Speed and accuracy both count" }
+  };
+  // A bold line icon for each game (the setup banner)
+  var GICO = {
+    bughunt: '<ellipse cx="12" cy="13" rx="5" ry="6.5"/><path d="M12 6.5V20M9 4l1.5 2.5M15 4l-1.5 2.5M7 10H3M7 14H3M7 18l-3 2M17 10h4M17 14h4M17 18l3 2"/>',
+    fort: '<path d="M3 21V8h3v3h3V8h3v3h3V8h3v3h3V8h0v13z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>',
+    tycoon: '<rect x="4" y="3" width="16" height="5" rx="1.5"/><rect x="4" y="10" width="16" height="5" rx="1.5"/><rect x="4" y="17" width="16" height="4" rx="1.5"/><path d="M8 5.5h.01M8 12.5h.01M8 19h.01"/>',
+    paint: '<rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+    climb: '<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
+    fish: '<path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z"/><path d="M8 11h.01"/>',
+    draw: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    geo: '<path d="M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    race: '<path d="M3 16v-3l2-4h10l3 4h3v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'
+  };
+  function gameIcon(id) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GICO[id] || GICO.bughunt) + "</svg>"; }
+  function howKey(s) { var m = (s && s.mode) || "bughunt"; return m === "bughunt" && s && s.pace === "self" ? "bounty" : m; }
+  function howSteps(k) {
+    var h = HOW[k]; if (!h) return "";
+    return '<ol class="g-howsteps">' + h.st.map(function (t, i) { return '<li><span class="g-stepn">' + (i + 1) + "</span><span>" + esc(t) + "</span></li>"; }).join("") + "</ol>" +
+      '<p class="g-howsc">' + esc(h.sc) + "</p>";
+  }
+  var HC = { el: null, t: 0 };
+  function howCard(s, ms) {
+    var k = howKey(s), h = HOW[k]; if (!h) return;
+    if (!HC.el) {
+      HC.el = document.createElement("div"); HC.el.className = "g-howcard g-keep"; HC.el.setAttribute("role", "dialog"); HC.el.setAttribute("aria-label", "How to play");
+      HC.el.addEventListener("click", function (ev) { if (ev.target === HC.el || (ev.target.closest && ev.target.closest(".g-howok"))) howClose(); });
+    }
+    HC.el.innerHTML = '<div class="g-howbox"><p class="g-howt">How to play <b>' + esc(h.n) + "</b></p>" + howSteps(k) +
+      (ms ? '<div class="g-howbar"><i style="animation-duration:' + ms + 'ms"></i></div>' : "") +
+      '<button type="button" class="gbtn g-howok">Got it</button></div>';
+    if (HC.el.parentNode !== root) root.appendChild(HC.el);
+    HC.el.hidden = false;
+    clearTimeout(HC.t); if (ms) HC.t = setTimeout(howClose, ms);
+  }
+  function howClose() { clearTimeout(HC.t); if (HC.el) HC.el.hidden = true; }
+  window.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && HC.el && !HC.el.hidden) howClose(); }, true);
   function placeCtrl() {
     var on = !!poll.code;
     if (!on) { if (CTRL.el) CTRL.el.hidden = true; askExit(false); return; }
     if (!CTRL.el) {
       CTRL.el = document.createElement("div"); CTRL.el.className = "g-ctrl g-keep";
       CTRL.el.innerHTML = (root.requestFullscreen && document.fullscreenEnabled !== false ? '<button type="button" class="g-cbtn g-cfs">' + fsLabel() + "</button>" : "") +
+        '<button type="button" class="g-cbtn g-chow" hidden>' + HOWICO + "<span>How to play</span></button>" +
         '<button type="button" class="g-cbtn g-cexit">' + EXIT_ICO + "<span>Exit</span></button>";
       var fb = CTRL.el.querySelector(".g-cfs");
       if (fb) fb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else root.requestFullscreen().catch(function () {}); fb.blur(); };
       CTRL.el.querySelector(".g-cexit").onclick = function () { askExit(true); };
+      CTRL.el.querySelector(".g-chow").onclick = function () { if (poll.last) howCard(poll.last); this.blur(); };
       document.addEventListener("fullscreenchange", function () { if (fb) fb.innerHTML = fsLabel(); });
     }
     CTRL.el.hidden = false;
+    var ls = poll.last, hb = CTRL.el.querySelector(".g-chow");
+    if (hb) hb.hidden = !(ROLE !== "host" && ls && ls.phase && ls.phase !== "lobby" && ls.phase !== "done" && !ls.practice && HOW[howKey(ls)]);
     if (CTRL.el.parentNode !== root) root.appendChild(CTRL.el);
     var rows = root.querySelectorAll(".g-ctrlrow"); for (var i = 0; i < rows.length; i++) rows[i].classList.remove("g-ctrlrow");
     var row = root.querySelector(":scope > .spread, :scope > .g-you + .spread");
@@ -395,10 +449,6 @@
   // "How to play" pop-up button by the clock, and the teacher's "Show the class board" button moves into the top bar.
   function tidyPlay() {
     placeCtrl();
-    var help = root.querySelector(".c-help"), clock = root.querySelector("#tleft");
-    if (help && clock && !root.querySelector(".g-howto")) {
-      clock.insertAdjacentHTML("beforebegin", '<button type="button" class="g-info g-howto" data-tip="' + esc(help.textContent) + '">How to play</button>');
-    }
     // The pupil's "You are ..." pill sits at the left of the energy row instead of on its own row
     var you = root.querySelector(":scope > .g-you"), hud = root.querySelector(":scope > .g-you + .spread");
     root.classList.toggle("g-youin", !!(you && hud));
@@ -1337,6 +1387,15 @@
     // Same look for every game's own settings: a "Game" heading over them, and each switch's grey explanation moved
     // into an "i" pop-up (the shared sections below are already built that way)
     function tidySetup() {
+      // The long paragraph about the game under the banner goes behind an "i" on the banner (Zack, 2026-12-11: "so much text")
+      var bn = root.querySelector(".g-banner"), para = bn && bn.nextElementSibling;
+      if (para && para.tagName === "P" && para.classList.contains("gm") && !para.id) { bn.querySelector(".g-bname").insertAdjacentHTML("beforeend", " " + info(para.textContent)); para.remove(); }
+      // "While it runs, your board has buttons for..." lines become an i too
+      root.querySelectorAll(".setup p.gm:not([id])").forEach(function (p) {
+        if (!/^While it runs/.test(p.textContent)) return;
+        var prev = p.previousElementSibling, l = prev && prev.querySelector && prev.querySelector(".g-lbl, b");
+        if (l) { l.insertAdjacentHTML("beforeend", " " + info(p.textContent)); p.remove(); }
+      });
       var col = root.querySelector(".setup > div:last-child");
       if (!col) return;
       if (!(col.firstElementChild && col.firstElementChild.classList.contains("g-sec"))) col.insertAdjacentHTML("afterbegin", sec("Game"));
@@ -1367,8 +1426,13 @@
       }
       var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort", isPa = setup.game === "paint", isRa = setup.game === "race";
       var gname = isRa ? (setup.raceKind === "test" ? "Class test" : "Class race") : isPa ? "Paint Rush" : isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
-      var picker = '<div class="gcard g-row g-chosen"><span class="g-lbl" style="margin:0">Game</span><b class="g-big">' + gname + "</b>" +
-        '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Choose a different game</button></div>';
+      // The game banner (Zack, 2026-12-11: no little game pictures on setup screens, a banner with an icon instead)
+      var gid = setup.game || "bughunt", BK = { bughunt: "battle", fort: "battle", paint: "battle", tycoon: "race", race: "race", climb: "adventure", fish: "adventure", draw: "party", geo: "party" };
+      var BKN = { battle: "Battle", race: "Race", adventure: "Adventure", party: "Party" };
+      var picker = '<div class="g-banner g-k-' + (BK[gid] || "battle") + '"><span class="g-bico">' + gameIcon(gid) + '</span><div class="g-btext"><p class="g-bname">' + esc(gname) + "</p>" +
+        '<p class="g-bline">' + (window.MBZ_CARDS ? MBZ_CARDS.list(gid) : []).map(function (t, i) { return '<span><i>' + (i + 1) + "</i>" + esc(t) + "</span>"; }).join("") + "</p></div>" +
+        '<span class="g-bbadges"><span class="g-bbadge">' + ICO.person + "Multiplayer</span><span class=\"g-bbadge\">" + (BKN[BK[gid]] || "") + "</span></span>" +
+        '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Change game</button></div>';
       if (isRa) {
         // Class race / Class test (race.js, backend/api/race.mjs): the text comes from Type Trek's typing data
         var rk = setup.raceKind === "test" ? "test" : "race";
@@ -1721,6 +1785,7 @@
         MBZFX.role("host");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
         if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && !s.joined) setTimeout(function () { howCard(s, 10000); }, Math.max(0, goIn(s) || 0) + 300);
         if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true, s); }, 60);
       }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);
@@ -1779,11 +1844,12 @@
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">' + ICO.remove + (s.typed ? " Click a name to remove that pupil. They can join again with a different name." : " Click a name to remove that player.") + "</p>" : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
-          '<div class="bugwrap">' + (M && M.art() ? M.art() : bugSVG()) + '<button type="button" class="gbtn" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
+          '<div class="bugwrap g-lobside"><div class="gcard g-howlob"><p class="g-lbl">How to play</p>' + howSteps(howKey(s)) + "</div>" +
+          '<button type="button" class="gbtn g-startbig" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
           (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +
-          (canPlay && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
-          '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div>');
+          '<div class="g-lobsmall">' + (canPlay && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
+          '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div></div>');
         if (window.MBZFX) MBZFX.lobby(root);
         root.querySelectorAll("[data-pid]").forEach(function (b) { b.onclick = function () {
           var p = b.getAttribute("data-pid");
