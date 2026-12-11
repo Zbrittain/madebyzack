@@ -120,16 +120,16 @@
       '<div class="tt-door"><div class="tt-art tt-a1">' + TK.kb({ small: true, noArrows: true, learned: lk || "fj", fingers: true, next: nx && nx["new"] ? nx["new"][0] : "" }) + "</div>" +
       '<div class="tt-in"><h2>Lessons</h2><p class="gm">Find the keys, learn shortcuts, then touch type. The keyboard shows you where.</p>' +
       '<p class="tt-stat">' + (nx ? "Lesson " + (LESSONS.indexOf(nx) + 1) + " of " + LESSONS.length + ": " + esc(nx.name) : "Every lesson done!") + "</p>" +
-      '<a class="gbtn" href="#' + (nx ? "lesson/" + nx.id : "lessons") + '">' + (done ? "Carry on" : "Start") + "</a>" +
-      '<a class="gbtn g-ghost g-small" href="#lessons">All ' + LESSONS.length + " lessons</a></div></div>" +
+      '<div class="tt-dbtns"><a class="gbtn" href="#' + (nx ? "lesson/" + nx.id : "lessons") + '">' + (done ? "Carry on" : "Start") + "</a>" +
+      '<a class="gbtn g-ghost" href="#lessons">All ' + LESSONS.length + " lessons</a></div></div></div>" +
       '<div class="tt-door"><div class="tt-art tt-a2">' + testArt() + "</div>" +
       '<div class="tt-in"><h2>Typing tests</h2><p class="gm">Type a block of text on a topic. Pick the level, and a time or word limit. Earn medals.</p>' +
       '<p class="tt-stat">' + (bw ? "Best: " + bw + " wpm" + (md ? " · " + MEDALS[md - 1][0] + " medal" : "") : "No tests yet") + (dailyDone ? " · Daily test done" : "") + "</p>" +
-      '<a class="gbtn" href="#tests">Take a test</a>' + (dailyDone ? "" : '<a class="gbtn g-ghost g-small" href="#daily">Today\'s daily test</a>') + "</div></div>" +
+      '<div class="tt-dbtns"><a class="gbtn" href="#tests">Take a test</a>' + (dailyDone ? '<a class="gbtn g-ghost" href="#tests">All tests</a>' : '<a class="gbtn g-ghost" href="#daily">Daily test</a>') + "</div></div></div>" +
       '<div class="tt-door"><div class="tt-art tt-a3">' + (window.MBZ_TG ? MBZ_TG.doorArt() : "") + "</div>" +
       '<div class="tt-in"><h2>Games</h2><p class="gm">Racing, zombies, fruit slicing and more. They use the keys you have learned.</p>' +
       '<p class="tt-stat">' + nGames + " games</p>" +
-      '<a class="gbtn" href="#games">Play</a></div></div>' +
+      '<div class="tt-dbtns"><a class="gbtn" href="#games">Play</a><a class="gbtn g-ghost" href="/play/host/?race">Class race</a></div></div></div>' +
       "</div>" +
       '<p class="gm g-small">' + (acct.on() ? "Your progress saves to your account." : "Your progress saves on this computer. Signed in, it saves to your account too.") + "</p>");
   }
@@ -489,10 +489,22 @@
     if (!G) return draw("<p>Games couldn't load.</p>");
     var lk = learnedKeys();
     draw(backBtn("", "Type Trek") + '<div class="tt-h"><div><h1>Games</h1><p class="gm">' + (lk.length >= 8 ? "The games use the letters you have learned: " + esc(lk.toUpperCase().split("").join(" ")) + "." : "Learn some keys in Lessons and the games will use just those. Until then they use every letter.") + "</p></div></div>" +
-      '<div class="tt-games">' + G.list.map(function (g) {
-        return '<a class="tt-game" href="#game/' + g.id + '"><div class="tt-gart">' + g.art() + '</div><div class="tt-in"><b>' + esc(g.name) + '</b><span class="gm g-small">' + esc(g.line) + "</span>" +
-          (P.games[g.id] ? '<span class="tt-stat">Best: ' + P.games[g.id] + " " + esc(g.unit || "points") + "</span>" : "") + "</div></a>";
-      }).join("") + "</div>");
+      // The game shelf (Zack, 2026-12-11): moving pictures, your best, a Solo or Multiplayer badge, a glow on hover or the arrow keys.
+      // The Class race is hosted by a pupil and joined by friends with a code.
+      '<div class="tt-games tt-shelf">' + G.list.map(function (g) {
+        return '<a class="tt-game" href="#game/' + g.id + '"><div class="tt-gart">' + g.art() + '</div><div class="tt-in"><span class="tt-badge">Solo</span><b>' + esc(g.name) + '</b><span class="gm g-small">' + esc(g.line) + "</span>" +
+          '<span class="tt-stat">' + (P.games[g.id] ? "Best: " + P.games[g.id] + " " + esc(g.unit || "points") : "Not played yet") + "</span></div></a>";
+      }).join("") +
+      '<a class="tt-game tt-multi" href="/play/host/?race"><div class="tt-gart">' + (window.MBZ_RACE ? MBZ_RACE.art() : "") + '</div><div class="tt-in"><span class="tt-badge tt-bmulti">Multiplayer</span><b>Class race</b>' +
+        '<span class="gm g-small">Host a race and give your friends the code. They join at MadeByZack.co.uk/play.</span><span class="tt-stat">Race your friends</span></div></a>' +
+      "</div>");
+    // Arrow keys move along the shelf
+    var shelf = root.querySelector(".tt-shelf");
+    if (shelf) shelf.addEventListener("keydown", function (e) {
+      var all = [].slice.call(shelf.querySelectorAll(".tt-game")), i = all.indexOf(document.activeElement); if (i < 0) return;
+      var cols = Math.max(1, Math.round(shelf.clientWidth / all[0].offsetWidth)), j = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols }[e.key];
+      if (j != null && all[j]) { e.preventDefault(); all[j].focus(); }
+    });
   }
   function game(id) {
     var G = window.MBZ_TG, g = G && G.get(id);

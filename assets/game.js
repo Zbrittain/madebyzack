@@ -517,7 +517,7 @@
     var found = [];
     Object.keys(PT).forEach(function (sel) { [].forEach.call(root.querySelectorAll(sel), function (b) { if (!b.closest(".g-cbar")) found.push([b, PT[sel]]); }); });
     if (!found.length && !bar) return;
-    if (!bar) { bar = document.createElement("div"); bar.className = "g-cbar"; bar.innerHTML = '<span class="g-cbar-l">Teacher controls</span><div class="g-cbar-tiles"></div><div class="g-cbar-end"></div>'; }
+    if (!bar) { bar = document.createElement("div"); bar.className = "g-cbar"; bar.innerHTML = '<span class="g-cbar-l">' + (/[?&]race\b/.test(location.search) && !(get("mbz-user") && get("mbz-user").role === "teacher") ? "Host controls" : "Teacher controls") + '</span><div class="g-cbar-tiles"></div><div class="g-cbar-end"></div>'; }
     root.appendChild(bar);   // always the last thing on the screen
     var tiles = bar.querySelector(".g-cbar-tiles"), endBox = bar.querySelector(".g-cbar-end"), tips = [];
     found.forEach(function (f) {
@@ -1251,6 +1251,15 @@
     // It used to run here with a return, which skipped all of that for hosts who aren't signed in.
     function boot() {
       var NEED = "Hosting a game is for teachers. Use Teacher login at the top of the page first.";
+      // Pupils can host a Class race from Type Trek (Zack, 2026-12-11): /play/host/?race. Only the race, nothing else.
+      if (/[?&]race\b/.test(location.search) && !(get("mbz-user") && get("mbz-user").role === "teacher")) {
+        pupilRace = true; setup.game = "race"; if (setup.guardFull == null) setup.guardFull = false;
+        var tz = document.querySelector(".tzone"); if (tz) tz.hidden = true;   // the "Hosting is for teachers" note
+        (get("mbz-session") || get(GUEST_KEY) ? Promise.resolve({ _status: 200 }) : call("/game/guest", {}).then(function (g) { if (g._status === 200) put(GUEST_KEY, g.token); return g; }))
+          .then(function (g) { if (g._status === 200) { user = { nick: "Race host", role: "pupil" }; var sv = get("mbz-hosting"); if (sv && Date.now() - sv.at < 6 * 3600 * 1000) startPolling(sv.code, onState); else setupScreen(); } else blocked("Can't start a race right now."); },
+                function () { blocked("Can't reach the game server. Check the internet connection."); });
+        return;
+      }
       if (!get("mbz-session") && window.mbzPreview) {   // open preview: host as a guest (server allows it while the switch is on)
         (get(GUEST_KEY) ? Promise.resolve({ _status: 200 }) : call("/game/guest", {}).then(function (g) { if (g._status === 200) put(GUEST_KEY, g.token); return g; }))
           .then(function (g) { if (g._status === 200) { user = { nick: "Preview teacher", role: "teacher" }; begin(); } else blocked(NEED, true); }, function () { blocked("Can't reach the game server. Check the internet connection."); });
@@ -1265,8 +1274,9 @@
     }
 
     // Step 1: choose the game, with big clear cards
-    var previewOpen = false;
+    var previewOpen = false, pupilRace = false;
     function pickScreen() {
+      if (pupilRace) { setup.game = "race"; return setupScreen(); }
       stopPolling(); theme(null);
       // Each game has a kind (colour + filter). Add new games to GAMES and new kinds to KINDS.
       var KINDS = {
@@ -1304,7 +1314,7 @@
         Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) {
           return '<button type="button" class="g-chip g-k-' + k + '" data-f="' + k + '" aria-pressed="false" title="' + KINDS[k].tip + '"><i class="g-dot"></i>' + KINDS[k].name + (k === "battle" ? " (PvP)" : "") + "</button>"; }).join("") +
         '<button type="button" class="g-chip" data-f="nologin" aria-pressed="false">No login needed</button>';
-      draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" +
+      draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" +
         '<p class="g-big">Which game do you want to play?</p>' +
         '<p class="gm g-small" style="margin-top:-6px">Point at a game to see how it plays.</p>' +
         '<div class="g-filters" role="group" aria-label="Show games">' + chips + "</div>" +
@@ -1539,7 +1549,7 @@
         if (!setup.raceLevel) setup.raceLevel = 3;
         if (!setup.raceWords) setup.raceWords = 40;
         if (!setup.raceMins) setup.raceMins = 2;
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">No questions in this one: it\'s typing, from <a href="/type/">Type Trek</a>. Everyone types the same text. A wrong key turns red and must be fixed before they can go on, so speed only comes from typing well.</p>' +
           '<div class="setup"><div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">1. Race or test</p>' + seg("raceKind", [["race", "Class race"], ["test", "Class test"]]) +
@@ -1558,7 +1568,7 @@
         var mapCards = Object.keys(P.MAPS).map(function (k) {
           var m = P.MAPS[k];
           return '<button type="button" class="g-chip pp-mapchip" data-set="geoMap" data-v="' + k + '" aria-pressed="' + (setup.geoMap === k) + '"><b>' + esc(m.name) + '</b><span class="gm g-small">' + esc(m.tip) + "</span></button>"; }).join("");
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">No questions in this one. Everyone is dropped into the same place on Google Street View. They look around (and can move, if you allow it), then drop a pin on the map where they think it is. The closer the pin, the more points, up to 5000 a round. After each round everyone sees the real place and all the pins.</p>' +
           (P.hasKey() ? "" : '<p class="gcard" role="status"><b>Not switched on yet.</b> Pin Point needs a Google Maps key (the GOOGLE_MAPS_KEY setting on GitHub). Until then you can look at the settings but not start a game.</p>') +
           '<div class="setup"><div class="gcard"><p class="g-lbl">1. Map</p><div class="pp-maps">' + mapCards + "</div></div>" +
@@ -1576,7 +1586,7 @@
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You guess too, like a pupil, and you don't see anyone's pins until the round ends." : "Your board shows the Street View next to a live map, with everyone's pins appearing as they drop them. You can hide the pins if the board is on the projector.") + "</p></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create"' + (P.hasKey() ? "" : " disabled") + '>Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isDraw) {
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">Each round one pupil draws a keyword from the topics you pick and everyone else types guesses. Quicker guesses score more, and the drawer scores for everyone who gets it. Spelling doesn\'t need to be perfect.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
@@ -1596,7 +1606,7 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isCl) {
         var energy = setup.energy || 60;
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace to earn energy, then climb a huge world of ledges up to the cloud as their own character. Any movement uses energy: walking uses a little, a jump uses 5 and a double jump 10. Glowing dots show the way to the next ledge. Bits they collect on the way give a little more. Miss a ledge and they fall. The highest point reached wins.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
@@ -1615,7 +1625,7 @@
         var PP = (window.MBZ_PAINT && window.MBZ_PAINT.PAIRS) || [];
         var pairChips = PP.map(function (p, i) {
           return '<button type="button" class="g-chip pr-pair" data-set="colours" data-v="' + i + '" aria-pressed="' + ((setup.colours || 0) === i) + '"><i style="background:' + p[0].c + '"></i><i style="background:' + p[1].c + '"></i>' + p[0].name + " v " + p[1].name + "</button>"; }).join("");
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone is shared into two even teams. They answer questions at their own pace to earn energy, then run and double jump round a big map of 5 floors as their own character. Every square they run over, and every wall they touch, turns their team\'s colour. Running uses a little energy and each jump uses 5. The team with more of the map at the end wins.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
@@ -1635,7 +1645,7 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFi) {
         if (setup.funits !== "weight") setup.funits = "data";
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare terabyte kraken, and two fish of the same kind can be different sizes. There are 5 places to fish (coral reef, kelp forest, open sea, shipwreck, deep trench), each with its own creatures. Catches fill a bag that pupils hold a button to sell to the fish buyer on the beach (or at sell points out at sea), then spend in the beach shop on bigger bags, better rods, faster boats and new places. With the standard 20 energy, most pupils reach all 5 places in a 10 minute game. Most data sold wins (spending never lowers a score).</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
@@ -1659,7 +1669,7 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFo) {
         if (!setup.fortLook) setup.fortLook = "snow";
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace. Each right answer gives energy and points (wrong answers lose nothing, and 3 in a row makes a free giant ball). Pupils spend energy making snowballs (or water balloons), fixing their fort or building a bigger one, then click a classmate to throw. A fort with bricks left blocks the hit; with no bricks, the hit knocks off points. Anyone just thrown at is safe for 15 seconds, so nobody gets picked on. Most points wins.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
@@ -1671,7 +1681,7 @@
           '<p class="gm g-small">While it runs, your board has buttons for ' + (setup.fortLook === "summer" ? "Splash time (double balloons for 30 seconds), Big wave (every fort loses half its bricks)" : "Blizzard (double snowballs for 30 seconds), Thaw (every fort loses half its bricks)") + " and Stop throwing.</p>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
-        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+        draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
           '<p class="gm">Everyone answers questions at their own pace. Each right answer earns gems, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
@@ -1680,7 +1690,7 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
-      draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+      draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
         '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns gems (3 in a row earns a bonus). Spend gems on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
           : "The whole class fights one giant bug together. Each right answer zaps it, and 3 in a row is a power zap.") + "</p>" +
         '<div class="setup">' + topicsCard() +
@@ -1706,7 +1716,8 @@
         });
       }
       avail();
-      document.getElementById("pickgame").onclick = function () { pickScreen(); };
+      var pg = document.getElementById("pickgame");
+      if (pupilRace) { pg.textContent = "Back to Type Trek"; pg.onclick = function () { location.href = "/type/#games"; }; } else pg.onclick = function () { pickScreen(); };
       // Pixel Pictures: show the teacher every word in the topics they picked
       var pv = document.getElementById("preview");
       if (pv) {

@@ -20,8 +20,9 @@ const call = async (who, path, body) => {
 };
 const TEXT = "The cat sat on the mat. Dogs like to run in the park. We went to the beach and built a castle. It rained all day long.";
 
-// Only teachers host; the text is checked
-assert.equal((await call("S0", "/game/create", { mode: "race", text: TEXT })).error, "teacher_only");
+// Pupils can host a race too (from Type Trek), but no other game; the text is checked
+assert.equal((await call("S0", "/game/create", { mode: "race", text: TEXT })).status, 200);
+assert.equal((await call("S0", "/game/create", { mode: "bounty", questions: [{ q: "Q", a: ["A", "B", "C", "D"], c: 0, why: "", t: "1.1.1" }] })).error, "teacher_only");
 assert.equal((await call("T", "/game/create", { mode: "race", text: "short" })).error, "bad_text");
 assert.equal((await call("T", "/game/create", { mode: "race", text: TEXT + " été" })).error, "bad_text");
 let r = await call("T", "/game/create", { mode: "race", text: TEXT, settings: { kind: "race", minutes: 99, level: 42 } });

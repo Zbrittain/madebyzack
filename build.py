@@ -1640,7 +1640,7 @@ def build_typing():
                      ensure_ascii=False).replace("</", "<\\/")
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/type.css?v={BUILD}">'
     body = f"""<div id="tt" class="game tt"><p>Loading Type Trek...</p><noscript>Type Trek needs JavaScript switched on.</noscript></div>
-<script>window.MBZ_TYPE={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/typegames.js?v={BUILD}" defer></script><script src="/assets/type.js?v={BUILD}" defer></script>"""
+<script>window.MBZ_TYPE={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/race.js?v={BUILD}" defer></script><script src="/assets/typegames.js?v={BUILD}" defer></script><script src="/assets/type.js?v={BUILD}" defer></script>"""
     write("/type/", page("Type Trek", body, [("Home", "/"), ("Play", "/play/"), ("Type Trek", None)], nav="play", head=head, main_cls="playwide",
                          desc="Type Trek: learn to type, from finding the keys to touch typing. Lessons with a keyboard that shows you where, typing tests with badges, and typing games."))
     print(f"Type Trek: {len(packs)} text packs, {sum(len(p['s']) for p in packs)} sentences, {len(words)} words")
