@@ -1107,7 +1107,7 @@ def build_teach():
     cfg = json.dumps({"topics": topics, "ready": ready, "full": full, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
                       "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder", "bulb", "stairs", "eye", "list", "copy", "zap", "users", "chevright"]}},
                      ensure_ascii=False).replace("</", "<\\/")
-    js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
+    js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script><script src="/assets/assign.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
 <p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
     # Lessons page (Zack picked mockups A + C, 2026-12-11; screenshots/teach-revamp/): one tab row. My lessons = Build a lesson

@@ -3521,3 +3521,19 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .md-ready>div{display:flex;gap:8px;flex-wrap:wrap}
 .md-ready small{font-weight:400;opacity:.8}
 @media (max-width:560px){.md-sowb span{display:none}}
+/* "Set for a class" side panel on the Lessons page (assets/assign.js, 2026-12-11) */
+.as-wrap{position:fixed;inset:0;z-index:90}.as-wrap[hidden]{display:none}
+.as-bg{position:absolute;inset:0;background:rgba(20,14,34,.35)}
+.as-in{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);box-shadow:-10px 0 30px rgba(20,14,34,.2);padding:20px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.as-hd{display:flex;gap:12px;align-items:flex-start}.as-hd h2{margin:2px 0 0;font-size:1.25rem}.as-k{color:var(--muted);font-size:.9rem;font-weight:600}
+.as-x{margin-left:auto;font:inherit;font-weight:600;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer}
+.as-q{font-weight:700;margin:14px 0 4px}
+.as-chips{display:flex;flex-wrap:wrap;gap:8px}
+.as-c{font:inherit;font-weight:700;min-width:84px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.as-c[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--accent)}
+.as-c.y7[aria-pressed="true"]{background:#cf3e35}.as-c.y8[aria-pressed="true"]{background:#b86e00}.as-c.y9[aria-pressed="true"]{background:#2a8a52}.as-c.y10[aria-pressed="true"]{background:#3a6fc4}.as-c.y11[aria-pressed="true"]{background:#7d4fc9}
+.as-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.as-d{font:inherit;text-align:left;display:flex;flex-direction:column;border:2px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:8px 12px;cursor:pointer}
+.as-d:hover,.as-c:hover{border-color:var(--accent)}.as-d span{color:var(--muted);font-size:.9rem}
+.as-d:first-child{grid-column:1/-1;border-color:var(--accent);background:var(--accent-soft)}
+.as-msg{min-height:1.4em;font-weight:600}
