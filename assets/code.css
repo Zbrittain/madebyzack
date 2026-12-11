@@ -328,3 +328,66 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .cx-big b{display:block;font-size:1.25rem}
 .cx-big .lx-badge{flex:none}
 .cx-big.c4{background:#dcecff}.cx-big.c5{background:#fde8f0}
+
+/* ---- Code home + course pages (2026-12-11, Zack: course cards with gently moving pictures, like the Play cards) ---- */
+.cx-home h1{margin:0}.cx-home .lede{margin:4px 0 16px}
+.cx-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--bg)),var(--bg) 70%)}
+.cx-row+.cx-row{margin-top:22px}
+.cx-row h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.25rem}.cx-row h2 .muted{font-size:.95rem;font-weight:400}
+.cx-row h2 .lx-badge{width:34px;height:34px;font-size:.8rem}
+.cx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cx-card,.cx-tile{background:var(--surface);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;color:var(--fg);text-decoration:none;transition:transform .15s,border-color .15s}
+.cx-card{flex-direction:column}
+.cx-card:hover,.cx-tile:hover,.cx-card:focus-visible,.cx-tile:focus-visible{border-color:var(--cc);transform:translateY(-2px)}
+.cx-card .cs{display:block;width:100%;height:auto;aspect-ratio:240/112;border-bottom:1px solid var(--line)}
+.cx-in{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;flex:1}
+.cx-lb{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--cc)}
+.cx-n{font-size:1.25rem}.cx-d{font-size:.95rem}
+.cx-pr{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;color:var(--muted);font-size:.85rem}
+.cx-pr i{display:none;flex:1;height:8px;border-radius:8px;background:var(--chip);overflow:hidden}.cx-pr u{display:block;height:100%;width:0;background:#3aa06a}
+.cx-card.started .cx-pr i{display:block}
+.cx-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:10px;background:var(--cc);color:#fff;font-weight:700;padding:9px 16px;border-radius:12px;text-decoration:none}
+.cx-go svg{width:18px;height:18px}.cx-go.big{font-size:1.1rem;padding:12px 22px}
+.cx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.cx-tile{align-items:center;gap:4px;padding:10px}.cx-tile .cs{width:110px;height:auto;flex:none;border-radius:10px;border:1px solid var(--line)}
+.cx-tile .cx-in{padding:4px 8px}.cx-tile .cx-n{font-size:1.1rem}.cx-tile .cx-go{margin-top:6px;padding:7px 14px}
+@media (max-width:900px){.cx-cards,.cx-tiles{grid-template-columns:1fr}}
+/* course page */
+.cx-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.cx-next{background:var(--surface);border:2px solid var(--cc);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.cx-next h1{margin:0}.cx-next p{margin:0}.cx-nextl{margin-top:auto!important;padding-top:8px}
+.cx-pic{border:2px solid var(--line);border-radius:18px;overflow:hidden}.cx-pic .cs{display:block;width:100%;height:100%;object-fit:cover}
+.cx-uh{font-size:1.05rem;color:var(--muted);font-weight:600;margin:20px 0 10px}
+.cx-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.cx-unit{background:var(--surface);border:2px solid var(--line);border-radius:16px}
+.cx-unit summary{display:flex;align-items:center;gap:14px;padding:12px;cursor:pointer;list-style:none}.cx-unit summary::-webkit-details-marker{display:none}
+.cx-unit summary>.ico{margin-left:auto;transition:transform .2s}.cx-unit[open] summary>.ico{transform:rotate(180deg)}
+.cx-ic{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--cc) 14%,var(--surface));color:var(--cc)}
+.cx-ic>.ico{width:26px;height:26px}
+.cx-ring{position:absolute;inset:-4px;width:64px;height:64px;transform:rotate(-90deg)}.cx-ring circle{fill:none;stroke:var(--chip);stroke-width:4}.cx-ring .cx-arc{stroke:#3aa06a;stroke-linecap:round}
+.cx-ut{display:flex;flex-direction:column}.cx-ut b{font-size:1.1rem}.cx-uc{font-size:.85rem;color:var(--muted)}
+.cx-unit.done{border-color:#9fd3b2}.cx-unit.now{border-color:var(--cc)}
+.cx-lessons{list-style:none;margin:0;padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+.cx-les{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg);color:var(--fg);text-decoration:none;border:2px solid transparent}
+.cx-les:hover{border-color:var(--cc)}.cx-les .muted{margin-left:auto;font-size:.85rem;text-align:right}
+.cx-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}.cx-dot .ico{width:16px;height:16px;opacity:0}
+.cx-les.done .cx-dot{background:#3aa06a;border-color:#3aa06a;color:#fff}.cx-les.done .cx-dot .ico{opacity:1}
+.cx-les.now{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 8%,var(--surface))}
+@media (max-width:900px){.cx-hero,.cx-units{grid-template-columns:1fr}.cx-pic{display:none}}
+/* gentle movement in the card pictures (off with reduced motion) */
+@keyframes cs-pop{0%,40%{opacity:0;transform:translateY(4px)}52%,100%{opacity:1;transform:none}}
+@keyframes cs-drop{0%,12%{opacity:0;transform:translateY(-8px)}28%,100%{opacity:1;transform:none}}
+@keyframes cs-hue{0%,30%{fill:#f6b8c8}45%,70%{fill:#9fd0ff}85%,100%{fill:#ffd27a}}
+@keyframes cs-rad{0%,30%{rx:4px}50%,100%{rx:16px}}
+@keyframes cs-blink{50%{opacity:0}}
+@keyframes cs-bob{50%{transform:translateY(-3px)}}
+@keyframes cs-walk{0%,100%{transform:translateX(0)}50%{transform:translateX(56px)}}
+@keyframes cs-ln{0%,10%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+.cs-pop{animation:cs-pop 5s ease-out infinite}.cs-caret{animation:cs-blink 1.1s steps(1) infinite}.cs-bob{animation:cs-bob 2.4s ease-in-out infinite}
+.cs-d1,.cs-d2,.cs-d3{animation:cs-drop 5s ease-out infinite both}.cs-d2{animation-delay:.4s}.cs-d3{animation-delay:.8s}
+.cs-hue{animation:cs-hue 6s infinite}.cs-rad{animation:cs-hue 6s .8s infinite,cs-rad 6s infinite}.cs-rad2{animation:cs-rad 6s 1.2s infinite}
+.cs-walk{animation:cs-walk 5s ease-in-out infinite}
+.cs-ln{transform-box:fill-box;transform-origin:left;animation:cs-ln 5s ease-out infinite}.cs-l2{animation-delay:.5s}.cs-l3{animation-delay:1s}
+@media (prefers-reduced-motion:reduce){.cs *{animation:none!important}}
+[data-motion="reduce"] .cs *{animation:none!important}
+.cx-ring .cx-arc[stroke-dasharray^="0 "]{opacity:0}

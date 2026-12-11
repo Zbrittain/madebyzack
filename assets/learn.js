@@ -16,31 +16,46 @@
     document.querySelectorAll("pre.lx-code").forEach(function (p) { if (!p.dataset.painted) { p.dataset.painted = "1"; p.innerHTML = window.mbzCodeColour(p.textContent, p.getAttribute("data-l")); } });
   }
 
-  // ---- Code home -------------------------------------------------------------------------------------------
-  var home = document.querySelector(".lx-home");
+  // ---- Code home and course pages (2026-12-11) --------------------------------------------------------------
+  // Course cards and units show how many of their lessons are done (mbz-learn-done) and point at the next one.
+  function nextOf(ids, done) { for (var i = 0; i < ids.length; i++) if (!done[ids[i]]) return ids[i]; return null; }
+  function lessonUrl(id) { var k = id.indexOf("-"); return "/code/" + id.slice(0, k) + "/" + id.slice(k + 1) + "/"; }
+  var home = document.querySelector(".cx-home");
   if (home) {
     var h = location.hash.slice(1);
     if (h === "python" || h === "html") { location.replace("/code/editor/#" + h); return; }   // old editor links
     var done = doneMap();
-    home.querySelectorAll(".lx-path").forEach(function (sec) {
-      var first = null, n = 0, all = sec.querySelectorAll(".lx-stone");
-      all.forEach(function (a) { if (done[a.getAttribute("data-id")]) { a.classList.add("done"); n++; } else if (!first) first = a; });
-      if (first) first.classList.add("now");
-      var c = sec.querySelector(".lx-count"); if (c) c.textContent = n ? n + " of " + all.length + " done" : all.length + " lessons";
+    home.querySelectorAll(".cx-card").forEach(function (a) {
+      var ids = a.getAttribute("data-ids").split(" "), n = ids.filter(function (i) { return done[i]; }).length, nx = nextOf(ids, done);
+      if (!n) return;
+      a.querySelector(".cx-pr u").style.width = Math.round(n / ids.length * 100) + "%";
+      a.querySelector(".cx-prt").textContent = n + " of " + ids.length + " lessons done";
+      a.querySelector(".cx-go span").textContent = nx ? "Carry on" : "Done! Look again";
+      a.classList.add("started");
+      if (nx) a.href = lessonUrl(nx);
     });
-    var tiles = home.querySelectorAll(".lx-lang:not(.soon)");
-    function pick(id, scroll) {
-      tiles.forEach(function (t) { t.setAttribute("aria-pressed", t.getAttribute("data-lang") === id ? "true" : "false"); });
-      home.querySelectorAll(".lx-path").forEach(function (p) { p.hidden = p.getAttribute("data-path") !== id; });
-      store.set("mbz-learn-lang", id);
-      // only when a language is clicked: written on page load, site.js saw the #learn-... and jumped down to that heading
-      if (scroll && location.hash !== "#learn-" + id) history.replaceState(null, "", "#learn-" + id);
-      if (scroll) { var p = home.querySelector('[data-path="' + id + '"]'); if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    }
-    tiles.forEach(function (t) { t.onclick = function () { pick(t.getAttribute("data-lang"), true); }; });
-    var want = /^learn-/.test(h) ? h.slice(6) : store.get("mbz-learn-lang", "python");
-    if (!home.querySelector('[data-path="' + want + '"]')) want = "python";
-    pick(want);
+    return;
+  }
+  var course = document.querySelector(".cx-course");
+  if (course) {
+    var dn = doneMap(), all = [], opened = false;
+    course.querySelectorAll(".cx-unit").forEach(function (u) {
+      var ids = u.getAttribute("data-ids").split(" "), n = ids.filter(function (i) { return dn[i]; }).length;
+      all = all.concat(ids);
+      u.querySelector(".cx-arc").setAttribute("stroke-dasharray", Math.round(n / ids.length * 100) + " 100");
+      u.querySelector(".cx-uc").textContent = n === ids.length ? "All done" : n ? n + " of " + ids.length + " lessons done" : ids.length + " lessons";
+      if (n === ids.length) u.classList.add("done");
+      u.querySelectorAll(".cx-les").forEach(function (a) { if (dn[a.getAttribute("data-id")]) a.classList.add("done"); });
+      if (!opened && n < ids.length && n) { u.open = true; opened = true; u.classList.add("now"); }
+    });
+    var nx = nextOf(all, dn), go = course.querySelector(".cx-next .cx-go");
+    if (nx && nx !== all[0]) {
+      var link = course.querySelector('.cx-les[data-id="' + nx + '"]');
+      course.querySelector(".cx-nt").textContent = link ? link.querySelector("b").textContent : "";
+      go.href = lessonUrl(nx); go.querySelector("span").textContent = "Carry on";
+      if (link) link.classList.add("now");
+      if (!opened) { var un = link && link.closest(".cx-unit"); if (un) { un.open = true; un.classList.add("now"); } }
+    } else if (!nx) { course.querySelector(".cx-nextl").textContent = "You've done every lesson in this course. Well done!"; go.querySelector("span").textContent = "Do it again"; }
     return;
   }
 
