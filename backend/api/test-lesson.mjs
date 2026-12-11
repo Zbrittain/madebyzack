@@ -55,6 +55,15 @@ await call("S0", "/game/lesson/left", { code });
 const b = (await call("T", "/game/state", { code })).board;
 assert.equal(b.find((x) => x.pid === pid1).gems, 18); assert.ok(b.some((x) => x.stuck)); assert.ok(b.some((x) => x.left === 1));
 
+// written answers and the marking screen
+assert.equal((await call("S1", "/game/lesson/ans", { code, key: "x", text: "hi" })).error, "bad_key");
+await call("S1", "/game/lesson/ans", { code, key: "12.0", text: "A LAN is on one site" });
+assert.equal((await call("S1", "/game/lesson/answers", { code })).error, "host_only");
+const A = (await call("T", "/game/lesson/answers", { code })).pupils.find((p) => p.pid === pid1);
+assert.equal(A.ans["12.0"], "A LAN is on one site");
+await call("T", "/game/lesson/mark", { code, pid: pid1, key: "12.0", m: 2, c: "Good" });
+assert.deepEqual((await call("S1", "/game/state", { code })).me.marks["12.0"], [2, "Good"]);
+
 // the end: podium by Gems, and Brittcoins for signed-in pupils (share of the best)
 await call("T", "/game/end", { code });
 const e1 = await call("S1", "/game/state", { code }), e2 = await call("S2", "/game/state", { code });

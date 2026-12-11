@@ -220,8 +220,9 @@
       '<button type="button" class="stepbtn" data-a="pause" title="Pause or play">' + ico(I.pause) + "<span>Pause</span></button>" +
       '<button type="button" class="stepbtn" data-a="reveal" title="Reveal answers">' + ico(I.eye) + "<span>Reveal</span></button>" +
       '<button type="button" class="stepbtn main" data-a="ArrowRight" title="Next">' + ico(I.right) + "<span>Next</span></button></div></div>" +
-      '<p class="fl-pkey">' + HELP.map(function (h) { return '<span class="fl-hf fl-hf-' + h[0] + '">' + ico(I[h[0]]) + h[1] + "</span>"; }).join("") + '<span class="muted">Tap to switch help on or off for a pupil.</span></p>' +
-      '<div class="fl-pgrid"></div>';
+      '<div class="fl-ptabs" role="group"><button type="button" data-tab="live" aria-pressed="true">' + ico(I.users) + 'Pupils</button><button type="button" data-tab="mark" aria-pressed="false">' + ico(I.star) + 'Marking</button></div>' +
+      '<div class="fl-tab-live"><p class="fl-pkey">' + HELP.map(function (h) { return '<span class="fl-hf fl-hf-' + h[0] + '">' + ico(I[h[0]]) + h[1] + "</span>"; }).join("") + '<span class="muted">Tap to switch help on or off for a pupil.</span></p>' +
+      '<div class="fl-pgrid"></div></div><div class="fl-tab-mark" hidden></div>';
     var main = document.querySelector("main") || document.body;
     main.insertBefore(box, main.firstChild);
     var bc = null; try { bc = new BroadcastChannel("mbz-fl-" + code); } catch (e) {}
@@ -249,9 +250,66 @@
         draw();
       });
     }
-    refresh(); setInterval(refresh, 2500); setInterval(draw, 500);
+    refresh(); setInterval(function () { if (!box.querySelector(".fl-tab-live").hidden) refresh(); else { call("/game/state", { code: code }, true).then(function (s) { if (s.board) { S = s; off = s.now - Date.now(); } }); } }, 2500); setInterval(draw, 500);
+    setInterval(function () { if (!box.querySelector(".fl-tab-mark").hidden && !box.querySelector(".fl-mc2:hover")) loadMarks(); }, 6000);
+    // ---- marking: one question at a time for the whole class, with a suggested mark from the key words
+    var QS = [];
+    slides.forEach(function (sec, i) {
+      sec.querySelectorAll(".ls-lines").forEach(function (l, q) {
+        var item = l.closest(".fl-q"), qt, model, m;
+        if (item) { qt = (item.querySelector("p") || {}).textContent; model = (item.querySelector(".fl-ans") || {}).textContent || ""; m = Math.max(1, Math.min(4, +l.getAttribute("data-n") || 2)); }
+        else { qt = (sec.querySelector(".fl-eq") || {}).textContent; model = Array.prototype.map.call(sec.querySelectorAll(".fl-ms li"), function (x) { return x.textContent; }).join(" "); m = Math.max(1, sec.querySelectorAll(".fl-sc").length - 1); }
+        QS.push({ key: i + "." + q, slide: i, q: (qt || "").trim(), model: model.trim(), m: m, part: sec.getAttribute("data-part") || "" });
+      });
+    });
+    var STOP = " that this with from have they their them then than when what which will would there these those because about into your also only some more most such very just been were each other where while ";
+    function kw(t) { var o = {}; (t.toLowerCase().match(/[a-z][a-z-]{3,}/g) || []).forEach(function (w) { if (STOP.indexOf(" " + w + " ") < 0) o[w.replace(/s$/, "")] = 1; }); return Object.keys(o); }
+    function suggest(q, ans) {
+      if (!ans || ans.trim().length < 3) return 0;
+      var k = kw(q.model), a = " " + ans.toLowerCase() + " ", hit = k.filter(function (w) { return a.indexOf(w) >= 0; }).length;
+      return Math.min(q.m, Math.round(q.m * Math.min(1, hit / Math.max(2, k.length * 0.35))));
+    }
+    var MK = { at: null, data: null };
+    var COMMENTS = ["Well done", "Add more detail", "Use the key words", "Explain why", "See me"];
+    function drawMark() {
+      var t = box.querySelector(".fl-tab-mark"), d = MK.data || [];
+      var counts = {}; d.forEach(function (p) { Object.keys(p.ans).forEach(function (k) { if (p.ans[k].trim()) counts[k] = (counts[k] || 0) + 1; }); });
+      var list = QS.filter(function (q) { return counts[q.key]; });
+      if (!list.length) { t.innerHTML = '<p class="muted">No written answers yet. They appear here as pupils type.</p>'; return; }
+      if (!MK.at || !counts[MK.at]) MK.at = list[0].key;
+      var q = QS.filter(function (x) { return x.key === MK.at; })[0];
+      t.innerHTML = '<div class="fl-mq">' + list.map(function (x, i) {
+        var done = d.filter(function (p) { return p.ans[x.key] && p.marks[x.key]; }).length;
+        return '<button type="button" data-q="' + x.key + '" aria-pressed="' + (x.key === MK.at) + '"><b>Q' + (i + 1) + "</b><span>" + esc(x.q.slice(0, 60)) + "</span><i>" + done + "/" + counts[x.key] + " marked</i></button>";
+      }).join("") + "</div>" +
+        '<div class="fl-mbody"><div class="fl-mhead"><p class="muted">' + esc(q.part) + '</p><h3>' + esc(q.q) + ' <span class="fl-mm">[' + q.m + "]</span></h3>" +
+        '<p class="fl-model">' + ico(I.eye) + "<span><b>Model answer:</b> " + esc(q.model) + "</span></p></div>" +
+        '<div class="fl-mcards">' + d.filter(function (p) { return p.ans[q.key] && p.ans[q.key].trim(); }).map(function (p) {
+          var got = p.marks[q.key], sg = suggest(q, p.ans[q.key]), btns = "";
+          for (var n = 0; n <= q.m; n++) btns += '<button type="button" class="fl-mb' + (n === sg ? " sg" : "") + '" data-m="' + n + '" aria-pressed="' + !!(got && got[0] === n) + '">' + n + "</button>";
+          return '<div class="fl-mc2' + (got ? " done" : "") + '" data-pid="' + esc(p.pid) + '"><div class="fl-mwho">' + face(p.look) + "<b>" + esc(p.nick) + '</b><span class="fl-sg">Suggested ' + sg + "</span></div>" +
+            '<p class="fl-mans">' + esc(p.ans[q.key]) + '</p><div class="fl-mbs">' + btns + '</div><div class="fl-mcs">' + COMMENTS.map(function (c) {
+              return '<button type="button" class="fl-mcm" aria-pressed="' + !!(got && got[1] === c) + '">' + c + "</button>"; }).join("") + "</div></div>";
+        }).join("") + "</div></div>";
+    }
+    function loadMarks() { call("/game/lesson/answers", { code: code }, true).then(function (r) { if (r.pupils) { MK.data = r.pupils; drawMark(); } }); }
     box.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-tab")) {
+        box.querySelectorAll("[data-tab]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        var mk = b.getAttribute("data-tab") === "mark"; box.querySelector(".fl-tab-live").hidden = mk; box.querySelector(".fl-tab-mark").hidden = !mk;
+        if (mk) loadMarks(); return;
+      }
+      if (b.hasAttribute("data-q")) { MK.at = b.getAttribute("data-q"); drawMark(); return; }
+      var card = b.closest(".fl-mc2");
+      if (card && (b.classList.contains("fl-mb") || b.classList.contains("fl-mcm"))) {
+        var pid = card.getAttribute("data-pid"), p = MK.data.filter(function (x) { return x.pid === pid; })[0], cur = p.marks[MK.at] || [null, ""];
+        if (b.classList.contains("fl-mb")) cur = [+b.getAttribute("data-m"), cur[1]];
+        else cur = [cur[0] == null ? suggest(QS.filter(function (x) { return x.key === MK.at; })[0], p.ans[MK.at]) : cur[0], cur[1] === b.textContent ? "" : b.textContent];
+        p.marks[MK.at] = cur; drawMark();
+        call("/game/lesson/mark", { code: code, pid: pid, key: MK.at, m: cur[0], c: cur[1] }, true);
+        return;
+      }
       var a = b.getAttribute("data-a");
       if (a === "ArrowLeft" || a === "ArrowRight") { if (bc) bc.postMessage({ key: a }); }
       else if (a === "add") call("/game/lesson/time", { code: code, add: 1 }, true).then(refresh);
@@ -289,6 +347,17 @@
     root.parentNode.insertBefore(wrap, root);
     wrap.appendChild(top); wrap.appendChild(root); wrap.appendChild(nav); wrap.appendChild(words); document.body.appendChild(gate);
     var S = null, off = 0, at = 0, mine = 0, helpWas = null, ended = false, inFull = false, warned = false;
+    // written answers: a box to type in instead of the lines, saved as they type, marked on the teacher's marking screen
+    slides.forEach(function (sec, i) {
+      sec.querySelectorAll(".ls-lines").forEach(function (l, q) {
+        var key = i + "." + q, ta = document.createElement("textarea"), mk = document.createElement("p"), t = null;
+        ta.className = "fl-ta"; ta.rows = Math.max(2, Math.min(6, +l.getAttribute("data-n") || 3)); ta.placeholder = "Type your answer here"; ta.setAttribute("data-key", key);
+        mk.className = "fl-mk2"; mk.hidden = true; mk.setAttribute("data-key", key);
+        l.parentNode.insertBefore(ta, l); l.parentNode.insertBefore(mk, l); l.hidden = true;
+        ta.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { call("/game/lesson/ans", { code: code, key: key, text: ta.value }); }, 1200); });
+        ta.addEventListener("blur", function () { clearTimeout(t); call("/game/lesson/ans", { code: code, key: key, text: ta.value }); });
+      });
+    });
 
     function fullOn() { var f = wrap.requestFullscreen || wrap.webkitRequestFullscreen; if (f) { try { var p = f.call(wrap); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
     function showGate(kind) {
@@ -326,6 +395,10 @@
       var hideT = !S.settings.timer || help.indexOf("t") >= 0 || S.st < 0;
       top.querySelector(".fl-ptimer").hidden = hideT;
       if (S.me) top.querySelector(".fl-gems b").textContent = S.me.gems;
+      if (S.me && S.me.marks) root.querySelectorAll(".fl-mk2").forEach(function (m) {
+        var v = S.me.marks[m.getAttribute("data-key")]; m.hidden = !v;
+        if (v) m.innerHTML = ico(I.star) + "<b>Your teacher: " + v[0] + " mark" + (v[0] === 1 ? "" : "s") + "</b>" + (v[1] ? " · " + esc(v[1]) : "");
+      });
       top.querySelector(".fl-gems").hidden = !S.settings.gems;
     }
     function timer() {
@@ -404,7 +477,7 @@
     }
     var sum = "";
     if (host && s.top) {
-      var all = s.top, csv = "Name,Gems,Right,Out of\n" + all.map(function (p) { return '"' + p.nick.replace(/"/g, "") + '",' + p.gems + "," + p.right + "," + p.n; }).join("\n");
+      var all = s.top, csv = "Name,Gems,Activities right,Activities out of,Written answer marks\n" + all.map(function (p) { return '"' + p.nick.replace(/"/g, "") + '",' + p.gems + "," + p.right + "," + p.n + "," + (p.marked || 0); }).join("\n");
       sum = '<div class="fl-endsum"><h3>Lesson summary</h3><p>' + all.length + " pupils · " + all.reduce(function (a, p) { return a + p.right; }, 0) + " of " + all.reduce(function (a, p) { return a + p.n; }, 0) + " activity answers right</p>" +
         '<a class="stepbtn" download="' + esc(slug) + '-marks.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent(csv) + '">' + ico(I.dl) + "<span>Download marks</span></a></div>";
     }
