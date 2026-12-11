@@ -3442,3 +3442,22 @@ main.k3wide{max-width:1120px}
 .cl-board p{margin:0}.cl-bcode{font-size:clamp(4rem,16vw,12rem);font-weight:700;letter-spacing:.12em;color:#0f8580;line-height:1.1}
 .su-box{margin-top:22px}.su-list{list-style:none;padding:0;display:grid;gap:10px}
 .su-list li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+/* Join: "What we keep" box beside the steps, and small link tiles instead of loose text (Zack's comments, 2026-12-11) */
+#join-app.jt{max-width:1180px}
+.jt-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:900px){.jt-lay{grid-template-columns:1fr}}
+.jt-keep{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:8px}
+.jt-keep h2{display:flex;gap:8px;align-items:center;font-size:1.1rem;margin:0 0 10px}
+.jt-keep h2 svg{width:28px;height:28px;padding:5px;border-radius:9px;background:var(--accent-soft);color:var(--accent);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jt-keep ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jt-keep li{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:8px 10px}
+.jt-keep li svg{width:22px;height:22px;flex:none;padding:3px;border-radius:50%;color:#fff;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.jt-keep li.y{background:color-mix(in srgb,var(--good) 12%,var(--surface))}.jt-keep li.y svg{background:var(--good)}
+.jt-keep li.n{background:var(--bad-soft)}.jt-keep li.n svg{background:var(--bad)}
+.jt-keep p{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.jt-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.jt-mtile{display:flex;gap:12px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--fg);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.jt-mtile:hover,.jt-mtile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 6px 14px rgba(30,20,60,.14)}
+.jt-mtile svg{width:36px;height:36px;flex:none;padding:7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jt-mtile span{display:flex;flex-direction:column;color:var(--accent);font-weight:600}.jt-mtile b{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.jt-mtile{transition:none}.jt-mtile:hover{transform:none}}

@@ -1411,7 +1411,7 @@ def build_character():
 def build_join():
     """/join/ sign-up (Zack, 2026-12-11) and /classes/ (teachers' classes and pupils). Drawn by assets/classes.js."""
     js = f'<script src="/assets/classes.js?v={BUILD}" defer></script>'
-    write("/join/", page("Join", f'<div id="join-app" class="jt"><h1>Join MadeByZack</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Join", None)], nav="account",
+    write("/join/", page("Join", f'<div id="join-app" class="jt"><h1>Join MadeByZack</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Join", None)], nav="account", main_cls="tcwide",
                          desc="Make a free MadeByZack account, for teachers and students."))
     write("/classes/", page("Classes", f'<div id="classes-app" class="jt"><h1>Classes</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Classes", None)], nav="classes", index=False, main_cls="tcwide",
                             desc="Your classes and pupils."))
