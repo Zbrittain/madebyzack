@@ -1089,6 +1089,697 @@
      "tier": "Starter"
     },
     {
+     "slug": "line-breaks",
+     "title": "Line breaks",
+     "short": "Start a new line and draw lines",
+     "chip": "<br>",
+     "tier": "Starter",
+     "intro": "HTML ignores normal Enter key presses. Use <b>&lt;br&gt;</b> for a new line and <b>&lt;hr&gt;</b> for a line across the page.",
+     "steps": [
+      {
+       "t": "Add a heading for a poem.",
+       "code": "<h1>My Pet Cat</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a paragraph with <b>&lt;br&gt;</b> to split the lines.",
+       "code": "<p>Soft fur and tiny paws,<br>\nSleeping on the sofa all day.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<br\\s*/?>[\\s\\S]*</p>"
+       },
+       "hint": "<b>&lt;br&gt;</b> does not need a closing tag."
+      },
+      {
+       "t": "Add <b>&lt;hr&gt;</b> below the paragraph, then add another line.",
+       "code": "<hr>\n<p>Wakes up only for dinner!</p>",
+       "check": {
+        "html": "<hr\\s*/?>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       },
+       "show": "<h1>My Pet Cat</h1>\n<p>Soft fur and tiny paws,<br>\nSleeping on the sofa all day.</p>\n<hr>\n<p>Wakes up only for dinner!</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "numbered-lists",
+     "title": "Numbered lists",
+     "short": "Make lists with numbers 1, 2, 3",
+     "chip": "<ol>",
+     "tier": "Starter",
+     "intro": "Use <b>&lt;ol&gt;</b> for an ordered list with numbers. Put each item inside <b>&lt;li&gt;</b> tags.",
+     "steps": [
+      {
+       "t": "Add a heading for your top foods.",
+       "code": "<h1>Top 3 Foods</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Start an <b>&lt;ol&gt;</b> list with one <b>&lt;li&gt;</b> item.",
+       "code": "<ol>\n  <li>Pizza</li>\n</ol>",
+       "check": {
+        "html": "<ol[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]+</li>[\\s\\S]*</ol>"
+       },
+       "hint": "Put <b>&lt;li&gt;</b> and <b>&lt;/li&gt;</b> inside <b>&lt;ol&gt;</b> and <b>&lt;/ol&gt;</b>."
+      },
+      {
+       "t": "Add a second <b>&lt;li&gt;</b> item inside the list.",
+       "code": "  <li>Pasta</li>",
+       "check": {
+        "html": "<ol[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]+</li>[\\s\\S]*<li[^>]*>[\\s\\S]+</li>[\\s\\S]*</ol>"
+       }
+      },
+      {
+       "t": "Add a third <b>&lt;li&gt;</b> item to finish your top 3.",
+       "code": "  <li>Strawberries</li>",
+       "check": {
+        "html": "<ol[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){3}[\\s\\S]*</ol>"
+       },
+       "show": "<h1>Top 3 Foods</h1>\n<ol>\n  <li>Pizza</li>\n  <li>Pasta</li>\n  <li>Strawberries</li>\n</ol>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "quotes",
+     "title": "Quotes",
+     "short": "Show speech and quotes nicely",
+     "chip": "<blockquote>",
+     "tier": "Starter",
+     "intro": "Use <b>&lt;q&gt;</b> for a short quote inside a line. Use <b>&lt;blockquote&gt;</b> for a longer quote on its own.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a book review.",
+       "code": "<h1>Book Review</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> sentence with a short <b>&lt;q&gt;</b> quote inside.",
+       "code": "<p>My favourite line is <q>Adventure starts at dawn</q> on page one.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<q[^>]*>[\\s\\S]+</q>[\\s\\S]*</p>"
+       },
+       "hint": "Put <b>&lt;q&gt;</b> and <b>&lt;/q&gt;</b> around the quoted words."
+      },
+      {
+       "t": "Add a <b>&lt;blockquote&gt;</b> with a <b>&lt;p&gt;</b> quote inside.",
+       "code": "<blockquote>\n  <p>Every great journey begins with a single step into the forest.</p>\n</blockquote>",
+       "check": {
+        "html": "<blockquote[^>]*>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</blockquote>"
+       },
+       "show": "<h1>Book Review</h1>\n<p>My favourite line is <q>Adventure starts at dawn</q> on page one.</p>\n<blockquote>\n  <p>Every great journey begins with a single step into the forest.</p>\n</blockquote>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "symbols-emoji",
+     "title": "Symbols and emoji",
+     "short": "Add special signs and fun emoji",
+     "chip": "&copy;",
+     "tier": "Starter",
+     "intro": "Special codes starting with <b>&amp;</b> draw symbols like <b>&amp;copy;</b> and <b>&amp;starf;</b>. You can also paste emoji straight into HTML.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading with a rocket emoji.",
+       "code": "<h1>Space Club 🚀</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> rating line using <b>&amp;starf;</b> three times.",
+       "code": "<p>Fun rating: &starf; &starf; &starf;</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*&starf;[\\s\\S]*</p>"
+       },
+       "hint": "Remember <b>&amp;</b> at the start and <b>;</b> at the end of <b>&amp;starf;</b>."
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> line at the bottom with <b>&amp;copy;</b>.",
+       "code": "<p>&copy; 2026 Space Club</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*&copy;[\\s\\S]*</p>"
+       },
+       "show": "<h1>Space Club 🚀</h1>\n<p>Fun rating: &starf; &starf; &starf;</p>\n<p>&copy; 2026 Space Club</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "nested-lists",
+     "title": "Lists inside lists",
+     "short": "Put a smaller list inside another list",
+     "chip": "<ul>",
+     "tier": "Starter",
+     "intro": "You can put a <b>&lt;ul&gt;</b> list inside a <b>&lt;li&gt;</b> item to make sub-points.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a party list.",
+       "code": "<h1>Party Food</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Create a <b>&lt;ul&gt;</b> list with two <b>&lt;li&gt;</b> items.",
+       "code": "<ul>\n  <li>Drinks</li>\n  <li>Snacks</li>\n</ul>",
+       "check": {
+        "html": "<ul[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){2}[\\s\\S]*</ul>"
+       }
+      },
+      {
+       "t": "Add a smaller <b>&lt;ul&gt;</b> list inside the first <b>&lt;li&gt;</b>.",
+       "code": "  <li>Drinks\n    <ul>\n      <li>Apple juice</li>\n      <li>Water</li>\n    </ul>\n  </li>",
+       "check": {
+        "html": "<ul[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*<ul[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){2}[\\s\\S]*</ul>[\\s\\S]*</li>[\\s\\S]*</ul>"
+       },
+       "hint": "Put the inner <b>&lt;ul&gt;</b> before the closing <b>&lt;/li&gt;</b> tag.",
+       "show": "<h1>Party Food</h1>\n<ul>\n  <li>Drinks\n    <ul>\n      <li>Apple juice</li>\n      <li>Water</li>\n    </ul>\n  </li>\n  <li>Snacks</li>\n</ul>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "buttons",
+     "title": "Buttons",
+     "short": "Add clickable buttons to your page",
+     "chip": "<button>",
+     "tier": "Starter",
+     "intro": "The <b>&lt;button&gt;</b> tag makes a clickable button. Put the button label between the opening and closing tags.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a game menu.",
+       "code": "<h1>Forest Quest</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;button&gt;</b> to start the game.",
+       "code": "<button>Start Game</button>",
+       "check": {
+        "html": "<button[^>]*>[\\s\\S]+</button>"
+       }
+      },
+      {
+       "t": "Add two more <b>&lt;button&gt;</b> tags for scores and help.",
+       "code": "<button>High Scores</button>\n<button>Help</button>",
+       "check": {
+        "html": "(<button[^>]*>[\\s\\S]+</button>[\\s\\S]*){3}"
+       },
+       "hint": "Each button needs its own <b>&lt;button&gt;</b> and <b>&lt;/button&gt;</b> tags.",
+       "show": "<h1>Forest Quest</h1>\n<button>Start Game</button>\n<button>High Scores</button>\n<button>Help</button>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "picture-sizes",
+     "title": "Picture sizes",
+     "short": "Change image width and write alt text",
+     "chip": "width",
+     "tier": "Starter",
+     "intro": "Use the <b>width</b> attribute on <b>&lt;img&gt;</b> to resize a picture. Always include <b>alt</b> text to describe what is in the picture.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a sticker gallery.",
+       "code": "<h1>My Stickers</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;img&gt;</b> with <b>alt</b> text and <b>width=\"80\"</b>.",
+       "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%233b82f6'/%3E%3Ccircle cx='60' cy='60' r='36' fill='%23facc15'/%3E%3C/svg%3E\" alt=\"Yellow circle on blue square\" width=\"80\">",
+       "check": {
+        "html": "<img[^>]*alt=[\"'][^\"']+[\"'][^>]*width=[\"']80[\"'][^>]*>|<img[^>]*width=[\"']80[\"'][^>]*alt=[\"'][^\"']+[\"'][^>]*>"
+       },
+       "hint": "Include both <b>alt=\"...\"</b> and <b>width=\"80\"</b> inside <b>&lt;img&gt;</b>."
+      },
+      {
+       "t": "Add a second bigger <b>&lt;img&gt;</b> with <b>width=\"160\"</b>.",
+       "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%233b82f6'/%3E%3Ccircle cx='60' cy='60' r='36' fill='%23facc15'/%3E%3C/svg%3E\" alt=\"Large yellow circle on blue square\" width=\"160\">",
+       "check": {
+        "html": "<img[^>]*width=[\"']160[\"'][^>]*alt=[\"'][^\"']+[\"'][^>]*>|<img[^>]*alt=[\"'][^\"']+[\"'][^>]*width=[\"']160[\"'][^>]*>"
+       },
+       "show": "<h1>My Stickers</h1>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%233b82f6'/%3E%3Ccircle cx='60' cy='60' r='36' fill='%23facc15'/%3E%3C/svg%3E\" alt=\"Yellow circle on blue square\" width=\"80\">\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%233b82f6'/%3E%3Ccircle cx='60' cy='60' r='36' fill='%23facc15'/%3E%3C/svg%3E\" alt=\"Large yellow circle on blue square\" width=\"160\">\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "new-tab-links",
+     "title": "New tab links",
+     "short": "Open links in a brand new tab",
+     "chip": "target",
+     "tier": "Starter",
+     "intro": "Adding <b>target=\"_blank\"</b> to an <b>&lt;a&gt;</b> tag opens the link in a new browser tab.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for useful links.",
+       "code": "<h1>Helpful Links</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a paragraph with a normal <b>&lt;a&gt;</b> link.",
+       "code": "<p><a href=\"https://www.bbc.co.uk/bitesize\">Visit Bitesize</a></p>",
+       "check": {
+        "html": "<a[^>]*href=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+</a>"
+       }
+      },
+      {
+       "t": "Add <b>target=\"_blank\"</b> inside the <b>&lt;a&gt;</b> tag.",
+       "code": "<p><a href=\"https://www.bbc.co.uk/bitesize\" target=\"_blank\">Visit Bitesize</a></p>",
+       "check": {
+        "html": "<a[^>]*target=[\"']_blank[\"'][^>]*>[\\s\\S]+</a>"
+       },
+       "hint": "Remember the underscore in <b>target=\"_blank\"</b>.",
+       "show": "<h1>Helpful Links</h1>\n<p><a href=\"https://www.bbc.co.uk/bitesize\" target=\"_blank\">Visit Bitesize</a></p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "form-labels",
+     "title": "Form labels",
+     "short": "Connect labels to different input boxes",
+     "chip": "<label>",
+     "tier": "Starter",
+     "intro": "Every form box needs a <b>&lt;label&gt;</b> so users know what to type. Match <b>for</b> on the label with <b>id</b> on the input.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a gamer card.",
+       "code": "<h1>Gamer Card</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and text <b>&lt;input&gt;</b> for <b>tag</b>.",
+       "code": "<label for=\"tag\">Gamer name:</label>\n<input type=\"text\" id=\"tag\"><br>",
+       "check": {
+        "html": "<label[^>]*for=[\"']tag[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*id=[\"']tag[\"'][^>]*>"
+       },
+       "hint": "Clicking the label jumps straight into the matching input box."
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and colour picker <b>&lt;input type=\"color\"&gt;</b>.",
+       "code": "<label for=\"team\">Team colour:</label>\n<input type=\"color\" id=\"team\">",
+       "check": {
+        "html": "<label[^>]*for=[\"']team[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*type=[\"']color[\"'][^>]*id=[\"']team[\"'][^>]*>"
+       },
+       "show": "<h1>Gamer Card</h1>\n<label for=\"tag\">Gamer name:</label>\n<input type=\"text\" id=\"tag\"><br>\n<label for=\"team\">Team colour:</label>\n<input type=\"color\" id=\"team\">\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "highlight-text",
+     "title": "Highlight text",
+     "short": "Highlight key words and add small notes",
+     "chip": "<mark>",
+     "tier": "Starter",
+     "intro": "Use <b>&lt;mark&gt;</b> to highlight important words in yellow. Use <b>&lt;small&gt;</b> for quieter side notes.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a library notice.",
+       "code": "<h1>Library Notice</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line and highlight the day with <b>&lt;mark&gt;</b>.",
+       "code": "<p>Return all books by <mark>Friday at 4pm</mark> please.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<mark[^>]*>[\\s\\S]+</mark>[\\s\\S]*</p>"
+       },
+       "hint": "Wrap <b>&lt;mark&gt;</b> and <b>&lt;/mark&gt;</b> around the words to highlight."
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> line with <b>&lt;small&gt;</b> text underneath.",
+       "code": "<p><small>Ask at the front desk if you need extra time.</small></p>",
+       "check": {
+        "html": "<small[^>]*>[\\s\\S]+</small>"
+       },
+       "show": "<h1>Library Notice</h1>\n<p>Return all books by <mark>Friday at 4pm</mark> please.</p>\n<p><small>Ask at the front desk if you need extra time.</small></p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "sub-sup",
+     "title": "Powers and formulas",
+     "short": "Write raised powers and lower numbers",
+     "chip": "<sup>",
+     "tier": "Starter",
+     "intro": "Use <b>&lt;sup&gt;</b> for raised text like 10<sup>2</sup>. Use <b>&lt;sub&gt;</b> for lower text like H<sub>2</sub>O.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for science and maths notes.",
+       "code": "<h1>Quick Notes</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line using <b>&lt;sup&gt;</b> for squared numbers.",
+       "code": "<p>In maths, 5<sup>2</sup> equals 25.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<sup[^>]*>[\\s\\S]+</sup>[\\s\\S]*</p>"
+       },
+       "hint": "Put <b>&lt;sup&gt;</b> and <b>&lt;/sup&gt;</b> around the raised 2."
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line using <b>&lt;sub&gt;</b> for water.",
+       "code": "<p>In science, water is written as H<sub>2</sub>O.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<sub[^>]*>[\\s\\S]+</sub>[\\s\\S]*</p>"
+       },
+       "show": "<h1>Quick Notes</h1>\n<p>In maths, 5<sup>2</sup> equals 25.</p>\n<p>In science, water is written as H<sub>2</sub>O.</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "code-blocks",
+     "title": "Showing code",
+     "short": "Display computer code with exact spacing",
+     "chip": "<code>",
+     "tier": "Starter",
+     "intro": "Use <b>&lt;code&gt;</b> for short code words. Wrap <b>&lt;pre&gt;</b> around <b>&lt;code&gt;</b> to keep spaces and line breaks.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a Python tip.",
+       "code": "<h1>Python Tip</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line with <b>&lt;code&gt;</b> around <b>print()</b>.",
+       "code": "<p>Use <code>print()</code> to show text on screen.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<code[^>]*>[\\s\\S]+</code>[\\s\\S]*</p>"
+       },
+       "hint": "Put <b>&lt;code&gt;</b> and <b>&lt;/code&gt;</b> around the code word."
+      },
+      {
+       "t": "Add a <b>&lt;pre&gt;</b> block with <b>&lt;code&gt;</b> inside for two lines.",
+       "code": "<pre><code>for i in range(3):\n    print(\"Hi!\")</code></pre>",
+       "check": {
+        "html": "<pre[^>]*>[\\s\\S]*<code[^>]*>[\\s\\S]+</code>[\\s\\S]*</pre>"
+       },
+       "show": "<h1>Python Tip</h1>\n<p>Use <code>print()</code> to show text on screen.</p>\n<pre><code>for i in range(3):\n    print(\"Hi!\")</code></pre>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "radio-buttons",
+     "title": "Radio buttons",
+     "short": "Let users pick one option only",
+     "chip": "type=\"radio\"",
+     "tier": "Starter",
+     "intro": "Radio buttons let someone choose just one answer. Give every option the same <b>name</b> so they work as a group.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a pizza poll.",
+       "code": "<h1>Best Pizza Topping</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a radio <b>&lt;input&gt;</b> and <b>&lt;label&gt;</b> for cheese.",
+       "code": "<input type=\"radio\" id=\"cheese\" name=\"topping\" value=\"cheese\">\n<label for=\"cheese\">Extra Cheese</label><br>",
+       "check": {
+        "html": "<input[^>]*type=[\"']radio[\"'][^>]*name=[\"']topping[\"'][^>]*>[\\s\\S]*<label[^>]*>[\\s\\S]+</label>"
+       },
+       "hint": "Use <b>type=\"radio\"</b> and <b>name=\"topping\"</b>."
+      },
+      {
+       "t": "Add a second radio <b>&lt;input&gt;</b> with the same <b>name=\"topping\"</b>.",
+       "code": "<input type=\"radio\" id=\"pepper\" name=\"topping\" value=\"pepper\">\n<label for=\"pepper\">Sweet Peppers</label>",
+       "check": {
+        "html": "(<input[^>]*type=[\"']radio[\"'][^>]*name=[\"']topping[\"'][^>]*>[\\s\\S]*){2}"
+       },
+       "show": "<h1>Best Pizza Topping</h1>\n<input type=\"radio\" id=\"cheese\" name=\"topping\" value=\"cheese\">\n<label for=\"cheese\">Extra Cheese</label><br>\n<input type=\"radio\" id=\"pepper\" name=\"topping\" value=\"pepper\">\n<label for=\"pepper\">Sweet Peppers</label>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "figure-caption",
+     "title": "Picture captions",
+     "short": "Add a neat caption under pictures",
+     "chip": "<figcaption>",
+     "tier": "Starter",
+     "intro": "Wrap a picture inside <b>&lt;figure&gt;</b> and add a <b>&lt;figcaption&gt;</b> underneath to describe what it shows.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a space gallery.",
+       "code": "<h1>Space Gallery</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;figure&gt;</b> box containing the ringed planet <b>&lt;img&gt;</b>.",
+       "code": "<figure>\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110'%3E%3Crect width='180' height='110' rx='10' fill='%230f172a'/%3E%3Ccircle cx='90' cy='55' r='26' fill='%23f59e0b'/%3E%3Cellipse cx='90' cy='55' rx='52' ry='12' fill='none' stroke='%23fde68a' stroke-width='4'/%3E%3C/svg%3E\" alt=\"Ringed planet in space\">\n</figure>",
+       "check": {
+        "html": "<figure[^>]*>[\\s\\S]*<img[^>]*alt=[\"'][^\"']+[\"'][^>]*>[\\s\\S]*</figure>"
+       },
+       "hint": "Always include an <b>alt</b> description on your image."
+      },
+      {
+       "t": "Add a <b>&lt;figcaption&gt;</b> inside <b>&lt;figure&gt;</b> describing Saturn.",
+       "code": "  <figcaption>Saturn is famous for its icy rings.</figcaption>",
+       "check": {
+        "html": "<figure[^>]*>[\\s\\S]*<img[^>]*>[\\s\\S]*<figcaption[^>]*>[\\s\\S]+</figcaption>[\\s\\S]*</figure>"
+       },
+       "show": "<h1>Space Gallery</h1>\n<figure>\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110'%3E%3Crect width='180' height='110' rx='10' fill='%230f172a'/%3E%3Ccircle cx='90' cy='55' r='26' fill='%23f59e0b'/%3E%3Cellipse cx='90' cy='55' rx='52' ry='12' fill='none' stroke='%23fde68a' stroke-width='4'/%3E%3C/svg%3E\" alt=\"Ringed planet in space\">\n  <figcaption>Saturn is famous for its icy rings.</figcaption>\n</figure>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "keyboard-keys",
+     "title": "Keyboard keys",
+     "short": "Show keyboard shortcuts with key tags",
+     "chip": "<kbd>",
+     "tier": "Starter",
+     "intro": "Wrap key names inside <b>&lt;kbd&gt;</b> so browsers show them in a tidy keyboard style for controls and shortcuts.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for game controls.",
+       "code": "<h1>Game Controls</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line showing <b>&lt;kbd&gt;Space&lt;/kbd&gt;</b> to jump.",
+       "code": "<p>Press <kbd>Space</kbd> to jump over rocks.</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<kbd[^>]*>[\\s\\S]+</kbd>[\\s\\S]*</p>"
+       },
+       "hint": "Put <b>&lt;kbd&gt;</b> and <b>&lt;/kbd&gt;</b> around the key name."
+      },
+      {
+       "t": "Add a second <b>&lt;p&gt;</b> line with two <b>&lt;kbd&gt;</b> keys for saving.",
+       "code": "<p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save your game.</p>",
+       "check": {
+        "html": "(<kbd[^>]*>[\\s\\S]+?</kbd>[\\s\\S]*){3}"
+       },
+       "show": "<h1>Game Controls</h1>\n<p>Press <kbd>Space</kbd> to jump over rocks.</p>\n<p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save your game.</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "meter-gauges",
+     "title": "Score gauges",
+     "short": "Show battery and health level bars",
+     "chip": "<meter>",
+     "tier": "Starter",
+     "intro": "<b>&lt;meter&gt;</b> draws a coloured gauge bar for things like battery, health or scores. Set <b>value</b>, <b>min</b> and <b>max</b>.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a robot status board.",
+       "code": "<h1>Robot Status</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> line with a <b>&lt;meter&gt;</b> showing battery at 85.",
+       "code": "<p>Battery: <meter value=\"85\" min=\"0\" max=\"100\">85%</meter></p>",
+       "check": {
+        "html": "<meter[^>]*value=[\"']85[\"'][^>]*max=[\"']100[\"'][^>]*>[\\s\\S]*</meter>"
+       },
+       "hint": "Set <b>value=\"85\"</b>, <b>min=\"0\"</b> and <b>max=\"100\"</b> inside <b>&lt;meter&gt;</b>."
+      },
+      {
+       "t": "Add a second <b>&lt;meter&gt;</b> with <b>low=\"30\"</b> and <b>value=\"20\"</b>.",
+       "code": "<p>Shield: <meter value=\"20\" min=\"0\" max=\"100\" low=\"30\" high=\"70\" optimum=\"90\">20%</meter></p>",
+       "check": {
+        "html": "(<meter[^>]*>[\\s\\S]*?</meter>[\\s\\S]*){2}"
+       },
+       "show": "<h1>Robot Status</h1>\n<p>Battery: <meter value=\"85\" min=\"0\" max=\"100\">85%</meter></p>\n<p>Shield: <meter value=\"20\" min=\"0\" max=\"100\" low=\"30\" high=\"70\" optimum=\"90\">20%</meter></p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "deleted-text",
+     "title": "Crossed-out text",
+     "short": "Show crossed-out words and new edits",
+     "chip": "<del>",
+     "tier": "Starter",
+     "intro": "Use <b>&lt;del&gt;</b> to cross out old text and <b>&lt;ins&gt;</b> to underline new text. Great for sale prices and edits.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a skate shop sale.",
+       "code": "<h1>Weekend Sale</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line crossing out the old price with <b>&lt;del&gt;</b>.",
+       "code": "<p>Skateboard: <del>£45</del> £30</p>",
+       "check": {
+        "html": "<p[^>]*>[\\s\\S]*<del[^>]*>[\\s\\S]+</del>[\\s\\S]*</p>"
+       },
+       "hint": "Wrap <b>&lt;del&gt;</b> and <b>&lt;/del&gt;</b> around the old price."
+      },
+      {
+       "t": "Add a second <b>&lt;p&gt;</b> line using both <b>&lt;del&gt;</b> and <b>&lt;ins&gt;</b>.",
+       "code": "<p>Helmet: <del>£22</del> <ins>£15</ins></p>",
+       "check": {
+        "html": "<del[^>]*>[\\s\\S]+</del>[\\s\\S]*<ins[^>]*>[\\s\\S]+</ins>"
+       },
+       "show": "<h1>Weekend Sale</h1>\n<p>Skateboard: <del>£45</del> £30</p>\n<p>Helmet: <del>£22</del> <ins>£15</ins></p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "time-tags",
+     "title": "Dates and times",
+     "short": "Mark event dates for smart browsers",
+     "chip": "<time>",
+     "tier": "Starter",
+     "intro": "Wrap dates and times in <b>&lt;time&gt;</b> with a <b>datetime</b> attribute so calendars and search engines can read them clearly.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a concert poster.",
+       "code": "<h1>Summer Concert</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Write a <b>&lt;p&gt;</b> line with <b>&lt;time datetime=\"2026-07-18\"&gt;</b>.",
+       "code": "<p>Date: <time datetime=\"2026-07-18\">18 July 2026</time></p>",
+       "check": {
+        "html": "<time[^>]*datetime=[\"']2026-07-18[\"'][^>]*>[\\s\\S]+</time>"
+       },
+       "hint": "Put the year, month and day in <b>datetime=\"YYYY-MM-DD\"</b>."
+      },
+      {
+       "t": "Add a second <b>&lt;p&gt;</b> line with <b>&lt;time datetime=\"18:30\"&gt;</b>.",
+       "code": "<p>Doors open at <time datetime=\"18:30\">6:30pm</time>.</p>",
+       "check": {
+        "html": "(<time[^>]*datetime=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+?</time>[\\s\\S]*){2}"
+       },
+       "show": "<h1>Summer Concert</h1>\n<p>Date: <time datetime=\"2026-07-18\">18 July 2026</time></p>\n<p>Doors open at <time datetime=\"18:30\">6:30pm</time>.</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
      "slug": "bold-italic",
      "title": "Bold and italic",
      "short": "Make words stand out",
@@ -1203,6 +1894,705 @@
      ]
     },
     {
+     "slug": "click-to-open",
+     "title": "Click to open",
+     "short": "Make boxes that open and close",
+     "chip": "<details>",
+     "tier": "Core",
+     "intro": "<b>&lt;details&gt;</b> makes a hidden box that opens when clicked. Put the clickable title inside <b>&lt;summary&gt;</b>.",
+     "steps": [
+      {
+       "t": "Add a heading for a joke page.",
+       "code": "<h1>Joke of the Day</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add <b>&lt;details&gt;</b> with a <b>&lt;summary&gt;</b> question inside.",
+       "code": "<details>\n  <summary>Why did the computer go to the doctor?</summary>\n</details>",
+       "check": {
+        "html": "<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*</details>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> answer inside <b>&lt;details&gt;</b>, then click to test it.",
+       "code": "  <p>Because it had a virus!</p>",
+       "check": {
+        "html": "<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</details>"
+       },
+       "hint": "Put the <b>&lt;p&gt;</b> tag after <b>&lt;/summary&gt;</b> and before <b>&lt;/details&gt;</b>.",
+       "show": "<h1>Joke of the Day</h1>\n<details>\n  <summary>Why did the computer go to the doctor?</summary>\n  <p>Because it had a virus!</p>\n</details>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "tick-boxes",
+     "title": "Tick boxes",
+     "short": "Add tick boxes and radio choices",
+     "chip": "checkbox",
+     "tier": "Core",
+     "intro": "Use <b>&lt;input type=\"checkbox\"&gt;</b> for tick boxes and <b>&lt;input type=\"radio\"&gt;</b> to pick one choice. Always add a <b>&lt;label&gt;</b> for each box.",
+     "steps": [
+      {
+       "t": "Add a heading for a pizza order.",
+       "code": "<h1>Build Your Pizza</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a checkbox and a <b>&lt;label&gt;</b> for cheese.",
+       "code": "<input type=\"checkbox\" id=\"cheese\">\n<label for=\"cheese\">Extra cheese</label><br>",
+       "check": {
+        "html": "<input[^>]*type=[\"']checkbox[\"'][^>]*>[\\s\\S]*<label[^>]*for=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+</label>"
+       },
+       "hint": "Match the <b>for</b> name in <b>&lt;label&gt;</b> with the <b>id</b> in <b>&lt;input&gt;</b>."
+      },
+      {
+       "t": "Add a second checkbox and <b>&lt;label&gt;</b> for another topping.",
+       "code": "<input type=\"checkbox\" id=\"corn\">\n<label for=\"corn\">Sweetcorn</label><br>",
+       "check": {
+        "html": "(<input[^>]*type=[\"']checkbox[\"'][^>]*>[\\s\\S]*<label[^>]*>[\\s\\S]+</label>[\\s\\S]*){2}"
+       }
+      },
+      {
+       "t": "Add two radio buttons with the same <b>name</b> and labels.",
+       "code": "<p>Pick a size:</p>\n<input type=\"radio\" id=\"small\" name=\"size\">\n<label for=\"small\">Small</label>\n<input type=\"radio\" id=\"large\" name=\"size\">\n<label for=\"large\">Large</label>",
+       "check": {
+        "html": "(<input[^>]*type=[\"']radio[\"'][^>]*name=[\"'][^\"']+[\"'][^>]*>[\\s\\S]*<label[^>]*>[\\s\\S]+</label>[\\s\\S]*){2}"
+       },
+       "hint": "Giving both radio buttons the same <b>name</b> means only one can be picked.",
+       "show": "<h1>Build Your Pizza</h1>\n<input type=\"checkbox\" id=\"cheese\">\n<label for=\"cheese\">Extra cheese</label><br>\n<input type=\"checkbox\" id=\"corn\">\n<label for=\"corn\">Sweetcorn</label><br>\n<p>Pick a size:</p>\n<input type=\"radio\" id=\"small\" name=\"size\">\n<label for=\"small\">Small</label>\n<input type=\"radio\" id=\"large\" name=\"size\">\n<label for=\"large\">Large</label>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "dropdown-list",
+     "title": "Drop-down list",
+     "short": "Make a menu of choices to pick",
+     "chip": "<select>",
+     "tier": "Core",
+     "intro": "<b>&lt;select&gt;</b> makes a drop-down menu. Put each choice inside an <b>&lt;option&gt;</b> tag and add a <b>&lt;label&gt;</b>.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a <b>&lt;label&gt;</b> for <b>pet</b>.",
+       "code": "<h1>Pick a Pet</h1>\n<label for=\"pet\">Favourite animal:</label>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<label[^>]*for=[\"']pet[\"'][^>]*>[\\s\\S]+</label>"
+       }
+      },
+      {
+       "t": "Add <b>&lt;select id=\"pet\"&gt;</b> with one <b>&lt;option&gt;</b> inside.",
+       "code": "<select id=\"pet\">\n  <option>Hamster</option>\n</select>",
+       "check": {
+        "html": "<select[^>]*id=[\"']pet[\"'][^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]+</option>[\\s\\S]*</select>"
+       },
+       "hint": "Give <b>&lt;select&gt;</b> the matching <b>id=\"pet\"</b>."
+      },
+      {
+       "t": "Add a second <b>&lt;option&gt;</b> inside <b>&lt;select&gt;</b>.",
+       "code": "  <option>Rabbit</option>",
+       "check": {
+        "html": "<select[^>]*>([\\s\\S]*<option[^>]*>[\\s\\S]+</option>){2}[\\s\\S]*</select>"
+       }
+      },
+      {
+       "t": "Add a third <b>&lt;option&gt;</b> and click the menu to test it.",
+       "code": "  <option>Goldfish</option>",
+       "check": {
+        "html": "<select[^>]*>([\\s\\S]*<option[^>]*>[\\s\\S]+</option>){3}[\\s\\S]*</select>"
+       },
+       "show": "<h1>Pick a Pet</h1>\n<label for=\"pet\">Favourite animal:</label>\n<select id=\"pet\">\n  <option>Hamster</option>\n  <option>Rabbit</option>\n  <option>Goldfish</option>\n</select>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "progress-bars",
+     "title": "Progress bars",
+     "short": "Show scores and loading bars",
+     "chip": "<progress>",
+     "tier": "Core",
+     "intro": "<b>&lt;progress&gt;</b> draws a bar that fills up. Set <b>value</b> for the score and <b>max</b> for the top score.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a game profile.",
+       "code": "<h1>Player Stats</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and a <b>&lt;progress&gt;</b> bar at 70 out of 100.",
+       "code": "<label for=\"xp\">Level progress:</label>\n<progress id=\"xp\" value=\"70\" max=\"100\">70%</progress>",
+       "check": {
+        "html": "<label[^>]*for=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<progress[^>]*value=[\"']\\d+[\"'][^>]*max=[\"']\\d+[\"'][^>]*>[\\s\\S]*</progress>"
+       },
+       "hint": "Set both <b>value=\"70\"</b> and <b>max=\"100\"</b> inside <b>&lt;progress&gt;</b>."
+      },
+      {
+       "t": "Add <b>&lt;br&gt;</b>, another <b>&lt;label&gt;</b> and a second <b>&lt;progress&gt;</b> bar.",
+       "code": "<br>\n<label for=\"hp\">Health:</label>\n<progress id=\"hp\" value=\"90\" max=\"100\">90%</progress>",
+       "check": {
+        "html": "(<progress[^>]*value=[\"']\\d+[\"'][^>]*max=[\"']\\d+[\"'][^>]*>[\\s\\S]*</progress>[\\s\\S]*){2}"
+       },
+       "show": "<h1>Player Stats</h1>\n<label for=\"xp\">Level progress:</label>\n<progress id=\"xp\" value=\"70\" max=\"100\">70%</progress>\n<br>\n<label for=\"hp\">Health:</label>\n<progress id=\"hp\" value=\"90\" max=\"100\">90%</progress>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "big-text-box",
+     "title": "Big text box",
+     "short": "Add a multi-line box for messages",
+     "chip": "<textarea>",
+     "tier": "Core",
+     "intro": "<b>&lt;textarea&gt;</b> makes a big box for typing several lines. Always pair it with a <b>&lt;label&gt;</b>.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a <b>&lt;label&gt;</b> for <b>note</b>.",
+       "code": "<h1>Send a Message</h1>\n<label for=\"note\">Your message:</label><br>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<label[^>]*for=[\"']note[\"'][^>]*>[\\s\\S]+</label>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;textarea&gt;</b> with <b>id=\"note\"</b> and 4 rows.",
+       "code": "<textarea id=\"note\" rows=\"4\" cols=\"30\"></textarea>",
+       "check": {
+        "html": "<textarea[^>]*id=[\"']note[\"'][^>]*>[\\s\\S]*</textarea>"
+       },
+       "hint": "<b>&lt;textarea&gt;</b> needs a closing <b>&lt;/textarea&gt;</b> tag."
+      },
+      {
+       "t": "Add a <b>&lt;br&gt;</b> and a <b>&lt;button&gt;</b> under the box.",
+       "code": "<br>\n<button>Send</button>",
+       "check": {
+        "html": "<textarea[^>]*>[\\s\\S]*</textarea>[\\s\\S]*<button[^>]*>[\\s\\S]+</button>"
+       },
+       "show": "<h1>Send a Message</h1>\n<label for=\"note\">Your message:</label><br>\n<textarea id=\"note\" rows=\"4\" cols=\"30\"></textarea>\n<br>\n<button>Send</button>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "table-headers",
+     "title": "Table headers",
+     "short": "Add bold column titles and merged cells",
+     "chip": "<th>",
+     "tier": "Core",
+     "intro": "Use <b>&lt;th&gt;</b> for bold table headings. Use <b>colspan</b> to stretch one cell across two columns.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a <b>&lt;table&gt;</b> with two <b>&lt;th&gt;</b> headings.",
+       "code": "<h1>Club Timetable</h1>\n<table border=\"1\">\n  <tr>\n    <th>Day</th>\n    <th>Club</th>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<tr[^>]*>[\\s\\S]*<th[^>]*>[\\s\\S]+</th>[\\s\\S]*<th[^>]*>[\\s\\S]+</th>[\\s\\S]*</tr>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;tr&gt;</b> row with two <b>&lt;td&gt;</b> cells.",
+       "code": "  <tr>\n    <td>Monday</td>\n    <td>Chess</td>\n  </tr>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<tr[^>]*>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*</tr>[\\s\\S]*</table>"
+       },
+       "hint": "Put new <b>&lt;tr&gt;</b> rows inside <b>&lt;table&gt;</b> and <b>&lt;/table&gt;</b>."
+      },
+      {
+       "t": "Add a bottom row with <b>colspan=\"2\"</b> across both columns.",
+       "code": "  <tr>\n    <td colspan=\"2\">All clubs start at 3:30pm</td>\n  </tr>",
+       "check": {
+        "html": "<td[^>]*colspan=[\"']2[\"'][^>]*>[\\s\\S]+</td>"
+       },
+       "show": "<h1>Club Timetable</h1>\n<table border=\"1\">\n  <tr>\n    <th>Day</th>\n    <th>Club</th>\n  </tr>\n  <tr>\n    <td>Monday</td>\n    <td>Chess</td>\n  </tr>\n  <tr>\n    <td colspan=\"2\">All clubs start at 3:30pm</td>\n  </tr>\n</table>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "page-jumps",
+     "title": "Page jumps",
+     "short": "Jump to a spot on the page",
+     "chip": "#id",
+     "tier": "Core",
+     "intro": "Give a heading an <b>id</b>, then link to it with <b>href=\"#id\"</b> to jump straight down the page.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a jump link to <b>#rules</b>.",
+       "code": "<h1>Board Game Guide</h1>\n<p><a href=\"#rules\">Jump to Rules</a></p>",
+       "check": {
+        "html": "<a[^>]*href=[\"']#rules[\"'][^>]*>[\\s\\S]+</a>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> for Setup and a short paragraph.",
+       "code": "<h2>Setup</h2>\n<p>Put the board in the middle and deal five cards each.</p>",
+       "check": {
+        "html": "<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2 id=\"rules\"&gt;</b> heading and a paragraph below it.",
+       "code": "<h2 id=\"rules\">Rules</h2>\n<p>Roll the dice and move your counter clockwise.</p>",
+       "check": {
+        "html": "<h2[^>]*id=[\"']rules[\"'][^>]*>[\\s\\S]+</h2>"
+       },
+       "hint": "Do not put a <b>#</b> inside <b>id=\"rules\"</b>, only in <b>href=\"#rules\"</b>.",
+       "show": "<h1>Board Game Guide</h1>\n<p><a href=\"#rules\">Jump to Rules</a></p>\n<h2>Setup</h2>\n<p>Put the board in the middle and deal five cards each.</p>\n<h2 id=\"rules\">Rules</h2>\n<p>Roll the dice and move your counter clockwise.</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "audio-video",
+     "title": "Sound and video",
+     "short": "Add audio and video players to pages",
+     "chip": "<audio>",
+     "tier": "Core",
+     "intro": "Use <b>&lt;audio&gt;</b> and <b>&lt;video&gt;</b> to add media. Always add the <b>controls</b> word so play buttons appear. The players appear here, but stay silent because there is no real sound or video file.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a media page.",
+       "code": "<h1>Music and Clips</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;audio controls&gt;</b> player with a <b>&lt;source&gt;</b> tag.",
+       "code": "<audio controls>\n  <source src=\"tune.mp3\" type=\"audio/mpeg\">\n</audio>",
+       "check": {
+        "html": "<audio[^>]*controls[^>]*>[\\s\\S]*<source[^>]*src=[\"'][^\"']+[\"'][^>]*>[\\s\\S]*</audio>"
+       },
+       "hint": "Without <b>controls</b>, the audio player stays hidden."
+      },
+      {
+       "t": "Add a <b>&lt;br&gt;</b> and a <b>&lt;video controls&gt;</b> player below.",
+       "code": "<br>\n<video controls width=\"260\">\n  <source src=\"clip.mp4\" type=\"video/mp4\">\n</video>",
+       "check": {
+        "html": "<video[^>]*controls[^>]*>[\\s\\S]*<source[^>]*src=[\"'][^\"']+[\"'][^>]*>[\\s\\S]*</video>"
+       },
+       "show": "<h1>Music and Clips</h1>\n<audio controls>\n  <source src=\"tune.mp3\" type=\"audio/mpeg\">\n</audio>\n<br>\n<video controls width=\"260\">\n  <source src=\"clip.mp4\" type=\"video/mp4\">\n</video>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "description-lists",
+     "title": "Word lists",
+     "short": "Build a glossary with terms and meanings",
+     "chip": "<dl>",
+     "tier": "Core",
+     "intro": "A <b>&lt;dl&gt;</b> list pairs words with their meanings. Use <b>&lt;dt&gt;</b> for each word and <b>&lt;dd&gt;</b> for its meaning.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for a computing glossary.",
+       "code": "<h1>Computing Words</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Start a <b>&lt;dl&gt;</b> list with <b>&lt;dt&gt;</b> and <b>&lt;dd&gt;</b> for CPU.",
+       "code": "<dl>\n  <dt>CPU</dt>\n  <dd>The brain of the computer that runs instructions.</dd>\n</dl>",
+       "check": {
+        "html": "<dl[^>]*>[\\s\\S]*<dt[^>]*>[\\s\\S]+</dt>[\\s\\S]*<dd[^>]*>[\\s\\S]+</dd>[\\s\\S]*</dl>"
+       },
+       "hint": "<b>dt</b> stands for term and <b>dd</b> stands for description."
+      },
+      {
+       "t": "Add a second <b>&lt;dt&gt;</b> and <b>&lt;dd&gt;</b> pair for RAM.",
+       "code": "  <dt>RAM</dt>\n  <dd>Fast memory that holds open apps and files.</dd>",
+       "check": {
+        "html": "<dl[^>]*>([\\s\\S]*<dt[^>]*>[\\s\\S]+</dt>[\\s\\S]*<dd[^>]*>[\\s\\S]+</dd>){2}[\\s\\S]*</dl>"
+       },
+       "show": "<h1>Computing Words</h1>\n<dl>\n  <dt>CPU</dt>\n  <dd>The brain of the computer that runs instructions.</dd>\n  <dt>RAM</dt>\n  <dd>Fast memory that holds open apps and files.</dd>\n</dl>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "embed-box",
+     "title": "Embed boxes",
+     "short": "Show another mini page inside a frame",
+     "chip": "<iframe>",
+     "tier": "Core",
+     "intro": "An <b>&lt;iframe&gt;</b> puts a window inside your page to show a map, video or mini page. Always add a <b>title</b>.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a short <b>&lt;p&gt;</b> line.",
+       "code": "<h1>Mini Preview</h1>\n<p>Here is a tiny page inside a frame:</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;iframe&gt;</b> with <b>title</b> and <b>srcdoc</b> content.",
+       "code": "<iframe title=\"Mini weather box\" srcdoc=\"<h2>Sunny</h2><p>22 degrees today!</p>\"></iframe>",
+       "check": {
+        "html": "<iframe[^>]*title=[\"'][^\"']+[\"'][^>]*srcdoc=[\"'][^\"']+[\"'][^>]*>[\\s\\S]*</iframe>"
+       },
+       "hint": "<b>srcdoc</b> lets you put HTML straight inside the frame."
+      },
+      {
+       "t": "Set <b>width=\"260\"</b> and <b>height=\"130\"</b> on the <b>&lt;iframe&gt;</b>.",
+       "code": "<iframe title=\"Mini weather box\" width=\"260\" height=\"130\" srcdoc=\"<h2>Sunny</h2><p>22 degrees today!</p>\"></iframe>",
+       "check": {
+        "html": "<iframe[^>]*width=[\"']260[\"'][^>]*height=[\"']130[\"'][^>]*>[\\s\\S]*</iframe>"
+       },
+       "show": "<h1>Mini Preview</h1>\n<p>Here is a tiny page inside a frame:</p>\n<iframe title=\"Mini weather box\" width=\"260\" height=\"130\" srcdoc=\"<h2>Sunny</h2><p>22 degrees today!</p>\"></iframe>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "form-groups",
+     "title": "Form boxes",
+     "short": "Group form inputs inside a titled box",
+     "chip": "<fieldset>",
+     "tier": "Core",
+     "intro": "<b>&lt;fieldset&gt;</b> draws a neat box around related form inputs. Put a title in the border using <b>&lt;legend&gt;</b>.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a <b>&lt;fieldset&gt;</b> with a <b>&lt;legend&gt;</b>.",
+       "code": "<h1>Club Sign Up</h1>\n<fieldset>\n  <legend>Your Details</legend>\n</fieldset>",
+       "check": {
+        "html": "<fieldset[^>]*>[\\s\\S]*<legend[^>]*>[\\s\\S]+</legend>[\\s\\S]*</fieldset>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and text <b>&lt;input&gt;</b> inside <b>&lt;fieldset&gt;</b>.",
+       "code": "  <label for=\"pupil\">Name:</label>\n  <input type=\"text\" id=\"pupil\"><br><br>",
+       "check": {
+        "html": "<fieldset[^>]*>[\\s\\S]*<label[^>]*for=[\"']pupil[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*id=[\"']pupil[\"'][^>]*>[\\s\\S]*</fieldset>"
+       },
+       "hint": "Put the label and input before the closing <b>&lt;/fieldset&gt;</b> tag."
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and text <b>&lt;input&gt;</b> for <b>form</b> group.",
+       "code": "  <label for=\"tutor\">Tutor group:</label>\n  <input type=\"text\" id=\"tutor\">",
+       "check": {
+        "html": "<fieldset[^>]*>([\\s\\S]*<label[^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*>){2}[\\s\\S]*</fieldset>"
+       },
+       "show": "<h1>Club Sign Up</h1>\n<fieldset>\n  <legend>Your Details</legend>\n  <label for=\"pupil\">Name:</label>\n  <input type=\"text\" id=\"pupil\"><br><br>\n  <label for=\"tutor\">Tutor group:</label>\n  <input type=\"text\" id=\"tutor\">\n</fieldset>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "number-sliders",
+     "title": "Numbers and sliders",
+     "short": "Add number boxes and sliding bars",
+     "chip": "type=\"range\"",
+     "tier": "Core",
+     "intro": "Use <b>type=\"number\"</b> for typing numbers and <b>type=\"range\"</b> for a slider. Set <b>min</b> and <b>max</b> limits.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for game settings.",
+       "code": "<h1>Game Settings</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and <b>&lt;input type=\"number\"&gt;</b> from 1 to 5.",
+       "code": "<label for=\"lives\">Starting lives:</label>\n<input type=\"number\" id=\"lives\" min=\"1\" max=\"5\" value=\"3\"><br><br>",
+       "check": {
+        "html": "<label[^>]*for=[\"']lives[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*type=[\"']number[\"'][^>]*id=[\"']lives[\"'][^>]*>"
+       },
+       "hint": "Use <b>min=\"1\"</b> and <b>max=\"5\"</b> to limit the number box."
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b> and <b>&lt;input type=\"range\"&gt;</b> sound slider.",
+       "code": "<label for=\"vol\">Sound level:</label>\n<input type=\"range\" id=\"vol\" min=\"0\" max=\"100\">",
+       "check": {
+        "html": "<label[^>]*for=[\"']vol[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*type=[\"']range[\"'][^>]*id=[\"']vol[\"'][^>]*>"
+       },
+       "show": "<h1>Game Settings</h1>\n<label for=\"lives\">Starting lives:</label>\n<input type=\"number\" id=\"lives\" min=\"1\" max=\"5\" value=\"3\"><br><br>\n<label for=\"vol\">Sound level:</label>\n<input type=\"range\" id=\"vol\" min=\"0\" max=\"100\">\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "page-layout",
+     "title": "Page layout tags",
+     "short": "Organise pages with header, main and footer",
+     "chip": "<header>",
+     "tier": "Core",
+     "intro": "Use <b>&lt;header&gt;</b> for the top banner, <b>&lt;main&gt;</b> for the core content, and <b>&lt;footer&gt;</b> for the bottom bar.",
+     "steps": [
+      {
+       "t": "Add a <b>&lt;header&gt;</b> containing an <b>&lt;h1&gt;</b> site title.",
+       "code": "<header>\n  <h1>Eco Club</h1>\n</header>",
+       "check": {
+        "html": "<header[^>]*>[\\s\\S]*<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*</header>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;main&gt;</b> section with an <b>&lt;h2&gt;</b> and a <b>&lt;p&gt;</b>.",
+       "code": "<main>\n  <h2>This Week</h2>\n  <p>We are planting wildflowers near the bike shed.</p>\n</main>",
+       "check": {
+        "html": "<main[^>]*>[\\s\\S]*<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</main>"
+       },
+       "hint": "Every page should have just one <b>&lt;main&gt;</b> tag."
+      },
+      {
+       "t": "Add a <b>&lt;footer&gt;</b> with a short closing <b>&lt;p&gt;</b> line.",
+       "code": "<footer>\n  <p>Meetings every Thursday at lunch in Room 12.</p>\n</footer>",
+       "check": {
+        "html": "<footer[^>]*>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</footer>"
+       },
+       "show": "<header>\n  <h1>Eco Club</h1>\n</header>\n<main>\n  <h2>This Week</h2>\n  <p>We are planting wildflowers near the bike shed.</p>\n</main>\n<footer>\n  <p>Meetings every Thursday at lunch in Room 12.</p>\n</footer>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "form-helpers",
+     "title": "Form hints",
+     "short": "Add placeholder text and required checks",
+     "chip": "placeholder",
+     "tier": "Core",
+     "intro": "<b>placeholder</b> shows a faint example inside an empty box. <b>required</b> stops a form from sending if a box is blank.",
+     "steps": [
+      {
+       "t": "Start a <b>&lt;form&gt;</b> with an <b>&lt;h1&gt;</b> heading.",
+       "code": "<h1>Book a Trip</h1>\n<form>\n</form>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<form[^>]*>[\\s\\S]*</form>"
+       }
+      },
+      {
+       "t": "Add a required text <b>&lt;input&gt;</b> with a <b>placeholder</b> inside <b>&lt;form&gt;</b>.",
+       "code": "  <label for=\"who\">Full name:</label>\n  <input type=\"text\" id=\"who\" placeholder=\"e.g. Sam Patel\" required><br><br>",
+       "check": {
+        "html": "<form[^>]*>[\\s\\S]*<input[^>]*placeholder=[\"'][^\"']+[\"'][^>]*required[^>]*>[\\s\\S]*</form>"
+       },
+       "hint": "Add both <b>placeholder=\"...\"</b> and <b>required</b> inside the input tag."
+      },
+      {
+       "t": "Add a date picker <b>&lt;input type=\"date\"&gt;</b> and a submit <b>&lt;button&gt;</b>.",
+       "code": "  <label for=\"day\">Trip date:</label>\n  <input type=\"date\" id=\"day\" required><br><br>\n  <button type=\"submit\">Book Seat</button>",
+       "check": {
+        "html": "<form[^>]*>[\\s\\S]*<input[^>]*type=[\"']date[\"'][^>]*>[\\s\\S]*<button[^>]*>[\\s\\S]+</button>[\\s\\S]*</form>"
+       },
+       "show": "<h1>Book a Trip</h1>\n<form>\n  <label for=\"who\">Full name:</label>\n  <input type=\"text\" id=\"who\" placeholder=\"e.g. Sam Patel\" required><br><br>\n  <label for=\"day\">Trip date:</label>\n  <input type=\"date\" id=\"day\" required><br><br>\n  <button type=\"submit\">Book Seat</button>\n</form>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "merged-cells",
+     "title": "Merged cells",
+     "short": "Stretch a table cell across columns",
+     "chip": "colspan",
+     "tier": "Core",
+     "intro": "Add <b>colspan=\"2\"</b> to a <b>&lt;td&gt;</b> or <b>&lt;th&gt;</b> tag so one cell stretches across two table columns.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> and a <b>&lt;table border=\"1\"&gt;</b> with header row.",
+       "code": "<h1>Friday Timetable</h1>\n<table border=\"1\">\n  <tr>\n    <th>Period</th>\n    <th>Lesson</th>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<th[^>]*>[\\s\\S]+</th>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a normal row for Period 1 Computing.",
+       "code": "  <tr>\n    <td>Period 1</td>\n    <td>Computing</td>\n  </tr>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a row with a single <b>&lt;td colspan=\"2\"&gt;</b> for Lunch Break.",
+       "code": "  <tr>\n    <td colspan=\"2\">Lunch Break (12:30pm)</td>\n  </tr>",
+       "check": {
+        "html": "<td[^>]*colspan=[\"']2[\"'][^>]*>[\\s\\S]+</td>"
+       },
+       "hint": "Put <b>colspan=\"2\"</b> inside the opening <b>&lt;td&gt;</b> tag.",
+       "show": "<h1>Friday Timetable</h1>\n<table border=\"1\">\n  <tr>\n    <th>Period</th>\n    <th>Lesson</th>\n  </tr>\n  <tr>\n    <td>Period 1</td>\n    <td>Computing</td>\n  </tr>\n  <tr>\n    <td colspan=\"2\">Lunch Break (12:30pm)</td>\n  </tr>\n</table>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "abbreviations",
+     "title": "Hover tips",
+     "short": "Reveal full meanings on mouse hover",
+     "chip": "<abbr>",
+     "tier": "Core",
+     "intro": "Wrap short initials in <b>&lt;abbr&gt;</b> with a <b>title</b> attribute. Hovering over the word pops up the full meaning.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading for web acronyms.",
+       "code": "<h1>Web Acronyms</h1>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> line with <b>&lt;abbr title=\"...\"&gt;HTML&lt;/abbr&gt;</b>.",
+       "code": "<p>Web pages are built with <abbr title=\"HyperText Markup Language\">HTML</abbr>.</p>",
+       "check": {
+        "html": "<abbr[^>]*title=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+</abbr>"
+       },
+       "hint": "Hold your mouse over <b>HTML</b> in the preview to see the pop-up."
+      },
+      {
+       "t": "Add a second <b>&lt;p&gt;</b> line using <b>&lt;abbr&gt;</b> for <b>URL</b>.",
+       "code": "<p>Every website has a <abbr title=\"Uniform Resource Locator\">URL</abbr> address.</p>",
+       "check": {
+        "html": "(<abbr[^>]*title=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+?</abbr>[\\s\\S]*){2}"
+       },
+       "show": "<h1>Web Acronyms</h1>\n<p>Web pages are built with <abbr title=\"HyperText Markup Language\">HTML</abbr>.</p>\n<p>Every website has a <abbr title=\"Uniform Resource Locator\">URL</abbr> address.</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "datalist-search",
+     "title": "Search suggestions",
+     "short": "Show helpful suggestions as users type",
+     "chip": "<datalist>",
+     "tier": "Core",
+     "intro": "A <b>&lt;datalist&gt;</b> gives a text input automatic suggestions as you type. Connect <b>list</b> on the input to <b>id</b> on the datalist.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b>, a <b>&lt;label&gt;</b> and an <b>&lt;input list=\"pets\"&gt;</b>.",
+       "code": "<h1>Pick a Pet</h1>\n<label for=\"pet\">Favourite animal:</label>\n<input id=\"pet\" list=\"pets\" placeholder=\"Start typing...\">",
+       "check": {
+        "html": "<input[^>]*list=[\"']pets[\"'][^>]*>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;datalist id=\"pets\"&gt;</b> with two <b>&lt;option&gt;</b> choices.",
+       "code": "<datalist id=\"pets\">\n  <option value=\"Cat\">\n  <option value=\"Dog\">\n</datalist>",
+       "check": {
+        "html": "<datalist[^>]*id=[\"']pets[\"'][^>]*>([\\s\\S]*<option[^>]*value=[\"'][^\"']+[\"'][^>]*>){2}[\\s\\S]*</datalist>"
+       },
+       "hint": "Click the text box in the preview to see your suggestions pop up."
+      },
+      {
+       "t": "Add a third <b>&lt;option&gt;</b> for <b>Hamster</b> inside <b>&lt;datalist&gt;</b>.",
+       "code": "  <option value=\"Hamster\">",
+       "check": {
+        "html": "<datalist[^>]*id=[\"']pets[\"'][^>]*>([\\s\\S]*<option[^>]*value=[\"'][^\"']+[\"'][^>]*>){3}[\\s\\S]*</datalist>"
+       },
+       "show": "<h1>Pick a Pet</h1>\n<label for=\"pet\">Favourite animal:</label>\n<input id=\"pet\" list=\"pets\" placeholder=\"Start typing...\">\n<datalist id=\"pets\">\n  <option value=\"Cat\">\n  <option value=\"Dog\">\n  <option value=\"Hamster\">\n</datalist>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "row-spanning",
+     "title": "Tall table cells",
+     "short": "Stretch a table cell down rows",
+     "chip": "rowspan",
+     "tier": "Core",
+     "intro": "Add <b>rowspan=\"2\"</b> to a <b>&lt;td&gt;</b> tag so one cell stretches downwards across two rows in a table.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> and a <b>&lt;table border=\"1\"&gt;</b> with headers.",
+       "code": "<h1>Club Schedule</h1>\n<table border=\"1\">\n  <tr>\n    <th>Day</th>\n    <th>Club</th>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<th[^>]*>[\\s\\S]+</th>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a row where Monday uses <b>rowspan=\"2\"</b> beside Chess.",
+       "code": "  <tr>\n    <td rowspan=\"2\">Monday</td>\n    <td>Chess Club</td>\n  </tr>",
+       "check": {
+        "html": "<td[^>]*rowspan=[\"']2[\"'][^>]*>[\\s\\S]+</td>"
+       },
+       "hint": "The next row only needs one <b>&lt;td&gt;</b> because Monday fills column 1."
+      },
+      {
+       "t": "Add the second Monday row with just <b>Coding Club</b>.",
+       "code": "  <tr>\n    <td>Coding Club</td>\n  </tr>",
+       "check": {
+        "html": "<td[^>]*rowspan=[\"']2[\"'][^>]*>[\\s\\S]+</td>[\\s\\S]*</tr>[\\s\\S]*<tr[^>]*>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*</tr>"
+       },
+       "show": "<h1>Club Schedule</h1>\n<table border=\"1\">\n  <tr>\n    <th>Day</th>\n    <th>Club</th>\n  </tr>\n  <tr>\n    <td rowspan=\"2\">Monday</td>\n    <td>Chess Club</td>\n  </tr>\n  <tr>\n    <td>Coding Club</td>\n  </tr>\n</table>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
      "slug": "sections",
      "title": "Page sections",
      "short": "Header, menu, main part and footer",
@@ -1239,6 +2629,411 @@
        },
        "hint": "These tags don't change the look by themselves. They tell browsers and screen readers what each part is.",
        "show": "<header>\n  <h1>My site</h1>\n</header>\n<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Games</a>\n</nav>\n<main>\n  <p>Welcome to my site.</p>\n</main>\n<footer>\n  <p>Made by me</p>\n</footer>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "quiz-page",
+     "title": "Quiz page",
+     "short": "Build a quiz with hidden answers",
+     "chip": "<details>",
+     "tier": "Challenge",
+     "intro": "Put headings, lists and <b>&lt;details&gt;</b> boxes together to make a working quiz page.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> title and a <b>&lt;p&gt;</b> welcome line.",
+       "code": "<h1>Space Quiz</h1>\n<p>Test what you know about our solar system.</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> question and a <b>&lt;ul&gt;</b> list of three choices.",
+       "code": "<h2>1. Which planet is closest to the Sun?</h2>\n<ul>\n  <li>Mars</li>\n  <li>Mercury</li>\n  <li>Venus</li>\n</ul>",
+       "check": {
+        "html": "<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<ul[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){3}[\\s\\S]*</ul>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;details&gt;</b> box to hide the answer.",
+       "code": "<details>\n  <summary>Show answer</summary>\n  <p>Mercury is closest to the Sun.</p>\n</details>",
+       "check": {
+        "html": "<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</details>"
+       }
+      },
+      {
+       "t": "Add <b>&lt;hr&gt;</b> and a second question with a <b>&lt;details&gt;</b> answer.",
+       "code": "<hr>\n<h2>2. How many moons does Earth have?</h2>\n<details>\n  <summary>Show answer</summary>\n  <p>One moon.</p>\n</details>",
+       "check": {
+        "html": "<hr\\s*/?>[\\s\\S]*<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*</details>"
+       },
+       "hint": "You can copy the <b>&lt;details&gt;</b> pattern from Question 1.",
+       "show": "<h1>Space Quiz</h1>\n<p>Test what you know about our solar system.</p>\n<h2>1. Which planet is closest to the Sun?</h2>\n<ul>\n  <li>Mars</li>\n  <li>Mercury</li>\n  <li>Venus</li>\n</ul>\n<details>\n  <summary>Show answer</summary>\n  <p>Mercury is closest to the Sun.</p>\n</details>\n<hr>\n<h2>2. How many moons does Earth have?</h2>\n<details>\n  <summary>Show answer</summary>\n  <p>One moon.</p>\n</details>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "recipe-page",
+     "title": "Recipe page",
+     "short": "Build a recipe with ingredients and steps",
+     "chip": "<ol>",
+     "tier": "Challenge",
+     "intro": "Combine headings, bullet lists and numbered lists to build a clear recipe page.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> title and a <b>&lt;p&gt;</b> intro for a smoothie.",
+       "code": "<h1>Berry Smoothie</h1>\n<p>A quick and healthy drink in five minutes.</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> for Ingredients and a <b>&lt;ul&gt;</b> with three items.",
+       "code": "<h2>Ingredients</h2>\n<ul>\n  <li>1 banana</li>\n  <li>10 strawberries</li>\n  <li>1 cup of milk</li>\n</ul>",
+       "check": {
+        "html": "<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<ul[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){3}[\\s\\S]*</ul>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> for Method and an <b>&lt;ol&gt;</b> with two steps.",
+       "code": "<h2>Method</h2>\n<ol>\n  <li>Peel the banana and wash the berries.</li>\n  <li>Put everything into a blender.</li>\n</ol>",
+       "check": {
+        "html": "<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<ol[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){2}[\\s\\S]*</ol>"
+       },
+       "hint": "Use <b>&lt;ol&gt;</b> so the recipe steps are numbered 1, 2, 3."
+      },
+      {
+       "t": "Add a third <b>&lt;li&gt;</b> step to finish the method.",
+       "code": "  <li>Blend until smooth and pour into a glass.</li>",
+       "check": {
+        "html": "<ol[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){3}[\\s\\S]*</ol>"
+       },
+       "show": "<h1>Berry Smoothie</h1>\n<p>A quick and healthy drink in five minutes.</p>\n<h2>Ingredients</h2>\n<ul>\n  <li>1 banana</li>\n  <li>10 strawberries</li>\n  <li>1 cup of milk</li>\n</ul>\n<h2>Method</h2>\n<ol>\n  <li>Peel the banana and wash the berries.</li>\n  <li>Put everything into a blender.</li>\n  <li>Blend until smooth and pour into a glass.</li>\n</ol>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "about-me-page",
+     "title": "All about me",
+     "short": "Build a personal profile web page",
+     "chip": "<h2>",
+     "tier": "Challenge",
+     "intro": "Put headings, paragraphs, lists and a <b>&lt;details&gt;</b> box together to make an All About Me page.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a <b>&lt;p&gt;</b> sentence introducing yourself.",
+       "code": "<h1>All About Sam</h1>\n<p>Hi! I am in Year 8 and I love coding and cycling.</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> heading and a <b>&lt;ul&gt;</b> list of three hobbies.",
+       "code": "<h2>My Hobbies</h2>\n<ul>\n  <li>Drawing comics</li>\n  <li>Playing football</li>\n  <li>Baking cakes</li>\n</ul>",
+       "check": {
+        "html": "<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<ul[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]+</li>){3}[\\s\\S]*</ul>"
+       }
+      },
+      {
+       "t": "Add another <b>&lt;h2&gt;</b> heading and a short <b>&lt;q&gt;</b> motto.",
+       "code": "<h2>My Motto</h2>\n<p>Always remember: <q>Practice makes progress!</q></p>",
+       "check": {
+        "html": "(<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*){2}<p[^>]*>[\\s\\S]*<q[^>]*>[\\s\\S]+</q>[\\s\\S]*</p>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;details&gt;</b> box with a fun secret fact.",
+       "code": "<details>\n  <summary>Click for a fun fact</summary>\n  <p>I can solve a puzzle cube in under one minute!</p>\n</details>",
+       "check": {
+        "html": "<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</details>"
+       },
+       "hint": "Put the clickable title inside <b>&lt;summary&gt;</b>.",
+       "show": "<h1>All About Sam</h1>\n<p>Hi! I am in Year 8 and I love coding and cycling.</p>\n<h2>My Hobbies</h2>\n<ul>\n  <li>Drawing comics</li>\n  <li>Playing football</li>\n  <li>Baking cakes</li>\n</ul>\n<h2>My Motto</h2>\n<p>Always remember: <q>Practice makes progress!</q></p>\n<details>\n  <summary>Click for a fun fact</summary>\n  <p>I can solve a puzzle cube in under one minute!</p>\n</details>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "shop-page",
+     "title": "Shop page",
+     "short": "Build a mini shop with buy buttons",
+     "chip": "<div>",
+     "tier": "Challenge",
+     "intro": "Group each item inside a <b>&lt;div&gt;</b> with a heading, price and <b>&lt;button&gt;</b> to build a mini shop.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> title and a <b>&lt;p&gt;</b> tagline for your shop.",
+       "code": "<h1>Pixel Pet Shop</h1>\n<p>Adopt a digital buddy today!</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;div&gt;</b> for item one with <b>&lt;h2&gt;</b>, price and <b>&lt;button&gt;</b>.",
+       "code": "<div>\n  <h2>Cyber Cat</h2>\n  <p>Price: 50 coins</p>\n  <button>Buy Cyber Cat</button>\n</div>",
+       "check": {
+        "html": "<div[^>]*>[\\s\\S]*<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*<button[^>]*>[\\s\\S]+</button>[\\s\\S]*</div>"
+       }
+      },
+      {
+       "t": "Add <b>&lt;hr&gt;</b> and a second <b>&lt;div&gt;</b> item with its own <b>&lt;button&gt;</b>.",
+       "code": "<hr>\n<div>\n  <h2>Robo Pup</h2>\n  <p>Price: 75 coins</p>\n  <button>Buy Robo Pup</button>\n</div>",
+       "check": {
+        "html": "<hr\\s*/?>[\\s\\S]*(<div[^>]*>[\\s\\S]*<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<button[^>]*>[\\s\\S]+</button>[\\s\\S]*</div>)"
+       },
+       "hint": "Put the second item inside its own <b>&lt;div&gt;</b> and <b>&lt;/div&gt;</b>."
+      },
+      {
+       "t": "Add a <b>&lt;footer&gt;</b> at the bottom with a delivery note.",
+       "code": "<footer>\n  <p>Free instant delivery to your game!</p>\n</footer>",
+       "check": {
+        "html": "<footer[^>]*>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</footer>"
+       },
+       "show": "<h1>Pixel Pet Shop</h1>\n<p>Adopt a digital buddy today!</p>\n<div>\n  <h2>Cyber Cat</h2>\n  <p>Price: 50 coins</p>\n  <button>Buy Cyber Cat</button>\n</div>\n<hr>\n<div>\n  <h2>Robo Pup</h2>\n  <p>Price: 75 coins</p>\n  <button>Buy Robo Pup</button>\n</div>\n<footer>\n  <p>Free instant delivery to your game!</p>\n</footer>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "event-poster",
+     "title": "Event poster",
+     "short": "Make a poster with highlights and tables",
+     "chip": "<mark>",
+     "tier": "Challenge",
+     "intro": "Combine headings, <b>&lt;mark&gt;</b> highlights, a table and a sign-up box to make a school event poster.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> heading and a <b>&lt;p&gt;</b> line with <b>&lt;mark&gt;</b>.",
+       "code": "<h1>Sports Day 2026</h1>\n<p>Starts on <mark>Wednesday at 1:00pm</mark> on the main field.</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]*<mark[^>]*>[\\s\\S]+</mark>[\\s\\S]*</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> heading and a <b>&lt;table&gt;</b> with two race rows.",
+       "code": "<h2>Race Times</h2>\n<table border=\"1\">\n  <tr>\n    <th>Time</th>\n    <th>Race</th>\n  </tr>\n  <tr>\n    <td>1:15pm</td>\n    <td>100m Sprint</td>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<th[^>]*>[\\s\\S]+</th>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a second data row to the table for the relay race.",
+       "code": "  <tr>\n    <td>2:00pm</td>\n    <td>Team Relay</td>\n  </tr>",
+       "check": {
+        "html": "<table[^>]*>([\\s\\S]*<tr[^>]*>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>){2}[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;label&gt;</b>, text <b>&lt;input&gt;</b> and <b>&lt;button&gt;</b> to sign up.",
+       "code": "<p>\n  <label for=\"runner\">Your name:</label>\n  <input type=\"text\" id=\"runner\">\n  <button>Enter Race</button>\n</p>",
+       "check": {
+        "html": "<label[^>]*for=[\"']runner[\"'][^>]*>[\\s\\S]+</label>[\\s\\S]*<input[^>]*id=[\"']runner[\"'][^>]*>[\\s\\S]*<button[^>]*>[\\s\\S]+</button>"
+       },
+       "hint": "Connect <b>for=\"runner\"</b> on the label to <b>id=\"runner\"</b> on the input.",
+       "show": "<h1>Sports Day 2026</h1>\n<p>Starts on <mark>Wednesday at 1:00pm</mark> on the main field.</p>\n<h2>Race Times</h2>\n<table border=\"1\">\n  <tr>\n    <th>Time</th>\n    <th>Race</th>\n  </tr>\n  <tr>\n    <td>1:15pm</td>\n    <td>100m Sprint</td>\n  </tr>\n  <tr>\n    <td>2:00pm</td>\n    <td>Team Relay</td>\n  </tr>\n</table>\n<p>\n  <label for=\"runner\">Your name:</label>\n  <input type=\"text\" id=\"runner\">\n  <button>Enter Race</button>\n</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "animal-factfile",
+     "title": "Animal fact file",
+     "short": "Build a wildlife profile with tables",
+     "chip": "<dl>",
+     "tier": "Challenge",
+     "intro": "Combine headings, <b>&lt;mark&gt;</b>, a <b>&lt;dl&gt;</b> word list and a <b>&lt;details&gt;</b> box to build a wildlife fact file.",
+     "steps": [
+      {
+       "t": "Add an <b>&lt;h1&gt;</b> title and a <b>&lt;p&gt;</b> intro with <b>&lt;mark&gt;</b>.",
+       "code": "<h1>Red Panda</h1>\n<p>A shy tree climber from the <mark>mountain forests</mark> of Asia.</p>",
+       "check": {
+        "html": "<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<p[^>]*>[\\s\\S]*<mark[^>]*>[\\s\\S]+</mark>[\\s\\S]*</p>"
+       }
+      },
+      {
+       "t": "Add an <b>&lt;h2&gt;</b> heading and a <b>&lt;dl&gt;</b> list with two facts.",
+       "code": "<h2>Quick Facts</h2>\n<dl>\n  <dt>Favourite food</dt>\n  <dd>Bamboo leaves and sweet berries</dd>\n  <dt>Best skill</dt>\n  <dd>Balancing on high branches with its bushy tail</dd>\n</dl>",
+       "check": {
+        "html": "<dl[^>]*>([\\s\\S]*<dt[^>]*>[\\s\\S]+</dt>[\\s\\S]*<dd[^>]*>[\\s\\S]+</dd>){2}[\\s\\S]*</dl>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;table&gt;</b> showing size and sleep hours.",
+       "code": "<table border=\"1\">\n  <tr>\n    <th>Length</th>\n    <th>Sleep per day</th>\n  </tr>\n  <tr>\n    <td>60 cm</td>\n    <td>17 hours</td>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*<th[^>]*>[\\s\\S]+</th>[\\s\\S]*<td[^>]*>[\\s\\S]+</td>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;details&gt;</b> box with a bonus fact at the bottom.",
+       "code": "<br>\n<details>\n  <summary>Did you know?</summary>\n  <p>Red pandas use their fluffy tails as warm blankets in winter!</p>\n</details>",
+       "check": {
+        "html": "<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</details>"
+       },
+       "hint": "Put the clickable question inside <b>&lt;summary&gt;</b>.",
+       "show": "<h1>Red Panda</h1>\n<p>A shy tree climber from the <mark>mountain forests</mark> of Asia.</p>\n<h2>Quick Facts</h2>\n<dl>\n  <dt>Favourite food</dt>\n  <dd>Bamboo leaves and sweet berries</dd>\n  <dt>Best skill</dt>\n  <dd>Balancing on high branches with its bushy tail</dd>\n</dl>\n<table border=\"1\">\n  <tr>\n    <th>Length</th>\n    <th>Sleep per day</th>\n  </tr>\n  <tr>\n    <td>60 cm</td>\n    <td>17 hours</td>\n  </tr>\n</table>\n<br>\n<details>\n  <summary>Did you know?</summary>\n  <p>Red pandas use their fluffy tails as warm blankets in winter!</p>\n</details>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "news-article",
+     "title": "News article",
+     "short": "Build a school news story page",
+     "chip": "<article>",
+     "tier": "Challenge",
+     "intro": "Combine <b>&lt;header&gt;</b>, <b>&lt;article&gt;</b>, <b>&lt;figure&gt;</b> and <b>&lt;footer&gt;</b> to build a neat school newspaper story.",
+     "steps": [
+      {
+       "t": "Add a <b>&lt;header&gt;</b> with an <b>&lt;h1&gt;</b> paper name.",
+       "code": "<header>\n  <h1>The School Times</h1>\n</header>",
+       "check": {
+        "html": "<header[^>]*>[\\s\\S]*<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*</header>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;main&gt;</b> with an <b>&lt;article&gt;</b> containing an <b>&lt;h2&gt;</b> and <b>&lt;p&gt;</b>.",
+       "code": "<main>\n  <article>\n    <h2>Year 8 Wins Robot Trophy</h2>\n    <p>Our robotics team took <mark>first place</mark> in the regional maze challenge.</p>\n  </article>\n</main>",
+       "check": {
+        "html": "<main[^>]*>[\\s\\S]*<article[^>]*>[\\s\\S]*<h2[^>]*>[\\s\\S]+</h2>[\\s\\S]*<mark[^>]*>[\\s\\S]+</mark>[\\s\\S]*</article>[\\s\\S]*</main>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;figure&gt;</b> with the robot <b>&lt;img&gt;</b> and a <b>&lt;figcaption&gt;</b>.",
+       "code": "    <figure>\n      <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect width='200' height='100' rx='10' fill='%23dcfce7'/%3E%3Crect x='70' y='25' width='60' height='50' rx='8' fill='%2316a34a'/%3E%3Ccircle cx='88' cy='45' r='5' fill='white'/%3E%3Ccircle cx='112' cy='45' r='5' fill='white'/%3E%3Crect x='86' y='60' width='28' height='5' rx='2' fill='white'/%3E%3C/svg%3E\" alt=\"Green maze robot\">\n      <figcaption>Bolt-7 finished the maze in 19 seconds.</figcaption>\n    </figure>",
+       "check": {
+        "html": "<article[^>]*>[\\s\\S]*<figure[^>]*>[\\s\\S]*<img[^>]*>[\\s\\S]*<figcaption[^>]*>[\\s\\S]+</figcaption>[\\s\\S]*</figure>[\\s\\S]*</article>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;footer&gt;</b> at the bottom crediting the writer.",
+       "code": "<footer>\n  <p><small>Written by the Year 8 Press Club.</small></p>\n</footer>",
+       "check": {
+        "html": "<footer[^>]*>[\\s\\S]*<small[^>]*>[\\s\\S]+</small>[\\s\\S]*</footer>"
+       },
+       "hint": "Put <b>&lt;footer&gt;</b> right after the closing <b>&lt;/main&gt;</b> tag.",
+       "show": "<header>\n  <h1>The School Times</h1>\n</header>\n<main>\n  <article>\n    <h2>Year 8 Wins Robot Trophy</h2>\n    <p>Our robotics team took <mark>first place</mark> in the regional maze challenge.</p>\n    <figure>\n      <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect width='200' height='100' rx='10' fill='%23dcfce7'/%3E%3Crect x='70' y='25' width='60' height='50' rx='8' fill='%2316a34a'/%3E%3Ccircle cx='88' cy='45' r='5' fill='white'/%3E%3Ccircle cx='112' cy='45' r='5' fill='white'/%3E%3Crect x='86' y='60' width='28' height='5' rx='2' fill='white'/%3E%3C/svg%3E\" alt=\"Green maze robot\">\n      <figcaption>Bolt-7 finished the maze in 19 seconds.</figcaption>\n    </figure>\n  </article>\n</main>\n<footer>\n  <p><small>Written by the Year 8 Press Club.</small></p>\n</footer>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "music-playlist",
+     "title": "Music playlist",
+     "short": "Build a playlist page with ratings",
+     "chip": "<nav>",
+     "tier": "Challenge",
+     "intro": "Combine <b>&lt;header&gt;</b>, <b>&lt;nav&gt;</b>, a table with <b>colspan</b> and <b>&lt;meter&gt;</b> rating bars to build a music playlist.",
+     "steps": [
+      {
+       "t": "Add a <b>&lt;header&gt;</b> with an <b>&lt;h1&gt;</b> and a <b>&lt;nav&gt;</b> link.",
+       "code": "<header>\n  <h1>Study Beats</h1>\n  <nav>\n    <a href=\"#tracks\">Tracks</a> | <a href=\"#tips\">Tips</a>\n  </nav>\n</header>",
+       "check": {
+        "html": "<header[^>]*>[\\s\\S]*<nav[^>]*>[\\s\\S]*<a[^>]*href=[\"']#tracks[\"'][^>]*>[\\s\\S]+</a>[\\s\\S]*</nav>[\\s\\S]*</header>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;table&gt;</b> with <b>id=\"tracks\"</b> and a merged title row.",
+       "code": "<h2 id=\"tracks\">Top Tracks</h2>\n<table border=\"1\">\n  <tr>\n    <th colspan=\"2\">Chill Focus Mix</th>\n  </tr>\n  <tr>\n    <td>Neon Rain</td>\n    <td><meter value=\"9\" min=\"0\" max=\"10\">9/10</meter></td>\n  </tr>\n</table>",
+       "check": {
+        "html": "<table[^>]*>[\\s\\S]*colspan=[\"']2[\"'][\\s\\S]*<meter[^>]*>[\\s\\S]*</meter>[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a second song row with its own <b>&lt;meter&gt;</b> rating.",
+       "code": "  <tr>\n    <td>Pixel Clouds</td>\n    <td><meter value=\"8\" min=\"0\" max=\"10\">8/10</meter></td>\n  </tr>",
+       "check": {
+        "html": "<table[^>]*>([\\s\\S]*<meter[^>]*>[\\s\\S]*?</meter>){2}[\\s\\S]*</table>"
+       }
+      },
+      {
+       "t": "Add a tips section with <b>id=\"tips\"</b> and a <b>&lt;kbd&gt;</b> shortcut.",
+       "code": "<h2 id=\"tips\">Shortcut</h2>\n<p>Press <kbd>Space</kbd> to pause the music anytime.</p>",
+       "check": {
+        "html": "id=[\"']tips[\"'][\\s\\S]*<kbd[^>]*>[\\s\\S]+</kbd>"
+       },
+       "hint": "Match <b>id=\"tips\"</b> with the <b>#tips</b> link inside <b>&lt;nav&gt;</b>.",
+       "show": "<header>\n  <h1>Study Beats</h1>\n  <nav>\n    <a href=\"#tracks\">Tracks</a> | <a href=\"#tips\">Tips</a>\n  </nav>\n</header>\n<h2 id=\"tracks\">Top Tracks</h2>\n<table border=\"1\">\n  <tr>\n    <th colspan=\"2\">Chill Focus Mix</th>\n  </tr>\n  <tr>\n    <td>Neon Rain</td>\n    <td><meter value=\"9\" min=\"0\" max=\"10\">9/10</meter></td>\n  </tr>\n  <tr>\n    <td>Pixel Clouds</td>\n    <td><meter value=\"8\" min=\"0\" max=\"10\">8/10</meter></td>\n  </tr>\n</table>\n<h2 id=\"tips\">Shortcut</h2>\n<p>Press <kbd>Space</kbd> to pause the music anytime.</p>\n"
+      }
+     ],
+     "html": "",
+     "css": "",
+     "files": [
+      "html"
+     ]
+    },
+    {
+     "slug": "movie-review",
+     "title": "Film review",
+     "short": "Build a review with hidden spoilers",
+     "chip": "<details>",
+     "tier": "Challenge",
+     "intro": "Combine <b>&lt;article&gt;</b>, <b>&lt;time&gt;</b>, <b>&lt;meter&gt;</b> and a <b>&lt;details&gt;</b> spoiler box to build a cinema review page.",
+     "steps": [
+      {
+       "t": "Start an <b>&lt;article&gt;</b> with an <b>&lt;h1&gt;</b> title and a <b>&lt;time&gt;</b> release date.",
+       "code": "<article>\n  <h1>Starlight Express</h1>\n  <p>Released: <time datetime=\"2026-05-01\">1 May 2026</time></p>\n</article>",
+       "check": {
+        "html": "<article[^>]*>[\\s\\S]*<h1[^>]*>[\\s\\S]+</h1>[\\s\\S]*<time[^>]*datetime=[\"'][^\"']+[\"'][^>]*>[\\s\\S]+</time>[\\s\\S]*</article>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;p&gt;</b> score line using <b>&lt;meter&gt;</b> out of 10.",
+       "code": "  <p>Rating: <meter value=\"9\" min=\"0\" max=\"10\">9/10</meter> (9/10)</p>",
+       "check": {
+        "html": "<article[^>]*>[\\s\\S]*<meter[^>]*max=[\"']10[\"'][^>]*>[\\s\\S]*</meter>[\\s\\S]*</article>"
+       }
+      },
+      {
+       "t": "Add a short <b>&lt;blockquote&gt;</b> quote from the film.",
+       "code": "  <blockquote>\"Every star starts as a tiny spark.\"</blockquote>",
+       "check": {
+        "html": "<article[^>]*>[\\s\\S]*<blockquote[^>]*>[\\s\\S]+</blockquote>[\\s\\S]*</article>"
+       }
+      },
+      {
+       "t": "Add a <b>&lt;details&gt;</b> box to hide a plot spoiler.",
+       "code": "  <details>\n    <summary>Click to reveal ending spoiler</summary>\n    <p>The tiny robot saves the whole train just before launch!</p>\n  </details>",
+       "check": {
+        "html": "<article[^>]*>[\\s\\S]*<details[^>]*>[\\s\\S]*<summary[^>]*>[\\s\\S]+</summary>[\\s\\S]*<p[^>]*>[\\s\\S]+</p>[\\s\\S]*</details>[\\s\\S]*</article>"
+       },
+       "hint": "Keep all four parts inside the <b>&lt;article&gt;</b> tags.",
+       "show": "<article>\n  <h1>Starlight Express</h1>\n  <p>Released: <time datetime=\"2026-05-01\">1 May 2026</time></p>\n  <p>Rating: <meter value=\"9\" min=\"0\" max=\"10\">9/10</meter> (9/10)</p>\n  <blockquote>\"Every star starts as a tiny spark.\"</blockquote>\n  <details>\n    <summary>Click to reveal ending spoiler</summary>\n    <p>The tiny robot saves the whole train just before launch!</p>\n  </details>\n</article>\n"
       }
      ],
      "html": "",
@@ -1369,6 +3164,654 @@
      "tier": "Starter"
     },
     {
+     "slug": "borders",
+     "title": "Borders",
+     "short": "Draw lines around boxes and headings",
+     "chip": "border",
+     "tier": "Starter",
+     "intro": "The <b>border</b> property draws a line around an element. Give it a width, a style like <b>solid</b> or <b>dashed</b>, and a colour.",
+     "steps": [
+      {
+       "t": "Add a solid blue border around the heading.",
+       "code": "h1 {\n  border: 4px solid blue;\n}",
+       "check": {
+        "css": "h1\\s*\\{[^}]*border\\s*:[^;]*solid"
+       }
+      },
+      {
+       "t": "Add a dashed green border around the paragraph.",
+       "code": "p {\n  border: 3px dashed green;\n}",
+       "check": {
+        "css": "p\\s*\\{[^}]*border\\s*:[^;]*dashed"
+       },
+       "hint": "Try <b>border: 3px dashed green;</b> inside the <b>p</b> rule."
+      },
+      {
+       "t": "Add padding inside the paragraph so the border has space.",
+       "code": "  padding: 12px;",
+       "check": {
+        "css": "p\\s*\\{[^}]*padding\\s*:"
+       },
+       "show": "h1 {\n  border: 4px solid blue;\n}\n\np {\n  border: 3px dashed green;\n  padding: 12px;\n}\n"
+      }
+     ],
+     "html": "<h1>Notice Board</h1>\n<p>Football club is on Thursday at 3:30pm.</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "gradients",
+     "title": "Colour fades",
+     "short": "Blend two colours smoothly",
+     "chip": "linear-gradient",
+     "tier": "Starter",
+     "intro": "<b>linear-gradient()</b> blends two or more colours together. Use it with <b>background</b> to make colourful banners.",
+     "steps": [
+      {
+       "t": "Give <b>.banner</b> a gradient background from orange to gold.",
+       "code": ".banner {\n  background: linear-gradient(orange, gold);\n}",
+       "check": {
+        "css": "\\.banner\\s*\\{[^}]*linear-gradient\\s*\\("
+       }
+      },
+      {
+       "t": "Add <b>to right,</b> inside the brackets so it fades sideways.",
+       "code": "  background: linear-gradient(to right, orange, gold);",
+       "check": {
+        "css": "linear-gradient\\s*\\(\\s*to\\s+right"
+       },
+       "hint": "Put <b>to right,</b> before the first colour."
+      },
+      {
+       "t": "Add padding and rounded corners to the banner.",
+       "code": "  padding: 24px;\n  border-radius: 12px;",
+       "check": {
+        "css": "\\.banner\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "show": ".banner {\n  background: linear-gradient(to right, orange, gold);\n  padding: 24px;\n  border-radius: 12px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"banner\">\n  <h1>Summer Fair</h1>\n  <p>Games, cakes and prizes</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "padding-margin",
+     "title": "Padding and margin",
+     "short": "Add space inside and outside boxes",
+     "chip": "padding",
+     "tier": "Starter",
+     "intro": "<b>padding</b> adds space inside a box around the text. <b>margin</b> adds space outside the box to push things apart.",
+     "steps": [
+      {
+       "t": "Give <b>.box</b> a background colour and a border.",
+       "code": ".box {\n  background-color: lightyellow;\n  border: 2px solid orange;\n}",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*border\\s*:"
+       }
+      },
+      {
+       "t": "Add <b>padding: 16px;</b> to make space inside each box.",
+       "code": "  padding: 16px;",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*padding\\s*:"
+       },
+       "hint": "<b>padding</b> pushes the border away from the text inside."
+      },
+      {
+       "t": "Add <b>margin-bottom: 14px;</b> to separate the two boxes.",
+       "code": "  margin-bottom: 14px;",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*margin"
+       },
+       "show": ".box {\n  background-color: lightyellow;\n  border: 2px solid orange;\n  padding: 16px;\n  margin-bottom: 14px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"box\">First box</div>\n<div class=\"box\">Second box</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "round-pictures",
+     "title": "Round pictures",
+     "short": "Turn square photos into circles",
+     "chip": "border-radius",
+     "tier": "Starter",
+     "intro": "Setting <b>border-radius: 50%;</b> on a square image turns it into a neat circle.",
+     "steps": [
+      {
+       "t": "Set <b>img</b> width and height to <b>120px</b>.",
+       "code": "img {\n  width: 120px;\n  height: 120px;\n}",
+       "check": {
+        "css": "img\\s*\\{[^}]*width\\s*:"
+       }
+      },
+      {
+       "t": "Add <b>border-radius: 50%;</b> to make the picture round.",
+       "code": "  border-radius: 50%;",
+       "check": {
+        "css": "img\\s*\\{[^}]*border-radius\\s*:\\s*50%"
+       },
+       "hint": "<b>50%</b> curves the corners all the way into a circle."
+      },
+      {
+       "t": "Add a thick teal border around the round picture.",
+       "code": "  border: 4px solid teal;",
+       "check": {
+        "css": "img\\s*\\{[^}]*border\\s*:"
+       },
+       "show": "img {\n  width: 120px;\n  height: 120px;\n  border-radius: 50%;\n  border: 4px solid teal;\n}\n"
+      }
+     ],
+     "html": "<h2>Team Badge</h2>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23ff9933'/%3E%3Ccircle cx='60' cy='60' r='35' fill='%23ffffff'/%3E%3C/svg%3E\" alt=\"Orange circle badge\">\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "width-height",
+     "title": "Width and height",
+     "short": "Set how wide and tall boxes are",
+     "chip": "width",
+     "tier": "Starter",
+     "intro": "Use <b>width</b> and <b>height</b> in pixels (<b>px</b>) to control the exact size of boxes.",
+     "steps": [
+      {
+       "t": "Give <b>.bar</b> a height of <b>45px</b> and space underneath.",
+       "code": ".bar {\n  height: 45px;\n  margin-bottom: 10px;\n  color: white;\n  padding: 10px;\n}",
+       "check": {
+        "css": "\\.bar\\s*\\{[^}]*height\\s*:"
+       }
+      },
+      {
+       "t": "Make <b>.red</b> <b>140px</b> wide with a red background.",
+       "code": ".red {\n  width: 140px;\n  background-color: crimson;\n}",
+       "check": {
+        "css": "\\.red\\s*\\{[^}]*width\\s*:"
+       },
+       "hint": "Use <b>width: 140px;</b> inside the <b>.red</b> rule."
+      },
+      {
+       "t": "Make <b>.blue</b> <b>260px</b> wide with a blue background.",
+       "code": ".blue {\n  width: 260px;\n  background-color: royalblue;\n}",
+       "check": {
+        "css": "\\.blue\\s*\\{[^}]*width\\s*:"
+       },
+       "show": ".bar {\n  height: 45px;\n  margin-bottom: 10px;\n  color: white;\n  padding: 10px;\n}\n\n.red {\n  width: 140px;\n  background-color: crimson;\n}\n\n.blue {\n  width: 260px;\n  background-color: royalblue;\n}\n"
+      }
+     ],
+     "html": "<div class=\"bar red\">Red Team</div>\n<div class=\"bar blue\">Blue Team</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "opacity",
+     "title": "See-through",
+     "short": "Make boxes fade and see-through",
+     "chip": "opacity",
+     "tier": "Starter",
+     "intro": "<b>opacity</b> sets how solid an element looks, from <b>0</b> (invisible) to <b>1</b> (fully solid).",
+     "steps": [
+      {
+       "t": "Style <b>.box</b> with a teal background and padding.",
+       "code": ".box {\n  background-color: teal;\n  color: white;\n  padding: 20px;\n  margin-bottom: 12px;\n}",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Set <b>.ghost</b> to <b>opacity: 0.4;</b> so it looks faded.",
+       "code": ".ghost {\n  opacity: 0.4;\n}",
+       "check": {
+        "css": "\\.ghost\\s*\\{[^}]*opacity\\s*:"
+       },
+       "hint": "Decimal numbers like <b>0.4</b> make the box partly see-through."
+      },
+      {
+       "t": "Add <b>.ghost:hover</b> with <b>opacity: 1;</b> so it turns solid on hover.",
+       "code": ".ghost:hover {\n  opacity: 1;\n}",
+       "check": {
+        "css": "\\.ghost:hover\\s*\\{[^}]*opacity\\s*:\\s*1"
+       },
+       "show": ".box {\n  background-color: teal;\n  color: white;\n  padding: 20px;\n  margin-bottom: 12px;\n}\n\n.ghost {\n  opacity: 0.4;\n}\n\n.ghost:hover {\n  opacity: 1;\n}\n"
+      }
+     ],
+     "html": "<div class=\"box\">Solid box</div>\n<div class=\"box ghost\">Hover over me</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "rounded-corners",
+     "title": "Rounded corners",
+     "short": "Soften sharp box corners with border-radius",
+     "chip": "border-radius",
+     "tier": "Starter",
+     "intro": "<b>border-radius</b> curves the corners of a box. Larger pixel numbers make rounder corners.",
+     "steps": [
+      {
+       "t": "Style <b>.pill</b> with a purple background, white text and padding.",
+       "code": ".pill {\n  background-color: rebeccapurple;\n  color: white;\n  padding: 16px 24px;\n}",
+       "check": {
+        "css": "\\.pill\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add <b>border-radius: 12px;</b> to curve the corners.",
+       "code": "  border-radius: 12px;",
+       "check": {
+        "css": "\\.pill\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "hint": "Put <b>border-radius: 12px;</b> inside the <b>.pill</b> rule."
+      },
+      {
+       "t": "Change <b>border-radius</b> to <b>30px</b> for a pill shape.",
+       "code": "  border-radius: 30px;",
+       "check": {
+        "css": "\\.pill\\s*\\{[^}]*border-radius\\s*:\\s*30px"
+       },
+       "show": ".pill {\n  background-color: rebeccapurple;\n  color: white;\n  padding: 16px 24px;\n  border-radius: 30px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"pill\">Level Complete!</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "choosing-fonts",
+     "title": "Choosing fonts",
+     "short": "Change the font style of your text",
+     "chip": "font-family",
+     "tier": "Starter",
+     "intro": "Use <b>font-family</b> to switch between fonts like <b>sans-serif</b>, <b>serif</b> and <b>monospace</b>.",
+     "steps": [
+      {
+       "t": "Set <b>body</b> to use <b>font-family: sans-serif;</b>.",
+       "code": "body {\n  font-family: sans-serif;\n}",
+       "check": {
+        "css": "body\\s*\\{[^}]*font-family\\s*:"
+       }
+      },
+      {
+       "t": "Give <b>h1</b> a classic <b>serif</b> font.",
+       "code": "h1 {\n  font-family: Georgia, serif;\n}",
+       "check": {
+        "css": "h1\\s*\\{[^}]*font-family\\s*:"
+       },
+       "hint": "Put a fallback font like <b>serif</b> after a comma."
+      },
+      {
+       "t": "Style <b>.code</b> with <b>monospace</b> and a light grey background.",
+       "code": ".code {\n  font-family: monospace;\n  background-color: whitesmoke;\n  padding: 8px;\n}",
+       "check": {
+        "css": "\\.code\\s*\\{[^}]*font-family\\s*:[^;]*monospace"
+       },
+       "show": "body {\n  font-family: sans-serif;\n}\n\nh1 {\n  font-family: Georgia, serif;\n}\n\n.code {\n  font-family: monospace;\n  background-color: whitesmoke;\n  padding: 8px;\n}\n"
+      }
+     ],
+     "html": "<h1>Story Time</h1>\n<p>Normal text is easy to read in sans-serif.</p>\n<p class=\"code\">SECRET_CODE_42</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "multiple-classes",
+     "title": "Multiple classes",
+     "short": "Mix two classes on one tag",
+     "chip": ".class",
+     "tier": "Starter",
+     "intro": "An HTML tag can have two classes separated by a space, like <b>class=\"pill win\"</b>. Use one class for shape and another for colour.",
+     "steps": [
+      {
+       "t": "Style <b>.pill</b> with padding, rounded corners and bold white text.",
+       "code": ".pill {\n  display: inline-block;\n  padding: 10px 18px;\n  border-radius: 20px;\n  color: white;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.pill\\s*\\{[^}]*border-radius\\s*:"
+       }
+      },
+      {
+       "t": "Give <b>.win</b> a green background colour.",
+       "code": ".win {\n  background-color: seagreen;\n}",
+       "check": {
+        "css": "\\.win\\s*\\{[^}]*background"
+       },
+       "hint": "Put a dot before <b>win</b> to select the class."
+      },
+      {
+       "t": "Give <b>.lose</b> a crimson background colour.",
+       "code": ".lose {\n  background-color: crimson;\n}",
+       "check": {
+        "css": "\\.lose\\s*\\{[^}]*background"
+       },
+       "show": ".pill {\n  display: inline-block;\n  padding: 10px 18px;\n  border-radius: 20px;\n  color: white;\n  font-weight: bold;\n}\n\n.win {\n  background-color: seagreen;\n}\n\n.lose {\n  background-color: crimson;\n}\n"
+      }
+     ],
+     "html": "<span class=\"pill win\">Match Won</span>\n<span class=\"pill lose\">Match Lost</span>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "hide-and-show",
+     "title": "Hide and show",
+     "short": "Hide text and reveal it on hover",
+     "chip": "display: none",
+     "tier": "Starter",
+     "intro": "<b>display: none</b> hides an element completely. You can reveal it on <b>:hover</b> using <b>display: block</b>.",
+     "steps": [
+      {
+       "t": "Style <b>.box</b> with a light blue background and padding.",
+       "code": ".box {\n  background-color: lightblue;\n  padding: 16px;\n  width: 240px;\n}",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Hide <b>.secret</b> using <b>display: none;</b>.",
+       "code": ".secret {\n  display: none;\n}",
+       "check": {
+        "css": "\\.secret\\s*\\{[^}]*display\\s*:\\s*none"
+       },
+       "hint": "The secret line disappears until we add a hover rule."
+      },
+      {
+       "t": "Show <b>.secret</b> when hovering over <b>.box</b>.",
+       "code": ".box:hover .secret {\n  display: block;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.box:hover\\s+\\.secret\\s*\\{[^}]*display\\s*:\\s*block"
+       },
+       "show": ".box {\n  background-color: lightblue;\n  padding: 16px;\n  width: 240px;\n}\n\n.secret {\n  display: none;\n}\n\n.box:hover .secret {\n  display: block;\n  font-weight: bold;\n}\n"
+      }
+     ],
+     "html": "<div class=\"box\">\n  <p>Hover here for the password:</p>\n  <p class=\"secret\">DRAGON-99</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "background-image",
+     "title": "Background pictures",
+     "short": "Fill a banner with a background picture",
+     "chip": "background-image",
+     "tier": "Starter",
+     "intro": "<b>background-image</b> puts a picture behind your text. Use <b>background-size</b> to control how big the pattern is.",
+     "steps": [
+      {
+       "t": "Style <b>.box</b> with padding, a border and rounded corners.",
+       "code": ".box {\n  padding: 24px;\n  border: 2px solid skyblue;\n  border-radius: 12px;\n}",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*padding\\s*:"
+       }
+      },
+      {
+       "t": "Add a <b>background-image</b> using <b>url(...)</b> inside <b>.box</b>.",
+       "code": "  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23e0f2fe'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%237dd3fc'/%3E%3C/svg%3E\");",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*background-image\\s*:\\s*url\\("
+       },
+       "hint": "Put the image address inside <b>url(\"...\")</b>."
+      },
+      {
+       "t": "Set <b>background-size: 40px 40px;</b> to control the tile size.",
+       "code": "  background-size: 40px 40px;",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*background-size\\s*:"
+       },
+       "show": ".box {\n  padding: 24px;\n  border: 2px solid skyblue;\n  border-radius: 12px;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23e0f2fe'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%237dd3fc'/%3E%3C/svg%3E\");\n  background-size: 40px 40px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"box\">\n  <h1>Bubble Zone</h1>\n  <p>Text sits right on top of the background pattern.</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "sticky-header",
+     "title": "Sticky header",
+     "short": "Keep a top bar stuck when scrolling",
+     "chip": "position: sticky",
+     "tier": "Starter",
+     "intro": "<b>position: sticky</b> with <b>top: 0</b> locks a header to the top of the screen while you scroll down.",
+     "steps": [
+      {
+       "t": "Style <b>.top</b> with a dark background, white text and padding.",
+       "code": ".top {\n  background-color: darkslateblue;\n  color: white;\n  padding: 12px 16px;\n}",
+       "check": {
+        "css": "\\.top\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add <b>position: sticky;</b> and <b>top: 0;</b> inside <b>.top</b>.",
+       "code": "  position: sticky;\n  top: 0;",
+       "check": {
+        "css": "\\.top\\s*\\{[^}]*position\\s*:\\s*sticky"
+       },
+       "hint": "Scroll down the preview to see <b>.top</b> stay at the top."
+      },
+      {
+       "t": "Make <b>.story</b> paragraphs tall with <b>line-height: 2.2;</b>.",
+       "code": ".story {\n  line-height: 2.2;\n}",
+       "check": {
+        "css": "\\.story\\s*\\{[^}]*line-height\\s*:"
+       },
+       "show": ".top {\n  background-color: darkslateblue;\n  color: white;\n  padding: 12px 16px;\n  position: sticky;\n  top: 0;\n}\n\n.story {\n  line-height: 2.2;\n}\n"
+      }
+     ],
+     "html": "<div class=\"top\">Chapter 1: The Lost Key</div>\n<p class=\"story\">Maya walked through the quiet library.<br>Every shelf reached up to the ceiling.<br>Behind an old atlas, something shiny caught her eye.<br>It was a tiny brass key with a star.<br>She picked it up and smiled.<br>Where could the lock be?<br>She checked the wooden desk by the window.<br>A small secret drawer clicked open!</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "text-shadows",
+     "title": "Text shadows",
+     "short": "Make headings pop with glowing shadows",
+     "chip": "text-shadow",
+     "tier": "Starter",
+     "intro": "<b>text-shadow</b> adds a shadow behind letters. Give it right distance, down distance, blur size and a colour.",
+     "steps": [
+      {
+       "t": "Give <b>body</b> a dark navy background and white centred text.",
+       "code": "body {\n  background-color: #0f172a;\n  color: white;\n  text-align: center;\n}",
+       "check": {
+        "css": "body\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add a crisp <b>text-shadow</b> to <b>h1</b>.",
+       "code": "h1 {\n  font-size: 40px;\n  text-shadow: 3px 3px 0px hotpink;\n}",
+       "check": {
+        "css": "h1\\s*\\{[^}]*text-shadow\\s*:"
+       },
+       "hint": "Write three numbers in px followed by a colour name."
+      },
+      {
+       "t": "Add a glowing cyan <b>text-shadow</b> to <b>.glow</b>.",
+       "code": ".glow {\n  color: cyan;\n  font-size: 22px;\n  text-shadow: 0 0 12px cyan;\n}",
+       "check": {
+        "css": "\\.glow\\s*\\{[^}]*text-shadow\\s*:"
+       },
+       "show": "body {\n  background-color: #0f172a;\n  color: white;\n  text-align: center;\n}\n\nh1 {\n  font-size: 40px;\n  text-shadow: 3px 3px 0px hotpink;\n}\n\n.glow {\n  color: cyan;\n  font-size: 22px;\n  text-shadow: 0 0 12px cyan;\n}\n"
+      }
+     ],
+     "html": "<h1>ARCADE ZONE</h1>\n<p class=\"glow\">PRESS START TO PLAY</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "centre-page",
+     "title": "Centring a page",
+     "short": "Limit page width and centre it",
+     "chip": "margin: auto",
+     "tier": "Starter",
+     "intro": "Long lines of text are hard to read. Set a <b>max-width</b> on a page box and use <b>margin: 0 auto</b> to centre it.",
+     "steps": [
+      {
+       "t": "Give <b>body</b> a light grey background and padding.",
+       "code": "body {\n  background-color: #e5e7eb;\n  padding: 20px;\n}",
+       "check": {
+        "css": "body\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Style <b>.page</b> with a white background, padding and <b>max-width: 460px;</b>.",
+       "code": ".page {\n  background-color: white;\n  padding: 24px;\n  max-width: 460px;\n}",
+       "check": {
+        "css": "\\.page\\s*\\{[^}]*max-width\\s*:"
+       },
+       "hint": "<b>max-width</b> keeps the box neat on big monitors and shrinks on phones."
+      },
+      {
+       "t": "Centre <b>.page</b> using <b>margin: 0 auto;</b> and round its corners.",
+       "code": "  margin: 0 auto;\n  border-radius: 12px;",
+       "check": {
+        "css": "\\.page\\s*\\{[^}]*margin\\s*:\\s*0\\s+auto"
+       },
+       "show": "body {\n  background-color: #e5e7eb;\n  padding: 20px;\n}\n\n.page {\n  background-color: white;\n  padding: 24px;\n  max-width: 460px;\n  margin: 0 auto;\n  border-radius: 12px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"page\">\n  <h1>My Reading Blog</h1>\n  <p>Centred containers make articles much easier and nicer to read on wide screens.</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "photo-filters",
+     "title": "Photo filters",
+     "short": "Add black-and-white and hover colour effects",
+     "chip": "filter",
+     "tier": "Starter",
+     "intro": "<b>filter</b> changes how an image looks, just like a phone camera filter. Try <b>grayscale(100%)</b> and turn it off on hover.",
+     "steps": [
+      {
+       "t": "Style <b>.photo</b> with rounded corners and a smooth <b>transition</b>.",
+       "code": ".photo {\n  border-radius: 12px;\n  transition: 0.4s;\n}",
+       "check": {
+        "css": "\\.photo\\s*\\{[^}]*transition\\s*:"
+       }
+      },
+      {
+       "t": "Make <b>.photo</b> black and white using <b>filter: grayscale(100%);</b>.",
+       "code": "  filter: grayscale(100%);",
+       "check": {
+        "css": "\\.photo\\s*\\{[^}]*filter\\s*:\\s*grayscale"
+       },
+       "hint": "Put <b>filter: grayscale(100%);</b> inside the <b>.photo</b> rule."
+      },
+      {
+       "t": "Restore full colour on <b>.photo:hover</b> with <b>filter: grayscale(0%);</b>.",
+       "code": ".photo:hover {\n  filter: grayscale(0%);\n}",
+       "check": {
+        "css": "\\.photo:hover\\s*\\{[^}]*filter\\s*:"
+       },
+       "show": ".photo {\n  border-radius: 12px;\n  transition: 0.4s;\n  filter: grayscale(100%);\n}\n\n.photo:hover {\n  filter: grayscale(0%);\n}\n"
+      }
+     ],
+     "html": "<p>Hover over the sunset picture:</p>\n<img class=\"photo\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Crect width='220' height='120' fill='%23fb923c'/%3E%3Ccircle cx='110' cy='70' r='30' fill='%23fef08a'/%3E%3Crect y='78' width='220' height='42' fill='%231d4ed8'/%3E%3C/svg%3E\" alt=\"Sunset over the sea\">\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "focus-glow",
+     "title": "Typing focus",
+     "short": "Highlight an input box while typing",
+     "chip": ":focus",
+     "tier": "Starter",
+     "intro": "<b>:focus</b> styles a form box the moment someone clicks inside it to type, making forms much clearer to use.",
+     "steps": [
+      {
+       "t": "Style <b>.box</b> with padding, a grey border and rounded corners.",
+       "code": ".box {\n  padding: 10px 14px;\n  border: 2px solid lightgray;\n  border-radius: 8px;\n}",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*border\\s*:"
+       }
+      },
+      {
+       "t": "Add a <b>.box:focus</b> rule with <b>outline: none;</b> and a blue border.",
+       "code": ".box:focus {\n  outline: none;\n  border-color: royalblue;\n}",
+       "check": {
+        "css": "\\.box:focus\\s*\\{[^}]*border-color\\s*:"
+       },
+       "hint": "Click inside the text box in the preview to test <b>:focus</b>."
+      },
+      {
+       "t": "Add a soft blue glow using <b>box-shadow</b> inside <b>.box:focus</b>.",
+       "code": "  box-shadow: 0 0 8px skyblue;",
+       "check": {
+        "css": "\\.box:focus\\s*\\{[^}]*box-shadow\\s*:"
+       },
+       "show": ".box {\n  padding: 10px 14px;\n  border: 2px solid lightgray;\n  border-radius: 8px;\n}\n\n.box:focus {\n  outline: none;\n  border-color: royalblue;\n  box-shadow: 0 0 8px skyblue;\n}\n"
+      }
+     ],
+     "html": "<label for=\"search\">Search games:</label><br><br>\n<input class=\"box\" id=\"search\" type=\"text\" placeholder=\"Type a game name...\">\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "pointer-cursors",
+     "title": "Mouse pointers",
+     "short": "Change the mouse arrow on hover",
+     "chip": "cursor",
+     "tier": "Starter",
+     "intro": "<b>cursor</b> changes the mouse icon when someone hovers over a button or locked item, like <b>pointer</b> or <b>not-allowed</b>.",
+     "steps": [
+      {
+       "t": "Style <b>.btn</b> with padding, rounded corners and no border.",
+       "code": ".btn {\n  padding: 10px 18px;\n  border: none;\n  border-radius: 8px;\n  margin-right: 8px;\n}",
+       "check": {
+        "css": "\\.btn\\s*\\{[^}]*padding\\s*:"
+       }
+      },
+      {
+       "t": "Give <b>.play</b> a green fill, white text and <b>cursor: pointer;</b>.",
+       "code": ".play {\n  background-color: seagreen;\n  color: white;\n  cursor: pointer;\n}",
+       "check": {
+        "css": "\\.play\\s*\\{[^}]*cursor\\s*:\\s*pointer"
+       },
+       "hint": "Hover over the green button to see the clicking hand icon."
+      },
+      {
+       "t": "Give <b>.locked</b> a grey fill and <b>cursor: not-allowed;</b>.",
+       "code": ".locked {\n  background-color: lightgray;\n  color: dimgray;\n  cursor: not-allowed;\n}",
+       "check": {
+        "css": "\\.locked\\s*\\{[^}]*cursor\\s*:\\s*not-allowed"
+       },
+       "show": ".btn {\n  padding: 10px 18px;\n  border: none;\n  border-radius: 8px;\n  margin-right: 8px;\n}\n\n.play {\n  background-color: seagreen;\n  color: white;\n  cursor: pointer;\n}\n\n.locked {\n  background-color: lightgray;\n  color: dimgray;\n  cursor: not-allowed;\n}\n"
+      }
+     ],
+     "html": "<button class=\"btn play\">Play Level 1</button>\n<button class=\"btn locked\">Level 2 (Locked)</button>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "letter-case",
+     "title": "Letter case",
+     "short": "Switch text to capitals and spacing",
+     "chip": "text-transform",
+     "tier": "Starter",
+     "intro": "<b>text-transform: uppercase</b> turns any text into CAPITALS without retyping HTML. Pair it with <b>letter-spacing</b> for crisp labels.",
+     "steps": [
+      {
+       "t": "Make <b>.tag</b> all capitals with <b>text-transform: uppercase;</b>.",
+       "code": ".tag {\n  text-transform: uppercase;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.tag\\s*\\{[^}]*text-transform\\s*:\\s*uppercase"
+       }
+      },
+      {
+       "t": "Spread the letters apart with <b>letter-spacing: 3px;</b> and colour it orange.",
+       "code": "  letter-spacing: 3px;\n  color: darkorange;",
+       "check": {
+        "css": "\\.tag\\s*\\{[^}]*letter-spacing\\s*:"
+       },
+       "hint": "Spaced-out capital letters look great for small section titles."
+      },
+      {
+       "t": "Capitalise every word in <b>.headline</b> using <b>text-transform: capitalize;</b>.",
+       "code": ".headline {\n  text-transform: capitalize;\n}",
+       "check": {
+        "css": "\\.headline\\s*\\{[^}]*text-transform\\s*:\\s*capitalize"
+       },
+       "show": ".tag {\n  text-transform: uppercase;\n  font-weight: bold;\n  letter-spacing: 3px;\n  color: darkorange;\n}\n\n.headline {\n  text-transform: capitalize;\n}\n"
+      }
+     ],
+     "html": "<p class=\"tag\">breaking news</p>\n<h1 class=\"headline\">school garden wins top prize</h1>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
      "slug": "boxes",
      "title": "Boxes",
      "short": "Borders, space and round corners",
@@ -1474,6 +3917,675 @@
      "file": "css"
     },
     {
+     "slug": "shadows",
+     "title": "Shadows",
+     "short": "Lift boxes and text off the page",
+     "chip": "box-shadow",
+     "tier": "Core",
+     "intro": "<b>box-shadow</b> adds a shadow behind a box to make it look 3D. <b>text-shadow</b> does the same for words.",
+     "steps": [
+      {
+       "t": "Give <b>.card</b> padding, a light border and a width.",
+       "code": ".card {\n  width: 240px;\n  padding: 20px;\n  border: 1px solid lightgray;\n}",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*width\\s*:"
+       }
+      },
+      {
+       "t": "Add a <b>box-shadow</b> to lift the card off the page.",
+       "code": "  box-shadow: 6px 6px 12px gray;",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*box-shadow\\s*:"
+       },
+       "hint": "The numbers set how far right, how far down, and how blurry the shadow is."
+      },
+      {
+       "t": "Give the <b>h2</b> heading a soft <b>text-shadow</b>.",
+       "code": "h2 {\n  text-shadow: 2px 2px 4px silver;\n}",
+       "check": {
+        "css": "h2\\s*\\{[^}]*text-shadow\\s*:"
+       },
+       "show": ".card {\n  width: 240px;\n  padding: 20px;\n  border: 1px solid lightgray;\n  box-shadow: 6px 6px 12px gray;\n}\n\nh2 {\n  text-shadow: 2px 2px 4px silver;\n}\n"
+      }
+     ],
+     "html": "<div class=\"card\">\n  <h2>High Score</h2>\n  <p>12,450 points</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "link-colours",
+     "title": "Link colours",
+     "short": "Style links and remove underlines",
+     "chip": "text-decoration",
+     "tier": "Core",
+     "intro": "Links start out blue and underlined. Use <b>color</b> and <b>text-decoration</b> to style them your way.",
+     "steps": [
+      {
+       "t": "Make all <b>a</b> links purple and bold.",
+       "code": "a {\n  color: purple;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "a\\s*\\{[^}]*color\\s*:"
+       }
+      },
+      {
+       "t": "Remove the underline using <b>text-decoration: none;</b>.",
+       "code": "  text-decoration: none;",
+       "check": {
+        "css": "a\\s*\\{[^}]*text-decoration\\s*:\\s*none"
+       },
+       "hint": "Put <b>text-decoration: none;</b> inside the <b>a</b> rule."
+      },
+      {
+       "t": "Add <b>margin-right</b> to space the links out.",
+       "code": "  margin-right: 16px;",
+       "check": {
+        "css": "a\\s*\\{[^}]*margin-right\\s*:"
+       }
+      },
+      {
+       "t": "Add <b>a:hover</b> so the underline appears on hover.",
+       "code": "a:hover {\n  text-decoration: underline;\n}",
+       "check": {
+        "css": "a:hover\\s*\\{[^}]*text-decoration\\s*:\\s*underline"
+       },
+       "show": "a {\n  color: purple;\n  font-weight: bold;\n  text-decoration: none;\n  margin-right: 16px;\n}\n\na:hover {\n  text-decoration: underline;\n}\n"
+      }
+     ],
+     "html": "<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Puzzles</a>\n  <a href=\"#\">Scores</a>\n</nav>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "text-spacing",
+     "title": "Text spacing",
+     "short": "Change space between lines and letters",
+     "chip": "letter-spacing",
+     "tier": "Core",
+     "intro": "<b>letter-spacing</b> spreads letters apart. <b>line-height</b> adds breathing room between lines of text.",
+     "steps": [
+      {
+       "t": "Give <b>h1</b> wide <b>letter-spacing</b> and uppercase letters.",
+       "code": "h1 {\n  letter-spacing: 4px;\n  text-transform: uppercase;\n}",
+       "check": {
+        "css": "h1\\s*\\{[^}]*letter-spacing\\s*:"
+       }
+      },
+      {
+       "t": "Set <b>p</b> width to <b>280px</b> and <b>line-height</b> to <b>1.8</b>.",
+       "code": "p {\n  width: 280px;\n  line-height: 1.8;\n}",
+       "check": {
+        "css": "p\\s*\\{[^}]*line-height\\s*:"
+       },
+       "hint": "A <b>line-height</b> around <b>1.8</b> makes paragraphs easier to read."
+      },
+      {
+       "t": "Add <b>word-spacing: 4px;</b> inside the <b>p</b> rule.",
+       "code": "  word-spacing: 4px;",
+       "check": {
+        "css": "p\\s*\\{[^}]*word-spacing\\s*:"
+       },
+       "show": "h1 {\n  letter-spacing: 4px;\n  text-transform: uppercase;\n}\n\np {\n  width: 280px;\n  line-height: 1.8;\n  word-spacing: 4px;\n}\n"
+      }
+     ],
+     "html": "<h1>Poster Title</h1>\n<p>Read every word clearly when the lines have enough room to breathe.</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "transform",
+     "title": "Rotate and grow",
+     "short": "Tilt and scale badges on hover",
+     "chip": "transform",
+     "tier": "Core",
+     "intro": "<b>transform</b> lets you <b>rotate()</b> or <b>scale()</b> an element. Pair it with <b>:hover</b> for fun effects.",
+     "steps": [
+      {
+       "t": "Style <b>.badge</b> as a bright sticker.",
+       "code": ".badge {\n  display: inline-block;\n  background-color: crimson;\n  color: white;\n  padding: 16px 24px;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.badge\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Tilt <b>.badge</b> slightly using <b>transform: rotate(-5deg);</b>.",
+       "code": "  transform: rotate(-5deg);",
+       "check": {
+        "css": "\\.badge\\s*\\{[^}]*transform\\s*:[^;]*rotate"
+       },
+       "hint": "Use <b>deg</b> for degrees, like <b>rotate(-5deg)</b>."
+      },
+      {
+       "t": "Add <b>.badge:hover</b> so it grows bigger with <b>scale(1.15)</b>.",
+       "code": ".badge:hover {\n  transform: rotate(0deg) scale(1.15);\n}",
+       "check": {
+        "css": "\\.badge:hover\\s*\\{[^}]*transform\\s*:[^;]*scale"
+       },
+       "show": ".badge {\n  display: inline-block;\n  background-color: crimson;\n  color: white;\n  padding: 16px 24px;\n  font-weight: bold;\n  transform: rotate(-5deg);\n}\n\n.badge:hover {\n  transform: rotate(0deg) scale(1.15);\n}\n"
+      }
+     ],
+     "html": "<div class=\"badge\">NEW!</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "style-lists",
+     "title": "Styling lists",
+     "short": "Change bullet shapes and space list items",
+     "chip": "list-style-type",
+     "tier": "Core",
+     "intro": "Use <b>list-style-type</b> to change bullets to <b>square</b> or <b>none</b>, and style <b>li</b> items cleanly.",
+     "steps": [
+      {
+       "t": "Change <b>.kit</b> bullets to squares using <b>list-style-type: square;</b>.",
+       "code": ".kit {\n  list-style-type: square;\n}",
+       "check": {
+        "css": "\\.kit\\s*\\{[^}]*list-style-type\\s*:\\s*square"
+       }
+      },
+      {
+       "t": "Give <b>.kit</b> a soft background colour and padding.",
+       "code": "  background-color: lightcyan;\n  padding: 16px 32px;",
+       "check": {
+        "css": "\\.kit\\s*\\{[^}]*padding\\s*:"
+       },
+       "hint": "Extra left padding keeps the square bullets inside the coloured box."
+      },
+      {
+       "t": "Space out <b>.kit li</b> items with <b>margin-bottom: 8px;</b>.",
+       "code": ".kit li {\n  margin-bottom: 8px;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.kit\\s+li\\s*\\{[^}]*margin-bottom\\s*:"
+       },
+       "show": ".kit {\n  list-style-type: square;\n  background-color: lightcyan;\n  padding: 16px 32px;\n}\n\n.kit li {\n  margin-bottom: 8px;\n  font-weight: bold;\n}\n"
+      }
+     ],
+     "html": "<h2>Camping Kit</h2>\n<ul class=\"kit\">\n  <li>Torch</li>\n  <li>Sleeping bag</li>\n  <li>Rain coat</li>\n</ul>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "ids",
+     "title": "ID selectors",
+     "short": "Style one unique tag with #id",
+     "chip": "#id",
+     "tier": "Core",
+     "intro": "An <b>id</b> names one unique element on a page. In CSS, select an id with a hash sign <b>#</b>.",
+     "steps": [
+      {
+       "t": "Style <b>#banner-title</b> with dark blue text centred on the page.",
+       "code": "#banner-title {\n  color: darkblue;\n  text-align: center;\n}",
+       "check": {
+        "css": "#banner-title\\s*\\{[^}]*color\\s*:"
+       }
+      },
+      {
+       "t": "Style <b>#alert</b> with a gold background and padding.",
+       "code": "#alert {\n  background-color: gold;\n  padding: 14px;\n}",
+       "check": {
+        "css": "#alert\\s*\\{[^}]*background"
+       },
+       "hint": "Put <b>#</b> in front of <b>alert</b> to match <b>id=\"alert\"</b>."
+      },
+      {
+       "t": "Add a thick orange left border and bold text to <b>#alert</b>.",
+       "code": "  border-left: 6px solid darkorange;\n  font-weight: bold;",
+       "check": {
+        "css": "#alert\\s*\\{[^}]*border-left\\s*:"
+       },
+       "show": "#banner-title {\n  color: darkblue;\n  text-align: center;\n}\n\n#alert {\n  background-color: gold;\n  padding: 14px;\n  border-left: 6px solid darkorange;\n  font-weight: bold;\n}\n"
+      }
+     ],
+     "html": "<h1 id=\"banner-title\">Rocket Launch</h1>\n<p>Countdown begins at noon.</p>\n<p id=\"alert\">Stand clear of the launch pad!</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "wrapping-cards",
+     "title": "Wrapping cards",
+     "short": "Wrap boxes onto new rows cleanly",
+     "chip": "flex-wrap",
+     "tier": "Core",
+     "intro": "<b>flex-wrap: wrap</b> lets flex boxes drop onto a new line when there is no more space across.",
+     "steps": [
+      {
+       "t": "Give <b>.wrap</b> <b>display: flex;</b> and <b>flex-wrap: wrap;</b>.",
+       "code": ".wrap {\n  display: flex;\n  flex-wrap: wrap;\n}",
+       "check": {
+        "css": "\\.wrap\\s*\\{[^}]*flex-wrap\\s*:\\s*wrap"
+       }
+      },
+      {
+       "t": "Add <b>gap: 12px;</b> inside <b>.wrap</b> to space the cards.",
+       "code": "  gap: 12px;",
+       "check": {
+        "css": "\\.wrap\\s*\\{[^}]*gap\\s*:"
+       }
+      },
+      {
+       "t": "Style <b>.item</b> with a width of <b>120px</b>, colour and padding.",
+       "code": ".item {\n  width: 120px;\n  background-color: peachpuff;\n  padding: 16px;\n  border-radius: 8px;\n}",
+       "check": {
+        "css": "\\.item\\s*\\{[^}]*width\\s*:"
+       },
+       "hint": "Giving each <b>.item</b> a fixed width makes them wrap onto new rows.",
+       "show": ".wrap {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.item {\n  width: 120px;\n  background-color: peachpuff;\n  padding: 16px;\n  border-radius: 8px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"wrap\">\n  <div class=\"item\">Apple</div>\n  <div class=\"item\">Mango</div>\n  <div class=\"item\">Peach</div>\n  <div class=\"item\">Kiwi</div>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "fancy-buttons",
+     "title": "Fancy buttons",
+     "short": "Style buttons that press down when clicked",
+     "chip": ":active",
+     "tier": "Core",
+     "intro": "Combine <b>:hover</b> and <b>:active</b> to make buttons light up on hover and press down when clicked.",
+     "steps": [
+      {
+       "t": "Style <b>.btn</b> with green colours, padding and rounded corners.",
+       "code": ".btn {\n  background-color: seagreen;\n  color: white;\n  border: none;\n  padding: 12px 24px;\n  border-radius: 10px;\n  font-size: 18px;\n}",
+       "check": {
+        "css": "\\.btn\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add a bottom shadow and <b>cursor: pointer;</b> to <b>.btn</b>.",
+       "code": "  box-shadow: 0 5px 0 darkgreen;\n  cursor: pointer;",
+       "check": {
+        "css": "\\.btn\\s*\\{[^}]*box-shadow\\s*:"
+       }
+      },
+      {
+       "t": "Change the colour on <b>.btn:hover</b>.",
+       "code": ".btn:hover {\n  background-color: mediumseagreen;\n}",
+       "check": {
+        "css": "\\.btn:hover\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add <b>.btn:active</b> so it moves down when clicked.",
+       "code": ".btn:active {\n  transform: translateY(4px);\n  box-shadow: 0 1px 0 darkgreen;\n}",
+       "check": {
+        "css": "\\.btn:active\\s*\\{[^}]*transform\\s*:"
+       },
+       "hint": "Click and hold the button to see <b>:active</b> work.",
+       "show": ".btn {\n  background-color: seagreen;\n  color: white;\n  border: none;\n  padding: 12px 24px;\n  border-radius: 10px;\n  font-size: 18px;\n  box-shadow: 0 5px 0 darkgreen;\n  cursor: pointer;\n}\n\n.btn:hover {\n  background-color: mediumseagreen;\n}\n\n.btn:active {\n  transform: translateY(4px);\n  box-shadow: 0 1px 0 darkgreen;\n}\n"
+      }
+     ],
+     "html": "<button class=\"btn\">Jump!</button>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "position",
+     "title": "Corner badges",
+     "short": "Pin a badge onto a card corner",
+     "chip": "position",
+     "tier": "Core",
+     "intro": "Give a card <b>position: relative</b> and a badge <b>position: absolute</b> to pin the badge into a corner.",
+     "steps": [
+      {
+       "t": "Style <b>.card</b> with <b>position: relative;</b>, width and padding.",
+       "code": ".card {\n  position: relative;\n  width: 220px;\n  padding: 20px;\n  border: 2px solid lightgray;\n}",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*position\\s*:\\s*relative"
+       }
+      },
+      {
+       "t": "Give <b>.tag</b> <b>position: absolute;</b> and bright colours.",
+       "code": ".tag {\n  position: absolute;\n  background-color: orange;\n  color: white;\n  padding: 4px 10px;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.tag\\s*\\{[^}]*position\\s*:\\s*absolute"
+       },
+       "hint": "<b>position: absolute</b> lets you place <b>.tag</b> with <b>top</b> and <b>right</b>."
+      },
+      {
+       "t": "Pin <b>.tag</b> to the top-right corner with <b>top</b> and <b>right</b>.",
+       "code": "  top: 10px;\n  right: 10px;",
+       "check": {
+        "css": "\\.tag\\s*\\{[^}]*(top\\s*:[^}]*right\\s*:|right\\s*:[^}]*top\\s*:)"
+       },
+       "show": ".card {\n  position: relative;\n  width: 220px;\n  padding: 20px;\n  border: 2px solid lightgray;\n}\n\n.tag {\n  position: absolute;\n  background-color: orange;\n  color: white;\n  padding: 4px 10px;\n  font-weight: bold;\n  top: 10px;\n  right: 10px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"card\">\n  <span class=\"tag\">NEW</span>\n  <h2>Space Racer</h2>\n  <p>Dodge asteroids at top speed.</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "css-variables",
+     "title": "Colour variables",
+     "short": "Save a theme colour and reuse it",
+     "chip": "--main",
+     "tier": "Core",
+     "intro": "Save a colour once inside <b>:root</b> using <b>--main</b>, then reuse it anywhere with <b>var(--main)</b>.",
+     "steps": [
+      {
+       "t": "Create a <b>--main</b> colour variable inside <b>:root</b>.",
+       "code": ":root {\n  --main: teal;\n}",
+       "check": {
+        "css": ":root\\s*\\{[^}]*--main\\s*:"
+       }
+      },
+      {
+       "t": "Use <b>var(--main)</b> for the <b>h1</b> text colour.",
+       "code": "h1 {\n  color: var(--main);\n}",
+       "check": {
+        "css": "h1\\s*\\{[^}]*var\\(\\s*--main\\s*\\)"
+       },
+       "hint": "Write <b>var(--main)</b> instead of typing the colour name again."
+      },
+      {
+       "t": "Use <b>var(--main)</b> for the <b>button</b> background colour too.",
+       "code": "button {\n  background-color: var(--main);\n  color: white;\n  border: none;\n  padding: 10px 18px;\n}",
+       "check": {
+        "css": "button\\s*\\{[^}]*var\\(\\s*--main\\s*\\)"
+       },
+       "show": ":root {\n  --main: teal;\n}\n\nh1 {\n  color: var(--main);\n}\n\nbutton {\n  background-color: var(--main);\n  color: white;\n  border: none;\n  padding: 10px 18px;\n}\n"
+      }
+     ],
+     "html": "<h1>Ocean Club</h1>\n<p>One colour variable styles the whole theme.</p>\n<button>Join Now</button>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "striped-tables",
+     "title": "Table styles",
+     "short": "Style clean borders and zebra rows",
+     "chip": "border-collapse",
+     "tier": "Core",
+     "intro": "<b>border-collapse: collapse</b> joins double table borders into neat single lines. Use <b>tr:nth-child(even)</b> for zebra stripes.",
+     "steps": [
+      {
+       "t": "Set <b>table</b> width to <b>100%</b> and add <b>border-collapse: collapse;</b>.",
+       "code": "table {\n  width: 100%;\n  border-collapse: collapse;\n}",
+       "check": {
+        "css": "table\\s*\\{[^}]*border-collapse\\s*:\\s*collapse"
+       }
+      },
+      {
+       "t": "Add padding and a light border to <b>th, td</b>.",
+       "code": "th, td {\n  border: 1px solid lightgray;\n  padding: 10px;\n  text-align: left;\n}",
+       "check": {
+        "css": "th\\s*,\\s*td\\s*\\{[^}]*padding\\s*:"
+       }
+      },
+      {
+       "t": "Give <b>th</b> a dark teal background and white text.",
+       "code": "th {\n  background-color: teal;\n  color: white;\n}",
+       "check": {
+        "css": "th\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Stripe every second row with <b>tr:nth-child(even)</b>.",
+       "code": "tr:nth-child(even) {\n  background-color: lightcyan;\n}",
+       "check": {
+        "css": "tr:nth-child\\(\\s*even\\s*\\)\\s*\\{[^}]*background"
+       },
+       "hint": "<b>nth-child(even)</b> selects rows 2, 4, 6 and so on.",
+       "show": "table {\n  width: 100%;\n  border-collapse: collapse;\n}\n\nth, td {\n  border: 1px solid lightgray;\n  padding: 10px;\n  text-align: left;\n}\n\nth {\n  background-color: teal;\n  color: white;\n}\n\ntr:nth-child(even) {\n  background-color: lightcyan;\n}\n"
+      }
+     ],
+     "html": "<table>\n  <tr><th>Player</th><th>Points</th></tr>\n  <tr><td>Alex</td><td>420</td></tr>\n  <tr><td>Jamie</td><td>390</td></tr>\n  <tr><td>Taylor</td><td>350</td></tr>\n</table>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "responsive-pages",
+     "title": "Phone-sized pages",
+     "short": "Change layout on narrow phone screens",
+     "chip": "@media",
+     "tier": "Core",
+     "intro": "An <b>@media</b> rule applies styles only when the screen matches a size, like <b>max-width: 500px</b> for phones.",
+     "steps": [
+      {
+       "t": "Lay out <b>.row</b> side by side with <b>display: flex;</b> and a gap.",
+       "code": ".row {\n  display: flex;\n  gap: 10px;\n}",
+       "check": {
+        "css": "\\.row\\s*\\{[^}]*display\\s*:\\s*flex"
+       }
+      },
+      {
+       "t": "Style <b>.card</b> with a soft background, padding and <b>flex: 1;</b>.",
+       "code": ".card {\n  flex: 1;\n  background-color: lavender;\n  padding: 16px;\n  border-radius: 8px;\n}",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add an <b>@media (max-width: 500px)</b> rule to stack <b>.row</b> in a column.",
+       "code": "@media (max-width: 500px) {\n  .row {\n    flex-direction: column;\n  }\n}",
+       "check": {
+        "css": "@media\\s*\\(\\s*max-width\\s*:\\s*500px\\s*\\)[\\s\\S]*flex-direction\\s*:\\s*column"
+       },
+       "hint": "Shrink the preview pane width to see the cards stack vertically.",
+       "show": ".row {\n  display: flex;\n  gap: 10px;\n}\n\n.card {\n  flex: 1;\n  background-color: lavender;\n  padding: 16px;\n  border-radius: 8px;\n}\n\n@media (max-width: 500px) {\n  .row {\n    flex-direction: column;\n  }\n}\n"
+      }
+     ],
+     "html": "<div class=\"row\">\n  <div class=\"card\">News</div>\n  <div class=\"card\">Events</div>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "flex-align",
+     "title": "Flex alignment",
+     "short": "Space items evenly along a bar",
+     "chip": "justify-content",
+     "tier": "Core",
+     "intro": "With <b>display: flex</b>, <b>justify-content: space-between</b> pushes items to opposite ends and <b>align-items: center</b> lines them up vertically.",
+     "steps": [
+      {
+       "t": "Turn <b>.bar</b> into a dark flex bar with padding and white text.",
+       "code": ".bar {\n  display: flex;\n  background-color: #1e293b;\n  color: white;\n  padding: 12px 18px;\n}",
+       "check": {
+        "css": "\\.bar\\s*\\{[^}]*display\\s*:\\s*flex"
+       }
+      },
+      {
+       "t": "Push the logo and links apart with <b>justify-content: space-between;</b>.",
+       "code": "  justify-content: space-between;\n  align-items: center;",
+       "check": {
+        "css": "\\.bar\\s*\\{[^}]*justify-content\\s*:\\s*space-between"
+       },
+       "hint": "<b>align-items: center</b> keeps text and buttons level."
+      },
+      {
+       "t": "Style <b>.links</b> with <b>display: flex;</b> and a <b>14px</b> gap.",
+       "code": ".links {\n  display: flex;\n  gap: 14px;\n}\n\n.links a {\n  color: skyblue;\n  text-decoration: none;\n}",
+       "check": {
+        "css": "\\.links\\s*\\{[^}]*gap\\s*:"
+       },
+       "show": ".bar {\n  display: flex;\n  background-color: #1e293b;\n  color: white;\n  padding: 12px 18px;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.links {\n  display: flex;\n  gap: 14px;\n}\n\n.links a {\n  color: skyblue;\n  text-decoration: none;\n}\n"
+      }
+     ],
+     "html": "<header class=\"bar\">\n  <strong>PixelHub</strong>\n  <nav class=\"links\">\n    <a href=\"#\">Games</a>\n    <a href=\"#\">Art</a>\n    <a href=\"#\">Help</a>\n  </nav>\n</header>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "scroll-box",
+     "title": "Scroll boxes",
+     "short": "Keep long content inside a box",
+     "chip": "overflow",
+     "tier": "Core",
+     "intro": "When a box has a fixed <b>height</b>, long text can spill out. Set <b>overflow: auto</b> to add a tidy scrollbar instead.",
+     "steps": [
+      {
+       "t": "Give <b>.chat</b> a border, padding and a fixed <b>height: 110px;</b>.",
+       "code": ".chat {\n  border: 2px solid steelblue;\n  padding: 12px;\n  height: 110px;\n}",
+       "check": {
+        "css": "\\.chat\\s*\\{[^}]*height\\s*:"
+       }
+      },
+      {
+       "t": "Add <b>overflow: auto;</b> inside <b>.chat</b> so extra lines scroll.",
+       "code": "  overflow: auto;",
+       "check": {
+        "css": "\\.chat\\s*\\{[^}]*overflow(-y)?\\s*:\\s*(auto|scroll)"
+       },
+       "hint": "Try scrolling inside the box once <b>overflow: auto;</b> is added."
+      },
+      {
+       "t": "Style each <b>.msg</b> paragraph with a soft blue bubble.",
+       "code": ".msg {\n  background-color: aliceblue;\n  padding: 8px 10px;\n  border-radius: 8px;\n}",
+       "check": {
+        "css": "\\.msg\\s*\\{[^}]*background"
+       },
+       "show": ".chat {\n  border: 2px solid steelblue;\n  padding: 12px;\n  height: 110px;\n  overflow: auto;\n}\n\n.msg {\n  background-color: aliceblue;\n  padding: 8px 10px;\n  border-radius: 8px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"chat\">\n  <p class=\"msg\">Mia: Ready for the coding quiz?</p>\n  <p class=\"msg\">Leo: Yep, just loaded the editor!</p>\n  <p class=\"msg\">Mia: Awesome, level 1 starts now.</p>\n  <p class=\"msg\">Leo: Let us beat our high score!</p>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "image-fit",
+     "title": "Neat images",
+     "short": "Crop photos cleanly without stretching them",
+     "chip": "object-fit",
+     "tier": "Core",
+     "intro": "Setting a square size on a wide photo squashes it. Adding <b>object-fit: cover</b> trims the edges cleanly instead.",
+     "steps": [
+      {
+       "t": "Give <b>.thumb</b> a square size of <b>120px</b> by <b>120px</b>.",
+       "code": ".thumb {\n  width: 120px;\n  height: 120px;\n}",
+       "check": {
+        "css": "\\.thumb\\s*\\{[^}]*width\\s*:[^}]*height\\s*:"
+       }
+      },
+      {
+       "t": "Fix the squashed image with <b>object-fit: cover;</b>.",
+       "code": "  object-fit: cover;",
+       "check": {
+        "css": "\\.thumb\\s*\\{[^}]*object-fit\\s*:\\s*cover"
+       },
+       "hint": "Watch the hills un-squash as soon as you add <b>object-fit: cover;</b>."
+      },
+      {
+       "t": "Round <b>.thumb</b> into a neat frame with <b>border-radius</b> and a border.",
+       "code": "  border-radius: 16px;\n  border: 3px solid seagreen;",
+       "check": {
+        "css": "\\.thumb\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "show": ".thumb {\n  width: 120px;\n  height: 120px;\n  object-fit: cover;\n  border-radius: 16px;\n  border: 3px solid seagreen;\n}\n"
+      }
+     ],
+     "html": "<p>Square thumbnail from a wide picture:</p>\n<img class=\"thumb\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='100'%3E%3Crect width='260' height='100' fill='%23bae6fd'/%3E%3Ccircle cx='210' cy='28' r='16' fill='%23facc15'/%3E%3Cpolygon points='0,100 80,35 160,100' fill='%2316a34a'/%3E%3Cpolygon points='90,100 180,25 260,100' fill='%2315803d'/%3E%3C/svg%3E\" alt=\"Sunny green hills\">\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "layer-order",
+     "title": "Layer order",
+     "short": "Control which overlapping box sits on top",
+     "chip": "z-index",
+     "tier": "Core",
+     "intro": "When positioned boxes overlap, <b>z-index</b> sets the stacking order. Higher numbers sit in front of lower numbers.",
+     "steps": [
+      {
+       "t": "Give <b>.card</b> <b>position: absolute;</b>, size, padding and white text.",
+       "code": ".card {\n  position: absolute;\n  width: 130px;\n  height: 90px;\n  padding: 12px;\n  color: white;\n  border-radius: 10px;\n}",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*position\\s*:\\s*absolute"
+       }
+      },
+      {
+       "t": "Place <b>.one</b> at the top-left in coral with <b>z-index: 2;</b>.",
+       "code": ".one {\n  background-color: coral;\n  top: 20px;\n  left: 20px;\n  z-index: 2;\n}",
+       "check": {
+        "css": "\\.one\\s*\\{[^}]*z-index\\s*:\\s*2"
+       },
+       "hint": "Try changing <b>z-index</b> to <b>0</b> later to see it drop behind."
+      },
+      {
+       "t": "Place <b>.two</b> overlapping in teal with <b>z-index: 1;</b>.",
+       "code": ".two {\n  background-color: teal;\n  top: 55px;\n  left: 70px;\n  z-index: 1;\n}",
+       "check": {
+        "css": "\\.two\\s*\\{[^}]*z-index\\s*:\\s*1"
+       },
+       "show": ".card {\n  position: absolute;\n  width: 130px;\n  height: 90px;\n  padding: 12px;\n  color: white;\n  border-radius: 10px;\n}\n\n.one {\n  background-color: coral;\n  top: 20px;\n  left: 20px;\n  z-index: 2;\n}\n\n.two {\n  background-color: teal;\n  top: 55px;\n  left: 70px;\n  z-index: 1;\n}\n"
+      }
+     ],
+     "html": "<div class=\"card one\">Front Card</div>\n<div class=\"card two\">Back Card</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "box-sizing",
+     "title": "Exact box sizes",
+     "short": "Stop padding from growing box width",
+     "chip": "box-sizing",
+     "tier": "Core",
+     "intro": "Normally, padding and borders add extra width onto a box. Setting <b>box-sizing: border-box</b> keeps the total width exact.",
+     "steps": [
+      {
+       "t": "Give <b>.box</b> a width of <b>220px</b>, thick padding and a border.",
+       "code": ".box {\n  width: 220px;\n  padding: 20px;\n  border: 6px solid royalblue;\n  margin-bottom: 12px;\n  background-color: aliceblue;\n}",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*width\\s*:\\s*220px"
+       }
+      },
+      {
+       "t": "Add <b>box-sizing: border-box;</b> to <b>.exact</b> so it stays exactly 220px wide.",
+       "code": ".exact {\n  box-sizing: border-box;\n  border-color: seagreen;\n}",
+       "check": {
+        "css": "\\.exact\\s*\\{[^}]*box-sizing\\s*:\\s*border-box"
+       },
+       "hint": "Compare the width of the blue box and the green box in the preview!"
+      },
+      {
+       "t": "Add <b>border-radius: 10px;</b> inside <b>.box</b> to round both boxes.",
+       "code": "  border-radius: 10px;",
+       "check": {
+        "css": "\\.box\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "show": ".box {\n  width: 220px;\n  padding: 20px;\n  border: 6px solid royalblue;\n  margin-bottom: 12px;\n  background-color: aliceblue;\n  border-radius: 10px;\n}\n\n.exact {\n  box-sizing: border-box;\n  border-color: seagreen;\n}\n"
+      }
+     ],
+     "html": "<div class=\"box\">Default box (272px wide!)</div>\n<div class=\"box exact\">Border-box (Exact 220px)</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "pseudo-badges",
+     "title": "Extra decorations",
+     "short": "Add icons automatically before or after",
+     "chip": "::before",
+     "tier": "Core",
+     "intro": "<b>::before</b> and <b>::after</b> insert small decorations with <b>content</b> without editing your HTML tags.",
+     "steps": [
+      {
+       "t": "Style <b>.tip</b> with a soft yellow box, padding and a gold left border.",
+       "code": ".tip {\n  background-color: lightyellow;\n  padding: 12px 16px;\n  border-left: 4px solid gold;\n}",
+       "check": {
+        "css": "\\.tip\\s*\\{[^}]*border-left\\s*:"
+       }
+      },
+      {
+       "t": "Add a bold <b>TIP: </b> label automatically using <b>.tip::before</b>.",
+       "code": ".tip::before {\n  content: \"TIP: \";\n  font-weight: bold;\n  color: darkgoldenrod;\n}",
+       "check": {
+        "css": "\\.tip::before\\s*\\{[^}]*content\\s*:"
+       },
+       "hint": "Every <b>::before</b> rule must include <b>content: \"...\";</b> to appear."
+      },
+      {
+       "t": "Add a star after <b>.hot</b> links using <b>.hot::after</b>.",
+       "code": ".hot::after {\n  content: \" [NEW]\";\n  color: crimson;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.hot::after\\s*\\{[^}]*content\\s*:"
+       },
+       "show": ".tip {\n  background-color: lightyellow;\n  padding: 12px 16px;\n  border-left: 4px solid gold;\n}\n\n.tip::before {\n  content: \"TIP: \";\n  font-weight: bold;\n  color: darkgoldenrod;\n}\n\n.hot::after {\n  content: \" [NEW]\";\n  color: crimson;\n  font-weight: bold;\n}\n"
+      }
+     ],
+     "html": "<p class=\"tip\">Save your work often while coding.</p>\n<p class=\"hot\">Space Quest Challenge</p>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
      "slug": "side-by-side",
      "title": "Side by side",
      "short": "Put boxes in a row with flex",
@@ -1548,6 +4660,386 @@
      ],
      "html": "<h1>Hover on the box</h1>\n<div class=\"box\">Hello!</div>\n",
      "css": ".box {\n  background-color: hotpink;\n  width: 150px;\n  padding: 20px;\n}\n",
+     "file": "css"
+    },
+    {
+     "slug": "menu-bar",
+     "title": "Menu bar",
+     "short": "Build a neat top navigation bar",
+     "chip": "display: flex",
+     "tier": "Challenge",
+     "intro": "Combine <b>display: flex</b>, colours and padding to turn a plain list of links into a proper menu bar.",
+     "steps": [
+      {
+       "t": "Style <b>.menu</b> with a dark background, flex and a gap.",
+       "code": ".menu {\n  background-color: navy;\n  display: flex;\n  gap: 12px;\n  padding: 12px;\n}",
+       "check": {
+        "css": "\\.menu\\s*\\{[^}]*display\\s*:\\s*flex"
+       }
+      },
+      {
+       "t": "Make <b>.menu a</b> links white and remove their underlines.",
+       "code": ".menu a {\n  color: white;\n  text-decoration: none;\n}",
+       "check": {
+        "css": "\\.menu\\s+a\\s*\\{[^}]*color\\s*:\\s*white"
+       },
+       "hint": "<b>.menu a</b> targets only links inside the menu."
+      },
+      {
+       "t": "Add padding and rounded corners to each menu link.",
+       "code": "  padding: 8px 14px;\n  border-radius: 6px;",
+       "check": {
+        "css": "\\.menu\\s+a\\s*\\{[^}]*padding\\s*:"
+       }
+      },
+      {
+       "t": "Change the link background on <b>.menu a:hover</b>.",
+       "code": ".menu a:hover {\n  background-color: royalblue;\n}",
+       "check": {
+        "css": "\\.menu\\s+a:hover\\s*\\{[^}]*background"
+       },
+       "show": ".menu {\n  background-color: navy;\n  display: flex;\n  gap: 12px;\n  padding: 12px;\n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n  padding: 8px 14px;\n  border-radius: 6px;\n}\n\n.menu a:hover {\n  background-color: royalblue;\n}\n"
+      }
+     ],
+     "html": "<nav class=\"menu\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">News</a>\n  <a href=\"#\">Club</a>\n  <a href=\"#\">Join</a>\n</nav>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "grid-layout",
+     "title": "Grid layout",
+     "short": "Arrange cards into neat rows and columns",
+     "chip": "display: grid",
+     "tier": "Challenge",
+     "intro": "<b>display: grid</b> lines boxes up in columns. Use <b>grid-template-columns</b> to set how many columns you want.",
+     "steps": [
+      {
+       "t": "Turn <b>.grid</b> into a grid with <b>display: grid;</b>.",
+       "code": ".grid {\n  display: grid;\n}",
+       "check": {
+        "css": "\\.grid\\s*\\{[^}]*display\\s*:\\s*grid"
+       }
+      },
+      {
+       "t": "Split <b>.grid</b> into two equal columns and add a gap.",
+       "code": "  grid-template-columns: 1fr 1fr;\n  gap: 12px;",
+       "check": {
+        "css": "\\.grid\\s*\\{[^}]*grid-template-columns\\s*:"
+       },
+       "hint": "<b>1fr 1fr</b> makes two columns of equal width."
+      },
+      {
+       "t": "Style <b>.tile</b> with a background colour, padding and centred text.",
+       "code": ".tile {\n  background-color: skyblue;\n  padding: 24px;\n  text-align: center;\n}",
+       "check": {
+        "css": "\\.tile\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Make the tiles bold with rounded corners.",
+       "code": "  font-weight: bold;\n  border-radius: 8px;",
+       "check": {
+        "css": "\\.tile\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "show": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\n.tile {\n  background-color: skyblue;\n  padding: 24px;\n  text-align: center;\n  font-weight: bold;\n  border-radius: 8px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"grid\">\n  <div class=\"tile\">1</div>\n  <div class=\"tile\">2</div>\n  <div class=\"tile\">3</div>\n  <div class=\"tile\">4</div>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "card-design",
+     "title": "Card design",
+     "short": "Build a game card with a button",
+     "chip": "border-radius",
+     "tier": "Challenge",
+     "intro": "Combine rounded corners, shadows, spacing and button colours to build a neat game card.",
+     "steps": [
+      {
+       "t": "Give <b>.card</b> a width of <b>240px</b>, padding and rounded corners.",
+       "code": ".card {\n  width: 240px;\n  padding: 20px;\n  border-radius: 14px;\n}",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*border-radius\\s*:"
+       }
+      },
+      {
+       "t": "Add a light border and a <b>box-shadow</b> to <b>.card</b>.",
+       "code": "  border: 2px solid lightgray;\n  box-shadow: 0 6px 14px lightgray;",
+       "check": {
+        "css": "\\.card\\s*\\{[^}]*box-shadow\\s*:"
+       }
+      },
+      {
+       "t": "Make <b>.card h2</b> dark purple with <b>margin-top: 0;</b>.",
+       "code": ".card h2 {\n  color: darkslateblue;\n  margin-top: 0;\n}",
+       "check": {
+        "css": "\\.card\\s+h2\\s*\\{[^}]*color\\s*:"
+       }
+      },
+      {
+       "t": "Style <b>.card button</b> with a dark purple background and white text.",
+       "code": ".card button {\n  background-color: darkslateblue;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 8px;\n}",
+       "check": {
+        "css": "\\.card\\s+button\\s*\\{[^}]*background"
+       },
+       "hint": "<b>border: none;</b> removes the default grey button border.",
+       "show": ".card {\n  width: 240px;\n  padding: 20px;\n  border-radius: 14px;\n  border: 2px solid lightgray;\n  box-shadow: 0 6px 14px lightgray;\n}\n\n.card h2 {\n  color: darkslateblue;\n  margin-top: 0;\n}\n\n.card button {\n  background-color: darkslateblue;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 8px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"card\">\n  <h2>Dragon Quest</h2>\n  <p>Explore caves and collect magic gems.</p>\n  <button>Play Now</button>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "animations",
+     "title": "Animations",
+     "short": "Make elements bounce with @keyframes",
+     "chip": "@keyframes",
+     "tier": "Challenge",
+     "intro": "<b>@keyframes</b> sets the steps of a moving animation. Connect it to an element with the <b>animation</b> property.",
+     "steps": [
+      {
+       "t": "Style <b>.star</b> as a bright gold circle.",
+       "code": ".star {\n  width: 70px;\n  height: 70px;\n  background-color: gold;\n  border-radius: 50%;\n  text-align: center;\n  line-height: 70px;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.star\\s*\\{[^}]*border-radius\\s*:\\s*50%"
+       }
+      },
+      {
+       "t": "Create a <b>@keyframes bounce</b> rule using <b>translateY</b>.",
+       "code": "@keyframes bounce {\n  0% { transform: translateY(0); }\n  50% { transform: translateY(-20px); }\n  100% { transform: translateY(0); }\n}",
+       "check": {
+        "css": "@keyframes\\s+bounce\\s*\\{[\\s\\S]*50%"
+       },
+       "hint": "Negative <b>translateY</b> moves the circle upwards."
+      },
+      {
+       "t": "Add <b>animation: bounce 1s infinite;</b> inside <b>.star</b>.",
+       "code": "  animation: bounce 1s infinite;",
+       "check": {
+        "css": "\\.star\\s*\\{[^}]*animation\\s*:[^;]*bounce"
+       },
+       "show": ".star {\n  width: 70px;\n  height: 70px;\n  background-color: gold;\n  border-radius: 50%;\n  text-align: center;\n  line-height: 70px;\n  font-weight: bold;\n  animation: bounce 1s infinite;\n}\n\n@keyframes bounce {\n  0% { transform: translateY(0); }\n  50% { transform: translateY(-20px); }\n  100% { transform: translateY(0); }\n}\n"
+      }
+     ],
+     "html": "<div class=\"star\">+10</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "dark-mode",
+     "title": "Dark mode",
+     "short": "Style a sleek dark theme page",
+     "chip": "background-color",
+     "tier": "Challenge",
+     "intro": "Combine dark backgrounds, bright text, glowing borders and pill badges to build a sleek dark mode page.",
+     "steps": [
+      {
+       "t": "Give <b>body</b> a dark slate background and light text.",
+       "code": "body {\n  background-color: #111827;\n  color: #f3f4f6;\n  font-family: sans-serif;\n  padding: 16px;\n}",
+       "check": {
+        "css": "body\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Style <b>.panel</b> with a slightly lighter dark box and rounded corners.",
+       "code": ".panel {\n  background-color: #1f2937;\n  border: 1px solid #374151;\n  border-radius: 12px;\n  padding: 18px;\n}",
+       "check": {
+        "css": "\\.panel\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Make <b>.panel h2</b> bright sky blue.",
+       "code": ".panel h2 {\n  color: #38bdf8;\n  margin-top: 0;\n}",
+       "check": {
+        "css": "\\.panel\\s+h2\\s*\\{[^}]*color\\s*:"
+       }
+      },
+      {
+       "t": "Style <b>.status</b> as a glowing green pill badge.",
+       "code": ".status {\n  display: inline-block;\n  background-color: #065f46;\n  color: #6ee7b7;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-weight: bold;\n}",
+       "check": {
+        "css": "\\.status\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "hint": "Using a dark green fill with bright mint text looks great in dark mode.",
+       "show": "body {\n  background-color: #111827;\n  color: #f3f4f6;\n  font-family: sans-serif;\n  padding: 16px;\n}\n\n.panel {\n  background-color: #1f2937;\n  border: 1px solid #374151;\n  border-radius: 12px;\n  padding: 18px;\n}\n\n.panel h2 {\n  color: #38bdf8;\n  margin-top: 0;\n}\n\n.status {\n  display: inline-block;\n  background-color: #065f46;\n  color: #6ee7b7;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-weight: bold;\n}\n"
+      }
+     ],
+     "html": "<div class=\"panel\">\n  <h2>Night Dashboard</h2>\n  <p>All game servers are running smoothly.</p>\n  <span class=\"status\">ONLINE</span>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "hero-banner",
+     "title": "Hero banner",
+     "short": "Build a bold welcome banner with button",
+     "chip": "linear-gradient",
+     "tier": "Challenge",
+     "intro": "Combine a colour gradient, centred text, rounded corners and a styled link button to make a homepage hero banner.",
+     "steps": [
+      {
+       "t": "Style <b>.hero</b> with a blue gradient, white text and centred alignment.",
+       "code": ".hero {\n  background: linear-gradient(135deg, navy, royalblue);\n  color: white;\n  text-align: center;\n}",
+       "check": {
+        "css": "\\.hero\\s*\\{[^}]*linear-gradient"
+       }
+      },
+      {
+       "t": "Add generous padding, rounded corners and a shadow to <b>.hero</b>.",
+       "code": "  padding: 32px 20px;\n  border-radius: 16px;\n  box-shadow: 0 8px 18px lightgray;",
+       "check": {
+        "css": "\\.hero\\s*\\{[^}]*border-radius\\s*:"
+       }
+      },
+      {
+       "t": "Style <b>.cta</b> as a bright gold pill button with dark text.",
+       "code": ".cta {\n  display: inline-block;\n  background-color: gold;\n  color: black;\n  text-decoration: none;\n  font-weight: bold;\n  padding: 10px 22px;\n  border-radius: 24px;\n}",
+       "check": {
+        "css": "\\.cta\\s*\\{[^}]*background"
+       }
+      },
+      {
+       "t": "Add a <b>.cta:hover</b> rule that turns the button white.",
+       "code": ".cta:hover {\n  background-color: white;\n}",
+       "check": {
+        "css": "\\.cta:hover\\s*\\{[^}]*background"
+       },
+       "hint": "Give <b>.cta</b> <b>display: inline-block;</b> so top and bottom padding work properly.",
+       "show": ".hero {\n  background: linear-gradient(135deg, navy, royalblue);\n  color: white;\n  text-align: center;\n  padding: 32px 20px;\n  border-radius: 16px;\n  box-shadow: 0 8px 18px lightgray;\n}\n\n.cta {\n  display: inline-block;\n  background-color: gold;\n  color: black;\n  text-decoration: none;\n  font-weight: bold;\n  padding: 10px 22px;\n  border-radius: 24px;\n}\n\n.cta:hover {\n  background-color: white;\n}\n"
+      }
+     ],
+     "html": "<section class=\"hero\">\n  <h1>Code Club</h1>\n  <p>Build games, websites and cool apps every week.</p>\n  <a class=\"cta\" href=\"#\">Start Coding</a>\n</section>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "pricing-cards",
+     "title": "Pricing cards",
+     "short": "Style side-by-side plan cards with badges",
+     "chip": "display: flex",
+     "tier": "Challenge",
+     "intro": "Combine flexbox, shadows, a highlighted border and rounded buttons to build clean side-by-side plan cards.",
+     "steps": [
+      {
+       "t": "Place <b>.plans</b> side by side using <b>display: flex;</b> and a gap.",
+       "code": ".plans {\n  display: flex;\n  gap: 14px;\n}",
+       "check": {
+        "css": "\\.plans\\s*\\{[^}]*display\\s*:\\s*flex"
+       }
+      },
+      {
+       "t": "Style <b>.plan</b> cards with equal width, border, padding and rounded corners.",
+       "code": ".plan {\n  flex: 1;\n  border: 2px solid lightgray;\n  border-radius: 12px;\n  padding: 16px;\n  text-align: center;\n}",
+       "check": {
+        "css": "\\.plan\\s*\\{[^}]*border-radius\\s*:"
+       }
+      },
+      {
+       "t": "Highlight <b>.best</b> with a purple border and soft shadow.",
+       "code": ".best {\n  border-color: rebeccapurple;\n  box-shadow: 0 6px 14px lavender;\n}",
+       "check": {
+        "css": "\\.best\\s*\\{[^}]*border"
+       }
+      },
+      {
+       "t": "Style <b>.join</b> buttons with a purple background, white text and rounded corners.",
+       "code": ".join {\n  background-color: rebeccapurple;\n  color: white;\n  border: none;\n  padding: 8px 16px;\n  border-radius: 20px;\n}",
+       "check": {
+        "css": "\\.join\\s*\\{[^}]*background"
+       },
+       "hint": "Using two classes like <b>class=\"plan best\"</b> adds extra styling to one card.",
+       "show": ".plans {\n  display: flex;\n  gap: 14px;\n}\n\n.plan {\n  flex: 1;\n  border: 2px solid lightgray;\n  border-radius: 12px;\n  padding: 16px;\n  text-align: center;\n}\n\n.best {\n  border-color: rebeccapurple;\n  box-shadow: 0 6px 14px lavender;\n}\n\n.join {\n  background-color: rebeccapurple;\n  color: white;\n  border: none;\n  padding: 8px 16px;\n  border-radius: 20px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"plans\">\n  <div class=\"plan\">\n    <h2>Starter</h2>\n    <p>Free</p>\n    <button class=\"join\">Pick Starter</button>\n  </div>\n  <div class=\"plan best\">\n    <h2>Pro Club</h2>\n    <p>50 Stars</p>\n    <button class=\"join\">Pick Pro</button>\n  </div>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "profile-card",
+     "title": "Profile card",
+     "short": "Build a centred gamer profile card",
+     "chip": "object-fit",
+     "tier": "Challenge",
+     "intro": "Combine a centred card, circular <b>object-fit</b> avatar, flex stat row and styled button to build a sleek profile card.",
+     "steps": [
+      {
+       "t": "Style <b>.profile</b> as a centred white card with shadow and rounded corners.",
+       "code": ".profile {\n  max-width: 260px;\n  margin: 0 auto;\n  padding: 20px;\n  text-align: center;\n  border-radius: 16px;\n  box-shadow: 0 6px 16px lightgray;\n}",
+       "check": {
+        "css": "\\.profile\\s*\\{[^}]*margin\\s*:\\s*0\\s+auto"
+       }
+      },
+      {
+       "t": "Turn <b>.avatar</b> into a neat <b>80px</b> circle using <b>object-fit: cover;</b>.",
+       "code": ".avatar {\n  width: 80px;\n  height: 80px;\n  object-fit: cover;\n  border-radius: 50%;\n}",
+       "check": {
+        "css": "\\.avatar\\s*\\{[^}]*object-fit\\s*:\\s*cover"
+       }
+      },
+      {
+       "t": "Spread <b>.stats</b> evenly with <b>display: flex;</b> and <b>justify-content: space-around;</b>.",
+       "code": ".stats {\n  display: flex;\n  justify-content: space-around;\n  margin: 14px 0;\n}",
+       "check": {
+        "css": "\\.stats\\s*\\{[^}]*display\\s*:\\s*flex"
+       }
+      },
+      {
+       "t": "Style <b>.follow</b> as an indigo pill button with white text.",
+       "code": ".follow {\n  background-color: indigo;\n  color: white;\n  border: none;\n  padding: 10px 24px;\n  border-radius: 20px;\n}",
+       "check": {
+        "css": "\\.follow\\s*\\{[^}]*border-radius\\s*:"
+       },
+       "hint": "Using <b>border-radius: 50%</b> on a square image makes a perfect circle.",
+       "show": ".profile {\n  max-width: 260px;\n  margin: 0 auto;\n  padding: 20px;\n  text-align: center;\n  border-radius: 16px;\n  box-shadow: 0 6px 16px lightgray;\n}\n\n.avatar {\n  width: 80px;\n  height: 80px;\n  object-fit: cover;\n  border-radius: 50%;\n}\n\n.stats {\n  display: flex;\n  justify-content: space-around;\n  margin: 14px 0;\n}\n\n.follow {\n  background-color: indigo;\n  color: white;\n  border: none;\n  padding: 10px 24px;\n  border-radius: 20px;\n}\n"
+      }
+     ],
+     "html": "<div class=\"profile\">\n  <img class=\"avatar\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c7d2fe'/%3E%3Ccircle cx='80' cy='46' r='22' fill='%234338ca'/%3E%3Cellipse cx='80' cy='106' rx='40' ry='28' fill='%234338ca'/%3E%3C/svg%3E\" alt=\"Avatar\">\n  <h2>PixelNova</h2>\n  <div class=\"stats\">\n    <span><b>12</b> Games</span>\n    <span><b>480</b> Stars</span>\n  </div>\n  <button class=\"follow\">Follow</button>\n</div>\n",
+     "css": "",
+     "file": "css"
+    },
+    {
+     "slug": "chat-bubbles",
+     "title": "Chat bubbles",
+     "short": "Style left and right message bubbles",
+     "chip": "align-self",
+     "tier": "Challenge",
+     "intro": "Combine a vertical flex container with <b>align-self</b>, rounded corners and two message classes to build a chat screen.",
+     "steps": [
+      {
+       "t": "Turn <b>.thread</b> into a vertical flex column with a gap and max-width.",
+       "code": ".thread {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  max-width: 340px;\n}",
+       "check": {
+        "css": "\\.thread\\s*\\{[^}]*flex-direction\\s*:\\s*column"
+       }
+      },
+      {
+       "t": "Style <b>.bubble</b> with padding, rounded corners and <b>max-width: 75%;</b>.",
+       "code": ".bubble {\n  padding: 10px 14px;\n  border-radius: 16px;\n  max-width: 75%;\n}",
+       "check": {
+        "css": "\\.bubble\\s*\\{[^}]*border-radius\\s*:"
+       }
+      },
+      {
+       "t": "Align <b>.them</b> to the left using <b>align-self: flex-start;</b> and a grey fill.",
+       "code": ".them {\n  align-self: flex-start;\n  background-color: #e5e7eb;\n}",
+       "check": {
+        "css": "\\.them\\s*\\{[^}]*align-self\\s*:\\s*flex-start"
+       }
+      },
+      {
+       "t": "Align <b>.me</b> to the right using <b>align-self: flex-end;</b> in royalblue.",
+       "code": ".me {\n  align-self: flex-end;\n  background-color: royalblue;\n  color: white;\n}",
+       "check": {
+        "css": "\\.me\\s*\\{[^}]*align-self\\s*:\\s*flex-end"
+       },
+       "hint": "<b>align-self</b> lets individual flex items sit on the left or right.",
+       "show": ".thread {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  max-width: 340px;\n}\n\n.bubble {\n  padding: 10px 14px;\n  border-radius: 16px;\n  max-width: 75%;\n}\n\n.them {\n  align-self: flex-start;\n  background-color: #e5e7eb;\n}\n\n.me {\n  align-self: flex-end;\n  background-color: royalblue;\n  color: white;\n}\n"
+      }
+     ],
+     "html": "<div class=\"thread\">\n  <div class=\"bubble them\">Hey! Did you finish the CSS challenge?</div>\n  <div class=\"bubble me\">Just finished it now!</div>\n  <div class=\"bubble them\">Nice one, show me at lunch!</div>\n</div>\n",
+     "css": "",
      "file": "css"
     }
    ]

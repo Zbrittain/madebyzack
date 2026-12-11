@@ -1,0 +1,1720 @@
+[
+ {
+  "id": "2.1.1-b2-001",
+  "spec": "2.1.1",
+  "concepts": [
+   "decomposition"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A team of programmers is creating an app for smart parcel lockers at a train station. They split the problem into three smaller modules: booking a locker, opening a locker, and sending text alerts.",
+  "group": "2.1-b2-g1",
+  "question": "Explain <b>one</b> benefit to the team of decomposing the parcel locker app into smaller modules.",
+  "ms": [
+   "Different programmers can work on different modules at the same time...",
+   "...so the parcel locker app is finished more quickly // each module is easier to test and fix separately"
+  ],
+  "ms_note": "1 mark for the point, 1 mark for a linked explanation applied to the team or parcel locker app. Max 2.",
+  "allow": [
+   "Smaller modules are easier to understand / code / debug...",
+   "...which reduces errors in the locker booking / opening / alert features"
+  ],
+  "reject": [
+   "It makes it easier / faster (not enough without saying what or why)",
+   "General answers with no link to the team or the parcel locker app (for the second mark)"
+  ],
+  "model_answer": "Different programmers on the team can code and test each locker module at the same time, which helps them finish the app faster.",
+  "guide": "For an 'explain' question worth 2 marks, make one clear point and follow it with 'so that' or 'because', linking back to the scenario.",
+  "hint": "Think about how a team of programmers works when a big job is split into smaller parts.",
+  "starter": "Decomposing the app helps the team because...",
+  "breakdown": [
+   {
+    "h": "Identify what decomposition does",
+    "b": "Decomposition splits a large problem into smaller, manageable sub-problems."
+   },
+   {
+    "h": "Link to the scenario",
+    "b": "In a programming team, each developer can work on one module (such as booking or alerts) separately."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'it is easier' without explaining why or connecting it to the team building the app."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the 'opening a locker' module be decomposed even further?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.1-b2-002",
+  "spec": "2.1.1",
+  "concepts": [
+   "abstraction"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "identify",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A team of programmers is creating an app for smart parcel lockers at a train station. They split the problem into three smaller modules: booking a locker, opening a locker, and sending text alerts.",
+  "group": "2.1-b2-g1",
+  "question": "The app shows a simplified map of the train station so customers can find the lockers.<br>Identify <b>two</b> details of the train station that have been removed using abstraction.",
+  "ms": [
+   "Train timetables / platform departure boards",
+   "Ticket machines / benches / bins / shops / cafes",
+   "Number of people / passengers in the station",
+   "Colours or textures of the station walls / floor"
+  ],
+  "ms_note": "1 mark per valid detail removed from the station map, max 2. Only mark the first two answers given.",
+  "allow": [
+   "Any sensible physical detail of a train station not needed to locate the lockers"
+  ],
+  "reject": [
+   "The entrance to the station (needed to navigate to the lockers)",
+   "The location of the parcel lockers (the main goal of the map)",
+   "Unnecessary details (too vague; must name specific details)"
+  ],
+  "model_answer": "1. Train departure times on screens.<br>2. Shops and seating areas in the station.",
+  "guide": "Abstraction removes unnecessary details so the user can focus on what matters. Always name specific real-world details from the scenario.",
+  "hint": "What things inside a real train station do you not need to see just to walk to a locker?",
+  "breakdown": [
+   {
+    "h": "Recall abstraction",
+    "b": "Abstraction hides unneeded detail and keeps only what is important for solving the problem."
+   },
+   {
+    "h": "Apply to the station map",
+    "b": "To walk to the lockers, a user needs paths and walls, not train times, adverts or benches."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Naming things the map must keep, such as where the lockers are."
+   },
+   {
+    "h": "Follow-up",
+    "b": "State one detail the station map must keep and explain why."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-001",
+  "spec": "2.1.2",
+  "concepts": [
+   "inputs-processes-outputs",
+   "pseudocode"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A team of programmers is creating an app for smart parcel lockers at a train station. They split the problem into three smaller modules: booking a locker, opening a locker, and sending text alerts.",
+  "group": "2.1-b2-g1",
+  "question": "Part of the code for opening a locker is shown below.<br><pre>code = input(\"Enter 6-digit PIN\")\nif code == storedPIN then\n    print(\"Door unlocked\")\nelse\n    print(\"Wrong PIN\")\nendif</pre>Complete the table to identify <b>one</b> input, <b>one</b> process and <b>one</b> output from this code.",
+  "data": {
+   "columns": [
+    "Stage",
+    "Example from the locker code"
+   ],
+   "rows": [
+    [
+     "Input",
+     null
+    ],
+    [
+     "Process",
+     null
+    ],
+    [
+     "Output",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Input",
+     "The 6-digit PIN entered by the user (code)"
+    ],
+    [
+     "Process",
+     "Comparing code with storedPIN"
+    ],
+    [
+     "Output",
+     "Displaying \"Door unlocked\" or \"Wrong PIN\""
+    ]
+   ]
+  },
+  "ms": [
+   "Input: The 6-digit PIN entered by the user // code",
+   "Process: Checking / comparing whether code equals storedPIN",
+   "Output: The message \"Door unlocked\" or \"Wrong PIN\" displayed on screen"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "Input: user typing their PIN / code",
+   "Process: deciding which message to show",
+   "Output: unlocking message / error message"
+  ],
+  "reject": [
+   "StoredPIN on its own as an input (it is already stored in the system)",
+   "Repeating the same item in two rows"
+  ],
+  "model_answer": "Input: The 6-digit PIN entered by the user. Process: Comparing the entered PIN with storedPIN. Output: Showing \"Door unlocked\" or \"Wrong PIN\".",
+  "guide": "Look for input() for inputs, comparisons or calculations for processes, and print() for outputs.",
+  "hint": "Check which line gets data from the user, which line makes a check, and which lines show messages.",
+  "breakdown": [
+   {
+    "h": "Find the input",
+    "b": "Line 1 uses <code>input()</code> to read the 6-digit PIN from the customer."
+   },
+   {
+    "h": "Find the process",
+    "b": "Line 2 compares the entered <code>code</code> against <code>storedPIN</code>."
+   },
+   {
+    "h": "Find the output",
+    "b": "Lines 3 and 5 use <code>print()</code> to display a message to the user."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What data type should <code>code</code> be stored as, and why?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-001",
+  "spec": "2.1.3",
+  "concepts": [
+   "linear-search",
+   "binary-search",
+   "comparing-searches"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A veterinary surgery stores the names of pets booked in for appointments today in an unsorted array:<br><pre>array today[6]\ntoday = [\"Milo\", \"Poppy\", \"Rex\", \"Bramble\", \"Luna\", \"Oscar\"]</pre>",
+  "group": "2.1-b2-g2",
+  "question": "State the name of the search algorithm that must be used to find <code>\"Bramble\"</code> in this array.",
+  "data": {
+   "accept": [
+    "linear search",
+    "linear"
+   ]
+  },
+  "ms": [
+   "Linear (search)"
+  ],
+  "ms_note": "1 mark for linear search.",
+  "allow": [
+   "Linear"
+  ],
+  "reject": [
+   "Binary search (the array is not sorted)",
+   "Bubble sort / insertion sort / merge sort (these are sorting algorithms)"
+  ],
+  "model_answer": "Linear search",
+  "guide": "Check whether the data is sorted first. Unsorted data can only be searched with a linear search.",
+  "hint": "Look at the order of the pet names in the array. Are they in alphabetical order?",
+  "breakdown": [
+   {
+    "h": "Check the array order",
+    "b": "Milo, Poppy, Rex, Bramble, Luna, Oscar is not in alphabetical order."
+   },
+   {
+    "h": "Pick the valid search",
+    "b": "Binary search requires sorted data, so only a linear search works here."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing binary search without checking if the list is sorted."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many items does a linear search check before finding \"Bramble\"?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-002",
+  "spec": "2.1.3",
+  "concepts": [
+   "binary-search"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A veterinary surgery stores the names of pets booked in for appointments today in an unsorted array:<br><pre>array today[6]\ntoday = [\"Milo\", \"Poppy\", \"Rex\", \"Bramble\", \"Luna\", \"Oscar\"]</pre>",
+  "group": "2.1-b2-g2",
+  "question": "The surgery's main database stores registered pet names in alphabetical order. A small section of this sorted array is shown below.<br><pre>array pets[7]\npets = [\"Alfie\", \"Bella\", \"Charlie\", \"Daisy\", \"Eddie\", \"Freddie\", \"George\"]</pre>Describe the steps a binary search takes to check whether <code>\"Frankie\"</code> is in the <code>pets</code> array.",
+  "ms": [
+   "Checks the middle item \"Daisy\" and sees \"Frankie\" comes after it, so discards the left half (\"Alfie\" to \"Daisy\")",
+   "Checks the middle of the remaining items, \"Freddie\", and sees \"Frankie\" comes before it, so discards \"Freddie\" and \"George\"",
+   "Checks the last remaining item \"Eddie\", sees it does not match \"Frankie\", and stops / reports not found"
+  ],
+  "ms_note": "1 mark per step in the correct sequence, max 3.",
+  "allow": [
+   "Identifying middle indices 3, 5 and 4 with the corresponding pet names",
+   "Explaining that the remaining sublist becomes empty after checking \"Eddie\""
+  ],
+  "reject": [
+   "Checking every item one by one from \"Alfie\" (that is a linear search)",
+   "Stopping at \"Freddie\" without checking \"Eddie\""
+  ],
+  "model_answer": "First, the binary search checks the middle name \"Daisy\". Since \"Frankie\" is after \"Daisy\" alphabetically, it discards the first half of the list. Next, it checks the middle of the remaining names, which is \"Freddie\". Since \"Frankie\" comes before \"Freddie\", it discards \"Freddie\" and \"George\". Finally, it checks \"Eddie\", sees it is not a match, and stops because no items are left.",
+  "guide": "Name the exact middle item checked at each step and state which half of the list is discarded.",
+  "hint": "Find the middle name of all 7 pets first, then keep halving the part where \"Frankie\" would belong.",
+  "breakdown": [
+   {
+    "h": "Step 1: Middle of 7 items",
+    "b": "Index 3 is \"Daisy\". \"Frankie\" > \"Daisy\", so keep [\"Eddie\", \"Freddie\", \"George\"]."
+   },
+   {
+    "h": "Step 2: Middle of 3 items",
+    "b": "Index 5 is \"Freddie\". \"Frankie\" < \"Freddie\", so keep [\"Eddie\"]."
+   },
+   {
+    "h": "Step 3: Final item",
+    "b": "Index 4 is \"Eddie\". It does not match \"Frankie\", and no items remain, so \"Frankie\" is not found."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many comparisons did it take to prove \"Frankie\" is not in the array?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-003",
+  "spec": "2.1.3",
+  "concepts": [
+   "comparing-searches",
+   "binary-search",
+   "linear-search"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A veterinary surgery stores the names of pets booked in for appointments today in an unsorted array:<br><pre>array today[6]\ntoday = [\"Milo\", \"Poppy\", \"Rex\", \"Bramble\", \"Luna\", \"Oscar\"]</pre>",
+  "group": "2.1-b2-g2",
+  "question": "The full database now holds 20,000 sorted pet records.<br>Explain why a binary search is faster than a linear search on this database, and state <b>one</b> disadvantage of using a binary search.",
+  "ms": [
+   "Binary search repeatedly halves the remaining records after each comparison...",
+   "...so far fewer comparisons are needed than checking all 20,000 records one by one",
+   "Disadvantage: The pet records must be kept in sorted order // a binary search is more complex to code than a linear search"
+  ],
+  "ms_note": "2 marks for the explanation (1 for halving / discarding half, 1 for fewer comparisons on the 20,000 records), 1 mark for the disadvantage. Max 3.",
+  "allow": [
+   "Binary search eliminates half the search area each step (1st mark)",
+   "Linear search may have to check up to 20,000 records in the worst case (2nd mark)"
+  ],
+  "reject": [
+   "It is quicker / more efficient (not enough without explaining halving and fewer comparisons)",
+   "Takes more memory (not a required J277 point for binary search)"
+  ],
+  "model_answer": "A binary search repeatedly halves the remaining pet records after every check, so it needs far fewer comparisons than a linear search, which could check all 20,000 records one by one. However, one disadvantage is that the database must be kept sorted before a binary search can work.",
+  "guide": "Mention 'halving the list' and 'fewer comparisons' to earn both marks when comparing binary search speed against linear search.",
+  "hint": "Think about how much of the 20,000-record list disappears after just one check in a binary search.",
+  "breakdown": [
+   {
+    "h": "Why binary search is faster",
+    "b": "Each check cuts the remaining records in half instead of eliminating just one record."
+   },
+   {
+    "h": "Apply to 20,000 records",
+    "b": "Linear search could check 20,000 records, whereas binary search needs at most 15 checks."
+   },
+   {
+    "h": "State one disadvantage",
+    "b": "The data must be sorted first (and re-sorted when new pets are added), or it is harder to program."
+   },
+   {
+    "h": "Follow-up",
+    "b": "When might a linear search still be the better choice?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-004",
+  "spec": "2.1.3",
+  "concepts": [
+   "bubble-sort"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A school athletics club records 100-metre sprint times in seconds. The coach wants to sort the times from fastest (lowest) to slowest (highest).",
+  "group": "2.1-b2-g3",
+  "question": "A group of five runners has the following times:<br><pre>array times[5]\ntimes = [14.2, 12.8, 13.5, 11.9, 13.1]</pre>Show the order of the times in the array after the <b>first</b> pass and after the <b>second</b> pass of a bubble sort.",
+  "ms": [
+   "After pass 1: 12.8, 13.5, 11.9, 13.1, 14.2",
+   "After pass 2: 12.8, 11.9, 13.1, 13.5, 14.2"
+  ],
+  "ms_note": "1 mark for the exact list after pass 1, 1 mark for the exact list after pass 2.",
+  "allow": [
+   "Lists written with or without square brackets"
+  ],
+  "reject": [
+   "The fully sorted list [11.9, 12.8, 13.1, 13.5, 14.2] for pass 2"
+  ],
+  "model_answer": "After pass 1: [12.8, 13.5, 11.9, 13.1, 14.2]<br>After pass 2: [12.8, 11.9, 13.1, 13.5, 14.2]",
+  "guide": "Compare adjacent pairs from left to right. In pass 1 the largest number bubbles to the end; in pass 2 the second-largest bubbles into place.",
+  "hint": "Compare two neighbours at a time from left to right and swap if the left number is bigger.",
+  "breakdown": [
+   {
+    "h": "Trace Pass 1",
+    "b": "14.2 swaps past 12.8, then 13.5, then 11.9, then 13.1, leaving [12.8, 13.5, 11.9, 13.1, 14.2]."
+   },
+   {
+    "h": "Trace Pass 2",
+    "b": "12.8 and 13.5 stay. 13.5 swaps past 11.9 and 13.1, leaving [12.8, 11.9, 13.1, 13.5, 14.2]."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Sorting the whole list in one go instead of stopping at the end of each pass."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many more passes are needed before the bubble sort finishes?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-005",
+  "spec": "2.1.3",
+  "concepts": [
+   "insertion-sort"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A school athletics club records 100-metre sprint times in seconds. The coach wants to sort the times from fastest (lowest) to slowest (highest).",
+  "group": "2.1-b2-g3",
+  "question": "A second group of runners has these times:<br><code>13.4, 12.1, 14.0, 11.8, 12.9</code><br>Show the stages of an insertion sort to put this list into ascending order.",
+  "ms": [
+   "12.1, 13.4, 14.0, 11.8, 12.9 (12.1 inserted before 13.4)",
+   "12.1, 13.4, 14.0, 11.8, 12.9 (14.0 checked and stays in place)",
+   "11.8, 12.1, 13.4, 14.0, 12.9 (11.8 inserted at the start)",
+   "11.8, 12.1, 12.9, 13.4, 14.0 (12.9 inserted between 12.1 and 13.4)"
+  ],
+  "ms_note": "1 mark for showing 12.1 placed before 13.4, 1 mark for 11.8 placed at the start, 1 mark for 12.9 placed between 12.1 and 13.4. Max 3.",
+  "allow": [
+   "Showing the sorted and unsorted parts separated at each step",
+   "Omitting the unchanged line for 14.0 if the other three steps are clearly shown"
+  ],
+  "reject": [
+   "Only writing the final sorted list with no intermediate steps"
+  ],
+  "model_answer": "Start: [13.4] 12.1, 14.0, 11.8, 12.9<br>Step 1: [12.1, 13.4] 14.0, 11.8, 12.9<br>Step 2: [12.1, 13.4, 14.0] 11.8, 12.9<br>Step 3: [11.8, 12.1, 13.4, 14.0] 12.9<br>Step 4: [11.8, 12.1, 12.9, 13.4, 14.0]",
+  "guide": "Take one item at a time from the unsorted right side and insert it into its exact position in the sorted left side.",
+  "hint": "Keep the left side sorted and insert the next number from the right into its proper place each step.",
+  "breakdown": [
+   {
+    "h": "First item",
+    "b": "13.4 starts as a sorted list of one item."
+   },
+   {
+    "h": "Insert 12.1 and 14.0",
+    "b": "12.1 moves in front of 13.4. Next, 14.0 is larger than 13.4 so it stays put."
+   },
+   {
+    "h": "Insert 11.8 and 12.9",
+    "b": "11.8 moves to the very front. Finally, 12.9 slots between 12.1 and 13.4."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does insertion sort take very few comparisons when a list is already nearly sorted?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-006",
+  "spec": "2.1.3",
+  "concepts": [
+   "merge-sort",
+   "insertion-sort"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "justify",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A school athletics club records 100-metre sprint times in seconds. The coach wants to sort the times from fastest (lowest) to slowest (highest).",
+  "group": "2.1-b2-g3",
+  "question": "At the end of the season, the club combines 2,000 sprint times from several schools into one unsorted list.<br>State whether a <b>merge sort</b> or an <b>insertion sort</b> should be used to sort this list, and justify your choice.",
+  "ms": [
+   "Choice: Merge sort",
+   "Merge sort splits the 2,000 times into smaller lists and merges them in order, so it is much faster on large lists...",
+   "...whereas an insertion sort has to compare and shift many items across a 2,000-item unsorted list"
+  ],
+  "ms_note": "1 mark for choosing merge sort, up to 2 marks for justification linked to the large unsorted list of 2,000 times. Max 3.",
+  "allow": [
+   "Merge sort has a consistent time performance regardless of how unsorted the 2,000 times are"
+  ],
+  "reject": [
+   "Insertion sort (not suitable for a large unsorted list of 2,000 items)",
+   "Merge sort is faster (not enough without explaining why or comparing with insertion sort on the 2,000 items)"
+  ],
+  "model_answer": "The club should use a merge sort. A merge sort repeatedly splits the 2,000 times into single items and merges them back together in order, making it much faster on large datasets. An insertion sort would be slow because it has to compare and shift many items through a long unsorted list.",
+  "guide": "For 'justify', state your choice clearly first, then give two linked reasons comparing it against the alternative in the scenario.",
+  "hint": "Think about how many items are in the list and whether they are already nearly sorted or completely mixed up.",
+  "starter": "The club should use a merge sort because...",
+  "breakdown": [
+   {
+    "h": "Make the choice",
+    "b": "2,000 unsorted items is a large dataset, so merge sort is the best choice."
+   },
+   {
+    "h": "Compare the two algorithms",
+    "b": "Merge sort divides and conquers efficiently, while insertion sort slows down heavily on large unsorted lists."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing insertion sort, which only shines on small or nearly sorted lists."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one disadvantage of merge sort compared to insertion sort."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-002",
+  "spec": "2.1.2",
+  "concepts": [
+   "pseudocode",
+   "nesting"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A bakery has an online ordering program that calculates the total cost of a cake order including delivery.",
+  "group": "2.1-b2-g4",
+  "question": "Part of the delivery algorithm is written in OCR Exam Reference Language below.<br><pre>total = float(input(\"Enter order total\"))\npostcode = input(\"Enter postcode\")\nif total >= 30.0 then\n    delivery = 0.0\nelse\n    if postcode == \"LS1\" OR postcode == \"LS2\" then\n        delivery = 3.5\n    else\n        delivery = 5.0\n    endif\nendif\nprint(total + delivery)</pre>State the value output when:<br>(a) <code>total</code> is <code>22.0</code> and <code>postcode</code> is <code>\"LS2\"</code><br>(b) <code>total</code> is <code>30.0</code> and <code>postcode</code> is <code>\"BD1\"</code>",
+  "ms": [
+   "(a) 25.5",
+   "(b) 30.0"
+  ],
+  "ms_note": "1 mark for each correct output.",
+  "allow": [
+   "(a) 25.50 / £25.50",
+   "(b) 30 / 30.00 / £30 / £30.00"
+  ],
+  "reject": [
+   "(a) 3.5 (delivery charge only, forgot to add total)",
+   "(b) 35.0 (used >= wrongly; 30.0 qualifies for free delivery)"
+  ],
+  "model_answer": "(a) 25.5<br>(b) 30.0",
+  "guide": "Trace which branch of the nested 'if' statement runs for each input, and check the final print line adds total and delivery together.",
+  "hint": "Check the >= condition carefully for 30.0, and remember the last line adds delivery to total.",
+  "breakdown": [
+   {
+    "h": "Trace part (a)",
+    "b": "22.0 >= 30.0 is false. Postcode is LS2, so delivery is 3.5. 22.0 + 3.5 = 25.5."
+   },
+   {
+    "h": "Trace part (b)",
+    "b": "30.0 >= 30.0 is true, so delivery is 0.0. 30.0 + 0.0 = 30.0."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Outputting only the delivery fee instead of total + delivery."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What construct is used inside the else branch?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-003",
+  "spec": "2.1.2",
+  "concepts": [
+   "syntax-and-logic-errors",
+   "fixing-algorithms"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "refine",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A bakery has an online ordering program that calculates the total cost of a cake order including delivery.",
+  "group": "2.1-b2-g4",
+  "question": "Cupcakes cost £1.75 each. Customers who buy <b>6 or more</b> cupcakes get £2.00 off the total cost.<br>The algorithm below has <b>one</b> logic error and <b>one</b> syntax error.<br><pre>01 qty = int(input(\"How many cupcakes?\"))\n02 cost = qty * 1.75\n03 if qty > 6 then\n04     cost = cost - 2\n05 endif\n06 pritn(cost)</pre>Identify the line number of each error and write the corrected line.",
+  "data": {
+   "code": "01 qty = int(input(\"How many cupcakes?\"))\n02 cost = qty * 1.75\n03 if qty > 6 then\n04     cost = cost - 2\n05 endif\n06 pritn(cost)",
+   "answers": [
+    "if qty >= 6 then",
+    "print(cost)"
+   ]
+  },
+  "ms": [
+   "Line 03 / line 3",
+   "Corrected line: if qty >= 6 then // if qty > 5 then",
+   "Line 06 / line 6",
+   "Corrected line: print(cost)"
+  ],
+  "ms_note": "1 mark for each correct line number, 1 mark for each corrected line. Max 4.",
+  "allow": [
+   "Equivalent Python syntax such as if qty >= 6: and print(cost)"
+  ],
+  "reject": [
+   "Naming the type of error without giving the line number or corrected code"
+  ],
+  "model_answer": "Line 03 should be: if qty >= 6 then<br>Line 06 should be: print(cost)",
+  "guide": "Read every line for typos (syntax errors), then check boundary conditions like > versus >= against the rules in the question (logic errors).",
+  "hint": "Check what happens if a customer buys exactly 6 cupcakes, and check the spelling of every command.",
+  "breakdown": [
+   {
+    "h": "Find the logic error",
+    "b": "Line 03 uses <code>qty > 6</code>, which misses customers buying 6 cupcakes. It needs <code>qty >= 6</code>."
+   },
+   {
+    "h": "Find the syntax error",
+    "b": "Line 06 spells <code>print</code> as <code>pritn</code>, which will not translate."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Fixing the error without writing the line number."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What test data value best catches the error on line 03?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-004",
+  "spec": "2.1.2",
+  "concepts": [
+   "pseudocode",
+   "inputs-processes-outputs",
+   "nesting"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 6,
+  "difficulty": 3,
+  "context": "A bakery has an online ordering program that calculates the total cost of a cake order including delivery.",
+  "group": "2.1-b2-g4",
+  "question": "The bakery runs a loyalty points scheme:<br>• Customers earn <b>10 points</b> for every whole <b>£5</b> spent in total (for example, £14.50 earns 20 points).<br>• If any single item in the order costs <b>£15 or more</b>, the customer also earns <b>25 bonus points</b> (added once per order).<br><br>Write an algorithm using OCR Exam Reference Language or a high-level programming language that:<br>• asks the user how many items are in their order<br>• inputs the price of each item and calculates the total cost<br>• calculates the loyalty points earned, including any bonus points<br>• outputs the total points earned.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": [
+    {
+     "input": [
+      "3",
+      "4.00",
+      "6.50",
+      "4.00"
+     ],
+     "output": [
+      "20"
+     ]
+    },
+    {
+     "input": [
+      "2",
+      "16.00",
+      "3.00"
+     ],
+     "output": [
+      "55"
+     ]
+    }
+   ]
+  },
+  "ms": [
+   "Inputs the number of items in the order",
+   "Uses a loop that repeats once for each item",
+   "Inputs each item price inside the loop and adds it to a running total",
+   "Checks if an item price is >= 15 and sets a flag / adds 25 bonus points once only",
+   "Calculates whole £5 points using integer division (total DIV 5) * 10",
+   "Outputs the final total points after the loop"
+  ],
+  "ms_note": "1 mark per feature, max 6. Accept any logically equivalent answer in ERL, Python or clear pseudocode. Ignore minor syntax errors.",
+  "allow": [
+   "Using a Boolean flag such as bonus = true inside the loop, then adding 25 after the loop",
+   "Adding 25 inside the loop only if bonus has not already been added",
+   "int(total / 5) * 10 or (total // 5) * 10 in Python"
+  ],
+  "reject": [
+   "Adding 25 bonus points multiple times if more than one item costs £15 or more"
+  ],
+  "model_answer": "items = int(input(\"How many items?\"))\ntotal = 0.0\nbonus = false\nfor i = 1 to items\n    price = float(input(\"Enter item price\"))\n    total = total + price\n    if price >= 15.0 then\n        bonus = true\n    endif\nnext i\npoints = (total DIV 5) * 10\nif bonus == true then\n    points = points + 25\nendif\nprint(points)",
+  "guide": "Break the problem into bullet points matching the question: input count, loop to sum prices and check for £15+, calculate DIV 5 points, then output.",
+  "hint": "Use a Boolean variable to remember if at least one item was £15 or more, and use DIV to count whole £5s.",
+  "breakdown": [
+   {
+    "h": "Set up variables and loop",
+    "b": "Read <code>items</code>, set <code>total = 0</code> and <code>bonus = false</code>, then loop from 1 to <code>items</code>."
+   },
+   {
+    "h": "Check each price",
+    "b": "Inside the loop, add <code>price</code> to <code>total</code> and set <code>bonus = true</code> if <code>price >= 15</code>."
+   },
+   {
+    "h": "Calculate and output points",
+    "b": "After the loop, compute <code>(total DIV 5) * 10</code>, add 25 if <code>bonus</code> is true, and output <code>points</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is using a Boolean flag better than adding 25 directly inside the if statement?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-005",
+  "spec": "2.1.2",
+  "concepts": [
+   "flowcharts"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A weather station uses a program to measure hourly rainfall in millimetres and trigger flood warnings.",
+  "group": "2.1-b2-g5",
+  "question": "A programmer draws a flowchart for the rainfall program.<br>Tick (✓) <b>two</b> statements that are true about flowcharts.",
+  "data": {
+   "options": [
+    "Arrows show the direction of flow from one step to the next",
+    "A rectangle is used to ask a yes or no question",
+    "A loop is shown by an arrow pointing back to an earlier step",
+    "A flowchart can have more than one Start symbol"
+   ],
+   "answers": [
+    0,
+    2
+   ]
+  },
+  "ms": [
+   "Arrows show the direction of flow from one step to the next",
+   "A loop is shown by an arrow pointing back to an earlier step"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. If more than two boxes are ticked, deduct 1 mark per extra tick (minimum 0).",
+  "allow": [],
+  "reject": [
+   "A rectangle is used to ask a yes or no question (a diamond is used for decisions)",
+   "A flowchart can have more than one Start symbol (there is only one Start)"
+  ],
+  "model_answer": "Arrows show the direction of flow from one step to the next; A loop is shown by an arrow pointing back to an earlier step.",
+  "guide": "Remember: rectangles are processes, diamonds are decisions, and arrows show order and loops.",
+  "hint": "Think about what the lines with arrowheads do in a flowchart, especially when steps repeat.",
+  "breakdown": [
+   {
+    "h": "Check each option",
+    "b": "Arrows show sequence and can loop back to repeat steps. Diamonds (not rectangles) show decisions, and there is only one Start."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing process rectangles with decision diamonds."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which shape is used in a flowchart to read rainfall from a sensor?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-006",
+  "spec": "2.1.2",
+  "concepts": [
+   "trace-tables",
+   "nesting"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "trace_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A weather station uses a program to measure hourly rainfall in millimetres and trigger flood warnings.",
+  "group": "2.1-b2-g5",
+  "question": "The algorithm below checks four hourly rainfall readings stored in the array <code>rain</code>.<br><pre>array rain[4]\nrain[0] = 6\nrain[1] = 15\nrain[2] = 10\nrain[3] = 18\nheavy = 0\nwarning = false\nfor i = 0 to 3\n    if rain[i] > 12 then\n        heavy = heavy + 1\n        if heavy >= 2 then\n            warning = true\n        endif\n    endif\nnext i\nprint(heavy)\nprint(warning)</pre>Complete the trace table for this algorithm. The first row has been completed for you.",
+  "data": {
+   "code": "array rain[4]\nrain[0] = 6\nrain[1] = 15\nrain[2] = 10\nrain[3] = 18\nheavy = 0\nwarning = false\nfor i = 0 to 3\n    if rain[i] > 12 then\n        heavy = heavy + 1\n        if heavy >= 2 then\n            warning = true\n        endif\n    endif\nnext i\nprint(heavy)\nprint(warning)",
+   "columns": [
+    "i",
+    "rain[i]",
+    "heavy",
+    "warning",
+    "output"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     0,
+     "false",
+     ""
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "",
+     "",
+     0,
+     "false",
+     ""
+    ],
+    [
+     0,
+     6,
+     0,
+     "false",
+     ""
+    ],
+    [
+     1,
+     15,
+     1,
+     "false",
+     ""
+    ],
+    [
+     2,
+     10,
+     1,
+     "false",
+     ""
+    ],
+    [
+     3,
+     18,
+     2,
+     "true",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "2"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "true"
+    ]
+   ]
+  },
+  "ms": [
+   "Row for i = 0 (rain[0] = 6, heavy = 0, warning = false) and row for i = 1 (rain[1] = 15, heavy = 1, warning = false)",
+   "Row for i = 2: rain[2] = 10, heavy = 1, warning = false",
+   "Row for i = 3: rain[3] = 18, heavy = 2, warning = true",
+   "Final outputs: 2 and true"
+  ],
+  "ms_note": "1 mark per bullet, max 4. Ignore repeated unchanged values in empty cells.",
+  "allow": [
+   "Output 2 and true shown on one row or two rows",
+   "True / False with capital first letters"
+  ],
+  "reject": [
+   "warning changing to true when i = 1 (heavy is only 1 at that point)"
+  ],
+  "model_answer": "i=0: rain[i]=6, heavy=0, warning=false; i=1: rain[i]=15, heavy=1, warning=false; i=2: rain[i]=10, heavy=1, warning=false; i=3: rain[i]=18, heavy=2, warning=true; outputs: 2 then true.",
+  "guide": "Step through the loop one index at a time (0, 1, 2, 3). Only update heavy and warning when rain[i] > 12 is true.",
+  "hint": "Check rain[i] > 12 for each i from 0 to 3. The inner if only runs when heavy reaches 2.",
+  "breakdown": [
+   {
+    "h": "i = 0 and i = 1",
+    "b": "rain[0] is 6 (not > 12). rain[1] is 15 (> 12), so heavy becomes 1, but heavy >= 2 is still false."
+   },
+   {
+    "h": "i = 2 and i = 3",
+    "b": "rain[2] is 10 (no change). rain[3] is 18 (> 12), so heavy becomes 2 and warning becomes true."
+   },
+   {
+    "h": "After the loop",
+    "b": "The two print statements output 2 and then true."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What would be output if rain[3] was 12 instead of 18?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-007",
+  "spec": "2.1.2",
+  "concepts": [
+   "fixing-algorithms",
+   "pseudocode",
+   "inputs-processes-outputs"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "refine",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A weather station uses a program to measure hourly rainfall in millimetres and trigger flood warnings.",
+  "group": "2.1-b2-g5",
+  "question": "The algorithm below inputs 6 rainfall readings and outputs the highest reading.<br><pre>highest = 0\nfor count = 1 to 6\n    reading = float(input(\"Enter rainfall\"))\n    if reading > highest then\n        highest = reading\n    endif\nnext count\nprint(highest)</pre>Refine the algorithm so that it also:<br>• calculates and outputs the <b>average</b> (mean) of the 6 readings<br>• outputs <code>\"Flood alert\"</code> if the average rainfall is greater than <b>12</b> mm.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": [
+    {
+     "input": [
+      "10",
+      "14",
+      "16",
+      "12",
+      "18",
+      "20"
+     ],
+     "output": [
+      "20",
+      "15",
+      "Flood alert"
+     ]
+    },
+    {
+     "input": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "output": [
+      "10",
+      "7.5"
+     ]
+    }
+   ]
+  },
+  "ms": [
+   "Initialises a total variable to 0 before the loop and adds each reading to total inside the loop",
+   "Calculates average = total / 6 after the loop",
+   "Outputs the calculated average",
+   "Uses selection after the loop to check if average > 12 and outputs \"Flood alert\""
+  ],
+  "ms_note": "1 mark per feature, max 4. Accept any logically equivalent code in ERL, Python or clear pseudocode.",
+  "allow": [
+   "Keeping the original highest rainfall logic intact alongside the new features"
+  ],
+  "reject": [
+   "Dividing by 6 inside the loop",
+   "Using >= 12 instead of > 12"
+  ],
+  "model_answer": "highest = 0\ntotal = 0\nfor count = 1 to 6\n    reading = float(input(\"Enter rainfall\"))\n    total = total + reading\n    if reading > highest then\n        highest = reading\n    endif\nnext count\naverage = total / 6\nprint(highest)\nprint(average)\nif average > 12 then\n    print(\"Flood alert\")\nendif",
+  "guide": "Keep the working parts of the given code, add a running total inside the loop, and work out the average after the loop ends.",
+  "hint": "Add a variable called total starting at 0, add every reading to it, then divide by 6 after next count.",
+  "breakdown": [
+   {
+    "h": "Track the total",
+    "b": "Set <code>total = 0</code> before the loop and add <code>total = total + reading</code> inside the loop."
+   },
+   {
+    "h": "Calculate and output average",
+    "b": "After <code>next count</code>, calculate <code>average = total / 6</code> and print it."
+   },
+   {
+    "h": "Check flood alert",
+    "b": "Use <code>if average > 12 then print(\"Flood alert\") endif</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How would you change the code if the number of readings was entered by the user?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.1-b2-003",
+  "spec": "2.1.1",
+  "concepts": [
+   "algorithmic-thinking"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A programmer writes a step-by-step set of rules for a robot vacuum cleaner so it can clean every room in a house without missing corners.<br>Which computational thinking principle is the programmer mainly using?",
+  "data": {
+   "options": [
+    "Abstraction",
+    "Algorithmic thinking",
+    "Decomposition",
+    "Syntax checking"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Algorithmic thinking"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [
+   "Abstraction (hiding unnecessary detail)",
+   "Decomposition (breaking a problem into smaller parts)",
+   "Syntax checking (not a computational thinking principle)"
+  ],
+  "model_answer": "Algorithmic thinking",
+  "guide": "Match the clue in the question to the definition: 'step-by-step rules' means algorithmic thinking.",
+  "hint": "Which term means creating clear, step-by-step instructions to solve a problem?",
+  "breakdown": [
+   {
+    "h": "Match definitions",
+    "b": "Algorithmic thinking is developing step-by-step rules to solve a problem."
+   },
+   {
+    "h": "Eliminate distractors",
+    "b": "Abstraction removes detail, decomposition splits problems, and syntax checking is done by translators."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one example of abstraction for the robot vacuum cleaner."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.1-b2-004",
+  "spec": "2.1.1",
+  "concepts": [
+   "decomposition",
+   "algorithmic-thinking"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "outline",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "A library wants a self-service kiosk program. Borrowers scan their library card, scan up to five books, and receive a receipt showing the return date.<br>Decompose this kiosk system into <b>three</b> sub-problems and outline what each sub-problem does.",
+  "ms": [
+   "User login / card check: scans the borrower's library card and checks their account",
+   "Book scanning: reads the barcode of each book (up to 5) and records them as borrowed",
+   "Receipt printing: calculates the return date and prints / displays the receipt"
+  ],
+  "ms_note": "1 mark for each distinct sub-problem with a clear outline of its job, max 3.",
+  "allow": [
+   "Any three sensible, distinct sub-problems tailored to the library kiosk scenario"
+  ],
+  "reject": [
+   "Single-word labels with no outline of what the sub-problem does",
+   "Sub-problems unrelated to the library kiosk"
+  ],
+  "model_answer": "1. Card check: scans the borrower's library card to identify their account.<br>2. Book checkout: scans up to five book barcodes and adds them to the borrower's loans.<br>3. Receipt output: works out the due date and prints a receipt for the borrower.",
+  "guide": "Break the scenario into three separate jobs (beginning, middle, end) and write one short sentence saying what each job does.",
+  "hint": "Look at the three main actions described in the first sentence of the question.",
+  "breakdown": [
+   {
+    "h": "Identify the three stages",
+    "b": "The scenario describes checking a card, scanning books, and producing a receipt."
+   },
+   {
+    "h": "Outline each stage",
+    "b": "State both the name of the sub-problem and what action it carries out."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only one-word headings without outlining what each part does."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it useful to decompose the kiosk program before writing code?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-008",
+  "spec": "2.1.2",
+  "concepts": [
+   "flowcharts"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each flowchart symbol to its correct purpose.",
+  "data": {
+   "left": [
+    "Parallelogram",
+    "Diamond",
+    "Rounded rectangle"
+   ],
+   "right": [
+    "Shows the start or end of an algorithm",
+    "Shows a decision where the path branches into Yes or No",
+    "Shows data being input or output"
+   ],
+   "pairs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Parallelogram -> Shows data being input or output",
+   "Diamond -> Shows a decision where the path branches into Yes or No",
+   "Rounded rectangle -> Shows the start or end of an algorithm"
+  ],
+  "ms_note": "1 mark per correct match.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Parallelogram: Shows data being input or output; Diamond: Shows a decision where the path branches into Yes or No; Rounded rectangle: Shows the start or end of an algorithm.",
+  "guide": "Start with the easiest symbol first (usually the diamond for decisions) and match the remaining two carefully.",
+  "hint": "A diamond has two exits (Yes and No), while a slanted box handles inputs and outputs.",
+  "breakdown": [
+   {
+    "h": "Match each shape",
+    "b": "Rounded rectangle = terminator (Start/Stop); Parallelogram = Input/Output; Diamond = Decision."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mixing up parallelogram (Input/Output) with plain rectangle (Process)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is a plain rectangle used for in a flowchart?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-009",
+  "spec": "2.1.2",
+  "concepts": [
+   "pseudocode",
+   "inputs-processes-outputs"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "order",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "An algorithm converts a total time in seconds into whole minutes and remaining seconds.<br>Put the steps of the algorithm into the correct order.",
+  "data": {
+   "items": [
+    "Input the total time in seconds",
+    "Calculate whole minutes using minutes = seconds DIV 60",
+    "Calculate remaining seconds using left = seconds - (minutes * 60)",
+    "Output minutes and left"
+   ]
+  },
+  "ms": [
+   "1. Input the total time in seconds",
+   "2. Calculate whole minutes using minutes = seconds DIV 60",
+   "3. Calculate remaining seconds using left = seconds - (minutes * 60)",
+   "4. Output minutes and left"
+  ],
+  "ms_note": "2 marks for all four steps in the exact order; 1 mark if the first and last steps are in the correct positions.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "1. Input the total time in seconds. 2. Calculate whole minutes using minutes = seconds DIV 60. 3. Calculate remaining seconds using left = seconds - (minutes * 60). 4. Output minutes and left.",
+  "guide": "Follow Input -> Process -> Output, and check which calculation relies on the result of an earlier line.",
+  "hint": "You cannot calculate remaining seconds until you have worked out whole minutes first.",
+  "breakdown": [
+   {
+    "h": "Apply Input-Process-Output",
+    "b": "Input comes first and Output comes last."
+   },
+   {
+    "h": "Order the two calculations",
+    "b": "Since <code>left</code> uses <code>minutes</code>, <code>minutes = seconds DIV 60</code> must happen first."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which single ERL operator could replace <code>seconds - (minutes * 60)</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-010",
+  "spec": "2.1.2",
+  "concepts": [
+   "structure-diagrams"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "A structure diagram for a music festival ticket app is shown below.<br><pre>                 [Festival App]\n          ┌────────────┼────────────┐\n          ▼            ▼            ▼\n   [Browse Lineup] [Buy Tickets] [View QR Pass]\n                    ┌──────┴──────┐\n                    ▼             ▼\n              [Select Day]  [Make Payment]</pre>Describe how this structure diagram shows decomposition, and identify the <b>two</b> sub-tasks that make up <code>Buy Tickets</code>.",
+  "ms": [
+   "It shows the main system (Festival App) broken down into smaller sub-systems / modules in a hierarchy",
+   "Sub-task 1: Select Day",
+   "Sub-task 2: Make Payment"
+  ],
+  "ms_note": "1 mark for describing how the diagram shows decomposition, 1 mark for Select Day, 1 mark for Make Payment. Max 3.",
+  "allow": [
+   "Top-down breakdown of the app into smaller parts / levels"
+  ],
+  "reject": [
+   "Browse Lineup or View QR Pass as sub-tasks of Buy Tickets"
+  ],
+  "model_answer": "The structure diagram shows the main Festival App split from top to bottom into smaller, manageable modules. The two sub-tasks under Buy Tickets are Select Day and Make Payment.",
+  "guide": "Read a structure diagram from top to bottom: each branch splits a bigger module into smaller sub-tasks.",
+  "hint": "Follow the lines going downwards from the Buy Tickets box.",
+  "breakdown": [
+   {
+    "h": "Explain the diagram",
+    "b": "Structure diagrams show top-down decomposition, breaking the whole app into smaller boxes."
+   },
+   {
+    "h": "Read the sub-tasks",
+    "b": "The two branches directly below Buy Tickets lead to Select Day and Make Payment."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Listing modules from the top row instead of the branches under Buy Tickets."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Suggest two sub-tasks that could sit under Make Payment."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-011",
+  "spec": "2.1.2",
+  "concepts": [
+   "trace-tables",
+   "nesting"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "trace_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "question": "Complete the trace table for the following algorithm written in OCR Exam Reference Language.<br><pre>score = 2\nfor i = 1 to 2\n    for j = 1 to 3\n        if (i + j) MOD 2 == 0 then\n            score = score + j\n        endif\n    next j\n    print(score)\nnext i</pre>The initial value of <code>score</code> is given in the first row.",
+  "data": {
+   "code": "score = 2\nfor i = 1 to 2\n    for j = 1 to 3\n        if (i + j) MOD 2 == 0 then\n            score = score + j\n        endif\n    next j\n    print(score)\nnext i",
+   "columns": [
+    "i",
+    "j",
+    "score",
+    "output"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     2,
+     ""
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "",
+     "",
+     2,
+     ""
+    ],
+    [
+     1,
+     1,
+     3,
+     ""
+    ],
+    [
+     1,
+     2,
+     3,
+     ""
+    ],
+    [
+     1,
+     3,
+     6,
+     "6"
+    ],
+    [
+     2,
+     1,
+     6,
+     ""
+    ],
+    [
+     2,
+     2,
+     8,
+     ""
+    ],
+    [
+     2,
+     3,
+     8,
+     "8"
+    ]
+   ]
+  },
+  "ms": [
+   "i = 1, j = 1 (score = 3) and i = 1, j = 2 (score = 3)",
+   "i = 1, j = 3: score = 6 and output = 6",
+   "i = 2, j = 1 (score = 6) and i = 2, j = 2 (score = 8)",
+   "i = 2, j = 3: score = 8 and output = 8"
+  ],
+  "ms_note": "1 mark per bullet, max 4. Ignore repeated unchanged values.",
+  "allow": [
+   "Output 6 and 8 placed on separate rows directly after j = 3"
+  ],
+  "reject": [
+   "Adding i instead of j to score"
+  ],
+  "model_answer": "When i=1: j=1 gives score=3; j=2 keeps score=3; j=3 gives score=6 and outputs 6. When i=2: j=1 keeps score=6; j=2 gives score=8; j=3 keeps score=8 and outputs 8.",
+  "guide": "Remember that MOD 2 == 0 is true when (i + j) is even, and notice that print(score) is outside the inner j loop.",
+  "hint": "Work out i + j for each step. Only add j to score when i + j is an even number.",
+  "breakdown": [
+   {
+    "h": "First outer loop (i = 1)",
+    "b": "j=1 (1+1=2, even -> score=3); j=2 (1+2=3, odd -> score=3); j=3 (1+3=4, even -> score=6). Outputs 6."
+   },
+   {
+    "h": "Second outer loop (i = 2)",
+    "b": "j=1 (2+1=3, odd -> score=6); j=2 (2+2=4, even -> score=8); j=3 (2+3=5, odd -> score=8). Outputs 8."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Outputting score inside the inner loop instead of once per outer loop."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many times does the if statement run in total?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.2-b2-012",
+  "spec": "2.1.2",
+  "concepts": [
+   "pseudocode",
+   "nesting",
+   "inputs-processes-outputs"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 5,
+  "difficulty": 3,
+  "question": "A bus company calculates single ticket prices using these rules:<br>• The standard ticket price is <b>£2.00</b>.<br>• Passengers aged <b>under 16</b> or aged <b>65 and over</b> pay a reduced price of <b>£1.20</b>.<br>• Any passenger travelling <b>before 09:00</b> (hour less than 9) pays an extra <b>£0.50</b> peak charge.<br><br>Write an algorithm using OCR Exam Reference Language or a high-level programming language that:<br>• asks the user to enter the passenger's age<br>• asks the user to enter the hour of travel (as a whole number from 0 to 23)<br>• calculates the correct ticket price<br>• outputs the final ticket price.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": [
+    {
+     "input": [
+      "14",
+      "8"
+     ],
+     "output": [
+      "1.7"
+     ]
+    },
+    {
+     "input": [
+      "30",
+      "11"
+     ],
+     "output": [
+      "2.0"
+     ]
+    },
+    {
+     "input": [
+      "70",
+      "9"
+     ],
+     "output": [
+      "1.2"
+     ]
+    }
+   ]
+  },
+  "ms": [
+   "Inputs the passenger's age and the hour of travel",
+   "Checks if age < 16 OR age >= 65",
+   "Sets base price to 1.20 for under 16 / 65+, and 2.00 otherwise",
+   "Checks if hour < 9 and adds 0.50 to the price",
+   "Outputs the final ticket price"
+  ],
+  "ms_note": "1 mark per feature, max 5. Accept any logically equivalent code in ERL, Python or clear pseudocode.",
+  "allow": [
+   "Using separate if / elseif branches for all four combinations of age and peak time"
+  ],
+  "reject": [
+   "Using age <= 16 or age > 65 (wrong boundary operators)",
+   "Using hour <= 9 (09:00 is not before 09:00)"
+  ],
+  "model_answer": "age = int(input(\"Enter age\"))\nhour = int(input(\"Enter hour (0-23)\"))\nif age < 16 OR age >= 65 then\n    price = 1.20\nelse\n    price = 2.00\nendif\nif hour < 9 then\n    price = price + 0.50\nendif\nprint(price)",
+  "guide": "Handle the age discount in one if/else block first, then use a separate if statement to add £0.50 if hour < 9.",
+  "hint": "Set the base price using age first, then check if hour is less than 9 to add 0.50.",
+  "breakdown": [
+   {
+    "h": "Inputs",
+    "b": "Read <code>age</code> and <code>hour</code> as integers."
+   },
+   {
+    "h": "Age selection",
+    "b": "Use <code>if age < 16 OR age >= 65 then price = 1.20 else price = 2.00 endif</code>."
+   },
+   {
+    "h": "Peak surcharge and output",
+    "b": "Use <code>if hour < 9 then price = price + 0.50 endif</code>, then <code>print(price)</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one boundary test value for age and one for hour."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-007",
+  "spec": "2.1.3",
+  "concepts": [
+   "spot-the-algorithm",
+   "merge-sort"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "The diagram below shows steps from a sorting algorithm.<br><pre>[18, 5, 12, 9]\n   /        \\\n[18, 5]    [12, 9]\n /   \\      /   \\\n[18] [5]  [12]  [9]\n \\   /      \\   /\n[5, 18]    [9, 12]\n   \\        /\n[5, 9, 12, 18]</pre>Identify which sorting algorithm is shown.",
+  "data": {
+   "options": [
+    "Bubble sort",
+    "Insertion sort",
+    "Merge sort",
+    "Binary search"
+   ],
+   "answer": 2
+  },
+  "ms": [
+   "Merge sort"
+  ],
+  "ms_note": "1 mark for merge sort.",
+  "allow": [],
+  "reject": [
+   "Bubble sort / Insertion sort (neither splits the list into halves like this)",
+   "Binary search (not a sorting algorithm)"
+  ],
+  "model_answer": "Merge sort",
+  "guide": "Look for the tell-tale pattern: splitting the list in half down to single items, then combining sorted pairs back together.",
+  "hint": "Notice how the list is split in half down to single numbers before being joined back in order.",
+  "breakdown": [
+   {
+    "h": "Spot the pattern",
+    "b": "Splitting into sublists of size 1 and then merging sorted lists is unique to merge sort."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens during the merging step when combining [5, 18] and [9, 12]?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-008",
+  "spec": "2.1.3",
+  "concepts": [
+   "bubble-sort",
+   "merge-sort",
+   "insertion-sort"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 1,
+  "question": "Complete the table by writing <b>True</b> or <b>False</b> for each statement about sorting algorithms.",
+  "data": {
+   "columns": [
+    "Statement",
+    "True or False"
+   ],
+   "rows": [
+    [
+     "Bubble sort compares adjacent items and swaps them if they are in the wrong order.",
+     null
+    ],
+    [
+     "Merge sort works well on large lists by splitting and merging sublists.",
+     null
+    ],
+    [
+     "Insertion sort splits the list into single items before sorting.",
+     null
+    ],
+    [
+     "Bubble sort stops early if a full pass happens with no swaps.",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Bubble sort compares adjacent items and swaps them if they are in the wrong order.",
+     "True"
+    ],
+    [
+     "Merge sort works well on large lists by splitting and merging sublists.",
+     "True"
+    ],
+    [
+     "Insertion sort splits the list into single items before sorting.",
+     "False"
+    ],
+    [
+     "Bubble sort stops early if a full pass happens with no swaps.",
+     "True"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: True",
+   "Row 2: True",
+   "Row 3: False",
+   "Row 4: True"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "T or F"
+  ],
+  "reject": [],
+  "model_answer": "Row 1: True; Row 2: True; Row 3: False; Row 4: True.",
+  "guide": "Read every word carefully: one statement describes merge sort instead of insertion sort.",
+  "hint": "Think carefully about which sort splits the list into single items.",
+  "breakdown": [
+   {
+    "h": "Check each row",
+    "b": "Rows 1 and 4 accurately describe bubble sort. Row 2 describes merge sort. Row 3 is False because merge sort, not insertion sort, splits into single items."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Rewrite Row 3 so that it accurately describes insertion sort."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.1.3-b2-009",
+  "spec": "2.1.3",
+  "concepts": [
+   "merge-sort"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "A program needs to sort the array below into ascending order using a merge sort.<br><pre>array scores[6]\nscores = [24, 11, 35, 8, 19, 3]</pre>Explain how a merge sort orders this array. In your answer, refer to both the splitting and merging stages.",
+  "ms": [
+   "Splitting stage: The array is repeatedly halved into smaller sublists until each sublist contains only 1 item",
+   "Merging stage: Pairs of sorted sublists are compared and combined back together in ascending order...",
+   "...repeating until all 6 items are merged into a single sorted list [3, 8, 11, 19, 24, 35]"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Showing the split into [24, 11, 35] and [8, 19, 3] and down to single elements",
+   "Explaining that the smallest front item of two sublists is picked first when merging"
+  ],
+  "reject": [
+   "Describing bubble sort (comparing neighbours across the whole array)"
+  ],
+  "model_answer": "First, the merge sort repeatedly splits the 6-item array in half until every number is in its own sublist of size 1. Next, it merges pairs of sublists back together by comparing the front items and placing the smaller number first. This continues until all sublists are combined into the single sorted array [3, 8, 11, 19, 24, 35].",
+  "guide": "Always cover both halves of merge sort: splitting down to 1-item lists, then merging sorted pairs in order.",
+  "hint": "Describe what happens to the 6 numbers first (splitting) and then how they get put back together (merging).",
+  "starter": "First, the merge sort splits the array...",
+  "breakdown": [
+   {
+    "h": "Splitting phase",
+    "b": "The 6 items are repeatedly divided in half until there are six 1-item sublists."
+   },
+   {
+    "h": "Merging phase",
+    "b": "Adjacent sublists are merged in ascending order (e.g. [11, 24], then [11, 24, 35], and [3, 8, 19]), then combined into the final sorted list."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only explaining the splitting stage and forgetting how the numbers actually get sorted during merging."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the final sorted array?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

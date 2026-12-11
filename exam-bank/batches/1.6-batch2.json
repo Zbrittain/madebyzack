@@ -1,0 +1,1509 @@
+[
+ {
+  "id": "1.6.1-b3-001",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Meadowbrook Leisure Centre stores personal details of its swimming and gym members on an online database.",
+  "group": "1.6.1-b3-g1",
+  "question": "Under the Data Protection Act 2018, each member is called a data subject.<br>State the term used for the organisation (Meadowbrook Leisure Centre) that decides how and why personal data is processed.",
+  "data": {
+   "accept": [
+    "data controller",
+    "the data controller"
+   ]
+  },
+  "ms": [
+   "Data controller"
+  ],
+  "ms_note": "1 mark for the exact term.",
+  "allow": [
+   "Case-insensitive answers",
+   "Minor spelling errors if clearly intended (e.g. data controler)"
+  ],
+  "reject": [
+   "Data subject (that is the member, already given in the question)",
+   "Data processor (only processes data on behalf of the controller, does not decide how/why)",
+   "Database administrator / manager (job title, not the legal term)"
+  ],
+  "model_answer": "Data controller",
+  "guide": "Learn the pair of Data Protection Act roles: the data subject is the person, and the data controller is the organisation responsible for their data.",
+  "hint": "The member is the data subject. What word describes the organisation in control of that data?",
+  "breakdown": [
+   {
+    "h": "Recall the two key roles",
+    "b": "Under the Data Protection Act 2018, the individual whose data is held is the data subject."
+   },
+   {
+    "h": "Name the organisation's role",
+    "b": "The organisation that decides how and why personal data is collected and used is the data controller."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'data subject' (repeating the question) or 'network manager'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Who is responsible if Meadowbrook Leisure Centre loses its members' records?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-002",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act",
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "Meadowbrook Leisure Centre stores personal details of its swimming and gym members on an online database.",
+  "group": "1.6.1-b3-g1",
+  "question": "A member wants to check the information Meadowbrook Leisure Centre holds about them and notices their date of birth is wrong.<br>Tick (✓) <b>two</b> rights this member has under the Data Protection Act 2018.",
+  "data": {
+   "options": [
+    "The right to see a copy of the personal data held about them",
+    "The right to have inaccurate personal data corrected",
+    "The right to view other gym members' personal records",
+    "The right to use the swimming pool free of charge"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "The right to see a copy of the personal data held about them",
+   "The right to have inaccurate personal data corrected"
+  ],
+  "ms_note": "1 mark per correct box, max 2. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [
+   "First and second boxes ticked"
+  ],
+  "reject": [
+   "Viewing other members' records (that would breach other people's privacy)",
+   "Free use of the swimming pool (not a legal data right)"
+  ],
+  "model_answer": "The right to see a copy of the personal data held about them, and the right to have inaccurate personal data corrected.",
+  "guide": "Match the rights directly to the member's two problems in the question: checking their own data and fixing a mistake.",
+  "hint": "Which two options give a person control over their own personal records?",
+  "breakdown": [
+   {
+    "h": "Link to the scenario",
+    "b": "The member wants to view their own record and fix a wrong date of birth."
+   },
+   {
+    "h": "Match to DPA 2018 rights",
+    "b": "Data subjects have the right of access (to see their own data) and the right to rectification (to have errors fixed)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Ticking only one box when the question asks for two."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Can a member also ask the leisure centre to stop using their details for marketing emails?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-003",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act",
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Meadowbrook Leisure Centre stores personal details of its swimming and gym members on an online database.",
+  "group": "1.6.1-b3-g1",
+  "question": "To book a single swimming session, the leisure centre's online form forces customers to enter their employer's name, annual salary and religious beliefs.<br>Explain why this breaks the Data Protection Act 2018.",
+  "ms": [
+   "Personal data collected must be relevant / limited to what is necessary (not excessive)...",
+   "...and a customer's employer, salary and religion are not needed to book a swimming session"
+  ],
+  "ms_note": "1 mark for the principle, 1 mark for applying it to Meadowbrook Leisure Centre. Second mark depends on the first.",
+  "allow": [
+   "Organisations must only collect the minimum data needed for their purpose",
+   "Reference to religion being sensitive / special category personal data collected without a valid reason"
+  ],
+  "reject": [
+   "It is rude / intrusive with no mention of relevance or collecting excessive data (not enough)",
+   "General DPA rules not linked to booking a swim (e.g. keeping data secure)"
+  ],
+  "model_answer": "Under the Data Protection Act 2018, organisations must only collect personal data that is relevant and necessary for their purpose. Details such as a swimmer's salary, employer and religion are excessive and not needed to book a swimming session.",
+  "guide": "Name the exact Data Protection Act principle being broken (only collect relevant, necessary data), then refer to the details on the swimming form.",
+  "hint": "Does a swimming pool actually need to know your salary or religion to let you book a lane?",
+  "starter": "Under the Data Protection Act 2018, personal data must be...",
+  "breakdown": [
+   {
+    "h": "Identify the rule",
+    "b": "Personal data must be adequate, relevant and limited to what is necessary (not excessive)."
+   },
+   {
+    "h": "Apply to the leisure centre",
+    "b": "Knowing a swimmer's salary, employer or religion has nothing to do with booking a swimming session."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Talking about security or passwords instead of collecting excessive, irrelevant data."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give two pieces of personal data that WOULD be relevant for a leisure centre to collect for a swimmer."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-004",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act",
+   "legal-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Meadowbrook Leisure Centre stores personal details of its swimming and gym members on an online database.",
+  "group": "1.6.1-b3-g1",
+  "question": "A former member cancels their membership and asks Meadowbrook Leisure Centre to delete all personal records it holds about them.<br>Explain how the leisure centre should respond under the Data Protection Act 2018.",
+  "ms": [
+   "The former member has the right to erasure / to have their personal data deleted...",
+   "...so Meadowbrook Leisure Centre should erase their personal records (unless there is a lawful reason to keep specific records, such as tax / payment records)"
+  ],
+  "ms_note": "1 mark for identifying the right to erasure / deletion, 1 mark for the centre's required action applied to the former member. Second mark depends on the first.",
+  "allow": [
+   "Right to be forgotten",
+   "Removing their details from the database and stopping any marketing messages"
+  ],
+  "reject": [
+   "Keep the data in case they rejoin later (wrong without consent)",
+   "Ignore the email (wrong)",
+   "Just 'delete it' without referring to the member's legal right or DPA rule (max 1)"
+  ],
+  "model_answer": "Under the Data Protection Act 2018, individuals have the right to erasure. Because the person is no longer a member, Meadowbrook Leisure Centre should delete their personal details from its database unless it has a legal reason to keep specific payment records.",
+  "guide": "Refer to the legal right (right to erasure / deletion) and clearly state what the leisure centre must do.",
+  "hint": "What right lets a person ask an organisation to remove their personal records once they leave?",
+  "starter": "Under the Data Protection Act 2018, the former member has the right to...",
+  "breakdown": [
+   {
+    "h": "Recall the right",
+    "b": "The Data Protection Act 2018 gives people the right to erasure (often called the right to be forgotten)."
+   },
+   {
+    "h": "Apply to the leisure centre",
+    "b": "Meadowbrook Leisure Centre should delete the former member's personal records from its systems (keeping only anything legally required, such as tax receipts)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the centre can keep the records forever just in case the member returns."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a leisure centre legally have to keep an accident report even if a member asks for it to be deleted?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-005",
+  "spec": "1.6.1",
+  "concepts": [
+   "software-licences"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Harbourline Ferries runs passenger boats and employs 35 office staff alongside its ferry crews.",
+  "group": "1.6.1-b3-g2",
+  "question": "Harbourline Ferries wants to install the same proprietary accounting software legally on all 35 office computers.<br>Which type of software licence is most suitable? Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "A single-user licence",
+    "A multi-user / site licence",
+    "A non-commercial Creative Commons licence",
+    "A personal trial licence"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "A multi-user / site licence"
+  ],
+  "ms_note": "1 mark for the correct option only.",
+  "allow": [
+   "Option B / second box ticked"
+  ],
+  "reject": [
+   "More than one box ticked"
+  ],
+  "model_answer": "A multi-user / site licence.",
+  "guide": "Check how many computers need the software (35) and whether it is for a business (commercial use).",
+  "hint": "Which licence covers installing one program across many computers at the same workplace?",
+  "breakdown": [
+   {
+    "h": "Check the requirements",
+    "b": "The ferry company is a commercial business needing 35 installations in its offices."
+   },
+   {
+    "h": "Eliminate wrong options",
+    "b": "Single-user covers only one user, non-commercial forbids business use, and a personal trial is temporary and not for 35 staff."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing single-user because it is only one company."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is buying a site licence usually cheaper than buying 35 separate single-user licences?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-006",
+  "spec": "1.6.1",
+  "concepts": [
+   "open-source-vs-proprietary",
+   "software-licences"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Harbourline Ferries runs passenger boats and employs 35 office staff alongside its ferry crews.",
+  "group": "1.6.1-b3-g2",
+  "question": "Harbourline Ferries buys proprietary ticket-booking software from a specialist supplier instead of using an open source program.<br>Explain <b>one</b> advantage of choosing proprietary software for its ticket bookings.",
+  "ms": [
+   "The supplier provides dedicated technical support / a helpline / warranty...",
+   "...so if the booking system crashes during a busy sailing day, Harbourline Ferries can get quick expert help",
+   "Proprietary software is thoroughly tested and receives regular official updates / security patches...",
+   "...which reduces the risk of booking errors / keeps passenger payment data safer",
+   "It comes with full user manuals / staff training from the supplier...",
+   "...making it easier for ferry office staff to learn and use the booking system"
+  ],
+  "ms_note": "1 mark for the proprietary feature, 1 mark for explaining the benefit to Harbourline Ferries, max 2. Second mark depends on the first.",
+  "allow": [
+   "Tailored features built specifically for transport / ticketing companies"
+  ],
+  "reject": [
+   "It is better / safer / faster with no reason given (not enough)",
+   "They can edit the source code (that is open source, not proprietary)",
+   "Generic points not linked to Harbourline Ferries' bookings (max 1)"
+  ],
+  "model_answer": "Proprietary software usually includes dedicated technical support from the supplier, so if the ticket-booking system breaks down on a busy sailing day, Harbourline Ferries can get expert help quickly to keep passengers boarding.",
+  "guide": "Give one clear strength of proprietary software (support, testing, updates or training) and explain why it matters for selling ferry tickets.",
+  "hint": "What happens if the ferry booking system fails on a busy morning, and who helps fix it?",
+  "starter": "An advantage of proprietary software is that it includes...",
+  "breakdown": [
+   {
+    "h": "Pick a proprietary strength",
+    "b": "Dedicated technical support, thorough testing, regular security updates and staff documentation are key strengths."
+   },
+   {
+    "h": "Link to Harbourline Ferries",
+    "b": "If bookings stop working before a sailing, fast supplier support prevents delays and lost ticket sales."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'proprietary is more secure' without explaining regular patches or testing."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is one financial drawback for Harbourline Ferries of relying on this proprietary supplier?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-007",
+  "spec": "1.6.1",
+  "concepts": [
+   "open-source-vs-proprietary"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "Harbourline Ferries runs passenger boats and employs 35 office staff alongside its ferry crews.",
+  "group": "1.6.1-b3-g2",
+  "question": "Each ferry has digital screens showing live departure times and safety notices. Harbourline Ferries uses open source software to run these screens.<br>Explain <b>two</b> reasons why open source software is a suitable choice for the ferry screens.",
+  "ms": [
+   "Open source software is usually free to download and install (no per-device licence fee)...",
+   "...which saves Harbourline Ferries money when installing it on many screens across all its ferries",
+   "The source code is openly available and can be modified...",
+   "...so the company's developers can customise it to show live ferry departure times and safety notices // remove unneeded features",
+   "There is a large online developer community...",
+   "...that regularly fixes bugs or shares ready-made display tools the ferry company can reuse"
+  ],
+  "ms_note": "1 mark per valid reason + 1 mark per linked application to the ferry screens, max 4 (two pairs). Only credit the first two reasons given.",
+  "allow": [
+   "Not locked into a single vendor / can keep maintaining the screen software even if the original creators stop"
+  ],
+  "reject": [
+   "It is cheaper / better with no explanation (not enough)",
+   "Generic advantages of open source with no link to the ferries or departure screens (max 2)"
+  ],
+  "model_answer": "First, open source software is normally free with no per-device licence fees, which saves Harbourline Ferries money across all the display screens on its boats. Second, because the source code is available, the ferry company's developers can edit and customise the software specifically to display live sailing times and safety notices without unnecessary features.",
+  "guide": "Make two separate points about open source software (such as cost and editing source code) and tie each directly to the ferry display screens.",
+  "hint": "Think about the cost of installing software on lots of screens, and what developers can do when the source code is open.",
+  "starter": "One reason is that open source software..., which helps Harbourline Ferries because...",
+  "breakdown": [
+   {
+    "h": "Reason 1: Cost",
+    "b": "Open source avoids per-screen licence fees, cutting costs across an entire fleet of ferries."
+   },
+   {
+    "h": "Reason 2: Customisation",
+    "b": "Access to the source code lets Harbourline's developers tailor the screens specifically for sailing timetables and safety messages."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting to mention the ferry screens or giving two versions of the same cost point."
+   },
+   {
+    "h": "Follow-up",
+    "b": "If Harbourline Ferries improves the open source display code, what might the open source licence require it to do?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-008",
+  "spec": "1.6.1",
+  "concepts": [
+   "computer-misuse-act"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Kestrel Cycles is an independent bicycle shop with an online store and a staff payroll system.",
+  "group": "1.6.1-b3-g3",
+  "question": "Someone deliberately sends a virus to Kestrel Cycles' web server to corrupt its bicycle prices.<br>Which offence under the Computer Misuse Act 1990 best describes this action? Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Unauthorised access to computer material",
+    "Unauthorised modification of computer material",
+    "Breach of software copyright",
+    "Failure to keep personal data accurate"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Unauthorised modification of computer material"
+  ],
+  "ms_note": "1 mark for the correct option only.",
+  "allow": [
+   "Option B / second box ticked"
+  ],
+  "reject": [
+   "More than one box ticked"
+  ],
+  "model_answer": "Unauthorised modification of computer material.",
+  "guide": "Look at what the virus does: corrupting files or prices changes data without permission, which is modification.",
+  "hint": "Did the attacker only look at the server, or did the virus change and damage its data?",
+  "breakdown": [
+   {
+    "h": "Spot the action",
+    "b": "The virus corrupts (changes and damages) bicycle prices on the server without permission."
+   },
+   {
+    "h": "Match to CMA 1990",
+    "b": "Deliberately spreading malware or altering files without permission is unauthorised modification of computer material."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing 'unauthorised access', which covers logging in without permission rather than altering or corrupting data."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name the other two offences under the Computer Misuse Act 1990."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-009",
+  "spec": "1.6.1",
+  "concepts": [
+   "computer-misuse-act",
+   "legal-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Kestrel Cycles is an independent bicycle shop with an online store and a staff payroll system.",
+  "group": "1.6.1-b3-g3",
+  "question": "An attacker steals an employee's password and logs into Kestrel Cycles' payroll system intending to transfer wages into their own bank account. The shop's security system blocks them before any money is moved.<br>Has the attacker broken the Computer Misuse Act 1990? Explain your answer.",
+  "ms": [
+   "Yes...",
+   "...they committed unauthorised access with intent to commit a further offence (theft / fraud) // logging into the payroll system without permission is already an offence even if no money was taken"
+  ],
+  "ms_note": "1 mark for Yes, 1 mark for explaining the specific CMA offence linked to the payroll login. Second mark depends on the first.",
+  "allow": [
+   "Unauthorised access to computer material (for logging in with a stolen password without permission)"
+  ],
+  "reject": [
+   "No, because no money was stolen (wrong)",
+   "Yes, because they tried to steal money (must refer to unauthorised access to the computer / payroll system)"
+  ],
+  "model_answer": "Yes. Even though no money was transferred, logging into Kestrel Cycles' payroll system with a stolen password to steal wages is the offence of unauthorised access with intent to commit a further offence under the Computer Misuse Act 1990.",
+  "guide": "For 'Has X happened? Explain' questions, start with a clear Yes or No, then name the exact offence from the Act.",
+  "hint": "Does a criminal have to succeed in stealing money to break the Computer Misuse Act?",
+  "starter": "Yes, because the attacker...",
+  "breakdown": [
+   {
+    "h": "Give a clear decision",
+    "b": "Start with 'Yes'."
+   },
+   {
+    "h": "Name the offence and link to scenario",
+    "b": "Logging into the payroll system without permission intending to steal wages is 'unauthorised access with intent to commit a further offence', regardless of whether the theft succeeded."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'No' because the security system stopped the money transfer."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does this offence carry a tougher penalty than simply logging in out of curiosity?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-010",
+  "spec": "1.6.1",
+  "concepts": [
+   "computer-misuse-act",
+   "legal-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Kestrel Cycles is an independent bicycle shop with an online store and a staff payroll system.",
+  "group": "1.6.1-b3-g3",
+  "question": "A customer types <code>/staff-rotas</code> at the end of Kestrel Cycles' website address. Because of a mistake by the web developer, the page is not password-protected, and the customer reads private staff shifts.<br>Explain why this customer may still have broken the Computer Misuse Act 1990.",
+  "ms": [
+   "They accessed data / staff rotas that they did not have permission to view (unauthorised access)...",
+   "...the law applies whenever access is unauthorised, even if there is no password or security barrier in place"
+  ],
+  "ms_note": "1 mark for unauthorised access / lack of permission, 1 mark for explaining that a missing password does not make it authorised. Second mark depends on the first.",
+  "allow": [
+   "They intentionally navigated to a private staff page knowing it was not meant for customers"
+  ],
+  "reject": [
+   "They did not break the law because there was no password (wrong)",
+   "They broke the Data Protection Act (the customer is not the data controller)"
+  ],
+  "model_answer": "The customer committed unauthorised access to computer material because they deliberately viewed private staff rotas without permission. Under the Computer Misuse Act 1990, accessing private data without permission is still illegal even if the page was left without a password.",
+  "guide": "Under the Computer Misuse Act, the key question is whether the user had permission, not whether they had to crack a password.",
+  "hint": "If a shop leaves its staff-only door unlocked, does that give a customer permission to walk in and read private files?",
+  "starter": "The customer may still have broken the Act because...",
+  "breakdown": [
+   {
+    "h": "Focus on permission",
+    "b": "Section 1 of the Computer Misuse Act 1990 makes unauthorised access to any program or data illegal."
+   },
+   {
+    "h": "Address the missing password",
+    "b": "A web developer's mistake leaving off a password does not grant customers permission to open private staff pages."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking you only break the Computer Misuse Act if you crack a password or use hacking tools."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which UK law might Kestrel Cycles itself have broken by leaving staff personal details unprotected online?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-011",
+  "spec": "1.6.1",
+  "concepts": [
+   "copyright-act"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "BrightLeaf Photography is a small business that takes wildlife and landscape photographs across the UK.",
+  "group": "1.6.1-b3-g4",
+  "question": "A travel blog copies three of BrightLeaf Photography's landscape photos from its website and publishes them without asking.<br>State the full name of the UK law that protects these photographs.",
+  "data": {
+   "accept": [
+    "copyright, designs and patents act 1988",
+    "copyright designs and patents act 1988",
+    "copyright, designs and patents act",
+    "copyright designs and patents act"
+   ]
+  },
+  "ms": [
+   "Copyright, Designs and Patents Act (1988)"
+  ],
+  "ms_note": "1 mark for the full name (year optional, accept without comma).",
+  "allow": [
+   "Minor spelling errors if clearly intended"
+  ],
+  "reject": [
+   "Copyright Act (question asks for the full name)",
+   "Data Protection Act 2018",
+   "Computer Misuse Act 1990"
+  ],
+  "model_answer": "Copyright, Designs and Patents Act 1988",
+  "guide": "When a question asks for the full name of a law, write out 'Copyright, Designs and Patents Act 1988' rather than just 'Copyright'.",
+  "hint": "It is the 1988 UK Act that covers copyright, designs and patents.",
+  "breakdown": [
+   {
+    "h": "Identify the right law",
+    "b": "Original photographs are creative works protected by copyright."
+   },
+   {
+    "h": "Use the full UK Act title",
+    "b": "Always write the full title: Copyright, Designs and Patents Act 1988."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only 'Copyright law' when asked for the full name."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Does BrightLeaf Photography have to put a © symbol on each photo for copyright to apply?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-012",
+  "spec": "1.6.1",
+  "concepts": [
+   "copyright-act",
+   "software-licences"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "BrightLeaf Photography is a small business that takes wildlife and landscape photographs across the UK.",
+  "group": "1.6.1-b3-g4",
+  "question": "BrightLeaf Photography shares some of its nature photos online using <b>Creative Commons</b> licences.<br>Complete the table by writing <b>True</b> or <b>False</b> next to each statement.",
+  "data": {
+   "columns": [
+    "Statement",
+    "True or False"
+   ],
+   "rows": [
+    [
+     "A Creative Commons licence lets the photographer allow others to share their photos if they follow set rules, such as giving credit.",
+     null
+    ],
+    [
+     "Adding a Creative Commons licence means the photographer loses copyright ownership of their photo.",
+     null
+    ],
+    [
+     "A Non-Commercial Creative Commons licence stops a company from using the photo in a paid advert without permission.",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "A Creative Commons licence lets the photographer allow others to share their photos if they follow set rules, such as giving credit.",
+     "True"
+    ],
+    [
+     "Adding a Creative Commons licence means the photographer loses copyright ownership of their photo.",
+     "False"
+    ],
+    [
+     "A Non-Commercial Creative Commons licence stops a company from using the photo in a paid advert without permission.",
+     "True"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: True",
+   "Row 2: False",
+   "Row 3: True"
+  ],
+  "ms_note": "1 mark per correct row, max 3.",
+  "allow": [
+   "T / F or case-insensitive True / False"
+  ],
+  "reject": [
+   "Blank cells or Yes / No where ambiguous"
+  ],
+  "model_answer": "Row 1: True. Row 2: False. Row 3: True.",
+  "guide": "Creative Commons works alongside copyright: the creator keeps ownership and chooses which permissions to grant.",
+  "hint": "Remember that Creative Commons gives permission under conditions, rather than giving away ownership.",
+  "breakdown": [
+   {
+    "h": "Row 1 (True)",
+    "b": "Creative Commons lets creators set conditions like Attribution (giving credit) while allowing sharing."
+   },
+   {
+    "h": "Row 2 (False)",
+    "b": "The photographer still owns the copyright; they are simply licensing certain uses."
+   },
+   {
+    "h": "Row 3 (True)",
+    "b": "Non-Commercial (NC) means others cannot use the work to make money, such as in paid adverts."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking Creative Commons means 'no copyright at all'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What does a 'No Derivatives' Creative Commons rule stop people from doing to a photograph?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-013",
+  "spec": "1.6.1",
+  "concepts": [
+   "copyright-act",
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "BrightLeaf Photography is a small business that takes wildlife and landscape photographs across the UK.",
+  "group": "1.6.1-b3-g4",
+  "question": "BrightLeaf Photography discovers a greeting-card company is printing and selling one of its copyrighted photos without buying a licence.<br>Explain <b>one</b> negative impact this has on BrightLeaf Photography.",
+  "ms": [
+   "BrightLeaf Photography loses income / revenue...",
+   "...because the card company is profiting from the photo without paying a licence fee (making it harder for the small business to stay open / fund future work)",
+   "BrightLeaf Photography loses control over how its work is used / presented...",
+   "...which could harm its reputation if the cards are poor quality or do not credit the photographer",
+   "BrightLeaf Photography may have to spend time and money on legal action...",
+   "...to force the card company to stop selling the cards"
+  ],
+  "ms_note": "1 mark for the impact, 1 mark for the explanation linked to BrightLeaf Photography, max 2. Second mark depends on the first.",
+  "allow": [
+   "Reduced motivation / budget to travel and take new wildlife photos"
+  ],
+  "reject": [
+   "It is illegal / unfair with no mention of the impact on the business (not enough)",
+   "The photographer loses their original copy of the photo (digital copying does not delete the original)"
+  ],
+  "model_answer": "BrightLeaf Photography loses income because the greeting-card company is making money from the photo without paying for a licence, which could make it harder for the small business to cover its costs.",
+  "guide": "Focus on the real-world impact on the small business (lost money, legal costs, or lost credit), not just saying 'it is illegal'.",
+  "hint": "How does a small photography business normally make money when another company prints its photos?",
+  "starter": "A negative impact on BrightLeaf Photography is...",
+  "breakdown": [
+   {
+    "h": "Identify the business harm",
+    "b": "Photographers rely on licence fees and print sales for income."
+   },
+   {
+    "h": "Develop the explanation",
+    "b": "If a card company sells prints without paying, BrightLeaf loses deserved income and may face costly legal bills to stop it."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'they no longer have the photo', forgetting that digital copies leave the original behind."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do many photographers place a visible watermark on preview images on their website?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-014",
+  "spec": "1.6.1",
+  "concepts": [
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "GreenSpark Electronics designs and manufactures smartphones and tablets.",
+  "group": "1.6.1-b3-g5",
+  "question": "Building GreenSpark's devices requires metals such as lithium, gold and cobalt.<br>Tick (✓) <b>two</b> environmental impacts of extracting materials and manufacturing these devices.",
+  "data": {
+   "options": [
+    "Mining finite raw materials destroys natural habitats and pollutes soil and water",
+    "Factories use large amounts of energy, often from fossil fuels, increasing carbon emissions",
+    "Users may forget the passcodes to unlock their tablets",
+    "App developers must follow software licence agreements"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Mining finite raw materials destroys natural habitats and pollutes soil and water",
+   "Factories use large amounts of energy, often from fossil fuels, increasing carbon emissions"
+  ],
+  "ms_note": "1 mark per correct box, max 2. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [
+   "First and second boxes ticked"
+  ],
+  "reject": [
+   "Forgetting passcodes or software licences (neither is an environmental impact)"
+  ],
+  "model_answer": "Mining finite raw materials destroys natural habitats and pollutes soil and water, and factories use large amounts of energy, often from fossil fuels, increasing carbon emissions.",
+  "guide": "Environmental impacts of hardware start well before anyone buys the device: think about mining raw materials and factory energy.",
+  "hint": "Look for the two options that affect land, water, energy or the climate.",
+  "breakdown": [
+   {
+    "h": "Check mining impacts",
+    "b": "Extracting lithium, gold and cobalt uses up finite resources, clears land and can pollute local water."
+   },
+   {
+    "h": "Check manufacturing impacts",
+    "b": "Running factories and shipping components uses huge amounts of energy, releasing greenhouse gases."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting that environmental harm happens during mining and manufacturing, not just at disposal."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is meant by a 'finite' natural resource?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-015",
+  "spec": "1.6.1",
+  "concepts": [
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "GreenSpark Electronics designs and manufactures smartphones and tablets.",
+  "group": "1.6.1-b3-g5",
+  "question": "GreenSpark glues the battery inside its new tablets so that customers cannot easily replace it when the battery stops holding a charge after two years.<br>Explain the environmental impact of this design choice.",
+  "ms": [
+   "Customers have to throw away and replace the whole tablet instead of just fitting a new battery...",
+   "...which increases e-waste / sends toxic materials to landfill // increases mining and energy used to manufacture replacement tablets"
+  ],
+  "ms_note": "1 mark for shorter device lifespan / replacing the whole tablet, 1 mark for the environmental consequence. Second mark depends on the first.",
+  "allow": [
+   "Reference to planned obsolescence shortening product lifespan",
+   "Difficult to safely separate and recycle glued lithium batteries"
+  ],
+  "reject": [
+   "It costs customers more money (financial impact, not environmental)",
+   "It is bad for the environment (not enough without explaining e-waste, landfill or manufacturing)"
+  ],
+  "model_answer": "Because customers cannot easily replace a worn-out battery, they are forced to throw away the whole tablet after two years and buy a new one. This increases e-waste in landfill and drives extra mining and energy use to manufacture replacement tablets.",
+  "guide": "Make sure you connect the design choice (glued battery -> whole tablet discarded) to an actual environmental consequence (e-waste or extra manufacturing).",
+  "hint": "If a tablet works fine except for a glued-in dead battery, what happens to the whole tablet?",
+  "starter": "Gluing the battery inside means customers must...",
+  "breakdown": [
+   {
+    "h": "Trace user behaviour",
+    "b": "When the battery fails after two years, customers discard the entire tablet rather than replacing one small part."
+   },
+   {
+    "h": "State the environmental harm",
+    "b": "More working electronics become toxic e-waste, and more raw materials and factory energy are spent making replacements."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Focusing on the cost to the buyer instead of the harm to the environment."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the term for designing products so they wear out or become outdated quickly?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-016",
+  "spec": "1.6.1",
+  "concepts": [
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "GreenSpark Electronics designs and manufactures smartphones and tablets.",
+  "group": "1.6.1-b3-g5",
+  "question": "Explain <b>two</b> steps GreenSpark Electronics could take to reduce the environmental impact of its smartphones and tablets.",
+  "ms": [
+   "Design devices to be modular / easily repairable (e.g. replaceable batteries and screens)...",
+   "...so devices last longer and fewer end up as e-waste",
+   "Run a trade-in / recycling scheme to recover metals from old devices...",
+   "...which keeps toxic e-waste out of landfill // reduces the need to mine finite raw materials",
+   "Use recycled materials (e.g. recycled aluminium / cobalt) in new devices...",
+   "...reducing habitat destruction and energy needed to extract virgin materials",
+   "Power its factories with renewable energy (such as solar or wind)...",
+   "...lowering carbon emissions during manufacturing",
+   "Provide software and security updates for older models for longer...",
+   "...so customers do not feel forced to replace working phones every couple of years"
+  ],
+  "ms_note": "1 mark per practical step + 1 mark per linked environmental benefit, max 4 (two pairs). Only credit the first two steps if more are given.",
+  "allow": [
+   "Selling phones without duplicate plastic chargers in the box to cut electronic waste and packaging",
+   "Designing more energy-efficient chips so devices use less electricity when charging"
+  ],
+  "reject": [
+   "\"Be more eco-friendly\" or \"reduce pollution\" with no concrete action (not enough)",
+   "Repeating the same point twice in different words (e.g. recycling phones and recycling batteries as two separate points)"
+  ],
+  "model_answer": "First, GreenSpark could design its smartphones and tablets with easily replaceable batteries and screens, so customers can repair them instead of throwing them away, which reduces e-waste. Second, GreenSpark could run a recycling and trade-in scheme to recover rare metals like gold and cobalt from old devices, reducing the need for destructive mining.",
+  "guide": "Give two clearly different actions (for example, one about product design and one about recycling or factory energy) and explain how each helps the environment.",
+  "hint": "Think across the whole life of a phone: how it is made, how long it lasts, and what happens when it gets old.",
+  "breakdown": [
+   {
+    "h": "Step 1: Extend device lifespan",
+    "b": "Making parts easy to repair or supporting software updates for longer stops working devices becoming e-waste."
+   },
+   {
+    "h": "Step 2: Cut mining or factory emissions",
+    "b": "Recycling schemes recover finite metals, and renewable energy cuts carbon emissions during manufacture."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Giving vague wishes like 'make greener phones' without stating a concrete step."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a phone company be reluctant to make its phones last seven years instead of two?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-017",
+  "spec": "1.6.1",
+  "concepts": [
+   "cultural-issues",
+   "environmental-issues",
+   "open-source-vs-proprietary"
+  ],
+  "paper": 1,
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each computing term to its correct description.",
+  "data": {
+   "left": [
+    "Digital divide",
+    "E-waste",
+    "Open source software"
+   ],
+   "right": [
+    "Software whose source code is freely available to view, modify and share",
+    "Discarded electronic devices such as old phones, laptops and servers",
+    "The gap between people who have access to modern technology and the internet and those who do not"
+   ],
+   "pairs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Digital divide -> The gap between people who have access to modern technology and the internet and those who do not",
+   "E-waste -> Discarded electronic devices such as old phones, laptops and servers",
+   "Open source software -> Software whose source code is freely available to view, modify and share"
+  ],
+  "ms_note": "1 mark per correct match, max 3.",
+  "allow": [
+   "Clear matching lines or letters"
+  ],
+  "reject": [
+   "More than one line from the same term"
+  ],
+  "model_answer": "Digital divide: the gap between people with and without access to modern technology and the internet. E-waste: discarded electronic devices. Open source software: software whose source code is freely available to view, modify and share.",
+  "guide": "Match the term you are most certain about first, then check the remaining two carefully.",
+  "hint": "Look for keywords inside each term: 'divide' means a gap, 'waste' means thrown away, and 'open source' refers to code.",
+  "breakdown": [
+   {
+    "h": "Digital divide",
+    "b": "A 'divide' is a gap between those who have digital access and skills and those who do not."
+   },
+   {
+    "h": "E-waste",
+    "b": "Short for electronic waste: discarded computers, phones and other devices."
+   },
+   {
+    "h": "Open source software",
+    "b": "The source code is open for anyone to inspect, edit and redistribute under its licence."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Rushing and drawing lines to the wrong row."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the opposite term to 'open source software'?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-018",
+  "spec": "1.6.1",
+  "concepts": [
+   "legal-issues",
+   "computer-misuse-act",
+   "copyright-act",
+   "software-licences"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Complete the table by writing <b>Legal</b> or <b>Illegal</b> next to each action under UK law.",
+  "data": {
+   "columns": [
+    "Action",
+    "Legal or Illegal"
+   ],
+   "rows": [
+    [
+     "Editing the source code of an open source photo editor in line with its licence",
+     null
+    ],
+    [
+     "Uploading a newly released cinema film to a public website without permission",
+     null
+    ],
+    [
+     "Guessing a colleague's password and reading their work emails without permission",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Editing the source code of an open source photo editor in line with its licence",
+     "Legal"
+    ],
+    [
+     "Uploading a newly released cinema film to a public website without permission",
+     "Illegal"
+    ],
+    [
+     "Guessing a colleague's password and reading their work emails without permission",
+     "Illegal"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Legal",
+   "Row 2: Illegal",
+   "Row 3: Illegal"
+  ],
+  "ms_note": "1 mark per correct row, max 3.",
+  "allow": [
+   "Case-insensitive answers"
+  ],
+  "reject": [
+   "Blank cells or writing the name of a law instead of Legal / Illegal"
+  ],
+  "model_answer": "Row 1: Legal. Row 2: Illegal. Row 3: Illegal.",
+  "guide": "Check whether the person has permission or a licence for each action.",
+  "hint": "Only one of these actions is done with permission from the creator or owner.",
+  "breakdown": [
+   {
+    "h": "Row 1 (Legal)",
+    "b": "An open source licence specifically permits viewing and editing the source code."
+   },
+   {
+    "h": "Row 2 (Illegal)",
+    "b": "Sharing a copyrighted film without permission breaks the Copyright, Designs and Patents Act 1988."
+   },
+   {
+    "h": "Row 3 (Illegal)",
+    "b": "Accessing someone else's account without permission breaks the Computer Misuse Act 1990."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking editing any program's code is illegal, even when it is open source."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name the exact UK law broken in Row 2 and in Row 3."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-019",
+  "spec": "1.6.1",
+  "concepts": [
+   "cultural-issues",
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A video-sharing platform uses an algorithm that keeps recommending videos with the exact same extreme opinions as ones a viewer watched earlier.<br>Which cultural or ethical problem does this mainly create? Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "It traps viewers in an echo chamber where they rarely see balanced viewpoints",
+    "It deletes the user's operating system from their smartphone",
+    "It prevents the user from saving files using lossless compression",
+    "It forces the user to write programs in assembly language"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "It traps viewers in an echo chamber where they rarely see balanced viewpoints"
+  ],
+  "ms_note": "1 mark for the correct option only.",
+  "allow": [
+   "Option A / first box ticked"
+  ],
+  "reject": [
+   "More than one box ticked"
+  ],
+  "model_answer": "It traps viewers in an echo chamber where they rarely see balanced viewpoints.",
+  "guide": "Focus on how recommendation algorithms shape what people see, believe and discuss online.",
+  "hint": "What happens to a person's opinions if an app only ever shows them one side of an argument?",
+  "breakdown": [
+   {
+    "h": "Understand echo chambers",
+    "b": "Recommendation algorithms try to keep users watching by feeding them similar content, creating a filter bubble or echo chamber."
+   },
+   {
+    "h": "Eliminate technical distractors",
+    "b": "The other three options are unrelated technical statements."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Not recognising the term 'echo chamber' or 'filter bubble'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How can echo chambers make the spread of fake news worse?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-020",
+  "spec": "1.6.1",
+  "concepts": [
+   "cultural-issues",
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "give",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Many UK companies now allow office staff to work from home three days a week using video calls and cloud software.<br>Give <b>one</b> cultural benefit and <b>one</b> environmental benefit of this change.",
+  "ms": [
+   "Cultural benefit: Better work-life balance / more time with family (no daily commute) // people with caring duties or disabilities can access jobs more easily // people can live further from expensive city centres",
+   "Environmental benefit: Fewer cars / trains commuting to offices reduces fuel use and carbon emissions // less energy needed to heat and light large office buildings"
+  ],
+  "ms_note": "1 mark for a valid cultural benefit, 1 mark for a valid environmental benefit, max 2.",
+  "allow": [
+   "Cultural: greater flexibility over working hours or reduced stress from commuting",
+   "Environmental: less paper printed when sharing documents in the cloud"
+  ],
+  "reject": [
+   "Company saves money on office rent (financial benefit, not cultural or environmental)",
+   "Two cultural benefits and no environmental benefit (max 1)"
+  ],
+  "model_answer": "Cultural benefit: Staff have a better work-life balance because they spend less time commuting and more time with their families. Environmental benefit: Fewer employees driving to the office each day reduces exhaust fumes and carbon emissions.",
+  "guide": "Label each part clearly ('Cultural:' and 'Environmental:') so the examiner can easily award both marks.",
+  "hint": "Think about how working at home helps family life (cultural) and cuts daily travel pollution (environmental).",
+  "breakdown": [
+   {
+    "h": "Cultural benefit",
+    "b": "Remote working changes work culture, giving flexible schedules, less commuting stress and wider access to jobs."
+   },
+   {
+    "h": "Environmental benefit",
+    "b": "Fewer daily car journeys reduce fossil fuel burning, traffic congestion and carbon emissions."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Giving a financial point (saving money on petrol or rent) instead of a cultural or environmental point."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one cultural drawback of working from home all week."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-021",
+  "spec": "1.6.1",
+  "concepts": [
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A popular online game aimed at teenagers sells virtual 'mystery crates' for real money. Players do not know which item is inside until after they pay.<br>Explain <b>one</b> ethical concern with including this feature in a game for teenagers.",
+  "ms": [
+   "Paying real money for a random prize is similar to gambling...",
+   "...which can encourage addictive spending habits in young people / teenagers who may not understand the odds",
+   "Teenagers may feel pressured by peers / pay-to-win mechanics to spend large amounts of money...",
+   "...causing financial harm to them or their families (e.g. using a parent's bank card without realising how much they spent)"
+  ],
+  "ms_note": "1 mark for the ethical concern, 1 mark for the expansion linked to teenagers, max 2. Second mark depends on the first.",
+  "allow": [
+   "Lack of transparency if the game hides how unlikely rare items are"
+  ],
+  "reject": [
+   "The items are not real (not enough without explaining the harm or gambling/spending risk)",
+   "Teenagers spend too long playing games (does not address paid mystery crates)"
+  ],
+  "model_answer": "Paying real money for random prizes works in a similar way to gambling, which is unethical in a game aimed at teenagers because it can encourage addictive spending habits and lead young players to waste large amounts of money.",
+  "guide": "Make sure you mention the specific feature (paying for random items) and explain why it is harmful to teenagers in particular.",
+  "hint": "What adult activity does paying real money for a random prize resemble, and why is that risky for teenagers?",
+  "starter": "An ethical concern is that paying for random prizes...",
+  "breakdown": [
+   {
+    "h": "Spot the ethical issue",
+    "b": "Random paid rewards (loot boxes / mystery crates) mimic gambling mechanics."
+   },
+   {
+    "h": "Explain the harm to teenagers",
+    "b": "Young players are more vulnerable to impulse spending, peer pressure and addictive habits, risking financial harm."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only about screen time or violence instead of the paid random crates."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What ethical safeguard could the game company add to protect young players?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-022",
+  "spec": "1.6.1",
+  "concepts": [
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A homeowner fits a smart video doorbell that continuously records video and audio of the public pavement and part of their neighbour's front garden.<br>Explain <b>one</b> privacy issue caused by this smart doorbell.",
+  "ms": [
+   "Neighbours and passers-by are recorded on video and audio without their knowledge or consent...",
+   "...capturing private conversations / daily routines / visitors to the neighbour's home",
+   "Footage stored in the cloud could be hacked or shared online...",
+   "...exposing neighbours' personal movements or showing when their home is empty"
+  ],
+  "ms_note": "1 mark for the privacy issue, 1 mark for explaining the impact on neighbours or passers-by, max 2. Second mark depends on the first.",
+  "allow": [
+   "Constant surveillance outside the homeowner's own boundary may also bring Data Protection Act duties"
+  ],
+  "reject": [
+   "It uses Wi-Fi / electricity (not a privacy issue)",
+   "It invades privacy (not enough without stating who is recorded or what private details are captured)"
+  ],
+  "model_answer": "Neighbours and passers-by are filmed and have their conversations recorded without their consent. This reveals private details such as their daily routines and who visits the neighbour's house.",
+  "guide": "Avoid just writing 'it invades their privacy'. Explain what is being captured (video, audio, routines) and that it happens without consent.",
+  "hint": "What personal information about neighbours or walkers is the camera capturing without asking them?",
+  "starter": "A privacy issue is that neighbours and passers-by are...",
+  "breakdown": [
+   {
+    "h": "Identify what is recorded",
+    "b": "The doorbell captures video and sound beyond the homeowner's property, including the pavement and next door's garden."
+   },
+   {
+    "h": "Explain the privacy harm",
+    "b": "People are recorded without consent, revealing private conversations, visitors and daily schedules."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only 'it is creepy' or 'it breaks their privacy' without explaining why."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the homeowner adjust the doorbell to respect their neighbour's privacy while still protecting their own front door?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-023",
+  "spec": "1.6.1",
+  "concepts": [
+   "privacy-issues",
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "A large online retailer tracks every item a shopper views or searches for using browser cookies to build a profile of their habits.<br>Explain <b>one</b> benefit and <b>one</b> privacy concern of this tracking for the shopper.",
+  "ms": [
+   "Benefit: The website can show personalised product recommendations / relevant discounts...",
+   "...which saves the shopper time finding items they actually want to buy // keeps items saved in their basket",
+   "Privacy concern: The retailer collects a detailed personal profile (which may reveal sensitive interests, health or finances)...",
+   "...which could be shared / sold to third-party advertisers / data brokers without the shopper fully realising // exposed if the retailer suffers a data breach"
+  ],
+  "ms_note": "Max 2 for benefit (point + expansion), max 2 for privacy concern (point + expansion). Second mark in each pair depends on the first.",
+  "allow": [
+   "Privacy concern: Shoppers may feel constantly monitored across multiple websites, or targeted with manipulative adverts"
+  ],
+  "reject": [
+   "Benefit to the retailer only (e.g. 'the shop makes more sales') without linking to a benefit for the shopper",
+   "\"Cookies give your computer a virus\" (wrong; cookies are small text files, not malware)",
+   "Vague statements like 'it is helpful' or 'it is unsafe' with no explanation (not enough)"
+  ],
+  "model_answer": "One benefit for the shopper is that the retailer can use their browsing history to suggest relevant products and discounts, saving the shopper time searching through thousands of items. One privacy concern is that building a detailed profile of everything a shopper looks at can reveal sensitive personal habits, which could be shared with advertising companies or leaked in a data breach.",
+  "guide": "Make sure both points are from the shopper's perspective (not just the shop's profits), and never confuse cookies with viruses.",
+  "hint": "Think of one way personalised suggestions help a shopper, and one risk of a company keeping a detailed list of everything you look at.",
+  "breakdown": [
+   {
+    "h": "Benefit for the shopper",
+    "b": "Tracking enables tailored recommendations and relevant offers, helping shoppers find what they need faster."
+   },
+   {
+    "h": "Privacy concern for the shopper",
+    "b": "Detailed browsing profiles can reveal sensitive personal information and may be shared with third-party advertisers or exposed in a hack."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming cookies are viruses, or explaining how tracking helps the shop make money rather than helping the shopper."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do UK websites show a pop-up banner asking for permission before setting tracking cookies?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-024",
+  "spec": "1.6.1",
+  "concepts": [
+   "ethical-issues",
+   "cultural-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "A social media platform uses automated software to scan and immediately delete posts it believes contain abuse or false information.<br>Explain <b>one</b> ethical argument for using automated content removal and <b>one</b> ethical argument against it.",
+  "ms": [
+   "Argument for: Automated software can scan millions of posts 24/7 and delete abusive / harmful content / dangerous misinformation very quickly...",
+   "...protecting vulnerable users (such as children) from cyberbullying / harassment / harm before the post spreads widely",
+   "Argument against: Automated software often misunderstands context, sarcasm or regional slang...",
+   "...so it may unfairly censor harmless posts / restrict freedom of speech // silence legitimate debate without a human checking it",
+   "Argument against: The rules set by a private company may be biased or opaque...",
+   "...giving one tech company too much power over what people are allowed to say online"
+  ],
+  "ms_note": "Max 2 for argument in favour (point + expansion), max 2 for argument against (point + expansion). Second mark in each pair depends on the first.",
+  "allow": [
+   "Argument for: Reduces the need for human moderators to view distressing or traumatic posts all day"
+  ],
+  "reject": [
+   "\"It keeps people safe\" or \"it stops free speech\" with no explanation of how automated removal causes this (max 1)",
+   "Purely technical points about server speed without linking to ethics"
+  ],
+  "model_answer": "An ethical argument for automated removal is that software can scan millions of posts instantly, deleting cyberbullying and dangerous false information before it spreads and harms vulnerable users. An ethical argument against it is that automated tools can misunderstand context or sarcasm, unfairly censoring lawful opinions and restricting freedom of speech without human review.",
+  "guide": "Give one clear point + reason FOR automated removal (safety/scale) and one clear point + reason AGAINST it (censorship/mistakes).",
+  "hint": "Weigh up protecting users quickly against the risk of a computer wrongly censoring someone's free speech.",
+  "breakdown": [
+   {
+    "h": "Argument FOR (Safety at scale)",
+    "b": "Humans cannot read millions of posts per minute; automation removes abuse and harmful lies rapidly to protect users."
+   },
+   {
+    "h": "Argument AGAINST (Censorship and mistakes)",
+    "b": "Algorithms struggle with context and nuance, risking unfair censorship, bias and limits on freedom of expression."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Giving two arguments on the same side instead of one for and one against."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How can a social media platform make its automated moderation system fairer for users whose posts are removed by mistake?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b3-025",
+  "spec": "1.6.1",
+  "concepts": [
+   "discussing-impacts",
+   "ethical-issues",
+   "legal-issues",
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "extended",
+  "command": "discuss",
+  "marks": 8,
+  "difficulty": 3,
+  "context": "A national parcel delivery company plans to replace its petrol delivery vans and human drivers with autonomous (self-driving) electric delivery vans across UK towns.",
+  "question": "A national parcel delivery company plans to replace its petrol delivery vans and human drivers with autonomous (self-driving) electric delivery vans across UK towns.<br>Discuss the impact of this plan on the delivery company, its staff and the public.<br>In your answer you should consider: ethical issues, legal issues and environmental issues.",
+  "ms": [
+   "See levels and indicative content."
+  ],
+  "ms_note": "Mark using the levels of response. Indicative content is not a checklist.",
+  "allow": [
+   "Any valid ethical, legal or environmental point clearly applied to the delivery company, its drivers or the public",
+   "Relevant references to the Data Protection Act 2018 or Computer Misuse Act 1990 under legal issues"
+  ],
+  "reject": [
+   "Generic points about AI or cars with no link to the parcel delivery company, drivers or public (caps at Level 1)",
+   "Answers that omit all three named areas"
+  ],
+  "levels": [
+   {
+    "level": 3,
+    "marks": "6-8",
+    "descriptor": "Thorough knowledge and understanding. Applied to the delivery company, its staff and the public throughout. Both sides weighed up in a well-developed line of reasoning covering ethical, legal and environmental issues, with a supported conclusion."
+   },
+   {
+    "level": 2,
+    "marks": "3-5",
+    "descriptor": "Reasonable knowledge and understanding. Some application to the delivery company, staff or public. A line of reasoning with some structure, but may be one-sided or miss an area."
+   },
+   {
+    "level": 1,
+    "marks": "1-2",
+    "descriptor": "Basic knowledge. Little or no application to the scenario. Points are listed or asserted, not explained."
+   },
+   {
+    "level": 0,
+    "marks": "0",
+    "descriptor": "Nothing worthy of credit."
+   }
+  ],
+  "indicative": [
+   "Ethical: Many human delivery drivers will lose their jobs, affecting their families and local communities",
+   "Ethical: Elderly or disabled customers may struggle to walk outside to collect parcels from an unmanned van if there is no driver to knock or carry heavy boxes",
+   "Ethical: Autonomous vans do not get tired, distracted or speed, which could reduce road accidents and allow cheaper, round-the-clock deliveries; new jobs may be created for technicians and software engineers",
+   "Legal: Unclear legal liability if an autonomous van injures a pedestrian or damages property (is the delivery company or the software maker responsible?)",
+   "Legal: Onboard cameras and sensors continuously film public streets, houses and pedestrians, requiring compliance with the Data Protection Act 2018 to protect personal data",
+   "Legal: Vans rely on networks and software, making them a target for hackers under the Computer Misuse Act 1990 (e.g. stealing parcels or hijacking vehicles)",
+   "Environmental: Switching from petrol to electric vans eliminates exhaust emissions in UK towns, improving local air quality and cutting fossil fuel use",
+   "Environmental: Manufacturing large electric batteries and sensors requires mining finite rare-earth metals (such as lithium and cobalt), charging draws large amounts of electricity (carbon emissions if non-renewable), and old batteries and electronics create toxic e-waste"
+  ],
+  "model_answer": "Ethically, replacing human drivers with autonomous vans would cause major job losses for delivery staff, harming workers and their families. Customers who are elderly or have mobility difficulties might also struggle to collect heavy parcels from the kerb without a driver to bring them to the door. On the other hand, self-driving vans do not suffer from tiredness or distraction, which could make town roads safer, allow 24-hour deliveries, and create new skilled roles for engineers and technicians.\n\nLegally, there is a major question over responsibility if a self-driving van causes a crash, as it may be unclear whether the delivery company or the software developer is liable. The vans' cameras will also film pedestrians and homes on every street, so the company must follow the Data Protection Act 2018 to store and limit that personal footage safely. In addition, connected vans could be targeted by cybercriminals under the Computer Misuse Act 1990 to steal parcels or interfere with driving controls, so strong security is essential.\n\nEnvironmentally, replacing petrol vans with electric vehicles removes exhaust fumes from UK towns, improving air quality and reducing fossil fuel consumption. However, building electric batteries and onboard computers requires mining finite metals such as lithium, charging the fleet uses large amounts of electricity that may come from non-renewable sources, and worn-out batteries and sensors will eventually become toxic e-waste.\n\nOverall, the plan could cut local air pollution and lower delivery costs in the long run, but it creates serious risks around driver unemployment, accessibility, legal responsibility and battery waste. The company should phase in electric vans gradually, retrain drivers for maintenance or customer-support roles, keep assisted deliveries for vulnerable customers, and use renewable electricity and battery recycling schemes.",
+  "guide": "Organise your answer into three clear paragraphs (ethical, legal, environmental) plus a short conclusion. Give both positives and negatives in each area and keep linking back to the delivery company, drivers and public.",
+  "hint": "Think about both sides for drivers, customers, the law, and the environment: jobs and safety, crashes and cameras, clean air and batteries.",
+  "starter": "Replacing petrol delivery vans and drivers with self-driving electric vans has major impacts. Ethically,...",
+  "breakdown": [
+   {
+    "h": "Paragraph 1: Ethical issues",
+    "b": "Weigh driver job losses and accessibility for elderly/disabled customers against safer, fatigue-free driving, cheaper 24/7 deliveries and new technical jobs."
+   },
+   {
+    "h": "Paragraph 2: Legal issues",
+    "b": "Cover crash liability, Data Protection Act 2018 rules for street cameras recording people, and Computer Misuse Act 1990 hacking risks."
+   },
+   {
+    "h": "Paragraph 3: Environmental issues",
+    "b": "Contrast zero exhaust emissions in towns with mining lithium for batteries, electricity generation and battery/sensor e-waste."
+   },
+   {
+    "h": "Conclusion",
+    "b": "Give a balanced final judgement with practical steps (gradual rollout, retraining drivers, renewable charging, assisted delivery options)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only about electric cars and forgetting the autonomous/driverless aspect, or missing legal issues."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might the public initially be nervous about sharing narrow UK residential streets with driverless vans?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

@@ -1,0 +1,1468 @@
+[
+ {
+  "id": "1.2.1-b2-001",
+  "spec": "1.2.1",
+  "concepts": [
+   "why-primary-storage",
+   "ram-and-rom"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 1,
+  "context": "A hospital pharmacy uses a desktop computer to check patient prescriptions and manage medicine stock.",
+  "group": "1.2.1-b2-g1",
+  "question": "Complete the table by writing <b>RAM</b> or <b>ROM</b> next to each item to show where it is stored on the pharmacy computer.",
+  "data": {
+   "columns": [
+    "Item",
+    "RAM or ROM"
+   ],
+   "rows": [
+    [
+     "The currently open patient prescription record being edited",
+     null
+    ],
+    [
+     "The BIOS start-up instructions that run when the computer is switched on",
+     null
+    ],
+    [
+     "The running stock-control software",
+     null
+    ],
+    [
+     "Firmware that must not be lost when the pharmacy computer is unplugged",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "The currently open patient prescription record being edited",
+     "RAM"
+    ],
+    [
+     "The BIOS start-up instructions that run when the computer is switched on",
+     "ROM"
+    ],
+    [
+     "The running stock-control software",
+     "RAM"
+    ],
+    [
+     "Firmware that must not be lost when the pharmacy computer is unplugged",
+     "ROM"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: RAM",
+   "Row 2: ROM",
+   "Row 3: RAM",
+   "Row 4: ROM"
+  ],
+  "ms_note": "1 mark per correct row, max 4.",
+  "allow": [
+   "Random access memory for RAM; read-only memory for ROM"
+  ],
+  "reject": [
+   "Hard drive / SSD (question specifies RAM or ROM)"
+  ],
+  "model_answer": "Row 1: RAM. Row 2: ROM. Row 3: RAM. Row 4: ROM.",
+  "guide": "Active programs and open data always go in RAM; permanent start-up instructions and firmware go in ROM.",
+  "hint": "Ask yourself whether each item is needed only while running, or permanently at start-up.",
+  "breakdown": [
+   {
+    "h": "Items in RAM",
+    "b": "The open prescription record and running stock software are active and change while the computer is on, so they are in RAM."
+   },
+   {
+    "h": "Items in ROM",
+    "b": "The BIOS and permanent firmware must stay intact when power is off, so they are stored in non-volatile ROM."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting the running stock software in ROM because it is important, forgetting that user applications load into RAM."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does the pharmacy computer also need a hard drive or SSD as well as RAM and ROM?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.1-b2-002",
+  "spec": "1.2.1",
+  "concepts": [
+   "ram-and-rom",
+   "why-primary-storage"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A hospital pharmacy uses a desktop computer to check patient prescriptions and manage medicine stock.",
+  "group": "1.2.1-b2-g1",
+  "question": "Explain why the pharmacy computer loads the prescription software from its SSD into RAM before running it.",
+  "ms": [
+   "RAM has much faster read/write access speeds than secondary storage (SSD)...",
+   "...so the CPU can fetch the prescription software's instructions and data quickly without long delays // the CPU can only fetch instructions directly from primary storage (RAM)"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Second mark depends on the first.",
+  "allow": [
+   "CPU accesses RAM directly, not secondary storage"
+  ],
+  "reject": [
+   "RAM is bigger than an SSD (incorrect)",
+   "It makes it faster (not enough without comparing RAM and SSD or mentioning CPU access)"
+  ],
+  "model_answer": "RAM has much faster read and write speeds than an SSD and can be accessed directly by the CPU. Loading the prescription software into RAM allows the CPU to fetch instructions quickly so pharmacists do not face delays.",
+  "guide": "Always connect primary storage (RAM) directly to the CPU: the CPU needs fast, direct access to running instructions.",
+  "hint": "Compare how quickly the CPU can read from RAM versus an SSD.",
+  "breakdown": [
+   {
+    "h": "Compare speeds",
+    "b": "RAM is significantly faster to read from and write to than secondary storage like an SSD."
+   },
+   {
+    "h": "Connect to CPU",
+    "b": "The CPU fetches instructions directly from primary storage (RAM), keeping the prescription software responsive."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'because RAM is non-volatile' (RAM is volatile) or 'because RAM has more space'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens to the prescription software in RAM when the pharmacist shuts the computer down at the end of the shift?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.1-b2-003",
+  "spec": "1.2.1",
+  "concepts": [
+   "virtual-memory"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A hospital pharmacy uses a desktop computer to check patient prescriptions and manage medicine stock.",
+  "group": "1.2.1-b2-g1",
+  "question": "During a busy morning, the pharmacist has the prescription system, stock database, email client and several PDF guides open at once. The computer's 8 GB of RAM becomes full.<br>Describe how the operating system uses <b>virtual memory</b> to allow the pharmacist to open another medical database.",
+  "ms": [
+   "A section of secondary storage (the SSD) is used as temporary RAM / virtual memory",
+   "Data/instructions for programs not currently being used (e.g. idle PDF guides or email) are moved from RAM to virtual memory",
+   "This frees up space in physical RAM so the new medical database can be loaded and run",
+   "When the pharmacist switches back to an idle program, its data is swapped back from virtual memory into RAM"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Pages / blocks of memory moved to secondary storage"
+  ],
+  "reject": [
+   "Virtual memory deletes closed or open files to make space (incorrect)",
+   "Virtual memory is stored in ROM or the cloud (incorrect)"
+  ],
+  "model_answer": "The operating system uses part of the SSD as virtual memory. It moves data and instructions for programs the pharmacist is not currently using, such as the email client or PDF guides, out of RAM and into virtual memory. This frees up space in RAM so the new medical database can be loaded.",
+  "guide": "For a 3-mark 'describe virtual memory' question, hit three steps: where it lives (secondary storage), what moves out (inactive data), and why (to free space in RAM for the new program).",
+  "hint": "Think about where the OS finds extra space and which open programs it moves there.",
+  "breakdown": [
+   {
+    "h": "Location",
+    "b": "Virtual memory is a reserved area on secondary storage (the SSD)."
+   },
+   {
+    "h": "Moving inactive data",
+    "b": "Inactive pages from open apps like the PDF guides are moved from RAM to the SSD."
+   },
+   {
+    "h": "Loading the new app",
+    "b": "The freed space in RAM holds the new medical database so the CPU can run it."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying virtual memory is in ROM or in the cloud, or thinking the CPU executes instructions directly from virtual memory without swapping them back to RAM."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might the pharmacist notice 'disk thrashing' if they rapidly switch between all five open programs?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.1-b2-004",
+  "spec": "1.2.1",
+  "concepts": [
+   "cache",
+   "ram-and-rom"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A computer system contains RAM, ROM and CPU cache.<br>Tick (✓) <b>one</b> box to identify the statement that is true about both RAM and CPU cache.",
+  "data": {
+   "options": [
+    "Both keep their contents when the power is switched off",
+    "Both are volatile memory types",
+    "Both are read-only and cannot be changed",
+    "Both are located on the magnetic hard disk"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Both are volatile memory types"
+  ],
+  "ms_note": "1 mark for the correct box only. If more than one box is ticked, 0 marks.",
+  "allow": [
+   "Allow a clear change of mind where the first tick is crossed out"
+  ],
+  "reject": [
+   "Both keep their contents when the power is switched off (that describes non-volatile memory like ROM)"
+  ],
+  "model_answer": "Both are volatile memory types",
+  "guide": "Check each option against BOTH items mentioned in the question. ROM is non-volatile and read-only, while RAM and cache are both volatile and read/write.",
+  "hint": "Think about what happens to RAM and cache when you turn off the plug.",
+  "breakdown": [
+   {
+    "h": "Check volatility",
+    "b": "Both RAM and CPU cache lose all stored data as soon as electrical power is removed, making them volatile."
+   },
+   {
+    "h": "Rule out distractors",
+    "b": "Neither is read-only, neither is non-volatile, and neither sits on the hard disk."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Assuming cache is non-volatile because it is built into the CPU chip."
+   },
+   {
+    "h": "Follow-up",
+    "b": "State two ways in which CPU cache differs from RAM."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.2-b2-001",
+  "spec": "1.2.2",
+  "concepts": [
+   "choosing-storage",
+   "solid-state-storage",
+   "storage-characteristics"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "justify",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A mobile veterinary clinic travels to farms in a van. Vets carry laptops into muddy barns to record animal treatments and view digital X-rays.",
+  "group": "1.2.2-b2-g1",
+  "question": "Justify why the vets' laptops should use <b>solid state drives (SSDs)</b> rather than magnetic hard disk drives (HDDs).",
+  "ms": [
+   "SSDs have no moving parts so they are more durable / less likely to be damaged if dropped or bumped in the van or barns",
+   "SSDs use less power so the laptop batteries last longer while visiting farms",
+   "SSDs have faster read/write speeds so digital X-rays and treatment records open quickly",
+   "SSDs are lighter / more portable for vets to carry around farms"
+  ],
+  "ms_note": "1 mark per justified point linked to the mobile vet scenario, max 3.",
+  "allow": [
+   "SSDs generate less heat / operate silently around nervous animals"
+  ],
+  "reject": [
+   "SSDs are faster / better / cheaper (not enough without reason or link to scenario; SSDs are not cheaper per GB)",
+   "SSDs have higher capacity than HDDs (generally incorrect for the same price)"
+  ],
+  "model_answer": "SSDs have no moving parts, making them much more durable if a laptop is bumped in the van or dropped in a barn. They also consume less power, so the battery lasts longer during a full day of farm visits, and their faster read speeds let vets open large X-ray files quickly.",
+  "guide": "For a 3-mark justify question, pick three distinct storage characteristics (durability, power/portability, speed) and tie each one to the farm scenario.",
+  "hint": "Think about bumps in the van, battery life away from plug sockets, and loading large X-ray images.",
+  "breakdown": [
+   {
+    "h": "Durability",
+    "b": "No spinning platters or moving read/write arms means SSDs survive shocks in barns and vans."
+   },
+   {
+    "h": "Power and portability",
+    "b": "Lower power draw extends battery life on farms, and SSDs are lighter to carry."
+   },
+   {
+    "h": "Speed",
+    "b": "Fast read times open X-rays and records quickly during an examination."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming SSDs are cheaper per gigabyte than HDDs."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is one disadvantage of using SSDs in these laptops compared to HDDs?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.2-b2-002",
+  "spec": "1.2.2",
+  "concepts": [
+   "magnetic-storage",
+   "choosing-storage"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A mobile veterinary clinic travels to farms in a van. Vets carry laptops into muddy barns to record animal treatments and view digital X-rays.",
+  "group": "1.2.2-b2-g1",
+  "question": "Back at the main clinic office, the practice keeps a stationary server storing 40 TB of archived animal X-rays from the last ten years.<br>Explain why magnetic hard disk drives are a suitable choice for this office archive server.",
+  "ms": [
+   "Magnetic HDDs have a much lower cost per gigabyte / terabyte than SSDs...",
+   "...making it much more affordable for the clinic to store 40 TB of archived X-rays",
+   "OR: Magnetic HDDs offer very high capacity per drive...",
+   "...and because the server is stationary in the office, durability against drops / portability is not needed"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Must link to the 40 TB stationary archive.",
+  "allow": [
+   "Archived X-rays are accessed infrequently so SSD speed is not essential"
+  ],
+  "reject": [
+   "HDDs are faster than SSDs (incorrect)",
+   "HDDs are cheaper (not enough without linking to cost per GB / 40 TB capacity)"
+  ],
+  "model_answer": "Magnetic hard disk drives have a much lower cost per terabyte than SSDs, which makes storing 40 TB of old X-rays far more affordable for the clinic. Because the server stays stationary in the office, the risk of physical shock is very low.",
+  "guide": "Notice the clue 'stationary server storing 40 TB': huge capacity + stays in one place + budget = magnetic HDD.",
+  "hint": "Think about the cost of 40 TB of storage and whether this office server ever gets moved.",
+  "breakdown": [
+   {
+    "h": "Cost per GB",
+    "b": "For 40 TB of archive data, magnetic HDDs are significantly cheaper per terabyte than SSDs."
+   },
+   {
+    "h": "Stationary use",
+    "b": "Since the server sits in an office and archives are rarely opened, portability and top speed are less critical."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying HDDs are more reliable or faster than SSDs."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might the clinic also keep a copy of the 40 TB archive in a separate building or in cloud storage?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.2-b2-003",
+  "spec": "1.2.2",
+  "concepts": [
+   "optical-storage",
+   "storage-characteristics"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "give",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A mobile veterinary clinic travels to farms in a van. Vets carry laptops into muddy barns to record animal treatments and view digital X-rays.",
+  "group": "1.2.2-b2-g1",
+  "question": "Give <b>two</b> reasons why optical discs (such as DVDs) would be unsuitable for storing the vets' daily farm records.",
+  "ms": [
+   "Optical discs are easily scratched / damaged in muddy barns, causing data loss",
+   "Optical discs have slow read/write speeds (and many require special rewritable discs to update records)",
+   "Optical discs have a low storage capacity compared to SSDs/HDDs",
+   "Modern portable laptops often do not have built-in optical drives"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only mark the first two answers.",
+  "allow": [
+   "Cannot easily overwrite / update data on standard recordable discs"
+  ],
+  "reject": [
+   "They are old / outdated (not enough)",
+   "They are volatile (incorrect, optical discs are non-volatile)"
+  ],
+  "model_answer": "1. Optical discs are easily scratched or dirtied in muddy barns, which can corrupt the records. 2. They have slow read and write speeds and cannot be updated as easily as an SSD.",
+  "guide": "Give two distinct, concrete drawbacks of optical media (fragility/scratches, low capacity, slow read/write, lack of drives) rather than vague words like 'outdated'.",
+  "hint": "Think about what happens to a shiny disc in a muddy barn, and how fast you can save new files onto it.",
+  "breakdown": [
+   {
+    "h": "Fragility",
+    "b": "Dirt and scratches block the laser from reading the disc."
+   },
+   {
+    "h": "Speed and capacity",
+    "b": "Writing and updating data on optical discs is slow and capacity is small (e.g. 4.7 GB per DVD)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'they are old-fashioned' which earns 0 marks."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one situation where optical discs are still a sensible choice for distributing data."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.2-b2-004",
+  "spec": "1.2.2",
+  "concepts": [
+   "why-secondary-storage",
+   "storage-characteristics"
+  ],
+  "paper": 1,
+  "type": "match",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each secondary storage characteristic to its correct meaning.",
+  "data": {
+   "left": [
+    "Durability",
+    "Reliability",
+    "Capacity"
+   ],
+   "right": [
+    "How much data a storage device can hold",
+    "How well a storage device withstands physical movement, drops or knocks",
+    "How consistently a storage device works without failing over time"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Durability -> How well a storage device withstands physical movement, drops or knocks",
+   "Reliability -> How consistently a storage device works without failing over time",
+   "Capacity -> How much data a storage device can hold"
+  ],
+  "ms_note": "1 mark per correct match, max 3.",
+  "allow": [
+   "Clear matching lines or letters"
+  ],
+  "reject": [
+   "Swapping durability and reliability"
+  ],
+  "model_answer": "Durability: withstands physical movement/knocks. Reliability: works consistently without failing over time. Capacity: how much data it can hold.",
+  "guide": "Students often mix up durability and reliability. Durability = surviving physical drops/knocks; Reliability = not failing or losing data over repeated use.",
+  "hint": "Think of durability as physical toughness, and reliability as dependability over time.",
+  "breakdown": [
+   {
+    "h": "Durability",
+    "b": "Resistance to physical damage such as being dropped or shaken."
+   },
+   {
+    "h": "Reliability",
+    "b": "Consistent operation over time without unexpected failure."
+   },
+   {
+    "h": "Capacity",
+    "b": "Total amount of data that can be stored (e.g. GB or TB)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping durability and reliability."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does an SSD have a limited number of read/write cycles, and which characteristic does this affect?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.3-b2-001",
+  "spec": "1.2.3",
+  "concepts": [
+   "kilobytes-to-petabytes"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "convert",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A podcast studio records weekly episodes and stores raw audio files on a studio server.",
+  "group": "1.2.3-b2-g1",
+  "question": "The studio server has 4.5 TB of free space.<br>Convert 4.5 TB into gigabytes (GB).",
+  "data": {
+   "answer": "4500",
+   "accept": [
+    "4500",
+    "4,500",
+    "4500 gb",
+    "4608",
+    "4,608",
+    "4608 gb"
+   ],
+   "unit": "GB",
+   "working": "4.5 x 1000 = 4500 GB (or 4.5 x 1024 = 4608 GB)"
+  },
+  "ms": [
+   "4500 (GB) // 4608 (GB)"
+  ],
+  "ms_note": "1 mark for 4500 or 4608.",
+  "allow": [
+   "With or without GB unit; accept either 1000 or 1024 multiplier"
+  ],
+  "reject": [
+   "450 (multiplied by 100)",
+   "0.0045 (divided instead of multiplied)"
+  ],
+  "model_answer": "4500 GB",
+  "guide": "Going from a larger unit (TB) to a smaller unit (GB) means multiplying by 1000. On J277, multiplying by 1000 is much easier and less error-prone than 1024.",
+  "hint": "How many gigabytes are in 1 terabyte?",
+  "breakdown": [
+   {
+    "h": "Identify direction",
+    "b": "TB is larger than GB, so multiply by 1000 (or 1024)."
+   },
+   {
+    "h": "Calculate",
+    "b": "4.5 x 1000 = 4500 GB (or 4.5 x 1024 = 4608 GB)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Multiplying by 100 to get 450, or dividing instead of multiplying."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the next unit larger than a terabyte (TB) on the J277 specification?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.3-b2-002",
+  "spec": "1.2.3",
+  "concepts": [
+   "sound-file-size"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "calculate",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A podcast studio records weekly episodes and stores raw audio files on a studio server.",
+  "group": "1.2.3-b2-g1",
+  "question": "The studio records a 20-second intro jingle with a sample rate of 24,000 Hz and a bit depth of 8 bits.<br>Calculate the uncompressed file size of the intro jingle in <b>kilobytes (KB)</b>. Show your working.",
+  "data": {
+   "answer": "480",
+   "accept": [
+    "480",
+    "480 kb",
+    "468.75",
+    "468.75 kb"
+   ],
+   "unit": "KB",
+   "working": "24,000 x 8 x 20 = 3,840,000 bits. 3,840,000 / 8 = 480,000 bytes. 480,000 / 1000 = 480 KB (or 480,000 / 1024 = 468.75 KB)"
+  },
+  "ms": [
+   "1 mark for 24,000 x 8 x 20 (= 3,840,000 bits) (method)",
+   "1 mark for dividing by 8 (= 480,000 bytes) and dividing by 1000 (or 1024) (method)",
+   "1 mark for 480 KB // 468.75 KB (answer)"
+  ],
+  "ms_note": "Correct answer (480 KB or 468.75 KB) with no working gets full 3 marks.",
+  "allow": [
+   "Shortcuts such as 8 bits = 1 byte, so 24,000 x 20 = 480,000 bytes",
+   "468.8 KB if rounded from 468.75"
+  ],
+  "reject": [
+   "3840 KB (forgot to divide bits by 8)"
+  ],
+  "model_answer": "Total bits = 24,000 x 8 x 20 = 3,840,000 bits. Bytes = 3,840,000 / 8 = 480,000 bytes. Kilobytes = 480,000 / 1000 = 480 KB.",
+  "guide": "Notice a neat shortcut: 8 bits = 1 byte! Multiplying sample rate x duration directly gives bytes when bit depth is 8 bits.",
+  "hint": "Use sample rate x bit depth x duration to get bits, then convert bits to bytes and bytes to KB.",
+  "breakdown": [
+   {
+    "h": "Calculate bits",
+    "b": "24,000 Hz x 8 bits x 20 seconds = 3,840,000 bits."
+   },
+   {
+    "h": "Convert to bytes",
+    "b": "3,840,000 / 8 = 480,000 bytes."
+   },
+   {
+    "h": "Convert to KB",
+    "b": "480,000 / 1000 = 480 KB (or / 1024 = 468.75 KB)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting to divide by 8 to turn bits into bytes, giving 3840 KB."
+   },
+   {
+    "h": "Follow-up",
+    "b": "If the studio doubled the bit depth to 16 bits, what would the new file size be in KB?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.3-b2-003",
+  "spec": "1.2.3",
+  "concepts": [
+   "storage-needed",
+   "sound-file-size"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A podcast studio records weekly episodes and stores raw audio files on a studio server.",
+  "group": "1.2.3-b2-g1",
+  "question": "A finished podcast episode is 60 MB in size. The producer copies 10 episodes onto a 1 GB memory stick, plus a 450 MB video trailer.<br>State whether all the files will fit on the 1 GB memory stick, and show your working to justify your answer.",
+  "ms": [
+   "10 x 60 MB = 600 MB; 600 + 450 = 1050 MB (working)",
+   "No, they will not fit because 1050 MB is greater than 1000 MB / 1024 MB (1 GB)"
+  ],
+  "ms_note": "1 mark for correct total (1050 MB), 1 mark for 'No' justified by comparing with 1000 MB or 1024 MB. Max 2.",
+  "allow": [
+   "Converting to GB: 0.6 GB + 0.45 GB = 1.05 GB > 1 GB"
+  ],
+  "reject": [
+   "No with no working (0 marks for working)",
+   "Yes (incorrect)"
+  ],
+  "model_answer": "10 episodes take 10 x 60 = 600 MB. Adding the 450 MB video trailer gives 1050 MB in total. Since 1 GB is 1000 MB (or 1024 MB), 1050 MB is too large, so they will not all fit.",
+  "guide": "Put all file sizes into the same unit (MB) before adding and comparing with the memory stick's capacity.",
+  "hint": "Add up the total megabytes of all the files and compare it with how many megabytes are in 1 GB.",
+  "breakdown": [
+   {
+    "h": "Calculate total size",
+    "b": "10 x 60 MB = 600 MB. 600 MB + 450 MB = 1050 MB."
+   },
+   {
+    "h": "Compare with 1 GB",
+    "b": "1 GB = 1000 MB (or 1024 MB). Since 1050 MB exceeds both, the files will not fit."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Adding 60 + 450 instead of multiplying 60 by 10 first."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many whole 60 MB podcast episodes could fit on the 1 GB stick alongside the 450 MB trailer?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.3-b2-004",
+  "spec": "1.2.3",
+  "concepts": [
+   "image-file-size"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "calculate",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "A bitmap banner for a school website is 600 pixels wide and 400 pixels high, with a colour depth of 24 bits.<br>Calculate the file size of the bitmap banner in <b>kilobytes (KB)</b>. Show your working.",
+  "data": {
+   "answer": "720",
+   "accept": [
+    "720",
+    "720 kb",
+    "703.125",
+    "703.125 kb",
+    "703.13",
+    "703.1"
+   ],
+   "unit": "KB",
+   "working": "600 x 400 = 240,000 pixels. 240,000 x 24 = 5,760,000 bits. 5,760,000 / 8 = 720,000 bytes. 720,000 / 1000 = 720 KB (or / 1024 = 703.125 KB)"
+  },
+  "ms": [
+   "1 mark for 600 x 400 x 24 (= 5,760,000 bits) (method)",
+   "1 mark for dividing by 8 (= 720,000 bytes) and dividing by 1000 (or 1024) (method)",
+   "1 mark for 720 KB // 703.125 KB (answer)"
+  ],
+  "ms_note": "Correct answer (720 KB or 703.125 KB) with no working gets full 3 marks.",
+  "allow": [
+   "24 bits = 3 bytes, so 600 x 400 x 3 = 720,000 bytes",
+   "703.1 KB or 703.13 KB"
+  ],
+  "reject": [
+   "5760 KB (forgot to divide by 8)"
+  ],
+  "model_answer": "Total pixels = 600 x 400 = 240,000. At 24 bits (3 bytes) per pixel, size = 240,000 x 3 = 720,000 bytes. In kilobytes: 720,000 / 1000 = 720 KB.",
+  "guide": "Spot the shortcut: 24 bits = 3 bytes! Multiplying width x height x 3 gives bytes straight away and avoids huge numbers.",
+  "hint": "Multiply width by height by colour depth, then convert bits to bytes and then to kilobytes.",
+  "breakdown": [
+   {
+    "h": "Find total pixels",
+    "b": "600 x 400 = 240,000 pixels."
+   },
+   {
+    "h": "Find bytes",
+    "b": "24 bits = 3 bytes per pixel, so 240,000 x 3 = 720,000 bytes."
+   },
+   {
+    "h": "Convert to KB",
+    "b": "720,000 / 1000 = 720 KB (or 720,000 / 1024 = 703.125 KB)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting to divide by 8, or adding 600 + 400 instead of multiplying."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might the actual image file saved on disk be slightly larger than 720 KB?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.3-b2-005",
+  "spec": "1.2.3",
+  "concepts": [
+   "bits-and-bytes",
+   "why-binary",
+   "text-file-size"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "calculate",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "A plain text recipe book contains 12,000 characters stored using 8-bit extended ASCII.<br>Calculate the file size in <b>kilobytes (KB)</b>.",
+  "data": {
+   "answer": "12",
+   "accept": [
+    "12",
+    "12 kb",
+    "11.72",
+    "11.72 kb",
+    "11.71875"
+   ],
+   "unit": "KB",
+   "working": "12,000 x 8 = 96,000 bits = 12,000 bytes. 12,000 / 1000 = 12 KB (or / 1024 = 11.72 KB)"
+  },
+  "ms": [
+   "1 mark for 12,000 bytes (or 12,000 x 8 / 8) divided by 1000 (or 1024) (method)",
+   "1 mark for 12 KB // 11.72 KB (answer)"
+  ],
+  "ms_note": "Correct answer (12 KB or 11.72 KB) with no working gets full 2 marks.",
+  "allow": [
+   "11.7 KB",
+   "11.71875 KB"
+  ],
+  "reject": [
+   "96 KB (forgot to divide bits by 8)"
+  ],
+  "model_answer": "Each character uses 8 bits (1 byte), so 12,000 characters = 12,000 bytes. Dividing by 1000 gives 12 KB.",
+  "guide": "With 8-bit characters, 1 character = 1 byte. Just divide the number of characters by 1000 to get KB.",
+  "hint": "How many bytes does one 8-bit character take up?",
+  "breakdown": [
+   {
+    "h": "Bytes needed",
+    "b": "8 bits = 1 byte, so 12,000 characters take 12,000 bytes."
+   },
+   {
+    "h": "Convert to KB",
+    "b": "12,000 / 1000 = 12 KB (or 12,000 / 1024 = 11.72 KB)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Multiplying by 8 and dividing by 1000 without converting back to bytes (getting 96 KB)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many nibbles are in 12,000 bytes?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-001",
+  "spec": "1.2.4",
+  "concepts": [
+   "binary-to-denary"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "convert",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A retro arcade game cabinet stores player scores, level numbers and bonuses as 8-bit unsigned binary integers.",
+  "group": "1.2.4-b2-g1",
+  "question": "A player's bonus points are stored as <code>01011010</code>.<br>Convert this 8-bit binary number into denary.",
+  "data": {
+   "answer": "90",
+   "accept": [
+    "90",
+    "90 denary"
+   ],
+   "unit": "",
+   "working": "64 + 16 + 8 + 2 = 90"
+  },
+  "ms": [
+   "90"
+  ],
+  "ms_note": "1 mark for 90. Working not required.",
+  "allow": [
+   "90 with or without the word denary"
+  ],
+  "reject": [
+   "180 (shifted left by 1)",
+   "45 (shifted right by 1)"
+  ],
+  "model_answer": "90",
+  "guide": "Write the column headings 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add only the columns with a 1.",
+  "hint": "Add the place values underneath each 1, starting with 1 on the far right.",
+  "breakdown": [
+   {
+    "h": "Align place values",
+    "b": "0(128), 1(64), 0(32), 1(16), 1(8), 0(4), 1(2), 0(1)."
+   },
+   {
+    "h": "Sum the 1s",
+    "b": "64 + 16 + 8 + 2 = 90."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting the 1 column on the right and starting at 2, or misreading the bits."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Without converting from scratch, what would 01011011 be in denary?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-002",
+  "spec": "1.2.4",
+  "concepts": [
+   "denary-to-binary"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "convert",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A retro arcade game cabinet stores player scores, level numbers and bonuses as 8-bit unsigned binary integers.",
+  "group": "1.2.4-b2-g1",
+  "question": "Another player reaches a score of 173.<br>Convert the denary number 173 into an 8-bit binary number.",
+  "data": {
+   "answer": "10101101",
+   "accept": [
+    "10101101",
+    "1010 1101"
+   ],
+   "unit": "",
+   "working": "173 = 128 + 32 + 8 + 4 + 1 = 10101101"
+  },
+  "ms": [
+   "10101101"
+  ],
+  "ms_note": "1 mark for 10101101.",
+  "allow": [
+   "1010 1101 with a space between nibbles"
+  ],
+  "reject": [
+   "1010110 (missing leading or trailing bit)"
+  ],
+  "model_answer": "10101101",
+  "guide": "Subtract the largest power of 2 that fits each time (128, 64, 32, 16, 8, 4, 2, 1), then add your 1s back up to double-check.",
+  "hint": "Start by subtracting 128 from 173, then see which smaller powers of 2 make up the remainder.",
+  "breakdown": [
+   {
+    "h": "Subtract powers of 2",
+    "b": "173 - 128 = 45. 45 - 32 = 13. 13 - 8 = 5. 5 - 4 = 1. 1 - 1 = 0."
+   },
+   {
+    "h": "Write 8 bits",
+    "b": "Put 1s in 128, 32, 8, 4, 1 and 0s elsewhere: 10101101."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Adding 64 instead of 32, or forgetting to include 0s for unused columns."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How can you tell immediately that 173 must end in a 1 in binary?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-003",
+  "spec": "1.2.4",
+  "concepts": [
+   "binary-addition",
+   "overflow"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "calculate",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A retro arcade game cabinet stores player scores, level numbers and bonuses as 8-bit unsigned binary integers.",
+  "group": "1.2.4-b2-g1",
+  "question": "The game adds a player's current score <code>10011010</code> to a level bonus <code>10101100</code> using 8-bit binary addition.<br>Calculate the 8-bit binary result and explain what error has occurred.",
+  "ms": [
+   "8-bit result: 01000110 (1 mark)",
+   "An overflow error has occurred...",
+   "...because the true result requires 9 bits (101000110 / 326 is larger than 255, the maximum for 8 bits)"
+  ],
+  "ms_note": "1 mark for 01000110, 1 mark for naming overflow error, 1 mark for explaining why. Max 3.",
+  "allow": [
+   "Showing the carry bit 1 outside the 8-bit boundary as (1)01000110"
+  ],
+  "reject": [
+   "01000110 is the correct total (incorrect, it has wrapped around to 70)"
+  ],
+  "model_answer": "The 8-bit result is 01000110 (with a carry of 1 into a 9th bit). An overflow error has occurred because the true answer (326) is too large to fit into 8 bits (maximum 255), so the extra carry bit is lost and the player's score wraps around to 70.",
+  "guide": "Always check binary addition in denary afterwards: 154 + 172 = 326. Since 326 > 255, you know straight away there is an overflow!",
+  "hint": "Add column by column from right to left, keeping track of carries. Watch what happens at the far left.",
+  "breakdown": [
+   {
+    "h": "Add column by column",
+    "b": "10011010 + 10101100 = 1 01000110 (9 bits)."
+   },
+   {
+    "h": "Check in denary",
+    "b": "154 + 172 = 326. In 8 bits, only 01000110 (70) fits."
+   },
+   {
+    "h": "Explain overflow",
+    "b": "An overflow error happens when the result of a calculation requires more bits than the 8 bits available."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting carries in the middle columns, or writing 'syntax error' instead of 'overflow error'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the arcade game programmer prevent this overflow error from happening?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-004",
+  "spec": "1.2.4",
+  "concepts": [
+   "binary-shifts"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A retro arcade game cabinet stores player scores, level numbers and bonuses as 8-bit unsigned binary integers.",
+  "group": "1.2.4-b2-g1",
+  "question": "When a player loses a life, the game performs a <b>2-place right binary shift</b> on their bonus of <code>01101000</code>.<br>State the new 8-bit binary number and state the mathematical effect of this shift.",
+  "ms": [
+   "00011010",
+   "Divides the number by 4 // quarters the number (accept divides by 2 twice)"
+  ],
+  "ms_note": "1 mark for the binary result, 1 mark for the mathematical effect. Max 2.",
+  "allow": [
+   "0001 1010"
+  ],
+  "reject": [
+   "Divides by 2 (that is a 1-place right shift)",
+   "Multiplies by 4 (that is a 2-place left shift)"
+  ],
+  "model_answer": "The new binary number is 00011010. A 2-place right shift divides the number by 4.",
+  "guide": "Right shift = divide by 2 per place. Left shift = multiply by 2 per place. Check with denary: 104 / 4 = 26 = 00011010.",
+  "hint": "Move every bit two columns to the right and fill the empty spaces on the left with 0s.",
+  "breakdown": [
+   {
+    "h": "Perform the shift",
+    "b": "Move 01101000 two places right and pad the left with 00: 00011010."
+   },
+   {
+    "h": "Check mathematical effect",
+    "b": "Each right shift divides by 2, so 2 places divides by 2 x 2 = 4 (104 / 4 = 26)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Shifting left by mistake, or saying 'divides by 2' instead of 'divides by 4'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens if a 1 bit is pushed off the right-hand end during a right shift?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-005",
+  "spec": "1.2.4",
+  "concepts": [
+   "hex-and-binary"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "convert",
+  "marks": 1,
+  "difficulty": 2,
+  "context": "A museum is scanning historic oil paintings to create a high-resolution digital archive for its website.",
+  "group": "1.2.4-b2-g2",
+  "question": "The green colour channel of a pixel is recorded in hexadecimal as <code>7C</code>.<br>Convert the hexadecimal value <code>7C</code> into an 8-bit binary number.",
+  "data": {
+   "answer": "01111100",
+   "accept": [
+    "01111100",
+    "0111 1100"
+   ],
+   "unit": "",
+   "working": "7 = 0111, C (12) = 1100 -> 01111100"
+  },
+  "ms": [
+   "01111100"
+  ],
+  "ms_note": "1 mark for 01111100.",
+  "allow": [
+   "0111 1100"
+  ],
+  "reject": [
+   "1111100 (must be 8 bits, missing leading 0)",
+   "01111011 (C is 12, not 11)"
+  ],
+  "model_answer": "01111100",
+  "guide": "Convert each hex digit separately into a 4-bit nibble (remember A=10, B=11, C=12, D=13, E=14, F=15), then join them together.",
+  "hint": "Turn 7 into 4 bits, turn C (12) into 4 bits, then put them side by side.",
+  "breakdown": [
+   {
+    "h": "Convert first digit",
+    "b": "7 in 4-bit binary is 0111 (4 + 2 + 1)."
+   },
+   {
+    "h": "Convert second digit",
+    "b": "C is 12 in denary, which is 1100 (8 + 4) in 4-bit binary."
+   },
+   {
+    "h": "Join nibbles",
+    "b": "0111 and 1100 combine to give 01111100."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking C is 13 (off-by-one) or dropping the leading 0."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do web designers write RGB colours in hexadecimal like #FF7C2E instead of 24-bit binary?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-006",
+  "spec": "1.2.4",
+  "concepts": [
+   "pixels",
+   "colour-depth-and-resolution"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A museum is scanning historic oil paintings to create a high-resolution digital archive for its website.",
+  "group": "1.2.4-b2-g2",
+  "question": "The museum scans a painting using a colour depth of 16 bits instead of 4 bits.<br>Explain how this change affects the appearance of the scanned painting.",
+  "ms": [
+   "More colours / shades can be represented (65,536 vs 16 colours)...",
+   "...so the scanned oil painting looks more realistic / shows finer colour gradients and detail"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Second mark depends on the first.",
+  "allow": [
+   "Higher quality / closer to the original painting for second mark"
+  ],
+  "reject": [
+   "The image has more pixels / is sharper (that is resolution, not colour depth)",
+   "The file size increases (true, but the question asks about appearance)"
+  ],
+  "model_answer": "Using 16 bits per pixel allows many more different colours to be represented than 4 bits (65,536 compared to 16). This means the scanned painting will look much more realistic with smoother colour blends.",
+  "guide": "Read what the question actually asks! Here it asks about 'appearance', not file size. Colour depth changes the number of available colours, not the number of pixels.",
+  "hint": "Think about how many different colours 16 bits can store compared to 4 bits.",
+  "breakdown": [
+   {
+    "h": "Link bits to colours",
+    "b": "4 bits gives 2^4 = 16 colours; 16 bits gives 2^16 = 65,536 colours."
+   },
+   {
+    "h": "Apply to appearance",
+    "b": "With far more shades available, the digital painting reproduces subtle brush strokes and colour blends accurately."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Talking about file size instead of appearance, or confusing colour depth with resolution."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the main drawback for the museum website if every painting is saved with a very high colour depth?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-007",
+  "spec": "1.2.4",
+  "concepts": [
+   "metadata"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A museum is scanning historic oil paintings to create a high-resolution digital archive for its website.",
+  "group": "1.2.4-b2-g2",
+  "question": "Each scanned bitmap file stores metadata alongside the binary pixel data.<br>Explain why the museum's web browser could not display a painting properly if the image's <b>width</b> and <b>colour depth</b> metadata were missing.",
+  "ms": [
+   "Without the width, the software would not know how many pixels belong on each row / where to start a new line of pixels",
+   "Without the colour depth, the software would not know how many bits make up each individual pixel's colour"
+  ],
+  "ms_note": "1 mark for width explained, 1 mark for colour depth explained. Max 2.",
+  "allow": [
+   "The image would appear distorted / scrambled / unreadable if linked to either missing item"
+  ],
+  "reject": [
+   "Because metadata is data about data (true definition, but does not explain why width and colour depth are needed to display it)"
+  ],
+  "model_answer": "Without the width metadata, the browser would not know how many pixels to draw before starting the next row. Without the colour depth, it would not know how many binary bits to read for each single pixel's colour.",
+  "guide": "A bitmap is just one long stream of 1s and 0s. Think about what instructions the computer needs to chop that stream into pixels and rows.",
+  "hint": "Think about how a computer turns one long string of binary bits into a 2D grid of coloured dots.",
+  "breakdown": [
+   {
+    "h": "Role of width",
+    "b": "Width tells the software when to wrap onto the next row of pixels."
+   },
+   {
+    "h": "Role of colour depth",
+    "b": "Colour depth tells the software how many bits to group together for each pixel."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only giving the definition 'metadata is data about data' without explaining the effect of missing width and colour depth."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give two examples of metadata in a photo that are useful to museum staff but not needed to draw the pixels."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-008",
+  "spec": "1.2.4",
+  "concepts": [
+   "characters-in-binary",
+   "ascii-and-unicode"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "In the ASCII character set, the uppercase letter <code>G</code> is represented by the denary value 71.<br>State the denary ASCII value for the uppercase letter <code>M</code>.",
+  "data": {
+   "answer": "77",
+   "accept": [
+    "77"
+   ],
+   "unit": "",
+   "working": "G=71, H=72, I=73, J=74, K=75, L=76, M=77"
+  },
+  "ms": [
+   "77"
+  ],
+  "ms_note": "1 mark for 77.",
+  "allow": [
+   "77 denary"
+  ],
+  "reject": [
+   "76 or 78 (off-by-one counting error)"
+  ],
+  "model_answer": "77",
+  "guide": "Write the letters out from G to M and number each one carefully underneath to avoid off-by-one slips.",
+  "hint": "ASCII codes for uppercase letters go up by 1 in alphabetical order.",
+  "breakdown": [
+   {
+    "h": "Count alphabetically",
+    "b": "G=71, H=72, I=73, J=74, K=75, L=76, M=77."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Counting G as 72 or miscounting the letters in the alphabet."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does ASCII represent 'g' and 'G' with two different binary codes?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-009",
+  "spec": "1.2.4",
+  "concepts": [
+   "hex-and-denary",
+   "why-hex"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "convert",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Convert the hexadecimal number <code>2E</code> into denary. Show your working.",
+  "data": {
+   "answer": "46",
+   "accept": [
+    "46",
+    "46 denary"
+   ],
+   "unit": "",
+   "working": "(2 x 16) + 14 = 32 + 14 = 46"
+  },
+  "ms": [
+   "1 mark for (2 x 16) + 14 // 32 + 14 (method)",
+   "1 mark for 46 (answer)"
+  ],
+  "ms_note": "Correct answer of 46 with no working gets full 2 marks.",
+  "allow": [
+   "Converting 2E to binary (00101110) and then to 46"
+  ],
+  "reject": [
+   "34 (2 x 10 + 14)",
+   "47 (treating E as 15)"
+  ],
+  "model_answer": "2 x 16 = 32. E = 14. 32 + 14 = 46.",
+  "guide": "In 2-digit hex, multiply the left digit by 16 and add the right digit. Check E carefully: A=10, B=11, C=12, D=13, E=14, F=15.",
+  "hint": "The left hex column is worth 16s, and the right column is worth 1s.",
+  "breakdown": [
+   {
+    "h": "Find left column",
+    "b": "2 in the 16s column = 2 x 16 = 32."
+   },
+   {
+    "h": "Find right column",
+    "b": "E represents 14 in the 1s column."
+   },
+   {
+    "h": "Add together",
+    "b": "32 + 14 = 46."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Multiplying by 10 instead of 16, or thinking E is 15."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one reason why programmers prefer writing 2E instead of 00101110."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.4-b2-010",
+  "spec": "1.2.4",
+  "concepts": [
+   "sound-sampling",
+   "sample-rate-and-bit-depth"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A musician records a guitar track digitally onto a computer.<br>Tick (✓) <b>two</b> statements that are true about bit depth in digital sound recording.",
+  "data": {
+   "options": [
+    "Bit depth is the number of bits used to store each individual sound sample",
+    "Bit depth is measured in hertz (Hz)",
+    "Increasing the bit depth allows more accurate amplitude values to be stored",
+    "Increasing the bit depth reduces the total file size of the recording",
+    "Bit depth determines how many samples are taken every second"
+   ],
+   "answers": [
+    0,
+    2
+   ]
+  },
+  "ms": [
+   "Bit depth is the number of bits used to store each individual sound sample",
+   "Increasing the bit depth allows more accurate amplitude values to be stored"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. If more than two boxes are ticked, 0 marks.",
+  "allow": [
+   "Allow a clear change of mind where an initial tick is crossed out"
+  ],
+  "reject": [
+   "Bit depth is measured in hertz (Hz): that is sample rate",
+   "Bit depth determines how many samples are taken every second: that is sample rate"
+  ],
+  "model_answer": "Bit depth is the number of bits used to store each individual sound sample; Increasing the bit depth allows more accurate amplitude values to be stored",
+  "guide": "Keep sample rate and bit depth separate: sample rate = how OFTEN you measure (Hz); bit depth = how ACCURATELY you store each measurement (bits).",
+  "hint": "Focus on what each individual sample stores, not how many samples are taken per second.",
+  "breakdown": [
+   {
+    "h": "Define bit depth",
+    "b": "Bit depth is the number of bits allocated to each sample's amplitude."
+   },
+   {
+    "h": "Effect of higher bit depth",
+    "b": "More bits per sample give a wider range of possible amplitude levels, improving accuracy and dynamic range (though increasing file size)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing bit depth with sample rate (samples per second, measured in Hz)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many different amplitude levels can be represented with a bit depth of 4 bits?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.5-b2-001",
+  "spec": "1.2.5",
+  "concepts": [
+   "why-compress",
+   "lossy-compression"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A wedding videographer emails a short preview video clip and a written booking contract to a couple.",
+  "group": "1.2.5-b2-g1",
+  "question": "The videographer uses <b>lossy compression</b> on the preview video clip before emailing it.<br>Explain how lossy compression reduces the file size and give <b>one</b> benefit of compressing the video before emailing it.",
+  "ms": [
+   "Lossy compression permanently removes some data / detail that humans are unlikely to notice (e.g. subtle colour or audio frequencies)",
+   "This significantly reduces the file size...",
+   "...so the preview video uploads/downloads faster // fits within email attachment size limits // uses less bandwidth"
+  ],
+  "ms_note": "1 mark for how lossy works, 1 mark for benefit linked to emailing the preview video, 1 mark for expansion/detail. Max 3.",
+  "allow": [
+   "Original file cannot be fully reconstructed / restored"
+  ],
+  "reject": [
+   "It removes data temporarily and puts it back when opened (that is lossless)",
+   "It makes it better (not enough)"
+  ],
+  "model_answer": "Lossy compression permanently removes less noticeable data from the video, such as subtle colour differences and sounds humans barely hear, which greatly reduces the file size. This means the preview clip is small enough to attach to an email and downloads much faster for the couple.",
+  "guide": "Make sure you answer BOTH parts of the question: (1) how lossy works (permanently removes data) and (2) why that helps when emailing the clip.",
+  "hint": "Remember the word 'permanent' for lossy compression, and think about email attachment limits.",
+  "breakdown": [
+   {
+    "h": "How lossy works",
+    "b": "It permanently discards data that the human eye or ear is less likely to notice."
+   },
+   {
+    "h": "Benefit for emailing",
+    "b": "Smaller file size means faster sending/downloading and staying under email attachment limits."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the removed data can be restored later, or forgetting to state the benefit for emailing."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why should the videographer keep an uncompressed or higher-quality master copy before applying lossy compression?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.2.5-b2-002",
+  "spec": "1.2.5",
+  "concepts": [
+   "lossless-compression"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A wedding videographer emails a short preview video clip and a written booking contract to a couple.",
+  "group": "1.2.5-b2-g1",
+  "question": "Explain why the videographer must use <b>lossless compression</b> rather than lossy compression when compressing the written booking contract.",
+  "ms": [
+   "Lossless compression reduces file size without permanently losing any data, so the original contract can be restored identically...",
+   "...whereas lossy compression would permanently remove characters/text, making the legal contract corrupted / unreadable / inaccurate"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Must link to the booking contract / text.",
+  "allow": [
+   "Every word/date/price in a contract must remain exact"
+  ],
+  "reject": [
+   "Lossless makes smaller files than lossy (incorrect, lossy usually gives smaller files)",
+   "Lossy cannot be used on documents (not enough without explaining why: permanent data loss corrupts text)"
+  ],
+  "model_answer": "Lossless compression reduces the file size without permanently deleting any data, so the exact original booking contract is restored when opened. If lossy compression were used, missing characters or altered prices would corrupt the legal document and make it unreadable.",
+  "guide": "Whenever a question asks about lossless for text, code or contracts, always state that the original must be restored 100% identically because losing even one character corrupts the file.",
+  "hint": "What would happen to dates, names and prices in a contract if any data were permanently removed?",
+  "breakdown": [
+   {
+    "h": "How lossless works",
+    "b": "Lossless finds patterns/repeats so no data is lost and the original file is reconstructed identically."
+   },
+   {
+    "h": "Why it matters for contracts",
+    "b": "A booking contract contains exact dates, prices and legal terms; losing data would corrupt or invalidate it."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming lossless creates smaller files than lossy."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name two other types of files (besides text documents) where lossless compression must be used."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

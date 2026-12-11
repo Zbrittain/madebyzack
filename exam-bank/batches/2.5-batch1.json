@@ -1,0 +1,1452 @@
+[
+ {
+  "id": "2.5.1-b2-001",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A heating company builds a smart central heating thermostat with a small, low-power processor and very little memory.",
+  "group": "2.5.1-b2-g1",
+  "question": "The programmers write the thermostat's software in a low-level language that uses short text codes called mnemonics, such as <code>LDA</code> and <code>ADD</code>.<br>State the name of this low-level language.",
+  "data": {
+   "accept": [
+    "assembly language",
+    "assembly",
+    "assembly code"
+   ]
+  },
+  "ms": [
+   "Assembly (language / code)"
+  ],
+  "ms_note": "1 mark for the correct language.",
+  "allow": [
+   "Minor spelling errors if phonetic (e.g. asembly)",
+   "Assembly code"
+  ],
+  "reject": [
+   "Machine code (machine code uses binary, not mnemonics)",
+   "Binary (that is machine code)",
+   "Assembler (that is the translator, not the language)"
+  ],
+  "model_answer": "Assembly language",
+  "guide": "Do not mix up the language (assembly language) with the translator that converts it (assembler).",
+  "hint": "Low-level languages come in two forms: binary machine code, and one that uses short text codes.",
+  "breakdown": [
+   {
+    "h": "Spot the clues",
+    "b": "The question says it is a low-level language and uses mnemonics like LDA and ADD."
+   },
+   {
+    "h": "Match to the two low-level languages",
+    "b": "Machine code is pure binary, whereas assembly language uses short text mnemonics."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'assembler' (the translator) or 'machine code' (binary only)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many machine code instructions does one assembly language instruction normally translate into?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-002",
+  "spec": "2.5.1",
+  "concepts": [
+   "translators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A heating company builds a smart central heating thermostat with a small, low-power processor and very little memory.",
+  "group": "2.5.1-b2-g1",
+  "question": "Identify the type of translator needed to convert the thermostat's assembly language code into machine code.",
+  "data": {
+   "accept": [
+    "assembler"
+   ]
+  },
+  "ms": [
+   "Assembler"
+  ],
+  "ms_note": "1 mark for the correct translator.",
+  "allow": [
+   "Minor spelling errors if phonetic (e.g. asembler)"
+  ],
+  "reject": [
+   "Compiler (translates high-level languages, not assembly language)",
+   "Interpreter (translates high-level languages, not assembly language)",
+   "Assembly language (that is the language, not the translator)"
+  ],
+  "model_answer": "Assembler",
+  "guide": "Match each translator to the language it translates: compilers and interpreters are for high-level code, while assemblers are for assembly language.",
+  "hint": "Look at the three translators in the course. Which one matches assembly language?",
+  "breakdown": [
+   {
+    "h": "Identify the starting language",
+    "b": "The code is written in assembly language, which is a low-level language."
+   },
+   {
+    "h": "Choose the matching translator",
+    "b": "An assembler converts assembly language mnemonics directly into binary machine code."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'compiler', which is used for high-level languages like C++ or Java."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does the thermostat's CPU still need the assembly language to be translated before it can run?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-003",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A heating company builds a smart central heating thermostat with a small, low-power processor and very little memory.",
+  "group": "2.5.1-b2-g1",
+  "question": "Explain <b>two</b> reasons why the heating company writes the thermostat's software in a low-level language rather than a high-level language.",
+  "ms": [
+   "Low-level code uses less memory / creates a smaller file...",
+   "...which fits into the thermostat's very limited memory",
+   "Low-level code gives direct control over the hardware / registers / memory...",
+   "...so the thermostat can read temperature sensors / control heating valves directly",
+   "Low-level code executes faster / is more efficient...",
+   "...which suits the thermostat's small, low-power processor"
+  ],
+  "ms_note": "1 mark for a valid reason, 1 mark for linking it to the thermostat. Max 4 (two pairs).",
+  "allow": [
+   "Specific examples of thermostat hardware such as temperature sensors, screen or boiler switch",
+   "Reference to saving battery / electrical power on the low-power processor"
+  ],
+  "reject": [
+   "\"It is faster\" or \"it uses less memory\" without linking to the thermostat (not enough for the second mark)",
+   "General answers that do not refer to the thermostat scenario",
+   "\"Easier to write\" or \"more portable\" (these are advantages of high-level languages)"
+  ],
+  "model_answer": "Low-level code takes up very little memory, which is important because the thermostat has limited memory available. It also allows direct control of hardware, so the software can directly read the thermostat's temperature sensor and switch the heating on or off.",
+  "guide": "For a 4-mark 'explain two' question, make two separate points and link each one back to the details given in the scenario (small processor, limited memory, hardware).",
+  "hint": "Re-read the description of the thermostat. How do its small processor and limited memory affect the choice of language?",
+  "starter": "One reason is that low-level code..., which helps the thermostat because...",
+  "breakdown": [
+   {
+    "h": "Spot the scenario clues",
+    "b": "The thermostat has a small, low-power processor, very little memory, and controls heating hardware."
+   },
+   {
+    "h": "Build Reason 1 (Point + Link)",
+    "b": "Low-level code produces compact programs that need little memory, so the software fits in the thermostat's small memory."
+   },
+   {
+    "h": "Build Reason 2 (Point + Link)",
+    "b": "Low-level code gives direct access to hardware, allowing the software to read temperature sensors and control the boiler directly."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing generic textbook facts without mentioning the thermostat, or mixing up high-level and low-level benefits."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is one drawback for the heating company if it later upgrades the thermostat to a different model of processor?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-004",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A software studio in Bristol is building a bus timetable app for smartphones and desktop computers.",
+  "group": "2.5.1-b2-g2",
+  "question": "The studio writes the app in a high-level language.<br>Which statement about high-level languages is true? Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "One high-level instruction can translate into many machine code instructions",
+    "High-level code can be executed directly by the CPU without a translator",
+    "High-level languages only work on one specific type of processor",
+    "High-level languages are written entirely in binary"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "One high-level instruction can translate into many machine code instructions"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [
+   "Any clear indication of the first option"
+  ],
+  "reject": [
+   "More than one box ticked"
+  ],
+  "model_answer": "One high-level instruction can translate into many machine code instructions",
+  "guide": "Rule out the options that describe machine code or low-level languages first to narrow down the answer.",
+  "hint": "Think about how high-level code relates to machine code and whether the CPU can run it straight away.",
+  "breakdown": [
+   {
+    "h": "Check each option",
+    "b": "Option 2 and Option 4 describe machine code. Option 3 describes low-level languages, which are hardware-specific."
+   },
+   {
+    "h": "Confirm the right answer",
+    "b": "High-level languages have a one-to-many relationship: one line of code (such as print) becomes many machine code instructions."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing one-to-many (high-level) with one-to-one (assembly language)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it useful for the Bristol studio that high-level code is portable?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-005",
+  "spec": "2.5.1",
+  "concepts": [
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A software studio in Bristol is building a bus timetable app for smartphones and desktop computers.",
+  "group": "2.5.1-b2-g2",
+  "question": "The studio does not want rival companies to read or copy the source code of its bus timetable app.<br>Explain why the studio should use a compiler rather than an interpreter when releasing the app.",
+  "ms": [
+   "A compiler translates the code into an executable / machine code file (so source code is not given out)...",
+   "...which makes it very difficult for rival companies to read / understand / copy the studio's code (whereas an interpreter requires the source code to be distributed)"
+  ],
+  "ms_note": "The second mark depends on the first.",
+  "allow": [
+   "Reference to protecting intellectual property / hiding the algorithm in binary"
+  ],
+  "reject": [
+   "\"It is more secure\" without explaining why (not enough)",
+   "\"Compilers encrypt the code\" (compilers translate to machine code, not encryption)",
+   "Talking only about execution speed (does not answer the source code protection requirement)"
+  ],
+  "model_answer": "A compiler translates the app into a machine code executable file so the studio does not have to share its source code. Because machine code is in binary, rival companies cannot easily read or copy how the bus timetable app works.",
+  "guide": "Read the exact requirement in the question: it asks about stopping rivals reading the source code, not about speed.",
+  "hint": "What file does a user receive for a compiled app compared to an interpreted app?",
+  "breakdown": [
+   {
+    "h": "Focus on the scenario goal",
+    "b": "The studio wants to stop rival companies reading or copying its source code."
+   },
+   {
+    "h": "Link to compiler output",
+    "b": "A compiler produces a standalone machine code executable, so the human-readable source code stays private at the studio."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing that a compiler 'encrypts' the code, or giving a speed reason that ignores the question."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What would the studio have to give to users if the app were interpreted instead?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-006",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level",
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A software studio in Bristol is building a bus timetable app for smartphones and desktop computers.",
+  "group": "2.5.1-b2-g2",
+  "question": "The studio compiles the bus timetable app for Windows desktop computers.<br>Explain why this compiled executable file will not run on a smartphone that has a different type of CPU.",
+  "ms": [
+   "The compiled executable contains machine code written for one specific CPU architecture / instruction set...",
+   "...so the smartphone's CPU cannot decode / execute those instructions (the source code must be recompiled for the smartphone's CPU)"
+  ],
+  "ms_note": "The second mark depends on the first.",
+  "allow": [
+   "Mentioning that compiled code / machine code is hardware-dependent / not portable between different processors"
+  ],
+  "reject": [
+   "\"Phones are smaller / less powerful than desktops\" (not the reason)",
+   "\"Phones don't have Windows\" alone without linking to machine code / CPU / recompiling (not enough for full marks)"
+  ],
+  "model_answer": "The compiled executable file contains machine code designed specifically for the desktop computer's CPU. Because the smartphone uses a different type of CPU with its own instruction set, it cannot understand or run that machine code unless the studio recompiles the source code for the smartphone.",
+  "guide": "Remember the difference between portability of high-level source code (portable) and compiled machine code (CPU-specific).",
+  "hint": "What language is inside a compiled executable file, and does every CPU use the same version of it?",
+  "breakdown": [
+   {
+    "h": "Identify what is in the executable",
+    "b": "A compiled file contains binary machine code."
+   },
+   {
+    "h": "Connect machine code to hardware",
+    "b": "Machine code is specific to a CPU family, so a different smartphone processor cannot decode or run it."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the smartphone is not fast enough or does not have enough storage."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Does the Bristol studio need to rewrite the whole bus app from scratch for the smartphone, or just recompile it?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-007",
+  "spec": "2.5.1",
+  "concepts": [
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A programmer is updating a booking program for a veterinary clinic.",
+  "group": "2.5.1-b2-g3",
+  "question": "While testing the booking program with an interpreter, there is a syntax error on line 42.<br>Describe what happens when the programmer runs the program.",
+  "ms": [
+   "Lines 1 to 41 are translated and executed one line at a time",
+   "Execution stops / halts when it reaches line 42",
+   "An error message is displayed (for line 42)",
+   "Lines after line 42 are not translated / executed"
+  ],
+  "ms_note": "1 mark per bullet, max 2.",
+  "allow": [
+   "Equivalent wording such as 'the program runs up to line 41 and then stops'"
+  ],
+  "reject": [
+   "\"It checks the whole program and lists all errors at the end\" (that is a compiler)",
+   "\"Nothing runs at all\" (lines before line 42 still run)"
+  ],
+  "model_answer": "The interpreter translates and runs lines 1 to 41 one by one. When it reaches line 42, it stops running and displays an error message without running any lines after it.",
+  "guide": "Notice the line number given (42). Mention both what happens up to that line and what happens when the interpreter reaches it.",
+  "hint": "Think about how an interpreter works through a file from line 1 downwards when it hits a mistake.",
+  "breakdown": [
+   {
+    "h": "Before the error",
+    "b": "An interpreter works line by line, so lines 1 to 41 translate and run normally."
+   },
+   {
+    "h": "At the error",
+    "b": "On line 42, translation stops immediately and an error is reported; nothing past line 42 runs."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the program won't start at all, or that all errors in the file are listed together."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does stopping at line 42 make debugging easier for the programmer?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-008",
+  "spec": "2.5.1",
+  "concepts": [
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A programmer is updating a booking program for a veterinary clinic.",
+  "group": "2.5.1-b2-g3",
+  "question": "Once finished, the booking program is compiled for the clinic's reception computers.<br>Explain why the compiled booking program will run faster for the reception staff than an interpreted version.",
+  "ms": [
+   "The whole booking program has already been translated into machine code (once)...",
+   "...so the reception computers do not have to translate each line again every time the program is run"
+  ],
+  "ms_note": "The second mark depends on the first.",
+  "allow": [
+   "Mentioning that code inside loops is not re-translated on every repeat"
+  ],
+  "reject": [
+   "\"Compilers are faster than interpreters\" without saying why (not enough)",
+   "\"The reception computers have a faster CPU\" (not related to translation)"
+  ],
+  "model_answer": "The compiled booking program has already been translated into machine code before it is used. This means the reception computers do not waste time translating each line of code every time staff open or run it.",
+  "guide": "Never just write 'compiled code is faster'. Always explain what extra work the interpreter has to do every time the program runs.",
+  "hint": "What extra job happens every single time an interpreted program runs, that a compiled program has already done?",
+  "breakdown": [
+   {
+    "h": "State what the compiler already did",
+    "b": "All of the booking program's code was translated into machine code once, ahead of time."
+   },
+   {
+    "h": "Explain why that saves time",
+    "b": "When reception staff run it, the CPU executes machine code directly instead of translating line by line each time."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'the compiler translates it faster' instead of explaining why execution is faster."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens to the speed advantage if the programmer keeps changing one line of code every minute?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-009",
+  "spec": "2.5.1",
+  "concepts": [
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A programmer is updating a booking program for a veterinary clinic.",
+  "group": "2.5.1-b2-g3",
+  "question": "Explain why the veterinary clinic's reception computers do not need a compiler installed to run the finished booking program.",
+  "ms": [
+   "The compiler has already created a standalone executable file (in machine code)...",
+   "...which the CPU on the reception computers can execute directly without needing a translator"
+  ],
+  "ms_note": "The second mark depends on the first.",
+  "allow": [
+   "Mentioning that the file is already in binary / machine code"
+  ],
+  "reject": [
+   "\"It is already compiled\" with no mention of executable / machine code / running directly (not enough)",
+   "\"Because it uses an interpreter instead\" (wrong)"
+  ],
+  "model_answer": "The compiler turns the booking program into a standalone executable file made of machine code. Because the file is already in machine code, the CPU in each reception computer can run it directly without needing a translator installed.",
+  "guide": "Make sure you mention both the standalone executable file and the fact that the CPU can run machine code directly.",
+  "hint": "Think about what file the programmer sends to the clinic and what language the CPU understands.",
+  "breakdown": [
+   {
+    "h": "State what the compiler creates",
+    "b": "A compiler produces a standalone executable file in machine code."
+   },
+   {
+    "h": "Link to the clinic's computers",
+    "b": "The reception computers' CPUs can run machine code directly, so no translator software is needed on them."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Just repeating the question ('because it is already compiled') without explaining what that produces."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How would this differ if the booking program were distributed as Python source code?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-010",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A town library wants a developer to add a new late-fee rule to an old book-lending program.",
+  "group": "2.5.1-b2-g4",
+  "question": "The original source code is missing, and the library only has the compiled machine code file.<br>Explain why the developer cannot easily edit the book-lending program.",
+  "ms": [
+   "Machine code consists only of binary (0s and 1s)...",
+   "...which is very difficult for a human to read / understand / modify without introducing errors"
+  ],
+  "ms_note": "The second mark depends on the first.",
+  "allow": [
+   "No meaningful variable names / comments / English-like keywords are present in machine code"
+  ],
+  "reject": [
+   "\"Machine code cannot be changed at all\" (it is very hard, not strictly impossible)",
+   "\"It is encrypted\" (machine code is binary, not encryption)"
+  ],
+  "model_answer": "Machine code is made up entirely of binary 0s and 1s with no English-like commands or variable names. This makes it very difficult for the developer to read the file, find the late-fee rules, and change them without causing errors.",
+  "guide": "Say what machine code actually looks like (binary 0s and 1s) before explaining why that creates a problem for a human programmer.",
+  "hint": "What does a compiled machine code file look like if a human tries to open and read it?",
+  "breakdown": [
+   {
+    "h": "Describe machine code",
+    "b": "Machine code is pure binary (0s and 1s) with no human-readable keywords or variable names."
+   },
+   {
+    "h": "Explain the impact on the developer",
+    "b": "A human developer would struggle to understand where the late-fee logic is or change it safely."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying machine code is encrypted or password-protected."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why should organisations keep safe backups of their source code as well as their executable files?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-011",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A town library wants a developer to add a new late-fee rule to an old book-lending program.",
+  "group": "2.5.1-b2-g4",
+  "question": "The library decides to have a brand-new book-lending program written in a high-level language.<br>Explain <b>one</b> reason why writing it in a high-level language will make future updates easier for the library.",
+  "ms": [
+   "High-level languages use English-like keywords / meaningful variable names...",
+   "...so future developers can quickly understand and edit the library's rules",
+   "High-level code is shorter / uses built-in functions (one-to-many)...",
+   "...so fewer lines need to be written or changed when adding new library features",
+   "High-level code is easier to debug / spot errors in...",
+   "...so changes to the book-lending program can be tested and fixed more quickly"
+  ],
+  "ms_note": "1 mark for the feature of a high-level language, 1 mark for explaining how it helps future updates for the library. Max 2.",
+  "allow": [
+   "Portability across future library computers with different hardware if clearly explained as making future upgrades easier"
+  ],
+  "reject": [
+   "\"It is easier\" with no explanation of why (not enough)",
+   "\"It runs faster\" (low-level code is generally faster to run)"
+  ],
+  "model_answer": "High-level languages use English-like keywords and meaningful variable names, which means future developers can quickly read the code and update the library's book-lending rules without making mistakes.",
+  "guide": "Avoid vague answers like 'it is easier'. Name a specific feature of high-level languages, such as English-like commands, and link it to updating the program.",
+  "hint": "What makes high-level code different to read when a new programmer opens it years later?",
+  "breakdown": [
+   {
+    "h": "Pick one concrete high-level feature",
+    "b": "High-level languages use English-like keywords (like if, while, print) and readable variable names."
+   },
+   {
+    "h": "Link it to future updates",
+    "b": "Another developer hired by the library later can understand the code quickly and change rules safely."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only 'it is easier to use' without saying what feature makes it easier."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What could the programmer also add inside the high-level code to make future updates even easier?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-012",
+  "spec": "2.5.1",
+  "concepts": [
+   "translators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each type of translator to the description of what it does.",
+  "data": {
+   "left": [
+    "Compiler",
+    "Interpreter",
+    "Assembler"
+   ],
+   "right": [
+    "Translates assembly language mnemonics into machine code",
+    "Translates a whole high-level program at once and creates an executable file",
+    "Translates and runs a high-level program one line at a time"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Compiler -> Translates a whole high-level program at once and creates an executable file",
+   "Interpreter -> Translates and runs a high-level program one line at a time",
+   "Assembler -> Translates assembly language mnemonics into machine code"
+  ],
+  "ms_note": "1 mark for each correct match.",
+  "allow": [
+   "Exact matches as shown"
+  ],
+  "reject": [
+   "More than one line from the same translator"
+  ],
+  "model_answer": "Compiler: translates a whole high-level program at once and creates an executable file. Interpreter: translates and runs a high-level program one line at a time. Assembler: translates assembly language mnemonics into machine code.",
+  "guide": "Match the easiest one first (assembler with assembly language), then split compiler (whole program) and interpreter (one line at a time).",
+  "hint": "One translator works on low-level code, while the other two differ in whether they translate all at once or line by line.",
+  "breakdown": [
+   {
+    "h": "Match Assembler first",
+    "b": "The name 'assembler' matches 'assembly language mnemonics'."
+   },
+   {
+    "h": "Separate Compiler and Interpreter",
+    "b": "A compiler translates the whole program into an executable; an interpreter runs one line at a time."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping compiler and interpreter."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What do all three translators produce as their final output?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-013",
+  "spec": "2.5.1",
+  "concepts": [
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Complete the table by writing <b>Compiler</b> or <b>Interpreter</b> next to each statement.",
+  "data": {
+   "columns": [
+    "Statement",
+    "Compiler or Interpreter"
+   ],
+   "rows": [
+    [
+     "Reports all syntax errors in a list at the end of translation",
+     null
+    ],
+    [
+     "Needs both the source code and the translator on the user's computer to run",
+     null
+    ],
+    [
+     "Produces a standalone executable file",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Reports all syntax errors in a list at the end of translation",
+     "Compiler"
+    ],
+    [
+     "Needs both the source code and the translator on the user's computer to run",
+     "Interpreter"
+    ],
+    [
+     "Produces a standalone executable file",
+     "Compiler"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Compiler",
+   "Row 2: Interpreter",
+   "Row 3: Compiler"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "Case-insensitive answers (compiler / interpreter)"
+  ],
+  "reject": [
+   "\"Both\" or \"Neither\"",
+   "Assembler"
+  ],
+  "model_answer": "Row 1: Compiler. Row 2: Interpreter. Row 3: Compiler.",
+  "guide": "Do not assume the answers will alternate or be split evenly. Check each statement on its own.",
+  "hint": "Remember that only one of these two translators creates a standalone executable file.",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "A compiler scans the entire program first, so it reports all syntax errors together at the end."
+   },
+   {
+    "h": "Row 2",
+    "b": "An interpreter does not save an executable file, so the user needs the source code and interpreter every time."
+   },
+   {
+    "h": "Row 3",
+    "b": "A compiler outputs a standalone executable machine code file."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Assuming there cannot be two 'Compiler' answers in a three-row table."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a compiler's list of errors sometimes look confusing to a beginner?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-014",
+  "spec": "2.5.1",
+  "concepts": [
+   "translators",
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "order",
+  "command": "order",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "Put these steps in the correct order to show how a compiled program is created and run.",
+  "data": {
+   "items": [
+    "A programmer writes source code in a high-level language.",
+    "The compiler checks the whole program for syntax errors.",
+    "The compiler translates the source code into an executable machine code file.",
+    "The CPU fetches and executes the machine code instructions."
+   ]
+  },
+  "ms": [
+   "1: A programmer writes source code in a high-level language.",
+   "2: The compiler checks the whole program for syntax errors.",
+   "3: The compiler translates the source code into an executable machine code file.",
+   "4: The CPU fetches and executes the machine code instructions."
+  ],
+  "ms_note": "3 marks for all 4 in the correct order; 2 marks for 2 or 3 in the correct position; 1 mark for 1 in the correct position.",
+  "allow": [
+   "Steps numbered 1 to 4 clearly"
+  ],
+  "reject": [
+   "CPU executing before translation is complete"
+  ],
+  "model_answer": "1. A programmer writes source code in a high-level language. 2. The compiler checks the whole program for syntax errors. 3. The compiler translates the source code into an executable machine code file. 4. The CPU fetches and executes the machine code instructions.",
+  "guide": "Find the very first step (writing the code) and the very last step (the CPU running it), then place the middle steps in logical order.",
+  "hint": "Can the compiler create an executable file before checking if the code has syntax errors?",
+  "breakdown": [
+   {
+    "h": "Start and end",
+    "b": "First, the programmer writes source code. Last, the CPU runs the machine code."
+   },
+   {
+    "h": "Middle steps",
+    "b": "The compiler must check the whole program for syntax errors before generating the executable file."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting 'translates into an executable' before 'checks for syntax errors'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens at step 2 if the compiler finds a syntax error?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-015",
+  "spec": "2.5.1",
+  "concepts": [
+   "high-and-low-level"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "compare",
+  "marks": 3,
+  "difficulty": 3,
+  "question": "Compare assembly language and machine code.",
+  "ms": [
+   "Both are low-level languages // both are specific to one type of CPU / hardware",
+   "Assembly language uses short text mnemonics (such as ADD) whereas machine code uses binary (0s and 1s)",
+   "Assembly language must be translated (by an assembler) whereas machine code can be executed directly by the CPU",
+   "Assembly language is easier for humans to read / write / debug than machine code"
+  ],
+  "ms_note": "1 mark per comparison point, max 3. Each difference mark needs both languages mentioned (or a clear similarity covering both).",
+  "allow": [
+   "Mentioning that one assembly instruction usually maps 1-to-1 to one machine code instruction"
+  ],
+  "reject": [
+   "Describing only assembly language or only machine code without comparing both",
+   "Saying assembly language is a high-level language (wrong)"
+  ],
+  "model_answer": "Both assembly language and machine code are low-level languages that are specific to one type of CPU. Assembly language uses short text mnemonics whereas machine code is written purely in binary. Assembly language must be translated by an assembler before it can run, whereas the CPU can execute machine code directly.",
+  "guide": "For 'compare' questions, use linking words like 'both' or 'whereas' so every sentence mentions both items.",
+  "hint": "Think of one thing they have in common, then two differences in how they look and how the CPU runs them.",
+  "starter": "Both assembly language and machine code are..., whereas...",
+  "breakdown": [
+   {
+    "h": "State a similarity",
+    "b": "Both are low-level languages and both depend on the specific CPU architecture."
+   },
+   {
+    "h": "Compare how they are written",
+    "b": "Assembly language uses text mnemonics (like LDA, ADD), while machine code uses only binary 0s and 1s."
+   },
+   {
+    "h": "Compare how they are executed",
+    "b": "Assembly language needs an assembler to translate it, whereas machine code is run directly by the CPU."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only describing one language, or claiming assembly language is a high-level language."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do humans rarely write whole programs directly in machine code?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.1-b2-016",
+  "spec": "2.5.1",
+  "concepts": [
+   "compilers-and-interpreters"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "justify",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "A school website includes a short revision quiz script. Students need to run it on Windows laptops, MacBooks and Chromebooks without downloading a different file for each device.<br>Recommend whether the quiz script should be compiled or interpreted, and justify your choice.",
+  "ms": [
+   "Choice: Interpreted / use an interpreter",
+   "The same source code can run on Windows, Mac and Chromebook (portable) as long as each device / browser has an interpreter",
+   "The school does not have to compile and maintain a separate executable file for each operating system / CPU type",
+   "Teachers can update quiz questions and test changes straight away without recompiling for every device",
+   "Because the quiz script is short, the slower execution speed of an interpreter is not noticeable to students"
+  ],
+  "ms_note": "1 mark for recommending interpreted, plus up to 3 marks for justified reasons linked to the school quiz scenario. Max 4.",
+  "allow": [
+   "Equivalent points about web browsers having built-in interpreters (e.g. for JavaScript)"
+  ],
+  "reject": [
+   "Choice: Compiled (does not meet the requirement to avoid a separate file per device)",
+   "Generic advantages of interpreters not linked to the multi-device school quiz (max 2 if unlinked)"
+  ],
+  "model_answer": "The quiz script should be interpreted. The same source code can run on Windows laptops, MacBooks and Chromebooks as long as each device has an interpreter, so students do not need different downloads. The school also avoids having to recompile separate versions every time a teacher edits a quiz question. Because the quiz is only short, any small drop in running speed will not matter.",
+  "guide": "State your recommendation clearly in sentence 1, then give three distinct reasons tied directly to the school's devices and quiz script.",
+  "hint": "Students are using three different types of computer. Which translator handles running the same code across different devices best?",
+  "starter": "The quiz script should be..., because...",
+  "breakdown": [
+   {
+    "h": "Make a clear recommendation",
+    "b": "Choose 'interpreted' because it fits cross-platform scripts that run without separate device downloads."
+   },
+   {
+    "h": "Give scenario-linked reasons",
+    "b": "1) Same source code runs on Windows, Mac and Chromebook if each has an interpreter. 2) No need to build separate executables per OS/CPU. 3) Quick to edit quiz questions without recompiling; short script so speed is fine."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Recommending a compiler just because 'compilers are faster', ignoring the multi-device requirement."
+   },
+   {
+    "h": "Follow-up",
+    "b": "When would compiling be the better choice for a school program instead?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-001",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A Year 11 student is writing a school canteen pre-order program in an IDE.",
+  "group": "2.5.2-b2-g1",
+  "question": "Part of the student's code is shown below:<br><pre>01 const MEAL_PRICE = 3.50\n02 meals = int(input(\"How many meals?\"))\n03 total = meals * MEAL_PRICE\n04 if meals > 5 then\n05     total = total - 2.00\n06 endif\n07 print(total)</pre>Tick (✓) <b>two</b> features of an IDE's editor that make this canteen code easier to read and lay out.",
+  "data": {
+   "options": [
+    "Syntax highlighting",
+    "Auto-indentation",
+    "Disk defragmentation",
+    "File encryption"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Syntax highlighting",
+   "Auto-indentation"
+  ],
+  "ms_note": "1 mark for each correct box ticked. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [
+   "Any clear indication of the first two options"
+  ],
+  "reject": [
+   "Disk defragmentation (utility software, not an IDE editor feature)",
+   "File encryption (utility software, not an IDE editor feature)"
+  ],
+  "model_answer": "Syntax highlighting and Auto-indentation",
+  "guide": "Watch out for utility software terms mixed into IDE multiple-choice questions. Stick to features that help write or format code.",
+  "hint": "Two of these options are utility programs for hard disks and security, not coding editor tools.",
+  "breakdown": [
+   {
+    "h": "Spot the editor features",
+    "b": "Syntax highlighting colours keywords like if and print; auto-indentation aligns line 05 inside the if block."
+   },
+   {
+    "h": "Eliminate distractors",
+    "b": "Disk defragmentation and file encryption are system utility programs, not IDE editor features."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Ticking only one box when the question asks for two."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which line in the canteen code shows indentation being used?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-002",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A Year 11 student is writing a school canteen pre-order program in an IDE.",
+  "group": "2.5.2-b2-g1",
+  "question": "Look at the canteen code below:<br><pre>01 const MEAL_PRICE = 3.50\n02 meals = int(input(\"How many meals?\"))\n03 total = meals * MEAL_PRICE\n04 if meals > 5 then\n05     total = total - 2.00\n06 endif\n07 print(total)</pre>On line 03, the student types <code>ME</code> and the IDE suggests <code>MEAL_PRICE</code>.<br>Identify this editor feature and explain <b>one</b> way it helps the student write the canteen program.",
+  "ms": [
+   "Auto-completion / predictive text / code completion",
+   "Reduces spelling mistakes / typos in identifier names (such as MEAL_PRICE) // saves time typing long variable or constant names"
+  ],
+  "ms_note": "1 mark for naming the feature, 1 mark for a valid benefit linked to writing code.",
+  "allow": [
+   "IntelliSense / auto-suggest",
+   "Helps the student remember the exact spelling / capitalisation of MEAL_PRICE"
+  ],
+  "reject": [
+   "Auto-correct (changes text automatically after typing, rather than suggesting completions)",
+   "Syntax highlighting (that colours words, rather than suggesting them)",
+   "\"Makes it faster\" with no mention of typing / fewer errors (not enough)"
+  ],
+  "model_answer": "This feature is auto-completion. It helps by reducing typing mistakes in long constant names like MEAL_PRICE, so the student avoids name errors.",
+  "guide": "There are two parts to this question: name the feature first, then explain how it helps.",
+  "hint": "What do we call an editor feature that finishes typing a long constant name for you?",
+  "breakdown": [
+   {
+    "h": "Identify the feature",
+    "b": "When an editor suggests the rest of a keyword or variable name, it is called auto-completion (or predictive text)."
+   },
+   {
+    "h": "Explain the benefit",
+    "b": "It prevents typos in names like MEAL_PRICE and speeds up typing the program."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Calling it 'spell check' or 'syntax highlighting'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What type of error would happen if the student accidentally typed MEAL_PRCE on line 03?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-003",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A Year 11 student is writing a school canteen pre-order program in an IDE.",
+  "group": "2.5.2-b2-g1",
+  "question": "Look at the canteen code below:<br><pre>01 const MEAL_PRICE = 3.50\n02 meals = int(input(\"How many meals?\"))\n03 total = meals * MEAL_PRICE\n04 if meals > 5 then\n05     total = total - 2.00\n06 endif\n07 print(total)</pre>On line 04, the student accidentally types <code>iff</code> instead of <code>if</code>.<br>Describe <b>two</b> ways the IDE could alert the student to this mistake.",
+  "ms": [
+   "Syntax highlighting will not colour iff as a keyword (unlike if)",
+   "Error diagnostics / the syntax checker underlines iff (e.g. with a red line)",
+   "An error message is shown giving the line number (line 04) / saying there is a syntax error"
+  ],
+  "ms_note": "1 mark per distinct way, max 2. Only credit the first two ways given.",
+  "allow": [
+   "A warning icon / red marker appears next to line 04"
+  ],
+  "reject": [
+   "\"The IDE automatically fixes it to if\" (IDEs flag syntax errors rather than silently rewriting keywords)",
+   "\"It shows a logic error\" (mistyping a keyword is a syntax error)"
+  ],
+  "model_answer": "Syntax highlighting will not colour 'iff' in the keyword colour, so it looks different from normal commands. Also, the IDE's error diagnostics can underline 'iff' and show a syntax error message pointing to line 04.",
+  "guide": "Think about both what changes visually while typing (colouring/underlining) and what appears in the error panel.",
+  "hint": "How does a mistyped keyword look different in an IDE editor, and what tool flags broken grammar?",
+  "breakdown": [
+   {
+    "h": "Visual clue 1: Syntax highlighting",
+    "b": "Valid keywords like 'if' appear in a special colour, so 'iff' stays plain text."
+   },
+   {
+    "h": "Visual clue 2: Error diagnostics",
+    "b": "The IDE underlines 'iff' or shows a syntax error message pointing to line 04."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Calling 'iff' a logic error, or claiming the IDE fixes it automatically."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why would the IDE NOT underline a mistake if the student typed 'meals < 5' instead of 'meals > 5'?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-004",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A sixth-form games club is making a 2D racing game. One member writes code in a basic plain text editor, while another uses an IDE.",
+  "group": "2.5.2-b2-g2",
+  "question": "State what the letters <b>IDE</b> stand for.",
+  "data": {
+   "accept": [
+    "integrated development environment"
+   ]
+  },
+  "ms": [
+   "Integrated Development Environment"
+  ],
+  "ms_note": "1 mark for all three words correct.",
+  "allow": [
+   "Any capitalisation",
+   "Minor spelling errors if clearly intended"
+  ],
+  "reject": [
+   "Internet Development Environment",
+   "Interactive Design Editor",
+   "Missing any of the three words"
+  ],
+  "model_answer": "Integrated Development Environment",
+  "guide": "Make sure you learn the exact three words for common acronyms in the specification: Integrated, Development, Environment.",
+  "hint": "All the coding tools are joined together ('integrated') in one place for software development.",
+  "breakdown": [
+   {
+    "h": "Break down each letter",
+    "b": "I = Integrated (tools combined in one app), D = Development (writing/testing software), E = Environment (workspace)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'Internet' or 'Interactive' instead of 'Integrated', or 'Editor' instead of 'Environment'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name the four main tool groups found inside an IDE."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-005",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A sixth-form games club is making a 2D racing game. One member writes code in a basic plain text editor, while another uses an IDE.",
+  "group": "2.5.2-b2-g2",
+  "question": "Complete the table by writing the correct IDE tool next to each task in the racing game project.<br>Choose from: <b>Editor</b>, <b>Error diagnostics</b>, <b>Run-time environment</b>, <b>Translator</b>.",
+  "data": {
+   "columns": [
+    "Task in the racing game project",
+    "IDE tool"
+   ],
+   "rows": [
+    [
+     "Highlighting matching brackets in a lap-time calculation",
+     null
+    ],
+    [
+     "Reporting a syntax error on line 88",
+     null
+    ],
+    [
+     "Running the racing game inside the IDE to test the controls",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Highlighting matching brackets in a lap-time calculation",
+     "Editor"
+    ],
+    [
+     "Reporting a syntax error on line 88",
+     "Error diagnostics"
+    ],
+    [
+     "Running the racing game inside the IDE to test the controls",
+     "Run-time environment"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Editor",
+   "Row 2: Error diagnostics",
+   "Row 3: Run-time environment"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "Runtime environment (without hyphen)",
+   "Minor spelling variations"
+  ],
+  "reject": [
+   "Translator for any of these three rows"
+  ],
+  "model_answer": "Row 1: Editor. Row 2: Error diagnostics. Row 3: Run-time environment.",
+  "guide": "Use the exact terms given in the question's word bank rather than inventing your own names.",
+  "hint": "One term from the list of four is not needed. Match writing, error-checking, and testing to the three rows.",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "Bracket matching is part of the code editor."
+   },
+   {
+    "h": "Row 2",
+    "b": "Finding and reporting syntax errors on a specific line is done by error diagnostics."
+   },
+   {
+    "h": "Row 3",
+    "b": "Running and testing the game without leaving the IDE uses the run-time environment."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting 'Translator' for row 3 instead of 'Run-time environment'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the job of the fourth tool in the list (Translator)?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-006",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A sixth-form games club is making a 2D racing game. One member writes code in a basic plain text editor, while another uses an IDE.",
+  "group": "2.5.2-b2-g2",
+  "question": "Explain <b>two</b> reasons why using an IDE is better than using a basic plain text editor when building the racing game.",
+  "ms": [
+   "An IDE has a built-in run-time environment / translator...",
+   "...so members can run and test the racing game straight away without switching to separate software",
+   "An IDE has error diagnostics / debugging tools (such as breakpoints or variable watch)...",
+   "...which helps members find and fix bugs in the game's car movement / scoring much faster than reading plain text",
+   "An IDE's editor includes syntax highlighting / auto-indentation / auto-completion...",
+   "...making long game code easier to read and reducing typos compared to plain text"
+  ],
+  "ms_note": "1 mark for an IDE feature (contrasted with plain text), 1 mark for explaining the benefit for the racing game. Max 4 (two pairs).",
+  "allow": [
+   "Any valid IDE tool from the specification clearly explained in context"
+  ],
+  "reject": [
+   "\"An IDE is easier / faster to use\" with no specific tool named (not enough)",
+   "Features not in the specification such as built-in 3D graphics design",
+   "Generic answers with no link to building or testing the racing game (max 2)"
+  ],
+  "model_answer": "An IDE includes a built-in run-time environment, so the club members can test the racing game's controls directly inside the same program instead of switching to a separate tool. An IDE also provides error diagnostics and debugging tools such as breakpoints, which makes it much faster to locate bugs in the car speed or lap scoring than scanning plain text by eye.",
+  "guide": "Name two different IDE tools (for example, one from editing and one from testing/debugging) and explain how each helps with the racing game.",
+  "hint": "What extra tools does an IDE combine in one window that a plain text editor does not have?",
+  "starter": "One advantage of an IDE over a plain text editor is that it includes..., which helps the club because...",
+  "breakdown": [
+   {
+    "h": "Choose two distinct IDE tool areas",
+    "b": "Pick two separate areas such as error diagnostics/debugging and the run-time environment (or editor features like syntax highlighting)."
+   },
+   {
+    "h": "Explain each in context",
+    "b": "Link each tool to building or testing the racing game, contrasting it with plain text."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Giving two tiny examples of the same point, or forgetting to mention the racing game."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a programmer still occasionally open a code file in a plain text editor?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-007",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Describe the purpose of a <b>breakpoint</b> when debugging a program in an IDE.",
+  "ms": [
+   "Pauses / stops execution of the program at a chosen line",
+   "Allows the programmer to inspect / check variable values (or program state) at that point",
+   "Allows the programmer to step through the next lines one at a time to locate a logic error"
+  ],
+  "ms_note": "1 mark per bullet, max 2.",
+  "allow": [
+   "Stops the program running at a set point so the programmer can see what has happened so far"
+  ],
+  "reject": [
+   "\"Fixes errors automatically\" (wrong)",
+   "\"Skips a line of code\" (a breakpoint pauses before or at the line, it does not delete or skip it)",
+   "\"Finds syntax errors\" (breakpoints are used at run time, typically for logic errors)"
+  ],
+  "model_answer": "A breakpoint pauses the running program at a specific line chosen by the programmer. This lets the programmer check the values stored in variables at that point to help find where an error occurs.",
+  "guide": "Say both what the breakpoint does to the running program (pauses it at a chosen line) and why that is useful (checking variables).",
+  "hint": "Think about what happens to a running program when it reaches a breakpoint, and what the programmer can look at then.",
+  "breakdown": [
+   {
+    "h": "What it does",
+    "b": "A breakpoint temporarily pauses the program at a line selected by the programmer."
+   },
+   {
+    "h": "Why it helps",
+    "b": "While paused, the programmer can inspect variable values or step through the next lines carefully."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking a breakpoint deletes code, skips lines, or fixes bugs by itself."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which type of error are breakpoints mainly used to find: syntax errors or logic errors?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-008",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A cinema ticket program has a logic error that charges customers twice on Tuesdays.<br>Explain how a <b>variable watch</b> (watch window) in an IDE helps the developer find this error.",
+  "ms": [
+   "Displays the current values of chosen variables (such as ticket price / total) as the program runs / steps through lines...",
+   "...so the developer can spot the exact line where the cinema ticket total becomes doubled / wrong"
+  ],
+  "ms_note": "The second mark depends on the first.",
+  "allow": [
+   "Reference to comparing actual variable values against expected values while stepping through the Tuesday discount / pricing code"
+  ],
+  "reject": [
+   "\"It watches for syntax errors\" (wrong)",
+   "\"It finds the error for you\" (not enough; the programmer spots the unexpected value)"
+  ],
+  "model_answer": "A variable watch shows the live values of variables such as the ticket total as the developer steps through the program. This lets the developer see the exact line where the Tuesday ticket price gets doubled.",
+  "guide": "Explain what the watch window shows on screen, then connect it directly to finding the cinema's double-charging bug.",
+  "hint": "As you step through the cinema code line by line, what does a watch window show you on screen?",
+  "breakdown": [
+   {
+    "h": "State what the watch window does",
+    "b": "It shows the live values stored in chosen variables while the program runs or is stepped through."
+   },
+   {
+    "h": "Apply to the cinema bug",
+    "b": "By watching the total price variable, the developer can see the exact line where it doubles on Tuesdays."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing variable watch with syntax error checking."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which paper-based technique from Topic 2.1 does a variable watch work like?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.5.2-b2-009",
+  "spec": "2.5.2",
+  "concepts": [
+   "ide-tools"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A parcel delivery company has four programmers working together on a large tracking program.<br>Explain <b>one</b> reason why <b>line numbering</b> in the IDE editor is useful to this team.",
+  "ms": [
+   "Programmers can refer to exact line numbers when discussing the tracking program...",
+   "...so teammates can quickly jump to the right part of the large file without searching",
+   "Error messages from the IDE include a line number...",
+   "...so the team can locate and fix bugs in the tracking code much faster"
+  ],
+  "ms_note": "1 mark for the point, 1 mark for the explanation linked to the team or large tracking program. Max 2.",
+  "allow": [
+   "Using line numbers to record where breakpoints or changes were made in team notes"
+  ],
+  "reject": [
+   "\"It makes the code run in the right order\" (line numbers in modern IDEs are only a display aid, not part of execution)",
+   "\"It is easier to read\" with no explanation of how line numbers help (not enough)"
+  ],
+  "model_answer": "Line numbering lets the four programmers refer to exact lines when talking about the parcel-tracking code, so teammates can go straight to the right section in the large file without wasting time searching.",
+  "guide": "Think about the size of the program and the fact that four programmers are working together, then link line numbers to that.",
+  "hint": "If you need to tell a teammate where a bug is in a 500-line file, how do line numbers help?",
+  "breakdown": [
+   {
+    "h": "Identify what line numbering provides",
+    "b": "Every line of code in the editor gets a unique reference number down the side."
+   },
+   {
+    "h": "Link to the delivery team",
+    "b": "Programmers can point teammates straight to a specific line in the large tracking file, or match lines to error messages."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking line numbers tell the CPU what order to run lines in."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What other feature inside the code itself helps a team of four programmers understand each other's work?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

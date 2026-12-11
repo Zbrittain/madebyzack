@@ -1,0 +1,1515 @@
+[
+ {
+  "id": "1.1.1-b2-001",
+  "spec": "1.1.1",
+  "concepts": [
+   "von-neumann"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A railway company uses a computer with Von Neumann architecture to monitor track sensors and control signals.",
+  "group": "1.1.1-b2-g1",
+  "question": "Before Von Neumann architecture, some early machines had to be physically rewired to run a different task.<br>Explain how Von Neumann architecture allows the railway computer to run updated signalling software without changing its hardware.",
+  "ms": [
+   "Program instructions are stored in main memory (RAM) alongside data...",
+   "...so a new signalling program can simply be loaded into memory instead of rewiring the computer"
+  ],
+  "ms_note": "1 mark per bullet, max 2. The second mark depends on the first.",
+  "allow": [
+   "Stored program concept for the first mark",
+   "Software can be updated / replaced in memory"
+  ],
+  "reject": [
+   "It is faster / more modern (not enough)",
+   "Instructions are stored in the ALU (incorrect)"
+  ],
+  "model_answer": "In Von Neumann architecture, program instructions are stored in main memory alongside data. This means the railway company can load new signalling software into memory without having to rewire or replace the hardware.",
+  "guide": "Link the key feature of Von Neumann (stored program in memory) directly to why hardware does not need changing in the scenario.",
+  "hint": "Where are the signalling program's instructions kept in a Von Neumann computer?",
+  "breakdown": [
+   {
+    "h": "Recall the stored program concept",
+    "b": "Von Neumann architecture stores both program instructions and data in the same main memory."
+   },
+   {
+    "h": "Apply to the railway computer",
+    "b": "Because instructions live in memory, updating the signalling software only requires loading new instructions into memory."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only 'it stores data and instructions together' without explaining how that avoids changing hardware."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a railway company still choose to store critical start-up instructions in ROM rather than RAM?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-002",
+  "spec": "1.1.1",
+  "concepts": [
+   "fetch-execute-cycle"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 1,
+  "context": "A railway company uses a computer with Von Neumann architecture to monitor track sensors and control signals.",
+  "group": "1.1.1-b2-g1",
+  "question": "Complete the table by writing <b>Fetch</b>, <b>Decode</b> or <b>Execute</b> next to each action carried out by the railway computer's CPU.",
+  "data": {
+   "columns": [
+    "Action",
+    "Stage of the cycle"
+   ],
+   "rows": [
+    [
+     "The control unit works out what the binary signal instruction means",
+     null
+    ],
+    [
+     "The ALU compares the train's speed with the track speed limit",
+     null
+    ],
+    [
+     "The program counter is incremented by 1",
+     null
+    ],
+    [
+     "The instruction at the address in the MAR is copied into the MDR",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "The control unit works out what the binary signal instruction means",
+     "Decode"
+    ],
+    [
+     "The ALU compares the train's speed with the track speed limit",
+     "Execute"
+    ],
+    [
+     "The program counter is incremented by 1",
+     "Fetch"
+    ],
+    [
+     "The instruction at the address in the MAR is copied into the MDR",
+     "Fetch"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Decode",
+   "Row 2: Execute",
+   "Row 3: Fetch",
+   "Row 4: Fetch"
+  ],
+  "ms_note": "1 mark per correct row, max 4.",
+  "allow": [
+   "Case-insensitive answers (e.g. fetch, FETCH)"
+  ],
+  "reject": [
+   "Execute for row 3 (the PC is incremented during Fetch so it points to the next instruction)",
+   "Decode for row 4 (copying into the MDR happens before decoding)"
+  ],
+  "model_answer": "Row 1: Decode. Row 2: Execute. Row 3: Fetch. Row 4: Fetch.",
+  "guide": "Remember that incrementing the program counter happens during the Fetch stage, not at the end of Execute.",
+  "hint": "Think about whether the CPU is getting an instruction, understanding it, or carrying it out.",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "Working out what an instruction means is the Decode stage, carried out by the control unit."
+   },
+   {
+    "h": "Row 2",
+    "b": "Comparing two numbers in the ALU is carrying out the instruction, which is the Execute stage."
+   },
+   {
+    "h": "Rows 3 and 4",
+    "b": "Copying the instruction from memory into the MDR and incrementing the PC both happen during the Fetch stage."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Students often put 'Execute' for incrementing the PC, thinking it happens after the instruction finishes."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it safe for the CPU to increment the PC before the current instruction has even been executed?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-003",
+  "spec": "1.1.1",
+  "concepts": [
+   "registers",
+   "alu-and-cu"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A railway company uses a computer with Von Neumann architecture to monitor track sensors and control signals.",
+  "group": "1.1.1-b2-g1",
+  "question": "An instruction checks the difference between a train's speed (stored in the accumulator) and the track limit stored at memory address 24.<br>Describe how the <b>MAR</b>, <b>MDR</b> and <b>ALU</b> are used to carry out this subtraction.",
+  "ms": [
+   "Address 24 is placed in the MAR",
+   "The track limit value is fetched from address 24 in RAM and placed in the MDR",
+   "The ALU subtracts the value (from the MDR) from the train's speed in the accumulator // stores the result back in the accumulator"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Memory address register for MAR, memory data register for MDR, arithmetic logic unit for ALU",
+   "Accept subtracting in either order as long as ALU performs the subtraction"
+  ],
+  "reject": [
+   "The track limit is stored in the MAR (MAR holds the address, not the data)",
+   "The CU performs the subtraction (ALU does arithmetic)"
+  ],
+  "model_answer": "The memory address 24 is placed into the MAR. The track speed limit is then read from address 24 in RAM and copied into the MDR. Finally, the ALU subtracts this value from the train's speed in the accumulator and puts the result back in the accumulator.",
+  "guide": "When a question names three components in bold, make sure you write at least one clear sentence about each component's job in the scenario.",
+  "hint": "Follow the data step by step: first locate address 24, then collect the value, then do the maths.",
+  "breakdown": [
+   {
+    "h": "MAR's role",
+    "b": "The MAR holds the memory address (24) that needs to be read."
+   },
+   {
+    "h": "MDR's role",
+    "b": "The MDR receives the actual speed limit value fetched from address 24 in RAM."
+   },
+   {
+    "h": "ALU's role",
+    "b": "The ALU performs the subtraction using the value in the MDR and the value in the accumulator."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping MAR and MDR, or forgetting to mention the actual subtraction by the ALU."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Where is the final result of the subtraction kept immediately after the ALU finishes?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-004",
+  "spec": "1.1.1",
+  "concepts": [
+   "cache",
+   "registers"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "compare",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A railway company uses a computer with Von Neumann architecture to monitor track sensors and control signals.",
+  "group": "1.1.1-b2-g1",
+  "question": "The railway computer's CPU contains both registers and cache memory.<br>Compare registers with cache memory.",
+  "ms": [
+   "Registers are faster to access than cache // cache is slower to access than registers",
+   "Registers have a smaller capacity (hold a single value/instruction) whereas cache has a larger capacity (holds blocks of frequently used instructions/data)",
+   "Both are volatile // both are located inside the CPU"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Each mark needs a comparison mentioning both registers and cache.",
+  "allow": [
+   "Registers hold data currently being processed whereas cache holds frequently used data/instructions"
+  ],
+  "reject": [
+   "Registers are fast (not enough, must compare with cache)",
+   "Cache is non-volatile (incorrect, both are volatile)"
+  ],
+  "model_answer": "Registers are faster to access than cache memory, but registers have a much smaller capacity and only hold a single piece of data or an address, whereas cache can store many frequently used instructions and data.",
+  "guide": "For 'compare' questions, use words like 'whereas' or 'both' so every sentence mentions both items.",
+  "hint": "Think about speed, storage size, and what each one holds inside the CPU.",
+  "breakdown": [
+   {
+    "h": "Compare speed",
+    "b": "Registers are the fastest storage in the computer, even faster than cache."
+   },
+   {
+    "h": "Compare capacity and purpose",
+    "b": "Registers hold one single value (like one address or calculation result), while cache holds kilobytes or megabytes of frequently used items."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing about only one component without mentioning the other, or comparing cache with RAM instead of registers."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Put RAM, registers, secondary storage and cache in order from fastest to slowest access speed."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-005",
+  "spec": "1.1.1",
+  "concepts": [
+   "what-the-cpu-does",
+   "alu-and-cu"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A coastal weather station records wind speed every second and checks whether a storm warning should be sent.",
+  "group": "1.1.1-b2-g2",
+  "question": "The CPU uses an internal clock signal to keep all stages of the fetch-execute cycle in step.<br>Tick (✓) <b>one</b> box to identify the component that sends out these timing and control signals.",
+  "data": {
+   "options": [
+    "Arithmetic logic unit (ALU)",
+    "Control unit (CU)",
+    "Memory data register (MDR)",
+    "Accumulator (ACC)"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Control unit (CU)"
+  ],
+  "ms_note": "1 mark for the correct box only. If more than one box is ticked, 0 marks.",
+  "allow": [
+   "Allow a clear change of mind where the first tick is crossed out"
+  ],
+  "reject": [
+   "Arithmetic logic unit (ALU): performs calculations and logic, not timing signals"
+  ],
+  "model_answer": "Control unit (CU)",
+  "guide": "Whenever you see 'coordinates', 'decodes', or 'control/timing signals', think of the Control Unit.",
+  "hint": "Which part of the CPU manages and coordinates all the other parts?",
+  "breakdown": [
+   {
+    "h": "Identify the role",
+    "b": "Sending control and timing signals to synchronise CPU operations is the job of the control unit."
+   },
+   {
+    "h": "Rule out others",
+    "b": "The ALU handles maths and logic; MDR and ACC are registers that store data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Students sometimes confuse the ALU and CU when reading about general CPU control."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What other major job does the control unit do during every fetch-execute cycle?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-006",
+  "spec": "1.1.1",
+  "concepts": [
+   "registers",
+   "fetch-execute-cycle"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A coastal weather station records wind speed every second and checks whether a storm warning should be sent.",
+  "group": "1.1.1-b2-g2",
+  "question": "A short routine is stored in memory starting at address 10:<br><pre>Address   Instruction\n10        LOAD 15\n11        SUB 4\n12        STORE 30</pre><code>LOAD 15</code> puts 15 into the ACC. <code>SUB 4</code> subtracts 4 from the ACC. <code>STORE 30</code> saves the ACC value into memory address 30.<br>The PC starts at 10. Complete the table to show the register values <b>immediately after</b> each instruction has been executed.",
+  "data": {
+   "columns": [
+    "After executing",
+    "PC",
+    "ACC"
+   ],
+   "rows": [
+    [
+     "LOAD 15",
+     null,
+     null
+    ],
+    [
+     "SUB 4",
+     null,
+     null
+    ],
+    [
+     "STORE 30",
+     "13",
+     "11"
+    ]
+   ],
+   "answer": [
+    [
+     "LOAD 15",
+     "11",
+     "15"
+    ],
+    [
+     "SUB 4",
+     "12",
+     "11"
+    ],
+    [
+     "STORE 30",
+     "13",
+     "11"
+    ]
+   ]
+  },
+  "ms": [
+   "LOAD 15: PC = 11",
+   "LOAD 15: ACC = 15",
+   "SUB 4: PC = 12",
+   "SUB 4: ACC = 11"
+  ],
+  "ms_note": "1 mark per correct cell, max 4.",
+  "allow": [
+   "Follow through on ACC if SUB 4 is calculated correctly from a wrong LOAD value"
+  ],
+  "reject": [
+   "PC = 10 after LOAD 15 (PC increments during fetch)",
+   "ACC = 4 after SUB 4 (4 is subtracted from 15, not loaded)"
+  ],
+  "model_answer": "After LOAD 15: PC is 11, ACC is 15. After SUB 4: PC is 12, ACC is 11.",
+  "guide": "Remember that the PC always points to the NEXT instruction. After executing the instruction at address 10, the PC has already moved on to 11.",
+  "hint": "Add 1 to the current instruction's address to find the PC, and track the running total in the ACC.",
+  "breakdown": [
+   {
+    "h": "Trace LOAD 15 (address 10)",
+    "b": "Fetching from address 10 increments PC to 11. Executing LOAD 15 puts 15 in ACC."
+   },
+   {
+    "h": "Trace SUB 4 (address 11)",
+    "b": "Fetching from address 11 increments PC to 12. Executing SUB 4 calculates 15 - 4 = 11 in ACC."
+   },
+   {
+    "h": "Check against row 3",
+    "b": "Row 3 gives PC = 13 and ACC = 11, which confirms our trace is consistent."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Leaving PC as 10 and 11 instead of 11 and 12."
+   },
+   {
+    "h": "Follow-up",
+    "b": "During the execution of STORE 30, what values are placed into the MAR and the MDR?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-007",
+  "spec": "1.1.1",
+  "concepts": [
+   "cache"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A coastal weather station records wind speed every second and checks whether a storm warning should be sent.",
+  "group": "1.1.1-b2-g2",
+  "question": "The weather station runs the same short checking loop thousands of times a day.<br>Explain how the CPU's cache helps this checking loop run efficiently.",
+  "ms": [
+   "The loop's frequently used instructions/data are stored in cache...",
+   "...so the CPU can fetch them much faster than from RAM // avoids waiting for slower RAM accesses"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Second mark depends on the first.",
+  "allow": [
+   "Cache is closer to / inside the CPU so access time is shorter"
+  ],
+  "reject": [
+   "It makes it faster (not enough, must say why)",
+   "It stores the whole operating system permanently (incorrect)"
+  ],
+  "model_answer": "Because the checking loop runs repeatedly, its instructions are kept in the CPU's cache. The CPU can fetch these instructions from cache much faster than from RAM, reducing waiting time.",
+  "guide": "In a scenario question, mention the scenario ('the checking loop') and give both the what (stored in cache) and the why (faster access than RAM).",
+  "hint": "Why is a repeated loop a great match for what cache is designed to hold?",
+  "breakdown": [
+   {
+    "h": "Link to the scenario",
+    "b": "A loop that runs thousands of times reuses the exact same instructions over and over."
+   },
+   {
+    "h": "Explain cache benefit",
+    "b": "Keeping those instructions in fast cache inside the CPU means fewer slow trips to RAM."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'cache makes the CPU faster' without mentioning frequently used instructions or comparing speed with RAM."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is L1 cache usually smaller in capacity than L2 or L3 cache?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-008",
+  "spec": "1.1.1",
+  "concepts": [
+   "alu-and-cu"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A music producer uses a desktop computer to mix audio tracks in a digital audio workstation (DAW).",
+  "group": "1.1.1-b2-g3",
+  "question": "While mixing audio, the CPU's arithmetic logic unit (ALU) is used heavily.<br>Tick (✓) <b>two</b> operations carried out by the ALU.",
+  "data": {
+   "options": [
+    "Adding two audio sample values together",
+    "Checking if a track's volume is greater than the maximum limit",
+    "Fetching the next instruction from main memory",
+    "Storing the address of the next audio instruction",
+    "Sending timing pulses across the motherboard"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Adding two audio sample values together",
+   "Checking if a track's volume is greater than the maximum limit"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. If more than two boxes are ticked, 0 marks.",
+  "allow": [
+   "Allow a clear change of mind where an initial tick is crossed out"
+  ],
+  "reject": [
+   "Fetching the next instruction from main memory (managed by CU / registers)",
+   "Storing the address of the next audio instruction (role of PC)"
+  ],
+  "model_answer": "Adding two audio sample values together; Checking if a track's volume is greater than the maximum limit",
+  "guide": "Break down the name 'Arithmetic Logic Unit': Arithmetic = maths (+, -, *, /), Logic = comparisons (>, <, ==) and Boolean operations.",
+  "hint": "Look for one maths calculation and one comparison.",
+  "breakdown": [
+   {
+    "h": "Arithmetic operation",
+    "b": "Adding two audio sample values is an arithmetic calculation done by the ALU."
+   },
+   {
+    "h": "Logic operation",
+    "b": "Checking if volume is greater than a limit is a logical comparison done by the ALU."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Students sometimes forget the ALU does logical comparisons as well as maths."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give an example of a Boolean logic operation the ALU can also perform."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-009",
+  "spec": "1.1.1",
+  "concepts": [
+   "registers"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A music producer uses a desktop computer to mix audio tracks in a digital audio workstation (DAW).",
+  "group": "1.1.1-b2-g3",
+  "question": "An audio effect adds 20 to a sound sample value in the ALU.<br>Identify the register that temporarily holds this new value immediately after the calculation.",
+  "data": {
+   "accept": [
+    "accumulator",
+    "acc"
+   ]
+  },
+  "ms": [
+   "Accumulator / ACC"
+  ],
+  "ms_note": "1 mark for the correct register.",
+  "allow": [
+   "ACC",
+   "Accumulator register"
+  ],
+  "reject": [
+   "MDR (holds data fetched from or written to RAM)",
+   "ALU (not a register)"
+  ],
+  "model_answer": "Accumulator",
+  "guide": "Remember: the ALU does the calculation, and the Accumulator (ACC) catches and holds the result.",
+  "hint": "This register's name sounds like 'collecting' or 'building up' results.",
+  "breakdown": [
+   {
+    "h": "Identify the register",
+    "b": "The accumulator (ACC) stores the results of arithmetic and logical operations carried out by the ALU."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'ALU' (which is a component, not a register) or 'MDR'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens to the value in the accumulator when the ALU carries out the next calculation?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-010",
+  "spec": "1.1.1",
+  "concepts": [
+   "von-neumann",
+   "fetch-execute-cycle"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A music producer uses a desktop computer to mix audio tracks in a digital audio workstation (DAW).",
+  "group": "1.1.1-b2-g3",
+  "question": "In the music computer's RAM, both the DAW's instructions and the recorded audio samples are stored as binary patterns.<br>Explain how the CPU knows whether a binary value fetched into the MDR is an instruction or a piece of audio data.",
+  "ms": [
+   "It depends on the stage of the fetch-execute cycle / which register provided the address...",
+   "...during Fetch, the address comes from the PC so the value is treated as an instruction // during Execute, the address comes from the decoded instruction so the value is treated as data"
+  ],
+  "ms_note": "1 mark per bullet, max 2.",
+  "allow": [
+   "Control unit tracks whether it is currently fetching an instruction or fetching data to execute"
+  ],
+  "reject": [
+   "Instructions use letters and data uses binary (incorrect, both are binary)",
+   "Instructions are stored in ROM and data in RAM (incorrect for running programs in Von Neumann)"
+  ],
+  "model_answer": "The CPU knows based on the current stage of the fetch-execute cycle. During the fetch stage, the address comes from the program counter so the binary value is decoded as an instruction; during the execute stage, the value fetched is treated as audio data.",
+  "guide": "Everything in RAM is just 1s and 0s. Think about how the CPU's cycle keeps track of what it is currently asking memory for.",
+  "hint": "Think about the difference between what the CPU fetches using the Program Counter versus what it fetches while executing an instruction.",
+  "breakdown": [
+   {
+    "h": "Recognise identical format",
+    "b": "In Von Neumann memory, instructions and data look identical: both are just binary numbers."
+   },
+   {
+    "h": "Use context of the cycle",
+    "b": "When the CPU fetches using the PC in the Fetch stage, it sends the binary to the CU to be decoded as an instruction. When an instruction requests data during Execute, the binary is treated as data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking instructions are stored in English text or in a separate memory chip."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What could happen if a programming bug caused the PC to jump to an address holding audio data?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-011",
+  "spec": "1.1.1",
+  "concepts": [
+   "fetch-execute-cycle",
+   "what-the-cpu-does"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "calculate",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A simple program has 5 setup instructions, followed by a loop of 6 instructions that repeats 12 times, and 3 closing instructions at the end.<br>Each instruction takes 1 fetch-execute cycle.<br>Calculate the total number of fetch-execute cycles needed to run this program.",
+  "data": {
+   "answer": "80",
+   "accept": [
+    "80",
+    "80 cycles"
+   ],
+   "unit": "cycles",
+   "working": "5 + (6 x 12) + 3 = 5 + 72 + 3 = 80"
+  },
+  "ms": [
+   "1 mark for 6 x 12 = 72 (method)",
+   "1 mark for 80 (answer)"
+  ],
+  "ms_note": "Correct answer of 80 with no working gets full marks (2 marks).",
+  "allow": [
+   "80 with or without the word cycles"
+  ],
+  "reject": [
+   "26 (adding 5 + 6 + 12 + 3)",
+   "77 (forgetting the 3 closing instructions)"
+  ],
+  "model_answer": "Loop instructions: 6 x 12 = 72. Total cycles: 5 + 72 + 3 = 80 cycles.",
+  "guide": "Break the program into three parts: before the loop, inside the loop (multiply), and after the loop. Add all three together.",
+  "hint": "Work out the total instructions inside the loop first, then add the instructions before and after it.",
+  "breakdown": [
+   {
+    "h": "Calculate loop cycles",
+    "b": "6 instructions repeated 12 times = 6 x 12 = 72 cycles."
+   },
+   {
+    "h": "Add remaining instructions",
+    "b": "5 setup + 72 loop + 3 closing = 80 fetch-execute cycles."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Multiplying all instructions by 12, or forgetting to add the setup or closing instructions."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How long would 80 cycles take on a 1 GHz CPU core?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.1-b2-012",
+  "spec": "1.1.1",
+  "concepts": [
+   "registers",
+   "fetch-execute-cycle"
+  ],
+  "paper": 1,
+  "type": "order",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "The CPU is executing an instruction to <b>save</b> a score from the accumulator into memory address 50.<br>Put the steps into the correct order from first to last.",
+  "data": {
+   "items": [
+    "The memory address 50 is copied into the MAR",
+    "The score in the accumulator is copied into the MDR",
+    "The control unit sends a write signal to main memory",
+    "The score in the MDR is written to address 50 in RAM"
+   ]
+  },
+  "ms": [
+   "Correct order: 1. Address 50 to MAR, 2. Score to MDR, 3. Write signal sent, 4. Score written to RAM (2 marks)",
+   "Allow 1 mark if steps 1 and 2 are swapped (as both registers can be loaded before the write signal)"
+  ],
+  "ms_note": "2 marks for all four in order. 1 mark if two adjacent steps are swapped.",
+  "allow": [
+   "Swapping the first two steps (loading MAR and MDR before writing)"
+  ],
+  "reject": [
+   "Writing to RAM before loading MAR/MDR (0 marks for that sequence)"
+  ],
+  "model_answer": "1. The memory address 50 is copied into the MAR. 2. The score in the accumulator is copied into the MDR. 3. The control unit sends a write signal to main memory. 4. The score in the MDR is written to address 50 in RAM.",
+  "guide": "Think logically: the CPU must prepare both the destination address (MAR) and the data (MDR) before telling RAM to save it.",
+  "hint": "Which registers must hold the address and the score before RAM can store anything?",
+  "breakdown": [
+   {
+    "h": "Prepare address and data",
+    "b": "Address 50 goes into the MAR and the score goes from the ACC into the MDR."
+   },
+   {
+    "h": "Trigger the write",
+    "b": "The control unit sends a write signal, and RAM stores the MDR value at address 50."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting the write to RAM before the control signal or before loading the MDR."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How would these steps differ if the CPU were reading a score from address 50 instead of saving one?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-001",
+  "spec": "1.1.2",
+  "concepts": [
+   "clock-speed"
+  ],
+  "paper": 1,
+  "type": "calc",
+  "command": "calculate",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "An architecture firm is buying new desktop workstations to run 3D building design software.",
+  "group": "1.1.2-b2-g1",
+  "question": "One workstation has a CPU with a clock speed of 4.2 GHz.<br>Calculate how many fetch-execute cycles one core of this CPU can perform in <b>half a second</b>.",
+  "data": {
+   "answer": "2.1 billion",
+   "accept": [
+    "2.1 billion",
+    "2100000000",
+    "2,100,000,000",
+    "2.1 x 10^9"
+   ],
+   "unit": "cycles",
+   "working": "4.2 billion cycles per second / 2 = 2.1 billion cycles"
+  },
+  "ms": [
+   "2.1 billion // 2,100,000,000"
+  ],
+  "ms_note": "1 mark for the correct value.",
+  "allow": [
+   "2.1 x 10^9",
+   "2100 million"
+  ],
+  "reject": [
+   "4.2 billion (did not halve for half a second)",
+   "2.1 million (confused GHz with MHz)"
+  ],
+  "model_answer": "2.1 billion cycles",
+  "guide": "Read the time period carefully! Clock speed is cycles per 1 second, so adjust if the question asks for half a second or 2 seconds.",
+  "hint": "First convert 4.2 GHz into cycles per second, then divide by 2.",
+  "breakdown": [
+   {
+    "h": "Cycles per second",
+    "b": "4.2 GHz means 4.2 billion cycles every second."
+   },
+   {
+    "h": "Adjust for half a second",
+    "b": "4.2 billion / 2 = 2.1 billion cycles."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Missing the words 'half a second' and writing 4.2 billion, or writing million instead of billion."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might the CPU actually complete fewer than 2.1 billion instructions in half a second?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-002",
+  "spec": "1.1.2",
+  "concepts": [
+   "comparing-cpus",
+   "cores",
+   "cache",
+   "clock-speed"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "justify",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "An architecture firm is buying new desktop workstations to run 3D building design software.",
+  "group": "1.1.2-b2-g1",
+  "question": "The 3D design software splits complex lighting calculations across many threads and repeatedly reuses the same texture data. The firm is choosing between two CPUs:<br><pre>Feature      CPU P      CPU Q\nClock speed  4.0 GHz    3.5 GHz\nCores        4          12\nCache        8 MB       32 MB</pre>Justify which CPU the architecture firm should choose.",
+  "ms": [
+   "Choice: CPU Q (no mark on its own, must be justified)",
+   "CPU Q has more cores (12 vs 4)...",
+   "...which allows the 3D software to run many lighting calculation threads simultaneously / in parallel",
+   "CPU Q has a larger cache (32 MB vs 8 MB)...",
+   "...so more of the repeatedly used texture data can be stored close to the CPU for faster access",
+   "Although CPU P has a higher clock speed (4.0 GHz vs 3.5 GHz), the extra cores and cache on CPU Q outweigh this for 3D rendering"
+  ],
+  "ms_note": "1 mark per bullet, max 4. Must apply to the 3D design software scenario for full marks.",
+  "allow": [
+   "Credit balanced mention of CPU P's higher clock speed if weighed against CPU Q's advantages"
+  ],
+  "reject": [
+   "CPU Q because it is faster / better (not enough)",
+   "General definitions of cores or cache with no link to lighting threads or textures (max 2)"
+  ],
+  "model_answer": "The firm should choose CPU Q. It has 12 cores compared to 4 on CPU P, so the 3D design software can process many lighting calculation threads at the same time. It also has 32 MB of cache instead of 8 MB, allowing more repeatedly used texture data to be held inside the CPU for much faster access than RAM. Even though CPU P has a slightly higher clock speed, CPU Q's extra cores and cache are much more valuable for this 3D workload.",
+  "guide": "Always compare the numbers from the table and link each one back to a clue in the question ('many threads' -> cores, 'repeatedly reuses' -> cache).",
+  "hint": "Look at the two clues about the 3D software and match each clue to a row in the table.",
+  "breakdown": [
+   {
+    "h": "Match threads to cores",
+    "b": "12 cores vs 4 cores directly helps software that splits lighting calculations into threads."
+   },
+   {
+    "h": "Match repeated data to cache",
+    "b": "32 MB cache vs 8 MB cache holds more repeatedly used texture data close to the cores."
+   },
+   {
+    "h": "Acknowledge the trade-off",
+    "b": "CPU P's 4.0 GHz clock speed is slightly higher, but not enough to beat triple the cores and quadruple the cache."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only quoting the numbers from the table without explaining how they help 3D design."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give an example of a task where CPU P might actually finish slightly faster than CPU Q."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-003",
+  "spec": "1.1.2",
+  "concepts": [
+   "cores"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "An architecture firm is buying new desktop workstations to run 3D building design software.",
+  "group": "1.1.2-b2-g1",
+  "question": "An architect opens an older floor-plan program on a 12-core workstation, but notices it runs no faster than on a 2-core computer with the same clock speed.<br>Explain why the older program does not benefit from the extra cores.",
+  "ms": [
+   "The older program may not be written to use multiple cores / is single-threaded...",
+   "...so all its instructions run sequentially on only one core (leaving the other cores idle)",
+   "OR: Instructions depend on the results of previous instructions...",
+   "...so they cannot be split up to run in parallel"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Second mark depends on the first.",
+  "allow": [
+   "Software is not designed for parallel processing"
+  ],
+  "reject": [
+   "The cores are broken (not enough)",
+   "Extra cores slow the computer down (incorrect)"
+  ],
+  "model_answer": "The older floor-plan program was likely written to run as a single sequence of instructions and is not designed for multi-core processing. As a result, it only uses one core while the remaining 11 cores sit idle.",
+  "guide": "Remember that hardware cores can only speed up software if the software is written to split its work across them.",
+  "hint": "Think about how older programs were written when most CPUs only had one or two cores.",
+  "breakdown": [
+   {
+    "h": "Identify the software limit",
+    "b": "Older software is often single-threaded, meaning it only executes one stream of instructions."
+   },
+   {
+    "h": "Connect to hardware",
+    "b": "Because the work cannot be split across multiple cores, only one core runs the program at the same clock speed as before."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Blaming cache or RAM when the question specifically isolates cores and clock speed."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How would the 12-core workstation still help the architect if they ran the older floor-plan program at the same time as a web browser and email?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-004",
+  "spec": "1.1.2",
+  "concepts": [
+   "clock-speed",
+   "cores",
+   "cache"
+  ],
+  "paper": 1,
+  "type": "match",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A school IT manager is preparing a presentation for governors to explain the cost of upgrading classroom computers.",
+  "group": "1.1.2-b2-g2",
+  "question": "Match each CPU characteristic to the correct description.",
+  "data": {
+   "left": [
+    "Clock speed",
+    "Cache size",
+    "Number of cores"
+   ],
+   "right": [
+    "How many independent processing units can run fetch-execute cycles simultaneously",
+    "The number of fetch-execute cycles a single core can complete each second",
+    "The amount of very fast memory inside the CPU for frequently used instructions"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Clock speed -> The number of fetch-execute cycles a single core can complete each second",
+   "Cache size -> The amount of very fast memory inside the CPU for frequently used instructions",
+   "Number of cores -> How many independent processing units can run fetch-execute cycles simultaneously"
+  ],
+  "ms_note": "1 mark per correct match, max 3.",
+  "allow": [
+   "Clear lines or letters matching each pair"
+  ],
+  "reject": [
+   "Any line connected to two descriptions"
+  ],
+  "model_answer": "Clock speed: cycles per second. Cache size: fast memory inside the CPU for frequently used instructions. Number of cores: independent processing units running cycles simultaneously.",
+  "guide": "Look for the trigger words in each description: 'each second' = clock speed, 'fast memory' = cache, 'simultaneously' = cores.",
+  "hint": "Match each keyword (speed, memory, simultaneous units) to the right CPU feature.",
+  "breakdown": [
+   {
+    "h": "Clock speed",
+    "b": "Measured in Hz/GHz, it is the number of cycles per second."
+   },
+   {
+    "h": "Cache size",
+    "b": "Fast on-chip memory for frequently used instructions and data."
+   },
+   {
+    "h": "Number of cores",
+    "b": "Each core is an independent processing unit able to run its own fetch-execute cycle."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mixing up clock speed and number of cores."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which of these three characteristics is measured in megabytes (MB)?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-005",
+  "spec": "1.1.2",
+  "concepts": [
+   "clock-speed"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A school IT manager is preparing a presentation for governors to explain the cost of upgrading classroom computers.",
+  "group": "1.1.2-b2-g2",
+  "question": "A governor suggests overclocking the school's existing CPUs to a much higher clock speed instead of buying new ones.<br>Explain <b>one</b> drawback of running the classroom CPUs at a much higher clock speed.",
+  "ms": [
+   "The CPUs will generate significantly more heat...",
+   "...which could cause overheating/damage // require expensive cooling upgrades in the classrooms",
+   "OR: The CPUs will use more electrical power...",
+   "...which increases the school's electricity bills",
+   "OR: Overclocking can cause system instability / crashes...",
+   "...which could cause students to lose unsaved classwork"
+  ],
+  "ms_note": "1 mark for a valid drawback, 1 mark for an explanation/impact on the school. Max 2.",
+  "allow": [
+   "Voiding the warranty on the school's computers with valid consequence"
+  ],
+  "reject": [
+   "It is bad for the computer (not enough)",
+   "It reduces the cache size (incorrect)"
+  ],
+  "model_answer": "Running the CPUs at a much higher clock speed generates much more heat. Without upgraded cooling fans, the classroom computers could overheat and shut down or be permanently damaged.",
+  "guide": "For a 2-mark 'explain one drawback' question, state the technical issue (e.g. more heat) and then explain the consequence for the school.",
+  "hint": "Think about what happens physically to a processor when its transistors switch much faster.",
+  "breakdown": [
+   {
+    "h": "State the drawback",
+    "b": "Higher clock speeds cause transistors to switch faster, producing more heat (or using more electricity)."
+   },
+   {
+    "h": "Explain the consequence",
+    "b": "Extra heat can lead to overheating, crashes or damaged hardware unless better cooling is installed."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Listing two separate drawbacks without explaining either one."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why are smartphones rarely overclocked by manufacturers?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-006",
+  "spec": "1.1.2",
+  "concepts": [
+   "cache"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A school IT manager is preparing a presentation for governors to explain the cost of upgrading classroom computers.",
+  "group": "1.1.2-b2-g2",
+  "question": "Explain why CPU manufacturers do not build CPUs with gigabytes of cache memory instead of megabytes.",
+  "ms": [
+   "Cache memory is very expensive to manufacture (per MB)...",
+   "...so gigabytes of cache would make the classroom CPUs unaffordable / too costly",
+   "OR: Cache takes up a large amount of physical space on the CPU chip...",
+   "...making the processor too large / increasing access distance and slowing it down"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Second mark depends on the first.",
+  "allow": [
+   "Cache uses complex/expensive SRAM technology"
+  ],
+  "reject": [
+   "Because RAM already exists (not enough)",
+   "Cache is too slow (incorrect)"
+  ],
+  "model_answer": "Cache memory is very expensive to manufacture per megabyte compared to RAM. Putting gigabytes of cache inside a CPU would make the classroom computers far too expensive to buy.",
+  "guide": "Think about the trade-off in all computer hardware: faster memory always costs more per byte and takes up valuable space on the chip.",
+  "hint": "Consider the manufacturing cost and physical space inside a processor chip.",
+  "breakdown": [
+   {
+    "h": "Identify the constraint",
+    "b": "Cache is built directly into the CPU using fast, expensive memory circuits."
+   },
+   {
+    "h": "Link to the consequence",
+    "b": "Adding gigabytes would drastically increase the price and physical size of the chip."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying cache is volatile as the reason (RAM is also volatile, so that does not explain why cache is smaller)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How do CPU designers balance speed and cost using L1, L2 and L3 cache?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-007",
+  "spec": "1.1.2",
+  "concepts": [
+   "clock-speed",
+   "cores",
+   "cache"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A student is checking the specifications of a new laptop.<br>Tick (✓) <b>one</b> box to identify the specification that describes the CPU's cache size.",
+  "data": {
+   "options": [
+    "3.6 GHz",
+    "16 GB DDR4",
+    "12 MB",
+    "512 GB NVMe"
+   ],
+   "answer": 2
+  },
+  "ms": [
+   "12 MB"
+  ],
+  "ms_note": "1 mark for the correct box only. If more than one box is ticked, 0 marks.",
+  "allow": [
+   "Allow a clear change of mind where the first tick is crossed out"
+  ],
+  "reject": [
+   "16 GB DDR4 (typical RAM specification)",
+   "3.6 GHz (clock speed)",
+   "512 GB NVMe (SSD secondary storage)"
+  ],
+  "model_answer": "12 MB",
+  "guide": "Learn typical modern sizes: clock speed is in GHz, cache is in MB, RAM is in GB (8-32 GB), and SSDs are hundreds of GB or TB.",
+  "hint": "Cache is much smaller in capacity than RAM and secondary storage.",
+  "breakdown": [
+   {
+    "h": "Check each unit",
+    "b": "3.6 GHz is clock speed. 16 GB is RAM. 512 GB is secondary storage. 12 MB is a typical CPU cache size."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing RAM (GB) with cache (MB)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which of the four specifications in this question refers to the laptop's primary volatile memory?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-008",
+  "spec": "1.1.2",
+  "concepts": [
+   "comparing-cpus",
+   "clock-speed",
+   "cores"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "Complete the table by writing <b>True</b> or <b>False</b> next to each statement about CPU performance.",
+  "data": {
+   "columns": [
+    "Statement",
+    "True or False"
+   ],
+   "rows": [
+    [
+     "A CPU with 16 MB of cache can hold more frequently used instructions than one with 4 MB",
+     null
+    ],
+    [
+     "A 4-core CPU at 2.0 GHz always executes instructions faster than a 2-core CPU at 4.0 GHz",
+     null
+    ],
+    [
+     "Each core in a multi-core CPU has its own ALU and control unit",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "A CPU with 16 MB of cache can hold more frequently used instructions than one with 4 MB",
+     "True"
+    ],
+    [
+     "A 4-core CPU at 2.0 GHz always executes instructions faster than a 2-core CPU at 4.0 GHz",
+     "False"
+    ],
+    [
+     "Each core in a multi-core CPU has its own ALU and control unit",
+     "True"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: True",
+   "Row 2: False",
+   "Row 3: True"
+  ],
+  "ms_note": "1 mark per correct row, max 3.",
+  "allow": [
+   "T / F"
+  ],
+  "reject": [
+   "True for row 2 (single-threaded tasks run faster on the 4.0 GHz core)"
+  ],
+  "model_answer": "Row 1: True. Row 2: False. Row 3: True.",
+  "guide": "Test 'always' statements by thinking of one counter-example. If a program only uses 1 core, a 4.0 GHz core beats a 2.0 GHz core.",
+  "hint": "Think carefully about what happens on row 2 if a program can only use one core at a time.",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "True: larger cache holds more frequently used instructions and data."
+   },
+   {
+    "h": "Row 2",
+    "b": "False: for single-threaded tasks, a 4.0 GHz core completes twice as many cycles per second as a 2.0 GHz core."
+   },
+   {
+    "h": "Row 3",
+    "b": "True: each core is a separate processing unit with its own ALU, CU and registers."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Marking row 2 True by multiplying 4 x 2.0 and 2 x 4.0 without considering single-threaded workloads."
+   },
+   {
+    "h": "Follow-up",
+    "b": "In what situation would the 4-core 2.0 GHz CPU outperform the 2-core 4.0 GHz CPU?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.2-b2-009",
+  "spec": "1.1.2",
+  "concepts": [
+   "cores",
+   "cache"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 3,
+  "question": "When a multi-core CPU runs a single large program split across 4 cores, the cores often need to share data.<br>Describe how sharing data between cores can limit the performance gain of adding more cores.",
+  "ms": [
+   "Cores must communicate / synchronise with each other...",
+   "...which takes extra time / processing cycles (communication overhead)",
+   "One core may have to wait for another core to finish a calculation before it can continue"
+  ],
+  "ms_note": "1 mark per bullet, max 2.",
+  "allow": [
+   "Multiple cores competing for access to shared cache or main memory (RAM)"
+  ],
+  "reject": [
+   "The cores get confused (not enough)",
+   "The clock speed drops to zero (incorrect)"
+  ],
+  "model_answer": "The cores have to spend extra time communicating and passing data between each other. In addition, one core may have to pause and wait for another core to finish a result before it can carry on.",
+  "guide": "Think of a team of 4 people painting a room: they work faster than 1 person, but they still lose time talking to each other and waiting for the paint tin.",
+  "hint": "What happens when Core 2 needs a number that Core 1 has not finished calculating yet?",
+  "breakdown": [
+   {
+    "h": "Communication overhead",
+    "b": "Passing data and coordinating tasks between cores takes time that a single core does not spend."
+   },
+   {
+    "h": "Dependencies",
+    "b": "If one task depends on the output of another, a core must wait idle until the data is ready."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only saying 'not all programs use 4 cores' when the question already stated the program IS split across 4 cores."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How does shared L3 cache help reduce the delay when cores need to share data?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.3-b2-001",
+  "spec": "1.1.3",
+  "concepts": [
+   "embedded-systems"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A commercial bakery uses an industrial oven controlled by an embedded system to bake bread at exact temperatures.",
+  "group": "1.1.3-b2-g1",
+  "question": "State <b>two</b> inputs that the oven's embedded system would use to bake a batch of bread.",
+  "ms": [
+   "Temperature sensor reading (from inside the oven)",
+   "User-entered target temperature / baking time / timer setting (from keypad or dial)",
+   "Door sensor (to check if the oven door is open or closed)",
+   "Start / stop button press"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only mark the first two answers.",
+  "allow": [
+   "Humidity / steam sensor",
+   "Program / bread type selection"
+  ],
+  "reject": [
+   "Heating element / fan / buzzer / display screen (these are outputs, not inputs)",
+   "Electricity (power supply, not a data input)"
+  ],
+  "model_answer": "1. Readings from a temperature sensor inside the oven. 2. The baking time entered by the baker on the keypad.",
+  "guide": "Do not mix up inputs and outputs: inputs bring data INTO the embedded system (sensors, buttons), outputs act on the world (heaters, screens, buzzers).",
+  "hint": "Think about what the oven needs to sense or be told by the baker.",
+  "breakdown": [
+   {
+    "h": "Identify sensors",
+    "b": "A temperature sensor or door sensor feeds live data into the microcontroller."
+   },
+   {
+    "h": "Identify user controls",
+    "b": "Buttons, dials or a keypad let the baker input the time and target temperature."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Listing the heater, timer display or alarm buzzer, which are all outputs."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name two outputs that the oven's embedded system controls."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.3-b2-002",
+  "spec": "1.1.3",
+  "concepts": [
+   "embedded-systems"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A commercial bakery uses an industrial oven controlled by an embedded system to bake bread at exact temperatures.",
+  "group": "1.1.3-b2-g1",
+  "question": "Explain why the bakery's oven uses an embedded system rather than a standard desktop computer to control the temperature.",
+  "ms": [
+   "An embedded system is cheaper to manufacture/buy...",
+   "...because it only needs simple, low-powered hardware for one dedicated task",
+   "OR: An embedded system is physically smaller...",
+   "...so it fits easily inside the oven's control panel",
+   "OR: An embedded system is more reliable...",
+   "...because it runs one fixed program with less chance of crashing / ruining a batch of bread"
+  ],
+  "ms_note": "1 mark for a valid reason, 1 mark for an explanation linked to the oven. Max 2.",
+  "allow": [
+   "Uses less electricity so lower running costs for the bakery"
+  ],
+  "reject": [
+   "It is better / faster (not enough)",
+   "Desktop computers cannot connect to sensors (incorrect)"
+  ],
+  "model_answer": "An embedded system is much smaller than a desktop computer, so it can fit directly inside the oven's control panel. It is also more reliable because it only runs one fixed temperature-control program, reducing the risk of crashes ruining the bread.",
+  "guide": "Pick one strong advantage of embedded systems (size, cost, power, or reliability) and explain why that matters specifically for a bakery oven.",
+  "hint": "Think about space inside an oven panel, cost, and what happens if a computer crashes mid-bake.",
+  "breakdown": [
+   {
+    "h": "Choose a characteristic",
+    "b": "Embedded systems are compact, cheap, low power and highly reliable."
+   },
+   {
+    "h": "Apply to the bakery",
+    "b": "A small microcontroller fits in the oven panel and reliably controls heat without desktop OS crashes."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only 'it is cheaper' without explaining why or linking to the oven."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is the oven's control software rarely updated after it leaves the factory?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.3-b2-003",
+  "spec": "1.1.3",
+  "concepts": [
+   "embedded-systems"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A city council installs solar-powered parking meters along a high street. Each meter contains an embedded system.",
+  "group": "1.1.3-b2-g2",
+  "question": "Tick (✓) <b>one</b> box to identify which statement best describes the embedded system inside each parking meter.",
+  "data": {
+   "options": [
+    "A general-purpose computer designed to run office software",
+    "A computer system built into the meter for a dedicated function",
+    "A cloud server storing all of the city's traffic camera footage",
+    "A removable hard disk drive used to back up council files"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "A computer system built into the meter for a dedicated function"
+  ],
+  "ms_note": "1 mark for the correct box only. If more than one box is ticked, 0 marks.",
+  "allow": [
+   "Allow a clear change of mind where the first tick is crossed out"
+  ],
+  "reject": [
+   "A general-purpose computer designed to run office software (opposite of embedded)"
+  ],
+  "model_answer": "A computer system built into the meter for a dedicated function",
+  "guide": "Look for the two key phrases of the J277 definition: 'built into a larger device' and 'dedicated function'.",
+  "hint": "Focus on what makes an embedded system different from a PC.",
+  "breakdown": [
+   {
+    "h": "Recall the definition",
+    "b": "An embedded system is a computer system with a dedicated function within a larger mechanical or electrical system."
+   },
+   {
+    "h": "Match to the meter",
+    "b": "It is built inside the parking meter solely to handle payments and issue parking tickets."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing the meter's local controller with a remote cloud server."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is low power consumption especially important for these solar-powered parking meters?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.1.3-b2-004",
+  "spec": "1.1.3",
+  "concepts": [
+   "embedded-systems"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A city council installs solar-powered parking meters along a high street. Each meter contains an embedded system.",
+  "group": "1.1.3-b2-g2",
+  "question": "Unlike an older toaster, these parking meters occasionally receive remote firmware updates when parking tariffs change.<br>Explain why the council's parking meters use flash memory rather than traditional read-only ROM to store their firmware.",
+  "ms": [
+   "Traditional ROM cannot be easily changed / overwritten after manufacture...",
+   "...whereas flash memory is non-volatile AND can be rewritten/updated remotely when parking prices change"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Must link to updating tariffs/prices for the second mark.",
+  "allow": [
+   "Flash memory keeps the firmware when power is lost (non-volatile) while still allowing updates"
+  ],
+  "reject": [
+   "Flash memory is volatile (incorrect)",
+   "Flash memory is faster (not enough for this scenario)"
+  ],
+  "model_answer": "Traditional ROM cannot be overwritten once manufactured, so technicians would have to physically replace chips every time prices changed. Flash memory is still non-volatile so it keeps the firmware without power, but it can be rewritten to apply remote tariff updates.",
+  "guide": "Check what the two memory types have in common (non-volatile) and what differs (can be overwritten vs read-only), then link to the tariff updates.",
+  "hint": "Think about what happens to traditional ROM when the council needs to change the parking prices.",
+  "breakdown": [
+   {
+    "h": "Limitation of traditional ROM",
+    "b": "Standard ROM is read-only and cannot be rewritten after it is made."
+   },
+   {
+    "h": "Advantage of flash memory",
+    "b": "Flash memory is non-volatile (keeps the program if the battery dies) and can be updated remotely for new tariffs."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the meter should use RAM instead (RAM is volatile and would lose the program if the solar battery ran flat)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What security risk does the council need to manage if parking meters can receive remote firmware updates?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]
