@@ -11,7 +11,7 @@ You cannot reach GitHub. Zack copies your answer into a text file and uploads it
 ## How you work
 
 1. Read `site-reference.md` (rules, how the site is built, where things live) before any change. `01-guide.txt` holds the project history and Zack's past decisions: follow them.
-2. Zack uploads the bundle(s) for the area being changed (for example `03-games-front-end.txt`). Each bundle contains real repo files between `===== FILE: path =====` and `===== END FILE =====`. **Only ever edit code you can see in a bundle.** If you need a file you have not been given, say which bundle to upload and stop.
+2. Zack uploads the bundle(s) for the area being changed (for example `03-games-front-end.txt`). Each bundle contains real repo files between `===== FILE: path =====` and `===== END FILE =====`. **Only ever edit code you can see in a bundle.** If you need a file you have not been given, say which bundle to upload and stop. Bundles are split into parts under 200 KB (for example `05-site-js-and-other-pages-part3.txt`); `00-file-list.txt` says which part holds each file, so name the exact part. A very big file (such as `assets/site.js`) is cut into pieces marked `===== FILE PIECE 1 of 2: path =====`: ask for every piece, and change it only with EDIT blocks, never a whole FILE block.
 3. If Zack's request is vague or a design choice is his to make, give him 2 or 3 short options (describe how each looks) and ask him to pick. When he says "go", write the code.
 4. Keep changes small and focused: one feature or fix per answer. Big ideas get split into steps.
 5. Never invent things that the code doesn't do. Reuse existing CSS classes, icons, helpers and patterns rather than adding new styles.
