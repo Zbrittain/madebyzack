@@ -24,6 +24,7 @@
 //   POST /game/pick   {code, c}                             -> claim character c in the lobby (one of each per game)
 //   POST /game/picktime {code, add}           host only     -> more time on the lobby's pick timer
 //   POST /game/kick   {code, pid}             host only
+//   POST /game/leave  {code}                                -> pupil closed the tab in the lobby: off the list
 //   POST /game/end    {code}                  host only     -> straight to results
 //   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") Fort Fight (mode "fort") and Paint Rush (mode "paint") have their own routes: see paint.mjs, fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
 import crypto from "node:crypto";
@@ -308,6 +309,14 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
                                           kicks: Object.assign({}, meta.kicks, { [who]: ((meta.kicks || {})[who] || 0) + 1 }) });
   }
 
+  // A pupil closed the tab or left the page while in the lobby (Zack, 2026-12-11): take them off the lobby list and
+  // free their character, so the teacher's list is true. Once the game is running nothing happens (they can rejoin).
+  if (path === "/game/leave" && !isHost) {
+    if (meta.phase !== "lobby") return { ok: true };
+    await dropPlayer(games, code, pid);
+    return { ok: true, left: true };
+  }
+
   // A pupil left the game (game.js guard sends one strike per time). With the teacher's "Remove after" rule, the
   // last strike takes them out of this game for good, like being removed twice.
   if (path === "/game/strike" && !isHost) {
@@ -334,6 +343,18 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   // Every state says whether this browser is the host, so a host page can drop a saved game that isn't its own
   if (path === "/game/state" && out) { out.amHost = isHost; out.typed = !!meta.typed; if (meta.guard && !isHost) out.guard = meta.guard; }
   // In the lobby everyone also sees which characters are taken, their own pick and the pick timer
+  // Lobby check-ins: each pupil's browser says "still here" (at most every 10 s, its own field on the game record so
+  // pupils never overwrite each other). The host's lobby screen drops anyone silent for LOBBY_GONE_MS (closed laptop,
+  // lost Wi-Fi), as a backup for /game/leave.
+  if (path === "/game/state" && meta.phase === "lobby") {
+    const t = nowMs();
+    if (!isHost && t - (meta["seen_" + pid] || 0) > 10000) await games.updateMeta(code, { ["seen_" + pid]: t });
+    if (isHost) {
+      const me = "p#" + playerId(keys, code, meta.host);
+      for (const p of await games.players(code))
+        if (p.sk !== me && t - Math.max(meta["seen_" + p.sk.slice(2)] || 0, p.joined || 0) > LOBBY_GONE_MS) await dropPlayer(games, code, p.sk.slice(2));
+    }
+  }
   if (path === "/game/state" && out && out.phase === "lobby") {
     const taken = await games.claims(code);
     const mine = Object.keys(taken).find((k) => taken[k] === pid && Number(k) < RIDE_BASE);
@@ -341,6 +362,13 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
                  ends: meta.pickEnds || 0, secs: meta.pickSecs || 0, unpicked: isHost ? (out.names || []).filter((n) => !n.look).length : undefined };
   }
   return out;
+}
+
+export const LOBBY_GONE_MS = 45000;
+async function dropPlayer(games, code, pid) {
+  const taken = await games.claims(code);
+  for (const k of Object.keys(taken)) if (taken[k] === pid) await games.release(code, k, pid);
+  await games.removePlayer(code, pid);
 }
 
 async function podiumOf(meta, code, games) {

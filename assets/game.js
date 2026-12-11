@@ -299,6 +299,21 @@
   });
   // poll.gen goes up every time polling starts or stops, so a check already on its way when the game ends (or a new
   // game starts) is thrown away instead of redrawing the screen (it used to wipe the end-of-game podium, Zack 2026-12-11)
+  // Pupils (Zack, 2026-12-11): closing or reloading the tab asks "Leave site?" first (the browser's own box, its words
+  // can't be changed), and leaving while in the lobby takes them off the lobby list straight away (/game/leave).
+  if (ROLE !== "host") {
+    window.addEventListener("beforeunload", function (ev) {
+      var ph = poll.last && poll.last.phase;
+      if (poll.code && ph && ph !== "done" && !poll.last.amHost) { ev.preventDefault(); ev.returnValue = ""; }
+    });
+    window.addEventListener("pagehide", function () {
+      if (!poll.code || !poll.last || poll.last.phase !== "lobby" || poll.last.amHost) return;
+      var h = { "content-type": "application/json" }, t = token();
+      if (t) h.authorization = "Bearer " + t;
+      try { fetch(API + "/game/leave", { method: "POST", headers: h, body: JSON.stringify({ code: poll.code }), keepalive: true }); } catch (e) {}
+      try { sessionStorage.setItem("mbz-left", poll.code); } catch (e) {}
+    });
+  }
   function startPolling(code, draw) {
     poll.code = code; poll.fails = 0;
     clearTimeout(poll.timer);
@@ -1220,7 +1235,13 @@
     // Back into a game after a page refresh
     var saved = get("mbz-game");
     var linkCode = new URLSearchParams(location.search).get("code");
-    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000 && (!linkCode || linkCode === saved.code)) { history.replaceState(null, "", location.pathname); myCode = saved.code; startPolling(saved.code, onState); }
+    if (token() && saved && Date.now() - saved.at < 3 * 3600 * 1000 && (!linkCode || linkCode === saved.code)) {
+      history.replaceState(null, "", location.pathname); myCode = saved.code;
+      // A reload in the lobby took them off the list (pagehide sends /game/leave), so join again first
+      var left = null; try { left = sessionStorage.getItem("mbz-left"); sessionStorage.removeItem("mbz-left"); } catch (e) {}
+      if (left === saved.code) call("/game/join", { code: saved.code }).then(function (r) { if (r._status === 200) startPolling(saved.code, onState); else nameScreen(saved.code); }, function () { startPolling(saved.code, onState); });
+      else startPolling(saved.code, onState);
+    }
     else joinScreen();
   }
 

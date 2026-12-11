@@ -336,3 +336,16 @@ console.log("All game API tests passed");
   if (g4.code) { await call("S2", "/game/join", { code: g4.code }); st = await call("S2", "/game/state", { code: g4.code }); assert.equal(st.guard.kick, 0); }
   console.log("look-up guard ok");
 }
+
+// Leaving the lobby (closing the tab) takes a pupil off the list; once the game runs it does nothing
+{
+  const g = await call("T", "/game/create", { questions: Q(3) });
+  await call("S0", "/game/join", { code: g.code }); await call("S1", "/game/join", { code: g.code });
+  let s = await call("T", "/game/state", { code: g.code }); assert.equal(s.players, 2);
+  const r1 = await call("S1", "/game/leave", { code: g.code }); assert.equal(r1.left, true);
+  s = await call("T", "/game/state", { code: g.code }); assert.equal(s.players, 1);
+  r = await call("S1", "/game/join", { code: g.code }); assert.equal(r.status, 200, "can come back");
+  await call("T", "/game/next", { code: g.code });
+  const r2 = await call("S1", "/game/leave", { code: g.code }); assert.ok(!r2.left);
+  console.log("lobby leave ok");
+}
