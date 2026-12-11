@@ -76,11 +76,22 @@
     menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
-    tm.innerHTML = '<span class="fl-tn2"></span><span class="fl-tt" aria-live="off"></span>' +
+    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-tt" aria-live="off"></span>' +
       '<button type="button" class="stepbtn fl-tp" aria-label="Pause">' + ico(I.pause) + '</button>' +
       '<button type="button" class="stepbtn fl-t1">' + ico(I.plus) + '<span>1 min</span></button>' +
       '<div class="fl-tbar"><i></i></div>';
     document.body.appendChild(tm);
+    // Whole-lesson progress bar (Zack 2026-12-11): sits along the bottom of the Present top bar, one piece per stage,
+    // sized by its minutes and coloured teach / do / check, filling up as the lesson goes on
+    var lp = document.createElement("div");
+    lp.className = "fl-lprog"; lp.setAttribute("aria-hidden", "true");
+    function drawLp() {
+      if (!lp.firstChild || lp._len !== len) { lp._len = len; lp.innerHTML = ST.map(function (x) { return '<span class="fl-k-' + x.k + '" style="flex:' + x.m[len] + '"><i></i></span>'; }).join(""); }
+      lp.querySelectorAll("span").forEach(function (sp, i) {
+        var f = i < cur ? 1 : i > cur ? 0 : 1 - Math.max(0, left) / Math.max(1, tm._full || 1);
+        sp.firstChild.style.width = (100 * f) + "%";
+      });
+    }
     function mins(i) { return ST[i].m[len]; }
     function total() { return ST.reduce(function (a, x) { return a + x.m[len]; }, 0); }
     // The plan: one block per section of the lesson (Starter, each part, Plenary). Inside each block one bar, cut into
@@ -113,6 +124,8 @@
     function drawT() {
       if (cur < 0) { tm.hidden = true; return; }
       tm.hidden = false;
+      var d = new Date(); tm.querySelector(".fl-now").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2);
+      drawLp();
       tm.querySelector(".fl-tn2").textContent = (cur + 1) + "/" + ST.length + " " + ST[cur].n;
       tm.querySelector(".fl-tt").textContent = left > 0 ? fmt(left) : "Time!";
       tm.classList.toggle("fl-up", left <= 0);
@@ -124,7 +137,7 @@
     function startStage(i) {
       if (i === cur) return;
       cur = i; left = mins(i) * 60; tm._full = left; run = true;
-      clearInterval(tick); tick = setInterval(function () { if (run && left > 0) { left--; drawT(); } }, 1000);
+      clearInterval(tick); tick = setInterval(function () { if (run && left > 0) left--; drawT(); }, 1000);
       drawT(); drawTl();
     }
     tm.addEventListener("click", function (ev) {
@@ -148,7 +161,10 @@
       tm.classList.toggle("fl-inpres", !!pres);
       // full screen only shows the Present box, so the timer has to live inside it
       var home = pres ? document.querySelector(".ls-pres") : document.body;
+      // in Present it sits in the middle of the top bar, so it never moves or covers the slide
+      if (pres) home = document.querySelector(".ls-pres .pr-top") || home;
       if (tm.parentNode !== home) home.appendChild(tm);
+      if (pres && lp.parentNode !== home) home.appendChild(lp);
       if (pres && pres !== seen) { seen = pres; var k = pres.getAttribute("data-st"); if (k != null && teacher()) startStage(+k); }
       if (!pres) seen = null;
     }, 300);
