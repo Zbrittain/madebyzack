@@ -1594,3 +1594,30 @@ html.g-focus .game .f-right div.f-shop{display:grid;grid-template-columns:repeat
 @keyframes b-glitch{0%{transform:translate(-4px,2px) skewX(2deg);filter:hue-rotate(40deg)}100%{transform:translate(4px,-2px) skewX(-2deg)}}
 html[data-motion="reduce"] .game .b-pack svg,html[data-motion="reduce"] .game.b-glitch>*{animation:none}
 .game .b-packnews .t-ico{font-weight:800;display:grid;place-items:center}
+/* Data Fishing (2026-12-11): bag shake when a fish won't fit, the maths flash, the shark card, shark bites on the board */
+.game .f-full.f-full-low{top:68%}
+.game .f-bag.f-shake{animation:f-shake .5s ease-in-out 2;border-color:var(--g-bad)}
+@keyframes f-shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.game .f-sum{position:absolute;left:16px;top:60px;z-index:4;background:#fff;color:#14304a;border:3px solid #2ec4b6;border-radius:14px;padding:8px 14px;
+  font-size:1.15rem;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;animation:f-sumin .25s ease-out}
+.game .f-sum i{font-style:normal;color:#4a6378;font-size:.95rem}
+.game .f-sum.f-sumno{border-color:#ff5a4f;color:#7a1712}
+.game .f-sum[hidden]{display:none}
+@keyframes f-sumin{from{transform:translateX(-30px);opacity:0}}
+.game .f-shark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  width:min(420px,calc(100% - 40px));background:#fff;color:#14304a;border:5px solid #2ec4b6;border-radius:22px;padding:18px 24px;box-shadow:0 16px 44px rgba(0,0,0,.4);font:inherit;font-size:1.05rem;cursor:pointer}
+.game .f-shark span{display:flex;flex-direction:column;gap:4px}
+.game .f-shark b{font-size:1.45rem;color:#0b5e6b}
+.game .f-shark.f-shkbit{border-color:#ff5a4f}
+.game .f-shark.f-shkbit b{color:#b3261e;font-size:1.6rem}
+.game .f-shark i{font-style:normal;font-weight:800;background:#ff5a4f;color:#fff;border-radius:999px;padding:6px 16px;margin-top:4px}
+.game .f-shark[hidden]{display:none}
+.game .f-shark svg{animation:f-shkswim 1.2s ease-in-out infinite}
+@keyframes f-shkswim{50%{transform:translateX(8px) rotate(-4deg)}}
+.game .f-bitten{border-color:#ff5a4f}
+.game .f-bitten .g-lbl{color:#ff8a80}
+html[data-motion="reduce"] .game .f-shark svg,html[data-motion="reduce"] .game .f-bag.f-shake,html[data-motion="reduce"] .game .f-sum{animation:none}
+.game .f-shark em{font-style:normal;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#4a6378}
+.game .f-sellmk{position:absolute;top:calc(40% - 14px);transform:translateX(-50%);z-index:1;background:#ffd166;color:#2a1e00;font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 8px}
+.game .f-sea.f-wide .f-dock{background:linear-gradient(#f3dca0,#d9b86c)}
+.game .f-sea.f-wide .f-dock span{color:#5a3a12;text-shadow:none}

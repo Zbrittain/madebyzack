@@ -67,6 +67,9 @@ assert.equal((await call("S0", "/game/cast", { code, n: casts, zone: 0 })).error
 st = await call("S0", "/game/state", { code });
 assert.equal(st.me.casts, casts); assert.ok(Object.keys(st.me.book).length >= 1); assert.equal(st.me.x, 300);
 const inBag = st.me.bag, soldBefore = st.me.sold;
+// Selling: only at the beach unless the teacher turned on sell points out at sea
+assert.equal(st.settings.units, "data"); assert.equal(st.settings.sellPoints, false); assert.equal(st.settings.maths, false);
+assert.equal((await call("S0", "/game/sell", { code, x: 1020 })).error, "not_at_buyer");
 r = await call("S0", "/game/sell", { code, x: 20 });
 assert.equal(r.sold, inBag); assert.equal(r.total, soldBefore + inBag);
 st = await call("S0", "/game/state", { code });
@@ -165,6 +168,14 @@ st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.ok(st.rank >= 1); assert.equal(st.review.length, 1);
 h = await call("T", "/game/state", { code });
 assert.equal(h.perQ.reduce((a, q) => a + q.answered, 0), 2);
+// Teacher options: weight units, sell points out at sea, show the maths
+{
+  const { cleanFishSettings, canSell } = await import("./fish.mjs");
+  const c = cleanFishSettings({ units: "weight", sellPoints: true, maths: 1 });
+  assert.equal(c.units, "weight"); assert.equal(c.sellPoints, true); assert.equal(c.maths, true);
+  assert.equal(cleanFishSettings({ units: "furlongs" }).units, "data");
+  assert.equal(canSell(c, 1020), true); assert.equal(canSell(c, 1400), false); assert.equal(canSell({}, 1020), false); assert.equal(canSell({}, 100), true);
+}
 // Guests can play Data Fishing (no sign-in needed)
 {
   const g = JSON.parse((await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/guest", body: "{}", headers: {} })).body);
