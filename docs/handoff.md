@@ -6,6 +6,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 ## Summary (main index)
 
+- 2026-12-11: Zack uses Gemini (school account, no GitHub) for heavy design/coding. Gemini briefing in docs/gemini/, repo bundles + HOW-TO in project files gemini/; he uploads answers to gemini/inbox/ and says "apply gemini inbox" (tools/gemini.py, see CLAUDE.md).
 - STANDING RULE (2026-11-30): Zack said "changes should be pushed unless i explicitly say". Threads merge PRs and put changes live themselves, without asking, unless he says not to.
 - THREADS (2026-12-01): to save credits, start small focused threads per area (e.g. topic pages content, site navigation/layout, exam questions review, characters, quiz games) rather than one big thread.
 - 2026-12-07: "Snowball Fight" idea built as **Fort Fight** (mode "fort", backend/api/fort.mjs, assets/fort.js). See Live quiz games.
