@@ -107,6 +107,8 @@
       if (teacher()) { cur = -1; startStage(i); }
     });
     drawTl();
+    // Teachers see the timer straight away, ready on the first stage and paused (Zack 2026-12-11: he couldn't find it)
+    setTimeout(function () { if (teacher() && cur < 0) { startStage(0); run = false; drawT(); } }, 400);
     // Present mode: the timer follows the slide on screen (a new stage starts its countdown)
     var seen = null;
     setInterval(function () {

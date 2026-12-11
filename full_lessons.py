@@ -223,7 +223,7 @@ def build(ctx, lessons):
                   f'<a class="stepbtn" href="{files["worksheet-answers"]}" download>{svg("checkcircle")}<span>Workbook answers</span></a>')
         body = f'''<div class="h1i">{badge(L.get("icon", "book"), "lg")}<h1>{e(L["title"])}</h1></div>
 <p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, goals and key words, then explain, try it, activities and a task for each part. Every task has three levels, hints and model answers.</p>
-{'<div class="fl-tl" id="fl-tl"></div>' if timed else ""}
+{'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
 <p class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</p>
 <p class="muted small t-show fl-gs">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the worksheet and pick "Make a copy for each student".</p>
 <div class="ls fl" id="ls" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps(ST if timed else []))}" data-nopptx>
