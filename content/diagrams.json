@@ -1,0 +1,4 @@
+{
+ "_about": "Reusable diagrams (Zack 2026-12-11: save and log pictures so they can be used anywhere on the site). Files are assets/diagrams/<id>.svg, inlined so they follow light/dark mode. Use in a lesson keyword with \"pic\": \"<id>\" or an explain block {\"type\": \"pic\", \"id\": \"<id>\", \"caption\": \"...\"}. Add every new diagram here with where it is used.",
+ "bandwidth-shared": {"title": "Bandwidth is shared", "topic": "1.3.1", "alt": "One 1 Gbps connection shared: 2 users get 500 Mbps each, 8 users get 125 Mbps each", "used": ["lesson 1.3.1-1 key word Bandwidth"]}
+}
