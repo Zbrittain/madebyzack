@@ -76,10 +76,21 @@
     menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
-    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-tt" aria-live="off"></span>' +
+    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><span class="fl-tgrp"><span class="fl-tt" aria-live="off"></span>' +
       '<button type="button" class="stepbtn fl-tp" aria-label="Pause">' + ico(I.pause) + '</button>' +
-      '<button type="button" class="stepbtn fl-t1">' + ico(I.plus) + '<span>1 min</span></button>' +
+      '<button type="button" class="stepbtn fl-t1">' + ico(I.plus) + '<span>1 min</span></button></span>' +
       '<div class="fl-tbar"><i></i></div>';
+    // I do / We do / You do (Zack 2026-12-11): Teach = I do, Try it = We do, activities and tasks = You do
+    var ROLE = { explain: "I do", "try": "We do", act: "You do", task: "You do" };
+    // today's date on the title slide (Zack 2026-12-11), e.g. Friday 11 December 2026
+    document.querySelectorAll(".fl-date").forEach(function (d) { d.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); });
+    var ACTS = []; ST.forEach(function (x, i) { if (/^act\d/.test(x.id)) ACTS.push(i); });
+    function actsText() {
+      var role = ROLE[(ST[cur].id || "").replace(/\d+$/, "")], k = ACTS.indexOf(cur), t;
+      if (k >= 0) t = "Activity " + (k + 1) + " of " + ACTS.length;
+      else { var nx = ACTS.filter(function (i) { return i > cur; }); t = nx.length ? nx.length + " of " + ACTS.length + " activities to go" : "All " + ACTS.length + " activities done"; }
+      return (role ? "<b>" + role + "</b>" : "") + "<span>" + t + "</span>";
+    }
     document.body.appendChild(tm);
     // Whole-lesson progress bar (Zack 2026-12-11): sits along the bottom of the Present top bar, one piece per stage,
     // sized by its minutes and coloured teach / do / check, filling up as the lesson goes on
@@ -126,6 +137,7 @@
       tm.hidden = false;
       var d = new Date(); tm.querySelector(".fl-now").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2);
       drawLp();
+      tm.querySelector(".fl-acts").innerHTML = actsText();
       tm.querySelector(".fl-tn2").textContent = (cur + 1) + "/" + ST.length + " " + ST[cur].n;
       tm.querySelector(".fl-tt").textContent = left > 0 ? fmt(left) : "Time!";
       tm.classList.toggle("fl-up", left <= 0);
