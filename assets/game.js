@@ -1540,6 +1540,27 @@
         if (!l || l.querySelector(".g-info") || !p.previousElementSibling || !p.previousElementSibling.classList.contains("g-seg")) return;
         l.insertAdjacentHTML("beforeend", info(p.textContent)); p.remove();
       });
+      // Round 2 (Zack: "difficult to navigate"): the sections become numbered steps (1 Topics, 2 Game, 3 Joining ...),
+      // with a row of step buttons under the banner that jump to each one. Option titles lose their own numbers.
+      root.querySelectorAll(".setup .g-lbl").forEach(function (l) { var t = l.firstChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^\s*\d+\.\s*/, ""); });
+      var steps = [], tp = root.querySelector(".setup .tp-wrap");
+      if (tp && !tp.querySelector(".g-sec")) { tp.id = "st-1"; steps.push([tp, "Topics"]); }
+      root.querySelectorAll(".setup .g-sec").forEach(function (h) { steps.push([h, h.getAttribute("data-t") || h.textContent]); });
+      steps.forEach(function (st, i) {
+        var el = st[0], n = i + 1;
+        if (el.classList.contains("g-sec")) { el.setAttribute("data-t", st[1]); el.innerHTML = '<i class="g-stepno">' + n + "</i>" + esc(st[1]); el.id = "st-" + n; }
+        else { var l = el.querySelector(".g-lbl"); if (l && !l.querySelector(".g-stepno")) { l.classList.add("g-sechead"); l.insertAdjacentHTML("afterbegin", '<i class="g-stepno">' + n + "</i>"); } }
+      });
+      // The Multiplayer / kind badges sit next to the game's name, so the 3 steps fit on one line
+      var bb = bn && bn.querySelector(":scope > .g-bbadges"), bnm = bn && bn.querySelector(".g-bname");
+      if (bb && bnm) { bb.classList.add("g-bbin"); bnm.appendChild(bb); }
+      var nav = root.querySelector(".g-stepnav");
+      if (!nav && steps.length > 2 && bn) { bn.insertAdjacentHTML("afterend", '<nav class="g-stepnav" aria-label="Setup steps"></nav>'); nav = root.querySelector(".g-stepnav"); }
+      if (nav) {
+        var SHORT = { "Joining and the end": "Joining", "Stop looking up answers": "Fair play", "Penalties for leaving the game": "Leaving the game", "Keep them in the game": "Fair play" };
+        nav.innerHTML = steps.map(function (st, i) { return '<button type="button" class="g-stepbtn" data-st="' + (i + 1) + '"><i class="g-stepno">' + (i + 1) + "</i>" + esc(SHORT[st[1]] || st[1]) + "</button>"; }).join("");
+        nav.querySelectorAll("[data-st]").forEach(function (b) { b.onclick = function () { var t = document.getElementById("st-" + b.getAttribute("data-st")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }; });
+      }
     }
     function setupScreen(msg) {
       stopPolling(); theme({ settings: { theme: setup.calm ? "calm" : "circuit", calm: setup.calm } });
@@ -1559,7 +1580,9 @@
       // The game banner (Zack, 2026-12-11: no little game pictures on setup screens, a banner with an icon instead)
       var gid = setup.game || "bughunt", BK = { bughunt: "battle", fort: "battle", paint: "battle", tycoon: "race", race: "race", climb: "adventure", fish: "adventure", draw: "party", geo: "party" };
       var BKN = { battle: "Battle", race: "Race", adventure: "Adventure", party: "Party" };
-      var picker = '<div class="g-banner g-k-' + (BK[gid] || "battle") + '"><span class="g-bico">' + gameIcon(gid) + '</span><div class="g-btext"><p class="g-bname">' + esc(gname) + "</p>" +
+      var sc = window.MBZ_CARDS && MBZ_CARDS.has(gid) ? MBZ_CARDS.scene(gid) : "";
+      // Round 2 (Zack): the banner matches the animated cards on the game select screen: the game's own scene, playing
+      var picker = '<div class="g-banner g-k-' + (BK[gid] || "battle") + '">' + (sc ? '<span class="g-tile gc-play g-bart g-k-' + (BK[gid] || "battle") + '"><span class="g-tart">' + sc + "</span></span>" : '<span class="g-bico">' + gameIcon(gid) + "</span>") + '<div class="g-btext"><p class="g-bname">' + esc(gname) + "</p>" +
         '<p class="g-bline">' + (window.MBZ_CARDS ? MBZ_CARDS.list(gid) : []).map(function (t, i) { return '<span><i>' + (i + 1) + "</i>" + esc(t) + "</span>"; }).join("") + "</p></div>" +
         '<span class="g-bbadges"><span class="g-bbadge">' + ICO.person + "Multiplayer</span><span class=\"g-bbadge\">" + (BKN[BK[gid]] || "") + "</span></span>" +
         '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Change game</button></div>';

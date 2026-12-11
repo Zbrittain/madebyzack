@@ -275,5 +275,5 @@
     tiles.forEach(function (t) { io.observe(t); });
   }
 
-  window.MBZ_CARDS = { art: art, steps: stepsText, list: function (id) { return STEPS[id] || []; }, wire: wire, has: function (id) { return !!SCENES[id]; } };
+  window.MBZ_CARDS = { scene: function (id) { return SCENES[id] ? SCENES[id]() : ""; }, art: art, steps: stepsText, list: function (id) { return STEPS[id] || []; }, wire: wire, has: function (id) { return !!SCENES[id]; } };
 })();
