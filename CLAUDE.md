@@ -9,4 +9,4 @@ Site: madebyzack.co.uk (OCR GCSE J277 computer science revision + classroom quiz
 - Never use the → character. Keep pages calm, visual and SEN friendly. Games should look like one family.
 - This repo is public: never commit secrets, account IDs or personal data.
 - When you learn something new and lasting, add a dated line to the matching section of `docs/handoff.md`.
-- **"apply gemini inbox"** (Zack's Gemini workflow, see `docs/gemini/`): `python3 tools/gemini.py apply /mnt/project-files/gemini/inbox --check`, then without `--check`; review the diff quickly (secrets, → arrows, obvious breakage), run `python3 build.py` (and the backend `node backend/api/test-*.mjs` if backend changed), PR + merge. Then refresh the pack: `python3 tools/gemini.py bundle /mnt/project-files/gemini/pack` and re-zip it to `/mnt/project-files/gemini/gemini-pack.zip`. If a FIND fails, give Zack the exact message to paste back to Gemini.
+- Gemini workflow (docs/gemini/, tools/gemini.py, tools/push-gemini.*) was dropped by Zack on 2026-12-11: unused, don't suggest it.

@@ -6,6 +6,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 ## Summary (main index)
 
+- 2026-12-11 (later): Zack DROPPED the Gemini workflow ("forget that"). The two Gemini lines below are history only; don't suggest it. Short new-project instructions: see the "paste this first" list in CLAUDE.md and this file.
 - 2026-12-11: Zack uses Gemini (school account, no GitHub) for heavy design/coding. Gemini briefing in docs/gemini/, repo bundles + HOW-TO in project files gemini/; he uploads answers to gemini/inbox/ and says "apply gemini inbox" (tools/gemini.py, see CLAUDE.md).
 - 2026-12-11: Zack can also skip Claude: double-clicking tools/push-gemini.bat on his home PC runs tools/push-gemini.ps1 (from GitHub main), which applies every .txt in "My Drive/MadeByZack Gemini/1 Put Gemini answers here" (checks each, skips bad ones with a paste-back message), builds, pushes straight to main, and refreshes "3 Code for Gemini" bundles in Google Drive (shared with his Gemini account). Keep that script plain ASCII.
 - STANDING RULE (2026-11-30): Zack said "changes should be pushed unless i explicitly say". Threads merge PRs and put changes live themselves, without asking, unless he says not to.
