@@ -1682,3 +1682,37 @@ html.g-focus .game :is(.t-q,.f-left,.c-q)>.g-lbl{margin:0}
 html.g-focus .game :is(.t-q,.f-left,.c-q) .g-qt{font-size:clamp(1.3rem,2vw,2.1rem);margin:0}
 html.g-focus .game :is(.t-q,.f-left,.c-q) .ans{flex:1;grid-auto-rows:1fr;max-height:520px}
 html.g-focus .game :is(.t-q,.f-left,.c-q) .ans button{font-size:clamp(1.05rem,1.5vw,1.45rem)}
+/* Round 2: setup banner = the game's animated scene (like its card on the game select screen) + name + 3 step blocks */
+.game .g-banner{background:var(--g-bg2);border:2px solid color-mix(in srgb,var(--gk) 45%,var(--g-line));padding:12px;gap:20px;align-items:stretch}
+.game .g-banner .g-bart{flex:none;width:clamp(200px,20vw,260px);padding:0;border:0;cursor:default;background:none;box-shadow:none!important;transform:none!important}
+.game .g-banner .g-bart .g-tart{position:relative;height:100%;min-height:120px;margin:0;padding:0;display:block;border-radius:14px;background:color-mix(in srgb,var(--gk) 14%,var(--g-bg2));border:1px solid color-mix(in srgb,var(--gk) 25%,var(--g-line))}
+.game .g-banner .g-bart .g-tart>svg{width:100%!important;height:100%!important;display:block}
+.game .g-banner .g-btext{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.game .g-banner .g-bname{font-size:clamp(1.5rem,2.2vw,2.1rem)}
+.game .g-banner .g-bline{margin:0;gap:8px;color:var(--g-fg)}
+.game .g-banner .g-bline>span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:12px;background:color-mix(in srgb,var(--gk) 10%,var(--g-bg));border:1px solid color-mix(in srgb,var(--gk) 30%,var(--g-line));font-size:1rem}
+.game .g-banner .g-bline i{width:26px;height:26px;margin:0;font-size:.85rem;font-weight:800;border-radius:8px}
+.game .g-banner .g-bbadges,.game .g-banner #pickgame{align-self:center}
+/* Round 2 setup screen: numbered steps, a step row under the banner, one title style, a softer "i", no odd line breaks */
+.game .setup,.game .g-banner,.game .g-stepnav{text-wrap:pretty}
+.game .g-stepnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.game .g-stepbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;color:var(--g-fg);background:var(--g-bg2);border:2px solid var(--g-line);border-radius:999px;padding:5px 14px 5px 5px;cursor:pointer}
+.game .g-stepbtn:hover,.game .g-stepbtn:focus-visible{border-color:var(--g-hi)}
+.game .g-stepno{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g-hi);color:var(--g-hi-ink,#1b1b2f);font-weight:800;font-size:.9rem;flex:none}
+.game .g-sec{scroll-margin-top:80px;font-size:1.25rem;gap:10px}
+.game .g-sec .g-stepno{margin-right:2px}
+.game .tp-wrap{scroll-margin-top:80px}
+.game .tp-wrap>.g-lbl.g-sechead{display:flex;align-items:center;gap:10px;font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--g-fg);font-weight:800}
+.game .setup .gcard>.g-lbl:not(.g-sechead){text-transform:none;letter-spacing:0;font-size:1.05rem;font-weight:700;color:var(--g-fg);display:flex;align-items:center;gap:0}
+.game .g-info{border:0;background:color-mix(in srgb,var(--g-hi) 16%,var(--g-bg));color:var(--g-hi);font:800 .8rem/1 inherit;font-family:inherit;font-style:normal;width:24px;height:24px;margin-left:8px}
+.game .g-info:hover,.game .g-info:focus-visible{background:var(--g-hi);color:var(--g-hi-ink,#1b1b2f)}
+.game .tp-cn{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.game .tp-chips{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.game .g-banner .g-bname{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.game .g-banner .g-bbadges.g-bbin{flex-direction:row;gap:6px;font-size:1rem}
+.game .g-banner .g-bline>span{font-size:.95rem;padding:5px 12px 5px 5px}
+/* Round 2: How to play steps are clear blocks, one per step (lobby side and the How to play card) */
+.game .g-howsteps{gap:8px}
+.game .g-howsteps li{padding:10px 12px;border-radius:14px;background:var(--g-bg);border:2px solid var(--g-line);font-size:1.05rem}
+.game .g-howsteps li .g-stepn{width:32px;height:32px;font-size:1rem}
+.game .g-howbox .g-howsteps li{font-size:1.15rem;padding:12px 14px}
