@@ -262,28 +262,34 @@
     out.push("Settings: " + JSON.stringify(keep).slice(0, 300));
     return out;
   });
+  // poll.gen goes up every time polling starts or stops, so a check already on its way when the game ends (or a new
+  // game starts) is thrown away instead of redrawing the screen (it used to wipe the end-of-game podium, Zack 2026-12-11)
   function startPolling(code, draw) {
     poll.code = code; poll.fails = 0;
     clearTimeout(poll.timer);
+    var gen = poll.gen = (poll.gen || 0) + 1;
     (function tick() {
       call("/game/state", Object.assign({ code: code }, poll.extra ? poll.extra() : {})).then(function (s) {
+        if (gen !== poll.gen) return;
         if (s._status === 200) { poll.fails = 0; setStatus(""); s.offset = s.now - Date.now(); var prev = poll.last; poll.last = s; draw(s, prev); }
         else if (s._status === 404 || s._status === 401 || s._status === 410) { stopPolling(); draw(null, null, s.error || "no_game"); return; }
         else throw new Error("status " + s._status);
-        poll.timer = setTimeout(tick, poll.every);
+        if (gen === poll.gen) poll.timer = setTimeout(tick, poll.every);
       }).catch(function () {
+        if (gen !== poll.gen) return;
         poll.fails++;
         setStatus(poll.fails > 2 ? "Reconnecting..." : "");
         poll.timer = setTimeout(tick, Math.min(8000, poll.every * (1 + poll.fails)));
       });
     })();
   }
-  function stopPolling() { clearTimeout(poll.timer); poll.code = null; poll.last = null; poll.extra = null; }
+  function stopPolling() { clearTimeout(poll.timer); poll.gen = (poll.gen || 0) + 1; poll.code = null; poll.last = null; poll.extra = null; }
   // Ask for the state now, without waiting for the next check
   function refresh(onState) {
     if (!poll.code) return;
+    var gen = poll.gen;
     call("/game/state", Object.assign({ code: poll.code }, poll.extra ? poll.extra() : {})).then(function (st) {
-      if (st._status === 200) { st.offset = st.now - Date.now(); poll.last = st; onState(st); } });
+      if (st._status === 200 && gen === poll.gen) { st.offset = st.now - Date.now(); poll.last = st; onState(st); } });
   }
   // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
