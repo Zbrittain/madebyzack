@@ -412,3 +412,36 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .lx-les.one .lx-step.show{display:flex}
 .lx-les.one .lx-step.show.done .lx-btns{display:flex}
 .lx-back{margin:4px 0 0}
+
+/* 6-step lessons (See it, Guess, Run it, Fix it, Make it, Check), 2026-12-11 */
+.lx-dw{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.lx-dw small{font-size:.72rem;font-weight:700;color:var(--muted)}
+.lx-dots.named{gap:4px 10px}
+.lx-pic{margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.lx-pic svg{display:block;width:100%;height:auto}
+.lx-note{margin:8px 0 0}.lx-words{margin:8px 0 0;padding:8px 12px;border-left:5px solid #e0a000;background:#fff8e1;border-radius:8px;color:#3a2d00}
+.lx-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0 4px}
+.lx-opt{font:inherit;font-weight:700;font-size:1.05rem;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-family:inherit}
+.lx-opt:hover:not(:disabled){border-color:var(--accent)}
+.lx-opt.ok{border-color:#1a7a57;background:#e5f5eb;color:#124d37}
+.lx-opt.no{border-color:#d9534f;background:#fdecec;animation:lx-shake .4s}
+@keyframes lx-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.lx-why{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#e5f5eb;color:#124d37}.lx-nope{margin:6px 0 0;color:#a12b27;font-weight:600}
+.lx-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.lx-lvl{border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+.lx-lvl.lv0 b{color:#9a5b2a}.lx-lvl.lv1 b{color:#5d6670}.lx-lvl.lv2 b{color:#a07800}
+.lx-quiz{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px}.lx-quiz p{margin:0}
+.lx-quiz .lx-opt{font-family:inherit}
+@media (max-width:600px){.lx-levels{grid-template-columns:1fr}}
+/* the moving picture in See it: the score goes through the checks */
+.lx-flow .lf-q1,.lx-flow .lf-q2{fill:#fff}
+@keyframes lf-mv{0%,8%{transform:translate(0,0)}22%,36%{transform:translate(0,88px)}50%,100%{transform:translate(120px,88px)}}
+@keyframes lf-q1{0%,16%{fill:#fff}20%,100%{fill:#fde2e2}}
+@keyframes lf-q2{0%,36%{fill:#fff}42%,100%{fill:#dff3e6}}
+@keyframes lf-show{0%,48%{opacity:0}55%,100%{opacity:1}}
+@keyframes lf-no{0%,16%{opacity:0}20%,100%{opacity:1}}
+@keyframes lf-yes{0%,36%{opacity:0}42%,100%{opacity:1}}
+.lx-flow .lf-tok{animation:lf-mv 6s ease-in-out infinite}.lx-flow .lf-q1{animation:lf-q1 6s infinite}.lx-flow .lf-q2{animation:lf-q2 6s infinite}
+.lx-flow .lf-res{animation:lf-show 6s infinite}.lx-flow .lf-no{animation:lf-no 6s infinite}.lx-flow .lf-yes{animation:lf-yes 6s infinite}
+@media (prefers-reduced-motion:reduce){.lx-flow *{animation:none!important}.lx-flow .lf-tok{transform:translate(120px,88px)}}
+[data-motion="reduce"] .lx-flow *{animation:none!important}[data-motion="reduce"] .lx-flow .lf-tok{transform:translate(120px,88px)}

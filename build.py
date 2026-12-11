@@ -1651,7 +1651,7 @@ def build_code():
     Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
     (POST /code). /code/editor/#python and /code/editor/#html open one editor straight away (old /code/#python links
     are sent there by learn.js on the Code home page)."""
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo", "eye", "bulb", "wrench"]}
     head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
     doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
              f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
@@ -1847,7 +1847,7 @@ def build_learn():
 </div>"""
             write(f'/code/{L["id"]}/{c["id"]}/', page(f'{c["name"]}: {L["name"]} course', body, [("Home", "/"), ("Code", "/code/"), (c["name"], None)], nav="code", head=js, main_cls="playwide",
                                                        desc=f'{c["name"]}: {c["line"]} Short {L["name"]} lessons with the code editor next to each one.'))
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo", "eye", "bulb", "wrench"]}
     for L in LEARN["langs"]:
         if not L["lessons"]:
             continue
@@ -1857,22 +1857,41 @@ def build_learn():
             _, course, unit = order[i]
             lid = f'{L["id"]}-{x["slug"]}'
             cfg = {"id": lid, "lang": L["lang"], "py": x.get("py", ""), "html": x.get("html", ""), "css": x.get("css", ""), "file": x.get("file", "html"),
-                   "files": x.get("files"), "txt": x.get("txt"), "steps": [{k: st[k] for k in ("check", "show") if k in st} for st in x["steps"]],
+                   "files": x.get("files"), "txt": x.get("txt"), "steps": [dict({k: st[k] for k in ("check", "show", "kind", "put", "a") if k in st},
+                                **({"levels": [lv["check"] for lv in st["levels"]]} if st.get("levels") else {}),
+                                **({"quiz": [q["a"] for q in st["quiz"]]} if st.get("quiz") else {})) for st in x["steps"]],
                    "next": f'/code/{L["id"]}/{ls[i + 1]["slug"]}/' if i + 1 < len(ls) else None}
             steps = ""
             for n, st in enumerate(x["steps"], 1):
                 code = f'<pre class="lx-code" data-l="{"py" if L["lang"] == "python" else ("css" if x.get("file") == "css" else "html")}">{e(st["code"])}</pre>' if st.get("code") else ""
+                # 6-step lessons (Zack, 2026-12-11): See it, Guess, Run it, Fix it, Make it, Check (assets/learn.js)
+                kind = st.get("kind")
+                if kind == "see":
+                    code += f'<div class="lx-pic">{st["pic"]}</div>' if st.get("pic") else ""
+                    code += f'<p class="lx-note">{st["note"]}</p>' if st.get("note") else ""
+                    code += f'<p class="lx-words"><b>Key words:</b> {e(st["words"])}</p>' if st.get("words") else ""
+                if kind == "guess":
+                    code += ('<div class="lx-opts">' + "".join(f'<button type="button" class="lx-opt" data-opt="{j}">{e(o)}</button>' for j, o in enumerate(st["opts"])) + '</div>'
+                             f'<p class="lx-why" hidden><b>Why?</b> {st.get("why", "")}</p><p class="lx-nope" hidden>Not quite. Look again and have another go.</p>')
+                if kind == "make":
+                    code += '<div class="lx-levels">' + "".join(f'<div class="lx-lvl lv{j}"><b>{e(lv["name"])}</b><span>{lv["task"]}</span></div>' for j, lv in enumerate(st["levels"])) + '</div>'
+                if kind == "check":
+                    code += '<ol class="lx-quiz">' + "".join(f'<li data-q="{j}"><p>{q["q"]}</p><div class="lx-opts">' + "".join(f'<button type="button" class="lx-opt" data-opt="{k}">{e(o)}</button>' for k, o in enumerate(q["opts"])) + '</div></li>' for j, q in enumerate(st["quiz"])) + '</ol>'
+                if kind and n > 1 and st.get("put") and kind in ("fix",):
+                    code = '<p class="lx-note">The broken program is in the code box.</p>' + code
                 btns = ""
                 if st.get("hint"):
                     btns += f'<button type="button" class="lx-b" data-hint>{svg("bulb")}<span>Hint</span></button>'
                 if st.get("show"):
                     btns += f'<button type="button" class="lx-b" data-show>{svg("eye")}<span>Show me</span></button>'
-                if not st.get("check"):
+                if kind == "see":
+                    btns += f'<button type="button" class="lx-b lx-did" data-did>{svg("arrowright")}<span>Got it</span></button>'
+                elif not st.get("check") and kind not in ("guess", "make", "check"):
                     btns += f'<button type="button" class="lx-b lx-did" data-did>{svg("checkcircle")}<span>I\'ve done it</span></button>'
                 extra = f'<div class="lx-hintbox" hidden>{st["hint"]}</div>' if st.get("hint") else ""
                 if st.get("show"):
                     extra += f'<div class="lx-showbox" hidden><pre class="lx-code" data-l="{"py" if L["lang"] == "python" else ("css" if x.get("file") == "css" else "html")}">{e(st["show"])}</pre><button type="button" class="lx-b lx-put" data-put>{svg("arrowright")}<span>Put it in the code box</span></button></div>'
-                steps += (f'<li class="lx-step" data-i="{n - 1}"><span class="lx-sn"><span class="lx-num">{n}</span>{svg("checkcircle")}</span><div class="lx-sb"><p class="lx-st">{st["t"]}</p>{code}'
+                steps += (f'<li class="lx-step{" k-" + kind if kind else ""}" data-i="{n - 1}"><span class="lx-sn"><span class="lx-num">{n}</span>{svg("checkcircle")}</span><div class="lx-sb"><p class="lx-st">{st["t"]}</p>{code}'
                           f'{f"<div class=lx-btns>{btns}</div>" if btns else ""}{extra}</div></li>')
             prev = ls[i - 1] if i else None
             nxt = ls[i + 1] if i + 1 < len(ls) else None

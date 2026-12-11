@@ -75,7 +75,13 @@
   les.classList.add("one");
   var view = -1, dots = document.createElement("div");
   dots.className = "lx-dots"; dots.setAttribute("role", "group"); dots.setAttribute("aria-label", "Steps");
-  dots.innerHTML = '<span class="lx-dh"></span>' + steps.map(function (li, i) { return '<button type="button" class="lx-dot" data-i="' + i + '" aria-label="Step ' + (i + 1) + '"><span>' + (i + 1) + "</span></button>"; }).join("");
+  // 6-step lessons name each step (See it, Guess, Run it, Fix it, Make it, Check) with an icon under its circle
+  var KIND = { see: ["eye", "See it"], guess: ["bulb", "Guess"], run: ["play", "Run it"], fix: ["wrench", "Fix it"], make: ["pen", "Make it"], check: ["checkcircle", "Check"] };
+  var ICS = window.MBZ_CODE_ICONS || {};
+  function kindOf(i) { return KIND[(cfg.steps[i] || {}).kind]; }
+  function face(i) { var k = kindOf(i); return k && ICS[k[0]] ? ICS[k[0]] : "<span>" + (i + 1) + "</span>"; }
+  dots.innerHTML = '<span class="lx-dh"></span>' + steps.map(function (li, i) { var k = kindOf(i); return '<span class="lx-dw"><button type="button" class="lx-dot" data-i="' + i + '" aria-label="Step ' + (i + 1) + (k ? ": " + k[1] : "") + '">' + face(i) + "</button>" + (k ? '<small>' + k[1] + "</small>" : "") + "</span>"; }).join("");
+  if (kindOf(0)) dots.classList.add("named");
   les.querySelector(".lx-steps").insertAdjacentElement("beforebegin", dots);
   var tickIc = (window.MBZ_CODE_ICONS || {}).checkcircle || "✓";
   dots.querySelectorAll(".lx-dot").forEach(function (b) { b.onclick = function () { var i = +b.getAttribute("data-i"); if (i < at) { view = view === i ? -1 : i; show(); } }; });
@@ -87,12 +93,20 @@
     });
     dots.querySelectorAll(".lx-dot").forEach(function (b, i) {
       b.classList.toggle("done", i < at); b.classList.toggle("now", i === at); b.classList.toggle("view", i === v && i < at);
-      b.innerHTML = i < at ? tickIc : "<span>" + (i + 1) + "</span>";
+      b.innerHTML = i < at ? tickIc : face(i);
       b.setAttribute("aria-current", i === at ? "step" : "false");
     });
     dots.querySelector(".lx-dh").textContent = at >= steps.length ? "All steps done" : (v < at ? "Looking back at step " + (v + 1) : "Step " + (at + 1) + " of " + steps.length);
     les.querySelector(".lx-done").hidden = at < steps.length;
+    putStart();
   }
+  // a step can bring its own starting code (e.g. Fix it brings a broken program), once
+  function putStart() {
+    var st = cfg.steps[at]; if (!st || !st.put || !ce.mbzSet) return;
+    var k = KEY + "-put" + at; if (store.get(k, "")) return;
+    store.set(k, "1"); ce.mbzSet(st.put);
+  }
+  ce.addEventListener("mbz:ready", function () { putStart(); });
   function say(msg) {
     toast.textContent = msg; toast.classList.add("on");
     clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove("on"); }, 2600);
@@ -115,8 +129,13 @@
   }
   function check() {
     if (at >= steps.length) return;
+    var lv = (cfg.steps[at] || {}).levels;
+    if (lv) { for (var j = 0; j < lv.length; j++) if (meets(lv[j])) { pass(at); return; } return; }   // Make it: any level finishes the step
     var c = (cfg.steps[at] || {}).check;
     if (!c) return;
+    if (meets(c)) pass(at);
+  }
+  function meets(c) {
     var ok = true;
     if (c.code) ok = ok && test(c.code, state.py);
     if (c.html) ok = ok && test(c.html, state.html, true);
@@ -127,7 +146,7 @@
       if (c.notout) ok = ok && !test(c.notout, state.out);
       if (c.file) Object.keys(c.file).forEach(function (n) { ok = ok && test(c.file[n], (state.files || {})[n]); });   // what a text file holds (Python Files tab)
     }
-    if (ok) pass(at);
+    return ok;
   }
   ce.addEventListener("mbz:typed", function (ev) { state.py = ev.detail.py; check(); });
   ce.addEventListener("mbz:ran", function (ev) { state.py = ev.detail.py; state.out = ev.detail.out || ""; state.files = ev.detail.files || {}; state.runs++; check(); });
@@ -152,7 +171,31 @@
       var ta = ce.querySelector("textarea"); if (ta) ta.focus();
     };
   });
-  les.querySelector("[data-again]").onclick = function () { at = 0; view = -1; store.set(KEY, "0"); startRun = state.runs; show(); dots.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+  les.querySelector("[data-again]").onclick = function () { for (var q = 0; q < steps.length; q++) store.del(KEY + "-put" + q); at = 0; view = -1; store.set(KEY, "0"); startRun = state.runs; show(); dots.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+
+  // Guess (pick what the code prints) and Check (a few quick questions): right answers go green, wrong ones shake
+  steps.forEach(function (li, i) {
+    var st = cfg.steps[i] || {};
+    if (st.kind === "guess") li.querySelectorAll(".lx-opt").forEach(function (b) {
+      b.onclick = function () {
+        if (i !== at) return;
+        var right = +b.getAttribute("data-opt") === st.a;
+        b.classList.add(right ? "ok" : "no"); li.querySelector(".lx-nope").hidden = right;
+        if (right) { li.querySelector(".lx-why").hidden = false; li.querySelectorAll(".lx-opt").forEach(function (o) { o.disabled = true; }); setTimeout(function () { pass(i); }, 2600); }
+        else setTimeout(function () { b.classList.remove("no"); }, 900);
+      };
+    });
+    if (st.kind === "check") li.querySelectorAll(".lx-quiz li").forEach(function (q, qi) {
+      q.querySelectorAll(".lx-opt").forEach(function (b) {
+        b.onclick = function () {
+          if (i !== at || q.classList.contains("right")) return;
+          if (+b.getAttribute("data-opt") === st.quiz[qi]) { b.classList.add("ok"); q.classList.add("right"); q.querySelectorAll(".lx-opt").forEach(function (o) { o.disabled = true; }); }
+          else { b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 900); }
+          if (li.querySelectorAll(".lx-quiz li.right").length === st.quiz.length) setTimeout(function () { pass(i); }, 900);
+        };
+      });
+    });
+  });
 
   // Read to me: the lesson's name, the intro and the step you are on
   var rb = les.querySelector("[data-read]");
