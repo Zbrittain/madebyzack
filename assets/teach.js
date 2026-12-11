@@ -67,44 +67,72 @@
     var mini = function (href, icon, cls, t, sub, extra) {
       return '<div class="tl-sm"><a href="' + href + '"><span class="tl-si ' + cls + '">' + icon + '</span><span class="tl-st"><b>' + esc(t) + "</b><span>" + esc(sub) + "</span></span></a>" + (extra || "") + "</div>";
     };
+    // Both tabs share one layout (Zack's report, 2026-12-11): topic list on the left, a header, then the same lesson cards.
+    var mtop = "";   // My lessons topic filter: "" = all, "-" = no topic
+    var mineList = function () { return store.get().list.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); };
+    var side = function (cur, n, allLabel) {
+      var h = '<div class="tl-topics" role="group" aria-label="Topic">';
+      if (allLabel) h += '<button type="button" class="tl-top' + (cur === "" ? " on" : "") + '" data-top="" aria-pressed="' + (cur === "") + '"><i class="c1">' + I.book + "</i><span>" + allLabel + "</span><em>" + n("") + "</em></button>";
+      (C.topics || []).forEach(function (x) {
+        var k = n(x.code);
+        h += '<button type="button" class="tl-top' + (x.code === cur ? " on" : "") + (k ? "" : " none") + '" data-top="' + x.code + '" aria-pressed="' + (x.code === cur) + '"><i class="' + x.col + '">' + x.ico + "</i><span>" + esc(x.name) + "</span><em>" + k + "</em></button>";
+      });
+      if (allLabel && n("-")) h += '<button type="button" class="tl-top' + (cur === "-" ? " on" : "") + '" data-top="-"><i class="c6">' + I.text + "</i><span>No topic</span><em>" + n("-") + "</em></button>";
+      return h + "</div>";
+    };
+    var head = function (icon, col, title, sub, btn) {
+      return '<div class="tl-head"><span class="tl-hi ' + col + '">' + icon + "</span><div><h2>" + esc(title) + "</h2><p>" + esc(sub) + "</p></div>" + btn + "</div>";
+    };
+    var gold = function (top) { var t = TOP[top]; return '<a class="tl-gold" href="/teach/build/#new' + (t ? "&top=" + top : "") + '">' + I.plus + "<span>Build a " + (t ? esc(t.name) + " " : "") + "lesson</span></a>"; };
+    var acts = function (present, rest) { return '<div class="tc-lacts"><a class="go" href="' + present + '">' + I.monitor + "<span>Present</span></a>" + rest + "</div>"; };
+    var assignBtn = function (key, title) { return '<button type="button" data-assign="' + esc(key) + '" data-at="' + esc(title) + '">' + I.users + "<span>Set for a class</span></button>"; };
+    var card = function (href, top, n, title, tag, tagCls, meta, more) {
+      return '<div class="tc-lc"><a href="' + href + '">' + thumb(top, n) + '<div class="tc-body"><b>' + esc(title) + '</b><div class="tc-meta"><span class="tc-tag ' + tagCls + '">' + tag + "</span>" + meta + "</div></div></a>" + more + "</div>";
+    };
     var drawMine = function () {
-      var mine = store.get().list.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      var all = mineList();
+      var nMine = function (c) { return all.filter(function (l) { return c === "" ? true : c === "-" ? !TOP[l.top] : l.top === c; }).length; };
+      if (mtop && !nMine(mtop)) mtop = "";
+      var mine = all.filter(function (l) { return mtop === "" ? true : mtop === "-" ? !TOP[l.top] : l.top === mtop; });
       var h = '<section class="tl-build"><div class="tl-bt"><h2>Build a lesson</h2><p>Pick how you want to start. You can add explanations, questions and your own slides after.</p></div><div class="tl-ways">' +
         '<a class="tl-way" href="/teach/build/#new"><span class="tl-wi">' + I.plus + "</span><b>Start blank</b><span>Add slides one by one.</span></a>" +
         '<button type="button" class="tl-way' + (pickTopic ? " on" : "") + '" data-pick aria-expanded="' + pickTopic + '"><span class="tl-wi">' + I.layers + "</span><b>From a topic</b><span>Pick a topic, then pick its slides.</span></button>" +
         '<button type="button" class="tl-way" data-tab="ready"><span class="tl-wi">' + I.copy + "</span><b>Copy a ready-made</b><span>Take one of ours and change it.</span></button></div>" +
         (pickTopic ? '<div class="tl-pick"><p><b>Which topic?</b></p>' + topicRow("", false) + "</div>" : "") + "</section>";
-      h += '<div class="tl-h2"><h2>My lessons</h2>' + (mine.length ? "<span>" + mine.length + (mine.length === 1 ? " lesson" : " lessons") + "</span>" : "") + "</div>";
+      var t = TOP[mtop];
+      h += '<div class="tl-c">' + side(mtop, nMine, "All my lessons") + '<div class="tl-shelf">' +
+        head(t ? t.ico : I.book, t ? t.col : "c1", t ? t.full || t.name : mtop === "-" ? "Lessons with no topic" : "All my lessons",
+          mine.length + (mine.length === 1 ? " lesson" : " lessons") + (t ? " on this topic" : ""), gold(mtop));
       if (!mine.length) h += '<div class="tl-empty">' + I.book + "<p>Your lessons will show here. Build one above, or copy a ready-made one.</p></div>";
       else h += '<div class="tc-cards">' + mine.map(function (l) {
-        return '<div class="tc-lc"><a href="' + link(l) + '">' + thumb(l.top, l.s.length) + '<div class="tc-body"><b>' + esc(l.t) + '</b><div class="tc-meta"><span class="tc-tag m">My lesson</span>' + l.s.length + (l.s.length === 1 ? " slide" : " slides") + "</div></div></a>" +
-          '<div class="tc-lacts"><a class="go" href="' + link(l) + '">' + I.monitor + "<span>Present</span></a>" +
-          '<a href="/teach/build/#edit=' + encodeURIComponent(l.id) + '">' + I.pen + "<span>Edit</span></a>" +
-          '<button type="button" data-assign="mine:' + esc(l.id) + '" data-at="' + esc(l.t) + '">' + I.users + "<span>Set for a class</span></button>" +
-          '<button type="button" data-del="' + esc(l.id) + '" class="' + (del === l.id ? "sure" : "") + '" title="' + (del === l.id ? "Tap again to delete" : "Delete") + '">' + I.xcircle + "<span>" + (del === l.id ? "Sure?" : "Delete") + "</span></button></div></div>";
+        return card(link(l), l.top, l.s.length, l.t, "My lesson", "m", l.s.length + (l.s.length === 1 ? " slide" : " slides"),
+          acts(link(l), '<a href="/teach/build/#edit=' + encodeURIComponent(l.id) + '">' + I.pen + "<span>Edit</span></a>" + assignBtn("mine:" + l.id, l.t) +
+            '<button type="button" data-del="' + esc(l.id) + '" class="' + (del === l.id ? "sure" : "") + '" title="' + (del === l.id ? "Tap again to delete" : "Delete") + '" aria-label="Delete">' + I.xcircle + "<span>Delete</span></button>"));
       }).join("") + "</div>";
       if (!store.on()) h += '<p class="muted small">Your lessons are saved in this browser. <a href="/account/?teacher">Sign in as a teacher</a> to have them on any computer.</p>';
-      return h;
+      return h + "</div></div>";
     };
     var drawReady = function () {
-      var t = TOP[ftop] || {}, h = '<div class="tl-c"><div class="tl-topics" role="group" aria-label="Topic">';
-      (C.topics || []).forEach(function (x) {
-        h += '<button type="button" class="tl-top' + (x.code === ftop ? " on" : "") + '" data-top="' + x.code + '" aria-pressed="' + (x.code === ftop) + '"><i class="' + x.col + '">' + x.ico + "</i><span>" + esc(x.name) + "</span><em>" + count(x.code) + "</em></button>";
+      var t = TOP[ftop] || {};
+      var h = '<div class="tl-c">' + side(ftop, count, "") + '<div class="tl-shelf">' +
+        head(t.ico, t.col, t.full || t.name, (t.subs || []).map(function (p) { return p[0]; }).join(", ") + " · " + count(ftop) + " ready to use", gold(ftop));
+      var cards = "";
+      (C.full || []).forEach(function (x) {
+        if (topOf(x.sub) !== ftop) return;
+        var title = x.sub + " Lesson " + x.n + ": " + x.t;
+        cards += card(x.url, ftop, 0, title, "Full lesson", "f", "Slides, worksheet and answers", acts(x.url, assignBtn(x.url, title)));
       });
-      h += '</div><div class="tl-shelf"><div class="tl-head"><span class="tl-hi ' + t.col + '">' + t.ico + "</span><div><h2>" + esc(t.full || t.name) + "</h2><p>" +
-        (t.subs || []).map(function (p) { return p[0]; }).join(", ") + " · " + count(ftop) + " ready to use</p></div>" +
-        '<a class="tl-gold" href="/teach/build/#new&top=' + ftop + '">' + I.plus + "<span>Build a " + esc(t.name) + " lesson</span></a></div>";
-      var full = (C.full || []).filter(function (x) { return topOf(x.sub) === ftop; });
-      if (full.length) h += '<h3>' + I.book + "Full lessons</h3><div class=\"tl-row\">" + full.map(function (x) { return mini(x.url, I.book, "g", x.sub + " Lesson " + x.n + ": " + x.t, "Slides, worksheet and answers", '<button type="button" class="tl-copy" data-assign="' + esc(x.url) + '" data-at="' + esc(x.sub + " Lesson " + x.n + ": " + x.t) + '">' + I.users + "<span>Set for a class</span></button>"); }).join("") + "</div>";
-      var sets = "";
-      (C.ready || []).forEach(function (r) { if (r.top === ftop) sets += mini("/lessons/" + r.slug + "/", I.layers, "p", r.t, r.n + " questions · " + r.m + " marks"); });
+      (C.ready || []).forEach(function (r) {
+        if (r.top !== ftop) return;
+        cards += card("/lessons/" + r.slug + "/", ftop, r.n, r.t, "Ready-made", "r", r.n + " questions · " + r.m + " marks", acts("/lessons/" + r.slug + "/", ""));
+      });
       BUILT.forEach(function (l, i) {
         if (l.top !== ftop) return;
-        sets += mini(link(l), I.layers, "p", l.sub + " " + subName(l.sub), l.s.length + " slides: explanations and exam questions",
-          '<button type="button" class="tl-copy" data-copy="' + i + '"' + (added[i] ? " disabled" : "") + ">" + (added[i] ? I.checkcircle + "<span>In My lessons</span>" : I.copy + "<span>Make a copy</span>") + "</button>" +
-          '<button type="button" class="tl-copy" data-assign="built:' + esc(l.sub) + '" data-at="' + esc(l.sub + " " + subName(l.sub)) + '">' + I.users + "<span>Set for a class</span></button>");
+        var title = l.sub + " " + subName(l.sub);
+        cards += card(link(l), ftop, l.s.length, title, "Ready-made", "r", l.s.length + " slides",
+          acts(link(l), '<button type="button" data-copy="' + i + '"' + (added[i] ? " disabled" : "") + ">" + (added[i] ? I.checkcircle + "<span>In My lessons</span>" : I.copy + "<span>Make a copy</span>") + "</button>" + assignBtn("built:" + l.sub, title)));
       });
-      if (sets) h += "<h3>" + I.layers + 'Lessons to present</h3><div class="tl-row">' + sets + "</div>";
+      if (cards) h += '<div class="tc-cards">' + cards + "</div>";
       h += "<h3>" + I.file + 'Tests and games</h3><div class="tl-row">' +
         mini("/revise/#topic=" + ftop, I.file, "b", "20 mark " + t.name + " test", "Fresh questions each time. Print or present.") +
         mini("/play/host/", I.play, "o", "Host a game", "Bug Hunt, Pixel Pictures and more. Pick " + t.name + " questions.") + "</div>";
@@ -122,7 +150,11 @@
       var t = ev.target.closest(".tc-t");   // From a topic: open the builder on that topic
       if (t) { location.href = "/teach/build/#new&top=" + t.getAttribute("data-top"); return; }
       var tp = ev.target.closest(".tl-top");
-      if (tp) { ftop = tp.getAttribute("data-top"); history.replaceState(null, "", "#ready=" + ftop); draw(); return; }
+      if (tp) {
+        if (tab === "ready") { ftop = tp.getAttribute("data-top"); history.replaceState(null, "", "#ready=" + ftop); }
+        else mtop = tp.getAttribute("data-top");
+        del = ""; draw(); return;
+      }
       var cp = ev.target.closest("[data-copy]");
       if (cp) {
         var b0 = BUILT[+cp.getAttribute("data-copy")];
