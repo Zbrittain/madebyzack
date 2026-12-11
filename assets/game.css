@@ -1621,3 +1621,21 @@ html[data-motion="reduce"] .game .f-shark svg,html[data-motion="reduce"] .game .
 .game .f-sellmk{position:absolute;top:calc(40% - 14px);transform:translateX(-50%);z-index:1;background:#ffd166;color:#2a1e00;font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 8px}
 .game .f-sea.f-wide .f-dock{background:linear-gradient(#f3dca0,#d9b86c)}
 .game .f-sea.f-wide .f-dock span{color:#5a3a12;text-shadow:none}
+/* Pixel Pictures (2026-12-11): the board fills the left, the side is a column of cards; the guess feed */
+.game .g-toptime:empty{display:none}
+html.g-focus .game>.g-drawgrid{grid-template-columns:auto minmax(300px,1fr)}
+html.g-focus .game>.g-drawgrid>.g-boardwrap{justify-self:start}
+.game .g-side{min-width:0}
+.game .g-sc{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.game .g-sc .g-got{margin:0}
+.game .g-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.game .g-feed li{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;background:var(--g-bg2);border:2px solid var(--g-line);overflow:hidden}
+.game .g-feed li b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game .g-feed li span{font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game .g-feed li.g-feednew{animation:g-feedin .35s ease-out}
+@keyframes g-feedin{from{transform:translateY(-10px);opacity:0}}
+html[data-motion="reduce"] .game .g-feed li.g-feednew{animation:none}
+.game .g-feedcard[hidden]{display:none}
+.game .g-sc details summary{cursor:pointer;font-weight:700}
+html.g-focus .game>.g-drawtop{flex-direction:row}
+html.g-focus .game>.g-drawtop>.g-mask{flex:1 1 320px;min-width:220px;max-width:900px}   /* the blanks had no width here (they vanished) */

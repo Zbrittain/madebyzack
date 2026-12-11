@@ -271,7 +271,7 @@
       '<div class="g-sizes">' + SIZES.map(function (w, i) {
         return '<button type="button" class="g-sz" data-w="' + i + '" aria-label="Size ' + (i + 1) + '" aria-pressed="' + (pen.w === i) + '"><i style="width:' + Math.min(32, w + 4) + "px;height:" + Math.min(32, w + 4) + 'px"></i></button>'; }).join("") + "</div>" +
       '<button type="button" class="gbtn g-ghost g-small" id="wipe">' + BIN + "Clear</button>" +
-      '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div></div>');
+      '<div class="gcard g-sc"><ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div>' + FEEDBOX + "</div></div>");
     var cv = H.root.querySelector("#board");
     H.root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () {
       pick(+b.getAttribute("data-c")); }; });
@@ -374,7 +374,24 @@
     var tools = H.root.querySelector(".g-tools"); if (tools) tools.classList.toggle("g-off", s.phase !== "draw");
     setGot(H, s);
   }
+  // The guess feed (teacher switch): the last few wrong guesses, newest at the top. The server only sends safe ones.
+  var FEEDBOX = '<div class="gcard g-sc g-feedcard" id="dfeed" hidden></div>';
+  function setFeed(H, s) {
+    var el = H.root.querySelector("#dfeed"); if (!el) return;
+    var on = !!(s.settings && s.settings.feed) && (s.phase === "draw" || s.phase === "reveal");
+    if (el.hidden === on) el.hidden = !on;
+    if (!on) return;
+    var list = (s.feed || []).slice().reverse();
+    var html = '<p class="g-lbl">Guesses so far</p><ul class="g-feed">' + (list.length ? list.map(function (f) {
+      return '<li><b>' + H.esc(f.nick) + "</b><span>" + H.esc(f.g) + "</span></li>"; }).join("") : '<li class="gm g-small">No guesses yet.</li>') + "</ul>";
+    if (el.getAttribute("data-h") !== html) {
+      var first = el.querySelector(".g-feed li b"), was = first ? first.parentNode.textContent : "";
+      el.innerHTML = html; el.setAttribute("data-h", html);
+      var top = el.querySelector(".g-feed li"); if (top && list.length && top.textContent !== was) top.classList.add("g-feednew");
+    }
+  }
   function setGot(H, s) {
+    setFeed(H, s);
     var g = H.root.querySelector("#dgot"); if (!g) return;
     var html = (s.gotIt || []).length ? gotList(H, s) : '<li class="gm g-small">Nobody yet.</li>';
     html = '<li class="g-lbl" aria-hidden="true">Got it: ' + (s.gotIt || []).length + " of " + (s.guessers || 0) + "</li>" + html;
@@ -407,7 +424,7 @@
     H.draw(topBar(s, H) +
       '<div class="g-drawtop" id="dhead"></div>' +
       '<div class="g-drawgrid"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div>' + countHTML() + '</div>' +
-      '<div class="g-tools"><div id="dguess"></div><ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div></div>');
+      '<div class="g-tools g-side"><div class="gcard g-sc" id="dguess"></div><div class="gcard g-sc"><ul class="g-got" id="dgot" aria-label="Who has got it"></ul></div>' + FEEDBOX + "</div></div>");
     tickClock(function () {
       var s2 = cur.last; if (!s2) return;
       var t = H.root.querySelector("#dtime"); if (t) t.textContent = timeText(s2);
@@ -485,10 +502,10 @@
       resetRound(H, s, key);
       H.draw(H.hostTop(s) +
         '<div class="g-drawgrid g-hostdraw"><div class="g-boardwrap">' + canvasHTML("board", "The drawing") + '<div class="g-ready" id="dready" hidden></div>' + countHTML() + '<div class="g-standwrap" id="dstand" hidden></div></div>' +
-        '<div class="g-tools"><div id="dhead"></div><p class="joincode tabnum" id="dtime" aria-label="Time left"></p>' +
-        '<ul class="g-got" id="dgot" aria-label="Who has got it"></ul><div id="dboard"></div>' +
-        '<div class="g-row" id="dbtns"></div><div id="dopts"></div>' +
-        '<details class="gcard" id="dwho"><summary>Drawing order</summary><div id="dwholist"></div></details></div></div>');
+        '<div class="g-tools g-side"><p class="joincode tabnum" id="dtime" aria-label="Time left"></p><div class="gcard g-sc" id="dhead"></div>' +
+        '<div class="gcard g-sc"><ul class="g-got" id="dgot" aria-label="Who has got it"></ul><div id="dboard"></div></div>' + FEEDBOX +
+        '<div class="gcard g-sc"><div class="g-row" id="dbtns"></div><div id="dopts"></div>' +
+        '<details id="dwho"><summary>Drawing order</summary><div id="dwholist"></div></details></div></div></div>');
       bindWho(H.root.querySelector("#dwholist"), H);
       cur.board = Board(H.root.querySelector("#board"));
       feed(s, false);
@@ -544,7 +561,8 @@
     // The drawer sound and the start timer can be switched during the game too
     var op = H.root.querySelector("#dopts"), st0 = s.settings || {};
     var oh = '<div class="opt"><span><b>Drawer sound</b></span><button type="button" class="g-chip" data-opt="boing" aria-pressed="' + !!st0.boing + '">' + (st0.boing ? "On" : "Off") + "</button></div>" +
-      '<div class="opt"><span><b>15 second start timer</b></span><button type="button" class="g-chip" data-opt="startTimer" aria-pressed="' + (st0.startTimer !== false) + '">' + (st0.startTimer !== false ? "On" : "Off") + "</button></div>";
+      '<div class="opt"><span><b>15 second start timer</b></span><button type="button" class="g-chip" data-opt="startTimer" aria-pressed="' + (st0.startTimer !== false) + '">' + (st0.startTimer !== false ? "On" : "Off") + "</button></div>" +
+      '<div class="opt"><span><b>Show guesses</b></span><button type="button" class="g-chip" data-opt="feed" aria-pressed="' + !!st0.feed + '">' + (st0.feed ? "On" : "Off") + "</button></div>";
     if (op && op.getAttribute("data-h") !== oh) {
       op.innerHTML = oh; op.setAttribute("data-h", oh);
       op.querySelectorAll("[data-opt]").forEach(function (b) { b.onclick = function () {

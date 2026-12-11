@@ -222,3 +222,22 @@ console.log("Draw the term tests passed");
   assert.equal(h.settings.boing, true, "other settings kept");
   console.log("Start timer and boing tests passed");
 }
+// The guess feed: safe wrong guesses only, one per pupil every 3 s, no repeats, last 6
+{
+  const { feedText, feedAdd, cleanDrawSettings } = await import("./draw.mjs");
+  const F = { w: "firewall", alt: [] };
+  assert.equal(feedText(F, "printer"), "printer");
+  assert.equal(feedText(F, "my firewall thing"), "", "contains the word");
+  assert.equal(feedText(F, "fire"), "", "part of the word");
+  assert.equal(feedText(F, "firewal"), "", "near miss");
+  assert.equal(feedText(F, "<b>hi</b>"), "bhib");
+  assert.equal(feedText({ w: "CPU", alt: [] }, "RAM"), "RAM", "short words still show other guesses");
+  assert.equal(cleanDrawSettings({}).feed, false); assert.equal(cleanDrawSettings({ feed: 1 }).feed, true);
+  let f = feedAdd([], 0, "a", "Ann", "printer", 1000);
+  assert.equal(feedAdd(f, 0, "a", "Ann", "router", 2000), null, "3 s gap");
+  assert.equal(feedAdd(f, 0, "b", "Bob", "Printer", 2000), null, "already shown");
+  f = feedAdd(f, 0, "a", "Ann", "router", 4100); assert.equal(f.length, 2);
+  for (let i = 0; i < 8; i++) f = feedAdd(f, 0, "p" + i, "P", "word" + i, 5000);
+  assert.equal(f.length, 6); assert.equal(feedAdd(f, 1, "a", "Ann", "router", 5000).length, 1, "new round starts fresh");
+  console.log("Guess feed tests passed");
+}

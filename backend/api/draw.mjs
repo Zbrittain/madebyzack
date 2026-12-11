@@ -29,6 +29,7 @@
 // drawer's own computer plays a loud boing for about 3 seconds when their turn starts (the browser does this).
 //   /game/kick, /game/end           host
 import crypto from "node:crypto";
+import { isRude } from "./names.mjs";
 
 export const READY_MS = 5000, REVEAL_MS = 12000, START_MS = 15000, COUNT_MS = 5000, IDLE_REVEAL_MS = 5000;
 const ROUNDS = [5, 8, 10, 15, 20], SECS = [45, 60, 80, 100];
@@ -48,7 +49,7 @@ export function cleanDrawTerms(list, fail) {
 export function cleanDrawSettings(s) {
   s = s || {};
   return { rounds: ROUNDS.includes(Number(s.rounds)) ? Number(s.rounds) : 10, secs: SECS.includes(Number(s.secs)) ? Number(s.secs) : 80,
-           hints: s.hints !== false, board: !!s.board, boing: !!s.boing, startTimer: s.startTimer !== false, theme: "sketch", calm: false, timer: 0, pace: "teacher" };
+           hints: s.hints !== false, board: !!s.board, boing: !!s.boing, startTimer: s.startTimer !== false, feed: !!s.feed, theme: "sketch", calm: false, timer: 0, pace: "teacher" };
 }
 
 // ---- checking guesses ------------------------------------------------------------
@@ -98,6 +99,24 @@ export function mask(word, frac, hints, extra) {
   let h = 0; for (const c of word) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   for (let k = 0; k < want && k < spots.length - 1; k++) show.add(spots[(h + k * 7) % spots.length]);
   return chars.map((c, i) => (/[a-z0-9]/i.test(c) ? (show.has(i) ? c.toUpperCase() : "_") : c)).join("");
+}
+
+// ---- the guess feed (Zack, 2026-12-11; teacher switch, off by default) -----------------------
+// Wrong guesses everyone can see, kept safe: one per pupil every 3 s, a guess already shown is
+// not shown again, the last 6 only, nothing rude, and nothing near the word (near-misses and
+// guesses that contain the word, or part of it, are never shown, so the feed can't give it away).
+export const FEED_GAP = 3000, FEED_MAX = 6;
+export function feedText(term, text) {
+  const t = String(text || "").replace(/[^A-Za-z0-9 '-]/g, "").replace(/\s+/g, " ").trim().slice(0, 24), g = norm(t);
+  if (g.length < 2 || isRude(t)) return "";
+  const forms = [term.w, ...(term.alt || [])].map(norm).filter(Boolean);
+  if (forms.some((a) => g.includes(a) || (g.length >= 3 && a.includes(g)) || dist(g, a) <= slips(a.length) + 2)) return "";
+  return t;
+}
+export function feedAdd(feed, r, pid, nick, text, at) {
+  const now = (feed || []).filter((f) => f.r === r);
+  if (now.some((f) => f.p === pid && at - f.at < FEED_GAP) || now.some((f) => norm(f.g) === norm(text))) return null;
+  return [...now, { r, p: pid, n: nick, g: text, at }].slice(-FEED_MAX);
 }
 
 // ---- points (worked out from the guesses each time) ---------------------------------
@@ -214,7 +233,14 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     if (p.ans && p.ans[r] !== undefined) return { right: true, already: true };
     const term = meta.words[meta.terms[r]];
     const res = checkGuess(term, String(body.text || "").slice(0, 60));
-    if (res !== "right") return { right: false, close: res === "close" };
+    if (res !== "right") {
+      let shown = false;
+      if (res === "no" && meta.settings.feed) {
+        const ft = feedText(term, body.text), feed = ft && feedAdd(meta.feed, r, pid, p.nick, ft, t);
+        if (feed) { await games.updateMeta(code, { feed }, "draw", r); shown = true; }
+      }
+      return { right: false, close: res === "close", shown };
+    }
     const ms = Math.max(0, t - meta.roundStart);
     await games.setAnswer(code, pid, r, ms);
     const place = (await games.players(code)).filter((q) => q.sk !== p.sk && q.sk.slice(2) !== meta.drawers[r] && q.ans && q.ans[r] !== undefined && q.ans[r] <= ms).length;
@@ -270,6 +296,7 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     const settings = { ...meta.settings };
     if ("boing" in body) settings.boing = !!body.boing;
     if ("startTimer" in body) settings.startTimer = !!body.startTimer;
+    if ("feed" in body) settings.feed = !!body.feed;
     await games.updateMeta(code, { settings });
     return { ok: true };
   }
@@ -329,6 +356,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.why = term.why; out.canPass = meta.passed !== r; }
     if (isHost && meta.phase === "draw") { out.word = term.w; out.hasHint = !!term.hint; }
     if (meta.phase === "draw" && meta.hinted === r && term.hint) out.hint = term.hint;
+    if (meta.settings.feed) out.feed = (meta.feed || []).filter((f) => f.r === r).slice(-FEED_MAX).map((f) => ({ nick: f.n, g: f.g }));
     if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); out.idle = meta.idle === r; }
   }
   if (isHost || meta.settings.board || meta.phase === "done") {
