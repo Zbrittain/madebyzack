@@ -390,10 +390,17 @@
     var el = F.H.root.querySelector("#f-full"); if (!el) return;
     if (again && !el.hidden) return;
     el.querySelector("b").textContent = title || "Your bag is full!";
-    el.querySelector("span:last-child").textContent = text || (F.sellPts ? "Bag full: sail to a fish buyer and sell, or get a bigger bag in the shop." : "Bag full: sail back to the beach and sell, or get a bigger bag in the shop.");
+    el.querySelector("span:last-child").textContent = text || (F.sellPts ? "Sail to a fish buyer and sell your fish for gems to make room." : "Sail back to the beach and sell your fish for gems to make room.");
     el.classList.toggle("f-full-low", !!title);
     if (!title) hideCard();
-    el.hidden = false; if (window.MBZFX) MBZFX.bump(el, "fx-pop", 600);
+    el.hidden = false;
+    // Round 2 (Zack: "not clear this links to the bag"): the message hangs from the "Your catch" box, pointing at the bag
+    var cb = F.H.root.querySelector(".f-catch .f-bag"), op = el.offsetParent;
+    if (cb && op) {
+      var r = cb.getBoundingClientRect(), o = op.getBoundingClientRect(), z = parseFloat(getComputedStyle(op).zoom) || 1;
+      el.classList.add("f-full-at"); el.style.left = Math.max(8, (r.left + r.width / 2 - o.left) / z) + "px"; el.style.top = "10px";
+    }
+    if (window.MBZFX) MBZFX.bump(el, "fx-pop", 600);
     clearTimeout(F.fullT); F.fullT = setTimeout(function () { el.hidden = true; }, 4200);
   }
   // A step-by-step tutorial over the sea (Zack, 2026-12-10). Each step goes away once it's done, and after the last one
@@ -485,7 +492,7 @@
       if (r._status !== 200) return;
       F.soldOnce = true;
       F.bag = 0; F.sold = r.total; if (r.wallet != null) F.wallet = r.wallet; F.lostFull = false;
-      toast("<b>Sold for " + fmt(r.sold || was) + "!</b> It is in your Bank now.", 3000);
+      toast("<b>Sold " + fmt(r.sold || was) + " of fish for " + gemsTxt(r.sold || was) + "!</b> Spend gems in the shop.", 3000);
       var sb = F.H.root.querySelector("#f-sellb"), bank = F.H.root.querySelector(".f-bank");
       if (window.MBZFX && sb && bank) MBZFX.fly(sb, bank, '<span class="f-coin mf-fcoin"></span>', { n: 6, ms: 700, stagger: 70 });
       var cv = F.H.root.querySelector("#f-cv") || F.H.root.querySelector("canvas");
@@ -801,12 +808,7 @@
     x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(-20, sea - 14, 116, 2);
     x.fillStyle = "#8a5a2b"; x.fillRect(96, sea - 10, 50, 4); for (var j = 100; j < 146; j += 14) x.fillRect(j, sea - 6, 3, 18);
     palm(x, 6, sea - 13, 62, t, 6); palm(x, 84, sea - 13, 52, t + 1, -8);
-    // The beach shop: a bamboo hut with a straw roof
-    x.fillStyle = "#d9a066"; x.fillRect(22, sea - 40, 44, 27); x.fillStyle = "#b07b42"; for (var bi = 26; bi < 66; bi += 6) x.fillRect(bi, sea - 40, 1.5, 27);
-    x.fillStyle = "#8a5a2b"; x.fillRect(48, sea - 32, 12, 19); x.fillStyle = "#fff6d5"; x.fillRect(28, sea - 34, 13, 10);
-    x.fillStyle = "#e7c35a"; x.beginPath(); x.moveTo(16, sea - 38); x.lineTo(44, sea - 58); x.lineTo(72, sea - 38); x.closePath(); x.fill();
-    x.strokeStyle = "#c9a227"; x.lineWidth = 1.5; for (var fi = 18; fi < 72; fi += 4) { x.beginPath(); x.moveTo(fi, sea - 39); x.lineTo(fi + 1, sea - 35); x.stroke(); }
-    sign(x, 44, sea - 60, "SHOP");
+    // (No shop hut or SHOP sign any more, Zack 2026-12-11 round 2: it sat right next to FISH BUYER. The shop is the Shop button.)
     // The fish buyer under a striped umbrella, with a cool box
     x.strokeStyle = "#ddd"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(122, sea - 12); x.lineTo(122, sea - 62); x.stroke();
     for (var ui = 0; ui < 6; ui++) { x.fillStyle = ui % 2 ? "#fff" : "#ff6b6b"; x.beginPath(); x.moveTo(122, sea - 66); x.arc(122, sea - 54, 22, Math.PI + ui * Math.PI / 6, Math.PI + (ui + 1) * Math.PI / 6); x.closePath(); x.fill(); }
@@ -890,14 +892,21 @@
   }
 
   // ---- energy, bag and score above the game --------------------------------------------------
+  // Gems (round 2, Zack: "the bank could be gems, and you sell your fish for gems"): the server still counts in KB;
+  // pupils see 1 gem for every 4 KB sold (the smallest shrimp is 4 KB). The score is still data sold.
+  var GEM_KB = 4;
+  function gemsNum(n) { return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : n.toLocaleString("en-GB"); }
+  function gemsTxt(kb) { var n = Math.floor((kb || 0) / GEM_KB); return gemsNum(n) + (n === 1 ? " gem" : " gems"); }
   function hud() {
     if (!F) return;
     var el = F.H.root.querySelector("#f-hud"); if (!el) return;
     // Three clear chunks, each with a label saying what it is for (Zack, 2026-12-10: pupils mixed up the bag and the bank)
     if (!el.querySelector(".c-energy")) el.innerHTML =
       '<span class="f-tile f-tenergy"><span class="f-tl">Energy <i>to cast</i></span><span class="c-energy"><span class="c-en tabnum">' + ICO.bolt + '<b></b></span><span class="c-bar" aria-hidden="true"><i></i></span></span></span>' +
-      '<span class="f-tile f-bag"><span class="f-tl">Bag <i>fish to sell</i></span><span class="f-tv">' + ICO.bag + '<b class="tabnum"></b><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span></span></span>' +
-      '<span class="f-tile f-bank"><span class="f-tl">Bank <i>to spend in the shop</i></span><span class="f-tv"><span class="f-coin" aria-hidden="true"></span><b class="tabnum"></b></span></span>';
+      // Round 2 (Zack): the bag and the bank are ONE "Your catch" box: fish fill the bag, selling turns them into gems
+      '<span class="f-tile f-catch" title="Your catch: fish fill your bag. Sell them at a fish buyer for gems, then spend gems in the shop.">' +
+        '<span class="f-bag" data-st="">' + ICO.bag + '<b class="tabnum"></b><span class="c-bar f-bagbar" aria-hidden="true"><i></i></span></span>' +
+        '<span class="f-csep" aria-hidden="true"></span><span class="f-bank"><span class="f-coin" aria-hidden="true"></span><b class="tabnum"></b></span></span>';
     var e = F.energy, full = Math.max(F.fullAt || 0, e); F.fullAt = full;
     el.querySelector(".c-en b").textContent = e;
     el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < 8 ? " c-low" : "");
@@ -906,7 +915,7 @@
     el.querySelector(".f-bagbar i").style.width = Math.min(100, 100 * F.bag / F.gear.bag) + "%";
     bagState();
     // Pupils see their bank (what they can spend), not their running total (Zack, 2026-12-09)
-    var bk = el.querySelector(".f-bank b"), bv = fmt(F.wallet);
+    var bk = el.querySelector(".f-bank b"), bv = gemsTxt(F.wallet);
     if (bk.textContent !== bv) { bk.textContent = bv; if (F.bankShown != null && window.MBZFX) MBZFX.bump(el.querySelector(".f-bank"), "fx-pop", 500); F.bankShown = bv; }
     var w = F.H.root.querySelector("#f-empty"); if (w) w.hidden = e > 0;
     var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + " of " + ((F.dex && F.dex.fish.length) || 16);
@@ -942,7 +951,7 @@
     var el = F.H.root.querySelector("#f-panel"), esc = F.H.esc, dex = F.dex || { fish: [], unlocks: [], tiers: [] };
     var keep = el.getAttribute("data-show") === which ? el.scrollTop : 0;
     el.setAttribute("data-show", which);
-    var head = function (t) { return '<div class="spread f-phead"><p class="g-lbl">' + t + '</p><button type="button" class="gbtn g-ghost g-small" data-close>Close</button></div>'; };
+    var head = function (t) { return '<div class="spread f-phead"><p class="g-lbl">' + t + '</p><button type="button" class="gbtn g-small f-pclose" data-close>Close <kbd>Esc</kbd></button></div>'; };
     if (which === "book") el.innerHTML = head("Fish book: every kind you've caught, and your biggest") + '<div class="f-book">' + dex.fish.map(function (f) {
       var got = F.book[f[0]] != null, fresh = got && F.bookSeen[f[0]] == null;
       if (got) F.bookSeen[f[0]] = 1;
@@ -956,7 +965,7 @@
       var here = atHarbour(), host = !!F.H.hostTop;
       var groups = [["zone", "Places to fish"], ["bag", "Bags: carry more"], ["rod", "Rods: rarer fish bite"], ["boat", "Boats: sail faster"]];
       el.innerHTML = head("Beach shop") +
-        '<div class="f-shophead"><span class="f-coin" aria-hidden="true"></span><span>Bank: <b class="tabnum">' + fmt(F.wallet) + "</b></span>" +
+        '<div class="f-shophead"><span class="f-coin" aria-hidden="true"></span><span>You have <b class="tabnum">' + gemsTxt(F.wallet) + "</b></span>" +
         (here ? "" : '<span class="pill g-small">Sail back to the beach to buy</span>') + "</div>" +
         '<div class="f-groups">' + groups.map(function (g) {
           var items = dex.unlocks.map(function (u, i) { return { u: u, i: i }; }).filter(function (o) { return o.u.kind === g[0] && o.u.need > 0; });
@@ -964,13 +973,14 @@
             var u = o.u, up = better(u), tgt = tutTarget(), locked = tgt >= 0 && o.i !== tgt, can = up && here && F.wallet >= u.need && !locked;
             var foot = !up ? '<span class="f-own">&#10003; ' + (F.owned.indexOf(o.i) >= 0 ? "Bought" : "You have this") + "</span>" :
               locked ? '<span class="gm g-small" title="Buy the ' + esc(dex.unlocks[tgt].name) + ' first">Locked</span>' :
-              '<button type="button" class="gbtn g-small" data-buy="' + o.i + '"' + (can ? "" : " disabled") + ">" + (F.wallet >= u.need ? "Buy" : fmt(u.need - F.wallet) + " more") + "</button>";
-            return '<div class="f-item' + (up ? "" : " f-owned") + (o.i === tutTarget() ? " f-target" : "") + (locked && up ? " f-locked" : "") + '">' + shopPic(u) + "<b>" + esc(u.name) + '</b><span class="f-price tabnum">' + fmt(u.need) + "</span>" + foot + "</div>";
+              '<button type="button" class="gbtn g-small" data-buy="' + o.i + '"' + (can ? "" : " disabled") + ">" + (F.wallet >= u.need ? "Buy" : gemsNum(Math.ceil((u.need - F.wallet) / GEM_KB)) + " more") + "</button>";
+            return '<div class="f-item' + (up ? "" : " f-owned") + (o.i === tutTarget() ? " f-target" : "") + (locked && up ? " f-locked" : "") + '">' + shopPic(u) + "<b>" + esc(u.name) + '</b><span class="f-price tabnum">' + gemsNum(Math.ceil(u.need / GEM_KB)) + "</span>" + foot + "</div>";
           }).join("") + "</div></div>";
         }).join("") + "</div>" +
         (host ? '<div class="f-teach"><span><b>Teacher test</b><br><span class="gm g-small">Give your own boat everything, to try every part of the sea. Pupils are not affected.</span></span>' +
           '<button type="button" class="gbtn g-small' + (F.all ? "" : " g-ghost") + '" id="f-testall" aria-pressed="' + F.all + '">' + (F.all ? "On" : "Off") + "</button></div>" : "");
       el.querySelectorAll("[data-buy]").forEach(function (b) { b.onclick = function () { buy(Number(b.getAttribute("data-buy")), b); }; });
+      el.querySelectorAll("[data-buy]:not([disabled])").forEach(function (b, i) { if (i < 9) b.insertAdjacentHTML("beforeend", " <kbd>" + (i + 1) + "</kbd>"); });
       var ta = el.querySelector("#f-testall");
       if (ta) ta.onclick = function () { ta.disabled = true; F.H.call("/game/testall", { code: F.H.poll.code, on: !F.all }).then(function (r) { if (!F) return; if (r.ok) F.all = r.on; F.H.refresh(); setTimeout(function () { if (F) panel("shop"); }, 600); }); };
     }
@@ -1000,6 +1010,8 @@
     else if (k === "+" || k === "=") zoomBy(1.15);
     else if (k === "-" || k === "_") zoomBy(1 / 1.15);
     else if (k === "Escape") { var pn = F.H.root.querySelector("#f-panel"); if (pn) pn.hidden = true; }
+    // In the shop, 1 to 9 buy the item with that number on its Buy button
+    else if (/^[1-9]$/.test(k) && shopOpen()) { var bb = F.H.root.querySelectorAll("#f-panel [data-buy]:not([disabled])")[+k - 1]; if (bb) { ev.preventDefault(); bb.click(); } }
   }, true);
   document.addEventListener("keyup", function (ev) {
     var k = ev.key;
@@ -1037,11 +1049,11 @@
         '<div class="f-next" id="f-next" role="status"></div>' +
         '<div class="f-goback" id="f-goback" hidden aria-hidden="true">' + ICO.bigleft + '<span>Sell</span></div>' +
         '<div class="f-full" id="f-full" role="alert" hidden><span class="f-fullico">' + ICO.bag + '</span><b>Your bag is full!</b>' +
-        '<span>Sail back to the beach to sell your fish. Then spend your coins in the shop.</span></div>' +
+        '<span>Sail to a fish buyer and sell your fish for gems to make room.</span></div>' +
         '<div class="f-sum" id="f-sum" aria-hidden="true" hidden></div>' +
         '<button type="button" class="f-shark" id="f-shark" hidden></button>' +
-        '<div class="f-harbour" id="f-harbour" hidden><button type="button" class="f-hold" id="f-sellb">' + ICO.bag + '<b>Hold to sell</b></button>' +
-        '<button type="button" class="f-hold f-hold2" id="f-shopb">' + ICO.lock + "<b>Hold to open shop</b></button></div>" +
+        '<div class="f-harbour" id="f-harbour" hidden><button type="button" class="f-hold" id="f-sellb">' + ICO.bag + '<b>Hold to sell</b><kbd>Space</kbd></button>' +
+        '<button type="button" class="f-hold f-hold2" id="f-shopb">' + ICO.lock + "<b>Hold to open shop</b><kbd>B</kbd></button></div>" +
         '<div class="gcard f-panel" id="f-panel" hidden></div></div>' +
         '<div class="f-card" id="f-card" role="status" hidden></div>' +
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="f-l" aria-label="Sail left">' + ICO.left + "</button>" +
