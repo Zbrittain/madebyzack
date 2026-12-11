@@ -3169,6 +3169,19 @@ function mbzStepWire(box, draw) {
     document.documentElement.classList.add("is-teacher");
     if (u.admin || u.owner) document.documentElement.classList.add("is-owner");   // admins only: private timetable (/my-day/)
     // Teachers keep Play and also get a gold Host button at the far right (built in build.py NAV, CSS .t-nav). Zack, 2026-12-09.
+  } else if (window.MBZ_OPEN) {
+    // Open preview (content/auth.json "teach_open_preview", Zack 2026-12-11): anyone who isn't a signed-in teacher
+    // sees every teacher and admin page, with sample data where real data would load. Nothing they do there saves.
+    window.mbzPreview = true;
+    document.documentElement.classList.add("is-teacher", "is-owner", "is-preview");
+    var note = function () {
+      if (!/^\/(teach|reports|coins|my-day)\//.test(location.pathname)) return;
+      var m = document.getElementById("main"); if (!m || document.querySelector(".pv-note")) return;
+      var p = document.createElement("p"); p.className = "pv-note"; p.setAttribute("role", "note");
+      p.innerHTML = "<b>Preview.</b> Teacher pages are open to everyone for testing. You see sample data, and nothing you change here is saved.";
+      m.insertBefore(p, m.firstChild);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", note); else note();
   } } catch (e) {}
 })();
 

@@ -27,6 +27,7 @@
 //   POST /game/end    {code}                  host only     -> straight to results
 //   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") Fort Fight (mode "fort") and Paint Rush (mode "paint") have their own routes: see paint.mjs, fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
 import crypto from "node:crypto";
+import { readFileSync } from "node:fs";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
 import { tycoonRoute, cleanTycoonSettings } from "./tycoon.mjs";
 import { bountyRoute, cleanBountySettings } from "./bounty.mjs";
@@ -52,7 +53,10 @@ export const isGuest = (uid) => String(uid || "").startsWith("guest:");
 // Games pupils must sign in for. Empty for now (Zack, 2026-12-03); add a mode, e.g. "climb", to force sign-in again.
 export const NEEDS_LOGIN = [];
 // Only signed-in teachers can host (Zack, 2026-12-07, replaces the host PIN). Pupils still join as guests.
-export const ANYONE_HOSTS = false;
+// Open preview (content/auth.json "teach_open_preview", Zack 2026-12-11): while it is on, guests can host too, so the
+// teacher pages can be tested without signing in. deploy-api.yml copies the switch into open.json next to this file.
+const OPEN = (() => { try { return !!JSON.parse(readFileSync(new URL("./open.json", import.meta.url), "utf8")).teach_open_preview; } catch { return false; } })();
+export const ANYONE_HOSTS = OPEN;
 const MAX_Q = 40, MAX_PLAYERS = 60;
 // Removed this many times (typed names only): can't come back at all
 const MAX_KICKS = 2;

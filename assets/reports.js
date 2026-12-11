@@ -11,7 +11,8 @@
   var me = document.currentScript, API = String((me && me.getAttribute("data-api")) || "").replace(/\/+$/, "");
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   var u = load("mbz-user");
-  if (!API || !u || u.role !== "teacher" || !load("mbz-session")) return;
+  var real = !!(API && u && u.role === "teacher" && load("mbz-session"));
+  if (!real && !window.mbzPreview) return;
   var I = {
     flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     bug: '<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M7.5 9L5 6.5M16.5 9L19 6.5M9 7a3 3 0 0 1 6 0"/>',
@@ -27,6 +28,23 @@
     return fetch(API + path, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + load("mbz-session") }, body: JSON.stringify(body || {}) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
   }
+  // Open preview (not a signed-in teacher): sample answers, nothing is sent or saved
+  if (!real) call = function (path) {
+    var now = Date.now(), d = 86400000, j = { _status: 200 };
+    if (path === "/reports/list") j.reports = [
+      { id: "s1", kind: "bug", text: "Sample: the Next button jumps when the slide changes.", page: "/teach/", title: "Teach", section: "Lessons", at: now - d, view: "1366x768" },
+      { id: "s2", kind: "idea", text: "Sample: add a timer to Fast Four.", page: "/teach/fast-four/", title: "Fast Four", at: now - 2 * d },
+      { id: "s3", kind: "bug", text: "Sample: a typo on the CPU page.", page: "/gcse/1.1.1/", title: "The CPU", quote: "proccessor", at: now - 5 * d, done: 1 }];
+    else if (path === "/coins/summary") { j.summary = { students: 120, active30: 64, unspent: 18400, before: 5000,
+      earned: { daily: 9000, page: 7200, streak: 2100, "prize:bughunt": 4300, "prize:climb": 2600, code: 1500, gift: 500 },
+      spentOn: { hat: 3200, pet: 2900, top: 1400, glasses: 800 },
+      recent: [[now - d, "daily", 300], [now - d, "prize:bughunt", 900], [now - 3 * d, "page", 600], [now - 4 * d, "prize:climb", 400]] };
+      j.catalog = { prizeTop: 100, prizeLow: 10, prizeDay: 300, page: 10, daily: 5, streak3: 15, codeStar: 5, codeDay: 50 }; }
+    else if (path === "/reports/sheetlink") j.link = "https://example.com/sample-sheet.csv";
+    else if (path === "/reports/shot") j._status = 404;
+    j.preview = true;
+    return Promise.resolve(j);
+  };
   window.mbzReports = call;
   if (location.pathname.indexOf("/reports/") === 0) return;   // the list page has no Report button
 
@@ -217,7 +235,7 @@
         .then(function (j) {
           if (j._status === 200) {
             wrap.querySelector(".rp-box").innerHTML =
-              '<div class="rp-done">' + ico("tick") + "<h2>Report saved</h2><p>You can see it, and tick it off, on the reports list.</p>" +
+              '<div class="rp-done">' + ico("tick") + (j.preview ? "<h2>Preview only</h2><p>This is a test, so the report was not saved.</p>" : "<h2>Report saved</h2><p>You can see it, and tick it off, on the reports list.</p>") +
               '<div class="rp-row"><a class="rp-all" href="/reports/">' + ico("list") + '<span>See all reports</span></a><button type="button" class="stepbtn rp-ok">Close</button></div></div>';
             fit(); var ok = wrap.querySelector(".rp-ok"); ok.addEventListener("click", close); ok.focus();
           } else {

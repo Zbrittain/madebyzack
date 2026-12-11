@@ -19,7 +19,9 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function save(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function owner() { var u = load("mbz-user"); return !!(u && u.role === "teacher"); }   // every teacher (was admins only)
+  function realOwner() { var u = load("mbz-user"); return !!(u && u.role === "teacher"); }   // every teacher (was admins only)
+  // Open preview (content/auth.json teach_open_preview): anyone sees the page with a sample timetable, never a real one
+  function owner() { return realOwner() || !!window.mbzPreview; }
   function mins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : 0; }
   function nowMins() { var d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
 
@@ -920,7 +922,7 @@
   }
   function pending() {
     var p = load("mbz-tt-pending"), sp = load("mbz-sow-pending");
-    if ((!p && !sp) || !owner() || !window.MBZA) return false;
+    if ((!p && !sp) || !realOwner() || !window.MBZA) return false;
     var body = {};
     if (p) body.rows = p;
     if (sp) body.sow = sp;
@@ -931,12 +933,23 @@
   }
   view = load(VIEW) === "week" ? "week" : "today";
   var cached = load(KEY);
+  if (!realOwner() && window.mbzPreview) {   // preview: a made-up week, kept on the page only
+    var demo = [];
+    [["1", "08:50", "09:50"], ["2", "09:50", "10:50"], ["Break", "10:50", "11:10"], ["3", "11:10", "12:10"], ["Lunch", "12:10", "12:50"], ["4", "12:50", "13:50"], ["5", "13:50", "14:50"]].forEach(function (p, i) {
+      for (var d = 0; d < 5; d++) {
+        if (/Break|Lunch/.test(p[0])) { demo.push({ d: d, p: p[0], s: p[1], e: p[2], g: "", r: "" }); continue; }
+        if ((i + d) % 3 === 2) continue;   // some free periods
+        demo.push({ d: d, p: p[0], s: p[1], e: p[2], g: ["10/Cs1", "11/Cs2", "9/Cp3", "8/Cp1"][(i + d) % 4], r: "IT" + (1 + (d % 2)) });
+      }
+    });
+    cached = { rows: demo };
+  }
   if (cached && Array.isArray(cached.rows)) take(cached);
   draw();
   window.addEventListener("resize", fit);
   setInterval(function () { if (!editing && !ed && !meeting && !cover && !lessons && !slot && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
   function sync() {
-    if (!owner() || !window.MBZA) { if (rows === null) { rows = []; draw(); } return; }
+    if (!realOwner() || !window.MBZA) { if (rows === null) { rows = []; draw(); } return; }
     window.MBZA.call("GET", "/timetable").then(function (j) {
       if (j && j._status === 200) { var t = j.timetable; take(t); save(KEY, t); draw(); }
       else { if (rows === null) rows = []; draw(); }
