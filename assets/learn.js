@@ -71,11 +71,26 @@
     var li = steps[at];
     return "Code lesson " + cfg.id + ", step " + Math.min(at + 1, steps.length) + " of " + steps.length + (li ? ": " + li.textContent.trim().replace(/\s+/g, " ").slice(0, 200) : " (all done)");
   });
+  // One step on screen at a time (Zack, 2026-12-11): circles along the top; tap a ticked one to look back at it.
+  les.classList.add("one");
+  var view = -1, dots = document.createElement("div");
+  dots.className = "lx-dots"; dots.setAttribute("role", "group"); dots.setAttribute("aria-label", "Steps");
+  dots.innerHTML = '<span class="lx-dh"></span>' + steps.map(function (li, i) { return '<button type="button" class="lx-dot" data-i="' + i + '" aria-label="Step ' + (i + 1) + '"><span>' + (i + 1) + "</span></button>"; }).join("");
+  les.querySelector(".lx-steps").insertAdjacentElement("beforebegin", dots);
+  var tickIc = (window.MBZ_CODE_ICONS || {}).checkcircle || "✓";
+  dots.querySelectorAll(".lx-dot").forEach(function (b) { b.onclick = function () { var i = +b.getAttribute("data-i"); if (i < at) { view = view === i ? -1 : i; show(); } }; });
   function show() {
+    var v = view >= 0 && view < at ? view : at;
     steps.forEach(function (li, i) {
-      li.classList.toggle("done", i < at); li.classList.toggle("now", i === at);
+      li.classList.toggle("done", i < at); li.classList.toggle("now", i === at); li.classList.toggle("show", i === v);
       li.setAttribute("aria-current", i === at ? "step" : "false");
     });
+    dots.querySelectorAll(".lx-dot").forEach(function (b, i) {
+      b.classList.toggle("done", i < at); b.classList.toggle("now", i === at); b.classList.toggle("view", i === v && i < at);
+      b.innerHTML = i < at ? tickIc : "<span>" + (i + 1) + "</span>";
+      b.setAttribute("aria-current", i === at ? "step" : "false");
+    });
+    dots.querySelector(".lx-dh").textContent = at >= steps.length ? "All steps done" : (v < at ? "Looking back at step " + (v + 1) : "Step " + (at + 1) + " of " + steps.length);
     les.querySelector(".lx-done").hidden = at < steps.length;
   }
   function say(msg) {
@@ -84,15 +99,14 @@
   }
   function pass(i) {
     if (i !== at) return;
-    at++; store.set(KEY, String(at)); startRun = state.runs;
+    at++; view = -1; store.set(KEY, String(at)); startRun = state.runs;
     show();
     if (at >= steps.length) {
       var d = doneMap(); d[cfg.id] = 1; store.set("mbz-learn-done", JSON.stringify(d));
       say("Lesson done. Well done!");
       les.querySelector(".lx-done").scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else {
-      say("Step " + at + " done!");
-      steps[at].scrollIntoView({ block: "nearest", behavior: "smooth" });
+      say("Step " + at + " done! On to step " + (at + 1) + ".");
     }
   }
   function test(re, text, ci) {
@@ -138,7 +152,7 @@
       var ta = ce.querySelector("textarea"); if (ta) ta.focus();
     };
   });
-  les.querySelector("[data-again]").onclick = function () { at = 0; store.set(KEY, "0"); startRun = state.runs; show(); steps[0].scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+  les.querySelector("[data-again]").onclick = function () { at = 0; view = -1; store.set(KEY, "0"); startRun = state.runs; show(); dots.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
 
   // Read to me: the lesson's name, the intro and the step you are on
   var rb = les.querySelector("[data-read]");

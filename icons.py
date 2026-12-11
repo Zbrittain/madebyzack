@@ -89,6 +89,8 @@ ICONS = {
     "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>',
     "list": '<path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" ' + DOT + '/>',
     "fork": '<path d="M12 3v6M12 9l-6 6M12 9l6 6M6 15v6M18 15v6"/>',
+    "undo": '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    "redo": '<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
     "cycle": '<path d="M20.5 13a8.5 8.5 0 0 1-15 4.5M3.5 11a8.5 8.5 0 0 1 15-4.5"/><path d="M19 3v4h-4M5 21v-4h4"/>',
     "plusminus": '<path d="M5 7h6M8 4v6M14 17h6M6 19L18 5"/>',
     "dice": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" ' + DOT + '/>',

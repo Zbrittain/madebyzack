@@ -391,3 +391,24 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 @media (prefers-reduced-motion:reduce){.cs *{animation:none!important}}
 [data-motion="reduce"] .cs *{animation:none!important}
 .cx-ring .cx-arc[stroke-dasharray^="0 "]{opacity:0}
+
+/* Undo, Redo, Start again in the editor's top bar (2026-12-11) */
+.ce-hist{display:inline-flex;gap:6px;margin-left:auto}
+.ce-saved+.ce-hist{margin-left:0}
+.ce-hb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:40px}
+.ce-hb:hover:not(:disabled){border-color:var(--accent)}.ce-hb:disabled{opacity:.45;cursor:default}.ce-hb .ico{width:1.05rem;height:1.05rem}
+.ce-hb.ce-sure{background:#fdecec;border-color:#d9534f;color:#a12b27}
+@media (max-width:700px){.ce-hb span{display:none}}
+
+/* Lessons: one step on screen at a time, with step circles along the top (2026-12-11) */
+.lx-dots{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px}
+.lx-dots .lx-dh{font-weight:700;margin-right:6px}
+.lx-dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font:inherit;font-weight:700;color:var(--muted);display:grid;place-items:center;cursor:default;padding:0}
+.lx-dot .ico{width:18px;height:18px}
+.lx-dot.done{background:#1a7a57;border-color:#1a7a57;color:#fff;cursor:pointer}
+.lx-dot.now{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+.lx-dot.view{outline:3px solid var(--accent);outline-offset:2px}
+.lx-les.one .lx-step{display:none}
+.lx-les.one .lx-step.show{display:flex}
+.lx-les.one .lx-step.show.done .lx-btns{display:flex}
+.lx-back{margin:4px 0 0}
