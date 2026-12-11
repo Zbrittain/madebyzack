@@ -384,3 +384,8 @@ Planned order: quick fixes thread, then Cloud Climb thread, then results-by-topi
 - DONE 2026-12-04 (PR after #134): embedded house red wrong picks (data-no on .hs), Report button bottom left, Surprise me confirm, compact "On this page" (auto .tight), results by topic (game.js resultsCard), host picker kinds+filters (KINDS/GAMES in game.js pickScreen), Revise renamed Exam builder (URL still /revise/). Still to do: coins "float up" on /character/ (clarify with Zack).
 - DONE 2026-12-06 (see Cloud Climb section): Cloud Climb: down key scrolls page; full screen button; levels get harder going up (not random); moving platforms only where needed (double jump makes many pointless); clouds hard to see near the top; more consistent platform styles; checkpoints every 100 m; crumbling platforms good, Zack brainstorming more ideas before changes.
 
+
+## Sign-up and classes (2026-12-11, first live slice)
+- /join/: teacher or student tiles (host game picker look). Teachers sign in with Google at /account/?teacher&join; if not on TEACHER_EMAILS they become role "pending", email + details (name, school, town, what they teach) kept; Zack approves or declines at /settings/ (Teacher sign-ups). Students 13+ sign in with Google and type a class code; 12 and under: "coming soon" (needs parent yes or school route).
+- /classes/ (teacher menu "Classes"): make classes, 6 letter code, Show on board, Copy link (/join/?code=), pupil tiles, pupil page (coins, badges, pages, exams, games, Code Bot stars, "Coming later" boxes), remove pupil, rename, delete. API backend/api/classes.mjs, items in games table pk "cls".
+- Not built yet: Microsoft sign-in, email + password sign-up, parent route for under-13s, UK school list search, homework/lesson progress.

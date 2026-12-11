@@ -23,10 +23,15 @@
 // {teacher: true} and asks Google for the email address too. The email is
 // checked against TEACHER_EMAILS (a list Zack controls in GitHub) and then
 // thrown away: it is never stored or logged. Students never share an email.
+// Teacher sign-up (2026-12-11, /join/): a teacher NOT on the list signs in with {teacher, signup}. They become
+// role "pending" and their email is kept (temail) with the details they type (tinfo: name, school, town, ks),
+// so Zack can check them at /settings/ (GET/POST /admin/signups). Approved = role teacher + approved flag.
+// Classes: classes.mjs (/classes, /classes/new|join|leave|remove|rename|delete).
 //
 // The record is built to grow: later fields such as xp, items (pets, clothes,
 // accessories) and avatar sit on the same record. They hold no personal data.
 import crypto from "node:crypto";
+import { classRoute, ClassProblem, forgetUser } from "./classes.mjs";
 import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
 import * as R from "./rewards.mjs";
 import { reportRoute, ReportProblem, reportsCsv, sheetKey, keyOk, shotBytes } from "./reports.mjs";
@@ -240,9 +245,19 @@ export function cleanLesson(l) {
   return { id: txt(l.id, 40), t: txt(l.t, 120) || "My lesson", top: txt(l.top, 10), s, at: +l.at || 0 };
 }
 
+const KS = ["Primary", "KS3", "KS4", "KS5"];
+export function cleanTinfo(b) {
+  const t = (v, n) => txt(v, n).replace(/\s+/g, " ").trim();
+  const name = t(b && b.name, 60), school = t(b && b.school, 100);
+  if (!name || !school) throw new Problem(400, "bad_request");
+  const ks = Array.isArray(b.ks) ? KS.filter((k) => b.ks.includes(k)) : [];
+  return { name, school, town: t(b.town, 40), ks };
+}
+
 export function makeHandler(deps) {
   // Four kinds of user: student, teacher, admin (a teacher with the admin flag), parent (for later, no features yet).
-  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...(isAdmin(item) ? { admin: true, owner: true } : {}), ...R.profile(item) });
+  const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...(isAdmin(item) ? { admin: true, owner: true } : {}),
+    ...(item.tinfo ? { tinfo: item.tinfo } : {}), ...R.profile(item) });
   return async function handler(event) {
     try {
       const method = event.requestContext?.http?.method || "GET";
@@ -257,13 +272,24 @@ export function makeHandler(deps) {
 
       if (method === "POST" && path === "/login") {
         const { sub, email } = await verifyIdToken(body.provider, body.id_token, body.nonce, deps.fetchJson);
-        if (body.teacher && !isTeacherEmail(email) && !isAdminEmail(email)) throw new Problem(403, "not_teacher");
         const uid = anonId(keys, body.provider, sub);
         const expires = now() + KEEP_DAYS * DAY;
         let item = await deps.db.get(uid);
+        const listed = isTeacherEmail(email) || isAdminEmail(email);
+        const approved = !!(item && item.approved && item.role === "teacher");
+        let pending = false;
+        if (body.teacher && !listed && !approved) {
+          if (!body.signup && !(item && item.role === "pending")) throw new Problem(403, "not_teacher");
+          if (!email) throw new Problem(403, "no_email");
+          pending = true;
+        }
         const isNew = !item;
         item = isNew ? { uid, nick: newNick(), expires } : { ...item, expires };
-        if (body.teacher) {
+        if (pending) {
+          item.role = "pending"; item.temail = email; item.signup = item.signup || Date.now();
+        } else if (body.teacher && approved && !listed) {
+          item.temail = email;   // a checked sign-up teacher: keep their email up to date
+        } else if (body.teacher) {
           item.role = "teacher";
           delete item.owner;
           if (isAdminEmail(email)) item.admin = true; else delete item.admin;
@@ -298,6 +324,8 @@ export function makeHandler(deps) {
         return reply(200, { user: publicUser(item) });
       }
       if (path === "/me" && method === "DELETE") {
+        const me = await deps.db.get(readSession(keys, auth));
+        if (me) await forgetUser(me, deps.db, deps.classes);
         await deps.db.remove(readSession(keys, auth));
         return reply(200, { deleted: true });
       }
@@ -326,6 +354,33 @@ export function makeHandler(deps) {
         const badges = R.checkBadges(item);
         await deps.db.put(item);
         return reply(200, { user: publicUser(item), gained, badges, opened });
+      }
+      if (path === "/teacher/details" && method === "POST") {   // sign-up details (/join/): name, school, town, what they teach
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (item.role !== "teacher" && item.role !== "pending") throw new Problem(403, "not_teacher");
+        item.tinfo = cleanTinfo(body);
+        await deps.db.put(item);
+        return reply(200, { user: publicUser(item) });
+      }
+      if (path === "/admin/signups" && (method === "GET" || method === "POST")) {   // Zack checks new teachers (/settings/)
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (!isAdmin(item)) throw new Problem(403, "not_admin");
+        if (method === "POST") {
+          const t = await deps.db.get(String(body.uid || ""));
+          if (!t || (t.role !== "pending" && !t.approved)) throw new Problem(404, "not_found");
+          if (body.ok) { t.role = "teacher"; t.approved = Date.now(); await deps.db.put(t); }
+          else { await forgetUser(t, deps.db, deps.classes); await deps.db.remove(t.uid); }
+        }
+        const list = deps.db.signups ? await deps.db.signups() : [];
+        return reply(200, { signups: list.map((t) => ({ uid: t.uid, email: t.temail || "", ...(t.tinfo || {}), at: t.signup || 0, approved: t.approved || 0 }))
+          .sort((a, b) => (!!a.approved - !!b.approved) || b.at - a.at) });
+      }
+      if (path === "/classes" || path.startsWith("/classes/")) {
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        return reply(200, await classRoute({ method, path, body, item, users: deps.db, classes: deps.classes }));
       }
       if (path === "/coins/summary" && method === "POST") {   // the Brittcoin log over every student (docs/brittcoins.md)
         const item = await deps.db.get(readSession(keys, auth));
@@ -427,7 +482,7 @@ export function makeHandler(deps) {
       }
       throw new Problem(404, "not_found");
     } catch (err) {
-      if (err instanceof Problem || err instanceof ReportProblem || err instanceof GameProblem || err instanceof R.RewardProblem) return reply(err.status, { error: err.code });
+      if (err instanceof Problem || err instanceof ClassProblem || err instanceof ReportProblem || err instanceof GameProblem || err instanceof R.RewardProblem) return reply(err.status, { error: err.code });
       console.error("error", err && err.name, err && err.message);   // never log tokens or bodies
       return reply(500, { error: "server" });
     }
@@ -465,6 +520,14 @@ export async function handler(event) {
           } while (start);
           return out;
         },
+        signups: async () => {   // teachers who signed up at /join/ (pending, or approved by Zack)
+          const out = []; let start;
+          do {
+            const r = await doc.send(new ScanCommand({ TableName, FilterExpression: "attribute_exists(temail)", ExclusiveStartKey: start }));
+            out.push(...r.Items); start = r.LastEvaluatedKey;
+          } while (start);
+          return out;
+        },
         findByNick: async (nick) => {   // small table, so a filtered scan is fine
           const out = []; let start;
           do {
@@ -475,10 +538,21 @@ export async function handler(event) {
         },
       },
       games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
+      classes: dynamoClasses(doc, { GetCommand, PutCommand, DeleteCommand }),
       reports: dynamoReports(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });
   }
   return realHandler(event);
+}
+
+// Classes live in the games table under pk "cls", sk = class code (no "expires": kept until the teacher deletes them).
+function dynamoClasses(doc, C) {
+  const TableName = process.env.GAMES_TABLE;
+  return {
+    get: async (code) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "cls", sk: code }, ConsistentRead: true }))).Item,
+    put: async (item) => doc.send(new C.PutCommand({ TableName, Item: { ...item, pk: "cls" } })),
+    remove: async (code) => doc.send(new C.DeleteCommand({ TableName, Key: { pk: "cls", sk: code } })),
+  };
 }
 
 // Teacher reports live in the games table under pk "reports" (no "expires", so they stay until deleted).
