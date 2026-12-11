@@ -57,8 +57,32 @@ def repo_files():
     return out
 
 
+MAX_PART = 200_000  # bytes per bundle file; Gemini cuts off uploads at roughly 330 KB
+
+
+def file_blocks(rel):
+    """Text blocks for one file. A file too big for one bundle is cut into pieces at line breaks."""
+    with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as fh:
+        body = fh.read().rstrip()
+    whole = f"===== FILE: {rel} =====\n{body}\n===== END FILE =====\n"
+    if len(whole.encode()) <= MAX_PART - 2000:
+        return [whole]
+    chunks, cur, size = [], [], 0
+    for line in body.split("\n"):
+        n = len(line.encode()) + 1
+        if cur and size + n > MAX_PART - 4000:
+            chunks.append("\n".join(cur)); cur, size = [], 0
+        cur.append(line); size += n
+    chunks.append("\n".join(cur))
+    t = len(chunks)
+    return [f"===== FILE PIECE {i} of {t}: {rel} =====\n{c}\n===== END FILE PIECE {i} of {t} =====\n" for i, c in enumerate(chunks, 1)]
+
+
 def bundle(outdir):
     os.makedirs(outdir, exist_ok=True)
+    for f in os.listdir(outdir):  # remove old bundles so stale ones never get uploaded
+        if re.match(r"^\d\d-.*\.txt$", f):
+            os.remove(os.path.join(outdir, f))
     groups = {name: [] for name, _ in BUNDLES}
     for rel in repo_files():
         for name, prefixes in BUNDLES:
@@ -66,17 +90,29 @@ def bundle(outdir):
                 groups[name].append(rel)
                 break
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    index = [f"MadeByZack repo bundles, made {stamp}.", "Each bundle holds whole files. Every file starts with a line", "===== FILE: <path> =====  and ends with  ===== END FILE =====", ""]
+    index = [f"MadeByZack repo bundles, made {stamp}.",
+             "Upload only the bundle files that hold the code you need (each is under 200 KB so Gemini reads all of it).",
+             "Every file starts with ===== FILE: <path> ===== and ends with ===== END FILE =====.",
+             "A very big file is cut into pieces (===== FILE PIECE 1 of 2: <path> =====) across bundle files: upload every piece,",
+             "and change such a file only with EDIT blocks, never a whole FILE block.", ""]
     for name, files in groups.items():
-        parts = [f"MadeByZack repo bundle {name}, made {stamp}. {len(files)} files.\n"]
+        parts, cur, size = [], [], 0  # each part: list of (rel, block)
         for rel in files:
-            with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as fh:
-                parts.append(f"===== FILE: {rel} =====\n{fh.read().rstrip()}\n===== END FILE =====\n")
-        text = "\n".join(parts)
-        with open(os.path.join(outdir, name + ".txt"), "w", encoding="utf-8") as fh:
-            fh.write(text)
-        index.append(f"{name}.txt ({len(text)//1024} KB, about {len(text)//4000}k tokens)")
-        index += ["    " + f for f in files]
+            for blk in file_blocks(rel):
+                n = len(blk.encode())
+                if cur and size + n > MAX_PART - 500:
+                    parts.append(cur); cur, size = [], 0
+                cur.append((rel, blk)); size += n
+        if cur:
+            parts.append(cur)
+        for k, part in enumerate(parts, 1):
+            fname = name + (f"-part{k}" if len(parts) > 1 else "") + ".txt"
+            head = f"MadeByZack repo bundle {fname}, made {stamp}. Holds: " + ", ".join(dict.fromkeys(r for r, _ in part)) + "\n"
+            text = head + "\n" + "\n".join(b for _, b in part)
+            with open(os.path.join(outdir, fname), "w", encoding="utf-8") as fh:
+                fh.write(text)
+            index.append(f"{fname} ({len(text.encode())//1024} KB)")
+            index += ["    " + r for r in dict.fromkeys(r for r, _ in part)]
     with open(os.path.join(outdir, "00-file-list.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(index) + "\n")
     # Gemini's instructions sit beside the bundles too, so one folder has everything.
