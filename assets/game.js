@@ -4,6 +4,13 @@
    what it gets. Practice mode runs the same game on the student's own computer. */
 (function () {
   var root = document.getElementById("game");
+  // Buying anything in a game's shop pops with sparkles and a ring where the item was (Zack, 2026-12-11), in every game
+  if (root) root.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".b-buy, .t-buy, .f-it, .f-item [data-buy], [data-buyfx]");
+    if (!b || b.disabled || !window.MBZFX) return;
+    var tile = b.closest(".b-pow, .t-item, .f-item") || b, ico = tile.querySelector(".t-ico, .f-ipic, svg") || tile, at = MBZFX.at(ico);
+    MBZFX.sparkle(at, 12); if (MBZFX.ring) MBZFX.ring(at, "#2ec4b6", 70);
+  }, true);
   if (!root) return;
   var CFG = window.MBZ_GAME || {};
   var API = String(CFG.api || "").replace(/\/+$/, "");
@@ -352,8 +359,8 @@
   // when the game starts, and behind a "How to play" button in the top bar for pupils. sc = what the score means.
   var HOW = {
     bughunt: { n: "Bug Hunt", st: ["Read the question on the board.", "Pick your answer on your screen before the time runs out.", "Every right answer zaps the bug. Beat it together!"], sc: "1 right answer = 1 zap on the bug" },
-    bounty: { n: "Bug Hunt", st: ["Answer the questions at your own pace.", "Right answers squash bugs and earn coins. 3 in a row earns a bonus.", "Spend coins on power-ups like Freeze and Shield."], sc: "The most coins wins" },
-    tycoon: { n: "Server Tycoon", st: ["Answer questions to earn bytes.", "Spend bytes on servers and upgrades.", "Your servers keep earning bytes while you answer."], sc: "The most bytes wins" },
+    bounty: { n: "Bug Hunt", st: ["Answer the questions at your own pace.", "Right answers squash bugs and earn gems. 3 in a row earns a bonus.", "Spend gems on power-ups like Freeze and Shield."], sc: "The most gems wins" },
+    tycoon: { n: "Server Tycoon", st: ["Answer questions to earn gems.", "Spend gems on servers and upgrades.", "Your servers keep earning gems while you answer."], sc: "The most gems wins" },
     fort: { n: "Fort Fight", st: ["Answer questions to earn energy.", "Build your fort and make snowballs.", "Click a classmate's fort to throw. Wrong answers cost nothing."], sc: "The most points wins" },
     climb: { n: "Cloud Climb", st: ["Answer questions to earn energy.", "Walk with the arrow keys. Space jumps (twice for a double jump).", "Follow the glowing dots and climb as high as you can."], sc: "The highest climb wins" },
     paint: { n: "Paint Rush", st: ["Answer questions to earn energy.", "Run and jump over squares to paint them your team's colour.", "Cover more of the map than the other team."], sc: "The team with the most squares wins" },
@@ -1272,9 +1279,9 @@
       // every card is the same size. Tags: self (own pace), both (own pace or teacher-led), led (teacher-led),
       // teams, noq (no quiz questions). Login needed is added from NEEDS_LOGIN.
       var GAMES = [
-        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs, earn coins, zap rivals.", "battle", ["both"]],
+        ["bughunt", bugSVG("g-tiny"), "Bug Hunt", "Squash bugs, earn gems, zap rivals.", "battle", ["both"]],
         ["fort", window.MBZ_FORT ? MBZ_FORT.art() : "", "Fort Fight", "Build a fort and throw snowballs.", "battle", ["self", "teams"]],
-        ["tycoon", window.MBZ_TYCOON ? MBZ_TYCOON.art() : "", "Server Tycoon", "Earn bytes and upgrade your servers.", "race", ["self"]],
+        ["tycoon", window.MBZ_TYCOON ? MBZ_TYCOON.art() : "", "Server Tycoon", "Earn gems and upgrade your servers.", "race", ["self"]],
         ["paint", window.MBZ_PAINT ? MBZ_PAINT.art() : "", "Paint Rush", "Paint the map in your team colour.", "battle", ["self", "teams"]],
         ["climb", window.MBZ_CLIMB ? MBZ_CLIMB.art() : "", "Cloud Climb", "Jump your way up to the cloud.", "adventure", ["self"]],
         ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
@@ -1665,7 +1672,7 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isTy) {
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-          '<p class="gm">Everyone answers questions at their own pace. Each right answer earns bytes, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
+          '<p class="gm">Everyone answers questions at their own pace. Each right answer earns gems, and pupils spend them on upgrades that earn more: a faster CPU, more cores and backups that protect against wrong answers. Most bytes when the time runs out wins.</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
@@ -1674,12 +1681,12 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
       draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-        '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns coins (3 in a row earns a bonus). Spend coins on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
+        '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns gems (3 in a row earns a bonus). Spend gems on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
           : "The whole class fights one giant bug together. Each right answer zaps it, and 3 in a row is a power zap.") + "</p>" +
         '<div class="setup">' + topicsCard() +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
         '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
-        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the coins they earn."
+        '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the gems they earn."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
         (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
           : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
@@ -1688,7 +1695,7 @@
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
         '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div>" +
-        (self ? '<div class="opt"><span><b>Mystery packets</b>' + info("After each right answer, pupils pick 1 of 3 secret packets: extra coins, double coins, losing some, stealing from the player just ahead, swapping scores, a shield, or making someone's screen wobble. Your board shows what happens. Off in calm mode.") + "</span>" +
+        (self ? '<div class="opt"><span><b>Mystery packets</b>' + info("After each right answer, pupils pick 1 of 3 secret packets: extra gems, double gems, losing some, stealing from the player just ahead, swapping scores, a shield, or making someone's screen wobble. Your board shows what happens. Off in calm mode.") + "</span>" +
           '<button type="button" class="g-chip" data-tog="packets" aria-pressed="' + (!!setup.packets && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.packets && !setup.calm ? "On" : "Off") + "</button></div>" : "") + "</div>" +
         pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       function avail() {

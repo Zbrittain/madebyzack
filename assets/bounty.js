@@ -1,4 +1,4 @@
-/* Bug Hunt at your own pace: squash bugs by answering, earn coins, spend them on power-ups
+/* Bug Hunt at your own pace: squash bugs by answering, earn gems, spend them on power-ups
    (double zap, shield, freeze the player just ahead). game.js runs joining, the lobby and polling,
    then hands each state to MBZ_BOUNTY.student(s, H) or MBZ_BOUNTY.host(s, H). The server keeps the score. */
 (function () {
@@ -8,7 +8,8 @@
     '<svg ' + S + '><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
     '<svg ' + S + '><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>'
   ];
-  var COIN = '<svg class="b-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd166" stroke="#c9971c" stroke-width="2"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4" stroke="#8a6212" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  // Gems: the in-game currency in every game (Zack, 2026-12-11; flat teal gem, style B). The server still calls them gems.
+  var COIN = '<svg class="b-coin" viewBox="0 0 100 100" aria-hidden="true"><path fill="#2ec4b6" d="M25 15h50l20 25-45 50L5 40z"/><path fill="#5fe0d3" d="M25 15h50L60 40H40z"/><path fill="#1a9e92" d="M5 40h35l10 50z"/><path fill="#8af0e6" d="M40 40h20L50 90z"/></svg>';
   function art(H) { return H && H.bug ? H.bug() : '<svg class="g-pencil" viewBox="0 0 24 24" aria-hidden="true"></svg>'; }
   var clock = null, lastKey = "", busy = false, prev = {}, hostKey = "", wasFrozen = false, wasCoins = null;
   var FX = function () { return window.MBZFX; };
@@ -32,7 +33,7 @@
         else note = "Freeze <b>" + H.esc(me.rival) + "</b> for 10 seconds.";
       } else note = H.esc(note);
       return '<div class="b-pow' + ((k === 0 && me.dbl) || (k === 1 && me.shield) ? " b-on" : "") + '"><span class="t-ico">' + ICONS[k] + "</span><div><b>" + H.esc(p.name) + '</b><br><span class="gm g-small">' + note + "</span></div>" +
-        '<button type="button" class="gbtn g-small b-buy" data-k="' + k + '"' + (ok ? "" : " disabled") + ' aria-label="Buy ' + H.esc(p.name) + " for " + p.cost + ' coins">' + COIN + p.cost + "</button></div>";
+        '<button type="button" class="gbtn g-small b-buy" data-k="' + k + '"' + (ok ? "" : " disabled") + ' aria-label="Buy ' + H.esc(p.name) + " for " + p.cost + ' gems">' + COIN + p.cost + "</button></div>";
     }).join("");
   }
   function streakHTML(run) {
@@ -58,7 +59,7 @@
       : '<p class="g-big g-qt">' + H.esc(s.q.q) + "</p>" +
         '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
         H.answersHTML(s.q, { buttons: true }) + '<div id="tfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Three in a row earns a bonus.</p>';
-    H.draw('<div class="spread"><span class="t-bytes" aria-live="polite">' + H.face(me) + coins(me.coins) + " coins</span>" +
+    H.draw('<div class="spread"><span class="t-bytes" aria-live="polite">' + H.face(me) + coins(me.coins) + " gems</span>" +
       '<span class="pill tabnum">' + streakHTML(me.run || 0) + (me.right || 0) + " squashed</span>" +
       '<span class="pill tabnum" id="tleft"></span></div>' +
       '<div class="t-grid"><div class="t-q">' + main + "</div>" +
@@ -94,13 +95,13 @@
         H.root.querySelector(".t-q .ans").outerHTML = H.answersHTML(s.q, { right: r.c, picked: i });
         var fb = H.root.querySelector("#tfb"), pick = H.root.querySelector(".t-q .ans .g-picked");
         if (FX() && r.right) {
-          // The bug gets squashed on your answer, then the coins jump out and fly into your coins
+          // The bug gets squashed on your answer, then the gems jump out and fly into your gems
           FX().squash(pick, H.bug("")).then(function () {});
           setTimeout(function () { FX().fly(pick, H.root.querySelector(".b-coins"), '<span class="mf-coin">' + COIN + "</span>", { n: Math.min(8, Math.max(3, Math.round((r.coins || 10) / 5))), stagger: 60 }); }, 350);
           if (r.doubled) FX().fly(pick, H.root.querySelector(".b-coins"), '<span class="mf-bolt">' + BOLT + "</span>", { n: 2, ms: 600 });
         } else if (FX() && r.shielded) FX().ring(fb, "#7fb2ff", 120);
         fb.innerHTML = '<div class="g-fb ' + (r.right ? "g-ok" : "g-no") + '" role="status"><b>' +
-          (r.right ? "Squashed! +" + r.coins + " coins" + (r.streak ? " (3 in a row bonus)" : "") + (r.doubled ? " (double zap)" : "")
+          (r.right ? "Squashed! +" + r.coins + " gems" + (r.streak ? " (3 in a row bonus)" : "") + (r.doubled ? " (double zap)" : "")
                    : r.shielded ? "Not this time, but your shield saved your streak." : "Not this time. The bug got away.") + "</b>" +
           (r.right ? "" : H.esc(r.why) + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
         function next() { busy = false; lastKey = ""; H.refresh(); }
@@ -113,14 +114,14 @@
   }
   // Mystery packets (teacher switch): pick 1 of 3 face-down packets after a right answer. The server rolls what's
   // inside; the card you pick flips over to show it. Keys 1, 2, 3 pick too.
-  var PK = { bonus: ["Bonus coins!", "#2ec4b6"], double: ["Double coins!", "#f4b740"], lose: ["Oops, a leaky packet", "#ef6b6b"], shield: ["A free shield", "#7fb2ff"],
+  var PK = { bonus: ["Bonus gems!", "#2ec4b6"], double: ["Double gems!", "#f4b740"], lose: ["Oops, a leaky packet", "#ef6b6b"], shield: ["A free shield", "#7fb2ff"],
              steal: ["Sneaky steal!", "#a66bff"], swap: ["Score swap!", "#ff8fd1"], glitch: ["Glitch attack!", "#4fd1c0"] };
   function packetText(r) {
-    if (r.kind === "bonus" || r.kind === "double") return "+" + r.amt + " coins";
-    if (r.kind === "lose") return "-" + r.amt + " coins";
+    if (r.kind === "bonus" || r.kind === "double") return "+" + r.amt + " gems";
+    if (r.kind === "lose") return "-" + r.amt + " gems";
     if (r.kind === "shield") return "Your next wrong answer keeps your streak";
-    if (r.kind === "steal") return "You took " + r.amt + " coins from " + r.nick;
-    if (r.kind === "swap") return "You swapped coins with " + r.nick + (r.amt >= 0 ? " (+" + r.amt + ")" : " (" + r.amt + ")");
+    if (r.kind === "steal") return "You took " + r.amt + " gems from " + r.nick;
+    if (r.kind === "swap") return "You swapped gems with " + r.nick + (r.amt >= 0 ? " (+" + r.amt + ")" : " (" + r.amt + ")");
     if (r.kind === "glitch") return r.nick + "'s screen wobbles for 3 seconds";
     return "";
   }
@@ -158,7 +159,7 @@
     var review = (s.review || []).map(function (r) {
       return '<li class="gcard"><b>' + H.esc(r.q) + "</b><br>Answer: " + H.esc(r.a) + '<br><span class="gm">' + H.esc(r.why) + "</span><br>" + H.subLink(r.t) + "</li>"; }).join("");
     H.draw('<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px"><div class="bugwrap">' + H.bug("g-dead g-small") + '</div><h2 class="g-big">Time\'s up!</h2></div>' +
-      '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big">' + coins(me.coins) + '</div><div class="gm">coins</div></div>' +
+      '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big">' + coins(me.coins) + '</div><div class="gm">gems</div></div>' +
       '<div><div class="g-big tabnum">' + (me.right || 0) + " of " + (me.n || 0) + '</div><div class="gm">bugs squashed</div></div>' +
       (s.settings.board && s.rank ? '<div><div class="g-big tabnum">#' + s.rank + '</div><div class="gm">in the class</div></div>' : "") + "</div>" +
       (top ? '<div class="gcard"><p class="g-lbl">Top bug hunters</p><ol class="g-top">' + top + "</ol></div>" : "") +
@@ -184,9 +185,9 @@
       var leaders = s.settings.board ? (s.top || []).slice(0, 8).map(function (t) {
         return '<li' + (t.frozen ? ' class="b-frozen"' : "") + ">" + H.nameHTML(t) + (t.frozen ? '<span class="pill g-small">Frozen</span>' : "") + coins(t.coins) + "</li>"; }).join("") : "";
       var news = (s.feed || []).map(function (f) { return '<li><span class="t-ico">' + ICONS[2] + "</span><span><b>" + H.esc(f.from) + "</b> froze <b>" + H.esc(f.to) + "</b>!</span></li>"; }).join("") +
-        (s.packs || []).map(function (k) { return '<li class="b-packnews"><span class="t-ico">?</span><span><b>' + H.esc(k.from) + "</b> " + H.esc(packetText(Object.assign({ nick: k.to }, k)).replace(/^You took/, "took").replace(/^You swapped/, "swapped").replace(/^Your next wrong answer keeps your streak$/, "got a free shield").replace(/^([+-]\d+ coins)$/, "got $1")) + "</span></li>"; }).join("");
+        (s.packs || []).map(function (k) { return '<li class="b-packnews"><span class="t-ico">?</span><span><b>' + H.esc(k.from) + "</b> " + H.esc(packetText(Object.assign({ nick: k.to }, k)).replace(/^You took/, "took").replace(/^You swapped/, "swapped").replace(/^Your next wrong answer keeps your streak$/, "got a free shield").replace(/^([+-]\d+ gems)$/, "got $1")) + "</span></li>"; }).join("");
       H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
-        '<p class="g-big">Squash bugs, earn coins, use power-ups!</p>' +
+        '<p class="g-big">Squash bugs, earn gems, use power-ups!</p>' +
         '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +
         '<div class="gcard g-row" style="justify-content:space-around;text-align:center"><div><div class="g-big tabnum">' + s.right + '</div><div class="gm">bugs squashed</div></div>' +
         '<div><div class="g-big tabnum">' + s.answered + '</div><div class="gm">answers</div></div><div><div class="g-big tabnum">' + pc + '%</div><div class="gm">right</div></div></div>' +
