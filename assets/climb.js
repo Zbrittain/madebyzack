@@ -652,7 +652,7 @@
     if (spin) { x.translate(0, -SH / 2); x.rotate(-spin); x.translate(0, SH / 2); }
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
     // A proper walk cycle (Zack, 2026-12-11): legs swing from the hips, the body bobs and leans; in the air the legs tuck
-    var ph = walk ? walk * 11 : 0, sw = walk ? Math.sin(ph) * 0.7 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 1.6 : 0;
+    var ph = walk ? walk * 12 : 0, sw = walk ? Math.sin(ph) * 0.9 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 2.6 : 0;   // round 2: a bigger stride and bob, easier to see
     var A = air ? [-0.7, 0.5] : [sw, -sw], L = air ? 5.5 : 7 + bob;
     x.fillStyle = "#24262b";
     [[-5, A[0]], [5, A[1]]].forEach(function (g) { x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]); x.fillRect(-3, 0, 6, L); x.fillRect(-3, L - 2.5, 8, 2.5); x.restore(); });

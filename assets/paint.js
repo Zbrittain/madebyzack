@@ -407,7 +407,7 @@
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
     // A proper walk cycle (Zack, 2026-12-11: the legs looked still): legs swing from the hips, the body bobs up as
     // the legs pass and leans into the run; in the air the legs tuck, one forward and one back
-    var ph = walk ? walk * 11 : 0, sw = walk ? Math.sin(ph) * 0.7 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 1.6 : 0;
+    var ph = walk ? walk * 12 : 0, sw = walk ? Math.sin(ph) * 0.9 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 2.6 : 0;   // round 2: a bigger stride and bob, easier to see
     var A = air ? [-0.7, 0.5] : [sw, -sw], L = air ? 5.5 : 7 + bob;
     x.fillStyle = "#24262b";
     [[-4, A[0]], [4, A[1]]].forEach(function (g) { x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]); x.fillRect(-2.5, 0, 5, L); x.fillRect(-2.5, L - 2.5, 7, 2.5); x.restore(); });
