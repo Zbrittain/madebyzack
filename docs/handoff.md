@@ -41,6 +41,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 ## SEO (search engines)
 
 - 2026-12-06: site not yet showing in web search. build.py now writes robots.txt + sitemap.xml (write_seo_files; SITEMAP filled by write()), canonical + Open Graph tags on every page (page(): full_title for the search title, index=False for noindex). Topic titles "code name · OCR GCSE Computer Science". Noindex: search, account, character, reports, 404, old redirect pages. Logo shrunk: icon-64.png (favicon + header, was the 500 KB icon.png), icon-180 (apple), icon-512 (link previews). Zack still to add the site to Google Search Console and submit the sitemap.
+- 2026-12-11: everything under teach/, settings/, reports/, my-day/, account/, coins/, character/ is noindex automatically (PRIVATE_AREAS in build.py; teach/lessons was leaking into the sitemap). BreadcrumbList structured data on every page with crumbs. Titles now say "OCR GCSE Computer Science J277"; Practise, Play and Code got descriptive search titles. GOOGLE_VERIFY in build.py: paste the Search Console HTML-tag code there once Zack sends it.
 
 ## Copyright
 - 2026-12-09: footer on every page says "© 2026 Zack Brittain. All rights reserved." (year range grows automatically, COPY_YEARS in build.py). Repo has an All Rights Reserved LICENSE (no open licence). Repo stays public for free GitHub Pages. Zack made it in his own time on his own devices.
