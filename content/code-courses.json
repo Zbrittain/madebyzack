@@ -1,0 +1,46 @@
+{
+  "_about": "Code section structure (Zack, 2026-12-11): language > course > unit > lesson. Lessons themselves live in learn.json (by slug); this file only groups them. Every lesson of a language must be in exactly one unit (build.py checks). Course order here = the order lessons follow (Next lesson). icon = a name from icons.py. level = small label on the card.",
+  "python": [
+    {"id": "first-steps", "name": "Python first steps", "level": "KS3 and GCSE", "line": "Write programs that talk, ask questions, make choices and repeat.",
+     "units": [
+       {"name": "Talk and ask", "icon": "terminal", "line": "print, variables, input", "lessons": ["say-hello", "variables", "ask-a-question", "numbers"]},
+       {"name": "Making choices", "icon": "fork", "line": "if, else, elif", "lessons": ["if", "else", "elif"]},
+       {"name": "Loops", "icon": "cycle", "line": "repeat with for and while", "lessons": ["for-loops", "counting", "while-loops"]},
+       {"name": "Handy extras", "icon": "box", "line": "lists, random numbers, functions", "lessons": ["lists", "random", "functions"]}]},
+    {"id": "gcse-files", "name": "GCSE Python: files", "level": "GCSE · OCR 2.2.3", "line": "Read, write and search text files, like the exam asks.",
+     "units": [
+       {"name": "Reading and writing", "icon": "file", "line": "open, read, write, append", "lessons": ["read-file", "read-lines", "write-file", "append"]},
+       {"name": "Working with data", "icon": "database", "line": "CSV, searching, high scores", "lessons": ["csv", "search-file", "top-score"]}]}
+  ],
+  "html": [
+    {"id": "web-basics", "name": "Web page basics", "level": "KS3", "line": "Headings, words, lists, pictures and links.",
+     "units": [
+       {"name": "Words on the page", "icon": "text", "line": "headings, paragraphs, bold", "lessons": ["heading", "paragraphs", "smaller-headings", "line-breaks", "bold-italic", "quotes", "highlight-text", "sub-sup", "deleted-text", "symbols-emoji", "abbreviations", "keyboard-keys", "code-blocks", "time-tags"]},
+       {"name": "Lists", "icon": "list", "line": "bullets, numbers, lists in lists", "lessons": ["lists", "numbered-lists", "nested-lists", "description-lists"]},
+       {"name": "Pictures and links", "icon": "image", "line": "images, links, video", "lessons": ["pictures", "picture-sizes", "figure-caption", "links", "new-tab-links", "page-jumps", "audio-video", "embed-box"]}]},
+    {"id": "tables-forms", "name": "Tables and forms", "level": "KS3 and GCSE", "line": "Show data in tables and collect answers with forms.",
+     "units": [
+       {"name": "Tables", "icon": "grid", "line": "rows, headers, merged cells", "lessons": ["tables", "table-headers", "merged-cells", "row-spanning"]},
+       {"name": "Forms", "icon": "checklist", "line": "buttons, boxes, choices", "lessons": ["buttons", "form-labels", "radio-buttons", "tick-boxes", "dropdown-list", "big-text-box", "forms", "form-groups", "form-helpers", "number-sliders", "datalist-search"]},
+       {"name": "Extras", "icon": "gauge", "line": "meters, progress bars, pop-open", "lessons": ["meter-gauges", "progress-bars", "click-to-open"]}]},
+    {"id": "whole-pages", "name": "Build whole pages", "level": "Projects", "line": "Put it all together and make real pages.",
+     "units": [
+       {"name": "Page layout", "icon": "layers", "line": "header, sections, footer", "lessons": ["page-layout", "sections"]},
+       {"name": "Projects", "icon": "target", "line": "quiz, recipe, shop and more", "lessons": ["quiz-page", "recipe-page", "about-me-page", "shop-page", "event-poster", "animal-factfile", "news-article", "music-playlist", "movie-review"]}]}
+  ],
+  "css": [
+    {"id": "colours-text", "name": "Colours and text", "level": "KS3", "line": "Change colours, backgrounds and fonts.",
+     "units": [
+       {"name": "Colour", "icon": "image", "line": "text, backgrounds, gradients", "lessons": ["text-colour", "background", "gradients", "background-image", "opacity", "link-colours"]},
+       {"name": "Text", "icon": "text", "line": "size, fonts, spacing", "lessons": ["text-size", "choosing-fonts", "centre", "text-shadows", "letter-case", "text-spacing"]},
+       {"name": "Picking things", "icon": "target", "line": "classes, ids, hover", "lessons": ["classes", "multiple-classes", "ids", "hover", "focus-glow", "pointer-cursors"]}]},
+    {"id": "boxes-layout", "name": "Boxes and layout", "level": "KS3 and GCSE", "line": "Borders, spacing, and putting things side by side.",
+     "units": [
+       {"name": "Boxes", "icon": "box", "line": "borders, padding, corners", "lessons": ["borders", "rounded-corners", "padding-margin", "width-height", "boxes", "box-sizing", "shadows", "round-pictures", "image-fit", "photo-filters"]},
+       {"name": "Layout", "icon": "grid", "line": "centre, flex, grid", "lessons": ["centre-page", "side-by-side", "flex-align", "wrapping-cards", "grid-layout", "position", "layer-order", "sticky-header", "scroll-box", "responsive-pages", "hide-and-show"]}]},
+    {"id": "fancy", "name": "Make it fancy", "level": "Projects", "line": "Movement, effects and finished designs.",
+     "units": [
+       {"name": "Effects", "icon": "zap", "line": "animation, dark mode, buttons", "lessons": ["transform", "smooth", "animations", "css-variables", "fancy-buttons", "style-lists", "striped-tables", "pseudo-badges", "dark-mode"]},
+       {"name": "Projects", "icon": "target", "line": "menus, cards, banners", "lessons": ["menu-bar", "card-design", "hero-banner", "pricing-cards", "profile-card", "chat-bubbles"]}]}
+  ]
+}

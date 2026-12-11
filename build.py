@@ -1733,45 +1733,128 @@ def build_toolbox():
                                  head=f'<link rel="stylesheet" href="/assets/code.css?v={BUILD}">', main_cls="playwide",
                                  desc="Ready-made HTML and CSS examples in Starter, Core and Challenge levels: copy them, see what they look like and try them in the editor."))
 
+# Code section structure (Zack, 2026-12-11): language > course > unit > lesson. content/code-courses.json groups
+# the lessons of learn.json; lessons follow course order (numbering, Next lesson).
+COURSES = json.load(open(os.path.join(ROOT, "content", "code-courses.json"), encoding="utf-8"))
+
+SCENE_CODE = {   # 3 short lines shown in each course card's picture (left box), so the cards don't all look the same
+    "first-steps": ['<tspan fill="#c89bff">name</tspan> = <tspan fill="#8fe08f">input()</tspan>', '<tspan fill="#c89bff">if</tspan> name == <tspan fill="#8fe08f">"Sam"</tspan>', '  print(<tspan fill="#8fe08f">"Hi!"</tspan>)'],
+    "gcse-files": ['f = open(<tspan fill="#8fe08f">"top.txt"</tspan>)', '<tspan fill="#c89bff">for</tspan> line <tspan fill="#c89bff">in</tspan> f:', '  print(line)'],
+}
+def code_scene(lang, cid=""):
+    """Gently animated picture for a language's course cards (CSS .cs-* in code.css, still when motion is reduced)."""
+    if lang == "python":
+        l1, l2, l3 = SCENE_CODE.get(cid, SCENE_CODE["first-steps"])
+        out = "Hi!" if cid != "gcse-files" else "Ali 90"
+        return ('<svg class="cs" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="140" fill="#fff1e8"/>'
+                '<rect x="14" y="14" width="140" height="112" rx="10" fill="#1d1b26"/><circle cx="26" cy="25" r="3" fill="#ff6b6b"/><circle cx="36" cy="25" r="3" fill="#ffd166"/><circle cx="46" cy="25" r="3" fill="#06d6a0"/>'
+                f'<g font-family="monospace" font-size="10" fill="#fff"><text x="24" y="50" xml:space="preserve">{l1}</text><text x="24" y="68" xml:space="preserve">{l2}</text><text x="24" y="86" xml:space="preserve">{l3}</text></g>'
+                '<rect class="cs-caret" x="24" y="96" width="6" height="11" fill="#fff"/>'
+                f'<g class="cs-pop"><rect x="160" y="40" width="72" height="44" rx="10" fill="#fff" stroke="#e9a27a" stroke-width="2"/><text x="196" y="67" font-family="monospace" font-size="12" text-anchor="middle" fill="#1d1b26">{out}</text></g>'
+                '<g class="cs-bob"><rect x="176" y="96" width="40" height="30" rx="8" fill="#e9783f"/><circle cx="188" cy="108" r="3" fill="#fff"/><circle cx="204" cy="108" r="3" fill="#fff"/><path d="M188 117q8 5 16 0" stroke="#fff" stroke-width="2" fill="none"/></g></svg>')
+    if lang == "html":
+        h1 = {"tables-forms": "&lt;table&gt; Scores", "whole-pages": "&lt;header&gt; Recipes"}.get(cid, "&lt;h1&gt; My page")
+        return ('<svg class="cs" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="140" fill="#e8f2fd"/>'
+                '<rect x="30" y="12" width="180" height="118" rx="10" fill="#fff" stroke="#9cc4ee" stroke-width="2"/><rect x="30" y="12" width="180" height="16" rx="8" fill="#d6e7fa"/>'
+                '<circle cx="40" cy="20" r="3" fill="#9cc4ee"/><circle cx="50" cy="20" r="3" fill="#9cc4ee"/>'
+                '<g class="cs-d1"><rect x="42" y="36" width="156" height="18" rx="4" fill="#4c8fdb"/><text x="50" y="49" font-family="monospace" font-size="9" fill="#fff">' + h1 + '</text></g>'
+                '<g class="cs-d2"><rect x="42" y="60" width="70" height="56" rx="6" fill="#ffd27a"/><path d="M52 104l14-18 10 12 8-8 18 14z" fill="#f2a93b"/><circle cx="96" cy="74" r="5" fill="#fff"/></g>'
+                '<g class="cs-d3"><rect x="120" y="62" width="78" height="6" rx="3" fill="#c3d6ec"/><rect x="120" y="74" width="66" height="6" rx="3" fill="#c3d6ec"/><rect x="120" y="86" width="72" height="6" rx="3" fill="#c3d6ec"/><rect x="120" y="100" width="44" height="14" rx="7" fill="#4c8fdb"/></g></svg>')
+    a, b = {"boxes-layout": ("display:", "gap:"), "fancy": ("animation:", "shadow:")}.get(cid, ("colour:", "corners:"))
+    return ('<svg class="cs" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="140" fill="#fdebf1"/>'
+            '<rect x="16" y="18" width="98" height="104" rx="10" fill="#1d1b26"/>'
+            f'<g font-family="monospace" font-size="9.5"><text x="26" y="40" fill="#c89bff">.box {{</text><text x="34" y="58" fill="#fff">{a}</text><text x="34" y="76" fill="#fff">{b}</text><text x="26" y="94" fill="#c89bff">}}</text></g>'
+            '<rect class="cs-hue" x="130" y="24" width="44" height="44" rx="4" fill="#f6b8c8"/><rect class="cs-hue cs-rad" x="182" y="24" width="44" height="44" rx="4" fill="#9fd0ff"/>'
+            '<rect class="cs-rad2" x="130" y="76" width="96" height="44" rx="4" fill="#ffd27a"/></svg>')
+
+def code_tile_scene(kind):
+    if kind == "help":
+        return ('<svg class="cs" viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" fill="#eef7f0"/><rect x="20" y="22" width="200" height="30" rx="15" fill="#fff" stroke="#3aa06a" stroke-width="2"/>'
+                '<circle cx="38" cy="37" r="7" fill="none" stroke="#3aa06a" stroke-width="2.5"/><path d="M43 42l5 5" stroke="#3aa06a" stroke-width="2.5" stroke-linecap="round"/><rect x="56" y="33" width="90" height="8" rx="4" fill="#d7ead9"/>'
+                '<g class="cs-pop"><rect x="20" y="62" width="200" height="62" rx="10" fill="#fff" stroke="#cfe8d7"/><rect x="32" y="74" width="110" height="7" rx="3" fill="#3aa06a"/><rect x="32" y="88" width="170" height="24" rx="6" fill="#1d1b26"/>'
+                '<text x="40" y="104" font-family="monospace" font-size="9" fill="#8fe08f">for i in range(10):</text></g></svg>')
+    if kind == "dot":
+        return ('<svg class="cs" viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" fill="#f1ecfb"/><g fill="#e4dcf6"><rect x="100" y="30" width="30" height="30" rx="6"/><rect x="136" y="30" width="30" height="30" rx="6"/><rect x="172" y="30" width="30" height="30" rx="6"/><rect x="100" y="66" width="30" height="30" rx="6"/><rect x="172" y="66" width="30" height="30" rx="6"/></g>'
+                '<rect x="16" y="26" width="72" height="70" rx="8" fill="#fff" stroke="#d8cff0"/><g font-family="monospace" font-size="9"><text x="24" y="46">right()</text><text x="24" y="62">right()</text><text x="24" y="78">up()</text></g>'
+                '<g class="cs-walk"><circle cx="115" cy="81" r="11" fill="#7c4ddb"/><circle cx="111" cy="79" r="2.5" fill="#fff"/><circle cx="119" cy="79" r="2.5" fill="#fff"/></g><path d="M187 36l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffc83d"/></svg>')
+    return ('<svg class="cs" viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" fill="#ecebf3"/><rect x="20" y="18" width="200" height="104" rx="10" fill="#1d1b26"/><rect x="30" y="28" width="40" height="14" rx="7" fill="#3aa06a"/>'
+            '<text x="38" y="38" font-size="9" fill="#fff" font-family="sans-serif">Run</text><rect class="cs-ln" x="30" y="54" width="120" height="7" rx="3" fill="#c89bff"/><rect class="cs-ln cs-l2" x="42" y="68" width="90" height="7" rx="3" fill="#8fe08f"/>'
+            '<rect class="cs-ln cs-l3" x="30" y="82" width="140" height="7" rx="3" fill="#fff"/><rect x="30" y="98" width="180" height="16" rx="4" fill="#2a2834"/></svg>')
+
+CODE_COL = {"python": "#c4561f", "html": "#2a6db5", "css": "#b23c66"}
+
+def code_order(L):
+    """The lessons of a language in course order, each with its course and unit: [(lesson, course, unit)]."""
+    by = {x["slug"]: x for x in L["lessons"]}
+    out = [(by[s], c, u) for c in COURSES.get(L["id"], []) for u in c["units"] for s in u["lessons"]]
+    assert len(out) == len(by) and len({x["slug"] for x, c, u in out}) == len(by), f'code-courses.json must hold every {L["id"]} lesson once'
+    return out
+
 def build_learn():
-    """Code home /code/ (language tiles + a path of small lessons) and lesson pages /code/<language>/<slug>/:
-    steps on the left, the real editor (code.js in lesson mode, window.MBZ_LESSON) on the right; assets/learn.js
-    ticks each step when the code or the output matches its check. Lessons live in content/learn.json."""
+    """Code home /code/ (a row of course cards per language, plus Help, Dotpath and the Editor), course pages
+    /code/<language>/<course>/ (next lesson + a map of units that open to show their lessons), and lesson pages
+    /code/<language>/<slug>/: steps beside the real editor (code.js in lesson mode, window.MBZ_LESSON); assets/learn.js
+    ticks each step when the code or the output matches its check. Lessons live in content/learn.json, grouped by
+    content/code-courses.json."""
     js = f'<link rel="stylesheet" href="/assets/code.css?v={BUILD}">\n<script defer src="/assets/learn.js?v={BUILD}"></script>'
-    tiles, paths = [], []
+    rows = ""
     for L in LEARN["langs"]:
-        ls = L["lessons"]
-        soon = not ls
-        tiles.append(f'<button type="button" class="lx-lang {L["colour"]}{" soon" if soon else ""}" data-lang="{L["id"]}" aria-pressed="false"{" disabled" if soon else ""}>'
-                     f'<span class="lx-badge">{L["badge"]}</span><b>{e(L["name"])}</b><span>{e(L["line"])}</span></button>')
-        if soon:
+        cs = COURSES.get(L["id"])
+        if not cs:
             continue
-        stones, tier = "", None
-        for i, x in enumerate(ls, 1):
-            if x.get("tier") and x["tier"] != tier:   # Starter / Core / Challenge headings (same names and colours as exam practice)
-                tier = x["tier"]
-                stones += f'<li class="lx-tierh"><span class="eq-lv eq-lv{TIER_N[tier]}">{tier}</span><span class="muted">{e(TIER_LINE[tier])}</span></li>'
-            stones += (f'<li><a class="lx-stone" href="/code/{L["id"]}/{x["slug"]}/" data-id="{L["id"]}-{x["slug"]}"><span class="lx-n">{i}</span>'
-                       f'<span class="lx-now">Start here</span><b>{e(x["title"])}</b><span class="lx-short">{e(x["short"])}</span><code>{e(x["chip"])}</code></a></li>')
-        if L["id"] in ("html", "css"):
-            stones += (f'<li class="lx-tierh"><a class="lx-tblink" href="/code/toolbox/#{"t-html" if L["id"] == "html" else "t-css"}">{svg("box")}'
-                       f'<span><b>More in the Toolbox</b> {TOOLBOX_COUNT[L["id"]]} ready-made {L["name"]} examples to copy and change</span></a></li>')
-        paths.append(f'<section class="lx-path" data-path="{L["id"]}" id="learn-{L["id"]}"><h2>{e(L["name"])} lessons <span class="lx-count" data-count="{L["id"]}" data-total="{len(ls)}"></span></h2>'
-                     f'<ol class="lx-stones">{stones}</ol></section>')
-    body = f"""<div class="lx-home">
-{code_switch("lessons")}
-<div class="lx-hero"><span class="lx-big">{svg("book")}</span><div><h1>Code lessons</h1><p>Learn a language one small step at a time, with the editor right next to each lesson.</p></div></div>
-<p class="lx-pickh">1. Pick a language</p>
-<div class="lx-langs" role="group" aria-label="Pick a language">{"".join(tiles)}</div>
-<p class="lx-pickh">2. Pick a lesson. Start with number 1.</p>
-{"".join(paths)}
+        col = CODE_COL[L["id"]]
+        cards = ""
+        for c in cs:
+            ids = [f'{L["id"]}-{s}' for u in c["units"] for s in u["lessons"]]
+            first = c["units"][0]["lessons"][0]
+            cards += (f'<a class="cx-card" href="/code/{L["id"]}/{c["id"]}/" style="--cc:{col}" data-ids="{" ".join(ids)}" data-first="/code/{L["id"]}/{first}/">{code_scene(L["id"], c["id"])}'
+                      f'<span class="cx-in"><span class="cx-lb">{e(L["name"])} · {e(c["level"])}</span><b class="cx-n">{e(c["name"])}</b><span class="cx-d">{e(c["line"])}</span>'
+                      f'<span class="cx-pr"><i><u></u></i><span class="cx-prt">{len(c["units"])} units · {len(ids)} lessons</span></span>'
+                      f'<span class="cx-go">{svg("play")}<span>Start</span></span></span></a>')
+        rows += f'<section class="cx-row"><h2><span class="lx-badge">{L["badge"]}</span>{e(L["name"])} <span class="muted">{e(L["line"])}</span></h2><div class="cx-cards">{cards}</div></section>'
+    soon = " and ".join(e(L["name"]) for L in LEARN["langs"] if not COURSES.get(L["id"]))
+    tiles = "".join(f'<a class="cx-tile" href="{h}" style="--cc:{c}">{code_tile_scene(k)}<span class="cx-in"><span class="cx-lb">{lb}</span><b class="cx-n">{n}</b><span class="cx-d">{d}</span><span class="cx-go">{b}</span></span></a>'
+                    for k, h, c, lb, n, d, b in [("help", "/code/toolbox/", "#2e8a5a", "Help", "How do I...?", "Examples to copy and change.", "Find help"),
+                                                 ("dot", "/play/dotpath/", "#7c4ddb", "Puzzle", "Dotpath", "Read code and follow it. 200 levels.", "Play"),
+                                                 ("ed", "/code/editor/", "#4a4560", "Free code", "Editor", "Write anything. Your work is saved.", "Open")])
+    body = f"""<div class="cx-home">
+<h1>Code</h1>
+<p class="lede">Learn to write programs one step at a time, then make your own. {soon} coming soon.</p>
+<div class="cx-panel">{rows}
+<div class="cx-tiles">{tiles}</div></div>
 </div>"""
     write("/code/", page("Code", body, [("Home", "/"), ("Code", None)], nav="code", head=js, main_cls="playwide",
-                         desc="Learn Python, HTML and CSS one small step at a time, with the code editor right next to each lesson."))
+                         desc="Learn Python, HTML and CSS in short courses with the code editor right next to each lesson, or open the editor and write your own."))
+    for L in LEARN["langs"]:
+        col = CODE_COL.get(L["id"])
+        for c in COURSES.get(L["id"], []):
+            assert c["id"] not in {x["slug"] for x in L["lessons"]}, "course id clashes with a lesson slug"
+            units = ""
+            for n, u in enumerate(c["units"], 1):
+                by = {x["slug"]: x for x in L["lessons"]}
+                ls = "".join(f'<li><a class="cx-les" href="/code/{L["id"]}/{s}/" data-id="{L["id"]}-{s}"><span class="cx-dot">{svg("checkcircle")}</span><b>{e(by[s]["title"])}</b><span class="muted">{e(by[s]["short"])}</span></a></li>' for s in u["lessons"])
+                ids = " ".join(f'{L["id"]}-{s}' for s in u["lessons"])
+                units += (f'<details class="cx-unit" data-ids="{ids}"><summary><span class="cx-ic">{svg(u["icon"])}<svg class="cx-ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/><circle class="cx-arc" cx="31" cy="31" r="28" pathLength="100" stroke-dasharray="0 100"/></svg></span>'
+                          f'<span class="cx-ut"><b>{n}. {e(u["name"])}</b><span class="muted">{e(u["line"])}</span><span class="cx-uc">{len(u["lessons"])} lessons</span></span>{svg("chevdown")}</summary><ol class="cx-lessons">{ls}</ol></details>')
+            first = c["units"][0]["lessons"][0]
+            body = f"""<div class="cx-course" style="--cc:{col}">
+<div class="cx-hero"><div class="cx-next"><span class="cx-lb">{e(L["name"])} · {e(c["level"])}</span><h1>{e(c["name"])}</h1><p>{e(c["line"])}</p>
+<p class="cx-nextl"><span class="muted">Your next lesson:</span> <b class="cx-nt">{e({x["slug"]: x for x in L["lessons"]}[first]["title"])}</b></p>
+<a class="cx-go big" href="/code/{L["id"]}/{first}/">{svg("play")}<span>Start lesson</span></a></div>
+<div class="cx-pic">{code_scene(L["id"], c["id"])}</div></div>
+<h2 class="cx-uh">{len(c["units"])} units. Tap one to see its lessons.</h2>
+<div class="cx-units">{units}</div>
+</div>"""
+            write(f'/code/{L["id"]}/{c["id"]}/', page(f'{c["name"]}: {L["name"]} course', body, [("Home", "/"), ("Code", "/code/"), (c["name"], None)], nav="code", head=js, main_cls="playwide",
+                                                       desc=f'{c["name"]}: {c["line"]} Short {L["name"]} lessons with the code editor next to each one.'))
     icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image"]}
     for L in LEARN["langs"]:
-        ls = L["lessons"]
+        if not L["lessons"]:
+            continue
+        order = code_order(L)
+        ls = [x for x, c, u in order]
         for i, x in enumerate(ls):
+            _, course, unit = order[i]
             lid = f'{L["id"]}-{x["slug"]}'
             cfg = {"id": lid, "lang": L["lang"], "py": x.get("py", ""), "html": x.get("html", ""), "css": x.get("css", ""), "file": x.get("file", "html"),
                    "files": x.get("files"), "txt": x.get("txt"), "steps": [{k: st[k] for k in ("check", "show") if k in st} for st in x["steps"]],
@@ -1796,10 +1879,10 @@ def build_learn():
             def lk(y, cls, lab):
                 return f'<a class="{cls}" href="/code/{L["id"]}/{y["slug"]}/"><span class="muted small">{lab}</span>{e(y["title"])}</a>' if y else "<span></span>"
             pane = '<section id="ce-python" class="ce-pane" aria-label="Python editor" hidden></section>' if L["lang"] == "python" else '<section id="ce-html" class="ce-pane" aria-label="HTML and CSS editor" hidden></section>'
-            done_next = f'<a class="lx-pill" href="{cfg["next"]}">{svg("arrowright")}<span>Next lesson: {e(nxt["title"])}</span></a>' if nxt else f'<a class="lx-pill" href="/code/#learn-{L["id"]}">{svg("checkcircle")}<span>You finished every {e(L["name"])} lesson!</span></a>'
+            done_next = f'<a class="lx-pill" href="{cfg["next"]}">{svg("arrowright")}<span>Next lesson: {e(nxt["title"])}</span></a>' if nxt else f'<a class="lx-pill" href="/code/{L["id"]}/{course["id"]}/">{svg("checkcircle")}<span>You finished every {e(L["name"])} lesson!</span></a>'
             body = f"""<div class="lx-les" data-lesson="{lid}">
 <div class="lx-grid"><section class="lx-card" aria-label="Lesson">
-<div class="lx-meta"><span class="lx-tag {L["colour"]}">{e(L["name"])}</span><span class="muted">Lesson {i + 1} of {len(ls)}</span>
+<div class="lx-meta"><span class="lx-tag {L["colour"]}">{e(L["name"])}</span><span class="muted">{e(course["name"])} · {e(unit["name"])}</span>
 <button type="button" class="lx-b lx-read" data-read hidden>{svg("sound")}<span>Read to me</span></button></div>
 <h1>{e(x["title"])}</h1>
 <p class="lx-intro">{x["intro"]}</p>
@@ -1813,8 +1896,8 @@ def build_learn():
 <nav class="pager">{lk(prev, "prev", "Previous lesson")}{lk(nxt, "next", "Next lesson")}</nav>
 </div>
 <script>window.MBZ_LESSON={json.dumps(cfg)};window.MBZ_CODE_ICONS={json.dumps(icons)};window.MBZ_CODE_FILES={CODE_FILES_JS}</script><script src="/assets/code.js?v={BUILD}" defer></script>"""
-            write(f'/code/{L["id"]}/{x["slug"]}/', page(f'{x["title"]}: {L["name"]} lesson', body, [("Home", "/"), ("Code", "/code/"), (L["name"], f'/code/#learn-{L["id"]}'), (x["title"], None)],
-                                                       nav="code", head=js, main_cls="playwide", desc=f'{L["name"]} lesson {i + 1}: {x["short"]}. Short steps with the code editor right next to them.'))
+            write(f'/code/{L["id"]}/{x["slug"]}/', page(f'{x["title"]}: {L["name"]} lesson', body, [("Home", "/"), ("Code", "/code/"), (course["name"], f'/code/{L["id"]}/{course["id"]}/'), (x["title"], None)],
+                                                       nav="code", head=js, main_cls="playwide", desc=f'{L["name"]} lesson, {course["name"]}: {x["short"]}. Short steps with the code editor right next to them.'))
 
 
 def build_redirects():
