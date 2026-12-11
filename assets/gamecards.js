@@ -248,7 +248,8 @@
     draw: ["One pupil draws", "Everyone guesses", "Fast guesses win"],
     geo: ["Look around", "Drop a pin", "Closest wins"],
     codebot: ["Read the code", "Press the arrows", "Reach the star"],
-    typing: ["Learn the keys", "Type the words", "Race to the flag"]
+    typing: ["Learn the keys", "Type the words", "Race to the flag"],
+    race: ["Type the text", "Fix any red letters", "First to finish wins"]
   };
 
   // The art box for one tile: scene + "how it plays" strip
@@ -274,5 +275,5 @@
     tiles.forEach(function (t) { io.observe(t); });
   }
 
-  window.MBZ_CARDS = { art: art, steps: stepsText, wire: wire, has: function (id) { return !!SCENES[id]; } };
+  window.MBZ_CARDS = { art: art, steps: stepsText, list: function (id) { return STEPS[id] || []; }, wire: wire, has: function (id) { return !!SCENES[id]; } };
 })();
