@@ -828,6 +828,27 @@ def build_search():
 <ol class="results" id="search-results"></ol>"""
     write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search", index=False, desc="Search MadeByZack."))
 
+def build_settings():
+    """/settings/: the admin page (Zack, 2026-12-11). Every admin-only tool is gathered here and nowhere else:
+    timetable card, Reports, Fast Four, Brittcoins. Only admins (html.is-owner, site.js) see it; everyone else
+    gets a polite "not available". The APIs still check admin on the server. Not the settings gear (text size etc.)."""
+    tiles = [("/my-day/", "calendar", "Timetable", "Your week, cover and meetings"),
+             ("/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
+             ("/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms"),
+             ("/coins/", "coin", "Brittcoins", "Where pupils' coins come from")]
+    tl = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in tiles)
+    body = f'''<div class="tc-out ad-out"><div class="tc-hero">{badge("key", "lg")}<div><h1>Not available</h1><p>Sorry, this page is not available.</p></div></div>
+<p class="lede"><a href="/">Go to the home page</a></p></div>
+<div class="tc-in ad-in adm">
+<div class="tc-top"><h1>{svg("key")}<span>Admin</span></h1></div>
+<p class="muted">Only you see this page.</p>
+<nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
+<div id="md-mini" class="md-in"></div>
+</div>{my_day_js()}'''
+    write("/settings/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
+                             desc="Admin tools."))
+
+
 def build_reports():
     """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
     body = f'''<h1>Reports {TONLY}</h1>
@@ -835,7 +856,7 @@ def build_reports():
 <p class="rpl-empty" id="rpl-msg" role="status" hidden></p>
 <div id="rpl"></div>
 <script src="/assets/reports-list.js?v={BUILD}" defer></script>'''
-    write("/reports/", page("Reports", body, [("Home", "/"), ("Reports", None)], nav="account",
+    write("/reports/", page("Reports", body, [("Home", "/"), ("Admin", "/settings/"), ("Reports", None)], nav="account",
                             index=False, desc="Teacher only list of bug and idea reports."))
 
 
@@ -845,7 +866,7 @@ def build_coins():
 <p class="lede">Where students' Brittcoins come from and what they spend them on, added up over every account. Use it to keep prices and rewards balanced.</p>
 <div id="coins"></div>
 <script src="/assets/coins.js?v={BUILD}" defer></script>'''
-    write("/coins/", page("Brittcoin log", body, [("Home", "/"), ("Brittcoin log", None)], nav="account",
+    write("/coins/", page("Brittcoin log", body, [("Home", "/"), ("Admin", "/settings/"), ("Brittcoin log", None)], nav="account",
                             index=False, desc="Teacher only log of Brittcoin rewards and spending."))
 
 def rich(h):
@@ -961,7 +982,7 @@ def md_cfg():
 
 
 def my_day_js():
-    """The scripts for the timetable (full page /my-day/, and the small card in the Admin area of /account/)."""
+    """The scripts for the timetable (full page /my-day/, and the small card on the admin page /settings/)."""
     return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
 
@@ -1063,12 +1084,12 @@ def build_teach():
     js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
 <p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
-    # Clear choices at the top (Zack's report, 2026-12-10): Lessons, Exams, Host a game, and Admin for admins
-    # (html.is-owner). One compact row, not the old big doors. Host left the top menu: it lives here now.
+    # Clear choices at the top (Zack's report, 2026-12-10): Lessons, Exams, Host a game, timetable. Admin tools
+    # live on /settings/ only (Zack, 2026-12-11). One compact row, not the old big doors. Host left the top menu: it lives here now.
     door = lambda href, icon, t, d, cls="": f'<a class="tc-door{cls}" href="{href}">{badge(icon)}<div class="tc-dtx"><b>{t}</b><div>{d}</div></div></a>'
     body = f'''{out}<div class="tc-in">
 <div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1></div>
-<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/my-day/", "calendar", "My timetable", "Your classes, with a lesson and materials for each.")}{door("/account/#acc-admin", "shield", "Admin", "Timetable, reports, Fast Four and Brittcoins.", " tc-admin")}</nav>
+<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/my-day/", "calendar", "My timetable", "Your classes, with a lesson and materials for each.")}</nav>
 <div class="tc-sec" id="full"><h2>Full lessons</h2><a href="/teach/lessons/">See them all</a></div>
 <p class="muted">Ready to teach, with slides, a student worksheet and answers to download.</p>
 {full_lessons.cards_html(FULL_LESSONS, e, badge, lambda c: PLAIN.get(c, SUBT[c][1]["name"]).split(":")[0])}
@@ -1319,17 +1340,6 @@ def build_account():
     <p class="accmsg" id="acc-tname-msg" role="status" hidden></p>
   </form>
 {NICKCONFIRM}</section>
-<section class="acc-admin" id="acc-admin" hidden>
-  <h2>{svg("key")}<span>Admin</span></h2>
-  <p>Only you see this.</p>
-  <div id="md-mini" class="md-in"></div>
-  <nav class="ad-tiles" aria-label="Admin tools">
-    <a class="ad-tile" href="/my-day/">{svg("calendar")}<b>Timetable</b><span>Your week, cover and meetings</span></a>
-    <a class="ad-tile" href="/reports/">{svg("checklist")}<b>Reports</b><span>Bugs and ideas sent from the site</span></a>
-    <a class="ad-tile" href="/teach/fast-four/">{svg("zap")}<b>Fast Four</b><span>Starter quiz in Google Forms</span></a>
-    <a class="ad-tile" href="/coins/">{svg("coin")}<b>Brittcoins</b><span>Where pupils' coins come from</span></a>
-  </nav>
-</section>
 <section class="keep">
   <h2>What we keep about you</h2>
   <ul class="keeplist">{keep_html}</ul>
@@ -1343,7 +1353,7 @@ def build_account():
     <button type="button" class="btn ghost" id="acc-delete-no">No, keep it</button></div>
   </div>
 </section>
-</div>{my_day_js()}"""
+</div>"""
     write("/account/", page("Sign in", body, [("Home", "/"), ("Sign in", None)], nav="account", index=False, main_cls="tcwide",
                             desc="Sign in to MadeByZack. No name or email is kept."))
 
@@ -1510,12 +1520,12 @@ def build_fast_four():
     cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,
                       "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code"]}}, ensure_ascii=False).replace("</", "<\\/")
     body = f'''<div class="tc-out ad-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Fast Four</h1><p>This part of the site is for the site admin.</p></div></div>
-<p class="lede">Find it in the Admin area of <a href="/account/?teacher">your account</a>.</p></div>
+<p class="lede">Sorry, this page is not available.</p></div>
 <div class="tc-in ad-in ff">
 <div class="tc-hero"><span class="tc-big">{svg("zap")}</span><div><h1>Fast Four</h1><p>A 4 question starter on last lesson, as a self-marking Google Forms quiz.</p></div></div>
 <div id="ff"></div>
 </div><script>window.MBZ_FF={cfg}</script><script src="/assets/fastfour.js?v={BUILD}" defer></script>'''
-    write("/teach/fast-four/", page("Fast Four", body, [("Home", "/"), ("Teach", "/teach/"), ("Fast Four", None)], nav="teach", index=False, main_cls="tcwide",
+    write("/teach/fast-four/", page("Fast Four", body, [("Home", "/"), ("Admin", "/settings/"), ("Fast Four", None)], nav="teach", index=False, main_cls="tcwide",
                                     desc="Teachers: make a 4 question Google Forms starter quiz on last lesson's topic."))
 
 
@@ -2256,6 +2266,7 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_revise()
+    build_settings()
     build_reports()
     build_coins()
     build_course()

@@ -1589,6 +1589,7 @@ html.presenting{overflow:hidden}
 @media (min-width:721px){.rp-box textarea{height:auto}}
 .rp-msg{min-height:1.4em;margin:6px 0 0;font-size:.92em;color:var(--gold);font-weight:500}
 .rp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:6px;flex:none}
+.rp-row .rp-all{visibility:hidden}.is-owner .rp-row .rp-all{visibility:visible}
 .rp-row .rp-all{margin-right:auto;display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:600}
 .rp-save{background:var(--gold);border-color:var(--gold);color:var(--surface)}
 .rp-gear{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;font:inherit;font-size:.9em;font-weight:600;text-align:left;padding:8px 12px;border-radius:12px;border:2px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);cursor:pointer}
@@ -2988,7 +2989,6 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .tc-door:hover{border-color:var(--accent)}
 .tc-dtx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tc-dtx b{font-size:1.12rem}.tc-dtx div{color:var(--muted);font-size:.9rem;line-height:1.35}
-.tc-door.tc-admin{display:none}.is-owner .tc-door.tc-admin{display:flex}
 .tc-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:600;font-size:.98rem}
 .tc-pill:hover{border-color:var(--accent);color:var(--accent)}
 .tc-pill svg{width:18px;height:18px;flex:none}
@@ -2997,6 +2997,7 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .acc-admin h2 svg{width:20px;height:20px}
 .acc-admin>p{margin:2px 0 12px;color:var(--muted)}
 .acc-admin .md-in{display:block;margin:0 0 12px}
+.adm .md-in{display:block;margin:18px 0 0}.adm>.muted{margin:-8px 0 14px}
 .acc-admin .tc-pills{justify-content:flex-start}
 .is-teacher:not(.is-owner) .ad-in{display:none!important}.is-teacher:not(.is-owner) .ad-out{display:block!important}
 .acc-admin .tc-pills{display:grid;grid-template-columns:repeat(2,1fr)}.acc-admin .tc-pill{justify-content:center}

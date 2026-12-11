@@ -266,6 +266,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-08 (Zack): sign-in is for private/personal Google accounts only, NOT for school students for now (school not keen). Sign-in page says "your own Google account", no school wording. Don't point pupils at sign-in.
 - Cloud sessions' proxy may block madebyzack.co.uk and the API, so live checks need Zack's browser.
 
+- 2026-12-11 (Zack): every admin-only tool lives on ONE page, /settings/ (title "Admin", admins only via html.is-owner; others see "Sorry, this page is not available"). Removed the gold Admin box from /account/ and the Admin door from /teach/; the report pop-up's "See all reports" link shows to admins only. Reports, Brittcoins and Fast Four keep their URLs (breadcrumb Home > Admin > page). /settings/ is not the settings gear (text size etc.). APIs still check admin on the server.
 - 2026-12-09: four user kinds: student, teacher, admin, parent. Admins = ADMIN_EMAILS GitHub variable (empty = first TEACHER_EMAILS address, i.e. Zack). Admin area on /account/ (admins only): timetable card + links to Timetable, Reports list, Fast Four, Brittcoins (API: reports list/done/delete, coins summary and sheetlink need admin; any teacher can still send a report). /teach/ is now a slim title row + pills (Exams, Host a game), no timetable. Parent role exists in the API only (no page, no features); a parent sign-in page must come with a GDPR check (adult tick, openid only).
 
 ## Paint Rush
