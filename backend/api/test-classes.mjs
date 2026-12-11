@@ -68,4 +68,5 @@ r = await call("POST", "/admin/signups", { uid: x.uid, ok: false }, zack); asser
 r = await call("POST", "/timetable", { notes: [{ g: "10/Cs1", dt: "2026-12-10", p: "2", n: "Didn't finish <task> 2", ok: true }] }, zack);
 assert.deepEqual(r.timetable.notes, [{ g: "10/Cs1", dt: "2026-12-10", p: "2", n: "Didn't finish task 2", ok: 1 }]);
 r = await call("POST", "/timetable", { notes: [{ g: "x", dt: "bad" }] }, zack); assert.equal(r.status, 400);
+r = await call("POST", "/timetable", { drops: [{ dt: "2026-12-18", p: "4" }] }, zack); assert.deepEqual(r.timetable.drops, [{ dt: "2026-12-18", p: "4" }]); assert.equal(r.timetable.notes.length, 1);
 console.log("classes + teacher sign-up: all ok");
