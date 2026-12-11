@@ -57,8 +57,24 @@
        "That's the welcome box. Click General under New File, or click anywhere outside the box."
       ]
      ],
-     "screen": "blender-splash:general",
-     "verb": "Click General"
+     "pics": [
+      {
+       "img": "blender/splash.webp",
+       "hot": [
+        21.5,
+        58.8,
+        27.75,
+        6.0
+       ],
+       "zoom": [
+        25.0,
+        23.0,
+        50.0
+       ],
+       "verb": "Click General",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Turn the view",
@@ -133,9 +149,24 @@
        "It must be the 0 on the number pad on the right of the keyboard. No number pad? Click the small camera icon next to the coloured balls."
       ]
      ],
-     "screen": "blender:camera",
-     "verb": "Or this",
-     "cap": "Or click the camera icon."
+     "pics": [
+      {
+       "img": "blender/default.webp",
+       "hot": [
+        58.5,
+        47.6,
+        5.0,
+        8.0
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Or this",
+       "cap": "Or click the camera icon."
+      }
+     ]
     }
    ],
    "done": "You can turn, zoom and slide the view, and get back with Home.",
@@ -156,8 +187,23 @@
        "Click right on the grey cube, not the space around it."
       ]
      ],
-     "screen": "blender:cube",
-     "verb": "Click the cube"
+     "pics": [
+      {
+       "img": "blender/default.webp",
+       "hot": [
+        43.33,
+        42.67,
+        16.0,
+        28.09
+       ],
+       "zoom": [
+        12.5,
+        15.0,
+        56.25
+       ],
+       "verb": "Click the cube"
+      }
+     ]
     },
     {
      "h": "Move it",
@@ -271,8 +317,24 @@
       "shift",
       "a"
      ],
-     "screen": "blender-add:",
-     "verb": "Mesh, then a shape"
+     "pics": [
+      {
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        33.5,
+        18.8,
+        23.5,
+        5.4
+       ],
+       "zoom": [
+        0.0,
+        10.0,
+        50.0
+       ],
+       "verb": "Mesh, then a shape",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Copy a shape",
@@ -325,16 +387,46 @@
        "There are four small round buttons in a row at the top right. Click the third one."
       ]
      ],
-     "screen": "blender:shade2",
-     "verb": "Click the third ball"
+     "pics": [
+      {
+       "img": "blender/default.webp",
+       "hot": [
+        54.75,
+        5.2,
+        3.62,
+        5.6
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click the third ball"
+      }
+     ]
     },
     {
      "h": "Pick a shape",
      "do": "Click the shape you want to colour.",
      "mouse": "left",
      "stuck": [],
-     "screen": "blender-mat0:cube",
-     "verb": "Click the shape"
+     "pics": [
+      {
+       "img": "blender/material.webp",
+       "hot": [
+        36.25,
+        38.0,
+        18.0,
+        31.6
+       ],
+       "zoom": [
+        18.75,
+        20.0,
+        50.0
+       ],
+       "verb": "Click the shape"
+      }
+     ]
     },
     {
      "h": "Open Material",
@@ -346,9 +438,24 @@
        "It might already have a material. You can skip to the next step."
       ]
      ],
-     "screen": "blender-mat0:new",
-     "verb": "Click New",
-     "cap": "The red ball tab is at the bottom of the column."
+     "pics": [
+      {
+       "img": "blender/material-new.webp",
+       "hot": [
+        75.78,
+        37.33,
+        23.56,
+        5.16
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
+       "verb": "Click New",
+       "cap": "The red ball tab is at the bottom of the column."
+      }
+     ]
     },
     {
      "h": "Choose the colour",
@@ -360,8 +467,23 @@
        "They share one material. Click the shape, then click the number next to the material name to make it its own."
       ]
      ],
-     "screen": "blender-mat:basecolor",
-     "verb": "Click this bar"
+     "pics": [
+      {
+       "img": "blender/material.webp",
+       "hot": [
+        84.0,
+        60.44,
+        12.22,
+        4.98
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
+       "verb": "Click this bar"
+      }
+     ]
     }
    ],
    "done": "Your shape has its own colour.",
@@ -380,8 +502,24 @@
      ],
      "t": "A point light is like a light bulb.",
      "stuck": [],
-     "screen": "blender-addlight:",
-     "verb": "Light, then Point"
+     "pics": [
+      {
+       "img": "blender/add-light.webp",
+       "hot": [
+        38.75,
+        37.6,
+        23.5,
+        5.6
+       ],
+       "zoom": [
+        9.38,
+        15.0,
+        50.0
+       ],
+       "verb": "Light, then Point",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Move it",
@@ -410,9 +548,24 @@
        "Turn on the third ball at the top right (Material Preview)."
       ]
      ],
-     "screen": "blender-light:power",
-     "verb": "Make this bigger",
-     "cap": "The green bulb tab must be picked."
+     "pics": [
+      {
+       "img": "blender/light.webp",
+       "hot": [
+        82.44,
+        53.51,
+        13.78,
+        4.62
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
+       "verb": "Make this bigger",
+       "cap": "The green bulb tab must be picked."
+      }
+     ]
     }
    ],
    "done": "Your scene has a light you can move and brighten.",
@@ -438,8 +591,24 @@
        "Look inside Align View: it is the last item."
       ]
      ],
-     "screen": "blender-view:",
-     "verb": "Click this"
+     "pics": [
+      {
+       "img": "blender/align-camera.webp",
+       "hot": [
+        42.88,
+        74.2,
+        40.5,
+        5.6
+       ],
+       "zoom": [
+        6.25,
+        0.0,
+        50.0
+       ],
+       "verb": "Click this",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Render",
@@ -464,8 +633,24 @@
      "do": "In the new window click Image, then Save As.",
      "t": "Pick your folder, name it, press Save Image. It saves a .png you can share.",
      "stuck": [],
-     "screen": "blender-render:saveas",
-     "verb": "Click Save As"
+     "pics": [
+      {
+       "img": "blender/save-render.webp",
+       "hot": [
+        25.94,
+        35.75,
+        34.06,
+        7.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        40.0
+       ],
+       "verb": "Click Save As",
+       "side": "right"
+      }
+     ]
     }
    ],
    "done": "You have a finished picture of your scene.",
@@ -485,8 +670,24 @@
      ],
      "t": "It looks a bit bumpy.",
      "stuck": [],
-     "screen": "blender-add:",
-     "verb": "UV Sphere"
+     "pics": [
+      {
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        35.4,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "UV Sphere",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Shade smooth",
@@ -499,8 +700,24 @@
        "Make sure you right-click on the sphere itself, with your mouse over the 3D area."
       ]
      ],
-     "screen": "blender-right:",
-     "verb": "Click Shade Smooth"
+     "pics": [
+      {
+       "img": "blender/shade-smooth.webp",
+       "hot": [
+        25.43,
+        31.09,
+        36.0,
+        6.17
+       ],
+       "zoom": [
+        21.88,
+        38.0,
+        43.75
+       ],
+       "verb": "Click Shade Smooth",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Make it rounder",
@@ -632,8 +849,23 @@
      "mouse": "left",
      "t": "This is the child.",
      "stuck": [],
-     "screen": "blender:cube",
-     "verb": "Click the child"
+     "pics": [
+      {
+       "img": "blender/default.webp",
+       "hot": [
+        43.33,
+        42.67,
+        16.0,
+        28.09
+       ],
+       "zoom": [
+        12.5,
+        15.0,
+        56.25
+       ],
+       "verb": "Click the child"
+      }
+     ]
     },
     {
      "h": "Then the parent",
@@ -1374,8 +1606,23 @@
      "do": "Click the green bulb tab and change Power (or Strength for the sun).",
      "t": "Turn on Material Preview to see the light.",
      "stuck": [],
-     "screen": "blender-light:power",
-     "verb": "Change this"
+     "pics": [
+      {
+       "img": "blender/light.webp",
+       "hot": [
+        82.44,
+        53.51,
+        13.78,
+        4.62
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
+       "verb": "Change this"
+      }
+     ]
     }
    ],
    "done": "You can use point, sun and spot lights.",
@@ -1393,8 +1640,23 @@
      ],
      "t": "You see what the camera sees.",
      "stuck": [],
-     "screen": "blender:camera",
-     "verb": "Or click this"
+     "pics": [
+      {
+       "img": "blender/default.webp",
+       "hot": [
+        58.5,
+        47.6,
+        5.0,
+        8.0
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Or click this"
+      }
+     ]
     },
     {
      "h": "Open the sidebar",
@@ -1620,8 +1882,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:",
-       "verb": "Mesh, then UV Sphere"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        35.4,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "UV Sphere",
+       "side": "right"
       }
      ],
      "card": 3,
@@ -1633,8 +1907,20 @@
      "mouse": "right",
      "pics": [
       {
-       "screen": "blender-right:",
-       "verb": "Click Shade Smooth"
+       "img": "blender/shade-smooth.webp",
+       "hot": [
+        25.43,
+        31.09,
+        36.0,
+        6.17
+       ],
+       "zoom": [
+        21.88,
+        38.0,
+        43.75
+       ],
+       "verb": "Click Shade Smooth",
+       "side": "left"
       }
      ],
      "card": 7,
@@ -1692,8 +1978,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cone",
-       "verb": "Mesh, then Cone"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        48.0,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cone",
+       "side": "right"
       }
      ],
      "card": 2,
@@ -1705,7 +2003,18 @@
      "t": "Extra: add tiny black balls for eyes and buttons, and a cylinder hat.",
      "pics": [
       {
-       "screen": "blender-mat:basecolor",
+       "img": "blender/material.webp",
+       "hot": [
+        84.0,
+        60.44,
+        12.22,
+        4.98
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
        "verb": "Pick a colour"
       }
      ],
@@ -1733,7 +2042,18 @@
      ],
      "pics": [
       {
-       "screen": "blender:cube",
+       "img": "blender/default.webp",
+       "hot": [
+        43.33,
+        42.67,
+        16.0,
+        28.09
+       ],
+       "zoom": [
+        12.5,
+        15.0,
+        56.25
+       ],
        "verb": "Click the cube"
       }
      ],
@@ -1749,8 +2069,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cone",
-       "verb": "Mesh, then Cone"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        48.0,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cone",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -1802,8 +2134,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cube",
-       "verb": "Mesh, then Cube"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        22.8,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cube",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -1814,7 +2158,18 @@
      "t": "Extra: add windows, and a cylinder for a chimney.",
      "pics": [
       {
-       "screen": "blender-mat:basecolor",
+       "img": "blender/material.webp",
+       "hot": [
+        84.0,
+        60.44,
+        12.22,
+        4.98
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
        "verb": "Pick a colour"
       }
      ],
@@ -1851,8 +2206,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cylinder",
-       "verb": "Mesh, then Cylinder"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        43.8,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cylinder",
+       "side": "right"
       }
      ],
      "card": 3,
@@ -1869,8 +2236,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cone",
-       "verb": "Mesh, then Cone"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        48.0,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cone",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -1903,8 +2282,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:ico",
-       "verb": "Mesh, then Ico Sphere"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        39.6,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Ico Sphere",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -1915,7 +2306,18 @@
      "t": "Extra: add tiny coloured balls as decorations. Press A to pick everything, then Shift and D to make a forest.",
      "pics": [
       {
-       "screen": "blender-mat:basecolor",
+       "img": "blender/material.webp",
+       "hot": [
+        84.0,
+        60.44,
+        12.22,
+        4.98
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
        "verb": "Pick a colour"
       }
      ],
@@ -1942,8 +2344,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cylinder",
-       "verb": "Mesh, then Cylinder"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        43.8,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cylinder",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -1959,8 +2373,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cone",
-       "verb": "Mesh, then Cone"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        48.0,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cone",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -1977,8 +2403,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cube",
-       "verb": "Mesh, then Cube"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        22.8,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cube",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -2001,7 +2439,18 @@
      "do": "White body, red nose and fins.",
      "pics": [
       {
-       "screen": "blender-mat:basecolor",
+       "img": "blender/material.webp",
+       "hot": [
+        84.0,
+        60.44,
+        12.22,
+        4.98
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
        "verb": "Pick a colour"
       }
      ],
@@ -2067,7 +2516,18 @@
      ],
      "pics": [
       {
-       "screen": "blender:cube",
+       "img": "blender/default.webp",
+       "hot": [
+        43.33,
+        42.67,
+        16.0,
+        28.09
+       ],
+       "zoom": [
+        12.5,
+        15.0,
+        56.25
+       ],
        "verb": "Click the cube"
       }
      ],
@@ -2101,8 +2561,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:",
-       "verb": "Mesh, then UV Sphere"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        35.4,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "UV Sphere",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -2118,8 +2590,20 @@
      ],
      "pics": [
       {
-       "screen": "blender-add:cube",
-       "verb": "Mesh, then Cube"
+       "img": "blender/add-mesh.webp",
+       "hot": [
+        38.5,
+        22.8,
+        23.25,
+        5.4
+       ],
+       "zoom": [
+        9.38,
+        10.0,
+        50.0
+       ],
+       "verb": "Cube",
+       "side": "right"
       }
      ],
      "stuck": []
@@ -2129,7 +2613,18 @@
      "do": "Grey body, green eyes. Push Metallic up to 1 to make it shiny.",
      "pics": [
       {
-       "screen": "blender-mat:basecolor",
+       "img": "blender/material.webp",
+       "hot": [
+        84.0,
+        60.44,
+        12.22,
+        4.98
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
        "verb": "Pick a colour"
       }
      ],
