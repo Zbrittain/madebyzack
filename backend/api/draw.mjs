@@ -31,7 +31,7 @@
 import crypto from "node:crypto";
 import { isRude } from "./names.mjs";
 
-export const READY_MS = 5000, REVEAL_MS = 12000, START_MS = 15000, COUNT_MS = 5000, IDLE_REVEAL_MS = 5000;
+export const INTRO_MS = 12000, READY_MS = 5000, REVEAL_MS = 12000, START_MS = 15000, COUNT_MS = 5000, IDLE_REVEAL_MS = 5000;
 const ROUNDS = [5, 8, 10, 15, 20], SECS = [45, 60, 80, 100];
 const MAX_TERMS = 120, MAX_PIECES = 1500;
 
@@ -184,7 +184,7 @@ function roundFields(meta, players, r, t) {
   const m = { ...meta, drawers, terms };
   drawers[r] = pickDrawer(m, players); terms[r] = pickTerm(m);
   const order = (meta.order || []).filter((i) => i !== drawers[r]);
-  const start = t + READY_MS;
+  const start = t + READY_MS + (r === 0 ? INTRO_MS : 0);   // round 1 waits for the How to play slides (game.js intro)
   return { phase: "draw", qi: r, drawers, terms, order, letters: [], roundStart: start, endsAt: start + meta.settings.secs * 1000 };
 }
 // Called on every state check: ends a round when time is up or everyone has it,

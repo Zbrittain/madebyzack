@@ -20,7 +20,7 @@
 //   /game/move {code, pid, x, y} host: pick a player up on the board and drop them somewhere else
 import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
-const GO_MS = 4000;
+const GO_MS = 16000;   // 12 s of How to play slides, then 3, 2, 1 (game.js intro)
 
 export const START_ENERGY = 60;  // everyone starts with this much
 export const JUMP_COST = 5;      // energy for each jump (walking costs 1 for every 20 units)

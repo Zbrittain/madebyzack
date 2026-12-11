@@ -674,6 +674,61 @@
   }
 
   // How long until the game clock starts (the server gives a few seconds for the 3, 2, 1)
+  // ---- How to play slides (Zack, 2026-12-11 round 2: "instead of the 3, 2, 1, skippable instruction slides that fade
+  // into each other, with diagrams from the game"). The server waits 16 s before the clock starts (GO_MS; Pixel
+  // Pictures' first round waits INTRO_MS more), so everyone sees about 12 s of slides, then the 3, 2, 1. Each slide shows
+  // the game's own scene (gamecards.js) stopped at that step. Pupils can skip; the board shows them big for the class.
+  // Not in the typing games (Class race keeps a plain 3, 2, 1).
+  var SLIDES = {
+    bughunt: [["Read the question and click the right answer, or press 1, 2, 3 or 4."], ["Every right answer zaps the bug. Three right in a row is a bonus zap."], ["Work together as a class to beat the 404 bug before the questions run out."]],
+    bounty: [["Read the question and click the right answer, or press 1, 2, 3 or 4."], ["Every right answer earns gems. Three right in a row earns a bonus."], ["Spend gems on power-ups like Double zap and Shield. Wrong answers never lose gems."]],
+    fort: [["Every right answer fills your energy. Wrong answers lose nothing."], ["Spend energy on snow walls. They block snowballs."], ["Roll a snowball, then click a player to throw it. Three right in a row makes a giant one."]],
+    tycoon: [["Click the right answer, or press 1, 2, 3 or 4."], ["Every right answer earns gems. Three in a row earns double."], ["Spend gems on servers and upgrades so every answer earns more. The most gems wins."]],
+    paint: [["Every right answer gives you energy. Running and jumping use it."], ["Move with the arrow keys or WASD. Squares you touch turn your team's colour."], ["Paint more of the map than the other team. The team with the most squares wins."]],
+    climb: [["Every right answer gives you energy. Jumping uses it."], ["Move with the arrow keys or WASD. Press Space to jump up the ledges."], ["Climb as high as you can. The highest climber wins."]],
+    fish: [["Every right answer gives you energy. Casting your line uses it."], ["Sail with the arrow keys. Press Space to cast. Deeper water costs more, but has bigger fish."], ["Fish go in your bag. When it's full, sail to a buyer and sell your fish for gems."],
+           [0, "Spend gems in the shop", "Buy a bigger bag, a better rod or a faster boat. The most data sold wins."]],
+    draw: [["When it's your turn, hold the button to see your word. Cover your screen, then draw it."], ["Everyone else types what they think the drawing is. Spelling doesn't need to be perfect."], ["The quicker you guess, the more points you get. The drawer scores too."]],
+    geo: [["Look around the picture for clues."], ["Drop a pin on the map where you think it is."], ["The closer your pin, the more points you get."]]
+  };
+  var INAMES = { bughunt: "Bug Hunt", bounty: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point" };
+  var introT = [];
+  function intro(s, host) {
+    introT.forEach(clearTimeout); introT = [];
+    var old = root.querySelector(":scope > .g-intro"); if (old) old.remove();
+    var cid = s.mode === "bounty" ? "bughunt" : s.mode || "bughunt", list = SLIDES[s.mode || "bughunt"];
+    var ms = s.mode === "draw" ? (s.roundStart ? s.roundStart - (Date.now() + (s.offset || 0)) : 0) : goIn(s);
+    var count = s.mode !== "draw" && s.mode !== "geo";
+    if (!list || !window.MBZ_CARDS || ms == null || ms < 6000) { if (count && window.MBZFX) MBZFX.countdown(ms); return; }
+    var titles = MBZ_CARDS.list(cid), sc = MBZ_CARDS.has(cid) ? MBZ_CARDS.scene(cid) : "", name = INAMES[s.mode || "bughunt"] || "";
+    var slides = list.map(function (x, i) { return x.length > 1 ? { beat: x[0], t: x[1], d: x[2] } : { beat: i + 1, t: titles[i] || "", d: x[0] }; });
+    var showMs = ms - (count ? 3600 : 400), per = Math.max(2400, showMs / slides.length);
+    var ov = document.createElement("div"); ov.className = "g-intro g-keep"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "How to play " + name);
+    ov.innerHTML = '<div class="g-ibox"><p class="g-ihead">How to play <b>' + esc(name) + "</b></p>" +
+      slides.map(function (sl, i) {
+        return '<div class="g-islide' + (i ? "" : " on") + '"><span class="g-tile gc-play g-iart gb-' + sl.beat + '"><span class="g-tart">' + sc + "</span></span>" +
+          '<div class="g-itext">' + (sl.beat ? '<i class="g-stepno">' + sl.beat + "</i>" : "") + "<b>" + esc(sl.t) + "</b><p>" + esc(sl.d) + "</p></div></div>"; }).join("") +
+      '<div class="g-ibar"><span class="g-idots">' + slides.map(function (x, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</span>" +
+      '<span class="g-iwait tabnum" aria-live="polite"></span><button type="button" class="gbtn g-ghost g-small g-iskip">' + (host ? "Hide" : "Skip") + "</button></div></div>";
+    root.appendChild(ov);
+    var idx = 0, end = Date.now() + ms;
+    function go(i) {
+      idx = i;
+      [].forEach.call(ov.querySelectorAll(".g-islide"), function (el, k) { el.classList.toggle("on", k === i); });
+      [].forEach.call(ov.querySelectorAll(".g-idots i"), function (el, k) { el.classList.toggle("on", k === i); });
+    }
+    for (var i = 1; i < slides.length; i++) introT.push(setTimeout(go.bind(null, i), i * per));
+    function close() { ov.classList.add("g-iout"); introT.push(setTimeout(function () { ov.remove(); }, 400)); }
+    var tick = setInterval(function () {
+      if (!ov.isConnected) return clearInterval(tick);
+      var left = Math.ceil((end - Date.now()) / 1000);
+      var w = ov.querySelector(".g-iwait"); if (w) w.textContent = left > 0 ? "Starting in " + left + " s" : "";
+    }, 250);
+    introT.push(setTimeout(close, Math.max(0, showMs)));
+    if (count && window.MBZFX) introT.push(setTimeout(function () { MBZFX.countdown(end - Date.now()); }, Math.max(0, ms - 3600)));
+    ov.querySelector(".g-iskip").onclick = function () { ov.classList.add("g-iskipped"); };
+    ov.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" && idx < slides.length - 1) go(idx + 1); if (e.key === "ArrowLeft" && idx > 0) go(idx - 1); });
+  }
   function goIn(s) {
     var at = s.startAt || (s.phase === "question" ? s.qStart : 0);
     return at ? at - (Date.now() + (s.offset || 0)) : null;
@@ -1110,7 +1165,7 @@
       if (window.MBZFX && !s.practice) {
         MBZFX.role("pupil");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
-        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done") { if (s.mode === "race") MBZFX.countdown(goIn(s)); else intro(s, false); }
         if (was !== "done" && s.phase === "done" && !root.querySelector(".fx-pdwrap")) setTimeout(function () { MBZFX.finale(root, false, s); }, 60);
       }
       youBar(s);
@@ -1949,8 +2004,8 @@
       if (window.MBZFX) {
         MBZFX.role("host");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
-        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
-        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && !s.joined) setTimeout(function () { howCard(s, 10000); }, Math.max(0, goIn(s) || 0) + 300);
+        if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done") { if (s.mode === "race") MBZFX.countdown(goIn(s)); else intro(s, true); }
+        if (was === "lobby" && s.phase === "live" && s.mode === "race" && !s.joined) setTimeout(function () { howCard(s, 10000); }, Math.max(0, goIn(s) || 0) + 300);
         if (was !== "done" && s.phase === "done" && !root.querySelector(".fx-pdwrap")) setTimeout(function () { MBZFX.finale(root, true, s); }, 60);
       }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);

@@ -21,7 +21,7 @@
 //   host: /game/next (start, or end early), /game/weather {kind: blizzard|thaw|stop|go}, /game/kick, /game/end
 import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
-const GO_MS = 4000;
+const GO_MS = 16000;   // 12 s of How to play slides, then 3, 2, 1 (game.js intro)
 
 export const RULES = { rightPoints: 10, rightEnergy: 10, roll: 10, fix: 25, fixBricks: 2, fort: [40, 80], size: [3, 5, 8],
   hit: 20, gain: 10, safeMs: 15000, blizzardMs: 30000, maxBalls: 6 };
