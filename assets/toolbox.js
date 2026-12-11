@@ -46,7 +46,14 @@
     if (/<!doctype|<html[\s>]/i.test(h)) return h.replace(/<\/head>/i, "<style>" + css + "</style></head>");
     return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><base target=\"_blank\"><style>" + css + "</style></head><body>" + h + "</body></html>";
   }
-  function draw(f) { if (!f.dataset.done) { f.dataset.done = "1"; f.srcdoc = doc(D[+f.getAttribute("data-i")] || {}); } }
+  // each picture grows to fit what it shows, so there are never scroll bars (Zack, 2026-12-11)
+  function fit(f) { try { var d = f.contentDocument; if (!d || !d.documentElement) return; d.documentElement.style.overflow = "hidden";
+    f.style.height = "40px";
+    f.style.height = Math.min(Math.max(d.documentElement.scrollHeight + 4, 60), 900) + "px"; } catch (e) {} }
+  function draw(f) { if (!f.dataset.done) { f.dataset.done = "1"; f.addEventListener("load", function () { fit(f); setTimeout(function () { fit(f); }, 400);
+      try { [].forEach.call(f.contentDocument.images, function (im) { im.addEventListener("load", function () { fit(f); }); }); } catch (e) {} });
+    f.srcdoc = doc(D[+f.getAttribute("data-i")] || {}); } }
+  window.addEventListener("resize", function () { document.querySelectorAll(".tb-view[data-done]").forEach(fit); });
   var frames = document.querySelectorAll(".tb-view");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { draw(en.target); io.unobserve(en.target); } }); }, { rootMargin: "300px" });

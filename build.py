@@ -1703,7 +1703,7 @@ def build_toolbox():
         tip = f'<p class="tb-tip">{svg("bulb")}<span>{e(x["tip"])}</span></p>' if x.get("tip") else ""
         return (f'<li class="tb-card" data-tier="{x["tier"]}" id="tb-{i}"><div class="tb-top"><h3>{e(x["title"])}</h3><span class="eq-lv eq-lv{x["tier"]}">{lv[x["tier"]]}</span></div>'
                 f'<p class="tb-what">{e(x["what"])}</p>{code}{tip}'
-                f'<p class="tb-lbl">What it looks like</p><iframe class="tb-view" title="What {e(x["title"])} looks like" sandbox="" data-i="{i}"></iframe>'
+                f'<p class="tb-lbl">What it looks like</p><iframe class="tb-view" title="What {e(x["title"])} looks like" sandbox="allow-same-origin" scrolling="no" data-i="{i}"></iframe>'
                 f'<button type="button" class="btn ghost tb-try" data-try="{i}">{svg("terminal")}<span>Try it in the editor</span></button></li>')
     def group(gid, title, line, ids):
         chips = "".join(f'<a class="tb-chip" href="#c-{c}">{svg(cats[c][2])}<span>{e(cats[c][1])}</span></a>' for c in ids)
@@ -2417,6 +2417,7 @@ def main():
     os.makedirs(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copy(os.path.join(ROOT, "CNAME"), OUT)
+    shutil.copy(os.path.join(ROOT, "assets", "images", "icon-180.png"), os.path.join(OUT, "icon.png"))   # /icon.png is used in code lessons and toolbox examples
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     build_home()
     build_revise()

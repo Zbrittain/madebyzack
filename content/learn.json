@@ -1121,7 +1121,7 @@
      "steps": [
       {
        "t": "Type this.",
-       "code": "<img src=\"/icon.png\" alt=\"The MadeByZack logo\">",
+       "code": "<img src=\"/assets/images/icon-180.png\" alt=\"The MadeByZack logo\">",
        "check": {
         "html": "<img\\s[^>]*src\\s*=\\s*\\\"[^\\\"]+\\\""
        },
@@ -1129,7 +1129,7 @@
       },
       {
        "t": "Add <b>width=\"100\"</b> inside the tag to make it smaller.",
-       "code": "<img src=\"/icon.png\" alt=\"The MadeByZack logo\" width=\"100\">",
+       "code": "<img src=\"/assets/images/icon-180.png\" alt=\"The MadeByZack logo\" width=\"100\">",
        "check": {
         "html": "<img[^>]*width\\s*=\\s*\\\"?\\d+"
        }
