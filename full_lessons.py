@@ -53,11 +53,57 @@ def load(root):
             for lv in p["task"]["levels"]:
                 for q in lv.get("q", []):
                     need(q.get("q") and q.get("answer"), f"part {i}: every task question needs q and answer")
+            for a in p.get("activities", []):
+                need(a.get("type") in ACTS, f'part {i}: activity type must be one of {sorted(ACTS)}')
+                need(a.get("title") and a.get("do"), f'part {i}: every activity needs a title and a "do" instruction')
         need(chr(0x2192) not in raw, "please don't use the arrow character")
+        if L.get("times"):
+            for k, want in enumerate(L.get("lengths", [50, 60])):
+                tot = sum(st["m"][k] for st in stages(L))
+                need(tot == want, f"the stage timings for the {want} minute version add up to {tot}")
         L["slug"] = f'{L["sub"]}-{L["n"]}'
         L["url"] = f'/teach/lessons/{L["sub"]}/{L["n"]}/'
         out.append(L)
     return out
+
+
+ACTS = {"gaps", "match", "order", "table", "spot", "exam"}
+KIND = {"starter": "check", "intro": "teach", "explain": "teach", "try": "do", "act": "do", "task": "do", "plenary": "check"}
+
+
+def stages(L):
+    """The timed stages of a lesson, in order: [{id, n (name), k (teach / do / check), m: [minutes in 50, minutes in 60]}].
+    Times come from "times" (starter, intro, plenary) and each part's "min" (explain, try, task) and each activity's "min"."""
+    T = L.get("times") or {}
+    out = [{"id": "starter", "n": "Starter: Fast Four", "s": "Starter", "m": T.get("starter", [5, 6])},
+           {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4])}]
+    an = 0
+    for pi, p in enumerate(L["parts"], 1):
+        M = p.get("min") or {}
+        out.append({"id": f"explain{pi}", "n": p["title"], "s": "Teach", "m": M.get("explain", [4, 5])})
+        if (p.get("try") or {}).get("embed"):
+            out.append({"id": f"try{pi}", "n": "Try it", "s": "Try it", "m": M.get("try", [2, 2])})
+        for a in p.get("activities", []):
+            an += 1
+            out.append({"id": f"act{an}", "n": f'Activity {an}: {a["title"]}', "s": f"Act {an}", "m": a.get("min", [3, 3])})
+        out.append({"id": f"task{pi}", "n": f"Task {pi}", "s": f"Task {pi}", "m": M.get("task", [5, 6])})
+    out.append({"id": "plenary", "n": "Plenary", "s": "Plenary", "m": T.get("plenary", [4, 5])})
+    for st in out:
+        st["k"] = KIND[re.sub(r"\d+$", "", st["id"])]
+    return out
+
+
+def shuf(items, salt=""):
+    """A fixed shuffle (the same on the page and in the PowerPoints), never left in the starting order."""
+    idx = sorted(range(len(items)), key=lambda i: hashlib.md5((salt + str(i) + str(items[i])).encode()).hexdigest())
+    if idx == list(range(len(items))) and len(items) > 1:
+        idx = idx[1:] + idx[:1]
+    return idx
+
+
+def gap_bits(text):
+    """'A [[LAN]] is small' gives ['A ', ('LAN',), ' is small']."""
+    return [(b,) if i % 2 else b for i, b in enumerate(re.split(r"\[\[(.+?)\]\]", text))]
 
 
 def ff_options(q):
@@ -86,7 +132,7 @@ def build(ctx, lessons):
         if HAVE_PPTX:
             d = os.path.join(out_dir, L["url"].strip("/"))
             os.makedirs(d, exist_ok=True)
-            for kind in ("slides", "worksheet", "worksheet-answers"):
+            for kind in ("slides", "slides-60", "worksheet", "worksheet-answers") if L.get("times") else ("slides", "worksheet", "worksheet-answers"):
                 fn = f'{L["slug"]}-{kind}.pptx'
                 make_pptx(L, kind, os.path.join(d, fn), subname, sub_url(sub))
                 files[kind] = L["url"] + fn
@@ -94,20 +140,29 @@ def build(ctx, lessons):
         def tnote(t):
             return f'<div class="fl-tn t-show"><span class="tonly">{svg("key")}Teacher notes</span><p>{t}</p></div>' if t else ""
 
+        ST = stages(L)
+        sid = {st["id"]: i for i, st in enumerate(ST)}
+        timed = bool(L.get("times"))
+
+        def st(k):
+            return f' data-st="{sid[k]}"' if timed else ""
         S = []
         S.append(f'''<section class="ls-s ls-title fl-cover" data-part="Lesson"><p class="fl-kick">{e(sub)} {e(subname)} &middot; Lesson {L["n"]}</p>
-<h2>{e(L["title"])}</h2><p class="muted">{L.get("minutes", 50)} minutes</p></section>''')
+<h2>{e(L["title"])}</h2><p class="muted">{"50 or 60 minutes" if timed else str(L.get("minutes", 50)) + " minutes"}</p></section>''')
         # Fast Four
         ff = L["fastfour"]
         qs = "".join(f'''<li class="fl-ffq"><p><b>{i}.</b> {e(q["q"])}</p><ol class="fl-opts" type="A">{"".join(f'<li{" data-ok" if o == q["a"] else ""}>{e(o)}</li>' for o in ff_options(q))}</ol>
 <p class="fl-why" hidden>{svg("checkcircle")}{e(q.get("why", ""))}</p></li>''' for i, q in enumerate(ff["questions"], 1))
-        S.append(f'''<section class="ls-s fl-ff" data-part="Starter: Fast Four"><h2>{badge("zap")}Fast Four</h2>
+        S.append(f'''<section class="ls-s fl-ff" data-part="Starter: Fast Four"{st("starter")}><h2>{badge("zap")}Fast Four</h2>
 <p class="muted">Four quick questions on last lesson{(" (" + e(ff["from"]) + ")") if ff.get("from") else ""}.</p><ol class="fl-ffl">{qs}</ol>
-<div class="fl-btns"><button type="button" class="stepbtn fl-ffans" aria-pressed="false">{svg("checkcircle")}<span>Show answers</span></button>
-<a class="stepbtn t-show" href="/teach/fast-four/">{svg("file")}<span>Make it a Google Form</span></a></div>{tnote(L.get("teacher", ""))}</section>''')
+<div class="fl-btns"><button type="button" class="stepbtn main fl-ffnext">{svg("checkcircle")}<span>Go through the answers</span></button>
+<button type="button" class="stepbtn fl-ffans" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>
+<button type="button" class="stepbtn t-show fl-ffchg">{svg("cycle")}<span>Change topic</span></button>
+<a class="stepbtn t-show" href="/teach/fast-four/">{svg("file")}<span>Make it a Google Form</span></a></div>
+<div class="fl-ffpick" hidden></div>{tnote(L.get("teacher", ""))}</section>''')
         # Aim + success
         lv = "".join(f'<li class="fl-lv{i}"><b>{e(c.split(":", 1)[0])}</b><span>{e(c.split(":", 1)[1].strip() if ":" in c else c)}</span></li>' for i, c in enumerate(L.get("success", []), 1))
-        S.append(f'''<section class="ls-s fl-aim" data-part="What we are learning"><h2>{badge("target")}What we are learning</h2>
+        S.append(f'''<section class="ls-s fl-aim" data-part="What we are learning"{st("intro")}><h2>{badge("target")}What we are learning</h2>
 <p class="fl-big">{e(L["aim"])}</p>{f'<ul class="fl-succ">{lv}</ul>' if lv else ""}</section>''')
         # Key words
         kw = []
@@ -117,16 +172,21 @@ def build(ctx, lessons):
 {f'<p class="fl-eg"><b>Example:</b> {e(k["example"])}</p>' if k.get("example") else ""}{f'<p class="fl-not"><b>Careful:</b> {e(k["not"])}</p>' if k.get("not") else ""}</div>''')
             else:
                 kw.append(f'<div class="fl-kw"><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p></div>')
-        S.append(f'<section class="ls-s fl-kws" data-part="Key words"><h2>{badge("book")}Key words</h2><div class="fl-kwg">{"".join(kw)}</div></section>')
+        S.append(f'<section class="ls-s fl-kws" data-part="Key words"{st("intro")}><h2>{badge("book")}Key words</h2><div class="fl-kwg">{"".join(kw)}</div></section>')
         # Parts
+        an = 0
         for pi, p in enumerate(L["parts"], 1):
-            S.append(f'''<section class="ls-s fl-ex" data-part="Part {pi}: {e(p["title"])}"><h2>{badge(p.get("icon", "bulb"))}{e(p["title"])}</h2>
+            S.append(f'''<section class="ls-s fl-ex" data-part="Part {pi}: {e(p["title"])}"{st(f"explain{pi}")}><h2>{badge(p.get("icon", "bulb"))}{e(p["title"])}</h2>
 {"".join(block_html(b, e, svg, badge) for b in p.get("explain", []))}{tnote(p.get("teacher", ""))}</section>''')
             t = p.get("try")
             if t and t.get("embed"):
                 src = f'{sub_url(sub)}?embed={e(t["embed"])}' + (f'&amp;part={e(t["part"])}' if t.get("part") else "")
-                S.append(f'''<section class="ls-s ls-ex fl-try" data-part="Part {pi}: Try it"><p class="ls-exh">{svg("play")}Try it: {e(t.get("label", ""))}</p>
+                S.append(f'''<section class="ls-s ls-ex fl-try" data-part="Part {pi}: Try it"{st(f"try{pi}")}><p class="ls-exh">{svg("play")}Try it: {e(t.get("label", ""))}</p>
 <iframe class="ls-frame" data-e="{e(t["embed"])}" src="{src}" title="{e(t.get("label", "Try it"))}" loading="lazy"></iframe></section>''')
+            for a in p.get("activities", []):
+                an += 1
+                S.append(f'''<section class="ls-s fl-act fl-a-{a["type"]}" data-part="Part {pi}: Activity {an}"{st(f"act{an}")}><h2>{badge(ACT_ICON[a["type"]])}Activity {an}: {e(a["title"])}</h2>
+<p class="fl-do">{e(a["do"])}</p>{act_html(a, e, svg, f"{L['slug']}-{an}")}</section>''')
             task = p["task"]
             tabs = "".join(f'<button type="button" class="fl-tab fl-lv{i}" aria-pressed="{"true" if i == 1 else "false"}" data-lv="{i}"><b>{n}</b><span>{s}</span></button>' for i, (n, s) in enumerate(LEVELS, 1))
             pans = []
@@ -139,28 +199,34 @@ def build(ctx, lessons):
 <div class="fl-btns">{f'<button type="button" class="stepbtn fl-bh" aria-pressed="false">{svg("bulb")}<span>Hint</span></button>' if q.get("hint") else ""}<button type="button" class="stepbtn fl-ba" aria-pressed="false">{svg("checkcircle")}<span>Model answer</span></button></div>
 {f'<p class="fl-hint" hidden>{svg("bulb")}{e(q["hint"])}</p>' if q.get("hint") else ""}<p class="fl-ans" hidden>{svg("checkcircle")}{e(q["answer"])}</p></li>''')
                 pans.append(f'<ol class="fl-qs fl-lv{i}" data-lv="{i}"{"" if i == 1 else " hidden"}>{"".join(items)}</ol>')
-            S.append(f'''<section class="ls-s fl-task" data-part="Part {pi}: Task"><h2>{badge("pen")}Task {pi}: {e(task.get("title", p["title"]))}</h2>
+            S.append(f'''<section class="ls-s fl-task" data-part="Part {pi}: Task"{st(f"task{pi}")}><h2>{badge("pen")}Task {pi}: {e(task.get("title", p["title"]))}</h2>
 <div class="fl-tabs" role="group" aria-label="Pick a level">{tabs}</div>{"".join(pans)}</section>''')
         # Exit ticket + play
         ex = L.get("exit", [])
         if ex:
             items = "".join(f'<li><p>{e(q["q"])}</p><p class="fl-ans" hidden>{svg("checkcircle")}{e(q["a"])}</p></li>' for q in ex)
-            S.append(f'''<section class="ls-s fl-exit" data-part="Exit ticket"><h2>{badge("checklist")}Exit ticket</h2><ol class="fl-exl">{items}</ol>
+            S.append(f'''<section class="ls-s fl-exit" data-part="Plenary"{st("plenary")}><h2>{badge("checklist")}Plenary: exit ticket</h2><ol class="fl-exl">{items}</ol>
 <div class="fl-btns"><button type="button" class="stepbtn fl-exans" aria-pressed="false">{svg("checkcircle")}<span>Show answers</span></button></div></section>''')
+        if lv:
+            S.append(f'''<section class="ls-s fl-aim fl-rev" data-part="Plenary: goals"{st("plenary")}><h2>{badge("target")}Did we get there?</h2>
+<p class="fl-do">Tap each goal you can do now.</p><ul class="fl-succ fl-goals">{"".join(f'<li class="fl-lv{i}"><button type="button" class="fl-goal" aria-pressed="false"><b>{e(c.split(":", 1)[0])}</b><span>{e(c.split(":", 1)[1].strip() if ":" in c else c)}</span></button></li>' for i, c in enumerate(L.get("success", []), 1))}</ul></section>''')
         if L.get("play"):
             cards = "".join(f'<a class="fl-play" href="{sub_url(sub) if x["href"] == "sub" else e(x["href"])}">{badge(x.get("icon", "play"))}<span><b>{e(x["label"])}</b><span>{e(x.get("text", ""))}</span></span></a>' for x in L["play"])
             S.append(f'<section class="ls-s fl-plays" data-part="Play and revise"><h2>{badge("play")}Play and revise</h2><div class="fl-playg">{cards}</div></section>')
 
         dl = ""
         if files:
-            dl = (f'<a class="stepbtn" href="{files["slides"]}" download>{svg("monitor")}<span>Teaching slides</span></a>'
-                  f'<a class="stepbtn" href="{files["worksheet"]}" download>{svg("file")}<span>Student worksheet</span></a>'
-                  f'<a class="stepbtn" href="{files["worksheet-answers"]}" download>{svg("checkcircle")}<span>Worksheet answers</span></a>')
+            dl = (f'<a class="stepbtn" href="{files["slides"]}" download>{svg("monitor")}<span>Teaching slides{" (50 min)" if "slides-60" in files else ""}</span></a>'
+                  + (f'<a class="stepbtn" href="{files["slides-60"]}" download>{svg("monitor")}<span>Teaching slides (60 min)</span></a>' if "slides-60" in files else "") +
+                  ''
+                  f'<a class="stepbtn" href="{files["worksheet"]}" download>{svg("file")}<span>Student workbook</span></a>'
+                  f'<a class="stepbtn" href="{files["worksheet-answers"]}" download>{svg("checkcircle")}<span>Workbook answers</span></a>')
         body = f'''<div class="h1i">{badge(L.get("icon", "book"), "lg")}<h1>{e(L["title"])}</h1></div>
-<p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, key words, then explain, try it and a task for each part. Every task has three levels, hints and model answers.</p>
+<p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, goals and key words, then explain, try it, activities and a task for each part. Every task has three levels, hints and model answers.</p>
+{'<div class="fl-tl" id="fl-tl"></div>' if timed else ""}
 <p class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</p>
 <p class="muted small t-show fl-gs">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the worksheet and pick "Make a copy for each student".</p>
-<div class="ls fl" id="ls" data-title="{e(L["title"])}" data-nopptx>
+<div class="ls fl" id="ls" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps(ST if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>
 <script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>'''
@@ -178,6 +244,50 @@ def cards_html(lessons, e, badge, subname):
     return '<div class="fl-list">' + "".join(
         f'<a class="fl-card" href="{L["url"]}">{badge(L.get("icon", "book"))}<span><span class="fl-code">{e(L["sub"])} &middot; Lesson {L["n"]}</span><b>{e(L["title"])}</b><span class="muted">{e(subname(L["sub"]))}</span></span></a>'
         for L in lessons) + "</div>"
+
+
+ACT_ICON = {"gaps": "text", "match": "link", "order": "stairs", "table": "grid", "spot": "search", "exam": "pen"}
+
+
+def act_html(a, e, svg, key):
+    """One activity on the lesson page. assets/fullesson.js runs it (tap to answer, Check, Show answers)."""
+    t = a["type"]
+    chk = f'<button type="button" class="stepbtn main fl-chk">{svg("checkcircle")}<span>Check</span></button>'
+    show = f'<button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("eye")}<span>Show answers</span></button>'
+    again = f'<button type="button" class="stepbtn fl-again">{svg("undo")}<span>Start again</span></button>'
+    btns = f'<div class="fl-btns">{chk}{show}{again}<span class="fl-res" aria-live="polite"></span></div>'
+    if t == "gaps":
+        bits = gap_bits(a["text"])
+        words = [b[0] for b in bits if isinstance(b, tuple)] + list(a.get("extra", []))
+        body = "".join(f'<button type="button" class="fl-gap" data-a="{e(b[0])}" aria-label="Gap"></button>' if isinstance(b, tuple) else e(b) for b in bits)
+        bank = "".join(f'<button type="button" class="fl-word">{e(words[i])}</button>' for i in shuf(words, key))
+        return f'<p class="fl-gt">{body}</p><div class="fl-bank" aria-label="Word bank">{bank}</div>{btns}'
+    if t == "match":
+        left = "".join(f'<button type="button" class="fl-ml" data-k="{i}"><i></i><span>{e(l)}</span></button>' for i, (l, r) in enumerate(a["pairs"]))
+        right = "".join(f'<button type="button" class="fl-mr" data-k="{i}"><i></i><span>{e(a["pairs"][i][1])}</span></button>' for i in shuf([r for l, r in a["pairs"]], key))
+        return f'<div class="fl-match"><div class="fl-mc">{left}</div><div class="fl-mc">{right}</div></div>{btns}'
+    if t == "order":
+        items = "".join(f'<li data-i="{i}"><span>{e(a["items"][i])}</span><button type="button" class="fl-up" aria-label="Move up">{svg("chevdown")}</button><button type="button" class="fl-dn" aria-label="Move down">{svg("chevdown")}</button></li>'
+                        for i in shuf(a["items"], key))
+        return f'<ol class="fl-order">{items}</ol>{btns}'
+    if t == "table":
+        head = "".join(f"<th>{e(h)}</th>" for h in a["head"])
+        rows = "".join("<tr>" + "".join(
+            (f'<td class="fl-tb"><textarea rows="2" aria-label="Your answer"></textarea><span class="fl-tans" hidden>{e(c["a"])}</span></td>' if isinstance(c, dict) else f"<{'th' if j == 0 else 'td'}>{e(c)}</{'th' if j == 0 else 'td'}>")
+            for j, c in enumerate(r)) + "</tr>" for r in a["rows"])
+        return f'<table class="fl-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><div class="fl-btns">{show}</div>'
+    if t == "spot":
+        lines = "".join(f'<li><button type="button" class="fl-sl"{" data-err" if ln.get("fix") else ""} aria-pressed="false">{e(ln["t"])}</button>'
+                        + (f'<p class="fl-fix" hidden>{svg("checkcircle")}{e(ln["fix"])}</p>' if ln.get("fix") else "") + "</li>" for ln in a["lines"])
+        return f'<ol class="fl-spot">{lines}</ol>{btns}'
+    if t == "exam":
+        m = int(a["marks"])
+        score = "".join(f'<button type="button" class="fl-sc" aria-pressed="false">{i}</button>' for i in range(m + 1))
+        ms = "".join(f"<li>{e(x)}</li>" for x in a["ms"])
+        return f'''<p class="fl-eq">{e(a["q"])} <b class="fl-mk">[{m}]</b></p><div class="ls-lines" data-n="{int(a.get("lines", m + 1))}"></div>
+<div class="fl-btns"><button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("checkcircle")}<span>Mark scheme</span></button></div>
+<div class="fl-ms" hidden><ul>{ms}</ul><p class="fl-self"><b>Mark your own answer:</b> <span class="fl-scs">{score}</span> <span>out of {m}</span></p></div>'''
+    return ""
 
 
 def block_html(b, e, svg, badge):
@@ -325,13 +435,125 @@ def blocks_pptx(s, blocks, y0=1.6):
         y += h + 0.15
 
 
+def act_pptx(s, a, show, key, ws):
+    """One activity on a slide. show = with the answers. ws = workbook (boxes to type in) or teaching slide."""
+    t = a["type"]
+    y0, y1 = 2.3, H - (0.75 if ws else 0.85)
+    text(s, 0.6, 1.5, W - 1.2 - (0 if ws else 2.4), 0.7, a["do"], color="muted", big=18, small=12, anchor=MSO_ANCHOR.MIDDLE)
+    room = y1 - y0
+    white, line = C["white"], C["line"]
+
+    def blank(x, y, w, h, a_text, hint="Type here"):
+        b = box(s, x, y, w, h, fill=C["goodsoft"] if show else white, line=C["good"] if show else line)
+        text(s, 0, 0, 0, 0, a_text if show else (hint if ws else ""), color="good" if show else "muted", shape=b, anchor=MSO_ANCHOR.MIDDLE,
+             size=fit_pt(a_text, w - 0.2, h - 0.1, 18, 9) if show else 12, bold=show)
+    if t == "gaps":
+        bits = gap_bits(a["text"])
+        words = [b[0] for b in bits if isinstance(b, tuple)] + list(a.get("extra", []))
+        txt = "".join((f"<b>{b[0]}</b>" if show else "__________") if isinstance(b, tuple) else b for b in bits)
+        box(s, 0.6, y0, W - 1.2, room - 1.35, fill=white, line=line)
+        text(s, 0.8, y0 + 0.1, W - 1.6, room - 1.55, txt, big=26, small=13, color="good" if show else "fg", anchor=MSO_ANCHOR.MIDDLE)
+        box(s, 0.6, y1 - 1.15, W - 1.2, 1.15, fill=C["soft"])
+        text(s, 0.8, y1 - 1.1, W - 1.6, 1.05, "<b>Word bank:</b>   " + "      ".join(words[i] for i in shuf(words, key)), big=20, small=12, anchor=MSO_ANCHOR.MIDDLE)
+    elif t == "match":
+        n = len(a["pairs"]); per = room / n
+        order = shuf([r for l, r in a["pairs"]], key)
+        for i, (l, r) in enumerate(a["pairs"]):
+            y = y0 + i * per
+            b = box(s, 0.6, y, 3.9, per - 0.12, fill=C["soft"])
+            text(s, 0, 0, 0, 0, l, shape=b, bold=True, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt(l, 3.7, per - 0.2, 20, 11))
+            blank(4.65, y, 0.9, per - 0.12, "ABCDEFGH"[order.index(i)], "?")
+        for j, i in enumerate(order):
+            y = y0 + j * per
+            c = box(s, 6.2, y + (per - 0.12) / 2 - 0.3, 0.6, 0.6, fill=C["accent"], shape=MSO_SHAPE.OVAL)
+            text(s, 0, 0, 0, 0, "ABCDEFGH"[j], size=18, bold=True, color="white", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=c)
+            b = box(s, 6.95, y, W - 7.55, per - 0.12, fill=white, line=line)
+            text(s, 0, 0, 0, 0, a["pairs"][i][1], shape=b, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt(a["pairs"][i][1], W - 7.75, per - 0.2, 18, 10))
+    elif t == "order":
+        n = len(a["items"]); per = room / n
+        order = list(range(n)) if show else shuf(a["items"], key)
+        for j, i in enumerate(order):
+            y = y0 + j * per
+            if show:
+                c = box(s, 0.6, y + (per - 0.12) / 2 - 0.3, 0.6, 0.6, fill=C["good"], shape=MSO_SHAPE.OVAL)
+                text(s, 0, 0, 0, 0, str(j + 1), size=18, bold=True, color="white", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=c)
+            else:
+                blank(0.6, y, 0.9, per - 0.12, "", "1-" + str(n))
+            b = box(s, 1.7, y, W - 2.3, per - 0.12, fill=C["goodsoft"] if show else white, line=line)
+            text(s, 0, 0, 0, 0, a["items"][i], shape=b, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt(a["items"][i], W - 2.5, per - 0.2, 20, 11))
+    elif t == "table":
+        cols = len(a["head"]); rows = len(a["rows"])
+        w0 = 2.6; cw = (W - 1.2 - w0) / (cols - 1); hh = 0.6; per = (room - hh) / rows
+        for j, h in enumerate(a["head"]):
+            x = 0.6 if j == 0 else 0.6 + w0 + (j - 1) * cw
+            b = box(s, x, y0, (w0 if j == 0 else cw) - 0.08, hh - 0.08, fill=C["accent"])
+            text(s, 0, 0, 0, 0, h, shape=b, bold=True, color="white", anchor=MSO_ANCHOR.MIDDLE, size=16)
+        for i, r in enumerate(a["rows"]):
+            y = y0 + hh + i * per
+            for j, c in enumerate(r):
+                x = 0.6 if j == 0 else 0.6 + w0 + (j - 1) * cw
+                w = (w0 if j == 0 else cw) - 0.08
+                if isinstance(c, dict):
+                    blank(x, y, w, per - 0.08, c["a"])
+                else:
+                    b = box(s, x, y, w, per - 0.08, fill=C["soft"] if j == 0 else white, line=None if j == 0 else line)
+                    text(s, 0, 0, 0, 0, c, shape=b, bold=j == 0, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt(c, w - 0.2, per - 0.2, 18, 10))
+    elif t == "spot":
+        n = len(a["lines"]); per = room / n
+        for i, ln in enumerate(a["lines"]):
+            y = y0 + i * per
+            bad = show and ln.get("fix")
+            b = box(s, 0.6, y, W - 1.2, per - 0.12, fill=C["badsoft"] if bad else white, line=C["bad"] if bad else line)
+            paras = [(f'{i + 1}. {ln["t"]}' + ("  ✗" if bad else ("  ✓" if show else "")), {"color": "bad" if bad else "fg"})]
+            if bad:
+                paras.append(("Fix: " + ln["fix"], {"color": "good", "bold": True}))
+            text(s, 0, 0, 0, 0, paras, shape=b, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt("\n".join(x for x, _ in paras), W - 1.4, per - 0.2, 18, 10))
+    elif t == "exam":
+        m = int(a["marks"])
+        box(s, 0.6, y0, W - 1.2, 1.3, fill=white, line=line)
+        text(s, 0.8, y0 + 0.05, W - 3.0, 1.2, a["q"], bold=True, anchor=MSO_ANCHOR.MIDDLE, big=22, small=13)
+        text(s, W - 2.2, y0 + 0.05, 1.5, 1.2, f"[{m}]", size=24, bold=True, color="accent", align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+        if show:
+            box(s, 0.6, y0 + 1.45, W - 1.2, room - 1.45, fill=C["goodsoft"], line=C["good"])
+            text(s, 0.8, y0 + 1.5, W - 1.6, room - 1.55, [("Mark scheme", {"bold": True, "color": "good"})] + [("• " + x, {}) for x in a["ms"]], big=20, small=11)
+        elif ws:
+            blank(0.6, y0 + 1.45, W - 3.6, room - 1.45, "", "Type your answer here")
+            sc = box(s, W - 2.85, y0 + 1.45, 2.25, 1.3, fill=C["goldsoft"], line="D9AD2B")
+            text(s, 0, 0, 0, 0, ["My mark", (f"      / {m}", {"size": 22, "bold": True})], shape=sc, size=13, color="gold", anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+        else:
+            text(s, 0.6, y0 + 1.6, W - 1.2, 1.0, "Write your answer in your workbook. Then mark it yourself with the mark scheme.", color="muted", big=20, small=14)
+
+
 def make_pptx(L, kind, path, subname, sub_link):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
     site = "https://madebyzack.co.uk"
     head = f'{L["sub"]} {subname} · Lesson {L["n"]}'
-    ws = kind != "slides"
+    ws = not kind.startswith("slides")
     ans = kind == "worksheet-answers"
+    ST = stages(L) if L.get("times") else []
+    sid = {x["id"]: i for i, x in enumerate(ST)}
+    ki = 1 if kind == "slides-60" else 0
+    total = sum(x["m"][ki] for x in ST) or L.get("minutes", 50)
+    _plain = globals()["new_slide"]
+
+    def new_slide(prs, title, kicker="", notes="", stage=None, timer=True):
+        """A slide with (teaching slides only) the time for this stage top right and the lesson progress strip along the bottom."""
+        s = _plain(prs, title, kicker, notes)
+        if ws or stage not in sid:
+            return s
+        i = sid[stage]
+        if timer:
+            m = ST[i]["m"][ki]
+            pill = box(s, W - 2.75, 0.35, 2.15, 0.6, fill=C["goldsoft"], line="D9AD2B")
+            text(s, 0, 0, 0, 0, f'{m} minute{"" if m == 1 else "s"}', size=16, bold=True, color="gold", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=pill)
+        x = 0.6
+        for j, stg in enumerate(ST):
+            w = (W - 1.2) * stg["m"][ki] / total
+            box(s, x + 0.02, H - 0.62, max(0.05, w - 0.04), 0.12, fill=C["accent"] if j <= i else C["line"], radius=False)
+            x += w
+        text(s, 0.6, H - 0.47, 6, 0.35, f'{ST[i]["n"]}', size=11, color="muted")
+        return s
 
     # Title
     s = new_slide(prs, "", notes=L.get("teacher", ""))
@@ -339,11 +561,11 @@ def make_pptx(L, kind, path, subname, sub_link):
     text(s, 1, 1.9, W - 2, 0.5, head, size=18, color="muted", bold=True)
     text(s, 1, 2.5, W - 2, 1.5, L["title"], size=44, bold=True, color="accent")
     if ws:
-        text(s, 1, 4.1, W - 2, 0.6, "Student worksheet" + (": ANSWERS" if ans else ""), size=22, bold=True)
+        text(s, 1, 4.1, W - 2, 0.6, "Student workbook" + (": ANSWERS" if ans else ""), size=22, bold=True)
         nm = box(s, 0.6, 5.5, W - 1.2, 0.9, fill=C["white"], line=C["line"])
         text(s, 0, 0, 0, 0, "Name:", size=20, color="muted", shape=nm, anchor=MSO_ANCHOR.MIDDLE)
     else:
-        text(s, 1, 4.1, W - 2, 0.6, f'{L.get("minutes", 50)} minutes', size=20, color="muted")
+        text(s, 1, 4.1, W - 2, 0.6, f'{total} minutes', size=20, color="muted")
 
     def answer_box(s, x, y, w, h, a):
         b = box(s, x, y, w, h, fill=C["goodsoft"] if ans else C["white"], line=C["good"] if ans else C["line"])
@@ -356,7 +578,7 @@ def make_pptx(L, kind, path, subname, sub_link):
     ff = L["fastfour"]["questions"]
     if not ws:
         for show in (False, True):
-            s = new_slide(prs, "Fast Four" + (": answers" if show else ""), "Starter", L.get("teacher", ""))
+            s = new_slide(prs, "Fast Four" + (": answers" if show else ""), "Starter", L.get("teacher", ""), "starter", not show)
             for i, q in enumerate(ff):
                 x = 0.6 + (i % 2) * 6.2; y = 1.6 + (i // 2) * 2.7
                 box(s, x, y, 5.95, 2.5, fill=C["white"], line=C["line"])
@@ -366,8 +588,20 @@ def make_pptx(L, kind, path, subname, sub_link):
                     ob = box(s, x + 0.15 + (j % 2) * 2.85, y + 0.9 + (j // 2) * 0.75, 2.75, 0.65, fill=C["goodsoft"] if ok else C["soft"])
                     text(s, 0, 0, 0, 0, f'{"ABCD"[j]}  {o}', shape=ob, anchor=MSO_ANCHOR.MIDDLE, bold=ok, color="good" if ok else "fg",
                          size=fit_pt(o + "ABC", 2.55, 0.6, 14, 9))
+        # go over each answer: one slide a question, with the reason
+        for i, q in enumerate(ff):
+            s = new_slide(prs, f"Fast Four: question {i + 1}", "Starter: go over the answers", "Ask a pupil for the answer and the reason before you move on.", "starter", False)
+            box(s, 0.6, 1.6, W - 1.2, 1.3, fill=C["white"], line=C["line"])
+            text(s, 0.8, 1.65, W - 1.6, 1.2, q["q"], bold=True, anchor=MSO_ANCHOR.MIDDLE, big=28, small=16)
+            for j, o in enumerate(ff_options(q)):
+                ok = o == q["a"]
+                ob = box(s, 0.6 + (j % 2) * 6.2, 3.1 + (j // 2) * 0.95, 5.95, 0.82, fill=C["goodsoft"] if ok else C["soft"], line=C["good"] if ok else None)
+                text(s, 0, 0, 0, 0, f'{"ABCD"[j]}  {o}' + ("  ✓" if ok else ""), shape=ob, anchor=MSO_ANCHOR.MIDDLE, bold=ok, color="good" if ok else "fg", size=fit_pt(o + "ABCD", 5.7, 0.75, 20, 11))
+            if q.get("why"):
+                box(s, 0.6, 5.15, W - 1.2, 1.2, fill=C["goldsoft"])
+                text(s, 0.8, 5.2, W - 1.6, 1.1, "<b>Why?</b> " + q["why"], anchor=MSO_ANCHOR.MIDDLE, big=22, small=13)
     # Aim
-    s = new_slide(prs, "What we are learning", head)
+    s = new_slide(prs, "What we are learning", head, stage="intro")
     box(s, 0.6, 1.6, W - 1.2, 1.6, fill=C["soft"])
     text(s, 0.8, 1.7, W - 1.6, 1.4, L["aim"], anchor=MSO_ANCHOR.MIDDLE, big=26, small=16)
     for i, c in enumerate(L.get("success", [])):
@@ -377,7 +611,7 @@ def make_pptx(L, kind, path, subname, sub_link):
         text(s, 0.8, y + 0.1, 1.8, 0.8, lv.strip(), size=20, bold=True, color=C.get(lv.strip(), C["fg"]), anchor=MSO_ANCHOR.MIDDLE)
         text(s, 2.6, y + 0.1, W - 3.4, 0.8, rest.strip() or c, anchor=MSO_ANCHOR.MIDDLE, big=20, small=12)
     # Key words
-    s = new_slide(prs, "Key words", head)
+    s = new_slide(prs, "Key words", head, stage="intro", timer=False)
     others = [k for k in L["keywords"] if not k.get("focus")]
     focus = next(k for k in L["keywords"] if k.get("focus"))
     for i, k in enumerate(others):
@@ -400,24 +634,31 @@ def make_pptx(L, kind, path, subname, sub_link):
         answer_box(s, 5.7, 5.3, W - 6.5, 1.15, focus["def"])
 
     # Parts
+    an = 0
     for pi, p in enumerate(L["parts"], 1):
         task = p["task"]
         if not ws:
-            s = new_slide(prs, p["title"], f"Part {pi}", p.get("teacher", ""))
+            s = new_slide(prs, p["title"], f"Part {pi}", p.get("teacher", ""), f"explain{pi}")
             blocks_pptx(s, p.get("explain", []))
             t = p.get("try")
             if t and t.get("embed"):
-                s = new_slide(prs, "Try it: " + t.get("label", ""), f"Part {pi}", p.get("teacher", ""))
+                s = new_slide(prs, "Try it: " + t.get("label", ""), f"Part {pi}", p.get("teacher", ""), f"try{pi}")
                 url = f'{site}{sub_link}#{t["embed"]}'
                 b = box(s, 0.6, 1.8, W - 1.2, 3.2, fill=C["soft"])
                 text(s, 0, 0, 0, 0, ["Open the live activity on MadeByZack.co.uk", (url, {"color": "accent", "size": 18})], size=26, bold=False,
                      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=b)
                 tb = text(s, 0.6, 5.3, W - 1.2, 0.6, "Click here to open it", size=20, bold=True, color="accent", align=PP_ALIGN.CENTER)
                 tb.text_frame.paragraphs[0].runs[0].hyperlink.address = url
+            for a in p.get("activities", []):
+                an += 1
+                for show in (False, True):
+                    s = new_slide(prs, f'Activity {an}: {a["title"]}' + (": answers" if show else ""), f"Part {pi}" + (": check your work" if show else ""),
+                                  a.get("teacher", ""), f"act{an}", not show)
+                    act_pptx(s, a, show, f'{L["slug"]}-{an}', False)
             # task: all three levels on one slide
             for show in (False, True):
                 s = new_slide(prs, f'Task {pi}: {task.get("title", p["title"])}' + (": model answers" if show else ""), f"Part {pi}",
-                              p.get("teacher", "") + ("\nHints: " + " | ".join(q["hint"] for lv in task["levels"] for q in lv["q"] if q.get("hint")) if not show else ""))
+                              p.get("teacher", "") + ("\nHints: " + " | ".join(q["hint"] for lv in task["levels"] for q in lv["q"] if q.get("hint")) if not show else ""), f"task{pi}", not show)
                 cw = (W - 1.2 - 0.4) / 3
                 for i, (lvl, (nm, sub)) in enumerate(zip(task["levels"], LEVELS)):
                     x = 0.6 + i * (cw + 0.2)
@@ -430,6 +671,10 @@ def make_pptx(L, kind, path, subname, sub_link):
                             paras.append((q["answer"], {"color": "good"}))
                     text(s, x + 0.15, 2.2, cw - 0.3, 4.4, paras, big=18, small=9)
         else:
+            for a in p.get("activities", []):
+                an += 1
+                s = new_slide(prs, f'Activity {an}: {a["title"]}', f"Part {pi}: {p['title']}")
+                act_pptx(s, a, ans, f'{L["slug"]}-{an}', True)
             # worksheet: one slide per level, answer boxes under each question
             n = 0
             for lvl, (nm, sub) in zip(task["levels"], LEVELS):
@@ -453,7 +698,7 @@ def make_pptx(L, kind, path, subname, sub_link):
     # Exit ticket
     ex = L.get("exit", [])
     if ex:
-        s = new_slide(prs, "Exit ticket", head)
+        s = new_slide(prs, "Plenary: exit ticket", head, stage="plenary")
         per = (H - 0.7 - 1.6) / len(ex)
         for i, q in enumerate(ex):
             y = 1.6 + i * per
@@ -461,10 +706,20 @@ def make_pptx(L, kind, path, subname, sub_link):
             if ws:
                 answer_box(s, 0.6, y + 0.6, W - 1.2, per - 0.75, q["a"])
         if not ws:
-            s = new_slide(prs, "Exit ticket: answers", head)
+            s = new_slide(prs, "Exit ticket: answers", head, stage="plenary", timer=False)
             for i, q in enumerate(ex):
                 y = 1.6 + i * per
                 text(s, 0.6, y, W - 1.2, per - 0.1, [(f'{i + 1}. {q["q"]}', {"bold": True}), (q["a"], {"color": "good"})], big=20, small=12)
+    if L.get("success"):
+        s = new_slide(prs, "Did we get there?", head, stage="plenary", timer=False)
+        text(s, 0.6, 1.5, W - 1.2, 0.5, "Tick each goal you can do now." if ws else "Which goals can you do now? Thumbs up, sideways or down for each.", size=18, color="muted")
+        for i, c in enumerate(L["success"]):
+            lv, _, rest = c.partition(":")
+            y = 2.2 + i * 1.4
+            box(s, 0.6, y, W - 1.2, 1.2, fill=SOFT.get(lv.strip(), C["white"]))
+            box(s, 0.8, y + 0.3, 0.6, 0.6, fill=C["white"], line=C.get(lv.strip(), C["line"]))
+            text(s, 1.6, y + 0.1, 1.8, 1.0, lv.strip(), size=20, bold=True, color=C.get(lv.strip(), C["fg"]), anchor=MSO_ANCHOR.MIDDLE)
+            text(s, 3.4, y + 0.1, W - 4.2, 1.0, rest.strip() or c, anchor=MSO_ANCHOR.MIDDLE, big=20, small=12)
     if not ws and L.get("play"):
         s = new_slide(prs, "Play and revise on MadeByZack.co.uk", head)
         for i, x in enumerate(L["play"]):

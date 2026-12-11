@@ -2,7 +2,24 @@
   "sub": "1.3.1",
   "n": 1,
   "title": "LANs, WANs and network speed",
-  "minutes": 50,
+  "lengths": [
+    50,
+    60
+  ],
+  "times": {
+    "starter": [
+      4,
+      5
+    ],
+    "intro": [
+      2,
+      3
+    ],
+    "plenary": [
+      3,
+      4
+    ]
+  },
   "icon": "network",
   "aim": "To know the difference between a LAN and a WAN, what makes a network slow, and how client-server and peer-to-peer networks work.",
   "success": [
@@ -14,117 +31,560 @@
   "fastfour": {
     "from": "1.2.5",
     "questions": [
-      {"q": "Why do we compress files?", "a": "To make them smaller so they store and send easily", "wrong": ["To make them higher quality when opened", "To keep them safe from hackers", "To let them open on any device"], "why": "Smaller files save space and transfer more quickly."},
-      {"q": "What is lossy compression?", "a": "Some data is removed for good", "wrong": ["The file can be restored exactly", "Data is moved to another file", "Only repeated letters are removed"], "why": "Lossy removes data people are unlikely to notice, and it cannot be put back."},
-      {"q": "Which file should use lossless compression?", "a": "A program (.exe) file", "wrong": ["A holiday photo on social media", "A music track for streaming", "A video for a website"], "why": "Every bit of a program matters: losing any would stop it working."},
-      {"q": "Run length encoding stores AAAABBB as...", "a": "4A 3B", "wrong": ["A4B3A", "7AB", "AB 4 3"], "why": "RLE stores how many times each value repeats, then the value."}
+      {
+        "q": "Why do we compress files?",
+        "a": "To make them smaller so they store and send easily",
+        "wrong": [
+          "To make them higher quality when opened",
+          "To keep them safe from hackers",
+          "To let them open on any device"
+        ],
+        "why": "Smaller files save space and transfer more quickly."
+      },
+      {
+        "q": "What is lossy compression?",
+        "a": "Some data is removed for good",
+        "wrong": [
+          "The file can be restored exactly",
+          "Data is moved to another file",
+          "Only repeated letters are removed"
+        ],
+        "why": "Lossy removes data people are unlikely to notice, and it cannot be put back."
+      },
+      {
+        "q": "Which file should use lossless compression?",
+        "a": "A program (.exe) file",
+        "wrong": [
+          "A holiday photo on social media",
+          "A music track for streaming",
+          "A video for a website"
+        ],
+        "why": "Every bit of a program matters: losing any would stop it working."
+      },
+      {
+        "q": "Run length encoding stores AAAABBB as...",
+        "a": "4A 3B",
+        "wrong": [
+          "A4B3A",
+          "7AB",
+          "AB 4 3"
+        ],
+        "why": "RLE stores how many times each value repeats, then the value."
+      }
     ]
   },
   "keywords": [
-    {"word": "LAN", "def": "Local Area Network: computers joined together on one site, such as a home, school or office.", "icon": "home"},
-    {"word": "WAN", "def": "Wide Area Network: networks joined over a large distance, such as between towns or countries. The internet is the biggest WAN.", "icon": "globe"},
-    {"word": "Bandwidth", "def": "The amount of data that can be sent across a network in a given time, measured in bits per second.", "icon": "gauge", "focus": true,
-     "example": "A school with 1 Gbps bandwidth can move 1,000,000,000 bits each second. If 500 pupils stream videos at once, they all share it, so each one gets less.",
-     "not": "Bandwidth is not the same as one download's speed: it is the total the connection can carry, shared by everyone using it."}
+    {
+      "word": "LAN",
+      "def": "Local Area Network: computers joined together on one site, such as a home, school or office.",
+      "icon": "home"
+    },
+    {
+      "word": "WAN",
+      "def": "Wide Area Network: networks joined over a large distance, such as between towns or countries. The internet is the biggest WAN.",
+      "icon": "globe"
+    },
+    {
+      "word": "Bandwidth",
+      "def": "The amount of data that can be sent across a network in a given time, measured in bits per second.",
+      "icon": "gauge",
+      "focus": true,
+      "example": "A school with 1 Gbps bandwidth can move 1,000,000,000 bits each second. If 500 pupils stream videos at once, they all share it, so each one gets less.",
+      "not": "Bandwidth is not the same as one download's speed: it is the total the connection can carry, shared by everyone using it."
+    }
   ],
   "parts": [
     {
       "title": "LANs and WANs",
       "icon": "globe",
       "explain": [
-        {"type": "compare", "cols": [
-          {"title": "LAN", "icon": "home", "points": ["One site: a home, school or office", "The owner buys and owns all the hardware", "Short distances, so usually fast"]},
-          {"title": "WAN", "icon": "globe", "points": ["Sites in different towns or countries", "Lines are rented from telecoms companies (e.g. BT)", "The internet is the biggest WAN"]}
-        ]},
-        {"type": "text", "text": "Exam tip: the key difference is <b>geography</b> (one site or many) and <b>who owns the connections</b>. A WAN is often made by joining LANs together."}
+        {
+          "type": "compare",
+          "cols": [
+            {
+              "title": "LAN",
+              "icon": "home",
+              "points": [
+                "One site: a home, school or office",
+                "The owner buys and owns all the hardware",
+                "Short distances, so usually fast"
+              ]
+            },
+            {
+              "title": "WAN",
+              "icon": "globe",
+              "points": [
+                "Sites in different towns or countries",
+                "Lines are rented from telecoms companies (e.g. BT)",
+                "The internet is the biggest WAN"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Exam tip: the key difference is <b>geography</b> (one site or many) and <b>who owns the connections</b>. A WAN is often made by joining LANs together."
+        }
       ],
-      "try": {"embed": "lans-and-wans", "part": "t1", "label": "Sort the networks: LAN or WAN?"},
+      "try": {
+        "embed": "lans-and-wans",
+        "part": "t1",
+        "label": "Sort the networks: LAN or WAN?"
+      },
       "teacher": "Ask: is the school network a LAN or a WAN? (LAN.) What if the school is part of a trust with sites in three towns, all joined up? (The whole thing is a WAN.) Common mistake: saying a WAN is 'wireless'. Wireless has nothing to do with it.",
       "task": {
         "title": "LAN or WAN?",
         "levels": [
-          {"q": [
-            {"q": "What does LAN stand for?", "lines": 1, "answer": "Local Area Network.", "hint": "L is for Local."},
-            {"q": "Give one example of a LAN.", "lines": 1, "answer": "Any one of: a home Wi-Fi network, a school network, the computers in one office.", "hint": "Think of a network that is all in one building."}
-          ]},
-          {"q": [
-            {"q": "A supermarket chain joins the tills in all of its 200 shops to its head office. Is this a LAN or a WAN? Give a reason.", "lines": 2, "answer": "A WAN, because the shops are spread across a large area (many towns), not on one site.", "hint": "Are the shops all in one building, or in different towns?"},
-            {"q": "Give two differences between a LAN and a WAN.", "lines": 3, "answer": "Any two of: a LAN covers a small area / one site, a WAN covers a large area; a LAN's hardware is owned by the organisation, a WAN uses lines rented from a telecoms company; a WAN often connects LANs together.", "hint": "Think about distance, and who owns the cables."}
-          ]},
-          {"q": [
-            {"q": "A school has one site. It joins with another school in the next city to share a server. Explain why the network has changed from a LAN to a WAN.", "lines": 3, "answer": "Before, all the hardware was on one site, so it was a LAN. Now the two sites are in different cities, so they must be joined over a long distance, using lines rented from a telecoms company. Joining two LANs over a large area makes a WAN.", "hint": "Use the two key ideas: how far apart are the sites, and who owns the connection between them?"}
-          ]}
+          {
+            "q": [
+              {
+                "q": "What does LAN stand for?",
+                "lines": 1,
+                "answer": "Local Area Network.",
+                "hint": "L is for Local."
+              },
+              {
+                "q": "Give one example of a LAN.",
+                "lines": 1,
+                "answer": "Any one of: a home Wi-Fi network, a school network, the computers in one office.",
+                "hint": "Think of a network that is all in one building."
+              }
+            ]
+          },
+          {
+            "q": [
+              {
+                "q": "A supermarket chain joins the tills in all of its 200 shops to its head office. Is this a LAN or a WAN? Give a reason.",
+                "lines": 2,
+                "answer": "A WAN, because the shops are spread across a large area (many towns), not on one site.",
+                "hint": "Are the shops all in one building, or in different towns?"
+              },
+              {
+                "q": "Give two differences between a LAN and a WAN.",
+                "lines": 3,
+                "answer": "Any two of: a LAN covers a small area / one site, a WAN covers a large area; a LAN's hardware is owned by the organisation, a WAN uses lines rented from a telecoms company; a WAN often connects LANs together.",
+                "hint": "Think about distance, and who owns the cables."
+              }
+            ]
+          },
+          {
+            "q": [
+              {
+                "q": "A school has one site. It joins with another school in the next city to share a server. Explain why the network has changed from a LAN to a WAN.",
+                "lines": 3,
+                "answer": "Before, all the hardware was on one site, so it was a LAN. Now the two sites are in different cities, so they must be joined over a long distance, using lines rented from a telecoms company. Joining two LANs over a large area makes a WAN.",
+                "hint": "Use the two key ideas: how far apart are the sites, and who owns the connection between them?"
+              }
+            ]
+          }
         ]
-      }
+      },
+      "min": {
+        "explain": [
+          3,
+          4
+        ],
+        "try": [
+          2,
+          2
+        ],
+        "task": [
+          5,
+          5
+        ]
+      },
+      "activities": [
+        {
+          "type": "gaps",
+          "title": "Fill the gaps",
+          "min": [
+            2,
+            3
+          ],
+          "do": "Tap a word, and it drops into the next gap.",
+          "text": "A [[LAN]] covers one site, such as a school. The owner [[owns]] all of its hardware. A [[WAN]] joins sites that are far apart, using lines [[rented]] from telecoms companies. The biggest WAN is the [[internet]].",
+          "extra": [
+            "Bluetooth",
+            "website"
+          ],
+          "teacher": "Pupils fill their workbook first, then check as a class. Ask why the internet counts as a WAN."
+        },
+        {
+          "type": "order",
+          "title": "Smallest to largest",
+          "min": [
+            2,
+            2
+          ],
+          "do": "Put these networks in order, from the smallest area to the largest.",
+          "items": [
+            "A home Wi-Fi network",
+            "A school network on one site",
+            "A bank joining its branches across the UK",
+            "The internet"
+          ],
+          "teacher": "The first two are LANs, the last two are WANs. Ask where the line between LAN and WAN falls."
+        }
+      ]
     },
     {
       "title": "What slows a network down",
       "icon": "gauge",
       "explain": [
-        {"type": "cards", "items": [
-          {"icon": "gauge", "title": "Bandwidth", "text": "More bandwidth means more data can move each second."},
-          {"icon": "users", "title": "Number of users", "text": "Everyone shares the bandwidth. More users at once means less each."},
-          {"icon": "wifi", "title": "Wired or wireless", "text": "Cables are usually faster and more reliable than Wi-Fi."},
-          {"icon": "warning", "title": "Interference", "text": "Walls, distance and other devices weaken Wi-Fi, so data is resent."},
-          {"icon": "route", "title": "Errors", "text": "Data that arrives damaged must be sent again, which wastes time."}
-        ]},
-        {"type": "text", "text": "Exam tip: don't just name a factor. Say <b>why</b> it slows the network, e.g. \"more users share the same bandwidth, so each gets less\"."}
+        {
+          "type": "cards",
+          "items": [
+            {
+              "icon": "gauge",
+              "title": "Bandwidth",
+              "text": "More bandwidth means more data can move each second."
+            },
+            {
+              "icon": "users",
+              "title": "Number of users",
+              "text": "Everyone shares the bandwidth. More users at once means less each."
+            },
+            {
+              "icon": "wifi",
+              "title": "Wired or wireless",
+              "text": "Cables are usually faster and more reliable than Wi-Fi."
+            },
+            {
+              "icon": "warning",
+              "title": "Interference",
+              "text": "Walls, distance and other devices weaken Wi-Fi, so data is resent."
+            },
+            {
+              "icon": "route",
+              "title": "Errors",
+              "text": "Data that arrives damaged must be sent again, which wastes time."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Exam tip: don't just name a factor. Say <b>why</b> it slows the network, e.g. \"more users share the same bandwidth, so each gets less\"."
+        }
       ],
-      "try": {"embed": "what-slows-a-network-down", "part": "t1", "label": "Change the settings and watch the speed"},
+      "try": {
+        "embed": "what-slows-a-network-down",
+        "part": "t1",
+        "label": "Change the settings and watch the speed"
+      },
       "teacher": "Use the simulator: add users and watch the speed fall, then switch to wired. Push for the 'because' in every answer: exam mark schemes give the second mark for the explanation.",
       "task": {
         "title": "Speed it up",
         "levels": [
-          {"q": [
-            {"q": "Name two things that can affect how fast a network is.", "lines": 2, "answer": "Any two of: bandwidth, number of users, wired or wireless connection, interference, distance, errors in transmission.", "hint": "Look at the five cards on the slide."}
-          ]},
-          {"q": [
-            {"q": "At lunchtime the school Wi-Fi is very slow. Explain why.", "lines": 3, "answer": "Lots of pupils are using the network at the same time (1 mark). They all share the same bandwidth, so each device gets a smaller share and data takes longer to arrive (1 mark).", "hint": "What is different about lunchtime? Use the word bandwidth."},
-            {"q": "Give one reason why a wired connection is usually faster than a wireless one.", "lines": 2, "answer": "Wireless signals suffer from interference (walls, distance, other devices), so data is lost and must be resent. Cables suffer much less from this.", "hint": "What can get in the way of a Wi-Fi signal?"}
-          ]},
-          {"q": [
-            {"q": "A gaming café has 40 computers on Wi-Fi and players complain of lag. Suggest two changes to improve performance, and explain how each one helps.", "lines": 4, "answer": "Any two, each with a reason: use wired (Ethernet) connections, which have less interference so fewer errors and resends; buy more bandwidth from the internet provider, so each player gets a bigger share; limit the number of devices / stop downloads at busy times, so less bandwidth is shared; move the access point or add more of them, so signals are stronger.", "hint": "Pick two factors from the cards, then say what you would change and why it would make data arrive faster."}
-          ]}
+          {
+            "q": [
+              {
+                "q": "Name two things that can affect how fast a network is.",
+                "lines": 2,
+                "answer": "Any two of: bandwidth, number of users, wired or wireless connection, interference, distance, errors in transmission.",
+                "hint": "Look at the five cards on the slide."
+              }
+            ]
+          },
+          {
+            "q": [
+              {
+                "q": "At lunchtime the school Wi-Fi is very slow. Explain why.",
+                "lines": 3,
+                "answer": "Lots of pupils are using the network at the same time (1 mark). They all share the same bandwidth, so each device gets a smaller share and data takes longer to arrive (1 mark).",
+                "hint": "What is different about lunchtime? Use the word bandwidth."
+              },
+              {
+                "q": "Give one reason why a wired connection is usually faster than a wireless one.",
+                "lines": 2,
+                "answer": "Wireless signals suffer from interference (walls, distance, other devices), so data is lost and must be resent. Cables suffer much less from this.",
+                "hint": "What can get in the way of a Wi-Fi signal?"
+              }
+            ]
+          },
+          {
+            "q": [
+              {
+                "q": "A gaming café has 40 computers on Wi-Fi and players complain of lag. Suggest two changes to improve performance, and explain how each one helps.",
+                "lines": 4,
+                "answer": "Any two, each with a reason: use wired (Ethernet) connections, which have less interference so fewer errors and resends; buy more bandwidth from the internet provider, so each player gets a bigger share; limit the number of devices / stop downloads at busy times, so less bandwidth is shared; move the access point or add more of them, so signals are stronger.",
+                "hint": "Pick two factors from the cards, then say what you would change and why it would make data arrive faster."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "min": {
+        "explain": [
+          3,
+          4
+        ],
+        "try": [
+          2,
+          2
+        ],
+        "task": [
+          5,
+          5
+        ]
+      },
+      "activities": [
+        {
+          "type": "match",
+          "title": "Match the cause",
+          "min": [
+            2,
+            3
+          ],
+          "do": "Tap a problem, then tap the reason it slows the network.",
+          "pairs": [
+            [
+              "Too many users",
+              "The bandwidth is shared between more devices, so each one gets less"
+            ],
+            [
+              "Low bandwidth",
+              "Less data can be sent each second"
+            ],
+            [
+              "Wireless connection",
+              "The signal gets weaker with distance and walls, and suffers interference"
+            ],
+            [
+              "Too many collisions",
+              "Data has to be sent again, which wastes time"
+            ]
+          ],
+          "teacher": "Push for the word 'shared' when pupils explain the first one."
+        },
+        {
+          "type": "spot",
+          "title": "Spot the mistakes",
+          "min": [
+            2,
+            2
+          ],
+          "do": "Two of these sentences are wrong. Tap the wrong ones.",
+          "lines": [
+            {
+              "t": "Bandwidth is measured in bits per second."
+            },
+            {
+              "t": "Adding more users makes a network faster.",
+              "fix": "More users share the bandwidth, so the network gets slower."
+            },
+            {
+              "t": "A wired connection is usually faster and more reliable than Wi-Fi."
+            },
+            {
+              "t": "Walls and distance make a Wi-Fi signal stronger.",
+              "fix": "Walls and distance make a Wi-Fi signal weaker."
+            }
+          ],
+          "teacher": "Pupils rewrite each wrong sentence correctly in their workbook."
+        }
+      ]
     },
     {
       "title": "Client-server and peer-to-peer",
       "icon": "server",
       "explain": [
-        {"type": "compare", "cols": [
-          {"title": "Client-server", "icon": "server", "points": ["Clients ask a central server for files, logins and web pages", "Good: backups and updates in one place", "Good: easier to keep secure, logins checked by the server", "Bad: the server costs a lot and needs an expert", "Bad: if the server fails, no one can work"]},
-          {"title": "Peer-to-peer", "icon": "users", "points": ["Every computer is equal and shares directly", "Good: cheap and easy to set up, no server", "Good: no single server that can fail", "Bad: hard to back up, files are spread around", "Bad: less secure, each user controls their own files"]}
-        ]},
-        {"type": "steps", "items": ["Read the scenario: how big is it? Does it need security?", "Choose a model.", "Give two reasons that fit THIS scenario."]}
+        {
+          "type": "compare",
+          "cols": [
+            {
+              "title": "Client-server",
+              "icon": "server",
+              "points": [
+                "Clients ask a central server for files, logins and web pages",
+                "Good: backups and updates in one place",
+                "Good: easier to keep secure, logins checked by the server",
+                "Bad: the server costs a lot and needs an expert",
+                "Bad: if the server fails, no one can work"
+              ]
+            },
+            {
+              "title": "Peer-to-peer",
+              "icon": "users",
+              "points": [
+                "Every computer is equal and shares directly",
+                "Good: cheap and easy to set up, no server",
+                "Good: no single server that can fail",
+                "Bad: hard to back up, files are spread around",
+                "Bad: less secure, each user controls their own files"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Read the scenario: how big is it? Does it need security?",
+            "Choose a model.",
+            "Give two reasons that fit THIS scenario."
+          ]
+        }
       ],
-      "try": {"embed": "client-server-and-peer-to-peer", "part": "t1", "label": "Choose a model and two reasons"},
+      "try": {
+        "embed": "client-server-and-peer-to-peer",
+        "part": "t1",
+        "label": "Choose a model and two reasons"
+      },
       "teacher": "The 'choose and justify' question is a favourite. Model it once on the board with the simulator, then let pupils try. Reasons must match the scenario: a family sharing photos does not need central backups.",
       "task": {
         "title": "Choose the model",
         "levels": [
-          {"q": [
-            {"q": "In which network model do all computers have equal status?", "lines": 1, "answer": "Peer-to-peer.", "hint": "A peer is someone equal to you."},
-            {"q": "What is a server?", "lines": 2, "answer": "A computer that provides a service (such as files, logins or web pages) to other computers (clients) on the network.", "hint": "It serves things to the clients."}
-          ]},
-          {"q": [
-            {"q": "Give one advantage and one disadvantage of a client-server network.", "lines": 3, "answer": "Advantage, any one of: files can be backed up centrally; updates and security are managed in one place; users can log on from any computer. Disadvantage, any one of: servers are expensive; needs a specialist to manage it; if the server fails, clients can't work.", "hint": "Use the green and red points on the client-server side."}
-          ]},
-          {"q": [
-            {"q": "A doctors' surgery keeps patient records on its network. Should it use client-server or peer-to-peer? Justify your choice.", "lines": 4, "answer": "Client-server (1 mark). The records are private, so they need to be secure: logins and access rights are checked by the server (1 mark). The records are important, so they must be backed up, which is easy when they are all on the server (1 mark).", "hint": "What matters most for patient records? Think security and backups."}
-          ]}
+          {
+            "q": [
+              {
+                "q": "In which network model do all computers have equal status?",
+                "lines": 1,
+                "answer": "Peer-to-peer.",
+                "hint": "A peer is someone equal to you."
+              },
+              {
+                "q": "What is a server?",
+                "lines": 2,
+                "answer": "A computer that provides a service (such as files, logins or web pages) to other computers (clients) on the network.",
+                "hint": "It serves things to the clients."
+              }
+            ]
+          },
+          {
+            "q": [
+              {
+                "q": "Give one advantage and one disadvantage of a client-server network.",
+                "lines": 3,
+                "answer": "Advantage, any one of: files can be backed up centrally; updates and security are managed in one place; users can log on from any computer. Disadvantage, any one of: servers are expensive; needs a specialist to manage it; if the server fails, clients can't work.",
+                "hint": "Use the green and red points on the client-server side."
+              }
+            ]
+          },
+          {
+            "q": [
+              {
+                "q": "A doctors' surgery keeps patient records on its network. Should it use client-server or peer-to-peer? Justify your choice.",
+                "lines": 4,
+                "answer": "Client-server (1 mark). The records are private, so they need to be secure: logins and access rights are checked by the server (1 mark). The records are important, so they must be backed up, which is easy when they are all on the server (1 mark).",
+                "hint": "What matters most for patient records? Think security and backups."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "min": {
+        "explain": [
+          3,
+          4
+        ],
+        "try": [
+          1,
+          2
+        ],
+        "task": [
+          4,
+          4
+        ]
+      },
+      "activities": [
+        {
+          "type": "table",
+          "title": "Compare the two models",
+          "min": [
+            2,
+            3
+          ],
+          "do": "Fill in the empty boxes.",
+          "head": [
+            "",
+            "Client-server",
+            "Peer-to-peer"
+          ],
+          "rows": [
+            [
+              "Who is in charge?",
+              {
+                "a": "A central server controls the network"
+              },
+              "No one: all computers are equal"
+            ],
+            [
+              "Backups",
+              "Done centrally on the server",
+              {
+                "a": "Each computer must be backed up separately"
+              }
+            ],
+            [
+              "Cost to set up",
+              {
+                "a": "High: a server and a specialist are needed"
+              },
+              "Low: no server needed"
+            ],
+            [
+              "If one computer breaks",
+              "If the server fails, no one can get their files",
+              {
+                "a": "The others carry on working"
+              }
+            ]
+          ],
+          "teacher": "Model the first empty box together, then give pupils two minutes for the rest."
+        },
+        {
+          "type": "exam",
+          "title": "Exam question",
+          "min": [
+            3,
+            3
+          ],
+          "do": "Answer in full sentences. Then mark your own answer.",
+          "q": "A small architects' office has six computers. Explain two reasons why the office might choose a peer-to-peer network instead of a client-server network.",
+          "marks": 4,
+          "lines": 6,
+          "ms": [
+            "It is cheaper to set up (1) because no server has to be bought (1)",
+            "It is easier to set up and maintain (1) so no specialist or network manager is needed (1)",
+            "There is no dependence on a server (1) so if one computer fails the others carry on working (1)",
+            "Max 2 marks for each reason: 1 for the point, 1 for the explanation"
+          ],
+          "teacher": "Show the mark scheme. Pupils mark their own answer out of 4 and write the score in the box."
+        }
+      ]
     }
   ],
   "exit": [
-    {"q": "Your home Wi-Fi is a LAN or a WAN?", "a": "A LAN: it is on one site."},
-    {"q": "Why does a network slow down when more people use it?", "a": "They share the same bandwidth, so each gets less."},
-    {"q": "Give one reason a school uses client-server.", "a": "Central backups, or easier security with logins checked by the server."}
+    {
+      "q": "Your home Wi-Fi is a LAN or a WAN?",
+      "a": "A LAN: it is on one site."
+    },
+    {
+      "q": "Why does a network slow down when more people use it?",
+      "a": "They share the same bandwidth, so each gets less."
+    },
+    {
+      "q": "Give one reason a school uses client-server.",
+      "a": "Central backups, or easier security with logins checked by the server."
+    }
   ],
   "play": [
-    {"label": "Play Bug Hunt on 1.3.1", "href": "/play/host/", "icon": "bug", "text": "Host a live quiz game on this topic."},
-    {"label": "Revise the 1.3.1 page", "href": "sub", "icon": "book", "text": "Every section of 1.3.1, with more Try its."},
-    {"label": "1.3.1 exam questions", "href": "/revise/", "icon": "file", "text": "A topic test with mark schemes."}
+    {
+      "label": "Play Bug Hunt on 1.3.1",
+      "href": "/play/host/",
+      "icon": "bug",
+      "text": "Host a live quiz game on this topic."
+    },
+    {
+      "label": "Revise the 1.3.1 page",
+      "href": "sub",
+      "icon": "book",
+      "text": "Every section of 1.3.1, with more Try its."
+    },
+    {
+      "label": "1.3.1 exam questions",
+      "href": "/revise/",
+      "icon": "file",
+      "text": "A topic test with mark schemes."
+    }
   ]
 }
