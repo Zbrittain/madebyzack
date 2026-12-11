@@ -18,6 +18,7 @@
     key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', tick: '<path d="M5 12l5 5 9-10"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-2 3-2s3 .8 3 2-1.3 1.7-3 2-3 1-3 2.2 1.3 2 3 2 3-1 3-2"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    no: '<path d="M6 6l12 12M18 6L6 18"/>',
     badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>'
   };
   var ic = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; };
@@ -36,6 +37,11 @@
     var q = new URLSearchParams(location.search), step = q.get("step") || (q.get("code") ? "code" : "");
     var go = function (s) { history.pushState(null, "", "/join/" + (s ? "?step=" + s : "")); step = s; drawJ(); window.scrollTo(0, 0); };
     window.addEventListener("popstate", function () { step = new URLSearchParams(location.search).get("step") || ""; drawJ(); });
+    var KEEP = {
+      start: ["What we keep", ["Teachers: name, email, school", "Students: a made-up nickname, coins and badges"], ["Students' real names or emails", "Adverts or tracking cookies"], "Stored in London, UK, encrypted."],
+      teacher: ["What we keep about teachers", ["Your name", "Your email (from Google)", "Your school and what you teach"], ["Your password: Google looks after it", "Anything you don't type in"], "Used to check you're a teacher and to contact you about your account."],
+      student: ["What we keep about students", ["A made-up nickname", "Brittcoins, badges and progress", "Which class you're in"], ["Your real name", "Your email", "Your age (only used once)"], "Your teacher sees your nickname and progress, nothing else."]
+    };
     var KS = [["Primary", "KS1 and KS2"], ["KS3", "Years 7 to 9"], ["KS4", "GCSE"], ["KS5", "A level"]];
     var back = '<p class="jt-back"><button type="button" class="btn ghost" data-step="">Back</button></p>';
     var drawJ = function () {
@@ -48,7 +54,8 @@
           tile("a", 'href="' + signInTeacher("/join/?step=details") + '"', TEAL, "teacher", "Teachers", "I'm a teacher", "Host games, set exams, plan lessons and see your classes.", chip("user", "Sign in with Google") + chip("clock", "2 minutes")) +
           tile("button", 'type="button" data-step="student"', PURPLE, "student", "Students", "I'm a student", "Save your Brittcoins and badges, and join your teacher's class.", chip("lock", "No real name kept") + chip("key", "Class code")) +
           "</div>" +
-          '<p class="jt-small">Already have an account? <a href="/account/">Sign in</a> · Got a class code? <a href="/join/?step=code">Type it here</a></p>';
+          '<div class="jt-mini"><a class="jt-mtile" href="/account/">' + ic("user") + '<span><b>Already have an account?</b>Sign in</span></a>' +
+          '<a class="jt-mtile" href="/join/?step=code">' + ic("key") + '<span><b>Got a class code?</b>Type it here</span></a></div>';
       } else if (step === "student") {
         h = '<h1>How old are you?</h1><p class="lede">We ask so we follow the rules for keeping children safe online.</p><div class="jt-tiles">' +
           tile("a", 'href="' + signInPupil("/join/?step=code") + '"', PURPLE, "over", "Age 13 and over", "13 or over", "Sign in with your Google account. We only keep a made-up nickname.", chip("user", "Nickname only"), 1) +
@@ -85,7 +92,11 @@
             (u.role === "pending" ? '<p class="jt-wait"><b>Nearly there.</b> We check every new teacher once, usually within a day. Until then you can use the site as a guest.</p>' : '<p class="jt-ok">Your teacher account is ready. <a href="/classes/">Make a class</a></p>');
         }
       }
-      J.innerHTML = h;
+      var k = KEEP[step === "details" ? "teacher" : step === "student" || step === "under" || step === "code" ? "student" : "start"];
+      J.innerHTML = '<div class="jt-lay"><div>' + h + '</div><aside class="jt-keep"><h2>' + ic("lock") + k[0] + "</h2><ul>" +
+        k[1].map(function (x) { return '<li class="y">' + ic("tick") + "<span>" + x + "</span></li>"; }).join("") +
+        k[2].map(function (x) { return '<li class="n">' + ic("no") + "<span>" + x + "</span></li>"; }).join("") +
+        '</ul><p>' + k[3] + ' <a href="/privacy/">Privacy</a></p></aside></div>';
       var mine = document.getElementById("jt-mine");
       if (mine) A.call("GET", "/classes").then(function (r) { if (r.joined && r.joined.length) mine.innerHTML = '<div class="jt-card"><b>Your classes</b><ul class="jt-list">' + r.joined.map(function (c) { return "<li>" + esc(c.name) + ' <span class="muted">' + esc(c.teacher) + "</span></li>"; }).join("") + "</ul></div>"; });
     };
