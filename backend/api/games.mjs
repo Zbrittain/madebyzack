@@ -193,7 +193,8 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   const code = str(body.code, 6);
 
   if (path === "/game/create") {
-    if (!ANYONE_HOSTS && user.role !== "teacher") fail(403, "teacher_only");
+    // Pupils (and guests) may host a Class race from Type Trek (Zack, 2026-12-11); every other game needs a teacher
+    if (!ANYONE_HOSTS && user.role !== "teacher" && body.mode !== "race") fail(403, "teacher_only");
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
     const race = body.mode === "race";   // Class race / Class test (race.mjs) gets the text to type, no questions

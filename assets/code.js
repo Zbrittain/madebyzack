@@ -265,8 +265,7 @@
       x.fillStyle = "#6e7681"; x.textAlign = "right"; x.fillText(String(i + 1), gw - 14, y); x.textAlign = "left";
       var cx = gw + 6; l.forEach(function (s) { x.fillStyle = s[1]; x.fillText(s[0], cx, y); cx += x.measureText(s[0]).width; });
     });
-    var lbl = btn.querySelector("span");
-    function say(t) { lbl.textContent = t; btn.classList.add("ce-done"); clearTimeout(btn._t); btn._t = setTimeout(function () { lbl.textContent = "Copy as picture"; btn.classList.remove("ce-done"); }, 2500); }
+    function say(t) { pop(btn, t); btn.classList.add("ce-done"); clearTimeout(btn._t); btn._t = setTimeout(function () { btn.classList.remove("ce-done"); }, 2500); }
     var blob = new Promise(function (ok) { c.toBlob(ok, "image/png"); });
     function save() {
       blob.then(function (b) {
@@ -295,11 +294,18 @@
     ed.onHist = function () { var c = ed.can(); u.disabled = !c.undo; r.disabled = !c.redo; };
     u.onclick = function () { ed.undo(); }; r.onclick = function () { ed.redo(); };
   }
+  // Feedback floats in a little bubble above the button, so buttons never change size or move (Zack, 2026-12-11)
+  function pop(btn, text, ms) {
+    var b = btn._pop;
+    if (!b) { b = btn._pop = document.createElement("span"); b.className = "ce-pop"; b.setAttribute("role", "status"); btn.appendChild(b); }
+    b.textContent = text; b.hidden = false; clearTimeout(b._t);
+    b._t = setTimeout(function () { b.hidden = true; }, ms || 2500);
+  }
   function twice(btn, label, fn) {
     btn.addEventListener("click", function () {
-      if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.querySelector("span").textContent = "Press again to wipe your code"; btn.classList.add("ce-sure");
-        clearTimeout(btn._t); btn._t = setTimeout(function () { btn.dataset.sure = ""; btn.querySelector("span").textContent = label; btn.classList.remove("ce-sure"); }, 4000); return; }
-      btn.dataset.sure = ""; btn.querySelector("span").textContent = label; btn.classList.remove("ce-sure"); fn();
+      if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.classList.add("ce-sure"); pop(btn, "Press again to wipe your code", 4000);
+        clearTimeout(btn._t); btn._t = setTimeout(function () { btn.dataset.sure = ""; btn.classList.remove("ce-sure"); }, 4000); return; }
+      btn.dataset.sure = ""; btn.classList.remove("ce-sure"); if (btn._pop) btn._pop.hidden = true; fn();
     });
   }
   function exPanel(list, pick) {
@@ -616,7 +622,7 @@
       q("[data-fdl]").onclick = function () { download(fsCur, fs[fsCur], "text/plain"); };
       var del = q("[data-fdel]");
       del.onclick = function () {
-        if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.classList.add("ce-sure"); del.querySelector("span").textContent = "Press again to delete it"; return; }
+        if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.classList.add("ce-sure"); pop(del, "Press again to delete it", 4000); return; }
         delete fs[fsCur]; fsCur = null; saveFs(); drawFiles();
       };
     }
