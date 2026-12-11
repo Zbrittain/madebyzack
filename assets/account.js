@@ -4,6 +4,7 @@
    gives back a nickname. This browser keeps the sign-in token and nickname. */
 (function () {
   var CFG = window.MBZ_AUTH || {};
+  var ad0 = document.getElementById("acc-admin"); if (ad0 && window.mbzPreview) ad0.hidden = false;   // open preview (content/auth.json teach_open_preview)
   var KEY_TOKEN = "mbz-session", KEY_USER = "mbz-user", KEY_PENDING = "mbz-signin";
   function get(store, k) { try { return JSON.parse(store.getItem(k) || "null"); } catch (e) { return null; } }
   function set(store, k, v) { try { v == null ? store.removeItem(k) : store.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -58,7 +59,7 @@
     set(localStorage, KEY_USER, user);
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.admin ? "Admin" : user.role === "teacher" ? "Teacher" : user.role === "parent" ? "Parent" : "Student" });
-    var ad = document.getElementById("acc-admin"); if (ad) ad.hidden = !(user.role === "teacher" && (user.admin || user.owner));   // Admin area (Zack only)
+    var ad = document.getElementById("acc-admin"); if (ad) ad.hidden = !window.mbzPreview && !(user.role === "teacher" && (user.admin || user.owner));   // Admin area (Zack only)
     root.classList.add("wide");   // signed in: card and "What we keep" side by side, Admin area full width below
     nickConfirm(false);
     var tn = document.getElementById("acc-tname");   // teachers type their own name for games
@@ -68,7 +69,7 @@
     set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null);
     paintToolbar();
     show("out");
-    var ad = document.getElementById("acc-admin"); if (ad) ad.hidden = true;
+    var ad = document.getElementById("acc-admin"); if (ad) ad.hidden = !window.mbzPreview;   // open preview: everyone sees the Admin area
     root.classList.remove("wide");
     var m = document.getElementById("acc-msg");
     if (m) { m.textContent = msg || ""; m.hidden = !msg; }

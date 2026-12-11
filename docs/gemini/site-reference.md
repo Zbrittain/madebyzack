@@ -66,6 +66,7 @@ OCR command words matter (state, describe, explain, compare, discuss...). Mark s
 - No scroll bars in pop-ups, panels or games. Fit the space.
 - Light/dark, 5 text sizes, tints, easy-read font, higher contrast and reduce motion must all keep working. Use the CSS variables, not fixed colours.
 - Teacher-only things are gold and hidden unless `html.is-teacher`.
+- OPEN PREVIEW (2026-12-11, for now): content/auth.json `"teach_open_preview": true` makes every visitor a pretend teacher and admin (`html.is-teacher is-owner is-preview`, `window.mbzPreview`), so the Teach page, lessons, exam Present, /my-day/, /reports/, /coins/, Fast Four, the Admin box on /account/ and hosting games can all be seen and tested without signing in. Those pages show sample data and save nothing; a gold Preview note says so. Real data still needs a teacher sign-in (the server checks). Set it to false to lock teacher pages again.
 - "MadeByZack.co.uk" written like that on game screens.
 - Sign-in is never required, except login-only games (marked "Login needed"). Guests get a guest avatar.
 - Student profile changes are off for now. Don't push pupils to sign in.

@@ -56,7 +56,8 @@ jobs:
 
       - name: Upload the API code
         run: |
-          cd backend/api && zip -q ../api.zip $(ls *.mjs | grep -v "^test") catalog.json && cd ../..
+          jq '{teach_open_preview: (.teach_open_preview // false)}' content/auth.json > backend/api/open.json
+          cd backend/api && zip -q ../api.zip $(ls *.mjs | grep -v "^test") catalog.json open.json && cd ../..
           aws lambda update-function-code --function-name madebyzack-api --zip-file fileb://backend/api.zip >/dev/null
           aws lambda wait function-updated --function-name madebyzack-api
 

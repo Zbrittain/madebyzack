@@ -3298,3 +3298,6 @@ main.k3wide{max-width:1120px}
 .fl-code{font-size:.85rem;color:var(--muted);font-weight:600}
 .ls-pres .ls-stage>.fl-ff,.ls-pres .ls-stage>.fl-task,.ls-pres .ls-stage>.fl-kws,.ls-pres .ls-stage>.fl-ex,.ls-pres .ls-stage>.fl-aim,.ls-pres .ls-stage>.fl-exit,.ls-pres .ls-stage>.fl-plays{width:100%;max-width:none}
 .ls-pres .fl-ffl{grid-template-columns:1fr 1fr}
+
+/* Open preview (content/auth.json teach_open_preview, 2026-12-11): a calm gold note at the top of teacher pages */
+.pv-note{margin:0 auto 14px;max-width:60rem;padding:10px 14px;border-radius:12px;background:var(--gold-soft);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold-line);font-size:.95rem}

@@ -33,6 +33,10 @@ STUDENT_SIGNIN = bool(AUTH.get("student_sign_in", True))
 # SECOND SWITCH (content/auth.json "profile_changes"): Change nickname button + /character/ page. Off since 2026-12-08
 # (Zack: sign-in back on for students, but no character or name changes yet). Off = no button, /character/ says "coming soon".
 PROFILE_CHANGES = bool(AUTH.get("profile_changes", True))
+# THIRD SWITCH (content/auth.json "teach_open_preview", Zack 2026-12-11, "for now" so Gemini can test): every visitor
+# sees the teacher and admin pages (html.is-teacher is-owner is-preview, site.js) with sample data. Real data stays
+# behind the server's sign-in checks. Guests can also host games (backend open.json, written by deploy-api.yml).
+TEACH_OPEN = bool(AUTH.get("teach_open_preview", False))
 THEMES = DATA.get("themes", [])   # old theme pages, now only redirected
 CONCEPTS = {}
 _cdir = os.path.join(ROOT, "content", "concepts")
@@ -683,7 +687,7 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
 {body}
 </main>
 <footer class="inner foot"><nav aria-label="Footer">{foot}<a href="/search/">Search</a><a href="/privacy/">Privacy</a></nav><p>Made by Zack for KS3 Computing and KS4 GCSE Computer Science (J277).</p><p class="copy">&copy; {COPY_YEARS} Zack Brittain. All rights reserved.</p></footer>
-<script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
+{"<script>window.MBZ_OPEN=true</script>" if TEACH_OPEN else ""}<script src="/assets/site.js?v={BUILD}" data-build="{BUILD}"></script>{acc_js}
 <script>(function(){{try{{var m=/[?&]teachernotes=(on|off)/.exec(location.search);if(m)localStorage.setItem("mbz-teachernotes",m[1]==="on"?"1":"0");if(localStorage.getItem("mbz-teachernotes")==="1"){{var t=document.createElement("script");t.src="/assets/notes.js?v={BUILD}";document.body.appendChild(t)}}}}catch(e){{}}}})()</script>
 </body>
 </html>

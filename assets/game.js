@@ -1082,6 +1082,11 @@
     // It used to run here with a return, which skipped all of that for hosts who aren't signed in.
     function boot() {
       var NEED = "Hosting a game is for teachers. Use Teacher login at the top of the page first.";
+      if (!get("mbz-session") && window.mbzPreview) {   // open preview: host as a guest (server allows it while the switch is on)
+        (get(GUEST_KEY) ? Promise.resolve({ _status: 200 }) : call("/game/guest", {}).then(function (g) { if (g._status === 200) put(GUEST_KEY, g.token); return g; }))
+          .then(function (g) { if (g._status === 200) { user = { nick: "Preview teacher", role: "teacher" }; begin(); } else blocked(NEED, true); }, function () { blocked("Can't reach the game server. Check the internet connection."); });
+        return;
+      }
       if (!get("mbz-session")) { blocked(NEED, true); return; }
       call("/me", null, "GET").then(function (r) {
         if (r._status === 200 && r.user && r.user.role === "teacher") { user = r.user; put("mbz-user", r.user); begin(); return; }
