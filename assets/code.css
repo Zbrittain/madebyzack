@@ -445,3 +445,23 @@ pre.lx-code{margin:10px 0 0;background:#121417;color:#e6edf3;border-radius:12px;
 .lx-flow .lf-res{animation:lf-show 6s infinite}.lx-flow .lf-no{animation:lf-no 6s infinite}.lx-flow .lf-yes{animation:lf-yes 6s infinite}
 @media (prefers-reduced-motion:reduce){.lx-flow *{animation:none!important}.lx-flow .lf-tok{transform:translate(120px,88px)}}
 [data-motion="reduce"] .lx-flow *{animation:none!important}[data-motion="reduce"] .lx-flow .lf-tok{transform:translate(120px,88px)}
+
+/* How do I...? cards (/code/help/, 2026-12-11) */
+.hx h1{margin:0}.hx .lede{margin:4px 0 14px}
+.hx-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.hx-search{flex:1;min-width:260px;display:flex;align-items:center;gap:10px;border:3px solid var(--accent);border-radius:16px;padding:10px 14px;background:var(--surface)}
+.hx-search .ico{width:24px;height:24px;color:var(--accent)}.hx-search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:1.15rem;color:var(--fg)}
+.hx-fs{display:flex;gap:6px}.hx-f{font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.hx-f[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.hx-card{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hx-card[hidden]{display:none}.hx-card h3{margin:0;font-size:1.15rem}.hx-card p{margin:0}
+.hx-lb{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:6px}
+.hx-lb.py{background:#ffe2d1;color:#8a3a10}.hx-lb.html{background:#d9e9fb;color:#1d4f87}.hx-lb.css{background:#fbe1ea;color:#82264a}
+.hx-code{margin:4px 0;background:#1d1b26;color:#e8e8f0;border-radius:10px;padding:10px 12px;font-size:.92rem;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.hx-watch{padding:8px 10px;border-left:5px solid #e0a000;background:#fff8e1;border-radius:8px;color:#3a2d00;font-size:.95rem}
+.hx-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.hx-try,.hx-learn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:.92rem;padding:8px 12px;border-radius:10px;text-decoration:none;cursor:pointer}
+.hx-try{background:var(--accent);color:#fff;border:0}.hx-learn{border:2px solid var(--line);color:var(--fg);background:var(--surface)}
+.hx-try .ico,.hx-learn .ico{width:18px;height:18px}
+.lx-how{text-decoration:none}

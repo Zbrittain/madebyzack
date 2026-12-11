@@ -1651,7 +1651,7 @@ def build_code():
     Python is opened) and HTML/CSS with a live preview. Work saves in the browser, and to the account when signed in
     (POST /code). /code/editor/#python and /code/editor/#html open one editor straight away (old /code/#python links
     are sent there by learn.js on the Code home page)."""
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo", "eye", "bulb", "wrench"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo", "eye", "bulb", "wrench", "search"]}
     head = f'\n<link rel="stylesheet" href="/assets/code.css?v={BUILD}">'
     doors = (f'<button type="button" class="ce-door" data-go="python" aria-pressed="false">{badge("code")}<span><b>Python</b><span>Write programs that print, ask questions and draw.</span></span></button>'
              f'<button type="button" class="ce-door" data-go="html" aria-pressed="false">{badge("globe")}<span><b>HTML and CSS</b><span>Make your own web page and see it change as you type.</span></span></button>')
@@ -1790,6 +1790,45 @@ def code_order(L):
     assert len(out) == len(by) and len({x["slug"] for x, c, u in out}) == len(by), f'code-courses.json must hold every {L["id"]} lesson once'
     return out
 
+HELP = json.load(open(os.path.join(ROOT, "content", "code-help.json"), encoding="utf-8"))
+
+def build_help():
+    """/code/help/: How do I...? cards (Zack, 2026-12-11). Python cards from content/code-help.json (one sentence, one
+    example to try, the usual mistake, a link to the lesson); HTML and CSS ones are the Toolbox examples. One search box
+    and a Python / HTML / CSS filter (inline script below)."""
+    py = {x["slug"]: x for L in LEARN["langs"] if L["id"] == "python" for x in L["lessons"]}
+    cards = ""
+    for i, c in enumerate(HELP["python"]):
+        les = py.get(c.get("lesson"))
+        learn = f'<a class="hx-learn" href="/code/python/{les["slug"]}/">{svg("book")}<span>Learn it properly: {e(les["title"])}</span></a>' if les else ""
+        cards += (f'<li class="hx-card" data-l="python" data-s="{e((c["q"] + " " + c["what"] + " " + c.get("words", "") + " " + c["code"]).lower())}">'
+                  f'<span class="hx-lb py">Python</span><h3>How do I {e(c["q"])}?</h3><p>{e(c["what"])}</p><pre class="hx-code">{e(c["code"])}</pre>'
+                  f'<p class="hx-watch"><b>Watch out:</b> {e(c["watch"])}</p><div class="hx-btns"><button type="button" class="hx-try" data-py="{i}">{svg("play")}<span>Try it in the editor</span></button>{learn}</div></li>')
+    for i, x in enumerate(TOOLBOX["items"]):
+        l = "html" if x["cat"] in TOOLBOX_HTML_CATS else "css"
+        code = x["html"] if l == "html" else x["css"]
+        cards += (f'<li class="hx-card" data-l="{l}" data-s="{e((x["title"] + " " + x["what"] + " " + x.get("tip", "")).lower())}">'
+                  f'<span class="hx-lb {l}">{l.upper()}</span><h3>{e(x["title"])}</h3><p>{e(x["what"])}</p><pre class="hx-code">{e(code.strip()[:400])}</pre>'
+                  f'<div class="hx-btns"><a class="hx-try" href="/code/toolbox/#tb-{i}">{svg("eye")}<span>See it and try it</span></a></div></li>')
+    pyd = json.dumps([{"t": "How do I " + c["q"] + "?", "py": c["code"]} for c in HELP["python"]], ensure_ascii=False).replace("</", "<\\/")
+    langs = "".join(f'<button type="button" class="hx-f" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>' for k, n in [("all", "All"), ("python", "Python"), ("html", "HTML"), ("css", "CSS")])
+    body = f"""<div class="hx">
+<h1>How do I...?</h1>
+<p class="lede">Type what you want to do. Each card has one example to try and the usual mistake.</p>
+<div class="hx-bar"><label class="hx-search">{svg("search")}<input type="search" id="hx-q" placeholder="e.g. repeat, random, colour, picture" autocomplete="off" aria-label="How do I"></label>
+<div class="hx-fs" role="group" aria-label="Which language">{langs}</div></div>
+<ul class="hx-grid">{cards}</ul>
+<p class="hx-none muted" hidden>Nothing matches. Try one short word, like <b>loop</b> or <b>colour</b>.</p>
+</div>
+<script>(function(){{var P={pyd},q=document.getElementById("hx-q"),cards=[].slice.call(document.querySelectorAll(".hx-card")),f="all";
+function go(){{var w=q.value.toLowerCase().replace(/how do i/g,"").split(/\s+/).filter(Boolean),n=0;cards.forEach(function(c){{var ok=(f==="all"||c.getAttribute("data-l")===f)&&w.every(function(x){{return c.getAttribute("data-s").indexOf(x)>=0}});c.hidden=!ok;if(ok)n++}});document.querySelector(".hx-none").hidden=n>0}}
+q.addEventListener("input",go);document.querySelectorAll(".hx-f").forEach(function(b){{b.onclick=function(){{f=b.getAttribute("data-f");document.querySelectorAll(".hx-f").forEach(function(o){{o.setAttribute("aria-pressed",o===b?"true":"false")}});go()}}}});
+var m=/[?&]q=([^&]+)/.exec(location.search);if(m){{q.value=decodeURIComponent(m[1].replace(/\+/g," "));go()}}
+document.querySelectorAll("[data-py]").forEach(function(b){{b.onclick=function(){{try{{sessionStorage.setItem("mbz-code-try",JSON.stringify(P[+b.getAttribute("data-py")]))}}catch(e){{}}location.href="/code/editor/#python"}}}});}})();</script>"""
+    write("/code/help/", page("How do I...?", body, [("Home", "/"), ("Code", "/code/"), ("How do I...?", None)], nav="code",
+                              head=f'<link rel="stylesheet" href="/assets/code.css?v={BUILD}">', main_cls="playwide",
+                              desc="Quick answers for Python, HTML and CSS: one example to try and the usual mistake for each job."))
+
 def build_learn():
     """Code home /code/ (a row of course cards per language, plus Help, Dotpath and the Editor), course pages
     /code/<language>/<course>/ (next lesson + a map of units that open to show their lessons), and lesson pages
@@ -1814,7 +1853,7 @@ def build_learn():
         rows += f'<section class="cx-row"><h2><span class="lx-badge">{L["badge"]}</span>{e(L["name"])} <span class="muted">{e(L["line"])}</span></h2><div class="cx-cards">{cards}</div></section>'
     soon = " and ".join(e(L["name"]) for L in LEARN["langs"] if not COURSES.get(L["id"]))
     tiles = "".join(f'<a class="cx-tile" href="{h}" style="--cc:{c}">{code_tile_scene(k)}<span class="cx-in"><span class="cx-lb">{lb}</span><b class="cx-n">{n}</b><span class="cx-d">{d}</span><span class="cx-go">{b}</span></span></a>'
-                    for k, h, c, lb, n, d, b in [("help", "/code/toolbox/", "#2e8a5a", "Help", "How do I...?", "Examples to copy and change.", "Find help"),
+                    for k, h, c, lb, n, d, b in [("help", "/code/help/", "#2e8a5a", "Help", "How do I...?", "Quick answers with an example to try.", "Find help"),
                                                  ("dot", "/play/dotpath/", "#7c4ddb", "Puzzle", "Dotpath", "Read code and follow it. 200 levels.", "Play"),
                                                  ("ed", "/code/editor/", "#4a4560", "Free code", "Editor", "Write anything. Your work is saved.", "Open")])
     body = f"""<div class="cx-home">
@@ -1847,7 +1886,7 @@ def build_learn():
 </div>"""
             write(f'/code/{L["id"]}/{c["id"]}/', page(f'{c["name"]}: {L["name"]} course', body, [("Home", "/"), ("Code", "/code/"), (c["name"], None)], nav="code", head=js, main_cls="playwide",
                                                        desc=f'{c["name"]}: {c["line"]} Short {L["name"]} lessons with the code editor next to each one.'))
-    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo", "eye", "bulb", "wrench"]}
+    icons = {n: svg(n) for n in ["play", "xcircle", "code", "book", "file", "folder", "cycle", "terminal", "pen", "warning", "checkcircle", "globe", "arrowright", "cloud", "laptop", "stairs", "box", "image", "undo", "redo", "eye", "bulb", "wrench", "search"]}
     for L in LEARN["langs"]:
         if not L["lessons"]:
             continue
@@ -1902,7 +1941,7 @@ def build_learn():
             body = f"""<div class="lx-les" data-lesson="{lid}">
 <div class="lx-grid"><section class="lx-card" aria-label="Lesson">
 <div class="lx-meta"><span class="lx-tag {L["colour"]}">{e(L["name"])}</span><span class="muted">{e(course["name"])} · {e(unit["name"])}</span>
-<button type="button" class="lx-b lx-read" data-read hidden>{svg("sound")}<span>Read to me</span></button></div>
+<a class="lx-b lx-how" href="/code/help/" target="_blank" rel="noopener">{svg("search")}<span>How do I...</span></a><button type="button" class="lx-b lx-read" data-read hidden>{svg("sound")}<span>Read to me</span></button></div>
 <h1>{e(x["title"])}</h1>
 <p class="lx-intro">{x["intro"]}</p>
 <ol class="lx-steps">{steps}</ol>
@@ -2404,6 +2443,7 @@ def main():
     build_code()
     build_learn()
     build_toolbox()
+    build_help()
     write_seo_files()
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
