@@ -29,6 +29,20 @@ jobs:
           python-version: "3.12"
       - name: Install python-pptx (full lesson PowerPoints)
         run: pip install python-pptx
+      # Workbooks that can't break in Google Slides: each slide's fixed parts become a background picture
+      # (full_lessons.py lock_workbook). Pictures are kept between deploys; LibreOffice is only installed when a lesson changed.
+      - name: Workbook pictures (cache)
+        id: wb
+        uses: actions/cache@v4
+        with:
+          path: .wbcache
+          key: wb-${{ hashFiles('content/lessons/full/*.json', 'full_lessons.py') }}
+          restore-keys: wb-
+      - name: Install LibreOffice and the Lexend font (only when a lesson changed)
+        if: steps.wb.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-impress poppler-utils >/dev/null
+          mkdir -p ~/.fonts && curl -sSLo ~/.fonts/Lexend.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/lexend/Lexend%5Bwght%5D.ttf" && fc-cache -f
       - name: Build site
         env:
           CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}

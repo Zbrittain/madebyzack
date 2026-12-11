@@ -136,6 +136,8 @@ def build(ctx, lessons):
             for kind in ("slides", "slides-60", "worksheet", "worksheet-answers") if L.get("times") else ("slides", "worksheet", "worksheet-answers"):
                 fn = f'{L["slug"]}-{kind}.pptx'
                 make_pptx(L, kind, os.path.join(d, fn), subname, sub_url(sub))
+                if kind == "worksheet":
+                    lock_workbook(os.path.join(d, fn), L)
                 files[kind] = L["url"] + fn
 
         def tnote(t):
@@ -444,20 +446,36 @@ def act_pptx(s, a, show, key, ws):
     """One activity on a slide. show = with the answers. ws = workbook (boxes to type in) or teaching slide."""
     t = a["type"]
     y0, y1 = 2.3, H - (0.75 if ws else 0.85)
-    text(s, 0.6, 1.5, W - 1.2 - (0 if ws else 2.4), 0.7, a["do"], color="muted", big=18, small=12, anchor=MSO_ANCHOR.MIDDLE)
+    # the workbook can't be dragged or tapped, so it says how to answer on the slide
+    WS_DO = {"gaps": "Type the missing word for each number in its box. Use the word bank.",
+             "order": f'Number them 1 to {len(a.get("items", []))} in the boxes, in the right order.',
+             "match": "Type the letter of the matching answer in each box.",
+             "spot": "Type Right or Wrong next to each sentence. Then write the wrong ones correctly in your book."}
+    do = WS_DO.get(t, a["do"]) if ws and not show else a["do"]
+    text(s, 0.6, 1.5, W - 1.2 - (0 if ws else 2.4), 0.7, do, color="muted", big=18, small=12, anchor=MSO_ANCHOR.MIDDLE)
     room = y1 - y0
     white, line = C["white"], C["line"]
 
     def blank(x, y, w, h, a_text, hint="Type here"):
         b = box(s, x, y, w, h, fill=C["goodsoft"] if show else white, line=C["good"] if show else line)
+        if ws and not show:
+            b.name = "ANS"   # pupils type here: stays a box when the rest of the slide becomes its background picture
         text(s, 0, 0, 0, 0, a_text if show else (hint if ws else ""), color="good" if show else "muted", shape=b, anchor=MSO_ANCHOR.MIDDLE,
              size=fit_pt(a_text, w - 0.2, h - 0.1, 18, 9) if show else 12, bold=show)
     if t == "gaps":
         bits = gap_bits(a["text"])
         words = [b[0] for b in bits if isinstance(b, tuple)] + list(a.get("extra", []))
-        txt = "".join((f"<b>{b[0]}</b>" if show else "__________") if isinstance(b, tuple) else b for b in bits)
-        box(s, 0.6, y0, W - 1.2, room - 1.35, fill=white, line=line)
-        text(s, 0.8, y0 + 0.1, W - 1.6, room - 1.55, txt, big=26, small=13, color="good" if show else "fg", anchor=MSO_ANCHOR.MIDDLE)
+        gi = iter(range(1, 99))
+        txt = "".join((f"<b>{b[0]}</b>" if show else f"({next(gi)}) ________") if isinstance(b, tuple) else b for b in bits)
+        ng = sum(1 for b in bits if isinstance(b, tuple))
+        tall = room - 1.35 - (1.05 if ws and not show else 0)
+        box(s, 0.6, y0, W - 1.2, tall, fill=white, line=line)
+        text(s, 0.8, y0 + 0.1, W - 1.6, tall - 0.2, txt, big=26, small=13, color="good" if show else "fg", anchor=MSO_ANCHOR.MIDDLE)
+        if ws and not show:
+            gw = (W - 1.2) / ng
+            for k in range(ng):
+                text(s, 0.6 + k * gw, y0 + tall + 0.08, 0.45, 0.8, f"{k + 1}", size=16, bold=True, color="accent", anchor=MSO_ANCHOR.MIDDLE)
+                blank(0.6 + k * gw + 0.45, y0 + tall + 0.08, gw - 0.6, 0.8, "", "")
         box(s, 0.6, y1 - 1.15, W - 1.2, 1.15, fill=C["soft"])
         text(s, 0.8, y1 - 1.1, W - 1.6, 1.05, "<b>Word bank:</b>   " + "      ".join(words[i] for i in shuf(words, key)), big=20, small=12, anchor=MSO_ANCHOR.MIDDLE)
     elif t == "match":
@@ -508,11 +526,14 @@ def act_pptx(s, a, show, key, ws):
         for i, ln in enumerate(a["lines"]):
             y = y0 + i * per
             bad = show and ln.get("fix")
-            b = box(s, 0.6, y, W - 1.2, per - 0.12, fill=C["badsoft"] if bad else white, line=C["bad"] if bad else line)
+            wsb = ws and not show
+            b = box(s, 0.6, y, W - 1.2 - (2.1 if wsb else 0), per - 0.12, fill=C["badsoft"] if bad else white, line=C["bad"] if bad else line)
+            if wsb:
+                blank(W - 2.6, y, 2.0, per - 0.12, "", "Right or wrong?")
             paras = [(f'{i + 1}. {ln["t"]}' + ("  ✗" if bad else ("  ✓" if show else "")), {"color": "bad" if bad else "fg"})]
             if bad:
                 paras.append(("Fix: " + ln["fix"], {"color": "good", "bold": True}))
-            text(s, 0, 0, 0, 0, paras, shape=b, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt("\n".join(x for x, _ in paras), W - 1.4, per - 0.2, 18, 10))
+            text(s, 0, 0, 0, 0, paras, shape=b, anchor=MSO_ANCHOR.MIDDLE, size=fit_pt("\n".join(x for x, _ in paras), W - 1.4 - (2.1 if wsb else 0), per - 0.2, 18, 10))
     elif t == "exam":
         m = int(a["marks"])
         box(s, 0.6, y0, W - 1.2, 1.3, fill=white, line=line)
@@ -524,9 +545,60 @@ def act_pptx(s, a, show, key, ws):
         elif ws:
             blank(0.6, y0 + 1.45, W - 3.6, room - 1.45, "", "Type your answer here")
             sc = box(s, W - 2.85, y0 + 1.45, 2.25, 1.3, fill=C["goldsoft"], line="D9AD2B")
+            sc.name = "ANS"
             text(s, 0, 0, 0, 0, ["My mark", (f"      / {m}", {"size": 22, "bold": True})], shape=sc, size=13, color="gold", anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
         else:
             text(s, 0.6, y0 + 1.6, W - 1.2, 1.0, "Write your answer in your workbook. Then mark it yourself with the mark scheme.", color="muted", big=20, small=14)
+
+
+# ---------------------------------------------------------------- Workbooks that can't break (Zack, 2026-12-11)
+# Google Slides can't lock anything, so everything pupils shouldn't touch becomes each slide's background picture.
+# Only the boxes they type in (shapes named "ANS") stay on top. Pictures are made with LibreOffice + pdftoppm, kept in
+# .wbcache/ (key: the lesson file + this script), so the deploy only renders a lesson again when it changes.
+# No LibreOffice: the workbook stays fully editable, as before.
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".wbcache")
+
+
+def lock_workbook(path, L):
+    import shutil, subprocess, tempfile
+    if not (shutil.which("soffice") and shutil.which("pdftoppm")):
+        return False
+    me = open(os.path.abspath(__file__), "rb").read()
+    key = hashlib.sha1(json.dumps(L, sort_keys=True, default=str).encode() + me).hexdigest()[:16]
+    cdir = os.path.join(CACHE, f'{L["slug"]}-{key}')
+    prs = Presentation(path)
+    n = len(prs.slides)
+    if not (os.path.isdir(cdir) and len(glob.glob(os.path.join(cdir, "p-*.jpg"))) == n):
+        os.makedirs(cdir, exist_ok=True)
+        bare = Presentation(path)
+        for sl in bare.slides:
+            for sh in [x for x in sl.shapes if x.name == "ANS"]:
+                sh._element.getparent().remove(sh._element)
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "bare.pptx")
+            bare.save(src)
+            subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, src], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=240)
+            subprocess.run(["pdftoppm", "-r", "110", "-jpeg", "-jpegopt", "quality=88", os.path.join(tmp, "bare.pdf"), os.path.join(tmp, "p")], check=True, timeout=240)
+            pics = sorted(glob.glob(os.path.join(tmp, "p-*.jpg")), key=lambda f: int(re.findall(r"(\d+)\.jpg$", f)[0]))
+            if len(pics) != n:
+                return False
+            for old in glob.glob(os.path.join(cdir, "p-*.jpg")):
+                os.remove(old)
+            for i, f in enumerate(pics, 1):
+                shutil.copy(f, os.path.join(cdir, f"p-{i}.jpg"))
+        for old in glob.glob(os.path.join(CACHE, f'{L["slug"]}-*')):   # drop pictures of older versions of this lesson
+            if old != cdir:
+                shutil.rmtree(old, ignore_errors=True)
+    for i, sl in enumerate(prs.slides, 1):
+        for sh in [x for x in sl.shapes if x.name != "ANS"]:
+            sh._element.getparent().remove(sh._element)
+        pic = sl.shapes.add_picture(os.path.join(cdir, f"p-{i}.jpg"), 0, 0, prs.slide_width, prs.slide_height)
+        pic.name = "Background (locked)"
+        tree = sl.shapes._spTree
+        tree.remove(pic._element); tree.insert(2, pic._element)
+    prs.save(path)
+    return True
 
 
 def make_pptx(L, kind, path, subname, sub_link):
@@ -568,12 +640,15 @@ def make_pptx(L, kind, path, subname, sub_link):
     if ws:
         text(s, 1, 4.1, W - 2, 0.6, "Student workbook" + (": ANSWERS" if ans else ""), size=22, bold=True)
         nm = box(s, 0.6, 5.5, W - 1.2, 0.9, fill=C["white"], line=C["line"])
+        nm.name = "ANS"
         text(s, 0, 0, 0, 0, "Name:", size=20, color="muted", shape=nm, anchor=MSO_ANCHOR.MIDDLE)
     else:
         text(s, 1, 4.1, W - 2, 0.6, f'{total} minutes', size=20, color="muted")
 
     def answer_box(s, x, y, w, h, a):
         b = box(s, x, y, w, h, fill=C["goodsoft"] if ans else C["white"], line=C["good"] if ans else C["line"])
+        if not ans:
+            b.name = "ANS"
         if ans:
             text(s, 0, 0, 0, 0, a, color="good", shape=b, anchor=MSO_ANCHOR.TOP, size=fit_pt(a, w - 0.2, h - 0.1, 18, 10))
         else:
@@ -722,7 +797,9 @@ def make_pptx(L, kind, path, subname, sub_link):
             lv, _, rest = c.partition(":")
             y = 2.2 + i * 1.4
             box(s, 0.6, y, W - 1.2, 1.2, fill=SOFT.get(lv.strip(), C["white"]))
-            box(s, 0.8, y + 0.3, 0.6, 0.6, fill=C["white"], line=C.get(lv.strip(), C["line"]))
+            tk = box(s, 0.8, y + 0.3, 0.6, 0.6, fill=C["white"], line=C.get(lv.strip(), C["line"]))
+            if ws:
+                tk.name = "ANS"   # pupils type a tick or X here
             text(s, 1.6, y + 0.1, 1.8, 1.0, lv.strip(), size=20, bold=True, color=C.get(lv.strip(), C["fg"]), anchor=MSO_ANCHOR.MIDDLE)
             text(s, 3.4, y + 0.1, W - 4.2, 1.0, rest.strip() or c, anchor=MSO_ANCHOR.MIDDLE, big=20, small=12)
     if not ws and L.get("play"):
