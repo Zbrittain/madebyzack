@@ -17,7 +17,7 @@
   var AVOID = {}, FRESH = true;
   try { FRESH = localStorage.getItem("mbz-revise-fresh") !== "0"; } catch (e) {}
   var MIXES = [["", "Balanced"], ["s", "Mostly short"], ["l", "More long answers"]];
-  var GO_PRESENT = false, GO_RESULT = false, TIMER = { left: 0, run: false, hidden: false, id: 0 };
+  var GO_PRESENT = false, GO_RESULT = false, GO_TOPIC = "", TIMER = { left: 0, run: false, hidden: false, id: 0 };
   var PAPERS = { 1: "Computer systems", 2: "Computational thinking, algorithms and programming" };
   var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
   var BANDS = [["all", "Any marks"], ["1", "1 mark"], ["2", "2 marks"], ["3", "3 to 4 marks"], ["5", "5 marks or more"]];
@@ -135,6 +135,7 @@
       if (k === "c2") { try { c2 = unpack(v); } catch (e) {} }
       if (k === "w") w = v === "1" ? 1 : 0;
       if (k === "d" && (v === "s" || v === "l")) st.mix = v;
+      if (k === "topic") GO_TOPIC = v;   // /revise/#topic=1.3 makes that topic's 20 mark test (link from the Lessons page)
     });
     if (c2 && c2.length) { st.vers = [st.picked, c2]; st.ver = w; st.picked = st.vers[w]; }
   }
@@ -704,6 +705,11 @@
     st.picked = st.picked.filter(function (id) { return !!q(id); });
     if (st.sit === "exam" && st.picked.length) startTimer(); else st.sit = "";
     if (st.picked.length) { st.step = steps().length - 1; st.door = st.mode === "real" ? "paper" : st.quick ? "topic" : "own"; }
+    var gt = GO_TOPIC && (CFG.topics || []).filter(function (t) { return t.code === GO_TOPIC; })[0];
+    if (gt) {
+      st.door = "topic"; st.mode = "auto"; st.quick = true; st.subs = gt.subs.map(function (x) { return x.code; }); st.total = 20; st.title = gt.name + " test";
+      pick(); st.view = "paper"; goStep("exam"); return;
+    }
     draw(false);
     if (GO_PRESENT && st.picked.length) { var pb = root.querySelector("[data-present]"); if (pb) { pb.scrollIntoView({ block: "center" }); pb.focus(); } }
     if (GO_RESULT) { var gr = document.getElementById("rv-result"); if (gr) gr.scrollIntoView({ block: "start" }); }

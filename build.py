@@ -1060,7 +1060,7 @@ def build_teach():
 {text}
 </div>
 <script src="/assets/lesson.js?v={BUILD}" defer></script>'''
-        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Teach", "/teach/"), (ls["title"], None)], nav="teach", desc=ls["desc"]))
+        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Lessons", "/teach/"), (ls["title"], None)], nav="teach", desc=ls["desc"]))
     redirect("/lessons/", "/teach/#lessons", "Teach")
     topics = teach_topics()
     ready = [{"slug": ls["slug"], "t": ls["title"], "n": ls["n"], "m": ls["marks"], "top": ls["top"]} for ls in LESSONS]
@@ -1103,29 +1103,28 @@ def build_teach():
             built.append({"t": f"{c} {PLAIN.get(c, st['name']).split(':')[0]}", "top": t["code"], "sub": c, "s": slides})
     with open(os.path.join(OUT, "assets", "teach-bank.json"), "w", encoding="utf-8") as fh:
         json.dump({"anim": anim, "expl": expl, "built": built}, fh, ensure_ascii=False, separators=(",", ":"))
-    cfg = json.dumps({"topics": topics, "ready": ready, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
-                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder", "bulb", "stairs", "eye", "list"]}},
+    full = [{"url": L["url"], "sub": L["sub"], "n": L["n"], "t": L["title"]} for L in FULL_LESSONS]
+    cfg = json.dumps({"topics": topics, "ready": ready, "full": full, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
+                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder", "bulb", "stairs", "eye", "list", "copy", "zap", "users", "chevright"]}},
                      ensure_ascii=False).replace("</", "<\\/")
     js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
     out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
 <p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
-    # Clear choices at the top (Zack's report, 2026-12-10): Lessons, Exams, Host a game, timetable. Admin tools
-    # live on /settings/ only (Zack, 2026-12-11). One compact row, not the old big doors. Host left the top menu: it lives here now.
-    door = lambda href, icon, t, d, cls="": f'<a class="tc-door{cls}" href="{href}">{badge(icon)}<div class="tc-dtx"><b>{t}</b><div>{d}</div></div></a>'
-    body = f'''{out}<div class="tc-in">
-<div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1></div>
-<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/my-day/", "calendar", "My timetable", "Your classes, with a lesson and materials for each.")}</nav>
-<div class="tc-sec" id="full"><h2>Full lessons</h2><a href="/teach/lessons/">See them all</a></div>
-<p class="muted">Ready to teach, with slides, a student worksheet and answers to download.</p>
-{full_lessons.cards_html(FULL_LESSONS, e, badge, lambda c: PLAIN.get(c, SUBT[c][1]["name"]).split(":")[0])}
-<div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
+    # Lessons page (Zack picked mockups A + C, 2026-12-11; screenshots/teach-revamp/): one tab row. My lessons = Build a lesson
+    # box (Start blank, From a topic, Copy a ready-made) then the teacher's lessons. Ready-made = topic list, and each topic shows
+    # its full lessons, question sets, a topic test and games. Papers and tests, Fast Four are links. Drawn by assets/teach.js.
+    tab = lambda key, icon, t, href="": (f'<a class="tl-tab" href="{href}">{svg(icon)}<span>{t}</span></a>' if href else
+                                          f'<button type="button" class="tl-tab" data-tab="{key}">{svg(icon)}<span>{t}</span></button>')
+    body = f'''{out}<div class="tc-in tl">
+<div class="tl-top"><h1>{svg("book")}<span>Lessons</span></h1></div>
+<nav class="tl-tabs" aria-label="Lessons">{tab("mine", "book", "My lessons")}{tab("ready", "layers", "Ready-made")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Fast Four", "/teach/fast-four/")}</nav>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
-    write("/teach/", page("Teach", body, [("Home", "/"), ("Teach", None)], nav="teach", index=False, main_cls="tcwide",
+    write("/teach/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="teach", index=False, main_cls="tcwide",
                           desc="Teachers: ready-made lessons, build your own lessons, present exams, host games."))
     build_my_day()
     body = f'''{out}<div class="tc-in"><h1>Build a lesson</h1><div id="tc-build"><p>Loading...</p></div></div>{js}'''
-    write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
+    write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Lessons", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
                                 desc="Build a lesson from exam questions and animations."))
     view_cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "subs": {c: n for t in topics for c, n in t["subs"]},
                            "urls": {st["code"]: sub_url(st["code"]) for t, st in SUBS}, "tb": f"/assets/teach-bank.json?v={BUILD}"}, ensure_ascii=False)
@@ -1137,7 +1136,7 @@ def build_teach():
 {chr(10).join(pool)}
 </div>
 <script>window.MBZ_TV={view_cfg}</script><script src="/assets/teach-view.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>'''
-    write("/teach/lesson/", page("Lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Lesson", None)], nav="teach", index=False,
+    write("/teach/lesson/", page("Lesson", body, [("Home", "/"), ("Lessons", "/teach/"), ("Lesson", None)], nav="teach", index=False,
                                  desc="A lesson of exam-style questions with animations and mark schemes."))
 
 
