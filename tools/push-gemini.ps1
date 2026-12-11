@@ -6,8 +6,9 @@
 #   1. gets the latest site code from GitHub
 #   2. checks every .txt in "1 Put Gemini answers here" fits the code
 #   3. applies them and builds the whole site as a test
-#   4. only if all of that works: saves and pushes to GitHub (the site goes live in a few minutes)
-#   5. moves the answers to "2 Done" and refreshes "3 Code for Gemini"
+#   4. opens a preview in your browser and asks "Push live?"
+#   5. only if you say Y: saves and pushes to GitHub (the site goes live in a few minutes)
+#   6. moves the answers to "2 Done" and refreshes "3 Code for Gemini"
 # If anything fails, nothing is pushed and you get a message to paste back to Gemini.
 # Keep this file plain ASCII (Windows PowerShell 5 reads it that way).
 
@@ -131,6 +132,25 @@ function Main {
             return
         }
         Say "Build worked." Green
+
+        # Preview: show the new version in the browser before anything goes live.
+        $port = 8642
+        $server = Start-Process -FilePath $py -ArgumentList @("-m", "http.server", "$port", "--bind", "127.0.0.1", "--directory", (Join-Path $repo "_site")) -WindowStyle Hidden -PassThru
+        Start-Sleep -Seconds 2
+        Say ""
+        Say "PREVIEW: the new version is open in your browser (only you can see it)." Cyan
+        Say "Address: http://localhost:$port/   Changed files:"
+        git status --short | ForEach-Object { Say ("   " + $_) }
+        Start-Process "http://localhost:$port/"
+        $answer = Read-Host "Push live? Type Y and press Enter (anything else = no)"
+        if ($server) { Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue }
+        if ($answer.Trim().ToUpper() -ne "Y") {
+            git reset -q --hard origin/main
+            git clean -q -fd
+            Say "Not pushed. The site is unchanged and your answers are still in the inbox." Yellow
+            Say "To drop an answer, delete it from '1 Put Gemini answers here'."
+            return
+        }
 
         git add -A
         $names = ($answers | ForEach-Object { $_.BaseName }) -join ", "
