@@ -31,6 +31,7 @@ Read this before changing anything. Project history and Zack's decisions (newest
 | KS3 | `content/ks3.json`, `content/ks3/*.json` (skill cards), `ks3_art.py`, `ks3_screens.py`, `assets/ks3.js` |
 | Code lessons + editor | `content/learn.json`, `assets/learn.js`, `assets/code.js`, `assets/code.css` |
 | Teacher lessons | `content/lessons/*.html`, `assets/lesson.js`, `assets/slides.js` |
+| Full lessons (ready to teach, with PowerPoints) | `content/lessons/full/<sub>-<n>.json` (one file per lesson, format in `lesson-format.md`), built by `full_lessons.py`, page script `assets/fullesson.js` |
 | Exam builder | `assets/revise.js` (+ `build_revise()` in build.py), `exam-bank/` |
 | Games, front end | `assets/game.js` (lobby, host, shared screens, `GAMES` list), `assets/game.css`, `assets/fx.js` (shared animations), `assets/gamecards.js` (animated picker tiles), one file per game (`fort.js`, `paint.js`, `climb.js`, `fish.js`, `tycoon.js`, `draw.js`, `pinpoint.js`, `bounty.js`, `race.js`), characters `assets/avatar.js` |
 | Games, server | `backend/api/games.mjs` (routes `/game/*`, modes), one `.mjs` per game, `crew.mjs` characters, `names.mjs` names + rude-word check, `podium.mjs` |

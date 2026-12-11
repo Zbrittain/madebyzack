@@ -65,8 +65,10 @@
   go.type = "button"; go.className = "stepbtn main";
   go.innerHTML = mbzIcon(SCREEN) + "<span>Present</span>";
   go.addEventListener("click", function () { open(0); });
-  tbar.appendChild(go);
-  if (window.mbzDlMenu) tbar.appendChild(window.mbzDlMenu("prdl", "Download PowerPoint", function (k) { pptx(k); }));
+  // Full lessons (data-nopptx) bring their own ready-made PowerPoints: Present goes first, no slide maker
+  var full = root.hasAttribute("data-nopptx");
+  if (full) tbar.insertBefore(go, tbar.children[1] || null); else tbar.appendChild(go);
+  if (window.mbzDlMenu && !full) tbar.appendChild(window.mbzDlMenu("prdl", "Download PowerPoint", function (k) { pptx(k); }));
 
   var box = null, cur = 0, ph = null, last = null;
   function build() {

@@ -30,7 +30,7 @@ SKIP_DIRS = ("assets/vendor/", "assets/images/", "assets/audio/", "_site/", ".gi
 # Bundle name, list of path prefixes (first match wins, in this order).
 BUNDLES = [
     ("01-guide", ["CLAUDE.md", "README.md", "docs/", "backend/README.md", "exam-bank/README.md"]),
-    ("02-build-and-tools", ["build.py", "icons.py", "tracer.py", "ks3_", "tools/", ".github/", "exam-bank/", "CNAME"]),
+    ("02-build-and-tools", ["build.py", "icons.py", "tracer.py", "full_lessons.py", "ks3_", "tools/", ".github/", "exam-bank/", "CNAME"]),
     ("03-games-front-end", ["assets/game.", "assets/fx.js", "assets/gamecards.js", "assets/avatar.js", "assets/bounty.js",
                             "assets/climb.js", "assets/draw.js", "assets/fish.js", "assets/fort.js", "assets/paint.js",
                             "assets/pinpoint.js", "assets/race.js", "assets/tycoon.js", "assets/qr.js", "assets/codebot",
