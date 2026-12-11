@@ -10,6 +10,7 @@ from icons import ICONS as ICON_SET
 from ks3_screens import screen as k3_screen, pic as k3_pic
 from ks3_art import ART as K3_ART
 from tracer import trace_code
+import full_lessons
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -911,6 +912,20 @@ LESSONS = [
 ]
 
 
+# Full lessons (2026-12-11): one JSON file per lesson in content/lessons/full/, built by full_lessons.py into a lesson
+# page, teaching slides, a student worksheet and worksheet answers (PowerPoint, opens in Google Slides).
+FULL_LESSONS = full_lessons.load(ROOT)
+
+
+def build_full_lessons():
+    ctx = {"e": e, "svg": svg, "badge": badge, "page": page, "write": write, "sub_url": sub_url, "BUILD": BUILD, "OUT": OUT,
+           "subname": lambda c: PLAIN.get(c, SUBT[c][1]["name"]).split(":")[0]}
+    full_lessons.build(ctx, FULL_LESSONS)
+    if not full_lessons.HAVE_PPTX:
+        print("Full lessons: python-pptx is not installed, so the PowerPoint downloads were skipped (pip install python-pptx)")
+    print(f"Full lessons: {len(FULL_LESSONS)}")
+
+
 TEACH_COLS = ["c1", "c2", "c3", "c4", "c5", "c6"]
 
 
@@ -937,7 +952,7 @@ def md_cfg():
     tools = [["Exam builder", "/revise/", "exam"], ["Fast Four starter", "/teach/fast-four/", "exam"], ["Host a game", "/play/host/", "game"],
              ["Type Trek typing", "/type/", "game"], ["Dotpath", "/play/dotpath/", "game"], ["Code editor", "/code/", "page"]]
     cfg = {"ico": {k: svg(k) for k in MD_ICONS}, "gcse": gcse, "ks3": ks3, "code": code, "tools": tools,
-           "ready": [[ls["title"], f'/lessons/{ls["slug"]}/'] for ls in LESSONS], "tb": f"/assets/teach-bank.json?v={BUILD}"}
+           "ready": [[ls["title"], f'/lessons/{ls["slug"]}/'] for ls in LESSONS] + [[f'{L["sub"]} lesson {L["n"]}: {L["title"]}', L["url"]] for L in FULL_LESSONS], "tb": f"/assets/teach-bank.json?v={BUILD}"}
     return json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -1050,6 +1065,9 @@ def build_teach():
     body = f'''{out}<div class="tc-in">
 <div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1></div>
 <nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/my-day/", "calendar", "My timetable", "Your classes, with a lesson and materials for each.")}{door("/account/#acc-admin", "shield", "Admin", "Timetable, reports, Fast Four and Brittcoins.", " tc-admin")}</nav>
+<div class="tc-sec" id="full"><h2>Full lessons</h2><a href="/teach/lessons/">See them all</a></div>
+<p class="muted">Ready to teach, with slides, a student worksheet and answers to download.</p>
+{full_lessons.cards_html(FULL_LESSONS, e, badge, lambda c: PLAIN.get(c, SUBT[c][1]["name"]).split(":")[0])}
 <div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
@@ -2241,6 +2259,7 @@ def main():
     build_study()
     for i, (t, st) in enumerate(SUBS):
         build_subtopic(i, t, st)
+    build_full_lessons()
     build_teach()   # after the sub topic pages: their sections become explanation slides
     build_redirects()
     build_account()

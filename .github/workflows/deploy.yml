@@ -23,11 +23,17 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install python-pptx (full lesson PowerPoints)
+        run: pip install python-pptx
       - name: Build site
         env:
           CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
           GOOGLE_MAPS_KEY: ${{ vars.GOOGLE_MAPS_KEY }}
-        run: node backend/api/test-codebot.mjs && node backend/api/test-climb-world.mjs && python3 build.py
+        run: node backend/api/test-codebot.mjs && node backend/api/test-climb-world.mjs && python build.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
