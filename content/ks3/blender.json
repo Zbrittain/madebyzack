@@ -90,6 +90,17 @@
        "I have a laptop trackpad",
        "Drag the coloured balls (X, Y, Z) at the top right of the 3D area instead."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/v-orbit.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "The view turns. The cube has not moved."
+      }
      ]
     },
     {
@@ -102,6 +113,17 @@
        "It's too fast",
        "Roll it one click at a time."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/v-zoom.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "Closer up. Roll back to zoom out."
+      }
      ]
     },
     {
@@ -120,6 +142,17 @@
      ],
      "kb": [
       "shift"
+     ],
+     "pics": [
+      {
+       "img": "blender/v-pan.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "The whole view slides sideways."
+      }
      ]
     },
     {
@@ -134,6 +167,17 @@
        "I don't have a Home key",
        "Click View at the top left of the 3D area, then Frame All."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/v-home.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "Home shows everything again."
+      }
      ]
     },
     {
@@ -224,6 +268,17 @@
      ],
      "kb": [
       "g"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-g.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "The cube follows your mouse."
+      }
      ]
     },
     {
@@ -243,6 +298,17 @@
      "kb": [
       "g",
       "x"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-gx.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "The red line means it can only slide along X."
+      }
      ]
     },
     {
@@ -260,6 +326,17 @@
      ],
      "kb": [
       "s"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-s.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "The size changes as you move the mouse."
+      }
      ]
     },
     {
@@ -285,6 +362,17 @@
       "4",
       "5",
       "enter"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-r.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "The blue line is Z. The top says 45."
+      }
      ]
     }
    ],
@@ -353,6 +441,17 @@
      "kb": [
       "shift",
       "d"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-dup.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "A copy follows your mouse."
+      }
      ]
     },
     {
@@ -367,6 +466,24 @@
        "I deleted the wrong one",
        "Ctrl and Z brings it back."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/pm-x.webp",
+       "hot": [
+        40.25,
+        57.2,
+        12.75,
+        6.4
+       ],
+       "zoom": [
+        16.25,
+        17.0,
+        50.0
+       ],
+       "verb": "Click Delete",
+       "side": "right"
+      }
      ]
     }
    ],
@@ -442,6 +559,22 @@
       {
        "img": "blender/material-new.webp",
        "hot": [
+        68.44,
+        91.91,
+        3.56,
+        5.69
+       ],
+       "zoom": [
+        43.75,
+        15.0,
+        56.25
+       ],
+       "verb": "Click the red ball tab",
+       "side": "left"
+      },
+      {
+       "img": "blender/material-new.webp",
+       "hot": [
         75.78,
         37.33,
         23.56,
@@ -482,6 +615,22 @@
         56.25
        ],
        "verb": "Click this bar"
+      },
+      {
+       "img": "blender/fm-pickA.webp",
+       "hot": [
+        69.75,
+        20.4,
+        22.0,
+        36.0
+       ],
+       "zoom": [
+        50.0,
+        10.0,
+        50.0
+       ],
+       "verb": "Pick a colour",
+       "side": "left"
       }
      ]
     }
@@ -536,6 +685,17 @@
      ],
      "kb": [
       "g"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-light.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "The light (small dot) moves with your mouse."
+      }
      ]
     },
     {
@@ -579,7 +739,18 @@
      "h": "Set up the view",
      "do": "Turn and zoom the view until it looks how you want the picture.",
      "mouse": "middle",
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/v-zoom.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "Turn and zoom until it looks right."
+      }
+     ]
     },
     {
      "h": "Move the camera there",
@@ -626,6 +797,12 @@
        "It's all black",
        "Add a light (see the Add a light card)."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/f12.webp",
+       "cap": "A new window shows your picture."
+      }
      ]
     },
     {
@@ -736,6 +913,17 @@
      "kb": [
       "ctrl",
       "2"
+     ],
+     "pics": [
+      {
+       "img": "blender/o-sub.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "The cube turns round and smooth."
+      }
      ]
     }
    ],
@@ -755,7 +943,18 @@
       "Z"
      ],
      "t": "The cube goes flat like a floor tile. Then press S and make it wider.",
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/o-floor.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "The cube squashes flat into a floor."
+      }
+     ]
     },
     {
      "h": "Make a wall",
@@ -770,13 +969,35 @@
        "The wall is in the floor",
        "Press G then Z and move it up."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/o-wall.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        70.0
+       ],
+       "cap": "The copy stands up to make a wall."
+      }
      ]
     },
     {
      "h": "Fill the room",
      "do": "Use the cards you know to add a bed, a desk and a lamp.",
      "t": "Use cubes for the bed and desk, a cylinder and a cone for the lamp. Give each a colour.",
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/o-room.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "A room made only from cubes, a cylinder and a cone."
+      }
+     ]
     }
    ],
    "done": "You built a small room.",
@@ -791,9 +1012,24 @@
      "do": "Look at the top right. This list shows every shape in your scene.",
      "t": "It is called the Outliner. Cube, Camera and Light are already in it.",
      "stuck": [],
-     "screen": "blender:out-cube",
-     "verb": "The Outliner",
-     "cap": "Each line is one thing in your scene."
+     "pics": [
+      {
+       "img": "blender/n-list.webp",
+       "hot": [
+        66.38,
+        10.2,
+        33.88,
+        23.0
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "This is the list",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Rename it",
@@ -806,8 +1042,24 @@
        "Click twice quickly, on the word itself."
       ]
      ],
-     "screen": "blender:out-cube",
-     "verb": "Double-click here"
+     "pics": [
+      {
+       "img": "blender/n-dbl.webp",
+       "hot": [
+        74.25,
+        22.8,
+        16.5,
+        6.0
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Double-click",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Type a name",
@@ -819,6 +1071,24 @@
      "stuck": [],
      "kb": [
       "enter"
+     ],
+     "pics": [
+      {
+       "img": "blender/n-type.webp",
+       "hot": [
+        74.25,
+        22.8,
+        16.5,
+        6.0
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Type here",
+       "side": "left"
+      }
      ]
     },
     {
@@ -833,6 +1103,23 @@
        "F2 changes my screen brightness",
        "Hold the Fn key and press F2. Or double-click the name in the list instead."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/n-f2.webp",
+       "hot": [
+        41.75,
+        60.6,
+        35.12,
+        7.4
+       ],
+       "zoom": [
+        12.5,
+        15.0,
+        50.0
+       ],
+       "verb": "Type the name"
+      }
      ]
     }
    ],
@@ -883,6 +1170,25 @@
      ],
      "kb": [
       "shift"
+     ],
+     "pics": [
+      {
+       "img": "blender/p-sel.webp",
+       "hot": [
+        41.45,
+        34.33,
+        21.64,
+        27.35
+       ],
+       "zoom": [
+        6.25,
+        10.0,
+        68.75
+       ],
+       "verb": "Shift + click",
+       "side": "right",
+       "cap": "Both are picked. The last one you click is brighter."
+      }
      ]
     },
     {
@@ -902,6 +1208,24 @@
      "kb": [
       "ctrl",
       "p"
+     ],
+     "pics": [
+      {
+       "img": "blender/p-menu.webp",
+       "hot": [
+        23.25,
+        41.0,
+        35.0,
+        6.0
+       ],
+       "zoom": [
+        15.62,
+        25.0,
+        50.0
+       ],
+       "verb": "Click Object",
+       "side": "left"
+      }
      ]
     },
     {
@@ -919,6 +1243,17 @@
      ],
      "kb": [
       "g"
+     ],
+     "pics": [
+      {
+       "img": "blender/p-move.webp",
+       "zoom": [
+        6.25,
+        10.0,
+        68.75
+       ],
+       "cap": "The wheels move with the body."
+      }
      ]
     }
    ],
@@ -934,9 +1269,24 @@
      "do": "Look at the bar at the bottom. The blue box shows the frame you are on.",
      "t": "24 frames is about 1 second of film.",
      "stuck": [],
-     "screen": "blender-time:playhead",
-     "verb": "The frame you are on",
-     "cap": "The yellow diamonds are keyframes."
+     "pics": [
+      {
+       "img": "blender/t-key1.webp",
+       "hot": [
+        2.75,
+        60.8,
+        5.0,
+        7.2
+       ],
+       "zoom": [
+        0.0,
+        50.0,
+        50.0
+       ],
+       "verb": "The blue box",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Save the start",
@@ -953,6 +1303,17 @@
      ],
      "kb": [
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/t-key1.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "After I, the boxes on the right turn yellow. Yellow means saved."
+      }
      ]
     },
     {
@@ -961,8 +1322,24 @@
      "mouse": "left",
      "t": "Or click the frame number and type 24.",
      "stuck": [],
-     "screen": "blender-time:playhead",
-     "verb": "Drag this"
+     "pics": [
+      {
+       "img": "blender/t-24.webp",
+       "hot": [
+        40.5,
+        60.8,
+        5.0,
+        7.2
+       ],
+       "zoom": [
+        18.75,
+        50.0,
+        50.0
+       ],
+       "verb": "Drag to 24",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Move it and save again",
@@ -981,6 +1358,17 @@
      "kb": [
       "g",
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/t-key2.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "Saved again at frame 24. Small diamonds show each save."
+      }
      ]
     },
     {
@@ -998,6 +1386,17 @@
      ],
      "kb": [
       "space"
+     ],
+     "pics": [
+      {
+       "img": "blender/t-play.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "The cube glides between the two saves."
+      }
      ]
     }
    ],
@@ -1019,6 +1418,17 @@
      "stuck": [],
      "kb": [
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/t-key1.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "The boxes turn yellow at frame 1."
+      }
      ]
     },
     {
@@ -1035,6 +1445,17 @@
       "r",
       "z",
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/sp-r.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "The top says 360. Press Enter, then I."
+      }
      ]
     },
     {
@@ -1055,8 +1476,24 @@
       "a",
       "t"
      ],
-     "screen": "blender-keyed:",
-     "verb": "Click Linear"
+     "pics": [
+      {
+       "img": "blender/sp-menu.webp",
+       "hot": [
+        16.25,
+        68.8,
+        25.25,
+        6.4
+       ],
+       "zoom": [
+        0.0,
+        50.0,
+        50.0
+       ],
+       "verb": "Click Linear",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Play it",
@@ -1069,8 +1506,24 @@
      "kb": [
       "space"
      ],
-     "screen": "blender-time:end",
-     "verb": "Set End here"
+     "pics": [
+      {
+       "img": "blender/t-key2.webp",
+       "hot": [
+        44.25,
+        56.0,
+        12.12,
+        6.6
+       ],
+       "zoom": [
+        50.0,
+        50.0,
+        50.0
+       ],
+       "verb": "Set End here",
+       "side": "left"
+      }
+     ]
     }
    ],
    "done": "Your shape spins at a steady speed.",
@@ -1091,8 +1544,24 @@
      "kb": [
       "tab"
      ],
-     "screen": "blender-edit:mode",
-     "verb": "It says Edit Mode"
+     "pics": [
+      {
+       "img": "blender/e-tab.webp",
+       "hot": [
+        5.1,
+        4.17,
+        11.15,
+        5.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        60.0
+       ],
+       "verb": "It says Edit Mode",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Points (vertices)",
@@ -1105,8 +1574,24 @@
      "kb": [
       "1"
      ],
-     "screen": "blender-edit:vert",
-     "verb": "Or click here"
+     "pics": [
+      {
+       "img": "blender/e-v.webp",
+       "hot": [
+        36.25,
+        53.2,
+        4.25,
+        6.8
+       ],
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "verb": "Click a corner",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Lines (edges)",
@@ -1119,8 +1604,24 @@
      "kb": [
       "2"
      ],
-     "screen": "blender-edit:edge",
-     "verb": "Or click here"
+     "pics": [
+      {
+       "img": "blender/e-e.webp",
+       "hot": [
+        36.5,
+        58.2,
+        4.25,
+        32.6
+       ],
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "verb": "Click a line",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Flat sides (faces)",
@@ -1133,8 +1634,24 @@
      "kb": [
       "3"
      ],
-     "screen": "blender-edit:face",
-     "verb": "Or click here"
+     "pics": [
+      {
+       "img": "blender/e-f.webp",
+       "hot": [
+        39.75,
+        53.2,
+        21.0,
+        35.6
+       ],
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "verb": "Click a side",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Change it",
@@ -1157,6 +1674,17 @@
      "kb": [
       "g",
       "tab"
+     ],
+     "pics": [
+      {
+       "img": "blender/e-g.webp",
+       "zoom": [
+        12.5,
+        10.0,
+        62.5
+       ],
+       "cap": "Only the picked side moves. Press Tab when you are done."
+      }
      ]
     }
    ],
@@ -1180,8 +1708,24 @@
       "tab",
       "3"
      ],
-     "screen": "blender-edit:aface",
-     "verb": "Click a face"
+     "pics": [
+      {
+       "img": "blender/x-pick.webp",
+       "hot": [
+        32.62,
+        49.2,
+        28.5,
+        16.6
+       ],
+       "zoom": [
+        18.75,
+        10.0,
+        50.0
+       ],
+       "verb": "Click the top",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Extrude",
@@ -1198,6 +1742,17 @@
      ],
      "kb": [
       "e"
+     ],
+     "pics": [
+      {
+       "img": "blender/x-e1.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        62.5
+       ],
+       "cap": "A new piece grows out of the top."
+      }
      ]
     },
     {
@@ -1210,6 +1765,17 @@
      "stuck": [],
      "kb": [
       "e"
+     ],
+     "pics": [
+      {
+       "img": "blender/x-e2.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        62.5
+       ],
+       "cap": "Another piece on top."
+      }
      ]
     },
     {
@@ -1226,6 +1792,24 @@
      ],
      "kb": [
       "tab"
+     ],
+     "pics": [
+      {
+       "img": "blender/x-tab.webp",
+       "hot": [
+        5.1,
+        4.17,
+        11.15,
+        5.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        60.0
+       ],
+       "verb": "Object Mode again",
+       "side": "right"
+      }
      ]
     }
    ],
@@ -1245,6 +1829,24 @@
      "stuck": [],
      "kb": [
       "tab"
+     ],
+     "pics": [
+      {
+       "img": "blender/lc-tab.webp",
+       "hot": [
+        5.1,
+        4.17,
+        11.15,
+        5.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        60.0
+       ],
+       "verb": "It says Edit Mode",
+       "side": "right"
+      }
      ]
     },
     {
@@ -1265,15 +1867,35 @@
       "ctrl",
       "r"
      ],
-     "screen": "blender-edit:loop",
-     "verb": "The yellow ring"
+     "pics": [
+      {
+       "img": "blender/lc-hover.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "A yellow ring shows where the cut will go."
+      }
+     ]
     },
     {
      "h": "Cut it",
      "do": "Click once, then right-click.",
      "mouse": "left",
      "t": "Right-click keeps the cut in the middle. Roll the wheel before clicking to add more cuts.",
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/lc-cut.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "A new line goes all the way round."
+      }
+     ]
     },
     {
      "h": "Use the new ring",
@@ -1287,6 +1909,17 @@
      "kb": [
       "3",
       "e"
+     ],
+     "pics": [
+      {
+       "img": "blender/lc-e.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        56.25
+       ],
+       "cap": "The new face pulls out on its own."
+      }
      ]
     }
    ],
@@ -1315,23 +1948,103 @@
       "tab",
       "3"
      ],
-     "screen": "blender-edit:aface",
-     "verb": "Click a face"
+     "pics": [
+      {
+       "img": "blender/fm-face.webp",
+       "hot": [
+        39.75,
+        49.6,
+        22.5,
+        43.2
+       ],
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "verb": "Click a face",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Add a second material",
      "do": "In the Material tab, click the + on the right. Then click New.",
      "t": "Now there are two materials in the list.",
      "stuck": [],
-     "screen": "blender-facemat:plus",
-     "verb": "Click +"
+     "pics": [
+      {
+       "img": "blender/fm-face.webp",
+       "hot": [
+        95.38,
+        54.2,
+        4.0,
+        6.4
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click +",
+       "side": "left"
+      },
+      {
+       "img": "blender/fm-plus.webp",
+       "hot": [
+        72.75,
+        80.0,
+        23.25,
+        6.4
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Then click New",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Choose its colour",
      "do": "Click the Base Color bar and pick a new colour.",
      "stuck": [],
-     "screen": "blender-facemat:basecolor",
-     "verb": "Pick a colour"
+     "pics": [
+      {
+       "img": "blender/fm-new.webp",
+       "hot": [
+        82.5,
+        81.6,
+        13.25,
+        5.6
+       ],
+       "zoom": [
+        50.0,
+        15.0,
+        50.0
+       ],
+       "verb": "Click the Base Color bar",
+       "side": "left"
+      },
+      {
+       "img": "blender/fm-pickA.webp",
+       "hot": [
+        69.75,
+        20.4,
+        22.0,
+        36.0
+       ],
+       "zoom": [
+        50.0,
+        10.0,
+        50.0
+       ],
+       "verb": "Pick a colour",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Assign it",
@@ -1347,8 +2060,33 @@
        "Turn on Material Preview: the third ball at the top right."
       ]
      ],
-     "screen": "blender-facemat:assign",
-     "verb": "Click Assign"
+     "pics": [
+      {
+       "img": "blender/fm-assign0.webp",
+       "hot": [
+        68.62,
+        85.4,
+        10.88,
+        6.4
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Assign",
+       "side": "left"
+      },
+      {
+       "img": "blender/fm-done2.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "Only that face changes colour."
+      }
+     ]
     }
    ],
    "done": "Your shape has more than one colour.",
@@ -1370,6 +2108,24 @@
      "kb": [
       "shift",
       "a"
+     ],
+     "pics": [
+      {
+       "img": "blender/pe-add.webp",
+       "hot": [
+        41.75,
+        71.4,
+        24.25,
+        6.4
+       ],
+       "zoom": [
+        6.25,
+        15.0,
+        50.0
+       ],
+       "verb": "Mesh, then Grid",
+       "side": "right"
+      }
      ]
     },
     {
@@ -1385,8 +2141,24 @@
       "tab",
       "o"
      ],
-     "screen": "blender-edit:propedit",
-     "verb": "It turns blue"
+     "pics": [
+      {
+       "img": "blender/pe-o.webp",
+       "hot": [
+        46.0,
+        4.8,
+        4.25,
+        6.4
+       ],
+       "zoom": [
+        25.0,
+        0.0,
+        50.0
+       ],
+       "verb": "It turns blue",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Pick one point",
@@ -1397,6 +2169,24 @@
      "stuck": [],
      "kb": [
       "1"
+     ],
+     "pics": [
+      {
+       "img": "blender/pe-v.webp",
+       "hot": [
+        45.5,
+        52.8,
+        4.25,
+        6.8
+       ],
+       "zoom": [
+        18.75,
+        20.0,
+        50.0
+       ],
+       "verb": "Click one point",
+       "side": "right"
+      }
      ]
     },
     {
@@ -1421,6 +2211,17 @@
      "kb": [
       "g",
       "z"
+     ],
+     "pics": [
+      {
+       "img": "blender/pe-g.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        62.5
+       ],
+       "cap": "The circle shows how much gets pulled. Roll the wheel to change it."
+      }
      ]
     },
     {
@@ -1435,6 +2236,17 @@
      "kb": [
       "o",
       "tab"
+     ],
+     "pics": [
+      {
+       "img": "blender/pe-done.webp",
+       "zoom": [
+        12.5,
+        10.0,
+        62.5
+       ],
+       "cap": "A smooth hill."
+      }
      ]
     }
    ],
@@ -1454,6 +2266,24 @@
      "stuck": [],
      "kb": [
       "tab"
+     ],
+     "pics": [
+      {
+       "img": "blender/lc-tab.webp",
+       "hot": [
+        5.1,
+        4.17,
+        11.15,
+        5.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        60.0
+       ],
+       "verb": "It says Edit Mode",
+       "side": "right"
+      }
      ]
     },
     {
@@ -1466,6 +2296,17 @@
      "stuck": [],
      "kb": [
       "k"
+     ],
+     "pics": [
+      {
+       "img": "blender/kn-k.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "The knife is ready. Nothing is cut yet."
+      }
      ]
     },
     {
@@ -1474,8 +2315,40 @@
      "mouse": "left",
      "t": "A green line shows the cut.",
      "stuck": [],
-     "screen": "blender-edit:knife",
-     "verb": "The green cut line"
+     "pics": [
+      {
+       "img": "blender/kn-k.webp",
+       "hot": [
+        36.5,
+        62.6,
+        4.25,
+        6.8
+       ],
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "verb": "Click this edge",
+       "side": "left"
+      },
+      {
+       "img": "blender/kn-line.webp",
+       "hot": [
+        58.88,
+        57.6,
+        4.25,
+        6.8
+       ],
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "verb": "Then click here",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Finish",
@@ -1492,6 +2365,17 @@
      ],
      "kb": [
       "enter"
+     ],
+     "pics": [
+      {
+       "img": "blender/kn-done.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "A new line is cut across the side."
+      }
      ]
     }
    ],
@@ -1514,6 +2398,17 @@
      "kb": [
       "tab",
       "a"
+     ],
+     "pics": [
+      {
+       "img": "blender/sd-a.webp",
+       "zoom": [
+        18.75,
+        15.0,
+        50.0
+       ],
+       "cap": "Everything turns orange."
+      }
      ]
     },
     {
@@ -1521,8 +2416,40 @@
      "do": "Click Edge at the top, then Subdivide.",
      "t": "Every face is split into smaller ones.",
      "stuck": [],
-     "screen": "blender-edgemenu:",
-     "verb": "Click Subdivide"
+     "pics": [
+      {
+       "img": "blender/sd-a.webp",
+       "hot": [
+        31.37,
+        5.0,
+        6.25,
+        6.0
+       ],
+       "zoom": [
+        12.5,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Edge",
+       "side": "right"
+      },
+      {
+       "img": "blender/sd-menu.webp",
+       "hot": [
+        34.25,
+        28.2,
+        24.75,
+        5.6
+       ],
+       "zoom": [
+        12.5,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Subdivide",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Do more cuts",
@@ -1533,6 +2460,40 @@
        "The box disappeared",
        "It goes when you do anything else. Ctrl and Z, then Subdivide again."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/sd-done.webp",
+       "hot": [
+        7.5,
+        74.4,
+        22.25,
+        6.6
+       ],
+       "zoom": [
+        0.0,
+        50.0,
+        50.0
+       ],
+       "verb": "Click here",
+       "side": "right"
+      },
+      {
+       "img": "blender/sd-panel.webp",
+       "hot": [
+        23.0,
+        45.6,
+        21.5,
+        6.4
+       ],
+       "zoom": [
+        0.0,
+        50.0,
+        50.0
+       ],
+       "verb": "Change this number",
+       "side": "right"
+      }
      ]
     },
     {
@@ -1547,6 +2508,17 @@
      "kb": [
       "o",
       "g"
+     ],
+     "pics": [
+      {
+       "img": "blender/sd-pull.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        62.5
+       ],
+       "cap": "More pieces make a smoother pull."
+      }
      ]
     }
    ],
@@ -1570,8 +2542,40 @@
       "shift",
       "a"
      ],
-     "screen": "blender-addlight:sun",
-     "verb": "Light, then Sun"
+     "pics": [
+      {
+       "img": "blender/li-menu.webp",
+       "hot": [
+        18.0,
+        57.0,
+        24.62,
+        6.4
+       ],
+       "zoom": [
+        6.25,
+        30.0,
+        50.0
+       ],
+       "verb": "Point to Light",
+       "side": "right"
+      },
+      {
+       "img": "blender/li-sub.webp",
+       "hot": [
+        41.75,
+        61.4,
+        24.75,
+        6.2
+       ],
+       "zoom": [
+        6.25,
+        30.0,
+        50.0
+       ],
+       "verb": "Click Sun",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Point the sun",
@@ -1583,6 +2587,17 @@
      "stuck": [],
      "kb": [
       "r"
+     ],
+     "pics": [
+      {
+       "img": "blender/li-rot.webp",
+       "zoom": [
+        12.5,
+        0.0,
+        62.5
+       ],
+       "cap": "The line shows which way the sun shines."
+      }
      ]
     },
     {
@@ -1598,8 +2613,40 @@
       "shift",
       "a"
      ],
-     "screen": "blender-addlight:spot",
-     "verb": "Light, then Spot"
+     "pics": [
+      {
+       "img": "blender/li-menu.webp",
+       "hot": [
+        18.0,
+        57.0,
+        24.62,
+        6.4
+       ],
+       "zoom": [
+        6.25,
+        30.0,
+        50.0
+       ],
+       "verb": "Point to Light",
+       "side": "right"
+      },
+      {
+       "img": "blender/li-sub.webp",
+       "hot": [
+        41.75,
+        66.2,
+        24.75,
+        6.2
+       ],
+       "zoom": [
+        6.25,
+        30.0,
+        50.0
+       ],
+       "verb": "Click Spot",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Check the brightness",
@@ -1669,23 +2716,66 @@
      "kb": [
       "n"
      ],
-     "screen": "blender-sidebar:camlock",
-     "verb": "Tick this"
+     "pics": [
+      {
+       "img": "blender/cv-n.webp",
+       "hot": [
+        60.5,
+        34.4,
+        3.88,
+        10.8
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click View",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Lock the camera",
      "do": "Tick Camera to View.",
      "t": "Now turning and zooming the view moves the camera too.",
      "stuck": [],
-     "screen": "blender-sidebar:camlock",
-     "verb": "Tick Camera to View"
+     "pics": [
+      {
+       "img": "blender/cv-view.webp",
+       "hot": [
+        41.25,
+        70.8,
+        14.88,
+        5.6
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Tick this",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Line up the shot",
      "do": "Turn, zoom and slide the view until it looks right.",
      "mouse": "middle",
      "t": "Use the mouse wheel like on the Look around card.",
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/cv-line.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "The red dashed line means the camera follows your view."
+      }
+     ]
     },
     {
      "h": "Unlock it",
@@ -1697,6 +2787,33 @@
      "stuck": [],
      "kb": [
       "n"
+     ],
+     "pics": [
+      {
+       "img": "blender/cv-line.webp",
+       "hot": [
+        41.25,
+        70.8,
+        14.88,
+        5.6
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Untick this",
+       "side": "left"
+      },
+      {
+       "img": "blender/cv-off.webp",
+       "zoom": [
+        0.0,
+        0.0,
+        82.5
+       ],
+       "cap": "The camera stays where you left it."
+      }
      ]
     }
    ],
@@ -1712,17 +2829,48 @@
      "do": "On the right, click the printer tab.",
      "t": "This is Output Properties.",
      "stuck": [],
-     "screen": "blender-output:outputtab",
-     "verb": "Click this tab",
-     "cap": "It is the third tab down."
+     "pics": [
+      {
+       "img": "blender/out-0.webp",
+       "hot": [
+        64.38,
+        60.4,
+        4.25,
+        6.8
+       ],
+       "zoom": [
+        50.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click the printer",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Set the length",
      "do": "Change End to the last frame of your animation.",
      "t": "24 frames is about 1 second.",
      "stuck": [],
-     "screen": "blender-output:end",
-     "verb": "Change End"
+     "pics": [
+      {
+       "img": "blender/out-1.webp",
+       "hot": [
+        81.0,
+        49.4,
+        17.25,
+        6.0
+       ],
+       "zoom": [
+        50.0,
+        30.0,
+        50.0
+       ],
+       "verb": "Change End",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Pick your folder",
@@ -1734,8 +2882,24 @@
        "It saves in the folder shown in the Output box. The first time it may be C:\\tmp."
       ]
      ],
-     "screen": "blender-output:path",
-     "verb": "Click the folder"
+     "pics": [
+      {
+       "img": "blender/out-1.webp",
+       "hot": [
+        94.12,
+        57.2,
+        4.38,
+        6.6
+       ],
+       "zoom": [
+        50.0,
+        40.0,
+        50.0
+       ],
+       "verb": "Click the folder",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Make it a video",
@@ -1747,8 +2911,88 @@
        "Scroll down a little in the Output panel. In older Blender, set File Format to FFmpeg Video instead."
       ]
      ],
-     "screen": "blender-output:media",
-     "verb": "Pick Video"
+     "pics": [
+      {
+       "img": "blender/out-1.webp",
+       "hot": [
+        81.0,
+        72.6,
+        17.25,
+        6.0
+       ],
+       "zoom": [
+        50.0,
+        40.0,
+        50.0
+       ],
+       "verb": "Click Media Type",
+       "side": "left"
+      },
+      {
+       "img": "blender/out-media.webp",
+       "hot": [
+        78.38,
+        86.6,
+        19.5,
+        6.0
+       ],
+       "zoom": [
+        50.0,
+        40.0,
+        50.0
+       ],
+       "verb": "Click Video",
+       "side": "left"
+      },
+      {
+       "img": "blender/out-video.webp",
+       "hot": [
+        69.5,
+        73.8,
+        18.5,
+        6.0
+       ],
+       "zoom": [
+        50.0,
+        50.0,
+        50.0
+       ],
+       "verb": "Click Encoding",
+       "side": "left"
+      },
+      {
+       "img": "blender/out-enc.webp",
+       "hot": [
+        81.0,
+        80.0,
+        17.25,
+        6.4
+       ],
+       "zoom": [
+        50.0,
+        50.0,
+        50.0
+       ],
+       "verb": "Click Container",
+       "side": "left"
+      },
+      {
+       "img": "blender/out-cont.webp",
+       "hot": [
+        81.38,
+        52.0,
+        16.5,
+        6.4
+       ],
+       "zoom": [
+        50.0,
+        40.0,
+        50.0
+       ],
+       "verb": "Click MPEG-4",
+       "side": "left"
+      }
+     ]
     },
     {
      "h": "Render it",
@@ -1768,8 +3012,40 @@
        "Add a light, and check the camera is pointing at your shapes."
       ]
      ],
-     "screen": "blender-rendermenu:",
-     "verb": "Click this"
+     "pics": [
+      {
+       "img": "blender/out-0.webp",
+       "hot": [
+        11.88,
+        -0.2,
+        8.25,
+        6.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Render",
+       "side": "right"
+      },
+      {
+       "img": "blender/out-rmenu.webp",
+       "hot": [
+        12.38,
+        8.8,
+        26.0,
+        6.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Render Animation",
+       "side": "right"
+      }
+     ]
     }
    ],
    "done": "You made a video of your animation.",
@@ -1792,6 +3068,72 @@
      "kb": [
       "shift",
       "a"
+     ],
+     "pics": [
+      {
+       "img": "blender/pm-add.webp",
+       "hot": [
+        32.75,
+        5.0,
+        5.75,
+        6.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Add",
+       "side": "right"
+      },
+      {
+       "img": "blender/pm-mesh.webp",
+       "hot": [
+        55.25,
+        9.6,
+        23.0,
+        6.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Mesh, then Plane",
+       "side": "right"
+      },
+      {
+       "img": "blender/pm-add.webp",
+       "hot": [
+        32.75,
+        5.0,
+        5.75,
+        6.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Click Add again",
+       "side": "right"
+      },
+      {
+       "img": "blender/pm-mesh.webp",
+       "hot": [
+        55.25,
+        26.4,
+        23.0,
+        6.0
+       ],
+       "zoom": [
+        0.0,
+        0.0,
+        50.0
+       ],
+       "verb": "Mesh, then UV Sphere",
+       "side": "right"
+      }
      ]
     },
     {
@@ -1807,6 +3149,17 @@
       "g",
       "z",
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/bb-1.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "Frame 1: the ball is up high. The boxes turn yellow after I."
+      }
      ]
     },
     {
@@ -1822,6 +3175,17 @@
       "g",
       "z",
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/bb-2.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "Frame 12: the ball touches the floor."
+      }
      ]
     },
     {
@@ -1834,6 +3198,17 @@
      "stuck": [],
      "kb": [
       "space"
+     ],
+     "pics": [
+      {
+       "img": "blender/bb-3.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "Frame 24: the ball is back up."
+      }
      ]
     },
     {
@@ -1850,6 +3225,17 @@
       "s",
       "z",
       "i"
+     ],
+     "pics": [
+      {
+       "img": "blender/bb-4.webp",
+       "zoom": [
+        0.0,
+        17.5,
+        82.5
+       ],
+       "cap": "The ball squashes a little as it lands."
+      }
      ]
     }
    ],
@@ -1871,7 +3257,41 @@
       "x"
      ],
      "card": 3,
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/pm-start.webp",
+       "hot": [
+        41.75,
+        44.8,
+        17.25,
+        24.0
+       ],
+       "zoom": [
+        16.25,
+        17.0,
+        50.0
+       ],
+       "verb": "Click the cube",
+       "side": "right"
+      },
+      {
+       "img": "blender/pm-x.webp",
+       "hot": [
+        40.25,
+        57.2,
+        12.75,
+        6.4
+       ],
+       "zoom": [
+        16.25,
+        17.0,
+        50.0
+       ],
+       "verb": "Click Delete",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "Add a big ball",
@@ -2193,7 +3613,41 @@
      "kb": [
       "x"
      ],
-     "stuck": []
+     "stuck": [],
+     "pics": [
+      {
+       "img": "blender/pm-start.webp",
+       "hot": [
+        41.75,
+        44.8,
+        17.25,
+        24.0
+       ],
+       "zoom": [
+        16.25,
+        17.0,
+        50.0
+       ],
+       "verb": "Click the cube",
+       "side": "right"
+      },
+      {
+       "img": "blender/pm-x.webp",
+       "hot": [
+        40.25,
+        57.2,
+        12.75,
+        6.4
+       ],
+       "zoom": [
+        16.25,
+        17.0,
+        50.0
+       ],
+       "verb": "Click Delete",
+       "side": "right"
+      }
+     ]
     },
     {
      "h": "The trunk",
@@ -2474,6 +3928,24 @@
        "Only the body moves",
        "The body must be clicked last. Try again."
       ]
+     ],
+     "pics": [
+      {
+       "img": "blender/p-menu.webp",
+       "hot": [
+        23.25,
+        41.0,
+        35.0,
+        6.0
+       ],
+       "zoom": [
+        15.62,
+        25.0,
+        50.0
+       ],
+       "verb": "Click Object",
+       "side": "left"
+      }
      ]
     },
     {
