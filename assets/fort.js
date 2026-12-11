@@ -173,20 +173,65 @@
   // Players stand in staggered rows across the snow (or sand), each nudged a little by a wobble that comes from
   // their id, so nobody jumps about between polls. Fewer players spread wider and wobble more.
   function wob(id, k) { var h = 2166136261; id = String(id) + k; for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000 - 0.5; }
-  function scatter(H, sel, list, big, cardOf) {
+  // 2026-12-11 (Zack: "loads of blank space", "have players move around"): in the full-screen game the players now
+  // fill the whole field (fewer players = bigger players), each one wanders slowly inside their own patch (so they
+  // never bunch up), there is themed scenery in the gaps and gentle weather. Reduce motion stops all the movement.
+  var DECO = {
+    snow: ['<svg viewBox="0 0 40 52"><path d="M20 3 8 20h6L5 33h8L3 46h34L27 33h8L26 20h6z" fill="#3f7d6a"/><path d="M20 3 14 12c4 2 8 2 12 0z" fill="#fff"/><path d="M11 24c6 3 12 3 18 0l3 4H8zM8 37c8 3 16 3 24 0l3 5H5z" fill="#fff" opacity=".85"/><rect x="17" y="46" width="6" height="5" fill="#7a5a3a"/></svg>',
+           '<svg viewBox="0 0 40 52"><circle cx="20" cy="36" r="13" fill="#fff" stroke="#b9cfe3" stroke-width="2"/><circle cx="20" cy="16" r="9" fill="#fff" stroke="#b9cfe3" stroke-width="2"/><circle cx="17" cy="14" r="1.400" fill="#1f2a36"/><circle cx="23" cy="14" r="1.400" fill="#1f2a36"/><path d="M20 17l7 2-7 1z" fill="#f08a3c"/><path d="M11 7h18l-2-5H13z" fill="#3b4a6b"/><circle cx="20" cy="32" r="1.300" fill="#1f2a36"/><circle cx="20" cy="38" r="1.300" fill="#1f2a36"/></svg>',
+           '<svg viewBox="0 0 40 52"><path d="M4 50c2-9 8-13 14-13 3-5 12-4 13 3 4 1 6 5 6 10z" fill="#c9d6e2"/><path d="M12 40c3-3 6-3 8-2M26 39c2 0 4 1 5 3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+           '<svg viewBox="0 0 40 52"><rect x="18" y="20" width="4" height="30" fill="#7a5a3a"/><path d="M6 8h24l6 7-6 7H6z" fill="#e9b872" stroke="#7a5a3a" stroke-width="2"/><path d="M6 8c8-3 16-3 24 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>'],
+    summer: ['<svg viewBox="0 0 40 52"><path d="M19 50c0-12 1-22 4-30" stroke="#9a6f3c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M23 20C16 10 8 10 3 14c7-1 13 1 20 6zM23 20c2-11 9-15 15-14-6 3-11 7-15 14zM23 20C14 16 8 19 5 25c6-4 12-5 18-5zM23 20c8-3 13 0 15 6-5-4-10-6-15-6z" fill="#3f9a63"/></svg>',
+             '<svg viewBox="0 0 40 52"><path d="M20 12v38" stroke="#8a6a44" stroke-width="3" stroke-linecap="round"/><path d="M3 22C5 10 13 6 20 6s15 4 17 16z" fill="#ef6f6c"/><path d="M12 22c1-9 4-14 8-16 4 2 7 7 8 16z" fill="#fff7e6"/></svg>',
+             '<svg viewBox="0 0 40 52"><path d="M20 26l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f08a5d" stroke="#c9663e" stroke-width="1.500" stroke-linejoin="round"/></svg>',
+             '<svg viewBox="0 0 40 52"><path d="M6 48c0-11 6-18 14-18s14 7 14 18z" fill="#f7d9c4" stroke="#d9a688" stroke-width="2"/><path d="M20 30v18M13 33l-3 15M27 33l3 15" stroke="#d9a688" stroke-width="1.500" fill="none"/></svg>']
+  };
+  function scatter(H, sel, list, big, cardOf, opt) {
+    opt = opt || {};
     var box = H.root.querySelector(sel), W = Math.max(260, (box ? box.clientWidth : 640) - 24), n = list.length;
-    var cw = big ? 136 : 116, rh = big ? 168 : 142, max = Math.max(1, Math.floor(W / (cw * 1.08)));
-    var cols = Math.min(max, n <= 4 ? n : Math.ceil(Math.sqrt(n * 2.2))), rows = Math.ceil(n / cols), cell = W / cols;
-    var roomX = Math.max(0, (cell - cw) / 2 - 4), roomY = n <= cols ? 26 : 10, out = "";
+    var cw = big ? 136 : 116, rh = big ? 168 : 142, k = 1, cols, rows, Hc;
+    var full = box && document.documentElement.classList.contains("g-focus") ? (box.clientHeight - 24) / (opt.parts || 1) - (opt.head || 0) : 0;
+    if (full > 120 && n) {   // fill the field: the grid that gives the biggest players
+      var best = null;
+      for (var c0 = 1; c0 <= n; c0++) { var r0 = Math.ceil(n / c0), k0 = Math.min(W / c0 / (cw * 1.1), full / r0 / (rh * 1.06)); if (!best || k0 > best.k + 0.01) best = { c: c0, k: k0 }; }
+      cols = best.c; rows = Math.ceil(n / cols); k = Math.max(0.55, Math.min(big ? 1.8 : 1.45, best.k)); Hc = full;
+    } else {
+      var max = Math.max(1, Math.floor(W / (cw * 1.08)));
+      cols = Math.min(max, n <= 4 ? n : Math.ceil(Math.sqrt(n * 2.2))); rows = Math.ceil(n / cols); Hc = rows * rh + (n <= cols ? 52 : 20);
+    }
+    var cellW = W / cols, cellH = Hc / rows, roomX = Math.max(0, (cellW - cw * k) / 2 - 4), roomY = Math.max(0, (cellH - rh * k) / 2 - 2), out = "", deco = "";
+    var art = DECO[opt.look] || DECO.snow, ds = Math.max(34, Math.min(84, 30 + Math.min(roomX, roomY) * 1.2));
+    if (roomX > 10) for (var gr = 0; gr <= rows; gr++) for (var gc = 0; gc <= cols; gc++) {   // scenery where four patches meet
+      var hsh = wob(gr + "." + gc, n + "d"); if (hsh > 0.22) continue;
+      var dx = Math.max(ds / 2, Math.min(W - ds / 2, gc * cellW + wob(gr + "." + gc, "x") * 20)), dy = Math.max(0, Math.min(Hc - ds * 1.3, gr * cellH - ds * 0.65 + wob(gr + "." + gc, "y") * 16));
+      deco += '<span class="f-deco" aria-hidden="true" style="left:' + Math.round(dx) + "px;top:" + Math.round(dy) + "px;width:" + Math.round(ds) + 'px">' + art[Math.floor((hsh + 0.5) * 977) % art.length] + "</span>";
+    }
     list.forEach(function (t, i) {
       var r = Math.floor(i / cols), c = i % cols, inRow = r === rows - 1 ? n - r * cols : cols;
-      var slot = c + (cols - inRow) / 2 + (rows > 1 && inRow === cols ? (r % 2 ? 0.25 : -0.25) : 0);
-      var x = cell * (slot + 0.5) + wob(t.pid, "x") * 2 * roomX, y = r * rh + (roomY + wob(t.pid, "y") * 2 * roomY);
-      x = Math.max(cw / 2, Math.min(W - cw / 2, x));
-      out += '<div class="f-spot" style="left:' + Math.round(x) + "px;top:" + Math.round(y) + "px;z-index:" + (r + 1) + '">' + cardOf(t) + "</div>";
+      var slot = c + (cols - inRow) / 2 + (rows > 1 && inRow === cols && cols > 1 ? (r % 2 ? 0.2 : -0.2) : 0);
+      var x = cellW * (slot + 0.5) + wob(t.pid, "x") * roomX, y = r * cellH + (cellH - rh * k) / 2 + wob(t.pid, "y") * roomY;
+      x = Math.max(cw * k / 2 + roomX / 2, Math.min(W - cw * k / 2 - roomX / 2, x));
+      out += '<div class="f-spot" style="left:' + Math.round(x) + "px;top:" + Math.round(y) + "px;z-index:" + (r + 1) + ";--k:" + k.toFixed(2) + ";--wx:" + Math.round(roomX * 0.5 / k) + "px;--wy:" + Math.round(roomY * 0.5 / k) + 'px">' +
+        '<div class="f-walk" data-dur="' + Math.round(15000 + (wob(t.pid, "d") + 0.5) * 11000) + '" data-ph="' + Math.round((wob(t.pid, "p") + 0.5) * 20000) + '">' + cardOf(t) + "</div></div>";
     });
-    return '<div class="f-scatter" style="height:' + (rows * rh + roomY * 2) + 'px" data-w="' + Math.round(W / 40) + '">' + out + "</div>";
+    return '<div class="f-scatter" style="height:' + Math.round(Hc) + 'px">' + deco + out + "</div>";
   }
+  // Gentle weather over the field: slow snow, or a few drifting clouds' shadows on the sand
+  function weatherHTML(look) {
+    var out = "";
+    for (var i = 0; i < 14; i++) out += '<i data-dur="' + (9000 + ((i * 37) % 7) * 1300) + '" data-ph="' + i * 1733 + '" style="left:' + ((i * 53 + 11) % 100) + "%;--s:" + (4 + (i % 3) * 2) + 'px"></i>';
+    return '<div class="f-sky f-sky-' + (look === "summer" ? "summer" : "snow") + '" aria-hidden="true">' + out + "</div>";
+  }
+  // Everything that moves runs from the clock, not from when it was drawn, so redrawing the field (new points) doesn't make anyone jump
+  function clockSync(H, sel) {
+    [].forEach.call(H.root.querySelectorAll(sel + " [data-dur]:not([data-on])"), function (el) {
+      var d = +el.getAttribute("data-dur"); el.style.animationDuration = d + "ms"; el.style.animationDelay = -((Date.now() + (+el.getAttribute("data-ph") || 0)) % d) + "ms"; el.setAttribute("data-on", "1");
+    });
+  }
+  // A thrown ball needs something to hit: whoever it is aimed at stands still until it lands
+  function hold(el) { var sp = el && el.closest(".f-spot"); if (!sp) return; sp.classList.add("f-hold"); setTimeout(function () { sp.classList.remove("f-hold"); }, 1500); }
+  var sizes = {};
+  function resized(H, sel, cache, id) { var b = H.root.querySelector(sel), key = b ? b.clientWidth + "x" + b.clientHeight + document.documentElement.className : ""; if (sizes[sel] !== key) { sizes[sel] = key; delete cache[id]; } }
   // When the window changes size, lay the field out again on the next update
   window.addEventListener("resize", function () { delete parts.ffield; delete hostParts.hfield; });
 
@@ -236,7 +281,9 @@
     if (me.pid && !everyone.some(function (t) { return t.pid === me.pid; })) everyone.push({ pid: me.pid, nick: me.nick, look: me.look, points: me.points, fort: me.fort, team: me.team, safe: me.safe });
     var others = everyone.filter(function (t) { return t.pid !== me.pid && (me.team == null || t.team !== me.team); });
     var canThrow = ammo > 0 && !s.stopped;
-    put(H, "ffield", '<p class="f-aim">' + (s.stopped ? "No throwing right now." : !ammo ? "Answer questions for energy, then make a " + L.ball + " to throw." :
+    var lookId = L === LOOKS.summer ? "summer" : "snow";
+    resized(H, "#ffield", parts, "ffield");
+    put(H, "ffield", weatherHTML(lookId) + '<p class="f-aim">' + (s.stopped ? "No throwing right now." : !ammo ? "Answer questions for energy, then make a " + L.ball + " to throw." :
         "Click a classmate to throw a " + (me.giant ? "giant " : "") + L.ball + " at them.") + "</p>" +
       (others.length ? scatter(H, "#ffield", everyone, 0, function (t) {
         var safe = t.safe > 0, fort = me.team != null ? (s.teamForts || [])[t.team] : t.fort;
@@ -248,7 +295,8 @@
         return '<button type="button" class="f-tgt' + (safe ? " f-safe" : "") + '" data-pid="' + H.esc(t.pid) + '" data-to="' + H.esc(t.pid) + '"' + (canThrow && !safe ? "" : " disabled") +
           ' aria-label="Throw at ' + H.esc(t.nick) + ", " + t.points + " points" + (safe ? ", safe for now" : "") + '">' + body(H, t) + fortSVG(L, me.team != null ? (s.teamForts || [])[t.team] : t.fort) +
           '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span>" + (safe ? '<span class="f-safetag">Safe</span>' : "") + "</button>";
-      }) : '<p class="gm">Nobody to throw at yet.</p>'));
+      }, { look: lookId, head: 36 }) : '<p class="gm">Nobody to throw at yet.</p>'));
+    clockSync(H, "#ffield");
     var myFort = me.team != null ? (s.teamForts || [])[me.team] : f;
     put(H, "fme", body(H, me) + '<div><b>' + (me.team != null ? "Your team's " : "Your ") + L.forts[(myFort || {}).lv || 0].toLowerCase() + "</b> " + fortSVG(L, myFort, true) +
       '<div class="g-row" style="margin-top:6px"><span class="pill tabnum">' + ballSVG(L) + me.balls + " " + (me.balls === 1 ? L.ball : L.balls) + "</span>" +
@@ -266,6 +314,7 @@
       setTimeout(function () {
         var a = H.root.querySelector('#ffield [data-pid="' + f.fid + '"]'), b = H.root.querySelector('#ffield [data-pid="' + f.tid + '"]');
         if (!a || !b) { if (f.toMe) personal(f); return; }
+        hold(a); hold(b);
         var af = a.querySelector(".f-fort") || a, bf = b.querySelector(".f-fort") || b, bb = b.querySelector(".f-body") || b, lv = tgtFort(s, f.tid).lv;
         fly(H, L, spot(af), spot(f.k === "hit" ? bb : bf), f.g).then(function () {
           bump(H.root.querySelector('#ffield [data-pid="' + f.tid + '"]'), "fx-wob");
@@ -302,7 +351,7 @@
     busy = true; if (btn) btn.disabled = true;
     var L0 = lookOf(s), me0 = s.me || {}, flight = null, aim = null, mineEl = H.root.querySelector("#ffield .f-you .f-fort") || H.root.querySelector("#fme .f-fort");
     if (body.item === "throw" && btn && mineEl && !still()) {   // the ball leaves straight away; the result shows when it lands
-      var tf = btn.querySelector(".f-fort"), tb = btn.querySelector(".f-body");
+      var tf = btn.querySelector(".f-fort"), tb = btn.querySelector(".f-body"); hold(btn); hold(mineEl);
       aim = { fort: tf ? spot(tf) : spot(btn), body: tb ? spot(tb) : spot(btn), lv: tgtFort(s, body.to).lv, giant: me0.giant > 0 };
       flight = fly(H, L0, spot(mineEl), aim.fort, aim.giant);
     }
@@ -421,9 +470,12 @@
     var card = function (t) {
       return '<div class="f-tgt f-static' + (t.safe > 0 ? " f-safe" : "") + (t.team != null ? " f-t" + t.team : "") + '" data-pid="' + H.esc(t.pid) + '">' + body(H, t) + fortSVG(L, t.team != null ? (s.teamForts || [])[t.team] : t.fort) +
         '<span class="f-nm">' + H.esc(t.nick) + '</span><span class="f-pt tabnum">' + fmt(t.points) + "</span></div>"; };
-    hput(H, "hfield", s.teamPoints ? [0, 1].map(function (tm) {
-      return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p>' + scatter(H, "#hfield", all.filter(function (t) { return t.team === tm; }), 1, card) + "</div>"; }).join("")
-      : scatter(H, "#hfield", all, 1, card));
+    var hlook = L === LOOKS.summer ? "summer" : "snow";
+    resized(H, "#hfield", hostParts, "hfield");
+    hput(H, "hfield", weatherHTML(hlook) + (s.teamPoints ? [0, 1].map(function (tm) {
+      return '<div class="f-side"><p class="g-lbl">' + teamName(s, tm) + " · " + fmt(s.teamPoints[tm]) + ' points</p>' + scatter(H, "#hfield", all.filter(function (t) { return t.team === tm; }), 1, card, { look: hlook, parts: 2, head: 34 }) + "</div>"; }).join("")
+      : scatter(H, "#hfield", all, 1, card, { look: hlook })));
+    clockSync(H, "#hfield");
     hput(H, "hteams", s.teamPoints ? '<div class="gcard" style="margin-bottom:12px">' + [0, 1].map(function (tm) { return '<div class="spread"><b>' + teamName(s, tm) + '</b><span class="tabnum">' + fmt(s.teamPoints[tm]) + "</span></div>"; }).join("") + "</div>" : "");
     hput(H, "htop", (s.top || []).slice(0, 8).map(function (t) { return "<li>" + H.nameHTML(t) + '<span class="tabnum">' + fmt(t.points) + "</span></li>"; }).join(""));
     hput(H, "hfeed", feedHTML(s, H, true) || '<p class="gm g-small">Nothing yet.</p>');
@@ -435,6 +487,7 @@
         if (f.k === "thaw") return melt(H, L);
         var a = H.root.querySelector('#hfield [data-pid="' + f.fid + '"]'), b = H.root.querySelector('#hfield [data-pid="' + f.tid + '"]');
         if (!a || !b) return;
+        hold(a); hold(b);
         var af = a.querySelector(".f-fort") || a, bf = b.querySelector(".f-fort") || b, bb = b.querySelector(".f-body") || b, lv = tgtFortHost(s, f.tid).lv;
         fly(H, L, spot(af), spot(f.k === "hit" ? bb : bf), f.g, 1.3).then(function () {
           var card = H.root.querySelector('#hfield [data-pid="' + f.tid + '"]');
