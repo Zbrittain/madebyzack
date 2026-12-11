@@ -59,7 +59,8 @@
     var coinIco = window.MBZA && window.MBZA.coin ? window.MBZA.coin() : "", html;
     if (p.guest) html = "<span>Signed-in players earn Brittcoins for playing games.</span>";
     else if (p.coins > 0) html = coinIco + "<b>+" + p.coins + " Brittcoins</b><span>" +
-      (p.won ? "Your team won!" : p.of > 1 ? "You came " + ordinal(p.place) + " out of " + p.of + "." : "Well played!") + "</span>";
+      (p.won ? "Your team won!" : p.of > 1 ? "You came " + ordinal(p.place) + " out of " + p.of + "." : "Well played!") +
+      (p.pb ? " New personal best!" : "") + "</span>";
     else if (p.capped) html = coinIco + "<span>You've had all of today's game Brittcoins. More tomorrow!</span>";
     else return;
     var el = document.createElement("button");

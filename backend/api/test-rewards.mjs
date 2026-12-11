@@ -21,7 +21,7 @@ assert.equal(exam, 0);                                           // mark schemes
 let game = 0; for (let i = 0; i < 5; i++) game += R.award(rec, { kind: "game", right: 12, total: 12, win: true }, day("2026-01-20"));
 assert.equal(game, 0); assert.equal(rec.perfect, 1);           // game coins now come from the end-of-game prize assert.equal(rec.teamwin, 1);
 R.award(rec, { kind: "secret", ref: "404" });
-assert.equal(R.gamePrize(rec, { code: "999999", mode: "bughunt", place: 1, of: 4 }, day("2026-01-20")).coins, 100);
+assert.equal(R.gamePrize(rec, { code: "999999", mode: "bughunt", share: 1, of: 4 }, day("2026-01-20")).coins, 100);
 const fresh = R.checkBadges(rec);
 for (const b of ["bit", "nibble", "reboot", "hello", "exam", "squash", "zero", "team", "404"]) assert.ok(fresh.includes(b), b);
 assert.ok(!fresh.includes("cpu") && !fresh.includes("star"));
@@ -104,18 +104,22 @@ console.log("All rewards tests passed");
 
 // Game prizes, the Brittcoin log and the teacher summary
 {
-  assert.equal(R.prizeFor(1, 10, false), 100); assert.equal(R.prizeFor(10, 10, false), 10);
-  assert.equal(R.prizeFor(2, 3, false), 55); assert.equal(R.prizeFor(5, 9, false), 55);
-  assert.equal(R.prizeFor(4, 6, true), 100);                     // winning team
+  assert.equal(R.prizeFor(1, 10, false), 100); assert.equal(R.prizeFor(0, 10, false), 10);   // share of the best score
+  assert.equal(R.prizeFor(0.5, 3, false), 55); assert.equal(R.prizeFor(0.1, 9, false), 20);
+  assert.equal(R.prizeFor(0, 6, true), 100);                     // winning team
   assert.equal(R.prizeFor(1, 1, false), 10); assert.equal(R.prizeFor(1, 1, true), 10);   // on your own
+  { const q = { role: "student" }, d0 = day("2026-03-03");        // personal best bonus: +10 when you beat your own best
+    assert.equal(R.gamePrize(q, { code: "900001", mode: "fish", of: 4, share: 0.5, score: 40 }, d0).coins, 55);
+    const b = R.gamePrize(q, { code: "900002", mode: "fish", of: 4, share: 0.5, score: 60 }, d0); assert.equal(b.coins, 65); assert.equal(b.pb, true);
+    assert.equal(R.gamePrize(q, { code: "900003", mode: "fish", of: 4, share: 0.5, score: 50 }, d0).coins, 55); }
   const r = { role: "student" }, d = day("2026-02-02");
-  assert.equal(R.gamePrize(r, { code: "111111", mode: "fort", place: 1, of: 5, won: false }, d).coins, 100);
-  assert.equal(R.gamePrize(r, { code: "111111", mode: "fort", place: 1, of: 5, won: false }, d), null);   // once per game
-  R.gamePrize(r, { code: "222222", mode: "paint", place: 1, of: 5, won: true }, d);
-  R.gamePrize(r, { code: "333333", mode: "draw", place: 1, of: 5 }, d);
-  const capped = R.gamePrize(r, { code: "444444", mode: "draw", place: 1, of: 5 }, d);
+  assert.equal(R.gamePrize(r, { code: "111111", mode: "fort", share: 1, of: 5, won: false }, d).coins, 100);
+  assert.equal(R.gamePrize(r, { code: "111111", mode: "fort", share: 1, of: 5, won: false }, d), null);   // once per game
+  R.gamePrize(r, { code: "222222", mode: "paint", share: 1, of: 5, won: true }, d);
+  R.gamePrize(r, { code: "333333", mode: "draw", share: 1, of: 5 }, d);
+  const capped = R.gamePrize(r, { code: "444444", mode: "draw", share: 1, of: 5 }, d);
   assert.equal(capped.coins, 0); assert.equal(capped.capped, true);   // 300 a day
-  assert.equal(R.gamePrize(r, { code: "555555", mode: "draw", place: 1, of: 5 }, day("2026-02-03")).coins, 100);   // new day
+  assert.equal(R.gamePrize(r, { code: "555555", mode: "draw", share: 1, of: 5 }, day("2026-02-03")).coins, 100);   // new day
   assert.equal(r.earned["prize:fort"], 100); assert.equal(r.earned["prize:draw"], 200); assert.equal(r.earned.daily, 10);
   assert.equal(r.xp, 410);
   r.badges = {}; R.buy(r, "hat", "cap");
