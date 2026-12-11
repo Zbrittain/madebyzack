@@ -499,7 +499,7 @@
     if (!live) { if (bar) bar.remove(); return; }
     var top = root.querySelector(":scope > .g-ctrlrow .g-row") || root.querySelector(":scope > .g-ctrlrow");
     // The time, into the top bar
-    var t = root.querySelector("#tleft.joincode, #fleft.joincode");
+    var t = root.querySelector("#tleft.joincode, #fleft.joincode, #dtime.joincode");
     if (t && top) { t.className = "pill tabnum g-toptime"; top.insertBefore(t, top.firstChild); }
     // The heading line (and its row, if that's all that's left in it)
     root.querySelectorAll(":scope > .spread:not(.g-ctrlrow) > p.g-big, .hostq > div:first-child > p.g-big:first-child, .f-hhost > .spread > p.g-big, .pr-head > p.g-big").forEach(function (h) {
@@ -1582,6 +1582,8 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Drawer sound</b><br><span class="gm g-small">The drawer\'s own computer plays a loud power-up sound for 3 seconds when their turn starts, so you can spot who is drawing.</span></span>' +
           '<button type="button" class="g-chip" data-tog="drawBoing" aria-pressed="' + !!setup.drawBoing + '">' + (setup.drawBoing ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Show wrong guesses</b><br><span class="gm g-small">Everyone sees the last 6 wrong guesses. Safe: one guess per pupil every 3 seconds, repeats and rude words hidden, and guesses close to the word are never shown. You can turn it off during the game.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="drawFeed" aria-pressed="' + !!setup.drawFeed + '">' + (setup.drawFeed ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>15 second start timer</b><br><span class="gm g-small">If the drawer hasn\'t started after 15 seconds, the board counts down 5 to 1, then skips their turn.</span></span>' +
           '<button type="button" class="g-chip" data-tog="drawNoStart" aria-pressed="' + !setup.drawNoStart + '">' + (setup.drawNoStart ? "Off" : "On") + "</button></div></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
@@ -1724,7 +1726,7 @@
         return drawWords().then(function (b) {
           var words = [];
           setup.subs.forEach(function (sub) { (b[sub] || []).forEach(function (x) { words.push({ w: x[0], alt: x[1] ? x[1].split("|") : [], no: x[4] ? x[4].split("|") : [], tip: x[2], why: x[3], hint: x[5] || "", t: sub }); }); });
-          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: { full: setup.guardFull !== false }, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart } });
+          return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: { full: setup.guardFull !== false }, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart, feed: !!setup.drawFeed } });
         });
       }
       var enIn = document.getElementById("energy");

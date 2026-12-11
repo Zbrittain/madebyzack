@@ -405,12 +405,16 @@
   function sprite(x, im, px, py, face, squash, walk, air, ring) {
     x.save(); x.translate(px, py); x.scale(face < 0 ? -1 : 1, 1);
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
-    var a = air ? 2 : walk ? Math.round(Math.sin(walk * 16) * 2) : 0;
+    // A proper walk cycle (Zack, 2026-12-11: the legs looked still): legs swing from the hips, the body bobs up as
+    // the legs pass and leans into the run; in the air the legs tuck, one forward and one back
+    var ph = walk ? walk * 11 : 0, sw = walk ? Math.sin(ph) * 0.7 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 1.6 : 0;
+    var A = air ? [-0.7, 0.5] : [sw, -sw], L = air ? 5.5 : 7 + bob;
     x.fillStyle = "#24262b";
-    x.fillRect(-7, -6 - Math.min(0, a), 5, 6 + Math.min(0, a)); x.fillRect(2, -6 + Math.max(0, a), 5, 6 - Math.max(0, a));
-    if (ring) { x.fillStyle = ring; rr(x, -HW / 2 - 2, -6 - HH - 2, HW + 4, HH + 4, 6); x.fill(); }
-    if (im && im.complete && im.naturalWidth) x.drawImage(im, -HW / 2, -6 - HH, HW, HH);
-    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -6 - HH, HW, HH); }
+    [[-4, A[0]], [4, A[1]]].forEach(function (g) { x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]); x.fillRect(-2.5, 0, 5, L); x.fillRect(-2.5, L - 2.5, 7, 2.5); x.restore(); });
+    if (walk && !air) x.rotate(0.07);
+    if (ring) { x.fillStyle = ring; rr(x, -HW / 2 - 2, -6 - bob - HH - 2, HW + 4, HH + 4, 6); x.fill(); }
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, -HW / 2, -6 - bob - HH, HW, HH);
+    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -6 - bob - HH, HW, HH); }
     x.restore();
   }
   function tag(x, text, px, py, bg, fg) {
@@ -469,7 +473,9 @@
       px = Math.max(PW / 2, Math.min(MW * TS - PW / 2, px));
       var snap = Math.abs(px - o.dx) > 200 || Math.abs(py - o.dy) > 200 ? 1 : Math.min(1, dt * 14);
       o.dx += (px - o.dx) * snap; o.dy += (py - o.dy) * snap;
-      o.walk = o.g && Math.abs(o.vx) > 10 ? (o.walk || 0) + dt : 0;
+      // Walking if their speed says so, or if they're visibly moving on screen (so legs move even when speeds come in late)
+      var mv = o.pdx == null ? 0 : Math.abs(o.dx - o.pdx) / Math.max(dt, 0.001); o.pdx = o.dx;
+      o.walk = o.g && (Math.abs(o.vx) > 10 || mv > 25) ? (o.walk || 0) + dt : 0;
       if (o.dy < cy - 60 || o.dy > cy + vh + 20 || o.dx < cx - 40 || o.dx > cx + vw + 40) return;
       x.save(); x.translate(sx(o.dx), sy(o.dy)); x.scale(k * 0.9, k * 0.9);
       if (C.pvp && o.safe) x.globalAlpha = 0.55;

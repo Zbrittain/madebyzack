@@ -651,12 +651,14 @@
     x.save(); x.translate(px, py); x.scale(face < 0 ? -1 : 1, -1);
     if (spin) { x.translate(0, -SH / 2); x.rotate(-spin); x.translate(0, SH / 2); }
     if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
-    var a = air ? 2 : walk ? Math.round(Math.sin(walk * 16) * 2) : 0;
+    // A proper walk cycle (Zack, 2026-12-11): legs swing from the hips, the body bobs and leans; in the air the legs tuck
+    var ph = walk ? walk * 11 : 0, sw = walk ? Math.sin(ph) * 0.7 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 1.6 : 0;
+    var A = air ? [-0.7, 0.5] : [sw, -sw], L = air ? 5.5 : 7 + bob;
     x.fillStyle = "#24262b";
-    x.fillRect(-8, -6 + Math.min(0, a), 6, 6 - Math.min(0, a)); x.fillRect(2, -6 - Math.max(0, a), 6, 6 + Math.max(0, a));
-    x.fillRect(-9, -2 + Math.min(0, a), 7, 2); x.fillRect(2, -2 - Math.max(0, a), 7, 2);
-    if (im && im.complete && im.naturalWidth) x.drawImage(im, -HW / 2, -SH, HW, HH);
-    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -SH, HW, HH); }
+    [[-5, A[0]], [5, A[1]]].forEach(function (g) { x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]); x.fillRect(-3, 0, 6, L); x.fillRect(-3, L - 2.5, 8, 2.5); x.restore(); });
+    if (walk && !air) x.rotate(0.07);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, -HW / 2, -SH - bob, HW, HH);
+    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -SH - bob, HW, HH); }
     x.restore();
   }
   function paint(cv, dt) {
@@ -717,9 +719,13 @@
     // Classmates, faded, gliding to where they are now
     Object.keys(C.others).forEach(function (id) {
       var o = C.others[id];
+      var ox = o.dx;
       o.dx += (o.x - o.dx) * Math.min(1, dt * 4); o.dy += (o.y - o.dy) * Math.min(1, dt * 4);
+      // Their legs walk while they glide sideways, and they face the way they're going
+      var vx = (o.dx - ox) / Math.max(dt, 0.001); if (Math.abs(vx) > 8) o.face = vx > 0 ? 1 : -1;
+      o.walk = Math.abs(vx) > 20 ? (o.walk || 0) + dt : 0;
       if (o.dy < cy - 40 || o.dy > cy + vh || o.dx < cx - 30 || o.dx > cx + vw + 30) return;
-      x.globalAlpha = 0.45; sprite(x, o.img, o.dx, o.dy, 1, 0, 0, false); x.globalAlpha = 1;
+      x.globalAlpha = 0.45; sprite(x, o.img, o.dx, o.dy, o.face || 1, 0, o.walk, false); x.globalAlpha = 1;
     });
     // Dust
     C.dust.forEach(function (d) { x.globalAlpha = Math.max(0, d.life * 2); x.fillStyle = d.c; var z = d.big ? 6 : 3; x.fillRect(d.x - z / 2, d.y - z / 2, z, z); });
