@@ -183,7 +183,7 @@
       h += '<div class="md-it ' + k + (past ? " past" : "") + (now ? " now" : "") + (chips ? " has-rs" : "") + '"' + sup + ">" +
         '<div class="md-t"><b>' + esc(r.s) + "</b><span>" + esc(r.e) + "</span></div>" +
         '<div class="md-pl"><b>' + esc(tag(r)) + "</b><span>" + esc(short(r.p)) + "</span></div>" +
-        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : lessonText(r.g, sd.date) ? '<span class="md-lsn">' + esc(lessonText(r.g, sd.date)) + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" + chips +
+        '<div class="md-g"><div><b>' + esc(title(r)) + "</b>" + (isSup(r) ? "<span>" + esc(r.cov ? r.cov.n || "Tap to change" : "Tap to add the cover") + "</span>" : lessonText(r.g, sd.date, r.p) ? '<span class="md-lsn">' + esc(lessonText(r.g, sd.date, r.p)) + "</span>" : plain(r.g) ? "<span>" + esc(plain(r.g)) + "</span>" : "") + "</div>" + chips +
         (now ? '<div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div><p class="md-left">' + left + " minute" + (left === 1 ? "" : "s") + " left</p>" : "") + "</div>" +
         '<div class="md-rm">' + esc(room(r)) + "</div>" +
         (now ? '<span class="md-tag">Now</span>' : past ? '<span class="md-done">' + (I.checkcircle || "") + "Done</span>" : "<span></span>") + "</div>";
@@ -236,7 +236,7 @@
         var nres = isClass(r) && !thin(p) ? resFor(r.g, iso(weekDate(d)), r.p).length : 0;
         h += '<div class="md-c ' + k + (thin(p) ? " thin" : "") + (d === tdi ? " td" : "") + (now ? " now" : "") + (past ? " past" : "") + off + '"' + sup + ">" +
           (function () {
-            var ls = !thin(p) && lessonText(r.g, weekDate(d)), rm = room(r) ? " · " + esc(room(r).replace("Room ", "")) : "";
+            var ls = !thin(p) && lessonText(r.g, weekDate(d), r.p), rm = room(r) ? " · " + esc(room(r).replace("Room ", "")) : "";
             if (thin(p)) return (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + '<span class="md-tt">' + esc(r.s) + "</span>";
             if (ls) return '<div class="md-cl"><b>' + esc(title(r)) + '</b><span>' + esc(r.s) + rm + "</span></div>" + '<i class="md-ls">' + esc(ls) + "</i>";   // a lesson: class and time on one line, the lesson below
             return (r.g ? "<b>" + esc(title(r)) + "</b>" : "") + "<span>" + esc(r.s) + rm + "</span>";
@@ -331,7 +331,7 @@
       var dt = fromIso(pan.dt), d = (dt.getDay() + 6) % 7, h = "";
       dayRows(d, dt).forEach(function (r) {
         if (!isClass(r) || r.mt) return;
-        var ls = lessonText(r.g, dt), rs = resFor(r.g, pan.dt, r.p);
+        var ls = lessonText(r.g, dt, r.p), rs = resFor(r.g, pan.dt, r.p);
         h += "<tr><td><b>" + esc(short(r.p)) + "</b><br>" + esc(r.s + " to " + r.e) + "</td><td><b>" + esc(r.g) + "</b>" + (room(r) ? " · " + esc(room(r)) : "") +
           (ls ? "<br>" + esc(ls) : "") + (rs.length ? "<br>" + rs.map(function (q) { return esc(q.t) + (/^https:/.test(q.u) ? " (" + esc(host(q.u)) + ")" : ""); }).join(", ") : "") + '<div class="md-line">Work set:</div></td></tr>';
       });
@@ -356,21 +356,41 @@
   function monday(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - (dt.getDay() + 6) % 7); }
   function weekOff(m) { for (var i = 0; i < 7; i++) if (school(i) && !offOn(new Date(m.getFullYear(), m.getMonth(), m.getDate() + i))) return false; return true; }
   function sowFor(g) { var y = year(g); return y ? (sow || []).filter(function (x) { return x.y === y; }) : []; }
-  function lessonFor(g, dt) {
+  // Since 2026-12-11 (Zack: "if I teach them twice a week it should be two lessons") a class moves on one lesson
+  // every time it is on the timetable, not once a week. plan {g, i, wk}: the class is on lesson i at its first
+  // period on or after the date wk. Days off are skipped. p = the period (left out: the first one that day).
+  function gSlots(g, dt) {   // this class's periods on a date, in time order ([] on a day off)
+    if (offOn(dt)) return [];
+    var wd = (dt.getDay() + 6) % 7;
+    return (rows || []).filter(function (r) { return r.g === g && r.d === wd; }).sort(function (x, y) { return mins(x.s) - mins(y.s); });
+  }
+  function nextSlot(g, from, after) {   // the class's next period from a date on (after: not counting that date)
+    var d0 = from || new Date();
+    for (var k = after ? 1 : 0; k < 120; k++) {
+      var dt = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + k), sl = gSlots(g, dt);
+      if (sl.length) return { dt: dt, p: sl[0].p };
+    }
+    return null;
+  }
+  function lessonFor(g, dt, p) {
     var list = sowFor(g);
     if (!list.length || !/\//.test(g || "")) return null;
     var pl = (plan || []).filter(function (x) { return x.g === g; })[0];
-    if (!pl) return { unset: true };
-    var m0 = monday(fromIso(pl.wk)), mt = monday(dt), n = 0, step = mt > m0 ? 7 : -7, m = m0;
-    for (var k = 0; k < 120 && iso(m) !== iso(mt); k++) {
-      m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + step);
-      if (!weekOff(step > 0 ? m : new Date(m.getFullYear(), m.getMonth(), m.getDate() - step))) n += step > 0 ? 1 : -1;
+    if (!pl) pl = { i: 0, wk: iso(new Date()) };   // not set yet: starts at lesson 1 the next time you teach them
+    var a = fromIso(pl.wk), day = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()), n = 0, k, d;
+    var before = function () { var sl = gSlots(g, day), at = -1; sl.forEach(function (r, j) { if (p != null && String(r.p) === String(p)) at = j; }); return Math.max(0, at); };
+    if (day >= a) {
+      for (k = 0, d = a; k < 400 && d < day; k++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) n += gSlots(g, d).length;
+      n += before();
+    } else {
+      for (k = 0, d = day; k < 400 && d < a; k++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) n -= gSlots(g, d).length;
+      n += before();
     }
     var i = Math.max(0, Math.min(list.length - 1, pl.i + n));
     return { i: i, x: list[i], last: pl.i + n >= list.length };
   }
-  function lessonText(g, dt) {
-    var L = lessonFor(g, dt);
+  function lessonText(g, dt, p) {
+    var L = lessonFor(g, dt, p);
     if (!L || L.unset) return "";
     return "L" + L.x.l + " " + L.x.n + (L.last ? " (end of unit)" : "");
   }
@@ -383,8 +403,8 @@
   function cKey(g, dt, p) { return "c|" + g + "|" + dt + "|" + p; }
   function sKey(x) { return "s|" + x.y + "|" + x.u + "|" + x.l; }
   function resAt(w) { return (res || []).filter(function (x) { return x.w === w; }); }
-  function sowAt(g, dt) { var L = lessonFor(g, fromIso(dt)); return L && !L.unset ? L : null; }
-  function resFor(g, dt, p) { var L = sowAt(g, dt); return resAt(cKey(g, dt, p)).concat(L ? resAt(sKey(L.x)) : []); }
+  function sowAt(g, dt, p) { var L = lessonFor(g, fromIso(dt), p); return L && !L.unset ? L : null; }
+  function resFor(g, dt, p) { var L = sowAt(g, dt, p); return resAt(cKey(g, dt, p)).concat(L ? resAt(sKey(L.x)) : []); }
   function encode(l) { return btoa(unescape(encodeURIComponent(JSON.stringify({ t: l.t, top: l.top, s: l.s })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function mineList() { try { var v = JSON.parse(localStorage.getItem("mbz-teach-lessons") || "null"); return v && Array.isArray(v.list) ? v.list : []; } catch (e) { return []; } }
   function lessonOf(u) {
@@ -418,7 +438,7 @@
 
   function slotView() {
     var dt = fromIso(slot.dt), d = (dt.getDay() + 6) % 7, r = (rows || []).filter(function (x) { return x.d === d && x.p === slot.p && x.g === slot.g; })[0] || {};
-    var L = sowAt(slot.g, slot.dt), here = cKey(slot.g, slot.dt, slot.p), y = year(slot.g);
+    var L = sowAt(slot.g, slot.dt, slot.p), here = cKey(slot.g, slot.dt, slot.p), y = year(slot.g);
     var h = '<div class="md-set md-slot ' + kind({ g: slot.g }) + '"><div class="md-hd"><div><h1>' + esc(slot.g) + '</h1><p class="md-sub">' +
       esc(DAYS[d] + " " + dt.getDate() + " " + MONTHS[dt.getMonth()] + ", " + label(slot.p) + (r.s ? ", " + r.s + " to " + r.e : "") + (room(r) ? " · " + room(r) : "")) + "</p></div>" +
       '<button type="button" class="md-cancel" data-act="slotdone" style="margin-left:auto">Done</button></div>';
@@ -428,7 +448,7 @@
       h += '<h2 class="md-h2s">From your scheme of work</h2><p class="md-sowl"><em>' + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) + "</p>" +
         (at >= 0 ? '<p class="md-count">Lesson ' + (at + 1) + " of " + inU.length + " in this unit</p>" : "") +
         resList(sKey(L.x), "Nothing picked for this lesson in the scheme of work yet.") +
-        '<div class="md-skip"><b>Didn\'t happen?</b><span>Trip, cancelled, off sick. ' + esc(slot.g) + ' stays on this lesson next week.</span><button type="button" class="md-cancel" data-act="skipped">This lesson didn\'t happen</button></div>';
+        '<div class="md-skip"><b>Didn\'t happen?</b><span>Trip, cancelled, off sick. ' + esc(slot.g) + ' does this lesson next time instead.</span><button type="button" class="md-cancel" data-act="skipped">This lesson didn\'t happen</button></div>';
     }
     else h += '<p class="md-sub md-h2s">' + (sowFor(slot.g).length ? "Set where this class is up to, and the lesson from your scheme of work shows here." : y ? "Plan Year " + y + " lessons ahead in a scheme of work." : "") +
       ' <button type="button" class="md-linkbtn" data-act="lessons">Open scheme of work</button></p>';
@@ -504,17 +524,17 @@
   }
   function classesOf(y) { var gs = []; (rows || []).forEach(function (r) { if (/\//.test(r.g || "") && year(r.g) === y && gs.indexOf(r.g) < 0) gs.push(r.g); }); return gs.sort(); }
   function upcoming(y) {   // when each class reaches each lesson: {index in the year: [{g, dt, p}]}, from this week on
-    var out = {}, m0 = monday(new Date());
-    if (!school((new Date().getDay() + 6) % 7)) m0 = new Date(m0.getFullYear(), m0.getMonth(), m0.getDate() + 7);
+    var out = {}, t0 = new Date();
     classesOf(y).forEach(function (g) {
-      var seen = {}, mine = (rows || []).filter(function (r) { return r.g === g; }).sort(function (a, b) { return a.d - b.d || mins(a.s) - mins(b.s); });
-      for (var w = 0; w < 30; w++) {
-        var m = new Date(m0.getFullYear(), m0.getMonth(), m0.getDate() + 7 * w), L = lessonFor(g, m);
-        if (!L || L.unset || seen[L.i]) continue;
-        var sl = mine.filter(function (r) { return !offOn(new Date(m.getFullYear(), m.getMonth(), m.getDate() + r.d)); })[0];
-        if (!sl) continue;
-        seen[L.i] = 1;
-        (out[L.i] = out[L.i] || []).push({ g: g, dt: iso(new Date(m.getFullYear(), m.getMonth(), m.getDate() + sl.d)), p: sl.p });
+      var seen = {};
+      for (var k = 0; k < 200; k++) {
+        var dt = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + k);
+        gSlots(g, dt).forEach(function (r) {
+          var L = lessonFor(g, dt, r.p);
+          if (!L || L.unset || seen[L.i]) return;
+          seen[L.i] = 1;
+          (out[L.i] = out[L.i] || []).push({ g: g, dt: iso(dt), p: r.p });
+        });
       }
     });
     return out;
@@ -554,16 +574,15 @@
       h += '<div class="md-sowside"><div class="md-hd"><h2>' + esc("Lesson " + pk.l + ": " + pk.n) + '</h2><button type="button" class="md-cancel" data-act="sowpickx" style="margin-left:auto">Close</button></div>' +
         resList(sKey(pk), "Nothing picked yet.") + picker({ w: sKey(pk), t: "Add a lesson or materials" }, null, sowY) + "</div>";
     } else {
-      var m = monday(new Date()), gs = classesOf(sowY);
-      if (!school((new Date().getDay() + 6) % 7)) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
-      h += '<div class="md-sowside"><h2>Where each class is up to</h2><p class="md-sub">This week. Each class moves on one lesson every school week (holiday weeks are skipped).</p><div class="md-lgrid">';
+      var gs = classesOf(sowY);
+      h += '<div class="md-sowside"><h2>Where each class is up to</h2><p class="md-sub">The lesson each class does next. A class moves on one lesson every time you teach it (days off are skipped).</p><div class="md-lgrid">';
       if (!gs.length) h += '<p class="md-none">No Year ' + sowY + " classes on your timetable.</p>";
       gs.forEach(function (g) {
-        var L = lessonFor(g, m);
+        var ns = nextSlot(g), L = ns ? lessonFor(g, ns.dt, ns.p) : lessonFor(g, new Date());
         h += '<div class="md-lrow ' + kind({ g: g }) + '"><b>' + esc(g) + "</b>";
         if (!list.length) h += '<span class="md-lnone">Add lessons first</span>';
         else h += '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="-1" title="Back one lesson">' + I.arrowleft + '<span class="sr">Back one lesson</span></button>' +
-          '<span class="md-lname">' + (L && !L.unset ? "<em>" + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) : "<em>Not set</em>Tap the arrow to pick this week's lesson") + "</span>" +
+          '<span class="md-lname">' + (L && !L.unset ? "<em>" + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) : "<em>Not set</em>Tap the arrow to pick the next lesson") + "</span>" +
           '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="1" title="On one lesson">' + I.arrowright + '<span class="sr">On one lesson</span></button>';
         h += "</div>";
       });
@@ -610,7 +629,7 @@
   function shiftPlan(k, by) {   // a lesson went in or out at place k of this year's list: classes past it keep their lesson
     var m = monday(new Date());
     return (plan || []).map(function (x) {
-      var L = year(x.g) === sowY && lessonFor(x.g, m), at = L && !L.unset ? L.i : -1;
+      var ns = nextSlot(x.g), L = year(x.g) === sowY && (ns ? lessonFor(x.g, ns.dt, ns.p) : lessonFor(x.g, m)), at = L && !L.unset ? L.i : -1;
       return at >= k + (by < 0 ? 1 : 0) ? { g: x.g, i: Math.max(0, x.i + by), wk: x.wk } : x;
     });
   }
@@ -884,7 +903,7 @@
     if (c.now) {
       var k = kind(c.now), m = Math.ceil(mins(c.now.e) - n), frac = Math.max(0, Math.min(1, (n - mins(c.now.s)) / Math.max(1, mins(c.now.e) - mins(c.now.s))));
       h += '<div class="md-mnow ' + k + '"><span class="md-k">Now · ' + esc(label(c.now.p)) + "</span><b>" + esc(c.now.g ? title(c.now) : label(c.now.p)) + "</b>" +
-        (lessonText(c.now.g, new Date()) ? '<span class="md-lsn">' + esc(lessonText(c.now.g, new Date())) + "</span>" : "") +
+        (lessonText(c.now.g, new Date(), c.now.p) ? '<span class="md-lsn">' + esc(lessonText(c.now.g, new Date(), c.now.p)) + "</span>" : "") +
         "<span>" + esc([room(c.now), m + " min left"].filter(Boolean).join(" · ")) + '</span><div class="md-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div></div>';
     } else {
       var first = list.filter(function (r) { return mins(r.s) > n && kind(r) !== "brk"; })[0];
@@ -892,7 +911,7 @@
         (sd.today ? "No lesson" : first ? esc(title(first)) + " at " + esc(first.s) : "Nothing on") + "</b><span>" + (sd.today ? "" : "First thing that day") + "</span></div>";
       if (!sd.today && first) left = left.filter(function (r) { return r !== first; });
     }
-    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(title(c.next) || label(c.next.p)) + "</b><span>" + esc(lessonText(c.next.g, new Date()) || room(c.next) || label(c.next.p)) + "</span></div>";
+    if (c.next) h += '<div class="md-mnext ' + kind(c.next) + '"><span class="md-k">Next at ' + esc(c.next.s) + "</span><b>" + esc(title(c.next) || label(c.next.p)) + "</b><span>" + esc(lessonText(c.next.g, new Date(), c.next.p) || room(c.next) || label(c.next.p)) + "</span></div>";
     h += '<div class="md-mrest"><span class="md-k">' + (sd.today ? "Later today" : "Then") + "</span><div>" +
       (left.length ? left.slice(0, 6).map(function (r) { return '<i class="' + kind(r) + '"><b>' + esc(r.s) + "</b> " + esc(title(r)) + "</i>"; }).join("") : "<em>Nothing else</em>") + "</div></div>";
     h += '<a class="md-mopen" href="/my-day/">' + (I.calendar || "") + "<span>My timetable</span></a></div>";
@@ -970,10 +989,9 @@
       return;
     }
     if (b.dataset.act === "skipped") {
-      var sg = slot.g, Ls = sowAt(sg, slot.dt), m1 = monday(fromIso(slot.dt));
-      if (!Ls) return;
-      var nx = new Date(m1.getFullYear(), m1.getMonth(), m1.getDate() + 7);
-      saveTT({ plan: (plan || []).filter(function (x) { return x.g !== sg; }).concat([{ g: sg, i: Ls.i, wk: iso(nx) }]) }, "Done. " + sg + " stays on this lesson next week.");
+      var sg = slot.g, Ls = sowAt(sg, slot.dt, slot.p), nx = nextSlot(sg, fromIso(slot.dt), true);
+      if (!Ls || !nx) return;
+      saveTT({ plan: (plan || []).filter(function (x) { return x.g !== sg; }).concat([{ g: sg, i: Ls.i, wk: iso(nx.dt) }]) }, "Done. " + sg + " does this lesson next time.");
       return;
     }
     if (b.dataset.v) { view = b.dataset.v; save(VIEW, view); if (view === "today") { pick = null; wk = 0; } msel = null; draw(); return; }
@@ -1029,9 +1047,8 @@
     if (act === "meet") { meeting = true; cover = null; pan = null; msg = ""; draw(); return; }
     if (act === "lessons") { lessons = true; slot = null; pickW = null; msg = ""; draw(); return; }
     if (b.dataset.les) {
-      var g = b.dataset.les, list = sowFor(g), m = monday(new Date());
-      if (!school((new Date().getDay() + 6) % 7)) m = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
-      var L = lessonFor(g, m), i = L && !L.unset ? L.i + +b.dataset.step : 0;
+      var g = b.dataset.les, list = sowFor(g), ns = nextSlot(g), m = ns ? ns.dt : new Date();
+      var L = ns ? lessonFor(g, ns.dt, ns.p) : null, i = L && !L.unset ? L.i + +b.dataset.step : 0;
       i = Math.max(0, Math.min(list.length - 1, i));
       saveTT({ plan: (plan || []).filter(function (x) { return x.g !== g; }).concat([{ g: g, i: i, wk: iso(m) }]) });
       return;
