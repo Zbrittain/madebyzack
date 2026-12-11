@@ -276,15 +276,9 @@
 
   // ---- little pop-up for XP and new badges ------------------------------------------
   var BADGE_NAMES = window.MBZ_BADGES || {};
-  // Brittcoins: the site's points. A pixel gold coin with a B.
-  var COIN = ["....oooo....", "..oowwyyoo..", ".owyddddyyo.", ".oyydyyydyo.", "oyyydyyydyyo", "oyyyddddyyyo", "oyyydyyydyyo", "oyyydyyydyyo", ".oyyddddyyo.", ".oyyyyyyyyo.", "..ooyyyyoo..", "....oooo...."];
-  var COINPAL = { o: "#b5841c", y: "#e6b23c", d: "#7a4e0c", w: "#fff3c4" };
-  var coinSVG = (function () {
-    var r = "";
-    COIN.forEach(function (row, y) { var x = 0; while (x < 12) { var c = row[x]; if (c === ".") { x++; continue; } var e = x; while (e + 1 < 12 && row[e + 1] === c) e++; r += '<rect x="' + x + '" y="' + y + '" width="' + (e - x + 1) + '" height="1" fill="' + COINPAL[c] + '"/>'; x = e + 1; } });
-    return r;
-  })();
-  function coin(cls) { return '<svg class="bcoin' + (cls ? " " + cls : "") + '" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Brittcoins">' + coinSVG + "</svg>"; }
+  // Brittcoins: the site's points. A flat gold coin with a B (style B "Flat and friendly", Zack 2026-12-11; it was a pixel coin).
+  // The matching in-game gem (flat teal) is drawn by the games themselves.
+  function coin(cls) { return '<svg class="bcoin' + (cls ? " " + cls : "") + '" viewBox="0 0 100 100" role="img" aria-label="Brittcoins"><circle cx="50" cy="50" r="46" fill="#f4b740"/><circle cx="50" cy="50" r="36" fill="#ffd36e"/><path fill="#c98a12" d="M36 28h18c9 0 14 4 14 11 0 5-3 8-7 10 6 1 9 5 9 11 0 8-6 12-16 12H36zm10 8v10h7c4 0 6-2 6-5s-2-5-6-5zm0 18v10h8c4 0 6-2 6-5s-2-5-6-5z"/></svg>'; }
   // One message on screen at a time (Zack, 2026-12-11: badges and Brittcoins piled up in a stack). Several rewards
   // at once become one message; the rest wait their turn. While a game screen is open (html.g-focus) they wait until
   // it closes, so they never cover a game or a setup screen (the game's own results card shows the Brittcoins).

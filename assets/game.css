@@ -1639,3 +1639,19 @@ html[data-motion="reduce"] .game .g-feed li.g-feednew{animation:none}
 .game .g-sc details summary{cursor:pointer;font-weight:700}
 html.g-focus .game>.g-drawtop{flex-direction:row}
 html.g-focus .game>.g-drawtop>.g-mask{flex:1 1 320px;min-width:220px;max-width:900px}   /* the blanks had no width here (they vanished) */
+/* Gems (2026-12-11): the flat teal gem replaces the gold coin in Data Fishing's bank too */
+.game .f-coin,.mbzfx .mf-fcoin{border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232ec4b6' d='M25 15h50l20 25-45 50L5 40z'/%3E%3Cpath fill='%235fe0d3' d='M25 15h50L60 40H40z'/%3E%3Cpath fill='%231a9e92' d='M5 40h35l10 50z'/%3E%3Cpath fill='%238af0e6' d='M40 40h20L50 90z'/%3E%3C/svg%3E") center/contain no-repeat}
+.game .t-bytes .b-coin{margin:0 2px 0 6px}
+/* Shop items and power-ups move a little in every game (2026-12-11): a gentle bob, a glow when you can afford one */
+.game .b-pow .t-ico svg,.game .t-item .t-ico svg,.game .f-it>svg,.game .f-ipic>svg,.game .f-ipic>img{animation:g-itembob 2.4s ease-in-out infinite}
+.game .b-pow:nth-child(2) .t-ico svg,.game .t-item:nth-child(2) .t-ico svg,.game .f-it:nth-child(2)>svg{animation-delay:-.8s}
+.game .b-pow:nth-child(3) .t-ico svg,.game .t-item:nth-child(3) .t-ico svg,.game .f-it:nth-child(3)>svg{animation-delay:-1.6s}
+@keyframes g-itembob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-5deg)}60%{transform:translateY(1px) rotate(4deg)}}
+.game .b-pow:has(.b-buy:not([disabled])) .t-ico,.game .t-item:has(.t-buy:not([disabled])) .t-ico{animation:g-itemglow 1.6s ease-in-out infinite}
+.game .f-it:not([disabled]){animation:g-itemglow 1.6s ease-in-out infinite}
+@keyframes g-itemglow{0%,100%{box-shadow:0 0 0 0 rgba(46,196,182,0)}50%{box-shadow:0 0 0 5px rgba(46,196,182,.45)}}
+.game .b-pow.b-on .t-ico svg{animation:g-itemspin 3s linear infinite}
+@keyframes g-itemspin{0%,80%{transform:rotate(0) scale(1)}90%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+.game .b-buy:not([disabled]):active,.game .t-buy:not([disabled]):active,.game .f-it:not([disabled]):active{transform:scale(.94)}
+html[data-motion="reduce"] .game .b-pow .t-ico svg,html[data-motion="reduce"] .game .t-item .t-ico svg,html[data-motion="reduce"] .game .f-it>svg,html[data-motion="reduce"] .game .f-ipic>*,
+html[data-motion="reduce"] .game .b-pow .t-ico,html[data-motion="reduce"] .game .t-item .t-ico,html[data-motion="reduce"] .game .f-it{animation:none}

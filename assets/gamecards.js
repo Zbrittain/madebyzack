@@ -239,9 +239,9 @@
     }
   };
   var STEPS = {
-    bughunt: ["Answer questions", "Earn coins", "Zap the 404 bug"],
+    bughunt: ["Answer questions", "Earn gems", "Zap the 404 bug"],
     fort: ["Answer for energy", "Build your fort", "Throw snowballs"],
-    tycoon: ["Answer questions", "Earn bytes", "Buy more servers"],
+    tycoon: ["Answer questions", "Earn gems", "Buy more servers"],
     paint: ["Answer for energy", "Run, jump and paint", "Punch the other team"],
     climb: ["Answer for energy", "Jump up the ledges", "Reach the cloud"],
     fish: ["Answer for energy", "Cast your line", "Catch big data fish"],
