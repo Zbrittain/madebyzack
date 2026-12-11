@@ -3558,3 +3558,10 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .md-okb[aria-pressed="true"]{background:var(--good);color:#fff}.md-okb svg{width:20px;height:20px}
 .md-hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.md-start{transition:none}.md-start:hover{transform:none}}
+/* Cover sheet from the plan (2026-12-11) */
+.md-cvl{margin-top:4px}.md-cvr{margin:6px 0 0;padding-left:1.1em}.md-cvr small{color:var(--muted);word-break:break-all}
+.md-cvi{display:flex;flex-direction:column;gap:4px;margin-top:8px}.md-cvi>span:first-child{font-weight:700;font-size:.85rem}
+.md-cvi textarea{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);resize:vertical}
+.md-onlyprint{display:none}
+.md-cvm{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.md-cvq{flex:none;width:72px;text-align:center}.md-cvq svg{width:72px;height:72px;display:block}.md-cvq small{color:var(--muted);font-size:.7rem}.md-muted{color:var(--muted)}
+@media print{html.md-printing .md-onlyprint{display:block}html.md-printing .md-cvi>span:first-child{display:block}}

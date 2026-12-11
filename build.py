@@ -1008,7 +1008,7 @@ def md_cfg():
 
 def my_day_js():
     """The scripts for the timetable (full page /my-day/, and the small card on the admin page /settings/)."""
-    return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
+    return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
 
 def build_my_day():
