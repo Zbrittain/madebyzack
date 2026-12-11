@@ -422,14 +422,14 @@
     if (fitBusy) return; fitBusy = true;
     requestAnimationFrame(function () {
       fitBusy = false;
-      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big") && !k.classList.contains("g-keep"); });
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big") && !k.classList.contains("g-keep") && !k.classList.contains("g-ctrlrow") && !k.classList.contains("g-you"); });   // the top bar keeps one size (2026-12-11)
       var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
-      if (fitFresh || off) { fitFresh = false; if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; ctrlRoom(1); }
+      if (fitFresh || off) { fitFresh = false; [].forEach.call(root.querySelectorAll(":scope > .g-ctrlrow, :scope > .g-you"), function (k) { k.style.zoom = ""; }); if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; ctrlRoom(1); }
       if (off) return;
       var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       var have = root.clientHeight - pad, need = root.scrollHeight - pad;
-      var set = function (v) { z = v; kids.forEach(function (k) { k.style.zoom = v === 1 ? "" : v; }); ctrlRoom(v); };
+      var set = function (v) { z = v; kids.forEach(function (k) { k.style.zoom = v === 1 ? "" : v; }); };
       // How tall the content really is (scrollHeight can't be less than the box)
       var used = function () {
         if (!kids.length) return 0;
@@ -458,6 +458,25 @@
       }
     });
   }
+  // The time bar (Zack, 2026-12-11): a bar along the top of every timed game, for pupils and the board, that shrinks
+  // as time runs out and turns amber in the last minute and red in the last 30 seconds (a gentle pulse in the last 10)
+  var TB = null;
+  function timeBar() {
+    var s = poll.last, a = 0, b = 0;
+    if (s && !s.practice && s.phase && s.phase !== "lobby" && s.phase !== "done") {
+      if (s.endsAt) { a = s.startAt || s.roundStart || 0; b = s.endsAt; }
+      else if (s.phase === "question" && s.settings && s.settings.timer && s.qStart) { a = s.qStart; b = s.qStart + s.settings.timer * 1000; }
+    }
+    var on = !!(a && b > a) && document.documentElement.classList.contains("g-focus");
+    if (!on) { if (TB) TB.hidden = true; return; }
+    if (!TB) { TB = document.createElement("div"); TB.className = "g-timebar g-keep"; TB.setAttribute("aria-hidden", "true"); TB.innerHTML = "<i></i>"; }
+    if (TB.parentNode !== root) root.appendChild(TB);
+    var now = Date.now() + (s.offset || 0), left = Math.max(0, (b - now) / 1000), f = Math.max(0, Math.min(1, (b - now) / (b - a)));
+    TB.hidden = false;
+    TB.firstChild.style.width = (now < a ? 100 : f * 100) + "%";
+    TB.className = "g-timebar g-keep" + (left <= 30 ? " g-tb-red" : left <= 60 ? " g-tb-amber" : "") + (left <= 10 && left > 0 ? " g-tb-pulse" : "");
+  }
+  setInterval(timeBar, 250);
   if (root && window.MutationObserver) new MutationObserver(function () { fit(); }).observe(root, { childList: true, subtree: true, characterData: true });
   window.addEventListener("resize", fit);
   document.addEventListener("fullscreenchange", fit);
@@ -909,6 +928,7 @@
     setInterval(qClock, 200);
     SKIP.onZero = function () { G.zeroNote = false; toast("0 points for that one, because you left the game."); };
     function toast(t) {
+      [].forEach.call(document.querySelectorAll(".g-toast"), function (o) { o.remove(); });   // one message at a time
       var el = document.createElement("div"); el.className = "g-toast"; el.setAttribute("role", "status"); el.textContent = t;
       (document.fullscreenElement || document.body).appendChild(el);
       setTimeout(function () { el.remove(); }, 2600);

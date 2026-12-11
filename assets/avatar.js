@@ -285,20 +285,30 @@
     return r;
   })();
   function coin(cls) { return '<svg class="bcoin' + (cls ? " " + cls : "") + '" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Brittcoins">' + coinSVG + "</svg>"; }
-  function toast(html) {
+  // One message on screen at a time (Zack, 2026-12-11: badges and Brittcoins piled up in a stack). Several rewards
+  // at once become one message; the rest wait their turn. While a game screen is open (html.g-focus) they wait until
+  // it closes, so they never cover a game or a setup screen (the game's own results card shows the Brittcoins).
+  var TQ = [], tBusy = false;
+  function toast(html) { TQ.push(html); nextToast(); }
+  function nextToast() {
+    if (tBusy || !TQ.length) return;
+    if (document.documentElement.classList.contains("g-focus")) { setTimeout(nextToast, 2000); return; }
     var box = document.getElementById("mbz-toasts");
     if (!box) { box = document.createElement("div"); box.id = "mbz-toasts"; box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
-    var el = document.createElement("div"); el.className = "mbz-toast"; el.innerHTML = html; box.appendChild(el);
-    setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 400); }, 3800);
+    tBusy = true;
+    var el = document.createElement("div"); el.className = "mbz-toast"; el.innerHTML = TQ.shift(); box.appendChild(el);
+    setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); tBusy = false; nextToast(); }, 400); }, 3800);
   }
   function announce(j) {
-    if (j.gained > 0) toast('<b class="mbz-xpd">+' + j.gained + " Brittcoins</b> " + coin());
-    (j.badges || []).forEach(function (id) {
-      if (id === "hello") return;
-      var txt = "<b>New badge!</b> " + (BADGE_NAMES[id] || "Open your badges to see it");
-      // No character page yet (content/auth.json "profile_changes" off): plain toast, no link
-      toast(window.MBZ_PROFILE === false ? "<span>" + txt + "</span>" : '<a href="/character/#badges">' + txt + "</a>");
-    });
+    var got = (j.badges || []).filter(function (id) { return id !== "hello"; });
+    if (!(j.gained > 0) && !got.length) return;
+    var parts = [];
+    if (j.gained > 0) parts.push('<b class="mbz-xpd">+' + j.gained + " Brittcoins</b> " + coin());
+    if (got.length === 1) parts.push("<b>New badge!</b> " + (BADGE_NAMES[got[0]] || "Open your badges to see it"));
+    else if (got.length) parts.push("<b>" + got.length + " new badges!</b> " + got.map(function (id) { return BADGE_NAMES[id]; }).filter(Boolean).slice(0, 3).join(", ") + (got.length > 3 ? " and more" : ""));
+    var txt = parts.join(" <span aria-hidden=\"true\">&middot;</span> ");
+    // No character page yet (content/auth.json "profile_changes" off): plain message, no link
+    toast(!got.length || window.MBZ_PROFILE === false ? "<span>" + txt + "</span>" : '<a href="/character/#badges">' + txt + "</a>");
   }
 
   // ---- top right: your character's face and your XP ---------------------------------

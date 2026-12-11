@@ -1428,3 +1428,36 @@ html[data-motion="reduce"] .game .f-goback,html[data-motion="reduce"] .game .f-b
 .game .tp-tick{width:16px;height:16px;fill:none;stroke:var(--g-hi-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .game [aria-pressed="true"]>.tp-box{background:var(--g-hi);border-color:var(--g-hi)}
 .game [aria-pressed="true"]>.tp-box .tp-tick{opacity:1}
+
+/* ---- UI clean-up (Zack, 2026-12-11) ------------------------------------------------------------------------------
+   One top bar look in every game: every pill and button in the first row is the same height and text size, lined up
+   with the Full screen and Exit buttons. */
+html.g-focus .game{--tbh:clamp(38px,2.6vw,48px)}
+html.g-focus .game .g-ctrlrow{align-items:center;min-height:var(--tbh)}
+html.g-focus .game :is(.g-ctrlrow>.pill,.g-ctrlrow>.g-row>.pill,.g-ctrlrow>.gbtn,.g-ctrlrow>.g-row>.gbtn,.g-ctrlrow .g-howto,.g-ctrlrow #tleft),
+html.g-focus .game>.g-ctrl .g-cbtn,html.g-focus .game>.g-you{min-height:var(--tbh);box-sizing:border-box;font-size:clamp(.9rem,1vw,1.05rem);
+  display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
+html.g-focus .game :is(.g-ctrlrow>.pill,.g-ctrlrow>.g-row>.pill,.g-ctrlrow>.gbtn,.g-ctrlrow>.g-row>.gbtn,.g-ctrlrow .g-howto,.g-ctrlrow #tleft),
+html.g-focus .game>.g-ctrl .g-cbtn{padding-left:16px;padding-right:16px;font-weight:600}
+html.g-focus .game .g-joinpill{min-height:var(--tbh);box-sizing:border-box;padding-top:0;padding-bottom:0}
+html.g-focus .game>.g-you{padding-left:4px;margin:0}
+html.g-focus .game>.g-you .g-youface svg{max-height:calc(var(--tbh) - 8px)}
+/* The time bar along the top */
+.game>.g-timebar{position:absolute;left:0;right:0;top:0;height:8px;background:rgba(127,127,127,.18);z-index:41;pointer-events:none}
+.game>.g-timebar[hidden]{display:none}
+.game>.g-timebar i{display:block;height:100%;width:100%;background:#3ccf7a;border-radius:0 6px 6px 0;transition:width .25s linear,background-color .6s ease}
+.game>.g-timebar.g-tb-amber i{background:#f5b335}
+.game>.g-timebar.g-tb-red i{background:#ef4b4b}
+.game>.g-timebar.g-tb-pulse{animation:g-tbp 1s ease-in-out infinite}
+@keyframes g-tbp{50%{opacity:.55}}
+html[data-motion="reduce"] .game>.g-timebar.g-tb-pulse{animation:none}
+html.g-focus .game:has(>.g-timebar:not([hidden])){padding-top:calc(clamp(10px,1.6vw,20px) + 8px)}
+html.g-focus .game:has(>.g-timebar:not([hidden]))>.g-ctrl,html.g-focus .game.g-youin:has(>.g-timebar:not([hidden]))>.g-you{top:calc(clamp(10px,1.6vw,20px) + 8px)}
+/* Blurred questions say so (and Read aloud is blurred too, and can't be used) */
+.game.g-qguard.g-qout .ans{filter:none;opacity:1;position:relative}
+.game.g-qguard.g-qout .ans>*{filter:blur(12px);opacity:.6}
+.game.g-qhide.g-qout .ans>*{filter:blur(18px);opacity:.15}
+.game.g-qguard.g-qout:not(.g-locked):not(.g-qhide) .ans::after{content:"Move your mouse here to see the question";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:var(--g-bg2);color:var(--g-fg);border:2px solid var(--g-hi);border-radius:999px;padding:10px 18px;font-weight:700;font-size:1rem;
+  white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2;pointer-events:none}
+.game.g-qguard.g-qout #say{filter:blur(6px);opacity:.5;pointer-events:none}
