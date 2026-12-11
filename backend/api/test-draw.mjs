@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
 const api = await import("./index.mjs");
 const { memoryGames } = await import("./games.mjs");
-const { checkGuess, mask, guessPoints, drawerPoints, READY_MS, REVEAL_MS } = await import("./draw.mjs");
+const { checkGuess, mask, guessPoints, drawerPoints, READY_MS, REVEAL_MS, INTRO_MS } = await import("./draw.mjs");
 
 // Guess checking: exact, other names, plurals, small slips, close
 const T = { w: "bubble sort", alt: ["bubblesort"] }, R = { w: "RAM", alt: ["random access memory"] };
@@ -81,7 +81,7 @@ st = await call(guessers[0], "/game/state", { code, since: 2 }); assert.deepEqua
 // Guessing
 assert.equal((await call(drawer, "/game/guess", { code, text: word })).status, 409, "drawer can't guess");
 r = await call(guessers[0], "/game/guess", { code, text: "printer" }); assert.equal(r.right, false);
-now += READY_MS + 30000;   // half way through the drawing time
+now += INTRO_MS + READY_MS + 30000;   // half way through the drawing time
 r = await call(guessers[0], "/game/guess", { code, text: word.toUpperCase() }); assert.equal(r.right, true); assert.equal(r.points, 95);
 r = await call(guessers[0], "/game/guess", { code, text: word }); assert.equal(r.already, true);
 st = await call(guessers[0], "/game/state", { code }); assert.equal(st.word, undefined, "the word stays hidden once you have got it, so nobody nearby can copy it"); assert.equal(st.me.points, 95);

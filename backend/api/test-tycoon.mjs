@@ -58,7 +58,7 @@ assert.equal(st.top, undefined);
 const h = await call("T", "/game/state", { code }); assert.equal(h.top.length, 2); assert.equal(h.answered, 12); assert.equal(h.right, 9);   // includes S1's no-answer
 assert.equal(h.q, undefined);
 // Time runs out
-now += 5 * 60000 + 6500;   // + the 4 s countdown
+now += 5 * 60000 + 18500;   // + the 16 s slides and countdown
 assert.equal((await call("S1", "/game/answer", { code, n: 0, choice: 0 })).error, "too_late");
 st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.rank, 1); assert.equal(st.review.length, 2);

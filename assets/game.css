@@ -1716,3 +1716,36 @@ html.g-focus .game :is(.t-q,.f-left,.c-q) .ans button{font-size:clamp(1.05rem,1.
 .game .g-howsteps li{padding:10px 12px;border-radius:14px;background:var(--g-bg);border:2px solid var(--g-line);font-size:1.05rem}
 .game .g-howsteps li .g-stepn{width:32px;height:32px;font-size:1rem}
 .game .g-howbox .g-howsteps li{font-size:1.15rem;padding:12px 14px}
+/* How to play slides at the start of every game (game.js intro): fade into each other, the game's own scene stopped at
+   each step, one sentence, dots, Skip. Pupils who skip see a calm "Starting in" until the 3, 2, 1. */
+.game>.g-intro{position:absolute;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(10,8,20,.55);animation:g-ifade .35s ease both;--gc-t:7.2s}
+.game>.g-intro.g-iout{animation:g-ifade .35s ease reverse both}
+@keyframes g-ifade{from{opacity:0}to{opacity:1}}
+.game .g-ibox{width:min(900px,100%);background:var(--g-bg2);color:var(--g-fg);border:3px solid var(--g-hi);border-radius:26px;padding:22px 26px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:grid;gap:14px}
+.game .g-ihead{margin:0;font-size:1.2rem;color:var(--g-muted)}
+.game .g-ihead b{color:var(--g-fg);font-size:1.5rem}
+.game .g-ibox>.g-islide{grid-area:auto;display:none;align-items:center;gap:26px}
+.game .g-ibox>.g-islide.on{display:flex;animation:g-ifade .5s ease both}
+.game .g-iart{flex:0 0 52%;padding:0;border:0;background:none;cursor:default;box-shadow:none!important;transform:none!important}
+.game .g-iart .g-tart{position:relative;display:block;height:auto;aspect-ratio:240/140;margin:0;padding:0;border-radius:18px;background:color-mix(in srgb,var(--g-hi) 12%,var(--g-bg));border:2px solid var(--g-line)}
+.game .g-iart .g-tart>svg{width:100%!important;height:100%!important;display:block}
+.game .g-itext{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.game .g-itext .g-stepno{width:44px;height:44px;font-size:1.4rem}
+.game .g-itext b{font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.15}
+.game .g-itext p{margin:0;font-size:clamp(1.1rem,1.6vw,1.4rem);line-height:1.4}
+.game .g-ibar{display:flex;align-items:center;gap:14px}
+.game .g-idots{display:flex;gap:8px;flex:1}
+.game .g-idots i{width:12px;height:12px;border-radius:50%;background:var(--g-line);transition:background .3s,transform .3s}
+.game .g-idots i.on{background:var(--g-hi);transform:scale(1.25)}
+.game .g-iwait{color:var(--g-muted);font-weight:700}
+/* Skipped: the slides go, a small "Starting in" card stays until the 3, 2, 1 */
+.game>.g-intro.g-iskipped{background:transparent;pointer-events:none}
+.game>.g-intro.g-iskipped .g-ibox{width:auto;padding:14px 22px;gap:0}
+.game>.g-intro.g-iskipped :is(.g-ihead,.g-islide,.g-idots,.g-iskip){display:none!important}
+.game>.g-intro.g-iskipped .g-iwait{font-size:1.3rem;color:var(--g-fg)}
+/* Each slide's scene stopped at its step (the scene's 7.2 s loop has 3 beats) */
+.game .g-iart.gb-1 .gc *,.game .g-iart.gb-1 .gc{animation-delay:calc(var(--gc-t) * -0.2)!important;animation-play-state:paused!important}
+.game .g-iart.gb-2 .gc *,.game .g-iart.gb-2 .gc{animation-delay:calc(var(--gc-t) * -0.53)!important;animation-play-state:paused!important}
+.game .g-iart.gb-3 .gc *,.game .g-iart.gb-3 .gc{animation-delay:calc(var(--gc-t) * -0.86)!important;animation-play-state:paused!important}
+.game .g-banner{--gc-t:7.2s}
+@media (max-width:760px){.game .g-ibox>.g-islide.on{flex-direction:column}.game .g-iart{flex-basis:auto;width:100%}}

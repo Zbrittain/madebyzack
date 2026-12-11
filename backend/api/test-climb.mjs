@@ -78,7 +78,7 @@ assert.equal(h.top[0].best, 900); assert.equal(h.top[1].best, 150); assert.equal
 const s1 = await call("S1", "/game/state", { code });
 assert.equal(s1.q.c, undefined); assert.equal(s1.others[0].y, 0);
 
-now += 5 * 60000 + 8000;   // + the 4 s countdown
+now += 5 * 60000 + 20000;   // + the 16 s slides and countdown
 assert.equal((await call("S1", "/game/answer", { code, n: 0, choice: 0 })).error, "too_late");
 st = await call("S0", "/game/state", { code });
 assert.equal(st.phase, "done"); assert.equal(st.rank, 2); assert.equal(st.review.length, 1);

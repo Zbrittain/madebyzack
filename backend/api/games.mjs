@@ -43,7 +43,7 @@ import { buildPodium, podiumFor, rowsFromTop } from "./podium.mjs";
 import { CREW } from "./crew.mjs";
 import * as R from "./rewards.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
-const GO_MS = 4000;
+const GO_MS = 16000;   // 12 s of How to play slides, then 3, 2, 1 (game.js intro)
 
 export const GAME_HOURS = 12;
 // Pupils never need to sign in to play (Zack, 2026-12-01): without signing in they're a guest,

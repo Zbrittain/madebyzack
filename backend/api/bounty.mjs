@@ -19,7 +19,7 @@
 //   /game/next {code} host: start, or end early     /game/kick, /game/end host
 import { selfQi, choiceOf } from "./games.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
-const GO_MS = 4000;
+const GO_MS = 16000;   // 12 s of How to play slides, then 3, 2, 1 (game.js intro)
 
 export const POWERS = [
   { name: "Double zap", cost: 30, what: "Your next 3 right answers earn double" },
