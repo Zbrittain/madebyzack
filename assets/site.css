@@ -3584,25 +3584,31 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 
 /* Full lessons 2026-12-11 (Zack): lesson plan strip (50/60 min), stage timer, Fast Four go-through + Change topic,
    activities (gaps, match, order, table, spot, exam), goal ticks. Built by full_lessons.py, run by fullesson.js. */
+.is-teacher .fl-tl.t-show{display:block!important}
 .fl-tl{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0 14px;background:var(--surface)}
 .fl-tlh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .fl-tlh b{display:flex;align-items:center;gap:6px}
 .fl-len{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
 .fl-len button{font:inherit;border:0;background:none;color:var(--fg);padding:4px 14px;cursor:pointer}
 .fl-len button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.fl-tls{list-style:none;display:flex;gap:3px;padding:0;margin:10px 0 6px}
-.fl-tls li{min-width:0}
-.fl-tls button{width:100%;font:inherit;border:0;border-radius:8px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--kc-soft);color:var(--fg);border-bottom:4px solid var(--kc)}
-.fl-tls b{font-size:1rem}
-.fl-tls span{font-size:.68rem;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fl-tls li.on button{outline:3px solid var(--fg);outline-offset:1px}
-.fl-tls li.done button{opacity:.55}
+.fl-tlg{list-style:none;display:flex;gap:8px;padding:0;margin:10px 0 8px}
+.fl-tlg li{min-width:0;flex-basis:0;display:flex;flex-direction:column;gap:4px}
+.fl-tlg li p{margin:0;display:flex;justify-content:space-between;gap:4px;font-size:.85rem;white-space:nowrap;overflow:hidden}
+.fl-tlg li p span{color:var(--muted)}
+.fl-tls{display:flex;gap:2px;border-radius:10px;overflow:hidden}
+.fl-tls button{min-width:0;font:inherit;border:0;padding:6px 4px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--kc);color:#fff;font-size:.72rem;font-weight:600;transition:filter .15s,transform .15s}
+.fl-tls button .ico{width:14px;height:14px;flex:none}
+.fl-tls button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-tls button:hover{filter:brightness(1.12)}
+.fl-tls button.on{box-shadow:inset 0 0 0 3px var(--fg)}
+.fl-tls button.done{opacity:.5}
 .fl-k-teach{--kc:var(--accent);--kc-soft:var(--accent-soft)}
 .fl-k-do{--kc:var(--good);--kc-soft:var(--good-soft,#dcf2e8)}
 .fl-k-check{--kc:var(--gold);--kc-soft:var(--gold-soft)}
 .fl-key{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.85rem;margin:0}
 .fl-key span[class]{display:inline-flex;align-items:center;gap:5px}
-.fl-key span[class]::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--kc)}
+.fl-key span[class]{background:var(--kc);color:#fff;border-radius:999px;padding:2px 10px;font-weight:600}
+.fl-key span[class] .ico{width:14px;height:14px}
 .fl-timer{font-size:1rem;line-height:1.3;position:fixed;right:16px;bottom:16px;z-index:1001;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(420px,calc(100vw - 32px));background:var(--surface);color:var(--fg);border:2px solid var(--gold-line);border-radius:16px;padding:8px 12px 12px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 .fl-timer[hidden]{display:none}
 .fl-tn2{flex:1 1 100%;font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3675,4 +3681,44 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .fl-goals .fl-goal::before{content:"";flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--lv);background:var(--surface)}
 .fl-goals .fl-goal[aria-pressed="true"]::before{background:var(--lv);-webkit-mask:none;box-shadow:inset 0 0 0 5px var(--surface)}
 .ls-pres .ls-stage>.fl-act{width:100%;max-width:none}
-@media (max-width:640px){.fl-match{grid-template-columns:1fr}.fl-tls span{display:none}}
+@media (max-width:640px){.fl-match{grid-template-columns:1fr}.fl-tls button span{display:none}.fl-tlg{flex-wrap:wrap}}
+
+/* Full lessons stage 1 (2026-12-11, Zack's mockup comments): level for the class, "In this lesson" menu, slide numbers,
+   drag and drop */
+.fl-tier{display:grid;grid-template-columns:auto repeat(3,1fr);gap:10px;align-items:stretch;margin:10px 0}
+.fl-tierh{margin:0;align-self:center;font-weight:700}
+.fl-tier-b{font:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;transition:transform .15s}
+.fl-tier-b .ico{grid-row:span 2;width:28px;height:28px;color:var(--lv)}
+.fl-tier-b b{color:var(--lv);font-size:1.1rem}
+.fl-tier-b span{font-size:.82rem;color:var(--muted);line-height:1.3}
+.fl-tier-b[aria-pressed="true"]{border-color:var(--lv);background:var(--lvs);box-shadow:0 0 0 2px var(--lv)}
+.fl-tier-b:hover{transform:translateY(-2px)}
+@media (max-width:760px){.fl-tier{grid-template-columns:1fr}}
+.fl-wrap{display:block}
+.fl-menu{display:none}
+@media (min-width:1280px){
+  main.tcwide:has(.fl-wrap){max-width:1440px}
+  .fl-wrap{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+  .fl-menu{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:hidden;border:2px solid var(--line);border-radius:16px;background:var(--surface);padding:10px}
+}
+.fl-mh{margin:0 0 6px;font-weight:700;color:var(--muted);font-size:.85rem}
+.fl-mg{margin:0 0 4px}
+.fl-mg button{font:inherit;width:100%;border:0;background:none;color:var(--fg);cursor:pointer;display:flex;align-items:center;gap:6px;text-align:left;border-radius:8px}
+.fl-mgh{padding:5px 6px;font-size:.88rem;justify-content:space-between}
+.fl-mgh b{display:flex;gap:4px;align-items:center;min-width:0}
+.fl-mgh span{color:var(--muted);font-size:.8rem}
+.fl-mg.on .fl-mgh{background:var(--accent-soft);color:var(--accent)}
+.fl-mg.done .fl-mgh b{color:var(--good)}
+.fl-mg .ico{width:15px;height:15px;flex:none}
+.fl-ms2{padding:2px 6px 2px 16px;font-size:.8rem}
+.fl-ms2 .ico{color:var(--kc)}
+.fl-ms2 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-ms2 i{font-style:normal;color:var(--muted);font-size:.75rem}
+.fl-ms2.on{background:var(--kc-soft);font-weight:600}
+.fl .ls-s{position:relative}
+.fl .ls-s[data-no]::after{content:attr(data-no);position:absolute;top:10px;right:12px;min-width:30px;height:30px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.fl-word,.fl-ml,.fl-mr,.fl-order li{touch-action:none}
+.fl-word{cursor:grab}
+.fl-ghost{position:fixed;z-index:2000;pointer-events:none;margin:0;opacity:.92;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.25);list-style:none;background:var(--surface)}
+.fl-dragging{opacity:.4}
+.fl-over{outline:3px dashed var(--accent);outline-offset:2px}
