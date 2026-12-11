@@ -334,6 +334,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-11: Zack picked "menus named after jobs" (mockups in project files screenshots/site-structure/). Stage 1 live: pupils see Learn, Practise, Play, Code; signed-in teachers see their own gold menu instead (My day for admins, Lessons, Games, Library) from TNAV in build.py (.p-nav/.t-nav/.o-nav). Library = /study/ plus teacher-only links to Practise, Code, pupil games. Planned next: tab row on each section page, one Lessons list, all exam questions in Practise, Me page (badges + Brittcoins, no XP wording), Classes (set work, results; PLUS tag for paid). Admin stays on /settings/.
 
 ## Standing work orders
+- 2026-12-11 (Zack picked mockups A + C): /teach/ is now "Lessons": tabs My lessons (Build a lesson box: Start blank /teach/build/#new, From a topic #new&top=1.3, Copy a ready-made; then lesson cards with Present/Edit/Delete) and Ready-made (#ready=1.3: topic list, full lessons, lessons to present with Make a copy, topic test /revise/#topic=1.3, Host a game); Papers and tests + Fast Four are link tabs. Old big doors gone. The SOW / per-class pages belong to the timetable thread; link them as a tab here when ready.
 
 - Keep reviewing pages: content accuracy, exam questions (hints, fuller mark schemes with accept/reject notes), typos. Small PRs per topic.
 - Question fields: `hint`, `accept`, `reject`, `guide`. Review DONE for every topic (PRs #22-#56); every page has at least one interactive. Left: 1-mark recall questions, more 6-mark programming questions.
