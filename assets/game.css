@@ -1502,3 +1502,71 @@ html.g-focus .game :is(#cfb,#tfb)+p.gm.g-small,html.g-focus .game .c-help{displa
 .game>.g-howcard .g-howsteps{gap:16px;margin-top:14px}
 .game>.g-howcard .g-howsteps li{font-size:clamp(1.2rem,1.9vw,1.7rem)}
 .game>.g-howcard .g-howsc{font-size:clamp(1rem,1.5vw,1.3rem)}
+/* ---- Teacher's board: one control bar along the bottom (powers as tiles, End game on the right) ---- */
+.game>.g-cbar{display:flex;align-items:center;gap:14px;margin-top:auto;padding:10px 14px;border-radius:18px;background:var(--g-bg2);border:1px solid var(--g-line);flex:none}
+html.g-focus .game.g-hasbar>.g-cbar{margin-top:auto}
+.game>.g-cbar .g-cbar-l{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g-muted);display:inline-flex;align-items:center;gap:6px;flex:none}
+.game>.g-cbar .g-cbar-tiles{display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+.game>.g-cbar .g-cbar-end{display:flex;gap:10px;flex:none}
+.game .gbtn.g-ptile{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 8px;border-radius:14px;font-size:1rem;font-weight:700;white-space:nowrap}
+.game .g-ptile .g-pico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.22);flex:none;overflow:hidden}
+.game .g-ptile.g-ghost .g-pico{background:var(--g-bg)}
+.game .g-ptile .g-pico svg{width:26px;height:26px}
+.game .g-cbar-end .g-ptile{border:2px solid var(--g-bad);color:var(--g-fg);background:transparent}
+.game .g-cbar-end .g-ptile .g-pico{background:color-mix(in srgb,var(--g-bad) 22%,transparent);color:var(--g-bad)}
+.game .g-ptile[disabled]{opacity:.5}
+/* the little moving icons (calm: still) */
+.game .g-pi-wind svg{animation:g-pwind 1.6s ease-in-out infinite}
+.game .g-pi-left svg{transform:scaleX(-1);animation-name:g-pwindl}
+@keyframes g-pwind{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes g-pwindl{0%,100%{transform:scaleX(-1) translateX(-3px)}50%{transform:scaleX(-1) translateX(3px)}}
+.game .g-pi-quake svg{animation:g-pquake .5s steps(2) infinite}
+@keyframes g-pquake{0%{transform:translate(-1.5px,1px) rotate(-3deg)}100%{transform:translate(1.5px,-1px) rotate(3deg)}}
+.game .g-pi-shark svg path:last-child{animation:g-pshark 2.2s ease-in-out infinite}
+@keyframes g-pshark{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.game .g-pi-frenzy svg{animation:g-pfren 1.4s ease-in-out infinite}
+@keyframes g-pfren{0%,100%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}}
+.game .g-pi-lucky svg{animation:g-pluck 1.8s ease-in-out infinite}
+@keyframes g-pluck{0%,100%{transform:scale(.85);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+.game .g-pi-snow svg{animation:g-psnow 6s linear infinite}
+@keyframes g-psnow{to{transform:rotate(360deg)}}
+.game .g-pi-thaw svg{animation:g-pthaw 1.8s ease-in infinite}
+@keyframes g-pthaw{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(4px);opacity:0}}
+html[data-motion="reduce"] .game .g-pico svg,html[data-motion="reduce"] .game .g-pico svg path{animation:none}
+/* The time in the top bar */
+.game .g-toptime::before{content:"";width:1em;height:1em;margin-right:6px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+.game .g-toptime{font-weight:700}
+/* Board layout: the game picture big on the left, the numbers and players on the right */
+html.g-focus .game.g-hasbar>.hostq{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);flex:1;min-height:0;align-items:stretch}
+html.g-focus .game.g-hasbar>.hostq>:first-child{order:2}
+html.g-focus .game.g-hasbar>.hostq>:last-child{order:1;display:grid;place-items:center;min-width:0}
+/* ---- Pupils: the game on the left, the question always on the right (Zack, 2026-12-11) ---- */
+html.g-focus .game .t-grid{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);flex:1;min-height:0;align-items:stretch}
+html.g-focus .game .t-grid>.t-q{order:2}
+html.g-focus .game .t-grid>.t-shop{order:1}
+html.g-focus .game .f-grid{grid-template-columns:minmax(0,7fr) minmax(320px,5fr)}
+html.g-focus .game .f-grid>.f-left{order:2}
+html.g-focus .game .f-grid>.f-right{order:1}
+/* The question side is one card, like Cloud Climb's */
+html.g-focus .game .t-grid>.t-q,html.g-focus .game .f-grid>.f-left{background:var(--g-bg2);border:1px solid var(--g-line);border-radius:18px;padding:16px;align-self:start}
+/* Pupils: the shop and the question fill the screen (no empty space underneath) */
+html.g-focus .game .t-grid>.t-q{align-self:stretch;display:flex;flex-direction:column}
+html.g-focus .game .t-grid>.t-q .ans{flex:1;grid-auto-rows:1fr;max-height:520px}
+html.g-focus .game .t-grid>.t-q .ans button{font-size:clamp(1.05rem,1.5vw,1.45rem)}
+html.g-focus .game .t-grid>.t-q .g-qt{font-size:clamp(1.3rem,2vw,2.1rem)}
+html.g-focus .game .t-grid>.t-shop{gap:14px}
+html.g-focus .game .t-shop>:is(.b-pow,.t-item){flex:1;max-height:200px;min-height:0;font-size:clamp(1rem,1.4vw,1.3rem);padding:14px 18px;border-radius:18px;align-items:center}
+html.g-focus .game .t-shop>:is(.b-pow,.t-item) .t-ico{width:clamp(48px,4vw,72px);height:clamp(48px,4vw,72px);border-radius:16px}
+html.g-focus .game .t-shop>:is(.b-pow,.t-item) .t-ico svg{width:60%;height:60%}
+html.g-focus .game .t-shop>:is(.b-pow,.t-item) .gm.g-small{font-size:.85em}
+html.g-focus .game.g-hasbar>.hostq>:last-child>svg,html.g-focus .game.g-hasbar>.hostq>:last-child>.bug,html.g-focus .game.g-hasbar>.hostq>:last-child>div>svg{width:min(90%,560px);height:auto}
+html.g-focus .game.g-hasbar>.hostq>:last-child svg{max-height:62vh}
+/* Fort Fight: the field fills the board; pupils' shop sits under their field, the question card on the right */
+html.g-focus .game.g-hasbar>.f-board{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(260px,340px);margin-bottom:12px}
+html.g-focus .game.g-hasbar>.f-board>.f-hfield{height:auto;min-height:100%}
+html.g-focus .game .f-grid{flex:1;min-height:0;align-items:stretch}
+html.g-focus .game .f-grid>.f-right{display:flex;flex-direction:column;gap:12px}
+html.g-focus .game .f-grid>.f-right>.f-field{flex:1;min-height:220px}
+html.g-focus .game #fshop+p.gm.g-small{display:none}
+html.g-focus .game .f-left>p.gm.g-small{display:none}
+html.g-focus .game .f-right div.f-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

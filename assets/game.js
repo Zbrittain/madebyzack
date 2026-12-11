@@ -447,8 +447,68 @@
   window.addEventListener("resize", function () { fitCrew(); });
   // Make room on the play screens (2026-12-09): the long "how to play" line under the play field becomes a
   // "How to play" pop-up button by the clock, and the teacher's "Show the class board" button moves into the top bar.
+  // ---- The teacher's board, the same in every game (Zack, 2026-12-11) ----------------------------------------
+  // The time goes in the top bar (no huge floating number), the "Answer questions to..." line goes (How to play
+  // has it), and every teacher button (powers, Back to my game, End game) moves into one control bar along the
+  // bottom of the screen, as tiles with a little moving icon. Explanations go behind one "i".
+  var PT = {   // power tiles: button selector, icon class, svg
+    "#c-wl": ["wind g-pi-left", '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>'],
+    "#c-wr": ["wind", '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>'],
+    "#pr-quake": ["quake", '<path d="M2 14l4-6 3 9 4-12 3 11 3-6 3 4"/>'],
+    '[data-sea="shark"]': ["shark", '<path d="M3 17c3-1 6-1 9 0s6 1 9 0"/><path d="M8 15c1-5 4-9 8-10-1 3-1 7 0 10"/>'],
+    '[data-sea="frenzy"]': ["frenzy", '<path d="M3 9c2-3 5-3 7 0-2 3-5 3-7 0zM10 9l2-2v4zM12 17c2-3 5-3 7 0-2 3-5 3-7 0zM19 17l2-2v4z"/>'],
+    '[data-sea="lucky"]': ["lucky", '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'],
+    "#wboost": ["snow", '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'],
+    "#wshrink": ["thaw", '<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>'],
+    "#wstop": ["stop", '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M9 12h6"/>'],
+    "#c-me, #f-me": ["back", '<path d="M7 5l12 7-12 7z"/>'],
+    "#end, #pp-end": ["end", '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>']
+  };
+  function tidyBoard() {
+    var s = poll.last, bar = root.querySelector(":scope > .g-cbar");
+    var live = ROLE === "host" && s && s.phase && s.phase !== "lobby" && s.phase !== "done" && !root.querySelector(":scope > .g-ctrlrow ~ * .ans");
+    if (!live) { if (bar) bar.remove(); return; }
+    var top = root.querySelector(":scope > .g-ctrlrow .g-row") || root.querySelector(":scope > .g-ctrlrow");
+    // The time, into the top bar
+    var t = root.querySelector("#tleft.joincode, #fleft.joincode");
+    if (t && top) { t.className = "pill tabnum g-toptime"; top.insertBefore(t, top.firstChild); }
+    // The heading line (and its row, if that's all that's left in it)
+    root.querySelectorAll(":scope > .spread:not(.g-ctrlrow) > p.g-big, .hostq > div:first-child > p.g-big:first-child, .f-hhost > .spread > p.g-big, .pr-head > p.g-big").forEach(function (h) {
+      var row = h.parentNode; h.remove();
+      if (row.classList.contains("spread") && !row.children.length) row.remove();
+    });
+    // The control bar
+    var found = [];
+    Object.keys(PT).forEach(function (sel) { [].forEach.call(root.querySelectorAll(sel), function (b) { if (!b.closest(".g-cbar")) found.push([b, PT[sel]]); }); });
+    if (!found.length && !bar) return;
+    if (!bar) { bar = document.createElement("div"); bar.className = "g-cbar"; bar.innerHTML = '<span class="g-cbar-l">Teacher controls</span><div class="g-cbar-tiles"></div><div class="g-cbar-end"></div>'; }
+    root.appendChild(bar);   // always the last thing on the screen
+    var tiles = bar.querySelector(".g-cbar-tiles"), endBox = bar.querySelector(".g-cbar-end"), tips = [];
+    found.forEach(function (f) {
+      var b = f[0], k = f[1], old = b.parentNode;
+      // The explanation under a powers card becomes the bar's "i"
+      var card = b.closest(".gcard");
+      if (card) card.querySelectorAll("p.gm.g-small").forEach(function (p) { tips.push(p.textContent); p.remove(); });
+      if (!b.querySelector(".g-pico")) b.insertAdjacentHTML("afterbegin", '<span class="g-pico g-pi-' + k[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + k[1] + "</svg></span>");
+      [].forEach.call(b.querySelectorAll(":scope > svg.ico"), function (i) { i.remove(); });
+      b.classList.add("g-ptile"); b.classList.remove("g-small"); b.style.marginLeft = "";
+      (/^end/.test(k[0]) ? endBox : tiles).appendChild(b);
+      // Tidy up the card or row the button came from, if it's empty now
+      for (var e = old; e && e !== root && !e.classList.contains("hostq"); ) {
+        var up = e.parentNode;
+        if (!e.querySelector("button, canvas, svg, .pill, li") && !(e.textContent || "").trim().replace(/^(Teacher powers|Sea powers)$/, "")) e.remove(); else break;
+        e = up;
+      }
+    });
+    [].forEach.call(root.querySelectorAll("#c-wind, #hwx, #pr-quakeinfo"), function (st) { if (!st.closest(".g-cbar")) tiles.appendChild(st); });
+    [].forEach.call(root.querySelectorAll(".gcard > .g-lbl"), function (l) { if (/^(Teacher powers|Sea powers)$/.test(l.textContent.trim()) && !l.parentNode.querySelector("button, .pill:not([hidden]), canvas")) l.parentNode.remove(); });
+    var lbl = bar.querySelector(".g-cbar-l");
+    if (tips.length && !lbl.querySelector(".g-info")) lbl.insertAdjacentHTML("beforeend", ' <button type="button" class="g-info" aria-label="What the buttons do" data-tip="' + esc(tips.join(" ")) + '">i</button>');
+    root.classList.add("g-hasbar");
+  }
   function tidyPlay() {
     placeCtrl();
+    tidyBoard();
     // The pupil's "You are ..." pill sits at the left of the energy row instead of on its own row
     var you = root.querySelector(":scope > .g-you"), hud = root.querySelector(":scope > .g-you + .spread");
     root.classList.toggle("g-youin", !!(you && hud));
@@ -456,6 +516,9 @@
     // The You pill grows when the streak flame appears, so keep the room beside it up to date
     if (you && !you._ro && window.ResizeObserver) { you._ro = new ResizeObserver(function () { if (you.offsetWidth) root.style.setProperty("--youw", (you.offsetWidth + 14) + "px"); }); you._ro.observe(you); }
     fitCrew();
+    // Fort Fight: the shop goes under the pupil's field (the question card is on its own on the right)
+    var fshop = root.querySelector(".f-left > #fshop"), fright = root.querySelector(".f-grid > .f-right");
+    if (fshop && fright && document.documentElement.classList.contains("g-focus")) fright.appendChild(fshop);
     var watch = root.querySelector("#c-watch, #f-watch"), top = root.querySelector(".spread .g-row");
     if (watch && top && watch.parentNode !== top && watch.parentNode.classList.contains("g-row") && watch.parentNode.children.length === 1) {
       var row = watch.parentNode; top.insertBefore(watch, top.firstChild); row.remove();
@@ -472,7 +535,7 @@
     if (fitBusy) return; fitBusy = true;
     requestAnimationFrame(function () {
       fitBusy = false;
-      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big") && !k.classList.contains("g-keep") && !k.classList.contains("g-ctrlrow") && !k.classList.contains("g-you"); });   // the top bar keeps one size (2026-12-11)
+      var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big") && !k.classList.contains("g-keep") && !k.classList.contains("g-ctrlrow") && !k.classList.contains("g-you") && !k.classList.contains("g-cbar"); });   // the top bar keeps one size (2026-12-11)
       var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
       if (fitFresh || off) { fitFresh = false; [].forEach.call(root.querySelectorAll(":scope > .g-ctrlrow, :scope > .g-you"), function (k) { k.style.zoom = ""; }); if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; ctrlRoom(1); }
