@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Test the API code
-        run: node backend/api/test.mjs && node backend/api/test-names.mjs && node backend/api/test-games.mjs && node backend/api/test-draw.mjs && node backend/api/test-tycoon.mjs && node backend/api/test-bounty.mjs && node backend/api/test-fort.mjs && node backend/api/test-climb.mjs && node backend/api/test-paint.mjs && node backend/api/test-fish.mjs && node backend/api/test-geo.mjs && node backend/api/test-rewards.mjs && node backend/api/test-reports.mjs && node backend/api/test-podium.mjs && node backend/api/test-classes.mjs
+        run: node backend/api/test.mjs && node backend/api/test-names.mjs && node backend/api/test-games.mjs && node backend/api/test-draw.mjs && node backend/api/test-tycoon.mjs && node backend/api/test-bounty.mjs && node backend/api/test-fort.mjs && node backend/api/test-climb.mjs && node backend/api/test-paint.mjs && node backend/api/test-fish.mjs && node backend/api/test-geo.mjs && node backend/api/test-rewards.mjs && node backend/api/test-reports.mjs && node backend/api/test-podium.mjs && node backend/api/test-classes.mjs && node backend/api/test-lesson.mjs
 
       - name: Sign in to AWS
         uses: aws-actions/configure-aws-credentials@v4

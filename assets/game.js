@@ -1161,6 +1161,8 @@
       theme(s);
       guardSet(s);
       reportState = s;   // for the Report pop-up
+      // Live lessons (lesson.mjs): the lobby is here; once the teacher starts, the lesson page takes over
+      if (s.mode === "lesson" && s.phase !== "lobby" && s.joined && s.settings && /^\/teach\/lessons\//.test(s.settings.url)) { location.href = s.settings.url + "?live=" + s.code; return; }
       ME = s.me && !s.practice ? s.me.nick : null;
       var was = pupilPhase; pupilPhase = s.phase;
       if (window.MBZFX && !s.practice) {
