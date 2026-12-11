@@ -394,13 +394,16 @@
       for (k = 0, d = day; k < 400 && d < a; k++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) n -= gSlots(g, d).length;
       n += before();
     }
-    var i = Math.max(0, Math.min(list.length - 1, pl.i + n));
-    return { i: i, x: list[i], last: pl.i + n >= list.length };
+    // walk the list: a double lesson (d: 2) takes two periods
+    var i = Math.max(0, Math.min(list.length - 1, pl.i)), w = function (j) { return list[j] && list[j].d === 2 ? 2 : 1; }, part = 0, over = false;
+    if (n >= 0) { var left = n; while (left > 0) { if (left >= w(i) - part) { left -= w(i) - part; part = 0; if (i + 1 >= list.length) { over = true; break; } i++; } else { part += left; left = 0; } } }
+    else { var back = -n; while (back > 0 && i > 0) { i--; back -= w(i); } }
+    return { i: i, x: list[i], last: over, part: w(i) === 2 ? part + 1 : 0 };
   }
   function lessonText(g, dt, p) {
     var L = lessonFor(g, dt, p);
     if (!L || L.unset) return "";
-    return "L" + L.x.l + " " + L.x.n + (L.last ? " (end of unit)" : "");
+    return "L" + L.x.l + " " + L.x.n + (L.part ? " (part " + L.part + " of 2)" : "") + (L.last ? " (end of the scheme)" : "");
   }
   // ---- Resources (2026-12-10, Zack: every teacher can pick a lesson or materials for a class on a day and period,
   // from the timetable or the scheme of work). tt.res {w, k, t, u}: w = "c|class|date|period" or "s|year|unit|lesson".
@@ -599,15 +602,18 @@
     h += '<div class="md-sgrid md-sowgrid"><div class="md-sowmain y' + Math.min(sowY, 11) + '">';
     if (!units.length) h += '<p class="md-none">No Year ' + sowY + " lessons yet. Start from a ready-made scheme, or add your own units below.</p>" + readyBox(true);
     units.forEach(function (u, ui) {
-      h += '<div class="md-unit"><h2><span>Unit ' + esc(u.u) + "</span>" + esc(u.un) + "</h2>";
+      h += '<div class="md-unit"><h2><span>Unit ' + esc(u.u) + "</span>" + esc(u.un) + '<span class="md-umv">' + (ui > 0 ? '<button type="button" class="md-arr" data-umv="' + ui + '|-1" title="Move this unit earlier"><span>Move up</span></button>' : "") +
+        (ui < units.length - 1 ? '<button type="button" class="md-arr" data-umv="' + ui + '|1" title="Move this unit later"><span>Move down</span></button>' : "") + "</span></h2>";
       u.ls.forEach(function (o) {
         if (sowEd === o.gi) {
           h += '<div class="md-srow ed"><b class="md-sn">L' + esc(o.x.l) + '</b><input id="mf-sn" maxlength="100" value="' + esc(o.x.n) + '" aria-label="Lesson name">' +
-            '<button type="button" class="tc-btn" data-act="sowsave">' + (I.checkcircle || "") + '<span>Save</span></button><button type="button" class="md-del" data-act="sowdel">Delete</button><button type="button" class="md-cancel" data-act="sowedx">Cancel</button></div>';
+            '<button type="button" class="tc-btn" data-act="sowsave">' + (I.checkcircle || "") + '<span>Save</span></button><button type="button" class="md-del" data-act="sowdel">Delete</button><button type="button" class="md-cancel" data-act="sowedx">Cancel</button>' +
+            '<div class="md-sedx"><button type="button" class="md-arr" data-sowmv="-1" title="Move up"><span>Move up</span></button><button type="button" class="md-arr" data-sowmv="1" title="Move down"><span>Move down</span></button>' +
+            '<button type="button" class="md-okb sm" data-act="sowdbl" aria-pressed="' + (o.x.d === 2) + '">' + (I.clock || "") + "<span>Double lesson</span></button></div></div>";
           return;
         }
         var rs = resAt(sKey(o.x)), cl = up[o.i] || [];
-        h += '<div class="md-srow' + (sowPick === o.gi ? " pk" : "") + '"><b class="md-sn">L' + esc(o.x.l) + '</b><div class="md-sbody"><span class="md-sname">' + esc(o.x.n) + "</span>" +
+        h += '<div class="md-srow' + (sowPick === o.gi ? " pk" : "") + '"><b class="md-sn">L' + esc(o.x.l) + '</b><div class="md-sbody"><span class="md-sname">' + esc(o.x.n) + (o.x.d === 2 ? ' <small class="md-dbl">Double</small>' : "") + "</span>" +
           (rs.length ? '<div class="md-rsl">' + rs.map(chip).join("") + "</div>" : "") +
           (cl.length ? '<div class="md-scl">' + cl.map(function (c) { var dt = fromIso(c.dt); return '<button type="button" class="md-scls ' + kind({ g: c.g }) + '"' + slotAttr(c.g, c.dt, c.p) + ">" + esc(c.g) + " <small>" + esc(DAYS[(dt.getDay() + 6) % 7].slice(0, 3) + " " + dt.getDate() + " " + MONTHS[dt.getMonth()].slice(0, 3)) + "</small></button>"; }).join("") + "</div>" : "") +
           '</div><div class="md-sacts"><button type="button" class="md-add" data-sowpick="' + o.gi + '">' + (I.plus || "") + '<span>Pick</span></button><button type="button" class="md-arr" data-sowed="' + o.gi + '" title="Rename or delete">' + (I.pen || "") + '<span class="sr">Rename or delete</span></button></div></div>';
@@ -615,7 +621,7 @@
       h += '<div class="md-sadd"><input id="mf-nl' + ui + '" maxlength="100" placeholder="New lesson name" aria-label="New lesson in unit ' + esc(u.u) + '"><button type="button" class="md-add" data-sowaddl="' + ui + '">' + (I.plus || "") + "<span>Add lesson</span></button></div></div>";
     });
     h += '<div class="md-sadd md-saddu"><input id="mf-nu" maxlength="80" placeholder="New unit name, e.g. Networks" aria-label="New unit name"><button type="button" class="md-add" data-act="sowaddu">' + (I.plus || "") + "<span>Add unit</span></button></div>";
-    if (units.length) h += readyBox(false);
+    if (units.length) h += readyBox(false) + '<div class="md-copyy"><b>Copy Year ' + sowY + "'s scheme to</b><div>" + [7, 8, 9, 10, 11, 12, 13].filter(function (y) { return y !== sowY; }).map(function (y) { return '<button type="button" class="md-cancel" data-sowcopy="' + y + '">Year ' + y + "</button>"; }).join("") + "</div></div>";
     h += '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
     var pk = sow[sowPick];
     if (pk && pk.y === sowY) {
@@ -702,6 +708,39 @@
     }
     if (b.dataset.rdel) { var ri = +b.dataset.rdel; saveTT({ res: (res || []).filter(function (x, j) { return j !== ri; }) }, "Removed."); return true; }
     if (b.dataset.sowready) { addReady(b.dataset.sowready); return true; }
+    if (b.dataset.sowcopy) {   // copy this year's units to another year (units with the same name there are skipped)
+      var ty = +b.dataset.sowcopy, have = {}, add = [], nres = [];
+      (sow || []).forEach(function (x) { if (x.y === ty) have[x.un] = 1; });
+      (sow || []).forEach(function (x) { if (x.y === sowY && !have[x.un]) { var c = Object.assign({}, x, { y: ty }); add.push(c); resAt(sKey(x)).forEach(function (r) { nres.push(Object.assign({}, r, { w: sKey(c) })); }); } });
+      if (!add.length) { say("Year " + ty + " already has these units."); return true; }
+      saveTT({ sow: sow.concat(add), res: (res || []).concat(nres) }, "Copied " + add.length + " lessons to Year " + ty + ".", function () { sowY = ty; });
+      return true;
+    }
+    if (b.dataset.umv) {   // move a whole unit earlier or later in this year
+      var um = b.dataset.umv.split("|"), uix = +um[0], dir = +um[1], codes = [];
+      (sow || []).forEach(function (x) { if (x.y === sowY && codes.indexOf(x.u) < 0) codes.push(x.u); });
+      var j2 = uix + dir; if (j2 < 0 || j2 >= codes.length) return true;
+      var tmp = codes[uix]; codes[uix] = codes[j2]; codes[j2] = tmp;
+      var mine = (sow || []).filter(function (x) { return x.y === sowY; }), others = (sow || []).filter(function (x) { return x.y !== sowY; });
+      var sorted = []; codes.forEach(function (c) { mine.forEach(function (x) { if (x.u === c) sorted.push(x); }); });
+      saveTT({ sow: others.concat(sorted) }, "Moved.");
+      return true;
+    }
+    if (b.dataset.sowmv && sowEd >= 0) {   // move a lesson earlier or later inside its unit, then renumber the unit
+      var cur = sow[sowEd], d2 = +b.dataset.sowmv, k2 = -1;
+      for (var q = sowEd + d2; q >= 0 && q < sow.length; q += d2) if (sow[q].y === cur.y) { if (sow[q].u === cur.u) k2 = q; break; }
+      if (k2 < 0) { say(d2 < 0 ? "It's already first in this unit." : "It's already last in this unit."); return true; }
+      var s5 = sow.slice(); s5[sowEd] = s5[k2]; s5[k2] = cur;
+      var map = {}, num = 0;
+      s5 = s5.map(function (x) { if (x.y !== cur.y || x.u !== cur.u) return x; var nx2 = Object.assign({}, x, { l: String(++num) }); map[sKey(x)] = sKey(nx2); return nx2; });
+      saveTT({ sow: s5, res: (res || []).map(function (r) { return map[r.w] ? Object.assign({}, r, { w: map[r.w] }) : r; }) }, "Moved.", function () { sowEd = k2; });
+      return true;
+    }
+    if (a === "sowdbl" && sowEd >= 0) {
+      var s6 = sow.slice(), was = s6[sowEd].d === 2; s6[sowEd] = Object.assign({}, s6[sowEd]); if (was) delete s6[sowEd].d; else s6[sowEd].d = 2;
+      saveTT({ sow: s6 }, was ? "Now a single lesson." : "Now a double lesson: it takes two periods.");
+      return true;
+    }
     if (b.dataset.sowy) { sowY = +b.dataset.sowy; sowEd = -1; sowPick = -1; draw(); return true; }
     if (b.dataset.sowpick) { sowPick = +b.dataset.sowpick === sowPick ? -1 : +b.dataset.sowpick; sowEd = -1; draw(); return true; }
     if (a === "sowpickx") { sowPick = -1; draw(); return true; }

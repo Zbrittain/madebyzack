@@ -191,7 +191,7 @@ export function cleanSow(list) {
   if (!Array.isArray(list) || list.length > 400) throw new Problem(400, "bad_request");
   return list.map((x) => {
     if (!x || !(+x.y >= 1 && +x.y <= 13)) throw new Problem(400, "bad_request");
-    return { y: Math.floor(+x.y), u: txt(x.u, 10), un: txt(x.un, 80), l: txt(x.l, 10), n: txt(x.n, 100) };
+    return { y: Math.floor(+x.y), u: txt(x.u, 10), un: txt(x.un, 80), l: txt(x.l, 10), n: txt(x.n, 100), ...(+x.d === 2 ? { d: 2 } : {}) };   // d 2 = double lesson
   });
 }
 // Where each class is up to: {g: class, i: lesson number in that year's list (from 0), wk: the Monday it was set}
