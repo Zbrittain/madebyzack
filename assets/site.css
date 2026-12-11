@@ -3373,3 +3373,10 @@ main.k3wide{max-width:1120px}
 .md-tlist input{font:inherit;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
 @media (max-width:900px){.md-tgrid{grid-template-columns:1fr}}
 @media print{html.md-printing body *{visibility:hidden}html.md-printing .md-sheet,html.md-printing .md-sheet *{visibility:visible}html.md-printing .md-sheet{position:absolute;left:0;top:0;width:100%}html.md-printing .md-noprint{display:none}}
+/* Keyboard keeps a real keyboard shape at any width (Zack report 2026-12-10) */
+.k3-kbd{container-type:inline-size}
+.k3-kbd .k3-k{height:max(1.9rem,min(5.6cqw,3.1rem))}
+.k3-popin:has(.k3-kbd){width:min(780px,100%)}
+/* Drawn screens and screenshots act like pictures: no text selecting */
+.sc-box,.sc-box *{-webkit-user-select:none;user-select:none}
+.k3-popin .k3-kbd{max-width:none}
