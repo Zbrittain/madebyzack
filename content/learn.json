@@ -266,35 +266,114 @@
     },
     {
      "slug": "elif",
-     "title": "More choices",
+     "title": "Elif: more than two choices",
      "short": "elif: else if",
      "chip": "elif",
-     "intro": "<b>elif</b> means \"else if\". It checks another thing when the first if is not true.",
+     "intro": "<b>elif</b> means \"else if\". It lets a program pick from more than two choices.",
      "steps": [
       {
-       "t": "Between the if part and else, type this at the left edge.",
-       "code": "elif age > 9:",
-       "check": {
-        "code": "\\nelif\\s+.+:"
-       },
-       "hint": "elif goes before else, never after it."
+       "kind": "see",
+       "t": "Python checks from the top and stops at the first <b>yes</b>. Watch the score 65 go through the checks.",
+       "pic": "<svg class=\"lx-flow\" viewBox=\"0 0 420 230\" role=\"img\" aria-label=\"65 is checked: is it 80 or more? No. Is it 50 or more? Yes, so Silver prints.\"><g font-family=\"inherit\" font-size=\"13\" text-anchor=\"middle\"><rect class=\"lf-q1\" x=\"20\" y=\"18\" width=\"150\" height=\"56\" rx=\"12\" stroke=\"#d4622a\" stroke-width=\"2\"/><text x=\"95\" y=\"42\">Is score 80</text><text x=\"95\" y=\"60\">or more?</text><text class=\"lf-no\" x=\"190\" y=\"50\" fill=\"#c0392b\" font-weight=\"700\">No</text><path d=\"M95 74v32\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><rect class=\"lf-q2\" x=\"20\" y=\"106\" width=\"150\" height=\"56\" rx=\"12\" stroke=\"#d4622a\" stroke-width=\"2\"/><text x=\"95\" y=\"130\">Is score 50</text><text x=\"95\" y=\"148\">or more?</text><path d=\"M170 134h60\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><text class=\"lf-yes\" x=\"200\" y=\"126\" fill=\"#1a7a57\" font-weight=\"700\">Yes</text><g class=\"lf-res\"><rect x=\"240\" y=\"108\" width=\"150\" height=\"52\" rx=\"12\" fill=\"#dff3e6\" stroke=\"#1a7a57\" stroke-width=\"2\"/><text x=\"315\" y=\"139\" font-family=\"monospace\" font-size=\"16\" fill=\"#1d1b26\">Silver</text></g><rect x=\"240\" y=\"18\" width=\"150\" height=\"56\" rx=\"12\" fill=\"#f3f1f8\" stroke=\"#ccc\"/><text x=\"315\" y=\"51\" fill=\"#888\">Gold (skipped)</text><rect x=\"20\" y=\"186\" width=\"150\" height=\"32\" rx=\"10\" fill=\"#f3f1f8\" stroke=\"#ccc\"/><text x=\"95\" y=\"207\" fill=\"#888\">Bronze (not needed)</text><g class=\"lf-tok\"><circle cx=\"40\" cy=\"30\" r=\"14\" fill=\"#d4622a\"/><text x=\"40\" y=\"35\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">65</text></g></g></svg>",
+       "note": "<b>elif</b> is only checked when the line above said <b>no</b>. <b>else</b> catches everything left over.",
+       "words": "condition, elif, else"
       },
       {
-       "t": "Under it, moved in, type this.",
-       "code": "    print(\"Nearly a teenager\")",
-       "check": {
-        "code": "elif.*:\\s*\\n[ \\t]+print"
-       },
-       "show": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelif age > 9:\n    print(\"Nearly a teenager\")\nelse:\n    print(\"Child\")\n"
+       "kind": "guess",
+       "t": "Look at the code in the code box. <b>What will it print?</b> score is 65.",
+       "opts": [
+        "Gold",
+        "Silver",
+        "Bronze"
+       ],
+       "a": 1,
+       "why": "65 is not 80 or more, so Gold is skipped. 65 <b>is</b> 50 or more, so Silver prints and Python stops checking."
       },
       {
-       "t": "Press <b>Run</b>. Type <b>11</b>.",
+       "kind": "run",
+       "t": "Change <b>65</b> to <b>85</b> on line 1, then press <b>Run</b>. What prints now?",
        "check": {
-        "out": "Nearly"
-       }
+        "code": "score\\s*=\\s*85",
+        "out": "Gold"
+       },
+       "hint": "Line 1 should say <b>score = 85</b>. Then press the green Run button."
+      },
+      {
+       "kind": "fix",
+       "t": "This program will not run. <b>Find the mistake and fix it</b>, then press Run.",
+       "put": "score = 40\nif score >= 80:\n    print(\"Gold\")\nelif score >= 50\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")\n",
+       "check": {
+        "code": "elif\\s+score\\s*>=\\s*50\\s*:",
+        "out": "Bronze"
+       },
+       "hint": "Look at the end of line 4. Compare it with line 2.",
+       "show": "score = 40\nif score >= 80:\n    print(\"Gold\")\nelif score >= 50:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")\n"
+      },
+      {
+       "kind": "make",
+       "t": "Pick your level. Any one of them finishes the step.",
+       "put": "score = 65\nif score >= 80:\n    print(\"Gold\")\nelif score >= 50:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")\n",
+       "levels": [
+        {
+         "name": "Bronze",
+         "task": "Change the numbers so <b>70</b> or more is Gold.",
+         "check": {
+          "code": "if\\s+score\\s*>=\\s*70\\s*:"
+         }
+        },
+        {
+         "name": "Silver",
+         "task": "Add a <b>Platinum</b> for 95 and over, at the top.",
+         "check": {
+          "code": "if\\s+score\\s*>=\\s*95\\s*:[\\s\\S]*Platinum[\\s\\S]*elif\\s+score\\s*>=\\s*80"
+         }
+        },
+        {
+         "name": "Gold",
+         "task": "Ask for the score with <b>input</b>, then grade it.",
+         "check": {
+          "code": "score\\s*=\\s*int\\s*\\(\\s*input\\s*\\(",
+          "out": "Gold|Silver|Bronze"
+         }
+        }
+       ],
+       "hint": "Run your program to test it. For Gold you need <b>int(input(\"Score? \"))</b>."
+      },
+      {
+       "kind": "check",
+       "t": "Three quick questions to finish.",
+       "quiz": [
+        {
+         "q": "How many of the if, elif and else blocks run each time?",
+         "opts": [
+          "Only one",
+          "Every one that is true",
+          "All of them"
+         ],
+         "a": 0
+        },
+        {
+         "q": "What does <b>elif</b> stand for?",
+         "opts": [
+          "else if",
+          "else in",
+          "end if"
+         ],
+         "a": 0
+        },
+        {
+         "q": "Which line must end with a colon?",
+         "opts": [
+          "elif score >= 50",
+          "print(\"Silver\")",
+          "score = 65"
+         ],
+         "a": 0
+        }
+       ]
       }
      ],
-     "py": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n",
+     "py": "score = 65\nif score >= 80:\n    print(\"Gold\")\nelif score >= 50:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")\n",
      "tier": "Core"
     },
     {
