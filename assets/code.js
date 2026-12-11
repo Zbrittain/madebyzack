@@ -357,6 +357,16 @@
     var ed = Editor($(".ce-ed"), "py", load("py", PY_START), function (v) { keep("py", v); saved(savedEl); errBox.hidden = true; tell("mbz:typed", { py: v }); });
     if (LES) root.mbzSet = function (v) { if (running) stop(); ed.set(v); keep("py", v); errBox.hidden = true; tell("mbz:typed", { py: v }); };
     $(".ce-symhost").appendChild(symbar(ed, "py")); wireHist(pane, ed);
+    // "Try it in the editor" on a How do I card (/code/help/): load that example; Undo gets the pupil's code back
+    var triedPy = null;
+    if (!LES) try { triedPy = JSON.parse(sessionStorage.getItem("mbz-code-try") || "null"); if (triedPy && triedPy.py !== undefined) sessionStorage.removeItem("mbz-code-try"); else triedPy = null; } catch (e) {}
+    if (triedPy) {
+      ed.set(triedPy.py + "\n"); keep("py", ed.get());
+      var tn = document.createElement("div"); tn.className = "ce-tried"; tn.setAttribute("role", "status");
+      tn.innerHTML = ic("checkcircle") + "<span>Loaded <b>" + esc(triedPy.t || "an example") + "</b>. Press Run, then change it to make it yours. Undo gets your own code back.</span>" +
+        '<a class="ce-tb" href="/code/help/">' + ic("search") + "<span>Back to How do I</span></a>";
+      pane.insertBefore(tn, pane.firstChild);
+    }
     var printed = "", running = false, stopNow = false, lines = 0, pendingInput = null, mode = "", waitStep = null, lastVals = {}, steps = 0, code = "";
 
     function tab(which) {
@@ -766,8 +776,8 @@
       keep("html", x[2]); keep("css", x[3]); exP.hidden = true; exB.setAttribute("aria-expanded", "false"); sw("html"); }; });
     // "Try it in the editor" on /code/toolbox/: load that example, and keep the pupil's own code for one Undo
     var tried = null;
-    try { tried = JSON.parse(sessionStorage.getItem("mbz-code-try") || "null"); sessionStorage.removeItem("mbz-code-try"); } catch (e) {}
-    if (tried) {
+    try { tried = JSON.parse(sessionStorage.getItem("mbz-code-try") || "null"); if (tried && tried.py === undefined) sessionStorage.removeItem("mbz-code-try"); } catch (e) {}
+    if (tried && tried.py === undefined) {
       var before = { html: files.html, css: files.css };
       files.html = tried.html || ""; files.css = tried.css || ""; keep("html", files.html); keep("css", files.css);
       var note = document.createElement("div");
