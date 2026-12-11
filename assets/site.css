@@ -3572,3 +3572,12 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .md-dbl{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-size:.75rem;font-weight:700}
 .md-unit h2{display:flex;align-items:center;gap:8px}.md-umv{margin-left:auto;display:flex;gap:6px}
 .md-copyy{display:flex;flex-direction:column;gap:8px;margin:12px 0;color:var(--muted)}.md-copyy b{color:var(--fg)}.md-copyy div{display:flex;flex-wrap:wrap;gap:6px}
+.md-lrow .md-by{grid-column:1/-1;font-size:.88rem;color:var(--muted);padding-top:2px}
+/* Half day or periods off on one date (2026-12-11) */
+.md-hps{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.md-hp{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:8px 10px;cursor:pointer}
+.md-hp span{color:var(--muted);font-size:.85rem}.md-hp em{font-style:normal;font-weight:700;font-size:.85rem;color:var(--good)}
+.md-hp[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad)}.md-hp[aria-pressed="true"] em{color:var(--bad)}.md-hp[aria-pressed="true"] b{text-decoration:line-through}
+.md-halfb{display:flex;gap:10px;align-items:center;width:100%;font:inherit;text-align:left;border:0;border-radius:14px;padding:10px 14px;margin-bottom:10px;background:var(--warn-soft);color:var(--fg);cursor:pointer}
+.md-halfb svg{width:22px;height:22px;flex:none}
+@media (max-width:760px){.md-in .md-hd:has(.md-sowb){flex-wrap:wrap}.md-in .md-hd:has(.md-sowb) .md-ttl{flex-basis:100%}}

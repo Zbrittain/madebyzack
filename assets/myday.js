@@ -13,7 +13,7 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ORDER = ["Pre-School", "Form AM", "1", "2", "Break AM", "3", "4", "Form PM", "Break PM", "5", "6", "Post-School"];
   var KEY = "mbz-tt", VIEW = "mbz-tt-view";
-  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], res = [], notes = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
+  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], res = [], notes = [], drops = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
   var addOpen = false, pan = null;   // the + Add menu, and a side panel {k: "off"|"sheet"|"covpick", ...} (2026-12-11 redesign)
   var wk = 0, pick = null, cover = null, mon = 0, msel = null, mk = "hol";   // week shown, day picked, cover being edited, month shown, days picked on the month
 
@@ -73,9 +73,10 @@
     return (meets || []).filter(function (m) { return m.dt ? m.dt === day : m.w === d; })
       .map(function (m) { return { d: d, p: "Meeting", s: m.s, e: m.e, g: m.t, r: m.r, mt: m.id || "m" }; });
   }
+  function dropped(day, p) { return (drops || []).some(function (x) { return x.dt === day && String(x.p) === String(p); }); }   // a period off on one date
   function dayRows(d, dt) {
     var day = iso(dt || weekDate(d));
-    return (rows || []).filter(function (r) { return r.d === d && shown(r); }).map(function (r) {
+    return (rows || []).filter(function (r) { return r.d === d && shown(r) && !dropped(day, r.p); }).map(function (r) {
       var c = isSup(r) && coverOn(day, r.p);
       return c ? Object.assign({}, r, { cov: c }) : r;
     }).concat(meetsOn(d, dt)).sort(function (a, b) { return mins(a.s) - mins(b.s) || (a.mt ? 1 : -1); }); }
@@ -129,7 +130,7 @@
       return '<button type="button" class="md-dbtn' + (iso(dt) === today ? " td" : "") + (o ? " off" : "") + '" data-day="' + iso(dt) + '" aria-pressed="' + on + '"><b>' + n.slice(0, 3) + "</b><span>" + dt.getDate() + "</span></button>";
     }).join("") + arr(1, "Next week") + "</div>";
   }
-  var ADDS = [["cover", "sup", "Supply cover"], ["meet", "meet", "Meeting"], ["hol", "hol", "Holiday"], ["inset", "inset", "INSET or day off"], ["sheet", "free", "Cover sheet for a day off"], ["times", "free", "School times"], ["sow", "y9", "Scheme of work"]];
+  var ADDS = [["cover", "sup", "Supply cover"], ["meet", "meet", "Meeting"], ["hol", "hol", "Holiday"], ["inset", "inset", "INSET or day off"], ["sheet", "free", "Cover sheet for a day off"], ["half", "inset", "Half day or periods off"], ["times", "free", "School times"], ["sow", "y9", "Scheme of work"]];
   function head(sd) {   // one calm toolbar (2026-12-11): date title, + Add, Edit; then Day/Week/Month and the dates
     var w0 = weekDate(0);
     var title = view === "week" ? "Week of " + w0.getDate() + " " + MONTHS[w0.getMonth()] : view === "month" ? (function () { var m = new Date(new Date().getFullYear(), new Date().getMonth() + mon, 1); return MONTHS[m.getMonth()] + " " + m.getFullYear(); })() : DAYS[sd.d] + " " + sd.date.getDate() + " " + MONTHS[sd.date.getMonth()];
@@ -166,8 +167,10 @@
   function today() {
     var sd = shownDay(), list = dayRows(sd.d, sd.date), n = sd.today ? nowMins() : (iso(sd.date) < iso(new Date()) ? 9999 : -1), o = offOn(sd.date);
     if (o) return '<div class="md-offday ' + o.k + '">' + (I.calendar || "") + "<b>" + esc(offName(o)) + "</b><span>No lessons. Marked on your month calendar.</span></div>";
-    if (!list.length) return '<p class="md-none">Nothing on your timetable for ' + DAYS[sd.d] + ".</p>";
-    var h = '<div class="md-list" style="grid-template-rows:' + list.map(function (r) {
+    var dn = (drops || []).filter(function (x) { return x.dt === iso(sd.date); });
+    var ban = dn.length ? '<button type="button" class="md-halfb" data-add="half">' + (I.clock || "") + "<span><b>" + dn.length + (dn.length === 1 ? " period off" : " periods off") + "</b> " + esc(dn.map(function (x) { return short(x.p); }).join(", ")) + ". Tap to change.</span></button>" : "";
+    if (!list.length) return ban + '<p class="md-none">Nothing on your timetable for ' + DAYS[sd.d] + ".</p>";
+    var h = ban + '<div class="md-list" style="grid-template-rows:' + list.map(function (r) {
       var now = mins(r.s) <= n && n < mins(r.e);
       return now ? "minmax(0,2.4fr)" : kind(r) === "brk" ? "minmax(0,.55fr)" : "minmax(0,1fr)";
     }).join(" ") + '">';
@@ -327,6 +330,17 @@
         '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p>" +
         '<div class="md-btns"><button type="button" class="tc-btn" data-act="addoff2">' + (I.checkcircle || "") + '<span>Add</span></button><button type="button" class="md-cancel" data-act="cancel">Cancel</button></div>';
     }
+    if (pan.k === "half") {   // periods off on one date (half day, trip, exam): tap the periods that aren't happening
+      var hd = fromIso(pan.dt), hw = (hd.getDay() + 6) % 7;
+      var ps = (rows || []).filter(function (r) { return r.d === hw; }).sort(function (a, b) { return mins(a.s) - mins(b.s); });
+      var seen = {}; ps = ps.filter(function (r) { if (seen[r.p]) return false; seen[r.p] = 1; return true; });
+      return x + "<h2>Half day or periods off</h2><p class=\"md-sub\">Tap the periods that aren't happening on this date. Lessons move on as if they never were.</p>" +
+        '<label class="md-lab">Day<input id="mf-hdt" type="date" value="' + pan.dt + '"></label>' +
+        (ps.length ? '<div class="md-hps">' + ps.map(function (r) { var off = dropped(pan.dt, r.p); return '<button type="button" class="md-hp" data-hp="' + esc(r.p) + '" aria-pressed="' + off + '"><b>' + esc(label(r.p)) + "</b><span>" + esc(r.s) + (r.g ? " · " + esc(r.g) : "") + "</span><em>" + (off ? "Off" : "On") + "</em></button>"; }).join("") + "</div>" +
+          '<p class="md-hint">Tip: for a half day, tap the first period that is off, then "Off from here".</p><div class="md-btns"><button type="button" class="md-cancel" data-act="hpfrom">Off from here</button><button type="button" class="md-cancel" data-act="hpnone">All on</button></div>'
+          : '<p class="md-none">Nothing on your timetable that day.</p>') +
+        '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + '</p><div class="md-btns"><button type="button" class="md-cancel" data-act="cancel">Done</button></div>';
+    }
     if (pan.k === "sheet") {   // cover sheet, filled from the plan (2026-12-11): lesson, materials with a web address + QR, instructions
       var dt = fromIso(pan.dt), d = (dt.getDay() + 6) % 7, h = "";
       var full = function (u) { return /^https:/.test(u) ? u : location.origin + href(u); };
@@ -358,7 +372,7 @@
       else if (m) m.textContent = "That didn't save. Check you're signed in, then try again.";
     }, function () { if (m) m.textContent = "That didn't save. Check you're signed in, then try again."; });
   }
-  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; res = t && t.res || []; notes = t && t.notes || []; }
+  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; res = t && t.res || []; notes = t && t.notes || []; drops = t && t.drops || []; }
 
   // ---- Lesson of the week (2026-12-09): each class moves one lesson on in its year's scheme of work every school week ----
   function monday(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - (dt.getDay() + 6) % 7); }
@@ -370,7 +384,8 @@
   function gSlots(g, dt) {   // this class's periods on a date, in time order ([] on a day off)
     if (offOn(dt)) return [];
     var wd = (dt.getDay() + 6) % 7;
-    return (rows || []).filter(function (r) { return r.g === g && r.d === wd; }).sort(function (x, y) { return mins(x.s) - mins(y.s); });
+    var day = iso(dt);
+    return (rows || []).filter(function (r) { return r.g === g && r.d === wd && !dropped(day, r.p); }).sort(function (x, y) { return mins(x.s) - mins(y.s); });
   }
   function nextSlot(g, from, after) {   // the class's next period from a date on (after: not counting that date)
     var d0 = from || new Date();
@@ -638,6 +653,8 @@
         else h += '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="-1" title="Back one lesson">' + I.arrowleft + '<span class="sr">Back one lesson</span></button>' +
           '<span class="md-lname">' + (L && !L.unset ? "<em>" + esc(L.x.un) + "</em>" + esc("Lesson " + L.x.l + ": " + L.x.n) : "<em>Not set</em>Tap the arrow to pick the next lesson") + "</span>" +
           '<button type="button" class="md-arr" data-les="' + esc(g) + '" data-step="1" title="On one lesson">' + I.arrowright + '<span class="sr">On one lesson</span></button>';
+        var by = list.length && ns ? byBreak(g, ns) : null;
+        if (by) h += '<span class="md-by">' + esc(by) + "</span>";
         h += "</div>";
       });
       h += "</div></div>";
@@ -679,6 +696,17 @@
     });
     if (!add.length) { msg = "Those units are already in Year " + sowY + "."; draw(); msg = ""; return; }
     saveTT({ sow: (sow || []).concat(add), res: (res || []).concat(nres) }, "Added " + add.length + " lessons to Year " + sowY + ".");
+  }
+  // Term view (2026-12-11): how far each class gets before the next holiday, so you can see if a unit will be finished
+  function byBreak(g, ns) {
+    var t = iso(new Date()), hol = (offs || []).filter(function (o) { return o.k === "hol" && o.to >= t; }).sort(function (a, b) { return a.from < b.from ? -1 : 1; })[0];
+    if (!hol) return "";
+    var end = fromIso(hol.from), d = new Date(ns.dt.getFullYear(), ns.dt.getMonth(), ns.dt.getDate()), n = 0, lastD = null, lastP = null;
+    for (var k = 0; k < 200 && d < end; k++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) gSlots(g, d).forEach(function (r) { n++; lastD = new Date(d); lastP = r.p; });
+    var hd = fromIso(hol.from), hn = (hol.t || "the holiday") + " (" + DAYS[(hd.getDay() + 6) % 7].slice(0, 3) + " " + hd.getDate() + " " + MONTHS[hd.getMonth()].slice(0, 3) + ")";
+    if (!n) return "No more lessons before " + hn + ".";
+    var L = lessonFor(g, lastD, lastP), left = sowFor(g).filter(function (x, i) { return x.u === L.x.u && i > L.i; }).length;
+    return n + (n === 1 ? " lesson" : " lessons") + " before " + hn + ", up to Lesson " + L.x.l + ": " + L.x.n + "." + (left ? " " + left + " left in " + L.x.un + " after that." : " That finishes " + L.x.un + ".");
   }
   function shiftPlan(k, by) {   // a lesson went in or out at place k of this year's list: classes past it keep their lesson
     var m = monday(new Date());
@@ -1037,7 +1065,7 @@
     Object.keys(keep).forEach(function (id) { var el = document.getElementById(id); if (el) el.value = keep[id]; });
   }
   function coverClick(el) { cover = { dt: el.dataset.dt, p: el.dataset.cover }; pan = null; meeting = false; msg = ""; draw(); var f = document.getElementById("mf-g"); if (f) f.focus(); }
-  root.addEventListener("change", function (ev) { if (ev.target.id === "mf-sdt" && pan && ev.target.value) { pan.dt = ev.target.value; ev.target.blur(); draw(); } });
+  root.addEventListener("change", function (ev) { if ((ev.target.id === "mf-sdt" || ev.target.id === "mf-hdt") && pan && ev.target.value) { pan.dt = ev.target.value; pan.last = null; ev.target.blur(); draw(); } });
   document.addEventListener("click", function (ev) { if (addOpen && ev.target.isConnected && !root.contains(ev.target)) { addOpen = false; draw(); } });
   root.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && (addOpen || side())) { addOpen = false; pan = null; cover = null; meeting = false; draw(); return; }
@@ -1061,6 +1089,7 @@
       else if (ak === "meet") meeting = true;
       else if (ak === "hol" || ak === "inset") { pan = { k: "off", kind: ak }; mk = ak === "hol" ? "hol" : "inset"; }
       else if (ak === "sheet") pan = { k: "sheet", dt: iso(shownDay().date) };
+      else if (ak === "half") pan = { k: "half", dt: iso(shownDay().date) };
       else if (ak === "times") { edStart(); ed.times = true; ed.tdays = [0, 1, 2, 3]; }
       else if (ak === "sow") { lessons = true; slot = null; pickW = null; }
       draw(); if (window.innerWidth <= 900) window.scrollTo(0, 0); return;
@@ -1073,6 +1102,20 @@
       if (tv2 < fv) { var sw = fv; fv = tv2; tv2 = sw; }
       var keep2 = (offs || []).filter(function (o) { return o.to < fv || o.from > tv2; });
       saveTT({ days: keep2.concat([{ id: Date.now().toString(36), from: fv, to: tv2, k: pan.kind === "hol" ? "hol" : mk, t: nv.trim() }]) }, "Added.", function () { pan = null; });
+      return;
+    }
+    if (pan && pan.k === "half" && (b.dataset.hp != null || b.dataset.act === "hpfrom" || b.dataset.act === "hpnone")) {
+      var hd2 = fromIso(pan.dt), hw2 = (hd2.getDay() + 6) % 7, rest2 = (drops || []).filter(function (x) { return x.dt !== pan.dt && x.dt >= iso(new Date(Date.now() - 200 * 864e5)); });
+      var mineP = (drops || []).filter(function (x) { return x.dt === pan.dt; }).map(function (x) { return String(x.p); });
+      if (b.dataset.hp != null) { pan.last = b.dataset.hp; mineP = mineP.indexOf(b.dataset.hp) >= 0 ? mineP.filter(function (q) { return q !== b.dataset.hp; }) : mineP.concat([b.dataset.hp]); }
+      else if (b.dataset.act === "hpnone") mineP = [];
+      else {
+        var ord = (rows || []).filter(function (r) { return r.d === hw2; }).sort(function (a, b2) { return mins(a.s) - mins(b2.s); }), from = pan.last || mineP[0];
+        if (!from) { msg = "Tap the first period that is off, then Off from here."; draw(); msg = ""; return; }
+        var st = mins((ord.filter(function (r) { return String(r.p) === String(from); })[0] || {}).s);
+        ord.forEach(function (r) { if (mins(r.s) >= st && mineP.indexOf(String(r.p)) < 0) mineP.push(String(r.p)); });
+      }
+      saveTT({ drops: rest2.concat(mineP.map(function (q) { return { dt: pan.dt, p: q }; })) }, "Saved.");
       return;
     }
     if (b.dataset.act === "cvsave" && pan && pan.k === "sheet") {
