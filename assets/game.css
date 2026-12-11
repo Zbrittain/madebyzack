@@ -1570,3 +1570,27 @@ html.g-focus .game .f-grid>.f-right>.f-field{flex:1;min-height:220px}
 html.g-focus .game #fshop+p.gm.g-small{display:none}
 html.g-focus .game .f-left>p.gm.g-small{display:none}
 html.g-focus .game .f-right div.f-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+/* Zaps flying in to the bug when someone gets an answer right (inside the bug's own box) */
+.game .g-zapbox{position:relative}
+.game .g-zap{position:absolute;width:44px;height:44px;left:50%;top:45%;pointer-events:none;z-index:3;animation:g-zapin .6s ease-in forwards}
+.game .g-zap svg{width:100%;height:100%;fill:#ffd84a;stroke:#1e1b2e;stroke-width:1.2;filter:drop-shadow(0 0 6px #ffd84a)}
+.game .g-zap0{--zx:-180px;--zy:120px}.game .g-zap1{--zx:180px;--zy:120px}.game .g-zap2{--zx:-200px;--zy:-60px}.game .g-zap3{--zx:200px;--zy:-60px}
+@keyframes g-zapin{0%{transform:translate(calc(-50% + var(--zx)),calc(-50% + var(--zy))) scale(.7);opacity:0}25%{opacity:1}85%{transform:translate(-50%,-50%) scale(1.1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+.game .bugwrap.g-zapbox{overflow:hidden}
+/* Bug Hunt mystery packets */
+.game .b-packs{background:var(--g-bg2);border:1px solid var(--g-line);border-radius:16px;padding:12px 14px}
+.game .b-packrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.game .b-pack{position:relative;min-height:120px;border-radius:16px;border:2px solid var(--g-line);background:var(--g-bg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;color:inherit;padding:10px;transition:transform .15s ease}
+.game .b-pack svg{width:64px;height:64px;animation:b-packbob 1.6s ease-in-out infinite}
+.game .b-pack:nth-child(2) svg{animation-delay:.2s}.game .b-pack:nth-child(3) svg{animation-delay:.4s}
+.game .b-pack>span{font-weight:800;font-size:.85rem;opacity:.7}
+.game .b-pack:hover:not([disabled]),.game .b-pack:focus-visible{transform:translateY(-4px);border-color:var(--g-hi)}
+.game .b-pack.b-packoff{opacity:.35}
+.game .b-pack.b-packopen{background:var(--pk);border-color:var(--pk);color:#fff;text-align:center;animation:b-packflip .45s ease}
+.game .b-pack.b-packopen b{font-size:1.15rem}.game .b-pack.b-packopen span{opacity:1;font-weight:600;font-size:.95rem}
+@keyframes b-packbob{50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes b-packflip{0%{transform:rotateY(90deg)}100%{transform:none}}
+.game.b-glitch>*:not(.g-keep){animation:b-glitch .18s steps(2) infinite}
+@keyframes b-glitch{0%{transform:translate(-4px,2px) skewX(2deg);filter:hue-rotate(40deg)}100%{transform:translate(4px,-2px) skewX(-2deg)}}
+html[data-motion="reduce"] .game .b-pack svg,html[data-motion="reduce"] .game.b-glitch>*{animation:none}
+.game .b-packnews .t-ico{font-weight:800;display:grid;place-items:center}

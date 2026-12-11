@@ -110,15 +110,43 @@
   }
   function avColour(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return AV[h % AV.length]; }
 
+  // The bug: a different design each game (picked from the game code), so it isn't always the same 404 beetle
+  // (Zack, 2026-12-11). Every design keeps the same parts (.legs, .body, eyes) so the hit and heal effects work.
+  var BUGS = [
+    ["The 404 Bug", '<g class="legs" stroke-width="7" stroke-linecap="round" fill="none"><path d="M60 82 18 60M58 106 12 112M64 130 28 158M140 82l42-22M142 106l46 6M136 130l36 28M86 44 70 12M114 44l16-32"/></g>' +
+      '<ellipse class="body" cx="100" cy="102" rx="49" ry="60"/><path d="M100 46v116" stroke="rgba(0,0,0,.25)" stroke-width="4"/><circle class="body" cx="100" cy="50" r="27"/>', 45, '<text x="100" y="114" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="24" fill="rgba(0,0,0,.35)">404</text>'],
+    ["The Virus", '<g class="legs" stroke-width="7" stroke-linecap="round" fill="none"><path d="M100 22V6M100 168v-14M36 90H20M180 90h-16M54 44 42 32M146 44l12-12M54 136l-12 12M146 136l12 12"/></g>' +
+      '<circle class="body" cx="100" cy="90" r="64"/><circle cx="70" cy="120" r="8" fill="rgba(0,0,0,.18)"/><circle cx="134" cy="116" r="10" fill="rgba(0,0,0,.18)"/><circle cx="128" cy="64" r="6" fill="rgba(0,0,0,.18)"/>', 78, ""],
+    ["The Worm", '<g class="legs" stroke-width="6" stroke-linecap="round" fill="none"><path d="M92 24 84 6M108 24l8-18"/></g>' +
+      '<circle class="body" cx="40" cy="138" r="22"/><circle class="body" cx="66" cy="120" r="25"/><circle class="body" cx="92" cy="98" r="28"/><circle class="body" cx="100" cy="58" r="34"/>' +
+      '<path d="M30 136h20M56 118h20M82 96h20" stroke="rgba(0,0,0,.2)" stroke-width="4" stroke-linecap="round"/>', 52, '<path d="M90 74q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+    ["The Spam Moth", '<g class="legs" stroke-width="6" stroke-linecap="round" fill="none"><path d="M90 40 76 12M110 40l14-28M86 140l-16 24M114 140l16 24"/></g>' +
+      '<path class="body" opacity=".75" d="M96 80C60 30 10 40 18 86c6 34 50 40 78 18zM104 80c36-50 86-40 78 6-6 34-50 40-78 18z"/>' +
+      '<ellipse class="body" cx="100" cy="98" rx="20" ry="52"/><path d="M40 70h30M44 88h22M130 70h30M134 88h22" stroke="rgba(0,0,0,.25)" stroke-width="4" stroke-linecap="round"/>', 62, ""],
+    ["The Glitch", '<g class="legs" stroke-width="7" stroke-linecap="square" fill="none"><path d="M50 150v18M80 150v18M120 150v18M150 150v18"/></g>' +
+      '<rect class="body" x="40" y="30" width="120" height="120" rx="12"/><rect x="40" y="70" width="34" height="14" fill="rgba(0,0,0,.2)"/><rect x="126" y="104" width="34" height="14" fill="rgba(0,0,0,.2)"/><rect x="92" y="126" width="26" height="12" fill="rgba(255,255,255,.35)"/>', 70, ""]
+  ];
+  function bugKind() { var c = String(poll.code || ""), h = 0; for (var i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) >>> 0; return c ? h % BUGS.length : 0; }
   function bugSVG(cls) {
-    return '<svg class="bug ' + (cls || "") + '" viewBox="0 0 200 175" role="img" aria-label="The 404 Bug">' +
-      '<g class="legs" stroke-width="7" stroke-linecap="round" fill="none"><path d="M60 82 18 60M58 106 12 112M64 130 28 158M140 82l42-22M142 106l46 6M136 130l36 28M86 44 70 12M114 44l16-32"/></g>' +
-      '<ellipse class="body" cx="100" cy="102" rx="49" ry="60"/><path d="M100 46v116" stroke="rgba(0,0,0,.25)" stroke-width="4"/>' +
-      '<circle class="body" cx="100" cy="50" r="27"/>' +
-      (cls && cls.indexOf("g-dead") >= 0
-        ? '<path d="M84 40l10 10M94 40 84 50M106 40l10 10M116 40l-10 10" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
-        : '<circle cx="89" cy="45" r="8" fill="#fff"/><circle cx="111" cy="45" r="8" fill="#fff"/><circle cx="90" cy="46" r="4" fill="#111"/><circle cx="112" cy="46" r="4" fill="#111"/>') +
-      '<text x="100" y="114" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="24" fill="rgba(0,0,0,.35)">404</text></svg>';
+    var B = BUGS[bugKind()], ey = B[2], dead = cls && cls.indexOf("g-dead") >= 0;
+    return '<svg class="bug ' + (cls || "") + '" viewBox="0 0 200 175" role="img" aria-label="' + B[0] + '">' + B[1] +
+      (dead ? '<path d="M84 ' + (ey - 5) + 'l10 10M94 ' + (ey - 5) + ' 84 ' + (ey + 5) + 'M106 ' + (ey - 5) + 'l10 10M116 ' + (ey - 5) + 'l-10 10" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
+        : '<circle cx="89" cy="' + ey + '" r="8" fill="#fff"/><circle cx="111" cy="' + ey + '" r="8" fill="#fff"/><circle cx="90" cy="' + (ey + 1) + '" r="4" fill="#111"/><circle cx="112" cy="' + (ey + 1) + '" r="4" fill="#111"/>') +
+      B[3] + "</svg>";
+  }
+  // Show the bug being hit: it shakes and zaps fly in to it from the sides, staying inside the bug's own box
+  function zapBug(n) {
+    var bug = root.querySelector(".bugwrap .bug, .g-bugbox .bug"); if (!bug) return;
+    bug.classList.remove("g-hit"); void bug.getBoundingClientRect(); bug.classList.add("g-hit");
+    var box = bug.parentNode; box.classList.add("g-zapbox");
+    if (document.documentElement.getAttribute("data-motion") === "reduce") return;
+    for (var i = 0; i < Math.min(4, n || 1); i++) (function (i) {
+      setTimeout(function () {
+        var z = document.createElement("span"); z.className = "g-zap g-zap" + (i % 4);
+        z.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+        box.appendChild(z); setTimeout(function () { z.remove(); }, 700);
+      }, i * 140);
+    })(i);
   }
   function hpBar(b) {
     var pc = b.max ? Math.round(100 * b.hp / b.max) : 100;
@@ -294,7 +322,7 @@
   // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
-                           stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG }, extra);
+                           stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG, zapBug: zapBug }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
   function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT, paint: window.MBZ_PAINT, race: window.MBZ_RACE })[s.mode] : null;
@@ -420,7 +448,8 @@
   }
   function draw(html) {
     var st = root.querySelector(".status"), you = root.querySelector(".g-you"), fx = root.querySelector(".fx-layer"), jc = root.querySelector(":scope > .g-joincard-big");
-    var keep = [].slice.call(root.querySelectorAll(":scope > .g-keep"));   // the game buttons and the Exit pop-up
+    var keep = [].slice.call(root.querySelectorAll(":scope > .g-keep, :scope > .fx-pdwrap"));   // the game buttons, the Exit pop-up and the end podium
+    // (the podium used to be wiped by the next redraw a moment after it appeared: Zack, 2026-12-11 "only flashed on my screen")
     root.innerHTML = html;
     keep.forEach(function (k) { root.appendChild(k); });
     if (st) root.appendChild(st);
@@ -1060,7 +1089,7 @@
         MBZFX.role("pupil");
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
         if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
-        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, false, s); }, 60);
+        if (was !== "done" && s.phase === "done" && !root.querySelector(".fx-pdwrap")) setTimeout(function () { MBZFX.finale(root, false, s); }, 60);
       }
       youBar(s);
       var M = modeOf(s);
@@ -1649,7 +1678,9 @@
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">' + (self ? "No freezing, no leaderboard, calm colours." : "No timer, no shaking, calm colours, no top zappers.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
         '<div class="opt"><span><b>Show the leaderboard</b><br><span class="gm g-small">' + (self ? "The top 8 on the board while playing, and the top 5 at the end." : "The top 8 after each answer is shown, and the top 5 at the end.") + '</span></span>' +
-        '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div></div>" +
+        '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + (setup.board && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.board && !setup.calm ? "On" : "Off") + "</button></div>" +
+        (self ? '<div class="opt"><span><b>Mystery packets</b>' + info("After each right answer, pupils pick 1 of 3 secret packets: extra coins, double coins, losing some, stealing from the player just ahead, swapping scores, a shield, or making someone's screen wobble. Your board shows what happens. Off in calm mode.") + "</span>" +
+          '<button type="button" class="g-chip" data-tog="packets" aria-pressed="' + (!!setup.packets && !setup.calm) + '"' + (setup.calm ? " disabled" : "") + ">" + (setup.packets && !setup.calm ? "On" : "Off") + "</button></div>" : "") + "</div>" +
         pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       function avail() {
         (isDraw ? drawWords() : bank()).then(function (b) {
@@ -1753,7 +1784,7 @@
           if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise } });
           if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
           if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
-          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board, packets: !!setup.packets && !setup.calm } });
           return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }
@@ -1849,7 +1880,7 @@
         if (s.phase === "lobby" && was !== "lobby") MBZFX.reset();
         if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && s.mode !== "draw" && s.mode !== "geo") MBZFX.countdown(goIn(s));
         if (was === "lobby" && s.phase !== "lobby" && s.phase !== "done" && !s.joined) setTimeout(function () { howCard(s, 10000); }, Math.max(0, goIn(s) || 0) + 300);
-        if (was && was !== "done" && s.phase === "done") setTimeout(function () { MBZFX.finale(root, true, s); }, 60);
+        if (was !== "done" && s.phase === "done" && !root.querySelector(".fx-pdwrap")) setTimeout(function () { MBZFX.finale(root, true, s); }, 60);
       }
       var isDraw = s.mode === "draw", isClimb = s.mode === "climb" || s.mode === "fish" || s.mode === "paint", M = modeOf(s);
       // Cloud Climb and Data Fishing can be started with no pupils: the teacher joins and plays on their own
@@ -1879,8 +1910,9 @@
         if (s.phase === "live" && t) t.textContent = mmss(tl);
         else if (bar && tl != null) { bar.style.width = (100 * tl / s.settings.timer) + "%"; t.textContent = Math.ceil(tl) + "s"; } return; }
       lastKey = key;
-      var hit = lastHp != null && s.boss.hp < lastHp, healed = lastHp != null && s.boss.hp > lastHp;
+      var hit = lastHp != null && s.boss.hp < lastHp, healed = lastHp != null && s.boss.hp > lastHp, hits = hit ? lastHp - s.boss.hp : 0;
       lastHp = s.boss.hp;
+      if (hit) setTimeout(function () { zapBug(hits); }, 30);
       if (s.phase === "lobby") {
         var names = (s.names || []).map(function (n) {
           return '<button type="button" class="pl' + (askKick === n.pid ? " ask" : "") + '" data-pid="' + esc(n.pid) + '">'+
