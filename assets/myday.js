@@ -327,18 +327,26 @@
         '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p>" +
         '<div class="md-btns"><button type="button" class="tc-btn" data-act="addoff2">' + (I.checkcircle || "") + '<span>Add</span></button><button type="button" class="md-cancel" data-act="cancel">Cancel</button></div>';
     }
-    if (pan.k === "sheet") {
+    if (pan.k === "sheet") {   // cover sheet, filled from the plan (2026-12-11): lesson, materials with a web address + QR, instructions
       var dt = fromIso(pan.dt), d = (dt.getDay() + 6) % 7, h = "";
+      var full = function (u) { return /^https:/.test(u) ? u : location.origin + href(u); };
+      var addr = function (u) { return /^(built|mine):/.test(u) ? "" : full(u).replace(/^https:\/\/(www\.)?/, ""); };
       dayRows(d, dt).forEach(function (r) {
         if (!isClass(r) || r.mt) return;
-        var ls = lessonText(r.g, dt, r.p), rs = resFor(r.g, pan.dt, r.p);
+        var ls = lessonText(r.g, dt, r.p), rs = resFor(r.g, pan.dt, r.p), nt = (notes || []).filter(function (x) { return x.g === r.g && x.dt === pan.dt && String(x.p) === String(r.p); })[0];
+        var q = rs.length && window.MBZQR ? window.MBZQR(full(rs[0].u)) : "";
         h += "<tr><td><b>" + esc(short(r.p)) + "</b><br>" + esc(r.s + " to " + r.e) + "</td><td><b>" + esc(r.g) + "</b>" + (room(r) ? " · " + esc(room(r)) : "") +
-          (ls ? "<br>" + esc(ls) : "") + (rs.length ? "<br>" + rs.map(function (q) { return esc(q.t) + (/^https:/.test(q.u) ? " (" + esc(host(q.u)) + ")" : ""); }).join(", ") : "") + '<div class="md-line">Work set:</div></td></tr>';
+          (ls ? '<div class="md-cvl">' + esc(ls) + "</div>" : "") +
+          (rs.length ? '<div class="md-cvm"><ul class="md-cvr">' + rs.map(function (x) { var sh = addr(x.u); return "<li><b>" + esc(x.t) + "</b>" + (sh ? "<br><small>" + esc(sh) + "</small>" : "") + "</li>"; }).join("") + "</ul>" +
+            (q ? '<span class="md-cvq">' + q + "<small>Scan to open</small></span>" : "") + "</div>" : '<div class="md-cvl md-muted">Nothing attached.</div>') +
+          '<label class="md-cvi"><span>Instructions</span><textarea class="md-noprint" rows="2" maxlength="400" data-cvn="' + esc(r.g) + "|" + esc(r.p) + '" placeholder="e.g. Pupils do the worksheet, then the quiz.">' + esc(nt ? nt.n : "") + "</textarea>" +
+          '<span class="md-onlyprint">' + esc(nt && nt.n ? nt.n : "") + "</span></label></td></tr>";
       });
-      return x + '<div class="md-sheet"><h2>Cover sheet</h2><p class="md-sub">' + esc(DAYS[d] + " " + dt.getDate() + " " + MONTHS[dt.getMonth()] + ". Print it for the cover team.") + "</p>" +
+      return x + '<div class="md-sheet"><h2>Cover sheet</h2><p class="md-sub">' + esc(DAYS[d] + " " + dt.getDate() + " " + MONTHS[dt.getMonth()] + ". Lessons and materials come from your plan. Add instructions, then print.") + "</p>" +
         '<label class="md-lab md-noprint">Day<input id="mf-sdt" type="date" value="' + pan.dt + '"></label>' +
         (h ? '<table class="md-stab">' + h + "</table>" : '<p class="md-none">No lessons that day.</p>') +
-        '<div class="md-btns md-noprint"><button type="button" class="tc-btn" data-act="print">' + (I.file || "") + '<span>Print</span></button><button type="button" class="md-cancel" data-act="cancel">Close</button></div></div>';
+        '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p>" +
+        '<div class="md-btns md-noprint">' + (h ? '<button type="button" class="md-cancel" data-act="cvsave">Save instructions</button>' : "") + '<button type="button" class="tc-btn" data-act="print">' + (I.file || "") + '<span>Print</span></button><button type="button" class="md-cancel" data-act="cancel">Close</button></div></div>';
     }
     return "";
   }
@@ -1026,6 +1034,17 @@
       if (tv2 < fv) { var sw = fv; fv = tv2; tv2 = sw; }
       var keep2 = (offs || []).filter(function (o) { return o.to < fv || o.from > tv2; });
       saveTT({ days: keep2.concat([{ id: Date.now().toString(36), from: fv, to: tv2, k: pan.kind === "hol" ? "hol" : mk, t: nv.trim() }]) }, "Added.", function () { pan = null; });
+      return;
+    }
+    if (b.dataset.act === "cvsave" && pan && pan.k === "sheet") {
+      var nn = (notes || []).slice();
+      root.querySelectorAll("[data-cvn]").forEach(function (ta) {
+        var gp = ta.getAttribute("data-cvn").split("|"), v = ta.value.trim(), cur = nn.filter(function (x) { return x.g === gp[0] && x.dt === pan.dt && String(x.p) === gp[1]; })[0];
+        if (cur) { nn = nn.filter(function (x) { return x !== cur; }); cur = Object.assign({}, cur, { n: v }); if (cur.n || cur.ok) nn.push(cur); }
+        else if (v) nn.push({ g: gp[0], dt: pan.dt, p: gp[1], n: v });
+      });
+      if (document.activeElement) document.activeElement.blur();
+      saveTT({ notes: nn }, "Saved.");
       return;
     }
     if (b.dataset.lpgo && slot) { var lg = b.dataset.lpgo.split("|"); slot = { g: slot.g, dt: lg[0], p: lg[1] }; msg = ""; draw(); return; }
