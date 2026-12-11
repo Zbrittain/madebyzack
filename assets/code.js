@@ -100,7 +100,24 @@
       gut.style.transform = "translateY(" + -ta.scrollTop + "px)";
       errl.style.transform = curl.style.transform = "translateY(" + -ta.scrollTop + "px)";
     }
-    me.set = function (v) { ta.value = v; me.mark(0); paint(); };
+    // Undo and Redo (Zack, 2026-12-11): our own history, because putting code in by a button (Show me, Start
+    // again, the symbol keys) breaks the browser's own undo. Typing is grouped: one step per pause.
+    var hist = [{ v: value, s: 0 }], hi = 0, histT = 0;
+    function snap() {
+      clearTimeout(histT); histT = 0;
+      if (hist[hi].v === ta.value) return;
+      hist = hist.slice(0, hi + 1); hist.push({ v: ta.value, s: ta.selectionStart }); if (hist.length > 200) hist.shift(); hi = hist.length - 1; me.onHist();
+    }
+    function go(d) {
+      if (histT) snap();
+      var n = hi + d; if (n < 0 || n >= hist.length) return;
+      hi = n; ta.value = hist[hi].v; ta.setSelectionRange(hist[hi].s, hist[hi].s); me.mark(0); paint(); onChange(ta.value); me.onHist();
+    }
+    me.undo = function () { go(-1); ta.focus(); };
+    me.redo = function () { go(1); ta.focus(); };
+    me.can = function () { return { undo: hi > 0 || (!!histT && hist[hi].v !== ta.value), redo: hi < hist.length - 1 && !histT }; };
+    me.onHist = function () {};
+    me.set = function (v, fresh) { ta.value = v; me.mark(0); paint(); if (fresh) { clearTimeout(histT); histT = 0; hist = [{ v: v, s: 0 }]; hi = 0; me.onHist(); } else snap(); };
     me.get = function () { return ta.value; };
     me.setLang = function (l) { me.lang = l; ta.setAttribute("aria-label", "Your " + l.toUpperCase() + " code"); paint(); };
     function band(el, line) {
@@ -125,11 +142,14 @@
       if (back) { var p = ta.selectionStart - back; ta.setSelectionRange(p, p); }
       changed();
     };
-    function changed() { me.mark(0); paint(); onChange(ta.value); }
+    function changed() { me.mark(0); paint(); onChange(ta.value); clearTimeout(histT); histT = setTimeout(snap, 600); me.onHist(); }
     ta.addEventListener("input", changed);
     ta.addEventListener("scroll", sync);
     ta.addEventListener("keydown", function (ev) {
-      var ind = me.lang === "py" ? "    " : "  ";
+      var ind = me.lang === "py" ? "    " : "  ", k = (ev.key || "").toLowerCase();
+      if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (k === "z" || k === "y")) {   // Ctrl+Z undo, Ctrl+Y or Ctrl+Shift+Z redo (Cmd on a Mac)
+        ev.preventDefault(); if (k === "y" || ev.shiftKey) me.redo(); else me.undo(); return;
+      }
       if (ev.key === "Tab" && !ev.ctrlKey && !ev.altKey) {
         ev.preventDefault();
         var s = ta.selectionStart, ls = ta.value.lastIndexOf("\n", s - 1) + 1;
@@ -264,6 +284,17 @@
     f.click();
   }
   // "Start again" asks to be pressed twice, so work is never wiped by one slip
+  // Undo, Redo and Start again sit in the editor's top bar (Zack, 2026-12-11)
+  function histBtns() {
+    return '<span class="ce-hist"><button type="button" class="ce-hb" data-undo2 title="Undo (Ctrl + Z)" disabled>' + ic("undo") + '<span>Undo</span></button>' +
+      '<button type="button" class="ce-hb" data-redo2 title="Redo (Ctrl + Y)" disabled>' + ic("redo") + '<span>Redo</span></button>' +
+      '<button type="button" class="ce-hb" data-reset title="Put the starting code back">' + ic("cycle") + "<span>Start again</span></button></span>";
+  }
+  function wireHist(pane, ed) {
+    var u = pane.querySelector("[data-undo2]"), r = pane.querySelector("[data-redo2]");
+    ed.onHist = function () { var c = ed.can(); u.disabled = !c.undo; r.disabled = !c.redo; };
+    u.onclick = function () { ed.undo(); }; r.onclick = function () { ed.redo(); };
+  }
   function twice(btn, label, fn) {
     btn.addEventListener("click", function () {
       if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.querySelector("span").textContent = "Press again to wipe your code"; btn.classList.add("ce-sure");
@@ -307,7 +338,7 @@
       '<button type="button" class="ce-run" data-next hidden>' + ic("stairs") + "<span>Next line</span></button>" +
       '<button type="button" class="ce-step" data-finish hidden>' + ic("play") + "<span>Run to the end</span></button>" +
       '<button type="button" class="ce-stop" data-stop hidden>' + ic("xcircle") + "<span>Stop</span></button>" +
-      '<span class="ce-status" aria-live="polite"></span><span class="ce-saved" aria-live="polite"></span></div>' +
+      '<span class="ce-status" aria-live="polite"></span><span class="ce-saved" aria-live="polite"></span>' + histBtns() + '</div>' +
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
       '<div class="ce-wright"><div class="ce-tabs" role="tablist"><button type="button" role="tab" data-tab="out" aria-selected="true">' + ic("terminal") + "<span>Output</span></button>" +
       '<button type="button" role="tab" data-tab="draw" aria-selected="false" hidden>' + ic("pen") + "<span>Drawing</span></button>" +
@@ -318,14 +349,14 @@
       '<div class="ce-fs" data-panel="files" hidden></div>' +
       '<div class="ce-vars"><div class="ce-vh">' + ic("box") + "<b>Variables</b><span>what each one holds</span></div><div class=\"ce-vt\"><p class=\"ce-vnone\">Variables show here when your program runs.</p></div></div>" +
       "</div></div>" +
-      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Copy as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Copy as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + "</div>" + (LES ? "" : exPanel(PY_EX)) + "</div>" +
       '<div class="ce-err" hidden></div>';
     var $ = function (s) { return pane.querySelector(s); };
     var out = $(".ce-out"), errBox = $(".ce-err"), savedEl = $(".ce-saved"), turt = $(".ce-turtle"), status = $(".ce-status"), vt = $(".ce-vt");
     var B = { run: $("[data-run]"), step: $("[data-step]"), next: $("[data-next]"), finish: $("[data-finish]"), stop: $("[data-stop]") };
     var ed = Editor($(".ce-ed"), "py", load("py", PY_START), function (v) { keep("py", v); saved(savedEl); errBox.hidden = true; tell("mbz:typed", { py: v }); });
     if (LES) root.mbzSet = function (v) { if (running) stop(); ed.set(v); keep("py", v); errBox.hidden = true; tell("mbz:typed", { py: v }); };
-    $(".ce-symhost").appendChild(symbar(ed, "py"));
+    $(".ce-symhost").appendChild(symbar(ed, "py")); wireHist(pane, ed);
     var printed = "", running = false, stopNow = false, lines = 0, pendingInput = null, mode = "", waitStep = null, lastVals = {}, steps = 0, code = "";
 
     function tab(which) {
@@ -673,11 +704,11 @@
       '<div class="ce-win"><div class="ce-wbar"><div class="ce-files" role="tablist" aria-label="Which file">' +
       '<button type="button" role="tab" data-f="html" aria-selected="true"><b>HTML</b><span>what is on the page</span></button>' +
       '<button type="button" role="tab" data-f="css" aria-selected="false"><b>CSS</b><span>how it looks</span></button></div>' +
-      '<span class="ce-saved" aria-live="polite"></span></div>' +
+      '<span class="ce-saved" aria-live="polite"></span>' + histBtns() + '</div>' +
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
       '<div class="ce-wright"><div class="ce-tabs"><span class="ce-tabname">' + ic("globe") + '<span>Your web page</span></span><span class="ce-keys">changes as you type</span><button type="button" class="ce-clear" data-big>Full screen</button></div>' +
       '<iframe class="ce-view" title="Your web page" sandbox="allow-scripts allow-modals allow-popups"></iframe></div></div>' +
-      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Copy as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + tool("reset", "cycle", "Start again") + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
+      '<div class="ce-wfoot">' + (LES ? "" : tool("exbtn", "book", "Examples")) + tool("dl", "file", "Download") + tool("png", "image", "Copy as picture") + (LES ? "" : tool("open", "folder", "Open a file")) + "</div>" + (LES ? "" : exPanel(HTML_EX)) + "</div>" +
       '<div class="ce-check" aria-live="polite"></div>';
     var fname = { textContent: "" };
     var files = { html: load("html", HTML_START), css: load("css", CSS_START) }, cur = LES && LES.file === "css" ? "css" : "html";
@@ -686,7 +717,7 @@
       files[cur] = v; keep(cur, v); saved(savedEl);
       clearTimeout(t); t = setTimeout(update, 300);
     });
-    var bar = symbar(ed, cur); pane.querySelector(".ce-symhost").appendChild(bar);
+    var bar = symbar(ed, cur); pane.querySelector(".ce-symhost").appendChild(bar); wireHist(pane, ed);
     function doc() {
       var h = files.html, css = "<style>\n" + files.css + "\n</style>";
       if (/<html[\s>]|<head[\s>]|<!doctype/i.test(h)) return /<\/head>/i.test(h) ? h.replace(/<\/head>/i, css + "\n</head>") : css + h;
@@ -701,7 +732,7 @@
       tell("mbz:page", { html: files.html, css: files.css, doc: view });
     }
     function sw(f) {
-      cur = f; ed.setLang(f); ed.set(files[f]); bar.fill(f);
+      var fresh = f !== cur; cur = f; ed.setLang(f); ed.set(files[f], fresh); bar.fill(f);
       fname.textContent = f === "html" ? "Your HTML" : "Your CSS";
       pane.querySelectorAll("[data-f]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-f") === f ? "true" : "false"); });
       update();
