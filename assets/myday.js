@@ -137,6 +137,7 @@
     return '<div class="md-hd"><div class="md-ttl"><h1>' + esc(title) + '</h1><p class="md-sub">' + esc(sub) + "</p></div>" +
       '<div class="md-addw"><button type="button" class="md-addb" data-act="add" aria-expanded="' + addOpen + '">' + (I.plus || "") + "<span>Add</span></button>" +
       (addOpen ? '<div class="md-menu" role="menu">' + ADDS.map(function (a) { return '<button type="button" role="menuitem" data-add="' + a[0] + '"><i class="md-dotc ' + a[1] + '"></i>' + a[2] + "</button>"; }).join("") + "</div>" : "") + "</div>" +
+      '<button type="button" class="md-editb md-sowb" data-add="sow">' + (I.book || I.layers || "") + "<span>Scheme of work</span></button>" +
       '<button type="button" class="md-editb" data-act="edit">' + (I.pen || "") + "<span>Edit</span></button></div>" +
       '<div class="md-hd2"><div class="md-tog" role="group" aria-label="Show">' +
       '<button type="button" data-v="today" aria-pressed="' + (view === "today") + '">Day</button>' +
@@ -528,7 +529,7 @@
       '<button type="button" class="md-cancel" data-act="cancel" style="margin-left:auto">Done</button></div>';
     h += '<div class="md-tog md-ytabs" role="group" aria-label="Year">' + ys.map(function (y) { return '<button type="button" class="y' + Math.min(y, 11) + '" data-sowy="' + y + '" aria-pressed="' + (y === sowY) + '">Year ' + y + "</button>"; }).join("") + "</div>";
     h += '<div class="md-sgrid md-sowgrid"><div class="md-sowmain y' + Math.min(sowY, 11) + '">';
-    if (!units.length) h += '<p class="md-none">No Year ' + sowY + " lessons yet. Add your first unit below.</p>";
+    if (!units.length) h += '<p class="md-none">No Year ' + sowY + " lessons yet. Start from a ready-made scheme, or add your own units below.</p>" + readyBox(true);
     units.forEach(function (u, ui) {
       h += '<div class="md-unit"><h2><span>Unit ' + esc(u.u) + "</span>" + esc(u.un) + "</h2>";
       u.ls.forEach(function (o) {
@@ -546,6 +547,7 @@
       h += '<div class="md-sadd"><input id="mf-nl' + ui + '" maxlength="100" placeholder="New lesson name" aria-label="New lesson in unit ' + esc(u.u) + '"><button type="button" class="md-add" data-sowaddl="' + ui + '">' + (I.plus || "") + "<span>Add lesson</span></button></div></div>";
     });
     h += '<div class="md-sadd md-saddu"><input id="mf-nu" maxlength="80" placeholder="New unit name, e.g. Networks" aria-label="New unit name"><button type="button" class="md-add" data-act="sowaddu">' + (I.plus || "") + "<span>Add unit</span></button></div>";
+    if (units.length) h += readyBox(false);
     h += '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
     var pk = sow[sowPick];
     if (pk && pk.y === sowY) {
@@ -568,6 +570,42 @@
       h += "</div></div>";
     }
     return h + "</div></div>";
+  }
+  // Ready-made schemes (Zack, 2026-12-11): Years 10 and 11 get the OCR J277 topics in spec order (one unit per topic,
+  // one lesson per sub topic, its topic page and ready-made lesson attached); Years 7 to 9 get the KS3 topics in site
+  // order (one unit per topic with its page attached). Units the year already has (same name) are left alone.
+  function readyUnits(mode) {
+    if (mode === "ks3") return (C.ks3 || []).filter(function (t) { return /^\/ks3\/learn\//.test(t[1]) && (t[2] || []).indexOf(sowY) >= 0; })
+      .map(function (t) { return { un: t[0], ls: [{ n: t[0], res: [{ k: "page", t: t[0], u: t[1] }] }] }; });
+    return (C.gcse || []).filter(function (t) { return mode === "all" || (mode === "p1") === (String(t.c).charAt(0) === "1"); }).map(function (t) {
+      return { u: t.c, un: t.n, ls: t.s.map(function (x) {
+        var r = [{ k: "topic", t: x[0] + " " + x[1], u: x[2] }];
+        var bl = BANK && (BANK.built || []).filter(function (l) { return l.sub === x[0]; })[0];
+        if (bl) r.unshift({ k: "lesson", t: bl.t || x[0] + " lesson", u: "built:" + x[0] });
+        return { n: x[0] + " " + x[1], res: r };
+      }) };
+    });
+  }
+  function readyBox(big) {
+    var opts = sowY >= 10 ? [["all", "Whole OCR course", "1.1 to 2.5"], ["p1", "Paper 1 topics", "1.1 to 1.6"], ["p2", "Paper 2 topics", "2.1 to 2.5"]] : sowY >= 7 ? [["ks3", "KS3 topics for Year " + sowY, "in site order"]] : [];
+    if (!opts.length) return "";
+    return '<div class="md-ready' + (big ? " big" : "") + '"><b>' + (I.layers || "") + "Ready-made scheme</b><span>" + (sowY >= 10 ? "OCR J277 topics in spec order, one lesson per sub topic, with its page and lesson attached." : "The site's KS3 topics in order, each with its page attached.") +
+      " You can rename, add and delete after.</span><div>" + opts.map(function (o) { return '<button type="button" class="md-add" data-sowready="' + o[0] + '">' + (I.plus || "") + "<span>" + o[1] + " <small>" + o[2] + "</small></span></button>"; }).join("") + "</div></div>";
+  }
+  function addReady(mode) {
+    var have = {}, mx = 0, add = [], nres = [];
+    (sow || []).forEach(function (x) { if (x.y === sowY) { have[x.un] = 1; have["u" + x.u] = 1; mx = Math.max(mx, parseInt(x.u, 10) || 0); } });
+    readyUnits(mode).forEach(function (U) {
+      if (have[U.un]) return;
+      var u = U.u && !have["u" + U.u] ? U.u : String(++mx);
+      U.ls.forEach(function (L, i) {
+        var x = { y: sowY, u: u, un: U.un, l: String(i + 1), n: L.n };
+        add.push(x);
+        L.res.forEach(function (r) { nres.push({ w: sKey(x), k: r.k, t: r.t, u: r.u }); });
+      });
+    });
+    if (!add.length) { msg = "Those units are already in Year " + sowY + "."; draw(); msg = ""; return; }
+    saveTT({ sow: (sow || []).concat(add), res: (res || []).concat(nres) }, "Added " + add.length + " lessons to Year " + sowY + ".");
   }
   function shiftPlan(k, by) {   // a lesson went in or out at place k of this year's list: classes past it keep their lesson
     var m = monday(new Date());
@@ -596,6 +634,7 @@
       return true;
     }
     if (b.dataset.rdel) { var ri = +b.dataset.rdel; saveTT({ res: (res || []).filter(function (x, j) { return j !== ri; }) }, "Removed."); return true; }
+    if (b.dataset.sowready) { addReady(b.dataset.sowready); return true; }
     if (b.dataset.sowy) { sowY = +b.dataset.sowy; sowEd = -1; sowPick = -1; draw(); return true; }
     if (b.dataset.sowpick) { sowPick = +b.dataset.sowpick === sowPick ? -1 : +b.dataset.sowpick; sowEd = -1; draw(); return true; }
     if (a === "sowpickx") { sowPick = -1; draw(); return true; }
@@ -1067,6 +1106,7 @@
     cached = { rows: demo };
   }
   if (cached && Array.isArray(cached.rows)) take(cached);
+  if (/^#sow\b/.test(location.hash) && document.getElementById("md")) lessons = true;   // /my-day/#sow opens the scheme of work
   draw();
   window.addEventListener("resize", fit);
   setInterval(function () { if (!editing && !ed && !meeting && !cover && !lessons && !slot && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
