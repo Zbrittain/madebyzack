@@ -309,6 +309,8 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Header search shows best 6 matches in place. site.js adds .compact / .tiny when the header overflows.
 - 2026-12-09: search has All / KS3 / KS4 toggle buttons (search page and header results), remembered in localStorage mbz-searchlevel. Level = item "l" if set, else y "KS3" means KS3, everything else KS4. Visible "OCR GCSE" labels renamed "KS4 GCSE" (Zack); "OCR: <spec name>" lines and J277 codes kept.
 
+- 2026-12-11: Zack picked "menus named after jobs" (mockups in project files screenshots/site-structure/). Stage 1 live: pupils see Learn, Practise, Play, Code; signed-in teachers see their own gold menu instead (My day for admins, Lessons, Games, Library) from TNAV in build.py (.p-nav/.t-nav/.o-nav). Library = /study/ plus teacher-only links to Practise, Code, pupil games. Planned next: tab row on each section page, one Lessons list, all exam questions in Practise, Me page (badges + Brittcoins, no XP wording), Classes (set work, results; PLUS tag for paid). Admin stays on /settings/.
+
 ## Standing work orders
 
 - Keep reviewing pages: content accuracy, exam questions (hints, fuller mark schemes with accept/reject notes), typos. Small PRs per topic.

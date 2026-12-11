@@ -598,8 +598,8 @@ def crumb_nav(crumbs):
 # header (a row of buttons under the bar on phones) and in the footer. No drop-downs: each button just opens its page. Add a card for it in build_home too.
 HAS_GAMES = os.path.isdir(os.path.join(ROOT, "content", "games"))
 NAV = [("home", "/", "Home", "home", "The start page."),
-       ("gcse", "/study/", "Study", "book", "Pick KS3 (Years 7 to 9) or KS4 GCSE (Years 10 and 11)."),
-       ("revise", "/revise/", "Exam", "pen", "Ready-made exam papers and topic tests, or build your own.")]
+       ("gcse", "/study/", "Learn", "book", "Pick KS3 (Years 7 to 9) or KS4 GCSE (Years 10 and 11)."),
+       ("revise", "/revise/", "Practise", "pen", "Ready-made exam papers and topic tests, or build your own.")]
 if HAS_GAMES:
     NAV.append(("play", "/play/", "Play", "play", "Quiz games: join your class's live game, or practise on your own."))
 NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS step by step, or write your own code in the editor."))
@@ -610,7 +610,13 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer. 200 levels.", "codebot", "Logic puzzle"],
               ["/type/", svg("keyboard"), "Type Trek", "Learn the keys, then race.", "typing", "Typing"]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
-NAV.append(("teach", "/teach/", "Teach", "monitor", "Teachers: lessons, exams to present, hosting games, reports."))
+# Teachers get their own top menu instead of the pupil one (Zack picked "menus named after jobs", 2026-12-11; mockups in
+# project files screenshots/site-structure/). Same look, different buttons. Built into every page; CSS shows one set:
+# .p-nav for pupils and guests, .t-nav when html.is-teacher, .o-nav also needs html.is-owner (My day is admin only for now).
+TNAV = [("myday", "/my-day/", "My day", "calendar", "o"),
+        ("teach", "/teach/", "Lessons", "book", ""),
+        ("host", "/play/host/", "Games", "play", ""),
+        ("gcse", "/study/", "Library", "layers", "")]
 # Host: no longer a top menu button (Zack's report, 2026-12-10). Teachers reach it from the Teach page's big choices.
 
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
@@ -636,12 +642,13 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         crumb_html = f'<div class="locbar">{back}<div class="trail">{crumb_nav(crumbs)}</div></div>'
     if nav is None:
         nav = "gcse" if any(n.startswith(("GCSE", "KS4 GCSE")) for n, u in crumbs) else ""
-    def navlink(key, href, label):
+    def navlink(key, href, label, who="p"):
         cur = ' aria-current="page"' if nav == key else ""
-        cls = ' class="t-nav"' if key in ("teach", "host") else ""
+        cls = ' class="t-nav o-nav"' if who == "o" else ' class="t-nav"' if who == "t" else ' class="p-nav"'
         return f'<a href="{href}"{cls}{cur}>{label}</a>'
     mainnav = "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>') for k, h, l, i, d in NAV if k != "home")   # no Home button: the logo goes home (Zack, 2026-12-09)
-    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV if k not in ("teach", "host"))
+    mainnav += "".join(navlink(k, h, f'{svg(i)}<span>{e(l)}</span>', w or "t") for k, h, l, i, w in TNAV)
+    foot = "".join(f'<a href="{h}">{e(l)}</a>' for k, h, l, i, d in NAV)
     search_btn = (f'<div class="hsearch" id="hsearch"><form class="hsform" action="/search/" role="search">{svg("search")}'
                   '<input type="search" name="q" id="hsq" placeholder="Search topics" aria-label="Search the site" autocomplete="off" enterkeyhint="search"></form>'
                   '<div class="hspanel" id="hspanel" hidden><p class="hsstatus" id="hsstatus" aria-live="polite"></p><ul class="hsres" id="hsres"></ul>'
@@ -920,7 +927,7 @@ def build_revise():
 <p class="tzone t-show"><span class="tonly">{svg("key")}Teacher only</span><span>Lessons with animations to show the class, and your own lessons, are in Teach.</span><a href="/teach/#lessons">Teach</a></p>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
-    write("/revise/", page("Exam", body, [("Home", "/"), ("Exam", None)], nav="revise",
+    write("/revise/", page("Practise", body, [("Home", "/"), ("Practise", None)], nav="revise",
                            desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
 
 HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
@@ -997,7 +1004,7 @@ def build_my_day():
 If you were already signed in, sign out and sign in again once.</p></div>
 <div class="md-in"><div id="md"><p>Loading your timetable...</p></div></div>
 {my_day_js()}'''
-    write("/my-day/", page("My timetable", body, (), nav="teach", index=False, main_cls="tcwide mdmain",
+    write("/my-day/", page("My timetable", body, (), nav="myday", index=False, main_cls="tcwide mdmain",
                            desc="Private teacher timetable."))
 
 
@@ -1126,11 +1133,11 @@ def build_home():
              ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
     how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
     # What's on this site: one card per feature, so students and teachers can see where everything is.
-    feats = [("gcse", "/study/", "book", "Study", f"KS3 topics and skill cards, or all {n_over} KS4 GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
+    feats = [("gcse", "/study/", "book", "Learn", f"KS3 topics and skill cards, or all {n_over} KS4 GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
     feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
     if HAS_GAMES:
         feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
-    feats.insert(2, ("revise", "/revise/", "pen", "Exam", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
+    feats.insert(2, ("revise", "/revise/", "pen", "Practise", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
     if HAS_GAMES:
         feats.append(("codebot", "/play/dotpath/", "route", "Dotpath", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Dotpath"))
     feats.append(("code", "/code/", "terminal", "Code", "Learn Python, HTML and CSS one small step at a time, or open the code editor. Your work saves by itself.", "Start coding"))
@@ -1281,7 +1288,7 @@ def build_course():
 <p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
 {"".join(parts)}"""
-    write("/gcse/", page("KS4 GCSE Computer Science", body, [("Home", "/"), ("Study", "/study/"), ("KS4 GCSE", None)], full_title="KS4 GCSE Computer Science (J277): every topic · MadeByZack",
+    write("/gcse/", page("KS4 GCSE Computer Science", body, [("Home", "/"), ("Learn", "/study/"), ("KS4 GCSE", None)], full_title="KS4 GCSE Computer Science (J277): every topic · MadeByZack",
                           desc="Every KS4 GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
@@ -1491,7 +1498,7 @@ def build_games():
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
-    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Teach", "/teach/"), ("Host a game", None)], nav="teach", head=head,
+    write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Teach", "/teach/"), ("Host a game", None)], nav="host", head=head,
                               main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
 
 
@@ -2112,14 +2119,20 @@ def build_study():
            ("/gcse/", "cpu", "KS4 GCSE", "Years 10 and 11 · J277", f'{len(SUBS)} topic pages · exam questions', "#5b4bc4")]
     btns = "".join(f'<a class="st-big" href="{h}" style="--pc:{c}"><span class="st-ic">{svg(i)}</span><span class="st-t">{e(t)}</span>'
                    f'<span class="st-s">{e(s_)}</span><span class="st-n">{e(n)}</span><span class="st-go">Start {e(t)}{svg("arrowright")}</span></a>' for h, i, t, s_, n, c in big)
-    body = f"""<h1>Study</h1>
+    # Teachers reach this page from Library in their own menu, so it also links what pupils see elsewhere (2026-12-11).
+    lib = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in (
+        ("/revise/", "pen", "Practise", "Exam papers and topic tests"), ("/code/", "terminal", "Code", "Lessons, toolbox and editor"),
+        ("/play/", "play", "Pupils' games", "Join screen and games to play alone")))
+    body = f"""<h1>Learn</h1>
 <p class="lede">Which course are you on?</p>
-<div class="st-pick">{btns}</div>"""
-    write("/study/", page("Study", body, [("Home", "/"), ("Study", None)], nav="gcse", full_title="Study: KS3 Computing or KS4 GCSE Computer Science · MadeByZack",
+<div class="st-pick">{btns}</div>
+<div class="t-show lib-more" style="flex-direction:column;margin-top:24px"><h2>Also in the Library</h2>
+<nav class="ad-tiles" aria-label="More for teachers">{lib}</nav></div>"""
+    write("/study/", page("Learn", body, [("Home", "/"), ("Learn", None)], nav="gcse", full_title="Learn: KS3 Computing or KS4 GCSE Computer Science · MadeByZack",
                           desc="Pick your course: KS3 Computing (Years 7 to 9) or KS4 GCSE Computer Science J277 (Years 10 and 11)."))
 
 def build_ks3():
-    crumbs0 = [("Home", "/"), ("Study", "/study/"), ("KS3", None)]
+    crumbs0 = [("Home", "/"), ("Learn", "/study/"), ("KS3", None)]
     def yattr(ys):
         return " ".join(str(y) for y in ys)
     learn = "".join(f'<li data-k3y="{yattr(t["years"])}"><a class="subcard" href="/ks3/learn/{t["slug"]}/">{badge(t["icon"])}<span class="scbody"><span class="sct">{e(t["name"])}</span>'
