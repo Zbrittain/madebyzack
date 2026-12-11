@@ -37,7 +37,9 @@ export function buildPodium(mode, rows) {
       b.min = min; boards.push(b);
     }
   }
-  return { mode, boards, places };
+  // Every player's main score (kept on the game only, never sent): the Brittcoin prize is your score as a share of the best
+  const vals = {}; rows.forEach((r) => { vals[r.pid || r.nick] = Number(r.v) || 0; });
+  return { mode, boards, places, vals, best: pts.length ? Number(pts[0].v) || 0 : 0 };
 }
 
 // What one browser is sent: the boards, plus (for a pupil) their own places

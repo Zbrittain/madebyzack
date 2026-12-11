@@ -394,7 +394,7 @@ async function podiumOf(meta, code, games) {
   return p;
 }
 
-// Brittcoins at the end of a game: 1st place 100 down to 10 for last, the whole winning team 100 (rewards.mjs prizeFor).
+// Brittcoins at the end of a game: 10 + your score as a share of the best (best gets 100), the whole winning team 100 (rewards.mjs prizeFor).
 // Only signed-in players get them; guests are told signed-in players earn them. Paid once per game: the player's row
 // remembers it (so later checks are cheap) and so does the user's record (rewards.mjs gamePrize).
 async function prize({ out, meta, code, pid, uid, keys, users, games }) {
@@ -407,9 +407,12 @@ async function prize({ out, meta, code, pid, uid, keys, users, games }) {
   const of = Math.max(1, players.filter((q) => q.sk !== hostRow && !gone.has(q.sk)).length);
   const place = Number(out.rank || (out.me && out.me.place)) || of;
   const won = out.teamWon === true || (meta.mode === "bughunt" && out.win === true);
+  // Your main score as a share of the best score in this game (podium.mjs keeps every player's score)
+  let score = 0, share = 0;
+  try { const pod = await podiumOf(meta, code, games); score = (pod.vals || {})[pid] || 0; share = pod.best > 0 ? score / pod.best : 0; } catch (e) { share = 0; }
   const rec = await users.get(uid);
   if (!rec) return null;
-  const got = R.gamePrize(rec, { code, mode: meta.mode, place, of, won });
+  const got = R.gamePrize(rec, { code, mode: meta.mode, place, of, won, share, score });
   if (got) { R.checkBadges(rec); await users.put(rec); }
   p.prize = got || { coins: 0, place, of, won, before: true };
   await games.putPlayer(p);
