@@ -287,8 +287,8 @@
   // Choices first (words, difficulty, length: Zack's report 2026-12-10), then the game. The picture always keeps its
   // 16:9 shape and fits the window (it was squashed on short laptop screens); Full screen fills the screen.
   // Difficulty is word length and speed together (Zack picked this, 2026-12-11)
-  var SPEEDS = [["easy", "Easy", 0.7, "Short words, slow", 2, 5], ["normal", "Normal", 1, "Medium words", 3, 7], ["hard", "Hard", 1.35, "Long words, fast", 5, 11]];
-  var LENGTHS = [["lives", "Until I run out of lives"], ["t60", "1 minute"], ["t120", "2 minutes"], ["t300", "5 minutes"], ["p300", "Get 300 points"], ["p1000", "Get 1000 points"]];
+  var SPEEDS = [["easy", "Easy", 0.7, "Short and slow", 2, 5], ["normal", "Normal", 1, "Medium words", 3, 7], ["hard", "Hard", 1.35, "Long and fast", 5, 11]];
+  var LENGTHS = [["lives", "Lives", "Until they run out"], ["t60", "1 minute", "Timed"], ["t120", "2 minutes", "Timed"], ["t300", "5 minutes", "Timed"], ["p300", "300 points", "Race to it"], ["p1000", "1000 points", "Race to it"]];
   function opts() { try { return JSON.parse(localStorage.getItem("mbz-type-game") || "{}"); } catch (e) { return {}; } }
   function runCanvas(id, el, o, setup) {
     var g = byId[id], lives = id === "keys" || id === "rain" ? 5 : 3, raf = 0, G = null, paused = false, last = 0;
@@ -296,7 +296,7 @@
     if (!o.keys && cfg.cat === "mine") cfg.cat = "every";
     var cats = id === "keys" ? [["mine", "My letters", "Just the keys you've learned"], ["every", "All letters", "Every key"]] :
       [["mine", "My letters", "Words from your keys"], ["every", "Everyday", "Common words"], ["animals", "Animals", "Cat, panda, zebra"], ["food", "Food", "Pizza, mango, toast"],
-       ["sport", "Sport", "Goal, tennis, relay"], ["space", "Space", "Moon, rocket, comet"], ["ks3", "KS3 computing", "From the KS3 pages"], ["gcse", "GCSE computing", "From the GCSE pages"]];
+       ["sport", "Sport", "Goal, tennis, relay"], ["space", "Space", "Moon, rocket, comet"], ["ks3", "KS3", "Computing words"], ["gcse", "GCSE", "Computing words"]];
     if (!o.keys) cats = cats.filter(function (c) { return c[0] !== "mine"; });
     if (!cats.some(function (c) { return c[0] === cfg.cat; })) cfg.cat = cats[0][0];
     function keyName() { return cfg.len === "lives" ? id : id + "-" + cfg.len; }
@@ -305,7 +305,7 @@
       if (!b) return "No best score yet for this choice.";
       return cfg.len.charAt(0) === "p" ? "Quickest to " + cfg.len.slice(1) + " points: " + Math.floor(b / 60) + ":" + ("0" + b % 60).slice(-2) : "Best: " + b + " points";
     }
-    function tiles(list, cur, k) { return '<div class="tt-tiles">' + list.map(function (x) { return '<button type="button" class="tt-tile" data-' + k + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '"><b>' + esc(x[1]) + "</b>" + (x[3] || x[2] && typeof x[2] === "string" ? "<span>" + esc(typeof x[2] === "string" ? x[2] : x[3]) + "</span>" : "") + "</button>"; }).join("") + "</div>"; }
+    function tiles(list, cur, k) { return '<div class="tt-tiles" style="--n:' + list.length + '">' + list.map(function (x) { return '<button type="button" class="tt-tile" data-' + k + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '"><b>' + esc(x[1]) + "</b>" + (x[3] || x[2] && typeof x[2] === "string" ? "<span>" + esc(typeof x[2] === "string" ? x[2] : x[3]) + "</span>" : "") + "</button>"; }).join("") + "</div>"; }
     // 1. the choices (Zack, 2026-12-11): a banner, three rows of big tiles, and a huge Play button with your best score.
     // The last choice is remembered.
     function menu() {
@@ -313,9 +313,9 @@
       el.innerHTML = '<div class="tt-banner tt-bn-' + id + '"><span class="tt-bart" aria-hidden="true">' + g.art() + '</span><div class="tt-btxt"><span class="tt-badge">Solo</span><h1>' + esc(g.name) + "</h1><p>" + esc(g.how) + "</p></div></div>" +
         '<div class="tt-trows">' +
         '<div class="tt-trow"><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + "</p>" + tiles(cats, cfg.cat, "cat") + "</div>" +
-        '<div class="tt-trow"><p class="g-lbl">Difficulty</p>' + tiles(SPEEDS, cfg.sp, "sp") + "</div>" +
-        '<div class="tt-trow"><p class="g-lbl">How long</p>' + tiles(LENGTHS, cfg.len, "len") + "</div></div>" +
-        '<div class="tt-playrow"><button type="button" class="tt-bigplay" id="tg-go"><b>Play</b><span>' + esc(bestText()) + '</span></button><span class="gm g-small">or press Enter</span></div>';
+        '<div class="tt-trow2"><div class="tt-trow tt-tsp"><p class="g-lbl">Difficulty</p>' + tiles(SPEEDS, cfg.sp, "sp") + "</div>" +
+        '<div class="tt-trow tt-tlen"><p class="g-lbl">How long</p>' + tiles(LENGTHS, cfg.len, "len") + "</div>" +
+        '<div class="tt-playcol"><button type="button" class="tt-bigplay" id="tg-go"><b>Play</b><span>' + esc(bestText()) + '</span></button><span class="gm g-small">or press Enter</span></div></div></div>';
       el.querySelectorAll("[data-cat],[data-sp],[data-len]").forEach(function (b) {
         b.onclick = function () { ["cat", "sp", "len"].forEach(function (k) { if (b.hasAttribute("data-" + k)) cfg[k] = b.getAttribute("data-" + k); }); try { localStorage.setItem("mbz-type-game", JSON.stringify(cfg)); } catch (e) {} menu(); };
       });
