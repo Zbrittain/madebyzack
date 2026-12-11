@@ -27,6 +27,7 @@
 //   POST /game/leave  {code}                                -> pupil closed the tab in the lobby: off the list
 //   POST /game/end    {code}                  host only     -> straight to results
 //   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") Fort Fight (mode "fort") and Paint Rush (mode "paint") have their own routes: see paint.mjs, fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
+import { lessonRoute, cleanLessonSettings } from "./lesson.mjs";
 import crypto from "node:crypto";
 import { readFileSync } from "node:fs";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
@@ -199,24 +200,25 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
     const race = body.mode === "race";   // Class race / Class test (race.mjs) gets the text to type, no questions
-    const questions = draw || geo || race ? [] : cleanQuestions(body.questions);
+    const lesson = body.mode === "lesson";   // Live lessons (lesson.mjs): a full lesson page, no questions
+    const questions = draw || geo || race || lesson ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
     const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
     const fort = body.mode === "fort";       // Fort Fight (fort.mjs)
     const paint = body.mode === "paint";     // Paint Rush (paint.mjs)
-    const settings = race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const settings = lesson ? cleanLessonSettings(body.settings) : race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     const places = geo ? cleanPlaces(body.places, fail) : undefined;
     const text = race ? cleanRaceText(body.text, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: lesson ? "lesson" : race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       // Pixel Pictures and Pin Point only use the full screen rule
-      item.guard = draw || geo || race ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
+      item.guard = draw || geo || race || lesson ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
       if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
       if (body.endShow === "board") item.endShow = "board";   // teacher switch: pupils' screens say "look at the board" at the end
       if (draw) item.words = words;
@@ -430,6 +432,7 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "paint") return paintRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "race") return raceRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "lesson") return lessonRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");

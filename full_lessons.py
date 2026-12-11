@@ -126,6 +126,10 @@ def good_bad(point):
 def build(ctx, lessons):
     e, svg, badge, page, write, sub_url, BUILD = (ctx[k] for k in ("e", "svg", "badge", "page", "write", "sub_url", "BUILD"))
     out_dir = ctx["OUT"]
+    try:   # the game server: live lessons are hosted like a game (assets/livelesson.js, backend/api/lesson.mjs)
+        API = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "auth.json"), encoding="utf-8")).get("api", "")
+    except (OSError, ValueError):
+        API = ""
     for L in lessons:
         sub = L["sub"]
         subname = ctx["subname"](sub)
@@ -233,10 +237,11 @@ def build(ctx, lessons):
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
 <p class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</p>
 <p class="muted small t-show fl-gs">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the worksheet and pick "Make a copy for each student".</p>
-<div class="ls fl" id="ls" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps(ST if timed else []))}" data-nopptx>
+<div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps(ST if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>
-<script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>'''
+<script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>
+<script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/livelesson.js?v={BUILD}" defer></script>'''
         write(L["url"], page(L["title"], body, [("Home", "/"), ("Teach", "/teach/"), ("Full lessons", "/teach/lessons/"), (f'{sub} lesson {L["n"]}', None)],
                              nav="teach", main_cls="tcwide", desc=f'Ready-to-teach lesson on {subname}: slides, worksheet, answers and hints.'))
     # the list of every full lesson
