@@ -634,6 +634,13 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
            '\n<link rel="apple-touch-icon" href="/assets/images/icon-180.png">')
     if not index:
         seo += '\n<meta name="robots" content="noindex">'
+    elif len(crumbs) > 1:   # breadcrumb trail in Google results
+        items = [{"@type": "ListItem", "position": i + 1, "name": strip(title if i == len(crumbs) - 1 else n),
+                  **({"item": SITE + u} if u and "#" not in u else {})} for i, (n, u) in enumerate(crumbs)]
+        seo += ('\n<script type="application/ld+json">' + json.dumps(
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}) + "</script>")
+    if GOOGLE_VERIFY:
+        seo += f'\n<meta name="google-site-verification" content="{e(GOOGLE_VERIFY)}">'
     head = seo + head
     crumb_html = ""
     if crumbs:
@@ -759,6 +766,10 @@ def code_blocks(text):
 SITE = "https://madebyzack.co.uk"
 DEFAULT_DESC = "Free KS4 GCSE Computer Science (J277) revision: visual notes, interactives, exam questions with mark schemes, and live quiz games for the classroom."
 SITEMAP = []   # pages Google should find, filled in by write()
+# Teacher, admin and personal pages: always kept out of Google (SEO thread, 2026-12-11)
+PRIVATE_AREAS = ("teach/", "settings/", "reports/", "my-day/", "account/", "coins/", "character/")
+# Google Search Console: paste the code from its "HTML tag" option here (only the content="..." part)
+GOOGLE_VERIFY = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
 
 
 def write_seo_files():
@@ -775,6 +786,8 @@ def write(path, text):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     if "__PATH__" in text:   # page(): fill in this page's own address (canonical, og:url)
         text = text.replace("__PATH__", "/" + path.lstrip("/"))
+        if path.lstrip("/").startswith(PRIVATE_AREAS) and 'name="robots" content="noindex"' not in text:
+            text = text.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
         if 'name="robots" content="noindex"' not in text:
             SITEMAP.append(path)
     with open(full, "w", encoding="utf-8") as f:
@@ -927,7 +940,7 @@ def build_revise():
 <p class="tzone t-show"><span class="tonly">{svg("key")}Teacher only</span><span>Lessons with animations to show the class, and your own lessons, are in Teach.</span><a href="/teach/#lessons">Teach</a></p>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
 <script>window.MBZ_REVISE={cfg}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/revise.js?v={BUILD}" defer></script>'''
-    write("/revise/", page("Practise", body, [("Home", "/"), ("Practise", None)], nav="revise",
+    write("/revise/", page("Practise", body, [("Home", "/"), ("Practise", None)], nav="revise", full_title="GCSE Computer Science practice exam papers (OCR J277) · MadeByZack",
                            desc="Build your own GCSE Computer Science exam paper from the topics you pick, with a separate mark scheme."))
 
 HOME_LD = ('\n<script type="application/ld+json">' + json.dumps({
@@ -1179,7 +1192,7 @@ def build_home():
   <ol class="how">{how}</ol>
   <p class="hometip">{GEAR} Text too small, or the colours hard to read? Use the settings button at the top of every page.</p>
 </section>"""
-    write("/", page("Home", body, nav="home", full_title="MadeByZack: KS4 GCSE Computer Science (J277) revision and quiz games",
+    write("/", page("Home", body, nav="home", full_title="MadeByZack: free OCR GCSE Computer Science (J277) revision and quiz games",
                      head=HOME_LD))
 
 # Anything in a page section that students can tap, sort, step through or play with.
@@ -1262,7 +1275,7 @@ def build_subtopic(i, t, st):
 {exam}</div>
 <nav class="pager">{link(prev, "prev", "Previous")}{link(nxt, "next", "Next")}</nav>"""
     write(sub_url(code), page(f'{code} {PLAIN[code]}', body, [("Home", "/"), ("KS4 GCSE", "/gcse/"), (f'{t["code"]} {t["name"]}', f'/gcse/#{t["id"]}'), (code, None)],
-                              full_title=f'{code} {PLAIN[code]} · KS4 GCSE Computer Science',
+                              full_title=f'{code} {PLAIN[code]} · OCR GCSE Computer Science J277',
                               desc=f'{code} {st["name"]}: {st.get("summary", "")} KS4 GCSE Computer Science (J277) notes, interactives and exam questions with mark schemes.'))
 
 
@@ -1288,7 +1301,7 @@ def build_course():
 <p class="lede">OCR J277, in the same order as the specification. Pick a page to start.</p>
 {search_form()}
 {"".join(parts)}"""
-    write("/gcse/", page("KS4 GCSE Computer Science", body, [("Home", "/"), ("Learn", "/study/"), ("KS4 GCSE", None)], full_title="KS4 GCSE Computer Science (J277): every topic · MadeByZack",
+    write("/gcse/", page("KS4 GCSE Computer Science", body, [("Home", "/"), ("Learn", "/study/"), ("KS4 GCSE", None)], full_title="OCR GCSE Computer Science (J277): every topic · MadeByZack",
                           desc="Every KS4 GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
@@ -1495,7 +1508,7 @@ def build_games():
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/type.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/race.js?v={BUILD}" defer></script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
-    write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide",
+    write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide", full_title="Computer Science quiz games for the classroom · MadeByZack",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Teach", "/teach/"), ("Host a game", None)], nav="host", head=head,
@@ -1862,7 +1875,7 @@ def build_learn():
 <div class="cx-panel">{rows}
 <div class="cx-tiles">{tiles}</div></div>
 </div>"""
-    write("/code/", page("Code", body, [("Home", "/"), ("Code", None)], nav="code", head=js, main_cls="playwide",
+    write("/code/", page("Code", body, [("Home", "/"), ("Code", None)], nav="code", head=js, main_cls="playwide", full_title="Learn Python, HTML and CSS: free coding lessons · MadeByZack",
                          desc="Learn Python, HTML and CSS in short courses with the code editor right next to each lesson, or open the editor and write your own."))
     for L in LEARN["langs"]:
         col = CODE_COL.get(L["id"])
