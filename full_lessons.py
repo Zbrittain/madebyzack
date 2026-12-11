@@ -75,19 +75,20 @@ def stages(L):
     """The timed stages of a lesson, in order: [{id, n (name), k (teach / do / check), m: [minutes in 50, minutes in 60]}].
     Times come from "times" (starter, intro, plenary) and each part's "min" (explain, try, task) and each activity's "min"."""
     T = L.get("times") or {}
-    out = [{"id": "starter", "n": "Starter: Fast Four", "s": "Starter", "m": T.get("starter", [5, 6])},
-           {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4])}]
+    out = [{"id": "starter", "n": "Starter: Fast Four", "s": "Starter", "m": T.get("starter", [5, 6]), "g": "Starter"},
+           {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4]), "g": "Starter"}]
     an = 0
     for pi, p in enumerate(L["parts"], 1):
         M = p.get("min") or {}
-        out.append({"id": f"explain{pi}", "n": p["title"], "s": "Teach", "m": M.get("explain", [4, 5])})
+        g = f'Part {pi}: {p["title"]}'
+        out.append({"id": f"explain{pi}", "n": p["title"], "s": "Teach", "m": M.get("explain", [4, 5]), "g": g})
         if (p.get("try") or {}).get("embed"):
-            out.append({"id": f"try{pi}", "n": "Try it", "s": "Try it", "m": M.get("try", [2, 2])})
+            out.append({"id": f"try{pi}", "n": "Try it", "s": "Try it", "m": M.get("try", [2, 2]), "g": g})
         for a in p.get("activities", []):
             an += 1
-            out.append({"id": f"act{an}", "n": f'Activity {an}: {a["title"]}', "s": f"Act {an}", "m": a.get("min", [3, 3])})
-        out.append({"id": f"task{pi}", "n": f"Task {pi}", "s": f"Task {pi}", "m": M.get("task", [5, 6])})
-    out.append({"id": "plenary", "n": "Plenary", "s": "Plenary", "m": T.get("plenary", [4, 5])})
+            out.append({"id": f"act{an}", "n": f'Activity {an}: {a["title"]}', "s": f"Activity {an}", "m": a.get("min", [3, 3]), "g": g})
+        out.append({"id": f"task{pi}", "n": f"Task {pi}", "s": f"Task {pi}", "m": M.get("task", [5, 6]), "g": g})
+    out.append({"id": "plenary", "n": "Plenary", "s": "Plenary", "m": T.get("plenary", [4, 5]), "g": "Plenary"})
     for st in out:
         st["k"] = KIND[re.sub(r"\d+$", "", st["id"])]
     return out
@@ -223,6 +224,10 @@ def build(ctx, lessons):
                   f'<a class="stepbtn" href="{files["worksheet-answers"]}" download>{svg("checkcircle")}<span>Workbook answers</span></a>')
         body = f'''<div class="h1i">{badge(L.get("icon", "book"), "lg")}<h1>{e(L["title"])}</h1></div>
 <p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, goals and key words, then explain, try it, activities and a task for each part. Every task has three levels, hints and model answers.</p>
+<div class="fl-tier" role="group" aria-label="Level for this class"><p class="fl-tierh">Level for this class</p>
+<button type="button" class="fl-tier-b fl-lv1" data-tier="1" aria-pressed="false">{svg("stairs")}<b>Bronze</b><span>More help: hints shown, word banks, fewer items</span></button>
+<button type="button" class="fl-tier-b fl-lv2" data-tier="2" aria-pressed="true">{svg("stairs")}<b>Silver</b><span>The core lesson</span></button>
+<button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>Hardest task level, no hints shown</span></button></div>
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
 <p class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</p>
 <p class="muted small t-show fl-gs">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the worksheet and pick "Make a copy for each student".</p>

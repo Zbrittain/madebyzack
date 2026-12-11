@@ -201,7 +201,7 @@
             2,
             3
           ],
-          "do": "Tap a word, and it drops into the next gap.",
+          "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
           "text": "A [[LAN]] covers one site, such as a school. The owner [[owns]] all of its hardware. A [[WAN]] joins sites that are far apart, using lines [[rented]] from telecoms companies. The biggest WAN is the [[internet]].",
           "extra": [
             "Bluetooth",
@@ -216,7 +216,7 @@
             2,
             2
           ],
-          "do": "Put these networks in order, from the smallest area to the largest.",
+          "do": "Drag these networks into order, from the smallest area to the largest.",
           "items": [
             "A home Wi-Fi network",
             "A school network on one site",
@@ -335,7 +335,7 @@
             2,
             3
           ],
-          "do": "Tap a problem, then tap the reason it slows the network.",
+          "do": "Drag each problem onto the reason it slows the network (or tap one, then the other).",
           "pairs": [
             [
               "Too many users",

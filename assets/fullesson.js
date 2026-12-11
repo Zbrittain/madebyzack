@@ -56,6 +56,24 @@
   if (ST.length) {
     var len = load("mbz-fl-len", 0) === 1 ? 1 : 0, cur = -1, left = 0, run = false, tick = null;
     var tl = document.getElementById("fl-tl");
+    // "In this lesson": a side menu like the Study pages, showing where the lesson is (wide screens)
+    var menu = document.createElement("nav");
+    menu.className = "fl-menu"; menu.setAttribute("aria-label", "In this lesson");
+    var wrap = document.createElement("div"); wrap.className = "fl-wrap";
+    root.parentNode.insertBefore(wrap, root); wrap.appendChild(menu); wrap.appendChild(root);
+    function jump(b) {
+      var i = +b.getAttribute("data-i"), sec = root.querySelector('[data-st="' + i + '"]');
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (teacher()) { cur = -1; startStage(i); }
+    }
+    // the menu follows the page: the step nearest the top of the screen is "here"
+    var here = 0;
+    window.addEventListener("scroll", function () {
+      var best = 0;
+      root.querySelectorAll("[data-st]").forEach(function (sec) { if (sec.getBoundingClientRect().top < 160) best = +sec.getAttribute("data-st"); });
+      if (best !== here) { here = best; drawTl(); }
+    }, { passive: true });
+    menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
     tm.innerHTML = '<span class="fl-tn2"></span><span class="fl-tt" aria-live="off"></span>' +
@@ -65,15 +83,31 @@
     document.body.appendChild(tm);
     function mins(i) { return ST[i].m[len]; }
     function total() { return ST.reduce(function (a, x) { return a + x.m[len]; }, 0); }
+    // The plan: one block per section of the lesson (Starter, each part, Plenary). Inside each block one bar, cut into
+    // its steps and sized by their minutes: purple = teach, green = pupils do, gold = check (Zack 2026-12-11).
+    var KI = { teach: '<path d="M4 5h16v11H4zM9 20h6M12 16v4"/>', "do": '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>', check: '<path d="M20 6L9 17l-5-5"/>' };
+    function groups() {
+      var G = [];
+      ST.forEach(function (x, i) { var g = G[G.length - 1]; if (!g || g.n !== x.g) { g = { n: x.g || x.n, at: [] }; G.push(g); } g.at.push(i); });
+      return G;
+    }
     function drawTl() {
-      if (!tl) return;
-      var tot = total();
-      tl.innerHTML = '<div class="fl-tlh"><b>' + ico(I.clock) + "Lesson plan</b>" +
+      var tot = total(), G = groups();
+      if (tl) tl.innerHTML = '<div class="fl-tlh"><b>' + ico(I.clock) + "Lesson plan</b>" +
         '<span class="fl-len" role="group" aria-label="Lesson length"><button type="button" data-l="0" aria-pressed="' + (len === 0) + '">50 min</button><button type="button" data-l="1" aria-pressed="' + (len === 1) + '">60 min</button></span></div>' +
-        '<ol class="fl-tls">' + ST.map(function (x, i) {
-          return '<li class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '"><button type="button" data-i="' + i + '" title="' + esc(x.n) + '"><b>' + x.m[len] + "</b><span>" + esc(x.s || x.n) + "</span></button></li>";
+        '<ol class="fl-tlg">' + G.map(function (g) {
+          var m = g.at.reduce(function (a, i) { return a + ST[i].m[len]; }, 0);
+          return '<li style="flex:' + m + '"><p><b>' + esc(g.n.replace(/:.*/, "")) + "</b><span>" + m + ' min</span></p><div class="fl-tls">' + g.at.map(function (i) {
+            var x = ST[i];
+            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" title="' + esc(x.n) + ", " + x.m[len] + ' min">' + ico(KI[x.k]) + "<span>" + esc(x.s || x.n) + "</span></button>";
+          }).join("") + "</div></li>";
         }).join("") + "</ol>" +
-        '<p class="fl-key"><span class="fl-k-teach">Teach</span><span class="fl-k-do">Pupils do</span><span class="fl-k-check">Check</span><span class="muted">' + tot + " minutes. Tap a stage to jump to it.</span></p>";
+        '<p class="fl-key"><span class="fl-k-teach">' + ico(KI.teach) + 'Teach</span><span class="fl-k-do">' + ico(KI["do"]) + 'Pupils do</span><span class="fl-k-check">' + ico(KI.check) + 'Check answers</span><span class="muted">' + tot + " minutes. Tap a step to jump to it.</span></p>";
+      if (menu) menu.innerHTML = '<p class="fl-mh">In this lesson</p>' + G.map(function (g) {
+        var m = g.at.reduce(function (a, i) { return a + ST[i].m[len]; }, 0), on = g.at.indexOf(here) >= 0, done = here > g.at[g.at.length - 1];
+        return '<div class="fl-mg' + (on ? " on" : "") + (done ? " done" : "") + '"><button type="button" class="fl-mgh" data-i="' + g.at[0] + '"><b>' + (done ? ico(I.tick) : "") + esc(g.n) + "</b><span>" + m + "</span></button>" +
+          (g.at.length > 1 && on ? g.at.map(function (i) { var x = ST[i]; return '<button type="button" class="fl-ms2 fl-k-' + x.k + (i === here ? " on" : "") + '" data-i="' + i + '">' + ico(KI[x.k]) + "<span>" + esc(x.s || x.n) + "</span><i>" + x.m[len] + "</i></button>"; }).join("") : "") + "</div>";
+      }).join("") + '<p class="muted small">' + tot + " min. Tap to jump.</p>";
     }
     function fmt(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
     function drawT() {
@@ -102,9 +136,7 @@
     if (tl) tl.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-l")) { len = +b.getAttribute("data-l"); save("mbz-fl-len", len); if (cur >= 0) { left = mins(cur) * 60; tm._full = left; } drawTl(); drawT(); return; }
-      var i = +b.getAttribute("data-i"), sec = root.querySelector('[data-st="' + i + '"]');
-      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (teacher()) { cur = -1; startStage(i); }
+      jump(b);
     });
     drawTl();
     // Teachers see the timer straight away, ready on the first stage and paused (Zack 2026-12-11: he couldn't find it)
@@ -240,12 +272,12 @@
   function check(sec, t) {
     var right = 0, n = 0;
     if (t === "gaps") sec.querySelectorAll(".fl-gap").forEach(function (g) { n++; var ok = g.textContent === g.getAttribute("data-a"); if (ok) right++; g.className = "fl-gap " + (g.textContent ? (ok ? "ok" : "bad") : ""); });
-    if (t === "match") sec.querySelectorAll(".fl-ml").forEach(function (l) {
+    if (t === "match") sec.querySelectorAll(".fl-ml:not([hidden])").forEach(function (l) {
       n++; var m = l.getAttribute("data-m"); var r = m != null && sec.querySelector('.fl-mr[data-m="' + m + '"]');
       var ok = r && r.getAttribute("data-k") === l.getAttribute("data-k"); if (ok) right++;
       if (m != null) [l, r].forEach(function (x) { x.classList.remove("ok", "bad"); x.classList.add(ok ? "ok" : "bad"); });
     });
-    if (t === "order") sec.querySelectorAll(".fl-order li").forEach(function (li, i) { n++; var ok = +li.getAttribute("data-i") === i; if (ok) right++; li.className = ok ? "ok" : "bad"; });
+    if (t === "order") sec.querySelectorAll(".fl-order li:not([hidden])").forEach(function (li, i) { n++; var ok = +li.getAttribute("data-i") === i; if (ok) right++; li.className = ok ? "ok" : "bad"; });
     if (t === "spot") sec.querySelectorAll(".fl-sl").forEach(function (x) {
       n++; var on = x.getAttribute("aria-pressed") === "true", err = x.hasAttribute("data-err"), ok = on === err; if (ok) right++;
       x.className = "fl-sl " + (ok ? (err ? "ok" : "") : "bad");
@@ -262,4 +294,101 @@
     if (t === "spot") sec.querySelectorAll(".fl-sl").forEach(function (x) { var err = x.hasAttribute("data-err"); x.setAttribute("aria-pressed", err); x.className = "fl-sl " + (err ? "ok" : ""); if (err) x.parentNode.querySelector(".fl-fix").hidden = false; });
     res(sec, "");
   }
+})();
+
+/* 2026-12-11 (Zack): Bronze / Silver / Gold level for the class, slide numbers in the corner, and drag and drop for
+   fill the gaps, match up and put in order (tapping still works for pupils who can't drag). */
+(function () {
+  var root = document.getElementById("ls");
+  if (!root) return;
+  var slug = root.getAttribute("data-slug") || "";
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function fit() { window.dispatchEvent(new Event("mbz-fit")); }
+
+  // ---------------- slide numbers ----------------
+  root.querySelectorAll(".ls-s").forEach(function (s, i) { s.setAttribute("data-no", i + 1); });
+
+  // ---------------- level for the class ----------------
+  // Bronze: hints showing, Bronze task first, at most 4 items in order and match. Silver: as written. Gold: Gold task first.
+  function tier(t) {
+    root.setAttribute("data-tier", t);
+    document.querySelectorAll(".fl-tier-b").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tier") === String(t)); });
+    root.querySelectorAll(".fl-task").forEach(function (s) { var b = s.querySelector('.fl-tab[data-lv="' + t + '"]'); if (b) b.click(); });
+    root.querySelectorAll(".fl-hint").forEach(function (h) { h.hidden = t !== 1; });
+    root.querySelectorAll(".fl-bh").forEach(function (b) { b.setAttribute("aria-pressed", t === 1); });
+    root.querySelectorAll(".fl-a-order .fl-order li").forEach(function (li) { li.hidden = t === 1 && +li.getAttribute("data-i") >= 4; });
+    root.querySelectorAll(".fl-a-match .fl-ml,.fl-a-match .fl-mr").forEach(function (x) { x.hidden = t === 1 && +x.getAttribute("data-k") >= 4; });
+    fit();
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".fl-tier-b");
+    if (!b) return;
+    var t = +b.getAttribute("data-tier"); save("mbz-fl-tier-" + slug, t); tier(t);
+  });
+  tier(load("mbz-fl-tier-" + slug, 2));
+
+  // ---------------- drag and drop ----------------
+  var drag = null, eat = false;
+  document.addEventListener("pointerdown", function (ev) {
+    var el = ev.target.closest && ev.target.closest(".fl-word:not(:disabled), .fl-ml, .fl-mr, .fl-order li");
+    if (!el || ev.button > 0 || ev.target.closest(".fl-up,.fl-dn")) return;
+    drag = { el: el, x: ev.clientX, y: ev.clientY, on: false, ghost: null };
+  });
+  document.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    if (!drag.on) {
+      if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 8) return;
+      drag.on = true;
+      var r = drag.el.getBoundingClientRect(), g = drag.el.cloneNode(true);
+      g.className += " fl-ghost"; g.style.width = r.width + "px"; g.style.height = r.height + "px";
+      drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+      (drag.el.closest(".ls-pres") || document.body).appendChild(g); drag.ghost = g;
+      drag.el.classList.add("fl-dragging");
+    }
+    ev.preventDefault();
+    drag.ghost.style.left = (ev.clientX - drag.dx) + "px"; drag.ghost.style.top = (ev.clientY - drag.dy) + "px";
+    document.querySelectorAll(".fl-over").forEach(function (x) { x.classList.remove("fl-over"); });
+    var t = target(ev); if (t) t.classList.add("fl-over");
+  });
+  function target(ev, d) {
+    d = d || drag;
+    d.ghost.style.display = "none";
+    var at = document.elementFromPoint(ev.clientX, ev.clientY);
+    d.ghost.style.display = "";
+    if (!at) return null;
+    var sec = d.el.closest(".fl-act"), el = d.el, t = null;
+    if (el.classList.contains("fl-word")) t = at.closest(".fl-gap");
+    else if (el.classList.contains("fl-ml")) t = at.closest(".fl-mr");
+    else if (el.classList.contains("fl-mr")) t = at.closest(".fl-ml");
+    else t = at.closest(".fl-order li");
+    return t && t !== el && sec.contains(t) ? t : null;
+  }
+  document.addEventListener("pointerup", function (ev) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (!d.on) return;
+    eat = true; setTimeout(function () { eat = false; }, 50);
+    var t = target(ev, d);
+    d.ghost.remove(); d.el.classList.remove("fl-dragging");
+    document.querySelectorAll(".fl-over").forEach(function (x) { x.classList.remove("fl-over"); });
+    if (!t) return;
+    var sec = d.el.closest(".fl-act");
+    if (d.el.classList.contains("fl-word")) {
+      if (t.textContent) { var old = Array.prototype.filter.call(sec.querySelectorAll(".fl-word"), function (x) { return x.disabled && x.textContent === t.textContent; })[0]; if (old) old.disabled = false; }
+      t.textContent = d.el.textContent; t.className = "fl-gap"; d.el.disabled = true;
+    } else if (d.el.tagName === "LI") {
+      var r = t.getBoundingClientRect();
+      t.parentNode.insertBefore(d.el, ev.clientY > r.top + r.height / 2 ? t.nextSibling : t);
+      sec.querySelectorAll(".fl-order li").forEach(function (x) { x.className = ""; });
+    } else {
+      [d.el, t].forEach(function (x) { if (x.hasAttribute("data-m")) x.click(); });   // undo an old pair first
+      sec.querySelectorAll(".sel").forEach(function (x) { x.classList.remove("sel"); });
+      d.el.click(); t.click();   // synthetic clicks: not eaten (only real clicks are)
+    }
+    fit();
+  });
+  document.addEventListener("pointercancel", function () { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.classList.remove("fl-dragging"); } drag = null; });
+  // a drag ends with a click on the same thing: don't let that click count as a tap
+  document.addEventListener("click", function (ev) { if (eat && ev.isTrusted) { ev.stopPropagation(); ev.preventDefault(); } }, true);
 })();
