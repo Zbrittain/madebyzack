@@ -64,4 +64,8 @@ r = await call("GET", "/classes", null, p2); assert.equal(r.joined.length, 0);
 r = await login("t3", { teacher: true, signup: true }, "x@y.org");
 r = await call("GET", "/admin/signups", null, zack); const x = r.signups.find((s) => s.email === "x@y.org");
 r = await call("POST", "/admin/signups", { uid: x.uid, ok: false }, zack); assert.ok(!r.signups.find((s) => s.email === "x@y.org"));
+// Lesson notes on the timetable
+r = await call("POST", "/timetable", { notes: [{ g: "10/Cs1", dt: "2026-12-10", p: "2", n: "Didn't finish <task> 2", ok: true }] }, zack);
+assert.deepEqual(r.timetable.notes, [{ g: "10/Cs1", dt: "2026-12-10", p: "2", n: "Didn't finish task 2", ok: 1 }]);
+r = await call("POST", "/timetable", { notes: [{ g: "x", dt: "bad" }] }, zack); assert.equal(r.status, 400);
 console.log("classes + teacher sign-up: all ok");
