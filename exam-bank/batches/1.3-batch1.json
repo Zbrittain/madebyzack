@@ -1,0 +1,1394 @@
+[
+ {
+  "id": "1.3.1-b2-001",
+  "spec": "1.3.1",
+  "concepts": [
+   "lan-and-wan"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A local community radio station has 8 computers and a mixing desk connected together inside one studio building.",
+  "group": "1.3-b2-g1",
+  "question": "The computers in the studio are connected using Ethernet cables and a central switch.<br>Which type of network has the radio station set up?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Local Area Network (LAN)",
+    "Wide Area Network (WAN)",
+    "Peer-to-peer wireless network",
+    "Mesh wide network"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Local Area Network (LAN)"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [
+   "LAN"
+  ],
+  "reject": [
+   "Wide Area Network / WAN (covers a large geographical area)"
+  ],
+  "model_answer": "Local Area Network (LAN)",
+  "guide": "Look at the size of the area. One room or one building is always a LAN.",
+  "hint": "All the computers are inside a single building. Which network type covers one small site?",
+  "breakdown": [
+   {
+    "h": "Check the area covered",
+    "b": "All 8 computers and the switch are inside one studio building."
+   },
+   {
+    "h": "Match to network type",
+    "b": "A network covering a single building or small site is a Local Area Network (LAN)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing WAN, which connects sites across cities or countries."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Who usually owns the cables and switches in a LAN?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-002",
+  "spec": "1.3.1",
+  "concepts": [
+   "switches-and-routers"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A local community radio station has 8 computers and a mixing desk connected together inside one studio building.",
+  "group": "1.3-b2-g1",
+  "question": "The radio station connects its studio network to the internet so listeners at home can stream live shows.<br>Explain the difference between the role of a switch and the role of a router in this network.",
+  "ms": [
+   "A switch connects devices together within the studio LAN // forwards data frames to the intended studio computer using MAC addresses",
+   "A router connects the studio LAN to the internet / another network // forwards data packets between networks using IP addresses"
+  ],
+  "ms_note": "1 mark for the switch's role in the studio, 1 mark for the router's role connecting to the internet.",
+  "allow": [
+   "Reference to MAC addresses for switch and IP addresses for router"
+  ],
+  "reject": [
+   "\"A switch turns the network on and off\" (wrong)",
+   "Vague answers that do not distinguish internal LAN traffic from external internet traffic (not enough)"
+  ],
+  "model_answer": "A switch connects the studio computers together inside the LAN and sends data to the right device. A router connects the studio LAN to the internet so audio can be sent to outside listeners.",
+  "guide": "Think inside vs outside: a switch works inside one LAN, while a router links different networks together.",
+  "hint": "One device links computers inside the studio; the other links the studio to the outside internet.",
+  "breakdown": [
+   {
+    "h": "Role of the switch",
+    "b": "It links the 8 studio computers inside the LAN and sends data frames only to the target device."
+   },
+   {
+    "h": "Role of the router",
+    "b": "It connects the studio LAN to the internet and routes packets between networks."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mixing up switches and routers, or saying a router boosts Wi-Fi."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which address type does a switch use, and which does a router use?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-001",
+  "spec": "1.3.2",
+  "concepts": [
+   "ftp"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A local community radio station has 8 computers and a mixing desk connected together inside one studio building.",
+  "group": "1.3-b2-g1",
+  "question": "Presenters record shows at home and upload the audio files to the radio station's server over the internet.<br>State the protocol used to transfer these files.",
+  "data": {
+   "accept": [
+    "ftp",
+    "file transfer protocol"
+   ]
+  },
+  "ms": [
+   "FTP // File Transfer Protocol"
+  ],
+  "ms_note": "1 mark for FTP or File Transfer Protocol.",
+  "allow": [
+   "FTPS",
+   "SFTP"
+  ],
+  "reject": [
+   "SMTP / POP / IMAP (email protocols)",
+   "HTTP (web pages, not the standard file transfer protocol on J277)"
+  ],
+  "model_answer": "FTP",
+  "guide": "Read the clue in the question: 'transfer these files' points straight to File Transfer Protocol.",
+  "hint": "Look at the words 'transfer these files'. Which three-letter protocol is made for moving files?",
+  "breakdown": [
+   {
+    "h": "Spot the task",
+    "b": "The presenters are uploading audio files to a server."
+   },
+   {
+    "h": "Match the protocol",
+    "b": "FTP (File Transfer Protocol) is the standard protocol for transferring files between computers on a network."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing HTTP or SMTP instead of FTP."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a station prefer SFTP over plain FTP?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-002",
+  "spec": "1.3.2",
+  "concepts": [
+   "wired-vs-wireless"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A local community radio station has 8 computers and a mixing desk connected together inside one studio building.",
+  "group": "1.3-b2-g1",
+  "question": "The radio station uses wired Ethernet connections for the live studio computers, while office volunteers use Wi-Fi on their laptops.<br>Explain <b>two</b> reasons why wired Ethernet is a better choice than Wi-Fi for the live broadcast computers.",
+  "ms": [
+   "Higher bandwidth / faster data transfer speeds...",
+   "...so live high-quality audio can be streamed without buffering or delay",
+   "More reliable / stable connection with less interference from walls or studio equipment...",
+   "...so the live radio broadcast does not cut out mid-show",
+   "More secure than wireless signals...",
+   "...because data stays inside physical cables rather than being broadcast through the air"
+  ],
+  "ms_note": "1 mark per point and 1 mark per linked explanation applied to live broadcasting, max 4. Only the first two reasons count.",
+  "allow": [
+   "Lower latency / less lag for live audio"
+  ],
+  "reject": [
+   "\"Faster\" or \"more reliable\" alone without explaining the impact on live radio (not enough)",
+   "\"Cheaper\" (not a valid reason here)"
+  ],
+  "model_answer": "First, Ethernet provides higher bandwidth than Wi-Fi, so high-quality live audio can be streamed smoothly without buffering. Second, a wired connection is more reliable and does not suffer from wireless interference, which stops the live broadcast from dropping out during a show.",
+  "guide": "For a 4-mark 'explain two' question, make a clear point and link it directly to the live radio scenario using 'so' or 'because'.",
+  "hint": "Think about what happens to a live radio show if the connection slows down or drops out.",
+  "breakdown": [
+   {
+    "h": "Reason 1: Speed / Bandwidth",
+    "b": "Ethernet offers higher bandwidth, so live audio streams without lag or buffering."
+   },
+   {
+    "h": "Reason 2: Reliability",
+    "b": "Cables are not affected by walls or wireless interference, preventing dead air during a broadcast."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'it is faster and better' without explaining why that matters for live radio."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does the station still provide Wi-Fi for office volunteers?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-003",
+  "spec": "1.3.1",
+  "concepts": [
+   "nics-and-waps"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A coastal holiday park has a reception office, a café, a swimming pool and 60 holiday lodges.",
+  "group": "1.3-b2-g2",
+  "question": "Guests connect their smartphones to the holiday park's Wi-Fi while sitting in the café.<br>State the hardware component needed inside each smartphone and the device in the café that allows them to connect wirelessly.",
+  "ms": [
+   "Smartphone: (wireless) network interface controller / NIC",
+   "Café: wireless access point / WAP"
+  ],
+  "ms_note": "1 mark for NIC (in smartphone), 1 mark for WAP (in café).",
+  "allow": [
+   "Network card / wireless adapter for NIC",
+   "Router with built-in WAP for the café device"
+  ],
+  "reject": [
+   "Switch (connects wired devices)",
+   "Modem (converts signals for ISP line, does not provide Wi-Fi on its own)"
+  ],
+  "model_answer": "Each smartphone needs a wireless network interface controller (NIC), and the café needs a wireless access point (WAP).",
+  "guide": "Every network device needs a NIC inside it. To connect wirelessly to a wired network, you also need a WAP.",
+  "hint": "Every device needs a network card inside it, and the café needs a box that broadcasts Wi-Fi.",
+  "breakdown": [
+   {
+    "h": "Inside the smartphone",
+    "b": "A wireless Network Interface Controller (NIC) lets the phone send and receive radio signals."
+   },
+   {
+    "h": "Inside the café",
+    "b": "A Wireless Access Point (WAP) connects wireless guests to the park's wired network."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'the internet' or 'Wi-Fi dongle' instead of naming the NIC and WAP."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why will the holiday park need more than one WAP across the whole site?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-004",
+  "spec": "1.3.1",
+  "concepts": [
+   "network-performance"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A coastal holiday park has a reception office, a café, a swimming pool and 60 holiday lodges.",
+  "group": "1.3-b2-g2",
+  "question": "In August, when all 60 lodges are full, guests complain that streaming videos buffer and web pages load slowly on the park Wi-Fi.<br>Explain <b>two</b> factors causing this drop in network performance.",
+  "ms": [
+   "Many more guests / devices are connected at the same time...",
+   "...so the available bandwidth is shared between more users, reducing each guest's speed",
+   "Lodges are far away from the wireless access points / thick walls block signals...",
+   "...which weakens the Wi-Fi signal so packets are lost and must be resent",
+   "Interference from other wireless devices or Bluetooth appliances in the lodges...",
+   "...corrupts data signals, causing retransmissions and delays"
+  ],
+  "ms_note": "1 mark for each valid factor and 1 mark for explaining how it slows down the park's Wi-Fi, max 4. Only the first two factors count.",
+  "allow": [
+   "Heavy data usage from video streaming taking up bandwidth"
+  ],
+  "reject": [
+   "\"Too many people\" without explaining bandwidth sharing or congestion (second mark not awarded)",
+   "\"Old computers\" (not a network performance factor in this scenario)"
+  ],
+  "model_answer": "First, when all 60 lodges are full, hundreds of devices share the same internet connection, so the limited bandwidth is split between more users and each stream slows down. Second, some lodges are far from the wireless access points, so the Wi-Fi signal weakens through walls and data packets have to be sent again.",
+  "guide": "Always connect the factor (more users or weak signal) to what happens to the data (shared bandwidth or resent packets).",
+  "hint": "Think about what happens to shared bandwidth in peak summer, and what happens to Wi-Fi signals through lodge walls.",
+  "breakdown": [
+   {
+    "h": "Factor 1: More concurrent users",
+    "b": "All 60 lodges are full, so many devices share the same finite bandwidth."
+   },
+   {
+    "h": "Factor 2: Distance and walls",
+    "b": "Signals weaken over distance and through lodge walls, causing dropped packets that must be resent."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Listing two factors without explaining why either one makes videos buffer."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the park owner improve Wi-Fi speeds for the lodges?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-005",
+  "spec": "1.3.1",
+  "concepts": [
+   "transmission-media"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "give",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A coastal holiday park has a reception office, a café, a swimming pool and 60 holiday lodges.",
+  "group": "1.3-b2-g2",
+  "question": "The holiday park lays a 400-metre underground cable from the reception office to the swimming pool building.<br>Give <b>two</b> reasons why fibre optic cable is a better choice than copper Ethernet cable for this link.",
+  "ms": [
+   "Fibre optic cables carry signals over long distances (400 m) without losing strength // copper Ethernet signals weaken over 100 m",
+   "Fibre optic cables have much higher bandwidth / faster data transmission speeds",
+   "Fibre optic cables are not affected by electromagnetic interference"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only the first two reasons count.",
+  "allow": [
+   "More secure because data travels as light pulses rather than electrical signals"
+  ],
+  "reject": [
+   "\"Cheaper\" (fibre optic is generally more expensive than copper)",
+   "\"Stronger / harder to break\" (glass fibres are actually more delicate than copper)"
+  ],
+  "model_answer": "Fibre optic cable can carry data over 400 metres without the signal weakening, whereas copper Ethernet loses signal after about 100 metres. It also offers much higher bandwidth than copper cable.",
+  "guide": "Notice the distance in the question (400 metres). Numbers in OCR scenarios are almost always there for a reason.",
+  "hint": "Look at the 400-metre distance, and compare how light pulses and electrical signals travel.",
+  "breakdown": [
+   {
+    "h": "Clue 1: Distance",
+    "b": "Copper Ethernet starts losing signal after around 100 m, while fibre optic works easily over 400 m."
+   },
+   {
+    "h": "Clue 2: Speed / Interference",
+    "b": "Fibre optic uses light, giving higher bandwidth and immunity to electrical interference."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying fibre optic is cheaper or physically tougher than copper."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do offices still use copper Ethernet cables for short runs to desks?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-006",
+  "spec": "1.3.1",
+  "concepts": [
+   "hosting",
+   "the-cloud"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A coastal holiday park has a reception office, a café, a swimming pool and 60 holiday lodges.",
+  "group": "1.3-b2-g2",
+  "question": "The holiday park uses a cloud-based booking system hosted on remote servers instead of keeping a server in the reception office.<br>Explain <b>one</b> advantage and <b>one</b> disadvantage of using cloud hosting for the holiday park.",
+  "ms": [
+   "Advantage: Staff can access bookings from any device with an internet connection...",
+   "...so managers can check or update lodge bookings even when away from the reception desk",
+   "Advantage: The cloud provider handles backups, security patches and hardware maintenance...",
+   "...so the holiday park does not need to hire specialist IT staff or buy expensive servers",
+   "Advantage: Storage and computing power can be scaled up or down easily...",
+   "...during busy summer months without buying new hardware",
+   "Disadvantage: The system relies on a working internet connection...",
+   "...so if the park's internet goes down, staff cannot access lodge bookings",
+   "Disadvantage: Customer booking data is stored off-site by a third party...",
+   "...which creates privacy and security risks if the provider is hacked",
+   "Disadvantage: Ongoing subscription fees must be paid...",
+   "...which may cost more over several years than owning a local server"
+  ],
+  "ms_note": "Max 2 for advantage (1 point + 1 linked explanation) and max 2 for disadvantage (1 point + 1 linked explanation).",
+  "allow": [
+   "Any valid explained advantage or disadvantage applied to the holiday park"
+  ],
+  "reject": [
+   "Unexplained statements like \"easy to access\" or \"needs internet\" without stating the impact on the holiday park (max 1 per half)"
+  ],
+  "model_answer": "An advantage is that the cloud provider automatically manages backups and server maintenance, so the holiday park does not need to pay for specialist IT technicians or maintain hardware in reception. A disadvantage is that the booking system depends on the internet, so if the park loses its internet connection, reception staff cannot check guests in or view bookings.",
+  "guide": "Split your answer into two clear paragraphs: one for the advantage and one for the disadvantage, both tied to the holiday park.",
+  "hint": "Think about who looks after the servers, and what happens at reception if the internet cuts out.",
+  "breakdown": [
+   {
+    "h": "Advantage + link",
+    "b": "Provider handles backups/maintenance (or access anywhere), saving IT costs or helping managers check bookings remotely."
+   },
+   {
+    "h": "Disadvantage + link",
+    "b": "Requires internet (or third-party security/ongoing fees), so an outage stops reception checking guests in."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing general facts about cloud storage without mentioning the holiday park or bookings."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What does 'hosting' mean when a company runs a website or booking system?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-007",
+  "spec": "1.3.1",
+  "concepts": [
+   "client-server",
+   "peer-to-peer"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A veterinary clinic is expanding from 4 computers in one room to 15 computers across two floors.",
+  "group": "1.3-b2-g3",
+  "question": "The clinic currently uses a peer-to-peer network, but plans to move to a client-server network as it grows.<br>Explain <b>two</b> reasons why a client-server network is better suited to the expanded clinic.",
+  "ms": [
+   "Centralised storage of patient / pet records...",
+   "...so vets can open any animal's medical notes from any of the 15 computers",
+   "Centralised automatic backups...",
+   "...so vital pet treatment records are safe even if one computer fails",
+   "Centralised security and user access levels...",
+   "...so receptionists and vets only have permission to access the records they need",
+   "Software updates and security patches can be installed centrally from the server...",
+   "...instead of updating all 15 computers individually"
+  ],
+  "ms_note": "1 mark per point and 1 mark per linked explanation applied to the veterinary clinic, max 4. Only the first two reasons count.",
+  "allow": [
+   "Better performance when 15 computers access shared files at once"
+  ],
+  "reject": [
+   "\"More secure\" or \"easier to back up\" without explaining why or applying to the clinic (not enough)"
+  ],
+  "model_answer": "First, all pet medical records can be stored centrally on the server, so a vet can view an animal's history from any of the 15 computers on either floor. Second, the server can run automatic central backups, ensuring important patient records are not lost if one consultation computer breaks.",
+  "guide": "The keyword for client-server is 'centralised': central files, central backups, central security, central updates.",
+  "hint": "Think about what happens when 15 computers need to share pet records, run backups, and control staff logins.",
+  "breakdown": [
+   {
+    "h": "Idea 1: Central files",
+    "b": "Pet records are stored on one server so vets can log in from any room and see the same data."
+   },
+   {
+    "h": "Idea 2: Central backups or security",
+    "b": "Backups and access permissions are controlled in one place rather than on 15 separate machines."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Describing peer-to-peer instead of explaining why client-server is better for 15 computers."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one disadvantage of setting up a client-server network for the clinic."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-008",
+  "spec": "1.3.1",
+  "concepts": [
+   "star-topology"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A veterinary clinic is expanding from 4 computers in one room to 15 computers across two floors.",
+  "group": "1.3-b2-g3",
+  "question": "The clinic connects all 15 computers to a central switch using a star topology.<br>Describe what happens to the clinic's network if:<br>(i) the cable to one consultation room computer breaks<br>(ii) the central switch fails.",
+  "ms": [
+   "(i) Only that single consultation room computer is disconnected; the other 14 computers continue working normally",
+   "(ii) The entire network fails // none of the computers can communicate with each other or the server"
+  ],
+  "ms_note": "1 mark for (i), 1 mark for (ii).",
+  "allow": [
+   "For (i): only one device loses connection"
+  ],
+  "reject": [
+   "For (i): saying the whole network goes down"
+  ],
+  "model_answer": "(i) Only that one consultation room computer loses its connection, while the rest of the clinic's computers carry on working.\n(ii) The whole clinic network stops working because all traffic passes through the central switch.",
+  "guide": "In a star topology, each device has its own cable to the centre. One broken spoke affects one device; a broken hub affects everyone.",
+  "hint": "Each computer has its own separate cable to the central switch. What relies on that one cable, and what relies on the switch?",
+  "breakdown": [
+   {
+    "h": "Part (i): One broken cable",
+    "b": "Because each computer has its own cable to the switch, only that one computer is cut off."
+   },
+   {
+    "h": "Part (ii): Broken central switch",
+    "b": "All data travels through the central switch, so if it fails, the entire network goes down."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing star topology with a bus or ring where one broken cable stops everything."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How easy is it to add a 16th computer to a star topology?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-009",
+  "spec": "1.3.1",
+  "concepts": [
+   "mesh-topology"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A veterinary clinic is expanding from 4 computers in one room to 15 computers across two floors.",
+  "group": "1.3-b2-g3",
+  "question": "The clinic places wireless temperature sensors in its animal kennels that pass readings to each other using a mesh topology.<br>Explain why a mesh topology is well suited to these wireless sensors.",
+  "ms": [
+   "There is no single point of failure / multiple paths exist between sensors...",
+   "...so if one sensor fails or a signal is blocked, readings can take another route to reach the main system",
+   "Sensors relay data from one to the next...",
+   "...extending the wireless range across all kennels without needing a central switch or cables"
+  ],
+  "ms_note": "1 mark for point and 1 mark for linked explanation, max 2.",
+  "allow": [
+   "Self-healing network if a node drops out"
+  ],
+  "reject": [
+   "\"It is faster\" without explanation (not enough)"
+  ],
+  "model_answer": "In a mesh topology, there are multiple paths between the sensors and no single point of failure, so if one sensor breaks or a signal is blocked, temperature data can still be routed through neighbouring sensors.",
+  "guide": "Mesh topologies shine because of multiple routes (no single point of failure) and relaying signals further.",
+  "hint": "Think about how many routes data can take between sensors if one sensor breaks or a wall blocks a signal.",
+  "breakdown": [
+   {
+    "h": "Key feature of mesh",
+    "b": "Devices connect to multiple neighbours rather than one central hub."
+   },
+   {
+    "h": "Link to reliability",
+    "b": "If one path fails, data automatically reroutes via another sensor so kennel temperatures still get through."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mentioning expensive cabling when the question states the sensors are wireless."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why are wired full-mesh networks rarely used in offices?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-010",
+  "spec": "1.3.1",
+  "concepts": [
+   "dns",
+   "web-servers-and-clients"
+  ],
+  "paper": 1,
+  "type": "order",
+  "command": "order",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "An online sportswear shop runs a website at <code>www.runfastkit.co.uk</code>.",
+  "group": "1.3-b2-g4",
+  "question": "A customer types <code>www.runfastkit.co.uk</code> into their web browser for the first time.<br>Put these steps in the correct order to show how the web page is loaded.",
+  "data": {
+   "items": [
+    "The browser sends the domain name www.runfastkit.co.uk to a DNS server",
+    "The DNS server looks up the domain name and returns the web server's IP address",
+    "The browser sends a request to that IP address for the web page",
+    "The web server sends the web page files back to the browser to display"
+   ]
+  },
+  "ms": [
+   "1st: The browser sends the domain name www.runfastkit.co.uk to a DNS server",
+   "2nd: The DNS server looks up the domain name and returns the web server's IP address",
+   "3rd: The browser sends a request to that IP address for the web page",
+   "4th: The web server sends the web page files back to the browser to display"
+  ],
+  "ms_note": "3 marks for all 4 in exact order; 2 marks for 2 or 3 steps in the correct relative sequence; 1 mark for 1 step in the correct position.",
+  "allow": [],
+  "reject": [
+   "Requesting the web page before getting the IP address from DNS"
+  ],
+  "model_answer": "1. The browser sends the domain name www.runfastkit.co.uk to a DNS server.\n2. The DNS server looks up the domain name and returns the web server's IP address.\n3. The browser sends a request to that IP address for the web page.\n4. The web server sends the web page files back to the browser to display.",
+  "guide": "Remember: your browser cannot contact a web server until DNS translates the domain name into an IP address.",
+  "hint": "Before your browser can contact the web server, it needs to find out the server's IP address.",
+  "breakdown": [
+   {
+    "h": "Step 1 & 2: DNS lookup",
+    "b": "The browser asks a DNS server for the IP address matching www.runfastkit.co.uk, and DNS replies."
+   },
+   {
+    "h": "Step 3 & 4: Web request",
+    "b": "Using that IP address, the browser requests the page and the web server sends the files back."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting the web server response before the DNS lookup."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens if the domain name is not found on the local DNS server?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-003",
+  "spec": "1.3.2",
+  "concepts": [
+   "http-and-https"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "An online sportswear shop runs a website at <code>www.runfastkit.co.uk</code>.",
+  "group": "1.3-b2-g4",
+  "question": "When the customer goes to the checkout page to pay, the browser switches from HTTP to HTTPS.<br>Explain why HTTPS must be used on the checkout page.",
+  "ms": [
+   "HTTPS encrypts the data sent between the customer's browser and the shop's web server...",
+   "...so payment / card details / personal information cannot be understood if intercepted"
+  ],
+  "ms_note": "1 mark for encryption, 1 mark for protecting sensitive checkout/payment data if intercepted.",
+  "allow": [
+   "Mentions SSL/TLS encryption",
+   "Protects passwords or home address at checkout"
+  ],
+  "reject": [
+   "\"It is safer / more secure\" without mentioning encryption (not enough)",
+   "\"Stops hackers from intercepting packets\" (hackers can still intercept packets, they just cannot read them)"
+  ],
+  "model_answer": "HTTPS encrypts the data sent between the customer's browser and the web server, so sensitive payment and card details cannot be read if they are intercepted.",
+  "guide": "In OCR exams, 'HTTPS' always links to the word 'encrypts'. Never just say 'it is safer'.",
+  "hint": "What does the 'S' in HTTPS do to the customer's card details while they travel over the internet?",
+  "breakdown": [
+   {
+    "h": "What HTTPS does",
+    "b": "It encrypts (scrambles) data before it leaves the customer's browser."
+   },
+   {
+    "h": "Why checkout needs it",
+    "b": "If someone intercepts the traffic, they cannot read the customer's card number or password."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying HTTPS stops packets from being intercepted instead of saying it stops them from being read."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might plain HTTP be acceptable when just browsing public product photos?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-004",
+  "spec": "1.3.2",
+  "concepts": [
+   "tcp-ip"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "An online sportswear shop runs a website at <code>www.runfastkit.co.uk</code>.",
+  "group": "1.3-b2-g4",
+  "question": "When the customer views a product page, TCP/IP splits a large image file into packets to send across the internet.<br>Describe the role of TCP and IP in sending and reassembling this image.",
+  "ms": [
+   "TCP splits the image into numbered packets at the web server",
+   "IP adds source and destination IP addresses and routes each packet across the internet",
+   "TCP reassembles the packets in the correct order at the customer's device (and requests any missing packets again)"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "TCP checks for errors / confirms packets arrived"
+  ],
+  "reject": [
+   "Saying IP puts packets back in order (that is TCP's job)"
+  ],
+  "model_answer": "TCP breaks the image into numbered packets before transmission. IP addresses each packet with the destination IP address and routes it across the network. At the customer's browser, TCP puts the packets back in the right order and requests any missing packets again.",
+  "guide": "Keep TCP and IP separate: TCP handles splitting, ordering and reliability; IP handles addressing and routing.",
+  "hint": "Split the job into two parts: what TCP does to the packets, and what IP uses to get them to the right destination.",
+  "breakdown": [
+   {
+    "h": "TCP at the start",
+    "b": "Splits the file into packets and gives each packet a sequence number."
+   },
+   {
+    "h": "IP in transit",
+    "b": "Adds IP addresses and routes packets across different networks to the destination."
+   },
+   {
+    "h": "TCP at the end",
+    "b": "Reorders the arriving packets and asks for any lost packets to be resent."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might packets from the same image arrive in a different order than they were sent?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-005",
+  "spec": "1.3.2",
+  "concepts": [
+   "layers"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "An online sportswear shop runs a website at <code>www.runfastkit.co.uk</code>.",
+  "group": "1.3-b2-g4",
+  "question": "Customers can access <code>www.runfastkit.co.uk</code> using different web browsers on phones, tablets and desktop computers.<br>Explain how organising network protocols into layers allows different hardware and software to work together.",
+  "ms": [
+   "Each layer handles a separate, self-contained task with agreed interfaces between layers...",
+   "...so changes to software or hardware in one layer (such as a different browser or Wi-Fi chip) do not affect how the other layers work"
+  ],
+  "ms_note": "1 mark for point about self-contained layers / standard interfaces, 1 mark for linked explanation, max 2.",
+  "allow": [
+   "Different manufacturers can develop hardware/software for one layer knowing it will work with the others"
+  ],
+  "reject": [
+   "\"Layers make the internet faster\" (wrong)"
+  ],
+  "model_answer": "Each layer has a specific, self-contained role and passes data using standard interfaces, so a change in one layer, such as using a different web browser or network card, works without needing to rewrite the other layers.",
+  "guide": "Think of layers like building blocks: as long as two blocks fit together at the join, you can swap one block without changing the rest.",
+  "hint": "Think about what happens to the rest of the network stack if you change just one part, like switching from Wi-Fi to Ethernet.",
+  "breakdown": [
+   {
+    "h": "Self-contained layers",
+    "b": "Each layer focuses on one job (for example, the browser at the top, cables/Wi-Fi at the bottom)."
+   },
+   {
+    "h": "Interoperability",
+    "b": "Because layers pass data in a standard format, any browser can work over any network hardware."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming that layers encrypt data or speed up the connection."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name the four layers in the TCP/IP model."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-006",
+  "spec": "1.3.2",
+  "concepts": [
+   "wifi-and-bluetooth"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A local bus company fits every bus with a ticket machine, a contactless card reader and a driver tablet.",
+  "group": "1.3-b2-g5",
+  "question": "The contactless card reader connects to the ticket machine using Bluetooth. At the end of each shift, the ticket machine uploads daily journey logs to the bus depot using Wi-Fi.<br>Explain why Bluetooth is suitable inside the bus while Wi-Fi is used at the depot.",
+  "ms": [
+   "Bluetooth has a short range and low power use, which suits two devices close together on the bus (sending small payment data)",
+   "Wi-Fi has higher bandwidth / faster speeds and longer range across the depot, so large daily journey logs upload quickly"
+  ],
+  "ms_note": "1 mark for explaining Bluetooth on the bus, 1 mark for explaining Wi-Fi at the depot.",
+  "allow": [
+   "Bluetooth pairs two devices directly without needing a wireless access point on the bus"
+  ],
+  "reject": [
+   "\"Bluetooth is better\" without a technical property like range, power or bandwidth (not enough)"
+  ],
+  "model_answer": "Bluetooth is ideal on the bus because it uses low power over a short range to connect two nearby devices directly. Wi-Fi is better at the depot because its longer range and higher bandwidth allow large daily log files to upload quickly across the bus yard.",
+  "guide": "Compare range, power and bandwidth: Bluetooth is short-range and low-power; Wi-Fi is longer-range and higher-bandwidth.",
+  "hint": "Compare the distance and file sizes: two devices right next to each other on a bus vs large files across a depot.",
+  "breakdown": [
+   {
+    "h": "Why Bluetooth on the bus",
+    "b": "Short range, low power, and direct pairing work well for two devices inches apart."
+   },
+   {
+    "h": "Why Wi-Fi at the depot",
+    "b": "Longer range covers the depot yard and higher bandwidth uploads big log files fast."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying Bluetooth cannot send data at all, rather than comparing speed and range."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one security step the bus depot should use on its Wi-Fi network."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-007",
+  "spec": "1.3.2",
+  "concepts": [
+   "ip-addresses",
+   "mac-addresses"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A local bus company fits every bus with a ticket machine, a contactless card reader and a driver tablet.",
+  "group": "1.3-b2-g5",
+  "question": "Complete the table by writing <b>IP address</b> or <b>MAC address</b> next to each statement.",
+  "data": {
+   "columns": [
+    "Statement",
+    "Address type"
+   ],
+   "rows": [
+    [
+     "Assigned to the network interface controller by the manufacturer",
+     null
+    ],
+    [
+     "Written as six pairs of hexadecimal digits, such as 00:1A:2B:3C:4D:5E",
+     null
+    ],
+    [
+     "Used by routers to forward packets between different networks",
+     null
+    ],
+    [
+     "Can be either 32-bit (v4) or 128-bit (v6)",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Assigned to the network interface controller by the manufacturer",
+     "MAC address"
+    ],
+    [
+     "Written as six pairs of hexadecimal digits, such as 00:1A:2B:3C:4D:5E",
+     "MAC address"
+    ],
+    [
+     "Used by routers to forward packets between different networks",
+     "IP address"
+    ],
+    [
+     "Can be either 32-bit (v4) or 128-bit (v6)",
+     "IP address"
+    ]
+   ]
+  },
+  "ms": [
+   "Rows 1 and 2: MAC address, MAC address",
+   "Rows 3 and 4: IP address, IP address"
+  ],
+  "ms_note": "1 mark for each pair of correct rows.",
+  "allow": [
+   "MAC / IP"
+  ],
+  "reject": [],
+  "model_answer": "Row 1: MAC address; Row 2: MAC address; Row 3: IP address; Row 4: IP address.",
+  "guide": "Remember: MAC = Manufacturer's hardware address in hex. IP = Internet Protocol address used by routers (v4 or v6).",
+  "hint": "One address is built into the hardware by the maker; the other has v4 and v6 versions.",
+  "breakdown": [
+   {
+    "h": "Rows 1 & 2 (MAC)",
+    "b": "MAC addresses are set by the manufacturer on the NIC and written in hexadecimal pairs."
+   },
+   {
+    "h": "Rows 3 & 4 (IP)",
+    "b": "IP addresses are used by routers across networks and come in 32-bit IPv4 or 128-bit IPv6 formats."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mixing up which address is written in hex (MAC) and which has IPv4/IPv6 (IP)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many bits long is a standard MAC address?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-008",
+  "spec": "1.3.2",
+  "concepts": [
+   "ip-addresses",
+   "mac-addresses"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A local bus company fits every bus with a ticket machine, a contactless card reader and a driver tablet.",
+  "group": "1.3-b2-g5",
+  "question": "When a driver takes a tablet from the town depot to a depot in another city, the tablet's MAC address stays the same, but its IP address changes.<br>Explain why the IP address changes while the MAC address stays the same.",
+  "ms": [
+   "The MAC address is permanently assigned / burned into the tablet's NIC at manufacture, so it never changes",
+   "The IP address is assigned by the network / router the tablet joins, so connecting to a different depot's network gives it a new IP address"
+  ],
+  "ms_note": "1 mark for explaining why the MAC address stays the same, 1 mark for explaining why the IP address changes.",
+  "allow": [
+   "Reference to DHCP assigning a new IP address on the new network"
+  ],
+  "reject": [
+   "\"MAC addresses cannot be changed\" without mentioning hardware / NIC / manufacturer (not enough)"
+  ],
+  "model_answer": "The MAC address stays the same because it is permanently built into the tablet's network interface controller by the manufacturer. The IP address changes because it is assigned by whichever network the tablet connects to, so joining the second depot's network allocates a new IP address.",
+  "guide": "Think of a MAC address like your fingerprint (stays with you everywhere) and an IP address like a hotel room number (changes when you move).",
+  "hint": "One address belongs to the physical chip inside the tablet; the other depends on which network you join.",
+  "breakdown": [
+   {
+    "h": "Why MAC stays fixed",
+    "b": "It is hardcoded onto the NIC hardware when the tablet is made."
+   },
+   {
+    "h": "Why IP changes",
+    "b": "IP addresses identify a device's location on a specific network, so a new depot assigns a new IP."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the IP address changes because the tablet moved physically, without mentioning joining a different network."
+   },
+   {
+    "h": "Follow-up",
+    "b": "When might a server be given a static IP address instead of a dynamic one?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-011",
+  "spec": "1.3.1",
+  "concepts": [
+   "lan-and-wan"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Complete the table by writing <b>LAN</b> or <b>WAN</b> next to each description.",
+  "data": {
+   "columns": [
+    "Description",
+    "LAN or WAN"
+   ],
+   "rows": [
+    [
+     "Covers a small geographical area such as a single school or office",
+     null
+    ],
+    [
+     "Connects networks across cities or countries using leased telecoms lines",
+     null
+    ],
+    [
+     "All the cabling, switches and routers are usually owned by one organisation",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Covers a small geographical area such as a single school or office",
+     "LAN"
+    ],
+    [
+     "Connects networks across cities or countries using leased telecoms lines",
+     "WAN"
+    ],
+    [
+     "All the cabling, switches and routers are usually owned by one organisation",
+     "LAN"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: LAN",
+   "Row 2: WAN",
+   "Row 3: LAN"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "Local Area Network / Wide Area Network"
+  ],
+  "reject": [],
+  "model_answer": "Row 1: LAN; Row 2: WAN; Row 3: LAN.",
+  "guide": "Check both size and ownership: a LAN is small and privately owned; a WAN is large and uses external telecoms infrastructure.",
+  "hint": "Think about whether one school owns the hardware or whether telecoms companies provide long-distance links.",
+  "breakdown": [
+   {
+    "h": "Row 1 (LAN)",
+    "b": "One school or office is a small geographical site, so it is a LAN."
+   },
+   {
+    "h": "Row 2 (WAN)",
+    "b": "Links across cities or countries using leased lines describe a WAN."
+   },
+   {
+    "h": "Row 3 (LAN)",
+    "b": "A single organisation owns the internal equipment in a LAN."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name the largest WAN in the world."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-012",
+  "spec": "1.3.1",
+  "concepts": [
+   "network-performance"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Which <b>two</b> factors directly affect the performance of a network?<br>Tick (✓) <b>two</b> boxes.",
+  "data": {
+   "options": [
+    "The available bandwidth of the connection",
+    "The number of users transmitting data at the same time",
+    "The brand of monitor connected to each computer",
+    "The size of the solid state drive inside each laptop"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "The available bandwidth of the connection",
+   "The number of users transmitting data at the same time"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "The available bandwidth of the connection; The number of users transmitting data at the same time.",
+  "guide": "Stick strictly to factors that affect how much data can travel across the network and how busy it is.",
+  "hint": "Focus on how much data the connection can carry and how many people are sharing it.",
+  "breakdown": [
+   {
+    "h": "Option 1 (Correct)",
+    "b": "Bandwidth limits the maximum rate at which data can be transferred."
+   },
+   {
+    "h": "Option 2 (Correct)",
+    "b": "More simultaneous users share the bandwidth and create congestion."
+   },
+   {
+    "h": "Distractors",
+    "b": "Monitor brand and local SSD size do not control network transmission speed."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How does error rate or latency also affect network performance?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.1-b2-013",
+  "spec": "1.3.1",
+  "concepts": [
+   "the-internet"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Which statement best describes the internet?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "A worldwide collection of interconnected computer networks",
+    "A collection of web pages stored on a single central server",
+    "A private wireless network inside one home or school",
+    "A program used to translate domain names into IP addresses"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "A worldwide collection of interconnected computer networks"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "A worldwide collection of interconnected computer networks",
+  "guide": "Do not confuse the internet (the global network of networks) with the World Wide Web (the web pages accessed over it).",
+  "hint": "The internet is made up of millions of smaller networks linked together across the globe.",
+  "breakdown": [
+   {
+    "h": "Correct definition",
+    "b": "The internet is a global network of interconnected networks."
+   },
+   {
+    "h": "Spot the distractors",
+    "b": "Web pages are the World Wide Web; one school is a LAN; translating names is DNS."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing the internet with the World Wide Web."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name two services that run over the internet besides the World Wide Web."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-009",
+  "spec": "1.3.2",
+  "concepts": [
+   "encryption"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A library offers free Wi-Fi and uses WPA2 encryption to protect data sent wirelessly.<br>What happens if a hacker intercepts encrypted packets without the decryption key?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "The data appears scrambled and cannot be understood",
+    "The packets are automatically deleted before reaching the hacker",
+    "The hacker's computer crashes immediately",
+    "The hacker can read the plain text without needing any key"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "The data appears scrambled and cannot be understood"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "The data appears scrambled and cannot be understood",
+  "guide": "Encryption does not stop radio waves from being captured; it turns plain text into unreadable cipher text.",
+  "hint": "Think about what cipher text looks like if you do not have the key to unlock it.",
+  "breakdown": [
+   {
+    "h": "How encryption works",
+    "b": "Plain text is scrambled into cipher text using an algorithm and a key."
+   },
+   {
+    "h": "Without the key",
+    "b": "Anyone capturing the wireless packets sees meaningless scrambled data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking encryption physically blocks wireless signals from being captured."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the name for data before it is encrypted?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-010",
+  "spec": "1.3.2",
+  "concepts": [
+   "standards",
+   "what-is-a-protocol"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Companies around the world manufacture routers, laptops and smartphones that all connect over Wi-Fi.<br>Explain why manufacturers must follow agreed network standards.",
+  "ms": [
+   "Standards define common rules for hardware and communication protocols...",
+   "...so devices made by different manufacturers can connect and communicate reliably with each other"
+  ],
+  "ms_note": "1 mark for what standards define, 1 mark for why this matters across different manufacturers.",
+  "allow": [
+   "Ensures compatibility / interoperability between different brands"
+  ],
+  "reject": [
+   "\"Makes devices faster\" (not enough)"
+  ],
+  "model_answer": "Network standards set agreed rules for how hardware and protocols work, so a laptop or phone from one manufacturer can connect and communicate reliably with a router made by another company.",
+  "guide": "Whenever you see 'standards' on Paper 1, link it to different manufacturers' hardware and software working together.",
+  "hint": "What would happen if every phone maker invented its own incompatible version of Wi-Fi?",
+  "breakdown": [
+   {
+    "h": "Point 1: Agreed rules",
+    "b": "Standards specify common formats, frequencies and protocols."
+   },
+   {
+    "h": "Point 2: Compatibility",
+    "b": "This allows devices from different companies to communicate seamlessly."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing standards with laws or copyright."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one example of a networking standard (such as Ethernet or Wi-Fi)."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-011",
+  "spec": "1.3.2",
+  "concepts": [
+   "email-protocols"
+  ],
+  "paper": 1,
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each email protocol to its purpose.",
+  "data": {
+   "left": [
+    "SMTP",
+    "IMAP",
+    "POP"
+   ],
+   "right": [
+    "Downloads emails to one device and normally deletes them from the server",
+    "Sends emails from a client to a mail server and between mail servers",
+    "Keeps emails synchronised on the mail server so they can be read on several devices"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "SMTP -> Sends emails from a client to a mail server and between mail servers",
+   "IMAP -> Keeps emails synchronised on the mail server so they can be read on several devices",
+   "POP -> Downloads emails to one device and normally deletes them from the server"
+  ],
+  "ms_note": "1 mark per correct match.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "SMTP sends emails; IMAP keeps emails on the server across multiple devices; POP downloads emails to one device and removes them from the server.",
+  "guide": "Memory trick: SMTP = Sending Mail. POP = Pulls onto One PC. IMAP = keeps mail on the server for Many devices.",
+  "hint": "Remember: S in SMTP stands for Simple (sending), while POP and IMAP are both for receiving mail.",
+  "breakdown": [
+   {
+    "h": "SMTP",
+    "b": "Simple Mail Transfer Protocol is used to send outgoing emails."
+   },
+   {
+    "h": "IMAP",
+    "b": "Internet Message Access Protocol keeps messages on the server so phones and laptops stay in sync."
+   },
+   {
+    "h": "POP",
+    "b": "Post Office Protocol downloads messages to one device and usually deletes them from the server."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which email protocol should someone choose if they check email on both a phone and a tablet?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.3.2-b2-012",
+  "spec": "1.3.2",
+  "concepts": [
+   "layers"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 2,
+  "question": "Network communication is divided into layers, such as the application, transport, internet and link layers.<br>Which statement describes a key benefit of using layers?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Each layer is self-contained, so one layer can be updated without changing the others",
+    "Data no longer needs to be split into packets before being sent",
+    "Networks no longer need routers or IP addresses to send data",
+    "All four layers perform the exact same task as a backup"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Each layer is self-contained, so one layer can be updated without changing the others"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Each layer is self-contained, so one layer can be updated without changing the others",
+  "guide": "Splitting a complex problem into self-contained layers is just like decomposition in programming.",
+  "hint": "Think about why breaking a big system into separate independent parts makes updates easier.",
+  "breakdown": [
+   {
+    "h": "Why layers help",
+    "b": "Each layer has a clear job and interacts only with adjacent layers, so one can be changed independently."
+   },
+   {
+    "h": "Spot the distractors",
+    "b": "Networks still use packets, routers and IP addresses, and each layer does a different job."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking all layers do the same job as redundancy."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name one protocol that operates in the application layer."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

@@ -1,0 +1,1332 @@
+[
+ {
+  "id": "1.4.1-b2-001",
+  "spec": "1.4.1",
+  "concepts": [
+   "denial-of-service"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A regional theatre sells show tickets through its website and stores customer accounts in an online database.",
+  "group": "1.4-b2-g1",
+  "question": "On the morning tickets go on sale for a popular musical, attackers use thousands of infected computers to flood the theatre's web server with fake page requests so real customers cannot buy tickets.<br>Identify this type of cyberattack.<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Distributed Denial of Service (DDoS) attack",
+    "SQL injection attack",
+    "Brute-force password attack",
+    "Shoulder surfing attack"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Distributed Denial of Service (DDoS) attack"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [
+   "DDoS",
+   "Denial of Service"
+  ],
+  "reject": [],
+  "model_answer": "Distributed Denial of Service (DDoS) attack",
+  "guide": "Look for clues about flooding a server with traffic from many computers to stop genuine users getting through.",
+  "hint": "Many infected computers are overwhelming the server with traffic at the same time.",
+  "breakdown": [
+   {
+    "h": "Spot the attack method",
+    "b": "Thousands of infected devices (a botnet) flood the server with fake requests."
+   },
+   {
+    "h": "Match to J277 term",
+    "b": "Overloading a server from many sources to block real users is a Distributed Denial of Service (DDoS) attack."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing brute-force, which repeatedly guesses passwords rather than flooding bandwidth."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What name is given to a network of infected computers controlled remotely to launch a DDoS attack?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-002",
+  "spec": "1.4.1",
+  "concepts": [
+   "sql-injection"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A regional theatre sells show tickets through its website and stores customer accounts in an online database.",
+  "group": "1.4-b2-g1",
+  "question": "The theatre's website has a search box where visitors type the name of a show to check seat availability.<br>Describe how an attacker could use SQL injection in this search box to access the theatre's database.",
+  "ms": [
+   "The attacker types malicious SQL code / commands into the search box instead of a show name",
+   "The website passes this input directly into its database query without validating or sanitising it",
+   "The database executes the attacker's SQL code, allowing them to view, change or delete customer / booking records"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Specific example such as typing OR 1=1 to return hidden records"
+  ],
+  "reject": [
+   "\"Hacks into the server\" without mentioning SQL commands or database queries (not enough)"
+  ],
+  "model_answer": "An attacker enters malicious SQL commands into the search box instead of a normal show title. If the website does not validate or sanitise the input, the database runs those SQL commands as part of its query, letting the attacker read, alter or delete private records.",
+  "guide": "Always mention three things for SQL injection: typing SQL code into an input box, lack of validation/sanitisation, and the database running the command.",
+  "hint": "Think about what happens if an input box accepts database commands instead of plain text.",
+  "breakdown": [
+   {
+    "h": "Step 1: Malicious input",
+    "b": "The attacker types SQL commands into the web form's search box."
+   },
+   {
+    "h": "Step 2: Unchecked query",
+    "b": "Because the input is not validated or sanitised, it becomes part of the database query."
+   },
+   {
+    "h": "Step 3: Impact",
+    "b": "The database runs the injected SQL, exposing or modifying stored records."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How can programmers stop SQL injection when building web forms?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-001",
+  "spec": "1.4.2",
+  "concepts": [
+   "firewalls"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A regional theatre sells show tickets through its website and stores customer accounts in an online database.",
+  "group": "1.4-b2-g1",
+  "question": "The theatre installs a firewall between its internal office network and the internet.<br>Explain how the firewall helps protect the theatre's network.",
+  "ms": [
+   "The firewall monitors / inspects all incoming and outgoing network traffic (packets)",
+   "It checks each packet against a set of security rules (such as allowed IP addresses or port numbers)",
+   "It blocks / drops unauthorised traffic while allowing safe web and ticket traffic through"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Prevents unauthorised external access to the internal network"
+  ],
+  "reject": [
+   "\"Scans files for viruses and deletes malware\" (that is anti-malware, not a firewall)",
+   "\"Stops phishing emails\" (firewalls do not spot fake emails)"
+  ],
+  "model_answer": "A firewall monitors all data packets entering and leaving the theatre's network. It checks each packet against configured security rules, such as approved IP addresses and ports, and blocks any unauthorised traffic from reaching the internal computers.",
+  "guide": "Do not mix up firewalls and anti-malware: firewalls filter network packets using rules; anti-malware scans files for malicious code.",
+  "hint": "Think about what a firewall checks on every packet entering or leaving the network.",
+  "breakdown": [
+   {
+    "h": "Point 1: Monitoring",
+    "b": "It inspects incoming and outgoing data packets at the network boundary."
+   },
+   {
+    "h": "Point 2: Rules",
+    "b": "It compares packets against allowed IP addresses, ports and protocols."
+   },
+   {
+    "h": "Point 3: Action",
+    "b": "Unauthorised connections are blocked before they enter the theatre's systems."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does the theatre still need anti-malware software even with a firewall?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-002",
+  "spec": "1.4.2",
+  "concepts": [
+   "penetration-testing"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A regional theatre sells show tickets through its website and stores customer accounts in an online database.",
+  "group": "1.4-b2-g1",
+  "question": "Before launching a new online booking system, the theatre hires security specialists to carry out both external and internal penetration testing.<br>Explain the purpose of penetration testing and why the theatre uses both types of test.",
+  "ms": [
+   "Purpose: Authorised specialists simulate real cyberattacks on the booking system...",
+   "...to find and fix security weaknesses / vulnerabilities before criminal hackers exploit them",
+   "External testing simulates an outside attacker with no inside knowledge trying to break in over the internet",
+   "Internal testing simulates a rogue employee or attacker who already has staff login access to see what damage they could do"
+  ],
+  "ms_note": "Max 2 for purpose of penetration testing, max 2 for explaining external vs internal testing.",
+  "allow": [
+   "Black-box testing for external and white-box / insider testing for internal"
+  ],
+  "reject": [
+   "\"To stop hackers attacking the website\" without mentioning finding/fixing vulnerabilities (not enough)"
+  ],
+  "model_answer": "Penetration testing uses authorised ethical hackers to simulate attacks on the booking system so the theatre can find and patch weaknesses before real criminals exploit them. External testing checks how well the website resists outside attackers on the internet, while internal testing checks what a dishonest staff member or someone with a stolen login could access inside the network.",
+  "guide": "Break the 4 marks into two halves: 2 marks for what pen testing is for, and 2 marks for outsider vs insider simulations.",
+  "hint": "Consider who the testers pretend to be in each test: someone outside on the internet, and someone already inside.",
+  "breakdown": [
+   {
+    "h": "Purpose (2 marks)",
+    "b": "Authorised simulated attacks uncover security flaws so they can be fixed safely."
+   },
+   {
+    "h": "External test (1 mark)",
+    "b": "Tests defences against an outsider with no prior access."
+   },
+   {
+    "h": "Internal test (1 mark)",
+    "b": "Tests what someone with staff credentials or inside access could reach."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why must the theatre give written permission before penetration testing begins?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-003",
+  "spec": "1.4.1",
+  "concepts": [
+   "malware"
+  ],
+  "paper": 1,
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A pharmacy chain has 12 local branches that store patient prescription records on a networked computer system.",
+  "group": "1.4-b2-g2",
+  "question": "The pharmacy's IT manager trains staff to recognise different types of malware.<br>Match each type of malware to its behaviour.",
+  "data": {
+   "left": [
+    "Worm",
+    "Spyware",
+    "Trojan"
+   ],
+   "right": [
+    "Disguises itself as a legitimate program to trick a user into installing it",
+    "Secretly monitors user activity, such as keystrokes, and sends the data to an attacker",
+    "Replicates itself automatically and spreads across a network without needing a host file"
+   ],
+   "pairs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "Worm -> Replicates itself automatically and spreads across a network without needing a host file",
+   "Spyware -> Secretly monitors user activity, such as keystrokes, and sends the data to an attacker",
+   "Trojan -> Disguises itself as a legitimate program to trick a user into installing it"
+  ],
+  "ms_note": "1 mark per correct match.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Worm replicates itself across networks automatically; Spyware secretly monitors user activity; Trojan disguises itself as genuine software.",
+  "guide": "Key distinctions: Viruses attach to files; Worms self-replicate across networks; Trojans pretend to be useful apps; Spyware watches in secret.",
+  "hint": "Think about the names: one sneaks in disguised as a gift, one secretly watches, and one wriggles across networks alone.",
+  "breakdown": [
+   {
+    "h": "Worm",
+    "b": "Standalone malware that copies itself across network connections automatically."
+   },
+   {
+    "h": "Spyware",
+    "b": "Runs silently in the background recording keystrokes or browsing habits."
+   },
+   {
+    "h": "Trojan",
+    "b": "Hides inside what looks like a safe, useful program."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How does a virus differ from a worm when spreading?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-004",
+  "spec": "1.4.1",
+  "concepts": [
+   "social-engineering"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A pharmacy chain has 12 local branches that store patient prescription records on a networked computer system.",
+  "group": "1.4-b2-g2",
+  "question": "A person phones a pharmacy branch claiming to be from head office IT support. They say there is an urgent system fault and ask the pharmacist for their staff login password.<br>Identify this type of social engineering and explain why it can succeed even when the pharmacy has strong technical security.",
+  "ms": [
+   "Pretexting / blagging",
+   "It targets human trust / fear / urgency rather than software or hardware...",
+   "...so technical defences like firewalls and anti-malware cannot stop a staff member willingly giving away their password"
+  ],
+  "ms_note": "1 mark for identifying pretexting/blagging, 2 marks for explaining why technical defences do not stop it.",
+  "allow": [
+   "Social engineering (phone scam / vishing) if pretexting/blagging is also mentioned, or blagging alone"
+  ],
+  "reject": [
+   "Phishing (phishing uses fake emails/messages rather than inventing a spoken scenario/pretext on a call)"
+  ],
+  "model_answer": "This is pretexting (blagging). It can succeed despite strong technical security because it manipulates human trust and creates a false sense of urgency, tricking a staff member into handing over their password directly so firewalls or encryption are bypassed.",
+  "guide": "When an attacker invents a fake story or role (like 'IT support') to trick someone into giving information, the OCR term is pretexting (blagging).",
+  "hint": "The caller invented a fake story to trick a person rather than hacking a computer. What is that technique called?",
+  "breakdown": [
+   {
+    "h": "Identify the attack",
+    "b": "Inventing a fake scenario or authority role to extract data is pretexting (or blagging)."
+   },
+   {
+    "h": "Why tech fails to stop it",
+    "b": "Firewalls and anti-malware protect machines, not human decisions."
+   },
+   {
+    "h": "Psychological trigger",
+    "b": "Urgency and authority pressure the pharmacist into sharing their credentials."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What policy should the pharmacy have to prevent staff sharing passwords over the phone?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-003",
+  "spec": "1.4.2",
+  "concepts": [
+   "user-access-levels"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A pharmacy chain has 12 local branches that store patient prescription records on a networked computer system.",
+  "group": "1.4-b2-g2",
+  "question": "The pharmacy sets different user access levels for qualified pharmacists, counter assistants and IT technicians.<br>Explain how user access levels protect patient prescription records from accidental changes and data theft.",
+  "ms": [
+   "Each role is only given access to the files and actions needed for their job (principle of least privilege)",
+   "Counter assistants can be given read-only access (or restricted from medical notes), preventing accidental editing or deletion of prescriptions",
+   "IT technicians can maintain the system without permission to view confidential patient health records, limiting data theft if an account is compromised"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Only qualified pharmacists having read/write access to issue prescriptions"
+  ],
+  "reject": [
+   "\"Stops hackers logging in\" (passwords/authentication stop logins; access levels control what logged-in users can do)"
+  ],
+  "model_answer": "User access levels restrict each staff role to only the files they need for their job. Counter assistants can be given read-only access so they cannot accidentally change or delete prescription records, while IT technicians can manage the computers without being able to open confidential patient medical histories.",
+  "guide": "Be clear on the difference: authentication checks who you are; user access levels control what you are allowed to read, write or delete once logged in.",
+  "hint": "Think about read-only vs read/write permissions for different jobs in the pharmacy.",
+  "breakdown": [
+   {
+    "h": "Least privilege",
+    "b": "Staff only get permissions required for their specific job role."
+   },
+   {
+    "h": "Preventing accidents",
+    "b": "Read-only access stops counter staff accidentally altering prescriptions."
+   },
+   {
+    "h": "Limiting data theft",
+    "b": "IT staff cannot view patient medical notes, reducing damage if an account is hacked."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens to a user's access level when a pharmacist leaves the company?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-004",
+  "spec": "1.4.2",
+  "concepts": [
+   "encryption"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A pharmacy chain has 12 local branches that store patient prescription records on a networked computer system.",
+  "group": "1.4-b2-g2",
+  "question": "A pharmacist carries a laptop containing patient consultation notes when visiting housebound patients. The laptop's storage drive is encrypted.<br>Explain how drive encryption protects patient data if the laptop is stolen.",
+  "ms": [
+   "Encryption scrambles the plain text patient records into unreadable cipher text using an algorithm and a key",
+   "Without the correct decryption key / password, the thief cannot read the patient notes even if they remove the hard drive / SSD",
+   "This keeps patient medical data confidential (and helps the pharmacy comply with the Data Protection Act 2018)"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Reference to plain text and cipher text"
+  ],
+  "reject": [
+   "\"Stops the laptop being stolen\" (encryption protects data, not physical hardware)",
+   "\"Deletes the files if the wrong password is entered\" (not standard encryption)"
+  ],
+  "model_answer": "Drive encryption converts all plain text patient notes into scrambled cipher text using a key. If a thief steals the laptop or removes its storage drive, they cannot read any patient records without the decryption key.",
+  "guide": "Use the key vocabulary: plain text, cipher text, scrambled, and decryption key.",
+  "hint": "What does the stored data look like to a thief who does not have the decryption key?",
+  "breakdown": [
+   {
+    "h": "How encryption transforms data",
+    "b": "Plain text files are scrambled into cipher text."
+   },
+   {
+    "h": "Why a thief fails",
+    "b": "Even if the thief plugs the SSD into another computer, the data is unreadable without the key."
+   },
+   {
+    "h": "Scenario link",
+    "b": "Confidential patient consultation notes remain safe."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is full-disk encryption more secure than just putting a Windows login password on the laptop?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-005",
+  "spec": "1.4.1",
+  "concepts": [
+   "brute-force"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A youth football club uses an online portal where coaches log in to view player emergency contact details.",
+  "group": "1.4-b2-g3",
+  "question": "One coach uses a 4-digit PIN as their password for the club portal.<br>Explain why a 4-digit PIN is vulnerable to a brute-force attack.",
+  "ms": [
+   "There are only 10,000 possible combinations (0000 to 9999)...",
+   "...so automated software can try every possible combination in seconds to guess the PIN"
+  ],
+  "ms_note": "1 mark for small number of combinations (or 10,000), 1 mark for automated trial-and-error guessing quickly.",
+  "allow": [
+   "Short length / numbers only makes it very quick to crack by trial and error"
+  ],
+  "reject": [
+   "\"Easy to guess\" without explaining how brute-force tries combinations (not enough)"
+  ],
+  "model_answer": "A 4-digit PIN only has 10,000 possible combinations, so an automated brute-force program can systematically try every combination in a few seconds and gain access.",
+  "guide": "For brute-force questions, mention automated trial-and-error and the number of possible combinations.",
+  "hint": "How many different 4-digit numbers exist from 0000 to 9999, and how fast can a computer test them?",
+  "breakdown": [
+   {
+    "h": "Small keyspace",
+    "b": "Digits 0 to 9 in 4 positions give only 10^4 = 10,000 possibilities."
+   },
+   {
+    "h": "Automated speed",
+    "b": "A script can test thousands of guesses per second until the right PIN works."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying someone might look over the coach's shoulder (that is shoulder surfing, not brute-force)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How would requiring 12 characters with upper/lower case, numbers and symbols change the attack time?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-005",
+  "spec": "1.4.2",
+  "concepts": [
+   "passwords"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A youth football club uses an online portal where coaches log in to view player emergency contact details.",
+  "group": "1.4-b2-g3",
+  "question": "The club updates its portal security to stop automated brute-force login attacks.<br>Which <b>two</b> measures would directly help prevent brute-force attacks on coach accounts?<br>Tick (✓) <b>two</b> boxes.",
+  "data": {
+   "options": [
+    "Locking an account temporarily after 5 failed login attempts",
+    "Enforcing a minimum password length of 12 characters with mixed character types",
+    "Defragmenting the web server's hard disk drive every night",
+    "Switching the club's website from a star topology to a mesh topology"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Locking an account temporarily after 5 failed login attempts",
+   "Enforcing a minimum password length of 12 characters with mixed character types"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Locking an account temporarily after 5 failed login attempts; Enforcing a minimum password length of 12 characters with mixed character types.",
+  "guide": "Brute-force relies on making huge numbers of guesses. Good defences either limit the number of guesses or massively increase the combinations.",
+  "hint": "Look for measures that either limit login tries or make passwords much harder to guess.",
+  "breakdown": [
+   {
+    "h": "Measure 1 (Account lockout)",
+    "b": "Stopping guesses after 5 failed tries halts automated scripts immediately."
+   },
+   {
+    "h": "Measure 2 (Strong passwords)",
+    "b": "Longer passwords with mixed characters create billions of combinations."
+   },
+   {
+    "h": "Distractors",
+    "b": "Defragmentation and network topology do not stop password guessing."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one other method (such as CAPTCHA or two-factor authentication) that blocks brute-force bots."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-006",
+  "spec": "1.4.2",
+  "concepts": [
+   "anti-malware"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A youth football club uses an online portal where coaches log in to view player emergency contact details.",
+  "group": "1.4-b2-g3",
+  "question": "The club secretary downloads registration forms emailed by parents onto the club laptop, which runs anti-malware software.<br>Describe how the anti-malware software protects the club laptop when an infected attachment is downloaded.",
+  "ms": [
+   "It scans downloaded files / attachments and compares them against a database of known malware signatures (or checks for suspicious behaviour)",
+   "If malware is detected, it blocks the file from running and moves it to quarantine (or deletes it)",
+   "It alerts the club secretary so the threat cannot infect the laptop or steal player details"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Real-time scanning of incoming files"
+  ],
+  "reject": [
+   "\"Blocks unauthorised network ports\" (that is a firewall)"
+  ],
+  "model_answer": "The anti-malware software scans each downloaded registration form and checks its code against known malware signatures. If it finds malware, it stops the file from opening and isolates it in quarantine or deletes it, alerting the secretary.",
+  "guide": "Describe the sequence: scan the file, match against known signatures, then quarantine or delete.",
+  "hint": "Think about the steps anti-malware takes: scanning, matching patterns, and isolating bad files.",
+  "breakdown": [
+   {
+    "h": "Step 1: Scan and compare",
+    "b": "Checks downloaded attachments against known malware signatures."
+   },
+   {
+    "h": "Step 2: Isolate",
+    "b": "Quarantines or deletes infected files before they execute."
+   },
+   {
+    "h": "Step 3: Alert",
+    "b": "Warns the user that a threat was blocked."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why must the club keep its anti-malware signature database updated?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-006",
+  "spec": "1.4.1",
+  "concepts": [
+   "data-interception"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A city museum provides free unencrypted public Wi-Fi in its café, while museum staff work on a separate wired network.",
+  "group": "1.4-b2-g4",
+  "question": "A visitor sits in the museum café and logs into a website over HTTP using the unencrypted public Wi-Fi.<br>Explain how an attacker in the café could carry out data interception to steal the visitor's login details.",
+  "ms": [
+   "Wireless signals are broadcast through the air in all directions around the café",
+   "The attacker uses packet sniffing software on their device to capture the wireless data packets",
+   "Because neither the Wi-Fi nor HTTP is encrypted, the attacker can read the plain text username and password inside the packets"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Reference to a man-in-the-middle attack / fake wireless hotspot"
+  ],
+  "reject": [
+   "\"Guesses the visitor's password\" (that is brute-force, not interception)"
+  ],
+  "model_answer": "Because Wi-Fi broadcasts radio waves across the café, an attacker can run packet sniffing software to capture packets sent by the visitor's device. Since the public Wi-Fi and HTTP website are both unencrypted, the attacker can read the visitor's username and password in plain text.",
+  "guide": "Mention wireless broadcast, packet sniffing software, and reading unencrypted plain text.",
+  "hint": "Wireless data travels through the air. What software can capture those packets, and why can they be read?",
+  "breakdown": [
+   {
+    "h": "Broadcast medium",
+    "b": "Wi-Fi signals travel through the air where anyone nearby can receive them."
+   },
+   {
+    "h": "Packet sniffing",
+    "b": "The attacker captures passing packets using packet sniffing software."
+   },
+   {
+    "h": "Unencrypted text",
+    "b": "Without encryption, the login details are visible in plain text."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give two ways the visitor could protect themselves when using café Wi-Fi."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-007",
+  "spec": "1.4.2",
+  "concepts": [
+   "physical-security"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "give",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A city museum provides free unencrypted public Wi-Fi in its café, while museum staff work on a separate wired network.",
+  "group": "1.4-b2-g4",
+  "question": "The museum keeps its main servers inside a basement room.<br>Give <b>three</b> physical security measures the museum could use to protect the servers from theft or tampering.",
+  "ms": [
+   "Locked server room door (using a keypad, swipe card or biometric scanner)",
+   "CCTV cameras monitoring the server room entrance / interior",
+   "Locking the servers inside steel server racks / cabinets",
+   "Security guards / visitor sign-in and escort policy",
+   "Biometric locks (such as fingerprint or iris scanners)"
+  ],
+  "ms_note": "1 mark per bullet, max 3. Only the first three measures count.",
+  "allow": [
+   "Bolting servers to the floor / Kensington cable locks",
+   "Intruder alarms / motion sensors"
+  ],
+  "reject": [
+   "Firewalls / encryption / passwords / anti-malware (these are logical/software security, not physical security)"
+  ],
+  "model_answer": "1. Fit a biometric or swipe-card lock on the server room door.\n2. Install CCTV cameras outside and inside the server room.\n3. Lock the servers inside secure metal racks.",
+  "guide": "Physical security means things you can touch that stop someone physically reaching or stealing hardware - never write passwords or firewalls here!",
+  "hint": "Think about locks, cameras and cages that stop a person physically touching the servers.",
+  "breakdown": [
+   {
+    "h": "Physical vs logical",
+    "b": "Physical security stops physical access to rooms and hardware."
+   },
+   {
+    "h": "Three strong examples",
+    "b": "Swipe-card/biometric door locks, CCTV cameras, and locked server cabinets."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Listing software defences like strong passwords, firewalls or encryption."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does physical security matter even if the server uses strong login passwords?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-008",
+  "spec": "1.4.2",
+  "concepts": [
+   "attacks-and-defences"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A city museum provides free unencrypted public Wi-Fi in its café, while museum staff work on a separate wired network.",
+  "group": "1.4-b2-g4",
+  "question": "The museum's IT officer reviews three security threats.<br>Complete the table by writing the most suitable <b>prevention method</b> from the list below for each threat.<br><b>List:</b> Input sanitisation &nbsp;|&nbsp; Staff security awareness training &nbsp;|&nbsp; WPA2/WPA3 encryption",
+  "data": {
+   "columns": [
+    "Threat",
+    "Prevention method"
+   ],
+   "rows": [
+    [
+     "An attacker captures data packets sent over the museum's wireless network",
+     null
+    ],
+    [
+     "An attacker enters malicious database commands into the online archive search box",
+     null
+    ],
+    [
+     "A museum receptionist receives a fake email asking them to reset their staff password",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "An attacker captures data packets sent over the museum's wireless network",
+     "WPA2/WPA3 encryption"
+    ],
+    [
+     "An attacker enters malicious database commands into the online archive search box",
+     "Input sanitisation"
+    ],
+    [
+     "A museum receptionist receives a fake email asking them to reset their staff password",
+     "Staff security awareness training"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: WPA2/WPA3 encryption",
+   "Row 2: Input sanitisation",
+   "Row 3: Staff security awareness training"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "Encryption for Row 1",
+   "Input validation / sanitisation for Row 2",
+   "Staff training for Row 3"
+  ],
+  "reject": [],
+  "model_answer": "Row 1: WPA2/WPA3 encryption; Row 2: Input sanitisation; Row 3: Staff security awareness training.",
+  "guide": "Match each threat to the defence that directly targets it: wireless sniffing -> encryption; SQL injection -> input sanitisation; phishing -> staff training.",
+  "hint": "Link packet capture to scrambling data, database commands to cleaning form inputs, and fake emails to human awareness.",
+  "breakdown": [
+   {
+    "h": "Row 1: Data interception",
+    "b": "WPA2/WPA3 encryption scrambles wireless packets so sniffers cannot read them."
+   },
+   {
+    "h": "Row 2: SQL injection",
+    "b": "Input sanitisation strips out malicious SQL characters before querying the database."
+   },
+   {
+    "h": "Row 3: Phishing",
+    "b": "Staff training teaches employees to spot suspicious emails and links."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is input validation also useful alongside input sanitisation?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-007",
+  "spec": "1.4.1",
+  "concepts": [
+   "malware"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A regional parcel delivery company uses networked computers in its depot to track parcels and print delivery labels.",
+  "group": "1.4-b2-g5",
+  "question": "One morning, every computer in the depot displays a message demanding £50,000 in cryptocurrency before files can be opened again.<br>Identify this type of malware and explain <b>two</b> impacts this attack could have on the parcel delivery company.",
+  "ms": [
+   "Malware: Ransomware",
+   "Impact 1: Staff cannot access parcel tracking or address databases, halting deliveries / delaying parcels",
+   "Impact 2: Loss of revenue / compensation claims from customers / damage to the company's reputation",
+   "Impact 3: High cost of recovering systems from backups (or losing data permanently if no recent backup exists)"
+  ],
+  "ms_note": "1 mark for identifying ransomware, 1 mark each for two distinct impacts applied to the parcel company, max 3.",
+  "allow": [
+   "Any two valid business impacts linked to the parcel depot"
+  ],
+  "reject": [
+   "\"Files are locked\" as an impact without linking to the business consequence (already stated in the question)"
+  ],
+  "model_answer": "This malware is ransomware. First, staff cannot open parcel tracking records or print labels, so deliveries are delayed or stopped completely. Second, the company will lose money and suffer damage to its reputation if customers switch to rival couriers.",
+  "guide": "When a question already says 'files cannot be opened', do not repeat that as an impact - explain what happens to the business because of it.",
+  "hint": "Name the malware that demands money to unlock files, then think about what happens to parcel deliveries and customers.",
+  "breakdown": [
+   {
+    "h": "Identify malware",
+    "b": "Encrypting files and demanding money to unlock them is ransomware."
+   },
+   {
+    "h": "Impact 1: Operations",
+    "b": "Without access to tracking data, drivers cannot deliver parcels."
+   },
+   {
+    "h": "Impact 2: Financial / Reputation",
+    "b": "Delayed deliveries cause lost income and damage customer trust."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How do regular offline backups help a company recover from ransomware without paying?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-008",
+  "spec": "1.4.1",
+  "concepts": [
+   "social-engineering"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A regional parcel delivery company uses networked computers in its depot to track parcels and print delivery labels.",
+  "group": "1.4-b2-g5",
+  "question": "An attacker stands behind a depot supervisor while they type their administrator password into a terminal, watching the keys pressed.<br>Identify this form of social engineering.<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Shouldering (shoulder surfing)",
+    "SQL injection",
+    "Brute-force attack",
+    "Denial of service"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Shouldering (shoulder surfing)"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [
+   "Shoulder surfing",
+   "Shouldering"
+  ],
+  "reject": [],
+  "model_answer": "Shouldering (shoulder surfing)",
+  "guide": "Watching someone enter a PIN or password over their shoulder is called shouldering (or shoulder surfing).",
+  "hint": "The attacker is physically watching the keyboard over the supervisor's shoulder.",
+  "breakdown": [
+   {
+    "h": "Spot the behaviour",
+    "b": "Looking directly at someone's screen or keyboard as they enter credentials."
+   },
+   {
+    "h": "Match to J277 term",
+    "b": "This is shouldering (shoulder surfing), a physical form of social engineering."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing shoulder surfing with a keylogger (which is spyware software)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one simple way the supervisor can prevent shoulder surfing."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-009",
+  "spec": "1.4.2",
+  "concepts": [
+   "attacks-and-defences"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A regional parcel delivery company uses networked computers in its depot to track parcels and print delivery labels.",
+  "group": "1.4-b2-g5",
+  "question": "Following a security review, the parcel company introduces two changes:<br>1. Mandatory security training for all depot and office staff.<br>2. Automatic operating system and software updates across all depot computers.<br>Explain how <b>each</b> change reduces the risk of a future malware attack.",
+  "ms": [
+   "Staff training: Teaches staff how to recognise phishing emails, suspicious links and unsafe attachments...",
+   "...so staff do not accidentally download or run malware onto the depot network",
+   "Software updates: Patches known security vulnerabilities / bugs in the operating system and applications...",
+   "...so malware such as worms cannot exploit unpatched flaws to infect or spread across depot computers"
+  ],
+  "ms_note": "Max 2 for staff training (1 point + 1 linked explanation), max 2 for software updates (1 point + 1 linked explanation).",
+  "allow": [
+   "Updating anti-malware definitions if linked to spotting new malware"
+  ],
+  "reject": [
+   "\"Makes the computers faster\" (not relevant to malware prevention)"
+  ],
+  "model_answer": "First, security training teaches staff to spot fake phishing emails and dangerous attachments, reducing the chance that an employee accidentally downloads malware. Second, automatic software updates patch known security weaknesses in programs and the operating system so worms and other malware cannot exploit them to infect the network.",
+  "guide": "Make sure you explain both: human behaviour (phishing/attachments) and technical patching (fixing vulnerabilities).",
+  "hint": "Think about how malware gets in: through human mistakes with emails, and through unpatched software bugs.",
+  "breakdown": [
+   {
+    "h": "Change 1: Training",
+    "b": "Helps staff spot phishing links and dodgy attachments before clicking."
+   },
+   {
+    "h": "Change 2: Updates",
+    "b": "Installs security patches to close vulnerabilities that malware exploits."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying updates 'add new features' instead of focusing on security patches."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do attackers often target software right after a new vulnerability is discovered?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-009",
+  "spec": "1.4.1",
+  "concepts": [
+   "malware"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A student notices that their home laptop has become very slow, and a hidden program is sending copies of itself to every email address in their contacts list without the student opening any file.<br>Which type of malware is most likely causing this?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Worm",
+    "Adware",
+    "Ransomware",
+    "Firewall"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Worm"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Worm",
+  "guide": "Self-replication across networks or contact lists without user action is the classic sign of a worm.",
+  "hint": "Look at the clue: it copies and sends itself automatically without the user running an infected file.",
+  "breakdown": [
+   {
+    "h": "Spot the clue",
+    "b": "It self-replicates and spreads automatically via the network/contacts."
+   },
+   {
+    "h": "Match to malware",
+    "b": "A worm spreads independently without needing a host program to be opened."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing ransomware (which locks files for money) or firewall (which is a defence)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why can worms slow down a network even if they do not delete files?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-010",
+  "spec": "1.4.1",
+  "concepts": [
+   "denial-of-service"
+  ],
+  "paper": 1,
+  "type": "order",
+  "command": "order",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "Put these steps in the correct order to show how a Distributed Denial of Service (DDoS) attack takes place.",
+  "data": {
+   "items": [
+    "An attacker infects thousands of computers with malware to create a botnet",
+    "The attacker sends a command to all the computers in the botnet at the same time",
+    "The botnet computers flood the target web server with huge numbers of requests",
+    "The target server runs out of bandwidth or processing power and crashes for real users"
+   ]
+  },
+  "ms": [
+   "1st: An attacker infects thousands of computers with malware to create a botnet",
+   "2nd: The attacker sends a command to all the computers in the botnet at the same time",
+   "3rd: The botnet computers flood the target web server with huge numbers of requests",
+   "4th: The target server runs out of bandwidth or processing power and crashes for real users"
+  ],
+  "ms_note": "3 marks for all 4 in exact order; 2 marks for 2 or 3 steps in the correct relative sequence; 1 mark for 1 step in the correct position.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "1. An attacker infects thousands of computers with malware to create a botnet.\n2. The attacker sends a command to all the computers in the botnet at the same time.\n3. The botnet computers flood the target web server with huge numbers of requests.\n4. The target server runs out of bandwidth or processing power and crashes for real users.",
+  "guide": "Trace the cause and effect: build the botnet first, trigger it, flood the server, and finally the server becomes unavailable.",
+  "hint": "Start with how the attacker gathers control of many computers before launching the flood of traffic.",
+  "breakdown": [
+   {
+    "h": "Steps 1 & 2",
+    "b": "First the botnet is built using malware, then the attacker triggers all zombies together."
+   },
+   {
+    "h": "Steps 3 & 4",
+    "b": "Millions of requests hit the target server, exhausting its resources so real users are blocked."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting the server crash before the botnet sends requests."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How does a DDoS attack differ from a single-source DoS attack?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-011",
+  "spec": "1.4.1",
+  "concepts": [
+   "data-interception"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Which tool is commonly used by an attacker to capture and inspect data packets travelling across a network?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Packet sniffer",
+    "Defragmenter",
+    "Compiler",
+    "Disk cleanup utility"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Packet sniffer"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Packet sniffer",
+  "guide": "Packet sniffers can be used legitimately by network admins to diagnose faults, or maliciously to intercept unencrypted data.",
+  "hint": "Data travels across networks in small chunks called packets. Which tool 'sniffs' them out?",
+  "breakdown": [
+   {
+    "h": "Correct tool",
+    "b": "A packet sniffer captures packets passing over a wired or wireless network."
+   },
+   {
+    "h": "Distractors",
+    "b": "Defragmenters and disk cleanup are utility software; a compiler translates code."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing packet sniffing with SQL injection."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How can a network administrator use a packet sniffer for a good purpose?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-012",
+  "spec": "1.4.1",
+  "concepts": [
+   "sql-injection"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Which type of system is targeted by an SQL injection attack?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "A database connected to a website or application",
+    "A wireless access point's radio antenna",
+    "A computer's BIOS chip stored in ROM",
+    "An uninterruptible power supply in a server room"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "A database connected to a website or application"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "A database connected to a website or application",
+  "guide": "SQL stands for Structured Query Language - it is always used to query databases.",
+  "hint": "Remember what SQL stands for and what kind of software uses SQL queries.",
+  "breakdown": [
+   {
+    "h": "Recall SQL",
+    "b": "SQL (Structured Query Language) is used to search and update databases."
+   },
+   {
+    "h": "Spot the target",
+    "b": "SQL injection tricks a website's backend database into running unauthorised commands."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking SQL injection targets Wi-Fi routers or hardware components."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give two things an attacker might do if an SQL injection attack succeeds."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.1-b2-013",
+  "spec": "1.4.1",
+  "concepts": [
+   "brute-force"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Describe how a dictionary attack differs from a standard brute-force attack when trying to crack a password.",
+  "ms": [
+   "A standard brute-force attack tries every possible combination of characters systematically (e.g. aaa, aab, aac)",
+   "A dictionary attack tests a pre-made list of common words, phrases and frequently used passwords first"
+  ],
+  "ms_note": "1 mark for standard brute-force (all combinations), 1 mark for dictionary attack (list of common words/passwords).",
+  "allow": [
+   "Dictionary attack is faster when users choose real words"
+  ],
+  "reject": [
+   "\"Looks up the definition of words\" (wrong)"
+  ],
+  "model_answer": "A standard brute-force attack tries every possible combination of letters, numbers and symbols in order, whereas a dictionary attack speeds things up by testing a list of common words and popular passwords.",
+  "guide": "Both are trial-and-error password attacks: brute-force tries everything; dictionary tries likely words first.",
+  "hint": "Compare trying every possible random character combination against trying a list of known common words.",
+  "breakdown": [
+   {
+    "h": "Standard brute-force",
+    "b": "Exhaustively tests all character combinations until one matches."
+   },
+   {
+    "h": "Dictionary attack",
+    "b": "Tries a list of real words and common passwords (like 'football' or 'qwerty')."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying a dictionary attack only tries one password."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does combining three random words make a password much stronger against both attacks?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-010",
+  "spec": "1.4.2",
+  "concepts": [
+   "firewalls"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A secondary school uses a firewall on its network.<br>Which task is carried out by the firewall?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Blocking incoming traffic on unauthorised ports from the internet",
+    "Encrypting files stored on a student's USB memory stick",
+    "Rearranging fragmented files on the server's hard disk",
+    "Translating high-level Python code into machine code"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Blocking incoming traffic on unauthorised ports from the internet"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "Blocking incoming traffic on unauthorised ports from the internet",
+  "guide": "Firewalls act as a gatekeeper for network traffic, checking ports, IP addresses and protocols.",
+  "hint": "Think about what a firewall checks at the gateway between the school network and the internet.",
+  "breakdown": [
+   {
+    "h": "Correct role",
+    "b": "A firewall filters network traffic and blocks unauthorised ports or IP addresses."
+   },
+   {
+    "h": "Distractors",
+    "b": "USB encryption, defragmentation and compiling are done by other tools."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing a firewall with encryption or utility tools."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Can a firewall be hardware, software, or both?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-011",
+  "spec": "1.4.2",
+  "concepts": [
+   "passwords"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "An online banking app requires customers to enter both their password and a six-digit code sent to their mobile phone before logging in.<br>Explain how this two-factor authentication improves security compared to using a password alone.",
+  "ms": [
+   "Even if an attacker steals or guesses the customer's password...",
+   "...they still cannot log in without physical access to the customer's mobile phone / second factor"
+  ],
+  "ms_note": "1 mark for point about compromised password, 1 mark for needing the second device/factor.",
+  "allow": [
+   "Requires two different types of proof (something you know and something you have)"
+  ],
+  "reject": [
+   "\"Makes the password harder to guess\" (2FA does not change the password itself)"
+  ],
+  "model_answer": "Even if a criminal steals or guesses a customer's password through phishing, they still cannot access the bank account because they do not have the customer's phone to receive the one-time six-digit code.",
+  "guide": "Always explain what happens when the first factor (the password) is stolen - the second factor still blocks the attacker.",
+  "hint": "Suppose a hacker already knows the customer's password. Why are they still stopped at the login screen?",
+  "breakdown": [
+   {
+    "h": "If password leaks",
+    "b": "Phishing or data leaks might reveal a user's password."
+   },
+   {
+    "h": "Second barrier",
+    "b": "Without the user's phone (something they have), the attacker cannot get the code."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 2FA makes the password itself longer or encrypted."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give an example of a biometric factor that could be used in authentication."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.4.2-b2-012",
+  "spec": "1.4.2",
+  "concepts": [
+   "penetration-testing"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "compare",
+  "marks": 2,
+  "difficulty": 3,
+  "question": "Compare the actions of a penetration tester with those of a criminal hacker.",
+  "ms": [
+   "Both use similar tools and techniques to find security vulnerabilities in a network or system",
+   "However, a penetration tester has permission from the owner to report and fix flaws, whereas a criminal hacker breaks in without permission to steal data or cause damage"
+  ],
+  "ms_note": "1 mark for a valid similarity mentioning both, 1 mark for a valid difference mentioning both. Each mark needs both.",
+  "allow": [
+   "White-hat vs black-hat terminology if explained clearly"
+  ],
+  "reject": [
+   "Points that only describe one side without mentioning the other (not enough for compare)"
+  ],
+  "model_answer": "Both a penetration tester and a criminal hacker use similar techniques to probe systems for security weaknesses. However, a penetration tester works with the organisation's permission to help fix flaws, whereas a criminal hacker accesses systems illegally without permission to steal data or disrupt services.",
+  "guide": "For 'compare' questions, use words like 'both' and 'whereas' so every sentence explicitly mentions both sides.",
+  "hint": "Think of one thing they both do the same way, and one major difference in permission and motive.",
+  "breakdown": [
+   {
+    "h": "Similarity (both)",
+    "b": "Both look for vulnerabilities using simulated attacks and security tools."
+   },
+   {
+    "h": "Difference (whereas)",
+    "b": "A pen tester has authorisation to improve security, whereas a criminal hacker acts illegally for harm or gain."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing two separate paragraphs that never directly compare both roles."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which UK law makes accessing a computer system without permission illegal?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

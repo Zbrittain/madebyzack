@@ -1,0 +1,2126 @@
+[
+ {
+  "id": "2.4.1-b3-001",
+  "spec": "2.4.1",
+  "concepts": [
+   "boolean-operators",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A garden centre uses a computer-controlled greenhouse to manage temperature and airflow.",
+  "group": "2.4-b1-g1",
+  "question": "The logic gate below controls the greenhouse roof vent.<br><svg viewBox='0 0 220 90' width='220' height='90' role='img' aria-label='Logic gate with flat left edge, curved D-shaped right edge, two inputs H and W, and one output F'><line x1='20' y1='30' x2='70' y2='30' stroke='currentColor' stroke-width='2'/><line x1='20' y1='60' x2='70' y2='60' stroke='currentColor' stroke-width='2'/><path d='M70 15 L105 15 A30 30 0 0 1 105 75 L70 75 Z' fill='none' stroke='currentColor' stroke-width='2'/><line x1='135' y1='45' x2='185' y2='45' stroke='currentColor' stroke-width='2'/><text x='6' y='35' font-size='14' fill='currentColor'>H</text><text x='6' y='65' font-size='14' fill='currentColor'>W</text><text x='192' y='50' font-size='14' fill='currentColor'>F</text></svg><br>Which logic gate is shown in the diagram?",
+  "data": {
+   "options": [
+    "AND",
+    "OR",
+    "NOT",
+    "XOR"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "AND"
+  ],
+  "ms_note": "1 mark for selecting AND.",
+  "allow": [
+   "Conjunction"
+  ],
+  "reject": [
+   "OR (curved left edge and pointed right side)",
+   "NOT (triangle with a small circle on the tip and only one input)",
+   "XOR (outside the J277 specification and has an extra curved line on the input side)"
+  ],
+  "model_answer": "AND",
+  "guide": "Look closely at the shape of the gate. An AND gate is shaped like a capital letter D with a flat back.",
+  "hint": "Look at the shape. Is the back edge flat or curved? Is there a small circle on the output?",
+  "breakdown": [
+   {
+    "h": "Check the number of inputs",
+    "b": "There are two inputs (H and W), which rules out a NOT gate because NOT only takes one input."
+   },
+   {
+    "h": "Check the shape",
+    "b": "The gate has a straight vertical back and a smooth rounded front like a capital D. That is the standard symbol for an AND gate."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing the AND gate (flat back, rounded front) with the OR gate (curved back, pointed front)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How would the shape change if this were an OR gate instead?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-002",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A garden centre uses a computer-controlled greenhouse to manage temperature and airflow.",
+  "group": "2.4-b1-g1",
+  "question": "The greenhouse fan (<code>F</code>) switches on when the greenhouse is hot (<code>H = 1</code>) <b>AND</b> the roof window is closed (<code>W = 1</code>):<br><code>F = H AND W</code><br>Complete the <b>three</b> empty cells in the truth table.",
+  "data": {
+   "columns": [
+    "H",
+    "W",
+    "F"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2 (H=0, W=1): 0",
+   "Row 3 (H=1, W=0): 0",
+   "Row 4 (H=1, W=1): 1"
+  ],
+  "ms_note": "1 mark per correct cell, max 3.",
+  "allow": [
+   "False / F for 0 and True / T for 1 (must be consistent)"
+  ],
+  "reject": [
+   "1 for rows where only one input is 1 (that is OR behaviour, not AND)"
+  ],
+  "model_answer": "Row 2: 0. Row 3: 0. Row 4: 1.",
+  "guide": "An AND gate only outputs 1 when BOTH inputs are 1. In every other row, the output is 0.",
+  "hint": "Check each row: are both H and W equal to 1? If not, write 0.",
+  "breakdown": [
+   {
+    "h": "Row 2 (0, 1)",
+    "b": "H is 0 and W is 1. Because both inputs are not 1, <code>0 AND 1 = 0</code>."
+   },
+   {
+    "h": "Row 3 (1, 0)",
+    "b": "H is 1 and W is 0. Because W is 0, <code>1 AND 0 = 0</code>."
+   },
+   {
+    "h": "Row 4 (1, 1)",
+    "b": "Both H and W are 1, so <code>1 AND 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mixing up AND and OR truth tables and writing 1 when only a single input is 1."
+   },
+   {
+    "h": "Follow-up",
+    "b": "In real life, why might the garden centre avoid running the fan if the roof window is already open?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-003",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A garden centre uses a computer-controlled greenhouse to manage temperature and airflow.",
+  "group": "2.4-b1-g1",
+  "question": "The greenhouse heater (<code>Q</code>) turns on when:<br>• the temperature is cold (<code>C = 1</code>) <b>OR</b> the manual boost switch is pressed (<code>M = 1</code>), <b>AND</b><br>• the greenhouse door is <b>NOT</b> open (<code>D = 0</code>).<br>Write a Boolean expression for <code>Q</code> using <code>C</code>, <code>M</code> and <code>D</code>.",
+  "ms": [
+   "(C OR M) with clear grouping/brackets",
+   "AND (NOT D) combined with the first part to give Q = (C OR M) AND (NOT D)"
+  ],
+  "ms_note": "1 mark for (C OR M), 1 mark for AND NOT D. Brackets around C OR M are required so NOT D applies to both options.",
+  "allow": [
+   "Q = (C OR M) AND NOT D",
+   "Q = NOT D AND (C OR M)",
+   "Valid symbolic notation such as Q = (C ∨ M) ∧ ¬D"
+  ],
+  "reject": [
+   "C OR M AND NOT D without brackets (ambiguous / evaluates M AND NOT D first)",
+   "Using = 0 or = 1 instead of NOT D in the Boolean expression"
+  ],
+  "model_answer": "Q = (C OR M) AND (NOT D)",
+  "guide": "Break the sentence into two parts: first the OR condition in brackets, then link it to the NOT condition using AND.",
+  "hint": "Put C OR M inside brackets so that the door-not-open rule applies whether C or M is triggered.",
+  "breakdown": [
+   {
+    "h": "First condition",
+    "b": "Cold OR manual boost is written as <code>(C OR M)</code>."
+   },
+   {
+    "h": "Second condition",
+    "b": "The door is NOT open is written as <code>NOT D</code>."
+   },
+   {
+    "h": "Combine with AND",
+    "b": "Both parts must be true, so join them with AND: <code>Q = (C OR M) AND (NOT D)</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Leaving out the brackets around <code>C OR M</code>, which changes the logic when C is 1 and D is 1."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the value of Q if C = 1, M = 0 and D = 1?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-004",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A theme park uses logic circuits to check safety sensors on a rollercoaster before it launches.",
+  "group": "2.4-b1-g2",
+  "question": "A warning light (<code>W</code>) turns on when a rider's safety harness (<code>H</code>) is <b>NOT</b> locked:<br><code>W = NOT H</code><br>Complete the truth table for this NOT gate.",
+  "data": {
+   "columns": [
+    "H",
+    "W"
+   ],
+   "rows": [
+    [
+     "0",
+     null
+    ],
+    [
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1 (H=0): 1",
+   "Row 2 (H=1): 0"
+  ],
+  "ms_note": "1 mark per correct cell, max 2.",
+  "allow": [
+   "True / T for 1 and False / F for 0"
+  ],
+  "reject": [
+   "Copying the input values without inverting them"
+  ],
+  "model_answer": "When H = 0, W = 1. When H = 1, W = 0.",
+  "guide": "A NOT gate reverses (inverts) its single input: 0 becomes 1, and 1 becomes 0.",
+  "hint": "If the harness is unlocked (0), should the warning light be on (1) or off (0)?",
+  "breakdown": [
+   {
+    "h": "Row 1 (H = 0)",
+    "b": "<code>NOT 0 = 1</code>. The harness is unlocked, so the warning light switches on."
+   },
+   {
+    "h": "Row 2 (H = 1)",
+    "b": "<code>NOT 1 = 0</code>. The harness is locked, so the warning light stays off."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing the same value as H instead of flipping it."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens if you pass an input through two NOT gates one after another?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-005",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A theme park uses logic circuits to check safety sensors on a rollercoaster before it launches.",
+  "group": "2.4-b1-g2",
+  "question": "The rollercoaster launch signal (<code>Q</code>) uses the operator key (<code>A</code>) and the emergency stop button (<code>B</code>):<br><code>Q = A AND (NOT B)</code><br>Complete the <b>four</b> empty cells in the truth table.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "Q"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     null
+    ],
+    [
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1 (0, 0): 0",
+   "Row 2 (0, 1): 0",
+   "Row 3 (1, 0): 1",
+   "Row 4 (1, 1): 0"
+  ],
+  "ms_note": "1 mark per correct row in column Q, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Row 4 = 1 (forgetting to apply NOT to B)"
+  ],
+  "model_answer": "Column Q from top to bottom: 0, 0, 1, 0.",
+  "guide": "Work in two steps for each row: first find NOT B, then calculate A AND (NOT B).",
+  "hint": "Q is 1 only when the operator key is turned (A = 1) and the emergency stop is NOT pressed (B = 0).",
+  "breakdown": [
+   {
+    "h": "Row 1 (A=0, B=0)",
+    "b": "<code>NOT 0 = 1</code>, then <code>0 AND 1 = 0</code>."
+   },
+   {
+    "h": "Row 2 (A=0, B=1)",
+    "b": "<code>NOT 1 = 0</code>, then <code>0 AND 0 = 0</code>."
+   },
+   {
+    "h": "Row 3 (A=1, B=0)",
+    "b": "<code>NOT 0 = 1</code>, then <code>1 AND 1 = 1</code>."
+   },
+   {
+    "h": "Row 4 (A=1, B=1)",
+    "b": "<code>NOT 1 = 0</code>, then <code>1 AND 0 = 0</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Evaluating <code>A AND B</code> first and then applying NOT to the whole answer."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it vital for safety that Row 4 (A = 1, B = 1) produces 0?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-006",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "draw",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A theme park uses logic circuits to check safety sensors on a rollercoaster before it launches.",
+  "group": "2.4-b1-g2",
+  "question": "A ride gate unlocks (<code>Q</code>) according to the expression:<br><code>Q = (A AND B) AND (NOT C)</code><br>Draw the logic diagram for this expression, clearly labelling inputs <code>A</code>, <code>B</code>, <code>C</code> and output <code>Q</code>.",
+  "ms": [
+   "Correct AND gate symbol taking inputs A and B",
+   "Correct NOT gate symbol (triangle with circle/bubble) taking input C",
+   "Correct final AND gate symbol taking the outputs of the first AND gate and the NOT gate, with output labelled Q"
+  ],
+  "ms_note": "1 mark per correctly drawn and connected gate, max 3.",
+  "allow": [
+   "A single 3-input AND gate taking A, B and NOT C (award full 3 marks if all symbols and labels are correct)",
+   "Alternative valid ordering such as A AND (B AND NOT C)"
+  ],
+  "reject": [
+   "Rectangular boxes with words instead of standard OCR logic gate symbols",
+   "Missing the small inversion circle on the NOT gate triangle"
+  ],
+  "model_answer": "Draw an AND gate with inputs A and B. Draw a NOT gate (triangle with circle at tip) with input C. Connect both outputs into a second AND gate whose output is labelled Q.",
+  "guide": "Draw the gates inside the brackets first on the left, then join their outputs into the final gate on the right.",
+  "hint": "You need three gates in total: one AND gate for A and B, one NOT gate for C, and a final AND gate to join them.",
+  "breakdown": [
+   {
+    "h": "First bracket: A AND B",
+    "b": "Draw a D-shaped AND gate on the top left with inputs A and B."
+   },
+   {
+    "h": "Second bracket: NOT C",
+    "b": "Draw a triangle with a small circle at its point on the bottom left, taking input C."
+   },
+   {
+    "h": "Final gate",
+    "b": "Connect the output wire of the first AND gate and the output wire of the NOT gate into a second AND gate. Label its output Q."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting the small circle on the tip of the NOT gate, or joining C directly to the final AND gate without inverting it."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many rows would the truth table for this 3-input diagram have?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-007",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A house has a smart burglar alarm with a motion sensor (M), a front-door sensor (D) and an armed switch (A).",
+  "group": "2.4-b1-g3",
+  "question": "The alarm detects an intruder (<code>I</code>) if the motion sensor is triggered (<code>M = 1</code>) <b>OR</b> the front-door sensor is triggered (<code>D = 1</code>):<br><code>I = M OR D</code><br>Complete the <b>three</b> empty cells in the truth table.",
+  "data": {
+   "columns": [
+    "M",
+    "D",
+    "I"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2 (0, 1): 1",
+   "Row 3 (1, 0): 1",
+   "Row 4 (1, 1): 1"
+  ],
+  "ms_note": "1 mark per correct cell, max 3.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Row 4 = 0 (confusing inclusive OR with XOR)"
+  ],
+  "model_answer": "Row 2: 1. Row 3: 1. Row 4: 1.",
+  "guide": "In Computer Science, OR means 'one, the other, or BOTH'. It outputs 1 whenever at least one input is 1.",
+  "hint": "Remember that 1 OR 1 still gives 1 — if both sensors go off, there is definitely an intruder!",
+  "breakdown": [
+   {
+    "h": "Row 2 (0, 1)",
+    "b": "D is 1, so <code>0 OR 1 = 1</code>."
+   },
+   {
+    "h": "Row 3 (1, 0)",
+    "b": "M is 1, so <code>1 OR 0 = 1</code>."
+   },
+   {
+    "h": "Row 4 (1, 1)",
+    "b": "Both M and D are 1, so <code>1 OR 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 0 in the final row (1, 1) because in everyday English 'or' sometimes means 'only one'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "In which single row does an OR gate output 0?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-008",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A house has a smart burglar alarm with a motion sensor (M), a front-door sensor (D) and an armed switch (A).",
+  "group": "2.4-b1-g3",
+  "question": "The siren (<code>S</code>) sounds only when the alarm is armed (<code>A = 1</code>) <b>AND</b> either the motion sensor or the door sensor is triggered:<br><code>S = A AND (M OR D)</code><br>Complete the <b>four</b> empty cells in the truth table.",
+  "data": {
+   "columns": [
+    "A",
+    "M",
+    "D",
+    "S"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     null
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2 (0, 0, 1): 0",
+   "Row 4 (0, 1, 1): 0",
+   "Row 5 (1, 0, 0): 0",
+   "Row 7 (1, 1, 0): 1"
+  ],
+  "ms_note": "1 mark per correct empty cell, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Any row with A = 0 outputting 1"
+  ],
+  "model_answer": "Row 2: 0. Row 4: 0. Row 5: 0. Row 7: 1.",
+  "guide": "Always solve inside the brackets (M OR D) first, then combine that result with A using AND.",
+  "hint": "If A is 0 (alarm turned off), can the siren ever sound? Check each blank row step by step.",
+  "breakdown": [
+   {
+    "h": "Row 2 (0, 0, 1)",
+    "b": "<code>0 OR 1 = 1</code>, then <code>0 AND 1 = 0</code>."
+   },
+   {
+    "h": "Row 4 (0, 1, 1)",
+    "b": "<code>1 OR 1 = 1</code>, then <code>0 AND 1 = 0</code>."
+   },
+   {
+    "h": "Row 5 (1, 0, 0)",
+    "b": "<code>0 OR 0 = 0</code>, then <code>1 AND 0 = 0</code>."
+   },
+   {
+    "h": "Row 7 (1, 1, 0)",
+    "b": "<code>1 OR 0 = 1</code>, then <code>1 AND 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Evaluating <code>A AND M</code> first instead of working inside the brackets <code>(M OR D)</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why are there 8 rows in this truth table instead of 4?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-009",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A house has a smart burglar alarm with a motion sensor (M), a front-door sensor (D) and an armed switch (A).",
+  "group": "2.4-b1-g3",
+  "question": "During installation, a technician accidentally replaces the OR gate with an AND gate, changing the alarm circuit to:<br><code>S = A AND (M AND D)</code><br>Explain the problem this causes for the homeowner.",
+  "ms": [
+   "Both the motion sensor AND the door sensor must now be triggered at the same time (while armed) for the siren to sound",
+   "So if an intruder triggers only one sensor (for example, opens the door without triggering motion, or climbs through a window triggering only motion), the alarm will fail to sound"
+  ],
+  "ms_note": "1 mark for stating both sensors must be active simultaneously, 1 mark for the security impact/example.",
+  "allow": [
+   "Reference to S only being 1 in the single row (1, 1, 1) instead of three rows"
+  ],
+  "reject": [
+   "The alarm will never go off (it still sounds if A=1, M=1 and D=1)",
+   "The alarm will go off all the time"
+  ],
+  "model_answer": "The siren will now only sound if the alarm is armed and both the motion sensor and the door sensor are triggered at the same time. If a burglar triggers only one sensor, such as climbing through a window without opening the front door, the alarm will not sound.",
+  "guide": "Compare what changes when OR becomes AND: how many rows now give S = 1, and what does that mean in the real house?",
+  "hint": "Think about a burglar who opens the front door (D = 1) before reaching the motion sensor (M = 0). What does S equal now?",
+  "breakdown": [
+   {
+    "h": "Identify the logic change",
+    "b": "With <code>M AND D</code>, both M and D must be 1 together for the bracket to output 1."
+   },
+   {
+    "h": "Apply to the house scenario",
+    "b": "If an intruder triggers only the door sensor or only the motion sensor, the siren stays silent, leaving the house unprotected."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'the alarm breaks completely' without explaining why single-sensor intrusions are missed."
+   },
+   {
+    "h": "Follow-up",
+    "b": "In the faulty circuit, which single combination of (A, M, D) still makes the siren sound?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-010",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A house has a smart burglar alarm with a motion sensor (M), a front-door sensor (D) and an armed switch (A).",
+  "group": "2.4-b1-g3",
+  "question": "The alarm software also has a Boolean variable <code>testMode</code>. The siren should sound when <code>armed</code> is <code>True</code>, at least one of <code>motion</code> or <code>door</code> is <code>True</code>, and <code>testMode</code> is <code>False</code>.<br>Complete the <b>three</b> gaps using Boolean operators in OCR Exam Reference Language.<br><pre>if armed == True ___ (motion == True ___ door == True) AND ___ testMode then\n    print(\"SIREN ON\")\nendif</pre>",
+  "data": {
+   "code": "if armed == True ___ (motion == True ___ door == True) AND ___ testMode then\n    print(\"SIREN ON\")\nendif",
+   "answers": [
+    "AND",
+    "OR",
+    "NOT"
+   ]
+  },
+  "ms": [
+   "Gap 1: AND",
+   "Gap 2: OR",
+   "Gap 3: NOT"
+  ],
+  "ms_note": "1 mark per correct Boolean operator, max 3.",
+  "allow": [
+   "Lowercase equivalents (and, or, not)"
+  ],
+  "reject": [
+   "Gap 1: OR (would sound the siren even when disarmed)",
+   "Gap 3: != (must be a Boolean operator, and != testMode is invalid syntax)"
+  ],
+  "model_answer": "Gap 1: AND\nGap 2: OR\nGap 3: NOT",
+  "guide": "Match each English clue to a Boolean operator: 'at least one of' means OR, 'must also be' means AND, and 'is False' can be checked with NOT.",
+  "hint": "Read the three rules in order: armed MUST be true, motion OR door must be true, and NOT in testMode.",
+  "breakdown": [
+   {
+    "h": "Gap 1",
+    "b": "<code>AND</code> ensures the alarm must be armed as well as detecting a sensor."
+   },
+   {
+    "h": "Gap 2",
+    "b": "<code>OR</code> allows either <code>motion</code> or <code>door</code> (or both) to trigger the alert."
+   },
+   {
+    "h": "Gap 3",
+    "b": "<code>NOT testMode</code> evaluates to <code>True</code> when <code>testMode</code> is <code>False</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting <code>AND</code> in Gap 2, which would require both sensors to fire at once."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could you rewrite <code>NOT testMode</code> using a comparison operator instead?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-011",
+  "spec": "2.4.1",
+  "concepts": [
+   "boolean-operators",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A modern car uses sensors for darkness (A) and rain (B) to control its automatic headlights.",
+  "group": "2.4-b1-g4",
+  "question": "Look at the logic diagram below.<br><svg viewBox='0 0 300 90' width='300' height='90' role='img' aria-label='OR gate with inputs A and B connected to a NOT gate with output Q'><line x1='20' y1='30' x2='76' y2='30' stroke='currentColor' stroke-width='2'/><line x1='20' y1='60' x2='76' y2='60' stroke='currentColor' stroke-width='2'/><path d='M68 15 Q90 45 68 75 Q115 75 140 45 Q115 15 68 15 Z' fill='none' stroke='currentColor' stroke-width='2'/><line x1='140' y1='45' x2='180' y2='45' stroke='currentColor' stroke-width='2'/><polygon points='180,22 180,68 220,45' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='226' cy='45' r='6' fill='none' stroke='currentColor' stroke-width='2'/><line x1='232' y1='45' x2='272' y2='45' stroke='currentColor' stroke-width='2'/><text x='6' y='35' font-size='14' fill='currentColor'>A</text><text x='6' y='65' font-size='14' fill='currentColor'>B</text><text x='279' y='50' font-size='14' fill='currentColor'>Q</text></svg><br>Which Boolean expression matches this logic diagram?",
+  "data": {
+   "options": [
+    "Q = (NOT A) OR B",
+    "Q = NOT (A OR B)",
+    "Q = NOT (A AND B)",
+    "Q = A OR (NOT B)"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Q = NOT (A OR B)"
+  ],
+  "ms_note": "1 mark for selecting Q = NOT (A OR B).",
+  "allow": [],
+  "reject": [
+   "Q = NOT (A AND B) (the first gate has a curved back and pointed front, so it is OR)",
+   "Q = (NOT A) OR B (the NOT gate is after the OR gate, not on input A)"
+  ],
+  "model_answer": "Q = NOT (A OR B)",
+  "guide": "Trace from left to right. Write the first gate in brackets, then apply the second gate to the whole result.",
+  "hint": "Inputs A and B enter an OR gate first, and then its output goes straight into a NOT gate.",
+  "breakdown": [
+   {
+    "h": "First gate",
+    "b": "The curved, pointed symbol is an OR gate taking A and B, giving <code>(A OR B)</code>."
+   },
+   {
+    "h": "Second gate",
+    "b": "The triangle with a small circle is a NOT gate, which inverts the entire result of the OR gate: <code>NOT (A OR B)</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking the NOT only applies to A or B individually instead of the whole OR output."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What does Q = 1 represent in the car scenario if A is darkness and B is rain?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-012",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A modern car uses sensors for darkness (A) and rain (B) to control its automatic headlights.",
+  "group": "2.4-b1-g4",
+  "question": "The car's daytime-only indicator (<code>Q</code>) uses the expression:<br><code>Q = NOT (A OR B)</code><br>Complete the <b>four</b> empty cells in the truth table.",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "NOT (A OR B)"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     null
+    ],
+    [
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1 (0, 0): 1",
+   "Row 2 (0, 1): 0",
+   "Row 3 (1, 0): 0",
+   "Row 4 (1, 1): 0"
+  ],
+  "ms_note": "1 mark per correct row, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Writing the un-inverted OR column (0, 1, 1, 1)"
+  ],
+  "model_answer": "From top to bottom: 1, 0, 0, 0.",
+  "guide": "First work out A OR B for each row (0, 1, 1, 1), then flip every bit using NOT.",
+  "hint": "Flip each value of the standard OR truth table: 0 turns into 1, and 1 turns into 0.",
+  "breakdown": [
+   {
+    "h": "Row 1 (0, 0)",
+    "b": "<code>0 OR 0 = 0</code>, then <code>NOT 0 = 1</code>."
+   },
+   {
+    "h": "Row 2 (0, 1)",
+    "b": "<code>0 OR 1 = 1</code>, then <code>NOT 1 = 0</code>."
+   },
+   {
+    "h": "Row 3 (1, 0)",
+    "b": "<code>1 OR 0 = 1</code>, then <code>NOT 1 = 0</code>."
+   },
+   {
+    "h": "Row 4 (1, 1)",
+    "b": "<code>1 OR 1 = 1</code>, then <code>NOT 1 = 0</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting to invert the final result and writing the ordinary OR truth table."
+   },
+   {
+    "h": "Follow-up",
+    "b": "When A = 0 (not dark) and B = 0 (not raining), why does it make sense that the daytime indicator is 1?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-013",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "show",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "A modern car uses sensors for darkness (A) and rain (B) to control its automatic headlights.",
+  "group": "2.4-b1-g4",
+  "question": "Another engineer suggests rewriting the daytime-only indicator as:<br><code>R = (NOT A) AND (NOT B)</code><br>Show whether <code>R</code> produces the exact same outputs as <code>Q = NOT (A OR B)</code> for all combinations of <code>A</code> and <code>B</code>.",
+  "ms": [
+   "Correctly evaluates R for all four rows: (0,0) -> 1, (0,1) -> 0, (1,0) -> 0, (1,1) -> 0",
+   "States clearly that R and Q are logically equivalent / produce identical outputs for every input combination"
+  ],
+  "ms_note": "1 mark for accurate evaluation of all 4 cases (via truth table or clear working), 1 mark for concluding they are equivalent.",
+  "allow": [
+   "A clear verbal explanation showing both are 1 only when A=0 and B=0, and 0 in all other three cases"
+  ],
+  "reject": [
+   "Simply stating 'Yes' with no working or comparison of rows"
+  ],
+  "model_answer": "For R = (NOT A) AND (NOT B):\n(0, 0) -> 1 AND 1 = 1\n(0, 1) -> 1 AND 0 = 0\n(1, 0) -> 0 AND 1 = 0\n(1, 1) -> 0 AND 0 = 0\nYes, R produces the exact same output column (1, 0, 0, 0) as Q = NOT (A OR B) for every input combination, so the two expressions are equivalent.",
+  "guide": "Test all four input pairs (0,0), (0,1), (1,0) and (1,1) for R, then compare your results to Q.",
+  "hint": "Find NOT A and NOT B for each row, then AND them together. Does the final column match 1, 0, 0, 0?",
+  "breakdown": [
+   {
+    "h": "Evaluate R row by row",
+    "b": "(0,0): <code>1 AND 1 = 1</code>. (0,1): <code>1 AND 0 = 0</code>. (1,0): <code>0 AND 1 = 0</code>. (1,1): <code>0 AND 0 = 0</code>."
+   },
+   {
+    "h": "Compare with Q",
+    "b": "Both expressions output 1 only when it is neither dark nor raining (0, 0), and 0 otherwise, so they are equivalent."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only testing one row instead of checking all four possible input combinations."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which version needs fewer logic gates to build: NOT (A OR B) or (NOT A) AND (NOT B)?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-014",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A school library installs automated study pods with smart lighting and card-reader doors.",
+  "group": "2.4-b1-g5",
+  "question": "A study pod's ceiling light (<code>L</code>) switches on according to the sunlight sensor (<code>S</code>) and booking sensor (<code>B</code>):<br><code>L = (NOT S) OR B</code><br>Complete the <b>four</b> empty cells in the truth table.",
+  "data": {
+   "columns": [
+    "S",
+    "B",
+    "L"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     null
+    ],
+    [
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1 (0, 0): 1",
+   "Row 2 (0, 1): 1",
+   "Row 3 (1, 0): 0",
+   "Row 4 (1, 1): 1"
+  ],
+  "ms_note": "1 mark per correct row in column L, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Row 3 = 1 (forgetting that NOT 1 is 0)"
+  ],
+  "model_answer": "Column L from top to bottom: 1, 1, 0, 1.",
+  "guide": "First invert S to get NOT S (1, 1, 0, 0), then OR that value with B in each row.",
+  "hint": "Only one row has both NOT S = 0 and B = 0. Which row is that?",
+  "breakdown": [
+   {
+    "h": "Row 1 (0, 0)",
+    "b": "<code>NOT 0 = 1</code>, then <code>1 OR 0 = 1</code>."
+   },
+   {
+    "h": "Row 2 (0, 1)",
+    "b": "<code>NOT 0 = 1</code>, then <code>1 OR 1 = 1</code>."
+   },
+   {
+    "h": "Row 3 (1, 0)",
+    "b": "<code>NOT 1 = 0</code>, then <code>0 OR 0 = 0</code>."
+   },
+   {
+    "h": "Row 4 (1, 1)",
+    "b": "<code>NOT 1 = 0</code>, then <code>0 OR 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Applying NOT to the whole expression <code>NOT (S OR B)</code> instead of only to <code>S</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "In Row 1 (not sunny and not booked), the light is on. How could you change the operator to save electricity when nobody has booked the pod?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-015",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A school library installs automated study pods with smart lighting and card-reader doors.",
+  "group": "2.4-b1-g5",
+  "question": "The logic diagram below controls the study pod door lock (<code>P</code>), using student card (<code>A</code>), staff pass (<code>B</code>) and pod available (<code>C</code>).<br><svg viewBox='0 0 320 120' width='320' height='120' role='img' aria-label='OR gate with inputs A and B connected to top input of an AND gate, with input C connected to bottom input of the AND gate, producing output P'><line x1='22' y1='25' x2='76' y2='25' stroke='currentColor' stroke-width='2'/><line x1='22' y1='55' x2='76' y2='55' stroke='currentColor' stroke-width='2'/><path d='M68 10 Q90 40 68 70 Q115 70 140 40 Q115 10 68 10 Z' fill='none' stroke='currentColor' stroke-width='2'/><polyline points='140,40 165,40 165,55 190,55' fill='none' stroke='currentColor' stroke-width='2'/><polyline points='22,95 165,95 165,85 190,85' fill='none' stroke='currentColor' stroke-width='2'/><path d='M190 40 L225 40 A30 30 0 0 1 225 100 L190 100 Z' fill='none' stroke='currentColor' stroke-width='2'/><line x1='255' y1='70' x2='295' y2='70' stroke='currentColor' stroke-width='2'/><text x='6' y='30' font-size='14' fill='currentColor'>A</text><text x='6' y='60' font-size='14' fill='currentColor'>B</text><text x='6' y='100' font-size='14' fill='currentColor'>C</text><text x='302' y='75' font-size='14' fill='currentColor'>P</text></svg><br>Write the Boolean expression for <code>P</code>.",
+  "ms": [
+   "(A OR B) with brackets",
+   "AND C combined to give P = (A OR B) AND C"
+  ],
+  "ms_note": "1 mark for (A OR B), 1 mark for AND C. Brackets are required around A OR B.",
+  "allow": [
+   "P = C AND (A OR B)",
+   "Valid symbolic notation such as P = (A ∨ B) ∧ C"
+  ],
+  "reject": [
+   "P = A OR B AND C without brackets (does not reflect that the OR gate executes first)",
+   "Swapping AND and OR"
+  ],
+  "model_answer": "P = (A OR B) AND C",
+  "guide": "Identify the left gate first and place its inputs in brackets. Then follow its output into the right gate.",
+  "hint": "Inputs A and B go into the curved OR gate first. That wire and input C then enter the flat-backed AND gate.",
+  "breakdown": [
+   {
+    "h": "First gate (left)",
+    "b": "A and B enter an OR gate, producing <code>(A OR B)</code>."
+   },
+   {
+    "h": "Second gate (right)",
+    "b": "The output <code>(A OR B)</code> and input <code>C</code> enter an AND gate, giving <code>P = (A OR B) AND C</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Omitting the brackets around <code>A OR B</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "If a student scans their card (A = 1) while the pod is occupied (C = 0), will the door unlock?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-016",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A school library installs automated study pods with smart lighting and card-reader doors.",
+  "group": "2.4-b1-g5",
+  "question": "Complete the <b>four</b> empty cells in the truth table for the study pod door lock:<br><code>P = (A OR B) AND C</code>",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "P"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     null
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2 (0, 0, 1): 0",
+   "Row 4 (0, 1, 1): 1",
+   "Row 5 (1, 0, 0): 0",
+   "Row 8 (1, 1, 1): 1"
+  ],
+  "ms_note": "1 mark per correct empty cell, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Row 5 = 1 (C is 0, so anything AND 0 must be 0)"
+  ],
+  "model_answer": "Row 2: 0. Row 4: 1. Row 5: 0. Row 8: 1.",
+  "guide": "Calculate A OR B first, then AND the answer with C. If C is 0, P must always be 0.",
+  "hint": "Check whether C is 1 AND at least one of A or B is 1.",
+  "breakdown": [
+   {
+    "h": "Row 2 (0, 0, 1)",
+    "b": "<code>0 OR 0 = 0</code>, then <code>0 AND 1 = 0</code>."
+   },
+   {
+    "h": "Row 4 (0, 1, 1)",
+    "b": "<code>0 OR 1 = 1</code>, then <code>1 AND 1 = 1</code>."
+   },
+   {
+    "h": "Row 5 (1, 0, 0)",
+    "b": "<code>1 OR 0 = 1</code>, then <code>1 AND 0 = 0</code>."
+   },
+   {
+    "h": "Row 8 (1, 1, 1)",
+    "b": "<code>1 OR 1 = 1</code>, then <code>1 AND 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting that <code>1 AND 0 = 0</code> in Row 5."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many of the 8 rows unlock the study pod door?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-017",
+  "spec": "2.4.1",
+  "concepts": [
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Which <b>two</b> statements about Boolean logic gates are true?<br>Tick (✓) <b>two</b> boxes.",
+  "data": {
+   "options": [
+    "An AND gate outputs 1 only when all of its inputs are 1",
+    "A NOT gate takes two inputs and produces one output",
+    "An OR gate outputs 1 whenever at least one of its inputs is 1",
+    "An OR gate outputs 0 when both of its inputs are 1"
+   ],
+   "answers": [
+    0,
+    2
+   ]
+  },
+  "ms": [
+   "An AND gate outputs 1 only when all of its inputs are 1",
+   "An OR gate outputs 1 whenever at least one of its inputs is 1"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [
+   "Any clear mark in the two correct boxes (tick, cross, circle)"
+  ],
+  "reject": [
+   "A NOT gate takes two inputs (NOT only has one input)",
+   "An OR gate outputs 0 when both inputs are 1 (1 OR 1 = 1)"
+  ],
+  "model_answer": "Tick: An AND gate outputs 1 only when all of its inputs are 1; An OR gate outputs 1 whenever at least one of its inputs is 1.",
+  "guide": "Test each statement against the basic truth tables for AND, OR and NOT.",
+  "hint": "Remember how many inputs a NOT gate has, and what 1 OR 1 equals.",
+  "breakdown": [
+   {
+    "h": "Check AND",
+    "b": "AND outputs 1 only in the (1, 1) row, so statement 1 is true."
+   },
+   {
+    "h": "Check NOT",
+    "b": "A NOT gate is a unary operator with only 1 input, so statement 2 is false."
+   },
+   {
+    "h": "Check OR",
+    "b": "OR outputs 1 for (0, 1), (1, 0) and (1, 1), making statement 3 true and statement 4 false."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Ticking statement 4 by confusing OR with exclusive OR (XOR)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which gate has only 2 rows in its truth table?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-018",
+  "spec": "2.4.1",
+  "concepts": [
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Complete the <b>three</b> empty cells in the table to match each Boolean operator with its formal name and standard number of inputs.<br>Choose formal names from: <b>Conjunction</b>, <b>Disjunction</b>, <b>Negation</b>.",
+  "data": {
+   "columns": [
+    "Boolean operator",
+    "Formal name",
+    "Standard number of inputs"
+   ],
+   "rows": [
+    [
+     "AND",
+     null,
+     "2"
+    ],
+    [
+     "OR",
+     null,
+     "2"
+    ],
+    [
+     "NOT",
+     "Negation",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "AND",
+     "Conjunction",
+     "2"
+    ],
+    [
+     "OR",
+     "Disjunction",
+     "2"
+    ],
+    [
+     "NOT",
+     "Negation",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1 (AND): Conjunction",
+   "Row 2 (OR): Disjunction",
+   "Row 3 (NOT): 1"
+  ],
+  "ms_note": "1 mark per correct cell, max 3.",
+  "allow": [
+   "Minor spelling errors in Conjunction or Disjunction provided the intended term is unambiguous",
+   "One (in words) for Row 3"
+  ],
+  "reject": [
+   "Swapping Conjunction and Disjunction"
+  ],
+  "model_answer": "AND: Conjunction. OR: Disjunction. NOT: 1 input.",
+  "guide": "Think of English grammar: a 'conjunction' joins two things together (like AND). 'Negation' means making something negative (NOT).",
+  "hint": "AND joins two conditions together (Conjunction). How many inputs can a NOT gate take?",
+  "breakdown": [
+   {
+    "h": "AND",
+    "b": "The formal logical term for AND is <b>Conjunction</b>."
+   },
+   {
+    "h": "OR",
+    "b": "The formal logical term for OR is <b>Disjunction</b>."
+   },
+   {
+    "h": "NOT",
+    "b": "NOT (Negation) only flips a single value, so it has <b>1</b> input."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping Conjunction and Disjunction, or writing 2 inputs for NOT."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does the OCR J277 specification list Conjunction, Disjunction and Negation next to AND, OR and NOT?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-019",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A logic diagram has <b>3</b> inputs labelled <code>A</code>, <code>B</code> and <code>C</code>.<br>How many rows of input combinations (excluding the header row) are needed in its full truth table?",
+  "data": {
+   "options": [
+    "3",
+    "6",
+    "8",
+    "9"
+   ],
+   "answer": 2
+  },
+  "ms": [
+   "8"
+  ],
+  "ms_note": "1 mark for selecting 8.",
+  "allow": [],
+  "reject": [
+   "6 (multiplying 3 x 2 instead of calculating 2^3)"
+  ],
+  "model_answer": "8",
+  "guide": "Each Boolean input has 2 possible values (0 or 1). For n inputs, the number of rows is 2 to the power of n.",
+  "hint": "Calculate 2 × 2 × 2 (or count binary numbers from 000 to 111).",
+  "breakdown": [
+   {
+    "h": "Apply the power-of-2 rule",
+    "b": "With 3 binary inputs, there are 2 × 2 × 2 = 8 possible combinations, from <code>000</code> to <code>111</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Multiplying 3 × 2 to get 6 instead of raising 2 to the power of 3."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many rows would a truth table with 4 inputs need?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-020",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "question": "Complete the <b>four</b> empty cells in the truth table for the expression:<br><code>Q = NOT (A AND B)</code>",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "Q"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     null
+    ],
+    [
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1 (0, 0): 1",
+   "Row 2 (0, 1): 1",
+   "Row 3 (1, 0): 1",
+   "Row 4 (1, 1): 0"
+  ],
+  "ms_note": "1 mark per correct row in column Q, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Writing the un-inverted AND column (0, 0, 0, 1)"
+  ],
+  "model_answer": "Column Q from top to bottom: 1, 1, 1, 0.",
+  "guide": "Calculate A AND B first (0, 0, 0, 1), then invert every value with NOT.",
+  "hint": "Only one row has A AND B = 1, so only that row becomes 0 after the NOT gate.",
+  "breakdown": [
+   {
+    "h": "Row 1 (0, 0)",
+    "b": "<code>0 AND 0 = 0</code>, then <code>NOT 0 = 1</code>."
+   },
+   {
+    "h": "Row 2 (0, 1)",
+    "b": "<code>0 AND 1 = 0</code>, then <code>NOT 0 = 1</code>."
+   },
+   {
+    "h": "Row 3 (1, 0)",
+    "b": "<code>1 AND 0 = 0</code>, then <code>NOT 0 = 1</code>."
+   },
+   {
+    "h": "Row 4 (1, 1)",
+    "b": "<code>1 AND 1 = 1</code>, then <code>NOT 1 = 0</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Calculating <code>(NOT A) AND (NOT B)</code> instead of inverting the result of <code>A AND B</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which two-gate expression using OR and NOT gives the exact same truth table (1, 1, 1, 0)?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-021",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "write",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "Look at the truth table below.<br><pre>A | B | Q\n--+---+--\n0 | 0 | 0\n0 | 1 | 1\n1 | 0 | 0\n1 | 1 | 0</pre>Write a Boolean expression for <code>Q</code> in terms of <code>A</code> and <code>B</code>.",
+  "ms": [
+   "NOT A",
+   "AND B combined to give Q = (NOT A) AND B"
+  ],
+  "ms_note": "1 mark for NOT A, 1 mark for combining with AND B.",
+  "allow": [
+   "Q = NOT A AND B",
+   "Q = B AND (NOT A)",
+   "Q = NOT (A OR (NOT B))",
+   "Valid symbolic notation such as Q = ¬A ∧ B"
+  ],
+  "reject": [
+   "Q = A AND (NOT B) (that outputs 1 on row (1, 0), not (0, 1))",
+   "Q = (NOT A) OR B (outputs 1 on three rows)"
+  ],
+  "model_answer": "Q = (NOT A) AND B",
+  "guide": "Find the row(s) where Q = 1. Describe what A and B must equal in that exact row.",
+  "hint": "Q is 1 in only one row: when A is 0 (NOT A) and B is 1.",
+  "breakdown": [
+   {
+    "h": "Spot the winning row",
+    "b": "Q is 1 only when <code>A = 0</code> and <code>B = 1</code>."
+   },
+   {
+    "h": "Turn into Boolean logic",
+    "b": "<code>A = 0</code> is written as <code>NOT A</code>, and <code>B = 1</code> is written as <code>B</code>. Both must hold, so join them with AND: <code>Q = (NOT A) AND B</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Inverting the wrong letter and writing <code>A AND (NOT B)</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Check your expression on row (1, 1): does <code>(NOT 1) AND 1</code> give 0?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-022",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "Complete the <b>four</b> empty cells in the truth table for the expression:<br><code>Q = (NOT A) OR (B AND C)</code>",
+  "data": {
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "Q"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     null
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     null
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     null
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2 (0, 0, 1): 1",
+   "Row 5 (1, 0, 0): 0",
+   "Row 6 (1, 0, 1): 0",
+   "Row 8 (1, 1, 1): 1"
+  ],
+  "ms_note": "1 mark per correct empty cell, max 4.",
+  "allow": [
+   "Consistent T/F notation"
+  ],
+  "reject": [
+   "Row 8 = 0 (forgetting that B AND C = 1 makes 0 OR 1 = 1)"
+  ],
+  "model_answer": "Row 2: 1. Row 5: 0. Row 6: 0. Row 8: 1.",
+  "guide": "Evaluate each bracket separately — first (NOT A), then (B AND C) — and finally combine them with OR.",
+  "hint": "Whenever A = 0, (NOT A) is 1, so the OR output is automatically 1. When A = 1, you need both B and C to be 1.",
+  "breakdown": [
+   {
+    "h": "Row 2 (0, 0, 1)",
+    "b": "<code>NOT 0 = 1</code> and <code>0 AND 1 = 0</code>. Then <code>1 OR 0 = 1</code>."
+   },
+   {
+    "h": "Row 5 (1, 0, 0)",
+    "b": "<code>NOT 1 = 0</code> and <code>0 AND 0 = 0</code>. Then <code>0 OR 0 = 0</code>."
+   },
+   {
+    "h": "Row 6 (1, 0, 1)",
+    "b": "<code>NOT 1 = 0</code> and <code>0 AND 1 = 0</code>. Then <code>0 OR 0 = 0</code>."
+   },
+   {
+    "h": "Row 8 (1, 1, 1)",
+    "b": "<code>NOT 1 = 0</code> and <code>1 AND 1 = 1</code>. Then <code>0 OR 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Assuming Q must be 0 in every row where A = 1, forgetting that the final gate is OR, not AND."
+   },
+   {
+    "h": "Follow-up",
+    "b": "If you jotted down helper columns on scrap paper in the exam, which two extra columns would you add?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-023",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "solve",
+  "marks": 1,
+  "difficulty": 2,
+  "question": "Look at the Boolean expression below:<br><code>Q = (A OR B) AND (NOT C)</code><br>Which combination of inputs produces an output of <code>Q = 1</code>?",
+  "data": {
+   "options": [
+    "A = 0, B = 0, C = 0",
+    "A = 1, B = 0, C = 1",
+    "A = 0, B = 1, C = 0",
+    "A = 1, B = 1, C = 1"
+   ],
+   "answer": 2
+  },
+  "ms": [
+   "A = 0, B = 1, C = 0"
+  ],
+  "ms_note": "1 mark for selecting A = 0, B = 1, C = 0.",
+  "allow": [],
+  "reject": [
+   "Any option with C = 1 (because NOT C becomes 0)",
+   "A = 0, B = 0, C = 0 (because A OR B becomes 0)"
+  ],
+  "model_answer": "A = 0, B = 1, C = 0",
+  "guide": "Substitute the numbers from each option into both brackets before applying the middle AND.",
+  "hint": "For the final AND to output 1, you need NOT C = 1 (so C must be 0) AND at least one of A or B to be 1.",
+  "breakdown": [
+   {
+    "h": "Filter using NOT C",
+    "b": "<code>NOT C</code> must equal 1, so <code>C</code> must be 0. This immediately eliminates options 2 and 4."
+   },
+   {
+    "h": "Filter using A OR B",
+    "b": "For <code>A = 0, B = 0</code>, <code>0 OR 0 = 0</code>. For <code>A = 0, B = 1</code>, <code>0 OR 1 = 1</code>, giving <code>1 AND 1 = 1</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing <code>A = 1, B = 1, C = 1</code> without noticing the NOT in front of C."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Can you find the other two combinations of (A, B, C) that also produce Q = 1?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-024",
+  "spec": "2.4.1",
+  "concepts": [
+   "combining-gates"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "state",
+  "marks": 3,
+  "difficulty": 3,
+  "question": "A student tried to draw the logic diagram for <code>Q = (A OR B) AND (NOT C)</code>, but drew the incorrect diagram below instead.<br><svg viewBox='0 0 320 120' width='320' height='120' role='img' aria-label='Incorrect diagram showing an AND gate with inputs A and B connected to the top input of an OR gate, with input C connected directly to the bottom input of the OR gate, outputting Q'><line x1='22' y1='25' x2='70' y2='25' stroke='currentColor' stroke-width='2'/><line x1='22' y1='55' x2='70' y2='55' stroke='currentColor' stroke-width='2'/><path d='M70 10 L105 10 A30 30 0 0 1 105 70 L70 70 Z' fill='none' stroke='currentColor' stroke-width='2'/><polyline points='135,40 165,40 165,55 196,55' fill='none' stroke='currentColor' stroke-width='2'/><polyline points='22,95 165,95 165,85 196,85' fill='none' stroke='currentColor' stroke-width='2'/><path d='M188 40 Q210 70 188 100 Q235 100 260 70 Q235 40 188 40 Z' fill='none' stroke='currentColor' stroke-width='2'/><line x1='260' y1='70' x2='295' y2='70' stroke='currentColor' stroke-width='2'/><text x='6' y='30' font-size='14' fill='currentColor'>A</text><text x='6' y='60' font-size='14' fill='currentColor'>B</text><text x='6' y='100' font-size='14' fill='currentColor'>C</text><text x='302' y='75' font-size='14' fill='currentColor'>Q</text></svg><br>State <b>three</b> edits needed to correct the logic diagram.",
+  "ms": [
+   "Change the first gate (taking inputs A and B) from an AND gate to an OR gate",
+   "Insert a NOT gate on the wire from input C (before it enters the final gate)",
+   "Change the final gate (producing output Q) from an OR gate to an AND gate"
+  ],
+  "ms_note": "1 mark per clear edit, max 3.",
+  "allow": [
+   "Swap the AND gate and the OR gate (worth 2 marks if clearly referring to both gates)",
+   "Add a NOT gate between C and the second gate"
+  ],
+  "reject": [
+   "Place a NOT gate after the final gate on output Q (that would give NOT ((A OR B) AND C))"
+  ],
+  "model_answer": "1. Change the first gate (with inputs A and B) from an AND gate to an OR gate.\n2. Add a NOT gate on input C before it reaches the final gate.\n3. Change the final gate from an OR gate to an AND gate.",
+  "guide": "Read what the incorrect diagram currently represents — (A AND B) OR C — and compare every part against the target expression.",
+  "hint": "Look at three things: the gate for A and B, the missing gate on C, and the final gate before Q.",
+  "breakdown": [
+   {
+    "h": "Read the faulty diagram",
+    "b": "The drawing currently shows <code>(A AND B) OR C</code>."
+   },
+   {
+    "h": "Compare with the target",
+    "b": "We need <code>(A OR B) AND (NOT C)</code>, so the first gate must become OR, the final gate must become AND, and input C needs a NOT gate before entering the final gate."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting the NOT gate at the very end after Q instead of only on wire C."
+   },
+   {
+    "h": "Follow-up",
+    "b": "If you only fixed the two swapped gates and forgot the NOT gate on C, what expression would the diagram show?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.4.1-b3-025",
+  "spec": "2.4.1",
+  "concepts": [
+   "truth-tables",
+   "combining-gates",
+   "logic-problems"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "solve",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "An automated railway level crossing closes its barrier (<code>Q = 1</code>) when a train is detected (<code>T = 1</code>) <b>OR</b> the signaller presses the manual close switch (<code>M = 1</code>), provided that the emergency open override (<code>E</code>) is <b>NOT</b> active (<code>E = 0</code>).<br>(a) Write a Boolean expression for <code>Q</code>.<br>(b) State how many rows of the full 8-row truth table produce <code>Q = 1</code>, and list every <code>(T, M, E)</code> combination that closes the barrier.",
+  "ms": [
+   "(a) (T OR M) with brackets",
+   "(a) AND (NOT E) combined to give Q = (T OR M) AND (NOT E)",
+   "(b) States 3 rows",
+   "(b) Lists all three correct combinations: (0, 1, 0), (1, 0, 0) and (1, 1, 0)"
+  ],
+  "ms_note": "Part (a): max 2 marks. Part (b): 1 mark for stating 3 rows, 1 mark for listing all three exact combinations with no extras.",
+  "allow": [
+   "(a) Q = (NOT E) AND (T OR M) or valid symbolic notation",
+   "(b) Writing combinations clearly as T=0 M=1 E=0, T=1 M=0 E=0, T=1 M=1 E=0"
+  ],
+  "reject": [
+   "(a) T OR M AND NOT E without brackets",
+   "(b) Including (0, 0, 0) or any row where E = 1"
+  ],
+  "model_answer": "(a) Q = (T OR M) AND (NOT E)\n(b) 3 rows produce Q = 1. The combinations (T, M, E) are: (0, 1, 0), (1, 0, 0) and (1, 1, 0).",
+  "guide": "For part (b), remember that E must be 0 in every winning row — that leaves only four rows to check!",
+  "hint": "Check the four rows where E = 0: (0,0,0), (0,1,0), (1,0,0) and (1,1,0). In which of those is T OR M equal to 1?",
+  "breakdown": [
+   {
+    "h": "Part (a): Build the expression",
+    "b": "Train OR manual switch is <code>(T OR M)</code>. Emergency override NOT active is <code>NOT E</code>. Join them with AND: <code>Q = (T OR M) AND (NOT E)</code>."
+   },
+   {
+    "h": "Part (b): Filter by E = 0",
+    "b": "Because of <code>AND (NOT E)</code>, any row with <code>E = 1</code> immediately outputs 0."
+   },
+   {
+    "h": "Part (b): Check the remaining rows",
+    "b": "Out of the four rows with <code>E = 0</code>, <code>(0, 0, 0)</code> gives 0, while <code>(0, 1, 0)</code>, <code>(1, 0, 0)</code> and <code>(1, 1, 0)</code> all give 1 — a total of 3 rows."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Missing the <code>(1, 1, 0)</code> row where both the train sensor and manual switch are active at the same time."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does a safety-critical railway crossing include a manual override that forces the barrier open even when a train sensor reads 1?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

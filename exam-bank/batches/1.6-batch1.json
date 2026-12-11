@@ -1,0 +1,1530 @@
+[
+ {
+  "id": "1.6.1-b2-001",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Oakwood Vets stores details about pets and their owners on a computer database.",
+  "group": "1.6.1-b2-g1",
+  "question": "Which item stored by Oakwood Vets is classed as personal data under the Data Protection Act 2018?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "The opening hours of the veterinary clinic",
+    "A pet owner's home address and phone number",
+    "The standard price of a dog vaccination",
+    "The total number of appointments booked this week"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "A pet owner's home address and phone number"
+  ],
+  "ms_note": "1 mark for the correct option only.",
+  "allow": [
+   "Option B / second box ticked"
+  ],
+  "reject": [
+   "More than one box ticked",
+   "Clinic opening hours, vaccination prices or weekly totals (none of these identify a living person)"
+  ],
+  "model_answer": "A pet owner's home address and phone number.",
+  "guide": "Personal data must identify a living person. Cross out any option that is just general business information.",
+  "hint": "Which option could be used to identify a specific living person?",
+  "breakdown": [
+   {
+    "h": "Recall personal data",
+    "b": "Personal data is any information that can identify a living person, such as a name, address or phone number."
+   },
+   {
+    "h": "Check each option",
+    "b": "Opening hours, prices and weekly totals are general facts about the clinic, not about a named individual. Only the owner's address and phone number identify a person."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing total appointments because it involves customers, even though a count does not identify anyone."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Would a pet's name on its own count as personal data under the Data Protection Act 2018? Why or why not?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-002",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act",
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Oakwood Vets stores details about pets and their owners on a computer database.",
+  "group": "1.6.1-b2-g1",
+  "question": "Oakwood Vets still stores the bank details and home addresses of owners who have not visited the clinic for 12 years.<br>Explain why this may break the Data Protection Act 2018.",
+  "ms": [
+   "Personal data must not be kept for longer than necessary...",
+   "...and Oakwood Vets no longer needs these details after 12 years without a visit // old customers' data should have been deleted",
+   "Data may also be out of date / inaccurate...",
+   "...because owners may have moved house or changed bank details in 12 years"
+  ],
+  "ms_note": "1 mark for the principle, 1 mark for applying it to Oakwood Vets, max 2. Second mark depends on the first.",
+  "allow": [
+   "Data must be deleted when no longer needed",
+   "Data should be kept accurate and up to date"
+  ],
+  "reject": [
+   "It is illegal (not enough without stating which rule is broken)",
+   "General statements about the Act with no link to the 12-year gap or old customers"
+  ],
+  "model_answer": "Under the Data Protection Act 2018, personal data must not be kept for longer than necessary. Because these owners have not visited Oakwood Vets for 12 years, the clinic no longer needs their addresses or bank details and should delete them.",
+  "guide": "State the relevant rule from the Data Protection Act 2018 first, then link it directly to the 12-year gap at the vets.",
+  "hint": "Think about the rules on how long an organisation can keep personal records.",
+  "starter": "Under the Data Protection Act 2018, personal data must not be...",
+  "breakdown": [
+   {
+    "h": "Identify the rule",
+    "b": "The Data Protection Act 2018 states that personal data must not be kept for longer than needed, and must be kept accurate and up to date."
+   },
+   {
+    "h": "Link to the scenario",
+    "b": "After 12 years without a visit, Oakwood Vets has no reason to keep old owners' bank details and addresses, and those details are likely out of date."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only writing 'it is a privacy risk' without mentioning the Data Protection Act rule about retention or accuracy."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What should Oakwood Vets do once a customer confirms they have moved to a different vet?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-003",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act",
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Oakwood Vets stores details about pets and their owners on a computer database.",
+  "group": "1.6.1-b2-g1",
+  "question": "A pet owner gives Oakwood Vets their email address only for appointment reminders. Later, the clinic sells its customer email list to a pet insurance company.<br>Explain why Oakwood Vets has broken the Data Protection Act 2018.",
+  "ms": [
+   "Personal data must only be used for the specific purpose it was collected for // must be processed lawfully and fairly with consent...",
+   "...Oakwood Vets collected the email for appointment reminders, not to sell / pass on to an insurance company"
+  ],
+  "ms_note": "1 mark for the principle, 1 mark for linking to the scenario. Second mark depends on the first.",
+  "allow": [
+   "Sharing / selling data to a third party without the owner's permission / consent"
+  ],
+  "reject": [
+   "It is rude or unfair with no reference to consent or stated purpose (not enough)",
+   "Reference to the Computer Misuse Act or Copyright Act"
+  ],
+  "model_answer": "Personal data must only be used for the specific purpose it was collected for, unless the person gives permission. The owner only gave their email address for appointment reminders, so Oakwood Vets had no right to sell it to an insurance company.",
+  "guide": "Always name what the data was collected for and how the organisation actually used it.",
+  "hint": "Why did the owner agree to share their email address in the first place?",
+  "starter": "Personal data can only be used for...",
+  "breakdown": [
+   {
+    "h": "Identify the rule",
+    "b": "Under the Data Protection Act 2018, data must be collected for specified, explicit purposes and not passed on without permission."
+   },
+   {
+    "h": "Apply to Oakwood Vets",
+    "b": "The customer only consented to appointment reminders, so selling the email list to an insurance firm breaks that rule."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying 'companies can never share data' instead of explaining that they need permission for that purpose."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could Oakwood Vets legally ask customers if they want offers from partner companies?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-004",
+  "spec": "1.6.1",
+  "concepts": [
+   "data-protection-act",
+   "legal-issues",
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "Oakwood Vets stores details about pets and their owners on a computer database.",
+  "group": "1.6.1-b2-g1",
+  "question": "A receptionist leaves an unlocked laptop showing the customer database on the front desk. A visitor copies the file onto a USB stick.<br>Explain <b>one</b> consequence of this incident for Oakwood Vets and <b>one</b> consequence for the pet owners.",
+  "ms": [
+   "For Oakwood Vets: The clinic failed to keep personal data secure under the Data Protection Act 2018...",
+   "...so it could face a large fine / legal action // could lose customers' trust and lose business",
+   "For pet owners: Their personal details (such as addresses or bank details) are exposed to an unauthorised person...",
+   "...which could lead to identity theft / fraud / phishing scams / financial loss"
+  ],
+  "ms_note": "Max 2 for Oakwood Vets (point + expansion), max 2 for pet owners (point + expansion). Second mark in each pair depends on the first.",
+  "allow": [
+   "For vets: damage to reputation leading to fewer clients",
+   "For owners: targeted junk mail / spam or burglary risk from stolen addresses"
+  ],
+  "reject": [
+   "Vague answers like 'it is bad for the vets' or 'customers will be angry' without explaining the effect (not enough)",
+   "Giving two consequences for the vets and none for the pet owners (max 2)"
+  ],
+  "model_answer": "For Oakwood Vets, leaving the laptop unlocked breaks the Data Protection Act 2018 rule to keep personal data secure, which could result in a heavy fine and a loss of customer trust. For the pet owners, a stranger now has their addresses and financial details, which could be used for identity theft or bank fraud.",
+  "guide": "Make sure you clearly separate the consequence for the business from the consequence for the customers, and explain why each happens.",
+  "hint": "Think separately about what happens to the business legally and what a stranger could do with the stolen records.",
+  "breakdown": [
+   {
+    "h": "Consequence for the clinic",
+    "b": "Under the Data Protection Act 2018, organisations must keep personal data safe. Failing to lock the laptop can lead to fines, legal action and lost custom."
+   },
+   {
+    "h": "Consequence for pet owners",
+    "b": "Stolen names, addresses and bank details can be used for fraud, identity theft or targeted scams."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing two points about the clinic and forgetting the pet owners, or saying 'they get hacked' without explaining the real-world harm."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What two simple technical measures could Oakwood Vets use on its reception laptop to stop this happening again?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-005",
+  "spec": "1.6.1",
+  "concepts": [
+   "copyright-act"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "PixelHarbour Games is a small studio creating a new football management video game.",
+  "group": "1.6.1-b2-g2",
+  "question": "Tick (✓) <b>two</b> items from the new game that are automatically protected by the Copyright, Designs and Patents Act 1988.",
+  "data": {
+   "options": [
+    "The original source code written by the studio's programmers",
+    "The general idea of creating a football game",
+    "The original music composed for the game's menu screen",
+    "The speed of the computers used to test the game"
+   ],
+   "answers": [
+    0,
+    2
+   ]
+  },
+  "ms": [
+   "The original source code written by the studio's programmers",
+   "The original music composed for the game's menu screen"
+  ],
+  "ms_note": "1 mark per correct box, max 2. If more than two boxes are ticked, deduct 1 mark for each extra tick down to 0.",
+  "allow": [
+   "First and third boxes ticked"
+  ],
+  "reject": [
+   "The general idea of a football game (copyright protects created works, not general ideas)",
+   "Computer speed (hardware performance is not a creative work)"
+  ],
+  "model_answer": "The original source code written by the studio's programmers, and the original music composed for the game's menu screen.",
+  "guide": "Copyright protects original finished works like code, music, art and text, not broad ideas.",
+  "hint": "Which two options are original creative works made by the studio?",
+  "breakdown": [
+   {
+    "h": "Recall what copyright covers",
+    "b": "The Copyright, Designs and Patents Act 1988 automatically protects original written work, computer code, music, images and films."
+   },
+   {
+    "h": "Check the options",
+    "b": "Original source code and original music are creative works. A general game genre idea and hardware speed cannot be copyrighted."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Ticking 'the general idea' because students think ideas themselves are copyrighted."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Does PixelHarbour Games need to fill in a form to get copyright on its source code?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-006",
+  "spec": "1.6.1",
+  "concepts": [
+   "copyright-act",
+   "legal-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "PixelHarbour Games is a small studio creating a new football management video game.",
+  "group": "1.6.1-b2-g2",
+  "question": "A developer at PixelHarbour Games copies crowd sound effects from a rival company's game and puts them into the new game without asking.<br>Explain why this breaks the Copyright, Designs and Patents Act 1988.",
+  "ms": [
+   "The sound effects are original audio work owned / copyrighted by the rival company...",
+   "...so copying / using them in another game without permission / a licence is illegal"
+  ],
+  "ms_note": "1 mark for ownership/copyright protection of the audio, 1 mark for copying/using without permission. Second mark depends on the first.",
+  "allow": [
+   "Distributing / selling another creator's work without consent"
+  ],
+  "reject": [
+   "It is unfair or stealing (not enough without linking to copyright / permission)",
+   "Answers that do not refer to the sound effects or the rival studio"
+  ],
+  "model_answer": "The crowd sound effects are original work automatically protected by copyright owned by the rival company. Copying and using them in PixelHarbour's game without permission or a licence breaks the Copyright, Designs and Patents Act 1988.",
+  "guide": "To get full marks on copyright questions, mention both who owns the work and that it was copied or used without permission.",
+  "hint": "Who owns the sound effects, and what did the developer fail to get before using them?",
+  "starter": "The sound effects are protected because...",
+  "breakdown": [
+   {
+    "h": "Identify the protected work",
+    "b": "Audio recordings and sound effects are protected by the Copyright, Designs and Patents Act 1988."
+   },
+   {
+    "h": "Explain the breach",
+    "b": "Using them in a commercial game without the rival company's permission or licence infringes their copyright."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Just writing 'because they copied it' without mentioning ownership or lack of permission."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What could PixelHarbour Games do legally instead of taking sound effects from a rival?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-007",
+  "spec": "1.6.1",
+  "concepts": [
+   "open-source-vs-proprietary",
+   "software-licences"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "justify",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "PixelHarbour Games is a small studio creating a new football management video game.",
+  "group": "1.6.1-b2-g2",
+  "question": "PixelHarbour Games wants to make money from selling its game and stop rival studios from copying its custom match engine.<br>Recommend whether the studio should release the game as <b>open source</b> or <b>proprietary</b> software. Justify your choice.",
+  "ms": [
+   "Proprietary software (1 mark for recommendation)",
+   "The studio can charge customers / sell licences to buy the game to make a profit",
+   "The source code is kept closed / hidden (compiled only), so rivals cannot see or copy the match engine",
+   "The studio keeps full control over updates, bug fixes and future versions of the game",
+   "Legal restrictions in a proprietary licence stop others from redistributing or modifying the game"
+  ],
+  "ms_note": "1 mark for recommending proprietary software, plus 1 mark per justified reason linked to PixelHarbour Games, max 4. Do not credit open source recommendation.",
+  "allow": [
+   "Closed source for proprietary",
+   "Protecting intellectual property / stopping rivals reusing their match engine"
+  ],
+  "reject": [
+   "Recommending open source",
+   "Vague statements like 'it is better for businesses' or 'it is more secure' with no link to the game studio (not enough)"
+  ],
+  "model_answer": "PixelHarbour Games should release the game as proprietary software. This lets the studio charge players for licences so it can make a profit. Because proprietary software does not share its source code, rival studios cannot view or copy the custom match engine. It also lets PixelHarbour keep full control over updates and legally stop people from redistributing the game.",
+  "guide": "Start with a clear recommendation, then link every reason directly to the two goals stated in the question: making money and protecting the match engine.",
+  "hint": "Which type of software keeps the source code hidden and lets a company charge for copies?",
+  "starter": "PixelHarbour Games should choose...",
+  "breakdown": [
+   {
+    "h": "Make the choice",
+    "b": "Proprietary software matches both of the studio's goals."
+   },
+   {
+    "h": "Link to making profit",
+    "b": "Customers must pay for a licence to play the game, generating income for the studio."
+   },
+   {
+    "h": "Link to protecting the match engine",
+    "b": "Only compiled code is released, so rivals cannot inspect or copy the source code, and the licence legally forbids copying."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Listing general facts about proprietary software without linking them to profit or the match engine."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a game studio sometimes release an older game's code as open source years later?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-008",
+  "spec": "1.6.1",
+  "concepts": [
+   "open-source-vs-proprietary",
+   "software-licences"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "Northfield Weather Lab builds computer models to forecast local rainfall.",
+  "group": "1.6.1-b2-g3",
+  "question": "Complete the table by writing <b>Open source</b> or <b>Proprietary</b> next to each statement.",
+  "data": {
+   "columns": [
+    "Statement",
+    "Software type"
+   ],
+   "rows": [
+    [
+     "Scientists at other universities can inspect and edit the source code.",
+     null
+    ],
+    [
+     "The lab receives only the compiled program and cannot view the source code.",
+     null
+    ],
+    [
+     "The lab must pay a licence fee for each computer the software is installed on.",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Scientists at other universities can inspect and edit the source code.",
+     "Open source"
+    ],
+    [
+     "The lab receives only the compiled program and cannot view the source code.",
+     "Proprietary"
+    ],
+    [
+     "The lab must pay a licence fee for each computer the software is installed on.",
+     "Proprietary"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Open source",
+   "Row 2: Proprietary",
+   "Row 3: Proprietary"
+  ],
+  "ms_note": "1 mark per correct row, max 3.",
+  "allow": [
+   "Case-insensitive answers",
+   "Closed source for Proprietary"
+  ],
+  "reject": [
+   "Writing 'free' or 'paid' instead of Open source or Proprietary"
+  ],
+  "model_answer": "Row 1: Open source. Row 2: Proprietary. Row 3: Proprietary.",
+  "guide": "Look for clues about who can see the source code and whether a paid licence restricts copying.",
+  "hint": "Which type of software lets anyone read and change the source code?",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "Allowing others to read and edit the source code is the core feature of open source software."
+   },
+   {
+    "h": "Row 2",
+    "b": "Providing only compiled code with hidden source code describes proprietary software."
+   },
+   {
+    "h": "Row 3",
+    "b": "Paying a per-computer licence fee is typical of proprietary software."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Assuming the table must alternate answers instead of checking each statement on its own."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Can proprietary software ever be free to download? Give an example."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-009",
+  "spec": "1.6.1",
+  "concepts": [
+   "open-source-vs-proprietary"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Northfield Weather Lab builds computer models to forecast local rainfall.",
+  "group": "1.6.1-b2-g3",
+  "question": "Northfield Weather Lab releases its rainfall forecasting tool as open source software.<br>Explain <b>one</b> advantage of this for the lab's scientists.",
+  "ms": [
+   "Scientists worldwide can view and edit the source code...",
+   "...so they can spot and fix bugs / add new weather features to improve the rainfall model",
+   "Other researchers can check how the model works...",
+   "...which increases trust in the lab's forecasts // makes the science transparent"
+  ],
+  "ms_note": "1 mark for the point, 1 mark for the expansion linked to the lab, max 2. Second mark depends on the first.",
+  "allow": [
+   "Faster development because a wider community helps write and test improvements"
+  ],
+  "reject": [
+   "It is free to buy (the lab built the tool themselves, so this does not apply to releasing it)",
+   "Vague statements like 'it is better' or 'more people use it' with no explanation (not enough)"
+  ],
+  "model_answer": "Scientists at other universities can read and edit the source code, which means they can spot errors and add improvements to make the rainfall forecasts more accurate.",
+  "guide": "Read carefully: the lab is releasing its own tool as open source, so focus on community collaboration and checking code rather than saving purchase costs.",
+  "hint": "How could other weather scientists help if they are allowed to read and edit the lab's code?",
+  "starter": "Releasing the tool as open source lets other scientists...",
+  "breakdown": [
+   {
+    "h": "Focus on the right perspective",
+    "b": "Northfield Weather Lab created the tool, so the advantage is about what happens when outsiders can access its code."
+   },
+   {
+    "h": "Build point and expansion",
+    "b": "Outside scientists can inspect and modify the code, leading to faster bug fixes and better rainfall models."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'it saves the lab money buying software', which does not fit a tool the lab wrote itself."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is being able to inspect the code especially important in scientific research?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-010",
+  "spec": "1.6.1",
+  "concepts": [
+   "open-source-vs-proprietary"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Northfield Weather Lab builds computer models to forecast local rainfall.",
+  "group": "1.6.1-b2-g3",
+  "question": "Northfield Weather Lab also uses an open source database program to store its weather readings.<br>Explain <b>one</b> disadvantage of relying on open source software for this database.",
+  "ms": [
+   "There may be no guaranteed official technical support / warranty...",
+   "...so if the weather database fails, the lab may have to wait for community volunteers or fix it themselves",
+   "Updates or security patches may stop being released...",
+   "...if volunteers lose interest, leaving the lab's weather readings at risk",
+   "Because the source code is public, attackers can inspect it...",
+   "...to find security flaws in the database software",
+   "Documentation / user guides may be incomplete...",
+   "...making it harder for lab staff to set up or maintain the database"
+  ],
+  "ms_note": "1 mark for the disadvantage, 1 mark for the expansion linked to the lab/database, max 2. Second mark depends on the first.",
+  "allow": [
+   "Software may be less thoroughly tested than paid proprietary software, causing crashes in the weather database"
+  ],
+  "reject": [
+   "Anyone can delete the lab's weather readings (open source means code is public, not that strangers can access the lab's private data)",
+   "It is worse quality (not enough without explaining why)"
+  ],
+  "model_answer": "Open source software often has no guaranteed official support, so if the weather database stops working, the lab cannot call a dedicated helpline and may lose time fixing it themselves.",
+  "guide": "Never confuse open source code with open access to a company's private data. Focus on support, updates, testing or public code flaws.",
+  "hint": "Who do you call if an open source program breaks on a busy day?",
+  "starter": "A disadvantage is that open source software may not have...",
+  "breakdown": [
+   {
+    "h": "Pick a valid drawback",
+    "b": "Common drawbacks of open source include no guaranteed support, irregular updates, sparse documentation, or visible code for attackers."
+   },
+   {
+    "h": "Link to the weather database",
+    "b": "Explain how that drawback harms Northfield Weather Lab, such as downtime while staff wait for community help."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming anyone can edit the lab's live weather data just because the software is open source."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How do some large open source projects solve the problem of technical support for organisations?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-011",
+  "spec": "1.6.1",
+  "concepts": [
+   "computer-misuse-act"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Riverfest is a regional music festival that sells all of its tickets through a website.",
+  "group": "1.6.1-b2-g4",
+  "question": "An attacker floods the Riverfest ticket website with millions of fake requests so that real fans cannot buy tickets.<br>Identify the UK law that makes this attack illegal.",
+  "data": {
+   "accept": [
+    "computer misuse act",
+    "computer misuse act 1990",
+    "the computer misuse act",
+    "the computer misuse act 1990",
+    "cma",
+    "cma 1990"
+   ]
+  },
+  "ms": [
+   "Computer Misuse Act (1990)"
+  ],
+  "ms_note": "1 mark for naming the Computer Misuse Act (year not required).",
+  "allow": [
+   "CMA / CMA 1990",
+   "Minor spelling errors"
+  ],
+  "reject": [
+   "Data Protection Act 2018",
+   "Copyright, Designs and Patents Act 1988",
+   "Denial of service / DoS (that is the name of the attack, not the law)"
+  ],
+  "model_answer": "Computer Misuse Act 1990",
+  "guide": "Read what the question asks for: it asks for the UK law, not the name of the attack.",
+  "hint": "Which of the three UK computing laws covers deliberate attacks on computer systems?",
+  "breakdown": [
+   {
+    "h": "Spot the attack",
+    "b": "Flooding a website to stop real users accessing it is a denial of service attack, which intentionally impairs a computer system."
+   },
+   {
+    "h": "Match to the UK law",
+    "b": "Deliberately disrupting or attacking computer systems is illegal under the Computer Misuse Act 1990."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'DoS attack' instead of naming the law."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it also illegal under this Act to create and sell the software used to launch this attack?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-012",
+  "spec": "1.6.1",
+  "concepts": [
+   "computer-misuse-act",
+   "legal-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Riverfest is a regional music festival that sells all of its tickets through a website.",
+  "group": "1.6.1-b2-g4",
+  "question": "A former staff member uses an old administrator login without permission and deletes the Riverfest ticket database.<br>Explain which offence under the Computer Misuse Act 1990 has been committed.",
+  "ms": [
+   "Unauthorised modification of computer material (or unauthorised acts with intent to impair operation of a computer)...",
+   "...because they deleted the ticket database / changed files on the Riverfest system without permission"
+  ],
+  "ms_note": "1 mark for identifying the specific offence, 1 mark for linking to deleting the ticket database without permission. Second mark depends on the first.",
+  "allow": [
+   "Unauthorised access to computer material (1 mark) because they logged in using an old account after leaving without permission (1 mark)",
+   "Unauthorised access with intent to commit a further offence (1 mark) as they logged in to sabotage the database (1 mark)"
+  ],
+  "reject": [
+   "Just stating 'they broke the Computer Misuse Act' (already given in the question)",
+   "Hacking (not enough; must name the offence)"
+  ],
+  "model_answer": "They have committed unauthorised modification of computer material because they deliberately deleted the Riverfest ticket database without permission.",
+  "guide": "The question already tells you it is the Computer Misuse Act, so you must name the specific offence and link it to deleting the database.",
+  "hint": "Did they only look at the database, or did they change and remove data?",
+  "starter": "The former staff member has committed the offence of...",
+  "breakdown": [
+   {
+    "h": "Recall the CMA offences",
+    "b": "The main offences are unauthorised access, unauthorised access with intent to commit further offences, and unauthorised modification of computer material."
+   },
+   {
+    "h": "Match to the scenario",
+    "b": "Deleting the ticket database changes and destroys data without permission, which is unauthorised modification of computer material."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'hacking' or repeating 'Computer Misuse Act' without naming the actual offence."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could Riverfest have prevented a former staff member from logging in?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-013",
+  "spec": "1.6.1",
+  "concepts": [
+   "computer-misuse-act",
+   "ethical-issues",
+   "legal-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "compare",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "Riverfest is a regional music festival that sells all of its tickets through a website.",
+  "group": "1.6.1-b2-g4",
+  "question": "Riverfest hires a security tester to try to break into its booking website to find weak spots. In the same week, a teenager breaks into the booking website from home without asking and emails Riverfest to warn them.<br>Compare the legal and ethical positions of the security tester and the teenager.",
+  "ms": [
+   "The security tester has written permission so acts legally, whereas the teenager has no permission and breaks the Computer Misuse Act 1990",
+   "Both may have an ethical aim of improving website security, whereas the teenager ignores consent / the law",
+   "The security tester agrees rules to avoid harming the live booking site, whereas the teenager has no limits and could accidentally crash it",
+   "The security tester must keep any customer data confidential under contract, whereas the teenager has no legal duty to protect customer data they see"
+  ],
+  "ms_note": "1 mark per comparative point, max 3. Each mark needs both the security tester and the teenager.",
+  "allow": [
+   "Reference to 'white hat' / penetration tester having authorisation versus the teenager acting without authorisation"
+  ],
+  "reject": [
+   "Points that only mention one person without comparing to the other",
+   "Saying the teenager did nothing wrong legally because they warned Riverfest afterwards"
+  ],
+  "model_answer": "The security tester has permission from Riverfest so their work is legal, whereas the teenager has no permission and breaks the Computer Misuse Act 1990 even though they warned the festival. Both want to help improve security, whereas only the tester respects consent and agreed rules. Also, the tester works under a contract to protect customer data and avoid crashing the site, whereas the teenager has no agreement or safeguards in place.",
+  "guide": "Use connecting words like 'whereas' or 'both' in every point so that you always mention both people.",
+  "hint": "Compare their permission, their intentions, and the risks to Riverfest's site and customer data.",
+  "starter": "The security tester has permission to test the site, whereas...",
+  "breakdown": [
+   {
+    "h": "Compare legality",
+    "b": "Permission is the key line under the Computer Misuse Act 1990. Good intentions do not make unauthorised access legal."
+   },
+   {
+    "h": "Compare ethics and risk",
+    "b": "Both may want to help, but the tester works safely under agreed rules and confidentiality, while the teenager risks breaking the site or exposing private data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Describing the security tester in one sentence and forgetting to contrast with the teenager, or claiming the teenager's warning makes it legal."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do some companies run 'bug bounty' schemes for independent security researchers?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-014",
+  "spec": "1.6.1",
+  "concepts": [
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "StreamBox is a video streaming company that runs large data centres in the UK.",
+  "group": "1.6.1-b2-g5",
+  "question": "Which statement describes an environmental impact of running StreamBox's data centres?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Viewers can pause and rewind films on any device",
+    "Servers and cooling systems use large amounts of electricity, increasing carbon emissions",
+    "StreamBox must pay film studios for the right to show movies",
+    "Customers must create a password before watching videos"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Servers and cooling systems use large amounts of electricity, increasing carbon emissions"
+  ],
+  "ms_note": "1 mark for the correct option only.",
+  "allow": [
+   "Option B / second box ticked"
+  ],
+  "reject": [
+   "More than one box ticked"
+  ],
+  "model_answer": "Servers and cooling systems use large amounts of electricity, increasing carbon emissions.",
+  "guide": "Environmental impacts are about energy use, natural resources, pollution, carbon emissions and e-waste.",
+  "hint": "Which option talks about energy, pollution or the natural world?",
+  "breakdown": [
+   {
+    "h": "Spot environmental keywords",
+    "b": "Environmental issues involve electricity use, fossil fuels, carbon emissions, mining raw materials and e-waste."
+   },
+   {
+    "h": "Eliminate distractors",
+    "b": "Pausing films is a convenience feature, paying studios is copyright/legal, and passwords are a security measure."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Rushing through the options without checking that the chosen answer affects the environment."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why do data centres need powerful cooling systems as well as electricity for the servers themselves?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-015",
+  "spec": "1.6.1",
+  "concepts": [
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "StreamBox is a video streaming company that runs large data centres in the UK.",
+  "group": "1.6.1-b2-g5",
+  "question": "Every four years, StreamBox replaces hundreds of working servers and sends the old machines to landfill.<br>Explain the environmental impact of disposing of old servers in this way.",
+  "ms": [
+   "Old servers become e-waste containing toxic / harmful chemicals (such as lead or mercury)...",
+   "...which can leak into soil and water // pollute the environment / harm wildlife",
+   "Valuable finite / rare earth metals in the servers are wasted...",
+   "...meaning more mining and energy is needed to make replacement hardware"
+  ],
+  "ms_note": "1 mark for the point, 1 mark for the expansion, max 2. Second mark depends on the first.",
+  "allow": [
+   "Landfill sites fill up faster because server parts do not biodegrade"
+  ],
+  "reject": [
+   "It creates e-waste (1 mark only without explaining why e-waste harms the environment)",
+   "It is bad for the planet / causes pollution (not enough without saying what causes the pollution)"
+  ],
+  "model_answer": "Old servers contain toxic materials such as lead and mercury. When they are sent to landfill as e-waste, these harmful chemicals can leak into the soil and water supply, damaging wildlife and ecosystems.",
+  "guide": "Do not stop at writing 'it creates e-waste'. Always explain what e-waste actually does to soil, water, wildlife or raw materials.",
+  "hint": "What harmful substances are inside circuit boards, and what happens to them in landfill?",
+  "starter": "Sending old servers to landfill creates e-waste, which...",
+  "breakdown": [
+   {
+    "h": "Name the material hazard",
+    "b": "Servers contain hazardous metals like lead, mercury and cadmium, as well as scarce materials like gold and lithium."
+   },
+   {
+    "h": "Explain the environmental harm",
+    "b": "In landfill, toxic substances can leach into soil and rivers, while throwing away working parts increases demand for destructive mining."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'it pollutes the earth' without explaining how or what is leaking."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What could StreamBox do with working four-year-old servers instead of throwing them away?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-016",
+  "spec": "1.6.1",
+  "concepts": [
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "StreamBox is a video streaming company that runs large data centres in the UK.",
+  "group": "1.6.1-b2-g5",
+  "question": "Describe <b>two</b> ways StreamBox could reduce the environmental impact of its data centres.",
+  "ms": [
+   "Power the data centres using renewable energy sources (such as solar or wind) to cut carbon emissions",
+   "Locate data centres in cooler climates / use natural air cooling / reuse waste heat to cut cooling energy",
+   "Recycle, refurbish or donate old servers instead of sending them to landfill",
+   "Upgrade to more energy-efficient servers / switch off idle servers during quiet hours"
+  ],
+  "ms_note": "1 mark per described way linked to data centres, max 2. Only credit the first two answers if more than two are given.",
+  "allow": [
+   "Extending the lifespan of servers by repairing or upgrading parts instead of replacing whole machines"
+  ],
+  "reject": [
+   "Use less electricity / be greener (not enough; must say how)",
+   "Use less paper (not relevant to running video-streaming data centres)"
+  ],
+  "model_answer": "StreamBox could power its data centres using renewable energy such as wind or solar power. It could also recycle or donate its old servers instead of sending them to landfill.",
+  "guide": "Give concrete actions linked to data centres, not vague wishes like 'use less power'.",
+  "hint": "Think about where the electricity comes from, how the servers stay cool, and what happens to old hardware.",
+  "breakdown": [
+   {
+    "h": "Target energy use",
+    "b": "Switching to wind or solar energy, using cooler outdoor air, or running energy-efficient hardware lowers carbon emissions."
+   },
+   {
+    "h": "Target hardware waste",
+    "b": "Repairing, refurbishing or recycling servers keeps toxic materials out of landfill."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'save electricity' without stating a practical method."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why are some big tech companies building data centres in countries like Iceland or Norway?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-017",
+  "spec": "1.6.1",
+  "concepts": [
+   "legal-issues",
+   "data-protection-act",
+   "computer-misuse-act",
+   "copyright-act"
+  ],
+  "paper": 1,
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each scenario to the UK law that has been broken.",
+  "data": {
+   "left": [
+    "A café publishes a customer's home address and phone number on its website without permission.",
+    "A podcaster includes a chart-topping song in their paid episodes without asking the record label.",
+    "A hacker breaks into a parcel delivery company's server and alters customer delivery addresses."
+   ],
+   "right": [
+    "Copyright, Designs and Patents Act 1988",
+    "Computer Misuse Act 1990",
+    "Data Protection Act 2018"
+   ],
+   "pairs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Café publishing customer details -> Data Protection Act 2018",
+   "Podcaster using a song without asking -> Copyright, Designs and Patents Act 1988",
+   "Hacker altering delivery addresses on a server -> Computer Misuse Act 1990"
+  ],
+  "ms_note": "1 mark per correct match, max 3.",
+  "allow": [
+   "Unambiguous lines or letters linking each scenario to the right law"
+  ],
+  "reject": [
+   "Any scenario linked to more than one law"
+  ],
+  "model_answer": "Café scenario -> Data Protection Act 2018; Podcaster scenario -> Copyright, Designs and Patents Act 1988; Hacker scenario -> Computer Misuse Act 1990.",
+  "guide": "Look for the trigger word in each scenario: personal details = Data Protection, creative work = Copyright, breaking into a system = Computer Misuse.",
+  "hint": "Ask yourself: is this about personal details, copied creative work, or breaking into a computer?",
+  "breakdown": [
+   {
+    "h": "Scenario 1",
+    "b": "Publishing a customer's address and phone number without permission breaks the Data Protection Act 2018."
+   },
+   {
+    "h": "Scenario 2",
+    "b": "Using someone else's music without permission breaks the Copyright, Designs and Patents Act 1988."
+   },
+   {
+    "h": "Scenario 3",
+    "b": "Breaking into a server to alter data breaks the Computer Misuse Act 1990."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Mixing up the Data Protection Act and Computer Misuse Act when customer addresses appear in a hacking scenario."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Could the parcel delivery company also face action under the Data Protection Act if it failed to secure its server?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-018",
+  "spec": "1.6.1",
+  "concepts": [
+   "ethical-issues",
+   "legal-issues",
+   "cultural-issues",
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 1,
+  "context": "A company designs and sells smart home devices such as voice speakers and smart plugs.",
+  "question": "Complete the table by writing <b>Ethical</b>, <b>Legal</b>, <b>Cultural</b> or <b>Environmental</b> next to each issue. Use each word <b>once</b>.",
+  "data": {
+   "columns": [
+    "Issue",
+    "Impact area"
+   ],
+   "rows": [
+    [
+     "The company copies source code from a rival firm's smart home app without permission.",
+     null
+    ],
+    [
+     "Broken smart plugs cannot be repaired and end up as e-waste in landfill.",
+     null
+    ],
+    [
+     "Families change their daily habits and rely on voice apps instead of talking to each other.",
+     null
+    ],
+    [
+     "The voice assistant only recognises certain accents, leaving out other customers unfairly.",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "The company copies source code from a rival firm's smart home app without permission.",
+     "Legal"
+    ],
+    [
+     "Broken smart plugs cannot be repaired and end up as e-waste in landfill.",
+     "Environmental"
+    ],
+    [
+     "Families change their daily habits and rely on voice apps instead of talking to each other.",
+     "Cultural"
+    ],
+    [
+     "The voice assistant only recognises certain accents, leaving out other customers unfairly.",
+     "Ethical"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Legal",
+   "Row 2: Environmental",
+   "Row 3: Cultural",
+   "Row 4: Ethical"
+  ],
+  "ms_note": "1 mark per correct row, max 4.",
+  "allow": [
+   "Case-insensitive answers"
+  ],
+  "reject": [
+   "Using the same word more than once for multiple rows where it does not apply"
+  ],
+  "model_answer": "Row 1: Legal. Row 2: Environmental. Row 3: Cultural. Row 4: Ethical.",
+  "guide": "Remember: Legal = breaking a law, Environmental = planet/waste, Cultural = how people live and interact, Ethical = fairness and right vs wrong.",
+  "hint": "Match each row to: law, planet, daily lifestyle, or fairness.",
+  "breakdown": [
+   {
+    "h": "Row 1 (Legal)",
+    "b": "Copying source code without permission breaks copyright law."
+   },
+   {
+    "h": "Row 2 (Environmental)",
+    "b": "Unrepairable devices becoming e-waste in landfill harms the environment."
+   },
+   {
+    "h": "Row 3 (Cultural)",
+    "b": "Changes to family routines and how people communicate are cultural impacts."
+   },
+   {
+    "h": "Row 4 (Ethical)",
+    "b": "Treating some groups of users unfairly because of their accents is an ethical issue."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping ethical and cultural. Check whether the point is about fairness (ethical) or lifestyle habits (cultural)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What privacy issue might also affect a family using a voice speaker in their living room?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-019",
+  "spec": "1.6.1",
+  "concepts": [
+   "software-licences",
+   "copyright-act"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A small accountancy firm buys a single-user proprietary licence for a spreadsheet program and installs it on five office computers.<br>Which statement is true?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "The firm is allowed to do this because all five computers are in the same office",
+    "The firm has broken the terms of the software licence and copyright law",
+    "The firm has broken the Data Protection Act 2018",
+    "Buying a proprietary licence gives the firm ownership of the source code"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "The firm has broken the terms of the software licence and copyright law"
+  ],
+  "ms_note": "1 mark for the correct option only.",
+  "allow": [
+   "Option B / second box ticked"
+  ],
+  "reject": [
+   "More than one box ticked"
+  ],
+  "model_answer": "The firm has broken the terms of the software licence and copyright law.",
+  "guide": "A single-user licence allows installation for one user only, even inside a small business.",
+  "hint": "What does 'single-user' mean on a software licence?",
+  "breakdown": [
+   {
+    "h": "Understand single-user licences",
+    "b": "A software licence sets the legal rules for how many devices or users can install a program."
+   },
+   {
+    "h": "Check the options",
+    "b": "Installing a single-user program on five PCs breaks both the licence agreement and the Copyright, Designs and Patents Act 1988."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking that once a business pays for software once, it can copy it onto all of its own computers."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What type of licence should a business or school buy to install software on 50 computers legally?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-020",
+  "spec": "1.6.1",
+  "concepts": [
+   "cultural-issues",
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Tick (✓) <b>two</b> reasons why some people living in rural villages may be affected by the digital divide.",
+  "data": {
+   "options": [
+    "Fast broadband cables may not be installed in remote areas",
+    "Some households cannot afford modern devices or monthly internet bills",
+    "UK law stops people in villages from using cloud storage",
+    "Websites only work inside large towns and cities"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Fast broadband cables may not be installed in remote areas",
+   "Some households cannot afford modern devices or monthly internet bills"
+  ],
+  "ms_note": "1 mark per correct box, max 2. If more than two boxes are ticked, deduct 1 mark for each extra tick down to 0.",
+  "allow": [
+   "First and second boxes ticked"
+  ],
+  "reject": [
+   "Options C or D (both are factually false)"
+  ],
+  "model_answer": "Fast broadband cables may not be installed in remote areas, and some households cannot afford modern devices or monthly internet bills.",
+  "guide": "The digital divide is usually caused by location (poor infrastructure), cost, age or lack of skills.",
+  "hint": "Think about what physically or financially stops people getting online.",
+  "breakdown": [
+   {
+    "h": "Recall causes of the digital divide",
+    "b": "The digital divide is the gap between people who have good access to technology and the internet and those who do not."
+   },
+   {
+    "h": "Check each option",
+    "b": "Remote villages often lack fast broadband infrastructure, and low income can stop families affording devices or contracts."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting that the digital divide happens inside the UK as well as between different countries."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name one group of people other than rural residents who may experience the digital divide."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-021",
+  "spec": "1.6.1",
+  "concepts": [
+   "cultural-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "give",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Many UK banks have closed local high-street branches and moved their services to mobile apps.<br>Give <b>two</b> cultural impacts this change has had on local communities.",
+  "ms": [
+   "Less face-to-face contact / fewer social visits to the high street (especially for elderly or lonely residents)",
+   "People manage money / pay bills at any time from home instead of visiting during opening hours",
+   "Society moves towards cashless / digital payments rather than using physical cash",
+   "High streets become quieter as fewer shoppers visit local towns, affecting nearby local shops"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only credit the first two answers if more than two are given.",
+  "allow": [
+   "Older residents feeling left behind or reliant on family to do online banking"
+  ],
+  "reject": [
+   "Banks save money on rent (this is a financial impact for the bank, not a cultural impact on communities)",
+   "It is faster (not enough)"
+  ],
+  "model_answer": "People have less face-to-face interaction with bank staff on the high street, and more residents now manage their money at home using apps instead of using cash in person.",
+  "guide": "Cultural impacts are about how daily habits, communities and ways of interacting change.",
+  "hint": "How has moving banking onto phones changed everyday life on the local high street?",
+  "breakdown": [
+   {
+    "h": "Think about community habits",
+    "b": "Cultural impacts focus on how people live, shop, socialise and handle daily tasks."
+   },
+   {
+    "h": "Give two distinct points",
+    "b": "For example: reduced face-to-face contact in town centres, 24/7 banking from home, or a shift toward a cashless society."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing about bank profits or server electricity, which are financial or environmental rather than cultural."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How might closing a local bank branch affect a small café next door?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-022",
+  "spec": "1.6.1",
+  "concepts": [
+   "privacy-issues",
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "A fitness app records a runner's GPS route every morning and shares it on a public leaderboard by default.<br>Explain <b>one</b> privacy risk this creates for the runner.",
+  "ms": [
+   "Strangers can see where the runner starts and finishes their run...",
+   "...which reveals their home address / where they live",
+   "Strangers can track the runner's regular times and route...",
+   "...making them vulnerable to stalking / burglary when their house is empty"
+  ],
+  "ms_note": "1 mark for the risk, 1 mark for the expansion, max 2. Second mark depends on the first.",
+  "allow": [
+   "Personal location data is shared without the runner realising, exposing their daily routine"
+  ],
+  "reject": [
+   "People know their personal data (not enough; must explain what location data reveals)",
+   "Someone might hack their password (not linked to GPS sharing)"
+  ],
+  "model_answer": "Because the GPS map is public by default, strangers can see where the runner starts and finishes each morning, which can reveal their home address and the times their house is empty.",
+  "guide": "Link the specific data in the scenario (GPS routes and times) to the real-world harm it could cause.",
+  "hint": "If a stranger sees your morning running map every day, what private facts can they work out?",
+  "starter": "Sharing a GPS route publicly means strangers can...",
+  "breakdown": [
+   {
+    "h": "Identify what the data reveals",
+    "b": "A repeated GPS route shows a person's starting point (usually their home) and exact daily timetable."
+   },
+   {
+    "h": "Explain the consequence",
+    "b": "This puts the runner's safety and property at risk from stalking or burglary."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Only writing 'it invades their privacy' without saying what a stranger could learn from the GPS route."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What setting should the fitness app use by default to protect runners' privacy?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-023",
+  "spec": "1.6.1",
+  "concepts": [
+   "cultural-issues",
+   "ethical-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 2,
+  "question": "A secondary school sets all homework and revision quizzes through an online portal.<br>Explain <b>two</b> problems this could cause for students affected by the digital divide.",
+  "ms": [
+   "Some students may not have reliable internet / broadband at home...",
+   "...so they cannot load or submit homework on time and may fall behind in lessons",
+   "Some students may not own a laptop / have to share one device with siblings or parents...",
+   "...making it harder to complete long written tasks or revise effectively (e.g. typing on a small phone)",
+   "Students with less experience using online tools may struggle to navigate the portal...",
+   "...leading to missed deadlines / lower grades compared to peers with better access"
+  ],
+  "ms_note": "1 mark per problem + 1 mark per linked expansion, max 4. Only credit the first two problems if more than two are given.",
+  "allow": [
+   "Families relying on limited mobile data may run out of data trying to watch revision videos"
+  ],
+  "reject": [
+   "Students might get distracted by games (not a digital divide issue)",
+   "It is unfair (not enough without explaining the barrier and its effect)"
+  ],
+  "model_answer": "First, students without reliable home broadband may be unable to open or submit their homework on time, causing them to fall behind in class. Second, students who do not have their own computer and must share a family phone or laptop may struggle to complete detailed revision tasks, putting them at an unfair disadvantage in exams.",
+  "guide": "Give two distinct barriers (such as internet access and device access) and explain how each barrier harms the student's learning.",
+  "hint": "Think about two different things a student needs at home to use an online homework site.",
+  "breakdown": [
+   {
+    "h": "Barrier 1: Connectivity",
+    "b": "Without home broadband or enough mobile data, students cannot access resources or meet deadlines."
+   },
+   {
+    "h": "Barrier 2: Devices",
+    "b": "Having no personal computer or sharing one family device limits study time and makes typing essays difficult."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing about screen time or distractions, which are not caused by the digital divide."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give two ways the school could make its homework policy fairer for all students."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-024",
+  "spec": "1.6.1",
+  "concepts": [
+   "ethical-issues",
+   "privacy-issues"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "A recruitment agency uses automated software to scan job applications and automatically reject candidates before a human reads them.<br>Explain <b>two</b> ethical concerns with using automated software in this way.",
+  "ms": [
+   "The software may contain bias from its training data / design...",
+   "...leading to unfair discrimination against certain groups (e.g. by gender, age or background)",
+   "Decisions may lack transparency / candidates are not told why they were rejected...",
+   "...so applicants cannot challenge an unfair decision or know how to improve",
+   "Qualified applicants with unusual CVs or career gaps may be automatically rejected...",
+   "...because the software lacks human judgement and only looks for set keywords",
+   "Large amounts of personal data from CVs are processed automatically...",
+   "...raising concerns about whether applicants gave informed consent for automated profiling"
+  ],
+  "ms_note": "1 mark per ethical concern + 1 mark per linked expansion, max 4. Second mark in each pair depends on the first.",
+  "allow": [
+   "Accountability: it may be unclear who is responsible if the software makes a discriminatory decision"
+  ],
+  "reject": [
+   "The computer might crash (technical fault, not an ethical concern)",
+   "It is unfair / biased (1 mark max unless explained how or why it affects job applicants)"
+  ],
+  "model_answer": "First, if the software was trained on biased past hiring data, it could unfairly discriminate against certain groups of applicants based on age, gender or background. Second, the software only searches for rigid keywords and lacks human judgement, so strong candidates with non-standard CVs or career breaks could be rejected without anyone ever reviewing their skills.",
+  "guide": "Keep your answer focused on fairness, bias, transparency and human judgement rather than technical bugs.",
+  "hint": "Think about fairness: what if the software copies past bias, or misses a great candidate who worded their CV differently?",
+  "breakdown": [
+   {
+    "h": "Concern 1: Algorithmic bias",
+    "b": "Automated systems learn from past data. If past hiring was biased, the software can repeat and scale up that discrimination."
+   },
+   {
+    "h": "Concern 2: Lack of human judgement or transparency",
+    "b": "Automated keyword filtering can wrongly reject capable people, and applicants often receive no clear reason or chance to appeal."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'the software might have a virus' or 'the power might go off', which are not ethical issues."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the recruitment agency combine software with human staff to make hiring fairer?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.6.1-b2-025",
+  "spec": "1.6.1",
+  "concepts": [
+   "discussing-impacts",
+   "ethical-issues",
+   "privacy-issues",
+   "environmental-issues"
+  ],
+  "paper": 1,
+  "type": "extended",
+  "command": "discuss",
+  "marks": 8,
+  "difficulty": 3,
+  "context": "A city bus company plans to stop accepting cash and paper tickets. All passengers will have to pay using a smartphone app that also tracks each passenger's journeys to help plan bus timetables.",
+  "question": "A city bus company plans to stop accepting cash and paper tickets. All passengers will have to pay using a smartphone app that also tracks each passenger's journeys to help plan bus timetables.<br>Discuss the impact of this plan on the bus company and its passengers.<br>In your answer you should consider: ethical issues, privacy issues and environmental issues.",
+  "ms": [
+   "See levels and indicative content."
+  ],
+  "ms_note": "Mark using the levels of response. Indicative content is not a checklist.",
+  "allow": [
+   "Any valid ethical, privacy or environmental point clearly applied to the bus company or its passengers",
+   "Relevant references to the Data Protection Act 2018 under privacy"
+  ],
+  "reject": [
+   "Generic lists of impacts with no link to the bus company, app or passengers (caps at Level 1)",
+   "Answers that ignore all three named areas"
+  ],
+  "levels": [
+   {
+    "level": 3,
+    "marks": "6-8",
+    "descriptor": "Thorough knowledge and understanding. Applied to the bus company and its passengers throughout. Both sides weighed up in a well-developed line of reasoning covering ethical, privacy and environmental issues, with a supported conclusion."
+   },
+   {
+    "level": 2,
+    "marks": "3-5",
+    "descriptor": "Reasonable knowledge and understanding. Some application to the bus company or its passengers. A line of reasoning with some structure, but may be one-sided or miss an area."
+   },
+   {
+    "level": 1,
+    "marks": "1-2",
+    "descriptor": "Basic knowledge. Little or no application to the scenario. Points are listed or asserted, not explained."
+   },
+   {
+    "level": 0,
+    "marks": "0",
+    "descriptor": "Nothing worthy of credit."
+   }
+  ],
+  "indicative": [
+   "Ethical: Passengers without smartphones, mobile data or bank cards (such as elderly people, children or low-income residents) could be excluded from public transport (digital divide)",
+   "Ethical: Passengers whose phone battery dies or who lose signal could be stranded and unable to board",
+   "Ethical: Boarding is faster without drivers counting cash, reducing queues and delays for regular passengers; drivers are safer carrying no cash",
+   "Privacy: Tracking every journey creates detailed personal location data showing where passengers live, work and travel",
+   "Privacy: The bus company must protect journey and payment data under the Data Protection Act 2018; a data breach or unauthorised sale of travel data would put passengers at risk",
+   "Privacy: Journey tracking can benefit passengers if anonymised data is used to add more buses on crowded routes",
+   "Environmental: Stopping paper tickets saves trees, ink, printing energy and reduces ticket litter on buses and streets",
+   "Environmental: Running servers to process payments and store tracking data uses electricity around the clock, and encouraging people to buy smartphones increases manufacturing emissions and e-waste"
+  ],
+  "model_answer": "Ethically, removing cash and paper tickets could unfairly exclude passengers who do not own a smartphone, have no bank card, or struggle with apps, such as elderly people, children and low-income residents. Anyone whose phone battery runs flat could also be left stranded. On the other hand, cashless boarding is quicker, reduces delays for commuters, and makes bus drivers safer because they no longer carry cash.\n\nIn terms of privacy, tracking every passenger's journeys builds a detailed record of where they live, work and visit. Under the Data Protection Act 2018, the bus company must keep this personal data secure, get clear consent, and not sell it to third parties, as a leak could put passengers' safety at risk. However, if the company anonymises the journey data, it can accurately add buses to busy routes and improve the service.\n\nEnvironmentally, cutting out millions of paper tickets saves paper, ink and reduces litter on streets and buses. However, running servers 24 hours a day to handle app payments and journey tracking consumes electricity, and pressuring passengers to own modern smartphones adds to manufacturing pollution and e-waste.\n\nOverall, the app offers faster boarding, better routes and less paper waste, but going completely app-only is unfair to people affected by the digital divide. The bus company should introduce the app while keeping a contactless smartcard or cash option, and anonymise all journey tracking data.",
+  "guide": "Cover all three named areas (ethical, privacy, environmental), give positives and negatives for each, keep referring to the bus company and passengers, and end with a clear judgement.",
+  "hint": "Weigh up good and bad points for the bus company and passengers across fairness, tracking data, and paper versus servers.",
+  "starter": "Removing cash and paper tickets has both positive and negative impacts on the bus company and its passengers. Ethically,...",
+  "breakdown": [
+   {
+    "h": "Plan by the three areas",
+    "b": "Use one paragraph each for ethical, privacy and environmental issues, plus a short conclusion."
+   },
+   {
+    "h": "Give both sides",
+    "b": "Balance benefits (faster boarding, optimised timetables, less paper litter) with drawbacks (digital divide, flat phone batteries, location tracking risks, server energy and e-waste)."
+   },
+   {
+    "h": "Apply throughout",
+    "b": "Refer specifically to bus drivers, commuters, elderly passengers, paper tickets and bus timetables rather than generic technology."
+   },
+   {
+    "h": "Write a supported conclusion",
+    "b": "Weigh up the arguments and suggest a practical compromise, such as keeping a smartcard or cash option and anonymising tracking data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only about disadvantages, missing one of the three named areas, or forgetting a conclusion."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the bus company collect useful timetable data without tracking individual named passengers?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

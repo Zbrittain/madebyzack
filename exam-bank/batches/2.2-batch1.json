@@ -1,0 +1,1530 @@
+[
+ {
+  "id": "2.2.1-b2-001",
+  "spec": "2.2.1",
+  "concepts": [
+   "variables-and-constants",
+   "assignment"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "identify",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A leisure centre uses a program to manage lane bookings for its swimming pool.",
+  "group": "2.2-b2-g1",
+  "question": "Part of the pool booking program is shown below.<br><pre>const MAX_SWIMMERS = 24\nbooked = 18\nlane = \"Fast\"\nopenPool = true</pre>Identify <b>one</b> constant and <b>one</b> variable used in this code.",
+  "ms": [
+   "Constant: MAX_SWIMMERS",
+   "Variable: booked // lane // openPool"
+  ],
+  "ms_note": "1 mark for identifying the constant, 1 mark for identifying any one valid variable.",
+  "allow": [
+   "Case-insensitive identifier names"
+  ],
+  "reject": [
+   "Values such as 24, 18, \"Fast\" or true instead of identifier names",
+   "const as the name of the constant"
+  ],
+  "model_answer": "Constant: MAX_SWIMMERS<br>Variable: booked",
+  "guide": "Look for the keyword 'const' to spot a constant, and pick any identifier whose value can change while the program runs as a variable.",
+  "hint": "Check which identifier is declared with the keyword const, and which ones are assigned values that can change.",
+  "breakdown": [
+   {
+    "h": "Spot the constant",
+    "b": "Line 1 uses <code>const MAX_SWIMMERS = 24</code>, so <code>MAX_SWIMMERS</code> is the constant."
+   },
+   {
+    "h": "Spot a variable",
+    "b": "<code>booked</code>, <code>lane</code> and <code>openPool</code> are all variables."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing the value <code>24</code> instead of the identifier name <code>MAX_SWIMMERS</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it good practice to declare <code>MAX_SWIMMERS</code> as a constant?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.2-b2-001",
+  "spec": "2.2.2",
+  "concepts": [
+   "data-types"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A leisure centre uses a program to manage lane bookings for its swimming pool.",
+  "group": "2.2-b2-g1",
+  "question": "Complete the table to state the most suitable data type for each item stored by the booking system.",
+  "data": {
+   "columns": [
+    "Item",
+    "Example value",
+    "Data type"
+   ],
+   "rows": [
+    [
+     "lanePrice",
+     "4.75",
+     null
+    ],
+    [
+     "hasLocker",
+     "true",
+     null
+    ],
+    [
+     "poolCode",
+     "\"P04\"",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "lanePrice",
+     "4.75",
+     "Real"
+    ],
+    [
+     "hasLocker",
+     "true",
+     "Boolean"
+    ],
+    [
+     "poolCode",
+     "\"P04\"",
+     "String"
+    ]
+   ]
+  },
+  "ms": [
+   "lanePrice: Real // Float",
+   "hasLocker: Boolean",
+   "poolCode: String"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [
+   "Float for Real",
+   "Bool for Boolean"
+  ],
+  "reject": [
+   "Integer for lanePrice (4.75 has a decimal point)",
+   "Character for poolCode (\"P04\" has three characters)"
+  ],
+  "model_answer": "lanePrice: Real; hasLocker: Boolean; poolCode: String.",
+  "guide": "Match the five J277 data types carefully: decimal numbers are Real, true/false values are Boolean, and text with multiple characters is String.",
+  "hint": "Look at whether each example has a decimal point, is true/false, or contains letters and digits together.",
+  "breakdown": [
+   {
+    "h": "Check lanePrice",
+    "b": "<code>4.75</code> has a decimal part, so it requires the Real (or Float) data type."
+   },
+   {
+    "h": "Check hasLocker and poolCode",
+    "b": "<code>true</code> is a Boolean value, and <code>\"P04\"</code> has multiple characters so it is a String."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which data type would store the number of swimmers currently in a lane?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-002",
+  "spec": "2.2.1",
+  "concepts": [
+   "selection",
+   "comparison-operators",
+   "inputs-and-outputs"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A leisure centre uses a program to manage lane bookings for its swimming pool.",
+  "group": "2.2-b2-g1",
+  "question": "Swimmers enter a single-letter lane code: <code>\"F\"</code> outputs <code>\"Fast lane\"</code>, <code>\"M\"</code> outputs <code>\"Medium lane\"</code>, and anything else outputs <code>\"Invalid code\"</code>.<br>Complete the <b>three</b> gaps in this OCR Exam Reference Language code.<br><pre>laneCode = input(\"Enter lane code\")\n___ laneCode:\n    case \"F\":\n        print(\"Fast lane\")\n    ___ \"M\":\n        print(\"Medium lane\")\n    ___:\n        print(\"Invalid code\")\nendswitch</pre>",
+  "data": {
+   "code": "laneCode = input(\"Enter lane code\")\n___ laneCode:\n    case \"F\":\n        print(\"Fast lane\")\n    ___ \"M\":\n        print(\"Medium lane\")\n    ___:\n        print(\"Invalid code\")\nendswitch",
+   "answers": [
+    "switch",
+    "case",
+    "default"
+   ]
+  },
+  "ms": [
+   "Gap 1: switch",
+   "Gap 2: case",
+   "Gap 3: default"
+  ],
+  "ms_note": "1 mark per correct keyword.",
+  "allow": [
+   "Upper or lower case keywords"
+  ],
+  "reject": [
+   "if / elseif / else (the block ends with endswitch)"
+  ],
+  "model_answer": "Gap 1: switch<br>Gap 2: case<br>Gap 3: default",
+  "guide": "Notice 'endswitch' at the bottom: in OCR Exam Reference Language, a switch block uses switch, case, default and endswitch.",
+  "hint": "Look at the final keyword endswitch to recall the three keywords used inside this selection structure.",
+  "breakdown": [
+   {
+    "h": "Identify the structure",
+    "b": "<code>endswitch</code> closes a <code>switch ... case ... default</code> selection block."
+   },
+   {
+    "h": "Fill each gap",
+    "b": "Start with <code>switch laneCode:</code>, match <code>\"M\"</code> with <code>case \"M\":</code>, and catch all other inputs with <code>default:</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could you rewrite this switch block using if, elseif and else?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-001",
+  "spec": "2.2.3",
+  "concepts": [
+   "records"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A board game café stores its game library in a database table called <code>BoardGames</code>.<br><pre>GameID | Title           | MinPlayers | MaxPlayers | PlayingTime\nG01    | Ticket to Ride  | 2          | 5          | 45\nG02    | Catan           | 3          | 4          | 75\nG03    | Dobble          | 2          | 8          | 15\nG04    | Azul            | 2          | 4          | 40</pre>",
+  "group": "2.2-b2-g2",
+  "question": "State the number of <b>fields</b> in the <code>BoardGames</code> table.",
+  "data": {
+   "accept": [
+    "5",
+    "five"
+   ]
+  },
+  "ms": [
+   "5"
+  ],
+  "ms_note": "1 mark for 5.",
+  "allow": [
+   "five"
+  ],
+  "reject": [
+   "4 (that is the number of records, not fields)",
+   "20 (total number of cells)"
+  ],
+  "model_answer": "5",
+  "guide": "Remember: columns are fields (attributes of each item) and rows of data are records.",
+  "hint": "Count the column headings across the top of the table.",
+  "breakdown": [
+   {
+    "h": "Count the columns",
+    "b": "The table has 5 columns: GameID, Title, MinPlayers, MaxPlayers, and PlayingTime."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Counting the 4 data rows (records) instead of the 5 columns (fields)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "State the number of records shown in the BoardGames table."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-002",
+  "spec": "2.2.3",
+  "concepts": [
+   "sql"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A board game café stores its game library in a database table called <code>BoardGames</code>.<br><pre>GameID | Title           | MinPlayers | MaxPlayers | PlayingTime\nG01    | Ticket to Ride  | 2          | 5          | 45\nG02    | Catan           | 3          | 4          | 75\nG03    | Dobble          | 2          | 8          | 15\nG04    | Azul            | 2          | 4          | 40</pre>",
+  "group": "2.2-b2-g2",
+  "question": "Write an SQL statement to display the <code>Title</code> and <code>PlayingTime</code> of every game that allows at least <b>4</b> players (<code>MaxPlayers</code>) and takes less than <b>60</b> minutes (<code>PlayingTime</code>).",
+  "data": {
+   "language": "sql",
+   "starter": "",
+   "tests": []
+  },
+  "ms": [
+   "SELECT Title, PlayingTime",
+   "FROM BoardGames",
+   "WHERE MaxPlayers >= 4 AND PlayingTime < 60"
+  ],
+  "ms_note": "1 mark per clause, max 3.",
+  "allow": [
+   "Lower case SQL keywords",
+   "MaxPlayers > 3 instead of MaxPlayers >= 4",
+   "PlayingTime <= 59 instead of PlayingTime < 60"
+  ],
+  "reject": [
+   "SELECT * (only Title and PlayingTime should be displayed)",
+   "Using OR instead of AND in the WHERE clause"
+  ],
+  "model_answer": "SELECT Title, PlayingTime\nFROM BoardGames\nWHERE MaxPlayers >= 4 AND PlayingTime < 60",
+  "guide": "Use the three standard J277 SQL clauses in order: SELECT (columns), FROM (table), WHERE (conditions joined with AND).",
+  "hint": "List only the two requested field names after SELECT, and join both conditions with AND after WHERE.",
+  "breakdown": [
+   {
+    "h": "SELECT and FROM",
+    "b": "Select only <code>Title, PlayingTime</code> from the table <code>BoardGames</code>."
+   },
+   {
+    "h": "WHERE condition",
+    "b": "At least 4 players means <code>MaxPlayers >= 4</code>, and less than 60 minutes means <code>PlayingTime < 60</code>, joined with <code>AND</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Using <code>SELECT *</code> or writing <code>> 4</code> instead of <code>>= 4</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which games from the sample table would this query return?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-003",
+  "spec": "2.2.3",
+  "concepts": [
+   "2d-arrays",
+   "arrays"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 6,
+  "difficulty": 3,
+  "context": "A board game café stores its game library in a database table called <code>BoardGames</code>.<br><pre>GameID | Title           | MinPlayers | MaxPlayers | PlayingTime\nG01    | Ticket to Ride  | 2          | 5          | 45\nG02    | Catan           | 3          | 4          | 75\nG03    | Dobble          | 2          | 8          | 15\nG04    | Azul            | 2          | 4          | 40</pre>",
+  "group": "2.2-b2-g2",
+  "question": "The café tracks how many customers are seated at 4 tables across 3 sessions using a 2D array <code>customers[4, 3]</code>.<br>The first index is the table (<code>0</code> to <code>3</code>) and the second index is the session (<code>0</code> = Morning, <code>1</code> = Afternoon, <code>2</code> = Evening).<br><br>Write an algorithm using OCR Exam Reference Language or a high-level programming language that:<br>• calculates and outputs the total number of customers for each of the 3 sessions<br>• finds and outputs the session index (<code>0</code>, <code>1</code> or <code>2</code>) that had the highest total number of customers.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": []
+  },
+  "ms": [
+   "Uses an outer loop for the 3 sessions (0 to 2)",
+   "Resets a session total to 0 at the start of each session",
+   "Uses an inner loop for the 4 tables (0 to 3) and adds customers[table, session] to the session total",
+   "Outputs each session's total",
+   "Compares each session total against a highest variable and updates highest and bestSession",
+   "Outputs the session index with the highest total after the loops"
+  ],
+  "ms_note": "1 mark per feature, max 6. Accept any logically equivalent solution in ERL, Python or clear pseudocode.",
+  "allow": [
+   "Python 2D list indexing customers[table][session]",
+   "Storing the 3 session totals in a 1D array before finding the maximum"
+  ],
+  "reject": [
+   "Summing across rows instead of columns (that gives table totals instead of session totals)"
+  ],
+  "model_answer": "highest = -1\nbestSession = 0\nfor session = 0 to 2\n    total = 0\n    for table = 0 to 3\n        total = total + customers[table, session]\n    next table\n    print(total)\n    if total > highest then\n        highest = total\n        bestSession = session\n    endif\nnext session\nprint(bestSession)",
+  "guide": "Because you want totals for each session (the second index), put the session loop on the outside and the table loop on the inside.",
+  "hint": "Loop through sessions 0 to 2 on the outside, reset total = 0 each time, and add customers[table, session] for tables 0 to 3.",
+  "breakdown": [
+   {
+    "h": "Choose loop order",
+    "b": "To sum each session (column), loop <code>session = 0 to 2</code> outside and <code>table = 0 to 3</code> inside."
+   },
+   {
+    "h": "Reset and sum",
+    "b": "Reset <code>total = 0</code> for each session, add <code>customers[table, session]</code>, then print <code>total</code>."
+   },
+   {
+    "h": "Track the busiest session",
+    "b": "If <code>total > highest</code>, update <code>highest = total</code> and <code>bestSession = session</code>, then print <code>bestSession</code> at the end."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What does <code>customers[2, 1]</code> represent in this array?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.2-b2-002",
+  "spec": "2.2.2",
+  "concepts": [
+   "casting",
+   "data-types"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "calc",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A beekeeper uses a digital sensor program to monitor the temperature inside a beehive.",
+  "group": "2.2-b2-g3",
+  "question": "The sensor sends the temperature as a string. Look at the code below.<br><pre>rawTemp = \"34.8\"\ntempReal = float(rawTemp)\ntempWhole = int(tempReal)\nprint(tempReal + 1.2)\nprint(tempWhole + 1)</pre>State the <b>two</b> values output when this code runs.",
+  "data": {
+   "answer": "36.0 and 35",
+   "accept": [
+    "36.0 and 35",
+    "36 and 35",
+    "36.0, 35",
+    "36, 35"
+   ],
+   "unit": "",
+   "working": "tempReal = 34.8, so 34.8 + 1.2 = 36.0. int(34.8) truncates to 34, so 34 + 1 = 35."
+  },
+  "ms": [
+   "First output: 36.0 // 36",
+   "Second output: 35"
+  ],
+  "ms_note": "1 mark for each correct output.",
+  "allow": [
+   "36 or 36.0 for the first output"
+  ],
+  "reject": [
+   "36 for the second output (int() truncates 34.8 to 34; it does not round up)"
+  ],
+  "model_answer": "First output: 36.0<br>Second output: 35",
+  "guide": "Remember that casting a real number to an integer with int() cuts off the decimal part without rounding.",
+  "hint": "int(34.8) removes the .8 without rounding up. What does tempWhole become?",
+  "breakdown": [
+   {
+    "h": "First print statement",
+    "b": "<code>float(\"34.8\")</code> is <code>34.8</code>. Adding <code>1.2</code> gives <code>36.0</code>."
+   },
+   {
+    "h": "Second print statement",
+    "b": "<code>int(34.8)</code> truncates to <code>34</code>. Adding <code>1</code> gives <code>35</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Rounding 34.8 up to 35 before adding 1."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What would happen if the code tried <code>rawTemp + 1.2</code> without casting?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-003",
+  "spec": "2.2.1",
+  "concepts": [
+   "condition-controlled-loops",
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "trace_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A beekeeper uses a digital sensor program to monitor the temperature inside a beehive.",
+  "group": "2.2-b2-g3",
+  "question": "Complete the trace table for the following hive check algorithm.<br><pre>reading = 31\nalerts = 0\ndo\n    if reading > 35 OR reading < 32 then\n        alerts = alerts + 1\n    endif\n    reading = reading + 3\nuntil reading > 38\nprint(alerts)</pre>The initial values of <code>reading</code> and <code>alerts</code> are shown in the first row.",
+  "data": {
+   "code": "reading = 31\nalerts = 0\ndo\n    if reading > 35 OR reading < 32 then\n        alerts = alerts + 1\n    endif\n    reading = reading + 3\nuntil reading > 38\nprint(alerts)",
+   "columns": [
+    "reading",
+    "alerts",
+    "output"
+   ],
+   "rows": [
+    [
+     31,
+     0,
+     ""
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     31,
+     0,
+     ""
+    ],
+    [
+     34,
+     1,
+     ""
+    ],
+    [
+     37,
+     1,
+     ""
+    ],
+    [
+     40,
+     2,
+     "2"
+    ]
+   ]
+  },
+  "ms": [
+   "Pass 1: alerts becomes 1 and reading becomes 34",
+   "Pass 2: alerts stays 1 and reading becomes 37",
+   "Pass 3: alerts becomes 2 and reading becomes 40",
+   "Final output: 2"
+  ],
+  "ms_note": "1 mark per bullet, max 4.",
+  "allow": [
+   "Output 2 written on a separate final row"
+  ],
+  "reject": [
+   "Stopping at reading = 37 (until condition is reading > 38, so 37 repeats once more)"
+  ],
+  "model_answer": "After pass 1: reading = 34, alerts = 1. After pass 2: reading = 37, alerts = 1. After pass 3: reading = 40, alerts = 2. Output: 2.",
+  "guide": "In a do...until loop, the condition at the bottom is checked after each pass, and the loop repeats while that condition is false.",
+  "hint": "Test the if condition before adding 3 to reading, and check reading > 38 at the end of each pass.",
+  "breakdown": [
+   {
+    "h": "Pass 1 (reading = 31)",
+    "b": "<code>31 < 32</code> is true, so <code>alerts</code> becomes 1. <code>reading</code> becomes 34. Is 34 > 38? No."
+   },
+   {
+    "h": "Pass 2 (reading = 34)",
+    "b": "Neither <code>34 > 35</code> nor <code>34 < 32</code> is true, so <code>alerts</code> stays 1. <code>reading</code> becomes 37. Is 37 > 38? No."
+   },
+   {
+    "h": "Pass 3 (reading = 37)",
+    "b": "<code>37 > 35</code> is true, so <code>alerts</code> becomes 2. <code>reading</code> becomes 40. Is 40 > 38? Yes, exit loop and print 2."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is a do...until loop guaranteed to run at least once?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-004",
+  "spec": "2.2.3",
+  "concepts": [
+   "file-handling"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 5,
+  "difficulty": 3,
+  "context": "A beekeeper uses a digital sensor program to monitor the temperature inside a beehive.",
+  "group": "2.2-b2-g3",
+  "question": "A text file called <code>hive_log.txt</code> stores one whole-number temperature reading per line.<br>Write an algorithm using OCR Exam Reference Language or a high-level programming language that:<br>• opens <code>hive_log.txt</code> for reading<br>• reads every line until the end of the file<br>• counts how many readings are strictly below <b>30</b><br>• closes the file and outputs the count.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": []
+  },
+  "ms": [
+   "Opens hive_log.txt in read mode",
+   "Loops until the end of the file is reached (e.g. while NOT file.endOfFile())",
+   "Reads each line and converts to integer / compares against < 30",
+   "Increments a counter variable when reading < 30",
+   "Closes the file and outputs the final count"
+  ],
+  "ms_note": "1 mark per feature, max 5. Accept ERL file methods or valid Python file handling.",
+  "allow": [
+   "Python: with open(\"hive_log.txt\", \"r\") as f: and iterating over lines in f",
+   "int(line) < 30"
+  ],
+  "reject": [
+   "Using <= 30 instead of < 30",
+   "Opening the file in write mode (\"w\")"
+  ],
+  "model_answer": "file = open(\"hive_log.txt\")\ncoldCount = 0\nwhile NOT file.endOfFile()\n    temp = int(file.readLine())\n    if temp < 30 then\n        coldCount = coldCount + 1\n    endif\nendwhile\nfile.close()\nprint(coldCount)",
+  "guide": "In OCR Exam Reference Language, remember the four key file operations: open(), .endOfFile(), .readLine(), and .close().",
+  "hint": "Use a while loop with NOT file.endOfFile(), cast each line with int(), and remember to close the file at the end.",
+  "breakdown": [
+   {
+    "h": "Open and initialise",
+    "b": "Open <code>\"hive_log.txt\"</code> and set <code>coldCount = 0</code>."
+   },
+   {
+    "h": "Loop through the file",
+    "b": "Use <code>while NOT file.endOfFile()</code>, read each line with <code>int(file.readLine())</code>, and increment <code>coldCount</code> if <code>temp < 30</code>."
+   },
+   {
+    "h": "Close and output",
+    "b": "Call <code>file.close()</code> and <code>print(coldCount)</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why should a program always close a file once it has finished reading it?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-005",
+  "spec": "2.2.3",
+  "concepts": [
+   "string-manipulation"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A local radio station stores track codes and manages its live song queue using a program.",
+  "group": "2.2-b2-g4",
+  "question": "Look at the OCR Exam Reference Language code below.<br><pre>trackCode = \"POP-2026-UK\"\ngenre = trackCode.substring(0, 3)\nyear = trackCode.substring(4, 4)\nprint(genre.lower)\nprint(year)</pre>State the <b>two</b> strings output when this code runs.",
+  "ms": [
+   "First output: pop",
+   "Second output: 2026"
+  ],
+  "ms_note": "1 mark for each correct string.",
+  "allow": [
+   "Answers written with or without quotation marks"
+  ],
+  "reject": [
+   "POP (forgot .lower)",
+   "-202 (starting substring at index 3 instead of index 4)"
+  ],
+  "model_answer": "First output: pop<br>Second output: 2026",
+  "guide": "In OCR Exam Reference Language, character positions start at 0, and .substring(start, length) takes the starting index followed by how many characters to extract.",
+  "hint": "Count character positions starting from 0: P is 0, O is 1, P is 2, - is 3, and 2 is 4.",
+  "breakdown": [
+   {
+    "h": "Extract genre",
+    "b": "<code>substring(0, 3)</code> takes 3 characters from index 0: <code>\"POP\"</code>. <code>.lower</code> converts it to <code>\"pop\"</code>."
+   },
+   {
+    "h": "Extract year",
+    "b": "<code>substring(4, 4)</code> takes 4 characters starting at index 4: <code>\"2026\"</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Treating the second number in <code>substring(4, 4)</code> as an end index instead of a length."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Write an ERL expression to extract <code>\"UK\"</code> from <code>trackCode</code>."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-006",
+  "spec": "2.2.3",
+  "concepts": [
+   "local-and-global",
+   "procedures"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "A local radio station stores track codes and manages its live song queue using a program.",
+  "group": "2.2-b2-g4",
+  "question": "A programmer writes the following code to count how many songs have been played.<br><pre>global played = 10\n\nprocedure playSong(played)\n    played = played + 1\n    print(played)\nendprocedure\n\nplaySong(played)\nprint(played)</pre>State the <b>two</b> numbers output by this program, and explain why the second number is not <code>11</code>.",
+  "ms": [
+   "Outputs: 11 and 10",
+   "The parameter played inside playSong is a local variable...",
+   "...so changing it inside the procedure does not change the global variable played"
+  ],
+  "ms_note": "1 mark for both outputs (11 then 10), 1 mark for identifying the parameter as local, 1 mark for explaining the global variable is unchanged. Max 3.",
+  "allow": [
+   "Value is passed by value into a local copy inside the procedure"
+  ],
+  "reject": [
+   "Outputs 11 and 11"
+  ],
+  "model_answer": "The program outputs 11 and then 10. Inside playSong, the parameter played is a local variable, so adding 1 only changes that local copy and leaves the global variable played equal to 10.",
+  "guide": "Parameters inside procedures and functions act as local variables: modifying a parameter does not alter a global variable with the same name.",
+  "hint": "Parameters inside a procedure have local scope. What happens to the global variable when the procedure ends?",
+  "breakdown": [
+   {
+    "h": "Trace the outputs",
+    "b": "<code>playSong(10)</code> sets its local parameter to <code>11</code> and prints <code>11</code>. Then <code>print(played)</code> prints the global variable, which is still <code>10</code>."
+   },
+   {
+    "h": "Explain scope",
+    "b": "Local variables only exist inside their sub-program and do not overwrite global variables."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could you rewrite <code>playSong</code> as a function so the global variable <code>played</code> is updated?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-007",
+  "spec": "2.2.3",
+  "concepts": [
+   "functions",
+   "random-numbers",
+   "arrays"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 5,
+  "difficulty": 3,
+  "context": "A local radio station stores track codes and manages its live song queue using a program.",
+  "group": "2.2-b2-g4",
+  "question": "An array called <code>playlist</code> stores 8 song titles (at indices <code>0</code> to <code>7</code>).<br>Write an algorithm using OCR Exam Reference Language or a high-level programming language that:<br>• defines a function called <code>pickRandomSong</code> that takes an array <code>songs</code> as a parameter<br>• picks a random whole number from <code>0</code> to <code>7</code> inside the function and returns the song at that index<br>• calls <code>pickRandomSong(playlist)</code> in the main program and outputs <code>\"Now playing: \"</code> followed by the returned song.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": []
+  },
+  "ms": [
+   "Defines a function pickRandomSong with parameter songs",
+   "Generates a random integer from 0 to 7 (e.g. random(0, 7))",
+   "Returns songs[index] from the function",
+   "Calls pickRandomSong(playlist) in the main program and stores/uses the return value",
+   "Outputs \"Now playing: \" concatenated with the returned song"
+  ],
+  "ms_note": "1 mark per feature, max 5. Accept ERL or Python (e.g. random.randint(0, 7)).",
+  "allow": [
+   "Using songs.length - 1 instead of 7"
+  ],
+  "reject": [
+   "Using print() inside the function instead of return",
+   "Using random(1, 8) (out of bounds for a 0-indexed 8-element array)"
+  ],
+  "model_answer": "function pickRandomSong(songs)\n    index = random(0, 7)\n    return songs[index]\nendfunction\n\nchosen = pickRandomSong(playlist)\nprint(\"Now playing: \" + chosen)",
+  "guide": "A function must use 'return' to send a value back to the main program, and array indices for 8 items run from 0 to 7.",
+  "hint": "Remember that 8 array items use indices 0 to 7, and a function sends its result back using return.",
+  "breakdown": [
+   {
+    "h": "Define the function",
+    "b": "Use <code>function pickRandomSong(songs)</code> and close with <code>endfunction</code>."
+   },
+   {
+    "h": "Pick and return a song",
+    "b": "Generate <code>index = random(0, 7)</code> and <code>return songs[index]</code>."
+   },
+   {
+    "h": "Call from main program",
+    "b": "Store <code>chosen = pickRandomSong(playlist)</code> and output <code>\"Now playing: \" + chosen</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why would <code>random(1, 8)</code> cause an error on <code>songs</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-004",
+  "spec": "2.2.1",
+  "concepts": [
+   "sequence",
+   "assignment"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A charity organises an annual fun run and uses a program to register runners and calculate entry fees.",
+  "group": "2.2-b2-g5",
+  "question": "Look at the three lines of code below.<br><pre>fee = 12\ndiscount = 3\nfee = fee - discount</pre>Which basic programming construct is shown by these lines?",
+  "data": {
+   "options": [
+    "Selection",
+    "Sequence",
+    "Count-controlled iteration",
+    "Condition-controlled iteration"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Sequence"
+  ],
+  "ms_note": "1 mark for Sequence.",
+  "allow": [],
+  "reject": [
+   "Selection (no if or switch statement)",
+   "Iteration (no loop)"
+  ],
+  "model_answer": "Sequence",
+  "guide": "Instructions executed one after another in order from top to bottom with no branching or loops are an example of sequence.",
+  "hint": "Notice that each line runs once, in order from top to bottom, with no decisions or loops.",
+  "breakdown": [
+   {
+    "h": "Identify the construct",
+    "b": "Running statements one after another in a fixed order is sequence."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the value stored in <code>fee</code> after line 3 runs?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.2-b2-003",
+  "spec": "2.2.2",
+  "concepts": [
+   "casting",
+   "data-types"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A charity organises an annual fun run and uses a program to register runners and calculate entry fees.",
+  "group": "2.2-b2-g5",
+  "question": "A runner's race number <code>bib</code> is stored as an integer (for example <code>104</code>) and their wave letter <code>wave</code> is stored as a character (<code>\"A\"</code>).<br>Write a line of code that creates a string <code>badge</code> equal to <code>\"A-104\"</code>, and explain why casting is needed.",
+  "ms": [
+   "Code: badge = wave + \"-\" + str(bib)",
+   "bib is stored as an integer whereas wave and \"-\" are strings...",
+   "...so bib must be cast to a string before it can be concatenated // otherwise a type error occurs"
+  ],
+  "ms_note": "1 mark for valid code using str(bib), 2 marks for explaining that different data types (integer and string) cannot be joined without casting. Max 3.",
+  "allow": [
+   "Python f-string or print formatting if str(bib) is shown or explained"
+  ],
+  "reject": [
+   "badge = wave + \"-\" + bib (without casting bib to string)"
+  ],
+  "model_answer": "<code>badge = wave + \"-\" + str(bib)</code><br>Casting with <code>str()</code> is needed because <code>bib</code> is an integer and cannot be joined onto strings with <code>+</code> until it is converted into a string.",
+  "guide": "When joining text and numbers with '+', always convert the number using str() first and explain that + cannot mix strings and integers.",
+  "hint": "You cannot join an integer directly onto a string with +. Which function converts an integer into text?",
+  "breakdown": [
+   {
+    "h": "Write the concatenation",
+    "b": "Use <code>badge = wave + \"-\" + str(bib)</code>."
+   },
+   {
+    "h": "Explain why casting is needed",
+    "b": "<code>bib</code> is an integer while <code>wave</code> and <code>\"-\"</code> are strings; casting converts <code>bib</code> to a string so they can be concatenated."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might <code>bib</code> be stored as an integer rather than a string in the first place?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-005",
+  "spec": "2.2.1",
+  "concepts": [
+   "selection",
+   "boolean-operators",
+   "nesting",
+   "inputs-and-outputs"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 6,
+  "difficulty": 3,
+  "context": "A charity organises an annual fun run and uses a program to register runners and calculate entry fees.",
+  "group": "2.2-b2-g5",
+  "question": "Fun run entry fees are worked out using these rules:<br>• For the <b>5</b> km race, the fee is <b>£8</b> for under 18s and <b>£14</b> for adults (18 and over).<br>• For the <b>10</b> km race, the fee is <b>£12</b> for under 18s and <b>£20</b> for adults.<br>• Running club members get <b>£2</b> off their entry fee.<br><br>Write a program using OCR Exam Reference Language or a high-level programming language that:<br>• inputs the race distance (<code>5</code> or <code>10</code>), the runner's <code>age</code>, and whether they are a club member (<code>\"Y\"</code> or <code>\"N\"</code>)<br>• calculates the correct entry fee<br>• outputs the entry fee.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": [
+    {
+     "input": [
+      "5",
+      "16",
+      "Y"
+     ],
+     "output": [
+      "6"
+     ]
+    },
+    {
+     "input": [
+      "10",
+      "25",
+      "N"
+     ],
+     "output": [
+      "20"
+     ]
+    },
+    {
+     "input": [
+      "10",
+      "17",
+      "Y"
+     ],
+     "output": [
+      "10"
+     ]
+    }
+   ]
+  },
+  "ms": [
+   "Inputs race distance, age, and club membership status",
+   "Checks race distance (5 vs 10) using selection",
+   "Sets 5 km fee to 8 if age < 18, else 14",
+   "Sets 10 km fee to 12 if age < 18, else 20",
+   "Subtracts 2 from fee if member == \"Y\"",
+   "Outputs the final entry fee"
+  ],
+  "ms_note": "1 mark per feature, max 6. Accept nested if statements or flat if/elseif conditions with AND.",
+  "allow": [
+   "Using Boolean true/false for member if converted from input",
+   "Case-insensitive check such as member.upper == \"Y\""
+  ],
+  "reject": [
+   "Using age <= 18 instead of age < 18 (18-year-olds are adults)"
+  ],
+  "model_answer": "distance = int(input(\"Enter distance (5 or 10)\"))\nage = int(input(\"Enter age\"))\nmember = input(\"Club member? (Y/N)\")\nif distance == 5 then\n    if age < 18 then\n        fee = 8\n    else\n        fee = 14\n    endif\nelse\n    if age < 18 then\n        fee = 12\n    else\n        fee = 20\n    endif\nendif\nif member == \"Y\" then\n    fee = fee - 2\nendif\nprint(fee)",
+  "guide": "Split the problem into two stages: first find the base price from distance and age, then apply the £2 club discount at the end.",
+  "hint": "Use nested if statements for distance and age first, then check if member == \"Y\" to take off 2.",
+  "breakdown": [
+   {
+    "h": "Read the three inputs",
+    "b": "Read <code>distance</code> and <code>age</code> as integers, and <code>member</code> as a string."
+   },
+   {
+    "h": "Determine base fee",
+    "b": "Branch on <code>distance == 5</code> vs <code>10</code>, and inside each branch check <code>age < 18</code>."
+   },
+   {
+    "h": "Apply discount and output",
+    "b": "If <code>member == \"Y\"</code>, subtract <code>2</code> from <code>fee</code>, then output <code>fee</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could you validate that <code>distance</code> is only 5 or 10?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-006",
+  "spec": "2.2.1",
+  "concepts": [
+   "arithmetic-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "match",
+  "command": "match",
+  "marks": 3,
+  "difficulty": 1,
+  "question": "Match each OCR Exam Reference Language arithmetic expression to its result.",
+  "data": {
+   "left": [
+    "2 ^ 4",
+    "25 DIV 4",
+    "25 MOD 4"
+   ],
+   "right": [
+    "1",
+    "16",
+    "6"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "ms": [
+   "2 ^ 4 -> 16",
+   "25 DIV 4 -> 6",
+   "25 MOD 4 -> 1"
+  ],
+  "ms_note": "1 mark per correct match.",
+  "allow": [],
+  "reject": [],
+  "model_answer": "2 ^ 4 = 16; 25 DIV 4 = 6; 25 MOD 4 = 1.",
+  "guide": "Remember: ^ means 'to the power of', DIV gives the whole-number quotient, and MOD gives the remainder.",
+  "hint": "4 goes into 25 six times with 1 left over, and 2 ^ 4 means 2 x 2 x 2 x 2.",
+  "breakdown": [
+   {
+    "h": "Evaluate each operator",
+    "b": "<code>2 ^ 4 = 16</code>. Dividing 25 by 4 gives quotient <code>6</code> (DIV) and remainder <code>1</code> (MOD)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping DIV and MOD around."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the result of <code>18 MOD 3</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-007",
+  "spec": "2.2.1",
+  "concepts": [
+   "comparison-operators",
+   "boolean-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "In a video game, <code>points = 45</code> and <code>level = 3</code>.<br>Tick (✓) <b>two</b> Boolean expressions that evaluate to <code>True</code>.",
+  "data": {
+   "options": [
+    "points >= 45 AND level > 3",
+    "NOT (level == 4)",
+    "points < 40 OR level <= 3",
+    "points != 45 AND level == 3"
+   ],
+   "answers": [
+    1,
+    2
+   ]
+  },
+  "ms": [
+   "NOT (level == 4)",
+   "points < 40 OR level <= 3"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. If more than two boxes are ticked, deduct 1 mark per extra tick (minimum 0).",
+  "allow": [],
+  "reject": [],
+  "model_answer": "NOT (level == 4); points < 40 OR level <= 3.",
+  "guide": "Evaluate each comparison to True or False first, then apply AND, OR or NOT.",
+  "hint": "Remember OR needs only one side to be True, whereas AND needs both sides to be True.",
+  "breakdown": [
+   {
+    "h": "Check each option",
+    "b": "Option 1: True AND False = False. Option 2: NOT False = True. Option 3: False OR True = True. Option 4: False AND True = False."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Change one comparison operator in Option 1 so that it evaluates to True."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-008",
+  "spec": "2.2.1",
+  "concepts": [
+   "count-controlled-loops"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "State the exact values output when the following OCR Exam Reference Language code runs.<br><pre>for n = 3 to 12 step 3\n    print(n - 1)\nnext n</pre>",
+  "ms": [
+   "2 and 5 (first two values)",
+   "8 and 11 (last two values), with nothing else output"
+  ],
+  "ms_note": "2 marks for all four numbers in the correct order (2, 5, 8, 11); 1 mark if three consecutive values are right or if 3, 6, 9, 12 is given (forgot - 1).",
+  "allow": [
+   "Values written on separate lines or separated by commas"
+  ],
+  "reject": [
+   "Stopping at 8 (in ERL, for n = 3 to 12 includes 12)"
+  ],
+  "model_answer": "2, 5, 8, 11",
+  "guide": "In OCR Exam Reference Language, a 'for' loop includes the final number (12), and 'step 3' adds 3 to n on each repeat.",
+  "hint": "List the values of n first (starting at 3 and adding 3 up to 12), then subtract 1 from each.",
+  "breakdown": [
+   {
+    "h": "Find values of n",
+    "b": "<code>n</code> takes the values <code>3, 6, 9, 12</code>."
+   },
+   {
+    "h": "Apply n - 1",
+    "b": "Subtracting 1 from each gives <code>2, 5, 8, 11</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Leaving out 12 because of Python's range() rule; ERL includes the end value."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How many times does this loop repeat in total?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-009",
+  "spec": "2.2.1",
+  "concepts": [
+   "count-controlled-loops",
+   "arithmetic-operators"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "trace_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "question": "Complete the trace table for the following algorithm written in OCR Exam Reference Language.<br><pre>base = 3\nresult = 1\nfor i = 1 to 4\n    result = result * base\n    if result > 20 then\n        print(result)\n    endif\nnext i</pre>The initial values of <code>base</code> and <code>result</code> are shown in the first row.",
+  "data": {
+   "code": "base = 3\nresult = 1\nfor i = 1 to 4\n    result = result * base\n    if result > 20 then\n        print(result)\n    endif\nnext i",
+   "columns": [
+    "i",
+    "result",
+    "output"
+   ],
+   "rows": [
+    [
+     "",
+     1,
+     ""
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "",
+     1,
+     ""
+    ],
+    [
+     1,
+     3,
+     ""
+    ],
+    [
+     2,
+     9,
+     ""
+    ],
+    [
+     3,
+     27,
+     "27"
+    ],
+    [
+     4,
+     81,
+     "81"
+    ]
+   ]
+  },
+  "ms": [
+   "Row i = 1: result = 3, output empty",
+   "Row i = 2: result = 9, output empty",
+   "Row i = 3: result = 27, output 27",
+   "Row i = 4: result = 81, output 81"
+  ],
+  "ms_note": "1 mark per correct row.",
+  "allow": [],
+  "reject": [
+   "Outputting 3 or 9 (they are not greater than 20)"
+  ],
+  "model_answer": "i=1: result=3 (no output); i=2: result=9 (no output); i=3: result=27, output=27; i=4: result=81, output=81.",
+  "guide": "Multiply result by 3 on every iteration, and only write a value in the output column when result > 20.",
+  "hint": "Keep multiplying result by 3 each step, and check whether the new result is bigger than 20.",
+  "breakdown": [
+   {
+    "h": "i = 1 and i = 2",
+    "b": "<code>1 * 3 = 3</code> (not > 20). Then <code>3 * 3 = 9</code> (not > 20)."
+   },
+   {
+    "h": "i = 3 and i = 4",
+    "b": "<code>9 * 3 = 27</code> (> 20, outputs 27). Then <code>27 * 3 = 81</code> (> 20, outputs 81)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which single arithmetic operator in ERL calculates 3 to the power of 4 directly?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.1-b2-010",
+  "spec": "2.2.1",
+  "concepts": [
+   "condition-controlled-loops",
+   "inputs-and-outputs"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "A snack machine charges <b>120</b> pence for a drink. The customer inserts coins one at a time until they have paid at least 120 pence, and the machine outputs any change owed.<br>Complete the <b>three</b> gaps in this OCR Exam Reference Language program.<br><pre>paid = 0\nwhile paid ___ 120\n    coin = int(input(\"Insert coin in pence\"))\n    paid = ___\nendwhile\nchange = ___\nprint(\"Change: \" + str(change))</pre>",
+  "data": {
+   "code": "paid = 0\nwhile paid ___ 120\n    coin = int(input(\"Insert coin in pence\"))\n    paid = ___\nendwhile\nchange = ___\nprint(\"Change: \" + str(change))",
+   "answers": [
+    "<",
+    "paid + coin",
+    "paid - 120"
+   ]
+  },
+  "ms": [
+   "Gap 1: <",
+   "Gap 2: paid + coin",
+   "Gap 3: paid - 120"
+  ],
+  "ms_note": "1 mark per correct gap.",
+  "allow": [
+   "Gap 2: coin + paid"
+  ],
+  "reject": [
+   "Gap 1: <= (if paid reaches exactly 120, the loop must stop)",
+   "Gap 3: 120 - paid (gives a negative number when paid > 120)"
+  ],
+  "model_answer": "Gap 1: <br>Gap 2: paid + coin<br>Gap 3: paid - 120",
+  "guide": "Think carefully about the boundary: if paid equals 120, no more coins are needed, so the loop should only continue while paid < 120.",
+  "hint": "Should the loop keep asking if paid is already 120? And is change paid minus 120 or 120 minus paid?",
+  "breakdown": [
+   {
+    "h": "Gap 1 (loop condition)",
+    "b": "The machine keeps asking while <code>paid < 120</code>; once <code>paid</code> is 120 or more, it stops."
+   },
+   {
+    "h": "Gap 2 and Gap 3",
+    "b": "Add each coin with <code>paid = paid + coin</code>, and calculate change with <code>change = paid - 120</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is output if a user inserts two 50p coins and one 50p coin?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-008",
+  "spec": "2.2.3",
+  "concepts": [
+   "procedures",
+   "functions"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "identify",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Which statement accurately describes a <b>procedure</b>?",
+  "data": {
+   "options": [
+    "A named block of code that performs a task and does not return a value",
+    "A named block of code that must always return a value to the main program",
+    "A variable that can be read and changed from anywhere in a program",
+    "A loop that repeats a block of code a fixed number of times"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "A named block of code that performs a task and does not return a value"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [],
+  "reject": [
+   "Must always return a value (that describes a function)"
+  ],
+  "model_answer": "A named block of code that performs a task and does not return a value.",
+  "guide": "Remember the key difference: functions return a value; procedures carry out a task without returning a value.",
+  "hint": "Think about what separates a procedure from a function.",
+  "breakdown": [
+   {
+    "h": "Compare sub-programs",
+    "b": "Both procedures and functions are named sub-programs, but only functions return a value."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give an example of a task suited to a procedure rather than a function."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-009",
+  "spec": "2.2.3",
+  "concepts": [
+   "arrays"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "state",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "A shop stores stock levels for five items in a 1D array.<br><pre>array stock[5]\nstock = [14, 8, 23, 5, 19]\nstock[1] = stock[1] + 10\nprint(stock[1])\nprint(stock[4])</pre>State the <b>two</b> numbers output when this code runs.",
+  "ms": [
+   "First output: 18",
+   "Second output: 19"
+  ],
+  "ms_note": "1 mark for each correct number.",
+  "allow": [],
+  "reject": [
+   "24 and 5 (using 1-based indexing instead of 0-based indexing)"
+  ],
+  "model_answer": "First output: 18<br>Second output: 19",
+  "guide": "Array indexing starts at 0 in OCR Exam Reference Language, so index 1 is the second element and index 4 is the fifth element.",
+  "hint": "Count array positions starting from 0: stock[0] is 14, stock[1] is 8...",
+  "breakdown": [
+   {
+    "h": "Locate indices",
+    "b": "<code>stock[0]=14</code>, <code>stock[1]=8</code>, <code>stock[2]=23</code>, <code>stock[3]=5</code>, <code>stock[4]=19</code>."
+   },
+   {
+    "h": "Update and print",
+    "b": "<code>stock[1]</code> becomes <code>8 + 10 = 18</code>, so the outputs are <code>18</code> and <code>19</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens if a program tries to access <code>stock[5]</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-010",
+  "spec": "2.2.3",
+  "concepts": [
+   "functions",
+   "string-manipulation"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 4,
+  "difficulty": 2,
+  "question": "A parcel delivery company standardises customer postcodes by removing spaces and converting all letters to upper case (for example, <code>\"sw1a 1aa\"</code> becomes <code>\"SW1A1AA\"</code>).<br>Write a function called <code>cleanPostcode</code> in OCR Exam Reference Language or a high-level programming language that takes a string <code>raw</code> as a parameter, removes any spaces, converts it to upper case, and returns the result.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": []
+  },
+  "ms": [
+   "Defines function cleanPostcode with parameter raw",
+   "Loops through each character of raw and builds a new string without \" \" (or uses replace(\" \", \"\"))",
+   "Converts the string to upper case using .upper / .upper()",
+   "Returns the cleaned string"
+  ],
+  "ms_note": "1 mark per feature, max 4. Accept ERL character-by-character loop or Python .replace() / .upper().",
+  "allow": [
+   "Calling .upper before or after removing spaces"
+  ],
+  "reject": [
+   "Outputting the result with print() instead of returning it"
+  ],
+  "model_answer": "function cleanPostcode(raw)\n    cleaned = \"\"\n    for i = 0 to raw.length - 1\n        ch = raw.substring(i, 1)\n        if ch != \" \" then\n            cleaned = cleaned + ch\n        endif\n    next i\n    return cleaned.upper\nendfunction",
+  "guide": "Loop from 0 to raw.length - 1 using .substring(i, 1) to check each character, skip spaces, convert with .upper, and use return.",
+  "hint": "Check each character one by one: if it is not a space \" \", add it to a new string, then convert to upper case and return it.",
+  "breakdown": [
+   {
+    "h": "Function header",
+    "b": "Start with <code>function cleanPostcode(raw)</code>."
+   },
+   {
+    "h": "Remove spaces",
+    "b": "Loop <code>i = 0 to raw.length - 1</code>, extract <code>raw.substring(i, 1)</code>, and append it to <code>cleaned</code> if it is not <code>\" \"</code>."
+   },
+   {
+    "h": "Upper case and return",
+    "b": "Use <code>return cleaned.upper</code> and close with <code>endfunction</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Write one line of code to test <code>cleanPostcode</code> with <code>\"m1 1ae\"</code>."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-011",
+  "spec": "2.2.3",
+  "concepts": [
+   "file-handling",
+   "arrays"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "An array called <code>winners</code> holds the names of 4 raffle winners (at indices <code>0</code> to <code>3</code>).<br>Write an algorithm using OCR Exam Reference Language or a high-level programming language that opens a text file called <code>winners.txt</code> for writing, writes all 4 names from the array into the file, and closes the file.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": []
+  },
+  "ms": [
+   "Opens winners.txt for writing",
+   "Loops through indices 0 to 3 and writes each element winners[i] to the file",
+   "Closes the file after the loop"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Python open(\"winners.txt\", \"w\") with f.write(winners[i] + \"\\n\") and f.close()"
+  ],
+  "reject": [
+   "Closing the file inside the loop"
+  ],
+  "model_answer": "file = open(\"winners.txt\")\nfor i = 0 to 3\n    file.writeLine(winners[i])\nnext i\nfile.close()",
+  "guide": "In OCR Exam Reference Language, use open(), .writeLine(), and .close() outside the loop.",
+  "hint": "Open the file before the for loop, write winners[i] inside the loop, and close the file after next i.",
+  "breakdown": [
+   {
+    "h": "Open file",
+    "b": "<code>file = open(\"winners.txt\")</code> prepares the file."
+   },
+   {
+    "h": "Write all 4 elements",
+    "b": "Loop <code>i = 0 to 3</code> and call <code>file.writeLine(winners[i])</code>."
+   },
+   {
+    "h": "Close file",
+    "b": "Call <code>file.close()</code> after the loop finishes."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens to existing data in a file when it is opened in write mode?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.2.3-b2-012",
+  "spec": "2.2.3",
+  "concepts": [
+   "records",
+   "arrays"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A museum audio guide stores information about each exhibit: <code>exhibitNumber</code> (integer), <code>title</code> (string), <code>room</code> (string), and <code>durationSeconds</code> (integer).",
+  "question": "Explain why a <b>record</b> structure is more suitable than a single <b>1D array</b> for storing all the details of one exhibit.",
+  "ms": [
+   "A 1D array can only store items of the same data type...",
+   "...whereas an exhibit has mixed data types (both integers and strings)",
+   "A record can group fields of different data types together under one structure // each field can be accessed by a meaningful field name"
+  ],
+  "ms_note": "1 mark per bullet, max 3. Must apply to the exhibit data.",
+  "allow": [
+   "Naming specific fields such as exhibitNumber/durationSeconds (integers) and title/room (strings)"
+  ],
+  "reject": [
+   "Arrays cannot store more than one item (incorrect; arrays hold multiple items of the same type)"
+  ],
+  "model_answer": "A 1D array can only store values of the same data type, whereas an exhibit needs both integers (exhibitNumber and durationSeconds) and strings (title and room). A record allows fields with different data types to be stored together and accessed using clear field names.",
+  "guide": "Compare the two data structures directly on data types and link to the specific fields in the museum scenario.",
+  "hint": "Look at the data types listed in brackets for the four exhibit details. Can one 1D array hold all of them?",
+  "starter": "A record is more suitable than a 1D array because...",
+  "breakdown": [
+   {
+    "h": "Identify the constraint of arrays",
+    "b": "Standard 1D arrays store elements of a single data type."
+   },
+   {
+    "h": "Link to the exhibit fields",
+    "b": "The exhibit requires integers (<code>exhibitNumber</code>, <code>durationSeconds</code>) alongside strings (<code>title</code>, <code>room</code>)."
+   },
+   {
+    "h": "Advantage of records",
+    "b": "Records combine mixed data types into one structure with named fields."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How could the museum store 200 exhibit records together?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

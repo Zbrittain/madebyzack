@@ -1,0 +1,1771 @@
+[
+ {
+  "id": "2.3.1-b2-001",
+  "spec": "2.3.1",
+  "concepts": [
+   "anticipating-misuse"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A dental surgery is building an online booking system so patients can book check-ups.",
+  "group": "2.3-b2-g1",
+  "question": "The programmer wants to anticipate misuse on the dental surgery's booking form.<br>Which <b>two</b> actions help to anticipate misuse?<br>Tick (✓) <b>two</b> boxes.",
+  "data": {
+   "options": [
+    "Limiting each patient account to one booking per day",
+    "Adding a dark mode button to the surgery website",
+    "Stripping special SQL symbols from the patient notes text box",
+    "Displaying the surgery's logo at a higher resolution"
+   ],
+   "answers": [
+    0,
+    2
+   ]
+  },
+  "ms": [
+   "Limiting each patient account to one booking per day",
+   "Stripping special SQL symbols from the patient notes text box"
+  ],
+  "ms_note": "1 mark per correct tick, max 2. Deduct 1 mark for each extra box ticked beyond two.",
+  "allow": [
+   "Any clear mark in the two correct boxes (tick, cross, circle)"
+  ],
+  "reject": [
+   "Adding a dark mode button (appearance feature, not defensive design)",
+   "Displaying the surgery's logo at a higher resolution (does not prevent misuse)"
+  ],
+  "model_answer": "Tick: Limiting each patient account to one booking per day; Stripping special SQL symbols from the patient notes text box.",
+  "guide": "Read all four options carefully. Anticipating misuse means stopping users from abusing, flooding or attacking a program.",
+  "hint": "Think about how someone could spam or attack the booking form. Which two options stop that?",
+  "breakdown": [
+   {
+    "h": "Recall anticipating misuse",
+    "b": "Anticipating misuse means designing code to stop deliberate abuse or attacks before they happen."
+   },
+   {
+    "h": "Identify the two defensive actions",
+    "b": "Limiting bookings stops spam accounts filling every appointment slot. Stripping SQL symbols defends against SQL injection."
+   },
+   {
+    "h": "Rule out distractors",
+    "b": "Dark mode and logo resolution are visual features that do not prevent misuse."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Ticking more than two boxes or choosing a usability feature instead of a security feature."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What date check could stop a mischievous user booking an appointment in the year 1900?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-002",
+  "spec": "2.3.1",
+  "concepts": [
+   "input-validation"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A dental surgery is building an online booking system so patients can book check-ups.",
+  "group": "2.3-b2-g1",
+  "question": "Every patient has a 7-character reference that starts with <code>DN</code>, such as <code>DN50412</code>.<br>Complete the <b>three</b> gaps in this OCR Exam Reference Language code so it converts the input to upper case and repeats until a valid reference is entered.<br><pre>do\n    ref = input(\"Enter patient reference\").___\nuntil ref.___ == 7 AND ref.substring(0, ___) == \"DN\"\nprint(\"Reference accepted\")</pre>",
+  "data": {
+   "code": "do\n    ref = input(\"Enter patient reference\").___\nuntil ref.___ == 7 AND ref.substring(0, ___) == \"DN\"\nprint(\"Reference accepted\")",
+   "answers": [
+    "upper",
+    "length",
+    "2"
+   ]
+  },
+  "ms": [
+   "Gap 1: upper",
+   "Gap 2: length",
+   "Gap 3: 2"
+  ],
+  "ms_note": "1 mark per correct gap, max 3.",
+  "allow": [
+   "Gap 1: upper() (Python style brackets)",
+   "Minor capitalisation differences such as Upper or Length"
+  ],
+  "reject": [
+   "Gap 1: lower (would never match \"DN\")",
+   "Gap 2: len / size / count (ERL uses .length)",
+   "Gap 3: 1 (only takes 1 character, \"D\") or 3 (takes 3 characters)"
+  ],
+  "model_answer": "Gap 1: upper\nGap 2: length\nGap 3: 2",
+  "guide": "In OCR Exam Reference Language, substring(start, length) takes the starting index (from 0) and the number of characters to extract.",
+  "hint": "Check the ERL string methods for capitals and character count, then count how many letters are in DN.",
+  "breakdown": [
+   {
+    "h": "Gap 1",
+    "b": "<code>.upper</code> converts lowercase letters like <code>\"dn\"</code> into <code>\"DN\"</code> so the check matches reliably."
+   },
+   {
+    "h": "Gap 2",
+    "b": "<code>ref.length</code> returns the number of characters in the string, which must equal 7."
+   },
+   {
+    "h": "Gap 3",
+    "b": "<code>ref.substring(0, 2)</code> starts at index 0 and takes 2 characters to check for <code>\"DN\"</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 1 in Gap 3 thinking the second number is the ending index instead of the length."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does a <code>do ... until</code> loop always ask for the reference at least once?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-001",
+  "spec": "2.3.2",
+  "concepts": [
+   "test-plans",
+   "test-data"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A dental surgery is building an online booking system so patients can book check-ups.",
+  "group": "2.3-b2-g1",
+  "question": "A parent can book check-ups for <b>1 to 3</b> family members in one visit using this code:<br><pre>people = int(input(\"How many people?\"))\nif people >= 1 AND people <= 3 then\n    print(\"Booked\")\nelse\n    print(\"Not allowed\")\nendif</pre>Complete the <b>four</b> empty cells in the test plan.<br>For test data type, choose from: <b>Normal</b>, <b>Boundary</b>, <b>Invalid</b>, <b>Erroneous</b>.",
+  "data": {
+   "columns": [
+    "Test input",
+    "Type of test data",
+    "Expected result"
+   ],
+   "rows": [
+    [
+     "2",
+     null,
+     "Booked"
+    ],
+    [
+     "3",
+     "Boundary",
+     null
+    ],
+    [
+     "4",
+     null,
+     "Not allowed"
+    ],
+    [
+     "\"two\"",
+     null,
+     "Error / Rejected"
+    ]
+   ],
+   "answer": [
+    [
+     "2",
+     "Normal",
+     "Booked"
+    ],
+    [
+     "3",
+     "Boundary",
+     "Booked"
+    ],
+    [
+     "4",
+     "Invalid",
+     "Not allowed"
+    ],
+    [
+     "\"two\"",
+     "Erroneous",
+     "Error / Rejected"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Normal",
+   "Row 2: Booked",
+   "Row 3: Invalid",
+   "Row 4: Erroneous"
+  ],
+  "ms_note": "1 mark per correct cell, max 4.",
+  "allow": [
+   "Row 2: Accepted / Valid",
+   "Row 3: Out of range invalid (must clearly identify invalid, not erroneous)"
+  ],
+  "reject": [
+   "Swapping Invalid and Erroneous (4 is an out-of-range integer; \"two\" is the wrong data type)",
+   "Row 2: Not allowed (people <= 3 accepts 3)"
+  ],
+  "model_answer": "Row 1: Normal. Row 2: Booked. Row 3: Invalid. Row 4: Erroneous.",
+  "guide": "Invalid data is the right data type but outside the allowed range. Erroneous data is the wrong data type completely.",
+  "hint": "Check if each input is inside 1 to 3, right on the edge, outside the range, or text instead of a number.",
+  "breakdown": [
+   {
+    "h": "Row 1 (2)",
+    "b": "2 is a typical integer inside 1 to 3, so it is Normal test data."
+   },
+   {
+    "h": "Row 2 (3)",
+    "b": "The condition uses <code>&lt;= 3</code>, so 3 is accepted and prints <code>\"Booked\"</code>."
+   },
+   {
+    "h": "Row 3 (4)",
+    "b": "4 is an integer (correct type) but above the limit of 3, so it is Invalid test data."
+   },
+   {
+    "h": "Row 4 (\"two\")",
+    "b": "<code>\"two\"</code> is a string when an integer is expected, so it is Erroneous test data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing Invalid and Erroneous test data."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What is the lowest valid boundary value for this dental booking code?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-003",
+  "spec": "2.3.1",
+  "concepts": [
+   "authentication"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "A theme park gives visitors cashless wristbands linked to an app so they can pay for food and souvenirs.",
+  "group": "2.3-b2-g2",
+  "question": "Which action in the theme park app is an example of <b>authentication</b>?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Checking that a visitor's passcode matches before opening their wristband wallet",
+    "Checking that a top-up amount is between £5 and £100",
+    "Adding comments to explain how the payment code works",
+    "Testing the wristband app with boundary values"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Checking that a visitor's passcode matches before opening their wristband wallet"
+  ],
+  "ms_note": "1 mark for the correct box.",
+  "allow": [
+   "Any clear indication of the first option"
+  ],
+  "reject": [
+   "Checking a top-up amount is between £5 and £100 (input validation, not authentication)",
+   "Adding comments (maintainability)",
+   "Testing with boundary values (testing)"
+  ],
+  "model_answer": "Checking that a visitor's passcode matches before opening their wristband wallet",
+  "guide": "Authentication always checks who a user is before granting access, using things like passwords, PINs or biometrics.",
+  "hint": "Which option checks a user's identity before letting them access their account?",
+  "breakdown": [
+   {
+    "h": "Define authentication",
+    "b": "Authentication confirms a user is who they claim to be before granting access."
+   },
+   {
+    "h": "Match the options",
+    "b": "Checking a passcode verifies identity; the other options describe validation, maintainability and testing."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing input validation with authentication."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one biometric method the theme park app could use instead of a passcode."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-004",
+  "spec": "2.3.1",
+  "concepts": [
+   "authentication",
+   "anticipating-misuse"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A theme park gives visitors cashless wristbands linked to an app so they can pay for food and souvenirs.",
+  "group": "2.3-b2-g2",
+  "question": "If the wrong 4-digit PIN is entered <b>three</b> times at a park food stall, the wristband is locked for 15 minutes.<br>Explain <b>one</b> reason why this helps protect visitors' money.",
+  "ms": [
+   "Stops someone who finds / steals a lost wristband from repeatedly guessing PINs // slows down a brute-force attack...",
+   "...so they cannot spend the visitor's credit (and gives the visitor time to report the wristband lost)"
+  ],
+  "ms_note": "The second mark depends on the first. Must relate to the theme park wristband scenario.",
+  "allow": [
+   "Prevents trial-and-error guessing of the 4-digit PIN at a stall",
+   "Protects the balance stored on the wristband"
+  ],
+  "reject": [
+   "\"It makes it more secure\" with no explanation (not enough)",
+   "\"It stops hackers\" without linking to guessing PINs or spending wristband money"
+  ],
+  "model_answer": "Locking the wristband after three wrong tries stops someone who finds a lost wristband from repeatedly guessing the PIN, so they cannot spend the visitor's money at food stalls.",
+  "guide": "Make one clear point about what the lockout stops, then explain the impact on the visitor's wristband credit.",
+  "hint": "Imagine another person picks up a visitor's dropped wristband. How does the 3-try lock stop them?",
+  "breakdown": [
+   {
+    "h": "Identify the threat",
+    "b": "Someone who finds a lost wristband might try guessing the 4-digit PIN over and over."
+   },
+   {
+    "h": "Link to the consequence",
+    "b": "Locking the wristband for 15 minutes after 3 wrong tries stops them spending the visitor's balance."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing only \"it stops thieves\" without explaining how limiting attempts prevents PIN guessing."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why lock the wristband for 15 minutes instead of deleting the visitor's account?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-002",
+  "spec": "2.3.2",
+  "concepts": [
+   "refining-algorithms"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "refine",
+  "marks": 5,
+  "difficulty": 3,
+  "context": "A theme park gives visitors cashless wristbands linked to an app so they can pay for food and souvenirs.",
+  "group": "2.3-b2-g2",
+  "question": "This algorithm takes a payment from a visitor's wristband:<br><pre>balance = float(input(\"Current balance\"))\ncost = float(input(\"Item cost\"))\nbalance = balance - cost\nprint(balance)</pre>During testing, a negative cost increased the balance, and a cost higher than <code>balance</code> gave a negative balance.<br>Refine the algorithm so that it:<br>• keeps asking for <code>cost</code> until it is greater than <code>0</code><br>• checks if <code>cost</code> is less than or equal to <code>balance</code><br>• if there is enough money, subtracts <code>cost</code> from <code>balance</code> and outputs the new balance<br>• otherwise outputs <code>\"Insufficient funds\"</code> without changing <code>balance</code>.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": [
+    {
+     "input": [
+      "20",
+      "-5",
+      "0",
+      "8.5"
+     ],
+     "output": [
+      "11.5"
+     ]
+    },
+    {
+     "input": [
+      "10",
+      "15"
+     ],
+     "output": [
+      "Insufficient funds"
+     ]
+    }
+   ]
+  },
+  "ms": [
+   "Inputs balance and cost (cast to float/real)",
+   "Uses a condition-controlled loop (while cost <= 0 or do ... until cost > 0) to keep asking for cost until cost > 0",
+   "Uses selection to check whether cost <= balance (or balance >= cost)",
+   "When true, calculates balance = balance - cost and outputs the new balance",
+   "When false, outputs \"Insufficient funds\" without changing balance"
+  ],
+  "ms_note": "1 mark per bullet, max 5. Accept any logically equivalent answer in ERL, Python or clear pseudocode. Ignore minor syntax errors.",
+  "allow": [
+   "Using do ... until cost > 0",
+   "Checking if cost > balance then print(\"Insufficient funds\") else ..."
+  ],
+  "reject": [
+   "Using while cost < 0 (wrongly accepts a cost of 0)",
+   "Using if instead of a loop to validate cost (does not keep asking)",
+   "Using cost < balance instead of cost <= balance (wrongly rejects spending the exact remaining balance)"
+  ],
+  "model_answer": "balance = float(input(\"Current balance\"))\ncost = float(input(\"Item cost\"))\nwhile cost <= 0\n    print(\"Cost must be more than 0\")\n    cost = float(input(\"Item cost\"))\nendwhile\nif cost <= balance then\n    balance = balance - cost\n    print(balance)\nelse\n    print(\"Insufficient funds\")\nendif",
+  "guide": "Check every boundary operator: \"greater than 0\" means loop while cost <= 0, and \"enough money\" means cost <= balance.",
+  "hint": "First use a loop to stop 0 or negative costs. Then use an if-else to check whether the wristband has enough balance.",
+  "breakdown": [
+   {
+    "h": "Validate cost with a loop",
+    "b": "Loop <code>while cost &lt;= 0</code> so both 0 and negative values are rejected and asked for again."
+   },
+   {
+    "h": "Check available funds",
+    "b": "After the loop, check <code>if cost &lt;= balance then</code> so a visitor can spend their exact remaining balance."
+   },
+   {
+    "h": "Handle both outcomes",
+    "b": "Subtract and print <code>balance</code> in the <code>if</code> branch, or print <code>\"Insufficient funds\"</code> in the <code>else</code> branch."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Using <code>cost &lt; 0</code> (which lets 0 slip through) or forgetting to ask for <code>cost</code> again inside the loop."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What boundary test case checks that a visitor can spend every last penny on their wristband?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-003",
+  "spec": "2.3.2",
+  "concepts": [
+   "why-test"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A skateboard shop uses custom till software to scan items and apply weekend sale discounts.",
+  "group": "2.3.2-b2-g1",
+  "question": "The developer updates the till software for a weekend sale but skips testing before the shop opens on Saturday.<br>Explain <b>one</b> problem this could cause for the skateboard shop.",
+  "ms": [
+   "A hidden syntax or logic error could cause the till to crash / freeze...",
+   "...so staff cannot take payments / long queues form / the shop loses sales",
+   "OR: A logic error in the discount calculation could charge customers the wrong price...",
+   "...causing the shop to lose money (if undercharging) / upsetting customers and harming the shop's reputation (if overcharging)"
+  ],
+  "ms_note": "1 mark for a clear software fault, 1 mark for the consequence to the skateboard shop, max 2. Second mark depends on the first.",
+  "allow": [
+   "Any realistic till error linked to a concrete business consequence for the shop"
+  ],
+  "reject": [
+   "\"It might have bugs\" with no explanation of the effect on the shop (not enough)",
+   "\"Customers might be unhappy\" without saying what went wrong in the software"
+  ],
+  "model_answer": "An untested logic error in the weekend sale code could charge customers the wrong price, causing the skateboard shop to lose money or upset its customers.",
+  "guide": "Say what could go wrong in the till software first, then explain how that affects the skateboard shop or its customers.",
+  "hint": "Think of one bug that could happen at a shop till during a sale, and what that would do to the business.",
+  "breakdown": [
+   {
+    "h": "State a software fault",
+    "b": "Without testing, a bug could crash the till or miscalculate sale discounts."
+   },
+   {
+    "h": "Give the real-world impact",
+    "b": "Explain how that hurts the skateboard shop, such as losing money, causing queues or upsetting customers."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Giving a generic answer like \"it won't work properly\" without mentioning the shop."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is it especially risky to skip testing right before a busy Saturday sale?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-004",
+  "spec": "2.3.2",
+  "concepts": [
+   "syntax-and-logic-errors"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "trace_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A skateboard shop uses custom till software to scan items and apply weekend sale discounts.",
+  "group": "2.3.2-b2-g1",
+  "question": "Customers should earn 1 free sticker pack for each item costing £30 or more.<br>Complete the trace table for this algorithm to see what it actually outputs.<br><pre>prices = [18, 30, 55, 25]\npacks = 0\nfor i = 0 to 3\n    if prices[i] > 30 then\n        packs = packs + 1\n    endif\nnext i\nprint(packs)</pre>",
+  "data": {
+   "code": "prices = [18, 30, 55, 25]\npacks = 0\nfor i = 0 to 3\n    if prices[i] > 30 then\n        packs = packs + 1\n    endif\nnext i\nprint(packs)",
+   "columns": [
+    "i",
+    "prices[i]",
+    "packs",
+    "output"
+   ],
+   "rows": [
+    [
+     0,
+     18,
+     0,
+     ""
+    ],
+    [
+     1,
+     null,
+     null,
+     ""
+    ],
+    [
+     2,
+     null,
+     null,
+     ""
+    ],
+    [
+     3,
+     null,
+     null,
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     0,
+     18,
+     0,
+     ""
+    ],
+    [
+     1,
+     30,
+     0,
+     ""
+    ],
+    [
+     2,
+     55,
+     1,
+     ""
+    ],
+    [
+     3,
+     25,
+     1,
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     1
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2 (i = 1): prices[i] = 30, packs = 0",
+   "Row 3 (i = 2): prices[i] = 55, packs = 1",
+   "Row 4 (i = 3): prices[i] = 25, packs = 1",
+   "Row 5: output = 1"
+  ],
+  "ms_note": "1 mark per correct row, max 4. Follow through allowed on output if packs was miscalculated earlier.",
+  "allow": [
+   "Leaving packs blank on rows where it does not change",
+   "Repeating packs = 1 in Row 5 alongside output 1"
+  ],
+  "reject": [
+   "Increasing packs to 1 when i = 1 (the written code checks > 30, not >= 30)",
+   "Starting array indexing at 1 instead of 0"
+  ],
+  "model_answer": "i=0: 18, 0. i=1: 30, 0. i=2: 55, 1. i=3: 25, 1. Output: 1.",
+  "guide": "Always trace the exact code in front of you, not what the shop wants it to do. Check > versus >= carefully.",
+  "hint": "Follow the exact condition prices[i] > 30 for every index from 0 to 3. Is 30 greater than 30?",
+  "breakdown": [
+   {
+    "h": "Trace i = 0 and i = 1",
+    "b": "<code>prices[0]</code> is 18 (false, packs stays 0). <code>prices[1]</code> is 30; <code>30 &gt; 30</code> is false, so packs stays 0!"
+   },
+   {
+    "h": "Trace i = 2 and i = 3",
+    "b": "<code>prices[2]</code> is 55 (true, packs becomes 1). <code>prices[3]</code> is 25 (false, packs stays 1)."
+   },
+   {
+    "h": "Final output",
+    "b": "After the loop finishes, <code>print(packs)</code> outputs 1 (revealing a logic error because 30 should have counted)."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Counting 30 because the question text says \"£30 or more\", instead of tracing the buggy code's <code>&gt; 30</code>."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which single character needs adding to fix this logic error?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-005",
+  "spec": "2.3.2",
+  "concepts": [
+   "syntax-and-logic-errors",
+   "refining-algorithms"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "identify",
+  "marks": 4,
+  "difficulty": 3,
+  "context": "A skateboard shop uses custom till software to scan items and apply weekend sale discounts.",
+  "group": "2.3.2-b2-g1",
+  "question": "This till code should take <b>10% off</b> the price when a customer spends £50 or more. It contains <b>one</b> logic error and <b>one</b> syntax error.<br><pre>01 spend = float(input(\"Enter spend\"))\n02 if spend >= 50 then\n03     final = spend * 0.10\n04 else\n05     final = spend\n06 end\n07 print(final)</pre>Identify the line number of each error and write the corrected line of code.",
+  "data": {
+   "code": "01 spend = float(input(\"Enter spend\"))\n02 if spend >= 50 then\n03     final = spend * 0.10\n04 else\n05     final = spend\n06 end\n07 print(final)",
+   "answers": [
+    "final = spend * 0.9",
+    "endif"
+   ]
+  },
+  "ms": [
+   "Line 03 (logic error)",
+   "Corrected line 03: final = spend * 0.9 // final = spend - (spend * 0.10)",
+   "Line 06 (syntax error)",
+   "Corrected line 06: endif"
+  ],
+  "ms_note": "1 mark for each correct line number, 1 mark for each correct fix, max 4.",
+  "allow": [
+   "Line 3 / Line 6 without leading zeros",
+   "final = spend * 0.90 or final = spend * 90 / 100 for line 03"
+  ],
+  "reject": [
+   "Line 03: final = spend - 10 (subtracts £10 instead of 10%)",
+   "Line 06: end if without checking whether it is clear (accept end if, reject endwhile / next)"
+  ],
+  "model_answer": "Line 03 (logic error): final = spend * 0.9\nLine 06 (syntax error): endif",
+  "guide": "Test arithmetic with a simple number like £100: 100 * 0.10 gives £10 (the discount), not £90 (the final price).",
+  "hint": "Test line 03 with £100 to spot the maths mistake, and check how an if block must end in ERL.",
+  "breakdown": [
+   {
+    "h": "Find the logic error",
+    "b": "Line 03 multiplies by 0.10, which finds 10% instead of taking 10% off. Multiply by 0.9 or subtract <code>spend * 0.10</code>."
+   },
+   {
+    "h": "Find the syntax error",
+    "b": "Line 06 uses <code>end</code> instead of the ERL keyword <code>endif</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Subtracting 10 instead of 10%, or missing that <code>end</code> is not valid ERL for closing an <code>if</code> block."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which of these two errors stops the program from running at all?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-005",
+  "spec": "2.3.1",
+  "concepts": [
+   "maintainable-code"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A local council runs a program to manage rent for community garden allotment plots.",
+  "group": "2.3.1-b2-g1",
+  "question": "Complete the table by writing the correct maintainability feature next to each benefit in the allotment program.<br>Choose from: <b>Comments</b>, <b>Indentation</b>, <b>Sub-programs</b>.",
+  "data": {
+   "columns": [
+    "Benefit in the allotment program",
+    "Maintainability feature"
+   ],
+   "rows": [
+    [
+     "Allows the rent calculation to be reused in both the booking screen and the invoice screen",
+     null
+    ],
+    [
+     "Makes it clear which lines belong inside a validation loop",
+     null
+    ],
+    [
+     "Explains to another programmer why shed hire includes a £12 water charge",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Allows the rent calculation to be reused in both the booking screen and the invoice screen",
+     "Sub-programs"
+    ],
+    [
+     "Makes it clear which lines belong inside a validation loop",
+     "Indentation"
+    ],
+    [
+     "Explains to another programmer why shed hire includes a £12 water charge",
+     "Comments"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Sub-programs",
+   "Row 2: Indentation",
+   "Row 3: Comments"
+  ],
+  "ms_note": "1 mark per correct row, max 3.",
+  "allow": [
+   "Row 1: Functions / Procedures / Subroutines / Modularity",
+   "Row 2: Indenting",
+   "Row 3: Commenting / Annotations"
+  ],
+  "reject": [
+   "Using the same feature more than once",
+   "Naming a variable feature when the prompt specifies choosing from Comments, Indentation, Sub-programs"
+  ],
+  "model_answer": "Row 1: Sub-programs. Row 2: Indentation. Row 3: Comments.",
+  "guide": "Look for key clues: \"reused\" points to sub-programs, \"inside a loop\" points to indentation, and \"explains why\" points to comments.",
+  "hint": "Match reuse, showing loop structure, and human notes to the three features listed.",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "Sub-programs (functions and procedures) let the same rent calculation be called in multiple places without duplicating code."
+   },
+   {
+    "h": "Row 2",
+    "b": "Indentation visually shows which lines sit inside loops and selection blocks."
+   },
+   {
+    "h": "Row 3",
+    "b": "Comments explain the reason behind business rules, such as the £12 water charge."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Swapping indentation and sub-programs."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What fourth maintainability technique helps programmers know what a variable stores?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-006",
+  "spec": "2.3.1",
+  "concepts": [
+   "maintainable-code"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A local council runs a program to manage rent for community garden allotment plots.",
+  "group": "2.3.1-b2-g1",
+  "question": "The rent rate of £2.50 per square metre is used in four different procedures in the allotment program. The programmer stores <code>2.50</code> as a constant called <code>RATE_PER_SQM</code>.<br>Explain <b>one</b> way this makes the allotment program easier to maintain.",
+  "ms": [
+   "If the council changes the rent per square metre next year, the programmer only has to update the value in one place...",
+   "...which saves time / reduces the chance of missing one of the four procedures and causing inconsistent prices"
+  ],
+  "ms_note": "The second mark depends on the first. Must relate to the allotment rent scenario.",
+  "allow": [
+   "The constant name RATE_PER_SQM makes the code easier to read so another programmer immediately knows what 2.50 means..."
+  ],
+  "reject": [
+   "\"Constants cannot be changed while the program runs\" on its own without linking to maintainability (not enough)",
+   "\"It is easier to edit\" without saying why (not enough)"
+  ],
+  "model_answer": "If the council increases the allotment rent rate next year, the programmer only needs to change RATE_PER_SQM in one place instead of hunting through all four procedures, which prevents mistakes.",
+  "guide": "Connect the technical feature (one constant definition) to a real maintenance task (updating the rent across four procedures).",
+  "hint": "Think about what happens next year if the council puts the rent up from £2.50 to £3.00.",
+  "breakdown": [
+   {
+    "h": "Spot the benefit",
+    "b": "Storing <code>2.50</code> in one constant avoids repeating the literal number across four procedures."
+   },
+   {
+    "h": "Explain the maintenance gain",
+    "b": "When the council updates the rate, changing one line updates every procedure and stops bugs from missed edits."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Defining what a constant is without explaining how it helps maintainability."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why would a programmer also avoid naming this constant <code>R</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-007",
+  "spec": "2.3.1",
+  "concepts": [
+   "input-validation",
+   "maintainable-code"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 6,
+  "difficulty": 3,
+  "context": "A local council runs a program to manage rent for community garden allotment plots.",
+  "group": "2.3.1-b2-g1",
+  "question": "Allotment plots have whole-number areas from <b>10 to 120</b> square metres (inclusive) and cost <b>£2.50</b> per square metre per year. Local residents receive a <b>20% discount</b>.<br>Write a maintainable algorithm that:<br>• declares <code>2.50</code> as a constant<br>• asks for the plot area and keeps asking until a whole number from 10 to 120 is entered<br>• asks if the renter is a local resident (<code>\"Y\"</code> or <code>\"N\"</code>, accepting upper or lower case) and keeps asking until valid<br>• calculates and outputs the final annual rent<br>• uses meaningful identifiers, indentation and at least one comment.",
+  "data": {
+   "language": "any",
+   "starter": "",
+   "tests": [
+    {
+     "input": [
+      "5",
+      "100",
+      "x",
+      "y"
+     ],
+     "output": [
+      "200.0"
+     ]
+    },
+    {
+     "input": [
+      "20",
+      "N"
+     ],
+     "output": [
+      "50.0"
+     ]
+    }
+   ]
+  },
+  "ms": [
+   "Declares a constant for 2.50 with a meaningful name (e.g. const RATE_PER_SQM = 2.50)",
+   "Inputs plot area as an integer and uses a loop to validate it is from 10 to 120 inclusive (while area < 10 OR area > 120)",
+   "Inputs resident status, handles upper/lower case (e.g. .upper) and uses a loop to keep asking until it is \"Y\" or \"N\"",
+   "Calculates base rent = area * RATE_PER_SQM and applies 20% discount (e.g. * 0.8) only when resident is \"Y\"",
+   "Outputs the final annual rent",
+   "Uses meaningful identifiers, consistent indentation AND at least one helpful comment"
+  ],
+  "ms_note": "1 mark per bullet, max 6. Accept any logically equivalent answer in ERL, Python or clear pseudocode. Ignore minor syntax errors.",
+  "allow": [
+   "Using do ... until loops instead of while loops",
+   "Checking resident != \"Y\" AND resident != \"y\" AND resident != \"N\" AND resident != \"n\" instead of .upper",
+   "Outputting 200 or £200.00"
+  ],
+  "reject": [
+   "Using if instead of a loop for either validation check (loses that bullet mark)",
+   "Using resident != \"Y\" OR resident != \"N\" (infinite loop)",
+   "Multiplying by 0.2 instead of 0.8 (calculates the discount rather than final rent)"
+  ],
+  "model_answer": "// Calculates annual allotment rent with validation\nconst RATE_PER_SQM = 2.50\narea = int(input(\"Enter plot area in square metres (10 to 120)\"))\nwhile area < 10 OR area > 120\n    print(\"Area must be from 10 to 120\")\n    area = int(input(\"Enter plot area in square metres (10 to 120)\"))\nendwhile\nresident = input(\"Local resident? (Y/N)\").upper\nwhile resident != \"Y\" AND resident != \"N\"\n    print(\"Please enter Y or N\")\n    resident = input(\"Local resident? (Y/N)\").upper\nendwhile\nrent = area * RATE_PER_SQM\nif resident == \"Y\" then\n    rent = rent * 0.8\nendif\nprint(rent)",
+  "guide": "Use OR for an out-of-range check (area < 10 OR area > 120), but use AND when rejecting anything other than two valid letters (resident != \"Y\" AND resident != \"N\").",
+  "hint": "Plan four steps: constant, loop to check area, loop to check Y/N in upper case, then calculate rent with discount.",
+  "breakdown": [
+   {
+    "h": "Constant and area loop",
+    "b": "Declare <code>const RATE_PER_SQM = 2.50</code> and loop while <code>area &lt; 10 OR area &gt; 120</code>."
+   },
+   {
+    "h": "Resident loop",
+    "b": "Convert input with <code>.upper</code> and loop while <code>resident != \"Y\" AND resident != \"N\"</code>."
+   },
+   {
+    "h": "Discount and output",
+    "b": "Multiply <code>area * RATE_PER_SQM</code>, multiply by <code>0.8</code> if <code>resident == \"Y\"</code>, then print <code>rent</code>."
+   },
+   {
+    "h": "Maintainability",
+    "b": "Add a clear comment, indent inside every loop and <code>if</code>, and use descriptive variable names."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing <code>OR</code> in the Y/N loop, which creates an infinite loop because a letter cannot be both Y and N."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does <code>rent * 0.8</code> give a 20% discount?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-006",
+  "spec": "2.3.2",
+  "concepts": [
+   "test-data"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "table",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 1,
+  "context": "A youth football league is building an app for coaches to submit match scores and update the league table.",
+  "group": "2.3.2-b2-g2",
+  "question": "The app uses this code to check the number of goals entered for a team (valid range <b>0 to 20</b> inclusive):<br><pre>goals = int(input(\"Goals scored\"))\nif goals >= 0 AND goals <= 20 then\n    print(\"Saved\")\nelse\n    print(\"Invalid\")\nendif</pre>Complete the table by writing the type of test data for each input.<br>Choose from: <b>Normal</b>, <b>Boundary</b>, <b>Invalid</b>, <b>Erroneous</b>.",
+  "data": {
+   "columns": [
+    "Test input",
+    "Type of test data"
+   ],
+   "rows": [
+    [
+     "0",
+     null
+    ],
+    [
+     "-2",
+     null
+    ],
+    [
+     "\"nil\"",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "0",
+     "Boundary"
+    ],
+    [
+     "-2",
+     "Invalid"
+    ],
+    [
+     "\"nil\"",
+     "Erroneous"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Boundary",
+   "Row 2: Invalid",
+   "Row 3: Erroneous"
+  ],
+  "ms_note": "1 mark per correct row, max 3.",
+  "allow": [
+   "Row 1: Valid boundary / Extreme"
+  ],
+  "reject": [
+   "Row 1: Normal (0 is right on the lower limit of the range 0 to 20)",
+   "Swapping Invalid and Erroneous"
+  ],
+  "model_answer": "Row 1: Boundary. Row 2: Invalid. Row 3: Erroneous.",
+  "guide": "Zero is often the lower boundary when counting items like goals. Check the exact >= and <= numbers in the code.",
+  "hint": "Is 0 on the edge of 0 to 20? Is -2 the right type or wrong type? What about the word \"nil\"?",
+  "breakdown": [
+   {
+    "h": "Row 1 (0)",
+    "b": "0 is the exact lowest valid value in 0 to 20, so it is Boundary data."
+   },
+   {
+    "h": "Row 2 (-2)",
+    "b": "-2 is a whole number (right type) but below 0, so it is Invalid data."
+   },
+   {
+    "h": "Row 3 (\"nil\")",
+    "b": "<code>\"nil\"</code> is text instead of an integer, so it is Erroneous data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Calling 0 Normal data, or calling -2 Erroneous."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one example of Normal test data for this goals input."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-007",
+  "spec": "2.3.2",
+  "concepts": [
+   "iterative-and-final-testing"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "A youth football league is building an app for coaches to submit match scores and update the league table.",
+  "group": "2.3.2-b2-g2",
+  "question": "The developer carries out iterative testing on the score-entry module before starting work on the league-table module.<br>Explain <b>one</b> benefit of using iterative testing on this football league app.",
+  "ms": [
+   "Bugs in the score-entry module are found and fixed early...",
+   "...before the league-table module is built on top of faulty code // making errors much easier to pinpoint than in the finished app"
+  ],
+  "ms_note": "The second mark depends on the first. Must relate to the football league app or its modules.",
+  "allow": [
+   "Saves time later because a small score-entry error does not spread into the league table calculations"
+  ],
+  "reject": [
+   "\"It makes the app better\" (not enough)",
+   "\"It finds errors\" with no explanation of why finding them during development helps"
+  ],
+  "model_answer": "Errors in the score-entry module are spotted and fixed early, before the league-table module is built on top of broken code, which makes bugs easier to trace.",
+  "guide": "For iterative testing, focus on the advantage of catching bugs early while modules are still small.",
+  "hint": "Why is it easier to fix a bug in score-entry now rather than after the whole league app is finished?",
+  "breakdown": [
+   {
+    "h": "Recall iterative testing",
+    "b": "Iterative testing checks each module repeatedly as it is written."
+   },
+   {
+    "h": "Apply to the scenario",
+    "b": "Fixing score-entry bugs immediately stops them causing confusing errors inside the league-table module later."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Just stating that iterative testing \"finds errors\" without explaining the benefit of doing it early."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What stage of testing is still needed once both modules are joined together?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-008",
+  "spec": "2.3.2",
+  "concepts": [
+   "iterative-and-final-testing",
+   "test-plans"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "A youth football league is building an app for coaches to submit match scores and update the league table.",
+  "group": "2.3.2-b2-g2",
+  "question": "During final testing of the completed app, a test fails because a <code>0-0</code> draw awards 0 points instead of 1 point to each team.<br>Describe <b>two</b> steps the developer should take after recording this failed test in the test plan.",
+  "ms": [
+   "Investigate / locate and fix the logic error in the points calculation code (so a draw awards 1 point each)",
+   "Re-run the failed 0-0 draw test (and re-test win/loss cases) to verify the fix works and has not broken other results",
+   "Update the test plan with the new actual result / evidence that the test now passes"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only credit the first two steps given.",
+  "allow": [
+   "Use a trace table or debugger to find why the draw gave 0 points"
+  ],
+  "reject": [
+   "\"Release the app anyway\" (incorrect)",
+   "\"Delete the failed test from the test plan\" (incorrect)"
+  ],
+  "model_answer": "First, find and fix the logic error in the points calculation code so a draw awards 1 point to each team. Second, re-run the test (and other match-result tests) to check the fix works without breaking anything else.",
+  "guide": "Finding and fixing the bug is only half the story: in software testing, you must always re-test after making a change.",
+  "hint": "Once a test fails, you need to fix the code first. What must you do straight after fixing it?",
+  "breakdown": [
+   {
+    "h": "Step 1: Fix the code",
+    "b": "Find the logic error in the points calculation and refine it so draws give 1 point."
+   },
+   {
+    "h": "Step 2: Re-test",
+    "b": "Run the 0-0 draw test and other match tests again to confirm the fix works and did not break wins or losses."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Stopping after saying \"fix the error\" and forgetting to re-test."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why should the developer also re-test a 2-1 win after fixing the 0-0 draw bug?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-008",
+  "spec": "2.3.1",
+  "concepts": [
+   "input-validation"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "A city bicycle hire dock has 12 bays numbered 1 to 12. The array status (indices 0 to 11) holds \"bike\" or \"empty\" for each bay.",
+  "group": "2.3-b2-g3",
+  "question": "Complete the <b>three</b> gaps in this function so it returns <code>true</code> only when <code>bay</code> is from <b>1 to 12</b> and that bay currently holds a bike.<br><pre>function canHire(bay)\n    if bay < 1 ___ bay > 12 then\n        return false\n    endif\n    if status[bay - ___] == \"bike\" then\n        return ___\n    else\n        return false\n    endif\nendfunction</pre>",
+  "data": {
+   "code": "function canHire(bay)\n    if bay < 1 ___ bay > 12 then\n        return false\n    endif\n    if status[bay - ___] == \"bike\" then\n        return ___\n    else\n        return false\n    endif\nendfunction",
+   "answers": [
+    "OR",
+    "1",
+    "true"
+   ]
+  },
+  "ms": [
+   "Gap 1: OR",
+   "Gap 2: 1",
+   "Gap 3: true"
+  ],
+  "ms_note": "1 mark per correct gap, max 3.",
+  "allow": [
+   "Lowercase or / True"
+  ],
+  "reject": [
+   "Gap 1: AND (a number cannot be both below 1 and above 12)",
+   "Gap 2: 0 (would cause an out-of-bounds error when bay is 12)",
+   "Gap 3: false / \"bike\" (function must return a Boolean true)"
+  ],
+  "model_answer": "Gap 1: OR\nGap 2: 1\nGap 3: true",
+  "guide": "When users number items from 1 to 12 but arrays start at index 0, subtract 1 to convert the user's number into the array index.",
+  "hint": "Check what makes a bay out of range, how bay 1 maps to index 0, and what to return when a bike is there.",
+  "breakdown": [
+   {
+    "h": "Gap 1",
+    "b": "If <code>bay &lt; 1 OR bay &gt; 12</code>, the bay does not exist so the function returns <code>false</code>."
+   },
+   {
+    "h": "Gap 2",
+    "b": "Bay 1 is stored at <code>status[0]</code> and bay 12 at <code>status[11]</code>, so subtract <code>1</code>."
+   },
+   {
+    "h": "Gap 3",
+    "b": "If that bay equals <code>\"bike\"</code>, the bike is ready to hire so return <code>true</code>."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Using <code>AND</code> in Gap 1, or forgetting zero-based array indexing in Gap 2."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What error would happen if the function checked <code>status[bay - 1]</code> before validating <code>bay</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-009",
+  "spec": "2.3.2",
+  "concepts": [
+   "syntax-and-logic-errors"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "trace_table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 2,
+  "context": "A city bicycle hire dock has 12 bays numbered 1 to 12. The array status (indices 0 to 11) holds \"bike\" or \"empty\" for each bay.",
+  "group": "2.3-b2-g3",
+  "question": "Riders pay £1 for every full 15 minutes of overtime. A tester runs this algorithm with <code>extra = 50</code>.<br>Complete the trace table.<br><pre>extra = 50\nfee = 0\nwhile extra >= 15\n    fee = fee + 1\n    extra = extra - 15\nendwhile\nprint(fee)</pre>",
+  "data": {
+   "code": "extra = 50\nfee = 0\nwhile extra >= 15\n    fee = fee + 1\n    extra = extra - 15\nendwhile\nprint(fee)",
+   "columns": [
+    "extra",
+    "fee",
+    "output"
+   ],
+   "rows": [
+    [
+     50,
+     0,
+     ""
+    ],
+    [
+     null,
+     null,
+     ""
+    ],
+    [
+     null,
+     null,
+     ""
+    ],
+    [
+     null,
+     null,
+     ""
+    ],
+    [
+     "",
+     "",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     50,
+     0,
+     ""
+    ],
+    [
+     35,
+     1,
+     ""
+    ],
+    [
+     20,
+     2,
+     ""
+    ],
+    [
+     5,
+     3,
+     ""
+    ],
+    [
+     "",
+     "",
+     3
+    ]
+   ]
+  },
+  "ms": [
+   "Row 2: extra = 35, fee = 1",
+   "Row 3: extra = 20, fee = 2",
+   "Row 4: extra = 5, fee = 3",
+   "Row 5: output = 3"
+  ],
+  "ms_note": "1 mark per correct row, max 4. Ignore repeated values in cells that do not change.",
+  "allow": [
+   "Repeating 5 and 3 in Row 5 alongside output 3",
+   "Writing \"3\" in output"
+  ],
+  "reject": [
+   "Continuing past extra = 5 to -10 (5 >= 15 is false)",
+   "Writing output on every iteration inside the loop"
+  ],
+  "model_answer": "Row 1: 50, 0. Row 2: 35, 1. Row 3: 20, 2. Row 4: 5, 3. Row 5: output 3.",
+  "guide": "Re-check the while condition after every pass. Stop looping as soon as extra drops below 15.",
+  "hint": "Subtract 15 from extra and add 1 to fee each time extra is at least 15. Print fee only at the end.",
+  "breakdown": [
+   {
+    "h": "Pass 1 and Pass 2",
+    "b": "50 >= 15 gives fee = 1, extra = 35. Then 35 >= 15 gives fee = 2, extra = 20."
+   },
+   {
+    "h": "Pass 3 and exit",
+    "b": "20 >= 15 gives fee = 3, extra = 5. Now 5 >= 15 is false, so the loop stops and prints 3."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Doing one extra subtraction to get -10, or outputting fee on every row."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which single ERL operator could calculate <code>50 DIV 15</code> without a loop?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-009",
+  "spec": "2.3.1",
+  "concepts": [
+   "input-validation"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A post office parcel counter program checks that a postcode follows a set pattern of letters and digits, such as <code>L1 8JQ</code>.<br>State the name of this validation check.",
+  "data": {
+   "accept": [
+    "format check",
+    "format"
+   ]
+  },
+  "ms": [
+   "Format (check)"
+  ],
+  "ms_note": "1 mark for the correct answer.",
+  "allow": [
+   "Format",
+   "Format check"
+  ],
+  "reject": [
+   "Length check (postcodes vary in length; checking the pattern of letters and digits is a format check)",
+   "Type check (checks whole data type, not a specific pattern)"
+  ],
+  "model_answer": "Format check",
+  "guide": "Whenever a program checks that text follows a set pattern of letters, digits or symbols (like a postcode or date), it is a format check.",
+  "hint": "What validation check tests whether an input follows a set pattern?",
+  "breakdown": [
+   {
+    "h": "Spot the clue",
+    "b": "The program checks a specific pattern of letters and digits."
+   },
+   {
+    "h": "Name the check",
+    "b": "Checking data against a required pattern is a format check."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing length check or type check."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Could a format check stop someone typing a fake postcode that still matches the pattern?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-010",
+  "spec": "2.3.2",
+  "concepts": [
+   "syntax-and-logic-errors"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A museum audio guide program runs without crashing, but when a visitor enters room <code>4</code> it plays the recording for room <code>5</code>.<br>State the type of error this is.",
+  "data": {
+   "accept": [
+    "logic error",
+    "logic"
+   ]
+  },
+  "ms": [
+   "Logic (error)"
+  ],
+  "ms_note": "1 mark for the correct answer.",
+  "allow": [
+   "Logic",
+   "Logic error"
+  ],
+  "reject": [
+   "Syntax error (the program ran without crashing)",
+   "Runtime error (the program did not crash while running)"
+  ],
+  "model_answer": "Logic error",
+  "guide": "If a program runs to completion without crashing yet produces the wrong result, it is always a logic error.",
+  "hint": "The program ran fine, just gave the wrong room. Which error type does not stop a program running?",
+  "breakdown": [
+   {
+    "h": "Analyse the symptom",
+    "b": "The audio guide runs without crashing, so its grammar is valid."
+   },
+   {
+    "h": "Classify the error",
+    "b": "Producing the wrong output (room 5 instead of room 4) is a logic error."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing syntax error."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What common mistake with array indices might cause room 4 to play room 5?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-011",
+  "spec": "2.3.2",
+  "concepts": [
+   "test-data"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "A bowling alley booking system accepts whole numbers from <b>1 to 6</b> for the number of players on a lane.<br>Which input is an example of <b>erroneous</b> test data?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "0",
+    "6",
+    "3",
+    "\"four\""
+   ],
+   "answer": 3
+  },
+  "ms": [
+   "\"four\""
+  ],
+  "ms_note": "1 mark for the correct box.",
+  "allow": [
+   "Any clear indication of the fourth option (\"four\")"
+  ],
+  "reject": [
+   "0 (invalid data: right type, out of range)",
+   "6 (valid boundary data)",
+   "3 (normal data)"
+  ],
+  "model_answer": "\"four\"",
+  "guide": "Look for the option that has the wrong data type altogether (text instead of an integer).",
+  "hint": "Erroneous data is the wrong data type for the input. Which option is not a number?",
+  "breakdown": [
+   {
+    "h": "Check each option",
+    "b": "<code>3</code> is normal, <code>6</code> is boundary, and <code>0</code> is invalid (an integer out of range)."
+   },
+   {
+    "h": "Pick erroneous",
+    "b": "<code>\"four\"</code> is a string instead of an integer, making it erroneous test data."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Picking <code>0</code> because students confuse invalid and erroneous test data."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why should the bowling alley test with both <code>0</code> and <code>\"four\"</code>?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-010",
+  "spec": "2.3.1",
+  "concepts": [
+   "anticipating-misuse"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "question": "An online charity auction lets users type a bid amount in pounds. A mischievous user enters <code>-50</code>.<br>Explain <b>one</b> reason why the auction programmer must anticipate this misuse.",
+  "ms": [
+   "If negative bids are not blocked, the program could accept -50 / lower the item's price / add negative money to the charity total...",
+   "...causing the charity to lose money / corrupting the auction results / crashing the checkout calculation"
+  ],
+  "ms_note": "The second mark depends on the first. Must relate to the online charity auction scenario.",
+  "allow": [
+   "Could allow a user to win an item for a negative price or make the system pay the bidder"
+  ],
+  "reject": [
+   "\"It is wrong\" or \"users shouldn't do that\" (not enough)",
+   "\"It could break the system\" with no explanation of how -50 affects the auction"
+  ],
+  "model_answer": "If the auction program does not block negative bids, entering -50 could reduce the charity's total or let someone bid a negative price, causing the charity to lose money and corrupting the auction.",
+  "guide": "Always explain what the bad input actually does to the program's calculations, then state the real-world consequence.",
+  "hint": "Think about what happens to a running total or winning bid if -50 is accepted by mistake.",
+  "breakdown": [
+   {
+    "h": "Trace the misuse",
+    "b": "Without a check, <code>-50</code> might be stored as a bid or added to the charity total, reducing it."
+   },
+   {
+    "h": "Give the impact",
+    "b": "This corrupts the auction record and could cause the charity to lose money."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying only \"it is invalid\" without explaining the effect on the auction."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What validation condition makes sure every new bid beats the current highest bid?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-011",
+  "spec": "2.3.1",
+  "concepts": [
+   "input-validation"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_complete",
+  "command": "complete",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "A school book club stores book ratings (whole numbers from <b>1 to 5</b> inclusive) in a text file called <code>ratings.txt</code>, one rating per line. Some lines contain invalid numbers.<br>Complete the <b>three</b> gaps in this algorithm so it reads every line, counts only valid ratings, and closes the file.<br><pre>validCount = 0\nfile = open(\"ratings.txt\")\nwhile NOT file.___()\n    stars = int(file.readLine())\n    if stars >= 1 ___ stars <= 5 then\n        validCount = validCount + 1\n    endif\nendwhile\nfile.___()\nprint(validCount)</pre>",
+  "data": {
+   "code": "validCount = 0\nfile = open(\"ratings.txt\")\nwhile NOT file.___()\n    stars = int(file.readLine())\n    if stars >= 1 ___ stars <= 5 then\n        validCount = validCount + 1\n    endif\nendwhile\nfile.___()\nprint(validCount)",
+   "answers": [
+    "endOfFile",
+    "AND",
+    "close"
+   ]
+  },
+  "ms": [
+   "Gap 1: endOfFile",
+   "Gap 2: AND",
+   "Gap 3: close"
+  ],
+  "ms_note": "1 mark per correct gap, max 3.",
+  "allow": [
+   "Minor capitalisation differences (e.g. endoffile, and, Close)"
+  ],
+  "reject": [
+   "Gap 1: readLine / close / end (ERL uses .endOfFile())",
+   "Gap 2: OR (every number is either >= 1 or <= 5, so invalid ratings would be counted)",
+   "Gap 3: stop / end / exit"
+  ],
+  "model_answer": "Gap 1: endOfFile\nGap 2: AND\nGap 3: close",
+  "guide": "Memorise the four OCR Exam Reference Language file methods: open(), readLine(), endOfFile() and close().",
+  "hint": "Think of the ERL method that checks if a file has finished, the operator for inside a range, and how to finish with a file.",
+  "breakdown": [
+   {
+    "h": "Gap 1",
+    "b": "<code>while NOT file.endOfFile()</code> keeps looping until every line in <code>ratings.txt</code> has been read."
+   },
+   {
+    "h": "Gap 2",
+    "b": "<code>stars &gt;= 1 AND stars &lt;= 5</code> is true only when <code>stars</code> is inside the valid range 1 to 5."
+   },
+   {
+    "h": "Gap 3",
+    "b": "<code>file.close()</code> closes the file properly after reading."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing <code>OR</code> instead of <code>AND</code> in Gap 2, which accepts every integer including -5 and 99."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What happens if a line in <code>ratings.txt</code> contains the word \"great\" instead of a number?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-012",
+  "spec": "2.3.2",
+  "concepts": [
+   "syntax-and-logic-errors"
+  ],
+  "paper": 2,
+  "section": "A",
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "Look at this algorithm for an art gallery visitor counter:<br><pre>01 total = 0\n02 for hour = 1 to 8\n03     visitors = int(input(\"Visitors this hour\")\n04     total = total + visitors\n05 next hour\n06 print(total)</pre>Which line contains a <b>syntax error</b>?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Line 02",
+    "Line 03",
+    "Line 05",
+    "Line 06"
+   ],
+   "answer": 1
+  },
+  "ms": [
+   "Line 03"
+  ],
+  "ms_note": "1 mark for the correct box.",
+  "allow": [
+   "Any clear indication of Line 03"
+  ],
+  "reject": [
+   "Line 02 (valid ERL for loop)",
+   "Line 05 (valid ERL next statement)",
+   "Line 06 (valid print statement)"
+  ],
+  "model_answer": "Line 03",
+  "guide": "Count opening and closing brackets on every line that uses casting like int(input(...)). Two opening brackets need two closing brackets.",
+  "hint": "Count the opening and closing brackets on each line carefully.",
+  "breakdown": [
+   {
+    "h": "Count brackets on line 03",
+    "b": "<code>int(input(\"Visitors this hour\")</code> has 2 opening brackets <code>(</code> but only 1 closing bracket <code>)</code>."
+   },
+   {
+    "h": "Confirm other lines",
+    "b": "Lines 02, 05 and 06 all follow valid OCR Exam Reference Language syntax."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Skimming over line 03 and thinking <code>for hour = 1 to 8</code> is missing a colon."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does an IDE's bracket matching tool make this syntax error quick to spot?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.2-b2-013",
+  "spec": "2.3.2",
+  "concepts": [
+   "refining-algorithms",
+   "syntax-and-logic-errors"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "refine",
+  "marks": 6,
+  "difficulty": 3,
+  "question": "An automatic car wash stores 5 loyalty customers in two parallel 1D arrays: <code>plates</code> holds upper-case car registration plates, and <code>credits</code> holds the matching number of remaining wash credits.<br>This algorithm has no validation and does not check if a customer has credits left:<br><pre>reg = input(\"Enter registration\")\nfor i = 0 to 4\n    if plates[i] == reg then\n        credits[i] = credits[i] - 1\n        print(\"Wash started\")\n    endif\nnext i</pre>Refine the algorithm so that it:<br>• repeats asking for <code>reg</code> while it is blank (<code>\"\"</code>)<br>• converts <code>reg</code> to upper case before searching<br>• if the plate is found and <code>credits[i] &gt; 0</code>, subtracts 1 from <code>credits[i]</code> and outputs <code>\"Wash started\"</code> and the remaining credits<br>• if the plate is found and <code>credits[i] == 0</code>, outputs <code>\"No credits left\"</code> without subtracting<br>• if the plate is not found in <code>plates</code>, outputs <code>\"Plate not registered\"</code>.",
+  "data": {
+   "language": "any",
+   "starter": ""
+  },
+  "ms": [
+   "Uses a loop to keep asking for reg while reg == \"\" (presence check)",
+   "Converts reg to upper case using .upper (or .upper()) before comparing",
+   "Uses a Boolean flag (e.g. found = false) initialised before the loop and set to true when plates[i] == reg",
+   "Checks if credits[i] > 0 when found, subtracts 1 from credits[i], and outputs \"Wash started\" and remaining credits[i]",
+   "Uses else (or elseif credits[i] == 0) inside the match check to output \"No credits left\" without reducing credits[i]",
+   "After the loop finishes, checks if found == false and outputs \"Plate not registered\" once"
+  ],
+  "ms_note": "1 mark per bullet, max 6. Accept any logically equivalent answer in ERL, Python or clear pseudocode. Ignore minor syntax errors.",
+  "allow": [
+   "Using do ... until reg != \"\" for the presence check",
+   "Looping 0 to plates.length - 1",
+   "Checking credits[i] <= 0 for the no-credits branch"
+  ],
+  "reject": [
+   "Printing \"Plate not registered\" inside the for loop on every non-matching index (loses the final mark)",
+   "Using if reg == \"\" instead of a loop (loses the presence-check loop mark)",
+   "Subtracting 1 from credits[i] even when credits[i] is 0"
+  ],
+  "model_answer": "reg = input(\"Enter registration\")\nwhile reg == \"\"\n    print(\"Registration cannot be blank\")\n    reg = input(\"Enter registration\")\nendwhile\nreg = reg.upper\nfound = false\nfor i = 0 to 4\n    if plates[i] == reg then\n        found = true\n        if credits[i] > 0 then\n            credits[i] = credits[i] - 1\n            print(\"Wash started\")\n            print(credits[i])\n        else\n            print(\"No credits left\")\n        endif\n    endif\nnext i\nif found == false then\n    print(\"Plate not registered\")\nendif",
+  "guide": "Never print \"Not found\" inside a search loop's else branch, or it will print on every item that does not match. Use a found flag and check it after the loop.",
+  "hint": "Validate blank input with a while loop first, convert to upper case, and use a found flag for the search.",
+  "breakdown": [
+   {
+    "h": "Presence check and upper case",
+    "b": "Loop <code>while reg == \"\"</code> to reject empty input, then convert with <code>reg = reg.upper</code>."
+   },
+   {
+    "h": "Search with nested selection",
+    "b": "Set <code>found = false</code> before the loop. When <code>plates[i] == reg</code>, set <code>found = true</code> and check <code>if credits[i] &gt; 0</code>."
+   },
+   {
+    "h": "Handle not found after the loop",
+    "b": "After <code>next i</code>, check <code>if found == false then</code> and print <code>\"Plate not registered\"</code> once."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting <code>print(\"Plate not registered\")</code> in an <code>else</code> inside the <code>for</code> loop, printing it up to 5 times."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why is converting <code>reg</code> to upper case helpful for drivers typing on a touchscreen?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "2.3.1-b2-012",
+  "spec": "2.3.1",
+  "concepts": [
+   "authentication",
+   "maintainable-code"
+  ],
+  "paper": 2,
+  "section": "B",
+  "type": "code_write",
+  "command": "write",
+  "marks": 5,
+  "difficulty": 3,
+  "question": "A garden centre till checks staff discount IDs against a 1D array called <code>staffIDs</code> holding 20 valid IDs. Every valid ID is <b>6 characters</b> long and starts with <code>GC</code>.<br>Write a maintainable function called <code>isStaff</code> that:<br>• takes <code>enteredID</code> as a parameter<br>• stores <code>6</code> as a constant for the required length<br>• returns <code>false</code> straight away if <code>enteredID</code> is not 6 characters long or does not start with <code>\"GC\"</code><br>• otherwise searches <code>staffIDs</code> and returns <code>true</code> if <code>enteredID</code> is found, or <code>false</code> if not<br>• uses meaningful identifiers, indentation and at least one comment.",
+  "data": {
+   "language": "any",
+   "starter": ""
+  },
+  "ms": [
+   "Defines a function named isStaff with parameter enteredID and declares a constant for 6 (e.g. const ID_LEN = 6)",
+   "Checks enteredID.length != ID_LEN OR enteredID.substring(0, 2) != \"GC\" and returns false immediately",
+   "Loops through all 20 items in staffIDs (e.g. for i = 0 to 19 or 0 to staffIDs.length - 1)",
+   "Compares staffIDs[i] == enteredID and returns true if found, and returns false after the loop if not found",
+   "Uses meaningful identifiers, consistent indentation AND at least one helpful comment"
+  ],
+  "ms_note": "1 mark per bullet, max 5. Accept any logically equivalent answer in ERL, Python or clear pseudocode. Ignore minor syntax errors.",
+  "allow": [
+   "Using a Boolean flag such as matched = false and returning matched after the loop",
+   "Converting enteredID with .upper before checking"
+  ],
+  "reject": [
+   "Using print instead of return (must be a function returning a Boolean)",
+   "Returning false inside the else branch of the for loop (would stop checking after index 0)",
+   "Hard-coding 6 without declaring a constant"
+  ],
+  "model_answer": "// Checks if an entered ID is valid format and belongs to a staff member\nfunction isStaff(enteredID)\n    const ID_LEN = 6\n    if enteredID.length != ID_LEN OR enteredID.substring(0, 2) != \"GC\" then\n        return false\n    endif\n    for i = 0 to 19\n        if staffIDs[i] == enteredID then\n            return true\n        endif\n    next i\n    return false\nendfunction",
+  "guide": "In a search function, put return false AFTER the loop finishes, never in an else inside the loop, or it will give up after checking only the first item.",
+  "hint": "Check length and \"GC\" first to reject bad IDs fast, then loop from 0 to 19 to search staffIDs.",
+  "breakdown": [
+   {
+    "h": "Header, constant and format check",
+    "b": "Define <code>function isStaff(enteredID)</code>, set <code>const ID_LEN = 6</code>, and return <code>false</code> if length or prefix fails."
+   },
+   {
+    "h": "Search the array",
+    "b": "Loop <code>for i = 0 to 19</code>. If <code>staffIDs[i] == enteredID</code>, return <code>true</code>."
+   },
+   {
+    "h": "Not found and maintainability",
+    "b": "Put <code>return false</code> after <code>next i</code>, indent cleanly, and add a short comment at the top."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting <code>else return false</code> inside the loop, which exits on index 0 whenever the first ID does not match."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does checking the length and \"GC\" prefix first save processing time?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]

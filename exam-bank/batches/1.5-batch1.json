@@ -1,0 +1,1444 @@
+[
+ {
+  "id": "1.5.1-b2-001",
+  "spec": "1.5.1",
+  "concepts": [
+   "peripherals-and-drivers"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Alderwood Photography Studio edits wedding and portrait photos on desktop PCs that use magnetic hard disk drives and USB graphics tablets.",
+  "group": "1.5-b2-g1",
+  "question": "A photographer plugs a new USB graphics tablet into a studio PC.<br>Which piece of software translates commands between the operating system and the graphics tablet?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Device driver",
+    "Defragmentation utility",
+    "File manager",
+    "Encryption software"
+   ],
+   "answer": 0
+  },
+  "ms": [
+   "Device driver"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [
+   "Driver / device driver"
+  ],
+  "reject": [
+   "Any other option or more than one box ticked"
+  ],
+  "model_answer": "Device driver",
+  "guide": "Whenever a question mentions connecting a peripheral (such as a printer, mouse or graphics tablet) so the OS can talk to it, think of a device driver.",
+  "hint": "Which small piece of software acts as a translator for a connected hardware device?",
+  "breakdown": [
+   {
+    "h": "Identify the hardware",
+    "b": "A USB graphics tablet is an input peripheral connected to the studio PC."
+   },
+   {
+    "h": "Match to system software",
+    "b": "A device driver translates instructions between the operating system and a specific peripheral."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Picking a utility program like defragmentation, which maintains storage rather than hardware communication."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Where does a computer usually get the driver when a brand-new peripheral is plugged in?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-002",
+  "spec": "1.5.1",
+  "concepts": [
+   "memory-management"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Alderwood Photography Studio edits wedding and portrait photos on desktop PCs that use magnetic hard disk drives and USB graphics tablets.",
+  "group": "1.5-b2-g1",
+  "question": "While editing wedding photos, a photographer has photo-editing software, an email client and a web browser open at the same time. Later, the photographer closes the web browser.<br>Describe <b>two</b> tasks the operating system's memory management carries out during this session.",
+  "ms": [
+   "Allocates / assigns separate areas of RAM to each open program (photo editor, email client and browser)",
+   "Transfers / loads program instructions and photo data from secondary storage into RAM when opened",
+   "Keeps track of which memory addresses are used by each program so they do not overwrite each other's data",
+   "Deallocates / frees up the RAM used by the web browser once it is closed so other programs can use it",
+   "Moves inactive program data from RAM to virtual memory (on secondary storage) if RAM becomes full"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only credit the first two tasks described.",
+  "allow": [
+   "Clear descriptions referring to freeing memory when the browser closes or loading open apps into main memory"
+  ],
+  "reject": [
+   "\"Manages the memory\" (repeats the question, not enough)",
+   "Saving finished photos permanently to the hard disk (that is file management / secondary storage, not memory management)",
+   "Sharing CPU time between programs (that is multitasking / processor scheduling, not memory management)"
+  ],
+  "model_answer": "Memory management allocates a separate area of RAM to the photo editor, email client and web browser so they do not overwrite each other. When the photographer closes the web browser, memory management frees up that RAM so other programs can use it.",
+  "guide": "Notice the detail 'closes the web browser' in the question. Always use clues like that: closing a program triggers the OS to free up its RAM.",
+  "hint": "Think about what happens to RAM when programs are opened, used together, and then closed.",
+  "breakdown": [
+   {
+    "h": "Use clues in the scenario",
+    "b": "Three programs are opened together, then the web browser is closed."
+   },
+   {
+    "h": "Pick two distinct memory tasks",
+    "b": "Allocating separate RAM to each running program and deallocating (freeing) the browser's RAM when closed are clear, distinct points."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing RAM (memory management) with saving files on a hard drive (file management)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What would happen to the studio PC's performance if the OS forgot to free RAM after programs closed?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-001",
+  "spec": "1.5.2",
+  "concepts": [
+   "defragmentation"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "Alderwood Photography Studio edits wedding and portrait photos on desktop PCs that use magnetic hard disk drives and USB graphics tablets.",
+  "group": "1.5-b2-g1",
+  "question": "Alderwood Photography Studio saves, edits and deletes hundreds of large photo files on a magnetic hard disk drive every month.<br>Explain how files on this hard disk become fragmented over time.",
+  "ms": [
+   "Deleting older photo files leaves scattered gaps of free space across the hard disk...",
+   "...when a new / edited large photo file is saved, it is too big to fit into a single gap...",
+   "...so the operating system splits the photo file into smaller pieces / fragments and stores them in separate (non-contiguous) free spaces on the disk"
+  ],
+  "ms_note": "1 mark per bullet in logical sequence, max 3.",
+  "allow": [
+   "Editing a photo so its file size grows beyond its original space, forcing the extra part to be stored elsewhere on the disk"
+  ],
+  "reject": [
+   "\"Files get broken or corrupted\" (fragmented files still work; their pieces are just separated)",
+   "Describing how defragmentation fixes the disk instead of how fragmentation happens"
+  ],
+  "model_answer": "When older photo files are deleted, they leave small gaps of free space scattered across the hard disk. When a new large photo file is saved, it does not fit into one single gap, so the operating system splits the file into pieces and stores them in different free spaces across the disk.",
+  "guide": "Tell the story in three clear steps: deleting creates gaps, a big new file won't fit in one gap, so the file is split across separate gaps.",
+  "hint": "What happens to the empty spaces left behind when old files are deleted and larger new photos are saved?",
+  "breakdown": [
+   {
+    "h": "Step 1: Gaps appear",
+    "b": "Deleting older photos leaves gaps of different sizes between other stored files."
+   },
+   {
+    "h": "Step 2: Large file arrives",
+    "b": "A new large photo file cannot fit into one small gap."
+   },
+   {
+    "h": "Step 3: File is split",
+    "b": "The OS splits the photo into fragments and places them in separate free spaces."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Explaining how defragmentation speeds up a disk instead of how files become fragmented."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does reading a fragmented photo file take longer on a magnetic hard disk?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-002",
+  "spec": "1.5.2",
+  "concepts": [
+   "lossless-compression"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "justify",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "Alderwood Photography Studio edits wedding and portrait photos on desktop PCs that use magnetic hard disk drives and USB graphics tablets.",
+  "group": "1.5-b2-g1",
+  "question": "The studio wants to compress its finished master wedding photo files so they take up less space on its backup drive, while still being able to make large, full-detail prints in the future.<br>Recommend whether the studio should use <b>lossy</b> or <b>lossless</b> compression and justify your choice.",
+  "ms": [
+   "Lossless (compression)",
+   "No image / pixel data is permanently discarded when compressing the master photos...",
+   "...so the exact original wedding photo can be restored with no drop in quality for large prints",
+   "Lossy compression would permanently remove detail / reduce quality, which would be noticeable on large wedding prints"
+  ],
+  "ms_note": "1 mark for recommending lossless, plus up to 2 marks for justification linked to the studio's master wedding photos and printing, max 3.",
+  "allow": [
+   "Stating that the studio still saves space on its backup drive while preserving every original pixel"
+  ],
+  "reject": [
+   "Recommending lossy compression (0 marks for recommendation, though credit valid accurate knowledge only if not contradictory)",
+   "\"It is better quality\" with no mention of keeping all original data / no permanent data loss (not enough)"
+  ],
+  "model_answer": "The studio should use lossless compression. It reduces file size without permanently discarding any pixel data, so the exact original wedding photos can be restored with full detail for large prints. Using lossy compression would permanently remove detail and reduce print quality.",
+  "guide": "Students often assume all photos use lossy compression. Always read the scenario: master archives for high-detail printing need lossless!",
+  "hint": "Can the photographer afford to lose any fine detail permanently from a master copy kept for large prints?",
+  "breakdown": [
+   {
+    "h": "Check the scenario requirement",
+    "b": "These are master copies kept for large, full-detail prints, not small web thumbnails."
+   },
+   {
+    "h": "Choose lossless",
+    "b": "Lossless shrinks the files without throwing away any original pixel data."
+   },
+   {
+    "h": "Contrast with lossy",
+    "b": "Adding why lossy is unsuitable (permanent quality loss) secures the final justification mark."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Automatically choosing lossy just because the files are photos."
+   },
+   {
+    "h": "Follow-up",
+    "b": "When might Alderwood Photography Studio choose lossy compression instead?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-003",
+  "spec": "1.5.1",
+  "concepts": [
+   "file-management"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "Pennine Radio Station uses a studio PC with a USB audio mixing desk to store jingles, playlists and show scripts for volunteer presenters.",
+  "group": "1.5-b2-g2",
+  "question": "Which <b>two</b> of the following tasks are carried out by the operating system's file management?<br>Tick (✓) <b>two</b> boxes.",
+  "data": {
+   "options": [
+    "Organising show scripts into folders and sub-folders",
+    "Setting read-only permissions on the station's jingles folder",
+    "Translating commands for the USB audio mixing desk",
+    "Scrambling confidential staff files into cipher text using a key"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Organising show scripts into folders and sub-folders",
+   "Setting read-only permissions on the station's jingles folder"
+  ],
+  "ms_note": "1 mark for each correct box ticked, max 2. Deduct 1 mark if more than two boxes are ticked (min 0).",
+  "allow": [
+   "Exact two options selected"
+  ],
+  "reject": [
+   "Translating commands for peripherals (driver) or scrambling files (encryption utility)"
+  ],
+  "model_answer": "Organising show scripts into folders and sub-folders; Setting read-only permissions on the station's jingles folder.",
+  "guide": "Eliminate the distractors by naming what actually does them: drivers talk to hardware, and encryption utilities scramble files.",
+  "hint": "Look for the two tasks that deal directly with folders, files and who can edit them.",
+  "breakdown": [
+   {
+    "h": "Identify file management tasks",
+    "b": "Creating folder structures and controlling file/folder permissions (like read-only) are core file management jobs."
+   },
+   {
+    "h": "Eliminate distractors",
+    "b": "Hardware translation is a device driver, and scrambling into cipher text is encryption software."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing encryption because it mentions 'files'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name two other file management actions a presenter might do when preparing a show."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-004",
+  "spec": "1.5.1",
+  "concepts": [
+   "user-management"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Pennine Radio Station uses a studio PC with a USB audio mixing desk to store jingles, playlists and show scripts for volunteer presenters.",
+  "group": "1.5-b2-g2",
+  "question": "Both volunteer presenters and the station manager log into the studio PC.<br>Explain <b>one</b> reason why the operating system should give volunteer presenters lower access rights than the station manager.",
+  "ms": [
+   "Volunteers cannot change system settings / install unapproved software / delete station jingles or other presenters' playlists...",
+   "...which prevents accidental or deliberate disruption to live radio broadcasts // keeps the studio PC stable and secure",
+   "Only the station manager has administrator rights to manage user accounts / passwords / broadcast schedules...",
+   "...ensuring sensitive station files or other presenters' accounts are protected from unauthorised changes"
+  ],
+  "ms_note": "1 mark for what restricted access rights stop volunteers doing, 1 mark for the benefit to Pennine Radio Station, max 2. Second mark depends on the first.",
+  "allow": [
+   "Keeping each presenter's personal playlists separate so volunteers cannot accidentally edit someone else's show"
+  ],
+  "reject": [
+   "\"It makes the computer more secure\" without saying how or linking to the radio station (not enough)",
+   "\"Because volunteers don't need a password\" (incorrect)"
+  ],
+  "model_answer": "Giving volunteer presenters restricted access rights stops them from accidentally deleting station jingles or changing system settings, which keeps the studio PC reliable for live broadcasts.",
+  "guide": "Make sure you mention the radio station in your answer (e.g. jingles, playlists or live broadcasts) rather than giving a generic answer.",
+  "hint": "What mistake could a volunteer presenter accidentally make on the studio PC if they had full administrator access?",
+  "breakdown": [
+   {
+    "h": "State the restriction",
+    "b": "Lower access rights stop volunteers from editing system settings, installing software or deleting shared broadcast files."
+   },
+   {
+    "h": "Explain the impact",
+    "b": "This protects the station's playlists and prevents disruption to live broadcasts."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing a vague answer like 'so it is safer' without mentioning what volunteers are prevented from doing."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why should each volunteer presenter have their own separate login instead of sharing one 'Volunteer' account?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-003",
+  "spec": "1.5.2",
+  "concepts": [
+   "lossless-compression"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Pennine Radio Station uses a studio PC with a USB audio mixing desk to store jingles, playlists and show scripts for volunteer presenters.",
+  "group": "1.5-b2-g2",
+  "question": "Before a live show, a producer uses compression utility software to compress a folder of text scripts and running orders before emailing them to a guest presenter.<br>Explain <b>one</b> benefit of compressing this folder before sending the email.",
+  "ms": [
+   "The compressed folder has a smaller file size...",
+   "...so it uploads / transmits / downloads faster over the internet // uses less bandwidth / mobile data for the guest presenter",
+   "The compressed folder has a smaller file size...",
+   "...so it is less likely to exceed the email provider's maximum attachment size limit",
+   "Multiple script files are bundled into one single compressed archive...",
+   "...making it quicker and tidier to attach and send in one email without missing a script"
+  ],
+  "ms_note": "1 mark for the point (e.g. smaller file size), 1 mark for the practical benefit to emailing the guest presenter, max 2. Second mark depends on the first.",
+  "allow": [
+   "Takes up less storage space in the guest presenter's email inbox or on the mail server"
+  ],
+  "reject": [
+   "\"It is faster\" with no mention of smaller file size (not enough for full marks)",
+   "\"It makes the scripts more secure / encrypted\" (standard compression is not encryption)"
+  ],
+  "model_answer": "Compressing the folder reduces its file size, so the scripts will send and download much faster and stay within the email attachment size limit.",
+  "guide": "Always connect 'smaller file size' to a concrete result like faster transmission, lower bandwidth use or fitting under attachment limits.",
+  "hint": "What happens to the size of the folder when compressed, and how does that help when sending an email?",
+  "breakdown": [
+   {
+    "h": "Core effect of compression",
+    "b": "Compression reduces the total number of bytes in the folder."
+   },
+   {
+    "h": "Link to emailing",
+    "b": "A smaller attachment sends faster, uses less bandwidth and fits inside email size limits."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming compression encrypts the scripts or improves the text quality."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why must lossless compression be used for these text scripts?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-005",
+  "spec": "1.5.1",
+  "concepts": [
+   "peripherals-and-drivers"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "Pennine Radio Station uses a studio PC with a USB audio mixing desk to store jingles, playlists and show scripts for volunteer presenters.",
+  "group": "1.5-b2-g2",
+  "question": "The station installs a major operating system update on the studio PC. Afterwards, the USB audio mixing desk stops responding until the technician installs an updated driver.<br>Explain why an updated driver is needed after the operating system update.",
+  "ms": [
+   "A driver is written for a specific operating system (version) to translate commands between the OS and the hardware...",
+   "...so if the updated OS changes how it communicates with peripherals, the old driver is no longer compatible / cannot translate instructions correctly for the mixing desk"
+  ],
+  "ms_note": "1 mark for drivers being OS-specific / translating between OS and hardware, 1 mark for the old driver becoming incompatible with the updated OS so a new one is needed, max 2.",
+  "allow": [
+   "Mentioning that the manufacturer releases an updated driver to match the new OS version / fix compatibility bugs"
+  ],
+  "reject": [
+   "\"The update broke the mixing desk hardware\" (the hardware itself is unchanged)",
+   "\"Because every OS update deletes all files\" (incorrect)"
+  ],
+  "model_answer": "Drivers are written to match a specific operating system so they can translate commands for hardware. Because the major OS update changed how the system communicates with peripherals, the old driver was no longer compatible with the new OS and needed updating for the mixing desk to work.",
+  "guide": "Remember that every driver sits between TWO things: a specific operating system and a specific piece of hardware. If either changes, a new driver may be needed.",
+  "hint": "A driver acts as a bridge between the OS and the mixing desk. What happens to that bridge when the OS changes?",
+  "breakdown": [
+   {
+    "h": "Recall what a driver matches",
+    "b": "A device driver is designed for both a specific hardware model and a specific operating system version."
+   },
+   {
+    "h": "Apply to the OS update",
+    "b": "When the OS changes significantly, the old driver may no longer translate instructions properly until replaced with an updated version."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying the USB cable or mixing desk hardware is broken."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a very old printer stop working completely on a brand-new operating system?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-006",
+  "spec": "1.5.1",
+  "concepts": [
+   "what-an-os-does"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "outline",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "Harbourside Accounts is an accountancy firm. Its staff visit clients with laptops containing confidential tax records and spreadsheets.",
+  "group": "1.5-b2-g3",
+  "question": "Accountants run spreadsheet applications on their laptops.<br>Outline why application software needs an operating system to run on the laptop.",
+  "ms": [
+   "The operating system manages the laptop's hardware resources (such as CPU, RAM, storage and peripherals)",
+   "It provides a platform / interface between the hardware and the spreadsheet application so the application does not have to control hardware directly",
+   "It handles common tasks for the application, such as loading it into RAM, scheduling CPU time and saving files to storage"
+  ],
+  "ms_note": "1 mark per bullet, max 2.",
+  "allow": [
+   "Describing the OS as an intermediary / middle layer between the user/applications and hardware"
+  ],
+  "reject": [
+   "\"Because a computer needs an OS to work\" (too vague / repeats the question)",
+   "\"So the spreadsheet can run without electricity\""
+  ],
+  "model_answer": "The operating system acts as an intermediary that manages hardware resources such as the CPU and RAM. This provides a platform so the spreadsheet application can run and save files without having to control the hardware directly.",
+  "guide": "For 'outline', give two brief, clear main points focusing on the OS managing hardware and acting as a bridge for applications.",
+  "hint": "What sits between an application like a spreadsheet and the laptop's physical hardware?",
+  "breakdown": [
+   {
+    "h": "Role of the OS",
+    "b": "The operating system manages hardware like RAM, CPU, screen and storage."
+   },
+   {
+    "h": "Why apps rely on it",
+    "b": "Applications use the OS to access those resources instead of talking directly to every piece of hardware."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Just writing 'because the laptop won't turn on' without mentioning hardware management or acting as a platform."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why can the same spreadsheet program be made to work on laptops with different brands of hard drive and screen?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-004",
+  "spec": "1.5.2",
+  "concepts": [
+   "encryption"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Harbourside Accounts is an accountancy firm. Its staff visit clients with laptops containing confidential tax records and spreadsheets.",
+  "group": "1.5-b2-g3",
+  "question": "Harbourside Accounts installs encryption utility software on all staff laptops.<br>Explain how this software protects client tax records if an accountant accidentally leaves a laptop on a train.",
+  "ms": [
+   "The encryption software scrambles the stored tax records from plain text into unreadable cipher text (using an encryption algorithm and key)...",
+   "...so anyone who finds or steals the laptop cannot read or understand the client records without the correct decryption key"
+  ],
+  "ms_note": "1 mark for scrambling into unreadable cipher text, 1 mark for unauthorised people being unable to read the tax records without the key, max 2. Second mark depends on the first.",
+  "allow": [
+   "Mentioning that even if the hard drive / SSD is removed and put in another PC, the files remain unreadable without the key"
+  ],
+  "reject": [
+   "\"It stops someone stealing the laptop\" or \"it deletes the files\" (incorrect)",
+   "\"It keeps the files safe\" with no explanation of scrambling or keys (not enough)"
+  ],
+  "model_answer": "The encryption software scrambles the stored tax files from plain text into unreadable cipher text. Even if a stranger finds the laptop on the train, they cannot read the clients' records without the decryption key.",
+  "guide": "Use the key vocabulary 'plain text', 'cipher text' and 'decryption key' to guarantee full marks on encryption questions.",
+  "hint": "What does encryption turn the stored files into, and what would a stranger need to make sense of them?",
+  "breakdown": [
+   {
+    "h": "What encryption does to files",
+    "b": "It converts readable plain text tax files into scrambled cipher text."
+   },
+   {
+    "h": "What happens if the laptop is lost",
+    "b": "Without the decryption key, whoever finds the laptop cannot understand the files."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying encryption stops the laptop from being taken or automatically wipes the drive."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Which UK law would Harbourside Accounts risk breaking if unencrypted client records were lost on a train?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-005",
+  "spec": "1.5.2",
+  "concepts": [
+   "encryption"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 3,
+  "context": "Harbourside Accounts is an accountancy firm. Its staff visit clients with laptops containing confidential tax records and spreadsheets.",
+  "group": "1.5-b2-g3",
+  "question": "An accountant encrypts a client's tax spreadsheet and emails it to the client. To be helpful, the accountant types the decryption key in the same email.<br>Explain why this makes the encryption ineffective.",
+  "ms": [
+   "Anyone who intercepts / gains unauthorised access to the email gets both the encrypted file (cipher text) and the decryption key together...",
+   "...allowing them to immediately decrypt and read the confidential tax spreadsheet as plain text"
+  ],
+  "ms_note": "1 mark for an attacker obtaining both file and key together, 1 mark for being able to decrypt/read the tax spreadsheet, max 2.",
+  "allow": [
+   "Stating that the key should be shared separately through a different channel (e.g. phone call or text message) as part of the explanation"
+  ],
+  "reject": [
+   "\"Because emails can't hold keys\" (incorrect)",
+   "\"It is insecure\" with no explanation of why sending both together is a problem (not enough)"
+  ],
+  "model_answer": "If an attacker intercepts the email, they receive both the encrypted spreadsheet and the decryption key at the same time. They can then unlock the file straight away and read the client's tax details as plain text.",
+  "guide": "Think of the encrypted file as a locked box and the key as the padlock key: sending them in the same parcel lets anyone open the box.",
+  "hint": "If an attacker captures that single email, what two things do they now have in their hands?",
+  "breakdown": [
+   {
+    "h": "Spot the flaw",
+    "b": "Both the scrambled file and the key needed to unscramble it travel in the exact same message."
+   },
+   {
+    "h": "State the consequence",
+    "b": "Anyone intercepting the email can decrypt the tax spreadsheet into readable plain text immediately."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Saying encryption stops working altogether instead of explaining why an interceptor can read the file."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How should the accountant share the decryption key with the client instead?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-007",
+  "spec": "1.5.1",
+  "concepts": [
+   "user-interfaces"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "justify",
+  "marks": 3,
+  "difficulty": 2,
+  "context": "Kestrel Supermarket uses touchscreen self-checkouts for shoppers, handheld barcode scanners in the stockroom, and a back-office server managed by IT technicians.",
+  "group": "1.5-b2-g4",
+  "question": "Kestrel Supermarket uses a graphical user interface (GUI) on its self-checkout tills rather than a command line interface (CLI).<br>Justify why a GUI is more suitable than a CLI for shoppers using the self-checkouts.",
+  "ms": [
+   "Shoppers have no training / vary widely in computer skill, whereas a CLI requires learning and remembering exact text commands",
+   "A GUI uses clear icons, pictures (e.g. of fruit/bakery items) and touch buttons, making it intuitive and easy for shoppers to recognise what to press",
+   "Shoppers do not need to type commands on a keyboard, reducing typing mistakes and speeding up checkout queues",
+   "Visual icons and language buttons make the self-checkout more accessible to shoppers who speak different languages or struggle with reading"
+  ],
+  "ms_note": "1 mark per justified point linked to supermarket shoppers / self-checkouts, max 3.",
+  "allow": [
+   "Mentioning WIMP features adapted for touchscreens (windows, icons, menus, tapping instead of a pointer)"
+  ],
+  "reject": [
+   "\"A GUI is easier\" or \"looks nicer\" with no reason linked to shoppers or self-checkouts (not enough)",
+   "\"A GUI uses less memory\" (incorrect, GUIs use more memory than CLIs)"
+  ],
+  "model_answer": "A GUI is more suitable because supermarket shoppers have no technical training and would not know text commands needed for a CLI. Pictures and large touch buttons let shoppers quickly recognise items like fruit and payment options without typing. This reduces mistakes and keeps checkout queues moving faster.",
+  "guide": "To score 3 marks on 'justify', link every reason directly to the users in the scenario: untrained shoppers trying to pay quickly.",
+  "hint": "Think about who uses a supermarket self-checkout and what would go wrong if they had to type commands.",
+  "breakdown": [
+   {
+    "h": "Consider the users",
+    "b": "Shoppers are members of the general public with no training in command syntax."
+   },
+   {
+    "h": "Match GUI strengths to the task",
+    "b": "Icons and pictures of products make choices obvious, faster and less prone to spelling errors than typing commands."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'GUIs are easier to use' without explaining why (icons, no commands to memorise) or linking to shoppers."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What accessibility feature could Kestrel Supermarket add to the self-checkout GUI for visually impaired shoppers?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-008",
+  "spec": "1.5.1",
+  "concepts": [
+   "user-interfaces"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Kestrel Supermarket uses touchscreen self-checkouts for shoppers, handheld barcode scanners in the stockroom, and a back-office server managed by IT technicians.",
+  "group": "1.5-b2-g4",
+  "question": "In the supermarket's back office, an IT technician manages the stock database server using a command line interface (CLI).<br>Explain <b>one</b> advantage of using a CLI on this server rather than a GUI.",
+  "ms": [
+   "A CLI uses much less RAM and CPU processing power (no graphics to render)...",
+   "...leaving more system resources free for the server to process supermarket stock updates / till requests",
+   "An experienced IT technician can type commands / run scripts directly...",
+   "...allowing repetitive server maintenance tasks to be carried out faster / automated without clicking through many menus",
+   "A CLI can be operated remotely over a low-bandwidth connection...",
+   "...allowing technicians to manage the supermarket server without transferring heavy graphical screen data"
+  ],
+  "ms_note": "1 mark for a valid advantage of CLI, 1 mark for an explanation linked to the supermarket server or IT technician, max 2. Second mark depends on the first.",
+  "allow": [
+   "Direct access to advanced system commands/settings not shown in a GUI"
+  ],
+  "reject": [
+   "\"It is faster\" without saying why (e.g. fewer resources or direct scripted commands) (not enough)",
+   "\"It is easier to learn\" (incorrect, CLIs are harder for beginners)"
+  ],
+  "model_answer": "A CLI requires far less RAM and CPU power because it does not need to display graphics, leaving more of the server's resources available for processing supermarket stock and till data.",
+  "guide": "Always explain the 'why' behind a CLI advantage: link low graphics overhead to freeing up RAM and CPU for the server's main job.",
+  "hint": "Why is not having windows, icons and graphics helpful for a busy server or an expert technician?",
+  "breakdown": [
+   {
+    "h": "Pick a clear CLI advantage",
+    "b": "Either low RAM/CPU overhead, or faster scripted control by an expert technician."
+   },
+   {
+    "h": "Link to the server",
+    "b": "Freeing up memory and CPU means the stock database server runs more smoothly."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Just saying 'CLI is faster' without explaining why it is faster."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does the disadvantage of having to remember exact commands matter less in the back office than at the tills?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-009",
+  "spec": "1.5.1",
+  "concepts": [
+   "user-interfaces"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 2,
+  "difficulty": 2,
+  "context": "Kestrel Supermarket uses touchscreen self-checkouts for shoppers, handheld barcode scanners in the stockroom, and a back-office server managed by IT technicians.",
+  "group": "1.5-b2-g4",
+  "question": "Stockroom workers use handheld barcode scanners that have a small screen and a few physical buttons. The scanners use a menu-driven interface.<br>Explain <b>one</b> reason why a menu-driven interface is suitable for these handheld scanners.",
+  "ms": [
+   "It presents a short, structured list of fixed options (e.g. 'Check stock', 'Log delivery')...",
+   "...so workers can select the task quickly using the physical buttons without needing to type text or use a mouse",
+   "Only a small set of choices is shown on screen at once...",
+   "...which fits clearly on the scanner's small display and reduces user errors / needs very little staff training"
+  ],
+  "ms_note": "1 mark for a feature of a menu-driven interface, 1 mark for explaining why it fits the handheld scanner or stockroom workers, max 2. Second mark depends on the first.",
+  "allow": [
+   "Uses less memory/processing power than a full WIMP graphical interface, suiting a simple handheld device"
+  ],
+  "reject": [
+   "\"It is easy to use\" with no explanation of fixed options or small screen/buttons (not enough)",
+   "Describing a voice / natural language interface instead"
+  ],
+  "model_answer": "A menu-driven interface shows a short list of fixed stockroom options, so workers can step through choices quickly using the physical buttons on the small screen without needing to type commands.",
+  "guide": "Use the physical clues in the question: 'small screen' and 'a few physical buttons' explain why a menu-driven interface fits so well.",
+  "hint": "Think about how a worker with only a small screen and a few buttons can choose between a few set stockroom tasks.",
+  "breakdown": [
+   {
+    "h": "Define how menu-driven works",
+    "b": "Users move through a fixed sequence of simple option lists."
+   },
+   {
+    "h": "Connect to the hardware",
+    "b": "Short option lists fit a small screen and work easily with up/down/select buttons rather than a full keyboard."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Confusing menu-driven interfaces with full desktop GUIs."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one limitation of a menu-driven interface if a task has hundreds of options."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-010",
+  "spec": "1.5.1",
+  "concepts": [
+   "file-management"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 2,
+  "difficulty": 1,
+  "context": "Maplewood Sixth Form College manages desktop computers with magnetic hard disk drives in its older ICT rooms and shares teaching resources across its college network.",
+  "group": "1.5-b2-g5",
+  "question": "Describe <b>two</b> ways the operating system's file management helps teachers and students organise and protect shared resources on the college network.",
+  "ms": [
+   "Organises files into a hierarchy of folders / directories (e.g. by subject and year group) so resources are easy to find",
+   "Sets file / folder permissions (such as read-only for students and read/write for teachers) to protect teaching resources from being edited or deleted",
+   "Allows teachers to rename, move, copy or delete files to keep shared folders up to date",
+   "Stores file properties / metadata (such as file name, type, size and date modified) so users can search and sort resources"
+  ],
+  "ms_note": "1 mark per bullet, max 2. Only credit the first two ways described.",
+  "allow": [
+   "Showing file extensions so students know which program opens a resource"
+  ],
+  "reject": [
+   "\"Saves files\" alone without describing how file management organises or protects them (not enough)",
+   "Defragmenting the disk (utility software, not OS file management)"
+  ],
+  "model_answer": "The operating system lets teachers organise resources into folders by subject so students can locate them easily. It also sets read-only permissions on shared folders so students can open resources without deleting or changing them.",
+  "guide": "The question mentions both 'organise' and 'protect', giving you an easy blueprint: one point on folders/naming, and one on file permissions.",
+  "hint": "Think about how files are grouped neatly on a network and how teachers stop students from editing shared worksheets.",
+  "breakdown": [
+   {
+    "h": "Point 1: Organising",
+    "b": "Hierarchical folders and clear naming/searching make shared resources easy to locate."
+   },
+   {
+    "h": "Point 2: Protecting",
+    "b": "File permissions (read-only vs read/write) stop students accidentally altering teachers' files."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing vague answers like 'it stores files safely' without naming folders or permissions."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might a teacher need read/write permission on a shared folder while students only have read permission?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-007",
+  "spec": "1.5.2",
+  "concepts": [
+   "utility-software",
+   "lossless-compression"
+  ],
+  "paper": 1,
+  "type": "mcq",
+  "command": "tick",
+  "marks": 1,
+  "difficulty": 1,
+  "context": "Maplewood Sixth Form College manages desktop computers with magnetic hard disk drives in its older ICT rooms and shares teaching resources across its college network.",
+  "group": "1.5-b2-g5",
+  "question": "A Computer Science teacher needs to email a folder containing 25 Python program files to an external moderator. Every character in the code must remain exact.<br>Which type of utility software should the teacher use?<br>Tick (✓) <b>one</b> box.",
+  "data": {
+   "options": [
+    "Defragmentation software",
+    "Lossy compression software",
+    "Lossless compression software",
+    "Device driver software"
+   ],
+   "answer": 2
+  },
+  "ms": [
+   "Lossless compression software"
+  ],
+  "ms_note": "1 mark for the correct option.",
+  "allow": [
+   "Lossless compression"
+  ],
+  "reject": [
+   "Any other option or more than one box ticked"
+  ],
+  "model_answer": "Lossless compression software",
+  "guide": "Program code cannot lose even a single character without causing syntax errors, so only lossless compression is suitable.",
+  "hint": "Which utility shrinks a folder for emailing while guaranteeing every single character of code comes back unchanged?",
+  "breakdown": [
+   {
+    "h": "Spot the constraint",
+    "b": "Python code must remain 100% exact when uncompressed, or it will not run."
+   },
+   {
+    "h": "Pick the right utility",
+    "b": "Lossless compression reduces file size while allowing exact reconstruction of every character."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Choosing lossy compression, which permanently discards data and corrupts text or program files."
+   },
+   {
+    "h": "Follow-up",
+    "b": "What common compressed file extension might the teacher see after compressing the folder?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-006",
+  "spec": "1.5.2",
+  "concepts": [
+   "defragmentation"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 3,
+  "difficulty": 3,
+  "context": "Maplewood Sixth Form College manages desktop computers with magnetic hard disk drives in its older ICT rooms and shares teaching resources across its college network.",
+  "group": "1.5-b2-g5",
+  "question": "After running defragmentation software on the older ICT room hard disk drives, a technician notices that <b>saving new large video files</b> is also faster, not just opening existing files.<br>Explain why defragmentation speeds up saving new files on a magnetic hard disk.",
+  "ms": [
+   "Defragmentation groups / consolidates all the remaining free space together into one large contiguous block (usually at the end of the disk)...",
+   "...so a new large video file can be written straight into one continuous area without being split into fragments...",
+   "...meaning the read/write head does not have to move back and forth across the platter hunting for scattered small gaps"
+  ],
+  "ms_note": "1 mark per bullet in a clear chain of reasoning, max 3.",
+  "allow": [
+   "Stating that fewer head movements / less seeking is needed when writing the new file"
+  ],
+  "reject": [
+   "Explaining only why existing files open faster (question explicitly asks about saving NEW files)",
+   "\"Defragmentation creates more free storage space\" (incorrect; total free capacity stays the same, it is just grouped together)"
+  ],
+  "model_answer": "Defragmentation moves all the free space together into one large continuous block at the end of the hard disk. This allows a new large video file to be saved in one piece instead of being split up, so the read/write head does not have to keep moving around the disk to find scattered small gaps.",
+  "guide": "Big exam trap: defragmentation does NOT increase total free space on a hard disk. It joins scattered small gaps into one big block of free space.",
+  "hint": "Besides putting file pieces back together, what does defragmentation do to all the empty space left on the disk?",
+  "breakdown": [
+   {
+    "h": "Remember the second job of defrag",
+    "b": "Defragmentation puts each file's pieces together AND collects all free space into one contiguous area."
+   },
+   {
+    "h": "Link to writing new files",
+    "b": "A new large video fits straight into that single free area without splitting."
+   },
+   {
+    "h": "Link to HDD hardware",
+    "b": "Writing continuously requires far less movement of the mechanical read/write head."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Claiming defragmentation deletes old files or increases the drive's gigabyte capacity."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does grouping free space make no speed difference on a solid state drive?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-011",
+  "spec": "1.5.1",
+  "concepts": [
+   "what-an-os-does",
+   "memory-management",
+   "peripherals-and-drivers",
+   "user-management"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 1,
+  "question": "Write <b>True</b> or <b>False</b> next to each statement about operating systems.",
+  "data": {
+   "columns": [
+    "Statement",
+    "True or False"
+   ],
+   "rows": [
+    [
+     "An operating system is an example of application software.",
+     null
+    ],
+    [
+     "An operating system can manage multiple user accounts on one computer.",
+     null
+    ],
+    [
+     "Device drivers allow the operating system to communicate with peripherals.",
+     null
+    ],
+    [
+     "Memory management keeps a program's RAM permanently occupied even after the program is closed.",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "An operating system is an example of application software.",
+     "False"
+    ],
+    [
+     "An operating system can manage multiple user accounts on one computer.",
+     "True"
+    ],
+    [
+     "Device drivers allow the operating system to communicate with peripherals.",
+     "True"
+    ],
+    [
+     "Memory management keeps a program's RAM permanently occupied even after the program is closed.",
+     "False"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: False",
+   "Row 2: True",
+   "Row 3: True",
+   "Row 4: False"
+  ],
+  "ms_note": "1 mark per correct row, max 4.",
+  "allow": [
+   "T / F or lowercase true / false"
+  ],
+  "reject": [
+   "Blank cells or writing both True and False in the same row"
+  ],
+  "model_answer": "Row 1: False; Row 2: True; Row 3: True; Row 4: False.",
+  "guide": "Watch out for tricky key words: an OS is system software (not application software), and closing a program frees its RAM.",
+  "hint": "Check whether an OS is system or application software, and what happens to RAM when you close an app.",
+  "breakdown": [
+   {
+    "h": "Row 1",
+    "b": "False: an operating system is system software, not application software."
+   },
+   {
+    "h": "Row 2",
+    "b": "True: user management supports multiple separate accounts on one device."
+   },
+   {
+    "h": "Row 3",
+    "b": "True: device drivers translate commands between the OS and peripherals."
+   },
+   {
+    "h": "Row 4",
+    "b": "False: memory management frees (deallocates) a program's RAM once it closes."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Thinking an operating system is application software because users interact with it."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give two examples of application software that run on top of an operating system."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-012",
+  "spec": "1.5.1",
+  "concepts": [
+   "user-interfaces"
+  ],
+  "paper": 1,
+  "type": "table",
+  "command": "complete",
+  "marks": 4,
+  "difficulty": 1,
+  "question": "Write the most suitable user interface next to each situation.<br>Choose from: <b>GUI</b>, <b>CLI</b>, <b>Menu-driven</b> or <b>Natural language</b>. Use each interface <b>once</b>.",
+  "data": {
+   "columns": [
+    "Situation",
+    "User interface"
+   ],
+   "rows": [
+    [
+     "Speaking to a smart home speaker to ask for the weather forecast",
+     null
+    ],
+    [
+     "Choosing a train ticket by tapping through numbered option screens at a station kiosk",
+     null
+    ],
+    [
+     "Designing a school poster by clicking icons and dragging images on a laptop",
+     null
+    ],
+    [
+     "Typing text commands to configure a network server with limited RAM",
+     null
+    ]
+   ],
+   "answer": [
+    [
+     "Speaking to a smart home speaker to ask for the weather forecast",
+     "Natural language"
+    ],
+    [
+     "Choosing a train ticket by tapping through numbered option screens at a station kiosk",
+     "Menu-driven"
+    ],
+    [
+     "Designing a school poster by clicking icons and dragging images on a laptop",
+     "GUI"
+    ],
+    [
+     "Typing text commands to configure a network server with limited RAM",
+     "CLI"
+    ]
+   ]
+  },
+  "ms": [
+   "Row 1: Natural language",
+   "Row 2: Menu-driven",
+   "Row 3: GUI",
+   "Row 4: CLI"
+  ],
+  "ms_note": "1 mark per correct row, max 4.",
+  "allow": [
+   "Full names: Graphical user interface (for GUI) and Command line interface (for CLI)",
+   "Ignore capitalisation and minor spelling errors"
+  ],
+  "reject": [
+   "Using the same interface more than once (credit at most one correct placement if duplicated)"
+  ],
+  "model_answer": "Row 1: Natural language; Row 2: Menu-driven; Row 3: GUI; Row 4: CLI.",
+  "guide": "When a question says 'Use each interface once', tick off each word as you place it so you don't accidentally repeat one.",
+  "hint": "Match the clues: speaking -> natural language, option screens -> menu-driven, icons -> GUI, typing commands -> CLI.",
+  "breakdown": [
+   {
+    "h": "Match each clue",
+    "b": "Voice commands use natural language; numbered option screens are menu-driven; icons and dragging are GUI; typed text commands are CLI."
+   },
+   {
+    "h": "Verify all four used once",
+    "b": "Every interface from the list appears once in the table."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting GUI for the train ticket kiosk and leaving Menu-driven unused."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Give one drawback of using a natural language interface in a noisy train station."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-013",
+  "spec": "1.5.1",
+  "concepts": [
+   "peripherals-and-drivers"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "State the name of the system software that enables an operating system to communicate with a specific piece of hardware, such as a webcam or scanner.",
+  "data": {
+   "accept": [
+    "device driver",
+    "driver",
+    "device drivers",
+    "drivers"
+   ]
+  },
+  "ms": [
+   "Device driver // driver"
+  ],
+  "ms_note": "1 mark for the correct term. Ignore capitalisation and minor spelling errors.",
+  "allow": [
+   "Driver / device drivers / drivers"
+  ],
+  "reject": [
+   "Firmware (stored inside the hardware itself, not the OS translation software)",
+   "Utility software / translator (too vague or wrong J277 term)"
+  ],
+  "model_answer": "Device driver",
+  "guide": "Give the exact J277 term 'device driver' rather than a vague phrase like 'hardware software'.",
+  "hint": "What software sits between the operating system and a peripheral like a webcam?",
+  "breakdown": [
+   {
+    "h": "Identify the concept",
+    "b": "Each peripheral speaks its own hardware commands, so the OS uses a driver to communicate with it."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'translator' (which refers to compilers/interpreters/assemblers in Topic 2.5)."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why are drivers for common devices like USB keyboards often pre-installed in modern operating systems?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-014",
+  "spec": "1.5.1",
+  "concepts": [
+   "user-management"
+  ],
+  "paper": 1,
+  "type": "mcq_multi",
+  "command": "tick",
+  "marks": 2,
+  "difficulty": 1,
+  "question": "Which <b>two</b> tasks are carried out by the operating system's user management function?<br>Tick (✓) <b>two</b> boxes.",
+  "data": {
+   "options": [
+    "Checking a username and password before allowing someone to log in",
+    "Controlling which accounts are allowed to install new software",
+    "Reorganising split file fragments on a magnetic hard disk",
+    "Sending print jobs one line at a time to a printer"
+   ],
+   "answers": [
+    0,
+    1
+   ]
+  },
+  "ms": [
+   "Checking a username and password before allowing someone to log in",
+   "Controlling which accounts are allowed to install new software"
+  ],
+  "ms_note": "1 mark for each correct box ticked, max 2. Deduct 1 mark if more than two boxes are ticked (min 0).",
+  "allow": [
+   "Exact two options selected"
+  ],
+  "reject": [
+   "Defragmentation or peripheral/printer management options"
+  ],
+  "model_answer": "Checking a username and password before allowing someone to log in; Controlling which accounts are allowed to install new software.",
+  "guide": "User management covers accounts, logins (authentication) and access rights. Filter out options about storage or printers.",
+  "hint": "Which two options are about accounts, logins and what different people are allowed to do?",
+  "breakdown": [
+   {
+    "h": "Spot user management",
+    "b": "Authenticating logins and controlling account permissions (e.g. admin vs standard user) belong to user management."
+   },
+   {
+    "h": "Spot the distractors",
+    "b": "Reorganising disk fragments is defragmentation; sending print jobs is peripheral management."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Ticking printer jobs because a user clicked 'Print'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Name one other feature provided by OS user management on a shared computer."
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.1-b2-015",
+  "spec": "1.5.1",
+  "concepts": [
+   "memory-management"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "describe",
+  "marks": 3,
+  "difficulty": 3,
+  "question": "A student has a game, a video call and several browser tabs open on a laptop with limited RAM.<br>Describe how the operating system's memory management handles RAM while these programs are running.",
+  "ms": [
+   "Transfers / loads instructions and data for each running program from secondary storage into RAM",
+   "Allocates a separate block of memory addresses to each open program and keeps track of them so they do not overwrite each other",
+   "When RAM becomes full, moves currently inactive pages / data out of RAM into virtual memory (on secondary storage)...",
+   "...and swaps data back into RAM when the student switches back to that program",
+   "Deallocates / frees up memory space once a browser tab or program is closed"
+  ],
+  "ms_note": "1 mark per bullet, max 3.",
+  "allow": [
+   "Referring to freeing unused RAM so active programs like the game or video call have enough space"
+  ],
+  "reject": [
+   "Describing CPU time-slicing / scheduling (multitasking CPU management, not memory management)",
+   "\"It puts everything in ROM\" (incorrect; ROM is read-only start-up memory)"
+  ],
+  "model_answer": "Memory management loads the instructions and data for each open program into separate areas of RAM so they cannot overwrite each other. When RAM fills up, it moves inactive data from background browser tabs into virtual memory on secondary storage and swaps it back when needed. When a program or tab is closed, it frees up that RAM for other programs.",
+  "guide": "Notice the clue 'limited RAM'. That is your signal to include moving inactive data to virtual memory as well as allocating and freeing RAM.",
+  "hint": "Think about how the OS puts apps into RAM, keeps them separate, and copes when RAM runs out of space.",
+  "breakdown": [
+   {
+    "h": "Loading and separating",
+    "b": "The OS loads running programs into separate RAM addresses so they do not corrupt one another."
+   },
+   {
+    "h": "Handling limited RAM",
+    "b": "Inactive data is swapped out to virtual memory on secondary storage when RAM gets full."
+   },
+   {
+    "h": "Cleaning up",
+    "b": "Memory is freed when tabs or apps close."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing about CPU cores or clock speed instead of how RAM is managed."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why might the student's video call lag if the OS is constantly swapping data with secondary storage?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-008",
+  "spec": "1.5.2",
+  "concepts": [
+   "defragmentation"
+  ],
+  "paper": 1,
+  "type": "order",
+  "command": "order",
+  "marks": 3,
+  "difficulty": 2,
+  "question": "Put these steps in the correct order to show how defragmentation software reorganises a magnetic hard disk drive.",
+  "data": {
+   "items": [
+    "Scans the hard disk to find scattered fragments of files and gaps of free space",
+    "Temporarily moves file fragments out of the way to clear space",
+    "Rewrites each file's pieces next to each other in contiguous blocks",
+    "Groups all remaining free space together into one continuous area at the end of the disk"
+   ]
+  },
+  "ms": [
+   "1: Scans the hard disk to find scattered fragments of files and gaps of free space",
+   "2: Temporarily moves file fragments out of the way to clear space",
+   "3: Rewrites each file's pieces next to each other in contiguous blocks",
+   "4: Groups all remaining free space together into one continuous area at the end of the disk"
+  ],
+  "ms_note": "3 marks for all four steps in the correct order; 2 marks for two steps in the correct position; 1 mark for one step in the correct position.",
+  "allow": [
+   "Numbered 1 to 4 or letters in exact sequence"
+  ],
+  "reject": [
+   "Repeated step numbers or missing steps"
+  ],
+  "model_answer": "1. Scans the hard disk to find scattered fragments of files and gaps of free space. 2. Temporarily moves file fragments out of the way to clear space. 3. Rewrites each file's pieces next to each other in contiguous blocks. 4. Groups all remaining free space together into one continuous area at the end of the disk.",
+  "guide": "Find the clear start and finish first: the software must scan the disk before moving anything, and grouping remaining free space happens at the end.",
+  "hint": "What must the software do before it moves any files, and what is left grouped together at the very end?",
+  "breakdown": [
+   {
+    "h": "Start with scanning",
+    "b": "The utility first inspects the disk to see where fragments and gaps are."
+   },
+   {
+    "h": "Make room and rewrite",
+    "b": "Pieces are shifted temporarily so each file can be rewritten contiguously."
+   },
+   {
+    "h": "End result",
+    "b": "All unused space ends up grouped together at the end of the disk."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Putting 'rewrites pieces next to each other' before 'moves fragments out of the way'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Why does defragmentation need some free space on the hard disk before it can run?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-009",
+  "spec": "1.5.2",
+  "concepts": [
+   "utility-software"
+  ],
+  "paper": 1,
+  "type": "one_word",
+  "command": "state",
+  "marks": 1,
+  "difficulty": 1,
+  "question": "State the general term for small system software programs, such as encryption, compression and defragmentation tools, that help maintain and optimise a computer system.",
+  "data": {
+   "accept": [
+    "utility software",
+    "utility",
+    "utilities",
+    "utility programs",
+    "utility program"
+   ]
+  },
+  "ms": [
+   "Utility software // utility (program)"
+  ],
+  "ms_note": "1 mark for the correct term. Ignore capitalisation and minor spelling errors.",
+  "allow": [
+   "Utilities / utility program(s)"
+  ],
+  "reject": [
+   "Operating system (wrong category of system software)",
+   "Application software (incorrect)"
+  ],
+  "model_answer": "Utility software",
+  "guide": "System software is split into two main parts in J277: operating systems and utility software.",
+  "hint": "What category of system software includes tools like defragmentation and compression?",
+  "breakdown": [
+   {
+    "h": "Recall the two halves of 1.5",
+    "b": "Topic 1.5 covers operating systems (1.5.1) and utility software (1.5.2)."
+   },
+   {
+    "h": "Match the examples",
+    "b": "Encryption, compression and defragmentation are the three core examples of utility software."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Writing 'application software' or 'operating system'."
+   },
+   {
+    "h": "Follow-up",
+    "b": "How is utility software different from application software such as a word processor?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ },
+ {
+  "id": "1.5.2-b2-010",
+  "spec": "1.5.2",
+  "concepts": [
+   "encryption",
+   "lossless-compression",
+   "utility-software"
+  ],
+  "paper": 1,
+  "type": "short",
+  "command": "explain",
+  "marks": 4,
+  "difficulty": 3,
+  "question": "An architecture firm stores confidential building blueprint files on an external drive and emails copies of them to construction engineers.<br>Explain how <b>encryption software</b> and <b>lossless compression software</b> are both useful to the firm in this situation.",
+  "ms": [
+   "Encryption software: scrambles the confidential blueprint files into unreadable cipher text using a key...",
+   "...so if the external drive is lost/stolen or the email is intercepted, unauthorised people cannot view the building designs without the decryption key",
+   "Lossless compression software: reduces the file size of the large blueprint files without permanently removing any data...",
+   "...so they take up less space on the external drive / email faster to engineers while keeping every measurement and drawing detail 100% accurate when decompressed"
+  ],
+  "ms_note": "Up to 2 marks for encryption software (1 point + 1 expansion) and up to 2 marks for lossless compression software (1 point + 1 expansion), max 4. Answers must apply to the architecture firm's blueprints.",
+  "allow": [
+   "Mentioning avoiding email attachment limits for lossless compression",
+   "Protecting intellectual property / client confidentiality for encryption"
+  ],
+  "reject": [
+   "\"Keeps blueprints safe\" or \"makes files smaller\" with no explanation of how or why it matters to the firm (not enough)",
+   "Suggesting lossy compression would be fine for technical blueprints"
+  ],
+  "model_answer": "Encryption software scrambles the blueprint files into unreadable cipher text, so if the external drive is stolen or an email is intercepted, nobody can read the confidential designs without the decryption key. Lossless compression software shrinks the large blueprint files so they send faster to engineers and use less drive space, while keeping every exact measurement intact when uncompressed.",
+  "guide": "Divide a 4-mark two-part question cleanly into two 2-mark paragraphs: one for encryption (what it does + why it helps the firm) and one for lossless compression.",
+  "hint": "Give one point and a 'so that' link to the blueprints for encryption, then do the same for lossless compression.",
+  "breakdown": [
+   {
+    "h": "Encryption (2 marks)",
+    "b": "Explain scrambling into cipher text, then link to protecting confidential blueprints if intercepted or if the external drive goes missing."
+   },
+   {
+    "h": "Lossless compression (2 marks)",
+    "b": "Explain reducing file size without discarding data, then link to faster emailing / less storage while keeping exact blueprint measurements."
+   },
+   {
+    "h": "Common mistakes",
+    "b": "Forgetting why compression must be 'lossless' for technical drawings where exact detail matters."
+   },
+   {
+    "h": "Follow-up",
+    "b": "Should the architecture firm compress the blueprint files before encrypting them, or encrypt them first, and why?"
+   }
+  ],
+  "source": "ai-generated",
+  "status": "draft"
+ }
+]
