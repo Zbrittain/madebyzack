@@ -217,6 +217,14 @@ export function cleanRes(list) {
     return { w, k: RES_KINDS.includes(x.k) ? x.k : "link", t: txt(x.t, 100) || "Resource", u };
   });
 }
+// Lesson notes and "taught" ticks (2026-12-11, lesson page on /my-day/): {g: class, dt, p: period, n: note, ok: 1 = taught}
+export function cleanNotes(list) {
+  if (!Array.isArray(list) || list.length > 600) throw new Problem(400, "bad_request");
+  return list.map((x) => {
+    if (!x || !isDate(x.dt)) throw new Problem(400, "bad_request");
+    return { g: txt(x.g, 40), dt: x.dt, p: txt(x.p, 20), n: txt(x.n, 400), ...(x.ok ? { ok: 1 } : {}) };
+  });
+}
 export function cleanTimetable(rows) {
   if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
   return rows.map((r) => {
@@ -437,12 +445,12 @@ export function makeHandler(deps) {
         if (!item) throw new Problem(401, "signed_out");
         if (item.role !== "teacher") throw new Problem(403, "teachers_only");   // every teacher since 2026-12-10 (was admins only)
         if (method === "GET") return reply(200, { timetable: item.tt || null });
-        if (["rows", "meetings", "covers", "days", "sow", "plan", "res"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
+        if (["rows", "meetings", "covers", "days", "sow", "plan", "res", "notes"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
         const old = item.tt || {};
         item.tt = { at: now(), rows: body.rows != null ? cleanTimetable(body.rows) : old.rows || [], meetings: body.meetings != null ? cleanMeetings(body.meetings) : old.meetings || [],
           covers: body.covers != null ? cleanCovers(body.covers) : old.covers || [], days: body.days != null ? cleanDays(body.days) : old.days || [],
           sow: body.sow != null ? cleanSow(body.sow) : old.sow || [], plan: body.plan != null ? cleanPlan(body.plan) : old.plan || [],
-          res: body.res != null ? cleanRes(body.res) : old.res || [] };
+          res: body.res != null ? cleanRes(body.res) : old.res || [], notes: body.notes != null ? cleanNotes(body.notes) : old.notes || [] };
         if (JSON.stringify(item.tt).length > 250000) throw new Problem(413, "too_big");
         await deps.db.put(item);
         return reply(200, { saved: true, timetable: item.tt });
