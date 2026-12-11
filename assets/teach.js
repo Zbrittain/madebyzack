@@ -80,6 +80,7 @@
         return '<div class="tc-lc"><a href="' + link(l) + '">' + thumb(l.top, l.s.length) + '<div class="tc-body"><b>' + esc(l.t) + '</b><div class="tc-meta"><span class="tc-tag m">My lesson</span>' + l.s.length + (l.s.length === 1 ? " slide" : " slides") + "</div></div></a>" +
           '<div class="tc-lacts"><a class="go" href="' + link(l) + '">' + I.monitor + "<span>Present</span></a>" +
           '<a href="/teach/build/#edit=' + encodeURIComponent(l.id) + '">' + I.pen + "<span>Edit</span></a>" +
+          '<button type="button" data-assign="mine:' + esc(l.id) + '" data-at="' + esc(l.t) + '">' + I.users + "<span>Set for a class</span></button>" +
           '<button type="button" data-del="' + esc(l.id) + '" class="' + (del === l.id ? "sure" : "") + '" title="' + (del === l.id ? "Tap again to delete" : "Delete") + '">' + I.xcircle + "<span>" + (del === l.id ? "Sure?" : "Delete") + "</span></button></div></div>";
       }).join("") + "</div>";
       if (!store.on()) h += '<p class="muted small">Your lessons are saved in this browser. <a href="/account/?teacher">Sign in as a teacher</a> to have them on any computer.</p>';
@@ -94,13 +95,14 @@
         (t.subs || []).map(function (p) { return p[0]; }).join(", ") + " · " + count(ftop) + " ready to use</p></div>" +
         '<a class="tl-gold" href="/teach/build/#new&top=' + ftop + '">' + I.plus + "<span>Build a " + esc(t.name) + " lesson</span></a></div>";
       var full = (C.full || []).filter(function (x) { return topOf(x.sub) === ftop; });
-      if (full.length) h += '<h3>' + I.book + "Full lessons</h3><div class=\"tl-row\">" + full.map(function (x) { return mini(x.url, I.book, "g", x.sub + " Lesson " + x.n + ": " + x.t, "Slides, worksheet and answers"); }).join("") + "</div>";
+      if (full.length) h += '<h3>' + I.book + "Full lessons</h3><div class=\"tl-row\">" + full.map(function (x) { return mini(x.url, I.book, "g", x.sub + " Lesson " + x.n + ": " + x.t, "Slides, worksheet and answers", '<button type="button" class="tl-copy" data-assign="' + esc(x.url) + '" data-at="' + esc(x.sub + " Lesson " + x.n + ": " + x.t) + '">' + I.users + "<span>Set for a class</span></button>"); }).join("") + "</div>";
       var sets = "";
       (C.ready || []).forEach(function (r) { if (r.top === ftop) sets += mini("/lessons/" + r.slug + "/", I.layers, "p", r.t, r.n + " questions · " + r.m + " marks"); });
       BUILT.forEach(function (l, i) {
         if (l.top !== ftop) return;
         sets += mini(link(l), I.layers, "p", l.sub + " " + subName(l.sub), l.s.length + " slides: explanations and exam questions",
-          '<button type="button" class="tl-copy" data-copy="' + i + '"' + (added[i] ? " disabled" : "") + ">" + (added[i] ? I.checkcircle + "<span>In My lessons</span>" : I.copy + "<span>Make a copy</span>") + "</button>");
+          '<button type="button" class="tl-copy" data-copy="' + i + '"' + (added[i] ? " disabled" : "") + ">" + (added[i] ? I.checkcircle + "<span>In My lessons</span>" : I.copy + "<span>Make a copy</span>") + "</button>" +
+          '<button type="button" class="tl-copy" data-assign="built:' + esc(l.sub) + '" data-at="' + esc(l.sub + " " + subName(l.sub)) + '">' + I.users + "<span>Set for a class</span></button>");
       });
       if (sets) h += "<h3>" + I.layers + 'Lessons to present</h3><div class="tl-row">' + sets + "</div>";
       h += "<h3>" + I.file + 'Tests and games</h3><div class="tl-row">' +
