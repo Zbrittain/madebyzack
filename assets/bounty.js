@@ -69,6 +69,8 @@
     tick(function () {
       var t = H.root.querySelector("#tleft"), last = H.poll.last || s;
       if (t) t.textContent = H.mmss(left(last)) + " left";
+      var gl = (last.me && last.me.glitch) || 0, on = gl > clientNow(last);
+      H.root.classList.toggle("b-glitch", on);
       var th = H.root.querySelector("#thaw");
       if (th) { var sec = Math.ceil((me.frozenUntil - clientNow(last)) / 1000); th.textContent = Math.max(0, sec) + "s"; if (sec <= 0) { lastKey = ""; H.refresh(); } }
     });
@@ -103,9 +105,48 @@
           (r.right ? "" : H.esc(r.why) + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
         function next() { busy = false; lastKey = ""; H.refresh(); }
         var nx = H.root.querySelector("#nx");
-        if (nx) { nx.onclick = next; nx.focus(); } else setTimeout(next, 700);
+        if (nx) { nx.onclick = next; nx.focus(); }
+        else if (r.packet) setTimeout(function () { packets(s, H, fb, next); }, 500);
+        else setTimeout(next, 700);
       }).catch(function () { busy = false; });
     }; });
+  }
+  // Mystery packets (teacher switch): pick 1 of 3 face-down packets after a right answer. The server rolls what's
+  // inside; the card you pick flips over to show it. Keys 1, 2, 3 pick too.
+  var PK = { bonus: ["Bonus coins!", "#2ec4b6"], double: ["Double coins!", "#f4b740"], lose: ["Oops, a leaky packet", "#ef6b6b"], shield: ["A free shield", "#7fb2ff"],
+             steal: ["Sneaky steal!", "#a66bff"], swap: ["Score swap!", "#ff8fd1"], glitch: ["Glitch attack!", "#4fd1c0"] };
+  function packetText(r) {
+    if (r.kind === "bonus" || r.kind === "double") return "+" + r.amt + " coins";
+    if (r.kind === "lose") return "-" + r.amt + " coins";
+    if (r.kind === "shield") return "Your next wrong answer keeps your streak";
+    if (r.kind === "steal") return "You took " + r.amt + " coins from " + r.nick;
+    if (r.kind === "swap") return "You swapped coins with " + r.nick + (r.amt >= 0 ? " (+" + r.amt + ")" : " (" + r.amt + ")");
+    if (r.kind === "glitch") return r.nick + "'s screen wobbles for 3 seconds";
+    return "";
+  }
+  function packets(s, H, fb, next) {
+    var BOX = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="16" width="36" height="26" rx="4" fill="#8e6bff"/><rect x="4" y="11" width="40" height="9" rx="3" fill="#a98bff"/><rect x="21" y="11" width="6" height="31" fill="#ffd166"/><text x="24" y="37" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="13" fill="#fff">?</text></svg>';
+    fb.innerHTML = '<div class="b-packs" role="group" aria-label="Pick a mystery packet"><p class="g-lbl">Pick a mystery packet</p><div class="b-packrow">' +
+      [0, 1, 2].map(function (i) { return '<button type="button" class="b-pack" data-p="' + i + '">' + BOX + "<span>" + (i + 1) + "</span></button>"; }).join("") + "</div></div>";
+    var done = false;
+    function pick(i) {
+      if (done) return; done = true;
+      document.removeEventListener("keydown", key, true);
+      var btn = fb.querySelector('[data-p="' + i + '"]');
+      fb.querySelectorAll(".b-pack").forEach(function (b) { b.disabled = true; if (b !== btn) b.classList.add("b-packoff"); });
+      H.call("/game/packet", { code: H.poll.code, n: s.n + 1 }).then(function (r) {
+        if (r._status !== 200) { next(); return; }
+        var k = PK[r.kind] || ["Packet", "#888"];
+        btn.classList.add("b-packopen"); btn.style.setProperty("--pk", k[1]);
+        btn.innerHTML = "<b>" + H.esc(k[0]) + "</b><span>" + H.esc(packetText(r)) + "</span>";
+        if (FX() && (r.kind === "bonus" || r.kind === "double" || r.kind === "steal")) FX().sparkle(btn, 10);
+        setTimeout(next, 1900);
+      }, next);
+    }
+    function key(ev) { var n = +ev.key; if (n >= 1 && n <= 3) { ev.preventDefault(); ev.stopPropagation(); pick(n - 1); } }
+    document.addEventListener("keydown", key, true);
+    fb.querySelectorAll(".b-pack").forEach(function (b) { b.onclick = function () { pick(+b.getAttribute("data-p")); }; });
+    setTimeout(function () { if (!done) { done = true; document.removeEventListener("keydown", key, true); next(); } }, 12000);   // nobody picked: carry on
   }
   function studentDone(s, H) {
     clearInterval(clock); lastKey = "";
@@ -127,19 +168,23 @@
   }
 
   // ---- the teacher's board --------------------------------------------------------------
+  var lastRight = null;
   function host(s, H) {
     if (s.phase === "done") return hostDone(s, H);
     var feed = (s.feed || []).map(function (f) { return f.from + f.to + f.t; }).join();
-    var key = [s.answered, s.players, feed, (s.top || []).map(function (t) { return t.coins + (t.frozen ? "f" : ""); }).join()].join("|");
+    var key = [s.answered, s.players, feed, (s.packs || []).map(function (k) { return k.t; }).join(), (s.top || []).map(function (t) { return t.coins + (t.frozen ? "f" : ""); }).join()].join("|");
     if (key !== hostKey) {
       hostKey = key;
+      var hitN = lastRight != null && s.right > lastRight ? s.right - lastRight : 0; lastRight = s.right;
+      if (hitN && H.zapBug) setTimeout(function () { H.zapBug(hitN); }, 30);
       var pc = s.answered ? Math.round(100 * s.right / s.answered) : 0;
       var squad = (s.top || []).slice().sort(function (a, b) { return a.nick < b.nick ? -1 : 1; }).map(function (t) {
         var lit = prev[t.pid] != null && t.coins > prev[t.pid]; prev[t.pid] = t.coins;
         return '<span class="g-mate' + (lit ? " g-lit" : "") + (t.frozen ? " b-frozen" : "") + '" title="' + H.esc(t.nick) + '">' + H.face(t) + "</span>"; }).join("");
       var leaders = s.settings.board ? (s.top || []).slice(0, 8).map(function (t) {
         return '<li' + (t.frozen ? ' class="b-frozen"' : "") + ">" + H.nameHTML(t) + (t.frozen ? '<span class="pill g-small">Frozen</span>' : "") + coins(t.coins) + "</li>"; }).join("") : "";
-      var news = (s.feed || []).map(function (f) { return '<li><span class="t-ico">' + ICONS[2] + "</span><span><b>" + H.esc(f.from) + "</b> froze <b>" + H.esc(f.to) + "</b>!</span></li>"; }).join("");
+      var news = (s.feed || []).map(function (f) { return '<li><span class="t-ico">' + ICONS[2] + "</span><span><b>" + H.esc(f.from) + "</b> froze <b>" + H.esc(f.to) + "</b>!</span></li>"; }).join("") +
+        (s.packs || []).map(function (k) { return '<li class="b-packnews"><span class="t-ico">?</span><span><b>' + H.esc(k.from) + "</b> " + H.esc(packetText(Object.assign({ nick: k.to }, k)).replace(/^You took/, "took").replace(/^You swapped/, "swapped").replace(/^Your next wrong answer keeps your streak$/, "got a free shield").replace(/^([+-]\d+ coins)$/, "got $1")) + "</span></li>"; }).join("");
       H.draw(H.hostTop(s) + '<div class="hostq"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' +
         '<p class="g-big">Squash bugs, earn coins, use power-ups!</p>' +
         '<p class="joincode tabnum" id="tleft" aria-label="Time left"></p>' +

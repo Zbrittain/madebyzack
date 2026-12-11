@@ -9,6 +9,10 @@
 //
 // Like Server Tycoon, everything a player does is kept in order in their ans map and replayed:
 // a number is an answer (question * 4 + choice), "p0"/"p1" buys a power-up, "f:<pid>:<ms>" is a freeze.
+// Mystery packets (teacher switch settings.packets, off by default, never in calm mode; Zack 2026-12-11): after a
+// right answer a pupil can open 1 of 3 packets. The server rolls what's inside and keeps it as
+// "m:<kind>:<amount>:<pid>:<ms>": bonus, double (+amount), lose (-amount), shield, steal / swap (amount moves from
+// that player to this one, worked out once when opened) or glitch (that player's screen wobbles for 3 seconds).
 //
 // Routes (games.mjs passes these on when the game's mode is "bounty"):
 //   /game/state {code}   /game/answer {code, n, choice}   /game/buy {code, n, item}   item 0, 1 or 2
@@ -28,12 +32,12 @@ const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 6
 export function cleanBountySettings(s) {
   s = s || {};
   const calm = !!s.calm;
-  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board && !calm, calm, theme: calm ? "calm" : "circuit", timer: 0 };
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board && !calm, calm, theme: calm ? "calm" : "circuit", timer: 0, packets: !!s.packets && !calm };
 }
 
 // Replays one player's answers and buys
 export function play(meta, p) {
-  const st = { coins: 0, earned: 0, right: 0, answered: 0, run: 0, dbl: 0, shield: 0, wrong: [], got: [], freezes: [] };
+  const st = { coins: 0, earned: 0, right: 0, answered: 0, run: 0, dbl: 0, shield: 0, wrong: [], got: [], freezes: [], packs: [], glitches: [], opened: [] };
   const ev = p.ans || {}, n = Object.keys(ev).length;
   for (let i = 0; i < n; i++) {
     const v = ev[i];
@@ -42,6 +46,16 @@ export function play(meta, p) {
         const [, to, t] = v.split(":");
         if (st.coins < POWERS[2].cost) continue;
         st.coins -= POWERS[2].cost; st.freezes.push({ to, t: Number(t) });
+        continue;
+      }
+      if (v.startsWith("m:")) {
+        const [, kind, a, to, t] = v.split(":"), amt = Number(a) || 0;
+        if (kind === "bonus" || kind === "double") { st.coins += amt; st.earned += amt; }
+        else if (kind === "lose") st.coins = Math.max(0, st.coins - amt);
+        else if (kind === "shield") st.shield++;
+        else if (kind === "steal" || kind === "swap") st.packs.push({ kind, amt, to, t: Number(t) });
+        else if (kind === "glitch") st.glitches.push({ to, t: Number(t) });
+        st.opened.push({ kind, amt, to, t: Number(t) });
         continue;
       }
       const k = Number(v.slice(1));
@@ -65,6 +79,32 @@ export function play(meta, p) {
   }
   st.n = n;
   return st;
+}
+// Everyone's rows, with the coins that moved between players (packet steals and swaps) settled
+export function rowsOf(meta, players) {
+  const rows = players.map((p) => ({ p, st: play(meta, p) }));
+  const by = new Map(rows.map((r) => [r.p.sk.slice(2), r]));
+  rows.forEach((r) => r.st.packs.forEach((k) => { const t = by.get(k.to); r.st.coins += k.amt; if (t) t.st.coins -= k.amt; }));
+  rows.forEach((r) => { r.st.coins = Math.max(0, r.st.coins); });
+  return rows;
+}
+export const GLITCH_MS = 3000;
+// What's in a packet (the pick is just for fun: the server rolls it). rand is passed in for the tests.
+export function rollPacket(rows, pid, rand = Math.random) {
+  const me = rows.find((r) => r.p.sk === "p#" + pid), others = rows.filter((r) => r !== me);
+  const c = me ? me.st.coins : 0, x = rand(), pick = () => others[Math.floor(rand() * others.length)];
+  if (x < 0.35 || !others.length && x < 0.6) return { kind: "bonus", amt: 15 + Math.floor(rand() * 26) };
+  if (x < 0.45) return { kind: "double", amt: Math.max(10, Math.min(100, c)) };
+  if (x < 0.6) return c >= 8 ? { kind: "lose", amt: Math.max(5, Math.round(c * 0.25)) } : { kind: "bonus", amt: 10 };
+  if (x < 0.7 || !others.length) return { kind: "shield", amt: 0 };
+  if (x < 0.85) {
+    const r = rivalOf(rows, pid);
+    if (!r) return { kind: "shield", amt: 0 };
+    const t = rows.find((y) => y.p === r), amt = Math.min(t.st.coins, Math.max(5, Math.round(t.st.coins * 0.15)));
+    return amt > 0 ? { kind: "steal", amt, to: r.sk.slice(2), nick: r.nick } : { kind: "bonus", amt: 10 };
+  }
+  if (x < 0.9) { const t = pick(); return { kind: "swap", amt: t.st.coins - c, to: t.p.sk.slice(2), nick: t.p.nick }; }
+  const t = pick(); return { kind: "glitch", amt: 0, to: t.p.sk.slice(2), nick: t.p.nick };
 }
 // Answer value of a right answer for this state (before it is counted)
 const gainNext = (st) => (PER_RIGHT + ((st.run + 1) % 3 === 0 ? STREAK_BONUS : 0)) * (st.dbl > 0 ? 2 : 1);
@@ -95,19 +135,33 @@ export async function bountyRoute({ path, body, code, meta, pid, isHost, games, 
     }
     return bountyView(meta, players, { isHost, pid });
   }
-  if (path === "/game/answer" || path === "/game/buy") {
+  if (path === "/game/answer" || path === "/game/buy" || path === "/game/packet") {
     if (!live()) fail(409, "too_late");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
-    const st = play(meta, p), n = Number(body.n);
+    let st = play(meta, p);
+    const n = Number(body.n);
     if (n !== st.n) fail(409, "already_answered");
+    if (path === "/game/buy" || path === "/game/packet") {
+      // Coins can move between players (packets), so buying and packets need everyone's settled coins
+      const all = rowsOf(meta, await games.players(code)), mine = all.find((r) => r.p.sk === "p#" + pid);
+      if (mine) st = mine.st;
+      if (path === "/game/packet") {
+        const last = (p.ans || {})[n - 1], qi = Math.floor(last / 4), q = meta.questions[qi];
+        if (!meta.settings.packets) fail(409, "no_packets");
+        if (typeof last !== "number" || !q || last % 4 !== q.c) fail(409, "no_packet");
+        const k = rollPacket(all, pid);
+        if (!(await games.setAnswer(code, pid, n, ["m", k.kind, k.amt, k.to || "", now].join(":")))) fail(409, "already_answered");
+        return { ok: true, kind: k.kind, amt: k.amt, nick: k.nick || null };
+      }
+    }
     if (path === "/game/buy") {
       const k = Number(body.item);
       if (!(k >= 0 && k <= 2)) fail(400, "bad_item");
       if (st.coins < POWERS[k].cost) fail(409, "too_poor");
       if (k === 2) {
         if (meta.settings.calm) fail(409, "calm");
-        const players = await games.players(code), rows = players.map((x) => ({ p: x, st: play(meta, x) }));
+        const players = await games.players(code), rows = rowsOf(meta, players);
         const target = rivalOf(rows, pid);
         if (!target) fail(409, "no_rival");
         const tp = target.sk.slice(2), fz = allFreezes(rows), until = frozenUntil(fz, tp);
@@ -120,14 +174,14 @@ export async function bountyRoute({ path, body, code, meta, pid, isHost, games, 
     }
     if (!meta.settings.calm) {
       const players = await games.players(code);
-      if (frozenUntil(allFreezes(players.map((x) => ({ p: x, st: play(meta, x) }))), pid) > now) fail(409, "frozen");
+      if (frozenUntil(allFreezes(rowsOf(meta, players)), pid) > now) fail(409, "frozen");
     }
     const qi = selfQi(pid, st.answered, meta.questions.length), q = meta.questions[qi];
     const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
     return { ok: true, right, c: q.c, why: q.why, coins: right ? gainNext(st) : 0, streak: right && (st.run + 1) % 3 === 0,
-             doubled: right && st.dbl > 0, shielded: !right && st.shield > 0 };
+             doubled: right && st.dbl > 0, shielded: !right && st.shield > 0, packet: right && !!meta.settings.packets };
   }
   if (!isHost) fail(403, "host_only");
   if (path === "/game/next") {
@@ -150,7 +204,7 @@ export async function bountyRoute({ path, body, code, meta, pid, isHost, games, 
 
 export function bountyView(meta, players, { isHost, pid }) {
   const nq = meta.questions.length, now = Date.now();
-  const rows = players.map((p) => ({ p, st: play(meta, p) }));
+  const rows = rowsOf(meta, players);
   const mine = rows.find((r) => r.p.sk === "p#" + pid);
   const nickOf = (id) => { const r = rows.find((x) => x.p.sk === "p#" + id); return r ? r.p.nick : "someone"; };
   const fz = allFreezes(rows);
@@ -172,6 +226,12 @@ export function bountyView(meta, players, { isHost, pid }) {
     out.answered = rows.reduce((a, r) => a + r.st.answered, 0);
     out.right = rows.reduce((a, r) => a + r.st.right, 0);
     out.feed = fz.filter((f) => now - f.t < 30000).slice(0, 3).map((f) => ({ from: nickOf(f.from), to: nickOf(f.to), t: f.t }));
+    if (meta.settings.packets) {
+      const opened = [];
+      rows.forEach((r) => r.st.opened.forEach((k) => opened.push({ from: r.p.nick, kind: k.kind, amt: k.amt, to: k.to ? nickOf(k.to) : null, t: k.t })));
+      out.packs = opened.filter((k) => now - k.t < 20000).sort((a, b) => b.t - a.t).slice(0, 4);
+      if (mine) out.me.glitch = rows.reduce((m, r) => r.st.glitches.reduce((mm, g) => g.to === pid ? Math.max(mm, g.t + GLITCH_MS) : mm, m), 0);
+    }
     if (mine) { const qi = selfQi(pid, mine.st.answered, nq), q = meta.questions[qi]; out.q = { q: q.q, a: q.a, t: q.t }; }
   }
   const ranked = rows.slice().sort((a, b) => b.st.coins - a.st.coins).map(pub);

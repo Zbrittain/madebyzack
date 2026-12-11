@@ -1,3 +1,4 @@
+import { rowsOf, rollPacket } from "./bounty.mjs";
 // Local test for Bug Hunt with power-ups (bounty.mjs): node backend/api/test-bounty.mjs  (no AWS needed)
 import assert from "node:assert/strict";
 process.env.TEACHER_EMAILS = "zack@school.org";
@@ -82,6 +83,26 @@ const c2 = r.code; await call("S0", "/game/join", { code: c2 }); await call("S1"
 for (let i = 0; i < 4; i++) await answer("S0", c2);
 assert.equal((await buy("S0", c2, 2)).error, "calm");
 st = await call("S0", "/game/state", { code: c2 }); assert.equal(st.settings.board, false); assert.equal(st.me.rival, null);
+
+// Mystery packets (teacher switch): one packet after each right answer, never after a wrong one, coins settle between players
+r = await call("T", "/game/create", { mode: "bounty", questions: Q, settings: { minutes: 5, packets: true } });
+const c3 = r.code; for (const w of ["S0", "S1"]) await call(w, "/game/join", { code: c3 }); await call("T", "/game/next", { code: c3 });
+r = await answer("S0", c3); assert.equal(r.packet, true);
+st = await call("S0", "/game/state", { code: c3 });
+r = await call("S0", "/game/packet", { code: c3, n: st.n }); assert.equal(r.status, 200); assert.ok(["bonus", "double", "lose", "shield", "steal", "swap", "glitch"].includes(r.kind));
+assert.equal((await call("S0", "/game/packet", { code: c3, n: st.n + 1 })).error, "no_packet");   // only one per right answer
+r = await answer("S0", c3, false); assert.ok(!r.packet);
+// A steal moves coins from the other player, and nobody goes below 0
+const fake = (pid, ans) => ({ sk: "p#" + pid, nick: pid, ans });
+const M = { questions: Q, settings: {} };
+let rows = rowsOf(M, [fake("a", { 0: 0, 1: 1 }), fake("b", { 0: 0, 1: "m:steal:5:a:1" })]);
+assert.equal(rows[0].st.coins, 5); assert.equal(rows[1].st.coins, 15);
+rows = rowsOf(M, [fake("a", { 0: 0 }), fake("b", { 0: "m:swap:10:a:1" })]);
+assert.equal(rows[0].st.coins, 0); assert.equal(rows[1].st.coins, 10);
+assert.equal(rollPacket(rows, "b", () => 0.1).kind, "bonus");
+assert.equal(rollPacket(rows, "b", () => 0.95).kind, "glitch");
+// Calm mode switches packets off
+assert.equal((await call("T", "/game/create", { mode: "bounty", questions: Q, settings: { calm: true, packets: true } })).status, 200);
 
 // Time runs out; results and review
 now += 6 * 60000;
