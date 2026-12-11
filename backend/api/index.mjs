@@ -158,7 +158,7 @@ export function cleanMeetings(list) {
   return list.map((m) => {
     if (!m || typeof m !== "object") throw new Problem(400, "bad_request");
     const dt = /^\d{4}-\d{2}-\d{2}$/.test(m.dt || "") ? m.dt : "";
-    const w = m.w >= 0 && m.w <= 4 ? Math.floor(m.w) : -1;
+    const w = m.w >= 0 && m.w <= 6 ? Math.floor(m.w) : -1;
     if (!dt && w < 0) throw new Problem(400, "bad_request");
     const out = { id: txt(m.id, 20), t: txt(m.t, 60) || "Meeting", s: hhmm(m.s), e: hhmm(m.e), r: txt(m.r, 30) };
     return dt ? { ...out, dt } : { ...out, w };
@@ -215,7 +215,7 @@ export function cleanRes(list) {
 export function cleanTimetable(rows) {
   if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
   return rows.map((r) => {
-    if (!r || typeof r !== "object" || !(r.d >= 0 && r.d <= 4)) throw new Problem(400, "bad_request");
+    if (!r || typeof r !== "object" || !(r.d >= 0 && r.d <= 6)) throw new Problem(400, "bad_request");
     return { d: Math.floor(r.d), p: txt(r.p, 20), s: hhmm(r.s), e: hhmm(r.e), g: txt(r.g, 40), r: txt(r.r, 30) };
   });
 }
