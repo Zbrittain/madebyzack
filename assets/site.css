@@ -3461,3 +3461,11 @@ main.k3wide{max-width:1120px}
 .jt-mtile svg{width:36px;height:36px;flex:none;padding:7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .jt-mtile span{display:flex;flex-direction:column;color:var(--accent);font-weight:600}.jt-mtile b{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.jt-mtile{transition:none}.jt-mtile:hover{transform:none}}
+/* Scheme of work: ready-made schemes box (Zack, 2026-12-11) */
+.md-ready{display:flex;flex-direction:column;gap:8px;border:2px dashed var(--line);border-radius:16px;padding:12px 16px;margin:14px 0}
+.md-ready.big{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.md-ready b{display:flex;gap:8px;align-items:center}.md-ready b svg{width:22px;height:22px}
+.md-ready>span{color:var(--muted)}
+.md-ready>div{display:flex;gap:8px;flex-wrap:wrap}
+.md-ready small{font-weight:400;opacity:.8}
+@media (max-width:560px){.md-sowb span{display:none}}
