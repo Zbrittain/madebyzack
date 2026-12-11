@@ -98,8 +98,14 @@ const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 20
 
 export function cleanFishSettings(s) {
   s = s || {};
-  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy), surprises: !!s.surprises, theme: "fish", calm: false, timer: 0 };
+  // units: "data" (KB, MB...) or "weight" (g, kg, tonnes: same numbers, for younger or non-CS classes).
+  // sellPoints: a buyer at the start of each place out at sea too, not just the beach. maths: a quick sum on each catch.
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, energy: cleanEnergy(s.energy), surprises: !!s.surprises, theme: "fish", calm: false, timer: 0,
+           units: s.units === "weight" ? "weight" : "data", sellPoints: !!s.sellPoints, maths: !!s.maths };
 }
+// Sell points out at sea (Zack, 2026-12-11): one near the start of each place after the reef (fish.js SELLX)
+export const SELL_X = [1020, 1770, 2520, 3270], SELL_NEAR = 110;
+export const canSell = (settings, x) => x <= HARBOUR_X + 20 || (!!(settings && settings.sellPoints) && SELL_X.some((s) => Math.abs(x - s) <= SELL_NEAR));
 
 // The teacher's own boat can have everything, for testing (Zack, 2026-12-09). Off by default: the teacher turns it
 // on or off from their shop window (/game/testall, meta.testAll). Set this to true to give it to every teacher always.
@@ -205,6 +211,7 @@ export async function fishRoute({ path, body, code, meta, pid, isHost, games, fa
     const t = now(), st = play(meta, p, t, mineAll), x = cleanX(body.x);
     if (x != null) st.x = x;
     if (path === "/game/sell") {
+      if (!canSell(meta.settings, st.x)) fail(409, "not_at_buyer");
       const sold = st.bag;
       st.sold += st.bag; st.bag = 0;
       await games.setPos(code, pid, save(st));
@@ -296,7 +303,7 @@ export function fishView(meta, players, { isHost, pid, t = Date.now() }) {
   const out = { code: meta.pk.slice(2), mode: "fish", pace: "self", phase: meta.phase, nq, settings: meta.settings, isHost,
                 joined: !!mine, players: players.length, now: t, boss: { max: 0, hp: 0, zaps: 0 } };
   const pub = (r) => ({ pid: r.p.sk.slice(2), nick: r.p.nick, look: r.p.look || null, gold: !!r.p.gold, sold: r.st.sold, caught: r.st.caught,
-                        kinds: Object.keys(r.st.book).length, right: r.st.right, n: r.st.answered, ...(isHost ? { energy: r.st.energy, bag: r.st.bag, lost: r.st.lost } : {}) });
+                        kinds: Object.keys(r.st.book).length, right: r.st.right, n: r.st.answered, ...(isHost ? { energy: r.st.energy, bag: r.st.bag, lost: r.st.lost, bite: r.st.bite } : {}) });
   if (meta.phase === "lobby" || isHost) out.names = players.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, pin: p.pin || null, gold: !!p.gold, want: isHost && p.pending ? p.want : undefined }));
   if (mine) {
     const st = mine.st;

@@ -1625,8 +1625,9 @@
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You join a team and paint too, and can switch to the class board at any time." : "You see the class board: the whole map, everyone on it, the score and the time.") + "</p></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isFi) {
+        if (setup.funits !== "weight") setup.funits = "data";
         draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
-          '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare terabyte kraken, and two fish of the same kind can be different sizes. There are 5 places to fish (coral reef, kelp forest, open sea, shipwreck, deep trench), each with its own creatures. Catches fill a bag that pupils hold a button to sell to the fish dealer at the harbour, then spend in the harbour shop on bigger bags, better rods, faster boats and new places. With the standard 20 energy, most pupils reach all 5 places in a 10 minute game. Most data sold wins (spending never lowers a score).</p>' +
+          '<p class="gm">Everyone answers questions at their own pace to earn energy, then sails out and casts into a sea of data. Every cast uses energy, more in deeper water. Fish come in all sizes, from kilobytes to a super rare terabyte kraken, and two fish of the same kind can be different sizes. There are 5 places to fish (coral reef, kelp forest, open sea, shipwreck, deep trench), each with its own creatures. Catches fill a bag that pupils hold a button to sell to the fish buyer on the beach (or at sell points out at sea), then spend in the beach shop on bigger bags, better rods, faster boats and new places. With the standard 20 energy, most pupils reach all 5 places in a 10 minute game. Most data sold wins (spending never lowers a score).</p>' +
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
@@ -1636,8 +1637,14 @@
           '<div class="gcard"><div class="opt"><span><b>Sea surprises</b><br><span class="gm g-small">On: every minute or two something happens by itself: a shark attack (sharks bite fish still in the bag, never sold data), a fish frenzy (casting costs half) or a lucky tide (rare fish bite more).</span></span>' +
           '<button type="button" class="g-chip" data-tog="fishSurprise" aria-pressed="' + !!setup.fishSurprise + '">' + (setup.fishSurprise ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
-          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
-          '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Sell points out at sea</b>' + info("On: a fish buyer waits at the start of every place (a kelp raft, a trawler, a diver and a submarine), so pupils can sell without sailing all the way back to the beach. The shop is still on the beach.") + "</span>" +
+          '<button type="button" class="g-chip" data-tog="fishSell" aria-pressed="' + (setup.fishSell !== false) + '">' + (setup.fishSell !== false ? "On" : "Off") + "</button></div>" +
+          '<div class="opt"><span><b>Show the maths</b>' + info("On: after each catch a quick sum flashes by the bag for about a second, like 1.2 MB + 300 KB = 1.5 MB, or 3 MB is more than the 1 MB space left. Good for unit conversion practice.") + "</span>" +
+          '<button type="button" class="g-chip" data-tog="fishMaths" aria-pressed="' + !!setup.fishMaths + '">' + (setup.fishMaths ? "On" : "Off") + "</button></div></div>" +
+          '<div class="gcard"><p class="g-lbl">4. Sizes in' + info("Data uses KB, MB, GB and TB (1 MB = 1000 KB), for computer science. Weight uses grams, kilograms and tonnes with the same numbers, for younger or other classes.") + "</p>" +
+          seg("funits", [["data", "Data (KB, MB, GB)"], ["weight", "Weight (g, kg, tonnes)"]]) + "</div>" +
+          '<div class="gcard"><p class="g-lbl">5. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You fish too, as your own character, and can switch to the class board at any time." : "You see the class board: every boat on the sea, the time, big catches and the top fishers.") + "</p></div>" +
           '<p class="gm g-small">While it runs, your board has buttons for Shark attack, Fish frenzy and Lucky tide.</p>' +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
@@ -1711,7 +1718,7 @@
       tidySetup();
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" || k === "raceKind" || k === "raceTopic" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" || k === "raceKind" || k === "raceTopic" || k === "funits" ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
@@ -1750,7 +1757,7 @@
         var m = Math.round(+mins.value);
         if (m >= 1 && m <= 60) { setup.minutes = m; save(); } else mins.value = setup.minutes || 8;
       };
-      root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = k === "geoMove" || k === "guardFull" ? setup[k] === false : !setup[k]; save(); }; });
+      root.querySelectorAll("[data-tog]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-tog"); setup[k] = k === "geoMove" || k === "guardFull" || k === "fishSell" ? setup[k] === false : !setup[k]; save(); }; });
       // Pin Point: the teacher's browser finds random Street View places, then the game is made with them
       // Class race / Class test: the teacher's browser picks the text from Type Trek's data
       function raceGame() {
@@ -1781,7 +1788,7 @@
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
           if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm, pvp: !!setup.paintPvp } });
-          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise } });
+          if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise, units: setup.funits === "weight" ? "weight" : "data", sellPoints: setup.fishSell !== false, maths: !!setup.fishMaths } });
           if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
           if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
           if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board, packets: !!setup.packets && !setup.calm } });
