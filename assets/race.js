@@ -30,7 +30,13 @@
         '<div id="rc-ty"></div><p class="gm" id="rc-msg" style="text-align:center">' + (race ? "Type the text to drive. A wrong key turns red: type the right one to keep going." : "Type as much as you can, as accurately as you can, before the time runs out.") + "</p>");
       P.typer = TK.typer(H.root.querySelector("#rc-ty"), s.text, {
         active: function () { return Date.now() + (s.offset || 0) >= (s.startAt || 0); },
-        onKey: function (st) { P.st = st; mine(H); },
+        onKey: function (st) {
+          P.st = st; mine(H);
+          // A streak of right letters gives your car a boost flame (just for show: it doesn't change the result)
+          P.run = st.wrong > (P.lastWrong || 0) ? 0 : (P.run || 0) + 1; P.lastWrong = st.wrong;
+          var me = H.root.querySelector('.tt-car[data-me="1"]');
+          if (me && P.run && P.run % 12 === 0) { me.classList.add("tt-boost"); clearTimeout(me._bo); me._bo = setTimeout(function () { me.classList.remove("tt-boost"); }, 1100); }
+        },
         onDone: function (st) { P.st = st; P.done = true; send(H, true); mine(H); var m = H.root.querySelector("#rc-msg"); if (m) m.innerHTML = "<b>Finished!</b> " + (race ? "Watch the others cross the line." : "Well done. Wait for the time to run out."); }
       });
       P.tick = setInterval(function () {
@@ -58,7 +64,18 @@
     P.busy = true; P.sent = { c: st.pos, e: st.wrong };
     H.call("/game/type", { code: H.poll.code, c: st.pos, e: st.wrong }).then(function () { P && (P.busy = false); }, function () { if (P) { P.busy = false; P.sent = { c: -1, e: -1 }; } });
   }
-  function place(car, f) { f = Math.max(0, Math.min(1, f || 0)); car.style.left = "calc(" + (f * 100) + "% - " + (f * 120) + "px)"; }
+  // Move a car along the track. Moving cars spin their wheels and leave speed lines; a big jump forward is a boost
+  // (a flame from the exhaust). Zack, 2026-12-11: the race looked still and boring.
+  function place(car, f) {
+    f = Math.max(0, Math.min(1, f || 0));
+    var was = car._f == null ? f : car._f; car._f = f;
+    car.style.left = "calc(" + (f * 100) + "% - " + (f * 120) + "px)";
+    if (f > was) {
+      car.classList.add("tt-go"); clearTimeout(car._go); car._go = setTimeout(function () { car.classList.remove("tt-go"); }, 1300);
+      if (f - was > 0.035 && f < 1) { car.classList.add("tt-boost"); clearTimeout(car._bo); car._bo = setTimeout(function () { car.classList.remove("tt-boost"); }, 900); }
+    }
+    if (f >= 1 && !car.classList.contains("tt-fin")) { car.classList.add("tt-fin"); if (window.MBZFX && car.getAttribute("data-me") === "1") try { MBZFX.confetti(80); } catch (e) {} }
+  }
   // The road: you and the racers nearest you (up to 6 lanes), each in their own car or bike
   function road(s, H) {
     var el = H.root.querySelector("#rc-road"); if (!el) return;

@@ -53,8 +53,20 @@
   }
 
   // ---- words -----------------------------------------------------------------------------------------------
+  // Fun word topics (Zack, 2026-12-11: computing words are good, but other topics too)
+  var FUN = {
+    animals: "cat dog cow pig hen fox owl bat bee ant rat yak emu elk ape bear lion wolf frog duck goat deer seal swan crab mole hare lamb toad moth puma tiger zebra horse sheep mouse panda koala camel shark whale snake eagle otter llama rhino squid robin heron moose bison donkey monkey rabbit turtle parrot spider beaver badger ferret hamster penguin giraffe dolphin octopus leopard gorilla buffalo kangaroo elephant flamingo crocodile hedgehog squirrel butterfly",
+    food: "egg jam pie bun tea ham pea fig nut rice cake soup corn milk pear plum lime kiwi bean meat fish chip taco apple bread pasta pizza toast mango lemon melon grape bacon salad sushi curry olive onion honey cream donut peach berry carrot banana cheese butter cookie muffin noodle orange potato tomato pepper waffle yogurt burger pancake sausage biscuit popcorn sandwich broccoli cucumber pineapple chocolate spaghetti",
+    sport: "run ski bat net cap goal ball kick swim golf race jump team club lane pass shot dive surf yoga judo polo puck pool rugby relay coach score tennis hockey boxing cycling rowing skate sprint medal match pitch serve squad karate archery netball cricket stadium referee football marathon champion trophy dribble javelin",
+    space: "sun sky orb moon star mars ring dust nova comet orbit space earth venus pluto alien laser solar lunar probe saturn jupiter uranus neptune mercury rocket galaxy planet meteor gravity crater nebula eclipse cosmos capsule shuttle station asteroid universe astronaut satellite telescope spaceship"
+  };
+  function funWords(cat, min, max) {
+    var all = FUN[cat].split(" "), w = all.filter(function (x) { return x.length >= min && x.length <= max; });
+    return w.length >= 10 ? w : all;
+  }
   function wordPool(keys, min, max, cat) {
     var w;
+    if (FUN[cat]) return funWords(cat, min, max);
     if (cat === "ks3" || cat === "gcse") {   // words from the KS3 or GCSE topic pages
       var seen = {}; w = [];
       ((TK.D() || {}).packs || []).forEach(function (p) { if (p.group === cat) (p.w || []).forEach(function (x) { if (!seen[x] && x.length >= Math.max(3, min) && x.length <= max) { seen[x] = 1; w.push(x); } }); });
@@ -69,7 +81,7 @@
   function wordGame(spec) {
     return function (G) {
       G.targets = []; G.active = null; G.spawnT = 0.4; G.time = 0; G.combo = 1; G.lastHit = -9;
-      G.pool = wordPool(G.keys, spec.min || 2, spec.max || 7, G.cat);
+      G.pool = wordPool(G.keys, G.wmin || spec.min || 2, Math.min(G.wmax || 99, spec.max || 7) + (G.wmax > 8 ? 3 : 0), G.cat);
       G.key = function (ch) {
         var t = G.active;
         if (!t) {
@@ -274,14 +286,17 @@
   // ---- the frame every canvas game runs in --------------------------------------------------------------------
   // Choices first (words, difficulty, length: Zack's report 2026-12-10), then the game. The picture always keeps its
   // 16:9 shape and fits the window (it was squashed on short laptop screens); Full screen fills the screen.
-  var SPEEDS = [["easy", "Easy", 0.7], ["normal", "Normal", 1], ["hard", "Hard", 1.35]];
+  // Difficulty is word length and speed together (Zack picked this, 2026-12-11)
+  var SPEEDS = [["easy", "Easy", 0.7, "Short words, slow", 2, 5], ["normal", "Normal", 1, "Medium words", 3, 7], ["hard", "Hard", 1.35, "Long words, fast", 5, 11]];
   var LENGTHS = [["lives", "Until I run out of lives"], ["t60", "1 minute"], ["t120", "2 minutes"], ["t300", "5 minutes"], ["p300", "Get 300 points"], ["p1000", "Get 1000 points"]];
   function opts() { try { return JSON.parse(localStorage.getItem("mbz-type-game") || "{}"); } catch (e) { return {}; } }
   function runCanvas(id, el, o, setup) {
     var g = byId[id], lives = id === "keys" || id === "rain" ? 5 : 3, raf = 0, G = null, paused = false, last = 0;
     var cfg = Object.assign({ cat: o.keys ? "mine" : "every", sp: "normal", len: "lives" }, opts());
     if (!o.keys && cfg.cat === "mine") cfg.cat = "every";
-    var cats = id === "keys" ? [["mine", "My letters"], ["every", "All letters"]] : [["mine", "My letters"], ["every", "Everyday words"], ["ks3", "KS3 computing words"], ["gcse", "GCSE computing words"]];
+    var cats = id === "keys" ? [["mine", "My letters", "Just the keys you've learned"], ["every", "All letters", "Every key"]] :
+      [["mine", "My letters", "Words from your keys"], ["every", "Everyday", "Common words"], ["animals", "Animals", "Cat, panda, zebra"], ["food", "Food", "Pizza, mango, toast"],
+       ["sport", "Sport", "Goal, tennis, relay"], ["space", "Space", "Moon, rocket, comet"], ["ks3", "KS3 computing", "From the KS3 pages"], ["gcse", "GCSE computing", "From the GCSE pages"]];
     if (!o.keys) cats = cats.filter(function (c) { return c[0] !== "mine"; });
     if (!cats.some(function (c) { return c[0] === cfg.cat; })) cfg.cat = cats[0][0];
     function keyName() { return cfg.len === "lives" ? id : id + "-" + cfg.len; }
@@ -290,17 +305,17 @@
       if (!b) return "No best score yet for this choice.";
       return cfg.len.charAt(0) === "p" ? "Quickest to " + cfg.len.slice(1) + " points: " + Math.floor(b / 60) + ":" + ("0" + b % 60).slice(-2) : "Best: " + b + " points";
     }
-    function chips(list, cur, k) { return '<div class="tt-chips">' + list.map(function (x) { return '<button type="button" class="tt-chip" data-' + k + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>"; }
-    // 1. the choices
+    function tiles(list, cur, k) { return '<div class="tt-tiles">' + list.map(function (x) { return '<button type="button" class="tt-tile" data-' + k + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '"><b>' + esc(x[1]) + "</b>" + (x[3] || x[2] && typeof x[2] === "string" ? "<span>" + esc(typeof x[2] === "string" ? x[2] : x[3]) + "</span>" : "") + "</button>"; }).join("") + "</div>"; }
+    // 1. the choices (Zack, 2026-12-11): a banner, three rows of big tiles, and a huge Play button with your best score.
+    // The last choice is remembered.
     function menu() {
       stopGame();
-      el.innerHTML = '<div class="tt-h"><div><h1>' + esc(g.name) + '</h1><p class="gm">' + esc(g.how) + "</p></div></div>" +
-        '<div class="tt-cols"><div class="gcard" style="display:flex;flex-direction:column;gap:12px">' +
-        '<div><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + "</p>" + chips(cats, cfg.cat, "cat") + (o.keys ? "" : '<p class="gm g-small" style="margin-top:6px">Finish some lessons and "My letters" uses just the keys you have learned.</p>') + "</div>" +
-        '<div><p class="g-lbl">Difficulty</p>' + chips(SPEEDS, cfg.sp, "sp") + "</div>" +
-        '<div><p class="g-lbl">How long</p>' + chips(LENGTHS, cfg.len, "len") + "</div>" +
-        '<div class="tt-row"><button type="button" class="gbtn" id="tg-go">Play</button><span class="gm g-small">or press Enter</span></div></div>' +
-        '<div class="gcard tt-gart" style="padding:0;overflow:hidden">' + g.art() + '<p style="padding:10px 14px" class="tt-stat">' + bestText() + "</p></div></div>";
+      el.innerHTML = '<div class="tt-banner tt-bn-' + id + '"><span class="tt-bart" aria-hidden="true">' + g.art() + '</span><div class="tt-btxt"><span class="tt-badge">Solo</span><h1>' + esc(g.name) + "</h1><p>" + esc(g.how) + "</p></div></div>" +
+        '<div class="tt-trows">' +
+        '<div class="tt-trow"><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + "</p>" + tiles(cats, cfg.cat, "cat") + "</div>" +
+        '<div class="tt-trow"><p class="g-lbl">Difficulty</p>' + tiles(SPEEDS, cfg.sp, "sp") + "</div>" +
+        '<div class="tt-trow"><p class="g-lbl">How long</p>' + tiles(LENGTHS, cfg.len, "len") + "</div></div>" +
+        '<div class="tt-playrow"><button type="button" class="tt-bigplay" id="tg-go"><b>Play</b><span>' + esc(bestText()) + '</span></button><span class="gm g-small">or press Enter</span></div>';
       el.querySelectorAll("[data-cat],[data-sp],[data-len]").forEach(function (b) {
         b.onclick = function () { ["cat", "sp", "len"].forEach(function (k) { if (b.hasAttribute("data-" + k)) cfg[k] = b.getAttribute("data-" + k); }); try { localStorage.setItem("mbz-type-game", JSON.stringify(cfg)); } catch (e) {} menu(); };
       });
@@ -312,9 +327,11 @@
     var cv, c, over, buf, wrap;
     function play() {
       document.removeEventListener("keydown", ent, true);
-      el.innerHTML = '<div class="tt-gwrap" id="tg-wrap"><div class="tt-gbar"><b>' + esc(g.name) + '</b><span class="gm g-small">' + esc(SPEEDS.filter(function (x) { return x[0] === cfg.sp; })[0][1] + " · " + LENGTHS.filter(function (x) { return x[0] === cfg.len; })[0][1]) + "</span>" +
-        '<span style="flex:1"></span><button type="button" class="gbtn g-ghost g-small" id="tg-menu">Change game</button></div>' +
-        '<div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over" hidden></div></div>' +
+      // The score, hearts and time sit in a bar above the game, never over it; the words on screen are listed, still, beside it
+      el.innerHTML = '<div class="tt-gwrap" id="tg-wrap"><div class="tt-gbar tt-hud"><b>' + esc(g.name) + '</b><span class="tt-hs" id="tg-score">Score 0</span><span class="tt-hs tt-combo" id="tg-combo" hidden></span>' +
+        '<span style="flex:1"></span><span class="tt-hs" id="tg-life"></span><button type="button" class="gbtn g-ghost g-small" id="tg-menu">Change game</button></div>' +
+        '<div class="tt-playgrid"><div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over" hidden></div></div>' +
+        '<div class="tt-wside"><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + '</p><ol class="tt-wlist" id="tg-words"></ol></div></div>' +
         '<p class="tt-buf" id="tg-buf" aria-live="polite"></p></div>';
       wrap = el.querySelector("#tg-wrap"); cv = el.querySelector("canvas"); c = cv.getContext("2d"); over = el.querySelector("#tg-over"); buf = el.querySelector("#tg-buf");
       var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
@@ -328,7 +345,8 @@
     }
     function start() {
       var lv = cfg.len.charAt(0) === "t" ? { k: "t", v: +cfg.len.slice(1) } : cfg.len.charAt(0) === "p" ? { k: "p", v: +cfg.len.slice(1) } : null;
-      G = { keys: o.keys, cat: cfg.cat, len: lv, speed: SPEEDS.filter(function (x) { return x[0] === cfg.sp; })[0][2], score: 0, lives: lives, maxLives: lives, right: 0, wrong: 0, words: 0, missed: 0, parts: [], texts: [], over: false };
+      var spd = SPEEDS.filter(function (x) { return x[0] === cfg.sp; })[0];
+      G = { keys: o.keys, cat: cfg.cat, len: lv, speed: spd[2], wmin: spd[4], wmax: spd[5], score: 0, lives: lives, maxLives: lives, right: 0, wrong: 0, words: 0, missed: 0, parts: [], texts: [], over: false };
       G.miss = function () { G.wrong++; G.combo = 1; buf.classList.remove("bad"); void buf.offsetWidth; buf.classList.add("bad"); };
       G.hurt = function () { G.combo = 1; G.missed++; if (G.len) { G.score = Math.max(0, G.score - 20); return; } G.lives--; if (G.lives <= 0) end(); };
       setup(G);
@@ -339,12 +357,30 @@
       if (!G || G.over) return;
       var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
       if (paused) dt = 0;
-      G.step(dt, c); drawParts(G, c, dt); hud(G, c);
+      G.step(dt, c); drawParts(G, c, dt); hudBar(); wordList();
       var a = G.active; buf.textContent = a ? a.w.slice(0, a.typed) : "";
       if (paused) { c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "800 40px Lexend, sans-serif"; c.textAlign = "center"; c.fillText("Paused: press a key to carry on", W / 2, H / 2); }
       if (G.len && G.len.k === "t" && G.time >= G.len.v) return end();
       if (G.len && G.len.k === "p" && G.score >= G.len.v) return end();
       raf = requestAnimationFrame(frame);
+    }
+    function setH(id2, html) { var e2 = el.querySelector(id2); if (e2 && e2._h !== html) { e2._h = html; e2.innerHTML = html; } return e2; }
+    function hudBar() {
+      setH("#tg-score", "Score <b>" + G.score + "</b>");
+      var cb = setH("#tg-combo", "Combo x" + G.combo); if (cb) cb.hidden = !(G.combo > 1);
+      var l = "";
+      if (G.len && G.len.k === "t") { var sl = Math.max(0, Math.ceil(G.len.v - G.time)); l = Math.floor(sl / 60) + ":" + ("0" + sl % 60).slice(-2) + " left"; }
+      else if (G.len && G.len.k === "p") l = "Goal " + G.len.v;
+      else for (var i = 0; i < G.maxLives; i++) l += '<i class="tt-heart' + (i < G.lives ? "" : " tt-hoff") + '"></i>';
+      setH("#tg-life", l);
+    }
+    // The still list: words stay in the order they came, the one you're typing is lit up, and its typed letters crack
+    function wordList() {
+      var live = (G.targets || []).filter(function (t) { return !t.dead && !t.gone; }).slice(0, 8);
+      setH("#tg-words", live.length ? live.map(function (t) {
+        var on = t === G.active, n = on ? t.typed : 0;
+        return '<li' + (on ? ' class="tt-won"' : "") + ">" + t.w.split("").map(function (ch, k) { return '<span' + (k < n ? ' class="tt-crack"' : "") + ">" + esc(ch) + "</span>"; }).join("") + "</li>";
+      }).join("") : '<li class="tt-wnone">Words appear here</li>');
     }
     function onKey(e) {
       if (!G || G.over || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -384,12 +420,14 @@
     function pick() {
       var paces = (ghostWpm ? [[ghostWpm, "Your best: " + ghostWpm + " wpm"]] : []).concat([[10, "Steady: 10 wpm"], [15, "Quick: 15 wpm"], [20, "Fast: 20 wpm"], [30, "Speedy: 30 wpm"], [40, "Turbo: 40 wpm"]]);
       if (!pace) pace = paces[0][0];
-      el.innerHTML = '<div class="tt-h"><div><h1>Ghost Race</h1><p class="gm">Pick your ride and the ghost to race. Type the words to drive. Finish first!</p></div></div>' +
+      // A small pick of rides (2 of each kind), and the Race button where you can always see it (Zack, 2026-12-11)
+      var few = [0, 1, 15, 16, 30, 31, 45, 46]; if (few.indexOf(ride) < 0) few[7] = ride;
+      el.innerHTML = '<div class="tt-banner tt-bn-ghost"><span class="tt-bart" aria-hidden="true">' + byId.ghost.art() + '</span><div class="tt-btxt"><span class="tt-badge">Solo</span><h1>Ghost Race</h1><p>Pick your ride and the ghost to race. Type the words to drive. Finish first!</p></div>' +
+        '<button type="button" class="tt-bigplay tt-bpsm" id="go"><b>Race!</b><span>' + (ghostWpm ? "Your best: " + ghostWpm + " wpm" : "No best yet") + "</span></button></div>" +
         '<div class="gcard"><p class="g-lbl">Race against</p><div class="tt-chips">' + paces.map(function (p) { return '<button type="button" class="tt-chip" data-p="' + p[0] + '" aria-pressed="' + (p[0] === pace) + '">' + esc(p[1]) + "</button>"; }).join("") + "</div>" +
         '<p class="g-lbl" style="margin-top:12px">Text level</p><div class="tt-chips">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<button type="button" class="tt-chip" data-l="' + n + '" aria-pressed="' + (n === lvl) + '">' + n + "</button>"; }).join("") + "</div></div>" +
-        '<div class="gcard"><p class="g-lbl">Your ride</p><div class="tt-rides">' + Array.apply(null, Array(TK.RIDES)).map(function (_, i) {
-          return '<button type="button" class="tt-ridebtn" data-r="' + i + '" aria-pressed="' + (i === ride) + '">' + TK.ride(i, 96) + "<span>" + esc(TK.RIDE_NAME(i)) + "</span></button>"; }).join("") + "</div></div>" +
-        '<div class="tt-row"><button type="button" class="gbtn" id="go">Race!</button></div>';
+        '<div class="gcard"><p class="g-lbl">Your ride</p><div class="tt-rides tt-rides8">' + few.map(function (i) {
+          return '<button type="button" class="tt-ridebtn" data-r="' + i + '" aria-pressed="' + (i === ride) + '">' + TK.ride(i, 96) + "<span>" + esc(TK.RIDE_NAME(i)) + "</span></button>"; }).join("") + "</div></div>";
       el.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { pace = +b.getAttribute("data-p"); pick(); }; });
       el.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { lvl = +b.getAttribute("data-l"); pick(); }; });
       el.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { ride = +b.getAttribute("data-r"); if (o.setRide) o.setRide(ride); el.querySelectorAll("[data-r]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }; });
