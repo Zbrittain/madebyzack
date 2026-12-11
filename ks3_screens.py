@@ -375,18 +375,25 @@ def screen(ref, verb="Click here", caption=""):
     return f'<figure class="sc" data-screen="{e(view)}"><div class="sc-box">{inner}</div>{cap}</figure>'
 
 
-def shot(img, hot=None, verb="Click here", caption="", alt=""):
-    """A real screenshot (assets/ks3/<img>) with an optional ring: hot = [left, top, width, height] in % of the picture."""
+def shot(img, hot=None, verb="Click here", caption="", alt="", zoom=None, side=""):
+    """A real screenshot (assets/ks3/<img>) with an optional ring: hot = [left, top, width, height] in % of the picture.
+    zoom = [left, top, width] in % of the whole screenshot: show only that part, in a 16:10 box, so small text is readable
+    (then hot is in % of that part). side = "left" / "right" puts the label beside the ring (for menus)."""
     ring = ""
     if hot:
         x, y, w, h = hot
-        ring = f'<span class="shot-ring" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" data-hot="{e(verb)}"></span>'
+        sd = f" side-{side}" if side else ""
+        ring = f'<span class="shot-ring{sd}" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" data-hot="{e(verb)}"{" data-side" if side else ""}></span>'
     cap = f'<figcaption>{e(caption)}</figcaption>' if caption else ""
-    return (f'<figure class="sc shot"><div class="sc-box"><img src="/assets/ks3/{e(img)}" alt="{e(alt or caption or verb)}" loading="lazy" decoding="async">{ring}</div>{cap}</figure>')
+    im, cls = "", ""
+    if zoom:
+        zx, zy, zw = zoom   # the screenshots are 16:10, so the part's height is in proportion
+        im, cls = f' style="width:{100 * 100 / zw:.2f}%;left:{-zx * 100 / zw:.2f}%;top:{-zy * 100 / zw:.2f}%"', " zoom"
+    return (f'<figure class="sc shot{cls}"><div class="sc-box"><img src="/assets/ks3/{e(img)}" alt="{e(alt or caption or verb)}" loading="lazy" decoding="async"{im}>{ring}</div>{cap}</figure>')
 
 
 def pic(p):
     """One picture in a step: {"screen": "view:spot"} (a drawn screen) or {"img": "blender/x.webp", "hot": [...]} (a real screenshot)."""
     if p.get("img"):
-        return shot(p["img"], p.get("hot"), p.get("verb", "Click here"), p.get("cap", ""), p.get("alt", ""))
+        return shot(p["img"], p.get("hot"), p.get("verb", "Click here"), p.get("cap", ""), p.get("alt", ""), p.get("zoom"), p.get("side", ""))
     return screen(p["screen"], p.get("verb", "Click here"), p.get("cap", ""))

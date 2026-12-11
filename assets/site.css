@@ -3305,3 +3305,10 @@ main.k3wide{max-width:1120px}
 
 /* Open preview (content/auth.json teach_open_preview, 2026-12-11): a calm gold note at the top of teacher pages */
 .pv-note{margin:0 auto 14px;max-width:60rem;padding:10px 14px;border-radius:12px;background:var(--gold-soft);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold-line);font-size:.95rem}
+
+/* Real screenshots zoomed in on one part (Blender, 2026-12-11): fixed 16:10 box, picture moved so the part fills it */
+.sc.shot.zoom .sc-box{aspect-ratio:16/10;overflow:hidden;line-height:0;container-type:inline-size}
+.sc.shot.zoom img{position:absolute;max-width:none;height:auto;border-radius:0}
+.sc.shot.zoom .shot-ring{font-size:2.05cqw}
+.shot-ring.side-right::after{top:50%;bottom:auto;left:calc(100% + .9em);right:auto;transform:translateY(-50%)}
+.shot-ring.side-left::after{top:50%;bottom:auto;left:auto;right:calc(100% + .9em);transform:translateY(-50%)}
