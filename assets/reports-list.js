@@ -6,7 +6,7 @@
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   var u = load("mbz-user");
   if (!window.mbzReports || (!window.mbzPreview && (!u || u.role !== "teacher" || !(u.admin || u.owner) || !load("mbz-session")))) {
-    box.innerHTML = '<p class="rpl-empty">This page is for the site admin. <a href="/account/?teacher">Sign in</a> to see the reports.</p>';
+    box.innerHTML = '<p class="rpl-empty">Sorry, this page is not available.</p>';
     return;
   }
   var ico = window.mbzReportIcon, call = window.mbzReports;
