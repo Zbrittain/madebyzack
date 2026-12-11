@@ -3618,15 +3618,21 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .fl-tbar i{display:block;height:100%;background:var(--good);transition:width 1s linear}
 .fl-timer.fl-low .fl-tt{color:var(--gold)}.fl-timer.fl-low .fl-tbar i{background:var(--gold)}
 .fl-timer.fl-up{border-color:var(--bad)}.fl-timer.fl-up .fl-tt{color:var(--bad)}
-.fl-timer.fl-inpres{bottom:auto;right:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,46vw);flex-wrap:nowrap;box-shadow:none;padding:4px 10px 9px;gap:10px}
-.fl-timer.fl-inpres .fl-tn2{flex:1 1 auto;min-width:0}
-.fl-timer.fl-inpres .fl-tt{font-size:1.6rem}
-.fl-timer.fl-inpres .fl-tbar{bottom:3px;height:4px}
-.fl-now{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);padding-right:10px;border-right:2px solid var(--line)}
+.fl-timer.fl-inpres{bottom:auto;right:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex-wrap:nowrap;box-shadow:none;padding:0;gap:8px;border:0;background:none;max-width:none}
+.fl-timer.fl-inpres .fl-tn2,.fl-timer.fl-inpres .fl-tbar{display:none}
+.fl-inpres .fl-now,.fl-inpres .fl-acts,.fl-inpres .fl-tgrp{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);white-space:nowrap;font-size:1rem}
+.fl-inpres .fl-acts b{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.9rem}
+.fl-inpres .fl-tgrp{padding:0 4px 0 14px;border-color:var(--gold-line)}
+.fl-timer.fl-inpres .fl-tt{font-size:1.25rem;line-height:1;min-width:3.2ch}
+.fl-timer.fl-inpres .stepbtn{white-space:nowrap;padding:0 10px;height:30px;min-height:0;border-radius:999px}
+.fl-timer.fl-inpres.fl-up .fl-tgrp{border-color:var(--bad)}
+.fl-now{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fl-timer:not(.fl-inpres) .fl-acts{display:none}
+.fl-timer:not(.fl-inpres) .fl-tgrp{display:contents}
 .fl-timer:not(.fl-inpres) .fl-now{flex:0 0 auto;border:0;padding:0}
 .fl-timer:not(.fl-inpres) .fl-tn2{flex:1 1 60%}
 .ls-pres .pr-top{position:relative}
-.fl-lprog{position:absolute;left:0;right:0;bottom:-1px;height:6px;display:flex;gap:2px}
+.fl-lprog{position:absolute;left:0;right:0;top:0;height:6px;display:flex;gap:2px}
 .fl-lprog span{position:relative;background:var(--line);overflow:hidden}
 .fl-lprog i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1s linear}
 .fl-lprog .fl-k-teach i{background:var(--accent)}.fl-lprog .fl-k-do i{background:var(--good)}.fl-lprog .fl-k-check i{background:var(--gold)}
@@ -3868,10 +3874,8 @@ button.fl-hf .ico{width:16px;height:16px}button.fl-hf[aria-pressed="true"]{backg
 .fl-mcm{font:inherit;font-size:.75rem;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--muted);padding:2px 8px;cursor:pointer}
 .fl-mcm[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold-line,#d9ad2b);color:var(--fg)}
 @media (max-width:800px){.fl-tab-mark{grid-template-columns:1fr}}
-.ls-pres .pr-grp{max-width:calc(50% - min(280px,23vw) - 40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-pres .pr-grp{max-width:calc(50% - 300px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-pres .pr-top .pr-count{margin-left:auto}
-.fl-timer.fl-inpres .stepbtn{white-space:nowrap;padding:4px 8px}
-.fl-timer.fl-inpres .fl-tt{font-size:1.4rem;line-height:1.2}
 /* Lessons page: both tabs share topic list + cards (Zack's report, 2026-12-11) */
 .tl-build{margin-bottom:20px}
 .tl-shelf>.tc-cards{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
@@ -3879,3 +3883,7 @@ button.fl-hf .ico{width:16px;height:16px}button.fl-hf[aria-pressed="true"]{backg
 .tc-tag.f{background:#e4f4e8;color:#24733a}
 .tl .tc-lacts>*{min-height:38px}
 .tl .tc-lacts [data-assign] span{font-size:.86rem}
+@media (max-width:1300px){.ls-pres .pr-th span,.ls-pres .pr-x span,.ls-pres .pr-top .pr-count{display:none}}
+.ls-pres .pr-top .pr-th{margin-left:auto}
+.fl-date{font-size:1.1em;font-weight:700;color:var(--accent);margin:0 0 .4em}
+@media (max-width:1300px){.ls-pres .pr-th,.ls-pres .pr-x{min-width:0;width:44px;padding:0;justify-content:center}}

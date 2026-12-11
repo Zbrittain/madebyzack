@@ -154,7 +154,7 @@ def build(ctx, lessons):
         def st(k):
             return f' data-st="{sid[k]}"' if timed else ""
         S = []
-        S.append(f'''<section class="ls-s ls-title fl-cover" data-part="Lesson"><p class="fl-kick">{e(sub)} {e(subname)} &middot; Lesson {L["n"]}</p>
+        S.append(f'''<section class="ls-s ls-title fl-cover" data-part="Lesson"><p class="fl-date" aria-label="Today's date"></p><p class="fl-kick">{e(sub)} {e(subname)} &middot; Lesson {L["n"]}</p>
 <h2>{e(L["title"])}</h2><p class="muted">{"50 or 60 minutes" if timed else str(L.get("minutes", 50)) + " minutes"}</p></section>''')
         # Fast Four
         ff = L["fastfour"]
