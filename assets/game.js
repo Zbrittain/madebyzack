@@ -2064,7 +2064,7 @@
           hostPick(s) +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">' + ICO.remove + (s.typed ? " Click a name to remove that pupil. They can join again with a different name." : " Click a name to remove that player.") + "</p>" : "") +
-          (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
+          (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap g-lobside"><div class="gcard g-howlob"><p class="g-lbl">How to play</p>' + howSteps(howKey(s)) + "</div>" +
           '<button type="button" class="gbtn g-startbig" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
           (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +

@@ -333,6 +333,14 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   }
 
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
+  // Pixel Pictures: a second rude guess takes the pupil out of the game, like being removed twice
+  if (path === "/game/guess" && out && out.rude === "out" && !isHost) {
+    const p = await games.getPlayer(code, pid);
+    if (p && p.crew != null) await games.release(code, p.crew, pid);
+    if (p) await games.updateMeta(code, { kickedNames: [...(meta.kickedNames || []), nameKey(p.nick)].slice(-200), kicks: Object.assign({}, meta.kicks, { [pid]: MAX_KICKS }),
+                                          rudeOut: [...(meta.rudeOut || []), p.nick].slice(-50) });
+    await modeRoute({ path: "/game/kick", body: { pid }, code, meta, pid, isHost: true, games });
+  }
   // Game over: Brittcoins for signed-in players, by finishing place (see prize below and docs/brittcoins.md)
   if (path === "/game/state" && out && out.phase === "done" && !isHost) out.prize = await prize({ out, meta, code, pid, uid, keys, users, games });
   // The podium at the end (podium.mjs), built once and kept on the game; pupils also get their own places
