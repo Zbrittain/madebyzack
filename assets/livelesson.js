@@ -122,7 +122,8 @@
       '<div class="fl-lob"><div class="fl-code"><p>Go to <b>MadeByZack.co.uk/play</b> and type</p><p class="fl-jcode">' + code.slice(0, 3) + " " + code.slice(3) + "</p>" +
       (window.MBZQR ? '<div class="fl-qr">' + MBZQR(link) + "<span>or scan</span></div>" : "") + "</div>" +
       '<div class="fl-who"><p><b class="fl-n">0</b> joined</p><ul class="fl-names"></ul></div></div>' +
-      '<div class="fl-hfoot"><span class="muted">Pupils pick a character while they wait.</span><button type="button" class="stepbtn main fl-hstart">' + ico(I.play) + "<span>Start the lesson</span></button></div>";
+      '<div class="fl-tell"></div><div class="fl-hfoot"><span class="muted">Pupils pick a character while they wait.</span><button type="button" class="stepbtn main fl-hstart">' + ico(I.play) + "<span>Start the lesson</span></button></div>";
+    if (window.MBZA && MBZA.tellClass) MBZA.tellClass(box.querySelector(".fl-tell"), code, title);
     var poll = setInterval(function () {
       if (!document.body.contains(box)) return clearInterval(poll);
       call("/game/state", { code: code }, true).then(function (s) {
@@ -135,7 +136,7 @@
     box.addEventListener("click", function (ev) {
       var b = ev.target.closest("button");
       if (!b) return;
-      if (b.classList.contains("fl-hx")) { call("/game/end", { code: code }, true); clearInterval(poll); box.remove(); document.documentElement.classList.remove("fl-hosting"); }
+      if (b.classList.contains("fl-hx")) { call("/game/end", { code: code }, true); if (window.MBZA && MBZA.tellEnd) MBZA.tellEnd(code); clearInterval(poll); box.remove(); document.documentElement.classList.remove("fl-hosting"); }
       if (b.classList.contains("fl-hstart")) {
         call("/game/next", { code: code }, true).then(function () {
           clearInterval(poll); box.remove(); document.documentElement.classList.remove("fl-hosting");
@@ -191,6 +192,7 @@
       if (b.classList.contains("fl-lv-end")) { if (!b.hasAttribute("data-sure")) { b.setAttribute("data-sure", "1"); if (window.mbzSure) mbzSure(b); else b.lastChild.textContent = "Click again to end"; return; } endLesson(); }
     });
     function endLesson() {
+      if (window.MBZA && MBZA.tellEnd) MBZA.tellEnd(code);
       call("/game/end", { code: code }, true).then(function () {
         try { sessionStorage.removeItem("mbz-fl-live-" + slug); } catch (e) {}
         bar.remove();

@@ -472,6 +472,13 @@
     }).join("");
     var all = done === st.picked.length, pct = sum ? Math.round(score * 100 / sum) : 0;
     var subs = Object.keys(bySub).sort(function (x, y) { return bySub[x][0] / bySub[x][1] - bySub[y][0] / bySub[y][1]; });
+    // Remember how each marked paper went by topic, for "Your weakest topic" on the home page (assets/home.js)
+    if (all) try {
+      var wk = JSON.parse(localStorage.getItem("mbz-weak") || "{}"), pk = key(st.picked);
+      wk.p = (wk.p || []).filter(function (x) { return x.k !== pk; }).concat([{ k: pk, s: bySub }]).slice(-20);
+      wk.n = wk.n || {}; Object.keys(bySub).forEach(function (c) { wk.n[c] = [SUBNAME[c] || "", (CFG.urls || {})[c] || ""]; });
+      localStorage.setItem("mbz-weak", JSON.stringify(wk));
+    } catch (e) {}
     var summary = all ? '<div class="rv-step rv-score"><h2>You got ' + score + " out of " + sum + " (" + pct + "%)</h2>" +
       '<p class="muted">Topics from weakest to strongest. Tap one to revise it.</p><ul class="rv-bysub">' + subs.map(function (c) {
         var v = bySub[c], w = Math.round(v[0] * 100 / v[1]);

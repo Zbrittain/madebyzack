@@ -57,6 +57,13 @@ r = await call("POST", "/classes/hw/add", { code, t: "x", due: "soon" }, sam); a
 r = await call("POST", "/classes/hw/add", { code, t: "x", due: "2026-12-20" }, zack); assert.equal(r.status, 404);
 r = await call("GET", "/classes", null, p1); assert.equal(r.joined[0].hw.length, 2); assert.equal(r.joined[0].hw[0].done, false);
 r = await call("POST", "/classes/hw/done", { code, id: hid, done: true }, p1); assert.equal(r.hw[0].done, true);
+// Lesson is live (2026-12-12)
+r = await call("POST", "/classes/live", { code, game: "123456", t: "Bug Hunt" }, sam); assert.equal(r.live.g, "123456");
+r = await call("POST", "/classes/live", { code, game: "123456" }, zack); assert.equal(r.status, 404);
+r = await call("GET", "/classes", null, p1); assert.equal(r.joined[0].live.t, "Bug Hunt");
+r = await call("POST", "/classes/live", { code, game: "", only: "999999" }, sam); assert.equal(r.live.g, "123456");   // a different game ending leaves it
+r = await call("POST", "/classes/live", { code, game: "", only: "123456" }, sam); assert.equal(r.live, null);
+r = await call("GET", "/classes", null, p1); assert.equal(r.joined[0].live, undefined);
 r = await call("GET", "/classes", null, sam); assert.equal(r.classes[0].hw[0].d.length, 1); assert.equal(r.classes[0].own, true);
 r = await call("POST", "/classes/cojoin", { code, key: "nope" }, zack); assert.equal(r.status, 404);
 r = await call("POST", "/classes/invite", { code }, sam); const key = r.key; assert.ok(key);

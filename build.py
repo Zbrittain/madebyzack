@@ -1206,6 +1206,7 @@ def build_home():
 <div class="hp-g">
   <h1 class="hp-h span for-guest">What do you want to do?</h1>
   <h1 class="hp-h span for-pupil for-teacher">Hi <span data-nick></span></h1>
+  <a class="hp-live span for-pupil" data-live hidden><span class="hp-dot"></span><span class="hp-grow"><b data-live-t></b><span data-live-l></span></span><span class="hp-btn green">Join now</span></a>
   <div class="hp-card hp-carry for-pupil" data-carry><p class="hp-cap">Start here</p>
     <div class="hp-row">{badge("book")}<div class="hp-grow"><b class="hp-big">Pick a topic to learn</b><span class="hp-small">KS3 and KS4 topics, with pictures and things to try.</span></div><a class="hp-btn" href="/study/">Start</a></div></div>
   <div class="hp-card hp-me for-pupil"><span class="hp-av" data-av></span><span class="hp-coins"><span data-coin></span><b data-coins>0</b></span><span class="hp-small">Brittcoins · <span data-badges>0</span> badges</span></div>
@@ -1217,6 +1218,8 @@ def build_home():
   <div class="hp-doors for-guest for-pupil">{pupil}</div>
   <div class="hp-doors span for-teacher">{teach}</div>
   {code.replace('class="hp-card hp-code', 'class="hp-card hp-code for-guest for-pupil')}
+  <div class="hp-card hp-weak span for-pupil" data-weak hidden><p class="hp-cap">Your weakest topic</p>
+    <div class="hp-row">{badge("target")}<div class="hp-grow"><b class="hp-big" data-weak-t></b><span class="hp-small" data-weak-l></span></div><a class="hp-btn ghost" data-weak-go>Revise it</a><a class="hp-btn" href="/revise/">Practise</a></div></div>
   <div class="span">{feat}</div>
   <p class="span hp-tlink for-guest"><a href="/account/?teacher">Teachers: sign in</a></p>
 </div>

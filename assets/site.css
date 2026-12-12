@@ -4353,3 +4353,18 @@ html[data-fl-tier="3"] .fl-more,html[data-fl-len="1"] .fl-more60{display:block}
 .hw-it.late{border-color:#e88a7d}.hw-it.done{opacity:.7}
 .hw-tick{display:inline-flex;align-items:center;gap:6px}.hw-tick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4}
 .hw-tick[aria-pressed="true"]{background:var(--good);color:#fff;border-color:var(--good)}
+/* Home: "lesson is live" banner + weakest topic (2026-12-12) */
+.hp-live{display:flex;align-items:center;gap:16px;background:#dcf5ea;border:3px solid #1a7a57;color:#0f4d36;border-radius:18px;padding:14px 20px;text-decoration:none}
+.hp-live b{display:block;font-size:1.2rem}
+:root[data-mode="dark"] .hp-live{background:#173a2c;color:#d6f5e6;border-color:#54c795}
+.hp-dot{flex:none;width:16px;height:16px;border-radius:50%;background:#1a7a57;animation:hp-pulse 1.6s ease-in-out infinite}
+@keyframes hp-pulse{0%,100%{box-shadow:0 0 0 4px #1a7a5733}50%{box-shadow:0 0 0 12px #1a7a5711}}
+.hp-btn.green{background:#1a7a57;color:#fff}
+.hp-weak .hp-row{flex-wrap:wrap}
+html[data-motion="reduce"] .hp-dot{animation:none}
+/* "Tell a class" buttons on game and live lesson lobbies (avatar.js tellClass) */
+.tellcls{margin:2px 0}
+.tc-l{margin:0 0 6px;font-weight:600;font-size:.95rem;opacity:.85}
+.tc-b{display:flex;gap:8px;flex-wrap:wrap}
+.tc-c{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;min-height:40px}
+.tc-c.on{background:#1a7a57;border-color:#1a7a57;color:#fff}

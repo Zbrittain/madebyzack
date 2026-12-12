@@ -360,7 +360,36 @@
     if (clicks.length >= 5) { clicks = []; earn({ kind: "secret", ref: "egg" }); }
   });
 
-  window.MBZA = { coin: coin, draw: drawLook, svg: svg, CROP: CROP, call: call, paint: paint, toast: toast, load: load, START: START,
+  // "Tell a class" (2026-12-12): on a game lobby or live lesson lobby the teacher taps their classes; those pupils then see
+  // "lesson is live, join now" on their home page (POST /classes/live, see backend/api/classes.mjs). tellClass draws the
+  // buttons into el (call it again after each redraw), tellEnd(game) clears it when the game ends.
+  var TC = { list: null, told: {} };
+  function tellClass(el, game, title) {
+    if (!el || !signedIn() || (load(KEY_USER) || {}).role !== "teacher") return;
+    var paintTc = function () {
+      if (!TC.list || !TC.list.length) { el.innerHTML = ""; return; }
+      var told = TC.told[game] || [];
+      el.innerHTML = '<div class="tellcls"><p class="tc-l">Show "join now" on a class\'s home page:</p><div class="tc-b">' + TC.list.map(function (c) {
+        var on = told.indexOf(c.code) >= 0;
+        return '<button type="button" class="tc-c' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-tc="' + c.code + '">' + (on ? "&#10003; " : "") + String(c.name).replace(/[<>&"]/g, "") + "</button>";
+      }).join("") + "</div></div>";
+      el.querySelectorAll("[data-tc]").forEach(function (b) { b.onclick = function () {
+        var k = b.getAttribute("data-tc"), l = TC.told[game] = TC.told[game] || [], on = l.indexOf(k) < 0;
+        if (on) l.push(k); else l.splice(l.indexOf(k), 1);
+        save("mbz-told", { g: game, c: l });
+        call("POST", "/classes/live", on ? { code: k, game: game, t: title } : { code: k, game: "", only: game }).catch(function () {});
+        paintTc();
+      }; });
+    };
+    if (TC.list) return paintTc();
+    call("GET", "/classes").then(function (j) { TC.list = ((j && j.classes) || []).map(function (c) { return { code: c.code, name: c.name }; }); paintTc(); }).catch(function () {});
+  }
+  function tellEnd(game) {
+    var t = load("mbz-told"), l = (TC.told[game] || []).concat(t && t.g === game ? t.c : []);
+    l.filter(function (c, i) { return l.indexOf(c) === i; }).forEach(function (k) { call("POST", "/classes/live", { code: k, game: "", only: game }).catch(function () {}); });
+    TC.told[game] = []; if (t && t.g === game) save("mbz-told", null);
+  }
+  window.MBZA = { coin: coin, tellClass: tellClass, tellEnd: tellEnd, draw: drawLook, svg: svg, CROP: CROP, call: call, paint: paint, toast: toast, load: load, START: START,
                   pal: { skin: SKIN, hairC: HAIRC, topC: TOPC, botC: BOTC, shoeC: SHOEC, accC: TOPC } };
   paint();
   // Check in now and then (this is also what keeps a streak going).
