@@ -4507,3 +4507,8 @@ html.embed .op-bar,html.embed .op-switch{display:none!important}
 .tc-lx a:hover,.tc-lx button:hover{border-color:var(--accent);color:var(--accent)}
 .tc-lx button:disabled{color:var(--good);cursor:default;border-color:var(--line)}
 .tc-lx button.sure{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.is-teacher .tstrip.t-show{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:10px}
+.tstrip .tstrip-h{display:inline-flex;align-items:center;gap:8px;padding:0 4px 0 8px;white-space:nowrap;color:var(--muted);font-size:.95rem}
+.tstrip .tstrip-h .ico{width:20px;height:20px}
+.tstrip-b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;min-width:0}
+.tstrip-b .stepbtn{padding:0 10px}
