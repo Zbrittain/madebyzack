@@ -172,3 +172,13 @@
     }
   }
 })();
+
+// Zoomed screenshots: the small corner picture swaps between the zoomed part and the whole screen
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('.shot-mini');
+  if (!b) return;
+  ev.preventDefault();
+  var f = b.closest('.sc.shot');
+  var on = f.classList.toggle('whole');
+  b.setAttribute('aria-label', on ? 'Zoom in again' : 'Show the whole screen');
+});

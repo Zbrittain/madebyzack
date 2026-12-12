@@ -378,18 +378,28 @@ def screen(ref, verb="Click here", caption=""):
 def shot(img, hot=None, verb="Click here", caption="", alt="", zoom=None, side=""):
     """A real screenshot (assets/ks3/<img>) with an optional ring: hot = [left, top, width, height] in % of the picture.
     zoom = [left, top, width] in % of the whole screenshot: show only that part, in a 16:10 box, so small text is readable
-    (then hot is in % of that part). side = "left" / "right" puts the label beside the ring (for menus)."""
-    ring = ""
-    if hot:
-        x, y, w, h = hot
+    (then hot is in % of that part). side = "left" / "right" puts the label beside the ring (for menus).
+    A zoomed shot also gets a small "Whole screen" picture in the corner (the zoomed part boxed); tapping it swaps
+    between the zoomed part and the whole screen (assets/ks3.js)."""
+    def ring_html(x, y, w, h, extra=""):
         sd = f" side-{side}" if side else ""
-        ring = f'<span class="shot-ring{sd}" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" data-hot="{e(verb)}"{" data-side" if side else ""}></span>'
+        return f'<span class="shot-ring{sd}{extra}" style="left:{x:.2f}%;top:{y:.2f}%;width:{w:.2f}%;height:{h:.2f}%" data-hot="{e(verb)}"{" data-side" if side else ""}></span>'
+    ring = ring_html(*hot) if hot else ""
     cap = f'<figcaption>{e(caption)}</figcaption>' if caption else ""
-    im, cls = "", ""
+    im, cls, mini = "", "", ""
     if zoom:
         zx, zy, zw = zoom   # the screenshots are 16:10, so the part's height is in proportion
         im, cls = f' style="width:{100 * 100 / zw:.2f}%;left:{-zx * 100 / zw:.2f}%;top:{-zy * 100 / zw:.2f}%"', " zoom"
-    return (f'<figure class="sc shot{cls}"><div class="sc-box"><img src="/assets/ks3/{e(img)}" alt="{e(alt or caption or verb)}" loading="lazy" decoding="async"{im}>{ring}</div>{cap}</figure>')
+        cx, cy = 50, 50
+        if hot:
+            x, y, w, h = hot
+            cx, cy = x + w / 2, y + h / 2
+            ring += ring_html(zx + x * zw / 100, zy + y * zw / 100, w * zw / 100, h * zw / 100, " wr")
+        pos = ("b" if cy < 45 else "t") + ("l" if cx > 50 else "r")
+        mini = (f'<button type="button" class="shot-mini at-{pos}" aria-label="Show the whole screen">'
+                f'<img src="/assets/ks3/{e(img)}" alt="" loading="lazy" decoding="async">'
+                f'<i style="left:{zx}%;top:{zy}%;width:{zw}%;height:{zw}%"></i><b class="mz-a">Whole screen</b><b class="mz-b">Zoom in</b></button>')
+    return (f'<figure class="sc shot{cls}"><div class="sc-box"><img src="/assets/ks3/{e(img)}" alt="{e(alt or caption or verb)}" loading="lazy" decoding="async"{im}>{ring}{mini}</div>{cap}</figure>')
 
 
 def pic(p):
