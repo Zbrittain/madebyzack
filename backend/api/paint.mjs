@@ -33,7 +33,7 @@ export const COLOURS = 4;
 // meta as "pu#<pid>" {n, at} (punches thrown) and "hit#<pid>" {n, dir, at, by} (last time punched).
 export const PUNCH_COST = 15, SAFE_MS = 3000, PUNCH_GAP = 700, PUNCH_REACH = 10;   // reach in squares, loose because positions are a moment old        // team colour pairs to pick from (the list is in paint.js)
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
-const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 5000 ? n : 60; };
+const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : 60; };
 
 export function cleanPaintSettings(s) {
   s = s || {};

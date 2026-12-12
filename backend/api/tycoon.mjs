@@ -26,10 +26,11 @@ export const SHOP = [
 // Any whole number of minutes from 1 to 60 (the teacher can type their own)
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 
+const cleanPer = (n, def) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : def; };   // gems or energy for each right answer (Zack 2026-12-12: any number up to 99999)
 export function cleanTycoonSettings(s) {
   s = s || {};
   return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board,
-           theme: "tycoon", calm: false, timer: 0 };
+           theme: "tycoon", calm: false, timer: 0, gems: cleanPer(s.gems, 1) };
 }
 
 // Replays one player's list of answers and buys
@@ -49,7 +50,7 @@ export function play(meta, p) {
     st.answered++;
     if (ch === q.c) {
       st.right++; st.run++; st.got.push(qi);
-      const gain = Math.round(perRight(st.lv) * (st.run % 3 === 0 ? 2 : 1));
+      const gain = Math.round(perRight(st.lv) * gx(meta) * (st.run % 3 === 0 ? 2 : 1));
       st.bytes += gain; st.earned += gain;
     } else {
       st.run = 0; st.wrong.push(qi);
@@ -59,6 +60,7 @@ export function play(meta, p) {
   st.n = n;
   return st;
 }
+const gx = (meta) => (meta && meta.settings && meta.settings.gems) || 1;   // the teacher's gems for each right answer, times the upgrades
 export const perRight = (lv) => Math.round(SHOP[0].levels[lv[0]] * SHOP[1].levels[lv[1]]);
 export const lossFor = (lv) => Math.floor(SHOP[0].levels[lv[0]] * SHOP[2].levels[lv[2]]);
 
@@ -91,7 +93,7 @@ export async function tycoonRoute({ path, body, code, meta, pid, isHost, games, 
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c, run = right ? st.run + 1 : 0;
     return { ok: true, right, c: q.c, why: q.why,
-             bytes: right ? Math.round(perRight(st.lv) * (run % 3 === 0 ? 2 : 1)) : -Math.min(st.bytes, lossFor(st.lv)), power: right && run % 3 === 0 };
+             bytes: right ? Math.round(perRight(st.lv) * gx(meta) * (run % 3 === 0 ? 2 : 1)) : -Math.min(st.bytes, lossFor(st.lv)), power: right && run % 3 === 0 };
   }
   if (!isHost) fail(403, "host_only");
   if (path === "/game/next") {
@@ -124,7 +126,7 @@ export function tycoonView(meta, players, { isHost, pid }) {
   if (mine) {
     const st = mine.st;
     out.me = { nick: mine.p.nick, look: mine.p.look || null, want: mine.p.pending ? mine.p.want : undefined, bytes: st.bytes, earned: st.earned, right: st.right, n: st.answered, run: st.run,
-               lv: st.lv, perRight: perRight(st.lv), loss: lossFor(st.lv) };
+               lv: st.lv, perRight: perRight(st.lv) * gx(meta), loss: lossFor(st.lv) };
     out.n = st.n;
   }
   out.shop = SHOP.map((s) => ({ name: s.name, levels: s.levels, cost: s.cost }));

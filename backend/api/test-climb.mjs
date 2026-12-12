@@ -21,7 +21,7 @@ const call = async (who, path, body) => {
 const Q = Array.from({ length: 12 }, (_, i) => ({ q: "Question " + i, a: ["A", "B", "C", "D"], c: i % 4, why: "Because " + i, t: "1.1.1" }));
 
 // The teacher's energy per right answer is kept (and kept sensible)
-let r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, energy: 9999 } });
+let r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, energy: 100000 } });
 assert.equal(r.status, 200);
 r = await call("T", "/game/create", { mode: "climb", questions: Q, settings: { minutes: 5, energy: 40 } });
 const code = r.code;

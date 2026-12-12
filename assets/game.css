@@ -1855,3 +1855,24 @@ html[data-motion="reduce"] .game .g-splash.g-splashfade{animation:none}
 @keyframes f-glint{0%,100%{transform:translateX(-30px);opacity:.25}50%{transform:translateX(30px);opacity:.8}}
 html[data-motion="reduce"] .game .f-walk,html[data-motion="reduce"] .game .f-sky i{animation:none}
 html[data-motion="reduce"] .game .f-sky-snow{display:none}
+/* Host setup, round 3 (Zack 2026-12-12): an icon before every section and option, names on one line, the "i" always
+   straight after the name, clear gaps between options in a card, icon tiles for the end screen choice */
+.game .setup .g-oic{width:20px;height:20px;flex:none;color:var(--g-hi);margin-right:8px;vertical-align:-4px}
+.game .setup .g-sec .g-sic{width:24px;height:24px;margin:0 2px 0 0}
+.game .setup .gcard>.g-lbl,.game .setup .gcard .opt>span>b{display:inline-flex;align-items:center;white-space:nowrap}
+.game .setup .gcard .opt>span{min-width:0}
+.game .setup .gcard .opt>span>br,.game .setup .gcard .opt>span>br+.gm{display:none}
+.game .setup .gcard>.g-lbl .g-info,.game .setup .gcard .opt .g-info{margin-left:8px}
+.game .setup .gcard>.opt+.opt{border-top:1px solid var(--g-line)}
+.game .setup .gcard>:not(:first-child).g-lbl,.game .setup .gcard>.g-mins+.opt,.game .setup .gcard>.g-seg+.opt{margin-top:12px;padding-top:12px;border-top:1px solid var(--g-line)}
+.game .setup .gcard>.g-lbl{margin-bottom:8px}
+.game .setup .gcard>.g-mins{margin-top:8px}
+.game .setup .g-segtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game .setup .g-segtiles .g-chip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;border-radius:14px;font-weight:700}
+.game .setup .g-segtiles .g-tic{width:34px;height:34px;margin:0;color:inherit}
+.game .setup .g-pericon{width:20px;height:20px;flex:none;margin-right:8px;display:inline-block;background:var(--g-hi);vertical-align:-4px;
+  -webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat}
+.game .setup .g-pergem{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10l4 6-9 12L3 9z'/%3E%3C/svg%3E");background:#14a89a}
+.game .setup .g-perbolt{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");background:#e8a400}
+.game .setup .g-percard .g-mins input{width:7.5em}
+.game .setup .gcard .opt>span{display:inline-flex;align-items:center}

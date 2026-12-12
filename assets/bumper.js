@@ -480,7 +480,7 @@
     else {
       var c = priceOf(P, k), need = c - P.gems;
       body = '<p class="bb-cost"><span>Level ' + (lv + 1) + " costs</span><b>" + GEM + c + "</b></p>" +
-        (need > 0 ? '<p class="bb-need"><b>You need ' + need + " more gem" + (need === 1 ? "" : "s") + ".</b><br>Answer about " + Math.ceil(need / GEMS_RIGHT) + " more question" + (need > GEMS_RIGHT ? "s" : "") + ".</p>"
+        (need > 0 ? '<p class="bb-need"><b>You need ' + need + " more gem" + (need === 1 ? "" : "s") + ".</b><br>Answer about " + Math.ceil(need / (P.gr || GEMS_RIGHT)) + " more question" + (need > GEMS_RIGHT ? "s" : "") + ".</p>"
                   : '<button type="button" class="gbtn bb-buy" id="bb-buy" data-buyfx>Buy <kbd>B</kbd></button>');
     }
     return '<div class="bb-ph"><i style="border-color:' + u[4] + ";color:" + u[4] + '">' + BOLT + "</i><div><b>" + u[1] + "</b><span>" + u[2] + '</span></div></div><div class="bb-lv">' + bars + "</div>" + body;
@@ -790,7 +790,7 @@
       H.draw(playHTML(s.settings.energy !== false));
       var $ = function (id) { return root.querySelector("#" + id); };
       var store = "mbz-bb-" + s.code, saved = (function () { try { return JSON.parse(sessionStorage.getItem(store)) || {}; } catch (e) { return {}; } })();
-      var P = { useE: s.settings.energy !== false, en: saved.en != null ? saved.en : 60, gems: 0, spent: saved.spent || 0, bonus: saved.bonus || 0, lvl: saved.lvl || { engine: 0, bumper: 0, boost: 0, grip: 0, magnet: 0 },
+      var P = { gr: s.settings.gems || GEMS_RIGHT, useE: s.settings.energy !== false, en: saved.en != null ? saved.en : 60, gems: 0, spent: saved.spent || 0, bonus: saved.bonus || 0, lvl: saved.lvl || { engine: 0, bumper: 0, boost: 0, grip: 0, magnet: 0 },
                 spd: (SPEEDS[s.settings.speed] || SPEEDS.normal)[1], live: false };
       L = { role: "pupil", H: H, P: P, pitch: me0.pitch, team: me0.team, pid: me0.pid, keys: {}, cv: $("bb-cv"), store: store, ev: saved.ev || 0, ko: -1, score: [0, 0], lastSend: 0, flash: flashIn(root) };
       buildPupilWorld(s);

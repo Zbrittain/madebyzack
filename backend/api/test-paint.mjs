@@ -22,7 +22,7 @@ const unpack = (s) => { let last = 0; return s ? s.split(",").map((d) => (last +
 const Q = Array.from({ length: 12 }, (_, i) => ({ q: "Question " + i, a: ["A", "B", "C", "D"], c: i % 4, why: "Because " + i, t: "1.1.1" }));
 
 // Settings are kept sensible
-let r = await call("T", "/game/create", { mode: "paint", questions: Q, settings: { minutes: 5, energy: 9999, colours: 7 } });
+let r = await call("T", "/game/create", { mode: "paint", questions: Q, settings: { minutes: 5, energy: 100000, colours: 7 } });
 assert.equal(r.status, 200);
 let st = await call("T", "/game/state", { code: r.code });
 assert.equal(st.settings.energy, 60); assert.equal(st.settings.colours, 0); assert.equal(st.settings.theme, "paint");
