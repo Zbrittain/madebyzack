@@ -49,7 +49,10 @@ await call("T", "/game/lesson/help", { code, pid: pid1, help: "swt" });
 assert.equal((await call("S1", "/game/state", { code })).me.help, "swt");
 assert.equal((await call("S1", "/game/lesson/done", { code, slide: 5, right: 4, n: 4 })).gems, 18);
 assert.equal((await call("S1", "/game/lesson/done", { code, slide: 5, right: 4, n: 4 })).gems, 0);
-await call("S2", "/game/lesson/done", { code, slide: 5, right: 1, n: 4 });
+await call("S2", "/game/lesson/done", { code, slide: 5, right: 1, n: 4, miss: ["WAN", "router", "WAN"] });
+const R5 = (await call("T", "/game/state", { code })).res["5"];
+assert.equal(R5.d, 2); assert.equal(R5.r, 5); assert.equal(R5.n, 8); assert.deepEqual(R5.m, ["WAN", 1]);   // the same item twice from one pupil counts once
+assert.equal((await call("S1", "/game/state", { code })).res, undefined);
 await call("S2", "/game/lesson/at", { code, slide: 5, stuck: true });
 await call("S0", "/game/lesson/left", { code });
 const b = (await call("T", "/game/state", { code })).board;

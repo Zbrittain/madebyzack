@@ -169,6 +169,20 @@
       '<button type="button" class="stepbtn fl-ib fl-lv-end" aria-label="End the lesson" data-tip="End the lesson for everyone (click twice)">' + ico(I.x) + "<span>End</span></button>";
     document.body.appendChild(bar);
     var sent = { slide: -1, st: -1 }, home = null;
+    // Live results on the board (Zack 2026-12-12): on an activity slide in Present, how many pupils have checked it,
+    // how many items were right, and the most missed item. Never any names.
+    var RES = {}, RESN = 0;
+    function drawRes() {
+      var mid = document.querySelector(".ls-pres:not([hidden]) .pr-midb"); if (!mid) return;
+      var el = mid.querySelector(".fl-lres");
+      if (!el) { el = document.createElement("span"); el.className = "fl-lres"; el.setAttribute("aria-live", "polite"); mid.insertBefore(el, mid.firstChild); }
+      var r = RES[onSlide()];
+      el.hidden = !r;
+      if (!r) return;
+      el.innerHTML = "<b>" + r.d + " of " + RESN + "</b> done<i></i><b>" + Math.round(100 * r.r / Math.max(1, r.n)) + "%</b> right" +
+        (r.m ? "<i></i>Most missed: <b>" + esc(r.m[0]) + "</b>" : "");
+    }
+    document.addEventListener("mbz-slide", function () { setTimeout(drawRes, 0); }, true);
     function onSlide() { var s = document.querySelector(".ls-pres:not([hidden]) .ls-stage > .ls-s"); return s ? +s.getAttribute("data-no") - 1 : -1; }
     setInterval(function () {
       // the bar lives inside the Present box while presenting (full screen only shows that box)
@@ -216,6 +230,7 @@
         if (s.phase === "done") { clearInterval(tick); bar.remove(); try { sessionStorage.removeItem("mbz-fl-live-" + slug); } catch (e) {} return; }
         if (!s.board) return;
         bar.querySelector(".fl-lv-n i").textContent = s.board.length;
+        RES = s.res || {}; RESN = s.board.length; drawRes();
         var st = s.board.filter(function (p) { return p.stuck; }).length, el = bar.querySelector(".fl-lv-stuck");
         el.hidden = !st; el.textContent = st + " stuck";
       });
@@ -465,7 +480,13 @@
           n = box.querySelectorAll(".fl-gap, .fl-ml:not([hidden]), .fl-order li:not([hidden]), .fl-sl").length;
           right = m ? +m[1] : /All right/.test(txt) ? n : 0; if (m) n = +m[2];
         }
-        call("/game/lesson/done", { code: code, slide: i, right: right, n: n }).then(function (r) {
+        // the items this pupil got wrong (the right answer for a gap, the item text otherwise), for the board's "most missed"
+        var miss = [];
+        if (!b.classList.contains("fl-sc")) (b.closest(".fl-act") || sec).querySelectorAll(".bad").forEach(function (x) {
+          var t = x.getAttribute("data-a") || ((x.querySelector("span") || x).textContent || "");
+          t = t.replace(/\s+/g, " ").trim().slice(0, 40); if (t && miss.indexOf(t) < 0 && miss.length < 8) miss.push(t);
+        });
+        call("/game/lesson/done", { code: code, slide: i, right: right, n: n, miss: miss }).then(function (r) {
           if (!r.ok) return;
           if (S.me) { S.me.done.push(i); S.me.gems = r.total; }
           top.querySelector(".fl-gems b").textContent = r.total;

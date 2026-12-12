@@ -16,7 +16,8 @@
 //   /game/lesson/time {code, add|sub|pause|play}  host: +1 min, -1 min, pause, play
 //   /game/lesson/reveal {code, slide}     host: show the model answers on that slide
 //   /game/lesson/help {code, pid, help}   host: help switches for one pupil ("swert" letters)
-//   /game/lesson/done {code, slide, right, n}  pupil: finished an activity (marks itself), earns Gems once per slide
+//   /game/lesson/done {code, slide, right, n, miss}  pupil: finished an activity (marks itself), earns Gems once per slide;
+//                                         miss = the items they got wrong (host state.res adds them up per slide, no names)
 //   /game/lesson/at {code, slide, stuck}  pupil: where they are, and "I'm stuck"
 //   /game/lesson/left {code}              pupil: left full screen or the page (the teacher is told)
 //   /game/lesson/ans {code, key, text}    pupil: a written answer ("<slide>.<question>"), saved as they type
@@ -96,7 +97,9 @@ export async function lessonRoute({ path, body, code, meta, pid, isHost, games, 
     p.lp.done = p.lp.done || {};
     if (p.lp.done[slide]) return { ok: true, gems: 0, total: p.lp.gems || 0 };   // Gems once per activity
     const got = S.gems ? GEMS_ACT + GEMS_RIGHT * right : 0;
-    p.lp.done[slide] = [right, n];
+    // the items this pupil got wrong (short text, up to 8), so the board can show the most missed one; never names
+    const miss = (Array.isArray(body.miss) ? body.miss : []).slice(0, 8).map((x) => String(x || "").replace(/\s+/g, " ").trim().slice(0, 40)).filter((x, i, a) => x && a.indexOf(x) === i);
+    p.lp.done[slide] = miss.length ? [right, n, miss] : [right, n];
     p.lp.gems = (p.lp.gems || 0) + got;
     p.lp.stuck = false;
     await games.putPlayer(p);
@@ -156,7 +159,18 @@ export async function lessonRoute({ path, body, code, meta, pid, isHost, games, 
       return { pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold, at: lp.at || 0, stuck: !!lp.stuck, help: lp.help || "", left: lp.left || 0,
                gems: lp.gems || 0, acts: d.length, wrote: Object.keys(lp.ans || {}).length, marked: Object.values(lp.marks || {}).reduce((a, x) => a + x[0], 0), right: d.reduce((a, x) => a + x[0], 0), n: d.reduce((a, x) => a + x[1], 0), seen: lp.seen || 0 }; };
     if (meta.phase === "lobby" || isHost) out.names = kids.map((p) => ({ pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold }));
-    if (isHost) out.board = kids.map(row);
+    if (isHost) {
+      out.board = kids.map(row);
+      // per slide, for the board (Zack 2026-12-12): how many have done it, right out of total, and the most missed item
+      const res = {};
+      for (const p of kids) for (const [k, d] of Object.entries((p.lp || {}).done || {})) {
+        const r = res[k] = res[k] || { d: 0, r: 0, n: 0, m: {} };
+        r.d++; r.r += d[0]; r.n += d[1];
+        for (const x of d[2] || []) r.m[x] = (r.m[x] || 0) + 1;
+      }
+      for (const r of Object.values(res)) { const top = Object.entries(r.m).sort((a, b) => b[1] - a[1])[0]; r.m = top ? top : null; }
+      out.res = res;
+    }
     // the podium and the Brittcoin prize rank by Gems (podium.mjs SCORE.lesson)
     if (isHost || meta.phase === "done") out.top = kids.map(row).sort((a, b) => b.gems - a.gems).map((r) => ({ pid: r.pid, nick: r.nick, look: r.look, gold: r.gold, gems: r.gems, right: r.right, n: r.n, marked: r.marked }));
     if (meta.phase === "done" && mine) out.rank = 1 + kids.filter((p) => ((p.lp || {}).gems || 0) > ((mine.lp || {}).gems || 0)).length;
