@@ -30,6 +30,18 @@ assert.ok(!R.owns(rec, "top", "circuit"));                       // needs the By
 assert.throws(() => R.cleanLook(rec, { top: "circuit" }), /not_owned/);
 assert.equal(R.cleanLook(rec, { hair: "braids", topC: 3, feat: ["aid", "aid", "x"] }).feat.join(), "aid");
 assert.throws(() => R.cleanLook(rec, { topC: 99 }));
+// look version 2: free inclusive choices, teacher outfits for teachers, shop items must be owned
+const v2 = R.cleanLook(rec, { v: 2, s: 10, hair: "locs", cover: "longhijab", cc: 3, ears: "cochlear", move: "wheelchair", health: ["cgm", "cgm", "nope"], marks: ["vitiligo"], top: "abaya", tc: 11, legs: "longskirt", feet: "flats", eyes: "lashes" });
+assert.equal(v2.v, 2); assert.equal(v2.health.join(), "cgm"); assert.equal(v2.hat, "none"); assert.equal(v2.brow, "soft"); assert.equal(v2.cover, "longhijab");
+assert.throws(() => R.cleanLook(rec, { v: 2, top: "suit" }), /not_owned/);
+assert.equal(R.cleanLook({ role: "teacher" }, { v: 2, top: "suit" }).top, "suit");
+assert.throws(() => R.cleanLook(rec, { v: 2, top: "x:circuit" }), /not_owned/);
+assert.equal(R.cleanLook(rec, { v: 2, top: "x:rugby" }).top, "x:rugby");
+assert.throws(() => R.cleanLook(rec, { v: 2, hat: "wizard" }), /not_owned/);
+assert.throws(() => R.cleanLook(rec, { v: 2, hat: "hijab" }));
+assert.throws(() => R.cleanLook(rec, { v: 2, s: 11 }));
+assert.throws(() => R.cleanLook(rec, { v: 2, hair: "mohawk" }));
+assert.throws(() => R.cleanLook(rec, { v: 2, marks: "freckles" }));
 const moved = R.cleanLook(rec, { hair: "hijab" }); assert.equal(moved.hair, "short"); assert.equal(moved.hat, "hijab");
 assert.throws(() => R.buy(rec, "hat", "crown"), /not_enough_xp/);
 R.buy(rec, "hat", "cap"); assert.ok(R.owns(rec, "hat", "cap")); assert.equal(rec.spent, 60);
