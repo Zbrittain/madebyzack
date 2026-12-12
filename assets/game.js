@@ -973,7 +973,7 @@
             return call("/game/names", { code: code });
           }).then(function (r) {
             if (r._status !== 200) return r;
-            CREW = r.crew || [];
+            CREW = r.crew || []; CREW_KIND = r.kind || "people";
             // The teacher switched on typed names: ask for one first (nameScreen joins)
             if (r.typed) return { typed: true };
             return call("/game/join", { code: code });
@@ -1035,10 +1035,11 @@
       m.innerHTML = esc(errText("sign_in_first")) + '<br><a class="gbtn" style="margin-top:10px" href="/account/?back=' + encodeURIComponent("/play/?code=" + code) + '">Sign in, then join</a>';
     }
     // The characters to pick from (the server's list, backend/api/crew.mjs), fetched once per game
-    var CREW = null, crewP = null;
+    // Guests pick a robot, signed-in pupils a person (kind from the server, 2026-12-12)
+    var CREW = null, crewP = null, CREW_KIND = "people";
     function needCrew(code, then) {
       if (CREW) return then();
-      if (!crewP) crewP = call("/game/names", { code: code }).then(function (r) { if (r._status === 200) CREW = r.crew || []; crewP = null; then(); }, function () { crewP = null; });
+      if (!crewP) crewP = call("/game/names", { code: code }).then(function (r) { if (r._status === 200) { CREW = r.crew || []; CREW_KIND = r.kind || "people"; } crewP = null; then(); }, function () { crewP = null; });
     }
     // The You bar: your character and name, kept at the top of every game screen so you know who you are
     function youBar(s) {
@@ -1065,15 +1066,17 @@
       var t = pickLeft(s);
       // Class race: after the character comes a car or motorbike (race.js ridesHTML, /game/ride)
       var rideStep = s.mode === "race" && s.rides && c.mine != null && !pickChar && window.MBZ_RACE && window.MBZ_TK;
+      var BOTN = { bit: "Bitbot", round: "Roundbot", tri: "Tribot" };
       var grid = CREW.map(function (look, i) {
+        if (!!(look && look.bot) !== (CREW_KIND === "robots")) return "";
         var mineHere = c.mine === i, lock = taken[i] && !mineHere;
         return '<button type="button" class="g-crew" data-c="' + i + '" aria-pressed="' + mineHere + '"' + (lock ? " disabled" : "") +
-          ' aria-label="Character ' + (i + 1) + (mineHere ? ", yours" : lock ? ", taken" : "") + '">' + bodySVG(look) + (lock ? LOCK : "") + "</button>";
+          ' aria-label="' + (look.bot ? look.name + " " + BOTN[look.bot] : "Character " + (i + 1)) + (mineHere ? ", yours" : lock ? ", taken" : "") + '">' + bodySVG(look) + (lock ? LOCK : "") + "</button>";
       }).join("");
       draw('<div class="g-pickhead gcard">' +
           '<span class="g-pickme">' + (c.mine != null ? bodySVG(CREW[c.mine]) : '<span class="g-q" aria-hidden="true">?</span>') + "</span>" +
           '<div><p class="g-lbl">You are</p><p class="g-namebig">' + esc(mine.nick || "") + "</p>" +
-          '<p class="gm g-small">' + (c.mine != null ? "Good pick! You can swap until the game starts." : "Pick your character below.") + "</p></div></div>" +
+          '<p class="gm g-small">' + (c.mine != null ? "Good pick! You can swap until the game starts." : CREW_KIND === "robots" ? "Pick your robot below." : "Pick your character below.") + "</p></div></div>" +
         (t != null ? '<div class="g-picktime"><div class="timer" aria-hidden="true"><i></i></div><p class="gm" id="picktl" role="status"></p></div>'
                    : '<p class="gm">Look at the board. Your teacher starts the game soon. ' + s.players + " player" + (s.players === 1 ? "" : "s") + " so far.</p>") +
         '<p role="status" class="g-pickmsg">' + esc(pickMsg) + "</p>" +
