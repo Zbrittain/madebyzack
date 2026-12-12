@@ -44,3 +44,13 @@ Check every new page, change and game against this list. The sizes live as CSS v
 - Search, text size (Aa) and the account picture sit on the right.
 - Phones: slim purple bar on top, the tabs along the bottom of the screen.
 - The path under the bar is slim text (no boxes); Back sits at its left.
+- When the row doesn't fit, the search box becomes a button first, then the tabs move to a bar along the bottom (site.js adds `.tiny`, then `.compact`). Fixed bottom things use `var(--navb)` so they sit above that bar.
+- The header id is `mbzbar` (`sitebar` is the admin banner in sitecfg.js).
+
+## Full-screen exception
+
+Present and the games run full screen with no site bar. Their top bar holds the label, timer and the shared corner icons (Full screen, Settings, Exit, icon only with hover labels); Back sits bottom left and Next bottom right.
+
+## Colours for lesson parts
+
+Lesson Builder adds `--kind-starter`, `--kind-learn`, `--kind-activity`, `--kind-task`, `--kind-check` to the token block (always with a word and an icon).
