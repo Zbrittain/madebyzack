@@ -829,7 +829,7 @@ function mbzShow(t) {
   function fits() { return bar.scrollWidth <= bar.clientWidth + 1 && (!brand || !tools || Math.abs(mid(brand) - mid(tools)) < 8); }
   function fit() {
     top.classList.remove("compact", "tiny");
-    if (!fits()) { top.classList.add("compact"); if (!fits()) top.classList.add("tiny"); }
+    if (!fits()) { top.classList.add("tiny"); if (!fits()) top.classList.add("compact"); }   // look C: search becomes a button first, then the tabs move to the bottom bar
     if (!top.classList.contains("tiny") && top.classList.contains("sopen") && getComputedStyle(document.getElementById("hsbtn")).display === "none") top.classList.remove("sopen");
   }
   fit();
@@ -3284,6 +3284,21 @@ function mbzStepWire(box, draw) {
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", note); else note();
   } } catch (e) {}
+})();
+
+// Pupil / Teacher switch in the purple menu bar (look C, Zack 2026-12-12). Only signed-in teachers see it.
+// "Pupil" shows the pupil menu (Learn, Practise, Play, Code) so teachers can see the site as pupils do. Remembered.
+(function () {
+  var root = document.documentElement, sw = document.querySelector(".viewsw");
+  if (!sw || !root.classList.contains("is-teacher")) return;
+  function set(v, save) {
+    root.classList.toggle("view-pupil", v === "pupil");
+    sw.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false"); });
+    if (save) try { localStorage.setItem("mbz-navview", v); } catch (e) {}
+  }
+  var v = "teacher"; try { v = localStorage.getItem("mbz-navview") || "teacher"; } catch (e) {}
+  set(v, false);
+  sw.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-view]"); if (b) set(b.getAttribute("data-view"), true); });
 })();
 
 // Switched OFF site-wide (Zack, 2026-12-06): set MIST_ON back to true to bring it back everywhere.

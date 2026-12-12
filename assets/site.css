@@ -1390,23 +1390,23 @@ h1{overflow-wrap:break-word}
 .top.tiny.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-2);padding:10px max(16px, env(safe-area-inset-left)) 12px}
 .top.tiny.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
 @media (max-width:959px){
-.top .topbar{flex-wrap:wrap;row-gap:8px;position:relative}
-.top .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-items:stretch}
-.top .mainnav a{justify-content:center;padding:8px 6px;min-height:42px;border:1px solid var(--line);background:var(--bg);white-space:normal;text-align:center;line-height:1.2}
-.top .mainnav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
-.top .hsearch{flex:1 1 0;position:static}
-.top .hspanel{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
-.top .tools{flex:1 1 0;min-width:0;justify-content:flex-end}
+.top:not(#mbzbar) .topbar{flex-wrap:wrap;row-gap:8px;position:relative}
+.top:not(#mbzbar) .mainnav{order:3;flex:1 1 100%;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-items:stretch}
+.top:not(#mbzbar) .mainnav a{justify-content:center;padding:8px 6px;min-height:42px;border:1px solid var(--line);background:var(--bg);white-space:normal;text-align:center;line-height:1.2}
+.top:not(#mbzbar) .mainnav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft)}
+.top:not(#mbzbar) .hsearch{flex:1 1 0;position:static}
+.top:not(#mbzbar) .hspanel{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
+.top:not(#mbzbar) .tools{flex:1 1 0;min-width:0;justify-content:flex-end}
 }
 @media (max-width:520px){
-.top .mainnav a{flex-direction:column;gap:3px;font-size:var(--fs-s);white-space:nowrap}
+.top:not(#mbzbar) .mainnav a{flex-direction:column;gap:3px;font-size:var(--fs-s);white-space:nowrap}
 }
 .top.tiny .mainnav a{flex-direction:column;gap:3px;font-size:var(--fs-s)}
 @media (max-width:330px){
-.top .hsearch{display:none}
-.top .hsbtn{display:inline-flex;padding:0;width:42px}
-.top.sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-2);padding:10px max(16px, env(safe-area-inset-left)) 12px}
-.top.sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
+.top:not(#mbzbar) .hsearch{display:none}
+.top:not(#mbzbar) .hsbtn{display:inline-flex;padding:0;width:42px}
+.top:not(#mbzbar).sopen .hsearch{display:block;position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--sh-2);padding:10px max(16px, env(safe-area-inset-left)) 12px}
+.top:not(#mbzbar).sopen .hspanel{position:static;width:auto;max-height:calc(100vh - 150px);box-shadow:none;border:0;padding:4px 0 0;margin-top:4px}
 }
 /* signed in: just the person icon with a small green dot, no nickname (it shows on the home page instead) */
 .acctool.in{width:42px;min-width:42px;padding:0;position:relative}
@@ -4577,3 +4577,74 @@ html.embed .op-bar,html.embed .op-switch{display:none!important}
 @media (max-width:760px){.ad-grid,.ad-games{grid-template-columns:1fr}.ad-new{grid-template-columns:repeat(2,1fr)}.ad-bar{flex-wrap:nowrap}.ad-saved{display:none}}
 .ad-grid>*,.ad-new{min-width:0}
 @media (max-width:560px){.ad-codes li{flex-wrap:wrap}.ad-codes li>span{flex:1 1 100%;order:2}.ad-codes li>b{flex:1}.ad-new{grid-template-columns:1fr}}
+
+/* ===== Look C "Colour band" menu bar + slim path bar (Zack picked 2026-12-12; docs/design-rules.md) =====
+   The header has id="mbzbar" so these rules win over the older .top / .mainnav layers above.
+   Laptop: one deep purple row, tabs with the icon beside the word, all the same width, the current tab white.
+   When the row doesn't fit (site.js adds .compact: phones, big text, wide spacing) the tabs move to a bar along the
+   bottom of the screen; when even that doesn't fit (.tiny) the search box becomes a button. */
+:root{--bar:#3b2370;--bar-ink:#fff;--bar-ink2:#e2d6f7;--bar-hover:rgba(255,255,255,.12);--navb:0px}
+:root[data-mode="dark"]{--bar:#2a1b4d}
+@media (prefers-color-scheme: dark){:root:not([data-mode]){--bar:#2a1b4d}}
+#mbzbar{background:var(--bar);border-bottom:0;color:var(--bar-ink)}
+#mbzbar .topbar{max-width:1240px;min-height:64px;padding-block:0;gap:var(--sp-4);flex-wrap:nowrap;row-gap:0}
+#mbzbar .brand{color:var(--bar-ink);font-weight:600;font-size:var(--fs-l);gap:10px}
+#mbzbar .brandmark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:var(--r-s);background:#fff;color:var(--bar)}
+#mbzbar .brandmark svg{width:20px;height:20px}
+#mbzbar .mainnav{flex:1 1 auto;justify-content:flex-start;gap:var(--sp-1);margin:0 0 0 var(--sp-3)}
+#mbzbar .mainnav a{flex-direction:row;justify-content:center;gap:8px;min-width:104px;height:42px;min-height:0;padding:0 14px;border:0;border-radius:var(--r-s);box-shadow:none;background:transparent;color:var(--bar-ink2);font-size:var(--fs-s);font-weight:500;line-height:1;white-space:nowrap}
+#mbzbar .mainnav a:hover{background:var(--bar-hover);color:#fff}
+#mbzbar .mainnav a[aria-current="page"]{background:#fff;color:#3b2370;font-weight:600}
+#mbzbar .mainnav .ico{width:1.15rem;height:1.15rem}
+#mbzbar .tools{gap:var(--sp-1)}
+#mbzbar .tool{border:0;border-radius:var(--r-s);background:transparent;color:var(--bar-ink)}
+#mbzbar .tool:hover,#mbzbar .tool[aria-expanded="true"],#mbzbar .tool[aria-current="page"]{background:var(--bar-hover);color:#fff}
+#mbzbar .hsform{border:0;border-radius:var(--r-s);background:var(--bar-hover);color:var(--bar-ink2)}
+#mbzbar .hsform input{color:#fff}
+#mbzbar .hsform input::placeholder{color:var(--bar-ink2)}
+#mbzbar .hsform:focus-within{outline:2px solid #fff;color:#fff}
+#mbzbar .hspanel,#mbzbar .setpanel{color:var(--fg)}
+#mbzbar .avxp{color:#fff}
+#mbzbar .acctool.in::after{border-color:var(--bar)}
+/* Pupil / Teacher switch: teachers only */
+.viewsw{display:none}
+.is-teacher #mbzbar .viewsw{display:flex;gap:2px;padding:3px;border-radius:var(--r-s);background:var(--bar-hover);flex:0 0 auto}
+#mbzbar .viewsw button{height:34px;padding:0 12px;border:0;border-radius:var(--r-s);background:transparent;color:var(--bar-ink2);font:inherit;font-size:var(--fs-s);cursor:pointer;white-space:nowrap}
+#mbzbar .viewsw button:hover{color:#fff}
+#mbzbar .viewsw button[aria-pressed="true"]{background:#fff;color:#3b2370;font-weight:600}
+.is-teacher.view-pupil #mbzbar .mainnav a.p-nav{display:inline-flex}
+.is-teacher.view-pupil #mbzbar .mainnav a.t-nav{display:none}
+/* Doesn't fit on one row: tabs along the bottom of the screen (icon above word) */
+#mbzbar.compact .topbar{min-height:56px;gap:var(--sp-2)}
+#mbzbar.compact .mainnav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:4px max(4px, env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(33,26,46,.06)}
+#mbzbar.compact .mainnav a{flex-direction:column;gap:3px;min-width:0;height:auto;min-height:52px;padding:6px 2px;color:var(--muted);font-size:var(--fs-xs);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#mbzbar.compact .mainnav a:hover{background:var(--chip);color:var(--fg)}
+#mbzbar.compact .mainnav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+#mbzbar.compact .mainnav .ico{width:1.3rem;height:1.3rem}
+#mbzbar.compact .hsearch{flex:1 1 0;min-width:0}
+#mbzbar.compact .tools{flex:1 1 0;min-width:0;justify-content:flex-end}
+:root:has(#mbzbar.compact){--navb:calc(64px + env(safe-area-inset-bottom))}
+:root.g-focus,:root.embed{--navb:0px}
+footer.foot{padding-bottom:calc(var(--sp-5) + var(--navb))}
+.rv-bar,.tc-strip{bottom:calc(10px + var(--navb))}
+.k3-stepnav{bottom:var(--navb)}
+#mbz-toasts{bottom:calc(max(18px, env(safe-area-inset-bottom)) + var(--navb))}
+@media (max-width:480px){#mbzbar .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* Slim path: Back (normal outlined button) then the trail as plain text links. No boxes. */
+.locbar{align-items:center;flex-direction:row;gap:var(--sp-3);padding:0;margin-top:var(--sp-4);margin-bottom:var(--sp-5);background:transparent;border:0;border-radius:0}
+main.tcwide>.locbar,main.playwide>.locbar{max-width:none}
+.locbar .backbtn{min-height:var(--btn-h-s);padding:0 12px 0 8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:500}
+.locbar .backbtn:hover{filter:none;border-color:var(--accent);color:var(--accent)}
+.locbar .trail{padding:0;border:0}
+.locbar .trail .crumbs > a,.locbar .trail .crumbs > span[aria-current]{min-height:var(--btn-h-s);padding:0 4px;border:0;background:transparent;color:var(--muted);font-weight:400}
+.locbar .trail .crumbs > a:hover{background:transparent;color:var(--accent);text-decoration:underline}
+.locbar .trail .crumbs > span[aria-current]{color:var(--fg);font-weight:600}
+@media (max-width:480px){.locbar{flex-direction:row;align-items:center}.locbar .trail{border-top:0;padding-top:0}}
+#mbzbar .hsearch{flex:0 1 240px;min-width:160px}
+#mbzbar .mainnav a{min-width:96px}
+#mbzbar .brand .brandmark{position:static;width:34px;height:34px;overflow:visible;clip:auto}
+#mbzbar.tiny .brand span:not(.brandmark){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#mbzbar.sopen .hsearch .hsform{background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+#mbzbar.sopen .hsearch .hsform input{color:var(--fg)}
+#mbzbar.sopen .hsearch .hsform input::placeholder{color:var(--muted)}
+#mbzbar.sopen .hsearch .hsform:focus-within{outline:2px solid var(--accent)}

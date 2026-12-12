@@ -625,6 +625,13 @@ TNAV = [("myday", "/my-day/", "My day", "calendar", "o"),
         ("gcse", "/study/", "Library", "layers", "")]
 # Host: no longer a top menu button (Zack's report, 2026-12-10). Teachers reach it from the Teach page's big choices.
 
+# Look C "Colour band" (Zack picked 2026-12-12, docs/design-rules.md): white logo mark on the purple bar,
+# and a Pupil / Teacher switch that only signed-in teachers see (site.js remembers it in mbz-navview).
+BRANDMARK = ('<span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
+             'stroke-linecap="round"><circle cx="6" cy="17" r="2"/><circle cx="18" cy="7" r="2"/><path d="M8 17h4a3 3 0 0 0 3-3v-4a3 3 0 0 1 3-3"/></svg></span>')
+VIEW_SWITCH = ('<div class="viewsw" role="group" aria-label="Menu">'
+               '<button type="button" data-view="pupil" aria-pressed="false">Pupil</button>'
+               '<button type="button" data-view="teacher" aria-pressed="true">Teacher</button></div>')
 TONLY = f'<span class="tonly">{svg("key")}Teacher only</span>'
 def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_title=None, index=True):
     """crumbs: [(name, link)], the last one is this page (link None).
@@ -699,10 +706,10 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
 <body>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="inner topbar">
-  <a class="brand" href="/"><img src="/assets/images/icon-64.png" alt="" width="32" height="32"><span>MadeByZack</span></a>
+<header class="top" id="mbzbar"><div class="inner topbar">
+  <a class="brand" href="/" aria-label="MadeByZack home">{BRANDMARK}<span>MadeByZack</span></a>
   <nav class="mainnav" aria-label="Main">{mainnav}</nav>
-  <div class="tools">{search_btn}{acc_btn}{SETTINGS_HTML}</div>
+  <div class="tools">{VIEW_SWITCH}{search_btn}{acc_btn}{SETTINGS_HTML}</div>
 </div></header>
 <main id="main" class="inner{(" " + main_cls) if main_cls else ""}">
 {crumb_html}
