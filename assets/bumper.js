@@ -57,12 +57,16 @@
 
   // A character's head as a picture for the canvas (assets/avatar.js draws it); a plain face if that isn't loaded
   var heads = {};
+  var BUST = "4 -14 92 106";   // in the flat drawing: the top of the hair down to just below the waist
   function headImg(look) {
     var key = JSON.stringify(look || {});
     if (heads[key]) return heads[key];
     var img = new Image();
     try {
-      var s = window.MBZA.svg(window.MBZA.CROP.head, look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="92" ');
+      // Flat characters (2026-12-12): head and body down to the waist, so they sit up in the kart; pixel style: the head
+      var flat = window.MBZA.style && window.MBZA.style() !== "pixel";
+      var s = (flat ? window.MBZA.svg(BUST, look) : window.MBZA.svg(window.MBZA.CROP.head, look)).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="' + (flat ? 111 : 92) + '" ');
+      img.bust = flat;
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
     } catch (e) { img = null; }
     return (heads[key] = img);
@@ -368,8 +372,13 @@
       ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(p[0], p[1] - rh * 0.12, rw, rh, 0, 0, 7); ctx.fill(); ctx.strokeStyle = mine ? "#ffd166" : "rgba(255,255,255,.8)"; ctx.lineWidth = Math.max(2, rw * (mine ? 0.1 : 0.07)); ctx.stroke();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(p[0] + ca * rw * 0.8, p[1] - rh * 0.12 + sa * rh * 0.8, rw * 0.16, rh * 0.16, 0, 0, 7); ctx.fill();
       ctx.fillStyle = "#1a1e3d"; ctx.beginPath(); ctx.ellipse(p[0], p[1] - rh * 0.12, rw * 0.58, rh * 0.58, 0, 0, 7); ctx.fill();
-      var hs = rw * 1.25, top = p[1] - rh * 0.1 - hs * 0.98;
-      if (k.img && k.img.complete && k.img.naturalWidth) { ctx.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); ctx.drawImage(k.img, p[0] - hs / 2, top, hs, hs * 92 / 96); }
+      var hs = rw * 1.25, top = p[1] - rh * 0.1 - hs * 0.98, seat = p[1] - rh * 0.12;
+      if (k.img && k.img.bust && k.img.complete && k.img.naturalWidth) {
+        // the driver sits IN the seat: the body is cut off by the seat's front edge
+        hs = rw * 1.3; top = seat - hs * 100 / 92;
+        ctx.save(); ctx.beginPath(); ctx.rect(p[0] - hs, top - hs, hs * 2, seat - top + hs); ctx.ellipse(p[0], seat, rw * 0.58, rh * 0.58, 0, 0, 7); ctx.clip();
+        ctx.imageSmoothingEnabled = true; ctx.drawImage(k.img, p[0] - hs / 2, top, hs, hs * 106 / 92); ctx.restore();
+      } else if (k.img && k.img.complete && k.img.naturalWidth) { ctx.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); ctx.drawImage(k.img, p[0] - hs / 2, top, hs, hs * 92 / 96); }
       else { ctx.fillStyle = "#f2c49b"; ctx.beginPath(); ctx.arc(p[0], top + hs * 0.5, hs * 0.4, 0, 7); ctx.fill(); }
       var px = o.follow ? 12 : clamp(Math.round(S * 0.9), 9, 13);
       label(p[0], top - 4, mine ? "You" : k.name, mine ? "#ffd166" : "rgba(14,18,40,.85)", mine ? "#231a00" : "#fff", px);

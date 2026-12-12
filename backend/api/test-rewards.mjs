@@ -36,7 +36,7 @@ assert.equal(v2.v, 2); assert.equal(v2.health.join(), "cgm"); assert.equal(v2.ha
 assert.throws(() => R.cleanLook(rec, { v: 2, top: "suit" }), /not_owned/);
 assert.equal(R.cleanLook({ role: "teacher" }, { v: 2, top: "suit" }).top, "suit");
 assert.throws(() => R.cleanLook(rec, { v: 2, top: "x:circuit" }), /not_owned/);
-assert.equal(R.cleanLook(rec, { v: 2, top: "x:rugby" }).top, "x:rugby");
+assert.equal(R.cleanLook(rec, { v: 2, top: "x:blazer" }).top, "x:blazer");
 assert.throws(() => R.cleanLook(rec, { v: 2, hat: "wizard" }), /not_owned/);
 assert.throws(() => R.cleanLook(rec, { v: 2, hat: "hijab" }));
 assert.throws(() => R.cleanLook(rec, { v: 2, s: 11 }));

@@ -251,7 +251,7 @@
       : p.look === "guest" ? GUEST : plain(["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c"][hash(p.nick || "") % 6]);
     var im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     var lg = p.look && p.look !== "guest" && A && A.legs ? A.legs(p.look) : null;   // flat characters: legs in their trouser and shoe colours
-    if (lg) { im.leg = lg.leg; im.shoe = lg.shoe; }
+    if (lg) { im.leg = lg.leg; im.shoe = lg.shoe; im.arm = lg.arm; im.hand = lg.hand; }
     imgs[key] = im; return im;
   }
 
@@ -405,7 +405,7 @@
       p.y = Math.max(0, ny);
     }
     if (C.buffer > 0) { C.buffer -= dt; if (p.ground && C.buffer > 0) doJump(false); }
-    p.squash = Math.max(0, p.squash - dt * 4);
+    p.squash = Math.max(0, p.squash - dt * 3.5);   // the knee bend after a landing
     p.spin = Math.max(0, (p.spin || 0) - dt * 2.6);
     // Bits: walk or jump into them
     C.world.B.forEach(function (b) {
@@ -447,6 +447,7 @@
     p.vy = 0; p.ground = true; p.on = q; p.dbl = false; p.coyote = 0;
     var fell = (p.fallFrom == null || p.fallFrom < -1e8 ? q.cy : p.fallFrom) - q.cy;
     if (fell >= 150) say("Whoops! You fell " + m(fell) + " m. Don't look down!", 2200);
+    if (fell > 12) p.squash = Math.min(1, fell / 60);
     if (fell > 30) { p.squash = 1; puff(p.x, q.cy, 6, "#d0d8e0"); }
     var before = p.best;
     p.best = Math.max(p.best, Math.round(q.cy));
@@ -649,24 +650,37 @@
   }
   // A player: their profile picture with two little feet that walk
   var HW = 32, HH = 31;
-  function sprite(x, im, px, py, face, squash, walk, air, spin) {
+  function sprite(x, im, px, py, face, land, walk, air, spin, vy) {
     x.save(); x.translate(px, py); x.scale(face < 0 ? -1 : 1, -1);
     if (spin) { x.translate(0, -SH / 2); x.rotate(-spin); x.translate(0, SH / 2); }
-    if (squash) x.scale(1 + 0.18 * squash, 1 - 0.18 * squash);
-    // A proper walk cycle (Zack, 2026-12-11): legs swing from the hips, the body bobs and leans; in the air the legs tuck
-    var ph = walk ? walk * 12 : 0, sw = walk ? Math.sin(ph) * 0.9 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 2.6 : 0;   // round 2: a bigger stride and bob, easier to see
-    var A = air ? [-0.7, 0.5] : [sw, -sw], L = air ? 5.5 : 7 + bob;
-    x.fillStyle = "#24262b";
-    [[-5, A[0]], [5, A[1]]].forEach(function (g, i) {
-      x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]);
-      if (im && im.leg) {   // flat characters (2026-12-12): rounded legs in their trousers, shoes in their shoe colour, the far leg a shade darker
+    // Walk cycle, round 3 (Zack, 2026-12-12: "still looks like Scratch"): legs swing from the hips with the feet planted,
+    // the body bobs and leans into the walk, arms swing against the legs, the knees bend on landing (no squish),
+    // the legs tuck going up and reach down coming down, and the head sways a little after a landing.
+    // Reduce motion: legs and arms stay still, no bob, lean or sway.
+    var still = calm, ph = walk && !still ? walk * 11 : 0, sw = ph ? Math.sin(ph) * 0.75 : 0;
+    var bob = ph && !air ? Math.abs(Math.cos(ph)) * 2.2 : 0;   // highest as the legs pass each other
+    var knee = still ? 0 : (land || 0) * 3.5, up = air && (vy || 0) > 0;
+    var A = air ? (still ? [0, 0] : up ? [-0.75, 0.4] : [0.25, -0.2]) : [sw, -sw], L = air ? (up ? 5 : 8) : 7 - knee * 0.6;
+    var hip = -7 - bob + knee;
+    [[-4.5, A[0], 1], [4.5, A[1], 0]].forEach(function (g) {
+      x.save(); x.translate(g[0], hip); x.rotate(g[1]);
+      if (im && im.leg) {   // flat characters: rounded legs in their trousers, shoes in their shoe colour, the far leg a shade darker
         x.fillStyle = im.leg; rr(x, -3, -1, 6, L + 1, 2.5); x.fill(); x.fillStyle = im.shoe; rr(x, -3.5, L - 3.5, 9, 4, 2); x.fill();
-        if (i) { x.fillStyle = "rgba(0,0,0,.14)"; rr(x, -3, -1, 6, L + 1, 2.5); x.fill(); }
-      } else { x.fillRect(-3, 0, 6, L); x.fillRect(-3, L - 2.5, 8, 2.5); }
+        if (g[2]) { x.fillStyle = "rgba(0,0,0,.14)"; rr(x, -3, -1, 6, L + 1, 2.5); x.fill(); }
+      } else { x.fillStyle = "#24262b"; x.fillRect(-3, 0, 6, L); x.fillRect(-3, L - 2.5, 8, 2.5); }
       x.restore(); });
-    if (walk && !air) x.rotate(0.07);
-    if (im && im.complete && im.naturalWidth) { x.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); x.drawImage(im, -HW / 2, -SH - bob, HW, HH); x.imageSmoothingEnabled = false; }
-    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -SH - bob, HW, HH); }
+    x.save();
+    if (!still) x.rotate((ph && !air ? 0.08 : 0) + (air ? (up ? -0.05 : 0.04) : 0) + Math.sin((land || 0) * Math.PI * 2) * 0.05);
+    var top = -SH - bob + knee;
+    if (im && im.complete && im.naturalWidth) { x.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); x.drawImage(im, -HW / 2, top, HW, HH); x.imageSmoothingEnabled = false; }
+    else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, top, HW, HH); }
+    // arms at the shoulders, swinging against the legs (up in the air when jumping)
+    if (im && im.arm) [[-8.5, -sw * 0.9], [8.5, sw * 0.9]].forEach(function (g, i) {
+      var r = still ? 0 : air ? (up ? (i ? -2.3 : 2.3) : (i ? -0.9 : 0.9)) : g[1];
+      x.save(); x.translate(g[0], top + HH - 7); x.rotate(r);
+      x.fillStyle = im.arm; rr(x, -2.5, -1, 5, 8, 2.5); x.fill(); x.fillStyle = im.hand; x.beginPath(); x.arc(0, 7.5, 2.6, 0, Math.PI * 2); x.fill();
+      x.restore(); });
+    x.restore();
     x.restore();
   }
   function paint(cv, dt) {
@@ -740,7 +754,7 @@
     x.globalAlpha = 1;
     // You, with a marker above
     if (p.vx && p.ground) C.walk = (C.walk || 0) + dt; else C.walk = 0;
-    sprite(x, C.sprite, p.x, p.y, p.face, p.squash, C.walk, !p.ground, p.spin ? (1 - p.spin) * Math.PI * 2 : 0);
+    sprite(x, C.sprite, p.x, p.y, p.face, p.squash, C.walk, !p.ground, p.spin ? (1 - p.spin) * Math.PI * 2 : 0, p.vy);
     x.fillStyle = "#ffd166"; x.beginPath(); x.moveTo(p.x - 5, p.y + SH + 10); x.lineTo(p.x + 5, p.y + SH + 10); x.lineTo(p.x, p.y + SH + 4); x.fill();
     // Screen overlays: height marks, the map, the way to the next checkpoint, messages
     x.setTransform(dpr, 0, 0, dpr, 0, 0);

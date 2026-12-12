@@ -24,6 +24,8 @@ Amounts live in `backend/api/catalog.json` ("xp"); the rules are in `backend/api
 
 Shop items in `catalog.json` "items" (price is the 3rd value). Hats, pets, gadgets etc. Logged as `buy:<type>`.
 
+Since 2026-12-12 (stage 4) the shop lives inside the character maker on /character/: the Top tab has a Shop part (patterned and special tops; stripy, zip jacket and rugby tops now cost 80 to 120, free clothes stay plain) and Extras > Shop has hats, glasses and gadgets. Every tile shows its price, "Yours" or the badge that unlocks it; tap to try on, then Buy. Pets are hidden (parked). Rules: looks only, no real money, no luck boxes, nothing expires, no trading.
+
 ## The log
 
 - Each student record keeps `earned` (total by source), `spentOn` (total by item type) and `log` (last 40 lines:

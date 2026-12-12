@@ -690,9 +690,10 @@
   // Leg and shoe colours, for games that draw their own legs under the head (Cloud Climb, Paint Rush)
   function legs(look) {
     if (styleNow() === "pixel") return null;
-    if (look && look.bot) { var bc = /^#[0-9a-f]{6}$/i.test(look.c || "") ? look.c : "#6a3fb0"; return { leg: vsh(bc, -.22), shoe: "#2a2340" }; }
+    if (look && look.bot) { var bc = /^#[0-9a-f]{6}$/i.test(look.c || "") ? look.c : "#6a3fb0"; return { leg: vsh(bc, -.22), shoe: "#2a2340", arm: vsh(bc, -.22), hand: "#2a2340" }; }
     var o = vnorm(Object.assign({}, START, look || {})), sk = o.head ? VSPEC[o.head].c : o.skin;
-    return { leg: o.fit === "abaya" ? o.top : o.botk === "shorts" || o.botk === "skirt" ? sk : o.botk === "boss" ? "#4a2a7a" : o.bot, shoe: o.shoek === "gold" ? "#f4b740" : o.shoe };
+    var tp = o.fit === "boss" ? "#6a3d9a" : o.fit === "shirt" || o.fit === "space" ? "#eef0f6" : o.fit === "lab" ? "#f4f5fa" : o.top;
+    return { arm: VSHORT[o.fit] ? sk : vsh(tp || "#6a3fb0", -.18), hand: sk, leg: o.fit === "abaya" ? o.top : o.botk === "shorts" || o.botk === "skirt" ? sk : o.botk === "boss" ? "#4a2a7a" : o.bot, shoe: o.shoek === "gold" ? "#f4b740" : o.shoe };
   }
   function vtop(look) {
     if (look && look.bot) return ((look.bot === "round" ? -15 : look.bot === "tri" ? -5 : -17) + 16) / 136;
