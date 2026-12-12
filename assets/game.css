@@ -1912,3 +1912,12 @@ html[data-motion="reduce"] .game .f-sky-snow{display:none}
 @keyframes f-sellglow{50%{box-shadow:0 0 0 6px rgba(255,209,102,.45),0 0 22px rgba(255,209,102,.8)}}
 .game .f-harbour.f-away #f-sellb[aria-disabled="true"]{filter:none;opacity:1;cursor:default}
 html[data-motion="reduce"] .game #f-sellb.f-sellnow{animation:none;box-shadow:0 0 0 4px #fff}
+/* Pixel Pictures, round 3 (Zack 2026-12-12): drawer and guesser splash cards are colour coded */
+.game .g-splash.g-splash-draw{background:radial-gradient(circle at 50% 40%,#ffe7a3,#f4b63f 75%);background-image:radial-gradient(circle at 50% 40%,#ffe7a3,#f4b63f 75%)}
+.game .g-splash.g-splash-guess{background:radial-gradient(circle at 50% 40%,#cfe3ff,#5b8def 75%);background-image:radial-gradient(circle at 50% 40%,#cfe3ff,#5b8def 75%)}
+.game .g-splash:is(.g-splash-draw,.g-splash-guess) :is(.g-big,.g-splash-sub){color:#14213d}
+.game .g-splash.g-splash-guess .g-big{color:#0f2a6b}.game .g-splash.g-splash-draw .g-big{color:#4a2a00}
+.game .fx-guesser{position:relative}
+.game .fx-guesser .fx-qmark{position:absolute;right:-84px;top:-34px;width:104px!important;height:104px!important;animation:fx-qbob 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+@keyframes fx-qbob{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
+html[data-motion="reduce"] .game .fx-guesser .fx-qmark{animation:none}

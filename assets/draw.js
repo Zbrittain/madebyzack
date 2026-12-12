@@ -145,11 +145,13 @@
   // The big "you're drawing" / "you're guessing" card at the start of each round
   function splashHTML(s, H, ms) {
     var who = s.drawer || {};
-    return '<div class="g-splash g-splashfade" id="dsplash" role="status" style="--sms:' + (ms || SPLASH_MS) + 'ms"><div class="g-splash-in">' + (s.amDrawer
+    // Round 3 (Zack 2026-12-12): colour coded, drawer warm gold with the pencil, guesser calm blue with a big question mark
+    return '<div class="g-splash g-splashfade ' + (s.amDrawer ? "g-splash-draw" : "g-splash-guess") + '" id="dsplash" role="status" style="--sms:' + (ms || SPLASH_MS) + 'ms"><div class="g-splash-in">' + (s.amDrawer
       ? '<div class="g-splash-face fx-drawer">' + H.face(s.me || {}) + PENCIL + '</div><p class="g-big">Your turn to draw!</p><p class="g-splash-sub">Cover your screen with your hand, then hold the button to see your word.</p>'
-      : '<div class="g-splash-face">' + H.face(who) + '</div><p class="g-big">You\'re guessing</p><p class="g-splash-sub"><b>' + H.esc(who.nick || "Someone") + "</b> is drawing. Type what you think it is.</p>") +
+      : '<div class="g-splash-face fx-guesser">' + H.face(who) + QMARK + '</div><p class="g-big">You\'re guessing</p><p class="g-splash-sub"><b>' + H.esc(who.nick || "Someone") + "</b> is drawing. Type what you think it is.</p>") +
       "</div></div>";
   }
+  var QMARK = '<svg class="fx-qmark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/><path d="M8.8 9.2a3.3 3.3 0 1 1 4.6 3c-.9.4-1.4 1-1.4 2v.6" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18.2" r="1.5" fill="#1d4ed8"/></svg>';
   var PENCIL = '<svg class="fx-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#ffd166" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#3a2a00"/><path d="M15 5.6l3.4 3.4" stroke="#3a2a00" stroke-width="1.4"/></svg>';
   // The card shows for 3 seconds from when this screen first sees the new round. It used to show only in a 2 second
   // window worked out from the server's clock, so on slow school wifi pupils often never saw it (Zack 2026-12-10).
