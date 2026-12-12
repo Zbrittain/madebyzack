@@ -256,32 +256,37 @@
     } else {
       try { var dr = JSON.parse(localStorage.getItem("mbz-teach-draft") || "null"); if (dr && dr.s && dr.s.length) { S.id = dr.id || ""; S.t = dr.t || ""; S.top = dr.top || ""; S.s = dr.s; } } catch (e) {}
     }
-    if (S.s.length) { var f0 = slideInfo(S.s[0]); if (f0.top) S.topic = f0.top; }
+    if (S.s.length) { var f0 = slideInfo(S.s[0]); if (f0.top) S.topic = f0.top; S.step = 2; }
     render();
   });
 
   function steps() {
-    return '<ol class="tc-steps">' + [["Pick slides", 1], ["Put in order", 2], ["Save and use", 3]].map(function (p) {
+    return '<ol class="tc-steps">' + [["Topic", 1], ["Pick slides", 2], ["Put in order", 3], ["Save and use", 4]].map(function (p) {
       var c = p[1] === S.step ? " on" : p[1] < S.step ? " done" : "";
-      return '<li class="tc-step' + c + '"><button type="button" data-step="' + p[1] + '"' + (p[1] > 1 && !S.s.length ? " disabled" : "") + '><span class="d">' + (p[1] < S.step ? "&#10003;" : p[1]) + "</span>" + p[0] + "</button></li>";
+      return '<li class="tc-step' + c + '"><button type="button" data-step="' + p[1] + '"' + (p[1] > 2 && !S.s.length ? " disabled" : "") + '><span class="d">' + (p[1] < S.step ? "&#10003;" : p[1]) + "</span>" + p[0] + "</button></li>";
     }).join('<li class="tc-line" aria-hidden="true"></li>') + "</ol>";
   }
   function strip_() {
     var films = S.s.map(function (x, i) { var f = slideInfo(x); return '<div class="tc-fs"><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : f.k && KIND[f.k] ? I[KIND[f.k][0]] : ico(f.top)) + "</span><span class='ft'>" + esc(f.t) + "</span></div>"; }).join("");
     return '<div class="tc-strip"><div class="lbl">Your lesson<span>' + S.s.length + (S.s.length === 1 ? " slide" : " slides") + " · " + marks() + ' marks</span></div><div class="tc-film">' + films +
-      '<div class="tc-fs empty">' + (S.s.length ? "tap + to add more" : "tap + on a slide to add it") + '</div></div><button type="button" class="tc-next" data-step="2"' + (S.s.length ? "" : " disabled") + ">Next: put in order</button></div>";
+      '<div class="tc-fs empty">' + (S.s.length ? "tap + to add more" : "tap + on a slide to add it") + '</div></div><button type="button" class="tc-next" data-step="3"' + (S.s.length ? "" : " disabled") + ">Next: put in order</button></div>";
   }
   function render() {
     var h = steps();
-    if (S.step === 1) {
+    if (S.step === 1) {   // one step per screen (Zack 2026-12-12, site check 11 + T7): first the topic, then the slides
+      var t1 = TOP[S.topic] || {};
+      var subs1 = (t1.subs || []).filter(function (p) { return (BANK[p[0]] || []).length || ANIM.some(function (a) { return a.sub === p[0]; }); });
+      h += '<p class="tc-lab">Which topic is the lesson on?</p>' + topicRow(S.topic) +
+        '<p class="tc-lab">Which part?</p><div class="tc-chips" role="group" aria-label="Sub topic"><button type="button" data-sub="" class="' + (S.sub ? "" : "on") + '">All of ' + esc(t1.name || "") + "</button>" +
+        subs1.map(function (p) { return '<button type="button" data-sub="' + p[0] + '" class="' + (S.sub === p[0] ? "on" : "") + '" title="' + p[0] + " " + esc(p[1]) + '"><span>' + p[0] + " " + esc(p[1]) + "</span></button>"; }).join("") + "</div>" +
+        '<div class="tc-row tc-wnav"><span></span><button type="button" class="stepbtn main" data-step="2"><span>Next: pick slides</span></button></div>';
+    } else if (S.step === 2) {
       var t = TOP[S.topic] || {};
-      h += topicRow(S.topic);
-      var subs = (t.subs || []).filter(function (p) { return (BANK[p[0]] || []).length || ANIM.some(function (a) { return a.sub === p[0]; }); });
-      h += '<div class="tc-chips" role="group" aria-label="Sub topic"><button type="button" data-sub="" class="' + (S.sub ? "" : "on") + '">All of ' + esc(t.name || "") + "</button>" +
-        subs.map(function (p) { return '<button type="button" data-sub="' + p[0] + '" class="' + (S.sub === p[0] ? "on" : "") + '" title="' + p[0] + " " + esc(p[1]) + '"><span>' + p[0] + " " + esc(p[1]) + "</span></button>"; }).join("") + "</div>";
-      h += '<div class="tc-chips" role="group" aria-label="Kind"><button type="button" data-kind="" class="' + (S.kind ? "" : "on") + '">Everything</button>' +
+      var subName = S.sub ? S.sub + " " + (((t.subs || []).filter(function (p) { return p[0] === S.sub; })[0] || [])[1] || "") : "All of " + (t.name || "");
+      h += '<div class="tc-wtop"><span class="mini ' + col(S.topic) + '">' + ico(S.topic) + "</span><b>" + esc(subName) + '</b><button type="button" class="stepbtn" data-step="1">' + I.arrowleft + "<span>Change topic</span></button></div>";
+      h += '<div class="tc-chips tc-kinds" role="group" aria-label="Kind"><button type="button" data-kind="" class="' + (S.kind ? "" : "on") + '"><span>Everything</span><span class="tc-allw" aria-hidden="true">All</span></button>' +
         [["e", "bulb", "Explain"], ["t", "eye", "Try it"], ["k", "list", "Key points"], ["w", "stairs", "Examples"], ["q", "file", "Questions"], ["a", "play", "Animated"]].map(function (k) {
-          return '<button type="button" data-kind="' + k[0] + '" class="' + (S.kind === k[0] ? "on" : "") + '">' + I[k[1]] + k[2] + "</button>";
+          return '<button type="button" data-kind="' + k[0] + '" class="has-tip tip-up' + (S.kind === k[0] ? " on" : "") + '" data-tip="' + k[2] + '" aria-label="' + k[2] + '">' + I[k[1]] + "<span>" + k[2] + "</span></button>";
         }).join("") + "</div>";
       var cards = '<div class="tc-pc tc-ownc">' + (S.own ?
         '<form class="tc-ownf"><label>Heading<input name="h" maxlength="120" required placeholder="e.g. Starter: talk to a partner"></label><label>Text (optional)<textarea name="p" maxlength="1500" rows="3"></textarea></label><div class="tc-row"><button class="stepbtn main" type="submit">' + I.plus + '<span>Add slide</span></button><button type="button" class="stepbtn" data-own="0">Cancel</button></div></form>' :
@@ -296,13 +301,13 @@
       });
       if (!shown.length) cards += '<p class="muted">Nothing here yet. Try another topic.</p>';
       h += '<div class="tc-pick">' + cards + "</div>" + strip_();
-    } else if (S.step === 2) {
+    } else if (S.step === 3) {
       h += '<p class="lede">Move slides with the up and down buttons. A title slide is added at the start for you.</p><ol class="tc-order">' + S.s.map(function (x, i) {
         var f = slideInfo(x);
         return '<li><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : f.k && KIND[f.k] ? I[KIND[f.k][0]] : ico(f.top)) + '</span><span class="tc-ot"><b>' + esc(f.t) + "</b><span>" + (f.own ? "Your own slide" : kindText(f)) + "</span></span>" +
           '<span class="tc-ud"><button type="button" data-up="' + i + '"' + (i ? "" : " disabled") + ' aria-label="Move up">' + I.chevdown + '</button><button type="button" data-down="' + i + '"' + (i < S.s.length - 1 ? "" : " disabled") + ' aria-label="Move down">' + I.chevdown + '</button><button type="button" data-rm="' + i + '" aria-label="Remove">' + I.xcircle + "</button></span></li>";
       }).join("") + "</ol>" +
-        '<div class="tc-row"><button type="button" class="stepbtn" data-step="1">' + I.plus + '<span>Add more slides</span></button><button type="button" class="stepbtn main" data-step="3"' + (S.s.length ? "" : " disabled") + "><span>Next: save it</span></button></div>";
+        '<div class="tc-row"><button type="button" class="stepbtn" data-step="2">' + I.plus + '<span>Add more slides</span></button><button type="button" class="stepbtn main" data-step="4"' + (S.s.length ? "" : " disabled") + "><span>Next: save it</span></button></div>";
     } else {
       if (!S.top) S.top = bestTop();
       var stack = S.s.map(function (x, i) { var f = slideInfo(x); return '<li><span class="n">' + (i + 1) + '</span><span class="mini ' + col(f.top) + '">' + (f.own ? I.text : f.k && KIND[f.k] ? I[KIND[f.k][0]] : ico(f.top)) + "</span><b>" + esc(f.t) + "</b></li>"; }).join("");
@@ -316,7 +321,7 @@
           (S.copied ? '<input class="tc-in-name tc-link" readonly value="' + esc(location.origin + link(cur())) + '" aria-label="Lesson link">' : "") +
           '<div class="tc-soft"><a href="/teach/">' + I.book + '<span>Back to Teach</span></a><button type="button" data-new="1">' + I.plus + "<span>Build another lesson</span></button></div>"
           : '<button type="button" class="tc-save" data-save="1">' + I.checkcircle + "<span>Save lesson</span></button>" +
-          '<button type="button" class="stepbtn" data-step="2">' + I.arrowleft + "<span>Back</span></button>") +
+          '<button type="button" class="stepbtn" data-step="3">' + I.arrowleft + "<span>Back</span></button>") +
         '</div><div><ol class="tc-stack">' + stack + '</ol><p class="muted small">' + S.s.length + " slides · " + marks() + " marks</p></div></div>";
     }
     box.innerHTML = h;
@@ -349,7 +354,7 @@
     var b = ev.target.closest("button,a");
     if (!b || b.disabled) return;
     var a = function (k) { return b.getAttribute(k); };
-    if (b.classList.contains("tc-t")) { if (S.step === 3) { S.top = a("data-top"); S.saved = false; } else { S.topic = a("data-top"); S.sub = ""; } render(); return; }
+    if (b.classList.contains("tc-t")) { if (S.step === 4) { S.top = a("data-top"); S.saved = false; } else { S.topic = a("data-top"); S.sub = ""; } render(); return; }
     if (a("data-step")) { S.step = +a("data-step"); S.own = false; render(); window.scrollTo(0, 0); return; }
     if (a("data-sub") !== null) { S.sub = a("data-sub"); render(); return; }
     if (a("data-kind") !== null) { S.kind = a("data-kind"); render(); return; }
@@ -365,7 +370,7 @@
     var mv = function (i, j) { var t = S.s[i]; S.s[i] = S.s[j]; S.s[j] = t; S.saved = false; keepDraft(); render(); };
     if (a("data-up")) { mv(+a("data-up"), +a("data-up") - 1); var u = box.querySelector('[data-up="' + (+a("data-up") - 1) + '"]'); if (u && !u.disabled) u.focus(); return; }
     if (a("data-down")) { mv(+a("data-down"), +a("data-down") + 1); var dn = box.querySelector('[data-down="' + (+a("data-down") + 1) + '"]'); if (dn && !dn.disabled) dn.focus(); return; }
-    if (a("data-rm")) { S.s.splice(+a("data-rm"), 1); S.saved = false; keepDraft(); if (!S.s.length) S.step = 1; render(); return; }
+    if (a("data-rm")) { S.s.splice(+a("data-rm"), 1); S.saved = false; keepDraft(); if (!S.s.length) S.step = 2; render(); return; }
     if (a("data-save")) { save(); return; }
     if (a("data-share")) {
       var url = location.origin + link(cur());
