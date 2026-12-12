@@ -132,9 +132,33 @@
   }
 
   // ---------------------------------------------------------------- /classes/
-  var C = document.getElementById("classes-app");
-  if (C) {
-    var S = { list: null, at: "", pupil: null, filt: "all", adding: false, err: "", ask: "" };
+  // Since 2026-12-12 the Classes page is drawn by myday.js (one page per class); it mounts the pupils part with
+  // window.MBZCL.mount(el, code). #classes-app still works on its own (old layout) if a page uses it.
+  var CACHE = null;
+  var board = function (c) {
+    var o = document.createElement("div");
+    o.className = "cl-board"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Class code");
+    o.innerHTML = '<p>Go to <b>MadeByZack.co.uk/join</b></p><p class="cl-bcode">' + c.code + '</p><p>' + esc(c.name) + '</p><button type="button" class="btn">Close</button>';
+    o.addEventListener("click", function () { o.remove(); });
+    document.body.appendChild(o);
+    o.querySelector("button").focus();
+  };
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { var o = document.querySelector(".cl-board"); if (o) o.remove(); } });
+  var listClasses = function (cb) {
+    A.call("GET", "/classes").then(function (r) { if (!r.error) CACHE = r.classes || []; cb(r.error ? null : CACHE); }, function () { cb(null); });
+  };
+  window.MBZCL = {
+    mount: function (el, code) { initC(el, code); },
+    cached: function () { return CACHE; },
+    list: listClasses,
+    make: function (name, cb) { A.call("POST", "/classes/new", { name: name }).then(function (r) { listClasses(function () { cb && cb(r.class || null, r.error); }); }); },
+    del: function (code, cb) { A.call("POST", "/classes/delete", { code: code }).then(function () { listClasses(function () { cb && cb(); }); }); },
+    board: board
+  };
+  var C0 = document.getElementById("classes-app");
+  if (C0) initC(C0);
+  function initC(C, fixed) {
+    var S = { list: CACHE, at: fixed || "", pupil: null, filt: "all", adding: false, err: "", ask: "" };
     var today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
     var daysAgo = function (d) { return d ? Math.round((Date.parse(today) - Date.parse(d)) / 864e5) : 999; };
     var seen = function (d) { var n = daysAgo(d); return n === 0 ? "today" : n === 1 ? "yesterday" : n < 999 ? n + " days ago" : "not yet"; };
@@ -143,7 +167,7 @@
     var load = function () {
       A.call("GET", "/classes").then(function (r) {
         if (r.error) { S.err = r.error; drawC(); return; }
-        S.list = r.classes || [];
+        S.list = CACHE = r.classes || [];
         if (!cur() && S.list.length) S.at = S.list[0].code;
         drawC();
       }, function () { S.err = "net"; drawC(); });
@@ -164,22 +188,22 @@
         if (p) { C.innerHTML = pupilView(c, p); return; }
         S.pupil = null;
       }
-      h = '<div class="cl-head"><h1>Classes</h1><div class="jt-seg">' + S.list.map(function (x) { return '<button type="button" class="jt-sg" data-cls="' + x.code + '" aria-pressed="' + (x.code === S.at) + '">' + esc(x.name) + "</button>"; }).join("") +
+      if (fixed) h = ""; else h = '<div class="cl-head"><h1>Classes</h1><div class="jt-seg">' + S.list.map(function (x) { return '<button type="button" class="jt-sg" data-cls="' + x.code + '" aria-pressed="' + (x.code === S.at) + '">' + esc(x.name) + "</button>"; }).join("") +
         '<button type="button" class="jt-sg add" data-add="1">+ New class</button></div></div>';
-      if (S.adding || !S.list.length) h += (S.list.length ? "" : '<p class="lede">Make your first class. You get a code for pupils to type at MadeByZack.co.uk/join.</p>') + newForm;
+      if (!fixed && (S.adding || !S.list.length)) h += (S.list.length ? "" : '<p class="lede">Make your first class. You get a code for pupils to type at MadeByZack.co.uk/join.</p>') + newForm;
       if (c) {
         var link = location.origin + "/join/?code=" + c.code;
         var pupils = c.pupils.slice().sort(function (a, b) { return a.nick.localeCompare(b.nick); }).filter(function (p) { return S.filt === "all" || daysAgo(p.day) >= 7; });
-        h += '<div class="cl-code"><div><span class="muted">Class code</span><span class="cl-big">' + c.code + '</span></div><span class="cl-how">Pupils go to <b>MadeByZack.co.uk/join</b>, sign in and type this code. Pupils aged 12 or under can\'t join yet.</span>' +
-          '<button type="button" class="btn" data-board="1">Show on board</button><button type="button" class="btn ghost" data-copy="' + esc(link) + '">Copy link</button></div>' +
+        h += (fixed ? "" : '<div class="cl-code"><div><span class="muted">Class code</span><span class="cl-big">' + c.code + '</span></div><span class="cl-how">Pupils go to <b>MadeByZack.co.uk/join</b>, sign in and type this code. Pupils aged 12 or under can\'t join yet.</span>' +
+          '<button type="button" class="btn" data-board="1">Show on board</button><button type="button" class="btn ghost" data-copy="' + esc(link) + '">Copy link</button></div>') +
           '<div class="jt-seg">' + [["all", "Everyone (" + c.pupils.length + ")"], ["quiet", "Not seen this week"]].map(function (f) { return '<button type="button" class="jt-sg" data-filt="' + f[0] + '" aria-pressed="' + (S.filt === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>" +
           (c.pupils.length ? '<div class="jt-tiles pupils">' + (pupils.length ? pupils.map(function (p) {
             return '<button type="button" class="jt-tile pt" style="--k:' + TEAL + '" data-pup="' + esc(p.pid) + '"><span class="jt-art">' + face(p.look) + "</span><b>" + esc(p.nick) + '</b><span class="jt-d">Seen ' + seen(p.day) + '</span><span class="jt-chips">' +
               chip("coin", p.coins + " coins") + chip("badge", p.badges.length + " badges") + "</span></button>";
           }).join("") : '<p class="muted">Everyone has been on this week.</p>') + "</div>" : '<div class="jt-card cl-empty"><b>Nobody here yet</b><p class="muted">Show the code on the board, or send the link. Pupils appear here as soon as they join.</p></div>') +
-          '<details class="cl-set"><summary>Class settings</summary><form id="cl-ren" class="jt-row"><input id="cl-rn" maxlength="40" value="' + esc(c.name) + '" aria-label="Class name"><button class="btn ghost" type="submit">Rename</button></form>' +
+          (fixed ? "" : '<details class="cl-set"><summary>Class settings</summary><form id="cl-ren" class="jt-row"><input id="cl-rn" maxlength="40" value="' + esc(c.name) + '" aria-label="Class name"><button class="btn ghost" type="submit">Rename</button></form>' +
           (S.ask === "del" ? '<p>Delete ' + esc(c.name) + '? Pupils leave the class; their accounts stay. <button type="button" class="btn danger" data-del="1">Yes, delete it</button> <button type="button" class="btn ghost" data-ask="">No</button></p>'
-            : '<p><button type="button" class="linkbtn" data-ask="del">Delete this class</button></p>') + "</details>";
+            : '<p><button type="button" class="linkbtn" data-ask="del">Delete this class</button></p>') + "</details>");
       }
       C.innerHTML = h;
     };
@@ -193,14 +217,6 @@
         '<h2 class="cl-h2">Coming later</h2><div class="cl-lgrid">' + later("Lesson progress", "Which lessons they have done") + later("Homework", "Set work and see who has done it") + later("Test scores", "Marks from exams on the site") + later("Weak topics", "What to go over again") + "</div>" +
         '<div class="cl-acts">' + (S.ask === "rm" ? "<p>Take " + esc(p.nick) + ' out of this class? Their account stays. <button type="button" class="btn danger" data-rm="' + esc(p.pid) + '">Yes, remove</button> <button type="button" class="btn ghost" data-ask="">No</button></p>'
           : '<button type="button" class="linkbtn" data-ask="rm">Remove from class</button>') + "</div>";
-    };
-    var board = function (c) {
-      var o = document.createElement("div");
-      o.className = "cl-board"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Class code");
-      o.innerHTML = '<p>Go to <b>MadeByZack.co.uk/join</b></p><p class="cl-bcode">' + c.code + '</p><p>' + esc(c.name) + '</p><button type="button" class="btn">Close</button>';
-      o.addEventListener("click", function () { o.remove(); });
-      document.body.appendChild(o);
-      o.querySelector("button").focus();
     };
     C.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
@@ -228,7 +244,6 @@
     });
     drawC();
     if (user() && user().role === "teacher") load();
-    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { var o = document.querySelector(".cl-board"); if (o) o.remove(); } });
   }
 
   // ---------------------------------------------------------------- /settings/ teacher sign-ups

@@ -994,7 +994,7 @@ def teach_topics():
             for i, t in enumerate(DATA["topics"])]
 
 
-MD_ICONS = ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
+MD_ICONS = ["users", "calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
 
 
 def md_cfg():
@@ -1424,7 +1424,12 @@ def build_join():
     js = f'<script src="/assets/classes.js?v={BUILD}" defer></script>'
     write("/join/", page("Join", f'<div id="join-app" class="jt"><h1>Join MadeByZack</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Join", None)], nav="account", main_cls="tcwide",
                          desc="Make a free MadeByZack account, for teachers and students."))
-    write("/classes/", page("Classes", f'<div id="classes-app" class="jt"><h1>Classes</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Classes", None)], nav="classes", index=False, main_cls="tcwide",
+    # Since 2026-12-12 /classes/ is one home per class, drawn by assets/myday.js (data-page="classes"); classes.js does codes + pupils.
+    cls_body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("users", "lg")}<div><h1>Classes</h1><p>This page is for teachers.</p></div></div>
+<p class="lede">See each class, its next lessons, pupils and settings. <a href="/account/?teacher&back=%2Fclasses%2F">Sign in as a teacher</a> or <a href="/join/">sign up</a>.</p></div>
+<div class="md-in"><div id="md" data-page="classes"><p>Loading your classes...</p></div></div>
+{js}{my_day_js()}'''
+    write("/classes/", page("Classes", cls_body, (), nav="classes", index=False, main_cls="tcwide mdmain",
                             desc="Your classes and pupils."))
 
 
