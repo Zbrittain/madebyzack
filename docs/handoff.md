@@ -235,6 +235,8 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-12 (Zack): one click per step (multi-click steps split), and every zoomed screenshot shows a small "Whole screen" picture in a corner (zoomed part boxed; tap swaps to the whole screen with the ring moved; shot() in ks3_screens.py, .shot-mini CSS, handler at end of ks3.js). Reusable library of all Blender screenshots, sorted by topic with contact sheets + README: project files blender-screens/.
 ## Live quiz games
 
+- 2026-12-12 (Zack asked for one rules document): the rules for every game (standard screens, words, shared parts to reuse, new-game checklist) are in `docs/game-rules.md`. Keep it updated when Zack agrees a new game rule.
+
 - 2026-12-10 (Zack: "a consistent full screen and exit button, with confirmation for exit"): every game (host and pupil) has the same two buttons, Full screen and Exit, in the top right corner INSIDE the game box (so they show in full screen too): game.js placeCtrl(), CSS .g-ctrl. The game's first top row gets padding for them (.g-ctrlrow, --ctrlw, divided by fit()'s zoom in ctrlRoom). Exit opens a pop-up (.g-exitask: pupil "Leave this game? / Stay in the game / Yes, leave"; host "End the game for everyone?"), Esc closes it and game keys are blocked while it is open (fx.js). The old per-game Full screen buttons (#fs, #c-fs, #pp-fs, .g-fsme) are hidden and the old "Leave this game" bar above the game is gone. Elements with class g-keep survive draw(). Loose help lines under answers (.ans ~ p.gm) are shown as one "Tip" chunk.
 
 - Students play on classroom desktops (keys 1-4 answer). Own modes, names and art only (no copies of Blooket/Kahoot/Gimkit).
