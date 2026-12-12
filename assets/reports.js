@@ -46,13 +46,14 @@
       spentOn: { hat: 3200, pet: 2900, top: 1400, glasses: 800 },
       recent: [[now - d, "daily", 300], [now - d, "prize:bughunt", 900], [now - 3 * d, "page", 600], [now - 4 * d, "prize:climb", 400]] };
       j.catalog = { prizeTop: 100, prizeLow: 10, prizeDay: 300, page: 10, daily: 5, streak3: 15, codeStar: 5, codeDay: 50 }; }
+    else if (path === "/reports/claudelink") j.link = "https://example.com/sample-claude-link";
     else if (path === "/reports/sheetlink") j.link = "https://example.com/sample-sheet.csv";
     else if (path === "/reports/shot") j._status = 404;
     j.preview = true;
     return Promise.resolve(j);
   };
   window.mbzReports = call;
-  if (location.pathname.indexOf("/reports/") === 0) return;   // the list page has no Report button
+  if (location.pathname.indexOf("/admin/reports/") === 0) return;   // the list page has no Report button
 
   if (window.top !== window.self) return;   // not inside embedded slides
   function start() {
@@ -253,7 +254,7 @@
       '</div><div class="rp-right"><label for="rp-text" class="rp-lbl">Describe it</label>' +
       '<textarea id="rp-text" rows="5" placeholder="What did you spot, or what should be added?"></textarea>' +
       '<p class="rp-msg" role="status" aria-live="polite"></p></div></div>' +
-      '<div class="rp-row"><a class="rp-all" href="/reports/">' + ico("list") + "<span>See all reports</span></a>" +
+      '<div class="rp-row"><a class="rp-all" href="/admin/reports/">' + ico("list") + "<span>See all reports</span></a>" +
       '<button type="button" class="stepbtn rp-cancel">Cancel</button>' +
       '<button type="button" class="stepbtn rp-save">Save report</button></div></div>';
     wrap.querySelector(".rp-page").textContent = pageName;
@@ -325,7 +326,7 @@
           if (j._status === 200) {
             wrap.querySelector(".rp-box").innerHTML =
               '<div class="rp-done">' + ico("tick") + (j.preview ? "<h2>Preview only</h2><p>This is a test, so the report was not saved.</p>" : "<h2>Report saved</h2><p>You can see it, and tick it off, on the reports list.</p>") +
-              '<div class="rp-row"><a class="rp-all" href="/reports/">' + ico("list") + '<span>See all reports</span></a><button type="button" class="stepbtn rp-ok">Close</button></div></div>';
+              '<div class="rp-row"><a class="rp-all" href="/admin/reports/">' + ico("list") + '<span>See all reports</span></a><button type="button" class="stepbtn rp-ok">Close</button></div></div>';
             fit(); var ok = wrap.querySelector(".rp-ok"); ok.addEventListener("click", close); ok.focus();
           } else {
             save.disabled = false;

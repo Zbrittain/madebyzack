@@ -76,4 +76,18 @@ const pic = /https:\/\/api\.test\/reports\/pic\?[^,\n]+/.exec(g.body)[0];
 const pq = Object.fromEntries(new URL(pic).searchParams);
 g = await get("/reports/pic", pq); assert.equal(g.statusCode, 200); assert.equal(g.isBase64Encoded, true); assert.equal(g.headers["content-type"], "image/jpeg");
 g = await get("/reports/pic", { ...pq, k: "nope" }); assert.equal(g.statusCode, 403);
+// Claude's read link
+r = await call("T2", "/reports/claudelink"); assert.equal(r.status, 403);
+r = await call("T", "/reports/claudelink"); assert.equal(r.status, 200);
+const ck = new URL(r.link).searchParams.get("k");
+g = await get("/reports/claude", { k: "nope" }); assert.equal(g.statusCode, 403);
+g = await get("/reports/claude", { k: ck }); assert.equal(g.statusCode, 200); assert.match(g.body, /BUG \(to do\)/);
+const cid = /id: (r#\S+)/.exec(g.body)[1];
+const cpic = /Picture: (\S+)/.exec(g.body)[1];
+g = await get("/reports/pic", Object.fromEntries(new URL(cpic).searchParams)); assert.equal(g.statusCode, 200);
+const post = (path, q, body) => handler({ requestContext: { http: { method: "POST" }, domainName: "api.test" }, rawPath: path, queryStringParameters: q, body: JSON.stringify(body), headers: {} });
+g = await post("/reports/claude", { k: "nope" }, { id: cid }); assert.equal(g.statusCode, 403);
+g = await post("/reports/claude", { k: ck }, { id: cid }); assert.equal(g.statusCode, 200);
+g = await get("/reports/claude", { k: ck }); assert.ok(!g.body.includes(cid));
+g = await get("/reports/claude", { k: ck, all: "1" }); assert.ok(g.body.includes(cid + "\n") || g.body.includes(cid));
 console.log("reports: all good");

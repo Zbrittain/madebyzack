@@ -93,6 +93,7 @@ Resources:
           ADMIN_EMAILS: !Ref AdminEmails
           HOST_PIN: !Ref HostPin
           LIVE_URL: !Sub wss://${LiveApi}.execute-api.${AWS::Region}.amazonaws.com/live
+          READ_URL: !Sub https://${ReadApi}.execute-api.${AWS::Region}.amazonaws.com
       Code:
         # Placeholder; the workflow uploads the real code straight after
         ZipFile: "exports.handler = async () => ({statusCode: 503, body: '{\"error\":\"starting\"}'})"
@@ -168,8 +169,53 @@ Resources:
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${LiveApi}/*
 
+  # Claude's read address for teacher reports (2026-12-12). Claude's cloud sessions can reach execute-api hosts but
+  # not the Lambda URL, so this small HTTP API passes just three routes to the same Lambda. Each needs the secret
+  # key in ?k= (reports.mjs claudeKey / sheetKey); without it the Lambda answers 403.
+  ReadApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: madebyzack-reads
+      ProtocolType: HTTP
+
+  ReadIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ReadApi
+      IntegrationType: AWS_PROXY
+      PayloadFormatVersion: "2.0"
+      IntegrationUri: !GetAtt Function.Arn
+
+  ReadList:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref ReadApi, RouteKey: "GET /reports/claude", Target: !Sub "integrations/${ReadIntegration}"}
+  ReadTick:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref ReadApi, RouteKey: "POST /reports/claude", Target: !Sub "integrations/${ReadIntegration}"}
+  ReadPic:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref ReadApi, RouteKey: "GET /reports/pic", Target: !Sub "integrations/${ReadIntegration}"}
+
+  ReadStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref ReadApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings: {ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10}
+
+  ReadInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ReadApi}/*
+
 Outputs:
   ApiUrl:
     Value: !GetAtt FunctionUrl.FunctionUrl
+  ReadUrl:
+    Value: !Sub https://${ReadApi}.execute-api.${AWS::Region}.amazonaws.com
   LiveUrl:
     Value: !Sub wss://${LiveApi}.execute-api.${AWS::Region}.amazonaws.com/live
