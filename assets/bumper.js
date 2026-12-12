@@ -467,6 +467,16 @@
 
   // ================================================================== YOUR KART: keys, energy, upgrades, pit stops
   // Shared by solo practice and class matches. P: {root, useE, en (energy 0-100), gems, lvl, spd}
+  // Touch buttons for tablets and phones (game test 2026-12-12: touch-only pupils couldn't drive). They press the same
+  // keys as the keyboard (keyboard() below listens for them), so solo practice and class matches both get them.
+  // Shown instead of the key hints on touch screens (bumper.css, pointer: coarse).
+  var CHEV = function (r) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(' + r + 'deg)"><path d="M9 6l6 6-6 6"/></svg>'; };
+  var PAD = '<div class="bb-pad" aria-label="Touch controls"><div class="bb-cross">' +
+    '<button type="button" class="bb-pb bb-up" data-bbk="arrowup" aria-label="Drive up">' + CHEV(-90) + '</button>' +
+    '<button type="button" class="bb-pb bb-lt" data-bbk="arrowleft" aria-label="Drive left">' + CHEV(180) + '</button>' +
+    '<button type="button" class="bb-pb bb-rt" data-bbk="arrowright" aria-label="Drive right">' + CHEV(0) + '</button>' +
+    '<button type="button" class="bb-pb bb-dn" data-bbk="arrowdown" aria-label="Drive down">' + CHEV(90) + '</button></div>' +
+    '<div class="bb-acts"><button type="button" class="bb-pb bb-boostb" data-bbk=" ">Boost</button><button type="button" class="bb-pb" data-bbk="b">Buy</button></div></div>';
   var MOVE = { w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0], arrowup: [0, -1], arrowleft: [-1, 0], arrowdown: [0, 1], arrowright: [1, 0] };
   function driveMe(P, me, keys) {
     var dx = 0, dy = 0; for (var m in MOVE) if (keys[m]) { dx += MOVE[m][0]; dy += MOVE[m][1]; }
@@ -505,7 +515,7 @@
       '<div class="bb-ptr" id="bb-p-own"></div><div class="bb-ptr" id="bb-p-their"></div><div class="bb-ptr bb-ptr-pit" id="bb-p-pit"></div>' +
       '<div class="bb-pop" id="bb-pop" hidden></div><div class="bb-flash" id="bb-flash" role="status" hidden></div><div class="bb-net" id="bb-net" hidden>Reconnecting...</div></div>' +
       '<div class="bb-keys" aria-label="Controls"><span><span class="bb-wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Drive</span>' +
-      '<span><kbd class="bb-space">Space</kbd>Hold to boost</span><span><kbd>B</kbd>Buy at a pit stop</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>Answer</span><span id="bb-snd"><kbd>M</kbd>' + (setup.sound === "off" ? "Sound off" : "Sound on") + "</span></div></div>" +
+      '<span><kbd class="bb-space">Space</kbd>Hold to boost</span><span><kbd>B</kbd>Buy at a pit stop</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>Answer</span><span id="bb-snd"><kbd>M</kbd>' + (setup.sound === "off" ? "Sound off" : "Sound on") + "</span></div>" + PAD + "</div>" +
       '<div class="c-q" id="c-q"></div></div>';
   }
   // Top row numbers and the low / out of energy warning
@@ -547,8 +557,14 @@
       else if (k === "enter" && h.next && h.next()) e.preventDefault();
     }
     var kd = function (e) { key(e, true); }, ku = function (e) { key(e, false); }, blur = function () { for (var k in keys) keys[k] = false; };
+    // The touch buttons (PAD) send the same keys: held while the finger is down
+    var held = {};
+    var pd = function (e) { var b = e.target.closest && e.target.closest("[data-bbk]"); if (!b) return; e.preventDefault(); var k = b.getAttribute("data-bbk"); held[e.pointerId] = k; b.classList.add("on"); key({ key: k, target: b, preventDefault: function () {} }, true); };
+    var pu = function (e) { var k = held[e.pointerId]; if (k == null) return; delete held[e.pointerId]; document.querySelectorAll('.bb-pad [data-bbk="' + (k === " " ? " " : k) + '"]').forEach(function (b) { b.classList.remove("on"); }); key({ key: k, target: document.body, preventDefault: function () {} }, false); };
     document.addEventListener("keydown", kd); document.addEventListener("keyup", ku); window.addEventListener("blur", blur);
-    return function () { document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); };
+    document.addEventListener("pointerdown", pd); document.addEventListener("pointerup", pu); document.addEventListener("pointercancel", pu);
+    return function () { document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); window.removeEventListener("blur", blur);
+      document.removeEventListener("pointerdown", pd); document.removeEventListener("pointerup", pu); document.removeEventListener("pointercancel", pu); };
   }
   function buyAt(P, pad, root, flash, clicked) {
     if (!pad || P.lvl[pad.k] >= 3) return false;

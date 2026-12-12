@@ -1600,7 +1600,8 @@ def build_games():
     student = f"""<h1 class="sr-only">Play</h1><div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide", full_title="Computer Science quiz games for the classroom · MadeByZack",
                          desc="Join your class's quiz game, or practise on your own."))
-    hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
+    # No yellow "Teacher only" box here any more (game test 2026-12-12, Zack's no-yellow-boxes rule): the join steps in the lobby say where pupils go
+    hosting = f"""<div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
     write("/play/host/", page("Host a game", hosting, [("Home", "/"), ("Teach", "/teach/"), ("Host a game", None)], nav="host", head=head,
                               main_cls="playwide", desc="Host a live game for your class: Bug Hunt, Fort Fight, Pixel Pictures, Server Tycoon, Cloud Climb, Paint Rush, Data Fishing or Pin Point."))
 

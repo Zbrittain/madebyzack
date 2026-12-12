@@ -1974,3 +1974,49 @@ html[data-motion="reduce"] .game .fx-spent{animation:none}
 
 /* Site check 30 (Zack 2026-12-12): on phones the corner buttons are small icons, so they never cover the "You are" line */
 @media (max-width:640px){.game>.g-ctrl .g-cbtn>span{display:none}.game>.g-ctrl .g-cbtn{padding:8px 10px}}
+/* Pixel Pictures on tablets held upright and phones (game test 2026-12-12): the drawing sat beside the side panel and pushed
+   the guess box off the right edge. When the screen is narrow or taller than wide, the drawing goes on top (as wide as
+   fits, at most 52% of the height) and the cards stack under it. */
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  html.g-focus .game>.g-drawgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start}
+  html.g-focus .game>.g-drawgrid>.g-boardwrap{justify-self:center;width:min(100%,calc(52vh * 4 / 3));height:auto;max-height:none}
+  html.g-focus .game>.g-drawgrid>.g-boardwrap .g-board{height:auto}
+  html.g-focus .game>.g-drawgrid>.g-tools{min-width:0;width:100%}
+}
+/* Phones (game test 2026-12-12): every game scrolled sideways. On a phone the game stacks in one column and scrolls up
+   and down like a normal phone page (no shrinking to fit): your name and the corner buttons on the first line, your
+   pills on the second, then the question card, then the shop. */
+@media (max-width:600px){
+  html.g-focus .game{overflow-x:hidden;overflow-y:auto}
+  html.g-focus .game.g-youin>.g-you{max-width:calc(100% - 196px);overflow:hidden}
+  html.g-focus .game.g-youin>.g-you>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  html.g-focus .game.g-youin>.g-you+.spread.g-ctrlrow{padding-left:0;padding-right:0;margin-top:calc(var(--tbh,38px) + 10px);flex-wrap:nowrap;justify-content:flex-start;gap:6px;height:auto;zoom:.9}
+  html.g-focus .game .g-ctrlrow>*{flex-wrap:nowrap;flex-shrink:1;min-width:0}
+  html.g-focus .game>:is(.t-grid,.f-grid){grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto;flex:0 0 auto}
+  html.g-focus .game>:is(.t-grid,.f-grid)>*{height:auto;min-height:0;width:auto}
+  html.g-focus .game>.t-grid>.t-q,html.g-focus .game>.f-grid>.f-left{order:-1}
+  /* canvas games (Fish, Bumper Ball, Paint...): picture on top at a fixed height, question underneath, page scrolls */
+  html.g-focus .game[data-g]>.c-grid{flex:0 0 auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}
+  html.g-focus .game>.c-grid>.c-play{height:auto}
+  html.g-focus .game>.c-grid>.c-play>:is(.f-stage,.bb-stage){flex:0 0 auto;height:clamp(240px,42vh,360px)}
+  html.g-focus .game>.c-grid>.c-play>.c-cv{flex:0 0 auto;height:clamp(240px,42vh,360px)!important}
+  .game .fx-pdtabs{flex-wrap:nowrap;font-size:.85rem}
+  /* stats row: keep each stat on one line; on a phone the row may take two lines rather than squash */
+  html.g-focus .game.g-youin>.g-you+.spread.g-ctrlrow{flex-wrap:wrap;row-gap:6px}
+  html.g-focus .game .g-ctrlrow>*,html.g-focus .game .g-ctrlrow>*>*{white-space:nowrap}
+  html.g-focus .game .g-ctrlrow .f-title,html.g-focus .game .g-ctrlrow>.g-title{display:none}
+}
+/* Teacher control bar on one line (game test 2026-12-12: Bumper Ball's 6 and Data Fishing's 3 tiles wrapped at laptop
+   size). Below 1500 wide the "Teacher controls" label goes (the "i" stays) and the tiles get a little smaller; they
+   never wrap, they shrink. */
+.game>.g-cbar .g-cbar-tiles{flex-wrap:nowrap}
+.game>.g-cbar .g-cbar-tiles>.g-ptile{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1500px){
+  .game>.g-cbar{gap:10px;padding:8px 10px}
+  .game>.g-cbar .g-cbar-l{font-size:0;gap:0}
+  .game>.g-cbar .g-cbar-l .g-info{font-size:.8rem}
+  .game>.g-cbar .g-cbar-tiles{gap:8px}
+  .game>.g-cbar .g-ptile{min-height:46px;padding:5px 12px 5px 6px;gap:8px;font-size:.92rem}
+  .game>.g-cbar .g-ptile .g-pico{width:34px;height:34px}
+  .game>.g-cbar .g-ptile .g-pico svg{width:22px;height:22px}
+}

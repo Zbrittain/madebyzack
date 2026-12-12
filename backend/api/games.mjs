@@ -433,11 +433,17 @@ async function prize({ out, meta, code, pid, uid, keys, users, games }) {
   const players = await games.players(code), hostRow = "p#" + playerId(keys, code, meta.host);
   const gone = new Set((meta.kicked || []).map((k) => "p#" + k));
   const of = Math.max(1, players.filter((q) => q.sk !== hostRow && !gone.has(q.sk)).length);
-  const place = Number(out.rank || (out.me && out.me.place)) || of;
+  let place = Number(out.rank || (out.me && out.me.place)) || of;
   const won = out.teamWon === true || (meta.mode === "bughunt" && out.win === true);
   // Your main score as a share of the best score in this game (podium.mjs keeps every player's score)
   let score = 0, share = 0;
-  try { const pod = await podiumOf(meta, code, games); score = (pod.vals || {})[pid] || 0; share = pod.best > 0 ? score / pod.best : 0; } catch (e) { share = 0; }
+  try {
+    const pod = await podiumOf(meta, code, games); score = (pod.vals || {})[pid] || 0; share = pod.best > 0 ? score / pod.best : 0;
+    // The place said with the prize is the podium's place on its first board, so ties match what the podium shows
+    // (game test 2026-12-12: everyone tied 1st on the podium, but the banner said "You came 3rd out of 4")
+    const k = pod.boards && pod.boards[0] && pod.boards[0].k, mine = pod.places && (pod.places[pid] || pod.places[p.nick]), pp = k && mine && mine[k];
+    if (pp) place = Number(pp);
+  } catch (e) { share = 0; }
   const rec = await users.get(uid);
   if (!rec) return null;
   const got = R.gamePrize(rec, { code, mode: meta.mode, place, of, won, share, score });

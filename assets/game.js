@@ -624,6 +624,17 @@
   // shrink it to fit instead of scrolling. Screens with a game canvas size themselves, so they're left alone
   // (.c-cv too, 2026-12-09: opening a list under the Data Fishing sea shrank the whole game and it never grew back).
   var fitBusy = false, fitFresh = false;
+  // Games with a canvas (Paint Rush, Cloud Climb, Data Fishing) aren't shrunk as a whole, so at the biggest text size the
+  // question card ran off the bottom (game test 2026-12-12). Now just the card is scaled down until the game fits again.
+  function fitQCard() {
+    var q = root.querySelector(".c-grid > .c-q, .f-grid .c-q");
+    if (!q || root.querySelector(".bb-stage") || innerWidth <= 600 || !document.documentElement.classList.contains("g-focus")) { if (q && q.style.zoom) q.style.zoom = ""; return; }
+    q.style.zoom = "";
+    var over = root.scrollHeight - root.clientHeight;
+    if (over <= 2) return;
+    var h = q.scrollHeight || q.offsetHeight; if (h < 100) return;
+    q.style.zoom = Math.max(0.6, Math.floor((h - over - 4) / h * 100) / 100);
+  }
   function fit(ev) {
     // A redraw or a window resize works the size out from scratch; small updates (scores, timers) only shrink more
     if (ev === true || (ev && ev.type)) fitFresh = true;
@@ -631,10 +642,10 @@
     requestAnimationFrame(function () {
       fitBusy = false;
       var kids = [].filter.call(root.children, function (k) { return !k.classList.contains("fx-layer") && !k.classList.contains("status") && !k.classList.contains("fx-pdwrap") && !k.classList.contains("g-joincard-big") && !k.classList.contains("g-keep") && !k.classList.contains("g-ctrlrow") && !k.classList.contains("g-you") && !k.classList.contains("g-cbar"); });   // the top bar keeps one size (2026-12-11)
-      var off = !document.documentElement.classList.contains("g-focus") || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
+      var off = !document.documentElement.classList.contains("g-focus") || innerWidth <= 600 || root.querySelector(".g-board, .pp-stage, .c-cv") || document.fullscreenElement && document.fullscreenElement !== root;
       var z = parseFloat(kids.length && kids[0].style.zoom) || 1;
       if (fitFresh || off) { fitFresh = false; [].forEach.call(root.querySelectorAll(":scope > .g-ctrlrow, :scope > .g-you"), function (k) { k.style.zoom = ""; }); if (z !== 1) kids.forEach(function (k) { k.style.zoom = ""; }); z = 1; ctrlRoom(1); }
-      if (off) return;
+      if (off) { fitQCard(); return; }
       var cs = getComputedStyle(root), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       var have = root.clientHeight - pad, need = root.scrollHeight - pad;
       var set = function (v) { z = v; kids.forEach(function (k) { k.style.zoom = v === 1 ? "" : v; }); };
@@ -1156,7 +1167,8 @@
       setTimeout(function () { if (document.fullscreenElement !== root) fsBlocked(); }, 1500);
     }
     function fsGate() {
-      var need = !!(G.g && G.g.full && canFs() && document.fullscreenElement !== root);
+      // Waits until the How to play slides have gone, so only one message shows at a time (game test 2026-12-12)
+      var need = !!(G.g && G.g.full && canFs() && document.fullscreenElement !== root) && !root.querySelector(":scope > .g-intro");
       root.classList.toggle("g-nofs", need);
       if (!need) { if (FS.card) FS.card.hidden = true; return; }
       if (!FS.card) {
@@ -1951,15 +1963,15 @@
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else
       draw('<div class="spread"><h1>' + (pupilRace ? "Host a Class race" : "Host a game") + '</h1><span class="pill">' + esc(pupilRace ? "Friends join at MadeByZack.co.uk/play" : user.nick) + "</span></div>" + picker +
-        '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns gems (3 in a row earns a bonus). Spend gems on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most coins when the time runs out wins."
+        '<p class="gm">' + (self ? "Everyone answers at their own pace. Each right answer squashes a bug and earns gems (3 in a row earns a bonus). Spend gems on power-ups: a double zap, a shield that saves your streak, or freezing the player just ahead of you for 10 seconds. Most gems when the time runs out wins."
           : "The whole class fights one giant bug together. Each right answer zaps it, and 3 in a row is a power zap.") + "</p>" +
         '<div class="setup">' + topicsCard() +
         '<div style="display:flex;flex-direction:column;gap:14px">' +
-        '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
+        '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Pupils at their own pace"], ["teacher", "Teacher-led"]]) +
         '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the gems they earn."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
         (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' + perCard("bhGems", "gems", 10, [[10, "10"], [20, "20"], [50, "50"], [100, "100"]], "3 in a row doubles it. Power-ups cost 20 to 40.")
-          : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          : '<div class="gcard"><p class="g-lbl">3. Game length (questions)</p>' + seg("n", [[5, "5"], [10, "10"], [15, "15"], [20, "20"], [30, "30"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">' + (self ? "No freezing, no leaderboard, calm colours." : "No timer, no shaking, calm colours, no top zappers.") + '</span></span>' +
         '<button type="button" class="g-chip" data-tog="calm" aria-pressed="' + setup.calm + '">' + (setup.calm ? "On" : "Off") + "</button></div>" +
@@ -2237,7 +2249,7 @@
           '<div class="bugwrap g-lobside"><div class="gcard g-howlob"><p class="g-lbl">How to play</p>' + howSteps(howKey(s)) + "</div>" +
           '<button type="button" class="gbtn g-startbig" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
           (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +
-          (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : "") +
+          (isDraw && s.players < 2 ? '<p class="gm g-small">Pixel Pictures needs at least 2 players.</p>' : !solo && !s.players ? '<p class="gm g-small">Start works once the first pupil joins.</p>' : "") +
           '<div class="g-lobsmall">' + (canPlay && s.players && !s.joined ? '<button type="button" class="gbtn g-ghost g-small" id="joinme">Play along too</button>' : "") +
           '<button type="button" class="gbtn g-ghost g-small" id="cancel">Cancel game</button></div></div></div>');
         if (window.MBZFX) MBZFX.lobby(root);
@@ -2375,7 +2387,9 @@
     var focusOn = false;
     setInterval(function () {
       if (!!poll.code !== !!(CTRL.el && !CTRL.el.hidden)) placeCtrl();
-      var want = !!poll.code;
+      // The end podium keeps the game look too (game test 2026-12-12: it used to drop into a normal page with the site bar,
+      // so on a laptop or projector the podium sat below the screen). "See the full results" closes it and the page returns.
+      var want = !!poll.code || !!root.querySelector(":scope > .fx-pdwrap:not(.fx-pdshut)");
       if (want !== focusOn) { focusOn = want; document.documentElement.classList.toggle("g-focus", want); if (want) window.scrollTo(0, 0); fit(true); }
     }, 500);
   })();
