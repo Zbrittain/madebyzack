@@ -67,8 +67,8 @@
   go.addEventListener("click", function () { open(0); });
   // Full lessons (data-nopptx) bring their own ready-made PowerPoints: Present goes first, no slide maker
   var full = root.hasAttribute("data-nopptx");
-  if (full) tbar.insertBefore(go, tbar.children[1] || null); else tbar.appendChild(go);
-  if (window.mbzDlMenu && !full) tbar.appendChild(window.mbzDlMenu("prdl", "Download PowerPoint", function (k) { pptx(k); }));
+  tbar.insertBefore(go, tbar.firstChild);   // Present is always the first button on the teacher toolbar
+  if (window.mbzDlMenu && !full) tbar.appendChild(window.mbzDlMenu("prdl", "Downloads", function (k) { pptx(k); }));
 
   var box = null, cur = 0, ph = null, last = null;
   function build() {

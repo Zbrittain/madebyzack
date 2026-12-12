@@ -54,8 +54,8 @@
     var bar = document.querySelector(".ls-bar");
     if (!bar) return;
     var b = document.createElement("button");
-    b.type = "button"; b.className = "stepbtn main fl-hostbtn"; b.innerHTML = ico(I.live) + "<span>Host live</span>";
-    bar.insertBefore(b, bar.children[1] || null);
+    b.type = "button"; b.className = "stepbtn fl-hostbtn"; b.innerHTML = ico(I.live) + "<span>Host live</span>";
+    var pr0 = bar.querySelector(".stepbtn.main"); bar.insertBefore(b, pr0 ? pr0.nextSibling : bar.firstChild);   // second, after Present
     b.addEventListener("click", setup);
     var was = null; try { was = JSON.parse(sessionStorage.getItem("mbz-fl-live-" + slug)); } catch (e) {}
     if (was && was.code) liveBar(was.code);

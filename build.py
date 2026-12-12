@@ -1060,7 +1060,7 @@ def build_teach():
             pool.append(m.group(0).replace('<section class="ls-s ls-q"', f'<section class="ls-s ls-q" data-id="{sid}"', 1))
         body = f'''<div class="h1i">{badge(ls["icon"], "lg")}<h1>{e(ls["title"])}</h1></div>
 <p class="lede">{n_q} exam-style questions, {marks} marks. Answer, watch it happen, then mark it.</p>
-<p class="tzone ls-bar"><span class="tonly">{svg("key")}Teacher only</span><span>Show it full screen, one question at a time.</span></p>
+<div class="ls-bar tbar" role="toolbar" aria-label="Teacher tools"></div>
 <div class="ls" id="ls" data-title="{e(ls["title"])}">
 {text}
 </div>
@@ -1140,7 +1140,7 @@ def build_teach():
                            "urls": {st["code"]: sub_url(st["code"]) for t, st in SUBS}, "tb": f"/assets/teach-bank.json?v={BUILD}"}, ensure_ascii=False)
     body = f'''<div class="h1i">{badge("book", "lg")}<h1 id="tv-title">Lesson</h1></div>
 <p class="lede" id="tv-lede"></p>
-<p class="tzone ls-bar"><span class="tonly">{svg("key")}Teacher only</span><span>Show it full screen, one question at a time.</span><a class="tv-edit" href="/teach/build/">{svg("pen")}<span>Edit a copy</span></a></p>
+<div class="ls-bar tbar" role="toolbar" aria-label="Teacher tools"><a class="stepbtn tv-edit" href="/teach/build/">{svg("pen")}<span>Edit a copy</span></a></div>
 <div class="ls" id="ls" data-title="Lesson"></div>
 <div id="tv-pool" hidden>
 {chr(10).join(pool)}
