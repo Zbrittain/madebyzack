@@ -56,8 +56,9 @@
   var list = document.getElementById("tc-list");
   if (list) {
     var tab = "ready", ftop = "1.1", del = "", BUILT = [], added = {}, pickTopic = false;
-    var hm = /^#(ready)(?:=([\d.]+))?/.exec(location.hash);
-    if (hm) { tab = "ready"; if (hm[2] && TOP[hm[2]]) ftop = hm[2]; }
+    var ptop = "";   // Papers and tests tab: "" = full papers, else a topic code
+    var hm = /^#(ready|papers)(?:=([\d.]+))?/.exec(location.hash);
+    if (hm) { tab = hm[1]; if (hm[2] && TOP[hm[2]]) { if (tab === "ready") ftop = hm[2]; else ptop = hm[2]; } }
     fetch(C.anim).then(function (r) { return r.json(); }).then(function (j) { BUILT = j.built || []; draw(); }).catch(function () {});
     var subName = function (sub) { var t = TOP[topOf(sub)], n = ""; (t && t.subs || []).forEach(function (p) { if (p[0] === sub) n = p[1]; }); return n; };
     var count = function (code) {
@@ -70,9 +71,9 @@
     // Both tabs share one layout (Zack's report, 2026-12-11): topic list on the left, a header, then the same lesson cards.
     var mtop = "";   // My lessons topic filter: "" = all, "-" = no topic
     var mineList = function () { return store.get().list.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); };
-    var side = function (cur, n, allLabel) {
+    var side = function (cur, n, allLabel, allIcon) {
       var h = '<div class="tl-topics" role="group" aria-label="Topic">';
-      if (allLabel) h += '<button type="button" class="tl-top' + (cur === "" ? " on" : "") + '" data-top="" aria-pressed="' + (cur === "") + '"><i class="c1">' + I.book + "</i><span>" + allLabel + "</span><em>" + n("") + "</em></button>";
+      if (allLabel) h += '<button type="button" class="tl-top' + (cur === "" ? " on" : "") + '" data-top="" aria-pressed="' + (cur === "") + '"><i class="c1">' + (allIcon || I.book) + "</i><span>" + allLabel + "</span><em>" + n("") + "</em></button>";
       (C.topics || []).forEach(function (x) {
         var k = n(x.code);
         h += '<button type="button" class="tl-top' + (x.code === cur ? " on" : "") + (k ? "" : " none") + '" data-top="' + x.code + '" aria-pressed="' + (x.code === cur) + '"><i class="' + x.col + '">' + x.ico + "</i><span>" + esc(x.name) + "</span><em>" + k + "</em></button>";
@@ -126,9 +127,9 @@
       var h = '<div class="tl-c">' + sideH + '<div class="tl-shelf">' +
         head(other ? I.text : t.ico, other ? "c6" : t.col, other ? "Other lessons" : t.full || t.name,
           (other ? "Your lessons that are not on the course list" : (t.subs || []).map(function (p) { return p[0]; }).join(", ")) + " · " + cs.length + (cs.length === 1 ? " lesson" : " lessons"), "");
-      h += '<div class="tl-filt" role="group" aria-label="Show">' + [["all", "All"], ["f", "Full lessons"], ["s", "Slides"], ["e", "Exam practice"], ["m", "Mine"]].map(function (f) {
+      h += '<div class="tl-filt" role="group" aria-label="Show">' + [["all", "All"], ["f", "Full lessons", "Full"], ["s", "Slides"], ["e", "Exam practice", "Exam"], ["m", "Mine"]].map(function (f) {
         var k = nOf(f[0]);
-        return '<button type="button" data-filt="' + f[0] + '" aria-pressed="' + (filt === f[0]) + '"' + (k ? "" : " disabled") + ">" + f[1] + "<em>" + k + "</em></button>";
+        return '<button type="button" data-filt="' + f[0] + '" aria-pressed="' + (filt === f[0]) + '"' + (k ? "" : " disabled") + '><span class="lg">' + f[1] + '</span><span class="sh">' + (f[2] || f[1]) + "</span><em>" + k + "</em></button>";
       }).join("") + "</div>";
       h += '<div class="tc-cards">' + cs.filter(function (c) { return filt === "all" || c[0] === filt; }).map(function (c) { return c[1]; }).join("") +
         '<a class="tc-new" href="/teach/build/#new' + (other ? "" : "&top=" + ftop) + '">' + I.plus + "<b>Make a lesson</b><span>" + (other ? "Start blank, or pick a topic first." : "Start blank, or pick from the " + esc(t.name) + " slides.") + "</span></a></div>";
@@ -138,13 +139,46 @@
       if (!store.on() && mineList().length) h += '<p class="muted small">Your own lessons are saved in this browser. <a href="/account/?teacher">Sign in as a teacher</a> to have them on any computer.</p>';
       return h + "</div></div>";
     };
+    // Papers and tests (Zack 2026-12-12: "standardise the papers and tests view with the lessons view"): the same layout,
+    // topic list on the left (Full papers first), a header, then cards in the same style. Each paper is made fresh by
+    // /revise/ (#paper=1|2, #topic=code, #own); papers the teacher made before (My papers, this browser) show as Mine.
+    var myPapers = function () { try { return JSON.parse(localStorage.getItem("mbz-revise-papers") || "[]"); } catch (e) { return []; } };
+    var paperTop = function (p) {
+      var tops = {}; String(p.k || "").split(",").forEach(function (id) { var c = topOf(id.split("-")[0]); if (c) tops[c] = 1; });
+      var l = Object.keys(tops); return l.length === 1 ? l[0] : "";
+    };
+    var papersIn = function (c) { return myPapers().filter(function (p) { return paperTop(p) === c; }); };
+    var pCount = function (c) { return (c === "" ? 2 : 1) + papersIn(c).length; };
+    var pacts = function (href) { return '<div class="tc-lacts"><a class="go" href="' + href + '&v=p">' + I.monitor + "<span>Present</span></a>" +
+      '<a href="' + href + '">' + I.printer + "<span>Print or on screen</span></a></div>"; };
+    var drawPapers = function () {
+      var t = TOP[ptop] || {}, full = ptop === "", cs = [];
+      var sideH = side(ptop, pCount, "Full papers", I.file);
+      if (full) {
+        [[1, "1.1", "Computer systems"], [2, "2.1", "Computational thinking, algorithms and programming"]].forEach(function (p) {
+          cs.push(["p", card("/revise/#paper=" + p[0], p[1], 0, "Paper " + p[0] + ": " + p[2], "Full paper", "e", "80 marks · fresh questions", pacts("/revise/#paper=" + p[0]))]);
+        });
+      } else {
+        cs.push(["t", card("/revise/#topic=" + ptop, ptop, 0, "20 mark " + t.name + " test", "Topic test", "f", "20 marks · fresh questions", pacts("/revise/#topic=" + ptop))]);
+      }
+      papersIn(ptop).forEach(function (p) {
+        cs.push(["m", card("/revise/#" + p.h, paperTop(p) || "1.1", 0, p.t || "My paper", "Mine", "m", (p.m || 0) + " marks · " + (p.n || 0) + " questions", pacts("/revise/#" + p.h))]);
+      });
+      var h = '<div class="tl-c">' + sideH + '<div class="tl-shelf">' +
+        head(full ? I.file : t.ico, full ? "c1" : t.col, full ? "Full papers" : t.full || t.name,
+          (full ? "Paper 1 and Paper 2, 80 marks each, like the real exam" : "A 20 mark test on " + (t.subs || []).map(function (p) { return p[0]; }).join(", ")) + " · " + cs.length + (cs.length === 1 ? " paper" : " papers"), "");
+      h += '<div class="tc-cards">' + cs.map(function (c) { return c[1]; }).join("") +
+        '<a class="tc-new" href="/revise/#own">' + I.plus + "<b>Make your own paper</b><span>Pick the topics, the length, or every question.</span></a></div>";
+      h += '<p class="muted small">Every paper is picked fresh from the question bank, so no two are the same. Papers you print, present or share are kept here as Mine (on this computer). OCR\'s own past papers are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>';
+      return h + "</div></div>";
+    };
     var draw = function () {
       document.querySelectorAll(".tl-tab[data-tab]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); b.setAttribute("aria-pressed", b.getAttribute("data-tab") === tab); });
-      list.innerHTML = drawReady();
+      list.innerHTML = tab === "papers" ? drawPapers() : drawReady();
     };
     document.addEventListener("click", function (ev) {
       var tb = ev.target.closest && ev.target.closest("[data-tab]");
-      if (tb) { tab = tb.getAttribute("data-tab"); del = ""; pickTopic = false; history.replaceState(null, "", tab === "ready" ? "#ready=" + ftop : location.pathname); draw(); window.scrollTo(0, 0); return; }
+      if (tb) { tab = tb.getAttribute("data-tab"); del = ""; pickTopic = false; history.replaceState(null, "", tab === "ready" ? "#ready=" + ftop : "#papers" + (ptop ? "=" + ptop : "")); draw(); window.scrollTo(0, 0); return; }
       if (!list.contains(ev.target)) return;
       var fb = ev.target.closest("[data-filt]");
       if (fb) { filt = fb.getAttribute("data-filt"); del = ""; draw(); return; }
@@ -154,6 +188,7 @@
       var tp = ev.target.closest(".tl-top");
       if (tp) {
         if (tab === "ready") { ftop = tp.getAttribute("data-top"); history.replaceState(null, "", "#ready=" + ftop); }
+        else if (tab === "papers") { ptop = tp.getAttribute("data-top"); history.replaceState(null, "", "#papers" + (ptop ? "=" + ptop : "")); }
         else mtop = tp.getAttribute("data-top");
         del = ""; draw(); return;
       }
@@ -243,9 +278,9 @@
       h += topicRow(S.topic);
       var subs = (t.subs || []).filter(function (p) { return (BANK[p[0]] || []).length || ANIM.some(function (a) { return a.sub === p[0]; }); });
       h += '<div class="tc-chips" role="group" aria-label="Sub topic"><button type="button" data-sub="" class="' + (S.sub ? "" : "on") + '">All of ' + esc(t.name || "") + "</button>" +
-        subs.map(function (p) { return '<button type="button" data-sub="' + p[0] + '" class="' + (S.sub === p[0] ? "on" : "") + '">' + p[0] + " " + esc(p[1]) + "</button>"; }).join("") + "</div>";
+        subs.map(function (p) { return '<button type="button" data-sub="' + p[0] + '" class="' + (S.sub === p[0] ? "on" : "") + '" title="' + p[0] + " " + esc(p[1]) + '"><span>' + p[0] + " " + esc(p[1]) + "</span></button>"; }).join("") + "</div>";
       h += '<div class="tc-chips" role="group" aria-label="Kind"><button type="button" data-kind="" class="' + (S.kind ? "" : "on") + '">Everything</button>' +
-        [["e", "bulb", "Explanations"], ["t", "eye", "Try it activities"], ["k", "list", "Key points"], ["w", "stairs", "Worked examples"], ["q", "file", "Exam questions"], ["a", "play", "With animation"]].map(function (k) {
+        [["e", "bulb", "Explain"], ["t", "eye", "Try it"], ["k", "list", "Key points"], ["w", "stairs", "Examples"], ["q", "file", "Questions"], ["a", "play", "Animated"]].map(function (k) {
           return '<button type="button" data-kind="' + k[0] + '" class="' + (S.kind === k[0] ? "on" : "") + '">' + I[k[1]] + k[2] + "</button>";
         }).join("") + "</div>";
       var cards = '<div class="tc-pc tc-ownc">' + (S.own ?
