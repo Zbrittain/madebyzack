@@ -1483,7 +1483,7 @@ def build_privacy():
 <h2>Settings and fonts</h2>
 <p>Settings such as text size, and code in the code editor when you are not signed in, are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
-<p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
+<p>Ask your Computer Science teacher, or email the site owner at <a href="mailto:hello@madebyzack.co.uk">hello@madebyzack.co.uk</a>.</p>
 <p class="muted">Last updated 12 December 2026.</p>"""
     if not STUDENT_SIGNIN:
         body = body.replace("<h2>If you sign in</h2>", "<h2>Signing in is switched off</h2>\n<p>At the moment students can't sign in. Pupils use the site and its games as guests, and no account is made for them. Nobody needs to sign in to host or play games. Only teachers sign in, for teacher tools such as reports. The notes below say what would be kept if student sign-in is switched on again.</p>\n<h2>If you sign in</h2>")
