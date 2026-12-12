@@ -180,7 +180,7 @@
     // Someone else's kart: glide towards where the live link last said it was, carried on by its speed
     function follow(k) {
       var n = k.net; if (!n) return;
-      var age = Math.min(0.35, (Date.now() - n.at) / 1000), px = n.x + n.vx * age, py = n.y + n.vy * age;
+      var age = Math.min(0.5, (Date.now() - n.at) / 1000), px = n.x + n.vx * age, py = n.y + n.vy * age;
       if (Math.hypot(px - k.x, py - k.y) > 9) { k.x = px; k.y = py; } else { k.x += (px - k.x) * 0.25; k.y += (py - k.y) * 0.25; }
       k.vx = n.vx; k.vy = n.vy; k.ang = n.ang; k.boosting = n.boost; k.ghost = n.ghost ? 1 : 0; k.spin = n.spin ? 0.1 : 0;
       walls(k);
@@ -744,7 +744,7 @@
     }
     function retry() { if (!closed) setTimeout(connect, Math.min(5000, 400 * Math.pow(2, tries++))); }
     connect();
-    pi = setInterval(function () { if (open) { n++; sent[n] = Date.now(); try { ws.send(JSON.stringify({ a: "ping", n: n })); } catch (e) {} } }, 3000);
+    pi = setInterval(function () { if (open) { n++; sent[n] = Date.now(); try { ws.send(JSON.stringify({ a: "ping", n: n })); } catch (e) {} } }, 10000);
     return { send: function (o) { if (open) try { ws.send(JSON.stringify(o)); } catch (e) {} }, rtt: function () { return rtt; }, up: function () { return open; },
              close: function () { closed = true; clearInterval(pi); try { if (ws) ws.close(); } catch (e) {} } };
   }
@@ -815,9 +815,12 @@
           L.W.step();
         }
         L.pad = padUnder(L.W, L.me);
-        // Tell the board where my kart is: about 10 times a second, less on a slow connection (Zack's idea)
-        var gap = L.link.rtt() < 250 ? 100 : L.link.rtt() < 500 ? 150 : 250;
-        if (now - L.lastSend >= gap) { L.lastSend = now; L.link.send({ a: "p", d: packKart(L.me) }); }
+        // Tell the board where my kart is (every message costs money, Zack 2026-12-12): about 7 times a second while
+        // driving, less on a slow connection (Zack's idea), and only once a second while parked (answering questions)
+        var c = L.me.ctl || {}, moving = c.dx || c.dy || Math.hypot(L.me.vx, L.me.vy) > 0.6 || L.me.spin > 0;
+        var gap = !moving ? 1000 : L.link.rtt() < 250 ? 150 : L.link.rtt() < 500 ? 250 : 400;
+        if (now - L.lastSend >= gap || (L.wasMoving && !moving)) { L.lastSend = now; L.link.send({ a: "p", d: packKart(L.me) }); }
+        L.wasMoving = moving;
         L.views[0].draw(); popupSet(root, L.P, L.pad, pupilBuy);
         if (t - hudT > 200) { hudT = t; hudSet(root, L.P, L.score, st.endsAt ? Math.max(0, (st.endsAt - now) / 1000) : null); save(); }
       })(0);
@@ -1006,7 +1009,7 @@
         L.live = live;
         if (!live) return;
         acc += dt; while (acc >= DT) { acc -= DT; L.worlds.forEach(function (W) { W.step(); }); }
-        var gap = L.pupils > 24 ? 125 : 100;
+        var gap = L.pupils > 24 ? 250 : 200;   // 5 times a second (4 for big classes): pupils fill in the gaps themselves
         if (now - L.lastSend >= gap) { L.lastSend = now; broadcast(); }
       }, 16);
       (function frame() {
