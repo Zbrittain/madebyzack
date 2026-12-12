@@ -27,10 +27,11 @@ export const RULES = { rightPoints: 10, rightEnergy: 10, roll: 10, fix: 25, fixB
   hit: 20, gain: 10, safeMs: 15000, blizzardMs: 30000, maxBalls: 6 };
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 
+const cleanPer = (n, def) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : def; };   // gems or energy for each right answer (Zack 2026-12-12: any number up to 99999)
 export function cleanFortSettings(s) {
   s = s || {};
   const look = s.look === "summer" ? "summer" : "snow";
-  return { pace: "self", minutes: cleanMinutes(s.minutes), board: true, teams: !!s.teams, look, theme: "fort-" + look, calm: false, timer: 0 };
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: true, teams: !!s.teams, look, theme: "fort-" + look, calm: false, timer: 0, energy: cleanPer(s.energy, RULES.rightEnergy) };
 }
 
 // One player's own events: energy, balls and what they did. Forts and points need world().
@@ -59,7 +60,7 @@ export function own(meta, p) {
     if (!q) continue;
     st.answered++;
     if (ch === q.c) {
-      st.right++; st.run++; st.got.push(qi); st.energy += RULES.rightEnergy;
+      st.right++; st.run++; st.got.push(qi); st.energy += (meta.settings && meta.settings.energy) || RULES.rightEnergy;
       if (st.run % 3 === 0) st.giant++;
     } else { st.run = 0; st.wrong.push(qi); }
   }
@@ -183,7 +184,7 @@ export async function fortRoute({ path, body, code, meta, pid, isHost, games, fa
     const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
-    return { ok: true, right, c: q.c, why: q.why, energy: right ? RULES.rightEnergy : 0, points: right ? RULES.rightPoints : 0,
+    return { ok: true, right, c: q.c, why: q.why, energy: right ? (meta.settings.energy || RULES.rightEnergy) : 0, points: right ? RULES.rightPoints : 0,
              giant: right && (st.run + 1) % 3 === 0 };
   }
   if (!isHost) fail(403, "host_only");

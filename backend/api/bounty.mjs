@@ -29,10 +29,11 @@ export const POWERS = [
 export const PER_RIGHT = 10, STREAK_BONUS = 10, FREEZE_MS = 10000, SAFE_MS = 20000;
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
 
+const cleanPer = (n, def) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : def; };   // gems or energy for each right answer (Zack 2026-12-12: any number up to 99999)
 export function cleanBountySettings(s) {
   s = s || {};
   const calm = !!s.calm;
-  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board && !calm, calm, theme: calm ? "calm" : "circuit", timer: 0, packets: !!s.packets && !calm };
+  return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board && !calm, calm, theme: calm ? "calm" : "circuit", timer: 0, packets: !!s.packets && !calm, gems: cleanPer(s.gems, PER_RIGHT) };
 }
 
 // Replays one player's answers and buys
@@ -69,7 +70,7 @@ export function play(meta, p) {
     st.answered++;
     if (ch === q.c) {
       st.right++; st.run++; st.got.push(qi);
-      let gain = PER_RIGHT + (st.run % 3 === 0 ? STREAK_BONUS : 0);
+      const per = (meta.settings && meta.settings.gems) || PER_RIGHT; let gain = per + (st.run % 3 === 0 ? per : 0);
       if (st.dbl > 0) { gain *= 2; st.dbl--; }
       st.coins += gain; st.earned += gain;
     } else {
@@ -107,7 +108,7 @@ export function rollPacket(rows, pid, rand = Math.random) {
   const t = pick(); return { kind: "glitch", amt: 0, to: t.p.sk.slice(2), nick: t.p.nick };
 }
 // Answer value of a right answer for this state (before it is counted)
-const gainNext = (st) => (PER_RIGHT + ((st.run + 1) % 3 === 0 ? STREAK_BONUS : 0)) * (st.dbl > 0 ? 2 : 1);
+const gainNext = (st, meta) => { const per = (meta.settings && meta.settings.gems) || PER_RIGHT; return (per + ((st.run + 1) % 3 === 0 ? per : 0)) * (st.dbl > 0 ? 2 : 1); };
 
 // Everyone's freezes, newest first: {from, to, t}
 function allFreezes(rows) {
@@ -180,7 +181,7 @@ export async function bountyRoute({ path, body, code, meta, pid, isHost, games, 
     const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
-    return { ok: true, right, c: q.c, why: q.why, coins: right ? gainNext(st) : 0, streak: right && (st.run + 1) % 3 === 0,
+    return { ok: true, right, c: q.c, why: q.why, coins: right ? gainNext(st, meta) : 0, streak: right && (st.run + 1) % 3 === 0,
              doubled: right && st.dbl > 0, shielded: !right && st.shield > 0, packet: right && !!meta.settings.packets };
   }
   if (!isHost) fail(403, "host_only");

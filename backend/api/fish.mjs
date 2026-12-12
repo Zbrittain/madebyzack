@@ -94,7 +94,7 @@ export const UNLOCKS = [
   { kind: "bag", name: "128 GB bag", size: 128 * GB, need: 8 * GB },
 ];
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
-const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 2000 ? n : 20; };
+const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : 20; };
 
 export function cleanFishSettings(s) {
   s = s || {};

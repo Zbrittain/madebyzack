@@ -1553,19 +1553,19 @@
     function guardOpt() {
       var noq = setup.game === "draw" || setup.game === "geo" || setup.game === "race";
       var pen = setup.guardPen == null ? 5 : +setup.guardPen, kick = +setup.guardKick || 0;
-      var full = tog("guardFull", "Pupils must play in full screen", "The game stays blurred until a pupil goes full screen. Leaving full screen counts as leaving the game.", setup.guardFull !== false);
+      var full = tog("guardFull", "Full screen only", "Pupils must play in full screen. The game stays blurred until a pupil goes full screen. Leaving full screen counts as leaving the game.", setup.guardFull !== false);
       var look = '<div class="gcard">' + full + (noq ? "" :
-        tog("guardBlur", "Blur the question when the mouse leaves it", "The question and answers go blurry when the mouse moves away from them.") +
-        tog("guardHover", "Only show the question while the mouse is on it", "The question is hidden until the pupil points at it. Stronger than blur.") +
-        tog("guardCopy", "No selecting or copying", "Pupils can't highlight, copy or right-click the question. This stops Google's \"Search for\" menu.")) + "</div>";
+        tog("guardBlur", "Blur when the mouse leaves", "The question and answers go blurry when the mouse moves away from them.") +
+        tog("guardHover", "Show only under the mouse", "The question is hidden until the pupil points at it. Stronger than blur.") +
+        tog("guardCopy", "No copying", "No selecting or copying: pupils can't highlight, copy or right-click the question. This stops Google's \"Search for\" menu.")) + "</div>";
       var away = "Leaving the game means switching tab, opening another app, right-clicking or leaving full screen.";
       var pens = '<div class="gcard">' + (noq ? "" :
-        lbl("Wait before they can answer again", away + " A calm countdown shows, and answers are locked until it ends.") +
+        lbl("Wait before answering again", away + " A calm countdown shows, and answers are locked until it ends.") +
         segOf("guardPen", pen, [[0, "None"], [3, "3s"], [5, "5s"], [10, "10s"]]) +
         '<label class="g-mins">or type seconds <input type="number" id="gpen" min="0" max="60" step="1" inputmode="numeric" value="' + pen + '"></label>' +
-        tog("guardZero", "0 points for their next answer", away + " Their next answer scores 0, even if it is right.")) +
+        tog("guardZero", "0 points next answer", away + " Their next answer scores 0, even if it is right.")) +
         lbl("Take them out of the game", away + " They see a warning each time. When they reach the number you pick, they are out of this game and can't join it again.") +
-        segOf("guardKick", kick, [[0, "Never"], [2, "After 2 times"], [3, "After 3 times"], [5, "After 5 times"]]) + "</div>";
+        segOf("guardKick", kick, [[0, "Never"], [2, "2 times"], [3, "3 times"], [5, "5 times"]]) + "</div>";
       return sec(setup.game === "race" ? "Keep them in the game" : "Stop looking up answers") + look + sec("Penalties for leaving the game") + pens + (noq ? "" : qsecsOpt());
     }
     // Time to answer each question (own-pace quiz games; teacher-led Bug Hunt has its own timer)
@@ -1580,8 +1580,8 @@
     }
     // End of the game (Zack, 2026-12-09): pupils see the podium and their own places, or just "look at the board"
     function endOpt() {
-      return '<div class="gcard">' + lbl("At the end, pupils' screens show", "The podium: pupils see the same podium as the board, plus where they came in each award. Look at the board: the winners are a surprise, and pupils can open their own results after.") +
-        segOf("endShow", setup.endShow === "board" ? "board" : "podium", [["podium", "The podium and their places"], ["board", "\"Look at the board\""]]) + "</div>";
+      return '<div class="gcard">' + lbl("Pupils' end screen", "What pupils' screens show at the end. The podium: pupils see the same podium as the board, plus where they came in each award. Look at the board: the winners are a surprise, and pupils can open their own results after.") +
+        segOf("endShow", setup.endShow === "board" ? "board" : "podium", [["podium", "Podium and places"], ["board", "Look at the board"]]).replace('class="g-seg"', 'class="g-seg g-segtiles"') + "</div>";
     }
     // Pupils' names (every game): random friendly names, or pupils type their own (checked for rude words on the server)
     function namesOpt() {
@@ -1633,6 +1633,69 @@
       // The Multiplayer / kind badges sit next to the game's name, so the 3 steps fit on one line
       var bb = bn && bn.querySelector(":scope > .g-bbadges"), bnm = bn && bn.querySelector(".g-bname");
       if (bb && bnm) { bb.classList.add("g-bbin"); bnm.appendChild(bb); }
+      // Round 3 (Zack 2026-12-12: "lots of text and no icons"): every section and every option gets a small line icon in
+      // the site's style, always in the same place (before the name), so options are quick to find
+      var P = {
+        book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+        pad: '<rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/>',
+        door: '<path d="M14 3h5v18h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>',
+        shield: '<path d="M12 3l8 3v6c0 4.5-3.400 8-8 9-4.600-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+        exit: '<path d="M10 3H5v18h5"/><path d="M21 12H10M17 8l4 4-4 4"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        map: '<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+        flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+        level: '<path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/>',
+        person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6.500 8-6.500s7 2 8 6.500"/>',
+        people: '<circle cx="9" cy="8" r="3.500"/><path d="M2 20c.800-3.600 3.400-5.500 7-5.500s6.200 1.900 7 5.500"/><path d="M16 4.500a3.500 3.500 0 0 1 0 7M18 14.800c2 .700 3.400 2.400 4 5.200"/>',
+        tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.500"/>',
+        hour: '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
+        leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/>',
+        trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4c0 3 1.500 4.500 4 4.500M16 6h4c0 3-1.500 4.500-4 4.500M12 14v4M8 21h8"/>',
+        gift: '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 4 9.500 4S12 9 12 9zM12 9c3 0 5-5 2.500-5S12 9 12 9z"/>',
+        full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+        eyeoff: '<path d="M3 3l18 18"/><path d="M10.600 6.100A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.100 3.700M6.600 7.600C3.900 9.300 2 12 2 12s4 6 10 6a9.500 9.500 0 0 0 4.400-1.100"/>',
+        pointer: '<path d="M5 3l14 7-6 2-3 6z"/>',
+        copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/><path d="M3 3l18 18"/>',
+        zero: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3" ry="4.500"/>',
+        palette: '<path d="M12 3a9 9 0 0 0 0 18c1.500 0 2-1 2-2 0-1.500-1-2 0-3s4 0 5-1c1.500-1 2-2.500 2-4 0-4.500-4-8-9-8z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10" r="1"/>',
+        bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+        grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/>',
+        speed: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
+        robot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+        layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+        star: '<path d="M12 3l2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.900z"/>',
+        coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.500h4.500a1.500 1.500 0 0 1 0 3H10.500a1.500 1.500 0 0 0 0 3H15"/>',
+        calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+        ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+        letter: '<path d="M5 20l7-16 7 16M8 14h8"/>',
+        sound: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+        chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+        move: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+        topic: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+        podium: '<path d="M9 21V9h6v12M3 21v-7h6M15 21v-5h6v5M2 21h20"/><path d="M12 3l.900 1.800 2 .300-1.400 1.400.300 2L12 7.600l-1.800.900.300-2L9.100 5.100l2-.300z"/>',
+        board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
+      };
+      var svg = function (k) { return '<svg class="g-oic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[k] || P.star) + "</svg>"; };
+      var SEC = [[/^topic/i, "book"], [/^game$/i, "pad"], [/^joining/i, "door"], [/^(stop looking|keep them|fair)/i, "shield"], [/^penalt|^leaving/i, "exit"], [/^time limit/i, "clock"], [/^map/i, "map"], [/^race or test/i, "flag"], [/^level/i, "level"]];
+      var OPT = [[/^how to play/i, "people"], [/length|^rounds|^time to draw|^time for each/i, "hour"], [/^calm/i, "leaf"], [/leaderboard|^show top|speeds/i, "trophy"], [/mystery/i, "gift"],
+        [/pick a character/i, "person"], [/names/i, "tag"], [/end screen/i, "flag"], [/full screen/i, "full"], [/^blur/i, "eyeoff"], [/under the mouse/i, "pointer"], [/copying/i, "copy"],
+        [/^wait/i, "hour"], [/^0 points/i, "zero"], [/take them out/i, "exit"], [/time to answer/i, "clock"], [/^look/i, "palette"], [/^teams/i, "people"], [/colours/i, "palette"], [/^you\b/i, "person"],
+        [/^pitches|arena/i, "grid"], [/speed/i, "speed"], [/^bobs/i, "robot"], [/energy/i, "bolt"], [/safety/i, "layers"], [/surprises/i, "star"], [/sell/i, "coin"], [/maths/i, "calc"], [/sizes/i, "ruler"],
+        [/letter/i, "letter"], [/sound/i, "sound"], [/guesses/i, "chat"], [/start timer/i, "clock"], [/moving/i, "move"], [/^topic/i, "topic"], [/^race length/i, "flag"], [/^level/i, "level"], [/^map/i, "map"]];
+      var pick = function (list, t) { for (var i = 0; i < list.length; i++) if (list[i][0].test(t)) return list[i][1]; return ""; };
+      steps.forEach(function (st) {
+        var el = st[0], k = pick(SEC, st[1]); if (!k) return;
+        var at = el.classList.contains("g-sec") ? el : el.querySelector(".g-lbl");
+        if (at && !at.querySelector(".g-sic")) { var no = at.querySelector(".g-stepno"); if (no) no.insertAdjacentHTML("afterend", svg(k).replace("g-oic", "g-oic g-sic")); }
+      });
+      root.querySelectorAll(".setup .gcard > .g-lbl:not(.g-sechead), .setup .gcard .opt > span > b").forEach(function (l) {
+        if (l.querySelector(".g-oic,.g-pericon")) return;
+        var t = (l.firstChild && l.firstChild.nodeType === 3 ? l.firstChild.nodeValue : l.textContent).trim(), k = pick(OPT, t);
+        if (k) l.insertAdjacentHTML("afterbegin", svg(k));
+      });
+      root.querySelectorAll('.setup [data-set="endShow"]').forEach(function (b) {
+        if (!b.querySelector(".g-tic")) b.insertAdjacentHTML("afterbegin", svg(b.getAttribute("data-v") === "board" ? "board" : "podium").replace("g-oic", "g-oic g-tic"));
+      });
       var nav = root.querySelector(".g-stepnav");
       if (!nav && steps.length > 2 && bn) { bn.insertAdjacentHTML("afterend", '<nav class="g-stepnav" aria-label="Setup steps"></nav>'); nav = root.querySelector(".g-stepnav"); }
       if (nav) {
@@ -1648,6 +1711,14 @@
       function minutesPicker() {
         return seg("minutes", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"], [15, "15 min"]]) +
           '<label class="g-mins">or type minutes <input type="number" id="mins" min="1" max="60" step="1" inputmode="numeric" value="' + (setup.minutes || 8) + '"></label>';
+      }
+      // One card in every quiz game (Zack 2026-12-12): what each right answer gives, gems or energy, quick buttons or
+      // any number up to 99999. The same look, icon and place in every game.
+      function perCard(key, kind, def, chips, note) {
+        if (setup[key] == null) setup[key] = def;
+        var ic = kind === "gems" ? '<span class="g-pericon g-pergem" aria-hidden="true"></span>' : '<span class="g-pericon g-perbolt" aria-hidden="true"></span>';
+        return '<div class="gcard g-percard"><p class="g-lbl">' + ic + "Each right answer gives " + kind + (note ? info(note + " Type any number up to 99999.") : "") + "</p>" + seg(key, chips) +
+          '<label class="g-mins">or type any number <input type="number" data-per="' + key + '" data-def="' + def + '" min="1" max="99999" step="1" inputmode="numeric" value="' + setup[key] + '"></label></div>';
       }
       function seg(key, opts) {
         return '<div class="g-seg">' + opts.map(function (o) {
@@ -1734,9 +1805,7 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[60, "60"], [100, "100"], [200, "200"], [500, "500"], [1000, "1000"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="5000" step="1" inputmode="numeric" value="' + energy + '"></label>' +
-          '<p class="gm g-small" style="margin-top:8px">Less energy means more questions to reach the top. 60 is about 3 or 4 ledges. Everyone starts with 60.</p></div>' +
+          perCard("energy", "energy", 60, [[60, "60"], [100, "100"], [200, "200"], [500, "500"], [1000, "1000"]], "Less energy means more questions to reach the top. 60 is about 3 or 4 ledges. Everyone starts with 60.") +
           '<div class="gcard"><div class="opt"><span><b>Safety floors</b><br><span class="gm g-small">On: a floor every 100 m catches anyone who falls. Off: one slip can send them right back down.</span></span>' +
           '<button type="button" class="g-chip" data-tog="nonets" aria-pressed="' + !setup.nonets + '">' + (setup.nonets ? "Off" : "On") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
@@ -1752,6 +1821,7 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          perCard("bumperGems", "gems", 5, [[5, "5"], [10, "10"], [25, "25"], [100, "100"]], "Kart upgrades cost gems. A goal gives 10 more.") +
           '<div class="gcard"><p class="g-lbl">3. Pitches</p>' + bbs("bbPitches", "auto", [["auto", "Auto"], ["1", "One"], ["2", "Two"]]) +
           '<p class="gm g-small" style="margin-top:8px">Two slightly smaller pitches side by side for big classes, with half the class on each. Goals on both count for the team. Auto uses two from 17 players.</p></div>' +
           '<div class="gcard"><p class="g-lbl">4. Arena size</p>' + bbs("bbSize", "auto", [["auto", "Auto"], ["s", "Small"], ["m", "Medium"], ["l", "Big"]]) +
@@ -1773,9 +1843,7 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("energy", [[60, "60"], [100, "100"], [200, "200"], [500, "500"], [1000, "1000"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="energy" min="5" max="5000" step="1" inputmode="numeric" value="' + (setup.energy || 60) + '"></label>' +
-          '<p class="gm g-small" style="margin-top:8px">Everyone starts with 60. Running the whole width of the map uses about 130.</p></div>' +
+          perCard("energy", "energy", 60, [[60, "60"], [100, "100"], [200, "200"], [500, "500"], [1000, "1000"]], "Everyone starts with 60. Running the whole width of the map uses about 130.") +
           '<div class="gcard"><p class="g-lbl">4. Team colours</p><div class="g-seg pr-pairs">' + pairChips + '</div><p class="gm g-small" style="margin-top:8px">Each colour has its own pattern too, so nobody has to rely on colour.</p></div>' +
           '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">On: once a square is painted it stays that colour, so nobody can paint over the other team.</span></span>' +
           '<button type="button" class="g-chip" data-tog="paintCalm" aria-pressed="' + !!setup.paintCalm + '">' + (setup.paintCalm ? "On" : "Off") + "</button></div>" +
@@ -1793,9 +1861,7 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
-          '<div class="gcard"><p class="g-lbl">3. Energy for each right answer</p>' + seg("fenergy", [[20, "20"], [50, "50"], [100, "100"], [250, "250"], [500, "500"]]) +
-          '<label class="g-mins">or type a number <input type="number" id="fenergy" min="5" max="2000" step="1" inputmode="numeric" value="' + (setup.fenergy || 20) + '"></label>' +
-          '<p class="gm g-small" style="margin-top:8px">A cast uses 4 energy at the reef, 8 in the open sea and 14 in the deep trench. Everyone starts with 20.</p></div>' +
+          perCard("fenergy", "energy", 20, [[20, "20"], [50, "50"], [100, "100"], [250, "250"], [500, "500"]], "A cast uses 4 energy at the reef, 8 in the open sea and 14 in the deep trench. Everyone starts with 20.") +
           '<div class="gcard"><div class="opt"><span><b>Sea surprises</b><br><span class="gm g-small">On: every minute or two something happens by itself: a shark attack (sharks bite fish still in the bag, never sold data), a fish frenzy (casting costs half) or a lucky tide (rare fish bite more).</span></span>' +
           '<button type="button" class="g-chip" data-tog="fishSurprise" aria-pressed="' + !!setup.fishSurprise + '">' + (setup.fishSurprise ? "On" : "Off") + "</button></div>" +
           '<div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
@@ -1817,6 +1883,7 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          perCard("fortEnergy", "energy", 10, [[10, "10"], [20, "20"], [50, "50"], [100, "100"]], "Rolling a ball costs 10, fixing a fort 25.") +
           '<div class="gcard"><p class="g-lbl">3. Look</p>' + seg("fortLook", [["snow", "Snowball fight"], ["summer", "Water balloons (summer)"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.fortLook === "summer" ? "Water balloons, sand walls and sandcastles on the beach." : "Snowballs, snow walls, ice walls and igloos.") + "</p></div>" +
           '<div class="gcard"><div class="opt"><span><b>Teams</b><br><span class="gm g-small">Two teams, each sharing one fort. Pupils can only throw at the other team. Highest team total wins.</span></span>' +
@@ -1829,6 +1896,7 @@
           '<div class="setup">' + topicsCard() +
           '<div style="display:flex;flex-direction:column;gap:14px">' +
           '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          perCard("tyGems", "gems", 1, [[1, "1"], [5, "5"], [10, "10"], [100, "100"]], "Upgrades multiply this. The first upgrade costs 10.") +
           '<div class="gcard"><div class="opt"><span><b>Show top scores</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
@@ -1841,7 +1909,7 @@
         '<div class="gcard"><p class="g-lbl">2. How to play</p>' + seg("pace", [["self", "Students at their own pace"], ["teacher", "Teacher led"]]) +
         '<p class="gm g-small" style="margin-top:8px">' + (self ? "Everyone answers as many questions as they can before the time runs out, and buys power-ups with the gems they earn."
           : "Everyone sees the same question on the board. You show the answer and move on when you're ready.") + "</p></div>" +
-        (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>'
+        (self ? '<div class="gcard"><p class="g-lbl">3. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' + perCard("bhGems", "gems", 10, [[10, "10"], [20, "20"], [50, "50"], [100, "100"]], "3 in a row doubles it. Power-ups cost 20 to 40.")
           : '<div class="gcard"><p class="g-lbl">3. Game length</p>' + seg("n", [[5, "5 questions"], [10, "10 questions"], [15, "15 questions"], [20, "20 questions"], [30, "30 questions"]]) + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
             '<div class="gcard"><p class="g-lbl">4. Time per question</p>' + seg("timer", [[0, "No timer"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]) + "</div>") +
         '<div class="gcard"><div class="opt"><span><b>Calm mode</b><br><span class="gm g-small">' + (self ? "No freezing, no leaderboard, calm colours." : "No timer, no shaking, calm colours, no top zappers.") + '</span></span>' +
@@ -1890,6 +1958,11 @@
           return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: { full: setup.guardFull !== false }, mode: "draw", words: shuffle(words).slice(0, 120), settings: { rounds: setup.rounds, secs: setup.secs, hints: setup.hints, board: setup.board, boing: !!setup.drawBoing, startTimer: !setup.drawNoStart, feed: !!setup.drawFeed } });
         });
       }
+      root.querySelectorAll("[data-per]").forEach(function (inp) { inp.onchange = function () {
+        var k = inp.getAttribute("data-per"), v = Math.round(+inp.value);
+        if (v >= 1 && v <= 99999) { setup[k] = v; save(); root.querySelectorAll('[data-set="' + k + '"]').forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-v") === v)); }); }
+        else inp.value = setup[k] || +inp.getAttribute("data-def");
+      }; });
       var enIn = document.getElementById("energy");
       if (enIn) enIn.onchange = function () {
         var v = Math.round(+enIn.value);
@@ -1950,12 +2023,12 @@
         (isGeo ? geoGame() : isRa ? raceGame() : isDraw ? drawGame() : bank().then(function (b) {
           var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa || isBb ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
-          if (isBb) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bumper", questions: qs, settings: { minutes: setup.minutes || 5, board: !!setup.board, pitches: setup.bbPitches || "auto", size: setup.bbSize || "auto", speed: setup.bbSpeed || "normal", level: setup.bbLevel || "normal", energy: !setup.bbEnergyOff } });
+          if (isBb) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bumper", questions: qs, settings: { minutes: setup.minutes || 5, board: !!setup.board, pitches: setup.bbPitches || "auto", size: setup.bbSize || "auto", speed: setup.bbSpeed || "normal", level: setup.bbLevel || "normal", energy: !setup.bbEnergyOff, gems: setup.bumperGems || 5 } });
           if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm, pvp: !!setup.paintPvp } });
           if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise, units: setup.funits === "weight" ? "weight" : "data", sellPoints: setup.fishSell !== false, maths: !!setup.fishMaths } });
-          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
-          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board } });
-          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board, packets: !!setup.packets && !setup.calm } });
+          if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams, energy: setup.fortEnergy || 10 } });
+          if (isTy) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "tycoon", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, gems: setup.tyGems || 1 } });
+          if ((setup.pace || "self") === "self") return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bounty", questions: qs, settings: { minutes: setup.minutes || 8, calm: setup.calm, board: setup.board, packets: !!setup.packets && !setup.calm, gems: setup.bhGems || 10 } });
           return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), questions: qs, settings: { pace: setup.pace || "self", minutes: setup.minutes || 8, timer: setup.timer, calm: setup.calm, board: setup.board } });
         })).then(function (r) {
           if (r._status !== 200) { document.getElementById("setmsg").textContent = errText(r.error); return; }

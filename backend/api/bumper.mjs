@@ -24,12 +24,13 @@ const SIZES = ["auto", "s", "m", "l"], LEVELS = ["easy", "normal", "hard", "extr
 const one = (v, list, d) => (list.includes(v) ? v : d);
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 30 ? m : 5; };
 
+const cleanPer = (n, def) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : def; };   // gems or energy for each right answer (Zack 2026-12-12: any number up to 99999)
 export function cleanBumperSettings(s) {
   s = s || {};
   const p = String(s.pitches);
   return { pace: "self", minutes: cleanMinutes(s.minutes), board: !!s.board, size: one(s.size, SIZES, "auto"), level: one(s.level, LEVELS, "normal"),
            speed: one(s.speed, SPEEDS, "normal"), energy: s.energy !== false, pitches: p === "1" || p === "2" ? Number(p) : "auto",
-           bobs: s.bobs !== false, theme: "bumper", timer: 0 };
+           bobs: s.bobs !== false, theme: "bumper", timer: 0, gems: cleanPer(s.gems, GEMS_RIGHT) };
 }
 export const pitchesFor = (settings, n) => (settings.pitches === 2 ? 2 : settings.pitches === 1 ? 1 : n >= PITCH2_AT ? 2 : 1);
 
@@ -50,7 +51,7 @@ export function play(meta, p) {
   st.goals = my[0] || 0; st.touches = my[1] || 0;
   st.points = st.goals * 5 + Math.min(st.touches, 200);
   st.base = START_ENERGY + st.right * E_RIGHT;          // energy earned (the browser keeps what it has used)
-  st.gems = st.right * GEMS_RIGHT + st.goals * GEMS_GOAL;   // gems earned (the browser keeps what it has spent)
+  st.gems = st.right * ((meta.settings && meta.settings.gems) || GEMS_RIGHT) + st.goals * GEMS_GOAL;   // gems earned (the browser keeps what it has spent)
   return st;
 }
 
@@ -94,7 +95,7 @@ export async function bumperRoute({ path, body, code, meta, pid, isHost, games, 
     const ch = choiceOf(body, q, fail);
     if (!(await games.setAnswer(code, pid, n, qi * 4 + ch))) fail(409, "already_answered");
     const right = ch === q.c;
-    return { ok: true, right, c: q.c, why: q.why, got: right ? E_RIGHT : 0, gems: right ? GEMS_RIGHT : 0, base: st.base + (right ? E_RIGHT : 0) };
+    return { ok: true, right, c: q.c, why: q.why, got: right ? E_RIGHT : 0, gems: right ? (meta.settings.gems || GEMS_RIGHT) : 0, base: st.base + (right ? E_RIGHT : 0) };
   }
   if (!isHost) fail(403, "host_only");
   if (path === "/game/next") {

@@ -32,7 +32,7 @@ export const MAX_RISE = 200;    // the most one jump can climb (with a lift), in
 export const WORLD_W = 2400;    // the world's width in units
 export const WIND_MS = 20000;   // how long a gust of wind blows
 const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 60 ? m : 8; };
-const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 5 && n <= 5000 ? n : 60; };
+const cleanEnergy = (n) => { n = Math.round(Number(n)); return n >= 1 && n <= 99999 ? n : 60; };
 
 export function cleanClimbSettings(s) {
   s = s || {};
