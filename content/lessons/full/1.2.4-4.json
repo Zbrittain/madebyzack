@@ -27,7 +27,7 @@
   "Silver: I can explain why the number of bits per character matters.",
   "Gold: I can compare ASCII and Unicode and choose the right one for a scenario."
  ],
- "teacher": "Recap with the Fast Four (it is on hexadecimal). Share the aim and key words. Character set is the focus word: pupils should say it is a list linking each character to a binary code.",
+ "teacher": "Recap with the Rapid Recall (it is on hexadecimal). Share the aim and key words. Character set is the focus word: pupils should say it is a list linking each character to a binary code.",
  "fastfour": {
   "from": "1.2.4",
   "questions": [

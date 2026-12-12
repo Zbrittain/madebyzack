@@ -27,7 +27,7 @@
   "Silver: I can show the list after each pass of a bubble sort and an insertion sort.",
   "Gold: I can explain how a bubble sort knows it has finished, and compare the two sorts."
  ],
- "teacher": "The Fast Four recaps searching. Bubble sort is the focus word. The skill examiners want is writing out the list after each pass, neatly, one line per pass. Mini whiteboards or number cards make the passes very visual.",
+ "teacher": "The Rapid Recall recaps searching. Bubble sort is the focus word. The skill examiners want is writing out the list after each pass, neatly, one line per pass. Mini whiteboards or number cards make the passes very visual.",
  "fastfour": {
   "from": "2.1.3 Linear and binary search",
   "questions": [

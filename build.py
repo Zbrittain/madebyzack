@@ -859,11 +859,11 @@ def build_search():
 
 def build_settings():
     """/settings/: the admin page (Zack, 2026-12-11). Every admin-only tool is gathered here and nowhere else:
-    Reports, Fast Four, Brittcoins, sign-ups (timetable card removed 2026-12-12, Zack: Admin is for global changes
+    Reports, Rapid Recall, Brittcoins, sign-ups (timetable card removed 2026-12-12, Zack: Admin is for global changes
     to games, the site and users; the timetable stays at /my-day/). Only admins (html.is-owner, site.js) see it; everyone else
     gets a polite "not available". The APIs still check admin on the server. Not the settings gear (text size etc.)."""
     tiles = [("/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
-             ("/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms"),
+             ("/teach/rapid-recall/", "zap", "Rapid Recall", "Starter quiz in Google Forms"),
              ("/coins/", "coin", "Brittcoins", "Where pupils' coins come from")]
     tl = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in tiles)
     body = f'''<div class="tc-out ad-out"><div class="tc-hero">{badge("key", "lg")}<div><h1>Not available</h1><p>Sorry, this page is not available.</p></div></div>
@@ -1004,7 +1004,7 @@ def md_cfg():
     ks3 = [[t["name"], f'/ks3/learn/{t["slug"]}/', t.get("years", []), {y: v.get("goals", []) for y, v in (t.get("y") or {}).items()}] for t in k3.get("learn", [])]
     ks3 += [[p["name"], k3_card_url(p["slug"]), p.get("years", [])] for p in k3.get("make", [])]
     code = [[f'{L["name"]}: {x["title"]}', f'/code/{L["id"]}/{x["slug"]}/'] for L in json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))["langs"] for x in L.get("lessons", [])]
-    tools = [["Exam builder", "/revise/", "exam"], ["Fast Four starter", "/teach/fast-four/", "exam"], ["Host a game", "/play/host/", "game"],
+    tools = [["Exam builder", "/revise/", "exam"], ["Rapid Recall starter", "/teach/rapid-recall/", "exam"], ["Host a game", "/play/host/", "game"],
              ["Type Trek typing", "/type/", "game"], ["Dotpath", "/play/dotpath/", "game"], ["Code editor", "/code/", "page"]]
     cfg = {"ico": {k: svg(k) for k in MD_ICONS}, "gcse": gcse, "ks3": ks3, "code": code, "tools": tools,
            "ready": [[ls["title"], f'/lessons/{ls["slug"]}/'] for ls in LESSONS] + [[f'{L["sub"]} lesson {L["n"]}: {L["title"]}', L["url"]] for L in FULL_LESSONS], "tb": f"/assets/teach-bank.json?v={BUILD}"}
@@ -1122,12 +1122,12 @@ def build_teach():
 <p class="tp-go"><a class="btn" href="/account/?teacher&back=%2Fteach%2F">Teacher sign in</a><a class="btn ghost" href="/join/">Sign up free</a></p></div>'''
     # Lessons page (Zack picked mockups A + C, 2026-12-11; screenshots/teach-revamp/): one tab row. My lessons = Build a lesson
     # box (Start blank, From a topic, Copy a ready-made) then the teacher's lessons. Ready-made = topic list, and each topic shows
-    # its full lessons, question sets, a topic test and games. Papers and tests, Fast Four are links. Drawn by assets/teach.js.
+    # its full lessons, question sets, a topic test and games. Papers and tests, Rapid Recall are links. Drawn by assets/teach.js.
     tab = lambda key, icon, t, href="": (f'<a class="tl-tab" href="{href}">{svg(icon)}<span>{t}</span></a>' if href else
                                           f'<button type="button" class="tl-tab" data-tab="{key}">{svg(icon)}<span>{t}</span></button>')
     body = f'''{out}<div class="tc-in tl">
 <div class="tl-top"><h1>{svg("book")}<span>Lessons</span></h1></div>
-<nav class="tl-tabs" aria-label="Lessons">{tab("ready", "book", "Lessons")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Fast Four", "/teach/fast-four/")}</nav>
+<nav class="tl-tabs" aria-label="Lessons">{tab("ready", "book", "Lessons")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Rapid Recall", "/teach/rapid-recall/")}</nav>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
     write("/teach/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="teach", index=False, main_cls="tcwide",
@@ -1585,37 +1585,44 @@ def build_games():
 
 
 def build_fast_four():
-    """Fast Four (Zack, 2026-12-09): /teach/fast-four/. A 4 question starter quiz on last lesson's topic, made in
+    """Rapid Recall (Zack, 2026-12-09): /teach/rapid-recall/. A 4 question starter quiz on last lesson's topic, made in
     Google Forms. The page picks 4 questions from the game banks (assets/fastfour.js) and copies them as rows for
-    Zack's own Google Sheet (school account); the Apps Script in content/fast-four.gs (copied from the page once)
-    adds a Fast Four menu that makes the Forms quiz with answers, marks and feedback set. Run after build_games()."""
+    Zack's own Google Sheet (school account); the Apps Script in content/rapid-recall.gs (copied from the page once)
+    adds a Rapid Recall menu that makes the Forms quiz with answers, marks and feedback set. Run after build_games()."""
     bank = json.load(open(os.path.join(OUT, "assets", "games", "bank.json"), encoding="utf-8"))
     gcse = [dict(t, subs=[s for s in t["subs"] if s[0] in bank]) for t in teach_topics()]
     ks3 = [{"code": t["code"], "name": t["name"], "ico": svg("book"), "col": TEACH_COLS[i % 6], "subs": [s for s in t["subs"] if s[0] in bank]}
            for i, t in enumerate(json.load(open(os.path.join(ROOT, "content", "games", "bank-ks3.json"), encoding="utf-8")).get("_topics", []))]
     groups = [{"k": "gcse", "name": "OCR GCSE", "topics": [t for t in gcse if t["subs"]]},
               {"k": "ks3", "name": "KS3", "topics": [t for t in ks3 if t["subs"]]}]
-    # topic list for the Google Sheet's dropdowns (fast-four.gs fetches it): [code, name shown]
+    # topic list for the Google Sheet's dropdowns (rapid-recall.gs fetches it): [code, name shown]
     names = [[c, f"{c} {n}"] for t in groups[0]["topics"] for c, n in t["subs"]] + \
             [[c, f"{t['name']}: {n}"] for t in groups[1]["topics"] for c, n in t["subs"]]
     with open(os.path.join(OUT, "assets", "fastfour-topics.json"), "w", encoding="utf-8") as fh:
         json.dump(names, fh, ensure_ascii=False)
-    code = open(os.path.join(ROOT, "content", "fast-four.gs"), encoding="utf-8").read()
+    code = open(os.path.join(ROOT, "content", "rapid-recall.gs"), encoding="utf-8").read()
     # the topic list goes into the copied code, so the sheet's dropdowns work even if the school blocks the site
     import base64
     btns = {n: base64.b64encode(open(os.path.join(ROOT, "assets", "images", n + ".png"), "rb").read()).decode() for n in ["ff-get", "ff-make", "ff-set"]}
     code = code.replace("var BUTTONS_ = null;", "var BUTTONS_ = " + json.dumps(btns) + ";", 1)
     code = code.replace("var TOPIC_LIST_ = null;", "var TOPIC_LIST_ = " + json.dumps(names, ensure_ascii=False) + ";", 1)
     cfg = json.dumps({"groups": groups, "bank": f"/assets/games/bank.json?v={BUILD}", "code": code,
-                      "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code"]}}, ensure_ascii=False).replace("</", "<\\/")
-    body = f'''<div class="tc-out ad-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Fast Four</h1><p>This part of the site is for the site admin.</p></div></div>
-<p class="lede">Sorry, this page is not available.</p></div>
-<div class="tc-in ad-in ff">
-<div class="tc-hero"><span class="tc-big">{svg("zap")}</span><div><h1>Fast Four</h1><p>A 4 question starter on last lesson, as a self-marking Google Forms quiz.</p></div></div>
+                      "ico": {k: svg(k) for k in ["checkcircle", "cycle", "file", "cog", "code", "monitor", "link", "users", "zap", "eye"]}}, ensure_ascii=False).replace("</", "<\\/")
+    body = f'''<div class="tc-out"><div class="tc-hero">{badge("zap", "lg")}<div><h1>Rapid Recall</h1><p>This page is for teachers.</p></div></div>
+<p class="lede"><a href="/account/?teacher">Sign in as a teacher</a> to make a Rapid Recall.</p></div>
+<div class="tc-in ff">
+<div class="tc-hero"><span class="tc-big">{svg("zap")}</span><div><h1>Rapid Recall</h1><p>4 multiple choice questions on last lesson. Use them on the board, as a pupil link, in Google Forms, Microsoft Forms or as slides.</p></div></div>
 <div id="ff"></div>
 </div><script>window.MBZ_FF={cfg}</script><script src="/assets/fastfour.js?v={BUILD}" defer></script>'''
-    write("/teach/fast-four/", page("Fast Four", body, [("Home", "/"), ("Admin", "/settings/"), ("Fast Four", None)], nav="teach", index=False, main_cls="tcwide",
-                                    desc="Teachers: make a 4 question Google Forms starter quiz on last lesson's topic."))
+    write("/teach/rapid-recall/", page("Rapid Recall", body, [("Home", "/"), ("Lessons", "/teach/"), ("Rapid Recall", None)], nav="teach", index=False, main_cls="tcwide",
+                                    desc="Teachers: make a 4 question starter quiz on last lesson's topic."))
+    redirect("/teach/fast-four/", "/teach/rapid-recall/", "Rapid Recall")
+    # the pupil and board page: the 4 questions travel in the link (#...), nothing is saved (assets/rapidrecall.js)
+    rcfg = json.dumps({"ico": {k: svg(k) for k in ["checkcircle", "xcircle", "zap", "eye", "cycle", "monitor"]}})
+    rr = f'''<div class="rr" id="rr"><p>Loading...</p></div>
+<script>window.MBZ_RR={rcfg}</script><script src="/assets/rapidrecall.js?v={BUILD}" defer></script>'''
+    write("/rapid-recall/", page("Rapid Recall", rr, [("Home", "/"), ("Rapid Recall", None)], index=False, main_cls="tcwide",
+                                 desc="Rapid Recall: 4 quick questions from your teacher."))
 
 
 def build_bumper():

@@ -150,7 +150,7 @@ export function isTeacherEmail(email) {
 // Admins (Zack 2026-12-09): ADMIN_EMAILS, comma separated, set by Zack in GitHub. If it is empty,
 // the admin is OWNER_EMAIL, else the first email in TEACHER_EMAILS (the site owner, Zack).
 // Admins get everything teachers get, plus the Admin area on /account/: timetable (/my-day/),
-// Reports list (/reports/), Fast Four, Brittcoin log (/coins/) (Zack 2026-12-09). Any teacher can still send a report.
+// Reports list (/reports/), Rapid Recall, Brittcoin log (/coins/) (Zack 2026-12-09). Any teacher can still send a report.
 const emailList = (v) => String(v || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
 export function isAdminEmail(email) {
   let list = emailList(process.env.ADMIN_EMAILS);

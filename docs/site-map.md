@@ -35,7 +35,7 @@ Sign-in is never needed just to read, revise or play. Everyone without an accoun
 | Guest | Nothing to do | All study pages, exam papers, code lessons and editor, solo games. Can join a live game with a code (random or chosen name, guest avatar). Nothing saved to an account. |
 | Student | Google sign-in at /account/ (anonymous: only a hidden ID is kept, no name or email). 13+ only. | Everything a guest has, plus XP, badges, Brittcoins from games, join a class with a code, see and tick homework. Nickname and character changes are switched off for now. |
 | Teacher | Google sign-in at /account/?teacher. Email must be on the approved teacher list. New teachers sign up at /join/ and wait as "pending" until approved. | Teacher menu, lessons, hosting games and live lessons, classes, homework, own timetable and scheme of work, Present mode, PowerPoints, Report button. |
-| Admin | A teacher whose email is on the admin list (Zack only). | Everything a teacher has, plus the Admin page /settings/: approve teacher sign-ups, Reports list, Brittcoin log, Fast Four. Also "My day" in the menu. |
+| Admin | A teacher whose email is on the admin list (Zack only). | Everything a teacher has, plus the Admin page /settings/: approve teacher sign-ups, Reports list, Brittcoin log, Rapid Recall. Also "My day" in the menu. |
 | Parent | Exists in the API only. | No pages or features yet. |
 
 How the role is used:
@@ -109,7 +109,7 @@ Footer: Home, Learn, Practise, Play, Code, Privacy.
 | `/teach/` | Lessons home: full lessons, ready-made lesson per sub topic, my lessons, Build a lesson, Exams, Host a game |
 | `/teach/build/` | Build a lesson: pick slides (animated questions, bank questions, explanations, worked examples, own text), order, save |
 | `/teach/lesson/#d=...` | A built lesson. The whole lesson lives in the link. Present / PowerPoint / Share. |
-| `/teach/lessons/` and `/teach/lessons/<sub>/<n>/` | Full 50 or 60 minute lessons (16 so far, data representation unit and a few others): plan strip, timers, tasks, hints, answers, Fast Four starter, three PowerPoints each (slides, worksheet, answers), Google Slides / Classroom buttons |
+| `/teach/lessons/` and `/teach/lessons/<sub>/<n>/` | Full 50 or 60 minute lessons (16 so far, data representation unit and a few others): plan strip, timers, tasks, hints, answers, Rapid Recall starter, three PowerPoints each (slides, worksheet, answers), Google Slides / Classroom buttons |
 | `/lessons/exam-skills/` | Older ready-made exam-question lesson. `/lessons/` itself redirects to /teach/. |
 | `/play/host/` | Host a live game or live lesson (pupils and guests may host a Class race only, at /play/host/?race) |
 | `/classes/` | One home per class: Overview, Lessons, Pupils, Homework, Settings |
@@ -122,7 +122,7 @@ Footer: Home, Learn, Practise, Play, Code, Privacy.
 | `/settings/` | Admin page: teacher sign-ups to approve, links below |
 | `/reports/` | All Report-button reports with done ticks |
 | `/coins/` | Brittcoin log: totals earned and spent |
-| `/teach/fast-four/` | Fast Four: 4-question starter copied into a Google Sheet that makes Google Forms quizzes |
+| `/teach/rapid-recall/` | Rapid Recall: 4-question starter copied into a Google Sheet that makes Google Forms quizzes |
 
 ---
 
@@ -155,7 +155,7 @@ How each part connects:
 - **Homework**: set on the class (what, link or one of the next lesson's materials, due date = next lesson). Pupils see it at `/homework/` and tick it. Teachers see done or missed; a red ring shows pupils who missed the last two.
 - **Lessons**: four kinds exist (see gaps): full lessons, ready-made lesson per sub topic, built lessons, and the older exam-skills lesson.
 - **Exam builder** (`/revise/`): makes papers from the question bank. Teachers can Present or download PowerPoint. Papers can be attached to timetable lessons as an Activity.
-- **Fast Four**: starter quiz from the game question banks into Google Sheets and Forms.
+- **Rapid Recall**: starter quiz from the game question banks into Google Sheets and Forms.
 
 ---
 
@@ -222,7 +222,7 @@ Everything goes through one API. Every saving request needs a sign-in token; the
 | Reports | /reports/..., /reports/pic, /reports/sheet, /reports/sheetlink | Games table |
 | Brittcoin totals | /coins/summary | read from Users table |
 
-Browser-only data: settings gear choices, guest name, draft lessons, Fast Four "already used" list, pupil timetable link before saving.
+Browser-only data: settings gear choices, guest name, draft lessons, Rapid Recall "already used" list, pupil timetable link before saving.
 
 Outside services: Google sign-in (students: ID only), optional Google Drive upload for Slides (teacher's own Drive, nothing sent to the site), Google Classroom share link, Google Street View (Pin Point), Cloudflare Web Analytics (cookie-free), Amazon SES email forwarding.
 
@@ -237,7 +237,7 @@ Things found while reading the code. Not fixed here.
 2. **/homework/ is not in the pupil menu.** Pupils reach it only from /join/ "Your classes".
 3. **Names do not match across the site**: the menu says Learn / Practise but URLs are /study/ and /revise/; teacher menu says "Lessons" (/teach/) and "Games" (/play/host/), but the Host page breadcrumb says "Teach"; teacher menu "Library" is the same page as pupil "Learn".
 4. **Two things called settings**: the gear (text size, colours) and /settings/ (the Admin page).
-5. **Breadcrumbs**: /my-day/ and /classes/ have none; Fast Four's breadcrumb says Admin but it is also offered to every teacher as a timetable Activity.
+5. **Breadcrumbs**: /my-day/ and /classes/ have none; Rapid Recall's breadcrumb says Admin but it is also offered to every teacher as a timetable Activity.
 
 **Lessons**
 6. **Four kinds of lesson** with different looks and addresses: full lessons (/teach/lessons/...), ready-made lesson per sub topic (built from the bank on /teach/), built lessons (/teach/lesson/#d=... where the whole lesson is in the link), and the older /lessons/exam-skills/. Only 16 full lessons exist so far.

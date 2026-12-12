@@ -1,5 +1,5 @@
 /* Full lessons (/teach/lessons/<sub>/<n>/, built by full_lessons.py): level tabs (Bronze, Silver, Gold),
-   Hint and Model answer buttons, Show answers on the Fast Four and exit ticket, and Try it frames that size
+   Hint and Model answer buttons, Show answers on the Rapid Recall and exit ticket, and Try it frames that size
    themselves so they never scroll. assets/lesson.js does Present (full screen, one slide at a time). */
 (function () {
   var root = document.getElementById("ls");
@@ -36,7 +36,7 @@
 })();
 
 /* 2026-12-11 (Zack): lesson stages with timings (50 or 60 minute version), a countdown for each stage with +1 min and
-   pause, a progress strip; Fast Four answers gone over one at a time and a Change topic picker; activities
+   pause, a progress strip; Rapid Recall answers gone over one at a time and a Change topic picker; activities
    (fill the gaps, match up, order, table, spot the mistake, exam question with self marking); goal ticks. */
 (function () {
   var root = document.getElementById("ls");
@@ -209,7 +209,7 @@
     }, 300);
   }
 
-  // ---------------- Fast Four: go through the answers, change topic ----------------
+  // ---------------- Rapid Recall: go through the answers, change topic ----------------
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest(".fl-ffnext,.fl-ffchg,.fl-ffpick button");
     if (!b) return;
