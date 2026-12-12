@@ -1,5 +1,5 @@
 """Full lessons (2026-12-11, Zack): ready-to-teach lessons, one JSON file each in content/lessons/full/<sub>-<n>.json.
-Lesson shape (Zack's): Fast Four starter, what we are learning, 3 key words (one focus word), then explain + Try it
+Lesson shape (Zack's): Rapid Recall starter, what we are learning, 3 key words (one focus word), then explain + Try it
 + task, up to 6 times to fill a 50 minute lesson (each task has Bronze, Silver and Gold questions with a hint and a model answer), exit ticket, Play.
 From each file the build makes:
   /teach/lessons/<sub>/<n>/                 the lesson page (Present full screen via assets/lesson.js, tasks via fullesson.js)
@@ -51,9 +51,9 @@ def load(root):
             need(k in L, f'missing "{k}"')
         need(len(L["keywords"]) == 3, "needs exactly 3 keywords")
         need(sum(1 for k in L["keywords"] if k.get("focus")) == 1, 'one keyword needs "focus": true')
-        need(len(L["fastfour"].get("questions", [])) == 4, "the Fast Four needs 4 questions")
+        need(len(L["fastfour"].get("questions", [])) == 4, "the Rapid Recall needs 4 questions")
         for q in L["fastfour"]["questions"]:
-            need(len(q.get("wrong", [])) == 3, f'Fast Four question "{q.get("q")}" needs 3 wrong answers')
+            need(len(q.get("wrong", [])) == 3, f'Rapid Recall question "{q.get("q")}" needs 3 wrong answers')
         need(1 <= len(L["parts"]) <= 6, "needs 1 to 6 parts (enough to fill a 50 minute lesson)")
         for i, p in enumerate(L["parts"], 1):
             for b in p.get("explain", []):
@@ -89,8 +89,8 @@ def stages(L):
     """The timed stages of a lesson, in order: [{id, n (name), k (teach / do / check), m: [minutes in 50, minutes in 60]}].
     Times come from "times" (starter, intro, plenary) and each part's "min" (explain, try, task) and each activity's "min"."""
     T = L.get("times") or {}
-    out = [{"id": "starter", "n": "Starter: Fast Four", "s": "Starter", "m": T.get("starter", [5, 6]), "g": "Starter",
-            "ic": "zap", "d": "Fast Four: 4 quick questions on last lesson"},
+    out = [{"id": "starter", "n": "Starter: Rapid Recall", "s": "Starter", "m": T.get("starter", [5, 6]), "g": "Starter",
+            "ic": "zap", "d": "Rapid Recall: 4 quick questions on last lesson"},
            {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4]), "g": "Starter",
             "ic": "target", "d": "What we are learning, goals and 3 key words"}]
     an = 0
@@ -129,7 +129,7 @@ def gap_bits(text):
 
 
 def ff_options(q):
-    """The Fast Four options in a fixed shuffled order (the same on the page and in the PowerPoint)."""
+    """The Rapid Recall options in a fixed shuffled order (the same on the page and in the PowerPoint)."""
     opts = [q["a"]] + list(q["wrong"])
     return sorted(opts, key=lambda o: hashlib.md5((q["q"] + o).encode()).hexdigest())
 
@@ -190,16 +190,16 @@ def build(ctx, lessons):
         S = []
         S.append(f'''<section class="ls-s ls-title fl-cover" data-part="Lesson"><p class="fl-date" aria-label="Today's date"></p><p class="fl-kick">{e(sub)} {e(subname)} &middot; Lesson {L["n"]}</p>
 <h2>{e(L["title"])}</h2><p class="muted">{"50 or 60 minutes" if timed else str(L.get("minutes", 50)) + " minutes"}</p></section>''')
-        # Fast Four
+        # Rapid Recall
         ff = L["fastfour"]
         qs = "".join(f'''<li class="fl-ffq"><p><b>{i}.</b> {e(q["q"])}</p><ol class="fl-opts" type="A">{"".join(f'<li{" data-ok" if o == q["a"] else ""}>{e(o)}</li>' for o in ff_options(q))}</ol>
 <p class="fl-why" hidden>{svg("checkcircle")}{e(q.get("why", ""))}</p></li>''' for i, q in enumerate(ff["questions"], 1))
-        S.append(f'''<section class="ls-s fl-ff" data-part="Starter: Fast Four"{st("starter")}><h2>{badge("zap")}Fast Four</h2>
+        S.append(f'''<section class="ls-s fl-ff" data-part="Starter: Rapid Recall"{st("starter")}><h2>{badge("zap")}Rapid Recall</h2>
 <p class="muted">Four quick questions on last lesson{(" (" + e(ff["from"]) + ")") if ff.get("from") else ""}.</p><ol class="fl-ffl">{qs}</ol>
 <div class="fl-btns"><button type="button" class="stepbtn main fl-ffnext">{svg("checkcircle")}<span>Go through the answers</span></button>
 <button type="button" class="stepbtn fl-ffans" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>
 <button type="button" class="stepbtn t-show fl-ffchg">{svg("cycle")}<span>Change topic</span></button>
-<a class="stepbtn t-show" href="/teach/fast-four/">{svg("file")}<span>Make it a Google Form</span></a></div>
+<a class="stepbtn t-show" href="/teach/rapid-recall/">{svg("file")}<span>Make it a Google Form</span></a></div>
 <div class="fl-ffpick" hidden></div>{tnote(L.get("teacher", ""))}</section>''')
         # Aim + success
         lv = "".join(f'<li class="fl-lv{i}"><b>{e(c.split(":", 1)[0])}</b><span>{e(c.split(":", 1)[1].strip() if ":" in c else c)}</span></li>' for i, c in enumerate(L.get("success", []), 1))
@@ -310,7 +310,7 @@ def build(ctx, lessons):
                              nav="teach", main_cls="tcwide", desc=f'Ready-to-teach lesson on {subname}: slides, worksheet, answers and hints.'))
     # the list of every full lesson
     write("/teach/lessons/", page("Full lessons", f'''<div class="h1i">{badge("book", "lg")}<h1>Full lessons</h1></div>
-<p class="lede">Ready-to-teach lessons: a Fast Four starter, key words, explanations with live activities, and tasks at three levels with hints and model answers. Each one has teaching slides, a student worksheet and an answer sheet to download.</p>
+<p class="lede">Ready-to-teach lessons: a Rapid Recall starter, key words, explanations with live activities, and tasks at three levels with hints and model answers. Each one has teaching slides, a student worksheet and an answer sheet to download.</p>
 {cards_html(lessons, e, badge, ctx["subname"])}''', [("Home", "/"), ("Lessons", "/teach/"), ("Full lessons", None)], nav="teach", desc="Ready-to-teach GCSE computer science lessons."))
 
 
@@ -753,11 +753,11 @@ def make_pptx(L, kind, path, subname, sub_link):
         else:
             text(s, 0, 0, 0, 0, "Type your answer here", color="muted", shape=b, anchor=MSO_ANCHOR.TOP, size=12)
 
-    # Fast Four
+    # Rapid Recall
     ff = L["fastfour"]["questions"]
     if not ws:
         for show in (False, True):
-            s = new_slide(prs, "Fast Four" + (": answers" if show else ""), "Starter", L.get("teacher", ""), "starter", not show)
+            s = new_slide(prs, "Rapid Recall" + (": answers" if show else ""), "Starter", L.get("teacher", ""), "starter", not show)
             for i, q in enumerate(ff):
                 x = 0.6 + (i % 2) * 6.2; y = 1.6 + (i // 2) * 2.7
                 box(s, x, y, 5.95, 2.5, fill=C["white"], line=C["line"])
@@ -769,7 +769,7 @@ def make_pptx(L, kind, path, subname, sub_link):
                          size=fit_pt(o + "ABC", 2.55, 0.6, 14, 9))
         # go over each answer: one slide a question, with the reason
         for i, q in enumerate(ff):
-            s = new_slide(prs, f"Fast Four: question {i + 1}", "Starter: go over the answers", "Ask a pupil for the answer and the reason before you move on.", "starter", False)
+            s = new_slide(prs, f"Rapid Recall: question {i + 1}", "Starter: go over the answers", "Ask a pupil for the answer and the reason before you move on.", "starter", False)
             box(s, 0.6, 1.6, W - 1.2, 1.3, fill=C["white"], line=C["line"])
             text(s, 0.8, 1.65, W - 1.6, 1.2, q["q"], bold=True, anchor=MSO_ANCHOR.MIDDLE, big=28, small=16)
             for j, o in enumerate(ff_options(q)):

@@ -27,7 +27,7 @@
   "Silver: I can follow a flowchart with a decision and say what it outputs.",
   "Gold: I can draw a flowchart with a loop for a given problem."
  ],
- "teacher": "The Fast Four recaps computational thinking. Flowchart is the focus word. Pupils will draw flowcharts in their workbooks: a pencil and ruler help. In the exam, a flowchart with the wrong shapes loses marks, so be strict about shapes from the start.",
+ "teacher": "The Rapid Recall recaps computational thinking. Flowchart is the focus word. Pupils will draw flowcharts in their workbooks: a pencil and ruler help. In the exam, a flowchart with the wrong shapes loses marks, so be strict about shapes from the start.",
  "fastfour": {
   "from": "2.1.1 Computational thinking",
   "questions": [

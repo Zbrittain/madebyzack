@@ -1,12 +1,12 @@
-/* Fast Four (2026-12-09): /teach/fast-four/. Pick last lesson's topic, get 4 multiple choice questions from the
+/* Rapid Recall (2026-12-09): /teach/rapid-recall/. Pick last lesson's topic, get 4 multiple choice questions from the
    game banks (/assets/games/bank.json: [question, right, wrong, wrong, wrong, why]), copy them, paste into the
-   teacher's own Google Sheet, whose Apps Script (content/fast-four.gs, shown on the page) makes a Google Forms quiz
+   teacher's own Google Sheet, whose Apps Script (content/rapid-recall.gs, shown on the page) makes a Google Forms quiz
    with the answers and marks set. Remembers the last pick (mbz-ff-pick) and avoids questions already copied (mbz-ff-used). */
 (function () {
   var C = window.MBZ_FF, box = document.getElementById("ff");
   if (!C || !box) return;
   var I = C.ico, bank = null, N = 4;
-  var S = { k: "gcse", top: "", subs: [], qs: [] };
+  var S = { k: "gcse", top: "", subs: [], qs: [], way: "" };
   var USED = "mbz-ff-used", PICK = "mbz-ff-pick";
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -48,7 +48,7 @@
     if (from.length) S.qs[n] = from[Math.floor(Math.random() * from.length)];
   }
 
-  function title() { return "Fast Four: " + S.subs.map(subName).join(" and "); }
+  function title() { return "Rapid Recall: " + S.subs.map(subName).join(" and "); }
   // Sheets turns 00001101 into 1101, 1/2 into a date and =x into a formula. A ' in front keeps it as typed.
   function cell(v) {
     v = String(v == null ? "" : v).replace(/[\t\r\n]+/g, " ").trim();
@@ -67,6 +67,93 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, old);
     else old();
+  }
+
+  // the same option order everywhere (page, link, Forms, slides): sorted by a hash of the text, so it is stable
+  function hash(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; }
+  function ordered(q) {
+    var o = q.slice(1, 5).map(function (x, i) { return { t: x, ok: i === 0, h: hash(q[0] + "|" + x) }; });
+    o.sort(function (a, b) { return a.h - b.h; });
+    return o;
+  }
+  function packed() {
+    return { t: title(), q: S.qs.map(function (q) { var o = ordered(q); return [q[0], o.map(function (x) { return x.t; }), o.map(function (x) { return x.ok; }).indexOf(true), q[5] || ""]; }) };
+  }
+  function b64(str) { var b = btoa(unescape(encodeURIComponent(str))); return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function link(board) { return location.origin + "/rapid-recall/" + (board ? "?board" : "") + "#" + b64(JSON.stringify(packed())); }
+  function markUsed() { save(USED, load(USED, []).concat(S.qs.map(function (q) { return q[0]; })).slice(-400)); }
+  function fileName(ext) { return title().replace(/[^\w .-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) + "." + ext; }
+  function loadLib(cb) {
+    if (window.PptxGenJS && window.JSZip) return cb();
+    var sc = document.createElement("script"); sc.src = "/assets/vendor/pptxgen.bundle.js"; sc.onload = cb;
+    sc.onerror = function () { var m = document.getElementById("ff-msg"); if (m) m.textContent = "The file maker didn't load. Check your internet and try again."; };
+    document.head.appendChild(sc);
+  }
+  function saveBlob(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  // Microsoft Forms "Quick import" reads a Word file: numbered questions, lettered options, then "Answer: B"
+  function docx() {
+    var P = packed(), L = "ABCD";
+    function xe(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function para(t, b) { return '<w:p><w:r>' + (b ? "<w:rPr><w:b/></w:rPr>" : "") + '<w:t xml:space="preserve">' + xe(t) + "</w:t></w:r></w:p>"; }
+    var body = para(P.t, true) + para("");
+    P.q.forEach(function (q, i) {
+      body += para((i + 1) + ". " + q[0], true);
+      q[1].forEach(function (o, k) { body += para(L[k] + ". " + o); });
+      body += para("Answer: " + L[q[2]]) + para("");
+    });
+    var z = new window.JSZip();
+    z.file("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    z.file("_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    z.file("word/document.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + "</w:body></w:document>");
+    return z.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  // Slides for pupils: a title, the 4 questions (options in a 2 by 2 grid), then each answer with the reason
+  function pptx() {
+    var P = packed(), L = "ABCD", F = "Lexend", pr = new window.PptxGenJS();
+    pr.layout = "LAYOUT_WIDE"; pr.title = P.t;
+    var bg = { color: "F5F2F9" };
+    var s = pr.addSlide(); s.background = bg;
+    s.addText("Rapid Recall", { x: 0.6, y: 2.2, w: 12.1, h: 1, fontFace: F, fontSize: 48, bold: true, color: "6A3FB0", align: "center" });
+    s.addText(P.t.replace(/^Rapid Recall: /, ""), { x: 0.6, y: 3.3, w: 12.1, h: 1, fontFace: F, fontSize: 28, color: "211A2E", align: "center" });
+    s.addText("4 quick questions on last lesson", { x: 0.6, y: 4.3, w: 12.1, h: 0.7, fontFace: F, fontSize: 20, color: "5D5470", align: "center" });
+    function qSlide(q, i, show) {
+      var sl = pr.addSlide(); sl.background = bg;
+      sl.addText((show ? "Answer " : "Question ") + (i + 1) + " of 4", { x: 0.6, y: 0.3, w: 12.1, h: 0.5, fontFace: F, fontSize: 16, bold: true, color: "6A3FB0" });
+      sl.addText(q[0], { x: 0.6, y: 0.85, w: 12.1, h: 1.6, fontFace: F, fontSize: 30, bold: true, color: "211A2E", valign: "top", fit: "shrink" });
+      q[1].forEach(function (o, k) {
+        var ok = show && k === q[2], dim = show && !ok;
+        sl.addText([{ text: L[k] + "   ", options: { bold: true, color: ok ? "FFFFFF" : "6A3FB0" } }, { text: o, options: { color: ok ? "FFFFFF" : dim ? "8A8299" : "211A2E" } }],
+          { x: 0.6 + (k % 2) * 6.15, y: 2.7 + Math.floor(k / 2) * 1.75, w: 5.95, h: 1.55, fontFace: F, fontSize: 24, valign: "middle", margin: 14,
+            fill: { color: ok ? "2E8B57" : "FFFFFF" }, line: { color: ok ? "2E8B57" : "D9D0E8", width: 2 }, rectRadius: 0.15, shape: pr.ShapeType.roundRect, fit: "shrink" });
+      });
+      if (show && q[3]) sl.addText(q[3], { x: 0.6, y: 6.3, w: 12.1, h: 0.9, fontFace: F, fontSize: 20, color: "211A2E", fill: { color: "E3F4EA" }, margin: 12, fit: "shrink" });
+    }
+    P.q.forEach(function (q, i) { qSlide(q, i, false); });
+    P.q.forEach(function (q, i) { qSlide(q, i, true); });
+    return pr.write({ outputType: "blob" });
+  }
+  function wayBody() {
+    if (S.way === "board") return '<p class="ff-tip">Opens in a new tab. Press <b>Full screen</b> there, then <b>Next answer</b> to go over them one at a time.</p><a class="ff-btn big" target="_blank" rel="noopener" href="' + esc(link(true)) + '" data-used>' + I.monitor + "Open on the board</a>";
+    if (S.way === "link") {
+      var u = link(false);
+      return '<p class="ff-tip">Pupils open the link, tap their answers and press <b>Check my answers</b>. Nothing is saved and no sign in is needed.</p>' +
+        '<div class="ff-row"><button type="button" class="ff-btn big" data-act="copylink">' + I.link + 'Copy the pupil link</button>' +
+        '<a class="ff-btn" target="_blank" rel="noopener" data-used href="https://classroom.google.com/share?url=' + encodeURIComponent(u) + "&title=" + encodeURIComponent(title()) + '">' + I.users + "Share to Google Classroom</a>" +
+        '<a class="ff-btn ghost" target="_blank" rel="noopener" href="' + esc(u) + '">' + I.eye + 'See it as a pupil</a></div><p class="ff-msg" id="ff-msg" role="status"></p>' +
+        '<p class="ff-tip">In Teams: paste the link into a class post or an assignment.</p>';
+    }
+    if (S.way === "msforms") return '<button type="button" class="ff-btn big" data-act="docx">' + I.file + 'Download the Word file</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
+      '<ol class="ff-how"><li>Go to <b>forms.office.com</b> with your school Microsoft account.</li><li>Press <b>Quick import</b>, then <b>Upload from this device</b>, and pick the file you just downloaded.</li><li>Choose <b>Quiz</b>. Forms reads the questions and the right answers.</li><li>Check each question has its right answer ticked, then press <b>Collect responses</b> and share the link in Teams.</li></ol>' +
+      '<p class="ff-tip">Quick import needs a school or work Microsoft account. If an answer is not ticked, tick it yourself before you share.</p>';
+    if (S.way === "pptx") return '<button type="button" class="ff-btn big" data-act="pptx">' + I.zap + 'Download the slides</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
+      '<p class="ff-tip">9 slides: a title, the 4 questions, then the 4 answers with the reason. Opens in PowerPoint and Google Slides, so you can share it with pupils.</p>';
+    if (S.way === "gforms") return '<button type="button" class="ff-btn big" data-act="copy">' + I.file + 'Copy for Google Sheets</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
+      '<p class="ff-tip">Easiest: your Rapid Recall sheet has its own <b>Get 4 questions</b> button, so you do not need this page. To use these 4 instead:</p>' +
+      '<ol class="ff-how"><li>Open your <b>Rapid Recall</b> sheet (school account). First time? Set it up below.</li><li>Click the purple title cell (<b>A7</b>) and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Press <b>Make quiz</b>.</li><li>Share the pupil link it gives you.</li></ol>';
+    return '<p class="ff-tip">Pick how you want to use your four questions.</p>';
   }
 
   function draw() {
@@ -92,16 +179,21 @@
         return '<li class="ff-q"><div class="ff-qt"><b>' + esc(q[0]) + '</b><button type="button" class="ff-btn ghost sm" data-swap="' + n + '">' + I.cycle + 'Swap</button></div><ul>' +
           '<li class="ok">' + I.checkcircle + esc(q[1]) + "</li>" + q.slice(2, 5).map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></li>";
       }).join("") + "</ol></div>";
-      h += '<div class="ff-step"><h2><span class="ff-n">3</span>Copy, paste, make</h2>' +
-        '<button type="button" class="ff-btn big" data-act="copy">' + I.file + 'Copy for Google Sheets</button><p class="ff-msg" id="ff-msg" role="status"></p>' +
-        '<p class="ff-tip">Easiest: your Fast Four sheet has its own <b>Get 4 questions</b> button, so you do not need this page. To use these 4 instead:</p>' +
-        '<ol class="ff-how"><li>Open your <b>Fast Four</b> sheet (school account).</li><li>Click the purple title cell (<b>A7</b>) and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Press <b>Make quiz</b>.</li><li>Share the pupil link it gives you.</li></ol></div>';
+      // 3: use it (Zack 2026-12-12): on the board, pupil link, Google Forms, Microsoft Forms (Teams), slides
+      var ways = [["board", I.monitor, "On the board", "Show it full screen. Reveal answers one at a time."],
+        ["link", I.link, "Pupil link", "Pupils answer on MadeByZack and it marks itself. Paste in Classroom or Teams."],
+        ["gforms", I.file, "Google Forms", "A self-marking quiz, made by your Google Sheet."],
+        ["msforms", I.users, "Microsoft Forms", "A Word file that Forms turns into a quiz (Teams)."],
+        ["pptx", I.zap, "Slides", "A PowerPoint: the 4 questions, then the answers."]];
+      h += '<div class="ff-step"><h2><span class="ff-n">3</span>Use it</h2><div class="ff-ways">' + ways.map(function (w) {
+        return '<button type="button" class="ff-way' + (S.way === w[0] ? " on" : "") + '" data-way="' + w[0] + '" aria-pressed="' + (S.way === w[0]) + '"><span class="ff-wi">' + w[1] + "</span><b>" + w[2] + "</b><span>" + w[3] + "</span></button>";
+      }).join("") + '</div><div class="ff-wayd">' + wayBody() + "</div></div>";
     } else if (S.subs.length) {
       h += '<div class="ff-step"><p>No questions for that yet. Try another part.</p></div>';
     }
     var setOpen = !load("mbz-ff-setup", false);
-    h += '<details class="ff-setup"' + (setOpen ? " open" : "") + "><summary>" + I.cog + "<b>Set up your Google Sheet (once)</b><span>About 10 minutes, then you never do it again.</span></summary>" +
-      '<ol class="ff-how"><li>In your <b>school</b> Google account, make a new blank Google Sheet. Call it <b>Fast Four</b>.</li>' +
+    if (S.way === "gforms" || !S.qs.length) h += '<details class="ff-setup"' + (setOpen ? " open" : "") + "><summary>" + I.cog + "<b>Set up your Google Sheet (once)</b><span>About 10 minutes, then you never do it again.</span></summary>" +
+      '<ol class="ff-how"><li>In your <b>school</b> Google account, make a new blank Google Sheet. Call it <b>Rapid Recall</b>.</li>' +
       "<li>In the sheet, click <b>Extensions</b>, then <b>Apps Script</b>. A code page opens.</li>" +
       '<li>Delete the few lines already there. Press this button, then paste into the code page:<br><button type="button" class="ff-btn" data-act="code">' + I.code + 'Copy the code</button><span class="ff-msg" id="ff-cmsg" role="status"></span></li>' +
       "<li>Click the <b>Save</b> icon (the disk), then <b>Run</b> (it runs <b>setUp</b>).</li>" +
@@ -114,8 +206,22 @@
   }
 
   box.addEventListener("click", function (ev) {
+    var a0 = ev.target.closest("a[data-used]"); if (a0) markUsed();
     var b = ev.target.closest("button");
     if (!b) return;
+    if (b.dataset.way) { S.way = S.way === b.dataset.way ? "" : b.dataset.way; draw(); return; }
+    if (b.dataset.act === "copylink") {
+      copy(link(false), function (ok) { if (ok) markUsed(); document.getElementById("ff-msg").textContent = ok ? "Copied. Paste it in Google Classroom, Teams or an email." : "Copying didn't work in this browser. Try Chrome or Edge."; });
+      return;
+    }
+    if (b.dataset.act === "docx" || b.dataset.act === "pptx") {
+      var kind = b.dataset.act, m = document.getElementById("ff-msg"); m.textContent = "Making your file...";
+      loadLib(function () {
+        (kind === "docx" ? docx() : pptx()).then(function (blob) { saveBlob(blob, fileName(kind)); markUsed(); m.textContent = "Downloaded: " + fileName(kind); },
+          function () { m.textContent = "Sorry, the file didn't make. Try again."; });
+      });
+      return;
+    }
     if (b.dataset.k) { if (S.k !== b.dataset.k) { S.k = b.dataset.k; S.top = ""; S.subs = []; S.qs = []; } }
     else if (b.dataset.top) { S.top = S.top === b.dataset.top ? "" : b.dataset.top; }
     else if (b.dataset.sub) {
@@ -129,9 +235,8 @@
       copy(tsv(), function (ok) {
         var m = document.getElementById("ff-msg");
         if (ok) {
-          var used = load(USED, []).concat(S.qs.map(function (q) { return q[0]; }));
-          save(USED, used.slice(-400));
-          m.textContent = "Copied. Now click the purple title cell (A7) in your Fast Four sheet and paste.";
+          markUsed();
+          m.textContent = "Copied. Now click the purple title cell (A7) in your Rapid Recall sheet and paste.";
         } else m.textContent = "Copying didn't work in this browser. Try Chrome or Edge.";
       });
       return;

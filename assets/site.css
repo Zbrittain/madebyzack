@@ -4648,3 +4648,35 @@ main.tcwide>.locbar,main.playwide>.locbar{max-width:none}
 #mbzbar.sopen .hsearch .hsform input{color:var(--fg)}
 #mbzbar.sopen .hsearch .hsform input::placeholder{color:var(--muted)}
 #mbzbar.sopen .hsearch .hsform:focus-within{outline:2px solid var(--accent)}
+/* Rapid Recall (Zack 2026-12-12, was Fast Four): ways to use it on /teach/rapid-recall/, pupil and board page /rapid-recall/ */
+.ff-ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0}
+@media (max-width:900px){.ff-ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ff-way{font:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);padding:14px;display:flex;flex-direction:column;gap:6px}
+.ff-way b{font-size:1.05rem}.ff-way>span:last-child{font-size:.9rem;color:var(--muted);line-height:1.35}
+.ff-wi{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}.ff-wi .ico{width:24px;height:24px}
+.ff-way:hover{border-color:var(--accent)}.ff-way.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.ff-wayd{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.ff-wayd .ff-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ff-wayd a.ff-btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.rr{max-width:1200px;margin:0 auto}
+.rr-head{display:flex;align-items:center;gap:14px;margin:6px 0 16px}.rr-head h1{margin:0;font-size:1.6rem}.rr-head .stepbtn{margin-left:auto}
+.rr-k{margin:0;font-weight:700;color:var(--accent)}
+.rr-ic{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}.rr-ic .ico{width:28px;height:28px}
+.rr-qs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.rr-qs{grid-template-columns:1fr}}
+.rr-q{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.rr-q.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.rr-qt{margin:0;font-size:1.15rem;font-weight:600;line-height:1.4}
+.rr-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rr-o{font:inherit;font-size:1rem;text-align:left;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.rr-o i{font-style:normal;font-weight:700;color:var(--accent);flex:none}.rr-o span{flex:1}.rr-o .ico{width:22px;height:22px;flex:none}
+.rr-o.sel{border-color:var(--accent);background:var(--accent-soft)}
+.rr-o.ok{border-color:var(--good);background:var(--good);color:#fff}.rr-o.ok i{color:#fff}
+.rr-o.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.rr-o.dim{opacity:.55}.rr-o:disabled{cursor:default}
+.rr-why{margin:0;padding:8px 12px;border-radius:10px;background:var(--good-soft,#e3f4ea);font-size:.98rem}
+.rr-bar{display:flex;align-items:center;gap:12px;margin:18px 0}.rr-bar .stepbtn{min-width:12em;justify-content:center;height:48px}
+.rr-note{margin:0;color:var(--muted)}.rr-score{margin:0;font-size:1.15rem}
+.rr-bad{text-align:center;padding:40px 10px}
+.rr-board .rr{max-width:none}.rr-board .rr-qt{font-size:1.5rem}.rr-board .rr-o{font-size:1.25rem;min-height:64px}.rr-board .rr-head h1{font-size:2rem}
+:fullscreen .rr{padding:20px 28px;background:var(--bg);height:100vh;overflow:auto}

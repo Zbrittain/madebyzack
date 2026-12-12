@@ -27,7 +27,7 @@
   "Silver: I can show every step of a merge sort on a list of up to 8 items.",
   "Gold: I can compare merge sort with bubble and insertion sort and choose one for a scenario."
  ],
- "teacher": "The Fast Four recaps bubble and insertion sort. Merge sort is the focus word. Examiners want the splitting shown all the way down to single items, and then each merge shown as its own row. Squared paper helps.",
+ "teacher": "The Rapid Recall recaps bubble and insertion sort. Merge sort is the focus word. Examiners want the splitting shown all the way down to single items, and then each merge shown as its own row. Squared paper helps.",
  "fastfour": {
   "from": "2.1.3 Bubble sort and insertion sort",
   "questions": [

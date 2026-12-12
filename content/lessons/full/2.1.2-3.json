@@ -27,7 +27,7 @@
   "Silver: I can trace an algorithm with a loop and give its output.",
   "Gold: I can find a logic error in an algorithm and correct it."
  ],
- "teacher": "The Fast Four recaps Python and OCR reference language. Trace table is the focus word. Insist pupils work one line at a time and write a new row every time something changes: skipping ahead in their heads is where marks go.",
+ "teacher": "The Rapid Recall recaps Python and OCR reference language. Trace table is the focus word. Insist pupils work one line at a time and write a new row every time something changes: skipping ahead in their heads is where marks go.",
  "fastfour": {
   "from": "2.1.2 Python and OCR reference language",
   "questions": [
