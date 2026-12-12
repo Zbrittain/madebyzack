@@ -719,14 +719,13 @@
     { skin: 3, hair: "spiky", hairC: 1, top: "rugby", bottom: "cargo", shoes: "hightops", gadget: "phones" }];
   var AV_OPTS = [["A", "Soft round", "Round shapes and soft curves"], ["B", "Geometric", "The same characters with cut, straight edges"], ["pixel", "Old pixel", "The pixel characters from before"]];
   function adminStyle() {
-    var box = document.getElementById("avstyle");
+    var box = document.getElementById("avs-app");
     if (!box) return;
     var msg = "";
     function tick() { return '<span class="avs-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'; }
     function paintBox() {
       var cur = styleNow();
-      box.innerHTML = '<h2 class="avs-h">Character style</h2><p class="muted avs-l">How characters look on every page and in every game. Everyone sees a change within 10 minutes.</p>' +
-        '<div class="avs-opts" role="radiogroup" aria-label="Character style">' + AV_OPTS.map(function (o) {
+      box.innerHTML = '<div class="avs-opts" role="radiogroup" aria-label="Character style">' + AV_OPTS.map(function (o) {
           var on = o[0] === cur;
           return '<button type="button" class="avs-opt" role="radio" aria-checked="' + on + '" data-avs="' + o[0] + '">' + (on ? tick() : "") +
             '<span class="avs-pics">' + AV_SAMPLES.slice(0, 4).map(function (l) { return svg(CROP.head, l, "avs-head", o[0]); }).join("") + svg("3 -1 26 38", AV_SAMPLES[4], "avs-body", o[0]) + "</span>" +
@@ -738,11 +737,19 @@
           if (s === styleNow()) return;
           msg = "Saving...";
           paintBox();
-          call("POST", "/admin/site", { avatar: s }).then(function (j) {
-            if (j && j.avatar) { setStyle(j.avatar); msg = "Saved. The whole site now uses " + AV_OPTS.filter(function (o) { return o[0] === j.avatar; })[0][1].toLowerCase() + " characters."; }
-            else msg = "Couldn't save. Are you signed in as the admin?";
-            paintBox();
-          }, function () { msg = "Couldn't save. Are you signed in as the admin?"; paintBox(); });
+          // Saved with Zack's other site settings (backend/api/settings.mjs), so Undo on /admin/ covers it too
+          var fail = function () { msg = "Couldn't save. Try again."; paintBox(); };
+          call("GET", "/admin/settings").then(function (r) {
+            if (!r || !r.settings) return fail();
+            var send = JSON.parse(JSON.stringify(r.settings)); send.avatar_style = s;
+            return call("POST", "/admin/settings", { settings: send, what: "Character style" }).then(function (j) {
+              if (!j || !j.settings) return fail();
+              setStyle(j.settings.avatar_style);
+              msg = "Saved. Every page and game now uses " + AV_OPTS.filter(function (o) { return o[0] === styleNow(); })[0][1].toLowerCase() + " characters.";
+              paintBox();
+              document.dispatchEvent(new CustomEvent("mbz:adminsettings", { detail: j }));   // admin.js keeps its copy in step
+            });
+          }).catch(fail);
         };
       });
     }
@@ -750,15 +757,17 @@
     document.addEventListener("mbz:avstyle", paintBox);
   }
 
-  // ---- the character style for the whole site (admin switch on /admin/, GET /site), kept for 10 minutes ----
-  var KEY_STYLE = "mbz-avstyle", st0 = load(KEY_STYLE);
-  AVS = st0 && st0.s || "A";
+  // ---- the character style for the whole site: Zack's admin settings (sitecfg.js, window.MBZ_CFG.avatar_style) ----
+  function okStyle(s) { return s === "B" || s === "pixel" ? s : "A"; }
+  AVS = okStyle(window.MBZ_CFG && window.MBZ_CFG.avatar_style);
   function setStyle(s) {
-    var was = AVS; AVS = s; save(KEY_STYLE, { s: s, at: Date.now() });
-    if (s !== was) document.dispatchEvent(new CustomEvent("mbz:avstyle", { detail: s }));
+    var was = AVS; AVS = okStyle(s);
+    if (window.MBZ_CFG) window.MBZ_CFG.avatar_style = AVS;
+    var c = load("mbz-cfg"); if (c && c.s && c.s.avatar_style !== AVS) { c.s.avatar_style = AVS; save("mbz-cfg", c); }   // this device's copy (sitecfg.js)
+    if (AVS !== was) document.dispatchEvent(new CustomEvent("mbz:avstyle", { detail: AVS }));
   }
-  if (API && (!st0 || Date.now() - (st0.at || 0) > 10 * 60000))
-    fetch(API + "/site").then(function (r) { return r.json(); }).then(function (j) { if (j && j.avatar) setStyle(j.avatar); }).catch(function () {});
+  document.addEventListener("mbz:cfg", function (e) { if (e.detail) setStyle(e.detail.avatar_style); });
+  document.addEventListener("mbz:adminview", function (e) { if (e.detail && e.detail.settings) setStyle(e.detail.settings.avatar_style); });   // Undo or Reset on /admin/
   adminStyle();
 
   window.MBZA = { coin: coin, tellClass: tellClass, tellEnd: tellEnd, draw: drawAny, svg: svg, view: view, vtop: vtop, legs: legs, style: styleNow, CROP: CROP, call: call, paint: paint, toast: toast, load: load, START: START,

@@ -1969,3 +1969,5 @@ html[data-motion="reduce"] .game .fx-spent{animation:none}
 .game .setup .g-seg.pr-pairs>.g-chip::after{content:"";flex-basis:100%;order:1;height:0}
 .game.g-ctrltight>.g-ctrl .g-cbtn>span{display:none}
 .game.g-ctrltight>.g-ctrl .g-cbtn{padding:8px 11px}
+/* A game Zack has switched off on /admin/ (assets/sitecfg.js): greyed out, can't be picked */
+.game .g-pick .g-tile.g-off{opacity:.5;filter:grayscale(1);cursor:not-allowed;transform:none;box-shadow:none}

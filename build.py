@@ -673,10 +673,12 @@ def page(title, body, crumbs=(), desc="", nav=None, head="", main_cls="", full_t
         # student sign-in off: the button is a "Teacher login" (Zack, 2026-12-07); signed-in teachers get their face (avatar.js)
         href, lbl = ("/account/", "Sign in") if STUDENT_SIGNIN else ("/account/?teacher", "Teacher login")
         acc_btn = f'<a class="tool acctool" id="acctool" href="{href}" title="{lbl}"{acur}>{svg("user")}<span class="lbl">{lbl}</span></a>' if AUTH.get("api") else ""
-        acc_js = ("" if STUDENT_SIGNIN else "\n<script>window.MBZ_SIGNIN=false</script>") + f'\n<script src="/assets/account.js?v={BUILD}"></script>'
+        acc_js = ("" if STUDENT_SIGNIN else "\n<script>window.MBZ_SIGNIN=false</script>") + ("" if PROFILE_CHANGES else "\n<script>window.MBZ_PROFILE=false</script>")
+        if AUTH.get("api"):   # Zack's admin settings (banner, game and sign-in switches), set on /admin/ (assets/sitecfg.js)
+            acc_js += f'\n<script src="/assets/sitecfg.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>'
+        acc_js += f'\n<script src="/assets/account.js?v={BUILD}"></script>'
         if AUTH.get("api"):   # pixel character + XP in the top bar (avatar.js)
-            acc_js += (("" if PROFILE_CHANGES else "\n<script>window.MBZ_PROFILE=false</script>") +
-                       f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
+            acc_js += (f'\n<script>window.MBZ_BADGES={BADGE_NAMES}</script>'
                        f'\n<script src="/assets/avatar.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>'
                        f'\n<script src="/assets/reports.js?v={BUILD}" data-api="{e(AUTH["api"])}"></script>')
     return f"""<!doctype html>
@@ -865,17 +867,25 @@ def build_settings():
     gets a polite "not available". The APIs still check admin on the server. Not the settings gear (text size etc.)."""
     tiles = [("/admin/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
              ("/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms"),
-             ("/coins/", "coin", "Brittcoins", "Where pupils' coins come from")]
-    tl = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in tiles)
+             ("/coins/", "coin", "Brittcoins", "Where pupils' coins come from"),
+             # Link only: the plan itself stays private (this repo is public). Zack, 2026-12-12.
+             ("https://claude.ai/artifact/HTxPFTwVrMHdy1QB3dCKw9", "file", "Business plan", "Your private plan, opens in a new tab")]
+    ext = lambda h: ' target="_blank" rel="noopener"' if h.startswith("http") else ""
+    tl = "".join(f'<a class="ad-tile" href="{h}"{ext(h)}>{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in tiles)
     body = f'''<div class="tc-out ad-out"><div class="tc-hero">{badge("key", "lg")}<div><h1>Not available</h1><p>Sorry, this page is not available.</p></div></div>
 <p class="lede"><a href="/">Go to the home page</a></p></div>
 <div class="tc-in ad-in adm">
 <div class="tc-top"><h1>{svg("key")}<span>Admin</span></h1></div>
 <p class="muted">Only you see this page.</p>
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
-<section id="avstyle" class="avs-box"></section>
+<section id="ad-over" class="ad-sec" aria-labelledby="ad-over-h"><h2 id="ad-over-h">{svg("users")}<span>Users</span></h2><div class="ad-nums" id="ad-nums"><p class="muted">Loading...</p></div></section>
+<section id="avstyle" class="ad-sec" aria-labelledby="avs-h"><h2 id="avs-h">{svg("user")}<span>Character style</span></h2>
+<p class="muted">How characters look on every page and in every game. Everyone sees a change within a few minutes. Undo is in Site settings below.</p><div id="avs-app"></div></section>
 <section id="signups" class="su-box"></section>
-</div><script src="/assets/classes.js?v={BUILD}" defer></script>'''
+<section id="ad-set" class="ad-sec" aria-labelledby="ad-set-h"><h2 id="ad-set-h">{svg("cog")}<span>Site settings</span></h2>
+<p class="muted">Change these any time, no code push needed. Undo goes back one change at a time. If the server can't be reached, the site uses the normal values.</p>
+<div id="ad-app"><p class="muted">Loading...</p></div></section>
+</div><script src="/assets/classes.js?v={BUILD}" defer></script><script src="/assets/admin.js?v={BUILD}" defer></script>'''
     write("/admin/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
                              desc="Admin tools."))
     redirect("/settings/", "/admin/", "Admin")
@@ -1359,19 +1369,19 @@ GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path
 def build_account():
     """Sign-in page. Everything is drawn here; assets/account.js switches between the states.
     /account/?teacher shows the teacher sign-in (Google email checked against TEACHER_EMAILS)."""
-    cfg = json.dumps({**{k: AUTH.get(k, "") for k in ("api", "google_client_id")}, "student_sign_in": STUDENT_SIGNIN})
+    cfg = json.dumps({**{k: AUTH.get(k, "") for k in ("api", "google_client_id")}, "student_sign_in": STUDENT_SIGNIN, "profile_changes": PROFILE_CHANGES})
     keep = [("eyeoff", "No name, no email", "We never ask Google for your name, email or photo."),
             ("idcard", "A scrambled ID", "Your account becomes a code that can't be turned back into who you are."),
             ("clock", "Gone after a year", "If you don't sign in for a year, everything is deleted.")]
     keep_html = "".join(f'<li>{svg(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in keep)
-    REROLL = (f'<button type="button" class="btn ghost" id="acc-reroll">{svg("cycle")}<span>Change nickname</span></button>\n'
-              if PROFILE_CHANGES else "")   # profile_changes off: no nickname changes yet
-    NICKCONFIRM = ("""  <div class="aconfirm" id="acc-nickconfirm" hidden>
+    # profile_changes off: no nickname changes yet. Always built; account.js shows it when the switch (or Admin setting) is on.
+    REROLL = f'<button type="button" class="btn ghost" id="acc-reroll"{"" if PROFILE_CHANGES else " hidden"}>{svg("cycle")}<span>Change nickname</span></button>\n'
+    NICKCONFIRM = """  <div class="aconfirm" id="acc-nickconfirm" hidden>
     <p>Get a new random nickname? You can't get this one back.</p>
     <div class="accbtns"><button type="button" class="btn" id="acc-nick-yes">Yes, change it</button>
     <button type="button" class="btn ghost" id="acc-nick-no">Keep this one</button></div>
   </div>
-""" if PROFILE_CHANGES else "")
+"""
     body = f"""<script>window.MBZ_AUTH={cfg}</script>
 <div id="account" class="account">
 <section class="acard" data-state="soon">
@@ -1439,15 +1449,15 @@ def build_character():
         want = [st["code"] for st in t["subtopics"]]
         if CATALOG["topics"].get(t["code"]) != want:
             print(f'WARNING: backend/api/catalog.json "topics" {t["code"]} should be {want}')
-    if not PROFILE_CHANGES:   # content/auth.json "profile_changes" off: no character page yet
-        body = """<section class="acard"><h1>Characters are coming soon</h1>
-<p>Making your own character isn't switched on yet. You still earn Brittcoins and badges while you are signed in.</p></section>"""
-        write("/character/", page("Your character", f'<div class="account">{body}</div>', [("Home", "/"), ("Your character", None)], nav="account", index=False,
-                                  desc="Characters are coming soon."))
-        return
+    # content/auth.json "profile_changes" (or the Admin setting "Nickname and character changes") off: "coming soon" instead.
+    # Both are built; the switch is read once the page has loaded (assets/sitecfg.js sets MBZ_PROFILE).
     head = f'\n<link rel="stylesheet" href="/assets/character.css?v={BUILD}">'
-    body = f"""<div id="cc" class="cc"><p>Loading your character...</p></div>
-<script>window.MBZ_CAT={cat}</script><script src="/assets/character.js?v={BUILD}" defer></script>"""
+    on0 = "true" if PROFILE_CHANGES else "false"
+    body = f"""<div class="account" id="cc-soon" hidden><section class="acard"><h1>Characters are coming soon</h1>
+<p>Making your own character isn't switched on yet. You still earn Brittcoins and badges while you are signed in.</p></section></div>
+<div id="cc" class="cc"><p>Loading your character...</p></div>
+<script>window.MBZ_CAT={cat};document.addEventListener("DOMContentLoaded",function(){{var on=typeof window.MBZ_PROFILE==="boolean"?window.MBZ_PROFILE:{on0};
+if(!on){{document.getElementById("cc").remove();document.getElementById("cc-soon").hidden=false;return}}var t=document.createElement("script");t.src="/assets/character.js?v={BUILD}";document.body.appendChild(t)}})</script>"""
     write("/character/", page("Your character", body, [("Home", "/"), ("Your character", None)], nav="account", head=head, main_cls="playwide", index=False,
                               desc="Make your pixel character, earn Brittcoins and collect badges."))
 

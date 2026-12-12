@@ -133,13 +133,6 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   const pu = await call("POST", "/login", { provider: "google", id_token: google({ sub: "pupil8" }), nonce: "n1" });
   x = await call("GET", "/timetable", null, pu.token); assert.equal(x.status, 403);
   assert.equal(ow.user.admin, true); assert.equal(ot.user.admin, undefined);
-  // Site-wide character style: anyone reads it, only an admin changes it
-  x = await call("GET", "/site"); assert.equal(x.avatar, "A");
-  x = await call("POST", "/admin/site", { avatar: "B" }, ot.token); assert.equal(x.status, 403);
-  x = await call("POST", "/admin/site", { avatar: "B" }); assert.equal(x.status, 401);
-  x = await call("POST", "/admin/site", { avatar: "B" }, ow.token); assert.equal(x.avatar, "B");
-  x = await call("GET", "/site"); assert.equal(x.avatar, "B");
-  x = await call("POST", "/admin/site", { avatar: "<b>" }, ow.token); assert.equal(x.avatar, "A");
   // ADMIN_EMAILS set: only those are admins; an admin email can sign in even if not on the teacher list
   process.env.ADMIN_EMAILS = "head@school.org";
   const hd = await call("POST", "/login", { provider: "google", teacher: true, nonce: "n1", id_token: google({ sub: "head1", email: "head@school.org", email_verified: true }) });
