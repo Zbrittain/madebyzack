@@ -165,9 +165,63 @@ export function checkBadges(rec, ms = Date.now()) {
   return fresh;
 }
 
+// Look version 2 (the stage 3 maker, 2026-12-12). Every choice here is free for everyone, including the
+// inclusive ones (head coverings, hearing tech, wheelchair...). Keep in step with V2 in assets/avatar.js.
+export const LOOK2 = {
+  counts: { s: 11, hc: 8, ec: 6, cc: 8, tc: 12, lc: 6, fc: 5 },
+  one: {
+    hair: ["afro", "puffs", "braids", "locs", "cornrows", "bantu", "twists", "fade", "curly", "sidepart", "long", "bob", "pony", "bun", "short", "bald"],
+    eyes: ["round", "almond", "mono", "big", "hooded", "sleepy", "lashes"], brow: ["soft", "thin", "thick", "straight", "arched"],
+    nose: ["none", "dot", "curve", "wide"], mouth: ["smile", "small", "grin", "open", "flat", "braces"],
+    legs: ["trousers", "jeans", "joggers", "shorts", "skirt", "longskirt"], feet: ["trainers", "school", "boots", "flats", "hightops", "wellies"],
+    cover: ["", "hijab", "longhijab", "headwrap", "turban", "patka", "kufi", "kippah"], glasses: ["", "glasses", "thick", "square", "patch"],
+    ears: ["", "hearing", "cochlear", "defenders"], move: ["", "wheelchair", "crutches", "cane"],
+  },
+  many: { marks: ["freckles", "vitiligo", "spot", "rosy"], health: ["cgm", "sunflower", "prosthetic"] },
+  tops: ["tee", "hoodie", "jumper", "polo", "shirttie", "blouse", "cardigan", "dress", "abaya"],
+  teacherTops: ["suit", "blazer", "smartdress"],
+};
+function cleanLook2(rec, look) {
+  const out = { v: 2 }, bad = () => { throw new RewardProblem(400, "bad_request"); };
+  for (const [k, n] of Object.entries(LOOK2.counts)) {
+    const v = look[k] === undefined ? 0 : look[k];
+    if (!Number.isInteger(v) || v < 0 || v >= n) bad();
+    out[k] = v;
+  }
+  for (const [k, list] of Object.entries(LOOK2.one)) {
+    const v = look[k] === undefined ? list[0] : look[k];
+    if (!list.includes(v)) bad();
+    out[k] = v;
+  }
+  for (const [k, list] of Object.entries(LOOK2.many)) {
+    if (look[k] !== undefined && !Array.isArray(look[k])) bad();
+    out[k] = arr(look[k]).filter((x, i, a) => list.includes(x) && a.indexOf(x) === i);
+  }
+  // Tops: a free style, a teacher outfit (teachers only), or "x:<id>" for a shop or badge top you own
+  const top = look.top === undefined ? "tee" : look.top;
+  if (typeof top !== "string") bad();
+  if (top.startsWith("x:")) {
+    const id = top.slice(2);
+    if (!itemDef("top", id)) bad();
+    if (!owns(rec, "top", id)) throw new RewardProblem(403, "not_owned");
+  } else if (LOOK2.teacherTops.includes(top)) {
+    if (rec.role !== "teacher") throw new RewardProblem(403, "not_owned");
+  } else if (!LOOK2.tops.includes(top)) bad();
+  out.top = top;
+  // Hats and gadgets from the shop (or badges): must be owned. Head coverings are under "cover" instead.
+  for (const key of ["hat", "gadget"]) {
+    const v = look[key] === undefined ? "none" : look[key];
+    if (typeof v !== "string" || !itemDef(key, v) || (key === "hat" && v.startsWith("hijab"))) bad();
+    if (!owns(rec, key, v)) throw new RewardProblem(403, "not_owned");
+    out[key] = v;
+  }
+  return out;
+}
+
 // Checks a whole character: every part must exist and be owned.
 export function cleanLook(rec, look) {
   if (!look || typeof look !== "object") throw new RewardProblem(400, "bad_request");
+  if (look.v === 2) return cleanLook2(rec, look);
   const out = {};
   if (look.hair === "hijab") { look = { ...look, hair: "short", hat: "hijab" }; }   // older looks: the hijab moved from hair to head coverings
   for (const key of Object.keys(CAT.items)) {

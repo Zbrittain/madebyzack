@@ -1449,7 +1449,7 @@ BADGE_NAMES = json.dumps({b["id"]: b["name"] for b in CATALOG["badges"]}, ensure
 
 
 def build_character():
-    """/character/: make your pixel character, spend XP, see badges (assets/character.js).
+    """/character/: the character maker (stage 3, look version 2), Extras shop, badges (assets/character.js).
     Items, prices and badges come from backend/api/catalog.json, which the API also uses."""
     cat = json.dumps({k: CATALOG[k] for k in ("items", "feats", "xp", "topics", "badges")}, ensure_ascii=False, separators=(",", ":"))
     for t in DATA["topics"]:   # the badge for each topic must list that topic's pages
@@ -1466,7 +1466,7 @@ def build_character():
 <script>window.MBZ_CAT={cat};document.addEventListener("DOMContentLoaded",function(){{var on=typeof window.MBZ_PROFILE==="boolean"?window.MBZ_PROFILE:{on0};
 if(!on){{document.getElementById("cc").remove();document.getElementById("cc-soon").hidden=false;return}}var t=document.createElement("script");t.src="/assets/character.js?v={BUILD}";document.body.appendChild(t)}})</script>"""
     write("/character/", page("Your character", body, [("Home", "/"), ("Your character", None)], nav="account", head=head, main_cls="playwide", index=False,
-                              desc="Make your pixel character, earn Brittcoins and collect badges."))
+                              desc="Make your character, earn Brittcoins and collect badges."))
 
 
 def build_join():

@@ -7,53 +7,100 @@
   if (!A || !CAT || !root) return;
   var user = A.load("mbz-user"), signed = !!(user && A.load("mbz-session"));
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  var look = Object.assign(clone(A.START), clone((user && user.look) || {}));
-  if (look.hair === "hijab") { look.hair = "short"; look.hat = "hijab"; }   // the hijab moved to head coverings
-  var saved = clone(look), step = 0, zoomIn = false, busy = false;
-  var P = A.pal;
-  var STEPS = [
-    { k: "head", name: "Head", intro: "Your face and hair. Everything here is free.", view: "head", groups: [
-      ["Skin tone", "skin", "sw", P.skin], ["Eyes", "eyes", "tile", "eyes"], ["Mouth", "mouth", "tile", "mouth"],
-      ["Hair style", "hair", "tile", "head"], ["Hair colour", "hairC", "sw", P.hairC],
-      ["Glasses", "glasses", "tile", "eyes"], ["Extras (pick any)", "feat", "multi", "head"]] },
-    { k: "body", name: "Body", intro: "Your clothes. Each design comes in set colours that go together.", view: "full", groups: [
-      ["Ready-made outfits", "outfit", "outfit", "body"], ["Top", "top", "tile", "body"], ["Bottoms", "bottom", "tile", "legs"],
-      ["Shoes", "shoes", "tile", "legs"]] },
-    { k: "acc", name: "Accessories", intro: "Hats, gadgets and pets you own. Get more in the Extras shop below.", view: "full", groups: [
-      ["Hats and head coverings", "hat", "tile", "head"], ["Gadgets", "gadget", "tile", "head"], ["Pet", "pet", "tile", "pet"]] }
-  ];
-  // Paid items live in the Extras shop until they are bought
-  var SHOP = [["Clothes", "top", "body"], ["Hats", "hat", "head"], ["Gadgets", "gadget", "head"], ["Pets", "pet", "pet"]];
+  var V2 = A.V2, ST = A.style() === "pixel" ? "A" : A.style();   // the maker always draws the flat characters
+  if (!V2) return;
   function isTeacher() { return !!(user && user.role === "teacher"); }
-  function inSteps(key, it) { return it[3] === "staff" ? isTeacher() : !(it[2] > 0) || owns(key, it[0]); }
-  // Ready-made outfits: only shown when you own every part
-  var OUTFITS = [
-    ["School day", { top: "shirt", bottom: "trousers", shoes: "school" }],
-    ["PE kit", { top: "tee", bottom: "shorts", shoes: "trainers" }],
-    ["Cosy", { top: "hoodie_purple", bottom: "joggers", shoes: "trainers" }],
-    ["Smart", { top: "blazer", bottom: "skirt", shoes: "school" }],
-    ["Weekend", { top: "jacket", bottom: "jeans", shoes: "boots" }],
-    ["Sporty", { top: "rugby", bottom: "shorts", shoes: "hightops" }],
-    ["Stripes", { top: "stripy_coral", bottom: "shorts_denim", shoes: "trainers_red" }],
-    ["Casual", { top: "polo_navy", bottom: "cargo", shoes: "trainers_black" }],
-    ["Rainy day", { top: "jacket_navy", bottom: "jeans", shoes: "wellies" }],
-    ["Footballer", { top: "football", bottom: "shorts", shoes: "trainers" }],
-    ["Scientist", { top: "lab", bottom: "trousers_grey", shoes: "school" }],
-    ["Explorer", { top: "puffer", bottom: "cargo", shoes: "boots" }],
-    ["Superhero", { top: "cape", bottom: "trousers", shoes: "boots_black" }],
-    ["Astronaut", { top: "space", bottom: "trousers_grey", shoes: "boots_black" }],
-    ["Boss mode", { top: "boss", bottom: "boss", shoes: "gold", hat: "boss", gadget: "goldshades", pet: "goose" }]
-  ];
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function ids(list) { return list.map(function (x) { return typeof x === "string" ? x : x[1]; }); }
+  var EXTRA_KEYS = ["cover", "cc", "hat", "gadget", "glasses", "ears", "move", "health", "marks"];
+  // A fresh random look. keep = keep your extras (head coverings, glasses, hearing tech, wheelchair...) and marks.
+  function randomLook(keep) {
+    var t = isTeacher() && Math.random() < .5 ? V2.ttops : V2.tops;
+    var L = { v: 2, s: rnd(11), hair: V2.hair[rnd(15)][1], hc: rnd(6), eyes: V2.eyes[rnd(7)], ec: rnd(3), brow: V2.brow[rnd(5)], nose: V2.nose[rnd(4)], mouth: V2.mouth[rnd(5)],
+      marks: [], top: t[rnd(t.length)][1], tc: rnd(12), legs: V2.legs[rnd(6)][1], lc: rnd(6), feet: V2.feet[rnd(6)][1], fc: rnd(5),
+      cover: "", cc: rnd(8), hat: "none", gadget: "none", glasses: "", ears: "", move: "", health: [] };
+    if (keep) EXTRA_KEYS.forEach(function (k) { L[k] = clone(keep[k]); });
+    return L;
+  }
+  // Characters saved before December 2026 (the pixel maker): carry them over to the nearest new parts
+  var CMAP = { teal: 1, coral: 6, mustard: 3, black: 9, purple: 0, grey: 7, red: 4, navy: 10, green: 5, sky: 11, white: 8, rose: 4, sand: 3, charcoal: 9, dark: 10 };
+  function toV2(o) {
+    if (o && o.v === 2) return Object.assign(randomLook(), clone(o));
+    if (!o || typeof o !== "object" || !o.top) return randomLook();
+    function split(id) { var i = String(id || "").indexOf("_"); return i < 0 ? [id, ""] : [id.slice(0, i), id.slice(i + 1)]; }
+    var L = randomLook(), tp = split(o.top), it = info("top", o.top), hat = split(o.hat);
+    L.s = Math.round(((+o.skin || 0) % 8) * 10 / 7);
+    L.hair = { short: "short", spiky: "short", curly: "curly", buzz: "fade", long: "long", pony: "pony", bun: "bun", braids: "braids", none: "bald" }[o.hair] || "short";
+    L.hc = [0, 1, 2, 4, 5, 6, 0, 3][(+o.hairC || 0) % 8];
+    L.eyes = { round: "big", calm: "sleepy" }[o.eyes] || "round"; L.mouth = { big: "grin", calm: "flat", oh: "open" }[o.mouth] || "smile";
+    var f = o.feat || []; L.marks = [].concat(f.indexOf("freckles") >= 0 ? ["freckles"] : [], f.indexOf("cheeks") >= 0 ? ["rosy"] : []); L.ears = f.indexOf("aid") >= 0 ? "hearing" : "";
+    L.glasses = { round: "glasses", square: "square" }[o.glasses] || "";
+    if (it && (it[2] > 0 || it[3])) L.top = "x:" + o.top;
+    else { L.top = { tee: "tee", stripy: "tee", hoodie: "hoodie", jumper: "jumper", shirt: "shirttie", blazer: "jumper", jacket: "hoodie", polo: "polo", rugby: "polo" }[tp[0]] || "tee"; if (CMAP[tp[1]] != null) L.tc = CMAP[tp[1]]; }
+    var b = split(o.bottom); L.legs = { jeans: "jeans", joggers: "joggers", shorts: "shorts", skirt: "skirt" }[b[0]] || "trousers"; L.lc = { black: 1, grey: 2, denim: 3, khaki: 4 }[b[1]] || (b[0] === "jeans" ? 3 : 0);
+    var sh = split(o.shoes); L.feet = { school: "school", boots: "boots", hightops: "hightops", wellies: "wellies" }[sh[0]] || "trainers"; L.fc = { white: 1, red: 2, brown: 4 }[sh[1]] != null ? { white: 1, red: 2, brown: 4 }[sh[1]] : sh[0] === "trainers" ? 1 : 0;
+    if (hat[0] === "hijab") { L.cover = "hijab"; L.cc = { black: 5, rose: 1, sand: 6, teal: 2 }[hat[1]] || 0; }
+    else if (o.hat && o.hat !== "none" && info("hat", o.hat)) L.hat = o.hat;
+    if (o.gadget && info("gadget", o.gadget)) L.gadget = o.gadget;
+    return L;
+  }
+  var look = toV2(user && user.look), saved = user && user.look && user.look.v === 2 ? clone(look) : null, busy = false;
 
-  function outfitOwned(o) { return Object.keys(o).every(function (k) { return typeof o[k] === "number" || owns(k, o[k]); }); }
-  function outfitOn(o) { return Object.keys(o).every(function (k) { return look[k] === o[k]; }); }
-  var FEATS = { freckles: "Freckles", cheeks: "Rosy cheeks", aid: "Hearing aid" };
+  // Which bits of the picture each kind of tile shows (in the 100 x 136 drawing)
+  var VW = { full: "0 -16 100 136", skin: "8 6 84 76", hair: "2 -14 96 96", face: "14 12 72 62", eyes: "24 26 52 42", mouth: "31 41 38 30", top: "18 60 64 56",
+    legs: "24 84 52 34", feet: "26 98 48 22", head: "2 -14 96 96" };
+  function owned(key) { return (CAT.items[key] || []).filter(function (it) { return it[0] !== "none" && !/^hijab/.test(it[0]) && (it[3] === "staff" ? isTeacher() : owns(key, it[0])); }); }
+  function specialTops() { return (CAT.items.top || []).filter(function (it) { return (it[2] > 0 || it[3]) && owns("top", it[0]); }); }
+  // Tabs, each with its groups. A group: n name, key, o options [label, value], v picture view, lab show labels,
+  // many pick any, col the colour row under the grid, tip the hint.
+  function TABS() {
+    var tops = V2.tops.concat(isTeacher() ? V2.ttops : []).concat(specialTops().map(function (it) { return [it[1], "x:" + it[0]]; }));
+    function plain(list) { return list.map(function (x) { return ["", x]; }); }
+    return [
+      { n: "Skin", v: VW.skin, g: [{ n: "Skin", key: "s", o: V2.skin.map(function (c, i) { return ["Skin tone " + (i + 1), i]; }), v: VW.skin }] },
+      { n: "Hair", v: VW.hair, g: [{ n: "Hair", key: "hair", o: V2.hair, v: VW.hair, lab: 1, clean: BARE, col: ["hc", V2.hc, "Hair colour"] }] },
+      { n: "Face", v: VW.face, g: [
+        { n: "Eyes", key: "eyes", clean: FACE, o: plain(V2.eyes), v: VW.eyes, col: ["ec", V2.ec, "Eye colour"], pic: VW.eyes },
+        { n: "Brows", key: "brow", clean: FACE, o: plain(V2.brow), v: VW.eyes, pic: VW.eyes },
+        { n: "Nose", key: "nose", clean: FACE, o: plain(V2.nose), v: VW.mouth, pic: VW.mouth },
+        { n: "Mouth", key: "mouth", clean: FACE, o: plain(V2.mouth), v: VW.mouth, pic: VW.mouth },
+        { n: "Marks", key: "marks", clean: FACE, o: V2.marks, v: VW.face, lab: 1, many: 1, pic: VW.face }] },
+      { n: "Top", v: VW.top, g: [{ n: "Top", key: "top", o: tops, v: VW.top, lab: 1, col: String(look.top).slice(0, 2) === "x:" ? null : ["tc", V2.tc, "Colour"] }] },
+      { n: "Legs", v: VW.legs, g: [{ n: "Legs", key: "legs", o: V2.legs, v: VW.legs, lab: 1, col: look.top === "abaya" ? null : ["lc", V2.lc, "Colour"] }] },
+      { n: "Feet", v: VW.feet, g: [{ n: "Feet", key: "feet", o: V2.feet, v: VW.feet, lab: 1, col: ["fc", V2.fc, "Colour"] }] },
+      { n: "Extras", v: VW.head, g: [
+        { n: "Head", key: "cover", o: V2.cover, v: VW.head, lab: 1, col: look.cover ? ["cc", V2.cc, "Colour"] : null, pic: VW.head, tip: "Pick one. Free for everyone." },
+        { n: "Glasses", key: "glasses", o: V2.glasses, v: VW.head, lab: 1, pic: VW.eyes },
+        { n: "Ears", key: "ears", o: V2.ears, v: VW.head, lab: 1, pic: VW.head },
+        { n: "Moving", key: "move", o: V2.move, v: VW.full, lab: 1, pic: VW.full, tip: "Pick one. Free for everyone." },
+        { n: "Health", key: "health", o: V2.health, v: VW.full, lab: 1, many: 1, pic: VW.full, tip: "Pick any. Tap again to take one off." },
+        { n: "Shop", v: VW.head, lab: 1, pic: VW.head, tip: "Hats and gadgets you own. Get more in the Extras shop below.", parts: [
+          { n: "Hats", key: "hat", o: [["None", "none"]].concat(owned("hat").map(function (it) { return [it[1], it[0]]; })), v: VW.head, lab: 1 },
+          { n: "Gadgets", key: "gadget", o: [["None", "none"]].concat(owned("gadget").map(function (it) { return [it[1], it[0]]; })), v: VW.head, lab: 1 }] }] }
+    ];
+  }
+  var BARE = { hat: "none", cover: "", gadget: "none" }, FACE = { hat: "none", gadget: "none", glasses: "" };
+  var TAB = 0, GRP = [0, 0, 0, 0, 0, 0, 0];
+  function pic(L, v, cls) { return A.svg(v, L, cls, ST); }
+  function withV(key, v, many, clean) {
+    var L = Object.assign(clone(look), clean || {});
+    if (many) L[key] = (L[key] || []).indexOf(v) >= 0 ? L[key] : (L[key] || []).concat(v);
+    else L[key] = v;
+    return L;
+  }
+  function trying() {   // shop things you are trying on but don't own yet
+    var t = [];
+    if (String(look.top).slice(0, 2) === "x:") { var id = look.top.slice(2); if (!owns("top", id)) t.push(["top", id, info("top", id)]); }
+    ["hat", "gadget"].forEach(function (k) { if (look[k] && look[k] !== "none" && !owns(k, look[k])) t.push([k, look[k], info(k, look[k])]); });
+    return t;
+  }
   var ICON = {
     shuffle: '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
-    zoom: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    again: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
+    tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    none: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
     book: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',
     check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
-    pen: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
     bug: '<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M8 11H4M8 15H4M16 11h4M16 15h4M9 4l1 3M15 4l-1 3"/>',
     flame: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 2 0-3-1-5 0-7z"/>',
     gift: '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1 1 2 6 1 6 1zM12 9c2-4 7-4 6-1-1 2-6 1-6 1z"/>'
@@ -72,17 +119,12 @@
     return !!(user && user.owned && user.owned.indexOf(key + ":" + id) >= 0);
   }
   function coins() { return user && user.coins || 0; }
-  function trying() {
-    var t = [];
-    Object.keys(CAT.items).forEach(function (k) { var id = look[k]; if (!owns(k, id)) t.push([k, id, info(k, id)]); });
-    return t;
-  }
   // a small "+10 Brittcoins" / "-120 Brittcoins" by the Brittcoins counter in the corner
   var lastCoins = null;
   function xpDelta(n) {
     var f = $("cc-xpfloat"), wasHidden = f.hidden, d = document.createElement("span");
     d.className = "cc-delta " + (n > 0 ? "plus" : "minus"); d.setAttribute("aria-hidden", "true");
-    d.innerHTML = (n > 0 ? "+" : "\u2212") + Math.abs(n).toLocaleString("en-GB") + " " + A.coin();
+    d.innerHTML = (n > 0 ? "+" : "−") + Math.abs(n).toLocaleString("en-GB") + " " + A.coin();
     f.hidden = false; document.body.appendChild(d);
     clearTimeout(xpDelta.t);
     setTimeout(function () { d.classList.add("out"); }, 1800);
@@ -94,10 +136,13 @@
     return { not_enough_xp: "You don't have enough Brittcoins for that yet.", not_owned: "Buy or put back the things you are trying on first.",
              signed_out: "You've been signed out. Sign in again to save." }[r.error] || "That didn't work. Check your internet and try again.";
   }
+  // Done: back to where you came from (?back=/play/... from a game), or your own home page
+  var back = (function () { var b = new URLSearchParams(location.search).get("back") || ""; return /^\/[^\/\\]/.test(b) ? b : ""; })();
+  var doneTo = back || "/", doneWord = /^\/(play|game|host)/.test(back) ? "Done: back to the game" : "Done: back to my page";
 
   // ---- the page frame --------------------------------------------------------------
   root.innerHTML =
-    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Start with your head, then your body and accessories. Earn Brittcoins by learning and spend them in the Extras shop.</p>' +
+    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Pick a tab, then tap a picture. Everything in the maker is free.</p>' +
     '</div>' +
     '<div class="cc-xp" id="cc-xpbox">'+ A.coin("cc-coin") + '<span><b id="cc-xp">0</b> Brittcoins to spend</span></div></div>' +
     '<div class="cc-note" id="cc-signin" hidden>You can try everything here, but you need to <a href="/account/">sign in</a> to save your character and earn Brittcoins.</div>' +
@@ -106,15 +151,16 @@
     [["maker", "Make your character"], ["extras", "Extras shop"], ["badges", "Badges"], ["earn", "Ways to earn Brittcoins"], ["cc-teacher", "Give a badge"]].map(function (x) {
       return '<li' + (x[0] === "cc-teacher" ? ' id="cc-teachlink" hidden' : "") + '><a href="#' + x[0] + '"><span>' + x[1] + "</span></a></li>";
     }).join("") + "</ol></nav>" +
-    '<div class="cc-main" id="maker"><section class="cc-card cc-stagecard" aria-label="Your character">' +
-    '<div class="cc-stage"><svg id="cc-big" role="img" aria-label="Your character" shape-rendering="crispEdges"></svg>' +
-    '<button type="button" class="cc-mag" id="cc-zoom" aria-pressed="false">' + ico("zoom") + '<span class="sr">Zoom in on the face</span></button></div>' +
-    '<p class="cc-zoomnote" id="cc-zoomnote"></p><p class="cc-nick" id="cc-nick"></p>' +
-    '<div class="cc-tryon" id="cc-tryon" hidden></div><p class="cc-msg" id="cc-msg" role="status"></p></section>' +
-    '<section class="cc-card" aria-label="Steps"><nav class="cc-steps" id="cc-steps" aria-label="Steps"></nav><div id="cc-panel"></div>' +
-    '<div class="cc-stepnav"><button type="button" class="btn ghost" id="cc-back">Back</button><button type="button" class="btn" id="cc-next">Next</button></div></section></div>' +
-    '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your Brittcoins here. Tap something to try it on, then buy it. Once it\'s yours it shows in Accessories (or Body for clothes).</p><div id="cc-shop"></div></section>' +
-    '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for Brittcoin goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in Bug Hunt lobbies.</p><div id="cc-badges"></div></section>' +
+    '<section class="mk" id="maker" aria-label="Make your character">' +
+    '<div class="mk-stage"><div class="mk-card"><div class="mk-pv" id="mk-pv"></div><p class="mk-saved" id="mk-saved" role="status"></p></div>' +
+    '<p class="cc-nick" id="cc-nick"></p><div class="cc-tryon" id="cc-tryon" hidden></div><p class="cc-msg" id="cc-msg" role="status"></p></div>' +
+    '<div class="mk-side"><div class="mk-tabs" id="mk-tabs" role="tablist" aria-label="Parts of your character"></div>' +
+    '<div class="mk-panel" id="mk-panel" role="tabpanel"><div class="mk-grp" id="mk-grp"></div><p class="mk-tip" id="mk-tip"></p><div class="mk-grid" id="mk-grid"></div><div class="mk-cols" id="mk-cols"></div></div></div>' +
+    '<div class="mk-end"><button type="button" class="mk-act" id="mk-rand">' + ico("shuffle") + "Surprise me</button>" +
+    '<span class="mk-againw" id="mk-againw"></span>' +
+    '<a class="btn mk-done" id="mk-done" href="' + esc(doneTo) + '">' + ico("tick") + esc(doneWord) + "</a></div></section>" +
+    '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your Brittcoins on hats, gadgets and special clothes. Tap something to try it on, then buy it. Once it\'s yours it shows in the maker.</p><div id="cc-shop"></div></section>' +
+    '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for Brittcoin goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in game lobbies.</p><div id="cc-badges"></div></section>' +
     '<section class="cc-card" id="earn"><h2>Ways to earn Brittcoins</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">Brittcoins are only ever spent, never lost. Nobody else sees how many you have.</p></section>' +
     '<section class="cc-card tzone" id="cc-teacher" hidden><h2>Give a student a badge <span class="tonly">Teacher only</span></h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' Brittcoins when they open their gift.</p>' +
     '<form class="cc-giftform" id="cc-giftform"><label>Nickname<input id="cc-gnick" autocomplete="off" required maxlength="60" placeholder="For example Pixel Panda 42"></label>' +
@@ -124,11 +170,7 @@
 
   // ---- the character -----------------------------------------------------------------
   function renderStage() {
-    var v = zoomIn;
-    var b = $("cc-big"); b.setAttribute("viewBox", A.view(v ? A.CROP.head : A.CROP.full)); b.innerHTML = A.draw(look);
-    $("cc-zoom").setAttribute("aria-pressed", v); $("cc-zoom").title = v ? "Show the whole body" : "Zoom in on the face";
-    $("cc-zoom").querySelector("span").textContent = $("cc-zoom").title;
-    $("cc-zoomnote").textContent = v ? "Zoomed in on your face" : "";
+    $("mk-pv").innerHTML = pic(look, VW.full, "mk-big");
     var pb = signed && user.pin && badge(user.pin);
     $("cc-nick").innerHTML = (signed ? '<span' + (earned("star") ? ' class="cc-gold"' : "") + ">" + esc(user.nick) + "</span>" : "Your character") +
       (pb ? '<span class="cc-pinned" title="' + esc(pb.name) + '">' + badgeSVG(pb, false) + "</span>" : "");
@@ -136,6 +178,7 @@
     if (signed) { if (lastCoins !== null && coins() !== lastCoins) xpDelta(coins() - lastCoins); lastCoins = coins(); }
     $("cc-xpbox").hidden = !signed;
     $("cc-signin").hidden = signed;
+    savedNote();
     var t = trying(), box = $("cc-tryon");
     if (!t.length) { box.hidden = true; return; }
     var buyable = t.filter(function (x) { return x[2][2] > 0; }), locked = t.filter(function (x) { return !(x[2][2] > 0); });
@@ -144,7 +187,7 @@
     if (locked.length) h += "<div>" + locked.map(function (x) { return esc(x[2][1]) + (x[2][3] === "staff" ? " is for teachers only" : " needs the " + esc((badge(x[2][3]) || {}).name || "") + " badge"); }).join(". ") + ".</div>";
     h += '<div class="cc-row">';
     if (!locked.length && signed) h += cost <= coins() ? '<button type="button" class="btn" id="cc-buy">Buy for ' + cost + " Brittcoins</button>" : "<span>You need <b>" + (cost - coins()) + " more Brittcoins</b> for this.</span>";
-    h += '<button type="button" class="btn ghost" id="cc-putback">Put back</button></div>';
+    h += '<button type="button" class="mk-act" id="cc-putback">Put back</button></div>';
     box.innerHTML = h; box.hidden = false;
     var by = $("cc-buy");
     if (by) by.onclick = function () {
@@ -154,82 +197,133 @@
       chain.then(function (r) { busy = false; if (r.error) say(apiError(r)); else { user = r.user; say("Bought! You have " + coins() + " Brittcoins left."); } all(); },
                  function () { busy = false; say(apiError({})); });
     };
-    $("cc-putback").onclick = function () { t.forEach(function (x) { look[x[0]] = saved[x[0]]; }); all(); };
+    $("cc-putback").onclick = function () {
+      var was = saved || worn;
+      t.forEach(function (x) { look[x[0]] = x[0] === "top" ? (was && was.top) || "tee" : (was && was[x[0]]) || "none"; });
+      all();
+    };
   }
-  function renderSteps() {
-    $("cc-steps").innerHTML = STEPS.map(function (s, i) {
-      return '<button type="button" class="cc-step' + (i < step ? " done" : "") + '"' + (i === step ? ' aria-current="step"' : "") + ' data-i="' + i + '"><span class="n">' + (i + 1) + "</span>" + s.name + "</button>";
+  var worn = clone(look);   // what you had on before trying things in the shop (for guests, who have no saved copy)
+  function savedNote() {
+    var e = $("mk-saved"), st = !signed ? ["", "Sign in to save"] : trying().length ? ["", "Not saved while trying on"] : !touched && !saved ? ["", ""] : saving || saveT ? ["", "Saving..."]
+      : saved && JSON.stringify(look) === JSON.stringify(saved) ? ["ok", ico("tick") + "Saved"] : ["", "Not saved yet"];
+    e.className = "mk-saved " + st[0]; e.innerHTML = st[1];
+  }
+  function renderMaker() {
+    var T = TABS(), tab = T[TAB], gi = Math.min(GRP[TAB], tab.g.length - 1), G = tab.g[gi];
+    $("mk-tabs").innerHTML = T.map(function (t, i) {
+      return '<button type="button" role="tab" id="mk-t' + i + '" aria-controls="mk-panel" aria-selected="' + (i === TAB) + '" tabindex="' + (i === TAB ? 0 : -1) + '" data-tab="' + i + '"><span class="mk-ti">' + pic(look, t.v) + "</span>" + t.n + "</button>";
     }).join("");
-    $("cc-steps").querySelectorAll(".cc-step").forEach(function (b) { b.onclick = function () { go(+b.getAttribute("data-i")); }; });
-    root.classList.toggle("cc-free", !setup());
-    $("cc-back").style.visibility = step ? "visible" : "hidden";
-    $("cc-next").textContent = step < STEPS.length - 1 ? "Next: " + STEPS[step + 1].name : "Save my character";
-  }
-  function tag(key, id, p, own) {
-    var it = info(key, id);
-    if (it[3] === "staff") return '<span class="cc-unl tonly">Teacher only</span>';
-    if (it[3] && !own && !(p > 0)) return '<span class="cc-unl">Badge: ' + esc(badge(it[3]).name) + "</span>";
-    if (own) return '<span class="cc-own">' + (p || it[3] ? "Yours" : "Free") + "</span>";
-    return '<span class="cc-price">' + A.coin() + p.toLocaleString("en-GB") + "</span>";
-  }
-  function renderPanel() {
-    var S = STEPS[step], h = '<div class="cc-stephead"><div><h2>' + (setup() ? step + 1 + ". " : "") + S.name + "</h2><p>" + S.intro + "</p></div>" +
-      '<button type="button" class="btn ghost" id="cc-rand">' + ico("shuffle") + "Surprise me</button></div>";
-    var clean = (S.view === "head" || S.k === "pets") ? { hat: "none", gadget: "none" } : {};
-    S.groups.forEach(function (g) {
-      var label = g[0], key = g[1], kind = g[2], extra = g[3];
-      h += '<div class="cc-group"><h3>' + label + "</h3>";
-      if (kind === "outfit") {
-        h += '<div class="cc-tiles">' + OUTFITS.filter(function (o) { return outfitOwned(o[1]); }).map(function (o) {
-          return '<button type="button" class="cc-tile" aria-pressed="' + outfitOn(o[1]) + '" data-o="' + esc(o[0]) + '">' + A.svg(A.CROP.body, Object.assign({}, look, o[1])) +
-            "<span>" + esc(o[0]) + "</span>" + (o[1].top === "boss" ? '<span class="cc-unl tonly">Teacher only</span>' : "") + "</button>";
-        }).join("") + "</div>";
-      } else if (kind === "sw") {
-        h += '<div class="cc-sws">' + extra.map(function (c, i) {
-          return '<button type="button" class="cc-sw" style="background:' + c + '" aria-label="' + label + " " + (i + 1) + '" aria-pressed="' + (look[key] === i) + '" data-k="' + key + '" data-v="' + i + '"></button>';
-        }).join("") + "</div>";
-      } else {
-        var list = kind === "multi" ? CAT.feats.map(function (f) { return [f, FEATS[f] || f, 0]; }) : CAT.items[key].filter(function (it) { return inSteps(key, it); });
-        h += '<div class="cc-tiles">' + list.map(function (it) {
-          var id = it[0], on = kind === "multi" ? look.feat.indexOf(id) >= 0 : look[key] === id;
-          var s = Object.assign({}, look, clean); s[key] = kind === "multi" ? [id] : id;
-          var own = kind === "multi" || owns(key, id);
-          return '<button type="button" class="cc-tile" aria-pressed="' + on + '" data-k="' + key + '" data-v="' + id + '"' + (kind === "multi" ? ' data-m="1"' : "") + ">" +
-            A.svg(A.CROP[extra], s) + "<span>" + esc(it[1]) + "</span>" + (kind === "multi" ? '<span class="cc-own">Free</span>' : tag(key, id, it[2], own)) + "</button>";
-        }).join("") + "</div>";
-      }
-      h += "</div>";
-    });
-    $("cc-panel").innerHTML = h;
-    $("cc-rand").onclick = function () { if (window.confirm("Surprise me: swap this step for a random look? You can press Surprise me again, or change it back yourself.")) surprise(); };
-    $("cc-panel").querySelectorAll("[data-o]").forEach(function (b) {
-      b.onclick = function () { var o = OUTFITS.filter(function (x) { return x[0] === b.getAttribute("data-o"); })[0]; Object.assign(look, o[1]); zoomIn = false; all(); };
-    });
-    $("cc-panel").querySelectorAll("[data-k]").forEach(function (b) {
-      b.onclick = function () {
-        var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
-        if (b.getAttribute("data-m")) { look.feat = look.feat.indexOf(v) >= 0 ? look.feat.filter(function (x) { return x !== v; }) : look.feat.concat(v); }
-        else look[k] = b.classList.contains("cc-sw") ? +v : v;
-        all();
-      };
-    });
-  }
-  function renderShop() {
+    $("mk-panel").setAttribute("aria-labelledby", "mk-t" + TAB);
+    var gb = $("mk-grp");
+    gb.innerHTML = tab.g.length > 1 ? tab.g.map(function (g, i) {
+      return '<button type="button" aria-pressed="' + (i === gi) + '" data-grp="' + i + '"><span class="mk-gi">' + pic(look, g.pic || g.v) + "</span><span>" + g.n + "</span></button>";
+    }).join("") : "";
+    gb.style.setProperty("--n", tab.g.length);
+    fitGroups();
+    $("mk-tip").textContent = G.tip || (G.many ? "Pick any. Tap again to take one off." : "");
     var h = "";
+    (G.parts || [G]).forEach(function (P) { h += tiles(P, G.parts ? P.n : ""); });
+    var gr = $("mk-grid"); gr.innerHTML = h; gr.classList.toggle("nolab", !G.lab);
+    gr.classList.toggle("few", gr.querySelectorAll(".mk-t").length <= 6 && !G.parts);
+    colours(G);
+  }
+  // One part's pictures (sub = a small heading when a group has more than one part)
+  function tiles(G, sub) {
+    var key = G.key, h = sub ? '<p class="mk-sub">' + sub + "</p>" : "";
+    if (G.many) {
+      var cur = look[key] || [];
+      h += '<button type="button" class="mk-t none" data-none="' + key + '" aria-pressed="' + !cur.length + '"><span class="mk-th">' + ico("none") + '</span><span class="mk-nm">None</span></button>';
+      h += G.o.map(function (o) {
+        return '<button type="button" class="mk-t" data-many="' + key + '" data-v="' + esc(o[1]) + '" aria-pressed="' + (cur.indexOf(o[1]) >= 0) + '"><span class="mk-th">' + pic(withV(key, o[1], 1, G.clean), G.v) + '</span><span class="mk-nm">' + esc(o[0]) + "</span></button>";
+      }).join("");
+    } else {
+      h += G.o.map(function (o, j) {
+        var none = G.lab && (o[0] === "None"), lab = G.lab ? o[0] : "";
+        return '<button type="button" class="mk-t' + (none ? " none" : "") + '" data-set="' + key + '" data-v="' + esc(o[1]) + '" aria-pressed="' + (look[key] === o[1]) + '"' +
+          (lab ? "" : ' aria-label="' + esc(o[0] || G.n + ", option " + (j + 1) + " of " + G.o.length) + '"') + '><span class="mk-th">' + (none ? ico("none") : pic(withV(key, o[1], 0, G.clean), G.v)) + "</span>" +
+          (lab ? '<span class="mk-nm">' + esc(lab) + "</span>" : "") + "</button>";
+      }).join("");
+    }
+    return h;
+  }
+  function colours(G) {
+    var cb = $("mk-cols");
+    if (G.col) {
+      var ck = G.col[0], list = G.col[1];
+      cb.innerHTML = '<span class="mk-cl">' + G.col[2] + '</span><div class="mk-sws" style="--n:' + list.length + '">' + list.map(function (c, i) {
+        return '<button type="button" class="mk-sw" style="--c:' + c[1] + '" data-col="' + ck + '" data-v="' + i + '" aria-pressed="' + (look[ck] === i) + '" aria-label="' + esc(c[0]) + '" title="' + esc(c[0]) + '"></button>';
+      }).join("") + "</div>";
+      cb.hidden = false;
+    } else { cb.innerHTML = ""; cb.hidden = true; }
+  }
+  // The group buttons stay on one line: picture beside the word, then picture above it, then the word alone
+  function fitGroups() {
+    var gb = $("mk-grp"); gb.classList.remove("stack", "tight");
+    function over() { return [].some.call(gb.children, function (b) { return b.scrollWidth > b.clientWidth + 1; }); }
+    if (over()) { gb.classList.add("stack"); if (over()) gb.classList.add("tight"); }
+  }
+  window.addEventListener("resize", function () { clearTimeout(fitGroups.t); fitGroups.t = setTimeout(fitGroups, 150); });
+  // Keep the keyboard where it was after a redraw
+  function keepFocus(fn) {
+    var a = document.activeElement, sel = null;
+    if (a && root.contains(a)) ["data-tab", "data-grp", "data-set", "data-many", "data-none", "data-col"].some(function (k) {
+      if (a.hasAttribute(k)) { sel = "[" + k + '="' + a.getAttribute(k) + '"]' + (a.hasAttribute("data-v") ? '[data-v="' + a.getAttribute("data-v") + '"]' : ""); return true; } return false; });
+    fn();
+    if (sel) { var b = root.querySelector(sel); if (b) b.focus(); }
+  }
+  $("mk-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { TAB = +b.getAttribute("data-tab"); keepFocus(renderMaker); } });
+  $("mk-tabs").addEventListener("keydown", function (e) {
+    var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); TAB = (TAB + d + 7) % 7; renderMaker(); $("mk-t" + TAB).focus();
+  });
+  $("mk-panel").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-grp")) { GRP[TAB] = +b.getAttribute("data-grp"); keepFocus(renderMaker); return; }
+    var v = b.getAttribute("data-v");
+    if (b.hasAttribute("data-set")) { var k = b.getAttribute("data-set"); look[k] = k === "s" ? +v : v; }
+    else if (b.hasAttribute("data-many")) { var m = b.getAttribute("data-many"), cur = look[m] || []; look[m] = cur.indexOf(v) >= 0 ? cur.filter(function (x) { return x !== v; }) : cur.concat(v); }
+    else if (b.hasAttribute("data-none")) look[b.getAttribute("data-none")] = [];
+    else if (b.hasAttribute("data-col")) look[b.getAttribute("data-col")] = +v;
+    else return;
+    changed();
+  });
+  var touched = false;
+  function changed() { touched = true; if (!trying().length) worn = clone(look); keepFocus(all); }
+  // Surprise me: a new random look that keeps your extras. Start again: asks first, inline.
+  $("mk-rand").onclick = function () { look = randomLook(look); changed(); say("A new look. Your extras stayed the same."); };
+  function againIdle() {
+    $("mk-againw").innerHTML = '<button type="button" class="mk-act quiet" id="mk-again">' + ico("again") + "Start again</button>";
+    $("mk-again").onclick = function () {
+      $("mk-againw").innerHTML = '<span class="mk-ask">Start again from scratch?</span><button type="button" class="mk-act" id="mk-yes">Yes</button><button type="button" class="mk-act quiet" id="mk-no">No</button>';
+      $("mk-yes").onclick = function () { look = randomLook(); againIdle(); changed(); $("mk-again").focus(); };
+      $("mk-no").onclick = function () { againIdle(); $("mk-again").focus(); };
+      $("mk-no").focus();
+    };
+  }
+  againIdle();
+  $("mk-done").addEventListener("click", function (e) {
+    if (!signed || trying().length || (!saveT && !saving)) return;
+    e.preventDefault(); clearTimeout(saveT); saveT = null; saveNow(function () { location.href = doneTo; });
+  });
+
+  function renderShop() {
+    var SHOP = [["Clothes", "top"], ["Hats", "hat"], ["Gadgets", "gadget"]], h = "";
     SHOP.forEach(function (g) {
       var key = g[1], list = CAT.items[key].filter(function (it) { return it[2] > 0; }).sort(function (a, b) { return a[2] - b[2]; });
       h += '<div class="cc-group"><h3>' + g[0] + '</h3><div class="cc-tiles">' + list.map(function (it) {
-        var s = Object.assign({}, look); s[key] = it[0]; if (key !== "hat") s.hat = "none"; if (key !== "gadget") s.gadget = "none";
+        var val = key === "top" ? "x:" + it[0] : it[0], s = clone(look); s[key] = val;
         var own = owns(key, it[0]), short = signed && !own ? it[2] - coins() : 0;
-        return '<div class="cc-item"><button type="button" class="cc-tile" aria-pressed="' + (look[key] === it[0]) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
-          A.svg(A.CROP[g[2]], s) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], own) + "</button>" +
+        return '<div class="cc-item"><button type="button" class="cc-tile" aria-pressed="' + (look[key] === val) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
+          pic(s, key === "top" ? VW.top : VW.head) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], own) + "</button>" +
           (own ? '<button type="button" class="cc-buy1 own" data-wk="' + key + '" data-v="' + it[0] + '">Wear</button>'
                : '<button type="button" class="cc-buy1" data-bk="' + key + '" data-v="' + it[0] + '"' + (short > 0 ? ' aria-disabled="true" title="You need ' + short + ' more Brittcoins"' : "") + ">Buy</button>") + "</div>";
       }).join("") + "</div></div>";
     });
     $("cc-shop").innerHTML = h;
+    function wear(key, id) { look[key] = key === "top" ? "x:" + id : id; }
     $("cc-shop").querySelectorAll("[data-wk]").forEach(function (b) {
-      b.onclick = function () { look[b.getAttribute("data-wk")] = b.getAttribute("data-v"); zoomIn = false; all(); };
+      b.onclick = function () { wear(b.getAttribute("data-wk"), b.getAttribute("data-v")); changed(); };
     });
     $("cc-shop").querySelectorAll("[data-bk]").forEach(function (b) {
       b.onclick = function () {
@@ -240,56 +334,44 @@
         A.call("POST", "/buy", { key: key, id: id }).then(function (r) {
           busy = false;
           if (r.error) { say(apiError(r)); return; }
-          user = r.user; look[key] = id; zoomIn = false; all();
+          user = r.user; wear(key, id); changed();
           A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " Brittcoins left");
         }, function () { busy = false; say(apiError({})); });
       };
     });
     $("cc-shop").querySelectorAll("[data-sk]").forEach(function (b) {
       b.onclick = function () {
-        look[b.getAttribute("data-sk")] = b.getAttribute("data-v"); zoomIn = false; all();
-        if (window.innerWidth < 820) $("cc-big").scrollIntoView({ behavior: "smooth", block: "center" });
+        wear(b.getAttribute("data-sk"), b.getAttribute("data-v")); touched = true; all();
+        if (window.innerWidth < 820) $("mk-pv").scrollIntoView({ behavior: "smooth", block: "center" });
       };
     });
   }
-  // First time: Head, Body, Accessories as steps, then Save. After that every change saves itself.
-  function setup() { return !(signed && user && user.look); }
-  function all() { renderStage(); renderPanel(); renderShop(); autosave(); }
-  var saveT, saving = false, again = false;
+  function tag(key, id, p, own) {
+    var it = info(key, id);
+    if (it[3] === "staff") return '<span class="cc-unl tonly">Teacher only</span>';
+    if (it[3] && !own && !(p > 0)) return '<span class="cc-unl">Badge: ' + esc(badge(it[3]).name) + "</span>";
+    if (own) return '<span class="cc-own">' + (p || it[3] ? "Yours" : "Free") + "</span>";
+    return '<span class="cc-price">' + A.coin() + p.toLocaleString("en-GB") + "</span>";
+  }
+  // Every change saves itself (when you are signed in and not trying shop things on)
+  function all() { renderStage(); renderMaker(); renderShop(); autosave(); }
+  var saveT = null, saving = false, again = false, after = null;
   function autosave() {
-    if (setup() || JSON.stringify(look) === JSON.stringify(saved) || trying().length) return;
-    clearTimeout(saveT); saveT = setTimeout(saveNow, 700);
+    if (!signed || !touched || trying().length || (saved && JSON.stringify(look) === JSON.stringify(saved))) { savedNote(); return; }
+    clearTimeout(saveT); saveT = setTimeout(function () { saveT = null; saveNow(); }, 700); savedNote();
   }
   function saveNow(done) {
+    if (done) after = done;
     if (saving) { again = true; return; }
-    saving = true; var sent = clone(look), first = setup();
+    saving = true; savedNote(); var sent = clone(look);
     A.call("POST", "/look", { look: sent }).then(function (r) {
       saving = false;
-      if (r.error) { say(apiError(r)); return; }
+      if (r.error) { say(apiError(r)); savedNote(); return; }
       user = r.user; saved = sent;
-      if (first) { renderSteps(); say("Saved! From now on, anything you tap is saved straight away."); } else say("Saved");
-      renderBadges(); if (again) { again = false; autosave(); }
-    }, function () { saving = false; say(apiError({})); });
-  }
-  function go(i) { step = Math.max(0, Math.min(STEPS.length - 1, i)); renderSteps(); all(); }
-  $("cc-zoom").onclick = function () { zoomIn = !zoomIn; renderStage(); };
-  $("cc-back").onclick = function () { go(step - 1); };
-  $("cc-next").onclick = function () {
-    if (step < STEPS.length - 1) { go(step + 1); window.scrollTo({ top: root.offsetTop, behavior: "smooth" }); return; }
-    if (!signed) { say("Sign in to save your character."); return; }
-    if (trying().length) { say("Buy or put back the things you are trying on first."); return; }
-    saveNow();
-  };
-  function surprise() {
-    var S = STEPS[step];
-    S.groups.forEach(function (g) {
-      var key = g[1], kind = g[2];
-      if (kind === "sw") look[key] = Math.floor(Math.random() * g[3].length);
-      else if (kind === "outfit") return;
-      else if (kind === "multi") look.feat = CAT.feats.filter(function () { return Math.random() < 0.3; });
-      else { var mine = CAT.items[key].filter(function (x) { return owns(key, x[0]); }); look[key] = mine[Math.floor(Math.random() * mine.length)][0]; }
-    });
-    all(); say("A new " + S.name.toLowerCase() + ", using things you already have.");
+      savedNote(); renderBadges();
+      if (again) { again = false; saveNow(); return; }
+      if (after) { var f = after; after = null; f(); }
+    }, function () { saving = false; say(apiError({})); savedNote(); });
   }
 
   // ---- badges ----------------------------------------------------------------------------
@@ -385,6 +467,6 @@
     window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     setTimeout(upd, 0);
   })();
-  renderSteps(); all(); renderBadges();
+  all(); renderBadges();
   if (location.hash.length > 1 && $(location.hash.slice(1))) setTimeout(function () { $(location.hash.slice(1)).scrollIntoView(); }, 50);
 })();
