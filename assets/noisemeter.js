@@ -13,7 +13,7 @@
   try { limit = +localStorage.getItem("mbz-quiet-limit") || 45; } catch (e) {}
 
   function addButton() {
-    var tm = document.querySelector(".fl-timer");
+    var tm = document.querySelector(".fl-ctl");
     if (!tm || btn) return;
     btn = document.createElement("button");
     btn.type = "button"; btn.className = "stepbtn fl-noise"; btn.title = "Quiet meter: shows how loud the room is";
@@ -48,14 +48,21 @@
       '<label class="nm-lim">Limit <input type="range" min="10" max="90" value="' + limit + '" aria-label="Noise limit"></label>' +
       '<p class="nm-count">Too loud: <b>0</b></p></div>' +
       '<button type="button" class="stepbtn nm-x" aria-label="Turn off the quiet meter">' + MIC + '<span>Off</span></button>';
-    (document.querySelector(".ls-pres:not([hidden])") || document.body).appendChild(box);
+    place();
     cv = box.querySelector("canvas"); ctx = cv.getContext("2d");
     box.querySelector(".nm-x").addEventListener("click", stop);
     box.querySelector("input").addEventListener("input", function () { limit = +this.value; try { localStorage.setItem("mbz-quiet-limit", limit); } catch (e) {} });
-    balls = []; for (var i = 0; i < 28; i++) balls.push({ x: Math.random(), y: 0, vy: 0, r: 0.5 + Math.random() * 0.5, c: COLS[i % COLS.length] });
+    balls = []; for (var i = 0; i < 34; i++) balls.push({ x: Math.random(), y: 0, vy: 0, r: 0.5 + Math.random() * 0.5, c: COLS[i % COLS.length] });
     over = 0; btn && btn.classList.add("on");
     var pr = document.querySelector(".ls-pres"); if (pr) pr.classList.add("nm-on");
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
     loop();
+  }
+
+  function place() {
+    var pr = document.querySelector(".ls-pres:not([hidden])"), bar = pr && pr.querySelector(".pr-bar");
+    if (bar) { if (box.parentNode !== pr || box.nextSibling !== bar) pr.insertBefore(box, bar); box.classList.add("nm-in"); }
+    else if (box.parentNode !== document.body) { document.body.appendChild(box); box.classList.remove("nm-in"); }
   }
 
   function stop() {
@@ -65,15 +72,15 @@
     if (box) box.remove();
     box = null; stream = null; an = null;
     btn && btn.classList.remove("on");
-    var pr = document.querySelector(".ls-pres"); if (pr) pr.classList.remove("nm-on");
+    var pr = document.querySelector(".ls-pres"); if (pr) pr.classList.remove("nm-on", "nm-alarm");
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
   }
 
   function loop() {
     raf = requestAnimationFrame(loop);
     if (!box) return;
     // follow the Present box in and out of full screen
-    var home = document.querySelector(".ls-pres:not([hidden])") || document.body;
-    if (box.parentNode !== home) home.appendChild(box);
+    place();
     an.getByteTimeDomainData(data);
     var sum = 0; for (var i = 0; i < data.length; i++) { var v = (data[i] - 128) / 128; sum += v * v; }
     var rms = Math.sqrt(sum / data.length);
@@ -83,7 +90,9 @@
     if (level > limit) { if (!overSince) overSince = now; if (!loud && now - overSince > 1200) { loud = true; over++; } }
     else { overSince = 0; if (loud && level < limit - 6) loud = false; }
     box.classList.toggle("nm-loud", loud);
-    box.querySelector(".nm-say").textContent = loud ? "Too loud!" : level > limit * 0.75 ? "Getting louder..." : "Quiet please";
+    var prl = document.querySelector(".ls-pres"); if (prl) prl.classList.toggle("nm-alarm", loud);
+    box.querySelector(".nm-say").innerHTML = loud ? "Too loud!" : level > limit * 0.75 ? "Getting louder..." : "Nice and quiet";
+    box.setAttribute("data-st", loud ? "loud" : level > limit * 0.75 ? "warn" : "ok");
     box.querySelector(".nm-bar i").style.width = level + "%";
     box.querySelector(".nm-bar b").style.left = limit + "%";
     box.querySelector(".nm-count b").textContent = over;
@@ -92,16 +101,33 @@
 
   function draw() {
     var w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
-    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-    var R = Math.max(7, Math.min(16, h / 7)), push = level / 100;
+    var R = Math.max(9, Math.min(22, h / 6)), push = level / 100, i, j;
     balls.forEach(function (b) {
-      b.vy -= 0.9;                       // gravity (y is height above the floor)
-      b.y += b.vy;
-      if (b.y <= 0) { b.y = 0; b.vy = push > 0.06 ? push * (6 + Math.random() * 14) * (h / 90) : 0; }
-      var r = R * b.r + 3;
-      ctx.beginPath(); ctx.arc(8 + b.x * (w - 16), h - r - b.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = loud ? "#b0372f" : b.c; ctx.fill();
+      if (b.px == null) { b.px = 20 + b.x * (w - 40); b.py = h - R; b.vx = (Math.random() - .5) * 2; b.vy = 0; }
+      b.rad = R * (0.65 + b.r * 0.45);
+      b.vy += 0.5;                                     // gravity (screen y goes down)
+      if (b.py >= h - b.rad - 0.5 && push > 0.05 && Math.random() < 0.25) { b.vy = -push * (4 + Math.random() * 9) * (h / 110); b.vx += (Math.random() - .5) * push * 3; }
+      b.vx *= 0.99; b.px += b.vx; b.py += b.vy;
+      if (b.py > h - b.rad) { b.py = h - b.rad; b.vy *= -0.35; if (Math.abs(b.vy) < 0.6) b.vy = 0; }
+      if (b.py < b.rad) { b.py = b.rad; b.vy = Math.abs(b.vy) * 0.5; }
+      if (b.px < b.rad) { b.px = b.rad; b.vx = Math.abs(b.vx) * 0.8; }
+      if (b.px > w - b.rad) { b.px = w - b.rad; b.vx = -Math.abs(b.vx) * 0.8; }
+    });
+    for (i = 0; i < balls.length; i++) for (j = i + 1; j < balls.length; j++) {   // balls bump into each other
+      var A = balls[i], B = balls[j], dx = B.px - A.px, dy = B.py - A.py, d = Math.sqrt(dx * dx + dy * dy) || 0.01, m = A.rad + B.rad;
+      if (d < m) {
+        var nx = dx / d, ny = dy / d, ov = (m - d) / 2;
+        A.px -= nx * ov; A.py -= ny * ov; B.px += nx * ov; B.py += ny * ov;
+        var rv = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny;
+        if (rv < 0) { var k = -rv * 0.9; A.vx -= nx * k / 2; A.vy -= ny * k / 2; B.vx += nx * k / 2; B.vy += ny * k / 2; }
+      }
+    }
+    balls.forEach(function (b) {
+      ctx.beginPath(); ctx.arc(b.px, Math.min(b.py, h - b.rad), b.rad, 0, Math.PI * 2);
+      ctx.fillStyle = loud ? "#d0453b" : b.c; ctx.fill();
     });
   }
 

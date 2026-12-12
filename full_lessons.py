@@ -165,6 +165,15 @@ def build(ctx, lessons):
         def tnote(t):
             return f'<div class="fl-tn t-show"><span class="tonly">{svg("key")}Teacher notes</span><p>{t}</p></div>' if t else ""
 
+        # Cover mode (Zack 2026-12-12: cover lessons and schools without a specialist): a fuller teacher guide on every
+        # slide, shown on the page only when the teacher turns Cover mode on (never on the projected Present screen)
+        def guide(rows):
+            rows = [(t, x) for t, x in rows if x]
+            if not rows:
+                return ""
+            dl = "".join(f'<div><dt>{svg(ic)}{t}</dt><dd>{x}</dd></div>' for (t, x), ic in zip(rows, ["users", "book", "warning", "list"]))
+            return f'<div class="fl-guide t-show"><span class="tonly">{svg("idcard")}Cover guide</span><dl>{dl}</dl></div>'
+
         ST = stages(L)
         sid = {st["id"]: i for i, st in enumerate(ST)}
         timed = bool(L.get("times"))
@@ -202,16 +211,16 @@ def build(ctx, lessons):
         an = 0
         for pi, p in enumerate(L["parts"], 1):
             S.append(f'''<section class="ls-s fl-ex" data-part="Part {pi}: {e(p["title"])}"{st(f"explain{pi}")}><h2>{badge(p.get("icon", "bulb"))}{e(p["title"])}</h2>
-{"".join(block_html(b, e, svg, badge) for b in p.get("explain", []))}{tnote(p.get("teacher", ""))}</section>''')
+{"".join(block_html(b, e, svg, badge) for b in p.get("explain", []))}{tnote(p.get("teacher", ""))}{guide([("Say", e(p.get("guide", {}).get("say", ""))), ("What you need to know", e(p.get("guide", {}).get("know", ""))), ("Watch for", e(p.get("guide", {}).get("watch", "")))])}</section>''')
             t = p.get("try")
             if t and t.get("embed"):
                 src = f'{sub_url(sub)}?embed={e(t["embed"])}' + (f'&amp;part={e(t["part"])}' if t.get("part") else "")
                 S.append(f'''<section class="ls-s ls-ex fl-try" data-part="Part {pi}: Try it"{st(f"try{pi}")}><p class="ls-exh">{svg("play")}Try it: {e(t.get("label", ""))}</p>
-<iframe class="ls-frame" data-e="{e(t["embed"])}" src="{src}" title="{e(t.get("label", "Try it"))}" loading="lazy"></iframe></section>''')
+<iframe class="ls-frame" data-e="{e(t["embed"])}" src="{src}" title="{e(t.get("label", "Try it"))}" loading="lazy"></iframe>{guide([("Run it", "We do: work it on the board together. Ask a pupil to say what to press or type, then check as a class. Two or three goes is plenty.")])}</section>''')
             for a in p.get("activities", []):
                 an += 1
                 S.append(f'''<section class="ls-s fl-act fl-a-{a["type"]}" data-part="Part {pi}: Activity {an}"{st(f"act{an}")}><h2>{badge(ACT_ICON[a["type"]])}Activity {an}: {e(a["title"])}</h2>
-<p class="fl-do">{e(a["do"])}</p>{act_html(a, e, svg, f"{L['slug']}-{an}")}</section>''')
+<p class="fl-do">{e(a["do"])}</p>{act_html(a, e, svg, f"{L['slug']}-{an}")}{guide([("Run it", RUN.get(a["type"], "")), ("Tip", e(a.get("teacher", "")))])}</section>''')
             task = p["task"]
             tabs = "".join(f'<button type="button" class="fl-tab fl-lv{i}" aria-pressed="{"true" if i == 1 else "false"}" data-lv="{i}"><b>{n}</b><span>{s}</span></button>' for i, (n, s) in enumerate(LEVELS, 1))
             pans = []
@@ -225,7 +234,7 @@ def build(ctx, lessons):
 {f'<p class="fl-hint" hidden>{svg("bulb")}{e(q["hint"])}</p>' if q.get("hint") else ""}<p class="fl-ans" hidden>{svg("checkcircle")}{e(q["answer"])}</p></li>''')
                 pans.append(f'<ol class="fl-qs fl-lv{i}" data-lv="{i}"{"" if i == 1 else " hidden"}>{"".join(items)}</ol>')
             S.append(f'''<section class="ls-s fl-task" data-part="Part {pi}: Task"{st(f"task{pi}")}><h2>{badge("pen")}Task {pi}: {e(task.get("title", p["title"]))}</h2>
-<div class="fl-tabs" role="group" aria-label="Pick a level">{tabs}</div>{"".join(pans)}</section>''')
+<div class="fl-tabs" role="group" aria-label="Pick a level">{tabs}</div>{"".join(pans)}{guide([("Run it", "Pupils answer in their workbook. Most start on Silver; give Bronze to anyone stuck and Gold to anyone who finishes. Hints are on the Hint button. With a few minutes left, show the Model answer for each level and pupils tick or correct their own.")])}</section>''')
         # Exit ticket + play
         ex = L.get("exit", [])
         if ex:
@@ -256,7 +265,7 @@ def build(ctx, lessons):
 <button type="button" class="fl-tier-b fl-lv2" data-tier="2" aria-pressed="true">{svg("stairs")}<b>Silver</b><span>The core lesson</span></button>
 <button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>Hardest task level, no hints shown</span></button></div>
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
-<div class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</div>
+<div class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}<button type="button" class="stepbtn fl-coverb" aria-pressed="false" title="Show a fuller teacher guide on every slide: what to say, the subject explained, common mistakes">{svg("idcard")}<span>Cover mode</span></button></div>
 <div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps([dict(x, ic=svg(x.get("ic", "pen"))) for x in ST] if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>
@@ -278,6 +287,14 @@ def cards_html(lessons, e, badge, subname):
         for L in lessons) + "</div>"
 
 
+RUN = {   # how to run each activity type, for cover teachers
+    "gaps": "Read the sentence out. Pupils fill the gaps in their workbook (2 min). Then drag the words in on the board together and press Check.",
+    "match": "Pupils match in their workbook. Then match them on the board together, asking 'why?' for each one, and press Check.",
+    "order": "Pupils number the items in their workbook. Then drag them into order on the board and press Check.",
+    "table": "Pupils fill the empty boxes in their workbook. Do the first box together first. Then press Show answers.",
+    "spot": "Read each sentence out. Pupils decide right or wrong in their workbook. Tap the wrong ones on the board, press Check, then get pupils to correct them.",
+    "exam": "Silent, exam conditions (turn on the Quiet meter). Then show the mark scheme: pupils mark their own answer and write the score in the box.",
+}
 ACT_ICON = {"gaps": "text", "match": "link", "order": "stairs", "table": "grid", "spot": "search", "exam": "pen"}
 
 

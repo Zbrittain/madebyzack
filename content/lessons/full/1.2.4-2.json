@@ -267,7 +267,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Chant the four rules together, then model 90 + 57 saying each carry out loud.",
+    "know": "0+0=0, 0+1=1, 1+1=0 carry 1, 1+1+1=1 carry 1. Work from the right. Check in denary.",
+    "watch": "Writing 2 in a column instead of 0 carry 1."
+   }
   },
   {
    "title": "Overflow",
@@ -407,7 +412,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: what will 200 + 100 give in 8 bits? Let them guess, then show 44.",
+    "know": "Overflow: the answer needs more bits than there are (over 255 in 8 bits). The extra bit is lost, so the stored answer is wrong.",
+    "watch": "Saying overflow is 'an error in adding'. It's the answer being too big to fit."
+   }
   },
   {
    "title": "Binary shifts",
@@ -542,7 +552,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Show 00001100 (12) shifting left 2 to 00110000 (48). Ask what happened to the number.",
+    "know": "Left shift 1 place = x2, 2 places = x4, 3 places = x8. Right shift divides. Bits pushed off the end are lost.",
+    "watch": "Filling the gap with 1s, or forgetting bits fall off the end."
+   }
   }
  ],
  "exit": [

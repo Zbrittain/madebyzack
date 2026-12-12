@@ -205,7 +205,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Draw a smooth wave, mark dots at equal time steps, then join them with straight lines.",
+    "know": "Sound is analogue. Its amplitude is measured at regular intervals (samples) and each sample is stored as a binary number.",
+    "watch": "Not explaining WHAT is measured (the amplitude)."
+   }
   },
   {
    "title": "Sample rate and bit depth",
@@ -371,7 +376,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Play the Try it aloud and lower the settings. Hands up when it sounds bad.",
+    "know": "Sample rate = samples per second (Hz). Bit depth = bits per sample. Raising either makes the sound closer to the original but the file bigger.",
+    "watch": "Only giving the quality effect, not the file size effect."
+   }
   },
   {
    "title": "Sound file size",
@@ -497,7 +507,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Model 1,000 Hz x 8 bits x 10 seconds = 80,000 bits = 10 KB.",
+    "know": "Size in bits = sample rate x bit depth x seconds. Turn minutes into seconds first.",
+    "watch": "Using minutes instead of seconds."
+   }
   }
  ],
  "exit": [

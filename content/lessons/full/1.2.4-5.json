@@ -242,7 +242,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Draw a 4 x 4 black and white smiley and write the binary for each row (1 = black).",
+    "know": "A bitmap is a grid of pixels. Colour depth = bits per pixel; colours = 2 to the power of the colour depth. More bits: more colours, bigger file.",
+    "watch": "Saying colour depth is the number of colours."
+   }
   },
   {
    "title": "Resolution and metadata",
@@ -407,7 +412,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Show a tiny image blown up big: why is it blocky?",
+    "know": "Resolution = width x height in pixels. More pixels: more detail, bigger file. Metadata (width, height, colour depth) tells the computer how to rebuild the image.",
+    "watch": "Forgetting why metadata is needed."
+   }
   },
   {
    "title": "Image file size",
@@ -525,7 +535,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Model 800 x 600 at 8 bits on the board before pupils start.",
+    "know": "Size in bits = colour depth x width x height. Divide by 8 for bytes, by 1,000 for KB.",
+    "watch": "Not dividing by 8."
+   }
   }
  ],
  "exit": [
