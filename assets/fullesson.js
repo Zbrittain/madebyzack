@@ -74,7 +74,7 @@
     var here = 0;
     window.addEventListener("scroll", function () {
       var best = 0;
-      root.querySelectorAll("[data-st]").forEach(function (sec) { if (sec.getBoundingClientRect().top < 160) best = +sec.getAttribute("data-st"); });
+      root.querySelectorAll("[data-st]").forEach(function (sec) { if (sec.offsetParent && sec.getBoundingClientRect().top < 160) best = +sec.getAttribute("data-st"); });
       if (best !== here) { here = best; drawTl(); }
     }, { passive: true });
     menu.addEventListener("click", function (ev) {
@@ -83,7 +83,6 @@
     });
     var ovb = document.getElementById("fl-ov");
     if (ovb) ovb.addEventListener("click", function (ev) {
-      if (ev.target.closest(".fl-ovprint")) { document.documentElement.classList.add("fl-printov"); window.print(); setTimeout(function () { document.documentElement.classList.remove("fl-printov"); }, 500); return; }
       var b = ev.target.closest(".fl-ovtl button[data-i]"); if (b) jump(b);
     });
     var tm = document.createElement("div");
@@ -563,4 +562,70 @@ document.addEventListener("click", function (ev) {
   }
   document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest(".fl-coverb")) set(!on); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { set(on); }); else set(on);
+})();
+
+/* One part at a time (Zack 2026-12-12, site check 19 + T4): the lesson page showed all ~20 slides in one long scroll.
+   Tabs above the slides (Start, Part 1, Part 2, ..., End) show one part; Present still runs the whole lesson, and the
+   page follows it (closing Present lands on the right part). Print plan prints the Lesson overview. */
+(function () {
+  var root = document.getElementById("ls");
+  if (!root || !root.classList.contains("fl")) return;
+  var secs = Array.prototype.slice.call(root.querySelectorAll(":scope > .ls-s"));
+  function key(s) { var p = s.getAttribute("data-part") || "", m = p.match(/^Part (\d+)/); return m ? "p" + m[1] : /^(Plenary|Play)/.test(p) ? "end" : "start"; }
+  var order = [], names = {};
+  secs.forEach(function (s) {
+    var k = key(s), p = s.getAttribute("data-part") || "";
+    s.setAttribute("data-grp", k);
+    if (order.indexOf(k) < 0) { order.push(k); names[k] = k === "start" ? ["Start", "Starter and goals"] : k === "end" ? ["End", "Plenary"] : [p.split(":")[0], (p.split(":")[1] || "").trim()]; }
+  });
+  if (order.length < 3) return;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var nav = document.createElement("div");
+  nav.className = "fl-pnav"; nav.setAttribute("role", "tablist"); nav.setAttribute("aria-label", "Parts of the lesson");
+  nav.innerHTML = order.map(function (k) { return '<button type="button" role="tab" data-g="' + k + '"><b>' + esc(names[k][0]) + "</b><span>" + esc(names[k][1]) + "</span></button>"; }).join("");
+  root.insertBefore(nav, root.firstChild);
+  var foot = document.createElement("div");
+  foot.className = "fl-pfoot";
+  foot.innerHTML = '<button type="button" class="stepbtn fl-pback"></button><button type="button" class="stepbtn main fl-pnext"></button>';
+  root.appendChild(foot);
+  var cur = "";
+  function show(k, scroll) {
+    if (order.indexOf(k) < 0 || k === cur) return;
+    cur = k;
+    secs.forEach(function (s) { s.classList.toggle("fl-off", s.getAttribute("data-grp") !== k); });
+    nav.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-g") === k ? "true" : "false"); });
+    var i = order.indexOf(k), nx = order[i + 1], bk = order[i - 1];
+    var bb = foot.querySelector(".fl-pback"), nb = foot.querySelector(".fl-pnext");
+    bb.hidden = !bk; nb.hidden = !nx;
+    if (bk) { bb.setAttribute("data-g", bk); bb.innerHTML = '<span>Back: ' + esc(names[bk][0]) + "</span>"; }
+    if (nx) { nb.setAttribute("data-g", nx); nb.innerHTML = '<span>Next: ' + esc(names[nx][0]) + (names[nx][1] && nx !== "end" ? " (" + esc(names[nx][1]) + ")" : "") + "</span>"; }
+    window.dispatchEvent(new Event("mbz-fit"));
+    if (scroll) nav.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  function showFor(el, scroll) { var s = el && el.closest && el.closest(".ls-s[data-grp]"); if (s) show(s.getAttribute("data-grp"), scroll); }
+  nav.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-g]"); if (b) show(b.getAttribute("data-g"), false); });
+  foot.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-g]"); if (b) show(b.getAttribute("data-g"), true); });
+  // keyboard: arrows move between tabs
+  nav.addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+    var i = order.indexOf(cur) + (ev.key === "ArrowRight" ? 1 : -1);
+    if (order[i]) { show(order[i], false); nav.querySelector('[data-g="' + order[i] + '"]').focus(); ev.preventDefault(); }
+  });
+  // jumps from the side menu, the timeline and the overview open the right part first (capture: before they scroll)
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".fl-menu [data-i], #fl-tl [data-i], #fl-ov [data-i]");
+    if (b) showFor(root.querySelector('[data-st="' + b.getAttribute("data-i") + '"]'), false);
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href").length > 1) { try { showFor(document.querySelector(a.getAttribute("href")), false); } catch (e) {} }
+  }, true);
+  // Present runs every slide: the page follows along, so closing Present lands on the same part
+  document.addEventListener("mbz-slide", function () { setTimeout(function () { showFor(document.querySelector(".ls-pres:not([hidden]) .ls-stage > .ls-s"), false); }, 0); }, true);
+  // Print plan
+  document.addEventListener("click", function (ev) {
+    if (!(ev.target.closest && ev.target.closest(".fl-print"))) return;
+    document.documentElement.classList.add("fl-printov"); window.print();
+    setTimeout(function () { document.documentElement.classList.remove("fl-printov"); }, 500);
+  });
+  var h = location.hash && location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  show(h && h.closest(".ls-s[data-grp]") ? h.closest(".ls-s").getAttribute("data-grp") : order[0], false);
 })();
