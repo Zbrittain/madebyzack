@@ -1,4 +1,4 @@
-# ONE-TIME SETUP. Zack uploads this file once in the AWS console
+# ONE-TIME SETUP (updated 2026-12-12 for live games: update the existing stack with this file). Zack uploads this file once in the AWS console
 # (CloudFormation > Create stack). It lets GitHub, and only the main branch of
 # Zbrittain/madebyzack, set up and update the sign-in API in London (eu-west-2),
 # whichever region the stack itself is created in. No passwords or keys are made.
@@ -68,6 +68,14 @@ Resources:
               - Effect: Allow
                 Action: [ssm:GetParameter, ssm:PutParameter]
                 Resource: !Sub arn:aws:ssm:eu-west-2:${AWS::AccountId}:parameter/madebyzack/*
+              # 2026-12-12: live class games (Bumper Ball) need a fast two-way link (an API Gateway WebSocket API).
+              # Updating this stack once in the AWS console adds this permission.
+              - Effect: Allow
+                Action: apigateway:*
+                Resource:
+                  - arn:aws:apigateway:eu-west-2::/apis
+                  - arn:aws:apigateway:eu-west-2::/apis/*
+                  - arn:aws:apigateway:eu-west-2::/tags/*
               - Effect: Allow
                 Action: [logs:CreateLogGroup, logs:PutRetentionPolicy, logs:DeleteLogGroup, logs:DescribeLogGroups, logs:TagResource]
                 Resource: "*"
