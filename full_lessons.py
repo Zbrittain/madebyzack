@@ -90,26 +90,26 @@ def stages(L):
     Times come from "times" (starter, intro, plenary) and each part's "min" (explain, try, task) and each activity's "min"."""
     T = L.get("times") or {}
     out = [{"id": "starter", "n": "Starter: Rapid Recall", "s": "Starter", "m": T.get("starter", [5, 6]), "g": "Starter",
-            "ic": "zap", "d": "Rapid Recall: 4 quick questions on last lesson"},
+            "ic": "zap", "d": "Rapid Recall: 4 quick questions on last lesson", "L": "Starter: Rapid Recall"},
            {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4]), "g": "Starter",
-            "ic": "target", "d": "What we are learning, goals and 3 key words"}]
+            "ic": "target", "d": "What we are learning, goals and 3 key words", "L": "Learn: Goals and key words"}]
     an = 0
     for pi, p in enumerate(L["parts"], 1):
         M = p.get("min") or {}
         g = f'Part {pi}: {p["title"]}'
         out.append({"id": f"explain{pi}", "n": p["title"], "s": "Teach", "m": M.get("explain", [4, 5]), "g": g,
-                    "ic": p.get("icon", "bulb"), "d": "I do: explain " + p["title"]})
+                    "ic": p.get("icon", "bulb"), "d": "I do: explain " + p["title"], "L": "Learn: " + p["title"]})
         if (p.get("try") or {}).get("embed"):
             out.append({"id": f"try{pi}", "n": "Try it", "s": "Try it", "m": M.get("try", [2, 2]), "g": g,
-                        "ic": "play", "d": "We do: " + p["try"].get("label", "Try it together")})
+                        "ic": "play", "d": "We do: " + p["try"].get("label", "Try it together"), "L": "Learn: Try it"})
         for a in p.get("activities", []):
             an += 1
             out.append({"id": f"act{an}", "n": f'Activity {an}: {a["title"]}', "s": f"Activity {an}", "m": a.get("min", [3, 3]), "g": g,
-                        "ic": ACT_ICON.get(a["type"], "pen"), "d": "You do: " + a.get("do", "")})
+                        "ic": ACT_ICON.get(a["type"], "pen"), "d": "You do: " + a.get("do", ""), "L": f'Activity {an}: {a["title"]}'})
         out.append({"id": f"task{pi}", "n": f"Task {pi}", "s": f"Task {pi}", "m": M.get("task", [5, 6]), "g": g,
-                    "ic": "pen", "d": "You do: " + (p.get("task") or {}).get("title", "task") + " (Bronze, Silver and Gold questions)"})
+                    "ic": "pen", "d": "You do: " + (p.get("task") or {}).get("title", "task") + " (Bronze, Silver and Gold questions)", "L": f'Task {pi}: ' + (p.get("task") or {}).get("title", p["title"])})
     out.append({"id": "plenary", "n": "Plenary", "s": "Plenary", "m": T.get("plenary", [4, 5]), "g": "Plenary",
-                "ic": "checkcircle", "d": "Exit questions and goal check"})
+                "ic": "checkcircle", "d": "Exit questions and goal check", "L": "Plenary: Exit ticket"})
     for st in out:
         st["k"] = KIND[re.sub(r"\d+$", "", st["id"])]
     return out
