@@ -1,5 +1,5 @@
 # Sets up @madebyzack.co.uk email on AWS (backend/mail.yaml): mail to any address at the domain is
-# forwarded to the inbox in the MAIL_FORWARD_TO repository variable. Does nothing until that variable is set.
+# forwarded to the inbox in the MAIL_FORWARD_TO repository variable (set 2026-12-12). Does nothing until that variable is set.
 name: Deploy email
 
 on:
