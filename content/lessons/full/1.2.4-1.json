@@ -219,7 +219,56 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "do": "Each number has just one 1 in it. Drag each one onto its place value.",
+      "pairs": [
+       [
+        "00000001",
+        "1"
+       ],
+       [
+        "00000100",
+        "4"
+       ],
+       [
+        "00010000",
+        "16"
+       ],
+       [
+        "10000000",
+        "128"
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Harder numbers. Drag each one onto its partner (or tap one, then the other).",
+      "pairs": [
+       [
+        "01100100",
+        "100"
+       ],
+       [
+        "11110000",
+        "240"
+       ],
+       [
+        "10101010",
+        "170"
+       ],
+       [
+        "01111111",
+        "127"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Without adding up every column, explain a quick way to see that 01111111 is 127.",
+      "answer": "10000000 is 128. 01111111 is the number just before it, so it is 128 - 1 = 127.",
+      "hint": "What is 10000000 worth?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "gaps",
@@ -234,7 +283,21 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "text": "Each binary column is worth [[double]] the column to its right. The left bit is worth [[128]]. The right bit is worth [[1]].",
+      "extra": []
+     },
+     "gold": {
+      "do": "More gaps and more spare words. Drag each word into a gap.",
+      "text": "Each binary column is worth [[double]] the column to its right, because binary is base [[2]]. The left bit is the [[most]] significant bit, worth [[128]]. The right bit is the [[least]] significant bit, worth [[1]].",
+      "extra": [
+       "half",
+       "64",
+       "10",
+       "256"
+      ]
+     }
     }
    ],
    "guide": {
@@ -348,7 +411,14 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "stretch": {
+      "q": "Use the steps to convert 150 to 8-bit binary. Show each subtraction.",
+      "answer": "150 - 128 = 22 (1). 64 does not fit (0). 32 does not fit (0). 22 - 16 = 6 (1). 8 does not fit (0). 6 - 4 = 2 (1). 2 - 2 = 0 (1). 1 does not fit (0). Answer: 10010110.",
+      "hint": "Start with 128: does it fit into 150?",
+      "lines": 3,
+      "on60": true
+     }
     },
     {
      "type": "table",
@@ -388,7 +458,103 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "do": "Use the place value grid. Put a 1 under each value you need and a 0 under the rest.",
+      "head": [
+       "Denary",
+       "16",
+       "8",
+       "4",
+       "2",
+       "1"
+      ],
+      "rows": [
+       [
+        "5",
+        "0",
+        "0",
+        {
+         "a": "1"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "1"
+        }
+       ],
+       [
+        "12",
+        "0",
+        {
+         "a": "1"
+        },
+        {
+         "a": "1"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "0"
+        }
+       ],
+       [
+        "19",
+        {
+         "a": "1"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "1"
+        },
+        {
+         "a": "1"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Harder numbers. Fill in the empty boxes.",
+      "rows": [
+       [
+        "199",
+        {
+         "a": "11000111"
+        }
+       ],
+       [
+        "254",
+        {
+         "a": "11111110"
+        }
+       ],
+       [
+        {
+         "a": "170"
+        },
+        "10101010"
+       ],
+       [
+        {
+         "a": "85"
+        },
+        "01010101"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Look at 170 and 85 in binary. What do you notice about the bits, and about the two numbers?",
+      "answer": "10101010 and 01010101: every bit has moved one place to the right. Moving one place right halves the number, and 170 / 2 = 85.",
+      "hint": "Compare where the 1s are.",
+      "lines": 2
+     }
     }
    ],
    "guide": {
@@ -515,7 +681,45 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "The most significant bit is on the left."
+       },
+       {
+        "t": "The place values double each time from right to left."
+       },
+       {
+        "t": "00001000 is the denary number 4.",
+        "fix": "00001000 is 8."
+       }
+      ]
+     },
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "4 bits can store 16 different values."
+       },
+       {
+        "t": "The largest number 4 bits can store is 16.",
+        "fix": "The largest is 15, because the values start at 0."
+       },
+       {
+        "t": "Adding one more bit doubles the number of values."
+       },
+       {
+        "t": "8 bits can store the number 256.",
+        "fix": "The biggest number 8 bits can store is 255."
+       },
+       {
+        "t": "00010000 is the denary number 8.",
+        "fix": "00010000 is 16."
+       }
+      ]
+     }
     },
     {
      "type": "exam",
@@ -533,7 +737,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "(a) Convert the binary number 10010110 into denary. Write the place values 128 64 32 16 8 4 2 1 above the bits first. (b) Convert the denary number 59 into 8-bit binary. Show your working. Start with: 59 - 32 = 27."
+     },
+     "stretch": {
+      "q": "(c) State the largest denary number that can be stored in 6 bits. [1]",
+      "answer": "63. Six bits give 64 patterns (2 x 2 x 2 x 2 x 2 x 2), and the values start at 0, so they go from 0 to 63.",
+      "hint": "How many patterns can 6 bits make?",
+      "lines": 1,
+      "on60": true
+     }
     }
    ],
    "guide": {

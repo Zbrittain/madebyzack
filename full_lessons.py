@@ -65,6 +65,9 @@ def load(root):
             for a in p.get("activities", []):
                 need(a.get("type") in ACTS, f'part {i}: activity type must be one of {sorted(ACTS)}')
                 need(a.get("title") and a.get("do"), f'part {i}: every activity needs a title and a "do" instruction')
+                for tk in ("bronze", "gold"):   # a different version of this activity for that level (any fields, even the type)
+                    need(tk not in a or dict(a, **a[tk]).get("type") in ACTS, f'part {i}: the {tk} version of "{a.get("title")}" has an unknown type')
+                need("stretch" not in a or (a["stretch"].get("q") and a["stretch"].get("answer")), f'part {i}: the stretch on "{a.get("title")}" needs q and answer')
         for k in L["keywords"]:
             need(not k.get("pic") or os.path.exists(os.path.join(DIAGRAMS, k["pic"] + ".svg")), f'diagram "{k.get("pic")}" not found in assets/diagrams')
         need(chr(0x2192) not in raw, "please don't use the arrow character")
@@ -219,8 +222,25 @@ def build(ctx, lessons):
 <iframe class="ls-frame" data-e="{e(t["embed"])}" src="{src}" title="{e(t.get("label", "Try it"))}" loading="lazy"></iframe>{guide([("Run it", "We do: work it on the board together. Ask a pupil to say what to press or type, then check as a class. Two or three goes is plenty.")])}</section>''')
             for a in p.get("activities", []):
                 an += 1
+                # Levels can change the task itself (Zack 2026-12-12): "bronze" / "gold" on an activity give that level its own
+                # version, shown in the same slide by the Level switch. "stretch" is an Extra challenge under the activity
+                # for Gold (and for everyone in the 60 minute lesson when "on60" is set).
+                base = {k: v for k, v in a.items() if k not in ("bronze", "gold", "stretch")}
+                vs = [(str(n), nm, dict(base, **a[tk])) for n, nm, tk in ((1, "Bronze", "bronze"), (3, "Gold", "gold")) if a.get(tk)]
+                if vs:
+                    mine = " ".join(t for t in "123" if t == "2" or t not in [v[0] for v in vs])
+                    inner = "".join(f'''<div class="fl-act fl-a-{v["type"]} fl-var" data-tv="{tv}">{f'<p class="fl-vtag fl-lv{tv}">{svg("stairs")}{nm} version</p>' if nm else ""}
+<p class="fl-do">{e(v["do"])}</p>{act_html(v, e, svg, f"{L['slug']}-{an}-{tv[0]}")}</div>''' for tv, nm, v in sorted(vs + [(mine, "", base)]))
+                else:
+                    inner = f'''<p class="fl-do">{e(a["do"])}</p>{act_html(a, e, svg, f"{L['slug']}-{an}")}'''
+                x = a.get("stretch")
+                more = f'''<div class="fl-more{" fl-more60" if x.get("on60") else ""}"><p class="fl-moreh">{svg("flame")}Extra challenge</p><ol class="fl-qs"><li class="fl-q"><p>{e(x["q"])}</p><div class="ls-lines" data-n="{int(x.get("lines", 2))}"></div>
+<div class="fl-btns">{f'<button type="button" class="stepbtn fl-bh" aria-pressed="false">{svg("bulb")}<span>Hint</span></button>' if x.get("hint") else ""}<button type="button" class="stepbtn fl-ba" aria-pressed="false">{svg("checkcircle")}<span>Model answer</span></button></div>
+{f'<p class="fl-hint" hidden>{svg("bulb")}{e(x["hint"])}</p>' if x.get("hint") else ""}<p class="fl-ans" hidden>{svg("checkcircle")}{e(x["answer"])}</p></li></ol></div>''' if x else ""
+                lvl = ("Bronze and Gold pupils may see a different version of this activity on their own screens. On the board, the Level switch at the top of the page picks which version shows." if vs else "") + \
+                      (" The Extra challenge box is for Gold pupils" + (" and for everyone in a 60 minute lesson" if x.get("on60") else "") + ": anyone who finishes early can start it." if x else "")
                 S.append(f'''<section class="ls-s fl-act fl-a-{a["type"]}" data-part="Part {pi}: Activity {an}"{st(f"act{an}")}><h2>{badge(ACT_ICON[a["type"]])}Activity {an}: {e(a["title"])}</h2>
-<p class="fl-do">{e(a["do"])}</p>{act_html(a, e, svg, f"{L['slug']}-{an}")}{guide([("Run it", RUN.get(a["type"], "")), ("Tip", e(a.get("teacher", "")))])}</section>''')
+{inner}{more}{guide([("Run it", RUN.get(a["type"], "")), ("Tip", e(a.get("teacher", ""))), ("Levels", lvl.strip())])}</section>''')
             task = p["task"]
             tabs = "".join(f'<button type="button" class="fl-tab fl-lv{i}" aria-pressed="{"true" if i == 1 else "false"}" data-lv="{i}"><b>{n}</b><span>{s}</span></button>' for i, (n, s) in enumerate(LEVELS, 1))
             pans = []
@@ -258,12 +278,13 @@ def build(ctx, lessons):
             links = "".join(f'<a href="{files[k]}" download>{svg(ic)}<span><b>{t}</b><small>{d}</small></span></a>' for k, ic, t, d in items if k in files)
             dl = (f'<details class="fl-dl"><summary class="stepbtn">{svg("folder")}<span>Downloads</span>{svg("chevdown")}</summary>'
                   f'<div class="fl-dlm">{links}<p class="muted small">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the workbook and pick "Make a copy for each student".</p></div></details>')
+        tiered = any(a.get("bronze") or a.get("gold") or a.get("stretch") for p in L["parts"] for a in p.get("activities", []))
         body = f'''<div class="h1i">{badge(L.get("icon", "book"), "lg")}<h1>{e(L["title"])}</h1></div>
 <p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, goals and key words, then explain, try it, activities and a task for each part. Every task has three levels, hints and model answers.</p>
 <div class="fl-tier" role="group" aria-label="Level for this class"><p class="fl-tierh">Level for this class</p>
-<button type="button" class="fl-tier-b fl-lv1" data-tier="1" aria-pressed="false">{svg("stairs")}<b>Bronze</b><span>More help: hints shown, word banks, fewer items</span></button>
+<button type="button" class="fl-tier-b fl-lv1" data-tier="1" aria-pressed="false">{svg("stairs")}<b>Bronze</b><span>{"More help: hints shown and easier versions of some activities" if tiered else "More help: hints shown, word banks, fewer items"}</span></button>
 <button type="button" class="fl-tier-b fl-lv2" data-tier="2" aria-pressed="true">{svg("stairs")}<b>Silver</b><span>The core lesson</span></button>
-<button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>Hardest task level, no hints shown</span></button></div>
+<button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>{"Harder versions, extra challenges, no hints shown" if tiered else "Hardest task level, no hints shown"}</span></button></div>
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
 <div class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}<button type="button" class="stepbtn fl-coverb" aria-pressed="false" title="Show a fuller teacher guide on every slide: what to say, the subject explained, common mistakes">{svg("idcard")}<span>Cover mode</span></button></div>
 <div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps([dict(x, ic=svg(x.get("ic", "pen"))) for x in ST] if timed else []))}" data-nopptx>
