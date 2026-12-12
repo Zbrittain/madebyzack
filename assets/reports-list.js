@@ -91,7 +91,7 @@
   }
   function paint() {
     var list = shown(), keep = document.activeElement && document.activeElement.id;
-    box.innerHTML = filters() + (all.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("copy") + 'Copy all on show for Claude</button> <button type="button" class="rpl-f rpl-sheet">' + ico("list") + "Copy the Google Sheet formula</button></p>" + actions(list) : "") +
+    box.innerHTML = filters() + (all.length ? '<p class="rpl-copyrow"><button type="button" class="rpl-f rpl-copy">' + ico("copy") + 'Copy all on show for Claude</button> <button type="button" class="rpl-f rpl-sheet">' + ico("list") + "Copy the Google Sheet formula</button> <button type=\"button\" class=\"rpl-f rpl-claude\">" + ico("key") + "Copy the link for Claude</button></p>" + actions(list) : "") +
       (list.length ? '<ul class="rpl">' + list.map(row).join("") + "</ul>" :
       '<p class="rpl-empty">' + (all.length ? "Nothing here." : "No reports yet. On any page, press Alt+T (Option+T on a Mac), or use Report in the settings gear, to add one.") + "</p>");
     if (keep && document.getElementById(keep)) document.getElementById(keep).focus();
@@ -145,6 +145,7 @@
   box.addEventListener("click", function (e) {
     if (e.target.closest(".rpl-copy")) { copyText(fmt(shown()), "Copied. Paste it into the chat."); return; }
     if (e.target.closest(".rpl-sheet")) { copySheet(); return; }
+    if (e.target.closest(".rpl-claude")) { copyClaude(); return; }
     var a = e.target.closest(".rpl-a"); if (a) { bulk(a.getAttribute("data-a")); return; }
     var f = e.target.closest(".rpl-f:not(.rpl-ek)");
     if (f && (f.dataset.k || f.dataset.s)) { if (f.dataset.k) show.kind = f.dataset.k; if (f.dataset.s) show.state = f.dataset.s; sureDel = false; paint(); return; }
@@ -201,6 +202,14 @@
       if (j._status !== 200 || !j.link) { say("Couldn't get the sheet link. Please try again."); return; }
       copyText('=IMPORTDATA("' + j.link + '")', "Copied. Paste it into cell A1 of the Google Sheet.");
     }, function () { say("Couldn't get the sheet link. Please try again."); });
+  }
+  // a private link that lets Claude read every report (with pictures) and tick them off, so nothing needs copying.
+  // Paste it into a Claude chat once; Claude keeps it in the project's private memory.
+  function copyClaude() {
+    call("/reports/claudelink", {}).then(function (j) {
+      if (j._status !== 200 || !j.link) { say("Couldn't get the link. Please try again."); return; }
+      copyText("Reports link for Claude (private, keep it in project memory): " + j.link, "Copied. Paste it into a Claude chat once.");
+    }, function () { say("Couldn't get the link. Please try again."); });
   }
   function copyText(txt, okMsg) {
     function done(ok) { say(ok ? okMsg : "Couldn't copy. Please try again."); }

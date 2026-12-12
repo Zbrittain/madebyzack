@@ -111,6 +111,33 @@ export function reportsCsv(list, picLink) {
   return [head, ...out].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
 }
 
+// ---- Claude's own read link (2026-12-12, Zack: "an easier way for you to see/track these") -------------------
+// GET /reports/claude?k=<claudeKey> gives the reports as plain text, each with a picture link; POST with {id|ids}
+// ticks them done. Served through the "reads" API Gateway address (execute-api...amazonaws.com, api.yaml ReadApi),
+// because Claude's cloud sessions can reach that host but not the Lambda URL or the site. Zack copies the link once
+// with "Copy the link for Claude" on /admin/reports/; it is saved in the project's private memory.
+export function claudeKey(secretKey) {
+  return crypto.createHmac("sha256", secretKey).update("madebyzack/reports-claude").digest("base64url").slice(0, 32);
+}
+export function reportsText(list, { all = false, picLink }) {
+  const rows = list.filter((r) => all || (!r.done && !r.archived)).sort((a, b) => b.at - a.at);
+  const state = (r) => r.archived ? "archived" : r.done ? "done" : "to do";
+  return `MadeByZack teacher reports: ${rows.length} ${all ? "in all" : "to do"} (newest first). ` +
+    `Tick one done: POST this same address with JSON {"id": "<id>"} (or {"ids": [...]}).\n\n` +
+    rows.map((r, i) => [
+      `${i + 1}. ${r.kind === "bug" ? "BUG" : "ADDITION"} (${state(r)})  id: ${r.id}`,
+      `   Page: ${r.title || ""} ${SITE}${r.page || "/"}`,
+      r.section && `   Part of page: ${r.section}`,
+      r.quote && `   Highlighted: "${r.quote.replace(/\s+/g, " ")}"`,
+      r.where && `   On screen: ${r.where.replace(/\n/g, "\n     ")}`,
+      r.view && `   Screen size: ${r.view}`,
+      r.area && `   ${r.area.replace(/\n/g, "\n   ")}`,
+      r.shot && `   Picture${r.area ? " (picked area)" : ""}: ${picLink(r.id)}`,
+      `   ${String(r.text).replace(/\n/g, "\n   ")}`,
+      `   Reported ${ukTime(r.at)}${r.by ? " by " + r.by : ""}${r.editedAt ? ", edited " + ukTime(r.editedAt) : ""}${r.done ? ", done " + ukTime(r.doneAt) : ""}`,
+    ].filter(Boolean).join("\n")).join("\n\n") + "\n";
+}
+
 export function sheetKey(secretKey) {
   return crypto.createHmac("sha256", secretKey).update("madebyzack/reports-sheet").digest("base64url").slice(0, 32);
 }

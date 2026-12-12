@@ -1,4 +1,4 @@
-/* Sign-up (/join/), classes (/classes/) and teacher sign-up checks (/settings/). Zack, 2026-12-11.
+/* Sign-up (/join/), classes (/classes/) and teacher sign-up checks (/admin/). Zack, 2026-12-11.
    Tiles look like the host game picker: tinted picture panel, coloured label, title, chips; they lift on hover
    and the picture moves a little. API: backend/api/classes.mjs + /teacher/details + /admin/signups. */
 (function () {
@@ -289,7 +289,7 @@
     if (signed() && user() && user().role !== "teacher") loadH();
   }
 
-  // ---------------------------------------------------------------- /settings/ teacher sign-ups
+  // ---------------------------------------------------------------- /admin/ teacher sign-ups
   var G = document.getElementById("signups");
   if (G) {
     var drawG = function (list) {

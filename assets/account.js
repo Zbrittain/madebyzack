@@ -58,7 +58,7 @@
     set(localStorage, KEY_USER, user);
     paintToolbar();
     show("in", { "acc-nick": user.nick, "acc-role": user.admin ? "Admin" : user.role === "teacher" ? "Teacher" : user.role === "pending" ? "Teacher (waiting for a check)" : user.role === "parent" ? "Parent" : "Student" });
-    root.classList.add("wide");   // signed in: card and "What we keep" side by side (admin tools are on /settings/)
+    root.classList.add("wide");   // signed in: card and "What we keep" side by side (admin tools are on /admin/)
     nickConfirm(false);
     var tn = document.getElementById("acc-tname");   // teachers type their own name for games
     if (tn) { tn.hidden = user.role !== "teacher"; var ti = document.getElementById("acc-tname-in"); if (ti && !ti.value) ti.value = user.nick; }

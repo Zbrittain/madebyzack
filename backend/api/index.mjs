@@ -35,7 +35,7 @@ import { classRoute, ClassProblem, forgetUser } from "./classes.mjs";
 import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
 import { isLive, liveRoute } from "./live.mjs";
 import * as R from "./rewards.mjs";
-import { reportRoute, ReportProblem, reportsCsv, sheetKey, keyOk, shotBytes } from "./reports.mjs";
+import { reportRoute, ReportProblem, reportsCsv, sheetKey, claudeKey, reportsText, keyOk, shotBytes } from "./reports.mjs";
 
 const DAY = 86400;
 export const KEEP_DAYS = 365;          // a record unused for a year deletes itself
@@ -487,7 +487,7 @@ export function makeHandler(deps) {
       }
       if ((path === "/reports/sheet" || path === "/reports/pic") && method === "GET" && deps.reports) {   // Zack's Google Sheet (IMPORTDATA), see reports.mjs
         const q = event.queryStringParameters || {};
-        if (!keyOk(sheetKey(keys.session), q.k)) throw new Problem(403, "bad_key");
+        if (!keyOk(sheetKey(keys.session), q.k) && !(path === "/reports/pic" && keyOk(claudeKey(keys.session), q.k))) throw new Problem(403, "bad_key");
         const base = "https://" + (event.requestContext?.domainName || event.headers?.host || "");
         if (path === "/reports/sheet") {
           const csv = reportsCsv(await deps.reports.list(), (id) => base + "/reports/pic?k=" + encodeURIComponent(q.k) + "&id=" + encodeURIComponent(id));
@@ -497,6 +497,25 @@ export function makeHandler(deps) {
         const pic = shotBytes(await deps.reports.getShot(q.id));
         if (!pic) throw new Problem(404, "not_found");
         return { statusCode: 200, headers: { "content-type": pic.type, "cache-control": "private, max-age=86400" }, body: pic.b64, isBase64Encoded: true };
+      }
+      if (path === "/reports/claude" && deps.reports) {   // Claude's read link, see claudeKey in reports.mjs
+        const q = event.queryStringParameters || {};
+        if (!keyOk(claudeKey(keys.session), q.k)) throw new Problem(403, "bad_key");
+        const base = "https://" + (event.requestContext?.domainName || event.headers?.host || "");
+        if (method === "GET") {
+          const text = reportsText(await deps.reports.list(), { all: q.all === "1",
+            picLink: (id) => base + "/reports/pic?k=" + encodeURIComponent(q.k) + "&id=" + encodeURIComponent(id) });
+          return { statusCode: 200, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }, body: text };
+        }
+        if (method === "POST") return reply(200, await reportRoute({ path: "/reports/done", body: { ...body, done: body.done !== false },
+          user: { role: "teacher", admin: true, nick: "Claude" }, store: deps.reports }));
+      }
+      if (path === "/reports/claudelink" && method === "POST" && deps.reports) {   // Claude's read link, for the admin only
+        const user = await deps.db.get(readSession(keys, auth));
+        if (!user) throw new Problem(401, "signed_out");
+        if (!isAdmin(user)) throw new Problem(403, "not_admin");
+        const base = process.env.READ_URL || ("https://" + (event.requestContext?.domainName || ""));
+        return reply(200, { link: base.replace(/\/+$/, "") + "/reports/claude?k=" + claudeKey(keys.session) });
       }
       if (path === "/reports/sheetlink" && method === "POST" && deps.reports) {   // the feed link, for a signed-in teacher only
         const user = await deps.db.get(readSession(keys, auth));

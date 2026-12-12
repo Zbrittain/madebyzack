@@ -773,7 +773,7 @@ SITE = "https://madebyzack.co.uk"
 DEFAULT_DESC = "Free KS4 GCSE Computer Science (J277) revision: visual notes, interactives, exam questions with mark schemes, and live quiz games for the classroom."
 SITEMAP = []   # pages Google should find, filled in by write()
 # Teacher, admin and personal pages: always kept out of Google (SEO thread, 2026-12-11)
-PRIVATE_AREAS = ("teach/", "settings/", "reports/", "my-day/", "account/", "coins/", "character/")
+PRIVATE_AREAS = ("teach/", "admin/", "settings/", "reports/", "my-day/", "account/", "coins/", "character/")
 # Google Search Console: paste the code from its "HTML tag" option here (only the content="..." part)
 GOOGLE_VERIFY = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
 
@@ -858,11 +858,12 @@ def build_search():
     write("/search/", page("Search", body, [("Home", "/"), ("Search", None)], nav="search", index=False, desc="Search MadeByZack."))
 
 def build_settings():
-    """/settings/: the admin page (Zack, 2026-12-11). Every admin-only tool is gathered here and nowhere else:
+    """/admin/: the admin page (Zack, 2026-12-11; was /settings/ until 2026-12-12, renamed so it isn't mixed up with
+    the settings gear; /settings/ and /reports/ redirect). Every admin-only tool is gathered here and nowhere else:
     Reports, Fast Four, Brittcoins, sign-ups (timetable card removed 2026-12-12, Zack: Admin is for global changes
     to games, the site and users; the timetable stays at /my-day/). Only admins (html.is-owner, site.js) see it; everyone else
     gets a polite "not available". The APIs still check admin on the server. Not the settings gear (text size etc.)."""
-    tiles = [("/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
+    tiles = [("/admin/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
              ("/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms"),
              ("/coins/", "coin", "Brittcoins", "Where pupils' coins come from")]
     tl = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in tiles)
@@ -874,19 +875,21 @@ def build_settings():
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
 <section id="signups" class="su-box"></section>
 </div><script src="/assets/classes.js?v={BUILD}" defer></script>'''
-    write("/settings/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
+    write("/admin/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
                              desc="Admin tools."))
+    redirect("/settings/", "/admin/", "Admin")
 
 
 def build_reports():
-    """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
+    """/admin/reports/: admin only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
     body = f'''<h1>Reports {TONLY}</h1>
 <p class="lede">Bugs and additions you report from any page: press <b>Alt+T</b> (<b>Option+T</b> on a Mac), or use <b>Report a bug or idea</b> in the settings gear. Each one keeps a picture (press <b>Pick an area</b> to drag a box round just the bit you mean) and exactly what was on screen. Tick the boxes to copy, mark complete, archive or delete several at once, or press <b>Edit</b> to change one. See also the <a href="/coins/">Brittcoin log</a>.</p>
 <p class="rpl-empty" id="rpl-msg" role="status" hidden></p>
 <div id="rpl"></div>
 <script src="/assets/reports-list.js?v={BUILD}" defer></script>'''
-    write("/reports/", page("Reports", body, [("Home", "/"), ("Admin", "/settings/"), ("Reports", None)], nav="account",
+    write("/admin/reports/", page("Reports", body, [("Home", "/"), ("Admin", "/admin/"), ("Reports", None)], nav="account",
                             index=False, desc="Teacher only list of bug and idea reports."))
+    redirect("/reports/", "/admin/reports/", "Reports")
 
 
 def build_coins():
@@ -895,7 +898,7 @@ def build_coins():
 <p class="lede">Where students' Brittcoins come from and what they spend them on, added up over every account. Use it to keep prices and rewards balanced.</p>
 <div id="coins"></div>
 <script src="/assets/coins.js?v={BUILD}" defer></script>'''
-    write("/coins/", page("Brittcoin log", body, [("Home", "/"), ("Admin", "/settings/"), ("Brittcoin log", None)], nav="account",
+    write("/coins/", page("Brittcoin log", body, [("Home", "/"), ("Admin", "/admin/"), ("Brittcoin log", None)], nav="account",
                             index=False, desc="Teacher only log of Brittcoin rewards and spending."))
 
 def rich(h):
@@ -1012,7 +1015,7 @@ def md_cfg():
 
 
 def my_day_js():
-    """The scripts for the timetable (full page /my-day/, and the small card on the admin page /settings/)."""
+    """The scripts for the timetable (full page /my-day/, and the small card that used to be on the admin page)."""
     return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
 
@@ -1614,7 +1617,7 @@ def build_fast_four():
 <div class="tc-hero"><span class="tc-big">{svg("zap")}</span><div><h1>Fast Four</h1><p>A 4 question starter on last lesson, as a self-marking Google Forms quiz.</p></div></div>
 <div id="ff"></div>
 </div><script>window.MBZ_FF={cfg}</script><script src="/assets/fastfour.js?v={BUILD}" defer></script>'''
-    write("/teach/fast-four/", page("Fast Four", body, [("Home", "/"), ("Admin", "/settings/"), ("Fast Four", None)], nav="teach", index=False, main_cls="tcwide",
+    write("/teach/fast-four/", page("Fast Four", body, [("Home", "/"), ("Admin", "/admin/"), ("Fast Four", None)], nav="teach", index=False, main_cls="tcwide",
                                     desc="Teachers: make a 4 question Google Forms starter quiz on last lesson's topic."))
 
 

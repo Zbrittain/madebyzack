@@ -3276,7 +3276,7 @@ function mbzStepWire(box, draw) {
     window.mbzPreview = true;
     document.documentElement.classList.add("is-teacher", "is-owner", "is-preview");
     var note = function () {
-      if (!/^\/(teach|reports|coins|my-day)\//.test(location.pathname)) return;
+      if (!/^\/(teach|admin|reports|coins|my-day)\//.test(location.pathname)) return;
       var m = document.getElementById("main"); if (!m || document.querySelector(".pv-note")) return;
       var p = document.createElement("p"); p.className = "pv-note"; p.setAttribute("role", "note");
       p.innerHTML = "<b>Preview.</b> Teacher pages are open to everyone for testing. You see sample data, and nothing you change here is saved.";

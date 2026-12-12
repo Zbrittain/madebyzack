@@ -35,7 +35,7 @@ Sign-in is never needed just to read, revise or play. Everyone without an accoun
 | Guest | Nothing to do | All study pages, exam papers, code lessons and editor, solo games. Can join a live game with a code (random or chosen name, guest avatar). Nothing saved to an account. |
 | Student | Google sign-in at /account/ (anonymous: only a hidden ID is kept, no name or email). 13+ only. | Everything a guest has, plus XP, badges, Brittcoins from games, join a class with a code, see and tick homework. Nickname and character changes are switched off for now. |
 | Teacher | Google sign-in at /account/?teacher. Email must be on the approved teacher list. New teachers sign up at /join/ and wait as "pending" until approved. | Teacher menu, lessons, hosting games and live lessons, classes, homework, own timetable and scheme of work, Present mode, PowerPoints, Report button. |
-| Admin | A teacher whose email is on the admin list (Zack only). | Everything a teacher has, plus the Admin page /settings/: approve teacher sign-ups, Reports list, Brittcoin log, Fast Four. Also "My day" in the menu. |
+| Admin | A teacher whose email is on the admin list (Zack only). | Everything a teacher has, plus the Admin page /admin/: approve teacher sign-ups, Reports list, Brittcoin log, Fast Four. Also "My day" in the menu. |
 | Parent | Exists in the API only. | No pages or features yet. |
 
 How the role is used:
@@ -119,8 +119,8 @@ Footer: Home, Learn, Practise, Play, Code, Privacy.
 
 | URL | What it is |
 |---|---|
-| `/settings/` | Admin page: teacher sign-ups to approve, links below |
-| `/reports/` | All Report-button reports with done ticks |
+| `/admin/` | Admin page: teacher sign-ups to approve, links below (old /settings/ redirects here) |
+| `/admin/reports/` | All Report-button reports: tick boxes, bulk copy/complete/archive/delete, edit (old /reports/ redirects here) |
 | `/coins/` | Brittcoin log: totals earned and spent |
 | `/teach/fast-four/` | Fast Four: 4-question starter copied into a Google Sheet that makes Google Forms quizzes |
 
@@ -202,7 +202,7 @@ flowchart LR
 
 ## 8. Reports and notes
 
-- Teachers see a **Report** button on every page (bug or idea, optional screenshot). Reports are saved in the shared table. Only the admin sees the list at `/reports/` and ticks them done.
+- Teachers see a **Report** button on every page (bug or idea, optional screenshot). Reports are saved in the shared table. Only the admin sees the list at `/admin/reports/` and ticks them done. Claude reads them through its own private link (GET /reports/claude on the reads API).
 - Teacher page notes (highlights) are saved to a separate private notes repo.
 
 ---
@@ -219,7 +219,7 @@ Everything goes through one API. Every saving request needs a sign-in token; the
 | Saved built lessons | /lessons | Teacher's user record (also kept in the browser) |
 | Classes and homework | /classes, /classes/new, join, leave, rename, delete, remove, invite, cojoin, unshare, live, hw/add, hw/del, hw/done | Games table, one item per class |
 | Live games and lessons | /game/create, join, state, answer, next, names, pick, leave, lesson/*, /game/guest | Games table, deleted after 12 hours |
-| Reports | /reports/..., /reports/pic, /reports/sheet, /reports/sheetlink | Games table |
+| Reports | /reports/..., /reports/pic, /reports/sheet, /reports/sheetlink, /reports/claude, /reports/claudelink | Games table |
 | Brittcoin totals | /coins/summary | read from Users table |
 
 Browser-only data: settings gear choices, guest name, draft lessons, Fast Four "already used" list, pupil timetable link before saving.
@@ -236,7 +236,7 @@ Things found while reading the code. Not fixed here.
 1. **My day menu button shows only for the admin**, but the page works for every teacher. Other teachers can only reach it through /classes/ or a link.
 2. **/homework/ is not in the pupil menu.** Pupils reach it only from /join/ "Your classes".
 3. **Names do not match across the site**: the menu says Learn / Practise but URLs are /study/ and /revise/; teacher menu says "Lessons" (/teach/) and "Games" (/play/host/), but the Host page breadcrumb says "Teach"; teacher menu "Library" is the same page as pupil "Learn".
-4. **Two things called settings**: the gear (text size, colours) and /settings/ (the Admin page).
+4. **Two things called settings**: the gear (text size, colours) and /admin/ (the Admin page; it was /settings/ until 2026-12-12).
 5. **Breadcrumbs**: /my-day/ and /classes/ have none; Fast Four's breadcrumb says Admin but it is also offered to every teacher as a timetable Activity.
 
 **Lessons**
