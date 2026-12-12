@@ -1960,3 +1960,12 @@ html[data-motion="reduce"] .game .fx-spent{animation:none}
 .game .g-intro.g-icount .g-ibox>:not(.g-ibar),.game .g-intro.g-icount .g-idots{opacity:.18;transition:opacity .3s}
 .game .g-intro.g-icount .g-iwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:min(42vh,260px);aspect-ratio:1;border-radius:36px;
   background:var(--g-hi);color:var(--g-hi-ink);font-size:min(28vh,170px);font-weight:800;line-height:1;border:6px solid #fff;box-shadow:0 14px 0 rgba(0,0,0,.25);z-index:2}
+/* Round 4 (Zack 2026-12-12): a row of choice buttons on the setup screen never splits onto two lines */
+.game .setup .g-seg{flex-wrap:nowrap;gap:5px;container-type:inline-size}
+.game .setup .g-seg>.g-chip{flex:0 1 auto;white-space:nowrap;min-width:0;padding:4px clamp(6px,2.6cqw,12px);font-size:clamp(.72rem,3.4cqw,.9rem)}
+.game .setup .g-seg.pr-pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex-wrap:nowrap}
+.game .setup .g-seg.pr-pairs>.g-chip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 3px;padding:8px 4px;border-radius:14px;font-size:clamp(.68rem,3cqw,.82rem);white-space:nowrap}
+.game .setup .g-seg.pr-pairs>.g-chip i{margin:0}
+.game .setup .g-seg.pr-pairs>.g-chip::after{content:"";flex-basis:100%;order:1;height:0}
+.game.g-ctrltight>.g-ctrl .g-cbtn>span{display:none}
+.game.g-ctrltight>.g-ctrl .g-cbtn{padding:8px 11px}
