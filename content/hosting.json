@@ -1,0 +1,4 @@
+{
+  "_note": "Where madebyzack.co.uk is served from. dns_on_aws false = GitHub Pages answers (AWS copy is built and kept up to date for testing). true = the domain points at AWS CloudFront (switched by the Deploy site workflow, no downtime).",
+  "dns_on_aws": false
+}
