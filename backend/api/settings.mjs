@@ -27,7 +27,9 @@ export const DEFAULTS = Object.freeze({
   premium_games: ["bumper"],
   sign_in: { students: true, nicknames: false },
   codes: [],
+  avatar_style: "A",   // characters: "A" soft round, "B" geometric, "pixel" the old pixel ones (Zack, 2026-12-12)
 });
+export const AVATAR_STYLES = ["A", "B", "pixel"];
 
 export class SettingsProblem extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 const bad = () => { throw new SettingsProblem(400, "bad_request"); };
@@ -73,13 +75,14 @@ export function cleanSettings(s) {
     premium_games: list(s.premium_games, GAMES),
     sign_in: { students: si.students !== false, nicknames: !!si.nicknames },
     codes,
+    avatar_style: AVATAR_STYLES.includes(s.avatar_style) ? s.avatar_style : "A",
   };
 }
 
 // What every visitor may see. Discount codes stay private (checked on the server at checkout, later).
 export const publicSettings = (s) => ({ prices: s.prices, limits: s.limits, trial_days: s.trial_days, school_offer: s.school_offer,
   banner: s.banner.on && s.banner.text ? s.banner : { on: false, text: "", link: "" },
-  games_off: s.games_off, premium_games: s.premium_games, sign_in: s.sign_in });
+  games_off: s.games_off, premium_games: s.premium_games, sign_in: s.sign_in, avatar_style: s.avatar_style || "A" });
 
 // The current settings, or DEFAULTS if they were never saved or the store can't be reached.
 export async function loadSettings(store) {

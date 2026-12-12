@@ -369,7 +369,7 @@
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(p[0] + ca * rw * 0.8, p[1] - rh * 0.12 + sa * rh * 0.8, rw * 0.16, rh * 0.16, 0, 0, 7); ctx.fill();
       ctx.fillStyle = "#1a1e3d"; ctx.beginPath(); ctx.ellipse(p[0], p[1] - rh * 0.12, rw * 0.58, rh * 0.58, 0, 0, 7); ctx.fill();
       var hs = rw * 1.25, top = p[1] - rh * 0.1 - hs * 0.98;
-      if (k.img && k.img.complete && k.img.naturalWidth) { ctx.imageSmoothingEnabled = false; ctx.drawImage(k.img, p[0] - hs / 2, top, hs, hs * 92 / 96); }
+      if (k.img && k.img.complete && k.img.naturalWidth) { ctx.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); ctx.drawImage(k.img, p[0] - hs / 2, top, hs, hs * 92 / 96); }
       else { ctx.fillStyle = "#f2c49b"; ctx.beginPath(); ctx.arc(p[0], top + hs * 0.5, hs * 0.4, 0, 7); ctx.fill(); }
       var px = o.follow ? 12 : clamp(Math.round(S * 0.9), 9, 13);
       label(p[0], top - 4, mine ? "You" : k.name, mine ? "#ffd166" : "rgba(14,18,40,.85)", mine ? "#231a00" : "#fff", px);

@@ -36,6 +36,12 @@ const s1 = { ...r.settings, banner: { on: true, text: "Exams start Monday", link
 r = await call("T", "/admin/settings", { settings: s1, what: "Banner" });
 assert.equal(r.status, 200); assert.deepEqual(r.settings.games_off, ["paint"]); assert.equal(r.saved.what, "Banner");
 r = await call(null, "/settings", null, "GET"); assert.equal(r.settings.banner.text, "Exams start Monday");
+// Character style: public, checked (2026-12-12)
+assert.equal(r.settings.avatar_style, "A");
+r = await call("T", "/admin/settings", { settings: { ...s1, avatar_style: "B" }, what: "Character style" }); assert.equal(r.settings.avatar_style, "B");
+r = await call(null, "/settings", null, "GET"); assert.equal(r.settings.avatar_style, "B");
+r = await call("T", "/admin/settings", { settings: { ...s1, avatar_style: "<b>" }, what: "Character style" }); assert.equal(r.settings.avatar_style, "A");
+await call("T", "/admin/settings/undo"); r = await call("T", "/admin/settings/undo"); assert.equal(r.settings.avatar_style, "A"); assert.equal(r.saved.what, "Banner");
 // A switched-off game can't start
 r = await call("T", "/game/create", { mode: "paint" }); assert.equal(r.status, 403); assert.equal(r.error, "game_off");
 // Bad values are refused

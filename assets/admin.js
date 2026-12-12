@@ -94,10 +94,13 @@
   function got(r, msg) {
     if (!r || !r.settings) { if (msg) msg.textContent = r && r.error === "bad_request" ? "Check the values: one isn't allowed." : r && r.error === "same_code" ? "Two codes have the same name." : "Couldn't save. Try again."; return; }
     var keep = S; view = r; B = r.settings; S = clone(B);
+    document.dispatchEvent(new CustomEvent("mbz:adminview", { detail: r }));   // the Character style cards (avatar.js) follow Undo and Reset
     Object.keys(DIRTY).forEach(function (c) { KEYS[c].forEach(function (k) { S[k] = keep[k]; }); });
     draw();
     Object.keys(DIRTY).forEach(function (c) { var f = APP.querySelector('[data-card="' + c + '"]'); if (f) { f.querySelector("[type=submit]").disabled = false; f.querySelector(".ad-msg").textContent = "Not saved yet"; } });
   }
+  // The Character style cards (avatar.js) save on their own: take the new copy so saving a card here can't undo them
+  document.addEventListener("mbz:adminsettings", function (e) { if (B) got(e.detail); });
   function load() {
     A.call("GET", "/admin/settings").then(function (r) { if (r.settings) got(r); else APP.innerHTML = '<p class="muted">Can\'t load the settings right now. The site is using the normal values.</p>'; })
       .catch(function () { APP.innerHTML = '<p class="muted">Can\'t load the settings right now. The site is using the normal values.</p>'; });

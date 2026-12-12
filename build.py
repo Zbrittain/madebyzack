@@ -879,6 +879,8 @@ def build_settings():
 <p class="muted">Only you see this page.</p>
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
 <section id="ad-over" class="ad-sec" aria-labelledby="ad-over-h"><h2 id="ad-over-h">{svg("users")}<span>Users</span></h2><div class="ad-nums" id="ad-nums"><p class="muted">Loading...</p></div></section>
+<section id="avstyle" class="ad-sec" aria-labelledby="avs-h"><h2 id="avs-h">{svg("user")}<span>Character style</span></h2>
+<p class="muted">How characters look on every page and in every game. Everyone sees a change within a few minutes. Undo is in Site settings below.</p><div id="avs-app"></div></section>
 <section id="signups" class="su-box"></section>
 <section id="ad-set" class="ad-sec" aria-labelledby="ad-set-h"><h2 id="ad-set-h">{svg("cog")}<span>Site settings</span></h2>
 <p class="muted">Change these any time, no code push needed. Undo goes back one change at a time. If the server can't be reached, the site uses the normal values.</p>
