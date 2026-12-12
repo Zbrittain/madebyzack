@@ -297,6 +297,10 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-09: Punching (PvP), teacher setting "Punching (PvP)" off by default (settings.pvp). F/E or Punch button hits the nearest other-team player right next to you: knockback + 0.5 s dizzy. Costs 15 in-game energy (PUNCH_COST, not Brittcoins), 0.7 s between punches, target safe 3 s (shown faded). Server /game/punch keeps meta "pu#pid" and "hit#pid"; punch energy is counted apart from movement (used <= base - punchCost).
 - 2026-12-09: punch animation in game (arm + fist + POW star for puncher, target and teacher board; others' counts pn/hn in /game/state) and the game-select card now ends with a punch (gc-punch/gc-pow/gc-foe in game.css).
 
+## Bumper Ball (/play/bumper-ball/)
+- 2026-12-12 (Zack): original kart football game (NOT Rocket League: own name, bumper karts with the shared character heads, no rocket cars or boost floor pads). Tilted 3/4 view chosen. No goalkeepers, walled arena. Stage 1 LIVE = solo practice v computer karts, all in the browser: assets/bumper.js + bumper.css, build_bumper() in build.py, SOLO_GAMES tile "bumper". Right answer = +34 boost +5 gems; own goal scored = +10 gems. Space boost, B buys at glowing pit stops (Engine, Bumper, Boost, Grip, Magnet, 3 levels, price base x level). Gold ring arrow round your kart points at the nearest ball; edge pointers to goals and pit stops. Arena Small/Medium/Big (2v2/3v3/5v5, Big has 2 balls), computer karts Easy/Normal/Hard, 3/5/8 min. Test hook window.MBZ_BB_TEST.
+- NEXT: stage 2 = live class matches. Needs a faster live link than polling (WebSockets on AWS, new piece). Stage 3 = big classes, more balls, upgrades live, teacher tiles. Ideas logged, not built: water gun, silly balls (giant, beach, split, banana), ice/beach/space arenas.
+
 ## Pin Point
 
 - 2026-12-06: Zack's own GeoGuessr-style game (own name and look, no quiz questions). Server backend/api/geo.mjs (tests test-geo.mjs), client assets/pinpoint.js, CSS pp-* at the end of game.css, theme "geo". Kind "party" in the host picker.

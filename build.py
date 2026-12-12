@@ -608,6 +608,7 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 # Add a new one (e.g. the typing game) as one more entry: [link, icon, name, one line].
 # [link, icon, name, short line, scene id in assets/gamecards.js, label]. No link = a "Coming soon" tile.
 SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer. 200 levels.", "codebot", "Logic puzzle"],
+              ["/play/bumper-ball/", svg("car"), "Bumper Ball", "Kart football. Answer for boost.", "bumper", "Kart football"],
               ["/type/", svg("keyboard"), "Type Trek", "Learn the keys, then race.", "typing", "Typing"]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 # Teachers get their own top menu instead of the pupil one (Zack picked "menus named after jobs", 2026-12-11; mockups in
@@ -1549,6 +1550,22 @@ def build_fast_four():
                                     desc="Teachers: make a 4 question Google Forms starter quiz on last lesson's topic."))
 
 
+def build_bumper():
+    """Bumper Ball (Zack, 2026-12-12): /play/bumper-ball/. Stage 1 = solo practice against computer karts, all in the
+    browser (assets/bumper.js + bumper.css). Uses the game question banks (bank.json from build_games) and the
+    same topic list. Stage 2 (live class matches) needs a faster live link than polling: not built yet."""
+    bank = json.load(open(os.path.join(OUT, "assets", "games", "bank.json"), encoding="utf-8"))
+    topics = [{"code": t["code"], "name": t["name"], "subs": [st["code"] for st in t["subtopics"] if st["code"] in bank]} for t in DATA["topics"]]
+    for t in json.load(open(os.path.join(ROOT, "content", "games", "bank-ks3.json"), encoding="utf-8")).get("_topics", []):
+        topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in bank]})
+    cfg = json.dumps({"bank": f"/assets/games/bank.json?v={BUILD}", "topics": topics}, ensure_ascii=False).replace("</", "<\\/")
+    head = f'\n<link rel="stylesheet" href="/assets/bumper.css?v={BUILD}">'
+    body = f"""<div id="bb" class="bb"><p>Loading Bumper Ball...</p><noscript>Bumper Ball needs JavaScript switched on.</noscript></div>
+<script>window.MBZ_BUMPER={cfg}</script><script src="/assets/bumper.js?v={BUILD}" defer></script>"""
+    write("/play/bumper-ball/", page("Bumper Ball", body, [("Home", "/"), ("Play", "/play/"), ("Bumper Ball", None)], nav="play", head=head, main_cls="playwide",
+                                     desc="Bumper Ball: kart football. Answer computer science questions for boost and gems, then drive into the big ball and score."))
+
+
 def build_codebot():
     """Dotpath (was Code Bot, renamed 2026-12-09): /play/dotpath/; /play/code-bot/ redirects there. Rebuilt 2026-12-08. The pupil is the computer: read the Python, press the arrow keys.
     Levels: content/games/codebot-levels.json (code + seq of dot colours). Engine assets/codebot-engine.js,
@@ -2453,6 +2470,7 @@ def main():
     build_games()
     build_fast_four()   # after build_games: uses its bank.json
     build_codebot()
+    build_bumper()
     build_typing()
     build_code()
     build_learn()

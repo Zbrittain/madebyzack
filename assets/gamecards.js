@@ -211,6 +211,24 @@
         '<circle cx="-3.5" cy="-1.5" r="2" fill="' + INK + '"/><circle cx="3.5" cy="-1.5" r="2" fill="' + INK + '"/></g></g>',
         "");
     },
+    // Bumper Ball (/play/bumper-ball/, a "Play on your own" tile): kart drives into the big ball, it rolls into the goal
+    bumper: function () {
+      var kart = function (x, y, c, d) {
+        return '<ellipse cx="' + x + '" cy="' + (y + 6) + '" rx="22" ry="12" fill="' + d + '"/><ellipse cx="' + x + '" cy="' + y + '" rx="22" ry="12" fill="' + c + '" stroke="#fff" stroke-width="2"/>' +
+          '<circle cx="' + x + '" cy="' + (y - 10) + '" r="10" fill="#f2c49b"/><path d="M' + (x - 10) + ' ' + (y - 11) + 'a10 10 0 0 1 20 0z" fill="' + INK + '"/>' +
+          '<circle cx="' + (x - 3.5) + '" cy="' + (y - 9) + '" r="1.3" fill="' + INK + '"/><circle cx="' + (x + 3.5) + '" cy="' + (y - 9) + '" r="1.3" fill="' + INK + '"/>'; };
+      return svg("bumper",
+        '<rect width="240" height="140" fill="#3f8f63"/><rect width="240" height="22" fill="#4a54a0"/>' +
+        '<rect x="0" y="22" width="40" height="118" fill="#3f7be0" fill-opacity=".14"/><rect x="200" y="22" width="40" height="118" fill="#f08c2e" fill-opacity=".14"/>' +
+        '<path d="M120 22v118" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>' +
+        '<rect x="226" y="58" width="14" height="44" fill="#12152e"/><rect x="226" y="58" width="14" height="44" fill="#f08c2e" fill-opacity=".5"/><path d="M226 58v44" stroke="#f08c2e" stroke-width="4"/>' +
+        '<g transform="translate(58,92)"><g class="a-kart">' + kart(0, 0, "#3f7be0", "#1f4a9a") + "</g></g>" +
+        '<g transform="translate(118,84)"><g class="a-ball"><ellipse cx="0" cy="16" rx="15" ry="6" fill="#000" fill-opacity=".25"/><circle r="16" fill="#eef1ff" stroke="#5a62a8" stroke-width="2.5"/>' +
+        '<path d="M-14 3q14 7 28 0" fill="none" stroke="#5a62a8" stroke-opacity=".5" stroke-width="2"/></g></g>' +
+        kart(176, 52, "#f08c2e", "#a8580f") +
+        txt(180, 128, "GOAL!", 16, "#ffd23f", "a-goal"),
+        "");
+    },
     // Typing game (coming soon, a "Play on your own" tile): keys light up, the word fills in, the car races to the flag
     typing: function () {
       var keys = "", lit = { "1,0": "a-k1", "2,5": "a-k2", "2,2": "a-k3" };   // r, a, m
@@ -249,7 +267,8 @@
     geo: ["Look around", "Drop a pin", "Closest wins"],
     codebot: ["Read the code", "Press the arrows", "Reach the star"],
     typing: ["Learn the keys", "Type the words", "Race to the flag"],
-    race: ["Type the text", "Fix any red letters", "First to finish wins"]
+    race: ["Type the text", "Fix any red letters", "First to finish wins"],
+    bumper: ["Answer for boost", "Drive into the ball", "Score in their goal"]
   };
 
   // The art box for one tile: scene + "how it plays" strip
