@@ -307,6 +307,7 @@
   if (ROLE !== "host") {
     window.addEventListener("beforeunload", function (ev) {
       var ph = poll.last && poll.last.phase;
+      if (window.mbzGoing) return;   // the site itself is moving the pupil on (e.g. into a live lesson): no "Leave site?" box
       if (poll.code && ph && ph !== "done" && !poll.last.amHost) { ev.preventDefault(); ev.returnValue = ""; }
     });
     window.addEventListener("pagehide", function () {
@@ -465,7 +466,7 @@
         var c = poll.code;
         if (ROLE !== "solo") put(host ? "mbz-hosting" : "mbz-game", null);
         stopPolling();
-        var done = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); location.href = location.pathname; };
+        var done = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); window.mbzGoing = true; location.href = location.pathname; };
         if (host && c) call("/game/end", { code: c }).then(done, done); else done();
       };
       window.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && CTRL.ask && !CTRL.ask.hidden) { ev.preventDefault(); askExit(false); } }, true);
@@ -1265,7 +1266,7 @@
       guardSet(s);
       reportState = s;   // for the Report pop-up
       // Live lessons (lesson.mjs): the lobby is here; once the teacher starts, the lesson page takes over
-      if (s.mode === "lesson" && s.phase !== "lobby" && s.joined && s.settings && /^\/teach\/lessons\//.test(s.settings.url)) { location.href = s.settings.url + "?live=" + s.code; return; }
+      if (s.mode === "lesson" && s.phase !== "lobby" && s.joined && s.settings && /^\/teach\/lessons\//.test(s.settings.url)) { window.mbzGoing = true; location.href = s.settings.url + "?live=" + s.code; return; }
       ME = s.me && !s.practice ? s.me.nick : null;
       var was = pupilPhase; pupilPhase = s.phase;
       if (window.MBZFX && !s.practice) {

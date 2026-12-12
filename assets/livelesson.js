@@ -162,10 +162,11 @@
   function liveBar(code) {
     var bar = document.createElement("div");
     bar.className = "fl-livebar";
-    bar.innerHTML = '<span class="fl-lv-dot"></span><b>Live</b><span>Code ' + code + '</span><span class="fl-lv-n">' + ico(I.users) + '<i>0</i></span><span class="fl-lv-stuck" hidden></span>' +
-      '<button type="button" class="stepbtn fl-lv-panel">' + ico(I.panel) + "<span>Control panel</span></button>" +
-      '<button type="button" class="stepbtn fl-lv-rev">' + ico(I.eye) + "<span>Reveal answers</span></button>" +
-      '<button type="button" class="stepbtn fl-lv-end">' + ico(I.x) + "<span>End</span></button>";
+    bar.innerHTML = '<span class="fl-lv-dot"></span><b>Live</b><span class="fl-lv-code" title="Join code">' + code + '</span><span class="fl-lv-n">' + ico(I.users) + '<i>0</i></span><span class="fl-lv-stuck" hidden></span>' +
+      // icon buttons; what each one does pops up in a bubble on hover or keyboard focus (Zack 2026-12-12: the long bar was messy)
+      '<button type="button" class="stepbtn fl-ib fl-lv-panel" aria-label="Control panel" data-tip="Control panel: opens in a new tab with every pupil\'s progress">' + ico(I.panel) + "<span>Control panel</span></button>" +
+      '<button type="button" class="stepbtn fl-ib fl-lv-rev" aria-label="Reveal answers" data-tip="Reveal answers: shows this slide\'s answers on pupils\' screens">' + ico(I.eye) + "<span>Reveal answers</span></button>" +
+      '<button type="button" class="stepbtn fl-ib fl-lv-end" aria-label="End the lesson" data-tip="End the lesson for everyone (click twice)">' + ico(I.x) + "<span>End</span></button>";
     document.body.appendChild(bar);
     var sent = { slide: -1, st: -1 }, home = null;
     function onSlide() { var s = document.querySelector(".ls-pres:not([hidden]) .ls-stage > .ls-s"); return s ? +s.getAttribute("data-no") - 1 : -1; }
