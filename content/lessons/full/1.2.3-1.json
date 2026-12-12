@@ -241,7 +241,23 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "items": [
+       "Bit",
+       "Nibble",
+       "Byte",
+       "Kilobyte",
+       "Megabyte"
+      ]
+     },
+     "stretch": {
+      "q": "An exabyte is 1,000 petabytes. Where does it go in the list, and how many terabytes is it?",
+      "answer": "After petabyte, at the very end. 1 EB = 1,000 PB = 1,000,000 TB.",
+      "hint": "Each step up is x 1,000.",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "gaps",
@@ -256,7 +272,11 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "text": "A single 0 or 1 is a [[bit]]. 8 bits make a [[byte]]. 1,000 bytes make a [[kilobyte]].",
+      "extra": []
+     }
     }
    ],
    "guide": {
@@ -380,7 +400,51 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "pairs": [
+       [
+        "2 KB",
+        "2,000 bytes"
+       ],
+       [
+        "3 MB",
+        "3,000 KB"
+       ],
+       [
+        "8 bits",
+        "1 byte"
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Harder conversions, some in two steps. Drag each one onto its partner.",
+      "pairs": [
+       [
+        "2.5 GB",
+        "2,500,000 KB"
+       ],
+       [
+        "40,000 bits",
+        "5 KB"
+       ],
+       [
+        "0.75 TB",
+        "750 GB"
+       ],
+       [
+        "1,500 KB",
+        "1.5 MB"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "How many 4 MB songs fit on a 16 GB phone? Show your working.",
+      "answer": "16 GB = 16,000 MB. 16,000 / 4 = 4,000 songs.",
+      "hint": "Put both in MB first.",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "spot",
@@ -406,7 +470,30 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "To go from MB to KB you multiply by 1,000."
+       },
+       {
+        "t": "To go from bits to bytes you multiply by 8.",
+        "fix": "Divide by 8."
+       },
+       {
+        "t": "1 TB is the same as 1,000 MB.",
+        "fix": "1 TB is 1,000 GB (1,000,000 MB)."
+       },
+       {
+        "t": "A nibble is 4 bits."
+       },
+       {
+        "t": "A petabyte is smaller than a terabyte.",
+        "fix": "A petabyte is 1,000 times bigger."
+       }
+      ]
+     }
     }
    ],
    "guide": {
@@ -550,7 +637,57 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "do": "Each formula is given. Work out the size in bits.",
+      "rows": [
+       [
+        "Image 10 x 10 pixels, 8-bit colour",
+        "colour depth x height x width",
+        {
+         "a": "800 bits"
+        }
+       ],
+       [
+        "Text, 50 characters at 8 bits each",
+        "bits per character x characters",
+        {
+         "a": "400 bits"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Fill in the empty boxes. Give the size in bytes.",
+      "head": [
+       "File",
+       "Formula",
+       "Size in bytes"
+      ],
+      "rows": [
+       [
+        "Image 20 x 10 pixels, 4-bit colour",
+        "colour depth x height x width",
+        {
+         "a": "100 bytes (800 bits)"
+        }
+       ],
+       [
+        "Text, 200 characters at 8 bits each",
+        {
+         "a": "bits per character x characters"
+        },
+        "200 bytes"
+       ],
+       [
+        "Sound, 2,000 Hz, 16-bit, 5 seconds",
+        "sample rate x bit depth x seconds",
+        {
+         "a": "20,000 bytes (160,000 bits)"
+        }
+       ]
+      ]
+     }
     },
     {
      "type": "exam",
@@ -569,7 +706,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "A student has 30 songs of 4 MB each and 500 photos of 2 MB each. Will they all fit on a 1 GB memory stick? Step 1: work out the songs in MB. Step 2: the photos in MB. Step 3: add them and compare with 1 GB = 1,000 MB."
+     },
+     "stretch": {
+      "q": "(b) How many more GB would the stick need? Round up to a whole GB. [1]",
+      "answer": "1,120 MB is 1.12 GB, so a 2 GB stick is needed (1 more GB).",
+      "hint": "Convert the total to GB.",
+      "lines": 1,
+      "on60": true
+     }
     }
    ],
    "guide": {

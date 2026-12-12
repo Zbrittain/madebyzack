@@ -228,7 +228,51 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "pairs": [
+       [
+        "1 bit",
+        "2 colours"
+       ],
+       [
+        "2 bits",
+        "4 colours"
+       ],
+       [
+        "3 bits",
+        "8 colours"
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Work backwards. Drag each number of colours onto the bits needed.",
+      "pairs": [
+       [
+        "16 colours",
+        "4 bits"
+       ],
+       [
+        "64 colours",
+        "6 bits"
+       ],
+       [
+        "5 colours",
+        "3 bits"
+       ],
+       [
+        "200 colours",
+        "8 bits"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "An image needs 5 colours. Why does it need 3 bits per pixel, not 2?",
+      "answer": "2 bits give only 4 colours, which is not enough. 3 bits give 8 colours, so 5 fit (3 codes are unused).",
+      "hint": "How many colours do 2 bits give?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "gaps",
@@ -243,7 +287,11 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "text": "An image is made of tiny dots called [[pixels]]. The number of bits for each pixel is the [[colour depth]].",
+      "extra": []
+     }
     }
    ],
    "guide": {
@@ -413,7 +461,13 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "stretch": {
+      "q": "A photo is made half the width and half the height. What happens to the file size? Explain.",
+      "answer": "It becomes a quarter of the size, because the number of pixels is width x height, and both halved gives 1/2 x 1/2 = 1/4.",
+      "hint": "Work out the pixels before and after with simple numbers.",
+      "lines": 2
+     }
     }
    ],
    "guide": {
@@ -536,7 +590,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "A black and white image is 50 pixels wide and 40 pixels high. (a) State the colour depth. Hint: black and white needs just 2 colours. (b) Calculate the file size in bytes. Use: width x height x colour depth, then divide by 8."
+     },
+     "stretch": {
+      "q": "(c) The image is changed to 256 colours. What is the new size in bytes? [2]",
+      "answer": "256 colours = 8 bits (1). 50 x 40 x 8 = 16,000 bits = 2,000 bytes (1).",
+      "hint": "How many bits for 256 colours?",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {

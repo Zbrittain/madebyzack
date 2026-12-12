@@ -236,7 +236,72 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "do": "Capital letters go up by 1 each time from A = 65. Fill in the boxes.",
+      "head": [
+       "Character",
+       "Denary code"
+      ],
+      "rows": [
+       [
+        "A",
+        "65"
+       ],
+       [
+        "B",
+        {
+         "a": "66"
+        }
+       ],
+       [
+        "C",
+        {
+         "a": "67"
+        }
+       ],
+       [
+        "E",
+        {
+         "a": "69"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "rows": [
+       [
+        "A",
+        "65",
+        "01000001"
+       ],
+       [
+        "J",
+        {
+         "a": "74"
+        },
+        {
+         "a": "01001010"
+        }
+       ],
+       [
+        "z",
+        {
+         "a": "122"
+        },
+        {
+         "a": "01111010"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "The code for 'a' is 97 and for 'A' is 65. What is the code for 'g', and why are the capitals and small letters 32 apart?",
+      "answer": "103 (97 + 6). The small letters were placed 32 codes after the capitals, so a single bit (the 32s bit) switches between them.",
+      "hint": "Count from a.",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {
@@ -392,7 +457,33 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "ASCII can store 128 different characters."
+       },
+       {
+        "t": "Unicode uses fewer bits than ASCII.",
+        "fix": "Unicode uses more bits per character."
+       },
+       {
+        "t": "Extended ASCII uses 8 bits for 256 characters."
+       },
+       {
+        "t": "Character codes are in alphabetical order, so 'B' comes after 'A'."
+       },
+       {
+        "t": "Using Unicode makes text files smaller.",
+        "fix": "Unicode files are bigger: more bits per character."
+       },
+       {
+        "t": "ASCII can store Chinese characters.",
+        "fix": "Only Unicode can."
+       }
+      ]
+     }
     }
    ],
    "guide": {
@@ -508,7 +599,11 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "text": "Each character has a unique [[binary]] code. ASCII uses [[7]] bits. [[Unicode]] can store every language.",
+      "extra": []
+     }
     },
     {
      "type": "exam",
@@ -526,7 +621,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "(a) Describe what is meant by a character set. Use the words 'characters' and 'binary code'. (b) Explain why Unicode can represent more characters than ASCII. Start: 'Unicode uses more bits, so...'"
+     },
+     "stretch": {
+      "q": "(c) A text message of 160 characters is stored in 16-bit Unicode. Calculate its size in bytes. [2]",
+      "answer": "160 x 16 = 2,560 bits (1). 2,560 / 8 = 320 bytes (1).",
+      "hint": "bits per character x characters.",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {

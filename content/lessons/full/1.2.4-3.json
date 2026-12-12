@@ -253,7 +253,34 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "gold": {
+      "do": "Two-digit hex. Drag each one onto its denary value.",
+      "pairs": [
+       [
+        "1F",
+        "31"
+       ],
+       [
+        "2A",
+        "42"
+       ],
+       [
+        "80",
+        "128"
+       ],
+       [
+        "C8",
+        "200"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Why does hex use letters at all?",
+      "answer": "Base 16 needs 16 single digits. 0 to 9 gives only 10, so A to F stand for 10 to 15.",
+      "hint": "How many digits does base 16 need?",
+      "lines": 2
+     }
     },
     {
      "type": "spot",
@@ -279,7 +306,22 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "Hex is base 16."
+       },
+       {
+        "t": "One hex digit stands for 4 bits."
+       },
+       {
+        "t": "F stands for 16.",
+        "fix": "F stands for 15."
+       }
+      ]
+     }
     }
    ],
    "guide": {
@@ -412,7 +454,64 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "0A",
+        {
+         "a": "10"
+        }
+       ],
+       [
+        "10",
+        {
+         "a": "16"
+        }
+       ],
+       [
+        "1A",
+        {
+         "a": "26"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "rows": [
+       [
+        "B7",
+        {
+         "a": "183"
+        }
+       ],
+       [
+        {
+         "a": "7D"
+        },
+        "125"
+       ],
+       [
+        "E9",
+        {
+         "a": "233"
+        }
+       ],
+       [
+        {
+         "a": "A0"
+        },
+        "160"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "What is the biggest number two hex digits can store, and why does this match one byte?",
+      "answer": "FF = 255. Each hex digit is 4 bits, so two digits are 8 bits: a byte, which also holds 0 to 255.",
+      "hint": "How many bits is one hex digit?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "order",
@@ -553,7 +652,28 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "gold": {
+      "do": "Whole bytes. Drag each one onto its hex.",
+      "pairs": [
+       [
+        "10110011",
+        "B3"
+       ],
+       [
+        "01111110",
+        "7E"
+       ],
+       [
+        "11010010",
+        "D2"
+       ],
+       [
+        "00101001",
+        "29"
+       ]
+      ]
+     }
     },
     {
      "type": "exam",
@@ -571,7 +691,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "(a) Convert the hexadecimal number 6F into binary. Turn 6 into 4 bits, then F into 4 bits. (b) Convert the binary number 11011000 into hexadecimal. Split it into 1101 and 1000 first. (c) Give one reason why hexadecimal is used."
+     },
+     "stretch": {
+      "q": "(d) A colour code on a web page is #FF8000. How much red is in it, out of 255? [1]",
+      "answer": "FF = 255, the most red possible.",
+      "hint": "The first two digits are red.",
+      "lines": 1,
+      "on60": true
+     }
     }
    ],
    "guide": {

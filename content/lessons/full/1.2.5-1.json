@@ -219,7 +219,14 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "stretch": {
+      "q": "Give one disadvantage of compressing a file.",
+      "answer": "It takes time and processing to compress and decompress (and with lossy, some quality is lost for ever).",
+      "hint": "What does the computer have to do before you can open it?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "spot",
@@ -245,7 +252,22 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "Compressed files take less time to download."
+       },
+       {
+        "t": "Compression makes files bigger.",
+        "fix": "Compression makes files smaller."
+       },
+       {
+        "t": "Streaming services compress video."
+       }
+      ]
+     }
     }
    ],
    "guide": {
@@ -388,7 +410,55 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "gold": {
+      "do": "Fill in the empty boxes.",
+      "rows": [
+       [
+        "Data removed?",
+        {
+         "a": "Yes, permanently"
+        },
+        {
+         "a": "No"
+        }
+       ],
+       [
+        "File size",
+        {
+         "a": "Much smaller"
+        },
+        {
+         "a": "Smaller, but not as small"
+        }
+       ],
+       [
+        "Can the original be rebuilt?",
+        {
+         "a": "No"
+        },
+        {
+         "a": "Yes, exactly"
+        }
+       ],
+       [
+        "Use it for",
+        {
+         "a": "Photos, music, video for the web"
+        },
+        {
+         "a": "Programs, text, spreadsheets"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Why must a program file never use lossy compression?",
+      "answer": "Removing any data would change the instructions, so the program would not work (or would behave wrongly).",
+      "hint": "What happens if one instruction is missing?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "gaps",
@@ -403,7 +473,11 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "text": "[[Lossy]] compression removes data for good. [[Lossless]] compression keeps all the data.",
+      "extra": []
+     }
     }
    ],
    "guide": {
@@ -525,7 +599,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "A photographer emails 50 holiday photos to a friend. Which type of compression should they use, lossy or lossless? Give two reasons. Think about file size and whether the friend would notice."
+     },
+     "stretch": {
+      "q": "A hospital stores X-ray images. Should it use lossy or lossless compression? Explain. [2]",
+      "answer": "Lossless (1), because doctors need every detail; losing data could hide something important (1).",
+      "hint": "Can any detail be lost?",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {
