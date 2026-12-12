@@ -35,6 +35,7 @@ import { classRoute, ClassProblem, forgetUser } from "./classes.mjs";
 import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
 import { isLive, liveRoute } from "./live.mjs";
 import * as R from "./rewards.mjs";
+import { settingsRoute, SettingsProblem, loadSettings, publicSettings, gameOff, overview } from "./settings.mjs";
 import { reportRoute, ReportProblem, reportsCsv, sheetKey, claudeKey, reportsText, keyOk, shotBytes } from "./reports.mjs";
 
 const DAY = 86400;
@@ -528,13 +529,25 @@ export function makeHandler(deps) {
         const user = await deps.db.get(readSession(keys, auth));
         return reply(200, await reportRoute({ path, body, user, store: deps.reports }));
       }
+      if (path === "/settings" && method === "GET") {   // Zack's admin settings, the public part (settings.mjs)
+        return reply(200, { settings: publicSettings(await loadSettings(deps.settings)) });
+      }
+      if ((path === "/admin/settings" || path.startsWith("/admin/settings/") || path === "/admin/overview") && deps.settings) {
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (!isAdmin(item)) throw new Problem(403, "not_admin");
+        if (path === "/admin/overview") return reply(200, { overview: overview(deps.db.counts ? await deps.db.counts() : [], now(), KEEP_DAYS) });
+        return reply(200, await settingsRoute({ method, path, body, store: deps.settings }));
+      }
       if (path.startsWith("/game/") && deps.games) {   // live quiz games, see games.mjs
         const uid = readSession(keys, auth);
+        // Zack can switch a game off on /admin/ (e.g. if it breaks in a lesson): no new games of it start
+        if (path === "/game/create" && deps.settings && gameOff(await loadSettings(deps.settings), String(body.mode || "bughunt"))) throw new Problem(403, "game_off");
         return reply(200, await gameRoute({ method, path, body, uid, keys, users: deps.db, games: deps.games }));
       }
       throw new Problem(404, "not_found");
     } catch (err) {
-      if (err instanceof Problem || err instanceof ClassProblem || err instanceof ReportProblem || err instanceof GameProblem || err instanceof R.RewardProblem) return reply(err.status, { error: err.code });
+      if (err instanceof Problem || err instanceof ClassProblem || err instanceof ReportProblem || err instanceof GameProblem || err instanceof R.RewardProblem || err instanceof SettingsProblem) return reply(err.status, { error: err.code });
       console.error("error", err && err.name, err && err.message);   // never log tokens or bodies
       return reply(500, { error: "server" });
     }
@@ -581,6 +594,14 @@ export async function handler(event) {
           } while (start);
           return out;
         },
+        counts: async () => {   // the Admin overview: role, last sign-in and "has a character" only, never names or emails
+          const out = []; let start;
+          do {
+            const r = await doc.send(new ScanCommand({ TableName, ProjectionExpression: "#r, expires, saved", ExpressionAttributeNames: { "#r": "role" }, ExclusiveStartKey: start }));
+            out.push(...r.Items); start = r.LastEvaluatedKey;
+          } while (start);
+          return out;
+        },
         signups: async () => {   // teachers who signed up at /join/ (pending, or approved by Zack)
           const out = []; let start;
           do {
@@ -599,6 +620,7 @@ export async function handler(event) {
         },
       },
       games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
+      settings: dynamoSettings(doc, { QueryCommand, GetCommand, PutCommand, DeleteCommand }),
       classes: dynamoClasses(doc, { GetCommand, PutCommand, DeleteCommand }),
       reports: dynamoReports(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });
@@ -609,6 +631,25 @@ export async function handler(event) {
     catch (e) { console.error("live", e && e.name, e && e.message); return { statusCode: 500, body: "" }; }
   }
   return realHandler(event);
+}
+
+// Zack's admin settings live in the games table under pk "settings" (no "expires"): sk "now" + "h#<time>" older versions.
+// A short in-memory copy (30 s) keeps /settings and /game/create cheap.
+function dynamoSettings(doc, C) {
+  const TableName = process.env.GAMES_TABLE;
+  let cache = null, cacheAt = 0;
+  return {
+    get: async () => {
+      if (cache && Date.now() - cacheAt < 30000) return cache;
+      cache = (await doc.send(new C.GetCommand({ TableName, Key: { pk: "settings", sk: "now" }, ConsistentRead: true }))).Item || null; cacheAt = Date.now();
+      return cache;
+    },
+    put: async ({ s, at, what }) => { await doc.send(new C.PutCommand({ TableName, Item: { pk: "settings", sk: "now", s, at, what } })); cache = { s, at, what }; cacheAt = Date.now(); },
+    history: async () => (await doc.send(new C.QueryCommand({ TableName, KeyConditionExpression: "pk = :pk AND begins_with(sk, :h)",
+      ExpressionAttributeValues: { ":pk": "settings", ":h": "h#" }, ScanIndexForward: false, ConsistentRead: true }))).Items || [],
+    pushHistory: async (item) => { await doc.send(new C.PutCommand({ TableName, Item: { pk: "settings", sk: "h#" + String(Date.now()).padStart(15, "0"), ...item } })); },
+    removeHistory: async (sk) => { await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "settings", sk } })); },
+  };
 }
 
 // Classes live in the games table under pk "cls", sk = class code (no "expires": kept until the teacher deletes them).
