@@ -613,7 +613,7 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 # Add a new one (e.g. the typing game) as one more entry: [link, icon, name, one line].
 # [link, icon, name, short line, scene id in assets/gamecards.js, label]. No link = a "Coming soon" tile.
 SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer. 200 levels.", "codebot", "Logic puzzle"],
-              ["/play/bumper-ball/", svg("car"), "Bumper Ball", "Kart football. Answer for boost.", "bumper", "Kart football"],
+              ["/play/bumper-ball/", svg("car"), "Bumper Ball", "Kart football. Answer for boost.", "bumper", "Battle"],
               ["/type/", svg("keyboard"), "Type Trek", "Learn the keys, then race.", "typing", "Typing"]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 # Teachers get their own top menu instead of the pupil one (Zack picked "menus named after jobs", 2026-12-11; mockups in
@@ -1562,6 +1562,9 @@ def build_games():
     cfg = json.dumps({"api": AUTH.get("api", ""), "drawTopics": draw_topics, "bank": f"/assets/games/bank.json?v={BUILD}", "draw": f"/assets/games/draw.json?v={BUILD}", "subs": subs, "topics": topics,
                       "joinUrl": "MadeByZack.co.uk/play", "ico": game_icons(), "solo": SOLO_GAMES, "mapsKey": MAPS_KEY,
                       "typing": f"/assets/typing/data.json?v={BUILD}"})
+    # Solo game pages on the shared game shell (build_bumper) use the same question bank, topic names and icons
+    global GAME_BASE
+    GAME_BASE = {"bank": f"/assets/games/bank.json?v={BUILD}", "subs": subs, "topics": topics, "ico": game_icons()}
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/type.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/race.js?v={BUILD}" defer></script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
     student = f"""<h1 class="sr-only">Play</h1><div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
@@ -1608,16 +1611,13 @@ def build_fast_four():
 
 def build_bumper():
     """Bumper Ball (Zack, 2026-12-12): /play/bumper-ball/. Stage 1 = solo practice against computer karts, all in the
-    browser (assets/bumper.js + bumper.css). Uses the game question banks (bank.json from build_games) and the
-    same topic list. Stage 2 (live class matches) needs a faster live link than polling: not built yet."""
-    bank = json.load(open(os.path.join(OUT, "assets", "games", "bank.json"), encoding="utf-8"))
-    topics = [{"code": t["code"], "name": t["name"], "subs": [st["code"] for st in t["subtopics"] if st["code"] in bank]} for t in DATA["topics"]]
-    for t in json.load(open(os.path.join(ROOT, "content", "games", "bank-ks3.json"), encoding="utf-8")).get("_topics", []):
-        topics.append({"code": t["code"], "name": t["name"], "subs": [c for c, _ in t["subs"] if c in bank]})
-    cfg = json.dumps({"bank": f"/assets/games/bank.json?v={BUILD}", "topics": topics}, ensure_ascii=False).replace("</", "<\\/")
-    head = f'\n<link rel="stylesheet" href="/assets/bumper.css?v={BUILD}">'
-    body = f"""<div id="bb" class="bb"><p>Loading Bumper Ball...</p><noscript>Bumper Ball needs JavaScript switched on.</noscript></div>
-<script>window.MBZ_BUMPER={cfg}</script><script src="/assets/bumper.js?v={BUILD}" defer></script>"""
+    browser (assets/bumper.js + bumper.css). It sits on the shared game shell (assets/game.js with data-role="solo",
+    game.css): same topic picker, banner, top row, question card and How to play as the hosted games.
+    Stage 2 (live class matches) needs a faster live link than polling: not built yet."""
+    cfg = json.dumps(GAME_BASE, ensure_ascii=False).replace("</", "<\\/")
+    head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/bumper.css?v={BUILD}">'
+    body = f"""<h1 class="sr-only">Bumper Ball</h1><div id="game" class="game" data-role="solo" data-g="circuit"><p>Loading Bumper Ball...</p><noscript>Bumper Ball needs JavaScript switched on.</noscript></div>
+<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script><script src="/assets/bumper.js?v={BUILD}" defer></script>"""
     write("/play/bumper-ball/", page("Bumper Ball", body, [("Home", "/"), ("Play", "/play/"), ("Bumper Ball", None)], nav="play", head=head, main_cls="playwide",
                                      desc="Bumper Ball: kart football. Answer computer science questions for boost and gems, then drive into the big ball and score."))
 
