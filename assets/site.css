@@ -4488,3 +4488,22 @@ html.embed .op-bar,html.embed .op-switch{display:none!important}
 .tbar .tv-edit{margin-left:0;color:var(--fg)}
 @media (max-width:760px){.tbar{flex-wrap:wrap}.tbar>*{flex:1 1 150px}}
 .tbar .dlm{display:block}.tbar .dlm-list{left:0;right:auto}
+/* One Lessons library (Zack 2026-12-12): filter row, type tags, dashed Make a lesson tile */
+.tl-filt{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap;overflow:hidden}
+.tl-filt button{font:inherit;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-filt button em{font-style:normal;font-size:.85rem;color:var(--muted);background:var(--chip);border-radius:999px;padding:1px 8px}
+.tl-filt button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.tl-filt button:disabled{opacity:.45;cursor:default}
+.tc-tag.e{background:#fdeee0;color:#9a4b0b}
+.tc-new{border-radius:22px;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:180px;padding:18px;text-align:center;text-decoration:none;color:var(--fg)}
+.tc-new .ico{width:34px;height:34px;color:var(--accent)}.tc-new b{font-size:1.05rem}.tc-new span{color:var(--muted);font-size:.9rem}
+.tc-new:hover,.tc-new:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.tl .tc-lc{position:relative}
+.tl .tc-lacts{flex-wrap:nowrap;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.tl .tc-lacts>*{justify-content:center;white-space:nowrap;padding:6px 8px}
+.tc-lx{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.tc-lx a,.tc-lx button{width:40px;height:40px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tc-lx svg{width:20px;height:20px}
+.tc-lx a:hover,.tc-lx button:hover{border-color:var(--accent);color:var(--accent)}
+.tc-lx button:disabled{color:var(--good);cursor:default;border-color:var(--line)}
+.tc-lx button.sure{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
