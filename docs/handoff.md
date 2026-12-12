@@ -173,6 +173,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 - 2026-12-12 Gear hint is now a small "Need bigger text?" speech bubble that fades after 5 seconds (no Got it button), shown once; tapping it opens settings.
 - 2026-12-12 Home "lesson is live" banner: teachers tap a class on a game or live lesson lobby (MBZA.tellClass in avatar.js, POST /classes/live, cleared by MBZA.tellEnd or after 2 hours); pupils in that class see "join now" on the home page while the game still runs. "Your weakest topic" comes from papers marked on /revise/ (localStorage mbz-weak, this device only).
+- 2026-12-12 Full site test + consistency research (thread "Make the site look more professional"): design rules 15 to 32 + a word list added to docs/design-rules.md (keyboard, 24 px targets, dark contrast, projector scaling, OS reduce motion, calm classroom/no ranking, six page templates, print). Findings 24 to 43 are on the Site check page; fixes wait for Zack's picks.
 
 ## Exam question help buttons
 
