@@ -65,3 +65,13 @@ const CREATURES = [
 ];
 for (const [head, top, bottom, shoes, eyes, mouth, gadget] of CREATURES)
   CREW.push({ head, skin: 0, eyes, mouth, feat: [], glasses: "none", hair: "none", hairC: 0, top, bottom, shoes, hat: "none", gadget, pet: "none" });
+
+// Guest robots (Zack, 2026-12-12, stage 2 of the character plan): pupils who aren't signed in pick a robot,
+// signed-in pupils pick a person. Three models that differ by head shape (box Bitbot, round Roundbot,
+// upside-down triangle Tribot), the same legs, in 12 site colours: 36, enough for a big class.
+// Drawn by vbot() in assets/avatar.js. They come after the people, so the old numbers never move.
+export const ROBOT_FIRST = CREW.length;
+export const ROBOT_COLOURS = [["Purple", "#6a3fb0"], ["Teal", "#0f8a7e"], ["Blue", "#2f62a8"], ["Gold", "#f4b740"], ["Pink", "#d6456b"], ["Green", "#3c9a4e"],
+  ["Orange", "#e07a3a"], ["Silver", "#b9c4d6"], ["Red", "#c8453d"], ["Sky", "#4f8fd6"], ["Mint", "#5fc8a8"], ["Lilac", "#a98be0"]];
+for (const bot of ["bit", "round", "tri"]) for (const [name, c] of ROBOT_COLOURS) CREW.push({ bot, c, name });
+export const isRobot = (i) => !!(CREW[i] && CREW[i].bot);

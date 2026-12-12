@@ -42,7 +42,7 @@ import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { raceRoute, cleanRaceSettings, cleanRaceText, RIDE_BASE } from "./race.mjs";
 import { randomName, cleanName, nameKey } from "./names.mjs";
 import { buildPodium, podiumFor, rowsFromTop } from "./podium.mjs";
-import { CREW } from "./crew.mjs";
+import { CREW, isRobot } from "./crew.mjs";
 import * as R from "./rewards.mjs";
 // The game clock starts GO_MS after the teacher presses Start, so it doesn't run during everyone's 3, 2, 1 (assets/fx.js countdown)
 const GO_MS = 16000;   // 12 s of How to play slides, then 3, 2, 1 (game.js intro)
@@ -70,14 +70,16 @@ const cleanMinutes = (m) => { m = Math.round(Number(m)); return m >= 1 && m <= 6
 // 0 = no timer (the teacher starts the game). When it runs out the teacher's screen starts the game.
 export const cleanPickSecs = (v) => { v = Math.round(Number(v)); return v === 0 ? 0 : v >= 10 && v <= 600 ? v : 60; };
 
-// Characters: everyone not yet holding one gets a free one at random (when the game starts, or on a late join)
+// Characters: everyone not yet holding one gets a free one at random (when the game starts, or on a late join).
+// Guests get a robot, signed-in pupils a person (p.guest is set at join).
+const myKind = (p, i) => !!p.guest === isRobot(i);
 async function giveCrew(games, code, p) {
   if (p.crew != null) return p;
   const taken = await games.claims(code), pid = p.sk.slice(2);
   // Already holds one (the claim is the truth, even if this copy of the player is behind): use it
   const held = Object.keys(taken).find((k) => taken[k] === pid && Number(k) < RIDE_BASE);   // (rides in the Class race are claims too)
   if (held != null) { p.crew = Number(held); p.look = CREW[p.crew]; return p; }
-  const free = CREW.map((_, i) => i).filter((i) => taken[i] == null);
+  const free = CREW.map((_, i) => i).filter((i) => taken[i] == null && myKind(p, i));
   for (let k = free.length - 1; k > 0; k--) { const j = crypto.randomInt(k + 1); [free[k], free[j]] = [free[j], free[k]]; }
   for (const c of free) if (await games.claim(code, c, p.sk.slice(2), p.expires)) { p.crew = c; p.look = CREW[c]; return p; }
   return p;   // more players than characters: they keep a plain dot
@@ -239,7 +241,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
 
   // Before joining: the characters to pick from
   if ((path === "/game/names" || path === "/game/join") && isGuest(uid) && NEEDS_LOGIN.includes(meta.mode) && !isHost) fail(403, "sign_in_first");
-  if (path === "/game/names") return { crew: CREW, phase: meta.phase, typed: !!meta.typed && !isHost };
+  if (path === "/game/names") return { crew: CREW, kind: isGuest(uid) && !isHost ? "robots" : "people", phase: meta.phase, typed: !!meta.typed && !isHost };
   // Removed by the teacher. With typed names they can come back once or twice with a different name.
   const kickedMe = !isHost && (meta.kicked || []).includes(pid);
   const canRename = !!meta.typed && ((meta.kicks || {})[pid] || 0) < MAX_KICKS;
@@ -268,7 +270,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
       if (kickedMe) await games.updateMeta(code, { kicked: meta.kicked.filter((x) => x !== pid) });
       const badges = user.badges || {};
       let item = { pk: "g#" + code, sk: "p#" + pid, nick, look: isHost ? user.look || null : null, crew: null, pin: user.pin || null, gold: !!badges.star,
-                   ans: {}, joined: nowMs(), expires: meta.expires };
+                   ans: {}, joined: nowMs(), expires: meta.expires, ...(isGuest(uid) && !isHost ? { guest: true } : {}) };
       if (!isHost && meta.phase !== "lobby") item = await giveCrew(games, code, item);   // joined late: no time to pick
       await games.putPlayer(item);
       // The pick timer starts when the first pupil arrives
@@ -285,6 +287,7 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (!Number.isInteger(c) || !CREW[c]) fail(400, "bad_pick");
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
+    if (!myKind(p, c)) fail(403, "wrong_kind");   // robots are for guests, people for signed-in pupils
     if (!(await games.claim(code, c, pid, meta.expires))) fail(409, "taken");
     // Let go of every other character this player holds. Uses the claims, not p.crew, so a quick
     // double swap can never leave a character locked with nobody on it.

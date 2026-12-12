@@ -188,6 +188,22 @@ console.log("All game API tests passed");
   const gs = await call("T", "/game/state", { code: made.code }); assert.equal(gs.names.length, 1); assert.ok(gs.names[0].nick);
   const me = await handler({ requestContext: { http: { method: "GET" } }, rawPath: "/me", headers: { authorization: "Bearer " + gj.token } });
   assert.equal(me.statusCode, 401, "a guest token isn't a sign-in");
+  // Guests pick robots, signed-in pupils pick people (2026-12-12)
+  { const lob = await call("T", "/game/create", { questions: Q(3) });
+    const gn = await gcall("/game/names", { code: lob.code }); assert.equal(gn.kind, "robots");
+    const first = gn.crew.findIndex((c) => c.bot); assert.equal(first, 81); assert.equal(gn.crew.length - first, 36);
+    assert.equal((await call("T", "/game/names", { code: lob.code })).kind, "people");
+    await gcall("/game/join", { code: lob.code });
+    assert.equal((await gcall("/game/pick", { code: lob.code, c: 3 })).error, "wrong_kind");
+    assert.equal((await gcall("/game/pick", { code: lob.code, c: first + 2 })).status, 200);
+    users.set("RB", { uid: "RB", nick: "Acct RB" }); await call("RB", "/game/join", { code: lob.code });
+    assert.equal((await call("RB", "/game/pick", { code: lob.code, c: first + 5 })).error, "wrong_kind");
+    const g2 = await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/guest", body: "{}", headers: {} });
+    const t2 = JSON.parse(g2.body).token;
+    await handler({ requestContext: { http: { method: "POST" } }, rawPath: "/game/join", body: JSON.stringify({ code: lob.code }), headers: { authorization: "Bearer " + t2 } });
+    await call("T", "/game/next", { code: lob.code });
+    const ls = await call("T", "/game/state", { code: lob.code });
+    const kinds = ls.names.map((n) => !!(n.look && n.look.bot)).sort(); assert.deepEqual(kinds, [false, true, true], "unpicked guest got a robot, pupil a person"); }
   await call("T", "/game/end", { code: made.code });
   assert.deepEqual((await gcall("/game/state", { code: made.code })).prize, { guest: true });   // guests: no Brittcoins
   console.log("Guest play tests passed");
