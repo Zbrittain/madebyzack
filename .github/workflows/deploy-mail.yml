@@ -38,6 +38,7 @@ jobs:
             --parameter-overrides "HostedZoneId=$Z" "ForwardTo=$FORWARD_TO"
           aws ses set-active-receipt-rule-set --rule-set-name madebyzack-mail
           V=$(aws sesv2 get-email-identity --email-identity "$FORWARD_TO" --query VerifiedForSendingStatus --output text)
+          if [ "$V" != "True" ]; then aws ses verify-email-identity --email-address "$FORWARD_TO" && echo "Sent the verify link again"; fi
           D=$(aws sesv2 get-email-identity --email-identity madebyzack.co.uk --query VerifiedForSendingStatus --output text)
           P=$(aws sesv2 get-account --query ProductionAccessEnabled --output text)
           echo "::notice title=Email status::domain verified=$D, your inbox verified=$V (click the link AWS emailed you if False), can send to anyone=$P"
