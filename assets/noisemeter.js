@@ -16,8 +16,8 @@
     var tm = document.querySelector(".fl-ctl");
     if (!tm || btn) return;
     btn = document.createElement("button");
-    btn.type = "button"; btn.className = "stepbtn fl-noise"; btn.title = "Quiet meter: shows how loud the room is";
-    btn.innerHTML = MIC + "<span>Quiet meter</span>";
+    btn.type = "button"; btn.className = "stepbtn fl-noise has-tip tip-up"; btn.setAttribute("data-tip", "Quiet meter (Q)"); btn.setAttribute("aria-label", "Quiet meter");
+    btn.innerHTML = MIC;   // an icon only (Zack 2026-12-12), named in its hover pop-up
     btn.addEventListener("click", function () { if (box) stop(); else start(); });
     tm.appendChild(btn);
   }

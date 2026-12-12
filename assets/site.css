@@ -2,6 +2,10 @@
 :root{
   --bg:#f5f2f9; --surface:#ffffff; --fg:#211a2e; --muted:#5d5470; --line:#e3dcef;
   --accent:#6a3fb0; --accent-ink:#ffffff; --accent-soft:#ece3f8;
+  /* lesson kinds (Present top bar, progress strip, lesson list): never shown by colour alone, always with the word */
+  --kind-starter:#2f62a8; --kind-starter-soft:#e2ecf8; --kind-learn:#6a3fb0; --kind-learn-soft:#ece3f8;
+  --kind-activity:#1a7a57; --kind-activity-soft:#ddf1e8; --kind-task:#8a5a00; --kind-task-soft:#fbefd6;
+  --kind-check:#46506a; --kind-check-soft:#e6e9f0;
   --chip:#efeaf6; --warn:#8a5a00; --warn-soft:#fbefd6;
   --good:#1a7a57; --bad:#b0372f; --bad-soft:#fbe4e1;
   --k-learn:#6a3fb0; --k-learn-soft:#ece3f8;
@@ -25,6 +29,9 @@
 :root[data-mode="dark"]{
     --sh-1:0 2px 8px rgba(0,0,0,.35); --sh-2:0 12px 32px rgba(0,0,0,.5);
     --bg:#17131f; --surface:#211b2d; --fg:#ece6f6; --muted:#a99fbd; --line:#342a47;
+  --kind-starter:#8cb6ef; --kind-starter-soft:#1c2c42; --kind-learn:#b892f0; --kind-learn-soft:#2e2246;
+  --kind-activity:#54c795; --kind-activity-soft:#173a2c; --kind-task:#f0c071; --kind-task-soft:#3a2d13;
+  --kind-check:#a9b3cc; --kind-check-soft:#262b38;
     --accent:#b892f0; --accent-ink:#1e0f38; --accent-soft:#2e2246;
     --chip:#2a2338; --warn:#f0c071; --warn-soft:#3a2d13;
     --good:#54c795; --bad:#f08a80; --bad-soft:#3b1f1c;
@@ -4680,3 +4687,95 @@ main.tcwide>.locbar,main.playwide>.locbar{max-width:none}
 .rr-bad{text-align:center;padding:40px 10px}
 .rr-board .rr{max-width:none}.rr-board .rr-qt{font-size:1.5rem}.rr-board .rr-o{font-size:1.25rem;min-height:64px}.rr-board .rr-head h1{font-size:2rem}
 :fullscreen .rr{padding:20px 28px;background:var(--bg);height:100vh;overflow:auto}
+
+/* ===== Present frame (Zack 2026-12-12, lesson consistency round, stage 1) ===== */
+.present[data-theme="dark"]{ --kind-starter:#8cb6ef; --kind-starter-soft:#1c2c42; --kind-learn:#b892f0; --kind-learn-soft:#2e2246; --kind-activity:#54c795; --kind-activity-soft:#173a2c; --kind-task:#f0c071; --kind-task-soft:#3a2d13; --kind-check:#a9b3cc; --kind-check-soft:#262b38;}
+.present[data-theme="light"]{ --kind-starter:#2f62a8; --kind-starter-soft:#e2ecf8; --kind-learn:#6a3fb0; --kind-learn-soft:#ece3f8; --kind-activity:#1a7a57; --kind-activity-soft:#ddf1e8; --kind-task:#8a5a00; --kind-task-soft:#fbefd6; --kind-check:#46506a; --kind-check-soft:#e6e9f0;}
+/* hover pop-ups: names a button and its key (corner, timer, quiet meter, Back/Next) */
+.has-tip{position:relative}
+.has-tip::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#211a2e;color:#fff;font-size:var(--fs-s);font-weight:600;line-height:1.3;padding:6px 10px;border-radius:var(--r-s);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s;z-index:20;box-shadow:var(--sh-2)}
+.has-tip:hover::after{opacity:1;visibility:visible;transition-delay:.35s}
+.has-tip[aria-expanded="true"]::after,.has-tip.holding::after{opacity:0;visibility:hidden}
+.has-tip.tip-up::after{top:auto;bottom:calc(100% + 8px)}
+.has-tip.tip-end::after{left:auto;right:0;transform:none}
+.present[data-theme="dark"] .has-tip::after{background:#ece6f6;color:#17131f}
+@media (prefers-reduced-motion:reduce){.has-tip::after{transition:none}}
+/* the icon corner (site.js mbzCorner): the same three square buttons in Present and the games */
+.mbz-corner{display:flex;gap:var(--sp-2);justify-content:flex-end}
+.mbz-cbtn{width:var(--btn-h);height:var(--btn-h);display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:var(--fg);cursor:pointer}
+.mbz-cbtn:hover{border-color:var(--accent);color:var(--accent)}
+.mbz-cbtn .ico{width:22px;height:22px}
+/* top bar: where we are | task timer | corner. Three fixed columns so nothing moves */
+.ls-pres .pr-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--sp-4);padding:12px clamp(16px,3vw,40px) 14px;font-size:var(--fs-m)}
+.ls-pres .pr-where{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.ls-pres .pr-top .pr-grp{display:block;font-weight:700;color:var(--fg);font-size:var(--fs-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;flex:1 1 auto}
+.pr-kind{flex:0 0 auto;font-size:var(--fs-s);font-weight:700;padding:4px 12px;border-radius:var(--r-s);border:1.5px solid currentColor;white-space:nowrap}
+.pr-kind[hidden]{display:none}
+.kind-starter{color:var(--kind-starter);background:var(--kind-starter-soft)}.kind-learn{color:var(--kind-learn);background:var(--kind-learn-soft)}
+.kind-activity{color:var(--kind-activity);background:var(--kind-activity-soft)}.kind-task{color:var(--kind-task);background:var(--kind-task-soft)}
+.kind-check{color:var(--kind-check);background:var(--kind-check-soft)}
+.ls-pres .pr-mid{display:flex;justify-content:center;min-width:0}
+.ls-pres .pr-end{display:flex;justify-content:flex-end}
+.ls-pres .pr-top > .fl-acts{display:none}
+/* the task timer: ring, "Task time" over the time, then pause, -1, +1 */
+.fl-timer.fl-inpres{position:static;transform:none;display:flex;align-items:center;gap:var(--sp-3);height:auto;padding:4px 6px 4px 10px;border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--surface);box-shadow:none;max-width:none;flex-wrap:nowrap}
+.fl-timer.fl-inpres .fl-now,.fl-timer.fl-inpres .fl-acts,.fl-timer.fl-inpres .fl-tn2,.fl-timer.fl-inpres .fl-tbar{display:none}
+.fl-ring{width:34px;height:34px;transform:rotate(-90deg);flex:0 0 auto}
+.fl-ring circle{fill:none;stroke:var(--line);stroke-width:4}
+.fl-ring .fl-ringv{stroke:var(--kind-starter);stroke-linecap:round;stroke-dasharray:100 100}
+.fl-timer.fl-low .fl-ringv{stroke:var(--gold)}.fl-timer.fl-up .fl-ringv{stroke:var(--bad)}
+.fl-timer:not(.fl-inpres) .fl-ring{display:none}
+.fl-timer.fl-inpres .fl-tt{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:5.2ch;text-align:center;font-size:var(--fs-xl);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--fg)}
+.fl-timer.fl-inpres .fl-tt small{font-size:var(--fs-xs);font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+.fl-timer.fl-inpres.fl-up .fl-tt{color:var(--bad)}
+.fl-timer.fl-inpres .fl-ctl{display:flex;gap:var(--sp-2);padding-left:var(--sp-3);border-left:1.5px solid var(--line)}
+.fl-timer.fl-inpres .fl-ctl .stepbtn{width:var(--btn-h-s);height:var(--btn-h-s);min-height:0;padding:0;justify-content:center;border-radius:var(--r-s);font-weight:700;font-variant-numeric:tabular-nums}
+.fl-timer.fl-inpres .fl-ctl .fl-tm1,.fl-timer.fl-inpres .fl-ctl .fl-t1{width:auto;min-width:var(--btn-h-s);padding:0 10px}
+.fl-timer:not(.fl-inpres) .fl-ctl .fl-tm1::after,.fl-timer:not(.fl-inpres) .fl-ctl .fl-t1::after{content:none}
+/* the progress strip along the top: kind colours, and it jumps (no animation) when a slide is skipped */
+.ls-pres .fl-lprog{top:auto;bottom:-1px;height:5px}
+.fl-lprog i{transition:none}
+.fl-lprog .fl-kd-starter i{background:var(--kind-starter)}.fl-lprog .fl-kd-learn i{background:var(--kind-learn)}
+.fl-lprog .fl-kd-activity i{background:var(--kind-activity)}.fl-lprog .fl-kd-task i{background:var(--kind-task)}.fl-lprog .fl-kd-check i{background:var(--kind-check)}
+/* bottom bar: Back | Show it, Mark scheme, slide count, lesson time, quiet meter | Next */
+.ls-pres .pr-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-4);padding:12px clamp(16px,3vw,40px)}
+.ls-pres .pr-bar .stepbtn{min-height:0;height:52px;border-radius:var(--r-s)}
+.ls-pres .pr-bar .pr-prev,.ls-pres .pr-bar .pr-next{min-width:9em;justify-content:center}
+.pr-midb{display:flex;align-items:center;justify-content:center;gap:var(--sp-3);min-width:0}
+.ls-pres .pr-midb .pr-count{color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl-pres .pr-midb .pr-none{display:none}
+.fl-lt{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:var(--fs-s);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 var(--sp-3);border-left:1.5px solid var(--line)}
+.fl-lt .ico{width:18px;height:18px}
+.ls-pres .pr-midb .fl-noise{width:var(--btn-h);height:var(--btn-h);padding:0;justify-content:center}
+.fl-noise .ico{width:22px;height:22px}
+/* Next: hold to skip. A line runs clockwise round the button, then the next slide comes */
+.pr-next{position:relative;overflow:visible}
+.pr-hold{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);pointer-events:none;overflow:visible}
+.pr-hold rect{width:calc(100% - 3px);height:calc(100% - 3px);fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;opacity:0}
+.pr-next.holding .pr-hold rect{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+/* one main (filled) button per screen: on a slide that is Next, so the slide's own buttons are outlined */
+.ls-pres .ls-stage .stepbtn.main{background:var(--surface);color:var(--accent);border:2px solid var(--accent)}
+.ls-pres .ls-stage .stepbtn.main:hover{background:var(--accent-soft);filter:none}
+/* reveal on Next: hidden parts keep their space, so nothing moves */
+.ls-pres [data-rv]:not(.rv-on){visibility:hidden}
+.ls-pres .fl-focus.rv-on{animation:rvfocus 1.2s ease-out 1}
+@keyframes rvfocus{0%{box-shadow:0 0 0 0 var(--accent-soft);transform:scale(.98)}40%{box-shadow:0 0 0 10px var(--accent-soft);transform:scale(1)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.ls-pres .fl-focus.rv-on{animation:none}.pr-next.holding .pr-hold rect{transition:none}}
+/* settings pop-up under the gear */
+.pr-set{position:absolute;top:72px;right:clamp(16px,3vw,40px);z-index:30;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:var(--sp-4);font-size:var(--fs-m)}
+.pr-set[hidden]{display:none}
+.pr-seth{margin:0 0 var(--sp-2);font-weight:700;font-size:var(--fs-s);color:var(--muted)}
+.pr-seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.pr-seg .stepbtn{justify-content:center;height:var(--btn-h);min-height:0;border-radius:var(--r-s)}
+.pr-seg .stepbtn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pr-keys{display:grid;grid-template-columns:auto 1fr;gap:6px var(--sp-3);margin:0;font-size:var(--fs-s);align-items:center}
+.pr-keys dd{margin:0}
+.pr-keys kbd{font:inherit;font-weight:700;padding:2px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--r-xs);background:var(--chip);white-space:nowrap}
+/* title slide: date small, unit middle, lesson title big; the chosen length only */
+.fl-cover .fl-date{font-size:var(--fs-s);color:var(--muted);margin:0}
+.fl-cover .fl-kick{font-size:var(--fs-l);font-weight:600;color:var(--accent)}
+.fl-mins{color:var(--muted);font-weight:600}
+[data-fl-len="0"] .fl-mins [data-len="1"],[data-fl-len="1"] .fl-mins [data-len="0"]{display:none}
+/* "Teach this topic" strip never shows inside a lesson's Try it frame */
+html.embed.embed .tstrip.tstrip.t-show{display:none!important}
+@media (max-width:900px){.ls-pres .pr-top{grid-template-columns:1fr auto;}.ls-pres .pr-mid{grid-column:1 / -1;grid-row:2}.ls-pres .pr-bar .pr-prev span,.ls-pres .pr-bar .pr-next span{display:none}.ls-pres .pr-bar .pr-prev,.ls-pres .pr-bar .pr-next{min-width:0}}

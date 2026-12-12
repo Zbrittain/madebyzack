@@ -189,7 +189,7 @@ def build(ctx, lessons):
             return f' data-st="{sid[k]}"' if timed else ""
         S = []
         S.append(f'''<section class="ls-s ls-title fl-cover" data-part="Lesson"><p class="fl-date" aria-label="Today's date"></p><p class="fl-kick">{e(sub)} {e(subname)} &middot; Lesson {L["n"]}</p>
-<h2>{e(L["title"])}</h2><p class="muted">{"50 or 60 minutes" if timed else str(L.get("minutes", 50)) + " minutes"}</p></section>''')
+<h2>{e(L["title"])}</h2><p class="fl-mins">{'<span data-len="0">50 minutes</span><span data-len="1">60 minutes</span>' if timed else str(L.get("minutes", 50)) + " minutes"}</p></section>''')
         # Rapid Recall
         ff = L["fastfour"]
         qs = "".join(f'''<li class="fl-ffq"><p><b>{i}.</b> {e(q["q"])}</p><ol class="fl-opts" type="A">{"".join(f'<li{" data-ok" if o == q["a"] else ""}>{e(o)}</li>' for o in ff_options(q))}</ol>
@@ -198,8 +198,7 @@ def build(ctx, lessons):
 <p class="muted">Four quick questions on last lesson{(" (" + e(ff["from"]) + ")") if ff.get("from") else ""}.</p><ol class="fl-ffl">{qs}</ol>
 <div class="fl-btns"><button type="button" class="stepbtn main fl-ffnext">{svg("checkcircle")}<span>Go through the answers</span></button>
 <button type="button" class="stepbtn fl-ffans" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>
-<button type="button" class="stepbtn t-show fl-ffchg">{svg("cycle")}<span>Change topic</span></button>
-<a class="stepbtn t-show" href="/teach/rapid-recall/">{svg("file")}<span>Make it a Google Form</span></a></div>
+<button type="button" class="stepbtn t-show fl-ffchg">{svg("cycle")}<span>Change topic</span></button></div>
 <div class="fl-ffpick" hidden></div>{tnote(L.get("teacher", ""))}</section>''')
         # Aim + success
         lv = "".join(f'<li class="fl-lv{i}"><b>{e(c.split(":", 1)[0])}</b><span>{e(c.split(":", 1)[1].strip() if ":" in c else c)}</span></li>' for i, c in enumerate(L.get("success", []), 1))
@@ -207,12 +206,15 @@ def build(ctx, lessons):
 <p class="fl-big">{e(L["aim"])}</p>{f'<ul class="fl-succ">{lv}</ul>' if lv else ""}</section>''')
         # Key words
         kw = []
+        # Present: Next shows the words one at a time in their places, the focus word last (Zack 2026-12-12, pins 13 and 27)
+        nk = len(L["keywords"])
+        rv = iter(range(1, nk + 1))
         for k in L["keywords"]:
             if k.get("focus"):
-                kw.append(f'''<div class="fl-kw fl-focus"><span class="fl-ftag">Focus word</span><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}
+                kw.append(f'''<div class="fl-kw fl-focus" data-rv="{nk + 1}"><span class="fl-ftag">Focus word</span><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}
 {f'<p class="fl-eg"><b>{svg("bulb")}Example</b>{e(k["example"])}</p>' if k.get("example") else ""}{f'<p class="fl-not"><b>{svg("warning")}Careful</b>{e(k["not"])}</p>' if k.get("not") else ""}</div>''')
             else:
-                kw.append(f'<div class="fl-kw"><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}</div>')
+                kw.append(f'<div class="fl-kw" data-rv="{next(rv)}"><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}</div>')
         S.append(f'<section class="ls-s fl-kws" data-part="Key words"{st("intro")}><h2>{badge("book")}Key words</h2><div class="fl-kwg">{"".join(kw)}</div></section>')
         # Parts
         an = 0
