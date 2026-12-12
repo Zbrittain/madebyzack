@@ -1056,7 +1056,7 @@ def build_teach():
     """Teach (2026-12-09, Zack picked layout A + the softer look; mockups in project files screenshots/teacher-section/).
     /teach/          gold teacher home: doors (Lessons, Exams, Host a game, Brittcoins, Reports) and the lessons list
                      (ready-made LESSONS + the teacher's own, filtered by round topic buttons). assets/teach.js
-    /teach/build/    Build a lesson: 1 pick slides (animated questions from the ready-made lessons, exam bank questions,
+    /teach/build/    Build a lesson (wizard, one step per screen): 1 topic, 2 pick slides (animated questions from the ready-made lessons, exam bank questions,
                      your own slide), 2 put in order, 3 save and use (Present, PowerPoint, Share). assets/teach.js
     /teach/lesson/#d=...  plays any built lesson (the lesson lives in the link). assets/teach-view.js puts the slides
                      together, then assets/lesson.js runs it exactly like a ready-made lesson.
