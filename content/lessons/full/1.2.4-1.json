@@ -233,7 +233,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Get everyone to write 128 64 32 16 8 4 2 1 at the top of their page. Do 00101101 together.",
+    "know": "Each column is double the one to its right. Add the place values where there is a 1. Left bit = most significant (128), right bit = least significant (1).",
+    "watch": "Reading place values the wrong way round."
+   }
   },
   {
    "title": "Denary to binary",
@@ -382,7 +387,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Model 90 step by step: does 128 fit? No, write 0. Does 64 fit? Yes, write 1, 26 left...",
+    "know": "Work left to right. If the column fits, write 1 and subtract it; if not, write 0. Answers need all 8 digits.",
+    "watch": "Leaving out the leading zeros."
+   }
   },
   {
    "title": "How many values?",
@@ -522,7 +532,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: how many patterns can 1 bit make? 2 bits? Spot the doubling.",
+    "know": "n bits give 2 to the power n values. 8 bits = 256 values, from 0 to 255.",
+    "watch": "Saying the biggest 8-bit number is 256."
+   }
   }
  ],
  "exit": [

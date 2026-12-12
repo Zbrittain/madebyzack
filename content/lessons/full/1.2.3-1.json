@@ -255,7 +255,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Say: computers are just billions of switches, on or off. Then read the ladder together using the memory trick.",
+    "know": "Bit (0 or 1), nibble (4 bits), byte (8 bits), then KB, MB, GB, TB, PB, each 1,000 times bigger. Exams accept 1,024 too.",
+    "watch": "Thinking a nibble is bigger than a byte."
+   }
   },
   {
    "title": "Converting between units",
@@ -400,7 +405,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Model one conversion each way on the board, saying 'smaller unit means multiply'.",
+    "know": "Down the ladder (to a smaller unit): multiply by 1,000. Up: divide by 1,000. Bits to bytes: divide by 8.",
+    "watch": "Multiplying when they should divide. Ask 'should the number get bigger or smaller?'"
+   }
   },
   {
    "title": "Working out file sizes",
@@ -558,7 +568,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Write the three formulas on the board and get pupils to copy them before starting.",
+    "know": "Image = colour depth x width x height. Sound = sample rate x bit depth x seconds. Text = bits per character x characters. All give bits: divide by 8 for bytes.",
+    "watch": "Forgetting to divide by 8, or mixing units when adding files together."
+   }
   }
  ],
  "exit": [

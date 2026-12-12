@@ -3999,8 +3999,6 @@ button.fl-tt:hover{background:var(--chip)}
 @keyframes nmpulse{50%{box-shadow:0 0 0 6px var(--gold-soft)}}
 @media (prefers-reduced-motion:reduce){.fl-noise.nm-hint{animation:none}}
 .fl-noise.on{background:var(--good);border-color:var(--good);color:#fff}
-.fl-timer.fl-inpres .fl-noise{height:40px;border-radius:999px;padding:0 14px}
-.fl-timer:not(.fl-inpres) .fl-noise{display:none}
 .nm{position:fixed;left:16px;bottom:6px;z-index:1002;width:max(240px,calc(50% - 318px));max-width:460px;height:70px;display:flex;gap:10px;align-items:stretch;background:var(--surface);color:var(--fg);border:2px solid var(--line);border-radius:16px;padding:6px 8px 6px 10px;font-size:.85rem}
 .nm.nm-loud{border-color:var(--bad);box-shadow:0 0 0 4px rgba(176,55,47,.25)}
 .nm-cv{flex:1 1 auto;min-width:0;height:100%}
@@ -4034,3 +4032,69 @@ div.tzone.fl-bar{padding:10px 14px;margin:14px 0}
 .fl-tiph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .fl-tipm{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:.8rem;white-space:nowrap;background:var(--kc);color:#fff;border-radius:999px;padding:2px 9px}
 .fl-tipm .ico{width:13px;height:13px}
+/* Cover mode guide (teacher only, page view only) */
+.fl-guide{display:none!important}
+.is-teacher.fl-cover-on .fl-guide{display:flex!important;flex-direction:column;align-items:flex-start;border:2px solid var(--k-quiz,#2f62a8);background:var(--k-quiz-soft,#e2ecf8);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:.95rem}
+.ls-pres .fl-guide,.fl-live .fl-guide{display:none!important}
+.fl-guide .tonly{color:var(--k-quiz,#2f62a8);border-color:var(--k-quiz,#2f62a8)}
+.fl-guide dl{margin:.4em 0 0;display:grid;gap:6px}
+.fl-guide dt{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--k-quiz,#2f62a8)}
+.fl-guide dt .ico{width:16px;height:16px}
+.fl-guide dd{margin:0 0 0 22px}
+.fl-coverb[aria-pressed="true"]{background:var(--k-quiz,#2f62a8);border-color:var(--k-quiz,#2f62a8);color:#fff}
+/* Diagrams readable on a projector (Zack 2026-12-12) */
+.dg .dg-h{font-size:24px}
+.dg .dg-s{font-size:19px}
+.dg .dg-m{font-size:17px}
+.fl-kw .fl-pic,.fl-focus .fl-pic{max-width:none;width:100%}
+.fl-pic svg{max-height:30vh}
+.fl-eg,.fl-not{font-size:1em}
+.fl-kw p{font-size:1.05em}
+.fl-kw:not(.fl-focus):has(.fl-pic){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+.fl-kw:not(.fl-focus):has(.fl-pic) h3{grid-column:1}
+.fl-kw:not(.fl-focus):has(.fl-pic) > p{grid-column:1}
+.fl-kw:not(.fl-focus) .fl-pic{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0;padding:0}
+@media (max-width:700px){.fl-kw:not(.fl-focus):has(.fl-pic){grid-template-columns:1fr}.fl-kw:not(.fl-focus) .fl-pic{grid-column:1;grid-row:auto}}
+/* Present (Zack 2026-12-12, "busy"): top = where we are (left), clock + countdown (middle), Dark/Close (right);
+   timer controls and the Quiet meter sit in the bottom bar between Back and Next */
+.ls-pres .pr-top .pr-grp{display:none}
+.ls-pres .pr-top > .fl-acts{display:inline-flex;align-items:center;gap:8px;font-size:1rem;font-weight:600;white-space:nowrap}
+.ls-pres .pr-top > .fl-acts b{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.9rem}
+.fl-timer.fl-inpres{gap:0;border:2px solid var(--gold-line);border-radius:999px;background:var(--surface);padding:0 6px 0 16px;height:46px}
+.fl-timer.fl-inpres .fl-now{border:0;height:auto;padding:0 12px 0 0;margin-right:6px;border-right:2px solid var(--line);border-radius:0;background:none;font-size:1.05rem}
+.fl-timer.fl-inpres button.fl-tt{font-size:1.6rem}
+.fl-inpres .fl-tgrp{display:none}
+.ls-pres .pr-bar{display:flex;align-items:center;justify-content:center;gap:12px}
+.ls-pres .pr-bar .fl-ctl{display:flex;gap:8px;align-items:center;padding:0 8px;border-left:2px solid var(--line);border-right:2px solid var(--line);margin:0 6px}
+.ls-pres .pr-bar .fl-ctl .stepbtn{height:44px;min-height:0;border-radius:999px;padding:0 14px}
+.fl-timer:not(.fl-inpres) .fl-ctl{display:flex;gap:6px}
+.fl-timer:not(.fl-inpres) .fl-ctl .stepbtn{padding:6px 10px;min-height:0}
+.fl-timer:not(.fl-inpres) .fl-ctl .stepbtn span{display:none}
+.fl-timer:not(.fl-inpres) .fl-ctl .fl-tm1::after{content:"1";font-weight:700}
+.fl-timer:not(.fl-inpres) .fl-ctl .fl-t1::after{content:"1";font-weight:700}
+.fl-ctl .fl-noise{display:inline-flex!important}
+.fl-timer:not(.fl-inpres) .fl-ctl .fl-noise{display:none!important}
+button.fl-tt{flex-direction:column;align-items:center;line-height:1;gap:2px}
+.fl-tt small{font-size:.6rem}
+.fl-timer.fl-inpres button.fl-tt{font-size:1.45rem}
+/* the floating timer only shows in Present (Zack 2026-12-12) */
+.fl-timer:not(.fl-inpres){display:none!important}
+/* Quiet meter as a strip inside Present, above the bottom bar (the slide shrinks to make room) */
+.nm.nm-in{position:relative;left:auto;bottom:auto;transform:none;width:auto;max-width:none;margin:0 clamp(16px,4vw,56px) 8px;height:clamp(110px,17vh,170px);flex:0 0 auto;padding:10px 16px;gap:18px;border-radius:18px;font-size:1rem;box-shadow:none}
+.nm.nm-in .nm-side{flex:0 0 250px;gap:8px}
+.nm.nm-in .nm-say{font-size:1.5rem}
+.nm.nm-in .nm-bar{height:14px}
+.nm.nm-in .nm-lim,.nm.nm-in .nm-count{font-size:.85rem}
+.nm.nm-in .nm-x{width:44px;height:44px}
+.nm[data-st="ok"] .nm-say{color:var(--good)}
+.nm[data-st="warn"] .nm-say{color:var(--gold)}
+.nm[data-st="loud"]{background:#fbe9e7;border-color:var(--bad)}
+.present[data-theme="dark"] .nm[data-st="loud"]{background:#3a1d1a}
+.nm[data-st="loud"] .nm-say{color:var(--bad);font-size:2rem;animation:nmshake .4s ease-in-out infinite alternate}
+@keyframes nmshake{to{transform:scale(1.06)}}
+.ls-pres.nm-alarm{box-shadow:inset 0 0 0 10px rgba(208,69,59,.75)}
+@media (prefers-reduced-motion:reduce){.nm[data-st="loud"] .nm-say{animation:none}}
+.ls-pres .pr-bar [hidden]{display:none!important}
+.fl-noise.on,.fl-noise.on:hover{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
+.fl-noise.on .ico{color:#fff}
+.fl-pres .pr-bar .pr-none{display:none!important}

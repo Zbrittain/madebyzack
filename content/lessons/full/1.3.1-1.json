@@ -228,7 +228,12 @@
      ],
      "teacher": "The first two are LANs, the last two are WANs. Ask where the line between LAN and WAN falls."
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: is our school network a LAN or a WAN? Take answers, then show the two columns.",
+    "know": "A LAN is one site and the owner owns the cables. A WAN joins sites far apart using lines rented from telecoms companies. The internet is the biggest WAN.",
+    "watch": "Pupils say WAN means wireless. It doesn't: it is about distance and who owns the lines."
+   }
   },
   {
    "title": "What slows a network down",
@@ -385,7 +390,12 @@
      ],
      "teacher": "Pupils rewrite each wrong sentence correctly in their workbook."
     }
-   ]
+   ],
+   "guide": {
+    "say": "Say: imagine 500 people sharing one internet connection. What happens? Then go through the cards.",
+    "know": "Bandwidth is how much data can be sent per second, shared by everyone. More users, weak Wi-Fi, interference and errors (data sent again) all slow a network.",
+    "watch": "Mixing up bandwidth with the speed of one download."
+   }
   },
   {
    "title": "Client-server and peer-to-peer",
@@ -553,7 +563,12 @@
      ],
      "teacher": "Show the mark scheme. Pupils mark their own answer out of 4 and write the score in the box."
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: who controls the files at school? (A server.) Then compare the two models.",
+    "know": "Client-server: a central server stores files, does backups and checks logins; costly, but easy to manage. Peer-to-peer: all computers equal, cheap, but each must be backed up.",
+    "watch": "Reasons that don't fit the scenario. Always link the reason to the business in the question."
+   }
   }
  ],
  "exit": [
