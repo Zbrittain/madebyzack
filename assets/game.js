@@ -446,6 +446,8 @@
       var fb = CTRL.el.querySelector(".g-cfs");
       if (fb) fb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else root.requestFullscreen().catch(function () {}); fb.blur(); };
       CTRL.el.querySelector(".g-cexit").onclick = function () { askExit(true); };
+      // every corner button carries its name, so it can show as an icon only (phones, tight rows)
+      [].forEach.call(CTRL.el.querySelectorAll(".g-cbtn"), function (b) { b.title = b.textContent.trim(); b.setAttribute("aria-label", b.title); });
       CTRL.el.querySelector(".g-chow").onclick = function () { if (poll.last) howCard(poll.last); this.blur(); };
       document.addEventListener("fullscreenchange", function () { if (fb) fb.innerHTML = fsLabel(); });
     }

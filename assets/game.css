@@ -1971,3 +1971,6 @@ html[data-motion="reduce"] .game .fx-spent{animation:none}
 .game.g-ctrltight>.g-ctrl .g-cbtn{padding:8px 11px}
 /* A game Zack has switched off on /admin/ (assets/sitecfg.js): greyed out, can't be picked */
 .game .g-pick .g-tile.g-off{opacity:.5;filter:grayscale(1);cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Site check 30 (Zack 2026-12-12): on phones the corner buttons are small icons, so they never cover the "You are" line */
+@media (max-width:640px){.game>.g-ctrl .g-cbtn>span{display:none}.game>.g-ctrl .g-cbtn{padding:8px 10px}}
