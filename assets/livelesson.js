@@ -175,6 +175,7 @@
       if (!b) return;
       setTimeout(function () {
         if (b.classList.contains("fl-t1")) call("/game/lesson/time", { code: code, add: 1 }, true);
+        else if (b.classList.contains("fl-tm1")) call("/game/lesson/time", { code: code, sub: 1 }, true);
         else if (b.classList.contains("fl-tp")) call("/game/lesson/time", /Start/.test(b.getAttribute("aria-label")) ? { code: code, pause: 1 } : { code: code, play: 1 }, true);
       }, 30);
     });

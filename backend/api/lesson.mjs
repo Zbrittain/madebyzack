@@ -13,7 +13,7 @@
 //   /game/state {code}
 //   /game/next {code}                     host: start the lesson (lobby to live)
 //   /game/lesson/go {code, slide, st, mins}   host: the slide on the board (and the stage it starts, with its minutes)
-//   /game/lesson/time {code, add|pause|play}  host: +1 min, pause, play
+//   /game/lesson/time {code, add|sub|pause|play}  host: +1 min, -1 min, pause, play
 //   /game/lesson/reveal {code, slide}     host: show the model answers on that slide
 //   /game/lesson/help {code, pid, help}   host: help switches for one pupil ("swert" letters)
 //   /game/lesson/done {code, slide, right, n}  pupil: finished an activity (marks itself), earns Gems once per slide
@@ -68,6 +68,7 @@ export async function lessonRoute({ path, body, code, meta, pid, isHost, games, 
     const left = meta.paused ? meta.left : Math.max(0, Math.round((meta.ends - now) / 1000));
     let f;
     if (body.add) f = meta.paused ? { left: left + 60 } : { ends: Math.max(meta.ends, now) + 60000 };
+    else if (body.sub) f = meta.paused ? { left: Math.max(0, left - 60) } : { ends: Math.max(now, meta.ends - 60000) };
     else if (body.pause) f = { paused: true, left };
     else f = { paused: false, ends: now + left * 1000 };
     await games.updateMeta(code, f);

@@ -77,12 +77,14 @@
   {
    "word": "LAN",
    "def": "Local Area Network: computers joined together on one site, such as a home, school or office.",
-   "icon": "home"
+   "icon": "home",
+   "pic": "lan-one-site"
   },
   {
    "word": "WAN",
    "def": "Wide Area Network: networks joined over a large distance, such as between towns or countries. The internet is the biggest WAN.",
-   "icon": "globe"
+   "icon": "globe",
+   "pic": "wan-many-sites"
   },
   {
    "word": "Bandwidth",
