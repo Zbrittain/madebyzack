@@ -77,7 +77,8 @@
   {
    "word": "Bit",
    "def": "A single binary digit: a 0 or a 1. The smallest unit of data.",
-   "icon": "binary"
+   "icon": "binary",
+   "pic": "bit-switch"
   },
   {
    "word": "Byte",
@@ -85,12 +86,14 @@
    "icon": "box",
    "focus": true,
    "example": "The letter A is stored in one byte: 01000001. A 2,000 bit file is 2,000 divided by 8 = 250 bytes.",
-   "not": "A byte is not the same as a bit. 8 bits make 1 byte, so to go from bits to bytes you divide by 8."
+   "not": "A byte is not the same as a bit. 8 bits make 1 byte, so to go from bits to bytes you divide by 8.",
+   "pic": "byte-8-bits"
   },
   {
    "word": "Kilobyte (KB)",
    "def": "1,000 bytes. Each unit after this is 1,000 times bigger: MB, GB, TB, PB.",
-   "icon": "ruler"
+   "icon": "ruler",
+   "pic": "units-ladder"
   }
  ],
  "parts": [
