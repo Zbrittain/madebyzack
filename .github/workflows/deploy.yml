@@ -1,4 +1,5 @@
-# Builds the site with build.py and publishes it to GitHub Pages (madebyzack.co.uk)
+# Builds the site with build.py and publishes it to GitHub Pages and to AWS (S3 + CloudFront, backend/site.yaml).
+# content/hosting.json says which one madebyzack.co.uk points at.
 name: Deploy site
 
 on:
@@ -63,3 +64,61 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # The same files on AWS (S3 + CloudFront with HTTPS). Needs the 2026-12-12 update of the madebyzack-setup stack.
+  aws:
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    needs: build
+    continue-on-error: true
+    concurrency:
+      group: "aws-site"
+      cancel-in-progress: false
+    env:
+      AWS_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ./pages
+      - name: Unpack
+        run: mkdir _site && tar -xf pages/artifact.tar -C _site && ls _site | head
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Find the madebyzack.co.uk DNS zone
+        id: zone
+        run: |
+          Z=$(aws route53 list-hosted-zones-by-name --dns-name madebyzack.co.uk --query "HostedZones[?Name=='madebyzack.co.uk.'].Id | [0]" --output text | sed 's#/hostedzone/##')
+          if [ -z "$Z" ] || [ "$Z" = "None" ]; then echo "::error::No Route 53 zone for madebyzack.co.uk in this AWS account"; exit 1; fi
+          echo "id=$Z" >> "$GITHUB_OUTPUT"
+      - name: Set up or update the website on AWS (first time takes 5 to 20 minutes)
+        run: |
+          aws cloudformation deploy --stack-name madebyzack-site --template-file backend/site.yaml \
+            --no-fail-on-empty-changeset --parameter-overrides "HostedZoneId=${{ steps.zone.outputs.id }}"
+      - name: Upload the site
+        id: up
+        run: |
+          out() { aws cloudformation describe-stacks --stack-name madebyzack-site --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          B=$(out BucketName); D=$(out DistributionId); H=$(out DistributionDomain)
+          aws s3 sync _site "s3://$B" --delete --no-progress --cache-control "public, max-age=600" --only-show-errors
+          aws cloudfront create-invalidation --distribution-id "$D" --paths "/*" --query Invalidation.Id --output text
+          echo "host=$H" >> "$GITHUB_OUTPUT"
+          echo "::notice title=AWS copy of the site::https://$H/"
+      - name: Point madebyzack.co.uk at AWS (only when content/hosting.json says so)
+        run: |
+          if [ "$(jq -r '.dns_on_aws' content/hosting.json)" != "true" ]; then echo "DNS stays on GitHub Pages"; exit 0; fi
+          H="${{ steps.up.outputs.host }}"
+          cat > dns.json <<JSON
+          {"Comment": "madebyzack.co.uk to CloudFront", "Changes": [
+            {"Action": "UPSERT", "ResourceRecordSet": {"Name": "madebyzack.co.uk.", "Type": "A", "AliasTarget": {"HostedZoneId": "Z2FDTNDATAQYW2", "DNSName": "$H.", "EvaluateTargetHealth": false}}},
+            {"Action": "UPSERT", "ResourceRecordSet": {"Name": "madebyzack.co.uk.", "Type": "AAAA", "AliasTarget": {"HostedZoneId": "Z2FDTNDATAQYW2", "DNSName": "$H.", "EvaluateTargetHealth": false}}},
+            {"Action": "UPSERT", "ResourceRecordSet": {"Name": "www.madebyzack.co.uk.", "Type": "CNAME", "TTL": 300, "ResourceRecords": [{"Value": "$H"}]}}
+          ]}
+          JSON
+          aws route53 change-resource-record-sets --hosted-zone-id "${{ steps.zone.outputs.id }}" --change-batch file://dns.json --query ChangeInfo.Status --output text
+          echo "::notice title=DNS::madebyzack.co.uk now points at AWS CloudFront ($H)"

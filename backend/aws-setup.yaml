@@ -1,9 +1,10 @@
-# ONE-TIME SETUP (updated 2026-12-12 for live games: update the existing stack with this file). Zack uploads this file once in the AWS console
+# ONE-TIME SETUP (updated 2026-12-12 for live games, then again the same day for the website + email on AWS:
+# update the existing stack with this file). Zack uploads this file once in the AWS console
 # (CloudFormation > Create stack). It lets GitHub, and only the main branch of
 # Zbrittain/madebyzack, set up and update the sign-in API in London (eu-west-2),
 # whichever region the stack itself is created in. No passwords or keys are made.
 AWSTemplateFormatVersion: "2010-09-09"
-Description: Lets GitHub Actions deploy the MadeByZack sign-in API.
+Description: Lets GitHub Actions deploy the MadeByZack sign-in API, website and email.
 
 Parameters:
   CreateGitHubConnection:
@@ -51,12 +52,16 @@ Resources:
                 Action: cloudformation:*
                 Resource:
                   - !Sub arn:aws:cloudformation:eu-west-2:${AWS::AccountId}:stack/madebyzack-api/*
+                  - !Sub arn:aws:cloudformation:eu-west-2:${AWS::AccountId}:stack/madebyzack-mail/*
+                  - !Sub arn:aws:cloudformation:us-east-1:${AWS::AccountId}:stack/madebyzack-site/*
               - Effect: Allow
                 Action: [cloudformation:GetTemplateSummary, cloudformation:ValidateTemplate, cloudformation:DescribeStacks]
                 Resource: "*"
               - Effect: Allow
                 Action: lambda:*
-                Resource: !Sub arn:aws:lambda:eu-west-2:${AWS::AccountId}:function:madebyzack-api*
+                Resource:
+                  - !Sub arn:aws:lambda:eu-west-2:${AWS::AccountId}:function:madebyzack-api*
+                  - !Sub arn:aws:lambda:eu-west-2:${AWS::AccountId}:function:madebyzack-mail*
               - Effect: Allow
                 Action: dynamodb:*
                 Resource: !Sub arn:aws:dynamodb:eu-west-2:${AWS::AccountId}:table/madebyzack-*
@@ -64,7 +69,9 @@ Resources:
                 Action: [iam:CreateRole, iam:DeleteRole, iam:GetRole, iam:PassRole, iam:PutRolePolicy, iam:DeleteRolePolicy,
                          iam:GetRolePolicy, iam:AttachRolePolicy, iam:DetachRolePolicy, iam:TagRole, iam:UntagRole,
                          iam:UpdateAssumeRolePolicy, iam:ListRolePolicies, iam:ListAttachedRolePolicies]
-                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/madebyzack-api-*
+                Resource:
+                  - !Sub arn:aws:iam::${AWS::AccountId}:role/madebyzack-api-*
+                  - !Sub arn:aws:iam::${AWS::AccountId}:role/madebyzack-mail-*
               - Effect: Allow
                 Action: [ssm:GetParameter, ssm:PutParameter]
                 Resource: !Sub arn:aws:ssm:eu-west-2:${AWS::AccountId}:parameter/madebyzack/*
@@ -78,6 +85,21 @@ Resources:
                   - arn:aws:apigateway:eu-west-2::/tags/*
               - Effect: Allow
                 Action: [logs:CreateLogGroup, logs:PutRetentionPolicy, logs:DeleteLogGroup, logs:DescribeLogGroups, logs:TagResource]
+                Resource: "*"
+
+              # 2026-12-12: the website on AWS (S3 + CloudFront + HTTPS certificate, DNS in Route 53) and
+              # @madebyzack.co.uk email (Amazon SES receives mail and a small function forwards it).
+              - Effect: Allow
+                Action: s3:*
+                Resource:
+                  - arn:aws:s3:::madebyzack-site-*
+                  - arn:aws:s3:::madebyzack-mail-*
+              - Effect: Allow
+                Action: [cloudfront:*, acm:*, ses:*]
+                Resource: "*"
+              - Effect: Allow
+                Action: [route53:ChangeResourceRecordSets, route53:GetChange, route53:GetHostedZone,
+                         route53:ListHostedZones, route53:ListHostedZonesByName, route53:ListResourceRecordSets]
                 Resource: "*"
 
 Outputs:

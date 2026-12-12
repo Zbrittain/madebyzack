@@ -1,0 +1,200 @@
+# Email for @madebyzack.co.uk (London). Made and updated by GitHub Actions (.github/workflows/deploy-mail.yml).
+# Mail to ANY address @madebyzack.co.uk (hello@, zack@ ...) arrives at Amazon SES, is kept for 30 days in a
+# private bucket, and is forwarded to Zack's own inbox (ForwardTo, from the MAIL_FORWARD_TO GitHub variable).
+# Replying in Gmail goes to the real sender. Sending AS hello@madebyzack.co.uk: Gmail "Send mail as" with
+# SES SMTP details (see backend/README.md, Email). Cost: pennies (SES receiving is about $0.10 per 1,000 emails).
+AWSTemplateFormatVersion: "2010-09-09"
+Description: MadeByZack email (receive and forward @madebyzack.co.uk).
+
+Parameters:
+  HostedZoneId:
+    Type: String
+  ForwardTo:
+    Type: String
+    Description: Where mail is forwarded (Zack's own inbox). Not stored in the repo.
+  DomainName:
+    Type: String
+    Default: madebyzack.co.uk
+
+Resources:
+  # The domain: proves we own it and signs mail we send (DKIM), so it doesn't land in spam.
+  Domain:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref DomainName
+      DkimSigningAttributes: {NextSigningKeyLength: RSA_2048_BIT}
+
+  # Zack's own inbox must be verified while SES is in its starter "sandbox" (AWS emails him a link once).
+  ForwardInbox:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref ForwardTo
+
+  Dkim1:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt Domain.DkimDNSTokenName1
+      Type: CNAME
+      TTL: "1800"
+      ResourceRecords: [!GetAtt Domain.DkimDNSTokenValue1]
+  Dkim2:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt Domain.DkimDNSTokenName2
+      Type: CNAME
+      TTL: "1800"
+      ResourceRecords: [!GetAtt Domain.DkimDNSTokenValue2]
+  Dkim3:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt Domain.DkimDNSTokenName3
+      Type: CNAME
+      TTL: "1800"
+      ResourceRecords: [!GetAtt Domain.DkimDNSTokenValue3]
+
+  # Tells the world's mail servers to deliver @madebyzack.co.uk mail to SES in London.
+  MailExchange:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: MX
+      TTL: "300"
+      ResourceRecords: ["10 inbound-smtp.eu-west-2.amazonaws.com"]
+
+  Dmarc:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub "_dmarc.${DomainName}"
+      Type: TXT
+      TTL: "3600"
+      ResourceRecords: ['"v=DMARC1; p=none;"']
+
+  MailBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub madebyzack-mail-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules: [{Id: expire, Status: Enabled, ExpirationInDays: 30}]
+
+  MailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref MailBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ses.amazonaws.com}
+            Action: s3:PutObject
+            Resource: !Sub "${MailBucket.Arn}/*"
+            Condition:
+              StringEquals: {AWS:SourceAccount: !Ref AWS::AccountId}
+
+  ForwarderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      Policies:
+        - PolicyName: forward
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - {Effect: Allow, Action: s3:GetObject, Resource: !Sub "${MailBucket.Arn}/*"}
+              - {Effect: Allow, Action: [ses:SendRawEmail, ses:SendEmail], Resource: "*"}
+              - {Effect: Allow, Action: [logs:CreateLogStream, logs:PutLogEvents], Resource: "*"}
+
+  ForwarderLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/madebyzack-mail-forward
+      RetentionInDays: 14
+
+  Forwarder:
+    Type: AWS::Lambda::Function
+    DependsOn: ForwarderLogs
+    Properties:
+      FunctionName: madebyzack-mail-forward
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Timeout: 30
+      MemorySize: 256
+      Role: !GetAtt ForwarderRole.Arn
+      Environment:
+        Variables:
+          BUCKET: !Ref MailBucket
+          FORWARD_TO: !Ref ForwardTo
+          FROM: !Sub "forward@${DomainName}"
+      Code:
+        ZipFile: |
+          // Forwards one email that SES saved in S3. The From becomes our own address (so Gmail trusts it)
+          // and Reply-To is the real sender, so pressing Reply in Gmail answers them.
+          const { S3Client, GetObjectCommand } = require('@aws-sdk/client-s3');
+          const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2');
+          const s3 = new S3Client({}), ses = new SESv2Client({});
+          const DROP = /^(from|return-path|sender|message-id|dkim-signature|reply-to|x-ses-[\w-]+|received-spf|authentication-results|arc-[\w-]+)$/i;
+          exports.handler = async (event) => {
+            const rec = event.Records[0].ses, r = rec.receipt;
+            if ([r.spamVerdict, r.virusVerdict].some(v => v && v.status === 'FAIL')) { console.log('dropped spam/virus'); return; }
+            const obj = await s3.send(new GetObjectCommand({ Bucket: process.env.BUCKET, Key: rec.mail.messageId }));
+            const raw = await obj.Body.transformToString('latin1');
+            const cut = raw.search(/\r?\n\r?\n/);
+            const head = cut < 0 ? raw : raw.slice(0, cut), body = cut < 0 ? '' : raw.slice(cut);
+            const lines = [], keep = [];
+            for (const l of head.split(/\r?\n/)) { if (/^[ \t]/.test(l) && lines.length) lines[lines.length - 1] += '\r\n' + l; else lines.push(l); }
+            let from = '', replyTo = '';
+            for (const l of lines) {
+              const name = l.split(':')[0].trim();
+              if (/^from$/i.test(name)) from = l.slice(l.indexOf(':') + 1).trim();
+              if (/^reply-to$/i.test(name)) replyTo = l.slice(l.indexOf(':') + 1).trim();
+              if (!DROP.test(name)) keep.push(l);
+            }
+            const who = (from.replace(/<[^>]*>/, '').replace(/"/g, '').trim() || from.replace(/[<>]/g, '')).replace(/[\r\n]+\s*/g, ' ').slice(0, 60);
+            keep.unshift('From: "' + who.replace(/"/g, '') + ' (via MadeByZack)" <' + process.env.FROM + '>', 'Reply-To: ' + (replyTo || from));
+            const data = Buffer.from(keep.join('\r\n') + body, 'latin1');
+            await ses.send(new SendEmailCommand({
+              FromEmailAddress: process.env.FROM,
+              Destination: { ToAddresses: [process.env.FORWARD_TO] },
+              Content: { Raw: { Data: data } }
+            }));
+            console.log('forwarded', rec.mail.messageId);
+          };
+
+  SesInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Forwarder
+      Action: lambda:InvokeFunction
+      Principal: ses.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  RuleSet:
+    Type: AWS::SES::ReceiptRuleSet
+    Properties:
+      RuleSetName: madebyzack-mail
+
+  Rule:
+    Type: AWS::SES::ReceiptRule
+    DependsOn: [MailBucketPolicy, SesInvoke]
+    Properties:
+      RuleSetName: !Ref RuleSet
+      Rule:
+        Name: forward-all
+        Enabled: true
+        ScanEnabled: true
+        TlsPolicy: Optional
+        Recipients: [!Ref DomainName]
+        Actions:
+          - S3Action: {BucketName: !Ref MailBucket}
+          - LambdaAction: {FunctionArn: !GetAtt Forwarder.Arn, InvocationType: Event}
