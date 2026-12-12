@@ -475,16 +475,20 @@
     function stop() { SFX.stop(); cancelAnimationFrame(raf); document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); }
 
     // ---------------------------------------------------------------- drawing (tilted camera)
-    var W = 0, H = 0, S = 20, dots = [], VIEW = { lo: 6, hi: PH - 4, xl: 14, xh: PW - 14 };
-    for (i = 0; i < 260; i++) dots.push([Math.random(), Math.random(), i % 5]);
+    var W = 0, H = 0, S = 20, dots = [], VIEW = { lo: 6, hi: PH - 4, above: 10, half: 20 };
+    for (i = 0; i < 700; i++) dots.push([Math.random(), Math.random(), i % 5]);
     function size() { var r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(200, r.height); cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
       // Zoom so the pitch fills the box whatever its shape, and work out how far the camera may travel so the view
       // never runs off the pitch into empty space (the box is taller in full screen and on small windows)
       S = Math.max(W / 44, H / 30);
       var v = (H / 2) / (S * 0.6), below = (-1 + Math.sqrt(1 + 0.036 * v)) / 0.018, above = v / Math.max(0.3, 1 - 0.009 * v), half = W / 2 / S;
-      var lo = above - 7, hi = PH + 3.6 - below; if (hi < lo) lo = hi = (lo + hi) / 2;
-      var xl = half - 6, xh = PW - half + 6; if (xh < xl) xl = xh = PW / 2;
-      VIEW = { lo: lo, hi: hi, xl: xl, xh: xh }; fitQ(); }
+      var lo = above - 7, hi = PH + 0.9 - below; if (hi < lo) lo = hi = (lo + hi) / 2;
+      VIEW = { lo: lo, hi: hi, above: above, half: half }; fitQ(); }
+    // Side limits for the camera: work out how wide the view is on the row you are driving on (it changes with the
+    // tilt), so the side wall stops at the screen edge there and you never see empty space beside it. Any gap further up
+    // the screen shows the crowd stands, not blackness.
+    function camX(ty, want, row) { var d = row - ty, k = d < 0 ? 1 / (1 - d * 0.009) : 1 + d * 0.009, hw = VIEW.half / k;
+      var xl = hw - 2.2, xh = PW + 2.2 - hw; return xh < xl ? PW / 2 : clamp(want, xl, xh); }
     function pr(x, y, z) { var d = y - G.cam.y, k = d < 0 ? 1 / (1 - d * 0.009) : 1 + d * 0.009; return [W / 2 + (x - G.cam.x) * S * k, H * 0.5 + d * S * 0.6 * k - (z || 0) * S * k * 0.85, k]; }
     function quad(pts, fill, alpha) { ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = fill; ctx.beginPath(); for (var n = 0; n < pts.length; n++) { var q = pr(pts[n][0], pts[n][1], pts[n][2]); n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
     function line(a, b, col, lw) { var p = pr(a[0], a[1], a[2]), q = pr(b[0], b[1], b[2]); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
@@ -554,11 +558,11 @@
     }
     function draw() {
       // the camera follows you, looking a little ahead
-      var tx = clamp(me.x + me.vx * 0.25, VIEW.xl, VIEW.xh), ty = clamp(me.y + me.vy * 0.2 + 2, VIEW.lo, VIEW.hi);
+      var ty = clamp(me.y + me.vy * 0.2 + 2, VIEW.lo, VIEW.hi), tx = camX(ty, me.x + me.vx * 0.25, clamp(me.y, 0, PH));
       G.cam.x += (tx - G.cam.x) * 0.08; G.cam.y += (ty - G.cam.y) * 0.08;
-      ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#171b3a"; ctx.fillRect(0, 0, W, H);
-      var wt = pr(0, 0, 4)[1]; ctx.fillStyle = "#22284f"; ctx.fillRect(0, 0, W, Math.max(0, wt));
-      for (var n = 0; n < dots.length; n++) { var dx = ((dots[n][0] * 1800 - G.cam.x * S * 0.5) % 1800 + 1800) % 1800 - 200, dy = dots[n][1] * (wt - 8); if (dy < 2) continue; ctx.globalAlpha = 0.5; ctx.fillStyle = ["#ff6b6b", "#ffd166", "#4cc9f0", "#b388eb", "#90be6d"][dots[n][2]]; ctx.beginPath(); ctx.arc(dx, dy, 3, 0, 7); ctx.fill(); }
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#22284f"; ctx.fillRect(0, 0, W, H);
+      // crowd stands all round the arena (only seen past the walls)
+      for (var n = 0; n < dots.length; n++) { var dx = ((dots[n][0] * 1800 - G.cam.x * S * 0.5) % 1800 + 1800) % 1800 - 200, dy = ((dots[n][1] * 1400 - G.cam.y * S * 0.3) % 1400 + 1400) % 1400 - 200; ctx.globalAlpha = 0.5; ctx.fillStyle = ["#ff6b6b", "#ffd166", "#4cc9f0", "#b388eb", "#90be6d"][dots[n][2]]; ctx.beginPath(); ctx.arc(dx, dy, 3, 0, 7); ctx.fill(); }
       ctx.globalAlpha = 1;
       for (n = 0; n < Math.ceil(PW / 10); n++) quad([[n * 10, 0], [Math.min(PW, n * 10 + 10.05), 0], [Math.min(PW, n * 10 + 10.05), PH], [n * 10, PH]], n % 2 ? "#3f8f63" : "#398559");
       quad([[0, 0], [PW * 0.18, 0], [PW * 0.18, PH], [0, PH]], BLUE, 0.16); quad([[PW * 0.82, 0], [PW, 0], [PW, PH], [PW * 0.82, PH]], ORANGE, 0.16);
