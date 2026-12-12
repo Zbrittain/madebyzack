@@ -16,13 +16,19 @@
   var SIZES = { s: { w: 70, h: 42, n: 2, balls: 1, name: "Small", line: "2 v 2, 1 ball" },
                 m: { w: 100, h: 60, n: 3, balls: 1, name: "Medium", line: "3 v 3, 1 ball" },
                 l: { w: 130, h: 78, n: 5, balls: 2, name: "Big", line: "5 v 5, 2 balls" } };
-  var LEVELS = { easy: ["Easy", 0.6], normal: ["Normal", 0.76], hard: ["Hard", 0.9] };
+  // Computer kart levels: [name, speed, boost refill a second, hit power] (Zack, 2026-12-12: an Extreme level
+  // that is really really good, and computer karts with loads of boost)
+  var LEVELS = { easy: ["Easy", 0.6, 8, 0], normal: ["Normal", 0.76, 14, 0.1], hard: ["Hard", 0.9, 22, 0.2], extreme: ["Extreme", 1.04, 40, 0.35] };
   // Pit stop upgrades: [key, name, what it does, gem price for level 1 (x level after that), colour]
   var UPS = [["engine", "Faster engine", "Higher top speed", 20, "#ff9f43"], ["bumper", "Big bumper", "Hit the ball harder", 30, "#e05a6a"],
              ["boost", "Long boost", "Boost lasts longer", 25, "#7be08f"], ["grip", "Better grip", "Turn without sliding", 20, "#4cc9f0"],
              ["magnet", "Ball magnet", "The ball drifts towards you", 35, "#b388eb"]];
   var UP = {}; UPS.forEach(function (u) { UP[u[0]] = u; });
-  var BOTS = ["Electric Dragon", "Tiny Planet", "Ultra Owl", "Sunny Fox", "Rocket Koala", "Brave Llama", "Jolly Panda", "Cosmic Cat", "Magic Moth"];
+  // Computer karts are always called Bob (Zack, 2026-12-12). In class matches (stage 2) Bobs will fill up a short team.
+  var BOT_NAME = "Bob";
+  // Kart speed for everyone (setup, Zack 2026-12-12: "make them slower"), and energy to drive (on by default)
+  var SPEEDS = { slow: ["Slow", 0.7], normal: ["Normal", 0.85], fast: ["Fast", 1] };
+  var E_DRIVE = 1.6, E_BOOST = 26, E_LOW = 25, E_RIGHT = 34, CRAWL = 0.3;
   var LOOKS = [{ skin: 5, hair: "curly", hairC: 0, top: "jumper_red" }, { skin: 2, hair: "long", hairC: 3, top: "tee_purple" },
                { skin: 6, hair: "short", hairC: 0, top: "puffer_mustard", hat: "beanie_coral" }, { skin: 0, hair: "long", hairC: 4, top: "polo_green" },
                { skin: 3, hair: "short", hairC: 1, top: "space_white" }, { skin: 4, hair: "bun", hairC: 0, top: "jacket_coral" },
@@ -37,7 +43,7 @@
   var calm = function () { return document.documentElement.getAttribute("data-motion") === "reduce"; };
 
   var KEY = "mbz-bb-setup";
-  var setup = Object.assign({ subs: [], tab: "gcse", mins: 5, size: "m", level: "normal" }, SH.get(KEY) || {});
+  var setup = Object.assign({ subs: [], tab: "gcse", mins: 5, size: "m", level: "normal", sound: "on", speed: "normal", energy: "on" }, SH.get(KEY) || {});
   if (!Array.isArray(setup.subs)) setup.subs = [];
   var G = null, raf = 0;
 
@@ -52,6 +58,70 @@
   }
   function user() { var u = SH.get("mbz-user"); return u && u.nick ? u : null; }
   function myLook() { var u = user(); return (u && u.look && u.look !== "guest" && typeof u.look === "object") ? u.look : { skin: 1, hair: "short", hairC: 0, top: "hoodie_teal" }; }
+
+  // ------------------------------------------------------------------ sound effects (Zack, 2026-12-12)
+  // All made in the browser with Web Audio (no sound files, nothing to licence). Short and soft, so a room full of
+  // them isn't awful. Off with the setup switch or the M key.
+  var SFX = (function () {
+    var ac = null, master = null, noiseBuf = null, boostSrc = null, boostGain = null, last = {};
+    function ok() { return setup.sound !== "off"; }
+    function ctx() {
+      if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); master = ac.createGain(); master.gain.value = 0.5; master.connect(ac.destination); }
+      if (ac.state === "suspended") ac.resume();
+      return ac;
+    }
+    function noise() {
+      if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      return noiseBuf;
+    }
+    // one note: wave type, start and end pitch, length, loudness, delay
+    function tone(type, f1, f2, len, vol, at) {
+      var c = ctx(); if (!c) return; var t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, t); if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02);
+    }
+    function hiss(len, vol, freq, at, q) {
+      var c = ctx(); if (!c) return; var t = c.currentTime + (at || 0), n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      n.buffer = noise(); f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q || 1;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t + len + 0.05);
+    }
+    // the same sound can't pile up faster than every ms milliseconds
+    function gap(k, ms) { var n = Date.now(); if (last[k] && n - last[k] < ms) return false; last[k] = n; return true; }
+    var api = {
+      kick: function (power, mine) { if (!ok() || !gap("kick" + (mine ? 1 : 0), 90)) return; var v = Math.min(1, power / 30) * (mine ? 0.55 : 0.25); tone("sine", 160, 55, 0.16, v); hiss(0.06, v * 0.4, 900); },
+      bump: function () { if (!ok() || !gap("bump", 140)) return; tone("triangle", 220, 90, 0.12, 0.3); tone("square", 520, 300, 0.06, 0.05); },
+      right: function () { if (!ok()) return; tone("triangle", 660, 660, 0.12, 0.22); tone("triangle", 990, 990, 0.2, 0.22, 0.09); },
+      wrong: function () { if (!ok()) return; tone("sine", 300, 200, 0.25, 0.18); },
+      buy: function () { if (!ok()) return; [880, 1175, 1568].forEach(function (f, i) { tone("square", f, f, 0.09, 0.07, i * 0.06); }); },
+      // a referee's whistle: one blast for kick off, two (short, long) for full time
+      whistle: function (end) {
+        if (!ok()) return;
+        (end ? [[0, 0.22], [0.32, 0.55]] : [[0, 0.4]]).forEach(function (b) { tone("sine", 2350, 2300, b[1], 0.12, b[0]); tone("sine", 2420, 2380, b[1], 0.05, b[0]); });
+      },
+      goal: function (ours) {
+        if (!ok()) return;
+        if (ours) { [523, 659, 784, 1047].forEach(function (f, i) { tone("square", f, f, 0.16, 0.08, i * 0.11); }); hiss(1.6, 0.2, 1400, 0.1, 0.6); }
+        else { tone("sawtooth", 196, 130, 0.5, 0.07); hiss(0.9, 0.08, 900, 0.05, 0.6); }
+      },
+      // a soft rushing sound while you hold boost
+      boost: function (on) {
+        if (!ok()) on = false;
+        if (on && !boostSrc) {
+          var c = ctx(); if (!c) return; var f = c.createBiquadFilter();
+          boostSrc = c.createBufferSource(); boostSrc.buffer = noise(); boostSrc.loop = true; f.type = "bandpass"; f.frequency.value = 650; f.Q.value = 0.8;
+          boostGain = c.createGain(); boostGain.gain.setValueAtTime(0.0001, c.currentTime); boostGain.gain.exponentialRampToValueAtTime(0.14, c.currentTime + 0.12);
+          boostSrc.connect(f); f.connect(boostGain); boostGain.connect(master); boostSrc.start();
+        } else if (!on && boostSrc) {
+          var t = ac.currentTime, s0 = boostSrc; boostGain.gain.cancelScheduledValues(t); boostGain.gain.setValueAtTime(boostGain.gain.value, t); boostGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+          s0.stop(t + 0.2); boostSrc = null;
+        }
+      },
+      stop: function () { api.boost(false); }
+    };
+    return api;
+  })();
 
   // ------------------------------------------------------------------ setup screen (same parts as the Host a game setup)
   function seg(key, opts) {
@@ -75,8 +145,14 @@
       '<div class="gcard"><p class="g-lbl">Game length</p>' + seg("mins", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"]]) + "</div>" +
       '<div class="gcard"><p class="g-lbl">Arena size' + info("Small is 2 against 2 with one ball. Medium is 3 against 3 with one ball. Big is 5 against 5 with two balls.") + "</p>" +
       seg("size", Object.keys(SIZES).map(function (k) { return [k, SIZES[k].name]; })) + "</div>" +
-      '<div class="gcard"><p class="g-lbl">Computer karts' + info("How fast and clever the other karts are, on both teams.") + "</p>" +
+      '<div class="gcard"><p class="g-lbl">Computer karts' + info("How fast and clever the other karts (all called Bob) are, on both teams. Extreme Bobs are really good and boost nearly all the time.") + "</p>" +
       seg("level", Object.keys(LEVELS).map(function (k) { return [k, LEVELS[k][0]]; })) + "</div>" +
+      '<div class="gcard"><p class="g-lbl">Kart speed' + info("How fast every kart drives, before any boost. Slow is calmer and easier to steer.") + "</p>" +
+      seg("speed", Object.keys(SPEEDS).map(function (k) { return [k, SPEEDS[k][0]]; })) + "</div>" +
+      '<div class="gcard"><p class="g-lbl">Energy to drive' + info("On: driving uses a little energy and boosting uses a lot. Right answers fill it up. When it runs out your kart crawls very slowly until you answer, and you get a warning first. Off: driving is free and energy is only used for boost.") + "</p>" +
+      seg("energy", [["on", "On"], ["off", "Off"]]) + "</div>" +
+      '<div class="gcard"><p class="g-lbl">Sound effects' + info("Bumps, kicks, boosts, goals and right answers make a sound. Press M during the game to switch them on or off.") + "</p>" +
+      seg("sound", [["on", "On"], ["off", "Off"]]) + "</div>" +
       '<button type="button" class="gbtn g-startbig" id="go">' + ICO.play + 'Play</button><p class="gm g-small" role="status" id="setmsg"></p></div></div>');
     // The topics card gets its step number, like the Host a game setup
     var l = root.querySelector(".tp-wrap .g-lbl"); if (l) { l.classList.add("g-sechead"); l.innerHTML = '<i class="g-stepno">1</i>Topics'; }
@@ -109,34 +185,37 @@
   }
 
   function play(qs) {
-    var Z = SIZES[setup.size] || SIZES.m, PW = Z.w, PH = Z.h, GH = Math.round(PH * 0.38), u = user();
+    var Z = SIZES[setup.size] || SIZES.m, PW = Z.w, PH = Z.h, GH = Math.round(PH * 0.38), u = user(), useE = setup.energy !== "off", EN = useE ? "energy" : "boost";
     root.setAttribute("data-g", "bumper");
     // The You pill, then gems right after the name (the same place in every game), boost, the score and the time left
     var you = root.querySelector(":scope > .g-you") || document.createElement("p");
     you.className = "g-you"; you.innerHTML = '<span class="g-youface" id="bb-face"></span><span>You are <b>' + esc(u ? u.nick : "Guest") + "</b></span>";
     root.insertBefore(you, root.firstChild);
     SH.draw('<div class="spread"><div id="c-hud" class="g-row c-hud"><span class="pill g-gems tabnum" id="bb-gems" title="Gems: spend them at a pit stop">' + GEM + "<b>0</b></span>" +
-      '<span class="c-energy" id="bb-en" title="Boost: hold Space to use it"><span class="c-en tabnum">' + BOLT + '<b id="bb-bn">50</b></span><span class="c-bar" aria-hidden="true"><i id="bb-boost"></i></span></span>' +
+      '<span class="c-energy" id="bb-en" title="' + (useE ? "Energy: driving uses a little, holding Space to boost uses a lot" : "Boost: hold Space to use it") + '"><span class="c-en tabnum">' + BOLT + '<b id="bb-bn">50</b></span><span class="c-bar" aria-hidden="true"><i id="bb-boost"></i></span></span>' +
       '<span class="pill bb-score"><b class="bb-b">Blue <span id="bb-sb">0</span></b><em>v</em><b class="bb-o"><span id="bb-so">0</span> Orange</b></span></div>' +
       '<span class="g-row"><span class="pill tabnum" id="tleft"></span></span></div>' +
-      '<div class="c-grid"><div class="c-play"><div class="bb-stage" id="bb-stage"><canvas id="bb-cv" class="c-cv" role="img" aria-label="The arena. Drive with W, A, S, D or the arrow keys. Hold Space to boost."></canvas>' +
+      '<div class="c-grid"><div class="c-play"><div class="bb-stage" id="bb-stage"><div class="c-empty" id="bb-empty" role="alert" hidden></div><canvas id="bb-cv" class="c-cv" role="img" aria-label="The arena. Drive with W, A, S, D or the arrow keys. Hold Space to boost."></canvas>' +
       '<canvas id="bb-mini" class="bb-mini" width="180" height="112" aria-hidden="true"></canvas>' +
       '<div class="bb-ptr" id="bb-p-own"></div><div class="bb-ptr" id="bb-p-their"></div><div class="bb-ptr bb-ptr-pit" id="bb-p-pit"></div>' +
       '<div class="bb-pop" id="bb-pop" hidden></div><div class="bb-flash" id="bb-flash" role="status" hidden></div></div>' +
       '<div class="bb-keys" aria-label="Controls"><span><span class="bb-wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Drive</span>' +
-      '<span><kbd class="bb-space">Space</kbd>Hold to boost</span><span><kbd>B</kbd>Buy at a pit stop</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>Answer</span></div></div>' +
+      '<span><kbd class="bb-space">Space</kbd>Hold to boost</span><span><kbd>B</kbd>Buy at a pit stop</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>Answer</span><span id="bb-snd"><kbd>M</kbd>' + (setup.sound === "off" ? "Sound off" : "Sound on") + "</span></div></div>" +
       '<div class="c-q" id="c-q"></div></div>');
     var $ = function (id) { return root.querySelector("#" + id); };
     var cv = $("bb-cv"), ctx = cv.getContext("2d"), stage = $("bb-stage"), mini = $("bb-mini").getContext("2d");
     var me = { x: PW * 0.3, y: PH / 2, vx: 0, vy: 0, ang: 0, team: 0, name: "You", me: true, img: headImg(myLook()), spin: 0 };
     try { $("bb-face").innerHTML = window.MBZA.svg(window.MBZA.CROP.head, myLook()); } catch (e) {}
-    var karts = [me], names = shuffle(BOTS.slice()), looks = shuffle(LOOKS.slice());
-    for (var i = 1; i < Z.n * 2; i++) karts.push({ x: 0, y: 0, vx: 0, vy: 0, ang: 0, team: i < Z.n ? 0 : 1, name: names[(i - 1) % names.length], bot: true, img: headImg(looks[(i - 1) % looks.length]), spin: 0, wob: Math.random() * 9 });
+    var karts = [me], looks = shuffle(LOOKS.slice());
+    for (var i = 1; i < Z.n * 2; i++) karts.push({ x: 0, y: 0, vx: 0, vy: 0, ang: 0, team: i < Z.n ? 0 : 1, name: BOT_NAME, bot: true, boost: 100, img: headImg(looks[(i - 1) % looks.length]), spin: 0, wob: Math.random() * 9 });
     var balls = []; for (i = 0; i < Z.balls; i++) balls.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, last: null });
     var pads = [["engine", 0.25, 5], ["bumper", 0.5, 5], ["boost", 0.75, 5], ["grip", 0.25, PH - 5], ["magnet", 0.5, PH - 5], ["engine", 0.75, PH - 5]].map(function (p) { return { k: p[0], x: PW * p[1], y: p[2] }; });
     G = { PW: PW, PH: PH, karts: karts, balls: balls, me: me, score: [0, 0], gems: 0, boost: 50, lvl: { engine: 0, bumper: 0, boost: 0, grip: 0, magnet: 0 },
           left: setup.mins * 60, total: setup.mins * 60, pause: 0, paused: false, live: false, cam: { x: me.x, y: me.y }, keys: {}, qs: qs, qi: 0, right: 0, asked: 0, mine: 0, over: false, pad: null,
-          botK: (LEVELS[setup.level] || LEVELS.normal)[1] };
+          bot: LEVELS[setup.level] || LEVELS.normal };
+    G.botK = G.bot[1];
+    G.spd = (SPEEDS[setup.speed] || SPEEDS.normal)[1]; G.useE = setup.energy !== "off";
+    if (G.useE) G.boost = 60;
     // The shell's view of this match (like a hosted game's state): it drives the top row buttons, the time bar,
     // the How to play slides before kick off and the How to play card
     var ST = SH.play({ mode: "bumper", phase: "live", startAt: Date.now() + 17000, endsAt: 0, settings: {} });
@@ -166,7 +245,7 @@
     function nextQ() {
       var q = G.qs[G.qi++ % G.qs.length], box = $("c-q");
       cur = { q: q, done: false, wrong: false };
-      box.innerHTML = '<p class="g-lbl">Answer to earn boost and gems</p><p class="g-big c-qtext g-qt">' + esc(q.q) + "</p>" +
+      box.innerHTML = '<p class="g-lbl">Answer to earn ' + EN + ' and gems</p><p class="g-big c-qtext g-qt">' + esc(q.q) + "</p>" +
         '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + ICO.speaker + "Read aloud</button></div>" +
         SH.answersHTML(q, { buttons: true }) + '<div id="cfb"></div>';
       box.querySelector("#say").onclick = function () { SH.speak(q); this.blur(); };
@@ -178,11 +257,12 @@
       cur.done = true; G.asked++;
       var q = cur.q, ok = n === q.c, box = $("c-q"), btn = box.querySelector('.ans button[data-i="' + n + '"]'), from = btn && FX() ? FX().at(btn) : null;
       box.querySelector(".ans").outerHTML = SH.answersHTML(q, { right: q.c, picked: n });
+      if (ok) SFX.right(); else SFX.wrong();
       if (ok) {
-        G.right++; G.boost = clamp(G.boost + 34, 0, 100); G.gems += 5;
+        G.right++; G.boost = clamp(G.boost + E_RIGHT, 0, 100); G.gems += 5;
         if (FX() && from) FX().fly(from, $("bb-gems"), GEM, { n: 5, stagger: 60 });
       }
-      box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? "Right! Boost up and +5 gems" : "Not this time.") + "</b>" +
+      box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? "Right! +" + E_RIGHT + " " + EN + " and +5 gems" : "Not this time.") + "</b>" +
         (ok ? "" : esc(q.why || "") + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       hud(); fitQ();
@@ -197,7 +277,10 @@
       var g = $("bb-gems"); if (!g) return;
       g.lastChild.textContent = G.gems;
       $("bb-boost").style.width = G.boost + "%"; $("bb-bn").textContent = Math.round(G.boost);
-      $("bb-en").className = "c-energy" + (G.boost <= 0 ? " c-zero" : G.boost < 20 ? " c-low" : "");
+      $("bb-en").className = "c-energy" + (G.boost <= 0 ? " c-zero" : G.boost < (G.useE ? E_LOW : 20) ? " c-low" : "");
+      // Warn before energy runs out, then say plainly what to do when it has (only when energy is used to drive)
+      var em = $("bb-empty"), txt = !G.useE || !G.live ? "" : G.boost <= 0 ? "<b>Out of energy!</b> Your kart crawls. Answer a question to speed up." : G.boost < E_LOW ? "<b>Low energy.</b> Answer a question soon." : "";
+      if (em._t !== txt) { em._t = txt; em.innerHTML = txt; em.hidden = !txt; em.classList.toggle("bb-low", G.boost > 0); }
       $("bb-sb").textContent = G.score[0]; $("bb-so").textContent = G.score[1]; $("tleft").textContent = SH.mmss(G.left) + " left";
     }
 
@@ -209,7 +292,9 @@
       if (t && /^(input|textarea|select)$/i.test(t.tagName)) return;
       if (G.paused) { if (!down) G.keys[k] = false; return; }
       if (MOVE[k] || k === " ") { G.keys[k] = down; e.preventDefault(); return; }
-      if (!down || !G.live) return;
+      if (!down) return;
+      if (k !== "m" && !G.live) return;
+      if (k === "m") { setup.sound = setup.sound === "off" ? "on" : "off"; SH.put(KEY, setup); if (setup.sound === "off") SFX.stop(); flash(setup.sound === "off" ? "Sound off" : "Sound on", "#3d4687", 900); var ms = $("bb-snd"); if (ms) ms.lastChild.textContent = setup.sound === "off" ? "Sound off" : "Sound on"; return; }
       if (k >= "1" && k <= "4") answer(+k - 1);
       else if (k === "b") buy();
       else if (k === "enter" && cur && cur.wrong) { e.preventDefault(); nextQ(); }
@@ -242,7 +327,7 @@
       var pad = G.pad; if (!pad || G.lvl[pad.k] >= 3) return;
       var c = price(pad.k); if (G.gems < c) return;
       if (!clicked && FX()) { var at = FX().at($("bb-pop")); FX().sparkle(at, 12); if (FX().ring) FX().ring(at, "#2ec4b6", 70); }   // a click gets this from the shell
-      G.gems -= c; G.lvl[pad.k]++; hud(); popup();
+      G.gems -= c; G.lvl[pad.k]++; hud(); popup(); SFX.buy();
       flash(UP[pad.k][1] + " level " + G.lvl[pad.k] + "!", UP[pad.k][4], 1200);
     }
     var flashT = 0;
@@ -268,11 +353,11 @@
       // the kart on this team nearest the ball attacks; the others hang back between the ball and their own goal
       var rank = 0, dme = Math.hypot(b.x - k.x, b.y - k.y);
       karts.forEach(function (o) { if (o !== k && o.team === k.team && Math.hypot(b.x - o.x, b.y - o.y) < dme) rank++; });
-      var tx, ty, slow = 1;
+      var tx, ty, slow = 1, behind = 0;
       if (rank === 0) {
         var ux = gx - b.x, uy = gy - b.y, ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
         if (b.y < BR + 4 || b.y > PH - BR - 4) { ux = gx > b.x ? 1 : -1; uy = 0; }   // ball by a long wall: push it along the wall
-        var behind = ((b.x - k.x) * ux + (b.y - k.y) * uy) / (dme || 1);
+        behind = ((b.x - k.x) * ux + (b.y - k.y) * uy) / (dme || 1);
         if (behind > 0.55) { tx = b.x + ux * 3; ty = b.y + uy * 3; slow = clamp(Math.hypot(gx - b.x, gy - b.y) / 22, 0.5, 1); }   // lined up: drive through the ball (gently near goal)
         else { var side = ((k.y - b.y) * ux - (k.x - b.x) * uy) > 0 ? 1 : -1;     // go round to the far side first
           tx = b.x - ux * (KR + BR + 2.5) + -uy * side * (behind < 0 ? 5 : 0); ty = b.y - uy * (KR + BR + 2.5) + ux * side * (behind < 0 ? 5 : 0); }
@@ -281,7 +366,14 @@
       }
       var dx = tx - k.x, dy = ty - k.y, d = Math.hypot(dx, dy);
       if (d < 1.2) dx = dy = 0;
-      drive(k, dx, dy, 16 * G.botK * slow, 34 * G.botK, 1);
+      k.trying = d >= 3;
+      // Bobs boost a lot: the attacker when it's lined up or far away, the others when they're well out of place
+      k.boost = Math.min(100, k.boost + G.bot[2] * DT);
+      var want = (rank === 0 && (slow === 1 && (d > 10 || behind > 0.55))) || (rank > 0 && d > 14);
+      if (k.boosting ? k.boost <= 0 || !want : want && k.boost > 25) k.boosting = !k.boosting;
+      if (k.boosting) k.boost = Math.max(0, k.boost - 30 * DT);
+      var bk = k.boosting ? 1.6 : 1;
+      drive(k, dx, dy, 16 * G.spd * G.botK * slow * bk, 34 * G.botK * (k.boosting ? 1.6 : 1), 1 + (G.bot[3] || 0));
     }
     var DT = 1 / 60;
     function step() {
@@ -290,19 +382,32 @@
       // you
       var dx = 0, dy = 0; for (var m in MOVE) if (G.keys[m]) { dx += MOVE[m][0]; dy += MOVE[m][1]; }
       var boosting = G.keys[" "] && G.boost > 0 && (dx || dy);
-      if (boosting) G.boost = Math.max(0, G.boost - 26 * (1 - 0.2 * G.lvl.boost) * DT);
-      me.boosting = boosting;
-      var top = 16 * (1 + 0.1 * G.lvl.engine);
+      if (boosting) G.boost = Math.max(0, G.boost - E_BOOST * (1 - 0.2 * G.lvl.boost) * DT);
+      else if (G.useE && (dx || dy)) G.boost = Math.max(0, G.boost - E_DRIVE * DT);   // driving uses a little energy
+      me.boosting = boosting; SFX.boost(!!boosting && !G.paused);
+      var crawl = G.useE && G.boost <= 0 ? CRAWL : 1;
+      var top = 16 * G.spd * (1 + 0.1 * G.lvl.engine) * crawl;
       drive(me, dx, dy, boosting ? top * 1.6 : top, boosting ? 62 : 38, 1 + 0.3 * G.lvl.grip);
       karts.forEach(function (k) { if (k.bot) botMove(k); });
+      // No pinning (Zack, 2026-12-12): a kart that is trying to move but stuck (in a corner, against a wall or squashed
+      // by others) for a second goes see-through for 1.5 s and slides out towards the middle. A kart that has just
+      // been spun is safe for 2.5 s: it can't be spun again and rivals bounce off it softly, so nobody gets picked on.
+      karts.forEach(function (k) {
+        if (k.ghost > 0) k.ghost -= DT; if (k.safe > 0) k.safe -= DT;
+        var trying = k.me ? (dx || dy) && !(G.useE && G.boost <= 0) : k.trying, sp = Math.hypot(k.vx, k.vy);
+        k.stuck = trying && sp < 2.2 && k.spin <= 0 ? (k.stuck || 0) + DT : 0;
+        if (k.stuck > 1 && !(k.ghost > 0)) { k.stuck = 0; k.ghost = 1.5; var mx = PW / 2 - k.x, my = PH / 2 - k.y, ml = Math.hypot(mx, my) || 1; k.vx = mx / ml * 12; k.vy = my / ml * 12; }
+      });
       // karts bump karts
       for (var a = 0; a < karts.length; a++) for (var b2 = a + 1; b2 < karts.length; b2++) {
         var p = karts[a], q = karts[b2], nx = q.x - p.x, ny = q.y - p.y, d = Math.hypot(nx, ny);
-        if (d >= KR * 2 || d < 0.001) continue;
+        if (d >= KR * 2 || d < 0.001 || p.ghost > 0 || q.ghost > 0) continue;
         nx /= d; ny /= d; var ov = (KR * 2 - d) / 2; p.x -= nx * ov; p.y -= ny * ov; q.x += nx * ov; q.y += ny * ov;
         var rv = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny;
+        if (p.team !== q.team && (p.safe > 0 || q.safe > 0)) rv *= 0.35;
         if (rv > 0) { p.vx -= nx * rv * 0.8; p.vy -= ny * rv * 0.8; q.vx += nx * rv * 0.8; q.vy += ny * rv * 0.8;
-          if (rv > 15 && p.team !== q.team) { var slow = Math.hypot(p.vx, p.vy) < Math.hypot(q.vx, q.vy) ? p : q; if (slow.spin <= 0) slow.spin = 0.7; } }
+          if (rv > 10 && (p.me || q.me)) SFX.bump();
+          if (rv > 15 && p.team !== q.team) { var slow = Math.hypot(p.vx, p.vy) < Math.hypot(q.vx, q.vy) ? p : q; if (slow.spin <= 0 && !(slow.safe > 0)) { slow.spin = 0.7; slow.safe = 2.5; } } }
       }
       // balls
       balls.forEach(function (b) {
@@ -316,8 +421,8 @@
           if (d >= min || d < 0.001) return;
           nx /= d; ny /= d; b.x = k.x + nx * min; b.y = k.y + ny * min; touch[k.team]++;
           var rv = (k.vx - b.vx) * nx + (k.vy - b.vy) * ny;
-          if (rv > 0) { var pow = 1.45 + (k.me ? 0.22 * G.lvl.bumper + (me.boosting ? 0.25 : 0) : 0);
-            b.vx += nx * rv * pow; b.vy += ny * rv * pow; k.vx -= nx * rv * 0.25; k.vy -= ny * rv * 0.25; if (rv > 9) b.vz = Math.min(11, rv * 0.4); b.last = k; }
+          if (rv > 0) { var pow = 1.45 + (k.me ? 0.22 * G.lvl.bumper + (me.boosting ? 0.25 : 0) : (G.bot[3] || 0) + (k.boosting ? 0.25 : 0));
+            b.vx += nx * rv * pow; b.vy += ny * rv * pow; k.vx -= nx * rv * 0.25; k.vy -= ny * rv * 0.25; if (rv > 9) b.vz = Math.min(11, rv * 0.4); b.last = k; if (rv > 4) SFX.kick(rv, k.me); }
         });
         // squeezed between both teams (or into a wall): the ball pops up and squirts towards the middle
         var nearWall = b.y < BR + 1 || b.y > PH - BR - 1 || b.x < BR + 1 || b.x > PW - BR - 1;
@@ -348,14 +453,14 @@
     }
     function goal(team, b) {
       if (G.pause > 0) return;
-      G.score[team]++; G.pause = 2.2;
+      G.score[team]++; G.pause = 2.2; SFX.goal(team === 0);
       var mine = team === 0, by = b.last && b.last.team === team ? b.last.name : "";
       if (mine && b.last === me) { G.gems += 10; G.mine++; }
       flash("GOAL! " + (team ? "Orange" : "Blue") + (by ? " (" + (by === "You" ? "you! +10 gems" : by) + ")" : ""), team ? ORANGE : BLUE, 2100);
       hud();
     }
     function finish() {
-      G.over = true; ST.phase = "done"; stop();
+      G.over = true; ST.phase = "done"; stop(); SFX.whistle(true);
       var s = G.score, win = s[0] > s[1], msg = win ? "Blue wins. That's your team!" : s[0] < s[1] ? "Orange wins this time." : "It's a draw.";
       try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: G.right, total: G.asked, win: win, practice: true } })); } catch (e) {}
       var stat = function (n, t) { return '<div><div class="g-big tabnum">' + n + '</div><div class="gm">' + t + "</div></div>"; };
@@ -367,7 +472,7 @@
       root.querySelector("#bb-change").onclick = setupScreen;
       if (win && FX() && FX().confetti) FX().confetti(60);
     }
-    function stop() { cancelAnimationFrame(raf); document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); }
+    function stop() { SFX.stop(); cancelAnimationFrame(raf); document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); }
 
     // ---------------------------------------------------------------- drawing (tilted camera)
     var W = 0, H = 0, S = 20, dots = [], VIEW = { lo: 6, hi: PH - 4, xl: 14, xh: PW - 14 };
@@ -405,8 +510,12 @@
       quad([[x0, a, 0], [x0, b, 0], [x0, b, 4], [x0, a, 4]], "#3d478f"); quad([[x0, a, 4], [x0 + t, a, 4], [x0 + t, b, 4], [x0, b, 4]], "#7d88d6");
     }
     function drawKart(k) {
+      ctx.globalAlpha = k.ghost > 0 ? 0.45 : k.safe > 0 && Math.floor(k.safe * 6) % 2 ? 0.7 : 1;
+      drawKart1(k); ctx.globalAlpha = 1;
+    }
+    function drawKart1(k) {
       var p = pr(k.x, k.y), kk = p[2], rw = KR * S * kk, rh = rw * 0.6, col = k.team ? ORANGE : BLUE, dk = k.team ? ORANGE_D : BLUE_D, ca = Math.cos(k.ang), sa = Math.sin(k.ang);
-      if (k.me && k.boosting) { var fx = p[0] - ca * rw * 1.5, fy = p[1] - sa * rh * 1.5, g = ctx.createRadialGradient(fx, fy, 2, fx, fy, rw * 1.3); g.addColorStop(0, "rgba(255,160,60,.95)"); g.addColorStop(1, "rgba(255,209,102,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(fx, fy, rw * 1.3, rh * 0.9, 0, 0, 7); ctx.fill(); }
+      if (k.boosting) { var fx = p[0] - ca * rw * 1.5, fy = p[1] - sa * rh * 1.5, g = ctx.createRadialGradient(fx, fy, 2, fx, fy, rw * 1.3); g.addColorStop(0, "rgba(255,160,60,.95)"); g.addColorStop(1, "rgba(255,209,102,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(fx, fy, rw * 1.3, rh * 0.9, 0, 0, 7); ctx.fill(); }
       ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.beginPath(); ctx.ellipse(p[0] + rw * 0.1, p[1] + rh * 0.45, rw * 1.05, rh * 1.05, 0, 0, 7); ctx.fill();
       ctx.fillStyle = dk; ctx.beginPath(); ctx.ellipse(p[0], p[1] + rh * 0.28, rw, rh, 0, 0, 7); ctx.fill();
       ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(p[0], p[1] - rh * 0.12, rw, rh, 0, 0, 7); ctx.fill(); ctx.strokeStyle = k.me ? "#ffd166" : "rgba(255,255,255,.8)"; ctx.lineWidth = Math.max(2, rw * (k.me ? 0.1 : 0.07)); ctx.stroke();
@@ -488,7 +597,8 @@
       var dt = last ? Math.min(0.1, (t - last) / 1000) : 0, now = Date.now(); last = t;
       // Paused while the How to play card or the Exit question is open; the match starts when the slides and 3, 2, 1 end
       G.paused = !!root.querySelector(":scope > .g-howcard:not([hidden]), :scope > .g-exitask:not([hidden])");
-      if (!G.live && now >= ST.startAt) { G.live = true; acc = 0; }
+      if (!G.live && now >= ST.startAt) { G.live = true; acc = 0; SFX.whistle(false); }
+      if (G.paused || !G.live) SFX.boost(false);
       if (G.live && !G.paused) { acc += dt; while (acc >= DT && !G.over) { step(); acc -= DT; } }
       if (G.over) return;
       if (G.live) { ST.endsAt = now + G.left * 1000; ST.startAt = ST.endsAt - G.total * 1000; }   // keeps the shell's time bar right through pauses

@@ -43,3 +43,5 @@ html.g-focus .game .c-grid .bb-stage canvas.c-cv,.game .bb-stage canvas.c-cv{pos
 .game .bb-final{font-size:1.5rem;margin:0;font-weight:700}
 .game .bb-endrow{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:stretch}
 .game .bb-end .g-big .b-coin{width:.9em;height:.9em}
+.game .bb-stage .c-empty{top:14px;z-index:3}
+.game .bb-stage .c-empty.bb-low{background:var(--g-warn);color:#2a1e00}
