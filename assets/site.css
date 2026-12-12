@@ -4779,6 +4779,36 @@ main.tcwide>.locbar,main.playwide>.locbar{max-width:none}
 /* "Teach this topic" strip never shows inside a lesson's Try it frame */
 html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 @media (max-width:900px){.ls-pres .pr-top{grid-template-columns:1fr auto;}.ls-pres .pr-mid{grid-column:1 / -1;grid-row:2}.ls-pres .pr-bar .pr-prev span,.ls-pres .pr-bar .pr-next span{display:none}.ls-pres .pr-bar .pr-prev,.ls-pres .pr-bar .pr-next{min-width:0}}
+
+/* ===== Lessons screens fit every width (Zack 2026-12-12: "bugs with screen views"). Design rules: no sideways overflow,
+   no chip rows wrapping, one topic-button style (square icon + name, like the Lessons list) on the builder and Rapid Recall. */
+.tl-c{grid-template-columns:240px minmax(0,1fr)}
+.tl-shelf{min-width:0;container-type:inline-size}
+@media (max-width:900px){.tl-c{grid-template-columns:minmax(0,1fr)}
+  .tl-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}}
+.tl-filt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible}
+.tl-filt button{justify-content:center;min-width:0;padding:0 10px;border-width:1px;white-space:nowrap}
+.tl-filt .sh{display:none}
+@container (max-width:640px){.tl-filt em{display:none}}
+@container (max-width:480px){.tl-filt .lg{display:none}.tl-filt .sh{display:inline}.tl-filt button{padding:0 6px}}
+.tl-shelf h3 svg{color:var(--accent)}
+.tc-topics{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin:0 0 var(--sp-4)}
+.tc-t{flex-direction:row;justify-content:flex-start;gap:10px;min-height:44px;padding:4px 10px 4px 4px;border-radius:var(--r-s);font-size:var(--fs-s);font-weight:600;color:var(--fg);text-align:left;white-space:nowrap;overflow:hidden}
+.tc-t:hover{background:var(--chip)}
+.tc-t i{width:36px;height:36px;border-radius:var(--r-s)}
+.tc-t i svg{width:20px;height:20px}
+.tc-t.on{background:var(--accent-soft);color:var(--accent)}
+.tc-t.on i{outline:0}
+.tc-chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--sp-2)}
+.tc-chips button{justify-content:center;min-width:0;padding:8px 10px;white-space:nowrap;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.tc-chips button span{overflow:hidden;text-overflow:ellipsis}
+.tc-chips button.on{box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+@media (max-width:700px){.tc-chips{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc-next{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.tc-tag.m{background:var(--accent-soft);color:var(--accent)}
+/* No gold teacher boxes (Zack 2026-12-12): teacher-only parts get a plain grey label and a hairline box */
+.tonly{background:var(--chip);color:var(--muted);border:0}
+.rv-tbox{border:1px solid var(--line);background:var(--surface)}
 /* ===== Lesson consistency stage 2 (Zack 2026-12-12) ===== */
 /* (a) (b) (c) parts: the stem, then one row per part */
 .fl-parts{display:grid;gap:6px;margin-top:8px}
