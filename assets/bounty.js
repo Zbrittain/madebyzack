@@ -59,6 +59,7 @@
       : '<p class="g-lbl">Answer to squash bugs and earn gems</p><p class="g-big g-qt">' + H.esc(s.q.q) + "</p>" +
         '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + H.ICO.speaker + "Read aloud</button></div>" +
         H.answersHTML(s.q, { buttons: true }) + '<div id="tfb"></div><p class="gm g-small">Click an answer, or press 1, 2, 3 or 4. Three in a row earns a bonus.</p>';
+    if (window.MBZFX && MBZFX.track) MBZFX.track("bounty-gems", me.coins || 0, function () { return H.root.querySelector(".t-bytes"); });
     H.draw('<div class="spread"><span class="t-bytes" aria-live="polite">' + H.face(me) + coins(me.coins) + " gems</span>" +
       '<span class="pill tabnum">' + streakHTML(me.run || 0) + (me.right || 0) + " squashed</span>" +
       '<span class="pill tabnum" id="tleft"></span></div>' +

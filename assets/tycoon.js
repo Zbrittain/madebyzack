@@ -55,6 +55,7 @@
     var key = s.n + "|" + me.bytes;
     if (busy || key === lastKey) return;
     lastKey = key;
+    if (window.MBZFX && MBZFX.track) MBZFX.track("tycoon-gems", me.bytes || 0, function () { return H.root.querySelector(".t-bytes"); }, fmt);
     H.draw('<div class="spread"><span class="t-bytes tabnum" aria-live="polite">' + H.face(me) + GEM + fmt(me.bytes) + " gems</span>" +
       '<span class="pill tabnum">' + me.right + " right · " + fmt(me.perRight) + " per answer</span>" +
       '<span class="pill tabnum" id="tleft"></span></div>' +

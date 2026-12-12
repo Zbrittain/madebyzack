@@ -918,6 +918,7 @@
         '<span class="f-csep" aria-hidden="true"></span><span class="f-bank"><span class="f-coin" aria-hidden="true"></span><b class="tabnum"></b></span></span>';
     var e = F.energy, full = Math.max(F.fullAt || 0, e); F.fullAt = full;
     el.querySelector(".c-en b").textContent = e;
+    if (window.MBZFX && MBZFX.track) { MBZFX.track("fish-en", e, el.querySelector(".c-energy")); MBZFX.track("fish-gems", Math.floor((F.wallet || 0) / GEM_KB), el.querySelector(".f-bank"), gemsNum); }
     el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < 8 ? " c-low" : "");
     el.querySelector(".c-energy .c-bar i").style.width = (full ? 100 * e / full : 0) + "%";
     el.querySelector(".f-bag b").textContent = fmt(F.bag) + " of " + fmt(F.gear.bag);

@@ -49,6 +49,28 @@
     return play(el, [{ transform: "translateY(6px) scale(.8)", opacity: 0 }, { transform: "translateY(-10px) scale(1.06)", opacity: 1, offset: 0.22 },
       { transform: "translateY(-44px) scale(1)", opacity: 0 }], 1100);
   }
+  // Round 4 (Zack 2026-12-12): one "it went down" signal for every game. Call track(key, value, element) each time a
+  // game shows its energy or gems; when the number drops, a red "-4" drops off that pill and the pill flashes red.
+  // Quick drops in a row (driving, running) are added up and shown as one. el can be a function that finds the element.
+  var TR = {};
+  function track(key, v, el, show) {
+    v = +v || 0;
+    var t = TR[key]; if (!t) { TR[key] = { v: v, d: 0 }; return; }
+    if (v < t.v) {
+      t.d += t.v - v; t.el = el; t.show = show;
+      if (!t.t) t.t = setTimeout(function () {
+        var d = t.d, e = typeof t.el === "function" ? t.el() : t.el; t.d = 0; t.t = 0;
+        if (!e || !e.isConnected || d <= 0 || still()) return;
+        var txt = t.show ? t.show(d) : Math.round(d).toLocaleString("en-GB");
+        if (txt === "0") return;
+        bump(e, "fx-spent", 600);
+        var f = spawn('<span class="mf-txt mf-spend">-' + txt + "</span>", at(e, 0.6));
+        play(f, [{ transform: "translateY(-6px) scale(.8)", opacity: 0 }, { transform: "translateY(8px) scale(1.08)", opacity: 1, offset: 0.2 }, { transform: "translateY(40px) scale(1)", opacity: 0 }], 1100);
+      }, 350);
+    }
+    t.v = v;
+  }
+  function untrack(prefix) { Object.keys(TR).forEach(function (k) { if (!prefix || k.indexOf(prefix) === 0) { clearTimeout(TR[k].t); delete TR[k]; } }); }
   var COLS = ["#ffd166", "#4fd1c0", "#ff8fa3", "#b892f0", "#7ee081", "#7fb2ff"];
   // Bits fly out from a point. o: {n, reach, colours, html(i), ms, up}
   function burst(p, o) {
@@ -444,7 +466,7 @@
   if (document.body) watch(); else document.addEventListener("DOMContentLoaded", watch);
 
   window.MBZFX = {
-    still: still, at: at, spawn: spawn, play: play, bump: bump, float: float, burst: burst, sparkle: sparkle, fly: fly, ring: ring,
+    still: still, at: at, spawn: spawn, play: play, bump: bump, float: float, track: track, untrack: untrack, burst: burst, sparkle: sparkle, fly: fly, ring: ring,
     stamp: stamp, banner: banner, squash: squash, confetti: confetti, countTo: countTo, countdown: countdown, frost: frost, cracks: cracks,
     finale: finale, lobby: lobby, picks: picks, flame: flame,
     role: function (r) { role = r; },
