@@ -244,7 +244,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: what is the longest you have waited for a download? Then go through the cards.",
+    "know": "Compression makes files smaller: less storage, faster to send, less bandwidth, fits email limits.",
+    "watch": "Reasons not linked to the scenario."
+   }
   },
   {
    "title": "Lossy and lossless",
@@ -397,7 +402,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: would it matter if one letter vanished from a program? From a holiday photo?",
+    "know": "Lossy removes data for good (much smaller, used for photos, music, video). Lossless keeps everything so the file is rebuilt exactly (text, programs).",
+    "watch": "Saying lossless files are not compressed at all."
+   }
   },
   {
    "title": "Choosing the right type",
@@ -514,7 +524,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Model the worked example: band uploading songs, lossy, two reasons linked to streaming.",
+    "know": "Choose lossless when every bit matters, lossy when small losses won't be noticed. Give reasons that fit the scenario.",
+    "watch": "Choosing lossy for program files."
+   }
   }
  ],
  "exit": [

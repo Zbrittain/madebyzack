@@ -278,7 +278,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Write a 32-bit binary number on the board and ask someone to copy it. Then show the hex version.",
+    "know": "Hex is base 16: 0-9 then A=10 to F=15. It is a short way for PEOPLE to write binary. Computers still store binary.",
+    "watch": "Saying computers store data in hex."
+   }
   },
   {
    "title": "Hex and denary",
@@ -423,7 +428,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Model 3C = 3 x 16 + 12 = 60, then 200 / 16 = 12 r 8 = C8.",
+    "know": "Two hex columns: 16s and 1s. Hex to denary: left digit x 16 plus right digit. Denary to hex: divide by 16, remainder is the right digit.",
+    "watch": "Forgetting that A to F stand for 10 to 15."
+   }
   },
   {
    "title": "Hex and binary",
@@ -560,7 +570,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Split 10111110 into two nibbles on the board, 1011 | 1110, and write 8 4 2 1 above each.",
+    "know": "One hex digit = one nibble (4 bits). Convert each nibble on its own, then join them.",
+    "watch": "Using 128 to 1 place values for a single nibble."
+   }
   }
  ],
  "exit": [

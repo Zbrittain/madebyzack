@@ -76,10 +76,7 @@
     menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
-    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><span class="fl-tgrp"><button type="button" class="fl-tt" aria-live="off" title="Tap to switch: this step or the whole lesson"></button>' +
-      '<button type="button" class="stepbtn fl-tp" aria-label="Pause">' + ico(I.pause) + '</button>' +
-      '<button type="button" class="stepbtn fl-tm1" aria-label="Take off 1 minute"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>1</span></button>' +
-      '<button type="button" class="stepbtn fl-t1" aria-label="Add 1 minute">' + ico(I.plus) + '<span>1</span></button></span>' +
+    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><button type="button" class="fl-tt" aria-live="off" title="Tap to switch: this step or the whole lesson"></button>' +
       '<div class="fl-tbar"><i></i></div>';
     // I do / We do / You do (Zack 2026-12-11): Teach = I do, Try it = We do, activities and tasks = You do
     var ROLE = { explain: "I do", "try": "We do", act: "You do", task: "You do" };
@@ -93,6 +90,14 @@
       return (role ? "<b>" + role + "</b>" : "") + "<span>" + t + "</span>";
     }
     document.body.appendChild(tm);
+    // the timer controls: inside the floating timer on the page; in Present they sit in the bottom bar between
+    // Back and Next, with the Quiet meter (Zack 2026-12-12: the top bar was too busy)
+    var ctl = document.createElement("div");
+    ctl.className = "fl-ctl";
+    ctl.innerHTML = '<button type="button" class="stepbtn fl-tp" aria-label="Pause">' + ico(I.pause) + '</button>' +
+      '<button type="button" class="stepbtn fl-tm1" aria-label="Take off 1 minute"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>1 min</span></button>' +
+      '<button type="button" class="stepbtn fl-t1" aria-label="Add 1 minute">' + ico(I.plus) + '<span>1 min</span></button>';
+    tm.appendChild(ctl);
     // Whole-lesson progress bar (Zack 2026-12-11): sits along the bottom of the Present top bar, one piece per stage,
     // sized by its minutes and coloured teach / do / check, filling up as the lesson goes on
     var lp = document.createElement("div");
@@ -143,7 +148,7 @@
       tm.hidden = false;
       var d = new Date(); tm.querySelector(".fl-now").textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
       drawLp();
-      tm.querySelector(".fl-acts").innerHTML = actsText();
+      (tm.querySelector(".fl-acts") || document.querySelector(".fl-acts")).innerHTML = actsText();
       tm.querySelector(".fl-tn2").textContent = (cur + 1) + "/" + ST.length + " " + ST[cur].n;
       var tt = tm.querySelector(".fl-tt");
       if (whole) {   // minutes left in the whole lesson: this step's time left plus every step after it
@@ -152,7 +157,7 @@
       } else tt.innerHTML = (left > 0 ? fmt(left) : "Time!") + "<small>step</small>";
       tm.classList.toggle("fl-up", left <= 0);
       tm.classList.toggle("fl-low", left > 0 && left <= 30);
-      var p = tm.querySelector(".fl-tp");
+      var p = ctl.querySelector(".fl-tp");
       p.innerHTML = ico(run ? I.pause : I.play); p.setAttribute("aria-label", run ? "Pause" : "Start");
       tm.querySelector(".fl-tbar i").style.width = (100 * Math.max(0, left) / (tm._full || 1)) + "%";
     }
@@ -162,14 +167,16 @@
       clearInterval(tick); tick = setInterval(function () { if (run && left > 0) left--; drawT(); }, 1000);
       drawT(); drawTl();
     }
-    tm.addEventListener("click", function (ev) {
+    function onTm(ev) {
       var b = ev.target.closest("button"); if (!b) return;
       if (b.classList.contains("fl-tp")) run = !run;
       else if (b.classList.contains("fl-tt")) whole = !whole;
       else if (b.classList.contains("fl-tm1")) { left = Math.max(0, left - 60); }
       else if (b.classList.contains("fl-t1")) { left = Math.max(0, left) + 60; tm._full = Math.max(tm._full, left); run = true; }
       drawT();
-    });
+    }
+    tm.addEventListener("click", onTm);
+    ctl.addEventListener("click", function (ev) { ev.stopPropagation(); onTm(ev); });
     if (tl) tl.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-l")) { len = +b.getAttribute("data-l"); save("mbz-fl-len", len); if (cur >= 0) { left = mins(cur) * 60; tm._full = left; } drawTl(); drawT(); return; }
@@ -186,8 +193,12 @@
       // full screen only shows the Present box, so the timer has to live inside it
       var home = pres ? document.querySelector(".ls-pres") : document.body;
       // in Present it sits in the middle of the top bar, so it never moves or covers the slide
-      if (pres) home = document.querySelector(".ls-pres .pr-top") || home;
+      if (pres) { document.querySelector(".ls-pres").classList.add("fl-pres"); home = document.querySelector(".ls-pres .pr-top") || home; }
       if (tm.parentNode !== home) home.appendChild(tm);
+      var acts = tm.querySelector(".fl-acts") || document.querySelector(".ls-pres .pr-top > .fl-acts");
+      var bar = pres && document.querySelector(".ls-pres .pr-bar");
+      if (bar) { if (ctl.parentNode !== bar) bar.insertBefore(ctl, bar.querySelector(".pr-next")); if (acts.parentNode !== home) home.insertBefore(acts, home.firstChild); }
+      else { if (ctl.parentNode !== tm) tm.appendChild(ctl); if (acts.parentNode !== tm) tm.insertBefore(acts, tm.querySelector(".fl-tt")); }
       if (pres && lp.parentNode !== home) home.appendChild(lp);
       if (pres && pres !== seen) { seen = pres; var k = pres.getAttribute("data-st"); if (k != null && teacher()) startStage(+k); }
       if (!pres) seen = null;
@@ -436,3 +447,14 @@
 document.addEventListener("click", function (ev) {
   document.querySelectorAll(".fl-dl[open]").forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute("open"); });
 });
+// Cover mode: show the fuller teacher guide on every slide (remembered on this device)
+(function () {
+  var on = false; try { on = localStorage.getItem("mbz-fl-cover") === "1"; } catch (e) {}
+  function set(v) {
+    on = v; document.documentElement.classList.toggle("fl-cover-on", v);
+    document.querySelectorAll(".fl-coverb").forEach(function (b) { b.setAttribute("aria-pressed", v ? "true" : "false"); });
+    try { localStorage.setItem("mbz-fl-cover", v ? "1" : "0"); } catch (e) {}
+  }
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest(".fl-coverb")) set(!on); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { set(on); }); else set(on);
+})();

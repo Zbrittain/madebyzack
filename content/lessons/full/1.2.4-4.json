@@ -235,7 +235,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask pupils to work out the code for their initials from A = 65.",
+    "know": "A character set gives every character a unique binary code. Codes run in order: A 65, B 66, a 97.",
+    "watch": "Confusing a character set with a font."
+   }
   },
   {
    "title": "ASCII and Unicode",
@@ -386,7 +391,12 @@
       2
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Ask: could ASCII store Chinese or emojis? Why not?",
+    "know": "ASCII: 7 bits, 128 characters, English only. Unicode: 16+ bits, every language and emojis, but bigger files. The first 128 codes match ASCII.",
+    "watch": "Saying Unicode is smaller."
+   }
   },
   {
    "title": "Bits and text file size",
@@ -515,7 +525,12 @@
       3
      ]
     }
-   ]
+   ],
+   "guide": {
+    "say": "Work out 'HELLO' in 8-bit ASCII on the board: 5 x 8 = 40 bits.",
+    "know": "More bits per character = more characters possible but bigger files. Text size = bits per character x number of characters.",
+    "watch": "Forgetting spaces and punctuation count as characters."
+   }
   }
  ],
  "exit": [
