@@ -26,6 +26,10 @@ const MAX_HW = 40, MAX_CO = 6;
 const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""));
 const cleanUrl = (v) => { const u = String(v || "").trim().slice(0, 500); return /^(\/[^\s<>"]*|https:\/\/[^\s<>"]+)$/.test(u) ? u : ""; };
 const tname = (r) => (r && ((r.tinfo && r.tinfo.name) || r.nick)) || "";
+// "Lesson is live" (2026-12-12): a teacher who hosts a game or live lesson can tell a class; it shows on the
+// pupils' home page for LIVE_MS (or until the teacher ends it). live = {g: 6 digit game code, t: title, by: teacher, at}
+const LIVE_MS = 2 * 3600e3;
+export const liveOn = (c) => !!(c && c.live && c.live.g && Date.now() - (c.live.at || 0) < LIVE_MS);
 const pupilHw = (c, uid) => (c.hw || []).map((h) => ({ id: h.id, t: h.t, u: h.u, due: h.due, done: (h.d || []).includes(uid) }));
 
 // deps: {users: {get, put}, classes: {get(code), put(item), remove(code)}}
@@ -56,7 +60,7 @@ export async function classRoute({ method, path, body, item, users, classes }) {
       const c = await classes.get(code);
       if (!c) continue;
       const t = await users.get(c.t);
-      joined.push({ code, name: c.n, teacher: t ? t.nick : "", hw: pupilHw(c, item.uid) });
+      joined.push({ code, name: c.n, teacher: t ? t.nick : "", hw: pupilHw(c, item.uid), ...(liveOn(c) ? { live: c.live } : {}) });
     }
     return { joined };
   }
@@ -105,6 +109,13 @@ export async function classRoute({ method, path, body, item, users, classes }) {
     const h = { id: crypto.randomBytes(5).toString("hex"), t, u: cleanUrl(body.u), due: body.due, at: Date.now(), d: [] };
     c.hw.push(h); await classes.put(c);
     return { hw: h };
+  }
+  if (path === "/classes/live") {   // a teacher tells the class a game or live lesson is on (game: "" to stop)
+    const c = await mine(body.code), g = String(body.game || "").replace(/\D/g, "").slice(0, 6);
+    if (g.length === 6) c.live = { g, t: clean(body.t, 80) || "A live game", by: tname(item), at: Date.now() };
+    else if (!body.only || (c.live && c.live.g === String(body.only))) delete c.live;
+    await classes.put(c);
+    return { live: c.live || null };
   }
   if (path === "/classes/hw/del") {
     const c = await mine(body.code);

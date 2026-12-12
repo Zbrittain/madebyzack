@@ -284,6 +284,8 @@
   var poll = { timer: null, code: null, fails: 0, last: null, every: 1200 };
   // What the teacher was looking at, for the gold Report pop-up (assets/reports.js reads window.mbzReportInfo)
   var reportState = null;
+  var GAME_TITLES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bug Hunt", race: "Class race", lesson: "A live lesson" };
+  function gameTitle(s) { return (s.settings && s.mode === "lesson" && s.settings.title) || GAME_TITLES[s.mode || "bughunt"] || "A live game"; }
   (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {
     var s = poll.last || reportState; if (!s) return "";
     var NAMES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bounty", race: "Class race" };
@@ -1926,6 +1928,7 @@
 
     function act(path, extra) {
       var b = Object.assign({ code: poll.code }, extra || {});
+      if (path === "/game/end" && window.MBZA && MBZA.tellEnd) MBZA.tellEnd(b.code);
       // If a button's request fails, say so (it used to do nothing, which looked frozen)
       return call(path, b).then(function (r) { if (r._status !== 200) setStatus(errText(r.error) || "That didn't work. Try again."); return r; },
         function (e) { setStatus("Can't reach the game server. Check the internet connection."); throw e; });
@@ -1939,6 +1942,7 @@
     function running() { return !!(poll.code && get("mbz-hosting") && hostPhase && hostPhase !== "lobby" && hostPhase !== "done"); }
     function endNow(keep) {
       var c = poll.code, t = token(); put("mbz-hosting", null); hostPhase = null; stopPolling();
+      if (c && window.MBZA && MBZA.tellEnd) MBZA.tellEnd(c);
       if (!c) return Promise.resolve();
       return fetch(API + "/game/end", { method: "POST", keepalive: !!keep, headers: { "content-type": "application/json", authorization: "Bearer " + t }, body: JSON.stringify({ code: c }) }).catch(function () {});
     }
@@ -2064,7 +2068,7 @@
           "</ol>" +
           '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="saycode">' + ICO.speaker + 'Read it out</button>' +
           '<span class="gm g-small" id="copied" role="status">Click the address to copy a join link.</span></div>' +
-          hostPick(s) +
+          '<div id="tellcls"></div>' + hostPick(s) +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">' + ICO.remove + (s.typed ? " Click a name to remove that pupil. They can join again with a different name." : " Click a name to remove that player.") + "</p>" : "") +
           (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
@@ -2092,6 +2096,7 @@
         var addt = document.getElementById("addtime");
         if (addt) addt.onclick = function () { addt.disabled = true; act("/game/picktime", { add: 30 }).then(function () { refresh(onState); }); };
         hostPickTick(s);
+        if (window.MBZA && MBZA.tellClass) MBZA.tellClass(document.getElementById("tellcls"), s.code, gameTitle(s));
         var jm = document.getElementById("joinme");
         if (jm) jm.onclick = function () { jm.disabled = true; act("/game/join").then(function () { lastKey = ""; refresh(onState); }); };
         document.getElementById("go").onclick = function () { (solo ? act("/game/join") : Promise.resolve({ _status: 200 })).then(function (j) { return j._status === 200 ? act("/game/next") : j; }).then(function (r) { if (r._status !== 200) { var g = document.getElementById("go"); if (g) g.insertAdjacentHTML("afterend", '<p class="gm g-small" role="status">' + esc(errText(r.error)) + "</p>"); } }); };

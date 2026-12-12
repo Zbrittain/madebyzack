@@ -164,6 +164,8 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 
 - 2026-12-12 Home page rebuilt (Zack picked version B of the mockups in project files screenshots/homepage/): one two-column grid that changes for guests, pupils and teachers (build_home() + assets/home.js). One "Got a code?" box for game, live lesson (6 digits, /play/) and class codes (letters, /join/). Featured game banner = HOME_FEATURE in build.py, using its gamecards.js scene. New theme colours --grad-a/--grad-b and class grad-edge (gradient outline that follows mode and tint); use it on a few key boxes only. Not built yet: "lesson is live, join now" banner and "weakest topic" (need server data).
 
+- 2026-12-12 Home "lesson is live" banner: teachers tap a class on a game or live lesson lobby (MBZA.tellClass in avatar.js, POST /classes/live, cleared by MBZA.tellEnd or after 2 hours); pupils in that class see "join now" on the home page while the game still runs. "Your weakest topic" comes from papers marked on /revise/ (localStorage mbz-weak, this device only).
+
 ## Exam question help buttons
 
 - 2026-12-06: each question has Exam technique (command word + marks tip), Hint (own `hint`), Sentence starter (optional `starter` field, else made by build.py sentence_starter from the command word) and Mark scheme. Present mode has the same four buttons (keys T, H, S, M).

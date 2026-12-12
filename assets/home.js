@@ -43,6 +43,29 @@
     };
     paint(u);
     document.addEventListener("mbz:user", function (ev) { if (ev.detail && ev.detail.user) paint(ev.detail.user); });
+    // Lesson is live: a teacher hosting a game or live lesson told this pupil's class (POST /classes/live)
+    if (A) A.call("GET", "/classes").then(function (j) {
+      var l = ((j && j.joined) || []).filter(function (c) { return c.live && c.live.g; })[0], box = $("[data-live]");
+      if (!l || !box) return;
+      A.call("POST", "/game/state", { code: l.live.g }).then(function (s) {   // only while the game is still running
+        if (!s || s._status === 404 || s.phase === "done") return;
+        box.href = "/play/?code=" + l.live.g;
+        box.querySelector("[data-live-t]").textContent = (l.live.by || l.teacher || "Your teacher") + " is hosting " + (l.live.t || "a live game") + " now";
+        box.querySelector("[data-live-l]").textContent = "For " + l.name + ". Tap to join.";
+        box.hidden = false;
+      }).catch(function () {});
+    }).catch(function () {});
+    // Your weakest topic: from the exam papers this pupil marked on /revise/ (revise.js keeps mbz-weak)
+    var wk = load("mbz-weak"), tot = {};
+    ((wk && wk.p) || []).forEach(function (p) { Object.keys(p.s || {}).forEach(function (c) { var v = p.s[c]; tot[c] = tot[c] || [0, 0]; tot[c][0] += v[0]; tot[c][1] += v[1]; }); });
+    var worst = Object.keys(tot).filter(function (c) { return tot[c][1] >= 3; }).sort(function (a, b) { return tot[a][0] / tot[a][1] - tot[b][0] / tot[b][1]; })[0], wb = $("[data-weak]");
+    if (worst && wb && tot[worst][0] / tot[worst][1] < 0.8) {
+      var nm = (wk.n || {})[worst] || [];
+      wb.querySelector("[data-weak-t]").textContent = worst + " " + (nm[0] || "");
+      wb.querySelector("[data-weak-l]").textContent = "You got " + tot[worst][0] + " out of " + tot[worst][1] + " marks on this topic in your marked papers.";
+      var go = wb.querySelector("[data-weak-go]"); if (nm[1]) go.href = nm[1]; else go.remove();
+      wb.hidden = false;
+    }
     // Carry on where you left off (site.js remembers the last topic page in mbz-last)
     var last = load("mbz-last"), box = $("[data-carry]");
     if (last && last.u && /^\/(gcse|ks3)\//.test(last.u) && box) {
