@@ -8,7 +8,7 @@ From each file the build makes:
   .../<sub>-<n>-worksheet-answers.pptx      the same worksheet with the model answers filled in
 The format is written up for Gemini in docs/gemini/lesson-format.md. PowerPoints need python-pptx (pip install
 python-pptx); without it the pages still build and the download buttons are left out."""
-import glob, hashlib, json, os, re
+import glob, hashlib, json, os, re, urllib.parse
 
 try:
     from pptx import Presentation
@@ -151,9 +151,10 @@ def build(ctx, lessons):
     e, svg, badge, page, write, sub_url, BUILD = (ctx[k] for k in ("e", "svg", "badge", "page", "write", "sub_url", "BUILD"))
     out_dir = ctx["OUT"]
     try:   # the game server: live lessons are hosted like a game (assets/livelesson.js, backend/api/lesson.mjs)
-        API = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "auth.json"), encoding="utf-8")).get("api", "")
+        _a = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "auth.json"), encoding="utf-8"))
+        API, GCID = _a.get("api", ""), _a.get("google_client_id", "")
     except (OSError, ValueError):
-        API = ""
+        API = GCID = ""
     for L in lessons:
         sub = L["sub"]
         subname = ctx["subname"](sub)
@@ -280,7 +281,17 @@ def build(ctx, lessons):
                      ("worksheet-answers", "checkcircle", "Workbook answers", "Model answers for marking")]
             links = "".join(f'<a href="{files[k]}" download>{svg(ic)}<span><b>{t}</b><small>{d}</small></span></a>' for k, ic, t, d in items if k in files)
             dl = (f'<details class="fl-dl"><summary class="stepbtn">{svg("folder")}<span>Downloads</span>{svg("chevdown")}</summary>'
-                  f'<div class="fl-dlm">{links}<p class="muted small">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the workbook and pick "Make a copy for each student".</p></div></details>')
+                  f'<div class="fl-dlm">{links}<p class="muted small">Using Google? The Google menu next to this one opens these as Google Slides.</p></div></details>')
+            # Google menu (Zack 2026-12-12): share the lesson into Google Classroom (plain link, no permission), and put a
+            # PowerPoint in the teacher's own Drive as Google Slides (assets/gdrive.js, drive.file scope, nothing stored by us)
+            gl = [("slides", "monitor", "Teaching slides", "Opens as Google Slides in your Drive"),
+                  ("worksheet", "file", "Student workbook", "Then attach it in Classroom: a copy for each pupil")]
+            lesson_url = f'https://madebyzack.co.uk/teach/lessons/{sub}/{L["n"]}/'
+            share = "https://classroom.google.com/share?" + urllib.parse.urlencode({"url": lesson_url, "title": L["title"]})
+            gitems = (f'<a href="{e(share)}" target="_blank" rel="noopener">{svg("users")}<span><b>Share to Classroom</b><small>Post this lesson to a class</small></span></a>'
+                      + ("".join(f'<a href="{files[k]}" data-gs="{e(L["title"] + " - " + t)}">{svg(ic)}<span><b>{t}</b><small>{d}</small></span></a>' for k, ic, t, d in gl if k in files) if GCID else ""))
+            dl += (f'<details class="fl-dl fl-gg" data-gcid="{e(GCID)}"><summary class="stepbtn">{svg("cloud")}<span>Google</span>{svg("chevdown")}</summary>'
+                   f'<div class="fl-dlm">{gitems}<p class="muted small fl-ggs" role="status" aria-live="polite">Slides and workbooks are saved to your own Google Drive.</p></div></details>')
         tiered = any(a.get("bronze") or a.get("gold") or a.get("stretch") for p in L["parts"] for a in p.get("activities", []))
         body = f'''<div class="h1i">{badge(L.get("icon", "book"), "lg")}<h1>{e(L["title"])}</h1></div>
 <p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, goals and key words, then explain, try it, activities and a task for each part. Every task has three levels, hints and model answers.</p>
@@ -294,7 +305,7 @@ def build(ctx, lessons):
 {"".join(S)}
 </div>
 <script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>
-<script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/livelesson.js?v={BUILD}" defer></script><script src="/assets/noisemeter.js?v={BUILD}" defer></script>'''
+<script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/livelesson.js?v={BUILD}" defer></script><script src="/assets/noisemeter.js?v={BUILD}" defer></script><script src="/assets/gdrive.js?v={BUILD}" defer></script>'''
         write(L["url"], page(L["title"], body, [("Home", "/"), ("Teach", "/teach/"), ("Full lessons", "/teach/lessons/"), (f'{sub} lesson {L["n"]}', None)],
                              nav="teach", main_cls="tcwide", desc=f'Ready-to-teach lesson on {subname}: slides, worksheet, answers and hints.'))
     # the list of every full lesson
