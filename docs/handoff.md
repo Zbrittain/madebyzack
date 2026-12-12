@@ -162,6 +162,8 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - Wants genuinely visual, interactive content with minimal text.
 - 2026-12-09: RULE: Zack hates scroll bars. Pop-ups and panels must fit their space with no scroll bar, staying readable. Use `window.mbzFit(box, min)` (end of site.js): box has overflow hidden + a max-height; it shrinks the box's text in steps (use em, not rem, inside) and only scrolls as a last resort. Used by the Report pop-up (two columns on wide screens), the settings panel (two columns from 700px) and exam Present mode (open hint/mark scheme sits beside the question; very long mark schemes go full width in two columns).
 
+- 2026-12-12 Home page rebuilt (Zack picked version B of the mockups in project files screenshots/homepage/): one two-column grid that changes for guests, pupils and teachers (build_home() + assets/home.js). One "Got a code?" box for game, live lesson (6 digits, /play/) and class codes (letters, /join/). Featured game banner = HOME_FEATURE in build.py, using its gamecards.js scene. New theme colours --grad-a/--grad-b and class grad-edge (gradient outline that follows mode and tint); use it on a few key boxes only. Not built yet: "lesson is live, join now" banner and "weakest topic" (need server data).
+
 ## Exam question help buttons
 
 - 2026-12-06: each question has Exam technique (command word + marks tip), Hint (own `hint`), Sentence starter (optional `starter` field, else made by build.py sentence_starter from the command word) and Mark scheme. Present mode has the same four buttons (keys T, H, S, M).
