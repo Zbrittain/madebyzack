@@ -66,3 +66,23 @@ html.g-focus .game[data-g="bumper"]>.bb-boards{flex:1 1 0;min-height:0;height:au
 html.g-focus .game[data-g="bumper"]>.pr-hcols{display:none}
 html.g-focus .game[data-g="bumper"]>.bb-hrow{margin-bottom:0}
 .game .bb-boards.bb-two.bb-stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+/* Touch buttons (game test 2026-12-12): on touch screens the key hints are swapped for a drive cross and Boost / Buy */
+.game .bb-pad{display:none}
+@media (pointer:coarse){
+  .game .bb-keys{display:none}
+  .game .bb-pad{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 4px;touch-action:none;user-select:none;-webkit-user-select:none}
+  .game .bb-cross{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,48px);gap:6px}
+  .game .bb-pb{display:flex;align-items:center;justify-content:center;border-radius:14px;border:2px solid var(--g-line);background:var(--g-bg2);color:var(--g-fg);font:800 1rem/1 inherit;font-family:inherit;touch-action:none;-webkit-touch-callout:none}
+  .game .bb-pb svg{width:26px;height:26px}
+  .game .bb-pb.on{background:var(--g-hi,#ffd166);color:#1d1b33}
+  .game .bb-up{grid-column:2;grid-row:1}.game .bb-lt{grid-column:1;grid-row:2}.game .bb-dn{grid-column:2;grid-row:2}.game .bb-rt{grid-column:3;grid-row:2}
+  .game .bb-acts{display:flex;gap:8px}
+  .game .bb-acts .bb-pb{min-width:84px;height:72px;padding:0 14px}
+  .game .bb-boostb{background:#ffd166;color:#2a1e00;border-color:#e0ac2c}
+}
+/* touch buttons fit a 360px phone */
+@media (pointer:coarse) and (max-width:600px){
+  .game .bb-cross{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,44px)}
+  .game .bb-pad{gap:8px}
+  .game .bb-acts .bb-pb{min-width:0;height:60px;padding:0 12px}
+}
