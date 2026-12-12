@@ -360,6 +360,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - 2026-12-07 (Zack): two teacher switches, in setup and on the host screen during the game (/game/opts). "Drawer sound" (settings.boing, off by default): the drawer's own computer plays a repeated 8-bit power-up (square-wave rising arpeggio, 5 times over 3 s; the boing was "awful", Zack) when their turn starts (draw.js boing(), audio unlocked on any click). "15 second start timer" (settings.startTimer, on by default): no first mark (not counting Clear) in 15 s, a big 5 to 1 shows over every board, then the server skips the turn (meta.idle, short 5 s reveal). A different word restarts the 15 s.
 
 ## Site navigation
+- 2026-12-12: docs/site-map.md = one up-to-date map of every page, menu, role, link and API, with known gaps (artifact https://claude.ai/artifact/Ud3e5bQB9nYPDF7JqbGUwv). Update it when pages or menus change.
 
 - 2026-12-09 (Zack picked option B): no Home button in the top bar (logo goes home; footer keeps Home). Wide screens: one slim row, icon above word, every button outlined (CSS at the end of site.css). Sign in is the person icon only at every width. Light/dark back in the gear (Colours).
 - One NAV list in build.py. Items: Study, Exam, Play, Code, Dotpath (+ Teach for teachers). NO drop-downs. Nickname not in top bar.
