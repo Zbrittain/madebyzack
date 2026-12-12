@@ -10,6 +10,10 @@
   var W = 960, H = 540, reduce = false;
   try { reduce = document.documentElement.getAttribute("data-motion") === "reduce"; } catch (e) {}
   var esc = TK.esc, cur = null;   // the game running now
+  // Top bar icons, the same shapes as the hosted games' buttons
+  var TI = function (d) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+  var TICO = { how: TI('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/>'),
+    full: TI('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), exit: TI('<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>') };
 
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function circ(c, x, y, r, col) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = col; c.fill(); }
@@ -315,7 +319,8 @@
         '<div class="tt-trow"><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + "</p>" + tiles(cats, cfg.cat, "cat") + "</div>" +
         '<div class="tt-trow2"><div class="tt-trow tt-tsp"><p class="g-lbl">Difficulty</p>' + tiles(SPEEDS, cfg.sp, "sp") + "</div>" +
         '<div class="tt-trow tt-tlen"><p class="g-lbl">How long</p>' + tiles(LENGTHS, cfg.len, "len") + "</div>" +
-        '<div class="tt-playcol"><button type="button" class="tt-bigplay" id="tg-go"><b>Play</b><span>' + esc(bestText()) + '</span></button><span class="gm g-small">or press Enter</span></div></div></div>';
+        // Round 3 (Zack 2026-12-12): Play lines up with the tiles (a blank label above it) and "press Enter" sits inside it
+        '<div class="tt-playcol"><p class="g-lbl" aria-hidden="true">&nbsp;</p><button type="button" class="tt-bigplay" id="tg-go"><b>Play</b><span>' + esc(bestText()) + '</span><span class="tt-enter">or press <kbd>Enter</kbd></span></button></div></div></div>';
       el.querySelectorAll("[data-cat],[data-sp],[data-len]").forEach(function (b) {
         b.onclick = function () { ["cat", "sp", "len"].forEach(function (k) { if (b.hasAttribute("data-" + k)) cfg[k] = b.getAttribute("data-" + k); }); try { localStorage.setItem("mbz-type-game", JSON.stringify(cfg)); } catch (e) {} menu(); };
       });
@@ -328,14 +333,27 @@
     function play() {
       document.removeEventListener("keydown", ent, true);
       // The score, hearts and time sit in a bar above the game, never over it; the words on screen are listed, still, beside it
+      // Round 3 (Zack 2026-12-12): the same top buttons as every other game (time left, Full screen, How to play, Exit);
+      // the hearts sit in the bottom corner of the game picture, on the grass, away from the falling words
+      var fsOK = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled !== false);
       el.innerHTML = '<div class="tt-gwrap" id="tg-wrap"><div class="tt-gbar tt-hud"><b>' + esc(g.name) + '</b><span class="tt-hs" id="tg-score">Score 0</span><span class="tt-hs tt-combo" id="tg-combo" hidden></span>' +
-        '<span style="flex:1"></span><span class="tt-hs" id="tg-life"></span><button type="button" class="gbtn g-ghost g-small" id="tg-menu">Change game</button></div>' +
-        '<div class="tt-playgrid"><div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-over" id="tg-over" hidden></div></div>' +
+        '<span style="flex:1"></span><span class="g-cbtn tt-cpill" id="tg-time" hidden></span>' +
+        (fsOK ? '<button type="button" class="g-cbtn" id="tg-fs"></button>' : "") +
+        '<button type="button" class="g-cbtn" id="tg-how">' + TICO.how + '<span>How to play</span></button>' +
+        '<button type="button" class="g-cbtn g-cexit" id="tg-menu">' + TICO.exit + '<span>Exit</span></button></div>' +
+        '<div class="tt-playgrid"><div class="tt-stage"><canvas width="' + W + '" height="' + H + '" aria-label="' + esc(g.name) + ' game"></canvas><div class="tt-lives" id="tg-life" hidden></div>' +
+        '<div class="tt-howov" id="tg-howov" hidden><div><p class="tt-howt">How to play <b>' + esc(g.name) + '</b></p><p>' + esc(g.how) + '</p><p class="gm">Press any key to carry on.</p></div></div><div class="tt-over" id="tg-over" hidden></div></div>' +
         '<div class="tt-wside"><p class="g-lbl">' + (id === "keys" ? "Letters" : "Words") + '</p><ol class="tt-wlist" id="tg-words"></ol></div></div>' +
         '<p class="tt-buf" id="tg-buf" aria-live="polite"></p></div>';
       wrap = el.querySelector("#tg-wrap"); cv = el.querySelector("canvas"); c = cv.getContext("2d"); over = el.querySelector("#tg-over"); buf = el.querySelector("#tg-buf");
       var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
       el.querySelector("#tg-menu").onclick = menu;
+      var fsb = el.querySelector("#tg-fs"), fsRoot = el.closest(".game") || document.documentElement;
+      function fsLab() { if (fsb) fsb.innerHTML = TICO.full + "<span>" + (document.fullscreenElement ? "Exit full screen" : "Full screen") + "</span>"; }
+      fsLab(); document.addEventListener("fullscreenchange", fsLab);
+      if (fsb) fsb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else fsRoot.requestFullscreen().catch(function () {}); fsb.blur(); };
+      el.querySelector("#tg-how").onclick = function () { if (G && !G.over) { paused = true; el.querySelector("#tg-howov").hidden = false; } this.blur(); };
+      el.querySelector("#tg-howov").onclick = function () { paused = false; };
       cv.onclick = function () { paused = false; };
       try {   // the game at the top of the window (or of the full screen box)
         var fsEl = document.fullscreenElement;
@@ -359,7 +377,8 @@
       if (paused) dt = 0;
       G.step(dt, c); drawParts(G, c, dt); hudBar(); wordList();
       var a = G.active; buf.textContent = a ? a.w.slice(0, a.typed) : "";
-      if (paused) { c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "800 40px Lexend, sans-serif"; c.textAlign = "center"; c.fillText("Paused: press a key to carry on", W / 2, H / 2); }
+      var hov = el.querySelector("#tg-howov"); if (!paused && hov && !hov.hidden) hov.hidden = true;
+      if (paused && (!hov || hov.hidden)) { c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "800 40px Lexend, sans-serif"; c.textAlign = "center"; c.fillText("Paused: press a key to carry on", W / 2, H / 2); }
       if (G.len && G.len.k === "t" && G.time >= G.len.v) return end();
       if (G.len && G.len.k === "p" && G.score >= G.len.v) return end();
       raf = requestAnimationFrame(frame);
@@ -368,11 +387,12 @@
     function hudBar() {
       setH("#tg-score", "Score <b>" + G.score + "</b>");
       var cb = setH("#tg-combo", "Combo x" + G.combo); if (cb) cb.hidden = !(G.combo > 1);
-      var l = "";
+      var l = "", h = "";
       if (G.len && G.len.k === "t") { var sl = Math.max(0, Math.ceil(G.len.v - G.time)); l = Math.floor(sl / 60) + ":" + ("0" + sl % 60).slice(-2) + " left"; }
-      else if (G.len && G.len.k === "p") l = "Goal " + G.len.v;
-      else for (var i = 0; i < G.maxLives; i++) l += '<i class="tt-heart' + (i < G.lives ? "" : " tt-hoff") + '"></i>';
-      setH("#tg-life", l);
+      else if (G.len && G.len.k === "p") l = "Goal " + G.len.v + " points";
+      else for (var i = 0; i < G.maxLives; i++) h += '<i class="tt-heart' + (i < G.lives ? "" : " tt-hoff") + '"></i>';
+      var te = setH("#tg-time", l); if (te && te.hidden === !!l) te.hidden = !l;
+      var he = setH("#tg-life", h); if (he && he.hidden === !!h) he.hidden = !h;
     }
     // The still list: words stay in the order they came, the one you're typing is lit up, and its typed letters crack
     function wordList() {
