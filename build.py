@@ -1143,12 +1143,12 @@ def build_teach():
 <p class="tp-go"><a class="btn" href="/account/?teacher&back=%2Fteach%2F">Teacher sign in</a><a class="btn ghost" href="/join/">Sign up free</a></p></div>'''
     # Lessons page (Zack picked mockups A + C, 2026-12-11; screenshots/teach-revamp/): one tab row. My lessons = Build a lesson
     # box (Start blank, From a topic, Copy a ready-made) then the teacher's lessons. Ready-made = topic list, and each topic shows
-    # its full lessons, question sets, a topic test and games. Papers and tests, Rapid Recall are links. Drawn by assets/teach.js.
+    # its full lessons, question sets, a topic test and games. Papers and tests is a link. Rapid Recall is no longer a tab (Zack 2026-12-12: it is a Starter inside a lesson; Admin keeps a link). Drawn by assets/teach.js.
     tab = lambda key, icon, t, href="": (f'<a class="tl-tab" href="{href}">{svg(icon)}<span>{t}</span></a>' if href else
                                           f'<button type="button" class="tl-tab" data-tab="{key}">{svg(icon)}<span>{t}</span></button>')
     body = f'''{out}<div class="tc-in tl">
 <div class="tl-top"><h1>{svg("book")}<span>Lessons</span></h1></div>
-<nav class="tl-tabs" aria-label="Lessons">{tab("ready", "book", "Lessons")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Rapid Recall", "/teach/rapid-recall/")}</nav>
+<nav class="tl-tabs" aria-label="Lessons">{tab("ready", "book", "Lessons")}{tab("", "file", "Papers and tests", "/revise/")}</nav>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
     write("/teach/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="teach", index=False, main_cls="tcwide",
