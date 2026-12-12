@@ -3595,10 +3595,15 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .fl-tlg li{min-width:0;flex-basis:0;display:flex;flex-direction:column;gap:4px}
 .fl-tlg li p{margin:0;display:flex;justify-content:space-between;gap:4px;font-size:.85rem;white-space:nowrap;overflow:hidden}
 .fl-tlg li p span{color:var(--muted)}
-.fl-tls{display:flex;gap:2px;border-radius:10px;overflow:hidden}
+.fl-tls{display:flex;gap:2px}
+.fl-tls button{position:relative}.fl-tls button:first-child{border-radius:10px 0 0 10px}.fl-tls button:last-child{border-radius:0 10px 10px 0}.fl-tls button:only-child{border-radius:10px}
+.fl-tls button.ic span{display:none}
+.fl-tls .fl-tip{display:none;position:absolute;z-index:30;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:260px;background:var(--surface);color:var(--fg);border:2px solid var(--kc);border-radius:12px;padding:8px 12px;font-size:.85rem;font-weight:400;font-style:normal;line-height:1.35;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.15);white-space:normal;pointer-events:none}
+.fl-tls button:hover .fl-tip,.fl-tls button:focus-visible .fl-tip{display:block}
+.fl-tlg>li:first-child .fl-tls button:first-child .fl-tip{left:0;transform:none}.fl-tlg>li:last-child .fl-tls button:last-child .fl-tip{left:auto;right:0;transform:none}
 .fl-tls button{min-width:0;font:inherit;border:0;padding:6px 4px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--kc);color:#fff;font-size:.72rem;font-weight:600;transition:filter .15s,transform .15s}
 .fl-tls button .ico{width:14px;height:14px;flex:none}
-.fl-tls button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-tls button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl-tls button:hover{filter:brightness(1.12)}
 .fl-tls button.on{box-shadow:inset 0 0 0 3px var(--fg)}
 .fl-tls button.done{opacity:.5}
@@ -3950,3 +3955,18 @@ html:not(.onepart) .op-bar{display:none}
 .acc-why li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}.acc-why svg{width:1.2rem;height:1.2rem;flex:none;margin-top:.2em;color:var(--accent)}
 .acc-why[hidden]{display:none}
 .spec:has(.notneed li.none){grid-template-columns:minmax(0,1fr)}
+.fl-timer:not(.fl-inpres){flex-wrap:nowrap;padding:8px 12px 12px}.fl-timer:not(.fl-inpres) .fl-tn2{max-width:170px}
+/* Reusable diagrams (assets/diagrams, logged in content/diagrams.json) */
+.fl-pic{margin:.4em 0;max-width:560px}
+.fl-pic svg{width:100%;height:auto;display:block;max-height:34vh}
+.fl-pic figcaption{font-size:.85em;color:var(--muted)}
+.dg text{font-family:inherit;fill:var(--fg)}
+.dg .dg-h{font-size:22px;font-weight:700}
+.dg .dg-s{font-size:16px}
+.dg .dg-b{font-weight:700;fill:var(--accent)}
+.dg .dg-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.dg .dg-pipe{stroke:var(--accent);fill:none;stroke-linecap:round}
+.dg .dg-flow{stroke:var(--good);fill:none;stroke-linecap:round}
+.dg .dg-dev{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}
+.dg .dg-sep{stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}
+.ls-pres .pr-top .pr-count{display:none}

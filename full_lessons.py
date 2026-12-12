@@ -21,7 +21,16 @@ except ImportError:   # the site still builds, without the downloads
     HAVE_PPTX = False
 
 LEVELS = [("Bronze", "Get going"), ("Silver", "Build up"), ("Gold", "Stretch")]
-BLOCKS = {"text", "cards", "compare", "steps"}
+BLOCKS = {"text", "cards", "compare", "steps", "pic"}
+
+DIAGRAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "diagrams")
+
+
+def pic(i, cap=""):
+    """A reusable diagram from assets/diagrams/<id>.svg (logged in content/diagrams.json), inlined so it follows light/dark."""
+    body = open(os.path.join(DIAGRAMS, i + ".svg"), encoding="utf-8").read().strip()
+    capt = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return f'<figure class="fl-pic" data-pic="{i}">{body}{capt}</figure>'
 
 
 def load(root):
@@ -56,6 +65,8 @@ def load(root):
             for a in p.get("activities", []):
                 need(a.get("type") in ACTS, f'part {i}: activity type must be one of {sorted(ACTS)}')
                 need(a.get("title") and a.get("do"), f'part {i}: every activity needs a title and a "do" instruction')
+        for k in L["keywords"]:
+            need(not k.get("pic") or os.path.exists(os.path.join(DIAGRAMS, k["pic"] + ".svg")), f'diagram "{k.get("pic")}" not found in assets/diagrams')
         need(chr(0x2192) not in raw, "please don't use the arrow character")
         if L.get("times"):
             for k, want in enumerate(L.get("lengths", [50, 60])):
@@ -75,20 +86,27 @@ def stages(L):
     """The timed stages of a lesson, in order: [{id, n (name), k (teach / do / check), m: [minutes in 50, minutes in 60]}].
     Times come from "times" (starter, intro, plenary) and each part's "min" (explain, try, task) and each activity's "min"."""
     T = L.get("times") or {}
-    out = [{"id": "starter", "n": "Starter: Fast Four", "s": "Starter", "m": T.get("starter", [5, 6]), "g": "Starter"},
-           {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4]), "g": "Starter"}]
+    out = [{"id": "starter", "n": "Starter: Fast Four", "s": "Starter", "m": T.get("starter", [5, 6]), "g": "Starter",
+            "ic": "zap", "d": "Fast Four: 4 quick questions on last lesson"},
+           {"id": "intro", "n": "Goals and key words", "s": "Goals", "m": T.get("intro", [3, 4]), "g": "Starter",
+            "ic": "target", "d": "What we are learning, goals and 3 key words"}]
     an = 0
     for pi, p in enumerate(L["parts"], 1):
         M = p.get("min") or {}
         g = f'Part {pi}: {p["title"]}'
-        out.append({"id": f"explain{pi}", "n": p["title"], "s": "Teach", "m": M.get("explain", [4, 5]), "g": g})
+        out.append({"id": f"explain{pi}", "n": p["title"], "s": "Teach", "m": M.get("explain", [4, 5]), "g": g,
+                    "ic": p.get("icon", "bulb"), "d": "I do: explain " + p["title"]})
         if (p.get("try") or {}).get("embed"):
-            out.append({"id": f"try{pi}", "n": "Try it", "s": "Try it", "m": M.get("try", [2, 2]), "g": g})
+            out.append({"id": f"try{pi}", "n": "Try it", "s": "Try it", "m": M.get("try", [2, 2]), "g": g,
+                        "ic": "play", "d": "We do: " + p["try"].get("label", "Try it together")})
         for a in p.get("activities", []):
             an += 1
-            out.append({"id": f"act{an}", "n": f'Activity {an}: {a["title"]}', "s": f"Activity {an}", "m": a.get("min", [3, 3]), "g": g})
-        out.append({"id": f"task{pi}", "n": f"Task {pi}", "s": f"Task {pi}", "m": M.get("task", [5, 6]), "g": g})
-    out.append({"id": "plenary", "n": "Plenary", "s": "Plenary", "m": T.get("plenary", [4, 5]), "g": "Plenary"})
+            out.append({"id": f"act{an}", "n": f'Activity {an}: {a["title"]}', "s": f"Activity {an}", "m": a.get("min", [3, 3]), "g": g,
+                        "ic": ACT_ICON.get(a["type"], "pen"), "d": "You do: " + a.get("do", "")})
+        out.append({"id": f"task{pi}", "n": f"Task {pi}", "s": f"Task {pi}", "m": M.get("task", [5, 6]), "g": g,
+                    "ic": "pen", "d": "You do: " + (p.get("task") or {}).get("title", "task") + " (Bronze, Silver and Gold questions)"})
+    out.append({"id": "plenary", "n": "Plenary", "s": "Plenary", "m": T.get("plenary", [4, 5]), "g": "Plenary",
+                "ic": "checkcircle", "d": "Exit questions and goal check"})
     for st in out:
         st["k"] = KIND[re.sub(r"\d+$", "", st["id"])]
     return out
@@ -175,7 +193,7 @@ def build(ctx, lessons):
         kw = []
         for k in L["keywords"]:
             if k.get("focus"):
-                kw.append(f'''<div class="fl-kw fl-focus"><span class="fl-ftag">Focus word</span><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>
+                kw.append(f'''<div class="fl-kw fl-focus"><span class="fl-ftag">Focus word</span><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}
 {f'<p class="fl-eg"><b>Example:</b> {e(k["example"])}</p>' if k.get("example") else ""}{f'<p class="fl-not"><b>Careful:</b> {e(k["not"])}</p>' if k.get("not") else ""}</div>''')
             else:
                 kw.append(f'<div class="fl-kw"><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p></div>')
@@ -237,7 +255,7 @@ def build(ctx, lessons):
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
 <p class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</p>
 <p class="muted small t-show fl-gs">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the worksheet and pick "Make a copy for each student".</p>
-<div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps(ST if timed else []))}" data-nopptx>
+<div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps([dict(x, ic=svg(x.get("ic", "pen"))) for x in ST] if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>
 <script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>
@@ -304,6 +322,8 @@ def act_html(a, e, svg, key):
 
 def block_html(b, e, svg, badge):
     t = b["type"]
+    if t == "pic":
+        return pic(b["id"], e(b.get("caption", "")))
     if t == "text":
         return f'<p class="fl-text">{b["text"]}</p>'   # may hold <b> tags
     if t == "cards":
@@ -401,6 +421,7 @@ def new_slide(prs, title, kicker="", notes=""):
 
 
 def blocks_pptx(s, blocks, y0=1.6):
+    blocks = [b for b in blocks if b["type"] != "pic"]   # diagrams are web only for now (no SVG renderer in the build)
     room = H - 0.7 - y0
     n = len(blocks)
     # the big visual block gets most of the room, a text block a strip
