@@ -319,6 +319,7 @@ Course > OCR topic (1.1..2.5) > sub topic page at /gcse/<topic>/<code>/. Prerequ
 - Two pitches (Zack): setting Auto/One/Two (auto = two from 17 players), half the class on each, one team score. Board has Pitch 1 / Pitch 2 / Both; Both picks side by side or stacked, whichever is bigger. Arena size Auto from karts per pitch (<=6 Small, <=12 Medium, else Big; Big with >18 gets 3 balls). Bobs fill each pitch to equal teams, at least 2 a side.
 - Teacher power tiles (Zack: "teacher button boosts", in the standard control bar via game.js PT): Boost for all, Gem shower (+10), Giant ball (20 s), Extra ball (30 s), Ice floor (15 s), Golden goal (next goal x2). 10 s cool-down each.
 - E2E test harness (not in the repo): /tmp/e2e/run.mjs runs the real API code in memory + a local ws relay with live.mjs + Playwright host and N pupils. 3, 8 and 18 pupils all worked with no errors.
+- 2026-12-12 cost cut (Zack: 25-40p a game too dear): pupils send ~7/s only while driving, 1/s parked; board 5/s (4/s over 24); ping every 10 s. About half the messages: ~10p (5 min) to ~17p (8 min) for 30 pupils. Next step if usage grows: one small always-on server (~£4/month) for all live games.
 - NEXT: test on school wifi with a few PCs. Ideas logged, not built: water gun, silly balls, arena looks.
 
 ## Pin Point
