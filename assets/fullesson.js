@@ -20,6 +20,9 @@
     } else if (b.classList.contains("fl-ffans")) {
       press(b, on); s.classList.toggle("fl-shown", on);
       s.querySelectorAll(".fl-why").forEach(function (w) { w.hidden = !on; });
+    } else if (b.classList.contains("fl-exone")) {   // exit ticket: one answer at a time (Zack 2026-12-12)
+      var nx = Array.prototype.filter.call(s.querySelectorAll(".fl-ans"), function (w) { return w.hidden; })[0];
+      if (nx) nx.hidden = false;
     } else if (b.classList.contains("fl-exans")) {
       press(b, on); s.querySelectorAll(".fl-ans").forEach(function (w) { w.hidden = !on; });
     } else return;
@@ -154,8 +157,8 @@
       var tt = tm.querySelector(".fl-tt");
       if (whole) {   // minutes left in the whole lesson: this step's time left plus every step after it
         var rest = Math.max(0, left); for (var j = cur + 1; j < ST.length; j++) rest += mins(j) * 60;
-        tt.innerHTML = fmt(rest) + "<small>lesson</small>";
-      } else tt.innerHTML = (left > 0 ? fmt(left) : "Time!") + "<small>step</small>";
+        tt.innerHTML = fmt(rest) + "<small>whole lesson</small>";
+      } else tt.innerHTML = (left > 0 ? fmt(left) : "Time!") + "<small>this step</small>";
       tm.classList.toggle("fl-up", left <= 0);
       tm.classList.toggle("fl-low", left > 0 && left <= 30);
       var p = ctl.querySelector(".fl-tp");
@@ -283,10 +286,11 @@
     if (b.classList.contains("fl-show")) {
       var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
       if (t === "table") sec.querySelectorAll(".fl-tans").forEach(function (x) { x.hidden = !on; });
-      else if (t === "exam") sec.querySelector(".fl-ms").hidden = !on;
+      else if (t === "exam") { var bx = (b.closest(".fl-var") || sec).querySelector(".fl-ms"); bx.hidden = !on; bx.querySelectorAll("li").forEach(function (x) { x.hidden = false; }); }
       else if (on) { reveal(sec, t); }
       fit(); return;
     }
+    if (b.classList.contains("fl-one") && !b.classList.contains("fl-exone")) { revealOne(b.closest(".fl-var") || sec, t); fit(); return; }
     if (b.classList.contains("fl-chk")) { check(sec, t); return; }
     if (t === "gaps") {
       if (b.classList.contains("fl-word")) {
@@ -336,6 +340,46 @@
       if (err && on) x.parentNode.querySelector(".fl-fix").hidden = false;
     });
     res(sec, right === n ? "All right. Well done!" : right + " out of " + n + " right. Have another go.", right === n);
+  }
+  // Next answer (Zack 2026-12-12): show one answer at a time, in order, so the class can be asked each one first
+  function revealOne(sec, t) {
+    function first(sel, test) { return Array.prototype.filter.call(sec.querySelectorAll(sel), function (x) { return !x.hidden && test(x); })[0]; }
+    function unpair(x) { var m = x.getAttribute("data-m"); if (m == null) return; sec.querySelectorAll('[data-m="' + m + '"]').forEach(function (y) { y.removeAttribute("data-m"); y.className = y.className.replace(/ ?(sel|ok|bad|m\d)/g, ""); y.querySelector("i").textContent = ""; }); }
+    if (t === "exam") {
+      var ms = sec.querySelector(".fl-ms"), pts = ms.querySelectorAll("li");
+      if (ms.hidden) { ms.hidden = false; pts.forEach(function (x) { x.hidden = true; }); }
+      var np = Array.prototype.filter.call(pts, function (x) { return x.hidden; })[0]; if (np) np.hidden = false;
+    }
+    if (t === "table") { var a = Array.prototype.filter.call(sec.querySelectorAll(".fl-tans"), function (x) { return x.hidden; })[0]; if (a) a.hidden = false; }
+    if (t === "gaps") {
+      var g = first(".fl-gap", function (x) { return !x.classList.contains("ok"); });
+      if (g) {
+        if (g.textContent) { var old = first(".fl-word", function (w) { return w.disabled && w.textContent === g.textContent; }); if (old) old.disabled = false; }
+        g.textContent = g.getAttribute("data-a"); g.className = "fl-gap ok";
+        var w = first(".fl-word", function (x) { return !x.disabled && x.textContent === g.textContent; }); if (w) w.disabled = true;
+      }
+    }
+    if (t === "match") {
+      var l = first(".fl-ml", function (x) { return !x.classList.contains("ok"); });
+      if (l) {
+        var k = l.getAttribute("data-k"), r = sec.querySelector('.fl-mr[data-k="' + k + '"]');
+        unpair(l); unpair(r); sec.querySelectorAll('[data-m="' + k + '"]:not(.ok)').forEach(unpair);
+        [l, r].forEach(function (x) { x.setAttribute("data-m", k); x.className = x.className.replace(/ ?(sel|ok|bad|m\d)/g, "") + " ok m" + (k % 6); x.querySelector("i").textContent = +k + 1; });
+      }
+    }
+    if (t === "order") {
+      var ol = sec.querySelector(".fl-order"), items = Array.prototype.filter.call(ol.children, function (x) { return !x.hidden; });
+      for (var i = 0; i < items.length; i++) {
+        if (+items[i].getAttribute("data-i") === i && items[i].classList.contains("ok")) continue;
+        var li = ol.querySelector('li[data-i="' + i + '"]'); if (!li) break;
+        if (li !== items[i]) ol.insertBefore(li, items[i]);
+        li.className = "ok"; break;
+      }
+    }
+    if (t === "spot") {
+      var x = first(".fl-sl", function (y) { return y.hasAttribute("data-err") && !y.classList.contains("ok"); });
+      if (x) { x.setAttribute("aria-pressed", "true"); x.className = "fl-sl ok"; x.parentNode.querySelector(".fl-fix").hidden = false; }
+    }
   }
   function reveal(sec, t) {
     if (t === "gaps") { sec.querySelectorAll(".fl-gap").forEach(function (g) { g.textContent = g.getAttribute("data-a"); g.className = "fl-gap ok"; }); sec.querySelectorAll(".fl-word").forEach(function (w) { w.disabled = true; }); }
