@@ -104,12 +104,15 @@ jobs:
             aws cloudformation delete-stack --stack-name madebyzack-site && aws cloudformation wait stack-delete-complete --stack-name madebyzack-site
           fi
           if ! aws cloudformation deploy --stack-name madebyzack-site --template-file backend/site.yaml \
-            --no-fail-on-empty-changeset --parameter-overrides "HostedZoneId=${{ steps.zone.outputs.id }}"; then
-            aws cloudformation describe-stack-events --stack-name madebyzack-site --max-items 40 \
-              --query "StackEvents[?contains(ResourceStatus,'FAILED')].[LogicalResourceId,ResourceStatusReason]" --output text |
-              head -5 | while read -r l; do echo "::error title=AWS site::$l"; done
+            --no-fail-on-empty-changeset --parameter-overrides "HostedZoneId=${{ steps.zone.outputs.id }}" > deploy.log 2>&1; then
+            cat deploy.log
+            tail -c 600 deploy.log | tr '\n' ' ' | sed 's/^/::error title=AWS site deploy::/'; echo
+            aws cloudformation describe-stack-events --stack-name madebyzack-site --max-items 60 \
+              --query "StackEvents[?ResourceStatusReason!=null].[ResourceStatus,LogicalResourceId,ResourceStatusReason]" --output text 2>&1 |
+              head -8 | while read -r l; do echo "::error title=AWS site event::$l"; done
             exit 1
           fi
+          cat deploy.log
       - name: Upload the site
         id: up
         run: |
