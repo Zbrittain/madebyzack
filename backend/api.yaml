@@ -72,7 +72,7 @@ Resources:
     DependsOn: Logs
     Properties:
       FunctionName: madebyzack-api
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       Architectures: [arm64]
       Handler: index.handler
       MemorySize: 512
