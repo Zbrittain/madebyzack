@@ -98,8 +98,18 @@ jobs:
           echo "id=$Z" >> "$GITHUB_OUTPUT"
       - name: Set up or update the website on AWS (first time takes 5 to 20 minutes)
         run: |
-          aws cloudformation deploy --stack-name madebyzack-site --template-file backend/site.yaml \
-            --no-fail-on-empty-changeset --parameter-overrides "HostedZoneId=${{ steps.zone.outputs.id }}"
+          ST=$(aws cloudformation describe-stacks --stack-name madebyzack-site --query "Stacks[0].StackStatus" --output text 2>/dev/null || echo NONE)
+          if [ "$ST" = "ROLLBACK_COMPLETE" ]; then
+            echo "A failed first try is in the way: removing it"
+            aws cloudformation delete-stack --stack-name madebyzack-site && aws cloudformation wait stack-delete-complete --stack-name madebyzack-site
+          fi
+          if ! aws cloudformation deploy --stack-name madebyzack-site --template-file backend/site.yaml \
+            --no-fail-on-empty-changeset --parameter-overrides "HostedZoneId=${{ steps.zone.outputs.id }}"; then
+            aws cloudformation describe-stack-events --stack-name madebyzack-site --max-items 40 \
+              --query "StackEvents[?contains(ResourceStatus,'FAILED')].[LogicalResourceId,ResourceStatusReason]" --output text |
+              head -5 | while read -r l; do echo "::error title=AWS site::$l"; done
+            exit 1
+          fi
       - name: Upload the site
         id: up
         run: |
