@@ -733,10 +733,15 @@
   // at once become one message; the rest wait their turn. While a game screen is open (html.g-focus) they wait until
   // it closes, so they never cover a game or a setup screen (the game's own results card shows the Brittcoins).
   var TQ = [], tBusy = false;
+  // Messages still waiting when the page closes (e.g. on the Host a game page) are shown on the next page
+  try { TQ = JSON.parse(sessionStorage.getItem("mbz-toastq") || "[]") || []; sessionStorage.removeItem("mbz-toastq"); } catch (e) { TQ = []; }
+  window.addEventListener("pagehide", function () { try { if (TQ.length) sessionStorage.setItem("mbz-toastq", JSON.stringify(TQ.slice(0, 3))); } catch (e) {} });
+  if (TQ.length) setTimeout(nextToast, 1500);
   function toast(html) { TQ.push(html); nextToast(); }
   function nextToast() {
     if (tBusy || !TQ.length) return;
-    if (document.documentElement.classList.contains("g-focus")) { setTimeout(nextToast, 2000); return; }
+    // ...and never on the Host a game page at all (game test 2026-12-12: it covered the setup screen); it shows on the next page
+    if (document.documentElement.classList.contains("g-focus") || document.querySelector('#game[data-role="host"]')) { setTimeout(nextToast, 2000); return; }
     var box = document.getElementById("mbz-toasts");
     if (!box) { box = document.createElement("div"); box.id = "mbz-toasts"; box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
     tBusy = true;
