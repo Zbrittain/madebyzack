@@ -45,3 +45,24 @@ html.g-focus .game .c-grid .bb-stage canvas.c-cv,.game .bb-stage canvas.c-cv{pos
 .game .bb-end .g-big .b-coin{width:.9em;height:.9em}
 .game .bb-stage .c-empty{top:14px;z-index:3}
 .game .bb-stage .c-empty.bb-low{background:var(--g-warn);color:#2a1e00}
+/* Class matches (stage 2): the teacher's board, one or two pitches, and the pupil's pitch tag */
+.game .bb-hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.game .bb-hscore{font-size:1.15rem}
+.game .bb-pitch{font-weight:700}
+.game .bb-boards{display:grid;grid-template-columns:1fr;gap:12px;height:min(64vh,760px);min-height:320px}
+.game .bb-boards.bb-two{grid-template-columns:1fr 1fr;height:min(46vh,560px)}
+.game .bb-board{position:relative;min-width:0;display:flex}
+.game .bb-board[hidden]{display:none}
+.game .bb-bstage{flex:1 1 auto;height:100%;min-height:0}
+.game .bb-ptag{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.game .bb-ptag b{padding:2px 9px;border-radius:999px;color:#fff;min-width:1.6em;text-align:center}
+.game .bb-net{position:absolute;right:12px;top:12px;z-index:3;background:var(--g-warn);color:#2a1e00;border-radius:10px;padding:6px 12px;font-weight:700}
+.game .bb-net[hidden]{display:none}
+html.g-full .game .bb-boards,html:fullscreen .game .bb-boards{height:calc(100vh - 230px)}
+html.g-full .game .bb-boards.bb-two,html:fullscreen .game .bb-boards.bb-two{height:min(calc(100vh - 230px),50vw)}
+/* In the focused game view the pitches fill the space between the top row and the teacher controls (no scrolling);
+   the answers and % right sit in the score row, the full player list shows at the end */
+html.g-focus .game[data-g="bumper"]>.bb-boards{flex:1 1 0;min-height:0;height:auto;margin-top:8px}
+html.g-focus .game[data-g="bumper"]>.pr-hcols{display:none}
+html.g-focus .game[data-g="bumper"]>.bb-hrow{margin-bottom:0}
+.game .bb-boards.bb-two.bb-stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}

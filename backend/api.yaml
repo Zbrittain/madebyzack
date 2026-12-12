@@ -66,6 +66,10 @@ Resources:
               - Effect: Allow
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
                 Resource: !GetAtt Logs.Arn
+              # Bumper Ball class matches: send messages down the live link (LiveApi below)
+              - Effect: Allow
+                Action: execute-api:ManageConnections
+                Resource: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${LiveApi}/*
 
   Function:
     Type: AWS::Lambda::Function
@@ -88,6 +92,7 @@ Resources:
           TEACHER_EMAILS: !Ref TeacherEmails
           ADMIN_EMAILS: !Ref AdminEmails
           HOST_PIN: !Ref HostPin
+          LIVE_URL: !Sub wss://${LiveApi}.execute-api.${AWS::Region}.amazonaws.com/live
       Code:
         # Placeholder; the workflow uploads the real code straight after
         ZipFile: "exports.handler = async () => ({statusCode: 503, body: '{\"error\":\"starting\"}'})"
@@ -119,6 +124,52 @@ Resources:
       Principal: "*"
       InvokedViaFunctionUrl: true
 
+  # The live link for fast games (Bumper Ball class matches, 2026-12-12). Browsers keep a WebSocket open and the
+  # same Lambda passes messages between the teacher's board and the pupils (live.mjs). Paid per message, nothing
+  # when no game is running.
+  LiveApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: madebyzack-live
+      ProtocolType: WEBSOCKET
+      RouteSelectionExpression: "$request.body.a"
+
+  LiveIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref LiveApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${Function.Arn}/invocations
+
+  LiveConnect:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref LiveApi, RouteKey: $connect, Target: !Sub "integrations/${LiveIntegration}"}
+  LiveDisconnect:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref LiveApi, RouteKey: $disconnect, Target: !Sub "integrations/${LiveIntegration}"}
+  LiveDefault:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref LiveApi, RouteKey: $default, Target: !Sub "integrations/${LiveIntegration}"}
+
+  LiveStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [LiveConnect, LiveDisconnect, LiveDefault]
+    Properties:
+      ApiId: !Ref LiveApi
+      StageName: live
+      AutoDeploy: true
+      DefaultRouteSettings: {ThrottlingBurstLimit: 2000, ThrottlingRateLimit: 1500}
+
+  LiveInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${LiveApi}/*
+
 Outputs:
   ApiUrl:
     Value: !GetAtt FunctionUrl.FunctionUrl
+  LiveUrl:
+    Value: !Sub wss://${LiveApi}.execute-api.${AWS::Region}.amazonaws.com/live

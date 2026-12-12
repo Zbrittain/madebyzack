@@ -33,6 +33,7 @@
 import crypto from "node:crypto";
 import { classRoute, ClassProblem, forgetUser } from "./classes.mjs";
 import { gameRoute, GameProblem, strokeKey, GUEST_PLAY } from "./games.mjs";
+import { isLive, liveRoute } from "./live.mjs";
 import * as R from "./rewards.mjs";
 import { reportRoute, ReportProblem, reportsCsv, sheetKey, keyOk, shotBytes } from "./reports.mjs";
 
@@ -522,7 +523,8 @@ export function makeHandler(deps) {
 }
 
 // ---- wiring for AWS (only loaded on Lambda) ----------------------------------
-let realHandler;
+let realHandler, liveDeps;
+const liveClients = {};
 export async function handler(event) {
   if (!realHandler) {
     const { DynamoDBClient } = await import("@aws-sdk/client-dynamodb");
@@ -531,14 +533,22 @@ export async function handler(event) {
     const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}));
     const TableName = process.env.TABLE;
     let keys;
+    const getKeys = async () => {
+      if (!keys) {
+        const r = await new SSMClient({}).send(new GetParameterCommand({ Name: process.env.SECRET_PARAM, WithDecryption: true }));
+        keys = deriveKeys(r.Parameter.Value);
+      }
+      return keys;
+    };
+    liveDeps = { getKeys, readSession, games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
+      post: async (endpoint, id, data) => {
+        const { ApiGatewayManagementApiClient, PostToConnectionCommand } = await import("@aws-sdk/client-apigatewaymanagementapi");
+        const cl = liveClients[endpoint] || (liveClients[endpoint] = new ApiGatewayManagementApiClient({ endpoint }));
+        try { await cl.send(new PostToConnectionCommand({ ConnectionId: id, Data: data })); return true; }
+        catch (e) { if (e && (e.name === "GoneException" || e.$metadata?.httpStatusCode === 410)) return false; console.error("live post", e && e.name); return true; }
+      } };
     realHandler = makeHandler({
-      keys: async () => {
-        if (!keys) {
-          const r = await new SSMClient({}).send(new GetParameterCommand({ Name: process.env.SECRET_PARAM, WithDecryption: true }));
-          keys = deriveKeys(r.Parameter.Value);
-        }
-        return keys;
-      },
+      keys: getKeys,
       fetchJson: async (url) => { const r = await fetch(url); if (!r.ok) throw new Error("jwks " + r.status); return r.json(); },
       db: {
         get: async (uid) => (await doc.send(new GetCommand({ TableName, Key: { uid } }))).Item,
@@ -573,6 +583,11 @@ export async function handler(event) {
       classes: dynamoClasses(doc, { GetCommand, PutCommand, DeleteCommand }),
       reports: dynamoReports(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });
+  }
+  // The live link (WebSockets) for Bumper Ball class matches, see live.mjs
+  if (isLive(event)) {
+    try { liveDeps.keys = await liveDeps.getKeys(); return await liveRoute(event, liveDeps); }
+    catch (e) { console.error("live", e && e.name, e && e.message); return { statusCode: 500, body: "" }; }
   }
   return realHandler(event);
 }
@@ -653,6 +668,25 @@ function dynamoGames(doc, C) {
     // ConsistentRead: always the newest copy. Without it a read just after a write can be the old one, which
     // broke character picks (stuck locks, "not in this game") and could undo coins in the shop games.
     getPlayer: async (code, pid) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid }, ConsistentRead: true }))).Item,
+    // Live link connections (live.mjs): one item in the game, one reverse note to find the game from the connection
+    putConn: async ({ code, id, pid, host, expires }) => {
+      await doc.send(new C.PutCommand({ TableName, Item: { pk: "g#" + code, sk: "w#" + id, pid, host, expires } }));
+      await doc.send(new C.PutCommand({ TableName, Item: { pk: "ws#" + id, sk: "c", code, pid, host, expires } }));
+    },
+    getConn: async (id) => { const r = (await doc.send(new C.GetCommand({ TableName, Key: { pk: "ws#" + id, sk: "c" } }))).Item; return r ? { code: r.code, pid: r.pid, host: !!r.host } : null; },
+    delConn: async (code, id) => {
+      await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "g#" + code, sk: "w#" + id } }));
+      await doc.send(new C.DeleteCommand({ TableName, Key: { pk: "ws#" + id, sk: "c" } }));
+    },
+    conns: async (code) => {
+      const out = []; let start;
+      do {
+        const r = await doc.send(new C.QueryCommand({ TableName, KeyConditionExpression: "pk = :pk AND begins_with(sk, :w)",
+          ExpressionAttributeValues: { ":pk": "g#" + code, ":w": "w#" }, ExclusiveStartKey: start }));
+        out.push(...r.Items.map((x) => ({ id: x.sk.slice(2), pid: x.pid, host: !!x.host }))); start = r.LastEvaluatedKey;
+      } while (start);
+      return out;
+    },
     putPlayer: async (item) => doc.send(new C.PutCommand({ TableName, Item: item })),
     removePlayer: async (code, pid) => doc.send(new C.DeleteCommand({ TableName, Key: { pk: "g#" + code, sk: "p#" + pid } })),
     setAnswer: async (code, pid, qi, choice) => {

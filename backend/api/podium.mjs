@@ -6,7 +6,7 @@
 // Each board keeps its top 6 (podium + "next up"); places keeps every player's place on each board.
 
 // Which field holds the main score in each game's host list (out.top)
-export const SCORE = { bughunt: "zaps", bounty: "coins", climb: "best", fish: "sold", tycoon: "bytes", paint: "painted",
+export const SCORE = { bughunt: "zaps", bounty: "coins", climb: "best", fish: "sold", tycoon: "bytes", paint: "painted", bumper: "points",
                        fort: "points", geo: "points", draw: "points", race: "wpm", lesson: "gems" };
 
 const MIN_ACC = 10;

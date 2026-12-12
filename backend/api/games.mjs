@@ -37,6 +37,7 @@ import { fortRoute, cleanFortSettings } from "./fort.mjs";
 import { climbRoute, cleanClimbSettings } from "./climb.mjs";
 import { fishRoute, cleanFishSettings } from "./fish.mjs";
 import { paintRoute, cleanPaintSettings } from "./paint.mjs";
+import { bumperRoute, cleanBumperSettings } from "./bumper.mjs";
 import { geoRoute, cleanGeoSettings, cleanPlaces } from "./geo.mjs";
 import { raceRoute, cleanRaceSettings, cleanRaceText, RIDE_BASE } from "./race.mjs";
 import { randomName, cleanName, nameKey } from "./names.mjs";
@@ -208,13 +209,14 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
     const fort = body.mode === "fort";       // Fort Fight (fort.mjs)
     const paint = body.mode === "paint";     // Paint Rush (paint.mjs)
-    const settings = lesson ? cleanLessonSettings(body.settings) : race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const bumper = body.mode === "bumper";   // Bumper Ball class matches (bumper.mjs + live.mjs)
+    const settings = bumper ? cleanBumperSettings(body.settings) : lesson ? cleanLessonSettings(body.settings) : race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     const places = geo ? cleanPlaces(body.places, fail) : undefined;
     const text = race ? cleanRaceText(body.text, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: lesson ? "lesson" : race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: bumper ? "bumper" : lesson ? "lesson" : race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       // Pixel Pictures and Pin Point only use the full screen rule
@@ -430,6 +432,7 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "geo") return geoRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fort") return fortRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "bumper") return bumperRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "paint") return paintRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "race") return raceRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "lesson") return lessonRoute({ path, body, code, meta, pid, isHost, games, fail });
@@ -594,6 +597,10 @@ export function memoryGames() {
     players: async (code) => [...m.entries()].filter(([k]) => k.startsWith(`g#${code}|p#`)).map(([, v]) => copy(v)),
     getPlayer: async (code, pid) => copy(m.get(key(code, "p#" + pid))),
     putPlayer: async (item) => { m.set(key(item.pk.slice(2), item.sk), copy(item)); },
+    putConn: async ({ code, id, pid, host }) => { m.set(key(code, "w#" + id), { pid, host }); m.set("ws#" + id, { code, pid, host }); },
+    getConn: async (id) => copy(m.get("ws#" + id)) || null,
+    delConn: async (code, id) => { m.delete(key(code, "w#" + id)); m.delete("ws#" + id); },
+    conns: async (code) => [...m.entries()].filter(([k]) => k.startsWith(`g#${code}|w#`)).map(([k, v]) => ({ id: k.split("|w#")[1], pid: v.pid, host: !!v.host })),
     removePlayer: async (code, pid) => { m.delete(key(code, "p#" + pid)); },
     setAnswer: async (code, pid, qi, choice) => {
       const it = m.get(key(code, "p#" + pid));
