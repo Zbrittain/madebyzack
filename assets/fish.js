@@ -260,6 +260,8 @@
       '<g transform="translate(126 128)"><path d="M14 0l-9-7v14z" fill="#ff8c1a"/><ellipse cx="0" cy="0" rx="14" ry="8" fill="#ff8c1a"/><rect x="-5" y="-8" width="4" height="16" fill="#fff"/><circle cx="-10" cy="-2" r="2" fill="#111"/></g></svg>';
   }
   var ICO = {
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>',
     bigleft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>',
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -464,12 +466,19 @@
   function harbourButtons() {
     var w = F.H.root.querySelector("#f-harbour"); if (!w) return;
     var here = (atHarbour() || atSell()) && !F.line, beach = atHarbour();
-    if (w.hidden === here) w.hidden = !here;
+    // The sell button now always shows (it fills up with the bag); away from a buyer it just says where to go
+    if (w.hidden !== !!F.line) w.hidden = !!F.line;
+    w.classList.toggle("f-away", !here);
     var shb = w.querySelector("#f-shopb"); if (shb && shb.hidden === beach) shb.hidden = !beach;
     if (!here && F.hold) holdEnd(F.hold.kind);
-    var sb = w.querySelector("#f-sellb"), v = F.bag > 0 ? "Hold to sell your fish (" + fmt(F.bag) + ")" : "Nothing to sell yet";
+    var full = F.bag > 0 && F.bag >= F.gear.bag * 0.999;
+    var sb = w.querySelector("#f-sellb"), v = !here ? (full ? "Bag full! Sail to a fish buyer" : "Sell at a fish buyer") : full ? "Bag full! Hold to sell now" : F.bag > 0 ? "Hold to sell your fish (" + fmt(F.bag) + ")" : "Nothing to sell yet";
+    // Round 3 (Zack 2026-12-12): the button fills up as the bag fills, so it clearly goes with the bag
+    var pc = Math.max(0, Math.min(100, F.gear.bag ? F.bag / F.gear.bag * 100 : 0)).toFixed(1) + "%";
+    if (sb.style.getPropertyValue("--fill") !== pc) sb.style.setProperty("--fill", pc);
+    sb.classList.toggle("f-sellnow", full);
     var lab = sb.querySelector("b"); if (lab.textContent !== v) lab.textContent = v;
-    sb.setAttribute("aria-disabled", F.bag > 0 && !F.selling ? "false" : "true");
+    sb.setAttribute("aria-disabled", here && F.bag > 0 && !F.selling ? "false" : "true");
   }
   function holdStart(kind) {
     if (!F || F.hold || !(kind === "sell" ? atHarbour() || atSell() : atHarbour())) return;
@@ -918,7 +927,7 @@
     var bk = el.querySelector(".f-bank b"), bv = gemsTxt(F.wallet);
     if (bk.textContent !== bv) { bk.textContent = bv; if (F.bankShown != null && window.MBZFX) MBZFX.bump(el.querySelector(".f-bank"), "fx-pop", 500); F.bankShown = bv; }
     var w = F.H.root.querySelector("#f-empty"); if (w) w.hidden = e > 0;
-    var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + " of " + ((F.dex && F.dex.fish.length) || 16);
+    var bk = F.H.root.querySelector("#f-book b"); if (bk) bk.textContent = Object.keys(F.book).length + "/" + ((F.dex && F.dex.fish.length) || 16);
     // Redraw an open shop or fish book only when something in it changed (so buttons don't flicker)
     var pn = F.H.root.querySelector("#f-panel");
     if (pn && !pn.hidden) { var pk = [pn.getAttribute("data-show"), F.wallet, atHarbour(), F.all, F.tut, F.gear.bag, F.gear.zone, F.gear.rod, F.gear.boat, Object.keys(F.book).length].join("|"); if (pn._k !== pk) { pn._k = pk; panel(pn.getAttribute("data-show")); } }
@@ -949,7 +958,7 @@
   }
   function panel(which) {
     var el = F.H.root.querySelector("#f-panel"), esc = F.H.esc, dex = F.dex || { fish: [], unlocks: [], tiers: [] };
-    var keep = el.getAttribute("data-show") === which ? el.scrollTop : 0;
+    var ob = el.querySelector(".f-pbody"), keep = el.getAttribute("data-show") === which && ob ? ob.scrollTop : 0;
     el.setAttribute("data-show", which);
     var head = function (t) { return '<div class="spread f-phead"><p class="g-lbl">' + t + '</p><button type="button" class="gbtn g-small f-pclose" data-close>Close <kbd>Esc</kbd></button></div>'; };
     if (which === "book") el.innerHTML = head("Fish book: every kind you've caught, and your biggest") + '<div class="f-book">' + dex.fish.map(function (f) {
@@ -985,7 +994,22 @@
       if (ta) ta.onclick = function () { ta.disabled = true; F.H.call("/game/testall", { code: F.H.poll.code, on: !F.all }).then(function (r) { if (!F) return; if (r.ok) F.all = r.on; F.H.refresh(); setTimeout(function () { if (F) panel("shop"); }, 600); }); };
     }
     el.querySelector("[data-close]").onclick = function () { el.hidden = true; var c = F.H.root.querySelector("#f-c"); if (c) c.focus(); };
-    el.hidden = false; el.scrollTop = keep;
+    // Round 3 (Zack 2026-12-12): everything under the title sits in a box that moves with floating Up / Down buttons
+    // (and the Up / Down arrow keys), which only show when there's more to see. No scroll bar.
+    var body = document.createElement("div"); body.className = "f-pbody";
+    [].slice.call(el.children).forEach(function (c) { if (!c.classList.contains("f-phead")) body.appendChild(c); });
+    el.appendChild(body);
+    el.insertAdjacentHTML("beforeend", '<div class="f-pnav"><button type="button" class="gbtn g-small" data-pmove="-1" aria-label="Up">' + ICO.up + '</button><button type="button" class="gbtn g-small" data-pmove="1" aria-label="Down">' + ICO.down + "</button></div>");
+    el.querySelectorAll("[data-pmove]").forEach(function (b) { b.onclick = function () { panelMove(+b.getAttribute("data-pmove")); }; });
+    body.addEventListener("scroll", panelNav);
+    el.hidden = false; body.scrollTop = keep; panelNav();
+  }
+  function panelMove(d) { var b = F && F.H.root.querySelector("#f-panel:not([hidden]) .f-pbody"); if (!b) return false; b.scrollBy({ top: d * b.clientHeight * 0.6, behavior: "smooth" }); return true; }
+  function panelNav() {
+    var el = F && F.H.root.querySelector("#f-panel"), b = el && el.querySelector(".f-pbody"); if (!b) return;
+    var up = el.querySelector('[data-pmove="-1"]'), dn = el.querySelector('[data-pmove="1"]'), more = b.scrollHeight > b.clientHeight + 4;
+    el.querySelector(".f-pnav").hidden = !more;
+    up.disabled = b.scrollTop < 4; dn.disabled = b.scrollTop + b.clientHeight >= b.scrollHeight - 4;
   }
   function buy(i, b) {
     if (!F || F.buying) return;
@@ -1003,6 +1027,8 @@
   document.addEventListener("keydown", function (ev) {
     if (!F || typing(ev)) return;
     var k = ev.key;
+    var pOpen = F.H.root.querySelector("#f-panel:not([hidden])");
+    if (pOpen && (k === "ArrowUp" || k === "ArrowDown")) { ev.preventDefault(); panelMove(k === "ArrowUp" ? -1 : 1); return; }
     if (k === "ArrowLeft" || k === "a" || k === "A") { keys.l = true; ev.preventDefault(); }
     else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; ev.preventDefault(); }
     else if (k === " " || k === "ArrowDown" || k === "s" || k === "S" || (k === "Enter" && ev.target && ev.target.id === "f-sellb")) { ev.preventDefault(); if (!ev.repeat) { if (atHarbour() && !shopOpen()) holdStart("sell"); else cast(); } }
@@ -1045,7 +1071,8 @@
         '<div class="c-grid"><div class="c-play"><div class="c-empty" id="f-empty" role="alert" hidden><b>Out of energy!</b> Answer a question to keep fishing.</div>' +
         '<div class="f-toast" id="f-toast" role="status" hidden></div>' +
         '<div class="f-stage"><canvas id="f-cv" class="c-cv f-cv" role="img" aria-label="The sea. Use the arrow keys or the buttons to sail, and Space or Cast to fish."></canvas>' +
-        '<div class="f-zoom"><button type="button" class="gbtn g-ghost g-small" id="f-zin" aria-label="Zoom in">+</button><button type="button" class="gbtn g-ghost g-small" id="f-zout" aria-label="Zoom out">&minus;</button></div>' +
+        '<div class="f-zoom"><button type="button" class="gbtn g-ghost g-small" id="f-zin" aria-label="Zoom in">+</button><button type="button" class="gbtn g-ghost g-small" id="f-zout" aria-label="Zoom out">&minus;</button>' +
+        '<button type="button" class="gbtn g-ghost g-small f-bookbtn" id="f-book" aria-label="Fish book">' + ICO.book + "<b></b></button></div>" +
         '<div class="f-next" id="f-next" role="status"></div>' +
         '<div class="f-goback" id="f-goback" hidden aria-hidden="true">' + ICO.bigleft + '<span>Sell</span></div>' +
         '<div class="f-full" id="f-full" role="alert" hidden><span class="f-fullico">' + ICO.bag + '</span><b>Your bag is full!</b>' +
@@ -1059,8 +1086,7 @@
         '<div class="c-pad"><button type="button" class="gbtn g-ghost" id="f-l" aria-label="Sail left">' + ICO.left + "</button>" +
         '<button type="button" class="gbtn" id="f-c">' + ICO.cast + "Cast</button>" +
         '<button type="button" class="gbtn g-ghost" id="f-r" aria-label="Sail right">' + ICO.right + "</button></div>" +
-        '<div class="g-row"><button type="button" class="gbtn g-ghost g-small" id="f-book">' + ICO.book + "Fish book <b></b></button>" +
-        '<button type="button" class="gbtn g-ghost g-small" id="f-gear">' + ICO.lock + "Shop</button></div></div>" +
+        "</div>" +
         '<div class="c-q" id="c-q"></div></div>');
       start(s, H);
       try { H.root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
@@ -1077,7 +1103,6 @@
       H.root.querySelector("#f-c").addEventListener("pointerdown", function (e) { e.preventDefault(); cast(); });
       var toggle = function (which) { var pn = H.root.querySelector("#f-panel"); if (!pn.hidden && pn.getAttribute("data-show") === which) pn.hidden = true; else panel(which); };
       H.root.querySelector("#f-book").onclick = function () { toggle("book"); };
-      H.root.querySelector("#f-gear").onclick = function () { toggle("shop"); };
       [["#f-sellb", "sell"], ["#f-shopb", "shop"]].forEach(function (hb) {
         var b = H.root.querySelector(hb[0]);
         b.addEventListener("pointerdown", function (e) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} holdStart(hb[1]); });

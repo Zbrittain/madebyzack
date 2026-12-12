@@ -1888,3 +1888,27 @@ html[data-motion="reduce"] .game .f-sky-snow{display:none}
 .game>.g-intro .g-itext p{font-size:clamp(1.2rem,2vw,1.8rem)}
 .game>.g-intro .g-iwait{font-size:clamp(1rem,1.6vw,1.3rem)}
 .game>.g-intro .g-iskip{font-size:1.05rem}
+/* Data Fishing, round 3 (Zack 2026-12-12) */
+/* one message at a time: the step hint hides while a pop-up or toast is showing */
+.game .c-play:has(#f-full:not([hidden]),#f-toast:not([hidden]),#f-card:not([hidden])) .f-next{opacity:0;pointer-events:none}
+.game .f-next{transition:opacity .2s}
+/* the shop / book: the title stays, the rest moves with Up / Down buttons on the right (no scroll bar) */
+.game .f-panel{display:flex;flex-direction:column;overflow:hidden}
+.game .f-panel[hidden]{display:none}
+.game .f-panel .f-phead{position:static;margin:-16px -18px 10px;flex:none}
+.game .f-pbody{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:none;padding-right:58px}
+.game .f-pbody::-webkit-scrollbar{display:none}
+.game .f-pnav{position:absolute;right:12px;top:50%;transform:translateY(-30%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.game .f-pnav[hidden]{display:none}
+.game .f-pnav .gbtn{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.game .f-pnav .gbtn svg{width:22px;height:22px}
+.game .f-pnav .gbtn:disabled{opacity:.35}
+/* the Fish book is a button by the zoom buttons */
+.game .f-zoom .f-bookbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:.7rem;height:auto;min-width:0}
+.game .f-zoom .f-bookbtn svg{width:20px;height:20px}
+/* the sell button fills up with the bag */
+.game #f-sellb{background:linear-gradient(90deg,#ffd166 var(--fill,0%),color-mix(in srgb,#ffd166 30%,#fff) var(--fill,0%))}
+.game #f-sellb.f-sellnow{animation:f-sellglow 1.4s ease-in-out infinite}
+@keyframes f-sellglow{50%{box-shadow:0 0 0 6px rgba(255,209,102,.45),0 0 22px rgba(255,209,102,.8)}}
+.game .f-harbour.f-away #f-sellb[aria-disabled="true"]{filter:none;opacity:1;cursor:default}
+html[data-motion="reduce"] .game #f-sellb.f-sellnow{animation:none;box-shadow:0 0 0 4px #fff}
