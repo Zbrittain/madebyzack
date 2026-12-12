@@ -3315,7 +3315,7 @@ main.k3wide{max-width:1120px}
 /* My day refresh (Zack, 2026-12-11): one calm toolbar, + Add menu, side panels, solid year colours with the year written on */
 .md-in{--slw:64px}
 .md-in .y7{--s:#cf3e35}.md-in .y8{--s:#b86e00}.md-in .y9{--s:#2a8a52}.md-in .y10{--s:#3a6fc4}.md-in .y11{--s:#7d4fc9}
-.md-in .sup{--s:#0f8580}.md-in .free{--s:#756f84}.md-in .misc{--s:#86705a}.md-in .meet{--s:#c23a72}
+.md-in .sup{--s:#0c726d}.md-in .free{--s:#756f84}.md-in .misc{--s:#86705a}.md-in .meet{--s:#c23a72}
 .md-hd{gap:10px;margin:0 0 10px}.md-ttl{margin-right:auto;min-width:0}.md-ttl h1{font-size:1.8rem;line-height:1.1}
 .md-hd2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}.md-hd2 .md-dnav{flex:1;min-width:0;justify-content:space-between}
 .md-addb,.md-editb{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
@@ -3336,7 +3336,7 @@ main.k3wide{max-width:1120px}
 .md-recent{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
 .md-recent button{font:inherit;font-weight:600;font-size:.95rem;border:0;border-radius:999px;padding:6px 14px;background:var(--accent-soft);color:var(--accent);cursor:pointer}
 .md-plist{display:grid;gap:8px;margin-top:10px}
-.md-plist button{display:flex;flex-direction:column;align-items:flex-start;font:inherit;text-align:left;border:0;border-left:8px solid var(--s);background:var(--bg);color:var(--fg);border-radius:14px;padding:10px 14px;cursor:pointer;--s:#0f8580}
+.md-plist button{display:flex;flex-direction:column;align-items:flex-start;font:inherit;text-align:left;border:0;border-left:8px solid var(--s);background:var(--bg);color:var(--fg);border-radius:14px;padding:10px 14px;cursor:pointer;--s:#0c726d}
 .md-plist span{color:var(--muted);font-size:.9rem}
 .md-stab{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0 12px}.md-stab td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top}
 .md-line{margin-top:6px;border-bottom:1px dashed var(--line);color:var(--muted);font-size:.85rem;padding-bottom:14px}
@@ -3420,18 +3420,18 @@ main.k3wide{max-width:1120px}
 .jt-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.jt-two{grid-template-columns:1fr}}
 .jt-seg{display:flex;flex-wrap:wrap;gap:6px}
 .jt-sg{font:inherit;font-weight:600;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer;transition:border-color .15s}
-.jt-sg:hover{border-color:#0f8580}.jt-sg[aria-pressed="true"]{background:#0f8580;border-color:#0f8580;color:#fff}.jt-sg small{font-weight:400}
+.jt-sg:hover{border-color:#0c726d}.jt-sg[aria-pressed="true"]{background:#0c726d;border-color:#0c726d;color:#fff}.jt-sg small{font-weight:400}
 .jt-sg.add{border-style:dashed}
 .jt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.jt-row input{flex:1 1 180px;width:auto}
 .jt-list{margin:6px 0 0;padding-left:1.2em}
 .cl-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cl-head h1{margin:0}
 .cl-code{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin:12px 0}
-.cl-code>div{display:flex;flex-direction:column}.cl-big{font-size:2rem;font-weight:700;letter-spacing:.14em;color:#0f8580}
+.cl-code>div{display:flex;flex-direction:column}.cl-big{font-size:2rem;font-weight:700;letter-spacing:.14em;color:#0c726d}
 .cl-how{flex:1 1 220px;color:var(--muted)}
 .cl-empty{max-width:none}
 .cl-set{margin-top:22px;color:var(--muted)}.cl-set summary{cursor:pointer}.cl-set form{max-width:460px;margin:10px 0}
 .cl-phead{display:flex;gap:16px;align-items:center}.cl-phead h1{margin:0}
-.cl-av{width:96px;height:96px;flex:none;border-radius:20px;background:color-mix(in srgb,#0f8580 12%,var(--surface));display:grid;place-items:center}.cl-av svg{width:80px;height:80px}
+.cl-av{width:96px;height:96px;flex:none;border-radius:20px;background:color-mix(in srgb,#0c726d 12%,var(--surface));display:grid;place-items:center}.cl-av svg{width:80px;height:80px}
 .cl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
 .cl-stat{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 14px}.cl-stat b{display:block;font-size:1.6rem}.cl-stat span{color:var(--muted);font-size:.9rem}
 .cl-h2{font-size:1.1rem;margin:18px 0 8px}
@@ -3439,7 +3439,7 @@ main.k3wide{max-width:1120px}
 .cl-later{border:2px dashed var(--line);border-radius:16px;padding:12px 14px;color:var(--muted)}.cl-later b{display:block;color:var(--fg)}
 .cl-acts{margin-top:18px}
 .cl-board{position:fixed;inset:0;z-index:100;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:clamp(1.2rem,3vw,2rem)}
-.cl-board p{margin:0}.cl-bcode{font-size:clamp(4rem,16vw,12rem);font-weight:700;letter-spacing:.12em;color:#0f8580;line-height:1.1}
+.cl-board p{margin:0}.cl-bcode{font-size:clamp(4rem,16vw,12rem);font-weight:700;letter-spacing:.12em;color:#0c726d;line-height:1.1}
 .su-box{margin-top:22px}.su-list{list-style:none;padding:0;display:grid;gap:10px}
 .su-list li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
 /* Join: "What we keep" box beside the steps, and small link tiles instead of loose text (Zack's comments, 2026-12-11) */
@@ -3892,6 +3892,69 @@ button.fl-hf .ico{width:16px;height:16px}button.fl-hf[aria-pressed="true"]{backg
 .ls-pres .pr-top .pr-th{margin-left:auto}
 .fl-date{font-size:1.1em;font-weight:700;color:var(--accent);margin:0 0 .4em}
 @media (max-width:1300px){.ls-pres .pr-th,.ls-pres .pr-x{min-width:0;width:44px;padding:0;justify-content:center}}
+/* Usability review fixes (2026-12-12). Pupil vs teacher labels; KS3 note on Practise. */
+.t-lbl{display:none}.is-teacher .t-lbl{display:inline}.is-teacher .p-lbl,.is-teacher .p-only{display:none!important}
+.rv-ks3{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:6px 0 18px}
+.rv-ks3>div{flex:1 1 220px;display:flex;flex-direction:column}.rv-ks3>div>span{color:var(--muted)}
+.rv-ks3-ic{display:inline-flex;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}.rv-ks3-ic svg{width:22px;height:22px}
+.rv-ks3 .btn{text-decoration:none;font-weight:600}
+/* Back bar: same width and place on every page, even wide ones (usability review 6). */
+.locbar{max-width:724px;margin-inline:auto;margin-bottom:24px;box-sizing:border-box}
+main.inner>.locbar{width:100%}
+/* Phones: Back and the trail share one slim row; the trail shows Home and the level above (the page's own name is its heading). (review 7, 14) */
+@media (max-width:480px){
+  .locbar{flex-direction:row;align-items:center;gap:8px;padding:6px;margin-bottom:14px}
+  .trail{padding-left:8px;border-left:1px solid var(--line);border-top:0;padding-top:0}
+  .trail .crumbs{flex-wrap:nowrap;overflow:hidden}
+  .trail .crumbs > span[aria-current],.trail .crumbs > a:not(:first-child):not(:nth-last-child(3)),
+  .trail .crumbs > span.sep:not(:nth-child(2)),.trail .crumbs > span.sep:nth-child(2):nth-last-child(2){display:none}
+  .trail .crumbs > a{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+/* Small labels in normal sentence case, not spaced-out capitals: easier for dyslexic pupils and weak readers (review 9).
+   Overrides here so the page files stay as they are. In-game labels are left to the games. */
+html .eyebrow,html .group,html .before-h,html .pair h3,html .rows-h,html .toc-h,html .ms-bh,html .ex-h,html .rtype,html .set legend,html .tryit,
+html .moreh,html .kwh,html .mw dt,html .tryh,html .bh,html .pileh,html .md-k,html .fl-ftag,html .jt-lb,html .cc-group h3,
+html .ce-vscope,html .tb-lbl,html .cx-lb,html .hx-lb,html .tt-badge,html .game .g-tkind,html .game .g-kind{text-transform:none;letter-spacing:.01em}
+html .eyebrow,html .toc-h,html .rows-h,html .group,html .before-h,html .cx-lb,html .hx-lb,html .tb-lbl,html .jt-lb,html .game .g-tkind,html .rtype{font-size:.88rem}
+.gearhint{position:absolute;z-index:60;width:min(260px,calc(100vw - 16px));display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:var(--surface);color:var(--fg);border:2px solid var(--accent);box-shadow:0 8px 24px rgba(30,20,50,.18)}
+.gearhint::before{content:"";position:absolute;top:-9px;right:16px;width:14px;height:14px;background:var(--surface);border-left:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
+.gearhint span{color:var(--muted);font-size:.92rem}
+.gearhint button{align-self:flex-end;margin-top:6px;min-width:96px;min-height:40px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;cursor:pointer}
+@media print{.gearhint{display:none}}
+/* Topic pages, one part at a time (review 4). */
+html.onepart .overview>#spec:not(.op-on),html.onepart .overview>section.ov:not(.op-on),html.onepart .overview>section.exam:not(.op-on){display:none}
+html.onepart:not(.op-last) .pager{display:none}
+html:not(.onepart) .op-bar{display:none}
+.op-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.op-bar button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 18px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--fg);text-align:left}
+.op-bar .op-next{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.op-bar .ico{width:1.2rem;height:1.2rem;flex:none}
+.op-n{color:var(--muted);font-size:.9rem;white-space:nowrap}
+@media (max-width:560px){.op-bar{flex-wrap:wrap}.op-bar .op-next{flex:1 1 100%;justify-content:center;order:3}}
+.op-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.op-switch>span{color:var(--muted);font-size:.9rem;margin-right:4px}
+.op-switch button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.op-switch button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.notneed:has(li.none){display:none}
+@media print{html.onepart .overview>*{display:block!important}.op-bar,.op-switch{display:none!important}}
+/* Phones at big text: trace tables shrink to fit, no sideways scroll bar (review 15). */
+@media (max-width:480px){.tbl.tt-ex{table-layout:fixed;width:100%}.tbl.tt-ex th,.tbl.tt-ex td{overflow-wrap:anywhere;padding-left:4px;padding-right:4px}.tbl.tt-ex td.tt-a{min-width:0}}
+/* Phones: code wraps onto the next line instead of sliding sideways, and pictures shrink to fit (review 15). */
+@media (max-width:480px){
+  main pre.code-ex,main .trcode,main .trcode *{white-space:pre-wrap;overflow-wrap:anywhere}
+  main .cp-wrap,main .trside,main figure.fig{min-width:0;max-width:100%}
+  main figure.fig svg,main .overview svg:not(.ico){max-width:100%;height:auto}
+}
+/* Signed-out Lessons page: a preview of what teachers get, not a dead end (review 5). */
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 20px}
+.tp-tile{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.tp-tile>span:last-child{color:var(--muted);font-size:.95rem}
+.tp-ic{display:inline-flex;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;background:var(--gold-soft);color:var(--gold);margin-bottom:4px}.tp-ic svg{width:24px;height:24px}
+.tp-go{display:flex;flex-wrap:wrap;gap:10px}.tp-go .btn{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;font-weight:600;text-decoration:none}
+.acc-why{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.acc-why li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}.acc-why svg{width:1.2rem;height:1.2rem;flex:none;margin-top:.2em;color:var(--accent)}
+.acc-why[hidden]{display:none}
+.spec:has(.notneed li.none){grid-template-columns:minmax(0,1fr)}
 .fl-timer:not(.fl-inpres){flex-wrap:nowrap;padding:8px 12px 12px}.fl-timer:not(.fl-inpres) .fl-tn2{max-width:170px}
 /* Reusable diagrams (assets/diagrams, logged in content/diagrams.json) */
 .fl-pic{margin:.4em 0;max-width:560px}

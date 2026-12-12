@@ -765,7 +765,7 @@
       var C = window.MBZ_CARDS, soon = !s[0] && !attrs, has = C && C.has(s[4]);
       var inner = '<span class="g-tart">' + (has ? C.art(s[4]) : '<span class="g-dpi">' + s[1] + "</span>") + '</span><span class="g-ttext"><span class="g-tkind">' + esc(soon ? "Coming soon" : s[5] || "") + '</span><b class="g-tname">' + esc(s[2]) +
         '</b><span class="g-tline">' + esc(s[3]) + "</span>" + (has ? '<span class="sr-only">' + C.steps(s[4]) + "</span>" : "") + "</span>" +
-        '<span class="g-go" aria-hidden="true">' + (soon ? "Coming soon" : attrs ? "Pick a topic" : "Play") + "</span>";
+        '<span class="g-go" aria-hidden="true">' + (soon ? "Coming soon" : "Play") + "</span>";
       var cls = 'class="g-tile g-s-' + esc(s[4]) + (soon ? " g-soon" : "") + '"';
       return attrs ? "<button " + cls + " " + attrs + ">" + inner + "</button>" : soon ? "<div " + cls + ' tabindex="0">' + inner + "</div>" : "<a " + cls + ' href="' + esc(s[0]) + '">' + inner + "</a>";
     }
