@@ -613,7 +613,6 @@ NAV.append(("code", "/code/", "Code", "terminal", "Learn Python, HTML and CSS st
 # Add a new one (e.g. the typing game) as one more entry: [link, icon, name, one line].
 # [link, icon, name, short line, scene id in assets/gamecards.js, label]. No link = a "Coming soon" tile.
 SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer. 200 levels.", "codebot", "Logic puzzle"],
-              ["/play/bumper-ball/", svg("car"), "Bumper Ball", "Kart football. Answer for boost.", "bumper", "Battle"],
               ["/type/", svg("keyboard"), "Type Trek", "Learn the keys, then race.", "typing", "Typing"]]
 # Teach (2026-12-09, Zack picked layout A): gold, only signed-in teachers see it (CSS .is-teacher .t-nav). Not in the footer.
 # Teachers get their own top menu instead of the pupil one (Zack picked "menus named after jobs", 2026-12-11; mockups in
@@ -2526,7 +2525,7 @@ def main():
     build_games()
     build_fast_four()   # after build_games: uses its bank.json
     build_codebot()
-    build_bumper()
+    # build_bumper()  # off 2026-12-12 (Zack): Bumper Ball is teacher-hosted only, no pupil solo page
     build_typing()
     build_code()
     build_learn()
