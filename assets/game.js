@@ -441,6 +441,7 @@
     }
     CTRL.el.hidden = false;
     var ls = poll.last, hb = CTRL.el.querySelector(".g-chow");
+    if (ls && ls.phase === "lobby" && window.MBZFX && MBZFX.untrack) MBZFX.untrack();   // a new game: forget the last game's energy and gems
     if (hb) hb.hidden = !(ROLE !== "host" && ls && ls.phase && ls.phase !== "lobby" && ls.phase !== "done" && !ls.practice && HOW[howKey(ls)]);
     if (CTRL.el.parentNode !== root) root.appendChild(CTRL.el);
     var rows = root.querySelectorAll(".g-ctrlrow"); for (var i = 0; i < rows.length; i++) rows[i].classList.remove("g-ctrlrow");

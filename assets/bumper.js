@@ -503,6 +503,7 @@
   function hudSet(root, P, score, left) {
     var $ = function (id) { return root.querySelector("#" + id); }, g = $("bb-gems"); if (!g) return;
     g.lastChild.textContent = P.gems;
+    if (window.MBZFX && MBZFX.track) MBZFX.track("bumper-gems", P.gems, g);
     $("bb-boost").style.width = P.en + "%"; $("bb-bn").textContent = Math.round(P.en);
     $("bb-en").className = "c-energy" + (P.en <= 0 ? " c-zero" : P.en < (P.useE ? E_LOW : 20) ? " c-low" : "");
     var em = $("bb-empty"), txt = !P.useE || !P.live ? "" : P.en <= 0 ? "<b>Out of energy!</b> Your kart crawls. Answer a question to speed up." : P.en < E_LOW ? "<b>Low energy.</b> Answer a question soon." : "";

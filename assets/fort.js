@@ -268,6 +268,7 @@
     var me = s.me || {}, L = lookOf(s), R = s.rules || {}, f = me.fort || {};
     put(H, "fpts", fmt(me.points) + " points");
     put(H, "fen", energyHTML(me.energy || 0));
+    if (window.MBZFX && MBZFX.track) MBZFX.track("fort-en", me.energy || 0, function () { return H.root.querySelector("#fen .c-energy"); });
     put(H, "fwx", s.stopped ? '<p class="f-wx f-stop" role="status">Your teacher has stopped throwing for now. Keep answering!</p>' :
       s.blizzard > 0 ? '<p class="f-wx" role="status">' + L.boost + "! Every " + L.ball + " you make counts double.</p>" : "");
     var ammo = me.balls + me.giant, nb = me.nextFort;

@@ -847,6 +847,7 @@
     var e = Math.ceil(energy()), full = Math.max(C.fullAt || 0, e);
     C.fullAt = full;
     el.querySelector(".c-en b").textContent = e + " energy";
+    if (window.MBZFX && MBZFX.track) MBZFX.track("climb-en", e, el.querySelector(".c-energy"));
     el.querySelector(".c-energy").className = "c-energy" + (e <= 0 ? " c-zero" : e < LOW ? " c-low" : "");
     el.querySelector(".c-bar i").style.width = (full ? 100 * e / full : 0) + "%";
     el.querySelector(".c-bits b").textContent = C.bits + (C.bits === 1 ? " bit" : " bits");

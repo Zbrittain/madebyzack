@@ -1947,3 +1947,8 @@ html[data-motion="reduce"] .game :is(.g-splash-ring,.g-btnglow){animation:none}
 .game .f-sum i{color:var(--g-fg);opacity:.75}
 .game .f-sum.f-sumno{border-color:var(--g-bad);color:var(--g-fg)}
 .game .f-sum{top:auto;bottom:96px}
+/* Round 4 (Zack 2026-12-12): energy or gems going down, the same in every game */
+.mbzfx .mf-txt.mf-spend{background:#d93a3a;color:#fff;font-size:1.3rem;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.game .fx-spent{animation:fx-spent .6s ease-out;border-radius:12px}
+@keyframes fx-spent{0%{box-shadow:0 0 0 0 rgba(255,90,79,0)}25%{box-shadow:0 0 0 5px rgba(255,90,79,.95)}100%{box-shadow:0 0 0 0 rgba(255,90,79,0)}}
+html[data-motion="reduce"] .game .fx-spent{animation:none}
