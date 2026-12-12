@@ -40,7 +40,7 @@ Note: paths under `/mnt/project-files/` belonged to an older Claude project and 
 - 2026-12-11 (round 2) Data Fishing: no shop hut/SHOP sign on the beach (Shop button only); bag + bank are one "Your catch" pill (.f-catch: bag fill + gems); the bank shows as GEMS, 1 gem = 4 KB sold (GEM_KB in fish.js; server still counts KB, score is still data sold); the bag-full card hangs under the bag (.f-full-at); shop/fish book are a centred pop-up over the dimmed sea with Close (Esc); key caps: Space to sell, B for shop, 1-9 buy.
 ## Hosting and email (AWS)
 
-- 2026-12-12: moving hosting from GitHub Pages to AWS (S3 + CloudFront, backend/site.yaml) so the repo can go private. DNS for madebyzack.co.uk is in Route 53 (same AWS account). content/hosting.json dns_on_aws switches the domain. Email: SES forwards any @madebyzack.co.uk to MAIL_FORWARD_TO (backend/mail.yaml). Details in backend/README.md. Keep GitHub Pages running until AWS is live, then remove the Pages job before making the repo private.
+- 2026-12-12: moving hosting from GitHub Pages to AWS (S3 + CloudFront, backend/site.yaml) so the repo can go private. DNS for madebyzack.co.uk is in Route 53 (same AWS account). content/hosting.json dns_on_aws switches the domain. Email: SES forwards any @madebyzack.co.uk to MAIL_FORWARD_TO (backend/mail.yaml). Details in backend/README.md. 2026-12-12 10:30: LIVE on AWS (CloudFront), GitHub Pages job removed. www is a CNAME to the apex (github.io's CAA record blocked the AWS certificate).
 
 ## Analytics
 
@@ -427,7 +427,7 @@ PR #84: `.stepcount` ("Step X of Y") gets dots via window.mbzStepMeter; code in 
 
 2026-12-06 (Zack picked "design 1 + layout 3"): topic pages' "On this page" is now numbered and plain (.toc-n, toc() in build.py). The section you are on is a solid purple block that opens to list its parts (How it works, Try it, Key points, Key words; found by site.js), with the part you are on lit up. Sections already read keep their number in a filled circle (remembered per page in localStorage mbz-seen). Exam practice is its own amber button at the bottom. "Numbers: binary" style prefixes are dropped in the menu. Phones: numbered chips, no parts list. Colour key removed.
 
-GOTCHA: Settings > Pages > Source must stay "GitHub Actions".
+GOTCHA (until 2026-12-12, Pages no longer used): Settings > Pages > Source must stay "GitHub Actions".
 
 ## To do (Zack's reports, 2026-12-03)
 
