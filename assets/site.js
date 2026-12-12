@@ -158,6 +158,7 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   var L = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   var R = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  if (/[?&]embed=/.test(location.search)) return;   // a lesson slide shows one section in a frame: one part at a time is for the full page only
   var cur = 0, on = true;
   try { on = localStorage.getItem("mbz-onepart") !== "0"; } catch (e) {}
   window.mbzOnePartIdx = function () { return H.classList.contains("onepart") ? cur : -1; };

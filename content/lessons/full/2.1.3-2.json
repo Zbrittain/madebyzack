@@ -1,0 +1,727 @@
+{
+ "sub": "2.1.3",
+ "n": 2,
+ "title": "Bubble sort and insertion sort",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "stairs",
+ "aim": "To know how a bubble sort and an insertion sort put a list in order, and to show each pass on a list.",
+ "success": [
+  "Bronze: I can describe how a bubble sort compares and swaps pairs.",
+  "Silver: I can show the list after each pass of a bubble sort and an insertion sort.",
+  "Gold: I can explain how a bubble sort knows it has finished, and compare the two sorts."
+ ],
+ "teacher": "The Fast Four recaps searching. Bubble sort is the focus word. The skill examiners want is writing out the list after each pass, neatly, one line per pass. Mini whiteboards or number cards make the passes very visual.",
+ "fastfour": {
+  "from": "2.1.3 Linear and binary search",
+  "questions": [
+   {
+    "q": "What must be true about a list before a binary search?",
+    "a": "It must be sorted",
+    "wrong": [
+     "It must be short",
+     "It must have no repeats",
+     "It must be numbers"
+    ],
+    "why": "Binary search relies on the list being in order."
+   },
+   {
+    "q": "Which item does a binary search look at first?",
+    "a": "The middle item",
+    "wrong": [
+     "The first item",
+     "The last item",
+     "A random item"
+    ],
+    "why": "Then it discards half."
+   },
+   {
+    "q": "List 6, 2, 9. How many checks does a linear search need to find 9?",
+    "a": "3",
+    "wrong": [
+     "1",
+     "2",
+     "9"
+    ],
+    "why": "It checks 6, then 2, then 9."
+   },
+   {
+    "q": "Which search is better for a small unsorted list?",
+    "a": "Linear search",
+    "wrong": [
+     "Binary search",
+     "Merge search",
+     "Neither works"
+    ],
+    "why": "No sorting needed, and it is quick on a small list."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Bubble sort",
+   "def": "Goes through the list comparing each pair of items next to each other, and swaps them if they are in the wrong order. Repeats until a pass makes no swaps.",
+   "icon": "stairs",
+   "focus": true,
+   "example": "5, 2, 8, 1: compare 5 and 2, swap. Compare 5 and 8, fine. Compare 8 and 1, swap. After pass 1: 2, 5, 1, 8.",
+   "not": "One pass is not usually enough. Keep going until a whole pass makes no swaps.",
+   "pic": "bubble-compare-swap"
+  },
+  {
+   "word": "Insertion sort",
+   "def": "Takes each item in turn and inserts it into the correct place in the sorted part at the start of the list.",
+   "icon": "arrowin",
+   "pic": "insertion-slide-in"
+  },
+  {
+   "word": "Pass",
+   "def": "One trip through the list from the start to the end.",
+   "icon": "arrowright"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Bubble sort",
+   "icon": "stairs",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "bubble-compare-swap",
+     "side": [
+      {
+       "type": "steps",
+       "items": [
+        "Compare the <b>first two</b> items.",
+        "Wrong order? <b>Swap</b> them.",
+        "Move along one and compare the <b>next pair</b>.",
+        "At the end of the list, that is one <b>pass</b>. Go again."
+       ]
+      },
+      {
+       "type": "text",
+       "text": "After each pass the <b>biggest</b> unsorted item has 'bubbled' to the end."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "bubble-sort",
+    "label": "Step through a bubble sort. Watch the list after each pass.",
+    "part": "t1"
+   },
+   "teacher": "Do it with 5 pupils holding number cards at the front: the class calls 'swap' or 'no swap' for each pair.",
+   "guide": {
+    "say": "Bubble sort is slow but simple: keep comparing neighbours and swapping until nothing needs swapping.",
+    "know": "Bubble sort: compare adjacent pairs, swap if out of order, one pass = one trip through the list; repeat passes until a pass has no swaps. After pass n the last n items are in place. Easy to write; very slow on big lists.",
+    "watch": "Pupils stop after one pass, or compare items that are not next to each other."
+   },
+   "task": {
+    "title": "Bubble sort",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "In a bubble sort, which two items are compared?",
+        "lines": 1,
+        "answer": "Two items next to each other (a pair).",
+        "hint": "Look at the diagram."
+       },
+       {
+        "q": "Sort 3, 1 with one comparison. What happens?",
+        "lines": 1,
+        "answer": "3 > 1, so they swap: 1, 3.",
+        "hint": "Are they in the wrong order?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Show the list after the first pass of a bubble sort on: 4, 3, 5, 1.",
+        "lines": 3,
+        "answer": "Compare 4,3: swap (3,4,5,1). Compare 4,5: no swap. Compare 5,1: swap. After pass 1: 3, 4, 1, 5.",
+        "hint": "Do one pair at a time and rewrite the list."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Complete the bubble sort of 4, 3, 5, 1. Show the list after every pass, and say how you know it has finished.",
+        "lines": 5,
+        "answer": "Pass 1: 3, 4, 1, 5. Pass 2: 3, 1, 4, 5. Pass 3: 1, 3, 4, 5. Pass 4: no swaps, so it has finished.",
+        "hint": "It only stops after a pass with no swaps."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "One pass, step by step",
+     "do": "Bubble sort, pass 1, on 6, 2, 4. Drag the steps into order.",
+     "items": [
+      "Compare 6 and 2: wrong order, swap",
+      "The list is now 2, 6, 4",
+      "Compare 6 and 4: wrong order, swap",
+      "The list is now 2, 4, 6",
+      "End of pass 1"
+     ],
+     "teacher": "Ask what the list looks like after each step.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "List after each pass",
+     "do": "Bubble sort: 7, 3, 9, 2. Write the list after each pass.",
+     "head": [
+      "Pass",
+      "The list after it"
+     ],
+     "rows": [
+      [
+       "Start",
+       "7, 3, 9, 2"
+      ],
+      [
+       "1",
+       {
+        "a": "3, 7, 2, 9"
+       }
+      ],
+      [
+       "2",
+       {
+        "a": "3, 2, 7, 9"
+       }
+      ],
+      [
+       "3",
+       {
+        "a": "2, 3, 7, 9"
+       }
+      ],
+      [
+       "4",
+       {
+        "a": "2, 3, 7, 9 (no swaps: finished)"
+       }
+      ]
+     ],
+     "bronze": {
+      "do": "Bubble sort: 5, 1, 3. Write the list after each pass.",
+      "rows": [
+       [
+        "Start",
+        "5, 1, 3"
+       ],
+       [
+        "1",
+        {
+         "a": "1, 3, 5"
+        }
+       ],
+       [
+        "2",
+        {
+         "a": "1, 3, 5 (no swaps: finished)"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Bubble sort into DESCENDING order (biggest first): 2, 8, 5, 9, 1. Write the list after each pass.",
+      "rows": [
+       [
+        "Start",
+        "2, 8, 5, 9, 1"
+       ],
+       [
+        "1",
+        {
+         "a": "8, 5, 9, 2, 1"
+        }
+       ],
+       [
+        "2",
+        {
+         "a": "8, 9, 5, 2, 1"
+        }
+       ],
+       [
+        "3",
+        {
+         "a": "9, 8, 5, 2, 1"
+        }
+       ],
+       [
+        "4",
+        {
+         "a": "9, 8, 5, 2, 1 (no swaps: finished)"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "After pass 1 of any bubble sort (smallest first), where is the biggest item? Explain why.",
+      "answer": "At the end of the list, because it wins every comparison and is swapped along one place at a time until it reaches the end.",
+      "hint": "Follow the biggest number through pass 1.",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Do pass 1 together.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Insertion sort",
+   "icon": "arrowin",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "insertion-slide-in",
+     "side": [
+      {
+       "type": "steps",
+       "items": [
+        "The <b>first</b> item is a sorted list of one.",
+        "Take the <b>next</b> item.",
+        "Move it left until it is in the right place in the sorted part.",
+        "Repeat until every item has been inserted."
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Worked example: 5, 2, 4. Insert 2: it goes before 5, giving <b>2, 5</b>, 4. Insert 4: it goes between 2 and 5, giving <b>2, 4, 5</b>."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "insertion-sort",
+    "label": "Step through an insertion sort. The purple bar is the item being inserted.",
+    "part": "t1"
+   },
+   "teacher": "Compare with sorting a hand of playing cards: pick up one card at a time and slot it into place.",
+   "guide": {
+    "say": "Insertion sort is how most people sort cards in their hand: one at a time, slotted into place.",
+    "know": "Insertion sort: the left part is sorted; take the next item and shift it left past every bigger item; repeat. Good on small or nearly sorted lists. Simple to write. Slower than merge sort on big, jumbled lists.",
+    "watch": "Pupils swap neighbours like a bubble sort. In an insertion sort the item keeps moving left until it is in place."
+   },
+   "task": {
+    "title": "Insertion sort",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "In an insertion sort, which part of the list is sorted?",
+        "lines": 1,
+        "answer": "The part at the start (on the left).",
+        "hint": "Look at the purple cells in the diagram."
+       },
+       {
+        "q": "The sorted part is 3, 8. Where does 5 go?",
+        "lines": 1,
+        "answer": "Between 3 and 8: 3, 5, 8.",
+        "hint": "Slide it left until the item before it is smaller."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Show the list after each item is inserted, for an insertion sort on 6, 3, 8, 1.",
+        "lines": 4,
+        "answer": "Insert 3: 3, 6, 8, 1. Insert 8: 3, 6, 8, 1 (no move). Insert 1: 1, 3, 6, 8.",
+        "hint": "8 is already bigger than everything before it."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "An insertion sort is used on a list that is already sorted: 1, 2, 3, 4, 5. Explain why it is quick.",
+        "lines": 3,
+        "answer": "Each item is compared only with the one before it, finds it is already in place and does not move. So it needs only one comparison per item.",
+        "hint": "How far does each item have to move?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Insertion sort, in order",
+     "do": "Insertion sort on 4, 1, 3. Drag the steps into order.",
+     "items": [
+      "4 is the sorted part",
+      "Insert 1: it goes before 4",
+      "The list is now 1, 4, 3",
+      "Insert 3: it goes between 1 and 4",
+      "The list is now 1, 3, 4"
+     ],
+     "teacher": "Ask what 'the sorted part' means.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "List after each insert",
+     "do": "Insertion sort: 9, 4, 7, 2. Write the list after each item is inserted.",
+     "head": [
+      "Item inserted",
+      "The list after it"
+     ],
+     "rows": [
+      [
+       "(start)",
+       "9, 4, 7, 2"
+      ],
+      [
+       "4",
+       {
+        "a": "4, 9, 7, 2"
+       }
+      ],
+      [
+       "7",
+       {
+        "a": "4, 7, 9, 2"
+       }
+      ],
+      [
+       "2",
+       {
+        "a": "2, 4, 7, 9"
+       }
+      ]
+     ],
+     "bronze": {
+      "do": "Insertion sort: 6, 2, 4. Write the list after each item is inserted.",
+      "rows": [
+       [
+        "(start)",
+        "6, 2, 4"
+       ],
+       [
+        "2",
+        {
+         "a": "2, 6, 4"
+        }
+       ],
+       [
+        "4",
+        {
+         "a": "2, 4, 6"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Insertion sort into alphabetical order: Kai, Ava, Zoe, Ben, Mo. Write the list after each insert.",
+      "rows": [
+       [
+        "(start)",
+        "Kai, Ava, Zoe, Ben, Mo"
+       ],
+       [
+        "Ava",
+        {
+         "a": "Ava, Kai, Zoe, Ben, Mo"
+        }
+       ],
+       [
+        "Zoe",
+        {
+         "a": "Ava, Kai, Zoe, Ben, Mo"
+        }
+       ],
+       [
+        "Ben",
+        {
+         "a": "Ava, Ben, Kai, Zoe, Mo"
+        }
+       ],
+       [
+        "Mo",
+        {
+         "a": "Ava, Ben, Kai, Mo, Zoe"
+        }
+       ]
+      ]
+     },
+     "teacher": "Do the first row together.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Comparing the two",
+   "icon": "scales",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Bubble sort",
+       "icon": "stairs",
+       "points": [
+        "+ Very simple to understand and write",
+        "+ Easy to tell when it is finished (no swaps)",
+        "- Slow: many passes on a big list",
+        "- Lots of swaps"
+       ]
+      },
+      {
+       "title": "Insertion sort",
+       "icon": "arrowin",
+       "points": [
+        "+ Simple to write",
+        "+ Very quick on a nearly sorted list",
+        "+ Fewer swaps than bubble sort",
+        "- Still slow on a big, jumbled list"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "OCR reference language: bubble sort",
+       "code": "swapped = true\nwhile swapped == true\n    swapped = false\n    for i = 0 to list.length - 2\n        if list[i] > list[i+1] then\n            temp = list[i]\n            list[i] = list[i+1]\n            list[i+1] = temp\n            swapped = true\n        endif\n    next i\nendwhile"
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "which-sort",
+    "label": "Which algorithm is it? Pick from the clues.",
+    "part": "t1"
+   },
+   "teacher": "Point at the three lines that use temp: it is the same swap trick from the trace tables lesson.",
+   "guide": {
+    "say": "Both sorts are simple, both are slow on big jumbled lists. Insertion sort wins on lists that are nearly in order.",
+    "know": "Bubble: passes of compare-and-swap, finished when a pass has no swaps. Insertion: grow a sorted part, inserting each item. Swaps use a temp variable. OCR also expects merge sort (next lesson): much faster on big lists.",
+    "watch": "Pupils describe the sorts in vague words ('it puts them in order'). Make them name the method: compare pairs and swap; insert into the sorted part."
+   },
+   "task": {
+    "title": "Compare the sorts",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "How does a bubble sort know it has finished?",
+        "lines": 1,
+        "answer": "A whole pass makes no swaps.",
+        "hint": "Look for swapped = false in the code."
+       },
+       {
+        "q": "Which sort builds up a sorted part at the start of the list?",
+        "lines": 1,
+        "answer": "Insertion sort.",
+        "hint": "Think of the playing cards."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Why does the bubble sort code use a variable called temp?",
+        "lines": 2,
+        "answer": "To swap two values without losing one. temp holds the first value while it is overwritten.",
+        "hint": "Trace the three swap lines with two numbers."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A list of 10,000 items is almost in order: only two items are in the wrong place. Which sort would you choose, bubble or insertion? Justify your answer.",
+        "lines": 3,
+        "answer": "Insertion sort: most items are already in place, so each needs only one comparison and no moving. A bubble sort would still need extra full passes through 10,000 items.",
+        "hint": "How much work does each do on an item already in place?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "A bubble sort compares items next to each other."
+      },
+      {
+       "t": "A bubble sort stops after one pass.",
+       "fix": "It stops after a pass with no swaps."
+      },
+      {
+       "t": "An insertion sort inserts each item into the sorted part."
+      },
+      {
+       "t": "An insertion sort needs the list to be sorted first.",
+       "fix": "It sorts the list; it does not need it sorted first. (That is binary search.)"
+      }
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "A bubble sort compares items next to each other."
+       },
+       {
+        "t": "A bubble sort stops after one pass.",
+        "fix": "It stops after a pass with no swaps."
+       },
+       {
+        "t": "An insertion sort inserts each item into the sorted part."
+       }
+      ]
+     },
+     "teacher": "Pupils correct the wrong ones.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "(a) Show the first pass of a bubble sort on this list: 8, 5, 6, 2. (b) Describe how an insertion sort would sort the same list.",
+     "marks": 4,
+     "lines": 7,
+     "ms": [
+      "(a) Pairs compared and swapped where needed (1). After pass 1: 5, 6, 2, 8 (1)",
+      "(b) Each item in turn is inserted into the sorted part (1). 5, 8, 6, 2 then 5, 6, 8, 2 then 2, 5, 6, 8 (1)"
+     ],
+     "bronze": {
+      "q": "(a) Show the first pass of a bubble sort on this list: 8, 5, 6, 2. First compare 8 and 5. (b) Describe how an insertion sort would sort the same list. Use the words 'sorted part' and 'insert'."
+     },
+     "stretch": {
+      "q": "(c) How many passes does the full bubble sort of 8, 5, 6, 2 take, including the final pass with no swaps? [1]",
+      "answer": "4 passes: 5,6,2,8 / 5,2,6,8 / 2,5,6,8 / no swaps.",
+      "hint": "Write out each pass.",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Show the mark scheme. Pupils mark out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "When does a bubble sort finish?",
+   "a": "When a pass makes no swaps."
+  },
+  {
+   "q": "Insertion sort on 3, 1, 2: what is the list after inserting 1?",
+   "a": "1, 3, 2."
+  },
+  {
+   "q": "Why is a temp variable used in a swap?",
+   "a": "So one of the values is not lost when it is overwritten."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.3",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.3 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.3, with more Try its."
+  },
+  {
+   "label": "2.1.3 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

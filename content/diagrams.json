@@ -207,5 +207,93 @@
   "used": [
    "lesson 1.2.5-1 key word Lossless"
   ]
+ },
+ "flow-symbols": {
+  "title": "Flowchart symbols",
+  "topic": "2.1.2",
+  "alt": "The six flowchart symbols: terminator, input or output, process, decision, sub program and line",
+  "used": [
+   "lesson 2.1.2-1 part 1"
+  ]
+ },
+ "flow-sequence": {
+  "title": "Flowchart: sequence",
+  "topic": "2.1.2",
+  "alt": "A sequence flowchart: start, input name, make the greeting, output greeting, stop",
+  "used": [
+   "lesson 2.1.2-1 key word Flowchart"
+  ]
+ },
+ "flow-selection": {
+  "title": "Flowchart: selection",
+  "topic": "2.1.2",
+  "alt": "A selection flowchart: input mark, decision mark at least 50, yes outputs Pass, no outputs Resit, then stop",
+  "used": [
+   "lesson 2.1.2-1 part 2"
+  ]
+ },
+ "flow-loop": {
+  "title": "Flowchart: loop (iteration)",
+  "topic": "2.1.2",
+  "alt": "A loop flowchart: input password, decision is the password correct, no loops back to the input, yes outputs Welcome and stops",
+  "used": [
+   "lesson 2.1.2-1 part 3"
+  ]
+ },
+ "linear-search-row": {
+  "title": "Linear search",
+  "topic": "2.1.3",
+  "alt": "Linear search for 4 in 7 3 9 4 8 1: check each item from the left, found on the fourth check",
+  "used": [
+   "lesson 2.1.3-1 key word Linear search"
+  ]
+ },
+ "binary-search-halves": {
+  "title": "Binary search halves the list",
+  "topic": "2.1.3",
+  "alt": "Binary search for 23: the middle item 12 is too small so the left half is discarded, then the middle of what is left is 23",
+  "used": [
+   "lesson 2.1.3-1 key word Binary search"
+  ]
+ },
+ "bubble-compare-swap": {
+  "title": "Bubble sort: compare and swap",
+  "topic": "2.1.3",
+  "alt": "Bubble sort compares 5 and 2, they are in the wrong order so they swap",
+  "used": [
+   "lesson 2.1.3-2 key word Bubble sort"
+  ]
+ },
+ "insertion-slide-in": {
+  "title": "Insertion sort: insert into the sorted part",
+  "topic": "2.1.3",
+  "alt": "Insertion sort: 2 5 8 are sorted, the next item 4 is inserted between 2 and 5",
+  "used": [
+   "lesson 2.1.3-2 key word Insertion sort"
+  ]
+ },
+ "merge-split-merge": {
+  "title": "Merge sort: split, then merge",
+  "topic": "2.1.3",
+  "alt": "Merge sort: split 6 2 7 3 into halves until single items, then merge them back in order to get 2 3 6 7",
+  "used": [
+   "lesson 2.1.3-3 key word Merge sort"
+  ]
+ },
+ "decomposition-tree": {
+  "title": "Decomposition tree",
+  "topic": "2.1.1",
+  "alt": "Decomposition: a quiz game is broken into questions, scoring, timer and screens, and scoring is broken down again",
+  "used": [
+   "lesson 2.1.1-1 key word Decomposition"
+  ]
+ },
+ "trace-table-example": {
+  "title": "Trace table",
+  "topic": "2.1.2",
+  "alt": "A trace table with columns line, x, total and output, one row for each line that runs",
+  "used": [
+   "lesson 2.1.2-3 key word Trace table"
+  ]
  }
 }

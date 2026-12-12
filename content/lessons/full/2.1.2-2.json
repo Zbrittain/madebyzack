@@ -1,0 +1,720 @@
+{
+ "sub": "2.1.2",
+ "n": 2,
+ "title": "Python and OCR reference language",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "translate",
+ "aim": "To read algorithms written in OCR Exam Reference Language and in Python, and to translate between the two.",
+ "success": [
+  "Bronze: I can spot which code is Python and which is OCR reference language.",
+  "Silver: I can translate an if statement and a loop from one to the other.",
+  "Gold: I can explain the differences that catch people out, such as where a for loop stops."
+ ],
+ "teacher": "The Fast Four recaps flowcharts. Pupils need to know: exam questions are written in OCR Exam Reference Language, so they must be able to read it, but they may write their answers in Python. This lesson puts the two side by side. If pupils have laptops, they can type the Python versions into the Code editor.",
+ "fastfour": {
+  "from": "2.1.2 Flowcharts",
+  "questions": [
+   {
+    "q": "Which flowchart shape is used for a decision?",
+    "a": "A diamond",
+    "wrong": [
+     "A rectangle",
+     "A parallelogram",
+     "A rounded box"
+    ],
+    "why": "A decision is a yes or no question with two arrows out."
+   },
+   {
+    "q": "Which shape is used for input and output?",
+    "a": "A parallelogram",
+    "wrong": [
+     "A diamond",
+     "A rectangle",
+     "A circle"
+    ],
+    "why": "Input and output share the parallelogram."
+   },
+   {
+    "q": "An arrow goes back to an earlier step. What does this show?",
+    "a": "A loop (iteration)",
+    "wrong": [
+     "A decision",
+     "An error",
+     "The end"
+    ],
+    "why": "Going back means steps are repeated."
+   },
+   {
+    "q": "What does >= mean?",
+    "a": "Greater than or equal to",
+    "wrong": [
+     "Greater than",
+     "Less than or equal to",
+     "Not equal to"
+    ],
+    "why": "So 50 >= 50 is true."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Pseudocode",
+   "def": "A way of writing an algorithm in short, structured, English-like lines. It is for people to read, not for a computer to run.",
+   "icon": "text"
+  },
+  {
+   "word": "OCR Exam Reference Language",
+   "def": "The set way OCR writes code in exam questions. It looks a lot like Python, with a few different key words.",
+   "icon": "file",
+   "focus": true,
+   "example": "for i = 0 to 4 ... next i is OCR reference language. In Python the same loop is for i in range(0, 5):",
+   "not": "You do not have to write your answers in it. You must be able to read it, because the questions use it. You can answer in Python."
+  },
+  {
+   "word": "Syntax",
+   "def": "The rules for how code must be written in a language, such as where the colons and brackets go.",
+   "icon": "code"
+  }
+ ],
+ "parts": [
+  {
+   "title": "What stays the same, what changes",
+   "icon": "translate",
+   "explain": [
+    {
+     "type": "text",
+     "text": "Good news: <b>input</b>, <b>output</b>, <b>variables</b> and <b>casting</b> are written the same way in both. These three lines work in Python and in OCR reference language:"
+    },
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "Both languages",
+       "code": "name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nprint(\"Hello \" + name)"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "These are the small differences to learn:"
+    },
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "Python",
+       "code": "VAT = 0.2\nx = 17 // 5\ny = 17 % 5\nz = 2 ** 3\n# a comment"
+      },
+      {
+       "title": "OCR reference language",
+       "code": "const VAT = 0.2\nx = 17 DIV 5\ny = 17 MOD 5\nz = 2 ^ 3\n// a comment"
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "arithmetic-operators",
+    "label": "Change the two numbers. Watch MOD and DIV share out the sweets.",
+    "part": "t1",
+    "sub": "2.2.1"
+   },
+   "teacher": "DIV is whole-number division (how many whole times it goes in). MOD is the remainder. 17 DIV 5 = 3, 17 MOD 5 = 2.",
+   "guide": {
+    "say": "The exam paper speaks a slightly different dialect to Python. Most of it you already know.",
+    "know": "Same in both: print(), input(), =, int(), str(), float(), + - * /. Different: DIV (Python //), MOD (Python %), ^ (Python **), const, comments // (Python #). Boolean operators are AND, OR, NOT in capitals (Python: and, or, not).",
+    "watch": "Pupils mix up DIV and MOD. DIV = how many whole times. MOD = what is left over."
+   },
+   "task": {
+    "title": "Same or different?",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Write the line that outputs the word Hello. Is it the same in both languages?",
+        "lines": 1,
+        "answer": "print(\"Hello\"). Yes, it is the same in both.",
+        "hint": "Look at the box labelled Both languages."
+       },
+       {
+        "q": "What does MOD give you?",
+        "lines": 1,
+        "answer": "The remainder after a division.",
+        "hint": "17 MOD 5 = 2."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Translate into OCR reference language: x = 20 // 3",
+        "lines": 1,
+        "answer": "x = 20 DIV 3",
+        "hint": "// is whole-number division."
+       },
+       {
+        "q": "Translate into Python: y = 20 MOD 3",
+        "lines": 1,
+        "answer": "y = 20 % 3",
+        "hint": "MOD is the remainder."
+       },
+       {
+        "q": "What are the values of 20 DIV 3 and 20 MOD 3?",
+        "lines": 1,
+        "answer": "20 DIV 3 = 6 and 20 MOD 3 = 2.",
+        "hint": "3 goes into 20 six whole times."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A program must work out if a number is even. Write one line, in either language, that stores the remainder when num is divided by 2, and explain how it helps.",
+        "lines": 3,
+        "answer": "r = num MOD 2 (or r = num % 2). If r is 0 the number is even, because it divides by 2 with nothing left over.",
+        "hint": "What is left over when an even number is divided by 2?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match Python to OCR",
+     "do": "Drag each Python line onto the same line in OCR reference language.",
+     "pairs": [
+      [
+       "x = 17 // 5",
+       "x = 17 DIV 5"
+      ],
+      [
+       "y = 17 % 5",
+       "y = 17 MOD 5"
+      ],
+      [
+       "z = 2 ** 3",
+       "z = 2 ^ 3"
+      ],
+      [
+       "# add the scores",
+       "// add the scores"
+      ]
+     ],
+     "bronze": {
+      "pairs": [
+       [
+        "17 // 5",
+        "17 DIV 5"
+       ],
+       [
+        "17 % 5",
+        "17 MOD 5"
+       ],
+       [
+        "2 ** 3",
+        "2 ^ 3"
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Work each one out. Drag each expression onto its value.",
+      "pairs": [
+       [
+        "17 DIV 5",
+        "3"
+       ],
+       [
+        "17 MOD 5",
+        "2"
+       ],
+       [
+        "2 ^ 3",
+        "8"
+       ],
+       [
+        "10 MOD 2",
+        "0"
+       ],
+       [
+        "9 DIV 2",
+        "4"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "A film is 135 minutes long. Write two lines that work out the whole hours and the minutes left over. Give the two answers.",
+      "answer": "hours = 135 DIV 60 gives 2. mins = 135 MOD 60 gives 15. (In Python: 135 // 60 and 135 % 60.)",
+      "hint": "One line uses DIV and the other uses MOD.",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Ask what each line does as it is matched.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "In OCR reference language, [[DIV]] gives the whole number part of a division and [[MOD]] gives the remainder. A constant is made with the word [[const]]. A comment begins with [[//]].",
+     "extra": [
+      "#",
+      "var"
+     ],
+     "bronze": {
+      "text": "In OCR reference language, [[DIV]] gives the whole number part of a division and [[MOD]] gives the remainder.",
+      "extra": []
+     },
+     "teacher": "Check DIV and MOD are the right way round.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Translating selection: if",
+   "icon": "fork",
+   "explain": [
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "Python",
+       "code": "if mark >= 50:\n    print(\"Pass\")\nelif mark >= 40:\n    print(\"Nearly\")\nelse:\n    print(\"Resit\")",
+       "note": "Colons and indents show what is inside."
+      },
+      {
+       "title": "OCR reference language",
+       "code": "if mark >= 50 then\n    print(\"Pass\")\nelseif mark >= 40 then\n    print(\"Nearly\")\nelse\n    print(\"Resit\")\nendif",
+       "note": "then begins it, endif finishes it."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Swap the <b>colon</b> for <b>then</b>.",
+      "Change <b>elif</b> to <b>elseif</b>.",
+      "Take the colon off <b>else</b>.",
+      "Add <b>endif</b> at the end."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Careful: both use <b>==</b> to compare and <b>=</b> to store a value. Writing if x = 5 is a mistake in both."
+    }
+   ],
+   "try": {
+    "embed": "comparison-and-boolean-operators",
+    "label": "Slide the age. Which conditions are True?",
+    "part": "t1",
+    "sub": "2.2.1"
+   },
+   "teacher": "Translate one if statement together on the board, a line at a time, before the task.",
+   "guide": {
+    "say": "An if statement is a flowchart decision written as code. Same idea in both languages, different punctuation.",
+    "know": "OCR: if ... then / elseif ... then / else / endif. Python: if ...: / elif ...: / else: with indentation. Both compare with == != < <= > >=. OCR also has switch ... case ... default ... endswitch.",
+    "watch": "Pupils forget endif, or write 'end if' as two words. In Python they forget the colon."
+   },
+   "task": {
+    "title": "Translate an if",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which word finishes an if statement in OCR reference language?",
+        "lines": 1,
+        "answer": "endif",
+        "hint": "Look at the last line of the OCR box."
+       },
+       {
+        "q": "Python says elif. What does OCR reference language say?",
+        "lines": 1,
+        "answer": "elseif",
+        "hint": "It is the two words joined together."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Translate into OCR reference language:\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Child\")",
+        "lines": 4,
+        "answer": "if age >= 18 then\n    print(\"Adult\")\nelse\n    print(\"Child\")\nendif",
+        "hint": "Swap the colon for then, and finish with endif."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Translate into Python, then say what it outputs when temp is 30:\nif temp > 30 then\n    print(\"Hot\")\nelseif temp > 20 then\n    print(\"Warm\")\nelse\n    print(\"Cold\")\nendif",
+        "lines": 5,
+        "answer": "if temp > 30:\n    print(\"Hot\")\nelif temp > 20:\n    print(\"Warm\")\nelse:\n    print(\"Cold\")\nIt outputs Warm, because 30 is not greater than 30 but it is greater than 20.",
+        "hint": "Check the boundary: is 30 > 30?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Build the if statement",
+     "do": "Drag these lines of OCR reference language into the right order.",
+     "items": [
+      "if score > 10 then",
+      "    print(\"You win\")",
+      "else",
+      "    print(\"Try again\")",
+      "endif"
+     ],
+     "gold": {
+      "items": [
+       "if score > 10 then",
+       "    print(\"You win\")",
+       "elseif score == 10 then",
+       "    print(\"So close\")",
+       "else",
+       "    print(\"Try again\")",
+       "endif"
+      ]
+     },
+     "teacher": "Ask which lines would change in Python.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "These should be OCR reference language. Two lines are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "if age >= 18 then"
+      },
+      {
+       "t": "elif age >= 13 then",
+       "fix": "OCR reference language uses elseif, not elif."
+      },
+      {
+       "t": "else"
+      },
+      {
+       "t": "end if",
+       "fix": "It is one word: endif."
+      }
+     ],
+     "bronze": {
+      "do": "These should be OCR reference language. One line is wrong. Tap it.",
+      "lines": [
+       {
+        "t": "if age >= 18 then"
+       },
+       {
+        "t": "else"
+       },
+       {
+        "t": "end if",
+        "fix": "It is one word: endif."
+       }
+      ]
+     },
+     "stretch": {
+      "q": "Write an if statement in OCR reference language that outputs 'Even' if num MOD 2 is 0 and 'Odd' if not.",
+      "answer": "if num MOD 2 == 0 then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif",
+      "hint": "Use == to compare, and finish with endif.",
+      "lines": 5,
+      "on60": true
+     },
+     "teacher": "Pupils write the correct line for each wrong one.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Translating loops",
+   "icon": "cycle",
+   "explain": [
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "Python",
+       "code": "for i in range(0, 5):\n    print(i)\n\nwhile lives > 0:\n    lives = lives - 1"
+      },
+      {
+       "title": "OCR reference language",
+       "code": "for i = 0 to 4\n    print(i)\nnext i\n\nwhile lives > 0\n    lives = lives - 1\nendwhile"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Careful: both for loops print 0, 1, 2, 3, 4. Python's <b>range(0, 5)</b> stops <b>before</b> 5. OCR's <b>0 to 4</b> <b>includes</b> the 4."
+    },
+    {
+     "type": "text",
+     "text": "A <b>for</b> loop repeats a set number of times (count-controlled). A <b>while</b> loop repeats as long as a condition is true (condition-controlled)."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: OCR reference language also has <b>do ... until</b>. It checks the condition at the <b>end</b>, so the loop always runs at least once."
+    }
+   ],
+   "try": {
+    "embed": "the-three-constructs",
+    "label": "Which construct is each one?",
+    "part": "t1",
+    "sub": "2.2.1"
+   },
+   "teacher": "Ask pupils to predict the output of for i = 1 to 3 before revealing (1, 2, 3). Then ask for the Python (range(1, 4)).",
+   "guide": {
+    "say": "Loops are where the two languages differ most, and where the famous trap is: where does the loop stop?",
+    "know": "OCR: for i = 0 to 4 ... next i (includes 4). Python: for i in range(0, 5): (stops before 5). OCR: while ... endwhile, and do ... until (runs at least once). for = count-controlled; while = condition-controlled.",
+    "watch": "Pupils translate range(0, 5) as 0 to 5 (one loop too many), or forget next i."
+   },
+   "task": {
+    "title": "Translate a loop",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which word finishes a for loop in OCR reference language?",
+        "lines": 1,
+        "answer": "next (followed by the variable, such as next i).",
+        "hint": "Look at the OCR box."
+       },
+       {
+        "q": "Which word finishes a while loop in OCR reference language?",
+        "lines": 1,
+        "answer": "endwhile",
+        "hint": "Like endif."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Translate into OCR reference language:\nfor i in range(0, 10):\n    print(i)",
+        "lines": 3,
+        "answer": "for i = 0 to 9\n    print(i)\nnext i",
+        "hint": "range(0, 10) stops before 10."
+       },
+       {
+        "q": "What numbers does for i = 1 to 3 print?",
+        "lines": 1,
+        "answer": "1, 2 and 3.",
+        "hint": "OCR includes the last number."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Translate into Python, and say what kind of loop it is:\ntotal = 0\nwhile total < 100\n    total = total + int(input(\"Add: \"))\nendwhile\nprint(total)",
+        "lines": 5,
+        "answer": "total = 0\nwhile total < 100:\n    total = total + int(input(\"Add: \"))\nprint(total)\nIt is a condition-controlled loop: it repeats while total is less than 100.",
+        "hint": "Add a colon, keep the indent, drop endwhile."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Translate the lines",
+     "do": "Fill in the missing line in each row.",
+     "head": [
+      "Python",
+      "OCR reference language"
+     ],
+     "rows": [
+      [
+       "for i in range(0, 3):",
+       {
+        "a": "for i = 0 to 2"
+       }
+      ],
+      [
+       {
+        "a": "while x < 5:"
+       },
+       "while x < 5"
+      ],
+      [
+       "(the indent ends)",
+       {
+        "a": "endwhile"
+       }
+      ],
+      [
+       {
+        "a": "for n in range(1, 11):"
+       },
+       "for n = 1 to 10"
+      ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "while x < 5:",
+        {
+         "a": "while x < 5"
+        }
+       ],
+       [
+        "(the for loop's indent ends)",
+        {
+         "a": "next i"
+        }
+       ],
+       [
+        "(the while loop's indent ends)",
+        {
+         "a": "endwhile"
+        }
+       ]
+      ]
+     },
+     "teacher": "Do the first row together.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "Write an algorithm that asks the user to enter 5 numbers, one at a time, adds them up and outputs the total. You may use OCR Exam Reference Language or Python.",
+     "marks": 4,
+     "lines": 7,
+     "ms": [
+      "total set to 0 before the loop (1)",
+      "A loop that repeats 5 times, such as for i = 1 to 5 or for i in range(5) (1)",
+      "Input inside the loop, added to total (1)",
+      "Total output after the loop (1)"
+     ],
+     "bronze": {
+      "q": "Write an algorithm that asks the user to enter 5 numbers, one at a time, adds them up and outputs the total. Begin with: total = 0 and then a for loop that runs 5 times."
+     },
+     "stretch": {
+      "q": "Change your algorithm so it keeps asking for numbers until the total is over 50. Which kind of loop do you need now, and why?",
+      "answer": "A while loop (condition-controlled), such as while total <= 50, because you do not know in advance how many numbers it will take.",
+      "hint": "Do you know how many times it will repeat?",
+      "lines": 3,
+      "on60": true
+     },
+     "teacher": "Show the mark scheme. Accept Python or OCR reference language.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "In OCR reference language, which word finishes an if statement?",
+   "a": "endif"
+  },
+  {
+   "q": "Python: for i in range(0, 5). Write the same loop in OCR reference language.",
+   "a": "for i = 0 to 4 ... next i"
+  },
+  {
+   "q": "Do you have to write exam answers in OCR reference language?",
+   "a": "No. You must be able to read it, but you can answer in Python."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.2",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.2 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.2, with more Try its."
+  },
+  {
+   "label": "2.1.2 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

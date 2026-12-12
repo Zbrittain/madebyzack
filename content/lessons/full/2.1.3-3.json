@@ -1,0 +1,704 @@
+{
+ "sub": "2.1.3",
+ "n": 3,
+ "title": "Merge sort and choosing a sort",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "layers",
+ "aim": "To know how a merge sort splits and merges a list, and to choose the right searching and sorting algorithm for a task.",
+ "success": [
+  "Bronze: I can describe the two stages of a merge sort: split, then merge.",
+  "Silver: I can show every step of a merge sort on a list of up to 8 items.",
+  "Gold: I can compare merge sort with bubble and insertion sort and choose one for a scenario."
+ ],
+ "teacher": "The Fast Four recaps bubble and insertion sort. Merge sort is the focus word. Examiners want the splitting shown all the way down to single items, and then each merge shown as its own row. Squared paper helps.",
+ "fastfour": {
+  "from": "2.1.3 Bubble sort and insertion sort",
+  "questions": [
+   {
+    "q": "When does a bubble sort stop?",
+    "a": "After a pass with no swaps",
+    "wrong": [
+     "After one pass",
+     "When it reaches the middle",
+     "After 10 passes"
+    ],
+    "why": "No swaps means everything is in order."
+   },
+   {
+    "q": "Which sort inserts each item into a sorted part?",
+    "a": "Insertion sort",
+    "wrong": [
+     "Bubble sort",
+     "Merge sort",
+     "Binary sort"
+    ],
+    "why": "Like sorting cards in your hand."
+   },
+   {
+    "q": "Bubble sort pass 1 on 3, 1, 2. What is the list after the pass?",
+    "a": "1, 2, 3",
+    "wrong": [
+     "1, 3, 2",
+     "3, 2, 1",
+     "2, 1, 3"
+    ],
+    "why": "Swap 3 and 1, then swap 3 and 2."
+   },
+   {
+    "q": "Why is a temp variable used in a swap?",
+    "a": "So a value is not lost",
+    "wrong": [
+     "To make it faster",
+     "To count the swaps",
+     "To stop the loop"
+    ],
+    "why": "temp holds one value while it is overwritten."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Merge sort",
+   "def": "Splits the list in half again and again until every list has one item. Then merges the lists back together in order.",
+   "icon": "layers",
+   "focus": true,
+   "example": "6, 2, 7, 3 splits into 6, 2 and 7, 3, then into 6 / 2 / 7 / 3. Merging gives 2, 6 and 3, 7, then 2, 3, 6, 7.",
+   "not": "Show the split all the way down to single items. Stopping at pairs loses marks.",
+   "pic": "merge-split-merge"
+  },
+  {
+   "word": "Merge",
+   "def": "Join two sorted lists into one sorted list, by repeatedly taking the smaller front item.",
+   "icon": "arrowin"
+  },
+  {
+   "word": "Divide and conquer",
+   "def": "Solving a problem by breaking it into smaller problems of the same kind, solving those, and combining the answers.",
+   "icon": "fork"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Splitting",
+   "icon": "fork",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "merge-split-merge",
+     "side": [
+      {
+       "type": "steps",
+       "items": [
+        "Split the list into <b>two halves</b>.",
+        "Split each half again.",
+        "Keep going until every list has <b>one item</b>.",
+        "A list of one item is already sorted."
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Careful: if the list has an odd number of items, one half has one more item than the other. That is fine."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "merge-sort",
+    "label": "Step through a merge sort. This is how to set out your working in an exam.",
+    "part": "t1"
+   },
+   "teacher": "Use 8 pupils with number cards: split the line in halves until everyone stands alone. Keep them there for the merge in part 2.",
+   "guide": {
+    "say": "Merge sort has two halves of its own: break everything apart, then build it back up in order.",
+    "know": "Split stage: halve repeatedly until single items (log2 n rows). Merge stage: merge pairs of sorted lists into bigger sorted lists until one list remains. This is 'divide and conquer'.",
+    "watch": "Pupils stop splitting at pairs, or sort while splitting. No sorting happens until the merge."
+   },
+   "task": {
+    "title": "Split it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is the first thing a merge sort does to a list?",
+        "lines": 1,
+        "answer": "Splits it in half.",
+        "hint": "Look at the top of the diagram."
+       },
+       {
+        "q": "When does the splitting stop?",
+        "lines": 1,
+        "answer": "When every list has one item.",
+        "hint": "A list of one is already sorted."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Show how 9, 4, 7, 1, 5, 8 is split until every list has one item.",
+        "lines": 3,
+        "answer": "9, 4, 7 / 1, 5, 8. Then 9 / 4, 7 / 1 / 5, 8 (or 9, 4 / 7 ...). Then 9 / 4 / 7 / 1 / 5 / 8.",
+        "hint": "Odd halves are fine."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A list has 16 items. How many rows of splitting are needed to get single items? Explain.",
+        "lines": 2,
+        "answer": "4 rows: 16 to 8s, to 4s, to 2s, to 1s. Each row halves the list size.",
+        "hint": "Keep halving 16."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Splitting, top to bottom",
+     "do": "Merge sort on 5, 1, 8, 3. Drag the rows of splitting into order.",
+     "items": [
+      "5, 1, 8, 3",
+      "5, 1  and  8, 3",
+      "5  and  1  and  8  and  3",
+      "Every list has one item: now merge"
+     ],
+     "teacher": "Ask how many items are in each list on each row.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "A merge sort first [[splits]] the list in [[half]], again and again, until every list has [[one]] item. Then it [[merges]] the lists back together in order. This is called divide and [[conquer]].",
+     "extra": [
+      "swaps",
+      "two"
+     ],
+     "bronze": {
+      "text": "A merge sort first [[splits]] the list in [[half]] until every list has [[one]] item. Then it [[merges]] them back together.",
+      "extra": []
+     },
+     "teacher": "Stress 'until every list has one item'.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Merging",
+   "icon": "arrowin",
+   "explain": [
+    {
+     "type": "steps",
+     "items": [
+      "Look at the <b>front</b> item of each list.",
+      "Take the <b>smaller</b> one and put it in the new list.",
+      "Repeat until both lists are empty.",
+      "Merge the new lists in pairs until there is <b>one</b> list."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: merge <b>2, 6</b> with <b>3, 7</b>. 2 or 3? Take 2. 6 or 3? Take 3. 6 or 7? Take 6. Then 7. Result: <b>2, 3, 6, 7</b>."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: write each <b>row</b> of merging on its own line, so the examiner can see every stage."
+    }
+   ],
+   "try": {
+    "embed": "merge-sort",
+    "label": "Step through the merge stage and watch the lists join.",
+    "part": "t1"
+   },
+   "teacher": "With the number-card pupils from part 1, merge pairs at the front: the class says which pupil steps in next.",
+   "guide": {
+    "say": "Merging is the clever bit: two sorted lists can be joined quickly by always taking the smaller front item.",
+    "know": "Merge two sorted lists: compare front items, take the smaller, repeat; then copy what is left. Rows of merging mirror rows of splitting. A list of 8 items: 3 rows split, 3 rows merge.",
+    "watch": "Pupils merge by 'just writing them in order' with no method shown. Ask them to show which item was taken each time."
+   },
+   "task": {
+    "title": "Merge it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Merge 4 and 1 into one sorted list.",
+        "lines": 1,
+        "answer": "1, 4.",
+        "hint": "Take the smaller first."
+       },
+       {
+        "q": "Merge 1, 5 with 3, 8.",
+        "lines": 1,
+        "answer": "1, 3, 5, 8.",
+        "hint": "Compare the front items each time."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Show the full merge sort of 7, 2, 9, 4: every split and every merge.",
+        "lines": 4,
+        "answer": "Split: 7, 2 / 9, 4. Then 7 / 2 / 9 / 4. Merge: 2, 7 and 4, 9. Merge: 2, 4, 7, 9.",
+        "hint": "Two rows of splitting, two rows of merging."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Show the full merge sort of 38, 27, 43, 3, 9, 82, 10, 5.",
+        "lines": 6,
+        "answer": "Split: 38, 27, 43, 3 / 9, 82, 10, 5. Then 38, 27 / 43, 3 / 9, 82 / 10, 5. Then single items. Merge: 27, 38 / 3, 43 / 9, 82 / 5, 10. Merge: 3, 27, 38, 43 / 5, 9, 10, 82. Merge: 3, 5, 9, 10, 27, 38, 43, 82.",
+        "hint": "Three rows of splitting, three rows of merging."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Complete the merge sort",
+     "do": "Merge sort on 6, 1, 8, 3. Fill in each row.",
+     "head": [
+      "Stage",
+      "The lists"
+     ],
+     "rows": [
+      [
+       "Start",
+       "6, 1, 8, 3"
+      ],
+      [
+       "Split",
+       {
+        "a": "6, 1  |  8, 3"
+       }
+      ],
+      [
+       "Split",
+       {
+        "a": "6 | 1 | 8 | 3"
+       }
+      ],
+      [
+       "Merge",
+       {
+        "a": "1, 6  |  3, 8"
+       }
+      ],
+      [
+       "Merge",
+       {
+        "a": "1, 3, 6, 8"
+       }
+      ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "Start",
+        "6, 1, 8, 3"
+       ],
+       [
+        "Split",
+        "6, 1  |  8, 3"
+       ],
+       [
+        "Split",
+        "6 | 1 | 8 | 3"
+       ],
+       [
+        "Merge",
+        {
+         "a": "1, 6  |  3, 8"
+        }
+       ],
+       [
+        "Merge",
+        {
+         "a": "1, 3, 6, 8"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Merge sort on 15, 4, 11, 2, 9, 7, 1, 12. Fill in each row.",
+      "rows": [
+       [
+        "Start",
+        "15, 4, 11, 2, 9, 7, 1, 12"
+       ],
+       [
+        "Split",
+        {
+         "a": "15, 4, 11, 2  |  9, 7, 1, 12"
+        }
+       ],
+       [
+        "Split",
+        {
+         "a": "15, 4 | 11, 2 | 9, 7 | 1, 12"
+        }
+       ],
+       [
+        "Split",
+        {
+         "a": "15 | 4 | 11 | 2 | 9 | 7 | 1 | 12"
+        }
+       ],
+       [
+        "Merge",
+        {
+         "a": "4, 15 | 2, 11 | 7, 9 | 1, 12"
+        }
+       ],
+       [
+        "Merge",
+        {
+         "a": "2, 4, 11, 15 | 1, 7, 9, 12"
+        }
+       ],
+       [
+        "Merge",
+        {
+         "a": "1, 2, 4, 7, 9, 11, 12, 15"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "When merging 2, 4, 11, 15 with 1, 7, 9, 12, how many comparisons are made? Explain.",
+      "answer": "7. Each comparison places one item; after 7 items are placed only 15 is left, and it goes in without a comparison.",
+      "hint": "Count one comparison for each item placed until one list is empty.",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Do the first merge row together.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Match the merge",
+     "do": "Drag each pair of lists onto the result of merging them.",
+     "pairs": [
+      [
+       "3, 9 with 5",
+       "3, 5, 9"
+      ],
+      [
+       "1, 4 with 2, 6",
+       "1, 2, 4, 6"
+      ],
+      [
+       "7 with 2",
+       "2, 7"
+      ],
+      [
+       "5, 8 with 1, 9",
+       "1, 5, 8, 9"
+      ]
+     ],
+     "teacher": "Ask pupils to say the comparisons out loud.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Choosing an algorithm",
+   "icon": "scales",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Merge sort",
+       "icon": "layers",
+       "points": [
+        "+ Much faster on large lists",
+        "+ Same speed whatever the order of the data",
+        "- More complex to write",
+        "- Needs extra memory for the new lists"
+       ]
+      },
+      {
+       "title": "Bubble and insertion sort",
+       "icon": "stairs",
+       "points": [
+        "+ Simple to write",
+        "+ No extra memory needed",
+        "+ Insertion is quick on nearly sorted lists",
+        "- Slow on large, jumbled lists"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "search",
+       "title": "Search, unsorted",
+       "text": "Linear search."
+      },
+      {
+       "icon": "fork",
+       "title": "Search, sorted and large",
+       "text": "Binary search."
+      },
+      {
+       "icon": "layers",
+       "title": "Sort, large",
+       "text": "Merge sort."
+      },
+      {
+       "icon": "arrowin",
+       "title": "Sort, small or nearly sorted",
+       "text": "Insertion sort."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: a 'which algorithm' answer needs the <b>name</b> and a <b>reason linked to the data</b>: its size, and whether it is already sorted."
+    }
+   ],
+   "try": {
+    "embed": "which-sort",
+    "label": "Practise an exam question. Choose a sort, then two reasons that fit.",
+    "part": "t2"
+   },
+   "teacher": "Read out quick scenarios (a class register of 30, every song on a streaming service, a list sorted except one) and pupils hold up 1 (linear), 2 (binary), 3 (bubble), 4 (insertion) or 5 (merge).",
+   "guide": {
+    "say": "Now we have five algorithms. The skill is picking the right one for the data in front of you.",
+    "know": "Searches: linear (any list) vs binary (sorted, fast). Sorts: bubble (simple, slow), insertion (simple, great on nearly sorted), merge (fast on large lists, more memory, complex).",
+    "watch": "Pupils name an algorithm without a reason tied to the scenario. Always ask: how big is the list, and is it sorted?"
+   },
+   "task": {
+    "title": "Choose one",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which sort is fastest on a very large list?",
+        "lines": 1,
+        "answer": "Merge sort.",
+        "hint": "Divide and conquer."
+       },
+       {
+        "q": "Give one disadvantage of a merge sort.",
+        "lines": 1,
+        "answer": "It is harder to write (or: it needs more memory).",
+        "hint": "Look at the minus points."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A music app sorts 5 million song titles. Which sort should it use? Give two reasons.",
+        "lines": 3,
+        "answer": "Merge sort. It is much faster on very large lists, and its speed does not depend on how jumbled the data is.",
+        "hint": "How big is the list?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A teacher's list of 30 marks is sorted, then one new mark is added at the end. Which sort should be used to put it back in order? Compare your choice with merge sort.",
+        "lines": 4,
+        "answer": "Insertion sort: only the new item is out of place, so it is inserted with a few comparisons and no extra memory. Merge sort would split and merge the whole list anyway, using extra memory, so it would do more work here.",
+        "hint": "Is the list nearly sorted?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Pick the algorithm",
+     "do": "Drag each task onto the best algorithm.",
+     "pairs": [
+      [
+       "Find a name in an unsorted list of 20",
+       "Linear search"
+      ],
+      [
+       "Find a word in a sorted dictionary",
+       "Binary search"
+      ],
+      [
+       "Sort 1 million records",
+       "Merge sort"
+      ],
+      [
+       "Sort a list that is nearly in order",
+       "Insertion sort"
+      ]
+     ],
+     "bronze": {
+      "pairs": [
+       [
+        "Find a name in an unsorted list",
+        "Linear search"
+       ],
+       [
+        "Find a word in a sorted list",
+        "Binary search"
+       ],
+       [
+        "Sort a huge list",
+        "Merge sort"
+       ]
+      ]
+     },
+     "teacher": "Ask for the reason, not just the name.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "(a) Show how a merge sort would sort: 12, 5, 9, 3. (b) Give one advantage and one disadvantage of a merge sort compared with a bubble sort.",
+     "marks": 5,
+     "lines": 8,
+     "ms": [
+      "(a) Split to 12, 5 | 9, 3 (1), then single items (1)",
+      "Merge to 5, 12 | 3, 9 (1), then 3, 5, 9, 12 (1)",
+      "(b) Advantage: faster on large lists; Disadvantage: more complex / needs more memory (1 for both)"
+     ],
+     "bronze": {
+      "q": "(a) Show how a merge sort would sort: 12, 5, 9, 3. First split it into 12, 5 and 9, 3. (b) Give one advantage and one disadvantage of a merge sort compared with a bubble sort."
+     },
+     "stretch": {
+      "q": "(c) Explain why a merge sort is described as 'divide and conquer'. [2]",
+      "answer": "It divides the problem into smaller lists (1), solves (sorts) the small lists and combines (merges) them to solve the whole problem (1).",
+      "hint": "What are the two stages?",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Show the mark scheme. Pupils mark out of 5.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "What are the two stages of a merge sort?",
+   "a": "Split the list into single items, then merge them back in order."
+  },
+  {
+   "q": "Merge 2, 9 with 4, 5.",
+   "a": "2, 4, 5, 9."
+  },
+  {
+   "q": "Give one disadvantage of merge sort.",
+   "a": "It is more complex to write (or: it uses more memory)."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.3",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.3 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.3, with more Try its."
+  },
+  {
+   "label": "2.1.3 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

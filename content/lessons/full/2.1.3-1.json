@@ -1,0 +1,675 @@
+{
+ "sub": "2.1.3",
+ "n": 1,
+ "title": "Linear and binary search",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "search",
+ "aim": "To know how a linear search and a binary search work, follow them on a list, and compare them.",
+ "success": [
+  "Bronze: I can describe the steps of a linear search.",
+  "Silver: I can carry out a binary search on a sorted list, showing each step.",
+  "Gold: I can compare the two searches and say which to use and why."
+ ],
+ "teacher": "The Fast Four recaps trace tables and errors. Binary search is the focus word: the two classic mistakes are forgetting the list must be sorted, and saying it 'splits the list in half' without saying it compares the middle item first.",
+ "fastfour": {
+  "from": "2.1.2 Trace tables and errors",
+  "questions": [
+   {
+    "q": "What goes in the columns of a trace table?",
+    "a": "Variables and output",
+    "wrong": [
+     "Line numbers only",
+     "Syntax errors",
+     "Flowchart symbols"
+    ],
+    "why": "One column per variable, plus output."
+   },
+   {
+    "q": "A program runs but gives the wrong answer. What kind of error is it?",
+    "a": "Logic error",
+    "wrong": [
+     "Syntax error",
+     "Typing error",
+     "Runtime crash"
+    ],
+    "why": "It follows the rules but the plan is wrong."
+   },
+   {
+    "q": "for i = 1 to 3: total = total + i (total begins at 0). What is total at the end?",
+    "a": "6",
+    "wrong": [
+     "3",
+     "5",
+     "4"
+    ],
+    "why": "0 + 1 + 2 + 3 = 6."
+   },
+   {
+    "q": "print(\"Hello\" has a missing bracket. What kind of error?",
+    "a": "Syntax error",
+    "wrong": [
+     "Logic error",
+     "No error",
+     "Loop error"
+    ],
+    "why": "It breaks the rules, so it will not run."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Linear search",
+   "def": "Checks each item in the list, one at a time from the first, until the item is found or the list ends.",
+   "icon": "search",
+   "pic": "linear-search-row"
+  },
+  {
+   "word": "Binary search",
+   "def": "Looks at the middle item of a sorted list, then throws away the half that cannot contain the item. Repeats until found.",
+   "icon": "fork",
+   "focus": true,
+   "example": "Looking for 23: the middle is 12. 23 is bigger, so everything to the left of 12 is thrown away.",
+   "not": "A binary search only works if the list is sorted (in order). A linear search works on any list.",
+   "pic": "binary-search-halves"
+  },
+  {
+   "word": "Sorted",
+   "def": "In order, such as smallest to biggest, or A to Z.",
+   "icon": "stairs"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Linear search",
+   "icon": "search",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "linear-search-row"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Look at the <b>first</b> item.",
+      "Is it the one you want? If yes, <b>stop</b>: found.",
+      "If not, move to the <b>next</b> item.",
+      "Repeat until found, or the list <b>ends</b> (not found)."
+     ]
+    },
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "Python",
+       "code": "found = False\nfor i in range(0, len(names)):\n    if names[i] == target:\n        found = True"
+      },
+      {
+       "title": "OCR reference language",
+       "code": "found = false\nfor i = 0 to names.length - 1\n    if names[i] == target then\n        found = true\n    endif\nnext i"
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "linear-search",
+    "label": "Tap a number, then press Play to watch a linear search find it.",
+    "part": "t1"
+   },
+   "teacher": "Use a row of face-down cards or books: a pupil turns over one at a time, from the left, to find a number.",
+   "guide": {
+    "say": "Linear search is how you look for a sock in a drawer: one at a time until you find it.",
+    "know": "Linear search: check each item in order from the first. Works on any list, sorted or not. Simple to program. Slow on big lists: worst case checks every item.",
+    "watch": "Pupils forget the 'not found' ending: the search stops when the list runs out."
+   },
+   "task": {
+    "title": "Linear search",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Where in the list does a linear search begin?",
+        "lines": 1,
+        "answer": "At the first item.",
+        "hint": "It goes in order."
+       },
+       {
+        "q": "List: 4, 9, 2, 7. How many items does a linear search check to find 2?",
+        "lines": 1,
+        "answer": "3 (it checks 4, then 9, then 2).",
+        "hint": "Count from the left."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "List: 8, 3, 6, 1, 9. Show the steps of a linear search for 1.",
+        "lines": 3,
+        "answer": "Check 8: no. Check 3: no. Check 6: no. Check 1: yes, found (4 checks).",
+        "hint": "Write one check per item."
+       },
+       {
+        "q": "How does a linear search know that an item is not in the list?",
+        "lines": 1,
+        "answer": "It reaches the end of the list without finding it.",
+        "hint": "What happens after the last item?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A list has 500 items. State the smallest and the largest number of checks a linear search could need, and explain each.",
+        "lines": 3,
+        "answer": "Smallest: 1, if the item is first. Largest: 500, if the item is last or not in the list.",
+        "hint": "Best case and worst case."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Steps of a linear search",
+     "do": "Drag the steps of a linear search into order.",
+     "items": [
+      "Look at the first item",
+      "Compare it with the item you want",
+      "If it matches, stop: found",
+      "If not, move to the next item",
+      "Repeat until the list ends"
+     ],
+     "teacher": "Ask what 'repeat' means in code (a loop).",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "How many checks?",
+     "do": "A linear search is used on this list: 5, 12, 7, 3, 9. How many checks to find each number?",
+     "head": [
+      "Looking for",
+      "Number of checks"
+     ],
+     "rows": [
+      [
+       "5",
+       {
+        "a": "1"
+       }
+      ],
+      [
+       "7",
+       {
+        "a": "3"
+       }
+      ],
+      [
+       "9",
+       {
+        "a": "5"
+       }
+      ],
+      [
+       "4 (not in the list)",
+       {
+        "a": "5"
+       }
+      ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "5",
+        {
+         "a": "1"
+        }
+       ],
+       [
+        "12",
+        {
+         "a": "2"
+        }
+       ],
+       [
+        "3",
+        {
+         "a": "4"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "A linear search is used on a list of 1,000 names. On average, about how many checks will it take to find a name that is in the list? Explain.",
+      "answer": "About 500 (half the list), because the name is equally likely to be anywhere, so on average it is in the middle.",
+      "hint": "Sometimes it is near the front, sometimes near the back.",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Do the first row together.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Binary search",
+   "icon": "fork",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "binary-search-halves",
+     "side": [
+      {
+       "type": "steps",
+       "items": [
+        "Find the <b>middle</b> item.",
+        "Is it the one you want? <b>Found</b>.",
+        "Too small? Throw away the <b>left</b> half. Too big? Throw away the <b>right</b> half.",
+        "<b>Repeat</b> with the half that is left."
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Careful: the list must be <b>sorted</b> first. If there are two middle items, pick one (OCR accepts either; be consistent)."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "binary-search",
+    "label": "Tap a number, then step through the binary search. Watch half the list go each time.",
+    "part": "t1"
+   },
+   "teacher": "Play 'guess my number from 1 to 100' with higher / lower. Pupils work out that starting at 50 is best: that is binary search.",
+   "guide": {
+    "say": "Binary search is the 'higher or lower' game. Each guess throws half the list away.",
+    "know": "Binary search: sorted list only. Compare the middle item; discard the half that cannot contain the target; repeat. Much faster on large lists: 1,000 items needs about 10 comparisons.",
+    "watch": "Pupils say 'split the list in half' without comparing the middle item, or forget the list must be sorted. Both lose marks."
+   },
+   "task": {
+    "title": "Binary search",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What must be true about a list before a binary search can be used?",
+        "lines": 1,
+        "answer": "It must be sorted (in order).",
+        "hint": "The focus word's Careful box."
+       },
+       {
+        "q": "Which item does a binary search look at first?",
+        "lines": 1,
+        "answer": "The middle item.",
+        "hint": "Not the first one."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Sorted list: 3, 8, 11, 15, 20, 26, 30. Show the steps of a binary search for 26.",
+        "lines": 4,
+        "answer": "Middle is 15. 26 is bigger, so discard the left half (3 to 15). Left with 20, 26, 30. Middle is 26: found.",
+        "hint": "The middle of 7 items is the 4th."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Sorted list: 2, 5, 9, 14, 18, 21, 27, 33, 40. Show the steps of a binary search for 5, and say how many comparisons were needed.",
+        "lines": 5,
+        "answer": "Middle is 18. 5 is smaller, discard the right half. Left with 2, 5, 9, 14. Middle is 5 (or 9, then 5): found in 2 (or 3) comparisons.",
+        "hint": "9 items: the middle is the 5th."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Steps of a binary search",
+     "do": "Drag the steps of a binary search into order.",
+     "items": [
+      "Make sure the list is sorted",
+      "Find the middle item",
+      "Compare it with the item you want",
+      "Discard the half that cannot contain it",
+      "Repeat with the half that is left"
+     ],
+     "teacher": "Ask why step one is not 'look at the first item'.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "A binary search looks at the middle item first."
+      },
+      {
+       "t": "A binary search works on any list.",
+       "fix": "It only works on a sorted list."
+      },
+      {
+       "t": "Each step of a binary search discards half of the items left."
+      },
+      {
+       "t": "A linear search needs a sorted list.",
+       "fix": "A linear search works on any list, sorted or not."
+      }
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "A binary search looks at the middle item first."
+       },
+       {
+        "t": "A binary search works on any list.",
+        "fix": "It only works on a sorted list."
+       },
+       {
+        "t": "Each step of a binary search discards half of the items left."
+       }
+      ]
+     },
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "A binary search looks at the first item first.",
+        "fix": "It looks at the middle item first."
+       },
+       {
+        "t": "A binary search works on any list.",
+        "fix": "It only works on a sorted list."
+       },
+       {
+        "t": "Each step of a binary search discards half of the items left."
+       },
+       {
+        "t": "If the middle item is too small, the right half is discarded.",
+        "fix": "If the middle is too small, the item must be to the right, so the left half is discarded."
+       },
+       {
+        "t": "A linear search works on an unsorted list."
+       }
+      ]
+     },
+     "stretch": {
+      "q": "A sorted list has 16 items. What is the largest number of comparisons a binary search needs? Show how you worked it out.",
+      "answer": "About 4 or 5: the list halves each time, 16, 8, 4, 2, 1.",
+      "hint": "Keep halving 16 until you reach 1.",
+      "lines": 2
+     },
+     "teacher": "Pupils correct the wrong ones.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Which search is better?",
+   "icon": "scales",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Linear search",
+       "icon": "search",
+       "points": [
+        "+ Works on any list, sorted or not",
+        "+ Simple to write",
+        "- Slow on a large list",
+        "- May have to check every item"
+       ]
+      },
+      {
+       "title": "Binary search",
+       "icon": "fork",
+       "points": [
+        "+ Much faster on a large list",
+        "+ Halves the list each time",
+        "- The list must be sorted first",
+        "- Harder to write"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: a list of <b>1,000</b> items. Linear search: up to <b>1,000</b> checks. Binary search: about <b>10</b>."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: in a compare question, give a point <b>for each</b> algorithm and link it to the scenario (how big is the list? is it sorted?)."
+    }
+   ],
+   "try": {
+    "embed": "which-search-is-faster",
+    "label": "Race the two searches. Try a bigger list each time.",
+    "part": "t1"
+   },
+   "teacher": "Ask: when would a linear search be the better choice? (Small list, or unsorted data that changes often.)",
+   "guide": {
+    "say": "Neither search is 'the best'. It depends on the list: how big, and is it sorted?",
+    "know": "Linear: any list, simple, slow on big lists. Binary: sorted only, fast on big lists, more complex. 1,000 items: linear up to 1,000 checks, binary about 10. 1,000,000 items: binary about 20.",
+    "watch": "Pupils write 'binary is faster' with no condition. It is faster on large, sorted lists."
+   },
+   "task": {
+    "title": "Compare them",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which search is faster on a large sorted list?",
+        "lines": 1,
+        "answer": "Binary search.",
+        "hint": "Which one throws half away?"
+       },
+       {
+        "q": "Which search works on an unsorted list?",
+        "lines": 1,
+        "answer": "Linear search.",
+        "hint": "It just checks each one."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A phone has 2,000 contacts stored in alphabetical order. Which search should it use? Give a reason.",
+        "lines": 2,
+        "answer": "Binary search, because the list is sorted and large, so it will find a contact in far fewer checks.",
+        "hint": "Is the list sorted? Is it big?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A shop's list of 12 sale items is not sorted and changes every day. A programmer says binary search is always better. Explain why they are wrong here.",
+        "lines": 3,
+        "answer": "The list is unsorted, so it would have to be sorted before every search, which takes time. With only 12 items a linear search is quick and simpler to write.",
+        "hint": "What must happen before a binary search?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Which search?",
+     "do": "Drag each statement onto the search it describes.",
+     "pairs": [
+      [
+       "Checks every item in order",
+       "Linear search"
+      ],
+      [
+       "Needs a sorted list",
+       "Binary search"
+      ]
+     ],
+     "gold": {
+      "do": "Drag each situation onto the best search.",
+      "pairs": [
+       [
+        "20 unsorted test scores",
+        "Linear search"
+       ],
+       [
+        "A dictionary of 100,000 words in order",
+        "Binary search"
+       ]
+      ]
+     },
+     "teacher": "Ask for a reason with each match.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A sorted list holds: 4, 7, 10, 13, 19, 22, 25. (a) Show the steps a binary search takes to find 22. (b) State one advantage of a binary search over a linear search.",
+     "marks": 4,
+     "lines": 6,
+     "ms": [
+      "(a) Compare with the middle item, 13 (1)",
+      "22 is larger, so discard the left half / use 19, 22, 25 (1)",
+      "Middle is 22: found (1)",
+      "(b) Faster / fewer comparisons on a large list (1)"
+     ],
+     "bronze": {
+      "q": "A sorted list holds: 4, 7, 10, 13, 19, 22, 25. (a) Show the steps a binary search takes to find 22. Begin: 'The middle item is 13...' (b) State one advantage of a binary search over a linear search."
+     },
+     "stretch": {
+      "q": "(c) Explain why a binary search could not be used on the list 9, 2, 14, 5. [2]",
+      "answer": "The list is not sorted (1), so discarding a half might throw away the item being looked for (1).",
+      "hint": "What does a binary search assume about each half?",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Show the mark scheme. Pupils mark out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "Which search needs the list to be sorted?",
+   "a": "Binary search."
+  },
+  {
+   "q": "Which item does a binary search compare first?",
+   "a": "The middle item."
+  },
+  {
+   "q": "Give one advantage of a linear search.",
+   "a": "It works on an unsorted list (or: it is simple to write)."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.3",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.3 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.3, with more Try its."
+  },
+  {
+   "label": "2.1.3 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}
