@@ -348,6 +348,15 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     if (Object.keys(f).length) await games.updateMeta(code, f);
     return { ok: true, skipped: Object.keys(f).length > 0 };
   }
+  // The teacher clicks the time to add 1 minute (Zack 2026-12-12, every timed game; in Pixel Pictures and Pin Point
+  // it is 1 more minute for this round). Up to 30 extra minutes a game.
+  if (path === "/game/addtime") {
+    if (!isHost) fail(403, "host_only");
+    const t = nowMs(), added = meta.addedMin || 0;
+    if (!["live", "draw", "guess"].includes(meta.phase) || !meta.endsAt || t > meta.endsAt || added >= 30) return { ok: true, added: false };
+    await games.updateMeta(code, { endsAt: meta.endsAt + 60000, addedMin: added + 1 });
+    return { ok: true, added: true, endsAt: meta.endsAt + 60000 };
+  }
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
   // Pixel Pictures: a second rude guess takes the pupil out of the game, like being removed twice
   if (path === "/game/guess" && out && out.rude === "out" && !isHost) {
