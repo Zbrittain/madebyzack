@@ -27,6 +27,7 @@
 //   POST /game/leave  {code}                                -> pupil closed the tab in the lobby: off the list
 //   POST /game/end    {code}                  host only     -> straight to results
 //   Pixel Pictures (mode "draw"), Server Tycoon (mode "tycoon"), Cloud Climb (mode "climb"), Data Fishing (mode "fish") and Pin Point (mode "geo") Fort Fight (mode "fort") and Paint Rush (mode "paint") have their own routes: see paint.mjs, fort.mjs, draw.mjs, tycoon.mjs, climb.mjs, fish.mjs and geo.mjs
+import { lessonRoute, cleanLessonSettings } from "./lesson.mjs";
 import crypto from "node:crypto";
 import { readFileSync } from "node:fs";
 import { drawRoute, cleanDrawTerms, cleanDrawSettings } from "./draw.mjs";
@@ -199,24 +200,25 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     const draw = body.mode === "draw";   // Pixel Pictures (draw.mjs) gets a list of words instead of questions
     const geo = body.mode === "geo";     // Pin Point (geo.mjs) gets a list of Street View places, no questions
     const race = body.mode === "race";   // Class race / Class test (race.mjs) gets the text to type, no questions
-    const questions = draw || geo || race ? [] : cleanQuestions(body.questions);
+    const lesson = body.mode === "lesson";   // Live lessons (lesson.mjs): a full lesson page, no questions
+    const questions = draw || geo || race || lesson ? [] : cleanQuestions(body.questions);
     const tycoon = body.mode === "tycoon";   // Server Tycoon (tycoon.mjs)
     const bounty = body.mode === "bounty";   // Bug Hunt at your own pace, with power-ups (bounty.mjs)
     const climb = body.mode === "climb";     // Cloud Climb (climb.mjs)
     const fish = body.mode === "fish";       // Data Fishing (fish.mjs)
     const fort = body.mode === "fort";       // Fort Fight (fort.mjs)
     const paint = body.mode === "paint";     // Paint Rush (paint.mjs)
-    const settings = race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
+    const settings = lesson ? cleanLessonSettings(body.settings) : race ? cleanRaceSettings(body.settings) : paint ? cleanPaintSettings(body.settings) : fort ? cleanFortSettings(body.settings) : geo ? cleanGeoSettings(body.settings) : draw ? cleanDrawSettings(body.settings) : tycoon ? cleanTycoonSettings(body.settings) : bounty ? cleanBountySettings(body.settings) : climb ? cleanClimbSettings(body.settings) : fish ? cleanFishSettings(body.settings) : cleanSettings(body.settings);
     const words = draw ? cleanDrawTerms(body.words, fail) : undefined;
     const places = geo ? cleanPlaces(body.places, fail) : undefined;
     const text = race ? cleanRaceText(body.text, fail) : undefined;
     for (let tries = 0; tries < 6; tries++) {
       const c = String(crypto.randomInt(100000, 1000000));
-      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
+      const item = { pk: "g#" + c, sk: "meta", host: uid, mode: lesson ? "lesson" : race ? "race" : paint ? "paint" : fort ? "fort" : geo ? "geo" : draw ? "draw" : tycoon ? "tycoon" : bounty ? "bounty" : climb ? "climb" : fish ? "fish" : "bughunt", settings, questions, phase: "lobby", qi: -1,
                      qStart: 0, heals: [], bossMax: 0, pickSecs: cleanPickSecs(body.pickSecs), pickEnds: 0,
                      created: nowMs(), expires: Math.floor(nowMs() / 1000) + GAME_HOURS * 3600 };
       // Pixel Pictures and Pin Point only use the full screen rule
-      item.guard = draw || geo || race ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
+      item.guard = draw || geo || race || lesson ? Object.assign(cleanGuard({ pen: 0, blur: false, copy: false }), { full: !!(body.guard && body.guard.full), kick: cleanKick(body.guard && body.guard.kick) }) : cleanGuard(body.guard);   // teacher switches: stop pupils looking up answers
       if (body.names === "typed") item.typed = true;   // teacher switch: pupils type their own names (checked by names.mjs)
       if (body.endShow === "board") item.endShow = "board";   // teacher switch: pupils' screens say "look at the board" at the end
       if (draw) item.words = words;
@@ -333,6 +335,14 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
   }
 
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
+  // Pixel Pictures: a second rude guess takes the pupil out of the game, like being removed twice
+  if (path === "/game/guess" && out && out.rude === "out" && !isHost) {
+    const p = await games.getPlayer(code, pid);
+    if (p && p.crew != null) await games.release(code, p.crew, pid);
+    if (p) await games.updateMeta(code, { kickedNames: [...(meta.kickedNames || []), nameKey(p.nick)].slice(-200), kicks: Object.assign({}, meta.kicks, { [pid]: MAX_KICKS }),
+                                          rudeOut: [...(meta.rudeOut || []), p.nick].slice(-50) });
+    await modeRoute({ path: "/game/kick", body: { pid }, code, meta, pid, isHost: true, games });
+  }
   // Game over: Brittcoins for signed-in players, by finishing place (see prize below and docs/brittcoins.md)
   if (path === "/game/state" && out && out.phase === "done" && !isHost) out.prize = await prize({ out, meta, code, pid, uid, keys, users, games });
   // The podium at the end (podium.mjs), built once and kept on the game; pupils also get their own places
@@ -386,7 +396,7 @@ async function podiumOf(meta, code, games) {
   return p;
 }
 
-// Brittcoins at the end of a game: 1st place 100 down to 10 for last, the whole winning team 100 (rewards.mjs prizeFor).
+// Brittcoins at the end of a game: 10 + your score as a share of the best (best gets 100), the whole winning team 100 (rewards.mjs prizeFor).
 // Only signed-in players get them; guests are told signed-in players earn them. Paid once per game: the player's row
 // remembers it (so later checks are cheap) and so does the user's record (rewards.mjs gamePrize).
 async function prize({ out, meta, code, pid, uid, keys, users, games }) {
@@ -399,9 +409,12 @@ async function prize({ out, meta, code, pid, uid, keys, users, games }) {
   const of = Math.max(1, players.filter((q) => q.sk !== hostRow && !gone.has(q.sk)).length);
   const place = Number(out.rank || (out.me && out.me.place)) || of;
   const won = out.teamWon === true || (meta.mode === "bughunt" && out.win === true);
+  // Your main score as a share of the best score in this game (podium.mjs keeps every player's score)
+  let score = 0, share = 0;
+  try { const pod = await podiumOf(meta, code, games); score = (pod.vals || {})[pid] || 0; share = pod.best > 0 ? score / pod.best : 0; } catch (e) { share = 0; }
   const rec = await users.get(uid);
   if (!rec) return null;
-  const got = R.gamePrize(rec, { code, mode: meta.mode, place, of, won });
+  const got = R.gamePrize(rec, { code, mode: meta.mode, place, of, won, share, score });
   if (got) { R.checkBadges(rec); await users.put(rec); }
   p.prize = got || { coins: 0, place, of, won, before: true };
   await games.putPlayer(p);
@@ -419,6 +432,7 @@ async function modeRoute({ path, body, code, meta, pid, isHost, games }) {
   if (meta.mode === "fish") return fishRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "paint") return paintRoute({ path, body, code, meta, pid, isHost, games, fail });
   if (meta.mode === "race") return raceRoute({ path, body, code, meta, pid, isHost, games, fail });
+  if (meta.mode === "lesson") return lessonRoute({ path, body, code, meta, pid, isHost, games, fail });
 
   if (path === "/game/answer" && isSelf(meta)) {
     if (meta.phase !== "live" || nowMs() > meta.endsAt + 2000) fail(409, "too_late");

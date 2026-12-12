@@ -567,7 +567,7 @@ def _seg(name, legend, opts, hint=""):
 
 _SIZES = [("1", "Small"), ("", "Normal"), ("3", "Large"), ("4", "Larger"), ("5", "Largest")]
 SETTINGS_HTML = (
-    f'<div class="settings"><button type="button" class="tool setbtn" id="setbtn" aria-expanded="false" aria-controls="setpanel" title="Settings">{GEAR}<span class="sr">Settings</span></button>'
+    f'<div class="settings"><button type="button" class="tool setbtn" id="setbtn" aria-expanded="false" aria-controls="setpanel" title="Settings: text size, colours and easy-read font">{GEAR}<span class="sr">Settings: text size, colours and easy-read font</span></button>'
     '<div class="setpanel" id="setpanel" role="dialog" aria-label="Settings" hidden><form id="setform">'
     + _seg("size", "Text size", [(v, f'<span class="sz sz{i}" aria-hidden="true">A</span><span class="sr">{n}</span>') for i, (v, n) in enumerate(_SIZES, 1)])
     + _seg("look", "Colours", [("", "Auto"), ("light", "Light"), ("dark", "Dark")], "Auto follows your device.")
@@ -580,6 +580,11 @@ SETTINGS_HTML = (
       '<button type="button" class="resetbtn" id="setreset">Reset all</button></form></div></div>'
 )
 
+# Short topic names for the breadcrumb trail, so it stays on one line (usability review, 2026-12-12).
+CRUMB_SHORT = {"Computer networks, connections and protocols": "Networks", "Ethical, legal, cultural and environmental impacts": "Impacts",
+               "Programming languages and IDEs": "Languages and IDEs", "Producing robust programs": "Robust programs",
+               "Programming fundamentals": "Programming"}
+
 def crumb_label(n):
     if n == "Home":
         return f'{svg("home")}<span class="sr">Home</span>'
@@ -587,7 +592,7 @@ def crumb_label(n):
         return f'GCSE <span class="route">{e(n[6:])}</span>'
     m = re.match(r"(\d\.\d) (.+)$", n)
     if m:  # topic: on a phone only the code shows, to keep the trail short
-        return f'{m.group(1)}<span class="cn"> {e(m.group(2))}</span>'
+        return f'{m.group(1)}<span class="cn"> {e(CRUMB_SHORT.get(m.group(2), m.group(2)))}</span>'
     return e(n)
 
 def crumb_nav(crumbs):
@@ -617,6 +622,7 @@ SOLO_GAMES = [["/play/dotpath/", svg("route"), "Dotpath", "You are the computer.
 TNAV = [("myday", "/my-day/", "My day", "calendar", "o"),
         ("teach", "/teach/", "Lessons", "book", ""),
         ("host", "/play/host/", "Games", "play", ""),
+        ("classes", "/classes/", "Classes", "users", ""),
         ("gcse", "/study/", "Library", "layers", "")]
 # Host: no longer a top menu button (Zack's report, 2026-12-10). Teachers reach it from the Teach page's big choices.
 
@@ -780,6 +786,9 @@ def write_seo_files():
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    # Google Search Console ownership file (Zack, 2026-12-11): must stay at the site root
+    with open(os.path.join(OUT, "google3d894cfbc415e11f.html"), "w", encoding="utf-8") as f:
+        f.write("google-site-verification: google3d894cfbc415e11f.html")
 
 
 def write(path, text):
@@ -865,7 +874,8 @@ def build_settings():
 <p class="muted">Only you see this page.</p>
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
 <div id="md-mini" class="md-in"></div>
-</div>{my_day_js()}'''
+<section id="signups" class="su-box"></section>
+</div>{my_day_js()}<script src="/assets/classes.js?v={BUILD}" defer></script>'''
     write("/settings/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
                              desc="Admin tools."))
 
@@ -935,8 +945,9 @@ def build_revise():
                       "ico": {n: ico(n) for n in ("dice", "printer", "cycle", "checklist", "pen", "clock", "link", "cpu", "code", "eye", "eyeoff", "arrowleft", "arrowright", "checkcircle", "file", "target", "wrench", "folder", "laptop", "monitor", "chevdown")}},
                      ensure_ascii=False).replace("</", "<\\/")
     n_q = sum(len(v) for v in out.values())
-    body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Exams</h1></div>
-<p class="lede">Ready to print, present or do on screen. Questions are picked fresh from {n_q}, so no two papers are the same.</p>
+    body = f'''<div class="h1i">{badge("pen", "lg")}<h1>Practise</h1></div>
+<p class="lede">GCSE exam papers and topic tests. Ready to print, present or do on screen. Questions are picked fresh from over {n_q // 100 * 100}, so no two papers are the same.</p>
+<div class="rv-ks3 p-only"><span class="rv-ks3-ic">{svg("book")}</span><div><b>In Years 7, 8 or 9?</b><span>These are GCSE papers. Learn your KS3 topics, or play a game.</span></div><a class="btn" href="/ks3/">KS3 topics</a><a class="btn" href="/play/">Play</a></div>
 <div id="rv" class="rv"><p>Loading...</p></div>
 <p class="tzone t-show"><span class="tonly">{svg("key")}Teacher only</span><span>Lessons with animations to show the class, and your own lessons, are in Teach.</span><a href="/teach/#lessons">Teach</a></p>
 <p class="muted small rv-ocr">Want the real thing? OCR's own past papers and mark schemes are on the <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" rel="noopener">OCR J277 website</a>.</p>
@@ -984,7 +995,7 @@ def teach_topics():
             for i, t in enumerate(DATA["topics"])]
 
 
-MD_ICONS = ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
+MD_ICONS = ["users", "calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
 
 
 def md_cfg():
@@ -992,7 +1003,7 @@ def md_cfg():
     ready-made lessons, GCSE topic pages, KS3 pages, code lessons and teacher tools."""
     gcse = [{"c": t["code"], "n": t["name"], "s": [[c, n, sub_url(c)] for c, n in t["subs"]]} for t in teach_topics()]
     k3 = json.load(open(os.path.join(ROOT, "content", "ks3.json"), encoding="utf-8"))
-    ks3 = [[t["name"], f'/ks3/learn/{t["slug"]}/', t.get("years", [])] for t in k3.get("learn", [])]
+    ks3 = [[t["name"], f'/ks3/learn/{t["slug"]}/', t.get("years", []), {y: v.get("goals", []) for y, v in (t.get("y") or {}).items()}] for t in k3.get("learn", [])]
     ks3 += [[p["name"], k3_card_url(p["slug"]), p.get("years", [])] for p in k3.get("make", [])]
     code = [[f'{L["name"]}: {x["title"]}', f'/code/{L["id"]}/{x["slug"]}/'] for L in json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))["langs"] for x in L.get("lessons", [])]
     tools = [["Exam builder", "/revise/", "exam"], ["Fast Four starter", "/teach/fast-four/", "exam"], ["Host a game", "/play/host/", "game"],
@@ -1004,7 +1015,7 @@ def md_cfg():
 
 def my_day_js():
     """The scripts for the timetable (full page /my-day/, and the small card on the admin page /settings/)."""
-    return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/myday.js?v={BUILD}" defer></script>'
+    return f'<script>window.MBZ_MD={md_cfg()}</script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/myday.js?v={BUILD}" defer></script>'
 
 
 def build_my_day():
@@ -1056,7 +1067,7 @@ def build_teach():
 {text}
 </div>
 <script src="/assets/lesson.js?v={BUILD}" defer></script>'''
-        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Teach", "/teach/"), (ls["title"], None)], nav="teach", desc=ls["desc"]))
+        write(f"/lessons/{ls['slug']}/", page(ls["title"], body, [("Home", "/"), ("Lessons", "/teach/"), (ls["title"], None)], nav="teach", desc=ls["desc"]))
     redirect("/lessons/", "/teach/#lessons", "Teach")
     topics = teach_topics()
     ready = [{"slug": ls["slug"], "t": ls["title"], "n": ls["n"], "m": ls["marks"], "top": ls["top"]} for ls in LESSONS]
@@ -1099,29 +1110,33 @@ def build_teach():
             built.append({"t": f"{c} {PLAIN.get(c, st['name']).split(':')[0]}", "top": t["code"], "sub": c, "s": slides})
     with open(os.path.join(OUT, "assets", "teach-bank.json"), "w", encoding="utf-8") as fh:
         json.dump({"anim": anim, "expl": expl, "built": built}, fh, ensure_ascii=False, separators=(",", ":"))
-    cfg = json.dumps({"topics": topics, "ready": ready, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
-                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder", "bulb", "stairs", "eye", "list"]}},
+    full = [{"url": L["url"], "sub": L["sub"], "n": L["n"], "t": L["title"]} for L in FULL_LESSONS]
+    cfg = json.dumps({"topics": topics, "ready": ready, "full": full, "bank": f"/assets/revise-bank.json?v={BUILD}", "anim": f"/assets/teach-bank.json?v={BUILD}",
+                      "ico": {k: svg(k) for k in ["plus", "checkcircle", "play", "file", "pen", "monitor", "link", "printer", "layers", "xcircle", "chevdown", "arrowleft", "arrowright", "book", "text", "folder", "bulb", "stairs", "eye", "list", "copy", "zap", "users", "chevright"]}},
                      ensure_ascii=False).replace("</", "<\\/")
-    js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script>'
-    out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Teach</h1><p>This part of the site is for teachers.</p></div></div>
-<p class="lede">Teachers: <a href="/account/?teacher">sign in as a teacher</a> to build, save and present lessons.</p></div>'''
-    # Clear choices at the top (Zack's report, 2026-12-10): Lessons, Exams, Host a game, timetable. Admin tools
-    # live on /settings/ only (Zack, 2026-12-11). One compact row, not the old big doors. Host left the top menu: it lives here now.
-    door = lambda href, icon, t, d, cls="": f'<a class="tc-door{cls}" href="{href}">{badge(icon)}<div class="tc-dtx"><b>{t}</b><div>{d}</div></div></a>'
-    body = f'''{out}<div class="tc-in">
-<div class="tc-top"><h1>{svg("monitor")}<span>Teach</span></h1></div>
-<nav class="tc-doors" aria-label="Teacher tools">{door("#lessons", "book", "Lessons", "Ready-made lessons and your own, to present.")}{door("/revise/", "file", "Exams", "Papers and topic tests to print, present or do on screen.")}{door("/play/host/", "users", "Host a game", "Live quiz and typing games for your class.")}{door("/my-day/", "calendar", "My timetable", "Your classes, with a lesson and materials for each.")}</nav>
-<div class="tc-sec" id="full"><h2>Full lessons</h2><a href="/teach/lessons/">See them all</a></div>
-<p class="muted">Ready to teach, with slides, a student worksheet and answers to download.</p>
-{full_lessons.cards_html(FULL_LESSONS, e, badge, lambda c: PLAIN.get(c, SUBT[c][1]["name"]).split(":")[0])}
-<div class="tc-sec" id="lessons"><h2>Lessons</h2></div>
+    js = f'<script>window.MBZ_TEACH={cfg}</script><script src="/assets/teach.js?v={BUILD}" defer></script><script src="/assets/assign.js?v={BUILD}" defer></script>'
+    out = f'''<div class="tc-out"><div class="tc-hero">{badge("monitor", "lg")}<div><h1>Lessons</h1><p>This part of the site is for teachers.</p></div></div>
+<div class="tp-grid">{"".join(f'<div class="tp-tile"><span class="tp-ic">{svg(i)}</span><b>{t}</b><span>{d}</span></div>' for i, t, d in (
+    ("book", "Ready-made lessons", "A lesson for every GCSE topic, with animations to show the class."),
+    ("file", "Exam papers", "Full papers and topic tests to print, present or set on screen."),
+    ("play", "Class games", "Host a quiz game on the board; pupils join with a code."),
+    ("users", "Classes", "See your classes and how each pupil is doing.")))}</div>
+<p class="tp-go"><a class="btn" href="/account/?teacher&back=%2Fteach%2F">Teacher sign in</a><a class="btn ghost" href="/join/">Sign up free</a></p></div>'''
+    # Lessons page (Zack picked mockups A + C, 2026-12-11; screenshots/teach-revamp/): one tab row. My lessons = Build a lesson
+    # box (Start blank, From a topic, Copy a ready-made) then the teacher's lessons. Ready-made = topic list, and each topic shows
+    # its full lessons, question sets, a topic test and games. Papers and tests, Fast Four are links. Drawn by assets/teach.js.
+    tab = lambda key, icon, t, href="": (f'<a class="tl-tab" href="{href}">{svg(icon)}<span>{t}</span></a>' if href else
+                                          f'<button type="button" class="tl-tab" data-tab="{key}">{svg(icon)}<span>{t}</span></button>')
+    body = f'''{out}<div class="tc-in tl">
+<div class="tl-top"><h1>{svg("book")}<span>Lessons</span></h1></div>
+<nav class="tl-tabs" aria-label="Lessons">{tab("mine", "book", "My lessons")}{tab("ready", "layers", "Ready-made")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Fast Four", "/teach/fast-four/")}</nav>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
-    write("/teach/", page("Teach", body, [("Home", "/"), ("Teach", None)], nav="teach", index=False, main_cls="tcwide",
+    write("/teach/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="teach", index=False, main_cls="tcwide",
                           desc="Teachers: ready-made lessons, build your own lessons, present exams, host games."))
     build_my_day()
     body = f'''{out}<div class="tc-in"><h1>Build a lesson</h1><div id="tc-build"><p>Loading...</p></div></div>{js}'''
-    write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
+    write("/teach/build/", page("Build a lesson", body, [("Home", "/"), ("Lessons", "/teach/"), ("Build a lesson", None)], nav="teach", index=False, main_cls="tcwide",
                                 desc="Build a lesson from exam questions and animations."))
     view_cfg = json.dumps({"bank": f"/assets/revise-bank.json?v={BUILD}", "subs": {c: n for t in topics for c, n in t["subs"]},
                            "urls": {st["code"]: sub_url(st["code"]) for t, st in SUBS}, "tb": f"/assets/teach-bank.json?v={BUILD}"}, ensure_ascii=False)
@@ -1133,68 +1148,82 @@ def build_teach():
 {chr(10).join(pool)}
 </div>
 <script>window.MBZ_TV={view_cfg}</script><script src="/assets/teach-view.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>'''
-    write("/teach/lesson/", page("Lesson", body, [("Home", "/"), ("Teach", "/teach/"), ("Lesson", None)], nav="teach", index=False,
+    write("/teach/lesson/", page("Lesson", body, [("Home", "/"), ("Lessons", "/teach/"), ("Lesson", None)], nav="teach", index=False,
                                  desc="A lesson of exam-style questions with animations and mark schemes."))
 
 
-def build_home():
-    n_over = len(SUBS)
-    n_q = sum(len(v) for v in QUESTIONS.values()) + sum(len(c.get("q", [])) for c in CONCEPTS.values())
-    tiles = "".join(f'''<li><a class="tile" href="/gcse/#{t["id"]}">{badge(TOPIC_ICON[t["code"]])}<span class="tt"><span class="code">{e(t["code"])}</span> {e(t["name"])}</span>
-<span class="tc">Paper {t["paper"]} · {len(t["subtopics"])} page{"s" if len(t["subtopics"]) != 1 else ""}</span></a></li>''' for t in DATA["topics"])
-    steps = [("list", "Pick a page", "Topics follow the order of the OCR specification. Each part of a topic has one page."),
-             ("play", "Look, then try", "Each section has pictures and things to tap, sort or step through."),
-             ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
-    how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
-    # What's on this site: one card per feature, so students and teachers can see where everything is.
-    feats = [("gcse", "/study/", "book", "Learn", f"KS3 topics and skill cards, or all {n_over} KS4 GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
-    feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
-    if HAS_GAMES:
-        feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
-    feats.insert(2, ("revise", "/revise/", "pen", "Practise", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
-    if HAS_GAMES:
-        feats.append(("codebot", "/play/dotpath/", "route", "Dotpath", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Dotpath"))
-    feats.append(("code", "/code/", "terminal", "Code", "Learn Python, HTML and CSS one small step at a time, or open the code editor. Your work saves by itself.", "Start coding"))
-    feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
-    cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
-    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
+# Home page (2026-12-12, Zack picked version B of the mockups in project files screenshots/homepage/).
+# One page that changes with who is looking (assets/home.js sets data-who on #hp): guest, pupil or teacher.
+# Everything sits on one two-column grid so the boxes line up. The featured game uses its animated banner
+# scene from assets/gamecards.js; change HOME_FEATURE to feature another game (id = a SCENES id there).
+HOME_FEATURE = ("fort", "Fort Fight", "Snowball battles that run on right answers.", "/play/")
 
+def gc_css():
+    """The game picker scene rules from game.css (anything mentioning gc), so the home banner can play a scene
+    without loading the whole game stylesheet."""
+    css = open(os.path.join(ROOT, "assets", "game.css"), encoding="utf-8").read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0: break
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {"{": 1, "}": -1}.get(css[k], 0); k += 1
+        block = css[i:k].strip()
+        if "gc" in block[:css[i:k].find("{") + 1] or (block.startswith("@keyframes gc")):
+            out.append(block)
+        elif block.startswith("@media") and ".gc" in block:
+            out.append(block)
+        i = k
+    return "\n".join(out)
+
+def build_home():
+    def door(href, icon, title, line, colour, anim, extra=""):
+        return (f'<a class="hp-door {anim}" href="{href}" style="--c:{colour}"><span class="hp-ic">{svg(icon)}{extra}</span>'
+                f'<span class="hp-dt"><b>{e(title)}</b><span>{e(line)}</span></span></a>')
+    pupil = "".join([door("/study/", "book", "Learn", "Topics explained with pictures", "var(--k-learn)", "a-flip"),
+                     door("/revise/", "target", "Practise", "Exam papers and topic tests", "var(--k-exam)", "a-aim"),
+                     door("/play/", "play", "Play", "Class quiz games", "var(--k-quiz)", "a-pulse"),
+                     door("/code/", "code", "Code", "Python, HTML and CSS", "var(--k-flash)", "a-type")])
+    teach = "".join([door("/teach/", "layers", "Lessons", "Build a lesson or set one for a class", "var(--gold)", "a-stack"),
+                     door("/play/host/", "play", "Host a game", "Your class joins with a code", "var(--k-quiz)", "a-pulse"),
+                     door("/classes/", "users", "Classes", "Class codes and pupils", "var(--k-flash)", "a-wave"),
+                     door("/revise/", "checklist", "Exam papers", "Print, present or set a paper", "var(--k-exam)", "a-tick")])
+    gid, gname, gline, glink = HOME_FEATURE
+    feat = (f'<a class="hp-feat" href="{glink}"><span class="hp-fart" data-scene="{gid}"></span><span class="hp-ftext">'
+            f'<span class="hp-new">New this week</span><b>{e(gname)}</b><span>{e(gline)}</span><span class="hp-steps" data-steps="{gid}"></span></span>'
+            f'<span class="hp-fgo">Have a look</span></a>')
+    code = ('<form class="hp-card hp-code grad-edge" action="/play/" data-code-form><label class="hp-cap" for="hp-code">Got a code?</label>'
+            '<p class="hp-small">Type the code on the board.</p>'
+            '<input id="hp-code" name="code" class="hp-cin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="······" aria-describedby="hp-kinds">'
+            f'<span class="hp-kinds" id="hp-kinds"><span>{svg("play")}Game</span><span>{svg("users")}Class</span><span>{svg("book")}Live lesson</span></span>'
+            '<p class="hp-msg" role="status" aria-live="polite"></p>'
+            '<button type="submit" class="hp-btn">Go</button></form>')
     body = f"""
-<section class="hero">
-  <h1>Computer Science, one idea at a time</h1>
-  <p class="lede">Short pages, clear pictures and exam practice for KS4 GCSE Computer Science.</p>
-  <p class="whoami" id="whoami" hidden>{badge("user", "sm")}<span>Signed in as <b id="whoami-nick"></b></span><a href="/account/">Your account</a></p>
-  {search_form()}
-</section>
-<div id="carryon" hidden></div>
-<section class="homesec">
-  <h2>What's on this site</h2>
-  <ul class="feats">{cards}</ul>
-</section>
-<section class="homesec">
-  <h2>Courses</h2>
-  <div class="courses">
-    <a class="course go" href="/gcse/">{badge("cpu", "lg")}
-      <span class="cbody"><span class="eyebrow">KS4 · OCR J277</span><span class="cardtitle">KS4 GCSE Computer Science</span>
-      <span class="stats"><span><b>{len(DATA["topics"])}</b> topics</span><span><b>{n_over}</b> pages</span><span><b>{n_q}</b> exam questions</span></span></span>
-      <span class="gobtn">Start GCSE</span></a>
-    <a class="course go" href="/ks3/">{badge("book", "lg")}
-      <span class="cbody"><span class="eyebrow">KS3 · Years 7 to 9</span><span class="cardtitle">KS3 Computing</span>
-      <span class="stats"><span><b>{len(KS3["learn"])}</b> topics</span><span><b>{sum(1 for p in KS3["make"] for c in KS3_CARDS[p["slug"]]["lessons"] if c.get("steps"))}</b> skill cards</span></span></span>
-      <span class="gobtn">Start KS3</span></a>
-  </div>
-</section>
-<section class="homesec">
-  <h2>GCSE topics</h2>
-  <ul class="tiles">{tiles}</ul>
-</section>
-<section class="homesec">
-  <h2>How to use this site</h2>
-  <ol class="how">{how}</ol>
-  <p class="hometip">{GEAR} Text too small, or the colours hard to read? Use the settings button at the top of every page.</p>
+<section class="hp" id="hp" data-who="guest">
+<script>(function(){{try{{var u=JSON.parse(localStorage.getItem("mbz-user")||"null"),t=localStorage.getItem("mbz-session");if(u&&t)document.getElementById("hp").setAttribute("data-who",u.role==="teacher"?"teacher":"pupil")}}catch(e){{}}}})()</script>
+<div class="hp-g">
+  <h1 class="hp-h span for-guest">What do you want to do?</h1>
+  <h1 class="hp-h span for-pupil for-teacher">Hi <span data-nick></span></h1>
+  <div class="hp-card hp-carry for-pupil" data-carry><p class="hp-cap">Start here</p>
+    <div class="hp-row">{badge("book")}<div class="hp-grow"><b class="hp-big">Pick a topic to learn</b><span class="hp-small">KS3 and KS4 topics, with pictures and things to try.</span></div><a class="hp-btn" href="/study/">Start</a></div></div>
+  <div class="hp-card hp-me for-pupil"><span class="hp-av" data-av></span><span class="hp-coins"><span data-coin></span><b data-coins>0</b></span><span class="hp-small">Brittcoins · <span data-badges>0</span> badges</span></div>
+  <div class="hp-card hp-today grad-edge gold-edge for-teacher" data-today><p class="hp-cap">Today</p>
+    <div class="hp-row">{badge("calendar")}<div class="hp-grow"><b class="hp-big" data-tt-title>Your day</b><span class="hp-small" data-tt-line>Your timetable, lessons and cover in one place.</span></div></div>
+    <div class="hp-acts"><a class="hp-btn gold" href="/my-day/" data-tt-go>Open my day</a><a class="hp-btn ghost" href="/play/host/">Host live</a></div></div>
+  <div class="hp-card hp-classes for-teacher"><p class="hp-cap">Class codes for the board</p><div data-classes><p class="hp-small">Make a class and its code shows here.</p></div><a class="hp-link" href="/classes/">All classes</a></div>
+  <div class="span hp-search grad-edge">{search_form()}</div>
+  <div class="hp-doors for-guest for-pupil">{pupil}</div>
+  <div class="hp-doors span for-teacher">{teach}</div>
+  {code.replace('class="hp-card hp-code', 'class="hp-card hp-code for-guest for-pupil')}
+  <div class="span">{feat}</div>
+  <p class="span hp-tlink for-guest"><a href="/account/?teacher">Teachers: sign in</a></p>
+</div>
 </section>"""
-    write("/", page("Home", body, nav="home", full_title="MadeByZack: free OCR GCSE Computer Science (J277) revision and quiz games",
-                     head=HOME_LD))
+    head = HOME_LD + f'\n<style>{gc_css()}</style>'
+    js = f'<script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/home.js?v={BUILD}" defer></script>'
+    write("/", page("Home", body + js, nav="home", full_title="MadeByZack: free KS3 and GCSE Computer Science, quiz games and coding", head=head))
 
 # Anything in a page section that students can tap, sort, step through or play with.
 ACTIVITY = re.compile(r'class="tryit"|class="(sim|sorter|stepper|reveal)\b|data-(stepper|explore|sort|order)\b')
@@ -1306,6 +1335,7 @@ def build_course():
                           desc="Every KS4 GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
+MS_LOGO = '<svg class="brandlogo" viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>'
 GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/>'
             '<path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/>'
             '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/>'
@@ -1341,10 +1371,12 @@ def build_account():
   <div class="abadge">{svg("user")}</div>
   <h1 data-view="student">Sign in</h1>
   <h1 data-view="teacher" hidden>Teacher sign in {TONLY}</h1>
-  <p data-view="student">Sign in with your own Google account. You get a fun nickname, and nobody here sees your real name.</p>
+  <p data-view="student">Use your own Google account to save your progress, XP and badges. We keep a made-up nickname, never your real name.</p>
+  <ul class="acc-why" data-view="student"><li>{svg("checkcircle")}<span>You don't need to sign in to learn, practise or play.</span></li><li>{svg("user")}<span>For your own personal account, not a school login.</span></li></ul>
   <p data-view="teacher" hidden>Only email addresses on the teacher list can sign in here. Your email is checked, then forgotten.</p>
   <p class="accmsg" id="acc-msg" role="status" hidden></p>
   <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>
+  <button type="button" class="signbtn" data-provider="microsoft" hidden>{MS_LOGO}<span>Sign in with Microsoft</span></button>
 </section>
 <section class="acard" data-state="in" hidden>
   <div class="abadge big">{svg("user")}</div>
@@ -1404,6 +1436,23 @@ def build_character():
                               desc="Make your pixel character, earn Brittcoins and collect badges."))
 
 
+def build_join():
+    """/join/ sign-up (Zack, 2026-12-11) and /classes/ (teachers' classes and pupils). Drawn by assets/classes.js."""
+    js = f'<script src="/assets/classes.js?v={BUILD}" defer></script>'
+    write("/join/", page("Join", f'<div id="join-app" class="jt"><h1>Join MadeByZack</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Join", None)], nav="account", main_cls="tcwide",
+                         desc="Make a free MadeByZack account, for teachers and students."))
+    # Since 2026-12-12 /classes/ is one home per class, drawn by assets/myday.js (data-page="classes"); classes.js does codes + pupils.
+    cls_body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("users", "lg")}<div><h1>Classes</h1><p>This page is for teachers.</p></div></div>
+<p class="lede">See each class, its next lessons, pupils and settings. <a href="/account/?teacher&back=%2Fclasses%2F">Sign in as a teacher</a> or <a href="/join/">sign up</a>.</p></div>
+<div class="md-in"><div id="md" data-page="classes"><p>Loading your classes...</p></div></div>
+{js}{my_day_js()}'''
+    write("/classes/", page("Classes", cls_body, (), nav="classes", index=False, main_cls="tcwide mdmain",
+                            desc="Your classes and pupils."))
+    # Pupils' homework from all their classes (2026-12-12); teachers set it on the Classes page.
+    write("/homework/", page("Homework", f'<div id="hw-app" class="jt hw"><h1>Homework</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Homework", None)], index=False,
+                             desc="Homework from your teacher."))
+
+
 def build_privacy():
     """Privacy notice (also the privacy policy link Google asks for)."""
     body = """<h1>Privacy</h1>
@@ -1416,11 +1465,15 @@ def build_privacy():
 <li><b>Your nickname</b>, for example "Pixel Panda 42". It is made up from a word list, not from your name.</li>
 <li><b>Your character and progress.</b> How your pixel character looks, your Brittcoins (points), your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
 <li><b>Code you save in the code editor</b>, if you are signed in: your Python, HTML and CSS, so you can carry on at another computer. Don't type personal details (like your full name or address) into your code. If you are not signed in, your code stays only in this browser on this computer and is never sent to us.</li>
-<li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list; it is then forgotten, never stored.</li>
+<li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list.</li>
+<li><b>Your class</b>, if you type a class code from your teacher. Your teacher then sees your nickname, character, Brittcoins, badges and the progress listed above. Nothing else. You can be taken out of a class, or delete your account, at any time. If your teacher sets homework, we keep whether you ticked it as done. A class can be shared by more than one teacher at your school.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
 <p>If you join a live game such as Bug Hunt, your nickname, answers, guesses that were right and any drawings are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>
 <p>Later, things you do on the site (such as quiz scores or progress) may be saved with your nickname. These are never sold, shared or used for adverts.</p>
+<h2>Teachers who sign up</h2>
+<p>Teachers who sign up at <a href="/join/">Join</a> give us their <b>name</b>, <b>email address</b> (from Google), <b>school and town</b>, and <b>what they teach</b>. We use these to check you are a teacher, to set up your account, and to contact you about it (for example sign-in problems, or billing if paid plans come later). We never sell or share them. If we don't approve a sign-up, its details are deleted. Delete your account at any time from <a href="/account/">Sign in</a>, and your details and classes go with it.</p>
+<p>Teachers see only what pupils in their own classes have done on this site, shown by nickname.</p>
 <h2>Where it is kept</h2>
 <p>On Amazon Web Services in London, UK, encrypted. Your browser keeps a sign-in token so you stay signed in for up to 30 days, and your settings (like text size) stay on your device.</p>
 <h2>Deleting it</h2>
@@ -1429,7 +1482,7 @@ def build_privacy():
 <p>Settings such as text size, and code in the code editor when you are not signed in, are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
-<p class="muted">Last updated 8 December 2026.</p>"""
+<p class="muted">Last updated 12 December 2026.</p>"""
     if not STUDENT_SIGNIN:
         body = body.replace("<h2>If you sign in</h2>", "<h2>Signing in is switched off</h2>\n<p>At the moment students can't sign in. Pupils use the site and its games as guests, and no account is made for them. Nobody needs to sign in to host or play games. Only teachers sign in, for teacher tools such as reports. The notes below say what would be kept if student sign-in is switched on again.</p>\n<h2>If you sign in</h2>")
     write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))
@@ -1508,7 +1561,7 @@ def build_games():
                       "typing": f"/assets/typing/data.json?v={BUILD}"})
     head = f'\n<link rel="stylesheet" href="/assets/game.css?v={BUILD}">\n<link rel="stylesheet" href="/assets/type.css?v={BUILD}">'
     js = f'<script>window.MBZ_GAME={cfg}</script><script src="/assets/fx.js?v={BUILD}" defer></script><script src="/assets/draw.js?v={BUILD}" defer></script><script src="/assets/bounty.js?v={BUILD}" defer></script><script src="/assets/tycoon.js?v={BUILD}" defer></script><script src="/assets/fort.js?v={BUILD}" defer></script><script src="/assets/climb.js?v={BUILD}" defer></script><script src="/assets/paint.js?v={BUILD}" defer></script><script src="/assets/fish.js?v={BUILD}" defer></script><script src="/assets/pinpoint.js?v={BUILD}" defer></script><script src="/assets/typekit.js?v={BUILD}" defer></script><script src="/assets/race.js?v={BUILD}" defer></script><script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/game.js?v={BUILD}" defer></script>'
-    student = f"""<div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
+    student = f"""<h1 class="sr-only">Play</h1><div id="game" class="game" data-role="student" data-g="circuit" data-mist><p>Loading...</p></div>{js}"""
     write("/play/", page("Play", student, [("Home", "/"), ("Play", None)], nav="play", head=head, main_cls="playwide", full_title="Computer Science quiz games for the classroom · MadeByZack",
                          desc="Join your class's quiz game, or practise on your own."))
     hosting = f"""<p class="tzone">{TONLY}<span>Hosting is for teachers. Students join at <b>MadeByZack.co.uk/play</b>.</span></p><div id="game" class="game g-wide" data-role="host" data-g="circuit"><p>Loading...</p></div>{js}"""
@@ -1811,7 +1864,7 @@ def code_tile_scene(kind):
             '<text x="38" y="38" font-size="9" fill="#fff" font-family="sans-serif">Run</text><rect class="cs-ln" x="30" y="54" width="120" height="7" rx="3" fill="#c89bff"/><rect class="cs-ln cs-l2" x="42" y="68" width="90" height="7" rx="3" fill="#8fe08f"/>'
             '<rect class="cs-ln cs-l3" x="30" y="82" width="140" height="7" rx="3" fill="#fff"/><rect x="30" y="98" width="180" height="16" rx="4" fill="#2a2834"/></svg>')
 
-CODE_COL = {"python": "#c4561f", "html": "#2a6db5", "css": "#b23c66"}
+CODE_COL = {"python": "#ad4815", "html": "#2a6db5", "css": "#b23c66"}
 
 def code_order(L):
     """The lessons of a language in course order, each with its course and unit: [(lesson, course, unit)]."""
@@ -1883,7 +1936,7 @@ def build_learn():
         rows += f'<section class="cx-row"><h2><span class="lx-badge">{L["badge"]}</span>{e(L["name"])} <span class="muted">{e(L["line"])}</span></h2><div class="cx-cards">{cards}</div></section>'
     soon = " and ".join(e(L["name"]) for L in LEARN["langs"] if not COURSES.get(L["id"]))
     tiles = "".join(f'<a class="cx-tile" href="{h}" style="--cc:{c}">{code_tile_scene(k)}<span class="cx-in"><span class="cx-lb">{lb}</span><b class="cx-n">{n}</b><span class="cx-d">{d}</span><span class="cx-go">{b}</span></span></a>'
-                    for k, h, c, lb, n, d, b in [("help", "/code/help/", "#2e8a5a", "Help", "How do I...?", "Quick answers with an example to try.", "Find help"),
+                    for k, h, c, lb, n, d, b in [("help", "/code/help/", "#257a50", "Help", "How do I...?", "Quick answers with an example to try.", "Find help"),
                                                  ("dot", "/play/dotpath/", "#7c4ddb", "Puzzle", "Dotpath", "Read code and follow it. 200 levels.", "Play"),
                                                  ("ed", "/code/editor/", "#4a4560", "Free code", "Editor", "Write anything. Your work is saved.", "Open")])
     body = f"""<div class="cx-home">
@@ -2011,7 +2064,7 @@ def k3_years(ys):
 
 CUR = ' aria-current="page"'
 def course_switch(cur):
-    tabs = [("gcse", "/gcse/", "KS4 GCSE", "Years 10 and 11"), ("ks3", "/ks3/", "KS3", "Years 7 to 9")]
+    tabs = [("ks3", "/ks3/", "KS3", "Years 7 to 9"), ("gcse", "/gcse/", "KS4 GCSE", "Years 10 and 11")]
     return ('<nav class="k3-switch" aria-label="Pick a course">' + "".join(
         f'<a href="{h}"{CUR if k == cur else ""}><b>{l}</b><span>{s}</span></a>' for k, h, l, s in tabs) + "</nav>")
 
@@ -2286,7 +2339,7 @@ def k3_learn_year(t, y):
 def build_study():
     """The Study tab: two big buttons, KS3 or KS4 GCSE (Zack, 2026-12-08)."""
     n_k3 = sum(1 for p in KS3["make"] for c in KS3_CARDS[p["slug"]]["lessons"] if c.get("steps"))
-    big = [("/ks3/", "book", "KS3", "Years 7, 8 and 9", f'{len(KS3["learn"])} topics · {n_k3} skill cards', "#2e8a62"),
+    big = [("/ks3/", "book", "KS3", "Years 7, 8 and 9", f'{len(KS3["learn"])} topics · {n_k3} skill cards', "#277a56"),
            ("/gcse/", "cpu", "KS4 GCSE", "Years 10 and 11 · J277", f'{len(SUBS)} topic pages · exam questions', "#5b4bc4")]
     btns = "".join(f'<a class="st-big" href="{h}" style="--pc:{c}"><span class="st-ic">{svg(i)}</span><span class="st-t">{e(t)}</span>'
                    f'<span class="st-s">{e(s_)}</span><span class="st-n">{e(n)}</span><span class="st-go">Start {e(t)}{svg("arrowright")}</span></a>' for h, i, t, s_, n, c in big)
@@ -2294,7 +2347,7 @@ def build_study():
     lib = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in (
         ("/revise/", "pen", "Practise", "Exam papers and topic tests"), ("/code/", "terminal", "Code", "Lessons, toolbox and editor"),
         ("/play/", "play", "Pupils' games", "Join screen and games to play alone")))
-    body = f"""<h1>Learn</h1>
+    body = f"""<h1><span class="p-lbl">Learn</span><span class="t-lbl">Library</span></h1>
 <p class="lede">Which course are you on?</p>
 <div class="st-pick">{btns}</div>
 <div class="t-show lib-more" style="flex-direction:column;margin-top:24px"><h2>Also in the Library</h2>
@@ -2466,6 +2519,7 @@ def main():
     if AUTH.get("api"):
         build_character()
     build_privacy()
+    build_join()
     build_search()
     build_games()
     build_fast_four()   # after build_games: uses its bank.json
@@ -2477,6 +2531,20 @@ def main():
     build_toolbox()
     build_help()
     write_seo_files()
+    # Folders with no page of their own (e.g. /code/python/, /ks3/learn/) send people up to the nearest page,
+    # so a shortened address never shows "not found" (usability review 19, 2026-12-12).
+    for d, subs, files in os.walk(OUT):
+        rel = os.path.relpath(d, OUT)
+        if rel == "." or rel.split(os.sep)[0] in ("assets",) or "index.html" in files or not subs:
+            continue
+        up = os.path.dirname(rel)
+        while up and not os.path.exists(os.path.join(OUT, up, "index.html")):
+            up = os.path.dirname(up)
+        to = "/" + (up.replace(os.sep, "/") + "/" if up else "")
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                     f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{to}"><title>MadeByZack</title></head>'
+                     f'<body><p><a href="{to}">Go to this part of MadeByZack</a></p></body></html>')
     write("404.html", page("Page not found", '<h1>Page not found</h1><p class="lede">That page does not exist. Try the <a href="/gcse/">GCSE topics</a>.</p>', index=False))
     print(f"Built {len(SUBS)} sub topic pages ({len(order)} small pages folded in) into _site/")
 

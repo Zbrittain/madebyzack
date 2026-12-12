@@ -204,25 +204,33 @@ export function buy(rec, key, id) {
 // 1st place gets prizeTop, last gets prizeLow, everyone in between is spread evenly (rounded to 5).
 // In team games (and when the class beats the bug in Bug Hunt) every winner gets prizeTop.
 // A game on your own (1 player) only gets prizeLow. At most prizeDay a day from game prizes.
-export function prizeFor(place, of, won) {
+// Brittcoins for a game (Zack, 2026-12-11): your score as a share of the best score in that game, so every game pays
+// the same however big its numbers are. 10 for taking part, up to 100 for the best. Whole winning team: 100.
+// Playing on your own: 10. Beating your own best in that game: +10 more (the "personal best" bonus).
+export function prizeFor(share, of, won) {
   const X = CAT.xp, top = X.prizeTop, low = X.prizeLow;
   if (won && of > 1) return top;
-  if (!(place >= 1) || !(of > 1)) return low;
-  const n = top - ((Math.min(place, of) - 1) * (top - low)) / (of - 1);
-  return Math.max(low, Math.min(top, Math.round(n / 5) * 5));
+  if (!(of > 1)) return low;
+  const s = Math.max(0, Math.min(1, Number(share) || 0));
+  return Math.max(low, Math.min(top, Math.round((low + s * (top - low)) / 5) * 5));
 }
 // Pays one game's prize onto a signed-in player's record. Each game code only pays once.
-// Returns what they got: {coins, place, of, won, capped}.
-export function gamePrize(rec, { code, mode, place, of, won }, ms = Date.now()) {
+// Returns what they got: {coins, place, of, won, share, pb, capped}.
+export function gamePrize(rec, { code, mode, place, of, won, share, score }, ms = Date.now()) {
   rec.prized = arr(rec.prized);
   if (rec.prized.includes(code)) return null;
   rec.prized = rec.prized.concat(code).slice(-30);
-  const want = prizeFor(place, of, won), dl = daily(rec, ms);
+  const m = String(mode || "game").replace(/[^a-z]/g, "").slice(0, 12);
+  rec.gbest = rec.gbest && typeof rec.gbest === "object" ? rec.gbest : {};
+  const v = Number(score) || 0, old = rec.gbest[m];
+  const pb = old != null && v > old ? (CAT.xp.prizePB || 0) : 0;
+  if (old == null || v > old) rec.gbest[m] = v;
+  const want = prizeFor(share, of, won) + pb, dl = daily(rec, ms);
   const n = Math.max(0, Math.min(want, (CAT.xp.prizeDay || 0) - (dl.prize || 0)));
   dl.prize = (dl.prize || 0) + n;
   touchDay(rec, ms);
-  credit(rec, "prize:" + String(mode || "game").replace(/[^a-z]/g, "").slice(0, 12), n, ms, code);
-  return { coins: n, place, of, won: !!won, capped: n < want };
+  credit(rec, "prize:" + m, n, ms, code);
+  return { coins: n, place, of, won: !!won, share: Math.round((Number(share) || 0) * 100), pb: pb > 0, capped: n < want };
 }
 
 // ---- Adding up the log over every student (teachers only, /coins/) ----------

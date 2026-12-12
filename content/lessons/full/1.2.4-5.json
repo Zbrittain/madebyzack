@@ -1,0 +1,583 @@
+{
+ "sub": "1.2.4",
+ "n": 5,
+ "title": "Images",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "image",
+ "aim": "To know how images are stored as pixels, and how colour depth and resolution affect quality and file size.",
+ "success": [
+  "Bronze: I can say what a pixel is and how a bitmap image is stored.",
+  "Silver: I can explain how colour depth and resolution change quality and file size.",
+  "Gold: I can calculate the file size of an image."
+ ],
+ "teacher": "Recap with the Fast Four (it is on characters). Share the aim and key words. Colour depth is the focus word: link it to 'how many colours' every time.",
+ "fastfour": {
+  "from": "1.2.4",
+  "questions": [
+   {
+    "q": "What is a character set?",
+    "a": "A list giving each character a unique binary code",
+    "wrong": [
+     "A choice of fonts",
+     "A keyboard layout",
+     "A list of file types"
+    ],
+    "why": "Each character is matched to a code."
+   },
+   {
+    "q": "In ASCII, B is 66. What is E?",
+    "a": "69",
+    "wrong": [
+     "70",
+     "68",
+     "65"
+    ],
+    "why": "Count on from B: C 67, D 68, E 69."
+   },
+   {
+    "q": "Which character set can store emojis?",
+    "a": "Unicode",
+    "wrong": [
+     "ASCII",
+     "Hex",
+     "Binary"
+    ],
+    "why": "Unicode has many more characters."
+   },
+   {
+    "q": "Why do Unicode files tend to be bigger?",
+    "a": "More bits are used per character",
+    "wrong": [
+     "They store pictures",
+     "They are not compressed",
+     "They use hex"
+    ],
+    "why": "More bits per character means more bits in total."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Pixel",
+   "def": "Short for picture element: one dot of colour, the smallest part of an image.",
+   "icon": "grid",
+   "pic": "pixel-grid"
+  },
+  {
+   "word": "Colour depth",
+   "def": "The number of bits used to store the colour of each pixel.",
+   "icon": "image",
+   "focus": true,
+   "example": "1 bit gives 2 colours (black and white). 2 bits give 4 colours. 8 bits give 256 colours. 24 bits give over 16 million.",
+   "not": "Colour depth is not the number of colours. It is the number of bits, and the number of colours is 2 to the power of that.",
+   "pic": "colour-depth"
+  },
+  {
+   "word": "Resolution",
+   "def": "The number of pixels in an image, given as width x height (for example 1920 x 1080).",
+   "icon": "monitor",
+   "pic": "resolution-grids"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Pixels and colour depth",
+   "icon": "grid",
+   "explain": [
+    {
+     "type": "text",
+     "text": "A bitmap image is a <b>grid of pixels</b>. Each pixel's colour is stored as a <b>binary code</b>."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "binary",
+       "title": "1 bit",
+       "text": "2 colours"
+      },
+      {
+       "icon": "binary",
+       "title": "2 bits",
+       "text": "4 colours"
+      },
+      {
+       "icon": "binary",
+       "title": "4 bits",
+       "text": "16 colours"
+      },
+      {
+       "icon": "image",
+       "title": "8 bits",
+       "text": "256 colours"
+      },
+      {
+       "icon": "image",
+       "title": "24 bits",
+       "text": "16.7 million colours"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Number of colours = <b>2 to the power of the colour depth</b>. More bits per pixel means more colours, so the image looks <b>more realistic</b>, but the file is <b>bigger</b>."
+    }
+   ],
+   "try": {
+    "embed": "images",
+    "label": "Paint a picture. Change the colour depth and watch the size.",
+    "part": "t1"
+   },
+   "teacher": "Draw a 4 x 4 black and white smiley on the board and write the binary for each row (1 = black).",
+   "task": {
+    "title": "Pixels and colours",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is a pixel?",
+        "lines": 1,
+        "answer": "A single dot of colour in an image (picture element).",
+        "hint": "The smallest part of a picture."
+       },
+       {
+        "q": "How many colours can a 2-bit colour depth show?",
+        "lines": 1,
+        "answer": "4.",
+        "hint": "2 x 2."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "An image uses 16 colours. What is the smallest colour depth it can use? Explain.",
+        "lines": 2,
+        "answer": "4 bits, because 2 to the power 4 = 16, so 4 bits give exactly 16 codes.",
+        "hint": "Which power of 2 makes 16?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain the effect of increasing the colour depth from 8 bits to 24 bits.",
+        "lines": 3,
+        "answer": "Each pixel can be one of many more colours (256 up to about 16.7 million), so the image looks more realistic. But each pixel needs 3 times as many bits, so the file size triples.",
+        "hint": "Think about quality AND size."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Bits to colours",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "1 bit",
+       "2 colours"
+      ],
+      [
+       "3 bits",
+       "8 colours"
+      ],
+      [
+       "4 bits",
+       "16 colours"
+      ],
+      [
+       "8 bits",
+       "256 colours"
+      ]
+     ],
+     "teacher": "Ask for the pattern: double each time you add a bit.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "An image is made of tiny dots called [[pixels]]. The number of bits for each pixel is the [[colour depth]]. 1 bit gives [[2]] colours. More bits make the image look more [[realistic]] but the file gets [[bigger]].",
+     "extra": [
+      "smaller",
+      "resolution"
+     ],
+     "teacher": "Check 'bigger' and 'more realistic' both come up.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Draw a 4 x 4 black and white smiley and write the binary for each row (1 = black).",
+    "know": "A bitmap is a grid of pixels. Colour depth = bits per pixel; colours = 2 to the power of the colour depth. More bits: more colours, bigger file.",
+    "watch": "Saying colour depth is the number of colours."
+   }
+  },
+  {
+   "title": "Resolution and metadata",
+   "icon": "monitor",
+   "explain": [
+    {
+     "type": "text",
+     "text": "<b>Resolution</b> is how many pixels the image has: width x height. More pixels means more detail, but a bigger file."
+    },
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Low resolution",
+       "icon": "grid",
+       "points": [
+        "Fewer, bigger pixels",
+        "Looks blocky (pixelated) when enlarged",
+        "Smaller file"
+       ]
+      },
+      {
+       "title": "High resolution",
+       "icon": "monitor",
+       "points": [
+        "More, smaller pixels",
+        "Sharper, more detail",
+        "Bigger file"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "<b>Metadata</b> is data about the image, stored in the file so the computer can show it properly: <b>width, height, colour depth</b>. It may also hold the date, camera and location."
+    }
+   ],
+   "try": {
+    "embed": "images",
+    "label": "Change the resolution and colour depth"
+   },
+   "teacher": "Ask: why does the computer need the width in the metadata? (So it knows where each row of pixels ends.)",
+   "task": {
+    "title": "Resolution and metadata",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is meant by resolution?",
+        "lines": 1,
+        "answer": "The number of pixels in an image (width x height).",
+        "hint": "Width x..."
+       },
+       {
+        "q": "Give one piece of metadata stored with an image.",
+        "lines": 1,
+        "answer": "Any one of: width, height, colour depth, date taken, camera, location.",
+        "hint": "Data about the image."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why an image might look blocky when it is enlarged.",
+        "lines": 2,
+        "answer": "It has a low resolution (few pixels), so each pixel is stretched over a bigger area and you can see the squares.",
+        "hint": "Think about the size of each pixel."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why an image file needs metadata, using width and colour depth as examples.",
+        "lines": 3,
+        "answer": "Without the width, the computer would not know where each row of pixels ends, so the image would be drawn wrongly. Without the colour depth, it would not know how many bits make up each pixel, so it could not read the colours.",
+        "hint": "What would go wrong without each one?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "Resolution is width x height in pixels."
+      },
+      {
+       "t": "A higher resolution gives a smaller file.",
+       "fix": "A higher resolution gives a bigger file."
+      },
+      {
+       "t": "Metadata can include the colour depth."
+      },
+      {
+       "t": "Colour depth is the number of pixels in an image.",
+       "fix": "Colour depth is the number of bits per pixel."
+      }
+     ],
+     "teacher": "Pupils rewrite the wrong ones.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "What changes?",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "Change",
+      "Quality",
+      "File size"
+     ],
+     "rows": [
+      [
+       "More pixels",
+       "Better (more detail)",
+       {
+        "a": "Bigger"
+       }
+      ],
+      [
+       "Fewer bits per pixel",
+       {
+        "a": "Worse (fewer colours)"
+       },
+       "Smaller"
+      ],
+      [
+       "Higher colour depth",
+       {
+        "a": "Better (more colours)"
+       },
+       {
+        "a": "Bigger"
+       }
+      ]
+     ],
+     "teacher": "Model the first row.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Show a tiny image blown up big: why is it blocky?",
+    "know": "Resolution = width x height in pixels. More pixels: more detail, bigger file. Metadata (width, height, colour depth) tells the computer how to rebuild the image.",
+    "watch": "Forgetting why metadata is needed."
+   }
+  },
+  {
+   "title": "Image file size",
+   "icon": "calc",
+   "explain": [
+    {
+     "type": "text",
+     "text": "<b>Image size (bits) = colour depth x width x height</b>"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Multiply width x height to get the number of pixels.",
+      "Multiply by the colour depth to get bits.",
+      "Divide by 8 for bytes, then by 1,000 for KB."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 800 x 600 pixels with 8-bit colour = 800 x 600 x 8 = 3,840,000 bits. / 8 = 480,000 bytes. / 1,000 = <b>480 KB</b>."
+    }
+   ],
+   "try": {
+    "embed": "images",
+    "label": "Check your answers with the painter"
+   },
+   "teacher": "Let pupils use calculators for Silver and Gold, but they must write the formula first.",
+   "task": {
+    "title": "Calculate it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "An image is 10 x 10 pixels with 1-bit colour. How many bits?",
+        "lines": 1,
+        "answer": "100 bits.",
+        "hint": "10 x 10 x 1."
+       },
+       {
+        "q": "How many bytes is 400 bits?",
+        "lines": 1,
+        "answer": "50 bytes.",
+        "hint": "Divide by 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Calculate the size in bytes of a 100 x 80 pixel image with a 4-bit colour depth.",
+        "lines": 2,
+        "answer": "100 x 80 x 4 = 32,000 bits. 32,000 / 8 = 4,000 bytes.",
+        "hint": "Write the formula first."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "An image is 2,000 x 1,000 pixels with a 24-bit colour depth. Calculate its size in MB. Show your working.",
+        "lines": 3,
+        "answer": "2,000 x 1,000 x 24 = 48,000,000 bits. / 8 = 6,000,000 bytes. / 1,000 = 6,000 KB. / 1,000 = 6 MB.",
+        "hint": "Go to bytes, then KB, then MB."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Steps to find the size",
+     "do": "Drag the steps into order.",
+     "items": [
+      "Multiply width by height",
+      "Multiply by the colour depth",
+      "Divide by 8 to get bytes",
+      "Divide by 1,000 to get KB"
+     ],
+     "teacher": "Ask what happens if you forget to divide by 8.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A black and white image is 50 pixels wide and 40 pixels high. (a) State the colour depth. (b) Calculate the file size in bytes. Show your working.",
+     "marks": 4,
+     "lines": 5,
+     "ms": [
+      "(a) 1 bit (1)",
+      "(b) 50 x 40 x 1 (1) = 2,000 bits (1)",
+      "2,000 / 8 = 250 bytes (1)"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Model 800 x 600 at 8 bits on the board before pupils start.",
+    "know": "Size in bits = colour depth x width x height. Divide by 8 for bytes, by 1,000 for KB.",
+    "watch": "Not dividing by 8."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "What is colour depth?",
+   "a": "The number of bits per pixel."
+  },
+  {
+   "q": "How many colours can 3 bits show?",
+   "a": "8."
+  },
+  {
+   "q": "Give the formula for image file size.",
+   "a": "Colour depth x width x height (in bits)."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.4",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.4 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.4, with more Try its."
+  },
+  {
+   "label": "1.2.4 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

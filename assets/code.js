@@ -160,11 +160,18 @@
       } else if (ev.key === "Enter" && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
         // keep the indent of the line above; after a colon (Python) or { (CSS) indent one more step
         var p = ta.selectionStart, start = ta.value.lastIndexOf("\n", p - 1) + 1, line = ta.value.slice(start, p);
-        var cur = /^[ \t]*/.exec(line)[0];
+        var cur = /^[ \t]*/.exec(line)[0].replace(/\t/g, ind);   // a pasted tab becomes one indent step, so Python never sees mixed tabs and spaces
         if ((me.lang === "py" && /:\s*(#.*)?$/.test(line)) || (me.lang === "css" && /\{\s*$/.test(line))) cur += ind;
         ev.preventDefault();
         ta.setRangeText("\n" + cur, p, ta.selectionEnd, "end");
         changed();
+      } else if (ev.key === "Backspace" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && ta.selectionStart === ta.selectionEnd) {
+        // in the indent at the start of a line, Backspace removes one whole step (like a tab), not one space
+        var q = ta.selectionStart, ls2 = ta.value.lastIndexOf("\n", q - 1) + 1, before = ta.value.slice(ls2, q);
+        if (before.length && /^ +$/.test(before)) {
+          var cut2 = before.length % ind.length || ind.length;
+          ev.preventDefault(); ta.setRangeText("", q - cut2, q, "end"); changed();
+        }
       }
     });
     if (window.ResizeObserver) new ResizeObserver(function () { sync(); }).observe(ta);
@@ -346,10 +353,10 @@
       '<button type="button" class="ce-stop" data-stop hidden>' + ic("xcircle") + "<span>Stop</span></button>" +
       '<span class="ce-status" aria-live="polite"></span><span class="ce-saved" aria-live="polite"></span>' + histBtns() + '</div>' +
       '<div class="ce-wbody"><div class="ce-wleft"><div class="ce-ed"></div><div class="ce-symhost"></div></div>' +
-      '<div class="ce-wright"><div class="ce-tabs" role="tablist"><button type="button" role="tab" data-tab="out" aria-selected="true">' + ic("terminal") + "<span>Output</span></button>" +
+      '<div class="ce-wright"><div class="ce-tabs"><div role="tablist" aria-label="Output" style="display:contents"><button type="button" role="tab" data-tab="out" aria-selected="true">' + ic("terminal") + "<span>Output</span></button>" +
       '<button type="button" role="tab" data-tab="draw" aria-selected="false" hidden>' + ic("pen") + "<span>Drawing</span></button>" +
       '<button type="button" role="tab" data-tab="files" aria-selected="false">' + ic("folder") + '<span>Files <span class="ce-fsn"></span></span></button>' +
-      '<button type="button" class="ce-clear" data-clear>Clear</button></div>' +
+      '</div><button type="button" class="ce-clear" data-clear>Clear</button></div>' +
       '<div class="ce-out" data-panel="out" role="log" aria-live="polite" tabindex="0"><p class="ce-hint">Press <b>Run</b> and what your program prints shows up here. Press <b>Step</b> to run it one line at a time.</p></div>' +
       '<div class="ce-turtle" data-panel="draw" hidden><div id="ce-turtle-c"></div></div>' +
       '<div class="ce-fs" data-panel="files" hidden></div>' +

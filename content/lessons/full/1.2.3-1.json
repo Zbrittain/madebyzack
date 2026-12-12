@@ -1,0 +1,616 @@
+{
+ "sub": "1.2.3",
+ "n": 1,
+ "title": "Units and file sizes",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "ruler",
+ "aim": "To know why computers use binary, the units of data from bit to petabyte, and how to work out the size of a file.",
+ "success": [
+  "Bronze: I can put the units of data in order, from bit to petabyte.",
+  "Silver: I can convert between units, such as megabytes to kilobytes.",
+  "Gold: I can calculate the size of an image, sound or text file and say if it fits on a device."
+ ],
+ "teacher": "Recap last lesson with the Fast Four (it is on 1.2.2 Secondary storage). Share the aim and the three key words. Byte is the focus word: pupils often mix up bits and bytes, and forget to divide by 8.",
+ "fastfour": {
+  "from": "1.2.2",
+  "questions": [
+   {
+    "q": "Which type of storage has no moving parts?",
+    "a": "Solid state",
+    "wrong": [
+     "Magnetic",
+     "Optical",
+     "Mechanical"
+    ],
+    "why": "Solid state uses flash memory chips, so nothing moves."
+   },
+   {
+    "q": "Which is the cheapest per gigabyte for large amounts of data?",
+    "a": "Magnetic hard disk",
+    "wrong": [
+     "Solid state drive",
+     "Blu-ray disc",
+     "USB memory stick"
+    ],
+    "why": "Magnetic hard disks give the most storage for the money."
+   },
+   {
+    "q": "Why is secondary storage needed?",
+    "a": "RAM is volatile, so data is lost when the power goes off",
+    "wrong": [
+     "The CPU can only read from secondary storage",
+     "It is faster than RAM",
+     "It makes the computer quieter"
+    ],
+    "why": "Secondary storage is non-volatile: it keeps data without power."
+   },
+   {
+    "q": "A pupil wants to carry homework between home and school. Best choice?",
+    "a": "A USB memory stick (solid state)",
+    "wrong": [
+     "A magnetic hard disk",
+     "A CD-R",
+     "RAM"
+    ],
+    "why": "It is small, light, durable and easy to carry."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Bit",
+   "def": "A single binary digit: a 0 or a 1. The smallest unit of data.",
+   "icon": "binary",
+   "pic": "bit-switch"
+  },
+  {
+   "word": "Byte",
+   "def": "A group of 8 bits.",
+   "icon": "box",
+   "focus": true,
+   "example": "The letter A is stored in one byte: 01000001. A 2,000 bit file is 2,000 divided by 8 = 250 bytes.",
+   "not": "A byte is not the same as a bit. 8 bits make 1 byte, so to go from bits to bytes you divide by 8.",
+   "pic": "byte-8-bits"
+  },
+  {
+   "word": "Kilobyte (KB)",
+   "def": "1,000 bytes. Each unit after this is 1,000 times bigger: MB, GB, TB, PB.",
+   "icon": "ruler",
+   "pic": "units-ladder"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Why binary, and the units",
+   "icon": "binary",
+   "explain": [
+    {
+     "type": "text",
+     "text": "Computers are made of billions of tiny <b>switches</b> that are either <b>on (1)</b> or <b>off (0)</b>. So all data, numbers, text, pictures and sound, must be turned into <b>binary</b> before a computer can process it."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "binary",
+       "title": "Bit",
+       "text": "One 0 or 1."
+      },
+      {
+       "icon": "binary",
+       "title": "Nibble",
+       "text": "4 bits."
+      },
+      {
+       "icon": "box",
+       "title": "Byte",
+       "text": "8 bits."
+      },
+      {
+       "icon": "ruler",
+       "title": "Kilobyte (KB)",
+       "text": "1,000 bytes."
+      },
+      {
+       "icon": "ruler",
+       "title": "Megabyte (MB)",
+       "text": "1,000 KB."
+      },
+      {
+       "icon": "hdd",
+       "title": "Gigabyte (GB)",
+       "text": "1,000 MB."
+      },
+      {
+       "icon": "hdd",
+       "title": "Terabyte (TB)",
+       "text": "1,000 GB."
+      },
+      {
+       "icon": "server",
+       "title": "Petabyte (PB)",
+       "text": "1,000 TB."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Memory trick: <b>B</b>it, <b>N</b>ibble, <b>B</b>yte, then <b>K M G T P</b>: <i>Kind Monkeys Give Tasty Peaches</i>."
+    }
+   ],
+   "try": {
+    "embed": "the-units",
+    "label": "Put the units in order, from smallest to biggest",
+    "part": "t2"
+   },
+   "teacher": "Ask: why can't a computer just store the number 7 as a 7? (It only has switches that are on or off.) Common mistake: thinking a nibble is bigger than a byte.",
+   "task": {
+    "title": "The units",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Why must data be stored in binary?",
+        "lines": 2,
+        "answer": "Computers are made of switches (transistors) that can only be on or off, so data must be stored as 1s and 0s.",
+        "hint": "Think about what a computer is made of."
+       },
+       {
+        "q": "How many bits are in a byte?",
+        "lines": 1,
+        "answer": "8.",
+        "hint": "It is the same as the number of legs on a spider."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Put these in order, smallest first: GB, KB, TB, MB.",
+        "lines": 1,
+        "answer": "KB, MB, GB, TB.",
+        "hint": "Kind Monkeys Give Tasty..."
+       },
+       {
+        "q": "How many bits are in 3 bytes?",
+        "lines": 1,
+        "answer": "24 bits (3 x 8).",
+        "hint": "Each byte is 8 bits."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A pupil says 'a nibble is half a kilobyte'. Explain why they are wrong.",
+        "lines": 2,
+        "answer": "A nibble is 4 bits, which is half a byte. Half a kilobyte would be 500 bytes, which is 4,000 bits.",
+        "hint": "Start by writing down how many bits are in a nibble."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Smallest to biggest",
+     "do": "Drag the units into order, from the smallest to the biggest.",
+     "items": [
+      "Bit",
+      "Nibble",
+      "Byte",
+      "Kilobyte",
+      "Megabyte",
+      "Gigabyte",
+      "Terabyte",
+      "Petabyte"
+     ],
+     "teacher": "Pupils say the trick out loud as they check.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "Computers use [[binary]] because they are made of switches that are on or off. A single 0 or 1 is a [[bit]]. 4 bits make a [[nibble]] and 8 bits make a [[byte]]. 1,000 bytes make a [[kilobyte]].",
+     "extra": [
+      "denary",
+      "megabyte"
+     ],
+     "teacher": "Ask why the answer for bits to bytes is divide, not times.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Say: computers are just billions of switches, on or off. Then read the ladder together using the memory trick.",
+    "know": "Bit (0 or 1), nibble (4 bits), byte (8 bits), then KB, MB, GB, TB, PB, each 1,000 times bigger. Exams accept 1,024 too.",
+    "watch": "Thinking a nibble is bigger than a byte."
+   }
+  },
+  {
+   "title": "Converting between units",
+   "icon": "calc",
+   "explain": [
+    {
+     "type": "steps",
+     "items": [
+      "Going to a <b>smaller</b> unit (down the ladder)? <b>Multiply</b> by 1,000.",
+      "Going to a <b>bigger</b> unit (up the ladder)? <b>Divide</b> by 1,000.",
+      "Bits to bytes: divide by 8. Bytes to bits: multiply by 8."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: how many KB in 3 MB? KB is smaller, so multiply: 3 x 1,000 = <b>3,000 KB</b>."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: using <b>1,024</b> instead of 1,000 is also accepted. Show your working so you get the method marks."
+    }
+   ],
+   "try": {
+    "embed": "the-units",
+    "label": "Convert between units. Watch each step.",
+    "part": "t1"
+   },
+   "teacher": "Model one conversion each way on the board before the Try it. Stretch: 2.5 GB in KB (two steps: 2,500,000 KB).",
+   "task": {
+    "title": "Convert it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "How many KB are in 4 MB?",
+        "lines": 1,
+        "answer": "4,000 KB.",
+        "hint": "KB is smaller than MB, so multiply by 1,000."
+       },
+       {
+        "q": "How many bytes are in 2 KB?",
+        "lines": 1,
+        "answer": "2,000 bytes.",
+        "hint": "Multiply by 1,000."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Convert 6,000 MB into GB.",
+        "lines": 1,
+        "answer": "6 GB.",
+        "hint": "GB is bigger, so divide by 1,000."
+       },
+       {
+        "q": "Convert 40 bytes into bits.",
+        "lines": 1,
+        "answer": "320 bits (40 x 8).",
+        "hint": "Each byte is 8 bits."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A film is 3.5 GB. How many MB is that, and how many KB?",
+        "lines": 2,
+        "answer": "3,500 MB, which is 3,500,000 KB.",
+        "hint": "Do it in two steps, multiplying by 1,000 each time."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the conversion",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "2 MB",
+       "2,000 KB"
+      ],
+      [
+       "5,000 GB",
+       "5 TB"
+      ],
+      [
+       "16 bits",
+       "2 bytes"
+      ],
+      [
+       "3 KB",
+       "3,000 bytes"
+      ]
+     ],
+     "teacher": "Ask pupils to say multiply or divide for each.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "To go from MB to KB you multiply by 1,000."
+      },
+      {
+       "t": "To go from bits to bytes you multiply by 8.",
+       "fix": "To go from bits to bytes you divide by 8."
+      },
+      {
+       "t": "1 TB is the same as 1,000 GB."
+      },
+      {
+       "t": "A petabyte is smaller than a terabyte.",
+       "fix": "A petabyte is 1,000 times bigger than a terabyte."
+      }
+     ],
+     "teacher": "Pupils write the correct version of each wrong sentence.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Model one conversion each way on the board, saying 'smaller unit means multiply'.",
+    "know": "Down the ladder (to a smaller unit): multiply by 1,000. Up: divide by 1,000. Bits to bytes: divide by 8.",
+    "watch": "Multiplying when they should divide. Ask 'should the number get bigger or smaller?'"
+   }
+  },
+  {
+   "title": "Working out file sizes",
+   "icon": "file",
+   "explain": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "image",
+       "title": "Image",
+       "text": "colour depth x height x width (pixels)"
+      },
+      {
+       "icon": "sound",
+       "title": "Sound",
+       "text": "sample rate x bit depth x seconds"
+      },
+      {
+       "icon": "text",
+       "title": "Text",
+       "text": "bits per character x number of characters"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Each answer is in <b>bits</b>. Divide by 8 for bytes, then by 1,000 for KB."
+    },
+    {
+     "type": "text",
+     "text": "Worked example: an image 100 x 50 pixels with 8-bit colour = 8 x 50 x 100 = 40,000 bits. 40,000 / 8 = 5,000 bytes = <b>5 KB</b>."
+    },
+    {
+     "type": "text",
+     "text": "Will it fit? Put every file in the <b>same unit</b>, add them up, then compare with the device's capacity. 200 photos at 4 MB = 800 MB: that fits on a 1 GB stick."
+    }
+   ],
+   "try": {
+    "embed": "file-size-formulas",
+    "label": "Work out a file size. Change the numbers.",
+    "part": "t1"
+   },
+   "teacher": "Give pupils the three formulas to copy into their workbooks first. Most lost marks come from not dividing by 8.",
+   "task": {
+    "title": "Will it fit?",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Text uses 8 bits per character. How many bits does the word HELLO need?",
+        "lines": 1,
+        "answer": "40 bits (8 x 5).",
+        "hint": "Count the letters, then multiply by 8."
+       },
+       {
+        "q": "A file is 16,000 bits. How many bytes is that?",
+        "lines": 1,
+        "answer": "2,000 bytes (16,000 / 8).",
+        "hint": "Bits to bytes: divide by 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "An image is 200 x 100 pixels with a colour depth of 4 bits. Calculate its size in bytes.",
+        "lines": 2,
+        "answer": "4 x 200 x 100 = 80,000 bits. 80,000 / 8 = 10,000 bytes.",
+        "hint": "colour depth x height x width, then divide by 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A camera takes photos of 5 MB each. Its memory card holds 2 GB. How many photos can it store? Show your working.",
+        "lines": 3,
+        "answer": "2 GB = 2,000 MB. 2,000 / 5 = 400 photos.",
+        "hint": "Put both in MB first."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Which formula?",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "File",
+      "Formula",
+      "Size in bits"
+     ],
+     "rows": [
+      [
+       "Image 10 x 10 pixels, 8-bit colour",
+       "colour depth x height x width",
+       {
+        "a": "800 bits"
+       }
+      ],
+      [
+       "Text, 50 characters at 8 bits each",
+       {
+        "a": "bits per character x characters"
+       },
+       "400 bits"
+      ],
+      [
+       "Sound, 1,000 Hz, 8-bit, 2 seconds",
+       "sample rate x bit depth x seconds",
+       {
+        "a": "16,000 bits"
+       }
+      ]
+     ],
+     "teacher": "Model the first row together.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A student has 30 songs of 4 MB each and 500 photos of 2 MB each. Calculate whether they will all fit on a 1 GB memory stick. Show your working.",
+     "marks": 3,
+     "lines": 5,
+     "ms": [
+      "Songs: 30 x 4 = 120 MB (1)",
+      "Photos: 500 x 2 = 1,000 MB, total 1,120 MB (1)",
+      "1 GB = 1,000 MB, so they will NOT all fit (1)",
+      "Allow 1,024 MB in a GB: still does not fit"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 3.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Write the three formulas on the board and get pupils to copy them before starting.",
+    "know": "Image = colour depth x width x height. Sound = sample rate x bit depth x seconds. Text = bits per character x characters. All give bits: divide by 8 for bytes.",
+    "watch": "Forgetting to divide by 8, or mixing units when adding files together."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "How many bits are in a byte?",
+   "a": "8."
+  },
+  {
+   "q": "How many KB are in 7 MB?",
+   "a": "7,000 KB."
+  },
+  {
+   "q": "What do you always do at the end of a file size calculation to get bytes?",
+   "a": "Divide by 8."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.3",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.3 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.3, with more Try its."
+  },
+  {
+   "label": "1.2.3 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

@@ -1198,7 +1198,7 @@ html[data-motion="reduce"] .game .f-fin{animation:none}
 .game .g-solot .g-tname{font-size:1.2rem}
 .game .g-solot .g-tline{font-size:.95rem}
 .game .g-go{flex:none;padding:10px 18px;border-radius:12px;background:var(--gk);color:#fff;font-weight:700;white-space:nowrap}
-.game .g-s-bughunt{--gk:#d93d42}.game .g-s-codebot{--gk:#8e4ec6}.game .g-s-typing{--gk:#2b8a5a}
+.game .g-s-bughunt{--gk:#c4343a}.game .g-s-codebot{--gk:#8e4ec6}.game .g-s-typing{--gk:#247a4f}
 .game .g-solot .g-soon{cursor:default;border-style:dashed}
 .game .g-solot .g-soon .g-tkind{color:var(--g-muted)}
 .game .g-solot .g-soon .g-go{background:color-mix(in srgb,var(--g-fg) 10%,transparent);color:var(--g-muted)}
@@ -1782,3 +1782,73 @@ html[data-motion="reduce"] .game .f-catch{animation:none}
 .game .f-panel .f-phead .g-lbl{font-size:1.2rem;text-transform:none;letter-spacing:0;color:var(--g-fg);font-weight:800}
 .game .f-pclose{font-size:1rem}
 .game :is(.f-panel,.f-harbour) kbd{font:700 .75rem/1 inherit;font-family:inherit;padding:3px 6px;border-radius:6px;border:1.5px solid currentColor;opacity:.75;margin-left:6px}
+/* Round 2 Pixel Pictures "Who draws": a grid of cards, big face, turn number, arrows or drag */
+.game .g-who-list.g-order,.game .g-who-list.g-wrest{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.game .g-wcard{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 8px;border-radius:16px;background:var(--g-bg);border:2px solid var(--g-line);text-align:center;cursor:grab}
+.game .g-wrest .g-wcard{cursor:default;opacity:.7}
+.game .g-wcard .g-ord{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--g-hi);color:var(--g-hi-ink,#1b1b2f);font-weight:800;min-width:0}
+.game .g-wface svg,.game .g-wface img{width:56px;height:56px}
+.game .g-wname{font-size:1rem;line-height:1.2;overflow-wrap:anywhere}
+.game .g-wbar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%}
+.game .g-wcard .g-moves{margin:0}
+.game .g-wcard .g-chip{margin:0!important}
+.game .g-wbtn{font-size:.8rem;padding:4px 10px}
+.game .g-wcard.g-dragging{opacity:.4}
+.game .g-wcard.g-dropat{border-color:var(--g-hi);box-shadow:0 0 0 3px color-mix(in srgb,var(--g-hi) 40%,transparent)}
+.game .g-tset>summary,.game #dwho>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.game .g-tset[open]>summary,.game #dwho[open]>summary{margin-bottom:4px}
+
+/* Pixel Pictures, round 2 (Zack 2026-12-11) */
+.game .g-headcard{align-items:flex-start}
+.game .g-headcard .g-mask{align-self:stretch}
+.game .g-headcard .g-bigword{font-size:clamp(1.4rem,2.6vw,2rem)}
+@media (max-width:760px){html:not(.g-focus) .game .g-gside{display:contents}html:not(.g-focus) .game .g-gside>#dhead{order:-1}}
+.game .g-feedcard{flex:1 1 0;min-height:0;overflow:hidden}
+html.g-focus .game .g-feedcard{min-height:92px}
+.game .g-feed{flex:1 1 0;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}
+html:not(.g-focus) .game .g-feed{max-height:230px}
+.game .g-feed li{align-items:center;flex:none}
+.game .g-feed .g-fface{flex:none;display:grid;font-size:0}
+.game .g-feed .g-fface .av,.game .g-feed .g-fface svg{width:30px!important;height:30px!important;border-radius:50%;background:var(--surface)}
+.game .g-gfb.g-rude{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#fde8e6;color:#8a1c12;border:2px solid #c0392b;font-weight:500}
+.game .g-warnic{width:28px;height:28px;flex:none}
+.game .g-rudeout{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:34rem;margin:8vh auto;padding:28px;color:var(--g-fg)}
+.game .g-rudeout .g-warnic{width:64px;height:64px;color:#c0392b}
+/* the splash fades in, holds and fades out */
+.game .g-splash.g-splashfade{animation:g-splashfade var(--sms,3000ms) ease both}
+@keyframes g-splashfade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.game .g-splash .g-big{font-size:clamp(2.4rem,7vw,4.4rem)}
+.game .g-splash-sub{font-size:clamp(1.15rem,2.4vw,1.6rem);margin:0;color:var(--g-fg)}
+.game .g-splash-in{max-width:44rem;gap:16px}
+.game .g-splash-face .av,.game .g-splash-face svg{width:170px!important;height:170px!important}
+html[data-motion="reduce"] .game .g-splash.g-splashfade{animation:none}
+/* the drawer's secret word: a box that never changes size, a small word, and the meaning floats under it */
+.game .g-wbox{position:relative;flex:none;width:15em;height:2.6em;display:grid;place-items:center;padding:0 10px;border-radius:12px;border:2px dashed var(--g-line);background:var(--g-bg2)}
+.game .g-wbox .g-bigword{font-size:1.2rem;margin:0}
+.game .g-wbox .g-secret{margin:0;font-size:1.15rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.game .g-wbox .g-secretmore{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(24em,80vw);padding:10px 12px;border-radius:12px;background:var(--surface);border:2px solid var(--g-line);box-shadow:0 8px 22px rgba(0,0,0,.18);font-size:.95rem;text-align:left}
+.game .g-wbox .g-secretmore p{margin:0 0 4px}
+.game .g-rudelist{flex:1 1 100%;display:flex;gap:8px;align-items:center;margin:4px 0 0;padding:8px 10px;border-radius:12px;background:#fde8e6;color:#8a1c12;border:2px solid #c0392b;font-size:.95rem}
+
+/* Fort Fight, round 2 (Zack 2026-12-11): players fill the field and wander in their own patch, scenery, gentle weather */
+.game .f-field{position:relative;overflow:hidden}
+.game .f-field>:not(.f-sky){position:relative;z-index:1}
+.game .f-spot{transform:translateX(-50%) scale(var(--k,1));transform-origin:50% 0}
+.game .f-walk{animation:f-walk 20s ease-in-out infinite}
+.game .f-spot.f-hold .f-walk,.game .f-spot:hover .f-walk,.game .f-spot:focus-within .f-walk{animation-play-state:paused}
+@keyframes f-walk{0%,100%{transform:translate(0,0)}17%{transform:translate(var(--wx),calc(var(--wy) * .5))}34%{transform:translate(calc(var(--wx) * .35),calc(var(--wy) * -1))}
+  50%{transform:translate(calc(var(--wx) * -.6),calc(var(--wy) * -.4))}67%{transform:translate(calc(var(--wx) * -1),calc(var(--wy) * .6))}84%{transform:translate(calc(var(--wx) * -.2),var(--wy))}}
+.game .f-spot:nth-child(3n+1) .f-body svg{animation-delay:-1.1s}.game .f-spot:nth-child(3n+2) .f-body svg{animation-delay:-2.2s}
+.game .f-deco{position:absolute;z-index:0;transform:translateX(-50%);opacity:.8;pointer-events:none;line-height:0}
+.game .f-deco svg{width:100%;height:auto;display:block}
+.game .f-sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.game .f-sky i{position:absolute;top:-12px;width:var(--s,5px);height:var(--s,5px);border-radius:50%}
+.game .f-sky-snow i{background:#fff;box-shadow:0 0 0 1.5px rgba(126,160,200,.5);animation:f-snow 12s linear infinite}
+@keyframes f-snow{0%{transform:translate(0,0)}50%{transform:translate(26px,55cqh)}100%{transform:translate(-8px,112cqh)}}
+.game .f-field{container-type:size}
+.game .f-sky-summer i{top:auto;bottom:6%;width:calc(var(--s,5px) * 9);height:calc(var(--s,5px) * 2.2);border-radius:50%;background:rgba(255,255,255,.55);animation:f-glint 12s ease-in-out infinite}
+.game .f-sky-summer i:nth-child(n+7){display:none}
+.game .f-sky-summer i:nth-child(odd){bottom:auto;top:8%}
+@keyframes f-glint{0%,100%{transform:translateX(-30px);opacity:.25}50%{transform:translateX(30px);opacity:.8}}
+html[data-motion="reduce"] .game .f-walk,html[data-motion="reduce"] .game .f-sky i{animation:none}
+html[data-motion="reduce"] .game .f-sky-snow{display:none}

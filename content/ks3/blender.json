@@ -547,7 +547,7 @@
     },
     {
      "h": "Open Material",
-     "do": "On the right, click the red ball tab, then press New.",
+     "do": "On the right, click the red ball tab, then click + New.",
      "t": "The tabs are a column of small icons down the right-hand panel. Material is near the bottom.",
      "stuck": [
       [
@@ -585,7 +585,7 @@
         15.0,
         56.25
        ],
-       "verb": "Click New",
+       "verb": "Click + New",
        "cap": "The red ball tab is at the bottom of the column."
       }
      ]
@@ -1969,10 +1969,26 @@
     },
     {
      "h": "Add a second material",
-     "do": "In the Material tab, click the + on the right. Then click New.",
+     "do": "Click the red ball tab. Click the + on the right. Then click New.",
      "t": "Now there are two materials in the list.",
      "stuck": [],
      "pics": [
+      {
+       "img": "blender/e-f.webp",
+       "hot": [
+        64.5,
+        73.4,
+        4.0,
+        6.4
+       ],
+       "zoom": [
+        50.0,
+        30.0,
+        50.0
+       ],
+       "verb": "Click the red ball tab",
+       "side": "left"
+      },
       {
        "img": "blender/fm-face.webp",
        "hot": [

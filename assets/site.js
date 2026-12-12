@@ -140,6 +140,104 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
   draw();
 })();
 
+// Topic pages: one part at a time (usability review 4, 2026-12-12). Each part ("What you need to know", each section,
+// Exam practice) shows on its own with big Back and Next buttons, so a long page never looks endless. A switch above
+// "On this page" turns the whole page back on; the choice is remembered (localStorage mbz-onepart). Print shows everything.
+(function () {
+  var nav = document.querySelector(".toc-n"), ov = document.querySelector(".overview");
+  if (!nav || !ov) return;
+  var H = document.documentElement;
+  var as = [].slice.call(nav.querySelectorAll("ol a")), ex = nav.querySelector(".toc-exam");
+  if (ex) as.push(ex);
+  var parts = [], names = [];
+  as.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el && el.parentNode === ov) { parts.push(el); var t = a.querySelector(".tt") || a; names.push(t.textContent.trim()); }
+  });
+  if (parts.length < 3) return;
+  var L = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  var R = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var cur = 0, on = true;
+  try { on = localStorage.getItem("mbz-onepart") !== "0"; } catch (e) {}
+  window.mbzOnePartIdx = function () { return H.classList.contains("onepart") ? cur : -1; };
+  function top(el) {
+    var hd = document.querySelector("header.top"), off = (hd && getComputedStyle(hd).position !== "static" ? hd.offsetHeight : 0) + 16;
+    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - off));
+  }
+  function show(i, el, still) {
+    cur = i;
+    parts.forEach(function (p, j) { p.classList.toggle("op-on", j === i); });
+    H.classList.toggle("op-last", i === parts.length - 1);
+    if (!still) top(el || (i === 0 ? nav : parts[i]));
+    window.dispatchEvent(new Event("scroll"));
+  }
+  parts.forEach(function (p, i) {
+    var bar = document.createElement("div");
+    bar.className = "op-bar";
+    bar.innerHTML = (i ? '<button type="button" class="op-prev">' + L + "<span>Back</span></button>" : "<span></span>") +
+      '<span class="op-n">' + (ex && i === parts.length - 1 ? "Exam practice" : (i + 1) + " of " + (parts.length - (ex ? 1 : 0))) + "</span>" +
+      (i < parts.length - 1 ? '<button type="button" class="op-next"><span>Next: ' + esc(names[i + 1]) + "</span>" + R + "</button>" : "<span></span>");
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      var j = b.classList.contains("op-next") ? i + 1 : i - 1;
+      show(j);
+      try { history.replaceState(null, "", "#" + parts[j].id); } catch (e) {}
+    });
+    p.appendChild(bar);
+  });
+  var sw = document.createElement("div");
+  sw.className = "op-switch";
+  sw.innerHTML = '<span>Show</span><button type="button" data-v="1">One part at a time</button><button type="button" data-v="0">Whole page</button>';
+  nav.parentNode.insertBefore(sw, nav);
+  function mode(v, still) {
+    on = v;
+    H.classList.toggle("onepart", v);
+    [].forEach.call(sw.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-v") === "1") === v)); });
+    try { localStorage.setItem("mbz-onepart", v ? "1" : "0"); } catch (e) {}
+    if (v) show(cur, null, still); else window.dispatchEvent(new Event("scroll"));
+  }
+  sw.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    if (b.getAttribute("data-v") === "0") {
+      // keep the reader in the same place when the whole page comes back
+      var at = parts[cur]; mode(false); if (cur) top(at);
+    } else {
+      // pick the part that is on screen now
+      var line = window.innerHeight * 0.3, k = 0;
+      parts.forEach(function (p, j) { if (p.getBoundingClientRect().top <= line) k = j; });
+      cur = k; mode(true, !k); if (k) top(parts[k]);
+    }
+  });
+  function find(id) {
+    var el = id && document.getElementById(id);
+    if (!el) return null;
+    for (var i = 0; i < parts.length; i++) if (parts[i] === el || parts[i].contains(el)) return { i: i, el: el };
+    return null;
+  }
+  document.addEventListener("click", function (ev) {
+    if (!H.classList.contains("onepart")) return;
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var f = find(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (!f || f.i === cur) return;
+    ev.preventDefault();
+    show(f.i, f.el === parts[f.i] ? null : f.el);
+    try { history.replaceState(null, "", a.getAttribute("href")); } catch (e) {}
+  }, true);
+  window.addEventListener("hashchange", function () {
+    if (!H.classList.contains("onepart")) return;
+    var f = find(decodeURIComponent(location.hash.slice(1)));
+    if (f) show(f.i, f.el === parts[f.i] ? null : f.el);
+  });
+  var f0 = find(decodeURIComponent(location.hash.slice(1)));
+  if (f0) cur = f0.i;
+  mode(on, !f0);
+  if (on && f0) setTimeout(function () { top(f0.el === parts[f0.i] ? parts[f0.i] : f0.el); }, 50);
+})();
+
 // "On this page" on topic pages (.toc-n): numbered list. The section you're reading is a solid block that opens
 // to show its parts (How it works, Try it, Key points, Key words) with the part you're on lit up. Sections
 // you've read keep their number in a soft filled circle, remembered on this device (localStorage mbz-seen).
@@ -188,6 +286,8 @@ document.querySelectorAll(".q[data-answer]").forEach(function (q) {
     targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
     if (examT && examT.getBoundingClientRect().top <= line) inExam = true;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) inExam = !!examT;
+    var op = window.mbzOnePartIdx ? window.mbzOnePartIdx() : -1;   // one part at a time: the part on show is the current one
+    if (op >= 0) { inExam = !!examT && op >= targets.length; cur = Math.min(op, targets.length - 1); }
     for (var i = 0; i < cur; i++) markSeen(targets[i] && targets[i].id);
     if (inExam) targets.forEach(function (t) { markSeen(t && t.id); });
     links.forEach(function (a, i) {
@@ -4265,4 +4365,35 @@ window.mbzFit = function (box, min) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { add(); });
   else add();
   window.addEventListener("load", function () { add(); });   // step-through code is drawn after the page loads
+})();
+
+/* First visit: a small bubble points at the settings gear, so people who need bigger text or the easy-read font
+   know where it is (usability review 10, 2026-12-12). Shown once; "Got it" or opening settings hides it for good. */
+(function () {
+  function go() {
+    var b = document.getElementById("setbtn"), H = document.documentElement;
+    if (!b || H.classList.contains("embed") || !b.offsetParent) return;
+    try { if (localStorage.getItem("mbz-gearhint")) return; } catch (e) { return; }
+    var t = document.createElement("div");
+    t.className = "gearhint"; t.setAttribute("role", "note");
+    t.innerHTML = "<b>Need bigger text?</b><span>Text size, colours and an easy-read font are here.</span><button type=\"button\">Got it</button>";
+    document.body.appendChild(t);
+    function place() { var r = b.getBoundingClientRect(); t.style.top = (r.bottom + window.scrollY + 10) + "px"; t.style.right = Math.max(8, document.documentElement.clientWidth - r.right - 6) + "px"; }
+    function done() { try { localStorage.setItem("mbz-gearhint", "1"); } catch (e) {} t.remove(); window.removeEventListener("resize", place); }
+    place(); window.addEventListener("resize", place);
+    t.querySelector("button").onclick = done; b.addEventListener("click", done);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(go, 1200); });
+  else setTimeout(go, 1200);
+})();
+
+/* Tap diagrams: a picture with buttons inside is a "group", not one flat image, so screen readers reach each part (review 20). */
+(function () {
+  function fix() {
+    [].forEach.call(document.querySelectorAll('svg[role="img"]'), function (s) {
+      if (s.querySelector('a[href],button,[tabindex]:not([tabindex="-1"])')) s.setAttribute("role", "group");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+  window.addEventListener("load", fix);
 })();

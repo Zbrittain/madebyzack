@@ -1,0 +1,555 @@
+{
+ "sub": "1.2.4",
+ "n": 6,
+ "title": "Sound",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "sound",
+ "aim": "To know how sound is sampled and stored, and how sample rate and bit depth affect quality and file size.",
+ "success": [
+  "Bronze: I can describe how an analogue sound is turned into binary by sampling.",
+  "Silver: I can explain how sample rate and bit depth change quality and file size.",
+  "Gold: I can calculate the file size of a sound file."
+ ],
+ "teacher": "Recap with the Fast Four (it is on images). Share the aim and key words. Sample rate is the focus word: tie it to 'how many times a second'.",
+ "fastfour": {
+  "from": "1.2.4",
+  "questions": [
+   {
+    "q": "What is a pixel?",
+    "a": "One dot of colour in an image",
+    "wrong": [
+     "A type of image file",
+     "The number of colours",
+     "The width of an image"
+    ],
+    "why": "Picture element: the smallest part of an image."
+   },
+   {
+    "q": "How many colours can 2 bits store?",
+    "a": "4",
+    "wrong": [
+     "2",
+     "8",
+     "16"
+    ],
+    "why": "2 x 2 = 4."
+   },
+   {
+    "q": "What is resolution?",
+    "a": "The number of pixels (width x height)",
+    "wrong": [
+     "The number of bits per pixel",
+     "The size of the screen",
+     "The file type"
+    ],
+    "why": "Width x height in pixels."
+   },
+   {
+    "q": "Which formula gives an image's size in bits?",
+    "a": "colour depth x width x height",
+    "wrong": [
+     "width x height only",
+     "sample rate x bit depth x seconds",
+     "pixels / 8"
+    ],
+    "why": "Each pixel needs colour depth bits."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Sample",
+   "def": "A measurement of the sound wave's amplitude (height) taken at one moment in time.",
+   "icon": "sound",
+   "pic": "sound-samples"
+  },
+  {
+   "word": "Sample rate",
+   "def": "The number of samples taken each second, measured in hertz (Hz).",
+   "icon": "clock",
+   "focus": true,
+   "example": "A sample rate of 44,100 Hz (CD quality) means 44,100 measurements are taken every second.",
+   "not": "Sample rate is not the loudness or the pitch of the sound. It is how often the sound is measured.",
+   "pic": "sample-rate"
+  },
+  {
+   "word": "Bit depth",
+   "def": "The number of bits used to store each sample.",
+   "icon": "binary",
+   "pic": "bit-depth-levels"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Sampling sound",
+   "icon": "sound",
+   "explain": [
+    {
+     "type": "text",
+     "text": "Sound is an <b>analogue</b> wave: it changes smoothly. A computer can only store <b>binary</b>, so the wave must be measured and turned into numbers."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "A microphone turns the sound into an electrical signal.",
+      "The height (amplitude) of the wave is measured at set time intervals: each one is a <b>sample</b>.",
+      "Each sample is stored as a <b>binary number</b>.",
+      "Played back, the samples are joined up to rebuild the wave."
+     ]
+    }
+   ],
+   "try": {
+    "embed": "sound",
+    "label": "Change the sample rate and bit depth. How close can you get?",
+    "part": "t1"
+   },
+   "teacher": "Draw a smooth wave on the board and mark dots at equal time steps. Join the dots with straight lines: that is the stored sound.",
+   "task": {
+    "title": "How sound is stored",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is a sample?",
+        "lines": 1,
+        "answer": "A measurement of the amplitude (height) of a sound wave at one point in time.",
+        "hint": "It is a measurement..."
+       },
+       {
+        "q": "Why must sound be sampled before a computer can store it?",
+        "lines": 2,
+        "answer": "Sound is analogue (a continuous wave) and computers can only store digital binary data.",
+        "hint": "Analogue or digital?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Describe how a sound is turned into binary.",
+        "lines": 3,
+        "answer": "The amplitude of the sound wave is measured at regular intervals (samples). Each measurement is turned into a binary number and stored.",
+        "hint": "Use the words amplitude, intervals and binary."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why a sampled sound is never exactly the same as the original.",
+        "lines": 3,
+        "answer": "Only some points of the wave are measured, so changes between samples are lost. Each sample is also rounded to the nearest value the bit depth allows, so the stored wave is only an approximation.",
+        "hint": "Think about what happens between the samples."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "From sound to binary",
+     "do": "Drag the steps into order.",
+     "items": [
+      "Sound waves reach the microphone",
+      "The microphone makes an electrical signal",
+      "The amplitude is measured at regular intervals",
+      "Each sample is stored as a binary number"
+     ],
+     "teacher": "Pupils say each step in their own words.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "Sound is an [[analogue]] wave. To store it, the [[amplitude]] is measured at regular intervals. Each measurement is a [[sample]]. Each sample is stored as a [[binary]] number.",
+     "extra": [
+      "pixel",
+      "digital image"
+     ],
+     "teacher": "Check pupils use 'analogue' correctly.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Draw a smooth wave, mark dots at equal time steps, then join them with straight lines.",
+    "know": "Sound is analogue. Its amplitude is measured at regular intervals (samples) and each sample is stored as a binary number.",
+    "watch": "Not explaining WHAT is measured (the amplitude)."
+   }
+  },
+  {
+   "title": "Sample rate and bit depth",
+   "icon": "gauge",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Sample rate",
+       "icon": "clock",
+       "points": [
+        "Samples taken each second (Hz)",
+        "Higher: closer to the real wave",
+        "Higher: bigger file"
+       ]
+      },
+      {
+       "title": "Bit depth",
+       "icon": "binary",
+       "points": [
+        "Bits used for each sample",
+        "Higher: more exact heights",
+        "Higher: bigger file"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Increasing <b>either</b> one makes the sound <b>closer to the original</b> (better quality), but the <b>file gets bigger</b>."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: always give <b>both</b> effects, quality and file size."
+    }
+   ],
+   "try": {
+    "embed": "sound",
+    "label": "Press Play, then lower the bit depth and the sample rate.",
+    "part": "t2"
+   },
+   "teacher": "Play the Try it aloud. Ask pupils to put a hand up when it starts to sound bad.",
+   "task": {
+    "title": "Quality and size",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is meant by sample rate?",
+        "lines": 1,
+        "answer": "The number of samples taken per second.",
+        "hint": "How often..."
+       },
+       {
+        "q": "What is meant by bit depth?",
+        "lines": 1,
+        "answer": "The number of bits used to store each sample.",
+        "hint": "Bits for each..."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain the effect of increasing the sample rate.",
+        "lines": 2,
+        "answer": "The sound is closer to the original / better quality because more samples are taken, but the file size increases.",
+        "hint": "Give one effect on quality and one on size."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A music app lets users choose 'data saver' streaming. Explain how the app might reduce the file size and what the user would notice.",
+        "lines": 3,
+        "answer": "It could lower the sample rate and/or the bit depth. Fewer samples or fewer bits per sample means less data, but the sound would be less like the original, so the quality would be worse.",
+        "hint": "Which settings make the file smaller?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "What happens?",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "Change",
+      "Quality",
+      "File size"
+     ],
+     "rows": [
+      [
+       "Higher sample rate",
+       "Better",
+       {
+        "a": "Bigger"
+       }
+      ],
+      [
+       "Lower bit depth",
+       {
+        "a": "Worse"
+       },
+       {
+        "a": "Smaller"
+       }
+      ],
+      [
+       "Longer recording",
+       {
+        "a": "Same"
+       },
+       "Bigger"
+      ]
+     ],
+     "teacher": "Model the first row.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "Sample rate is measured in hertz (Hz)."
+      },
+      {
+       "t": "A higher bit depth makes the file smaller.",
+       "fix": "A higher bit depth makes the file bigger."
+      },
+      {
+       "t": "More samples per second make the sound closer to the original."
+      },
+      {
+       "t": "Bit depth is how loud the sound is.",
+       "fix": "Bit depth is the number of bits used for each sample."
+      }
+     ],
+     "teacher": "Pupils rewrite the wrong ones.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Play the Try it aloud and lower the settings. Hands up when it sounds bad.",
+    "know": "Sample rate = samples per second (Hz). Bit depth = bits per sample. Raising either makes the sound closer to the original but the file bigger.",
+    "watch": "Only giving the quality effect, not the file size effect."
+   }
+  },
+  {
+   "title": "Sound file size",
+   "icon": "calc",
+   "explain": [
+    {
+     "type": "text",
+     "text": "<b>Sound size (bits) = sample rate x bit depth x duration (seconds)</b>"
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 1,000 Hz, 8-bit, 10 seconds = 1,000 x 8 x 10 = 80,000 bits. / 8 = 10,000 bytes. / 1,000 = <b>10 KB</b>."
+    },
+    {
+     "type": "text",
+     "text": "Careful: change minutes into <b>seconds</b> first."
+    }
+   ],
+   "try": {
+    "embed": "sound",
+    "label": "Change the settings and watch the size"
+   },
+   "teacher": "Calculators allowed, but the formula must be written first.",
+   "task": {
+    "title": "Calculate it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Write the formula for the size of a sound file.",
+        "lines": 1,
+        "answer": "Sample rate x bit depth x duration (seconds).",
+        "hint": "Three things multiplied."
+       },
+       {
+        "q": "A sound is 100 Hz, 8-bit, 2 seconds. How many bits?",
+        "lines": 1,
+        "answer": "1,600 bits.",
+        "hint": "100 x 8 x 2."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Calculate the size in bytes of a 4-second sound sampled at 2,000 Hz with a bit depth of 16 bits.",
+        "lines": 2,
+        "answer": "2,000 x 16 x 4 = 128,000 bits. / 8 = 16,000 bytes.",
+        "hint": "Bits first, then divide by 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A 1 minute recording uses 40,000 Hz and 16-bit samples. Calculate the size in MB.",
+        "lines": 3,
+        "answer": "40,000 x 16 x 60 = 38,400,000 bits. / 8 = 4,800,000 bytes = 4,800 KB = 4.8 MB.",
+        "hint": "1 minute = 60 seconds."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the setting",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "Sample rate",
+       "Hertz (Hz)"
+      ],
+      [
+       "Bit depth",
+       "Bits per sample"
+      ],
+      [
+       "Duration",
+       "Seconds"
+      ],
+      [
+       "File size",
+       "Bits, then bytes"
+      ]
+     ],
+     "teacher": "Push for units.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A sound file is recorded at a sample rate of 1,000 Hz with a bit depth of 4 bits for 20 seconds. (a) Calculate the file size in bytes. Show your working. (b) State one way to improve the quality of the recording.",
+     "marks": 4,
+     "lines": 5,
+     "ms": [
+      "(a) 1,000 x 4 x 20 (1) = 80,000 bits (1)",
+      "/ 8 = 10,000 bytes (1)",
+      "(b) Increase the sample rate OR increase the bit depth (1)"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Model 1,000 Hz x 8 bits x 10 seconds = 80,000 bits = 10 KB.",
+    "know": "Size in bits = sample rate x bit depth x seconds. Turn minutes into seconds first.",
+    "watch": "Using minutes instead of seconds."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "What is sample rate?",
+   "a": "The number of samples taken each second."
+  },
+  {
+   "q": "Give one effect of a higher bit depth.",
+   "a": "Better quality, bigger file."
+  },
+  {
+   "q": "Sound size formula?",
+   "a": "Sample rate x bit depth x seconds."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.4",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.4 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.4, with more Try its."
+  },
+  {
+   "label": "1.2.4 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

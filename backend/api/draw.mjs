@@ -231,6 +231,13 @@ export async function drawRoute({ path, body, code, meta, pid, isHost, games, fa
     const p = await games.getPlayer(code, pid);
     if (!p) fail(403, "not_joined");
     if (p.ans && p.ans[r] !== undefined) return { right: true, already: true };
+    // Rude guesses (Zack, 2026-12-11): the first one gets a warning on the pupil's screen, the second removes them
+    // from the game (games.mjs does the removing when it sees rude: "out")
+    if (isRude(String(body.text || "").slice(0, 60))) {
+      const n = ((meta.rude || {})[pid] || 0) + 1;
+      await games.updateMeta(code, { rude: Object.assign({}, meta.rude, { [pid]: n }) });
+      return { right: false, rude: n >= 2 ? "out" : "warn" };
+    }
     const term = meta.words[meta.terms[r]];
     const res = checkGuess(term, String(body.text || "").slice(0, 60));
     if (res !== "right") {
@@ -336,6 +343,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     drew: isHost ? (meta.drawers || []).slice(0, meta.phase === "lobby" ? 0 : r + 1).filter((d) => d === p.sk.slice(2)).length : undefined,
     nodraw: isHost ? !willDraw(meta, p) : undefined }));
   if (isHost && meta.phase !== "done") out.order = upcoming(meta, players);
+  if (isHost && (meta.rudeOut || []).length) out.rudeOut = meta.rudeOut;
   if (me) {
     const place = 1 + rows.filter((x) => x.points > me.points).length;
     out.me = { nick: mine.nick, look: mine.look || null, points: me.points, got: me.got, place, of: rows.length, nodraw: !!mine.nodraw, want: mine.pending ? mine.want : undefined };
@@ -356,7 +364,7 @@ export function drawView(meta, players, { isHost, pid, pieces, since }) {
     if (out.amDrawer && meta.phase === "draw") { out.word = term.w; out.tip = term.tip; out.why = term.why; out.canPass = meta.passed !== r; }
     if (isHost && meta.phase === "draw") { out.word = term.w; out.hasHint = !!term.hint; }
     if (meta.phase === "draw" && meta.hinted === r && term.hint) out.hint = term.hint;
-    if (meta.settings.feed) out.feed = (meta.feed || []).filter((f) => f.r === r).slice(-FEED_MAX).map((f) => ({ nick: f.n, g: f.g }));
+    if (meta.settings.feed) out.feed = (meta.feed || []).filter((f) => f.r === r).slice(-FEED_MAX).map((f) => { const fp = players.find((x) => x.sk === "p#" + f.p); return { nick: f.n, g: f.g, look: fp ? fp.look || null : null }; });
     if (meta.phase === "reveal") { out.word = term.w; out.why = term.why; out.t = term.t; out.revealAt = meta.revealAt; out.skipped = (meta.skipped || []).includes(r); out.idle = meta.idle === r; }
   }
   if (isHost || meta.settings.board || meta.phase === "done") {

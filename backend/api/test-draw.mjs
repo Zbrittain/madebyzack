@@ -241,3 +241,20 @@ console.log("Draw the term tests passed");
   assert.equal(f.length, 6); assert.equal(feedAdd(f, 1, "a", "Ann", "router", 5000).length, 1, "new round starts fresh");
   console.log("Guess feed tests passed");
 }
+
+// Rude guesses: a warning first, then out of the game (and the teacher sees who)
+{
+  for (let i = 0; i < 3; i++) users.set("R" + i, { uid: "R" + i, nick: "Byte Owl " + (30 + i) });
+  let r = await call("T", "/game/create", { mode: "draw", words, settings: { rounds: 5, secs: 60, feed: true } }); const code = r.code;
+  for (let i = 0; i < 3; i++) assert.equal((await call("R" + i, "/game/join", { code })).status, 200);
+  assert.equal((await call("T", "/game/next", { code })).status, 200);
+  let g = null; for (let i = 0; i < 3; i++) { const st = await call("R" + i, "/game/state", { code }); if (!st.amDrawer && !g) g = "R" + i; }
+  r = await call(g, "/game/guess", { code, text: "printer" }); assert.equal(r.rude, undefined);
+  r = await call(g, "/game/guess", { code, text: "sh1t" }); assert.equal(r.status, 200); assert.equal(r.rude, "warn"); assert.equal(r.right, false);
+  let st = await call(g, "/game/state", { code }); assert.equal(st.joined, true, "still in after the warning");
+  r = await call(g, "/game/guess", { code, text: "s h i t" }); assert.equal(r.rude, "out");
+  st = await call(g, "/game/state", { code }); assert.ok(st.status !== 200 || !st.joined, "out of the game");
+  const hs = await call("T", "/game/state", { code }); assert.equal((hs.rudeOut || []).length, 1); assert.equal(hs.players, 2);
+  assert.ok((hs.feed || []).every((f) => "look" in f), "feed rows carry the face");
+  console.log("Rude guess tests passed");
+}

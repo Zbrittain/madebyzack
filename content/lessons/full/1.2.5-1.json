@@ -1,0 +1,572 @@
+{
+ "sub": "1.2.5",
+ "n": 1,
+ "title": "Compression",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "compress",
+ "aim": "To know why files are compressed, and compare lossy and lossless compression.",
+ "success": [
+  "Bronze: I can give reasons why files are compressed.",
+  "Silver: I can explain the difference between lossy and lossless compression.",
+  "Gold: I can choose the right type of compression for a file and justify it."
+ ],
+ "teacher": "Recap with the Fast Four (it is on sound). Share the aim and key words. Lossy is the focus word: the data removed is gone for good.",
+ "fastfour": {
+  "from": "1.2.4",
+  "questions": [
+   {
+    "q": "What is a sample?",
+    "a": "A measurement of a sound wave's amplitude at one moment",
+    "wrong": [
+     "One second of sound",
+     "A short music clip",
+     "The volume of a sound"
+    ],
+    "why": "Samples are measurements taken at set intervals."
+   },
+   {
+    "q": "Sample rate is measured in...",
+    "a": "Hertz (Hz)",
+    "wrong": [
+     "Bits",
+     "Bytes",
+     "Decibels"
+    ],
+    "why": "Samples per second = Hz."
+   },
+   {
+    "q": "A higher bit depth gives...",
+    "a": "Better quality and a bigger file",
+    "wrong": [
+     "Worse quality and a smaller file",
+     "A louder sound",
+     "A faster download"
+    ],
+    "why": "More bits per sample are more exact, but take more space."
+   },
+   {
+    "q": "Sound file size =",
+    "a": "sample rate x bit depth x seconds",
+    "wrong": [
+     "colour depth x width x height",
+     "bits per character x characters",
+     "sample rate x seconds"
+    ],
+    "why": "Remember the three parts."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Compression",
+   "def": "Making a file smaller, so it takes up less storage space and sends faster.",
+   "icon": "compress",
+   "pic": "compress-file"
+  },
+  {
+   "word": "Lossy",
+   "def": "Compression that removes some data for good. The file is much smaller but cannot be put back exactly.",
+   "icon": "warning",
+   "focus": true,
+   "example": "A holiday photo saved as a JPEG: tiny details you would not notice are removed, so the file is far smaller.",
+   "not": "Lossy does not mean the file is broken. The data removed is chosen so people are unlikely to notice.",
+   "pic": "lossy-photo"
+  },
+  {
+   "word": "Lossless",
+   "def": "Compression where no data is lost: the original file can be rebuilt exactly.",
+   "icon": "checkcircle",
+   "pic": "lossless-zip"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Why compress?",
+   "icon": "compress",
+   "explain": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "hdd",
+       "title": "Less storage",
+       "text": "Smaller files take up less space on a device."
+      },
+      {
+       "icon": "network",
+       "title": "Faster to send",
+       "text": "Smaller files upload, download and stream more quickly."
+      },
+      {
+       "icon": "gauge",
+       "title": "Less bandwidth",
+       "text": "Uses less data, so networks are not slowed down."
+      },
+      {
+       "icon": "mail",
+       "title": "Fits limits",
+       "text": "Email attachments and websites often have size limits."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: for 'why compress?' always link the reason to the <b>scenario</b>, for example 'so the video streams without buffering'."
+    }
+   ],
+   "try": {
+    "embed": "lossy-and-lossless",
+    "label": "Squash the photo with lossy compression.",
+    "part": "t1"
+   },
+   "teacher": "Ask: when did you last wait for something to download? Compression is why it was not longer.",
+   "task": {
+    "title": "Reasons to compress",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is compression?",
+        "lines": 1,
+        "answer": "Making a file smaller.",
+        "hint": "What happens to the size?"
+       },
+       {
+        "q": "Give one reason for compressing a file.",
+        "lines": 1,
+        "answer": "Any one of: less storage space; faster to send / download; uses less bandwidth; fits email size limits.",
+        "hint": "Think about storing and sending."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A website has lots of photos. Explain why the photos should be compressed.",
+        "lines": 2,
+        "answer": "Smaller photos download faster, so the web pages load more quickly for visitors, and use less bandwidth.",
+        "hint": "Think about someone visiting the website."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A video streaming service compresses its films. Explain two benefits for its users.",
+        "lines": 4,
+        "answer": "Films stream with less buffering because less data needs to be sent each second (1+1). Users use less of their mobile data allowance / it works on slower connections (1+1).",
+        "hint": "Give a benefit and explain it, twice."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the benefit",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "Less storage",
+       "More photos fit on a phone"
+      ],
+      [
+       "Faster to send",
+       "Files upload quicker"
+      ],
+      [
+       "Less bandwidth",
+       "The network is not slowed down"
+      ],
+      [
+       "Fits limits",
+       "Attachments can be emailed"
+      ]
+     ],
+     "teacher": "Ask for a real example of each.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "Compressed files take less time to download."
+      },
+      {
+       "t": "Compression makes files bigger.",
+       "fix": "Compression makes files smaller."
+      },
+      {
+       "t": "Streaming services compress video."
+      },
+      {
+       "t": "Compressed files always use more bandwidth.",
+       "fix": "Compressed files use less bandwidth."
+      }
+     ],
+     "teacher": "Pupils rewrite the wrong ones.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Ask: what is the longest you have waited for a download? Then go through the cards.",
+    "know": "Compression makes files smaller: less storage, faster to send, less bandwidth, fits email limits.",
+    "watch": "Reasons not linked to the scenario."
+   }
+  },
+  {
+   "title": "Lossy and lossless",
+   "icon": "scales",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Lossy",
+       "icon": "warning",
+       "points": [
+        "Removes data permanently",
+        "Much smaller files",
+        "Quality can drop",
+        "Used for photos, music, video (JPEG, MP3, MP4)"
+       ]
+      },
+      {
+       "title": "Lossless",
+       "icon": "checkcircle",
+       "points": [
+        "No data is lost",
+        "Original rebuilt exactly",
+        "Files not as small",
+        "Used for text, programs, spreadsheets (ZIP, PNG)"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Lossy removes detail that people are unlikely to notice, like colours too similar to tell apart, or sounds too quiet to hear."
+    }
+   ],
+   "try": {
+    "embed": "lossy-and-lossless",
+    "label": "Lossy or lossless?",
+    "part": "t2"
+   },
+   "teacher": "Ask: would it matter if one letter in a program file was lost? (Yes: the program might not run.)",
+   "task": {
+    "title": "Lossy or lossless?",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which type of compression removes data permanently?",
+        "lines": 1,
+        "answer": "Lossy.",
+        "hint": "Think of the word 'lose'."
+       },
+       {
+        "q": "Which type lets the original be rebuilt exactly?",
+        "lines": 1,
+        "answer": "Lossless.",
+        "hint": "Less + loss."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Give one advantage and one disadvantage of lossy compression.",
+        "lines": 2,
+        "answer": "Advantage: it makes files much smaller. Disadvantage: data is lost for good, so the quality may be lower and the original cannot be restored.",
+        "hint": "Think about size and quality."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why a program file must use lossless compression.",
+        "lines": 2,
+        "answer": "Every bit of a program is needed for it to run. If any data were removed, the program would not work properly, so it must be restored exactly.",
+        "hint": "What happens if part of a program is missing?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Compare them",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "",
+      "Lossy",
+      "Lossless"
+     ],
+     "rows": [
+      [
+       "Data removed?",
+       {
+        "a": "Yes, permanently"
+       },
+       "No"
+      ],
+      [
+       "File size",
+       "Much smaller",
+       {
+        "a": "Smaller, but not as small"
+       }
+      ],
+      [
+       "Example file",
+       {
+        "a": "A photo or song"
+       },
+       {
+        "a": "A program or text file"
+       }
+      ]
+     ],
+     "teacher": "Model the first empty box.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "[[Lossy]] compression removes data for good, so files are much [[smaller]]. [[Lossless]] compression keeps all the data, so the original can be rebuilt [[exactly]]. Program files must use [[lossless]].",
+     "extra": [
+      "bigger",
+      "binary"
+     ],
+     "teacher": "Check pupils can say why lossy suits photos.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Ask: would it matter if one letter vanished from a program? From a holiday photo?",
+    "know": "Lossy removes data for good (much smaller, used for photos, music, video). Lossless keeps everything so the file is rebuilt exactly (text, programs).",
+    "watch": "Saying lossless files are not compressed at all."
+   }
+  },
+  {
+   "title": "Choosing the right type",
+   "icon": "target",
+   "explain": [
+    {
+     "type": "steps",
+     "items": [
+      "Read the scenario. What kind of file is it?",
+      "Does every bit matter (text, code, data)? Choose <b>lossless</b>.",
+      "Is it a photo, song or video where small losses won't be noticed? Choose <b>lossy</b>.",
+      "Give two reasons that fit <b>this</b> scenario."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: a band uploading songs for streaming. <b>Lossy</b>, because the files become much smaller so they stream without buffering, and listeners will not notice the small loss in quality."
+    }
+   ],
+   "try": {
+    "embed": "lossy-and-lossless",
+    "label": "Practise an exam question: choose the type, then two reasons.",
+    "part": "t3"
+   },
+   "teacher": "Model the worked example. Most lost marks come from reasons that do not mention the scenario.",
+   "task": {
+    "title": "Make the choice",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which type for a Word document?",
+        "lines": 1,
+        "answer": "Lossless.",
+        "hint": "Would losing letters matter?"
+       },
+       {
+        "q": "Which type for a photo on social media?",
+        "lines": 1,
+        "answer": "Lossy.",
+        "hint": "Would you notice a tiny loss of detail?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A doctor sends an X-ray image for a hospital report. Which type of compression should be used? Explain why.",
+        "lines": 2,
+        "answer": "Lossless, because every detail of the X-ray might matter for the diagnosis, so no data can be lost.",
+        "hint": "Could small details matter here?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A games company wants players to download a 50 GB game quickly. The game contains program code, music and video. Discuss how the company should compress it.",
+        "lines": 4,
+        "answer": "The program code must use lossless compression because every bit is needed for the game to run. The music and video could use lossy compression to make them much smaller, so the download is faster, and players are unlikely to notice the drop in quality.",
+        "hint": "Different parts of the game might need different types."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Answering a 'choose compression' question",
+     "do": "Drag the steps into order.",
+     "items": [
+      "Read the scenario",
+      "Decide what kind of file it is",
+      "Choose lossy or lossless",
+      "Give reasons linked to the scenario"
+     ],
+     "teacher": "Ask what makes a reason 'fit the scenario'.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A photographer emails 50 holiday photos to a friend. Explain which type of compression they should use, and why.",
+     "marks": 4,
+     "lines": 6,
+     "ms": [
+      "Lossy (1)",
+      "Makes the files much smaller (1) so they fit within the email attachment limit / send faster (1)",
+      "The small loss of quality will not be noticed in holiday photos (1)",
+      "Allow lossless only if justified by needing full quality (max 2)"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Model the worked example: band uploading songs, lossy, two reasons linked to streaming.",
+    "know": "Choose lossless when every bit matters, lossy when small losses won't be noticed. Give reasons that fit the scenario.",
+    "watch": "Choosing lossy for program files."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "Give one reason to compress a file.",
+   "a": "Less storage space or faster to send."
+  },
+  {
+   "q": "What is lossy compression?",
+   "a": "Data is removed for good to make the file much smaller."
+  },
+  {
+   "q": "Which type for a program file?",
+   "a": "Lossless."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.5",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.5 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.5, with more Try its."
+  },
+  {
+   "label": "1.2.5 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

@@ -1,0 +1,618 @@
+{
+ "sub": "1.2.4",
+ "n": 3,
+ "title": "Hexadecimal",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "hex",
+ "aim": "To understand why hexadecimal is used, and convert between hex, denary and binary.",
+ "success": [
+  "Bronze: I can say why programmers use hex and give the denary value of A to F.",
+  "Silver: I can convert between 2-digit hex and denary.",
+  "Gold: I can convert between hex and 8-bit binary using nibbles."
+ ],
+ "teacher": "Recap with the Fast Four (it is on addition and shifts). Share the aim and key words. Nibble is the focus word: it is the key to hex and binary conversion.",
+ "fastfour": {
+  "from": "1.2.4",
+  "questions": [
+   {
+    "q": "Add 0101 + 0011.",
+    "a": "1000",
+    "wrong": [
+     "0111",
+     "0110",
+     "1001"
+    ],
+    "why": "5 + 3 = 8."
+   },
+   {
+    "q": "200 + 100 in 8 bits causes...",
+    "a": "Overflow",
+    "wrong": [
+     "A carry error",
+     "A right shift",
+     "Nothing: it fits"
+    ],
+    "why": "300 is bigger than 255."
+   },
+   {
+    "q": "A left shift of 1 place...",
+    "a": "Multiplies by 2",
+    "wrong": [
+     "Divides by 2",
+     "Adds 1",
+     "Multiplies by 10"
+    ],
+    "why": "Every bit moves to a column worth double."
+   },
+   {
+    "q": "00010000 shifted right 2 places is...",
+    "a": "00000100 (4)",
+    "wrong": [
+     "01000000 (64)",
+     "00001000 (8)",
+     "00000010 (2)"
+    ],
+    "why": "16 / 4 = 4."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Hexadecimal",
+   "def": "Base 16: a number system using 0 to 9 and then A to F (A = 10 up to F = 15).",
+   "icon": "hex",
+   "pic": "hex-letters"
+  },
+  {
+   "word": "Nibble",
+   "def": "4 bits. One hex digit stands for exactly one nibble.",
+   "icon": "binary",
+   "focus": true,
+   "example": "11010011 splits into two nibbles: 1101 = 13 = D and 0011 = 3. So 11010011 = D3.",
+   "not": "Don't convert the whole 8 bits at once. Split them into two nibbles of 4 bits.",
+   "pic": "nibble-to-hex"
+  },
+  {
+   "word": "Denary",
+   "def": "Base 10: the normal numbers we use.",
+   "icon": "calc",
+   "pic": "denary-columns"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Why hex?",
+   "icon": "hex",
+   "explain": [
+    {
+     "type": "text",
+     "text": "Long binary numbers are hard for people to read and easy to copy wrong. <b>Hex</b> is a shorter way to write the same value."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "hex",
+       "title": "Shorter",
+       "text": "2 hex digits replace 8 bits."
+      },
+      {
+       "icon": "eye",
+       "title": "Easier to read",
+       "text": "Fewer digits, so fewer mistakes."
+      },
+      {
+       "icon": "binary",
+       "title": "Easy to convert",
+       "text": "Each hex digit is one nibble."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Hex is used for colour codes (#FF0000 is red), MAC addresses and error codes. The computer still stores everything in <b>binary</b>: hex is only for people."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "hex",
+       "title": "A",
+       "text": "10"
+      },
+      {
+       "icon": "hex",
+       "title": "B",
+       "text": "11"
+      },
+      {
+       "icon": "hex",
+       "title": "C",
+       "text": "12"
+      },
+      {
+       "icon": "hex",
+       "title": "D",
+       "text": "13"
+      },
+      {
+       "icon": "hex",
+       "title": "E",
+       "text": "14"
+      },
+      {
+       "icon": "hex",
+       "title": "F",
+       "text": "15"
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "numbers-hexadecimal",
+    "label": "Make a number and see it in hex.",
+    "part": "t1"
+   },
+   "teacher": "Common mistake: saying computers use hex instead of binary. They don't: hex is for people.",
+   "task": {
+    "title": "Why hex?",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is the denary value of hex B?",
+        "lines": 1,
+        "answer": "11.",
+        "hint": "A = 10."
+       },
+       {
+        "q": "How many bits does one hex digit stand for?",
+        "lines": 1,
+        "answer": "4 (a nibble).",
+        "hint": "Think of the focus word."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Give two reasons why programmers use hex instead of binary.",
+        "lines": 2,
+        "answer": "Any two of: it is shorter; easier for people to read and remember; fewer mistakes when copying; easy to convert to and from binary.",
+        "hint": "Think about a person reading a long binary number."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A pupil says 'computers store data in hex because it is smaller'. Explain why they are wrong.",
+        "lines": 2,
+        "answer": "Computers store all data in binary. Hex takes the same space in the computer: it is only a shorter way for people to write binary.",
+        "hint": "What do computers actually store?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Hex to denary",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "A",
+       "10"
+      ],
+      [
+       "C",
+       "12"
+      ],
+      [
+       "E",
+       "14"
+      ],
+      [
+       "F",
+       "15"
+      ]
+     ],
+     "teacher": "Pupils count up from A = 10.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "Hex is base 16."
+      },
+      {
+       "t": "Computers store data in hex.",
+       "fix": "Computers store data in binary. Hex is for people."
+      },
+      {
+       "t": "One hex digit stands for 4 bits."
+      },
+      {
+       "t": "F stands for 16.",
+       "fix": "F stands for 15."
+      }
+     ],
+     "teacher": "Pupils rewrite the wrong ones.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Write a 32-bit binary number on the board and ask someone to copy it. Then show the hex version.",
+    "know": "Hex is base 16: 0-9 then A=10 to F=15. It is a short way for PEOPLE to write binary. Computers still store binary.",
+    "watch": "Saying computers store data in hex."
+   }
+  },
+  {
+   "title": "Hex and denary",
+   "icon": "calc",
+   "explain": [
+    {
+     "type": "text",
+     "text": "Hex has two columns: <b>16s</b> and <b>1s</b>."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "<b>Hex to denary:</b> multiply the left digit by 16, then add the right digit.",
+      "Example: 3C = (3 x 16) + 12 = 48 + 12 = <b>60</b>.",
+      "<b>Denary to hex:</b> divide by 16. The whole number is the left digit, the remainder is the right digit.",
+      "Example: 200 / 16 = 12 remainder 8, so 200 = <b>C8</b>."
+     ]
+    }
+   ],
+   "try": {
+    "embed": "numbers-hexadecimal",
+    "label": "Pick a conversion, then press Next step to see how it's done.",
+    "part": "t2"
+   },
+   "teacher": "Model both examples. Stretch: what is the largest 2-digit hex number? (FF = 255.)",
+   "task": {
+    "title": "Hex and denary",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Convert hex 12 to denary.",
+        "lines": 1,
+        "answer": "18 (16 + 2).",
+        "hint": "1 x 16, plus 2."
+       },
+       {
+        "q": "Convert hex 20 to denary.",
+        "lines": 1,
+        "answer": "32 (2 x 16).",
+        "hint": "2 lots of 16."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Convert hex A7 to denary.",
+        "lines": 1,
+        "answer": "167 (10 x 16 + 7).",
+        "hint": "A = 10."
+       },
+       {
+        "q": "Convert denary 75 to hex.",
+        "lines": 1,
+        "answer": "4B (4 x 16 = 64, remainder 11 = B).",
+        "hint": "How many 16s go into 75?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why FF is the largest 2-digit hex number and what it is in denary.",
+        "lines": 2,
+        "answer": "F is the biggest hex digit (15), so FF is the biggest 2-digit number: 15 x 16 + 15 = 255, the same as 11111111.",
+        "hint": "Use the method for both digits."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Convert them",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "Hex",
+      "Denary"
+     ],
+     "rows": [
+      [
+       "1A",
+       {
+        "a": "26"
+       }
+      ],
+      [
+       {
+        "a": "40"
+       },
+       "64"
+      ],
+      [
+       "FF",
+       {
+        "a": "255"
+       }
+      ],
+      [
+       {
+        "a": "64"
+       },
+       "100"
+      ]
+     ],
+     "teacher": "Model the first row.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "order",
+     "title": "Smallest to largest",
+     "do": "Drag these hex numbers into order, smallest first.",
+     "items": [
+      "09",
+      "1F",
+      "2A",
+      "A2",
+      "F0"
+     ],
+     "teacher": "Pupils convert each to denary first.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Model 3C = 3 x 16 + 12 = 60, then 200 / 16 = 12 r 8 = C8.",
+    "know": "Two hex columns: 16s and 1s. Hex to denary: left digit x 16 plus right digit. Denary to hex: divide by 16, remainder is the right digit.",
+    "watch": "Forgetting that A to F stand for 10 to 15."
+   }
+  },
+  {
+   "title": "Hex and binary",
+   "icon": "binary",
+   "explain": [
+    {
+     "type": "steps",
+     "items": [
+      "<b>Binary to hex:</b> split the 8 bits into two nibbles.",
+      "Convert each nibble to denary (8 4 2 1), then to one hex digit.",
+      "<b>Hex to binary:</b> turn each hex digit into a 4-bit nibble, then join them."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 10111110 splits into 1011 (11 = B) and 1110 (14 = E), so it is <b>BE</b>."
+    },
+    {
+     "type": "text",
+     "text": "Worked example: hex 4D = 0100 (4) and 1101 (13), so it is <b>01001101</b>."
+    }
+   ],
+   "try": {
+    "embed": "numbers-hexadecimal",
+    "label": "Practise hex conversions. Stuck? Tap Show me how.",
+    "part": "t3"
+   },
+   "teacher": "Pupils write 8 4 2 1 above each nibble. Common mistake: using 128 to 1 place values for a nibble.",
+   "task": {
+    "title": "Hex and binary",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Convert the nibble 1010 to hex.",
+        "lines": 1,
+        "answer": "A (10).",
+        "hint": "8 + 2 = 10."
+       },
+       {
+        "q": "Convert hex 3 to a 4-bit nibble.",
+        "lines": 1,
+        "answer": "0011.",
+        "hint": "3 = 2 + 1."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Convert 01111100 to hex.",
+        "lines": 1,
+        "answer": "7C (0111 = 7, 1100 = 12 = C).",
+        "hint": "Split into two nibbles first."
+       },
+       {
+        "q": "Convert hex 9E to 8-bit binary.",
+        "lines": 1,
+        "answer": "10011110.",
+        "hint": "9 = 1001, E = 14 = 1110."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Convert hex B5 to binary and then to denary. Show your working.",
+        "lines": 3,
+        "answer": "B = 1011, 5 = 0101, so 10110101. 128 + 32 + 16 + 4 + 1 = 181 (or 11 x 16 + 5 = 181).",
+        "hint": "Do one step at a time."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Nibble to hex",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "0110",
+       "6"
+      ],
+      [
+       "1001",
+       "9"
+      ],
+      [
+       "1100",
+       "C"
+      ],
+      [
+       "1111",
+       "F"
+      ]
+     ],
+     "teacher": "Ask how pupils worked out the letter ones.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "(a) Convert the hexadecimal number 6F into binary. (b) Convert the binary number 11011000 into hexadecimal. (c) Give one reason why hexadecimal is used.",
+     "marks": 4,
+     "lines": 5,
+     "ms": [
+      "(a) 01101111 (1)",
+      "(b) D8 (1 for D, 1 for 8)",
+      "(c) Shorter / easier for people to read or remember / fewer errors when copying (1)"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Split 10111110 into two nibbles on the board, 1011 | 1110, and write 8 4 2 1 above each.",
+    "know": "One hex digit = one nibble (4 bits). Convert each nibble on its own, then join them.",
+    "watch": "Using 128 to 1 place values for a single nibble."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "What is hex C in denary?",
+   "a": "12."
+  },
+  {
+   "q": "Convert hex 2B to denary.",
+   "a": "43."
+  },
+  {
+   "q": "Convert 11110001 to hex.",
+   "a": "F1."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.4",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.4 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.4, with more Try its."
+  },
+  {
+   "label": "1.2.4 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

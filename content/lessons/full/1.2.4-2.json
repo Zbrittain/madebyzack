@@ -1,0 +1,600 @@
+{
+ "sub": "1.2.4",
+ "n": 2,
+ "title": "Binary addition and shifts",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "plus",
+ "aim": "To add two 8-bit binary numbers, spot overflow, and use binary shifts to multiply and divide.",
+ "success": [
+  "Bronze: I can add two binary numbers using the four rules.",
+  "Silver: I can explain what overflow is and when it happens.",
+  "Gold: I can do a binary shift and say what it does to the number."
+ ],
+ "teacher": "Recap last lesson with the Fast Four (it is on binary and denary). Share the aim and key words. Overflow is the focus word: pupils need to say the answer is too big for 8 bits AND that the extra bit is lost.",
+ "fastfour": {
+  "from": "1.2.4",
+  "questions": [
+   {
+    "q": "Convert 00010010 to denary.",
+    "a": "18",
+    "wrong": [
+     "12",
+     "36",
+     "9"
+    ],
+    "why": "16 + 2 = 18."
+   },
+   {
+    "q": "Convert 100 to 8-bit binary.",
+    "a": "01100100",
+    "wrong": [
+     "01010100",
+     "00110010",
+     "11001000"
+    ],
+    "why": "64 + 32 + 4 = 100."
+   },
+   {
+    "q": "What is the place value of the most significant bit in 8 bits?",
+    "a": "128",
+    "wrong": [
+     "1",
+     "256",
+     "8"
+    ],
+    "why": "The left bit is worth 128."
+   },
+   {
+    "q": "How many different values can 8 bits store?",
+    "a": "256",
+    "wrong": [
+     "255",
+     "128",
+     "8"
+    ],
+    "why": "2 to the power 8 = 256 (0 to 255)."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Carry",
+   "def": "When a column adds up to 2 or 3, a 1 is carried over to the next column on the left.",
+   "icon": "plus",
+   "pic": "binary-carry"
+  },
+  {
+   "word": "Overflow",
+   "def": "When the answer to a sum needs more bits than are available, so the extra bit is lost and the answer is wrong.",
+   "icon": "warning",
+   "focus": true,
+   "example": "11111111 (255) + 00000001 (1) = 256, which needs 9 bits. The 9th bit is lost, so 8 bits store 00000000.",
+   "not": "Overflow is not a mistake in your adding. It happens because 8 bits cannot hold an answer bigger than 255.",
+   "pic": "overflow-9th-bit"
+  },
+  {
+   "word": "Binary shift",
+   "def": "Moving all the bits left or right. A left shift multiplies by 2 for each place, a right shift divides by 2.",
+   "icon": "shift",
+   "pic": "binary-shift-left"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Adding in binary",
+   "icon": "plus",
+   "explain": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "plus",
+       "title": "0 + 0",
+       "text": "= 0"
+      },
+      {
+       "icon": "plus",
+       "title": "0 + 1",
+       "text": "= 1"
+      },
+      {
+       "icon": "plus",
+       "title": "1 + 1",
+       "text": "= 0, carry 1"
+      },
+      {
+       "icon": "plus",
+       "title": "1 + 1 + 1",
+       "text": "= 1, carry 1"
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Line the two numbers up, one above the other.",
+      "Start at the <b>right</b> column.",
+      "Use the four rules. Write any carry above the next column.",
+      "Check by converting all three numbers to denary."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 01011010 (90) + 00111001 (57) = <b>10010011 (147)</b>."
+    }
+   ],
+   "try": {
+    "embed": "numbers-adding-and-overflow",
+    "label": "Add one column at a time, from the right. Watch the carries.",
+    "part": "t1"
+   },
+   "teacher": "Model the worked example on the board, saying each carry out loud. Common mistake: writing 2 in a column instead of 0 carry 1.",
+   "task": {
+    "title": "Add them up",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Add 0001 + 0010.",
+        "lines": 1,
+        "answer": "0011.",
+        "hint": "No carries are needed."
+       },
+       {
+        "q": "Add 0011 + 0001.",
+        "lines": 1,
+        "answer": "0100.",
+        "hint": "1 + 1 = 0 carry 1, then 1 + 1 again."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Add 00101100 + 00011010. Check your answer in denary.",
+        "lines": 2,
+        "answer": "01000110. 44 + 26 = 70.",
+        "hint": "Start at the right, and write the carries above."
+       },
+       {
+        "q": "Add 01110000 + 00010001.",
+        "lines": 1,
+        "answer": "10000001.",
+        "hint": "Watch the carries in the middle."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Add 01111111 + 00000001 and explain each carry.",
+        "lines": 3,
+        "answer": "10000000. Every column from the right is 1 + 1 (or 1 + carry) = 0 carry 1, so the carry ripples all the way to the left column.",
+        "hint": "Work out the first column, then keep going."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the rule",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "0 + 0",
+       "0"
+      ],
+      [
+       "0 + 1",
+       "1"
+      ],
+      [
+       "1 + 1",
+       "0 carry 1"
+      ],
+      [
+       "1 + 1 + 1",
+       "1 carry 1"
+      ]
+     ],
+     "teacher": "Chant the rules together.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Finish the sums",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "Sum",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "0101 + 0011",
+       {
+        "a": "1000"
+       }
+      ],
+      [
+       "0110 + 0110",
+       {
+        "a": "1100"
+       }
+      ],
+      [
+       "00110011 + 00001111",
+       {
+        "a": "01000010"
+       }
+      ]
+     ],
+     "teacher": "Pupils check each one in denary.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Chant the four rules together, then model 90 + 57 saying each carry out loud.",
+    "know": "0+0=0, 0+1=1, 1+1=0 carry 1, 1+1+1=1 carry 1. Work from the right. Check in denary.",
+    "watch": "Writing 2 in a column instead of 0 carry 1."
+   }
+  },
+  {
+   "title": "Overflow",
+   "icon": "warning",
+   "explain": [
+    {
+     "type": "text",
+     "text": "8 bits can only hold numbers up to <b>255</b>. If a sum makes a bigger number, the answer needs a <b>9th bit</b>."
+    },
+    {
+     "type": "text",
+     "text": "There is nowhere to put that 9th bit, so it is <b>lost</b>. This is called an <b>overflow error</b>, and the answer stored is wrong."
+    },
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "No overflow",
+       "icon": "checkcircle",
+       "points": [
+        "100 + 50 = 150",
+        "150 fits in 8 bits",
+        "Answer is right"
+       ]
+      },
+      {
+       "title": "Overflow",
+       "icon": "warning",
+       "points": [
+        "200 + 100 = 300",
+        "300 needs 9 bits",
+        "The 9th bit is lost, answer is wrong"
+       ]
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "numbers-adding-and-overflow",
+    "label": "Try the overflow sum: 200 + 100"
+   },
+   "teacher": "Ask: what will the computer store for 200 + 100? (300 - 256 = 44.) That surprises pupils and makes the idea stick.",
+   "task": {
+    "title": "Spot the overflow",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is the largest number 8 bits can store?",
+        "lines": 1,
+        "answer": "255.",
+        "hint": "All eight bits are 1."
+       },
+       {
+        "q": "Will 120 + 100 cause an overflow in 8 bits? Why?",
+        "lines": 1,
+        "answer": "No, 220 is less than 255.",
+        "hint": "Is the answer bigger than 255?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain what is meant by an overflow error.",
+        "lines": 2,
+        "answer": "The result of a calculation is too big to fit in the number of bits available (more than 255 for 8 bits), so the extra bit is lost and the stored answer is wrong.",
+        "hint": "Use the words 'too big' and 'lost'."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Add 11000000 + 01000001. Give the 8-bit answer and explain why it is wrong.",
+        "lines": 3,
+        "answer": "The full answer is 100000001 (257), which needs 9 bits. Only 8 bits are kept, so 00000001 (1) is stored. The 9th bit overflows and is lost, so the answer is wrong.",
+        "hint": "Do the sum, then count the bits in your answer."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "8 bits can store numbers up to [[255]]. If an answer needs a [[9th]] bit, there is no room for it. The extra bit is [[lost]], so the stored answer is [[wrong]]. This is an [[overflow]] error.",
+     "extra": [
+      "256",
+      "saved"
+     ],
+     "teacher": "Push for 'lost' and 'wrong'.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Overflow or not?",
+     "do": "Tap the sums that will cause an overflow in 8 bits.",
+     "lines": [
+      {
+       "t": "100 + 100"
+      },
+      {
+       "t": "200 + 60",
+       "fix": "260 is bigger than 255, so it overflows."
+      },
+      {
+       "t": "128 + 127"
+      },
+      {
+       "t": "255 + 1",
+       "fix": "256 is bigger than 255, so it overflows."
+      }
+     ],
+     "teacher": "Ask pupils to show the denary sums.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Ask: what will 200 + 100 give in 8 bits? Let them guess, then show 44.",
+    "know": "Overflow: the answer needs more bits than there are (over 255 in 8 bits). The extra bit is lost, so the stored answer is wrong.",
+    "watch": "Saying overflow is 'an error in adding'. It's the answer being too big to fit."
+   }
+  },
+  {
+   "title": "Binary shifts",
+   "icon": "shift",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Left shift",
+       "icon": "arrowleft",
+       "points": [
+        "Move every bit left",
+        "Fill the gap on the right with 0",
+        "1 place multiplies by 2, 2 places by 4, 3 places by 8"
+       ]
+      },
+      {
+       "title": "Right shift",
+       "icon": "arrowright",
+       "points": [
+        "Move every bit right",
+        "Fill the gap on the left with 0",
+        "1 place divides by 2, 2 places by 4"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 00001100 (12) shifted <b>left 2</b> = 00110000 (48). 12 x 4 = 48."
+    },
+    {
+     "type": "text",
+     "text": "Careful: bits pushed off the end are <b>lost</b>. A left shift can overflow, and a right shift can lose the 1s on the right, so the answer is not exact."
+    }
+   ],
+   "try": {
+    "embed": "numbers-binary-shifts",
+    "label": "Make a number, then shift it left and right.",
+    "part": "t1"
+   },
+   "teacher": "Show 00000101 (5) shifted right 1 = 00000010 (2): the 0.5 is lost. Ask why.",
+   "task": {
+    "title": "Shift it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Shift 00000011 left by 1 place. What is the new denary number?",
+        "lines": 1,
+        "answer": "00000110 = 6.",
+        "hint": "Left shift by 1 = multiply by 2."
+       },
+       {
+        "q": "What does a right shift of 1 place do to a number?",
+        "lines": 1,
+        "answer": "Divides it by 2.",
+        "hint": "Right is the opposite of left."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Shift 00101000 right by 3 places. Give the binary and denary answers.",
+        "lines": 2,
+        "answer": "00000101 = 5 (40 / 8).",
+        "hint": "3 places right divides by 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Shift 01100000 left by 2 places. Explain what goes wrong.",
+        "lines": 3,
+        "answer": "The answer would be 384 (96 x 4), which needs 9 bits. The 1s pushed off the left are lost, giving 10000000 (128), so the answer is wrong (overflow).",
+        "hint": "Write it out and watch the left bits."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Steps for a left shift",
+     "do": "Drag the steps into order.",
+     "items": [
+      "Write the number in 8-bit binary",
+      "Move every bit left by the number of places",
+      "Fill the empty places on the right with 0s",
+      "Remove any bits pushed off the left",
+      "Convert back to denary to check"
+     ],
+     "teacher": "Ask what changes for a right shift.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "(a) Add the binary numbers 01101001 and 00110110. (b) The binary number 00010110 is shifted 2 places to the left. Give the result and describe the effect of the shift.",
+     "marks": 4,
+     "lines": 5,
+     "ms": [
+      "(a) 10011111 (1 for correct answer, 1 for showing carries / working)",
+      "(b) 01011000 (1)",
+      "It multiplies the number by 4 (22 becomes 88) (1)"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ],
+   "guide": {
+    "say": "Show 00001100 (12) shifting left 2 to 00110000 (48). Ask what happened to the number.",
+    "know": "Left shift 1 place = x2, 2 places = x4, 3 places = x8. Right shift divides. Bits pushed off the end are lost.",
+    "watch": "Filling the gap with 1s, or forgetting bits fall off the end."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "Add 0110 + 0011.",
+   "a": "1001."
+  },
+  {
+   "q": "What is overflow?",
+   "a": "The answer is too big for the bits available, so a bit is lost."
+  },
+  {
+   "q": "What does a left shift of 2 places do?",
+   "a": "Multiplies the number by 4."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.4",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.4 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.4, with more Try its."
+  },
+  {
+   "label": "1.2.4 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

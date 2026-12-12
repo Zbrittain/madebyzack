@@ -7,7 +7,7 @@
 
 // Which field holds the main score in each game's host list (out.top)
 export const SCORE = { bughunt: "zaps", bounty: "coins", climb: "best", fish: "sold", tycoon: "bytes", paint: "painted",
-                       fort: "points", geo: "points", draw: "points", race: "wpm" };
+                       fort: "points", geo: "points", draw: "points", race: "wpm", lesson: "gems" };
 
 const MIN_ACC = 10;
 
@@ -37,7 +37,9 @@ export function buildPodium(mode, rows) {
       b.min = min; boards.push(b);
     }
   }
-  return { mode, boards, places };
+  // Every player's main score (kept on the game only, never sent): the Brittcoin prize is your score as a share of the best
+  const vals = {}; rows.forEach((r) => { vals[r.pid || r.nick] = Number(r.v) || 0; });
+  return { mode, boards, places, vals, best: pts.length ? Number(pts[0].v) || 0 : 0 };
 }
 
 // What one browser is sent: the boards, plus (for a pupil) their own places

@@ -59,7 +59,8 @@
     var coinIco = window.MBZA && window.MBZA.coin ? window.MBZA.coin() : "", html;
     if (p.guest) html = "<span>Signed-in players earn Brittcoins for playing games.</span>";
     else if (p.coins > 0) html = coinIco + "<b>+" + p.coins + " Brittcoins</b><span>" +
-      (p.won ? "Your team won!" : p.of > 1 ? "You came " + ordinal(p.place) + " out of " + p.of + "." : "Well played!") + "</span>";
+      (p.won ? "Your team won!" : p.of > 1 ? "You came " + ordinal(p.place) + " out of " + p.of + "." : "Well played!") +
+      (p.pb ? " New personal best!" : "") + "</span>";
     else if (p.capped) html = coinIco + "<span>You've had all of today's game Brittcoins. More tomorrow!</span>";
     else return;
     var el = document.createElement("button");
@@ -764,7 +765,7 @@
       var C = window.MBZ_CARDS, soon = !s[0] && !attrs, has = C && C.has(s[4]);
       var inner = '<span class="g-tart">' + (has ? C.art(s[4]) : '<span class="g-dpi">' + s[1] + "</span>") + '</span><span class="g-ttext"><span class="g-tkind">' + esc(soon ? "Coming soon" : s[5] || "") + '</span><b class="g-tname">' + esc(s[2]) +
         '</b><span class="g-tline">' + esc(s[3]) + "</span>" + (has ? '<span class="sr-only">' + C.steps(s[4]) + "</span>" : "") + "</span>" +
-        '<span class="g-go" aria-hidden="true">' + (soon ? "Coming soon" : attrs ? "Pick a topic" : "Play") + "</span>";
+        '<span class="g-go" aria-hidden="true">' + (soon ? "Coming soon" : "Play") + "</span>";
       var cls = 'class="g-tile g-s-' + esc(s[4]) + (soon ? " g-soon" : "") + '"';
       return attrs ? "<button " + cls + " " + attrs + ">" + inner + "</button>" : soon ? "<div " + cls + ' tabindex="0">' + inner + "</div>" : "<a " + cls + ' href="' + esc(s[0]) + '">' + inner + "</a>";
     }
@@ -1160,6 +1161,8 @@
       theme(s);
       guardSet(s);
       reportState = s;   // for the Report pop-up
+      // Live lessons (lesson.mjs): the lobby is here; once the teacher starts, the lesson page takes over
+      if (s.mode === "lesson" && s.phase !== "lobby" && s.joined && s.settings && /^\/teach\/lessons\//.test(s.settings.url)) { location.href = s.settings.url + "?live=" + s.code; return; }
       ME = s.me && !s.practice ? s.me.nick : null;
       var was = pupilPhase; pupilPhase = s.phase;
       if (window.MBZFX && !s.practice) {
@@ -2064,7 +2067,7 @@
           hostPick(s) +
           '<div class="players" aria-live="polite">' + (names || '<p class="gm">Waiting for players to join...</p>') + "</div>" +
           (names ? '<p class="gm g-small">' + ICO.remove + (s.typed ? " Click a name to remove that pupil. They can join again with a different name." : " Click a name to remove that player.") + "</p>" : "") +
-          (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><p class="gm g-small">Switch off anyone who doesn\'t want to draw. They still guess.</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
+          (isDraw && M && names ? '<div class="gcard"><p class="g-lbl">Who draws</p><div id="dwholist">' + M.who(s, helpers({}), false) + "</div></div>" : "") + "</div>" +
           '<div class="bugwrap g-lobside"><div class="gcard g-howlob"><p class="g-lbl">How to play</p>' + howSteps(howKey(s)) + "</div>" +
           '<button type="button" class="gbtn g-startbig" id="go"' + (s.players >= (isDraw ? 2 : 1) || solo ? "" : " disabled") + ">" + ICO.play + (solo ? "Start on my own" : "Start the game") + "</button>" +
           (solo ? '<p class="gm g-small">No one has joined yet. You can start now and play on your own, or wait for pupils.</p>' : "") +

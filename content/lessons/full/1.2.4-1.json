@@ -1,0 +1,794 @@
+{
+ "sub": "1.2.4",
+ "n": 1,
+ "title": "Binary and denary",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "binary",
+ "aim": "To convert between denary and 8-bit binary, and know the most and least significant bits.",
+ "success": [
+  "Bronze: I can write the place values of an 8-bit binary number.",
+  "Silver: I can convert any number from 0 to 255 between binary and denary.",
+  "Gold: I can explain why 8 bits can store 256 different values."
+ ],
+ "teacher": "Recap last lesson with the Fast Four (it is on 1.2.3 Units). Share the aim and key words. Place value is the focus word: pupils who can write 128 64 32 16 8 4 2 1 quickly find everything else easy.",
+ "fastfour": {
+  "from": "1.2.3",
+  "questions": [
+   {
+    "q": "How many bits are in a nibble?",
+    "a": "4",
+    "wrong": [
+     "8",
+     "2",
+     "16"
+    ],
+    "why": "A nibble is half a byte: 4 bits."
+   },
+   {
+    "q": "How many MB are in 3 GB?",
+    "a": "3,000 MB",
+    "wrong": [
+     "300 MB",
+     "3 MB",
+     "30,000 MB"
+    ],
+    "why": "MB is smaller, so multiply by 1,000."
+   },
+   {
+    "q": "Which formula works out an image's size?",
+    "a": "colour depth x height x width",
+    "wrong": [
+     "sample rate x bit depth x seconds",
+     "height x width only",
+     "bits per character x characters"
+    ],
+    "why": "Every pixel needs colour depth bits."
+   },
+   {
+    "q": "8,000 bits is how many bytes?",
+    "a": "1,000 bytes",
+    "wrong": [
+     "64,000 bytes",
+     "8 bytes",
+     "100 bytes"
+    ],
+    "why": "Bits to bytes: divide by 8."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Binary",
+   "def": "Base 2: a number system that only uses the digits 0 and 1.",
+   "icon": "binary",
+   "pic": "binary-digits"
+  },
+  {
+   "word": "Denary",
+   "def": "Base 10: the normal number system we use, with the digits 0 to 9.",
+   "icon": "calc",
+   "pic": "denary-columns"
+  },
+  {
+   "word": "Place value",
+   "def": "What each column is worth. In binary each column is worth double the one to its right.",
+   "icon": "grid",
+   "focus": true,
+   "example": "In 8-bit binary the columns are 128, 64, 32, 16, 8, 4, 2, 1. So 00000101 is 4 + 1 = 5.",
+   "not": "Place values do not go 1, 2, 3, 4. They double each time: 1, 2, 4, 8.",
+   "pic": "place-values-8bit"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Binary to denary",
+   "icon": "binary",
+   "explain": [
+    {
+     "type": "text",
+     "text": "Each binary column is worth <b>double</b> the one to its right. Write the place values above the bits, then <b>add up the columns with a 1</b>."
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 00101101 = 32 + 8 + 4 + 1 = <b>45</b>."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "arrowleft",
+       "title": "MSB",
+       "text": "Most significant bit: the left bit, worth the most (128)."
+      },
+      {
+       "icon": "arrowright",
+       "title": "LSB",
+       "text": "Least significant bit: the right bit, worth the least (1)."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "numbers-binary",
+    "label": "Watch a number turn into binary, one column at a time.",
+    "part": "t1"
+   },
+   "teacher": "Get pupils to write 128 64 32 16 8 4 2 1 at the top of their page and keep it there all lesson.",
+   "task": {
+    "title": "Binary to denary",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Write the place values for an 8-bit binary number.",
+        "lines": 1,
+        "answer": "128 64 32 16 8 4 2 1.",
+        "hint": "Start at 1 on the right and keep doubling."
+       },
+       {
+        "q": "Convert 00000110 to denary.",
+        "lines": 1,
+        "answer": "6 (4 + 2).",
+        "hint": "Which columns have a 1?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Convert 01001001 to denary.",
+        "lines": 1,
+        "answer": "73 (64 + 8 + 1).",
+        "hint": "Add the place values where there is a 1."
+       },
+       {
+        "q": "Convert 11000000 to denary.",
+        "lines": 1,
+        "answer": "192 (128 + 64).",
+        "hint": "Only two columns are on."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "What is the biggest number 8 bits can store? Explain how you know.",
+        "lines": 2,
+        "answer": "255, because all eight bits are 1: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+        "hint": "Turn every bit on."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the binary",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "00000011",
+       "3"
+      ],
+      [
+       "00001010",
+       "10"
+      ],
+      [
+       "00100000",
+       "32"
+      ],
+      [
+       "10000001",
+       "129"
+      ]
+     ],
+     "teacher": "Ask a pupil to explain one on the board.",
+     "min": [
+      2,
+      3
+     ],
+     "bronze": {
+      "do": "Each number has just one 1 in it. Drag each one onto its place value.",
+      "pairs": [
+       [
+        "00000001",
+        "1"
+       ],
+       [
+        "00000100",
+        "4"
+       ],
+       [
+        "00010000",
+        "16"
+       ],
+       [
+        "10000000",
+        "128"
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Harder numbers. Drag each one onto its partner (or tap one, then the other).",
+      "pairs": [
+       [
+        "01100100",
+        "100"
+       ],
+       [
+        "11110000",
+        "240"
+       ],
+       [
+        "10101010",
+        "170"
+       ],
+       [
+        "01111111",
+        "127"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Without adding up every column, explain a quick way to see that 01111111 is 127.",
+      "answer": "10000000 is 128. 01111111 is the number just before it, so it is 128 - 1 = 127.",
+      "hint": "What is 10000000 worth?",
+      "lines": 2,
+      "on60": true
+     }
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "Each binary column is worth [[double]] the column to its right. The left bit is the [[most]] significant bit, worth [[128]]. The right bit is the [[least]] significant bit, worth 1.",
+     "extra": [
+      "half",
+      "64"
+     ],
+     "teacher": "Check MSB and LSB are not swapped.",
+     "min": [
+      2,
+      2
+     ],
+     "bronze": {
+      "text": "Each binary column is worth [[double]] the column to its right. The left bit is worth [[128]]. The right bit is worth [[1]].",
+      "extra": []
+     },
+     "gold": {
+      "do": "More gaps and more spare words. Drag each word into a gap.",
+      "text": "Each binary column is worth [[double]] the column to its right, because binary is base [[2]]. The left bit is the [[most]] significant bit, worth [[128]]. The right bit is the [[least]] significant bit, worth [[1]].",
+      "extra": [
+       "half",
+       "64",
+       "10",
+       "256"
+      ]
+     }
+    }
+   ],
+   "guide": {
+    "say": "Get everyone to write 128 64 32 16 8 4 2 1 at the top of their page. Do 00101101 together.",
+    "know": "Each column is double the one to its right. Add the place values where there is a 1. Left bit = most significant (128), right bit = least significant (1).",
+    "watch": "Reading place values the wrong way round."
+   }
+  },
+  {
+   "title": "Denary to binary",
+   "icon": "calc",
+   "explain": [
+    {
+     "type": "steps",
+     "items": [
+      "Write the place values: 128 64 32 16 8 4 2 1.",
+      "Start on the left. Does the column value fit into your number?",
+      "If it fits, write 1 and take it away. If not, write 0.",
+      "Move right and repeat until you reach 0."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: 90. 128 does not fit (0). 64 fits (1), 26 left. 32 no (0). 16 fits (1), 10 left. 8 fits (1), 2 left. 4 no (0). 2 fits (1), 0 left. 1 no (0). So 90 = <b>01011010</b>."
+    },
+    {
+     "type": "text",
+     "text": "Check your answer by converting it back."
+    }
+   ],
+   "try": {
+    "embed": "numbers-binary",
+    "label": "Practise converting until you get a streak of 5.",
+    "part": "t2"
+   },
+   "teacher": "Model 90 on the board step by step, then let pupils race the Try it. Common mistake: leaving out leading zeros. 8-bit answers need all 8 digits.",
+   "task": {
+    "title": "Denary to binary",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Convert 5 to 8-bit binary.",
+        "lines": 1,
+        "answer": "00000101.",
+        "hint": "5 = 4 + 1."
+       },
+       {
+        "q": "Convert 16 to 8-bit binary.",
+        "lines": 1,
+        "answer": "00010000.",
+        "hint": "16 is one of the place values."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Convert 77 to 8-bit binary.",
+        "lines": 1,
+        "answer": "01001101 (64 + 8 + 4 + 1).",
+        "hint": "Start with 64: 77 - 64 = 13."
+       },
+       {
+        "q": "Convert 200 to 8-bit binary.",
+        "lines": 1,
+        "answer": "11001000 (128 + 64 + 8).",
+        "hint": "Start with 128: 200 - 128 = 72."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A pupil converts 37 to binary and writes 100101. Explain what is wrong and give the correct 8-bit answer.",
+        "lines": 2,
+        "answer": "The value is right (32 + 4 + 1) but it is only 6 bits. An 8-bit answer needs leading zeros: 00100101.",
+        "hint": "Count the digits."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Put the steps in order",
+     "do": "Drag the steps into the right order.",
+     "items": [
+      "Write the place values 128 to 1",
+      "Start at the left column",
+      "If the value fits, write 1 and subtract it",
+      "If it does not fit, write 0",
+      "Move right until the number is 0"
+     ],
+     "teacher": "Ask what happens if you start from the right.",
+     "min": [
+      2,
+      3
+     ],
+     "stretch": {
+      "q": "Use the steps to convert 150 to 8-bit binary. Show each subtraction.",
+      "answer": "150 - 128 = 22 (1). 64 does not fit (0). 32 does not fit (0). 22 - 16 = 6 (1). 8 does not fit (0). 6 - 4 = 2 (1). 2 - 2 = 0 (1). 1 does not fit (0). Answer: 10010110.",
+      "hint": "Start with 128: does it fit into 150?",
+      "lines": 3,
+      "on60": true
+     }
+    },
+    {
+     "type": "table",
+     "title": "Convert them",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "Denary",
+      "8-bit binary"
+     ],
+     "rows": [
+      [
+       "12",
+       {
+        "a": "00001100"
+       }
+      ],
+      [
+       "100",
+       {
+        "a": "01100100"
+       }
+      ],
+      [
+       {
+        "a": "255"
+       },
+       "11111111"
+      ],
+      [
+       {
+        "a": "65"
+       },
+       "01000001"
+      ]
+     ],
+     "teacher": "Pupils check each answer by converting it back.",
+     "min": [
+      2,
+      2
+     ],
+     "bronze": {
+      "do": "Use the place value grid. Put a 1 under each value you need and a 0 under the rest.",
+      "head": [
+       "Denary",
+       "16",
+       "8",
+       "4",
+       "2",
+       "1"
+      ],
+      "rows": [
+       [
+        "5",
+        "0",
+        "0",
+        {
+         "a": "1"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "1"
+        }
+       ],
+       [
+        "12",
+        "0",
+        {
+         "a": "1"
+        },
+        {
+         "a": "1"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "0"
+        }
+       ],
+       [
+        "19",
+        {
+         "a": "1"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "0"
+        },
+        {
+         "a": "1"
+        },
+        {
+         "a": "1"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Harder numbers. Fill in the empty boxes.",
+      "rows": [
+       [
+        "199",
+        {
+         "a": "11000111"
+        }
+       ],
+       [
+        "254",
+        {
+         "a": "11111110"
+        }
+       ],
+       [
+        {
+         "a": "170"
+        },
+        "10101010"
+       ],
+       [
+        {
+         "a": "85"
+        },
+        "01010101"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Look at 170 and 85 in binary. What do you notice about the bits, and about the two numbers?",
+      "answer": "10101010 and 01010101: every bit has moved one place to the right. Moving one place right halves the number, and 170 / 2 = 85.",
+      "hint": "Compare where the 1s are.",
+      "lines": 2
+     }
+    }
+   ],
+   "guide": {
+    "say": "Model 90 step by step: does 128 fit? No, write 0. Does 64 fit? Yes, write 1, 26 left...",
+    "know": "Work left to right. If the column fits, write 1 and subtract it; if not, write 0. Answers need all 8 digits.",
+    "watch": "Leaving out the leading zeros."
+   }
+  },
+  {
+   "title": "How many values?",
+   "icon": "grid",
+   "explain": [
+    {
+     "type": "text",
+     "text": "With <b>n</b> bits you can make <b>2<sup>n</sup></b> different patterns."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "binary",
+       "title": "1 bit",
+       "text": "2 values: 0 or 1."
+      },
+      {
+       "icon": "binary",
+       "title": "4 bits",
+       "text": "16 values: 0 to 15."
+      },
+      {
+       "icon": "box",
+       "title": "8 bits",
+       "text": "256 values: 0 to 255."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: 8 bits store <b>256 different values</b>, but the <b>biggest</b> number is <b>255</b>, because 0 is one of the values."
+    }
+   ],
+   "try": {
+    "embed": "numbers-quick-fire-practice",
+    "label": "Quick-fire practice"
+   },
+   "teacher": "Ask: why 256 values but only up to 255? Get a pupil to explain counting from 0.",
+   "task": {
+    "title": "Values and range",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "How many different values can 4 bits store?",
+        "lines": 1,
+        "answer": "16.",
+        "hint": "2 x 2 x 2 x 2."
+       },
+       {
+        "q": "What is the biggest number 4 bits can store?",
+        "lines": 1,
+        "answer": "15 (1111).",
+        "hint": "One less than the number of values."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why 8 bits can store 256 values but the largest number is 255.",
+        "lines": 2,
+        "answer": "There are 2 to the power 8 = 256 patterns, but one of them is 0, so the values go from 0 to 255.",
+        "hint": "Where does counting start?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A game stores each player's score in 8 bits. A player's score reaches 300. Explain the problem.",
+        "lines": 2,
+        "answer": "8 bits can only store numbers up to 255. 300 needs 9 bits, so the score cannot be stored correctly.",
+        "hint": "What is the biggest number 8 bits can hold?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "The most significant bit is on the left."
+      },
+      {
+       "t": "8 bits can store the number 256.",
+       "fix": "The biggest number 8 bits can store is 255."
+      },
+      {
+       "t": "The place values double each time from right to left."
+      },
+      {
+       "t": "00001000 is the denary number 4.",
+       "fix": "00001000 is 8."
+      }
+     ],
+     "teacher": "Pupils correct the wrong ones.",
+     "min": [
+      2,
+      3
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "The most significant bit is on the left."
+       },
+       {
+        "t": "The place values double each time from right to left."
+       },
+       {
+        "t": "00001000 is the denary number 4.",
+        "fix": "00001000 is 8."
+       }
+      ]
+     },
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "4 bits can store 16 different values."
+       },
+       {
+        "t": "The largest number 4 bits can store is 16.",
+        "fix": "The largest is 15, because the values start at 0."
+       },
+       {
+        "t": "Adding one more bit doubles the number of values."
+       },
+       {
+        "t": "8 bits can store the number 256.",
+        "fix": "The biggest number 8 bits can store is 255."
+       },
+       {
+        "t": "00010000 is the denary number 8.",
+        "fix": "00010000 is 16."
+       }
+      ]
+     }
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "(a) Convert the binary number 10010110 into denary. (b) Convert the denary number 59 into 8-bit binary. Show your working.",
+     "marks": 3,
+     "lines": 5,
+     "ms": [
+      "(a) 128 + 16 + 4 + 2 (1) = 150 (1)",
+      "(b) 00111011 (1)",
+      "Allow 111011 only if the leading zeros are shown elsewhere"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 3.",
+     "min": [
+      3,
+      3
+     ],
+     "bronze": {
+      "q": "(a) Convert the binary number 10010110 into denary. Write the place values 128 64 32 16 8 4 2 1 above the bits first. (b) Convert the denary number 59 into 8-bit binary. Show your working. Start with: 59 - 32 = 27."
+     },
+     "stretch": {
+      "q": "(c) State the largest denary number that can be stored in 6 bits. [1]",
+      "answer": "63. Six bits give 64 patterns (2 x 2 x 2 x 2 x 2 x 2), and the values start at 0, so they go from 0 to 63.",
+      "hint": "How many patterns can 6 bits make?",
+      "lines": 1,
+      "on60": true
+     }
+    }
+   ],
+   "guide": {
+    "say": "Ask: how many patterns can 1 bit make? 2 bits? Spot the doubling.",
+    "know": "n bits give 2 to the power n values. 8 bits = 256 values, from 0 to 255.",
+    "watch": "Saying the biggest 8-bit number is 256."
+   }
+  }
+ ],
+ "exit": [
+  {
+   "q": "Convert 00010001 to denary.",
+   "a": "17."
+  },
+  {
+   "q": "Convert 40 to 8-bit binary.",
+   "a": "00101000."
+  },
+  {
+   "q": "What is the largest number 8 bits can store?",
+   "a": "255."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.4",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.4 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.4, with more Try its."
+  },
+  {
+   "label": "1.2.4 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}
