@@ -133,7 +133,29 @@
   function fit() {
     if (!box || box.hidden) return;
     var s = slides[cur], st = box.querySelector(".ls-stage"), ex = s.classList.contains("ls-ex");
-    s.style.zoom = ""; s.style.transform = ""; s.style.marginBottom = "";
+    s.style.zoom = ""; s.style.transform = ""; s.style.marginBottom = ""; s.style.width = ""; s.style.minHeight = "";
+    // Full lessons (Zack 2026-12-12): every slide fills the screen. The slide is laid out narrower or wider and
+    // zoomed so it always spans the full width, at the biggest size that fits with no scrolling (up to 2x).
+    if (box.classList.contains("fl-pres") && !ex) {
+      var cs = getComputedStyle(st), W = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+          H = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var ok = function (z) { s.style.setProperty("--z", z); s.style.setProperty("--ph", Math.floor(H * 0.5 / z) + "px"); s.style.zoom = z; s.style.width = (W / z) + "px"; return st.scrollHeight <= st.clientHeight + 1 && st.scrollWidth <= st.clientWidth + 1; };
+      var lo = 0.3, hi = 2, z = hi;
+      if (!ok(hi)) { for (var i = 0; i < 7; i++) { z = (lo + hi) / 2; if (ok(z)) lo = z; else hi = z; } z = Math.floor(lo * 50) / 50; ok(z); }
+      // so the answer buttons can sit at the bottom of every slide
+      var mh = Math.floor(H / z) - 2, tries = 0;
+      do { s.style.minHeight = mh + "px"; mh -= 8; } while (st.scrollHeight > st.clientHeight + 1 && ++tries < 6);
+      if (st.scrollHeight > st.clientHeight + 1) s.style.minHeight = "";
+      return;
+    }
+    if (box.classList.contains("fl-pres") && ex) {   // Try it frames: a fixed layout width (CSS), then scaled up or down to fill
+      var c2 = getComputedStyle(st), W2 = st.clientWidth - parseFloat(c2.paddingLeft) - parseFloat(c2.paddingRight),
+          H2 = st.clientHeight - parseFloat(c2.paddingTop) - parseFloat(c2.paddingBottom);
+      var z2 = Math.max(0.5, Math.min(H2 / s.offsetHeight, W2 / s.offsetWidth, 2.2));
+      s.style.transformOrigin = "top center"; s.style.transform = "scale(" + z2 + ")";
+      if (z2 < 1) s.style.marginBottom = -Math.ceil(s.offsetHeight * (1 - z2)) + "px";
+      return;
+    }
     var need = st.scrollHeight, have = st.clientHeight;
     if (need <= have + 2) return;
     var z = Math.max(0.5, Math.floor(have / need * 100) / 100);
@@ -147,7 +169,7 @@
   function putBack() {
     if (!ph) return;
     var s = slides[cur];
-    s.style.zoom = ""; s.style.transform = ""; s.style.marginBottom = "";
+    s.style.zoom = ""; s.style.transform = ""; s.style.marginBottom = ""; s.style.width = ""; s.style.minHeight = "";
     ph.parentNode.replaceChild(s, ph);
     ph = null;
   }

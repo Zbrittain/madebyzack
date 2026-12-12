@@ -4333,7 +4333,7 @@ html[data-motion="reduce"] .hp *,html[data-motion="reduce"] .hp-g>*,html[data-mo
 .dg .dg-ln,.dg .dg-sep,.dg .dg-grid{fill:none}
 
 /* Lessons: a level's own version of an activity (.fl-var, picked by the Level switch) and the Extra challenge box (.fl-more: Gold, and 60 minute lessons) */
-html[data-fl-tier="1"] .fl-var:not([data-tv~="1"]),html[data-fl-tier="2"] .fl-var:not([data-tv~="2"]),html[data-fl-tier="3"] .fl-var:not([data-tv~="3"]),html:not([data-fl-tier]) .fl-var:not([data-tv~="2"]){display:none}
+html[data-fl-tier="1"] .fl-var:not([data-tv~="1"]),html[data-fl-tier="2"] .fl-var:not([data-tv~="2"]),html[data-fl-tier="3"] .fl-var:not([data-tv~="3"]),html:not([data-fl-tier]) .fl-var:not([data-tv~="2"]){display:none!important}
 .fl-vtag{display:inline-flex;align-items:center;gap:6px;margin:0 0 .3em;padding:3px 12px;border-radius:999px;background:var(--lvs);color:var(--lv);font-weight:700;font-size:.9rem}
 .fl-vtag .ico{width:18px;height:18px}
 .fl-more{display:none;margin-top:14px;border:2px dashed #c9a227;background:var(--gold-soft);border-radius:14px;padding:10px 16px}
@@ -4443,3 +4443,40 @@ html.embed .op-bar,html.embed .op-switch{display:none!important}
 .fl-gg .fl-ggs{margin:6px 10px 8px}
 .fl-gg .fl-ggs.fl-ggbad{color:var(--bad,#b0372f);font-weight:600}
 .fl-gg .fl-ggs a.fl-ggopen{display:inline;padding:0;color:var(--accent);text-decoration:underline;font-weight:600}
+/* Present tidy-up (Zack 2026-12-12): every full lesson slide fills the screen (lesson.js fit), and the answer
+   buttons sit in one row at the bottom left of every slide, all the same size. */
+.fl-pres .pr-body{padding:clamp(12px,2.4vh,26px) clamp(16px,3vw,44px);overflow:hidden}
+.fl-pres .ls-stage>.ls-s:not(.ls-ex){max-width:none;margin:0;display:flex;flex-direction:column;box-sizing:border-box}
+.fl-pres .ls-stage>.ls-s:not(.ls-ex)>*{flex:0 0 auto}
+.fl-pres .ls-stage>.ls-s>.fl-var:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto}
+.fl-pres .ls-stage>.ls-s>.fl-btns,.fl-pres .ls-stage>.ls-s>.fl-var>.fl-btns{margin-top:auto;padding-top:14px;align-items:center;flex-wrap:nowrap;gap:10px}
+.fl-pres .ls-stage .fl-btns .stepbtn,.fl-pres .ls-stage .fl-btns a.stepbtn{min-width:9.5em;justify-content:center;white-space:nowrap;font-size:calc(19px / var(--z,1));min-height:2.4em;margin:0}
+.fl-pres .ls-stage .fl-q .fl-btns .stepbtn{min-width:8em}
+.fl-pres .ls-stage>.ls-s:not(.ls-title)>h2{font-size:.8em;margin:0 0 .5em}
+.fl-pres .ls-stage .fl-big,.fl-pres .ls-stage .fl-gt,.fl-pres .ls-stage .fl-gap,.fl-pres .ls-stage .fl-eq,.fl-pres .ls-stage .fl-exl,.fl-pres .ls-stage .fl-exit p,.fl-pres .ls-stage .fl-kws p,.fl-pres .ls-stage .fl-ms{font-size:1em}
+.fl-pres .ls-stage .fl-act .fl-do,.fl-pres .ls-stage .fl-do,.fl-pres .ls-stage .fl-ff>.muted{font-size:.75em}
+.fl-pres .ls-stage .fl-qs:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(40%,1fr));gap:0 1.2em;align-items:start}
+.fl-pres .ls-stage .ls-lines{display:none}
+.fl-pres .ls-stage .fl-table td,.fl-pres .ls-stage .fl-table th{padding:.35em .6em;height:auto}
+.fl-pres .ls-stage .fl-table .fl-tb{min-height:0;height:2.2em}
+.fl-pres .ls-stage .fl-table textarea{height:1.5em;display:block}
+/* Present clock and timer (Zack 2026-12-12): one calm pill that reads "Now 10:53 | 4:00 this step" on one line */
+.fl-timer.fl-inpres{border:1.5px solid var(--line);height:44px;padding:0 6px 0 14px;align-items:center}
+.fl-timer.fl-inpres.fl-low{border-color:var(--gold-line)}.fl-timer.fl-inpres.fl-up{border-color:var(--bad)}
+.fl-timer.fl-inpres .fl-now{font-size:1rem;font-weight:600;display:inline-flex;align-items:baseline;gap:6px;border-right:1.5px solid var(--line)}
+.fl-timer.fl-inpres .fl-now::before{content:"Now";font-size:.8rem;font-weight:600;color:var(--muted)}
+.fl-timer.fl-inpres button.fl-tt{font-size:1.35rem;line-height:1;display:inline-flex;flex-direction:row;align-items:baseline;gap:8px;height:34px;padding:0 10px;white-space:nowrap}
+.fl-timer.fl-inpres .fl-tt small{position:static;font-size:.8rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);transform:none;margin:0}
+.fl-one{display:none}.fl-pres .ls-stage .fl-one{display:inline-flex}
+.fl-pres .ls-stage>.ls-s>.fl-btns,.fl-pres .ls-stage>.ls-s>.fl-var>.fl-btns{order:9}
+.fl-pres .pr-body:has(>.ls-ex){overflow:auto}
+.fl-pres .ls-stage>.ls-s:not(.ls-ex) .fl-pic svg{max-height:var(--ph,60vh);height:auto}
+.fl-pres .ls-stage>.ls-s:not(.ls-ex) .fl-split .fl-pic svg{max-height:calc(var(--ph,60vh)*1.6)}
+/* Level and Host live choice tiles (Zack 2026-12-12): icon and name on one line, the note underneath, all tiles
+   laid out the same at every text size */
+.fl-tier-b,.fl-hc{align-content:start;align-items:center;gap:6px 8px}
+.fl-tier-b .ico,.fl-hc .ico{grid-row:1;grid-column:1}
+.fl-tier-b b,.fl-hc b{grid-row:1;grid-column:2;line-height:1.2}
+.fl-tier-b span,.fl-hc span{grid-column:1/-1;font-size:.875rem}
+.fl-pres .ls-stage .fl-opts{grid-template-columns:1fr 1fr}
+.fl-pres .ls-stage>.ls-s.fl-kws:not(.ls-ex) .fl-pic svg{max-height:calc(var(--ph,60vh)*.7)}

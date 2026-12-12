@@ -264,7 +264,7 @@ def build(ctx, lessons):
         if ex:
             items = "".join(f'<li><p>{e(q["q"])}</p><p class="fl-ans" hidden>{svg("checkcircle")}{e(q["a"])}</p></li>' for q in ex)
             S.append(f'''<section class="ls-s fl-exit" data-part="Plenary"{st("plenary")}><h2>{badge("checklist")}Plenary: exit ticket</h2><ol class="fl-exl">{items}</ol>
-<div class="fl-btns"><button type="button" class="stepbtn fl-exans" aria-pressed="false">{svg("checkcircle")}<span>Show answers</span></button></div></section>''')
+<div class="fl-btns"><button type="button" class="stepbtn fl-one fl-exone">{svg("checkcircle")}<span>Next answer</span></button><button type="button" class="stepbtn fl-exans" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button></div></section>''')
         if lv:
             S.append(f'''<section class="ls-s fl-aim fl-rev" data-part="Plenary: goals"{st("plenary")}><h2>{badge("target")}Did we get there?</h2>
 <p class="fl-do">Tap each goal you can do now.</p><ul class="fl-succ fl-goals">{"".join(f'<li class="fl-lv{i}"><button type="button" class="fl-goal" aria-pressed="false"><b>{e(c.split(":", 1)[0])}</b><span>{e(c.split(":", 1)[1].strip() if ":" in c else c)}</span></button></li>' for i, c in enumerate(L.get("success", []), 1))}</ul></section>''')
@@ -337,7 +337,8 @@ def act_html(a, e, svg, key):
     """One activity on the lesson page. assets/fullesson.js runs it (tap to answer, Check, Show answers)."""
     t = a["type"]
     chk = f'<button type="button" class="stepbtn main fl-chk">{svg("checkcircle")}<span>Check</span></button>'
-    show = f'<button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("eye")}<span>Show answers</span></button>'
+    one = f'<button type="button" class="stepbtn fl-one">{svg("checkcircle")}<span>Next answer</span></button>'
+    show = one + f'<button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>'
     again = f'<button type="button" class="stepbtn fl-again">{svg("undo")}<span>Start again</span></button>'
     btns = f'<div class="fl-btns">{chk}{show}{again}<span class="fl-res" aria-live="polite"></span></div>'
     if t == "gaps":
@@ -369,7 +370,7 @@ def act_html(a, e, svg, key):
         score = "".join(f'<button type="button" class="fl-sc" aria-pressed="false">{i}</button>' for i in range(m + 1))
         ms = "".join(f"<li>{e(x)}</li>" for x in a["ms"])
         return f'''<p class="fl-eq">{e(a["q"])} <b class="fl-mk">[{m}]</b></p><div class="ls-lines" data-n="{int(a.get("lines", m + 1))}"></div>
-<div class="fl-btns"><button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("checkcircle")}<span>Mark scheme</span></button></div>
+<div class="fl-btns"><button type="button" class="stepbtn fl-one">{svg("checkcircle")}<span>Next mark point</span></button><button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("eye")}<span>Whole mark scheme</span></button></div>
 <div class="fl-ms" hidden><ul>{ms}</ul><p class="fl-self"><b>Mark your own answer:</b> <span class="fl-scs">{score}</span> <span>out of {m}</span></p></div>'''
     return ""
 
