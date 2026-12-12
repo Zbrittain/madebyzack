@@ -712,7 +712,8 @@
     introT.forEach(clearTimeout); introT = [];
     var old = root.querySelector(":scope > .g-intro"); if (old) old.remove();
     var cid = s.mode === "bounty" ? "bughunt" : s.mode || "bughunt", list = SLIDES[s.mode || "bughunt"];
-    var ms = s.mode === "draw" ? (s.roundStart ? s.roundStart - (Date.now() + (s.offset || 0)) : 0) : goIn(s);
+    var msOf = function (x) { return x.mode === "draw" ? (x.roundStart ? x.roundStart - (Date.now() + (x.offset || 0)) : 0) : goIn(x); };
+    var ms = msOf(s);
     var count = s.mode !== "draw" && s.mode !== "geo";
     if (!list || !window.MBZ_CARDS || ms == null || ms < 6000) { if (count && window.MBZFX) MBZFX.countdown(ms); return; }
     var titles = MBZ_CARDS.list(cid), sc = MBZ_CARDS.has(cid) ? MBZ_CARDS.scene(cid) : "", name = INAMES[s.mode || "bughunt"] || "";
@@ -724,7 +725,7 @@
         return '<div class="g-islide' + (i ? "" : " on") + '"><span class="g-tile gc-play g-iart gb-' + sl.beat + '"><span class="g-tart">' + sc + "</span></span>" +
           '<div class="g-itext">' + (sl.beat ? '<i class="g-stepno">' + sl.beat + "</i>" : "") + "<b>" + esc(sl.t) + "</b><p>" + esc(sl.d) + "</p></div></div>"; }).join("") +
       '<div class="g-ibar"><span class="g-idots">' + slides.map(function (x, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</span>" +
-      '<span class="g-iwait tabnum" aria-live="polite"></span><button type="button" class="gbtn g-ghost g-small g-iskip">' + (host ? "Hide" : "Skip") + "</button></div></div>";
+      '<span class="g-iwait tabnum" aria-live="polite"></span>' + (host ? '<button type="button" class="gbtn g-iskip">Skip for everyone</button>' : "") + "</div></div>";
     root.appendChild(ov);
     var idx = 0, end = Date.now() + ms;
     function go(i) {
@@ -736,12 +737,19 @@
     function close() { ov.classList.add("g-iout"); introT.push(setTimeout(function () { ov.remove(); }, 400)); }
     var tick = setInterval(function () {
       if (!ov.isConnected) return clearInterval(tick);
+      // The teacher skipped for everyone: the start came forward, so close the slides and count down now
+      var L = poll.last, nm = L && L.phase !== "lobby" ? msOf(L) : null;
+      if (nm != null && nm < end - Date.now() - 1500) {
+        introT.forEach(clearTimeout); introT = []; end = Date.now() + nm; close();
+        if (count && window.MBZFX) MBZFX.countdown(Math.max(0, nm)); return clearInterval(tick);
+      }
       var left = Math.ceil((end - Date.now()) / 1000);
       var w = ov.querySelector(".g-iwait"); if (w) w.textContent = left > 0 ? "Starting in " + left + " s" : "";
     }, 250);
     introT.push(setTimeout(close, Math.max(0, showMs)));
     if (count && window.MBZFX) introT.push(setTimeout(function () { MBZFX.countdown(end - Date.now()); }, Math.max(0, ms - 3600)));
-    ov.querySelector(".g-iskip").onclick = function () { ov.classList.add("g-iskipped"); };
+    var sk = ov.querySelector(".g-iskip");
+    if (sk) sk.onclick = function () { sk.disabled = true; call("/game/skipintro", { code: poll.code }); };   // the next poll brings the new start time
     ov.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" && idx < slides.length - 1) go(idx + 1); if (e.key === "ArrowLeft" && idx > 0) go(idx - 1); });
   }
   function goIn(s) {

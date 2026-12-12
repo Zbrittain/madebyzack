@@ -1876,3 +1876,15 @@ html[data-motion="reduce"] .game .f-sky-snow{display:none}
 .game .setup .g-perbolt{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");background:#e8a400}
 .game .setup .g-percard .g-mins input{width:7.5em}
 .game .setup .gcard .opt>span{display:inline-flex;align-items:center}
+/* How to play slides, round 3 (Zack 2026-12-12): they fill the whole game area (the whole screen in full screen), and
+   only the teacher has a Skip, which skips for everyone */
+.game>.g-intro{padding:0;background:var(--g-bg);background-image:var(--g-pattern,none);place-items:stretch}
+.game>.g-intro .g-ibox{width:100%;height:100%;max-width:none;border:0;border-radius:inherit;box-shadow:none;padding:clamp(18px,3vw,48px);grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,26px);background:transparent}
+.game>.g-intro .g-ibox>.g-islide.on{align-self:center;justify-content:center;gap:clamp(20px,4vw,64px)}
+.game>.g-intro .g-iart{flex:0 1 auto;width:min(56%,calc((100% - 40px) * .56),calc((100dvh - 260px) * 240 / 140))}
+.game>.g-intro .g-ihead{font-size:clamp(1.2rem,2vw,1.7rem)}.game>.g-intro .g-ihead b{font-size:clamp(1.5rem,2.8vw,2.4rem)}
+.game>.g-intro .g-itext{max-width:34rem}
+.game>.g-intro .g-itext b{font-size:clamp(1.8rem,3.4vw,3.2rem)}
+.game>.g-intro .g-itext p{font-size:clamp(1.2rem,2vw,1.8rem)}
+.game>.g-intro .g-iwait{font-size:clamp(1rem,1.6vw,1.3rem)}
+.game>.g-intro .g-iskip{font-size:1.05rem}

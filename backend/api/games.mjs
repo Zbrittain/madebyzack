@@ -336,6 +336,18 @@ export async function gameRoute({ method, path, body, uid, keys, users, games })
     return { ok: true, strikes: n, max, out: true };
   }
 
+  // The teacher skips the How to play slides for everyone (Zack 2026-12-12: only the teacher can skip). The start
+  // moves up to 4 s from now (the 3, 2, 1), and the end moves by the same amount, so the game is just as long.
+  if (path === "/game/skipintro") {
+    if (!isHost) fail(403, "host_only");
+    const t = nowMs(), soon = t + 4000, f = {};
+    if (meta.mode === "draw" && meta.phase === "draw" && meta.qi === 0 && meta.roundStart > t + 5000) {
+      const d = meta.roundStart - (t + 5000); f.roundStart = meta.roundStart - d; f.endsAt = meta.endsAt - d;
+    } else if (meta.phase === "question" && meta.qStart > soon) f.qStart = soon;
+    else if (meta.startAt > soon) { const d = meta.startAt - soon; f.startAt = soon; if (meta.endsAt) f.endsAt = meta.endsAt - d; }
+    if (Object.keys(f).length) await games.updateMeta(code, f);
+    return { ok: true, skipped: Object.keys(f).length > 0 };
+  }
   const out = await modeRoute({ path, body, code, meta, pid, isHost, games });
   // Pixel Pictures: a second rude guess takes the pupil out of the game, like being removed twice
   if (path === "/game/guess" && out && out.rude === "out" && !isHost) {
