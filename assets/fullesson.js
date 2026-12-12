@@ -77,7 +77,15 @@
       root.querySelectorAll("[data-st]").forEach(function (sec) { if (sec.getBoundingClientRect().top < 160) best = +sec.getAttribute("data-st"); });
       if (best !== here) { here = best; drawTl(); }
     }, { passive: true });
-    menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
+    menu.addEventListener("click", function (ev) {
+      if (ev.target.closest(".fl-ovgo")) { var ov = document.getElementById("fl-ov"); if (ov) ov.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      var b = ev.target.closest("button[data-i]"); if (b) jump(b);
+    });
+    var ovb = document.getElementById("fl-ov");
+    if (ovb) ovb.addEventListener("click", function (ev) {
+      if (ev.target.closest(".fl-ovprint")) { document.documentElement.classList.add("fl-printov"); window.print(); setTimeout(function () { document.documentElement.classList.remove("fl-printov"); }, 500); return; }
+      var b = ev.target.closest(".fl-ovtl button[data-i]"); if (b) jump(b);
+    });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
     tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><svg class="fl-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/><circle class="fl-ringv" cx="18" cy="18" r="15" pathLength="100"/></svg><span class="fl-tt" aria-live="off"></span>' +
@@ -143,7 +151,20 @@
           }).join("") + "</div></li>";
         }).join("") + "</ol>" +
         '<p class="fl-key"><span class="fl-k-teach">' + ico(KI.teach) + 'Teach</span><span class="fl-k-do">' + ico(KI["do"]) + 'Pupils do</span><span class="fl-k-check">' + ico(KI.check) + 'Check answers</span><span class="muted">' + tot + " minutes. Tap a step to jump to it.</span></p>";
-      if (menu) menu.innerHTML = '<p class="fl-mh">In this lesson</p>' + G.map(function (g) {
+      // the Lesson overview's timeline (stage 3b): one row per section with its minutes, for the chosen length
+      var ovt = document.querySelector(".fl-ovtl");
+      if (ovt) {
+        var at0 = 0;
+        // every step with its minutes, under a heading for each part
+        ovt.innerHTML = G.map(function (g) {
+          return (/^Part/.test(g.n) ? '<li class="fl-ovph">' + esc(g.n) + "</li>" : "") + g.at.map(function (i) {
+            var from = at0; at0 += ST[i].m[len];
+            return '<li><span class="fl-ovt">' + from + "-" + at0 + '</span><button type="button" class="fl-ms2 fl-kd-' + kindOf(i) + '" data-i="' + i + '">' + (ST[i].ic || "") + "<span>" + esc(ST[i].L || ST[i].n) + "</span></button></li>";
+          }).join("");
+        }).join("");
+        document.querySelector(".fl-ovmin").textContent = "(" + tot + " minutes)";
+      }
+      if (menu) menu.innerHTML = '<p class="fl-mh">In this lesson</p><div class="fl-mg"><button type="button" class="fl-mgh fl-ovgo"><b>Overview</b></button></div>' + G.map(function (g) {
         var m = g.at.reduce(function (a, i) { return a + ST[i].m[len]; }, 0), on = g.at.indexOf(here) >= 0, done = here > g.at[g.at.length - 1];
         return '<div class="fl-mg' + (on ? " on" : "") + (done ? " done" : "") + '"><button type="button" class="fl-mgh" data-i="' + g.at[0] + '"><b>' + (done ? ico(I.tick) : "") + esc(g.n) + "</b><span>" + m + "</span></button>" +
           (g.at.length > 1 && on ? g.at.map(function (i) { var x = ST[i]; return '<button type="button" class="fl-ms2 fl-kd-' + kindOf(i) + (i === here ? " on" : "") + '" data-i="' + i + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.L || x.s || x.n) + "</span><i>" + x.m[len] + "</i></button>"; }).join("") : "") + "</div>";
