@@ -496,28 +496,39 @@
     });
   }
 
-  // ======================================================== the end: podium, Gems into Brittcoins, teacher summary
+  // ======================================================== the end: no podium in lessons (Zack 2026-12-12, site check 33 + T6)
+  // Board: the class result, how each activity went and the most missed items (never names). Pupil: only their own result.
   function endScreen(s, host) {
     var box = document.createElement("div");
-    box.className = "fl-end";
-    var top3 = (s.top || []).slice(0, 3), order = [1, 0, 2];
-    var pod = '<div class="fl-pod">' + order.map(function (i) {
-      var p = top3[i]; if (!p) return '<div class="fl-pod-c e"></div>';
-      return '<div class="fl-pod-c p' + (i + 1) + '">' + face(p.look) + "<b>" + esc(p.nick) + '</b><div class="fl-pod-b"><span>' + ["1st", "2nd", "3rd"][i] + "</span><span>" + ico(I.gem) + p.gems + "</span></div></div>";
-    }).join("") + "</div>";
-    var me = "";
-    if (!host && s.me) {
-      var pz = s.prize || {};
-      me = '<div class="fl-endme"><p>' + ico(I.gem) + "You earned <b>" + s.me.gems + " Gems</b>" + (s.rank ? " and came " + s.rank + (s.rank === 1 ? "st" : s.rank === 2 ? "nd" : s.rank === 3 ? "rd" : "th") : "") + ".</p>" +
-        (pz.coins ? '<p class="fl-coins">' + (window.MBZA && MBZA.coin ? MBZA.coin() : "") + "Cashed in: <b>+" + pz.coins + " Brittcoins</b>" + (pz.pb ? " (new personal best!)" : "") + "</p>" : pz.guest ? '<p class="muted">Signed-in pupils turn their Gems into Brittcoins.</p>' : "") + "</div>";
+    box.className = "fl-end" + (host ? " fl-endh" : "");
+    var pct = function (r, n) { return Math.round(100 * r / Math.max(1, n)); };
+    var body = "";
+    if (host) {
+      var all = s.top || [], res = s.res || {}, R = 0, N = 0, miss = [];
+      all.forEach(function (p) { R += p.right; N += p.n; });
+      var rows = Object.keys(res).map(Number).sort(function (x, y) { return x - y; }).map(function (k) {
+        var r = res[k], sec = slides[k], h = sec && sec.querySelector("h2,h3"), nm = h ? h.textContent.trim() : "Slide " + (k + 1), p = pct(r.r, r.n);
+        if (r.m) miss.push([r.m[0], r.m[1]]);
+        return '<li><span class="fl-erow-n">' + esc(nm) + '</span><span class="fl-ebar" role="img" aria-label="' + p + '% right"><i style="width:' + p + '%"></i></span><b>' + p + "%</b>" +
+          '<span class="fl-erow-d">' + r.d + " of " + all.length + " done</span></li>";
+      }).join("");
+      miss.sort(function (x, y) { return y[1] - x[1]; });
+      var csv = "Name,Gems,Activities right,Activities out of,Written answer marks\n" + all.map(function (p) { return '"' + p.nick.replace(/"/g, "") + '",' + p.gems + "," + p.right + "," + p.n + "," + (p.marked || 0); }).join("\n");
+      body = '<h2>' + ico(I.star) + "Lesson finished</h2>" +
+        '<div class="fl-estats"><div><b>' + all.length + "</b><span>pupils joined</span></div><div><b>" + pct(R, N) + "%</b><span>answers right</span></div><div><b>" + R + " of " + N + "</b><span>activity answers</span></div></div>" +
+        '<div class="fl-ecols"><section><h3>How each activity went</h3>' + (rows ? '<ul class="fl-erows">' + rows + "</ul>" : '<p class="muted">No activities were checked.</p>') + "</section>" +
+        "<section><h3>Most missed</h3>" + (miss.length ? '<ol class="fl-emiss">' + miss.slice(0, 6).map(function (m) { return "<li><span>" + esc(m[0]) + "</span><b>" + m[1] + " missed</b></li>"; }).join("") + "</ol><p class=\"muted\">Go over these next lesson, or set them as homework.</p>" : '<p class="muted">Nothing was missed by more than one pupil.</p>') + "</section></div>" +
+        '<div class="fl-ebtns"><a class="stepbtn main" download="' + esc(slug) + '-marks.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent(csv) + '">' + ico(I.dl) + "<span>Download marks</span></a>" +
+        '<button type="button" class="stepbtn fl-endx">' + ico(I.x) + "<span>Close</span></button></div>";
+    } else {
+      var me = s.me || { gems: 0 }, pz = s.prize || {};
+      body = (me.look ? '<div class="fl-eface">' + face(me.look) + "</div>" : "") + "<h2>Well done" + (me.nick ? ", " + esc(me.nick) : "") + "!</h2>" +
+        '<div class="fl-estats">' + (me.n ? "<div><b>" + me.right + " of " + me.n + "</b><span>answers right</span></div>" : "") + "<div><b>" + ico(I.gem) + me.gems + "</b><span>Gems earned</span></div>" +
+        (pz.coins ? "<div><b>" + (window.MBZA && MBZA.coin ? MBZA.coin() : "") + "+" + pz.coins + "</b><span>Brittcoins" + (pz.pb ? " (new best!)" : "") + "</span></div>" : "") + "</div>" +
+        (pz.guest ? '<p class="muted">Signed-in pupils turn their Gems into Brittcoins.</p>' : "") +
+        '<p class="muted">Only you can see this.</p><div class="fl-ebtns"><button type="button" class="stepbtn main fl-endx">' + ico(I.x) + "<span>Close</span></button></div>";
     }
-    var sum = "";
-    if (host && s.top) {
-      var all = s.top, csv = "Name,Gems,Activities right,Activities out of,Written answer marks\n" + all.map(function (p) { return '"' + p.nick.replace(/"/g, "") + '",' + p.gems + "," + p.right + "," + p.n + "," + (p.marked || 0); }).join("\n");
-      sum = '<div class="fl-endsum"><h3>Lesson summary</h3><p>' + all.length + " pupils · " + all.reduce(function (a, p) { return a + p.right; }, 0) + " of " + all.reduce(function (a, p) { return a + p.n; }, 0) + " activity answers right</p>" +
-        '<a class="stepbtn" download="' + esc(slug) + '-marks.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent(csv) + '">' + ico(I.dl) + "<span>Download marks</span></a></div>";
-    }
-    box.innerHTML = '<div class="fl-endin"><h2>' + ico(I.star) + "Lesson podium</h2>" + pod + me + sum + '<button type="button" class="stepbtn fl-endx">' + ico(I.x) + "<span>Close</span></button></div>";
+    box.innerHTML = '<div class="fl-endin">' + body + "</div>";
     document.body.appendChild(box);
     box.querySelector(".fl-endx").addEventListener("click", function () { box.remove(); if (!host) location.href = "/"; });
   }
