@@ -21,7 +21,7 @@ except ImportError:   # the site still builds, without the downloads
     HAVE_PPTX = False
 
 LEVELS = [("Bronze", "Get going"), ("Silver", "Build up"), ("Gold", "Stretch")]
-BLOCKS = {"text", "cards", "compare", "steps", "pic"}
+BLOCKS = {"text", "cards", "compare", "steps", "pic", "code"}
 
 DIAGRAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "diagrams")
 
@@ -140,7 +140,10 @@ def strip_tags(s):
 
 def good_bad(point):
     m = re.match(r"(Good|Bad):\s*(.*)", point)
-    return (m.group(1).lower(), m.group(2)) if m else ("", point)
+    if m:
+        return (m.group(1).lower(), m.group(2))
+    m = re.match(r"([+-]) (.*)", point)   # "+ point" and "- point" work too
+    return ({"+": "good", "-": "bad"}[m.group(1)], m.group(2)) if m else ("", point)
 
 
 # ---------------------------------------------------------------- the lesson page
@@ -217,7 +220,7 @@ def build(ctx, lessons):
 {"".join(block_html(b, e, svg, badge) for b in p.get("explain", []))}{tnote(p.get("teacher", ""))}{guide([("Say", e(p.get("guide", {}).get("say", ""))), ("What you need to know", e(p.get("guide", {}).get("know", ""))), ("Watch for", e(p.get("guide", {}).get("watch", "")))])}</section>''')
             t = p.get("try")
             if t and t.get("embed"):
-                src = f'{sub_url(sub)}?embed={e(t["embed"])}' + (f'&amp;part={e(t["part"])}' if t.get("part") else "")
+                src = f'{sub_url(t.get("sub") or sub)}?embed={e(t["embed"])}' + (f'&amp;part={e(t["part"])}' if t.get("part") else "")
                 S.append(f'''<section class="ls-s ls-ex fl-try" data-part="Part {pi}: Try it"{st(f"try{pi}")}><p class="ls-exh">{svg("play")}Try it: {e(t.get("label", ""))}</p>
 <iframe class="ls-frame" data-e="{e(t["embed"])}" src="{src}" title="{e(t.get("label", "Try it"))}" loading="lazy"></iframe>{guide([("Run it", "We do: work it on the board together. Ask a pupil to say what to press or type, then check as a class. Two or three goes is plenty.")])}</section>''')
             for a in p.get("activities", []):
@@ -363,13 +366,18 @@ def act_html(a, e, svg, key):
 def block_html(b, e, svg, badge):
     t = b["type"]
     if t == "pic":
+        if b.get("side"):   # the picture beside its explanation (uses the white space, Zack 2026-12-12)
+            return f'<div class="fl-split"><div>{"".join(block_html(x, e, svg, badge) for x in b["side"])}</div>{pic(b["id"], e(b.get("caption", "")))}</div>'
         return pic(b["id"], e(b.get("caption", "")))
+    if t == "code":   # code boxes side by side, e.g. Python beside OCR Exam Reference Language
+        return '<div class="fl-cx">' + "".join(f'<div class="fl-cxb"><h3>{svg(c.get("icon", "code"))}{e(c["title"])}</h3><pre>{e(c["code"])}</pre>{f"""<p>{e(c["note"])}</p>""" if c.get("note") else ""}</div>' for c in b["cols"]) + "</div>"
     if t == "text":
         # worked examples, exam tips and warnings get their own coloured box with an icon (Zack 2026-12-12)
         for pre, cls, ic, lab in (("Worked example:", "fl-cw", "pen", "Worked example"), ("Exam tip:", "fl-ct", "target", "Exam tip"),
                                   ("Careful:", "fl-cc", "warning", "Careful"), ("Memory trick:", "fl-cm", "bulb", "Memory trick")):
             if b["text"].startswith(pre):
-                return f'<p class="fl-call {cls}"><b>{svg(ic)}{lab}</b>{b["text"][len(pre):].strip()}</p>'
+                body = re.sub(r"^((?:<b>)?)([a-z])", lambda m: m.group(1) + m.group(2).upper(), b["text"][len(pre):].strip())   # the label is on its own line, so the text starts with a capital
+                return f'<p class="fl-call {cls}"><b>{svg(ic)}{lab}</b>{body}</p>'
         return f'<p class="fl-text">{b["text"]}</p>'   # may hold <b> tags
     if t == "cards":
         return '<div class="fl-cards">' + "".join(f'<div class="fl-c">{badge(c.get("icon", "bulb"))}<b>{e(c["title"])}</b><span>{e(c.get("text", ""))}</span></div>' for c in b["items"]) + "</div>"
@@ -466,7 +474,7 @@ def new_slide(prs, title, kicker="", notes=""):
 
 
 def blocks_pptx(s, blocks, y0=1.6):
-    blocks = [b for b in blocks if b["type"] != "pic"]   # diagrams are web only for now (no SVG renderer in the build)
+    blocks = [x for b in blocks for x in (b.get("side", []) if b["type"] == "pic" else [b])]   # diagrams are web only for now (no SVG renderer in the build); the text beside one stays
     room = H - 0.7 - y0
     n = len(blocks)
     # the big visual block gets most of the room, a text block a strip
@@ -500,6 +508,13 @@ def blocks_pptx(s, blocks, y0=1.6):
                 c = box(s, x + 0.15, y + h / 2 - 0.3, 0.6, 0.6, fill=C["accent"], shape=MSO_SHAPE.OVAL)
                 text(s, 0, 0, 0, 0, str(i + 1), size=18, bold=True, color="white", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=c)
                 text(s, x + 0.85, y + 0.05, cw - 0.95, h - 0.1, it, anchor=MSO_ANCHOR.MIDDLE, big=18, small=11)
+        elif t == "code":
+            k = len(b["cols"]); gap = 0.3; cw = (W - 1.2 - gap * (k - 1)) / k
+            for i, c in enumerate(b["cols"]):
+                x = 0.6 + i * (cw + gap)
+                box(s, x, y, cw, h, fill=C["white"], line=C["line"])
+                text(s, x + 0.15, y + 0.1, cw - 0.3, 0.5, c["title"], size=20, bold=True, color="accent")
+                text(s, x + 0.15, y + 0.65, cw - 0.3, h - 0.75, [(ln.replace("  ", "\u00a0\u00a0") or " ", {}) for ln in c["code"].split("\n")], big=18, small=10)
         elif t == "compare":
             k = len(b["cols"]); gap = 0.3; cw = (W - 1.2 - gap * (k - 1)) / k
             for i, c in enumerate(b["cols"]):

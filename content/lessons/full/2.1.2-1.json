@@ -1,0 +1,703 @@
+{
+ "sub": "2.1.2",
+ "n": 1,
+ "title": "Flowcharts",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "flowchart",
+ "aim": "To know the flowchart symbols and to read, follow and draw flowcharts that use sequence, selection and loops.",
+ "success": [
+  "Bronze: I can name the flowchart symbols and say what each one is for.",
+  "Silver: I can follow a flowchart with a decision and say what it outputs.",
+  "Gold: I can draw a flowchart with a loop for a given problem."
+ ],
+ "teacher": "The Fast Four recaps computational thinking. Flowchart is the focus word. Pupils will draw flowcharts in their workbooks: a pencil and ruler help. In the exam, a flowchart with the wrong shapes loses marks, so be strict about shapes from the start.",
+ "fastfour": {
+  "from": "2.1.1 Computational thinking",
+  "questions": [
+   {
+    "q": "What does abstraction mean?",
+    "a": "Removing detail that is not needed",
+    "wrong": [
+     "Breaking a problem into parts",
+     "Putting steps in order",
+     "Writing code quickly"
+    ],
+    "why": "Abstraction keeps only what matters for the problem."
+   },
+   {
+    "q": "Breaking a big problem into smaller ones is called...",
+    "a": "Decomposition",
+    "wrong": [
+     "Abstraction",
+     "Iteration",
+     "Debugging"
+    ],
+    "why": "Smaller problems are easier to solve and test."
+   },
+   {
+    "q": "What is an algorithm?",
+    "a": "Step-by-step instructions to solve a problem",
+    "wrong": [
+     "A programming language",
+     "A diagram of a network",
+     "A type of error"
+    ],
+    "why": "It is the plan, before any code is written."
+   },
+   {
+    "q": "A program adds two numbers and shows the answer. What is the output?",
+    "a": "The answer",
+    "wrong": [
+     "The two numbers",
+     "The adding",
+     "The keyboard"
+    ],
+    "why": "The numbers are the inputs, adding is the process, the answer is the output."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Algorithm",
+   "def": "A set of step-by-step instructions to solve a problem.",
+   "icon": "list"
+  },
+  {
+   "word": "Flowchart",
+   "def": "A diagram of an algorithm. Standard shapes are joined by arrows that show the order of the steps.",
+   "icon": "flowchart",
+   "focus": true,
+   "example": "A flowchart for making toast: Start, put the bread in, 'Is it brown?'. No: wait and ask again. Yes: take it out, Stop.",
+   "not": "The shapes are not decoration. Each shape has one meaning, and using the wrong one loses marks."
+  },
+  {
+   "word": "Decision",
+   "def": "A yes or no question in a flowchart. It is drawn as a diamond with two ways out.",
+   "icon": "fork"
+  }
+ ],
+ "parts": [
+  {
+   "title": "The symbols",
+   "icon": "flowchart",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "flow-symbols"
+    },
+    {
+     "type": "text",
+     "text": "A flowchart always begins with <b>Start</b> and finishes with <b>Stop</b>. Arrows show which step comes next."
+    },
+    {
+     "type": "text",
+     "text": "Careful: <b>input</b> and <b>output</b> share one shape, the parallelogram. A <b>process</b> (a calculation or setting a variable) goes in a rectangle."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: every <b>decision</b> needs <b>two</b> arrows out, labelled <b>Yes</b> and <b>No</b> (or True and False)."
+    }
+   ],
+   "try": {
+    "embed": "flowchart-symbols",
+    "label": "Which flowchart symbol would you use?",
+    "part": "t1"
+   },
+   "teacher": "Pupils sketch each symbol in their workbook with its name. Ask: which shape for 'total = total + 1'? (Process.) Which for 'print total'? (Output.)",
+   "guide": {
+    "say": "A flowchart is a picture of an algorithm. There are only a few shapes to learn, and each has one job.",
+    "know": "Terminator (rounded) = start/stop. Parallelogram = input or output. Rectangle = process. Diamond = decision with Yes/No. Rectangle with double sides = sub program. Arrows give the order.",
+    "watch": "Pupils put outputs in rectangles, and forget to label the Yes and No arrows on a decision."
+   },
+   "task": {
+    "title": "The symbols",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which shape is used for Start and Stop?",
+        "lines": 1,
+        "answer": "A rounded box (the terminator).",
+        "hint": "It is the first and last shape."
+       },
+       {
+        "q": "Which shape is used for a yes or no question?",
+        "lines": 1,
+        "answer": "A diamond (decision).",
+        "hint": "It has two ways out."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Which symbol would you use for each of these? (a) INPUT age (b) total = a + b (c) Is age more than 17?",
+        "lines": 3,
+        "answer": "(a) Input / output: parallelogram. (b) Process: rectangle. (c) Decision: diamond.",
+        "hint": "Data in or out, doing something, or a question?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why a decision has two arrows coming out of it but a process has only one.",
+        "lines": 2,
+        "answer": "A decision asks a question with two possible answers, yes or no, and the algorithm does something different for each. A process just does one thing and carries on.",
+        "hint": "How many answers does a yes or no question have?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the symbol",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "Rounded box",
+       "Start or Stop"
+      ],
+      [
+       "Parallelogram",
+       "Input or output"
+      ],
+      [
+       "Rectangle",
+       "Process"
+      ],
+      [
+       "Diamond",
+       "Decision"
+      ],
+      [
+       "Arrow",
+       "Direction to go next"
+      ]
+     ],
+     "gold": {
+      "do": "Match each instruction to the symbol it needs.",
+      "pairs": [
+       [
+        "score = score + 1",
+        "Rectangle (process)"
+       ],
+       [
+        "OUTPUT score",
+        "Parallelogram (output)"
+       ],
+       [
+        "score > 10?",
+        "Diamond (decision)"
+       ],
+       [
+        "Stop",
+        "Rounded box (terminator)"
+       ],
+       [
+        "Run the sub program checkAnswer",
+        "Rectangle with double sides"
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "A pupil draws 'INPUT name' in a rectangle. What is wrong, and why does it matter?",
+      "answer": "Inputs go in a parallelogram. A rectangle means a process. Someone reading the flowchart would be misled, and it loses the mark in an exam.",
+      "hint": "Which shape is for data going in or out?",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Hold up each shape (or point at the board) and ask for an example.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "A flowchart begins with [[Start]] and finishes with [[Stop]]. A calculation goes in a [[rectangle]]. A question goes in a [[diamond]], which has [[two]] arrows out.",
+     "extra": [
+      "circle",
+      "three"
+     ],
+     "bronze": {
+      "text": "A flowchart begins with [[Start]] and finishes with [[Stop]]. A question goes in a [[diamond]].",
+      "extra": []
+     },
+     "teacher": "Check 'process' and 'output' are not swapped.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Following a flowchart",
+   "icon": "route",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "flow-selection",
+     "side": [
+      {
+       "type": "text",
+       "text": "To <b>follow</b> a flowchart, begin at Start and follow the arrows. At a <b>decision</b>, answer the question and take the <b>Yes</b> or the <b>No</b> arrow."
+      },
+      {
+       "type": "text",
+       "text": "A decision makes the algorithm take different paths. This is called <b>selection</b>."
+      },
+      {
+       "type": "text",
+       "text": "Worked example: the mark is <b>62</b>. Is 62 &gt;= 50? <b>Yes</b>, so follow the Yes arrow. The output is <b>Pass</b>."
+      },
+      {
+       "type": "text",
+       "text": "Careful: &gt;= means <b>greater than or equal to</b>, so a mark of exactly 50 is a Pass."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "following-a-flowchart",
+    "label": "Pick an age, then follow the cinema ticket flowchart.",
+    "part": "t1"
+   },
+   "teacher": "Trace the flowchart on the board with a finger for two marks: 62 and 30. Then ask for a mark that tests the boundary (50).",
+   "guide": {
+    "say": "Following a flowchart is like following directions: one step at a time, and at every question you pick a road.",
+    "know": "Selection = a decision that chooses between paths. Comparison symbols: > greater than, < less than, >= greater than or equal, <= less than or equal, == equal to, != not equal to.",
+    "watch": "Pupils read >= as just 'greater than' and get the boundary value wrong. Always test the boundary."
+   },
+   "task": {
+    "title": "Follow it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Use the Pass or Resit flowchart. What is the output when the mark is 70?",
+        "lines": 1,
+        "answer": "Pass.",
+        "hint": "Is 70 >= 50?"
+       },
+       {
+        "q": "What is the output when the mark is 20?",
+        "lines": 1,
+        "answer": "Resit.",
+        "hint": "Is 20 >= 50?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "What is the output when the mark is exactly 50? Explain why.",
+        "lines": 2,
+        "answer": "Pass, because >= means greater than or equal to, and 50 is equal to 50.",
+        "hint": "Look closely at the symbol in the diamond."
+       },
+       {
+        "q": "Write the decision you would put in a diamond to check that an age is 18 or over.",
+        "lines": 1,
+        "answer": "age >= 18?",
+        "hint": "Use the same symbol as the worked example."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "The school wants the flowchart to also output 'Distinction' for marks of 80 or more. Describe what you would add.",
+        "lines": 3,
+        "answer": "Add a second decision, mark >= 80?, before the first one (or on the Yes path). Yes goes to OUTPUT 'Distinction'. No carries on to the mark >= 50 decision.",
+        "hint": "You need another diamond."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "What happens when the mark is 30?",
+     "do": "The mark entered is 30. Drag the steps into the order the flowchart does them.",
+     "items": [
+      "Start",
+      "INPUT mark (30)",
+      "Is mark >= 50? No",
+      "OUTPUT \"Resit\"",
+      "Stop"
+     ],
+     "teacher": "Ask what would change for a mark of 90.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "What is the output?",
+     "do": "Use the Pass or Resit flowchart. Fill in the output for each mark.",
+     "head": [
+      "Mark entered",
+      "Output"
+     ],
+     "rows": [
+      [
+       "75",
+       {
+        "a": "Pass"
+       }
+      ],
+      [
+       "49",
+       {
+        "a": "Resit"
+       }
+      ],
+      [
+       "50",
+       {
+        "a": "Pass"
+       }
+      ],
+      [
+       "0",
+       {
+        "a": "Resit"
+       }
+      ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "80",
+        {
+         "a": "Pass"
+        }
+       ],
+       [
+        "20",
+        {
+         "a": "Resit"
+        }
+       ],
+       [
+        "65",
+        {
+         "a": "Pass"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "The decision is changed to: mark > 50? Fill in the output for each mark.",
+      "rows": [
+       [
+        "75",
+        {
+         "a": "Pass"
+        }
+       ],
+       [
+        "50",
+        {
+         "a": "Resit (50 is not greater than 50)"
+        }
+       ],
+       [
+        "51",
+        {
+         "a": "Pass"
+        }
+       ],
+       [
+        "49",
+        {
+         "a": "Resit"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Which three marks would you use to test the decision mark >= 50? Explain your choice.",
+      "answer": "49, 50 and 51 (the boundary and the values each side of it), because mistakes such as using > when >= is needed only show up at the boundary.",
+      "hint": "Where is a mistake most likely to show?",
+      "lines": 2
+     },
+     "teacher": "Do the first row together.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Loops, and drawing your own",
+   "icon": "cycle",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "flow-loop",
+     "side": [
+      {
+       "type": "text",
+       "text": "A <b>loop</b> repeats steps. In a flowchart you can see a loop because an arrow goes <b>back up</b> to an earlier step. Repeating is called <b>iteration</b>."
+      },
+      {
+       "type": "text",
+       "text": "Here the No arrow goes back to the input, so the algorithm keeps asking until the password is right."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Draw <b>Start</b>.",
+      "Add each input, process and decision in order, in the <b>right shapes</b>.",
+      "Label every decision <b>Yes</b> and <b>No</b>.",
+      "Join with arrows and finish with <b>Stop</b>."
+     ]
+    }
+   ],
+   "try": {
+    "embed": "the-three-constructs",
+    "label": "Sequence, selection or iteration? Which construct is each one?",
+    "part": "t1",
+    "sub": "2.2.1"
+   },
+   "teacher": "Model drawing the 'keep asking until more than 0' flowchart on the board after pupils have tried the exam question, using the mark scheme.",
+   "guide": {
+    "say": "Loops save us repeating ourselves. In a flowchart, look for the arrow that goes backwards.",
+    "know": "The three constructs: sequence (steps in order), selection (a decision picks a path), iteration (a loop repeats). A loop needs a decision that eventually lets it stop, or it is infinite.",
+    "watch": "Pupils draw the loop arrow to the wrong place (often back to Start), or forget a way out of the loop."
+   },
+   "task": {
+    "title": "Loops",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "How can you tell that a flowchart has a loop in it?",
+        "lines": 1,
+        "answer": "An arrow goes back to an earlier step.",
+        "hint": "Look at where the No arrow goes in the password flowchart."
+       },
+       {
+        "q": "What is the name for repeating steps in an algorithm?",
+        "lines": 1,
+        "answer": "Iteration.",
+        "hint": "It begins with i."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Use the password flowchart. A user types 'cat', then 'dog', then 'abc'. How many times does INPUT password run, and what is the output?",
+        "lines": 2,
+        "answer": "3 times. The output is Welcome.",
+        "hint": "Count once for each thing they type."
+       },
+       {
+        "q": "What would happen if the user never typed the right password?",
+        "lines": 1,
+        "answer": "The loop would repeat forever (an infinite loop).",
+        "hint": "Is there another way out?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Describe a flowchart that outputs the numbers 1 to 5 using a loop. Say which symbols you would use.",
+        "lines": 4,
+        "answer": "Start. Process: count = 1. Output count. Process: count = count + 1. Decision: count > 5? No goes back to the output. Yes goes to Stop.",
+        "hint": "You need a variable that counts, and a decision to stop the loop."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "A loop is shown by an arrow going back to an earlier step."
+      },
+      {
+       "t": "A decision has one arrow coming out of it.",
+       "fix": "A decision has two arrows out: Yes and No."
+      },
+      {
+       "t": "Every flowchart needs a Start and a Stop."
+      },
+      {
+       "t": "OUTPUT \"Welcome\" goes in a diamond.",
+       "fix": "An output goes in a parallelogram."
+      }
+     ],
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "Repeating steps is called selection.",
+        "fix": "Repeating steps is iteration. Selection is choosing a path."
+       },
+       {
+        "t": "A loop is shown by an arrow going back to an earlier step."
+       },
+       {
+        "t": "A decision has one arrow coming out of it.",
+        "fix": "A decision has two arrows out: Yes and No."
+       },
+       {
+        "t": "A loop with no way out repeats forever."
+       },
+       {
+        "t": "count = count + 1 goes in a parallelogram.",
+        "fix": "It is a process, so it goes in a rectangle."
+       }
+      ]
+     },
+     "teacher": "Pupils correct each wrong one.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Draw your flowchart in your workbook. Then mark your own answer.",
+     "q": "Draw a flowchart for this algorithm: ask the user for a number. Keep asking until the number is more than 0. Then output 'Thank you'.",
+     "marks": 4,
+     "lines": 8,
+     "ms": [
+      "Start and Stop in rounded boxes (1)",
+      "INPUT number in a parallelogram (1)",
+      "Decision number > 0? in a diamond, with Yes and No labelled (1)",
+      "No loops back to the input and Yes goes to OUTPUT 'Thank you' (1)"
+     ],
+     "bronze": {
+      "q": "Draw a flowchart for this algorithm: ask the user for a number. Keep asking until the number is more than 0. Then output 'Thank you'. You need: Start, one input, one decision (number > 0?), one output, Stop."
+     },
+     "stretch": {
+      "q": "Change your flowchart so it also counts how many tries the user needed, and outputs the count. Describe what you add.",
+      "answer": "A process tries = 0 after Start, a process tries = tries + 1 after the input (inside the loop), and OUTPUT tries before Stop.",
+      "hint": "You need a variable that goes up by 1 each time round the loop.",
+      "lines": 3,
+      "on60": true
+     },
+     "teacher": "Pupils draw in the workbook box. Then draw the answer on the board from the mark scheme.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "Which shape is used for a decision?",
+   "a": "A diamond."
+  },
+  {
+   "q": "What do the two arrows out of a decision need?",
+   "a": "Labels: Yes and No (or True and False)."
+  },
+  {
+   "q": "How do you spot a loop in a flowchart?",
+   "a": "An arrow goes back to an earlier step."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.2",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.2 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.2, with more Try its."
+  },
+  {
+   "label": "2.1.2 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

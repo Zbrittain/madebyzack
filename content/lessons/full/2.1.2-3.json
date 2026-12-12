@@ -1,0 +1,783 @@
+{
+ "sub": "2.1.2",
+ "n": 3,
+ "title": "Trace tables and errors",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "search",
+ "aim": "To follow an algorithm one line at a time with a trace table, and to find and fix syntax and logic errors.",
+ "success": [
+  "Bronze: I can fill in a trace table for a short algorithm with no loop.",
+  "Silver: I can trace an algorithm with a loop and give its output.",
+  "Gold: I can find a logic error in an algorithm and correct it."
+ ],
+ "teacher": "The Fast Four recaps Python and OCR reference language. Trace table is the focus word. Insist pupils work one line at a time and write a new row every time something changes: skipping ahead in their heads is where marks go.",
+ "fastfour": {
+  "from": "2.1.2 Python and OCR reference language",
+  "questions": [
+   {
+    "q": "Which word finishes an if statement in OCR reference language?",
+    "a": "endif",
+    "wrong": [
+     "end",
+     "stop",
+     "fi"
+    ],
+    "why": "if ... then ... endif."
+   },
+   {
+    "q": "What does 17 MOD 5 give?",
+    "a": "2",
+    "wrong": [
+     "3",
+     "3.4",
+     "12"
+    ],
+    "why": "MOD is the remainder: 17 = 3 x 5 + 2."
+   },
+   {
+    "q": "for i = 0 to 4: how many times does the loop run?",
+    "a": "5",
+    "wrong": [
+     "4",
+     "3",
+     "6"
+    ],
+    "why": "It runs for 0, 1, 2, 3 and 4."
+   },
+   {
+    "q": "Which symbol compares two values to see if they are equal?",
+    "a": "==",
+    "wrong": [
+     "=",
+     "!=",
+     "=>"
+    ],
+    "why": "One = stores a value. Two == compares."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Trace table",
+   "def": "A table that records the value of each variable, and any output, as an algorithm is followed line by line.",
+   "icon": "grid",
+   "focus": true,
+   "example": "Each column is a variable (plus one for output). Each row is a line of the algorithm that was run.",
+   "not": "Do not skip lines or do several in your head. One line, one row.",
+   "pic": "trace-table-example"
+  },
+  {
+   "word": "Syntax error",
+   "def": "Code that breaks the rules of the language, so the program will not run.",
+   "icon": "xcircle"
+  },
+  {
+   "word": "Logic error",
+   "def": "The program runs, but gives the wrong result because the algorithm is wrong.",
+   "icon": "bug"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Trace tables",
+   "icon": "grid",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "trace-table-example",
+     "side": [
+      {
+       "type": "code",
+       "cols": [
+        {
+         "title": "The algorithm",
+         "code": "1  x = 3\n2  total = x * 2\n3  x = x + 1\n4  print(total + x)"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "A <b>trace table</b> has a column for each <b>variable</b> and one for <b>output</b>. Follow the algorithm <b>one line at a time</b> and write down what changes."
+      },
+      {
+       "type": "text",
+       "text": "Worked example: line 2 sets total to 3 x 2 = <b>6</b>. Line 3 changes x to <b>4</b>. Line 4 prints 6 + 4 = <b>10</b>."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "trace-tables",
+    "label": "Trace tables: follow one on the board."
+   },
+   "teacher": "Cover the table and reveal one row at a time. Ask: what changes on this line? What stays the same?",
+   "guide": {
+    "say": "A trace table is a way of being the computer: slowly, one line at a time, writing everything down.",
+    "know": "Columns = variables + output. Rows = each step. A variable keeps its value until a line changes it. Trace tables are used to find logic errors and to work out what an algorithm does.",
+    "watch": "Pupils use the old value of a variable after it has changed, or work out several lines in their head and miss a step."
+   },
+   "task": {
+    "title": "Trace it",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What goes in the columns of a trace table?",
+        "lines": 1,
+        "answer": "The variables, and the output.",
+        "hint": "Look at the headings."
+       },
+       {
+        "q": "After the line x = 3 runs, what is the value of x?",
+        "lines": 1,
+        "answer": "3.",
+        "hint": "The = stores the value."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Trace this and give the output:\na = 5\nb = a + 2\na = b * 2\nprint(a)",
+        "lines": 3,
+        "answer": "a = 5, then b = 7, then a = 14. The output is 14.",
+        "hint": "Line 3 uses the new value of b."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Trace this and give the output. Explain what the algorithm does to a and b.\na = 4\nb = 9\ntemp = a\na = b\nb = temp\nprint(a, b)",
+        "lines": 4,
+        "answer": "temp = 4, a = 9, b = 4. Output: 9 4. It swaps the values of a and b, using temp so the first value is not lost.",
+        "hint": "Why is temp needed?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Complete the trace table",
+     "do": "Trace: 1) n = 10   2) n = n - 4   3) d = n * 2   4) print(d). Fill in the empty boxes.",
+     "head": [
+      "Line",
+      "n",
+      "d",
+      "Output"
+     ],
+     "rows": [
+      [
+       "1",
+       {
+        "a": "10"
+       },
+       "",
+       ""
+      ],
+      [
+       "2",
+       {
+        "a": "6"
+       },
+       "",
+       ""
+      ],
+      [
+       "3",
+       "6",
+       {
+        "a": "12"
+       },
+       ""
+      ],
+      [
+       "4",
+       "6",
+       "12",
+       {
+        "a": "12"
+       }
+      ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "1",
+        "10",
+        "",
+        ""
+       ],
+       [
+        "2",
+        {
+         "a": "6"
+        },
+        "",
+        ""
+       ],
+       [
+        "3",
+        "6",
+        {
+         "a": "12"
+        },
+        ""
+       ],
+       [
+        "4",
+        "6",
+        "12",
+        {
+         "a": "12"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Trace: 1) n = 10   2) n = n MOD 4   3) d = n ^ 3   4) print(d + n). Fill in the empty boxes.",
+      "rows": [
+       [
+        "1",
+        {
+         "a": "10"
+        },
+        "",
+        ""
+       ],
+       [
+        "2",
+        {
+         "a": "2"
+        },
+        "",
+        ""
+       ],
+       [
+        "3",
+        "2",
+        {
+         "a": "8"
+        },
+        ""
+       ],
+       [
+        "4",
+        "2",
+        "8",
+        {
+         "a": "10"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "What would the output of the first algorithm (n = 10, n = n - 4, d = n * 2) be if lines 2 and 3 were swapped? What does this show?",
+      "answer": "d = 20, then n = 6, so the output is 20. It shows the order of the lines matters.",
+      "hint": "Trace it again in the new order.",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Do the first row together.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "A trace table has a column for each [[variable]] and one for the [[output]]. You follow the algorithm one [[line]] at a time and write a new [[row]] when a value changes.",
+     "extra": [
+      "loop",
+      "page"
+     ],
+     "bronze": {
+      "text": "A trace table has a column for each [[variable]] and one for the [[output]]. You follow the algorithm one [[line]] at a time.",
+      "extra": []
+     },
+     "teacher": "Stress 'one line at a time'.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tracing a loop",
+   "icon": "cycle",
+   "explain": [
+    {
+     "type": "code",
+     "cols": [
+      {
+       "title": "Python",
+       "code": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)"
+      },
+      {
+       "title": "OCR reference language",
+       "code": "total = 0\nfor i = 1 to 3\n    total = total + i\nnext i\nprint(total)"
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Write a new row <b>each time round</b> the loop.",
+      "i goes 1, 2, 3.",
+      "total goes 1, 3, 6.",
+      "After the loop: output <b>6</b>."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Careful: the print is <b>after</b> the loop, so it runs once, at the end. If it were inside the loop it would print 1, 3, 6."
+    }
+   ],
+   "teacher": "Draw the table on the board with columns i, total and output. Fill it in by asking a different pupil for each row.",
+   "guide": {
+    "say": "Loops are where tracing earns its keep: nobody can hold six changing values in their head.",
+    "know": "One row per time round the loop. The loop variable changes automatically each time. Lines after the loop run once, when it has finished. A while loop checks its condition before each time round.",
+    "watch": "Pupils write only the final values, or put the output on every row when the print is outside the loop."
+   },
+   "task": {
+    "title": "Trace a loop",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "In the example, what are the three values of i?",
+        "lines": 1,
+        "answer": "1, 2 and 3.",
+        "hint": "for i = 1 to 3."
+       },
+       {
+        "q": "How many times does the line total = total + i run?",
+        "lines": 1,
+        "answer": "3 times.",
+        "hint": "Once for each value of i."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Trace this and give the output:\nx = 1\nfor i = 1 to 3\n    x = x * 2\nnext i\nprint(x)",
+        "lines": 3,
+        "answer": "x goes 2, 4, 8. The output is 8.",
+        "hint": "x doubles each time round."
+       },
+       {
+        "q": "What would the output be if the loop was for i = 1 to 4?",
+        "lines": 1,
+        "answer": "16.",
+        "hint": "One more doubling."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Trace this and give every output:\ncount = 10\nwhile count > 0\n    count = count - 4\n    print(count)\nendwhile",
+        "lines": 4,
+        "answer": "count goes 6, 2, -2. The outputs are 6, 2 and -2. The loop stops because -2 is not greater than 0.",
+        "hint": "The condition is only checked at the top of the loop."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "task": [
+     7,
+     7
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Trace the loop",
+     "do": "Trace: total = 0, then for i = 1 to 3: total = total + (i * 2). Fill in the boxes.",
+     "head": [
+      "i",
+      "total"
+     ],
+     "rows": [
+      [
+       "(before the loop)",
+       {
+        "a": "0"
+       }
+      ],
+      [
+       "1",
+       {
+        "a": "2"
+       }
+      ],
+      [
+       "2",
+       {
+        "a": "6"
+       }
+      ],
+      [
+       "3",
+       {
+        "a": "12"
+       }
+      ]
+     ],
+     "bronze": {
+      "do": "Trace: total = 0, then for i = 1 to 3: total = total + 5. Fill in the boxes.",
+      "rows": [
+       [
+        "(before the loop)",
+        "0"
+       ],
+       [
+        "1",
+        {
+         "a": "5"
+        }
+       ],
+       [
+        "2",
+        {
+         "a": "10"
+        }
+       ],
+       [
+        "3",
+        {
+         "a": "15"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Trace: total = 1, then for i = 1 to 4: total = total * i. Fill in the boxes.",
+      "rows": [
+       [
+        "(before the loop)",
+        {
+         "a": "1"
+        }
+       ],
+       [
+        "1",
+        {
+         "a": "1"
+        }
+       ],
+       [
+        "2",
+        {
+         "a": "2"
+        }
+       ],
+       [
+        "3",
+        {
+         "a": "6"
+        }
+       ],
+       [
+        "4",
+        {
+         "a": "24"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "A loop is: for i = 1 to 100, total = total + i. Without tracing all 100 rows, describe what the algorithm works out.",
+      "answer": "It adds up all the whole numbers from 1 to 100 (the answer is 5,050).",
+      "hint": "What did the example do with 1, 2 and 3?",
+      "lines": 2
+     },
+     "teacher": "Pupils check with a partner's table at the end only.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "order",
+     "title": "What runs, in order?",
+     "do": "The algorithm is: total = 0, for i = 1 to 2 (total = total + i), print(total). Drag the steps into the order they happen.",
+     "items": [
+      "total = 0",
+      "i = 1, total becomes 1",
+      "i = 2, total becomes 3",
+      "The loop ends",
+      "print(total) outputs 3"
+     ],
+     "teacher": "Ask why print is last.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Syntax and logic errors",
+   "icon": "bug",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Syntax error",
+       "icon": "xcircle",
+       "points": [
+        "Breaks the rules of the language",
+        "The program will not run",
+        "Example: print(\"Hi\" with a missing bracket",
+        "- Found for you by the translator"
+       ]
+      },
+      {
+       "title": "Logic error",
+       "icon": "bug",
+       "points": [
+        "The rules are followed, the plan is wrong",
+        "The program runs but gives the wrong result",
+        "Example: using + when it should be *",
+        "- You must find it yourself, by testing"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: average = a + b / 2 is a <b>logic error</b>. The division happens first. It should be average = (a + b) / 2."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: to find a logic error, use a <b>trace table</b> and compare each value with what you expected."
+    }
+   ],
+   "try": {
+    "embed": "common-errors",
+    "label": "Each program has one logic error. Tap the line that's wrong.",
+    "part": "t1"
+   },
+   "teacher": "Ask: which type is worse? (Logic: the computer cannot tell you about it.)",
+   "guide": {
+    "say": "Two kinds of mistake: the computer catches one for you. The other one it happily runs.",
+    "know": "Syntax error = breaks the grammar of the language; found by the translator; program will not run. Logic error = runs but wrong output; found by testing and trace tables. Common logic errors: wrong operator, wrong comparison (< instead of <=), wrong order of lines, loop that never ends.",
+    "watch": "Pupils call every mistake a syntax error. Ask: 'would it run?' If yes, it is a logic error."
+   },
+   "task": {
+    "title": "Find the error",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "Which type of error stops a program from running at all?",
+        "lines": 1,
+        "answer": "A syntax error.",
+        "hint": "It breaks the rules."
+       },
+       {
+        "q": "Is this a syntax error or a logic error? prnt(\"Hello\")",
+        "lines": 1,
+        "answer": "A syntax error: print is spelt wrong.",
+        "hint": "Would it run?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A program should double a number: answer = num + 2. Name the type of error and correct it.",
+        "lines": 2,
+        "answer": "A logic error. It should be answer = num * 2.",
+        "hint": "It runs, but is the result right?"
+       },
+       {
+        "q": "Give one way to find a logic error.",
+        "lines": 1,
+        "answer": "Use a trace table (or test the program with data where you know the right answer).",
+        "hint": "This lesson's focus word."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "This should print the numbers 1 to 5 but prints 1 to 4. Find the error and correct it.\ncount = 1\nwhile count < 5\n    print(count)\n    count = count + 1\nendwhile",
+        "lines": 3,
+        "answer": "The condition is wrong (a logic error). It should be while count <= 5 (or count < 6), so that 5 is included.",
+        "hint": "Trace it. What happens when count is 5?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Syntax or logic?",
+     "do": "Drag each mistake onto its type of error.",
+     "pairs": [
+      [
+       "print(\"Hi\"",
+       "Syntax: missing bracket"
+      ],
+      [
+       "total = a - b (should add)",
+       "Logic: wrong operator"
+      ],
+      [
+       "if x > 5 (no then or colon)",
+       "Syntax: missing key word"
+      ],
+      [
+       "while lives > 0 never changes lives",
+       "Logic: infinite loop"
+      ]
+     ],
+     "bronze": {
+      "pairs": [
+       [
+        "print(\"Hi\"",
+        "Syntax: missing bracket"
+       ],
+       [
+        "total = a - b (should add)",
+        "Logic: wrong operator"
+       ],
+       [
+        "pritn(total)",
+        "Syntax: spelling mistake"
+       ]
+      ]
+     },
+     "teacher": "Ask for the fix each time.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A program should work out the area of a rectangle. 1) width = input(\"Width\")  2) height = input(\"Height\")  3) area = width + height  4) print(area). (a) Identify the line with a logic error and correct it. (b) Describe the difference between a syntax error and a logic error.",
+     "marks": 4,
+     "lines": 6,
+     "ms": [
+      "(a) Line 3 (1): area = width * height (1)",
+      "(b) A syntax error breaks the rules of the language so the program will not run (1)",
+      "A logic error lets the program run but gives the wrong result (1)"
+     ],
+     "bronze": {
+      "q": "A program should work out the area of a rectangle. 1) width = input(\"Width\")  2) height = input(\"Height\")  3) area = width + height  4) print(area). (a) One line uses the wrong maths symbol. Which line? Write it correctly. (b) Finish the sentences: 'A syntax error means the program...' 'A logic error means the program...'"
+     },
+     "stretch": {
+      "q": "The inputs on lines 1 and 2 are text, not numbers. Rewrite line 1 so that width is stored as a whole number.",
+      "answer": "width = int(input(\"Width\")). This is called casting.",
+      "hint": "Which function turns text into an integer?",
+      "lines": 1,
+      "on60": true
+     },
+     "teacher": "Show the mark scheme. Pupils mark out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "What goes in the columns of a trace table?",
+   "a": "The variables and the output."
+  },
+  {
+   "q": "Which type of error lets the program run but gives the wrong answer?",
+   "a": "A logic error."
+  },
+  {
+   "q": "total = 0, then for i = 1 to 3: total = total + i. What is total at the end?",
+   "a": "6."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.2",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.2 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.2, with more Try its."
+  },
+  {
+   "label": "2.1.2 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

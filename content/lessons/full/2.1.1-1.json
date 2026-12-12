@@ -1,0 +1,683 @@
+{
+ "sub": "2.1.1",
+ "n": 1,
+ "title": "Computational thinking",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "puzzle",
+ "aim": "To know the three principles of computational thinking, abstraction, decomposition and algorithmic thinking, and use them on a problem.",
+ "success": [
+  "Bronze: I can name the three principles of computational thinking.",
+  "Silver: I can use abstraction and decomposition on a given problem.",
+  "Gold: I can explain how each principle helps a programmer solve a large problem."
+ ],
+ "teacher": "This is the first lesson of the algorithms unit, so the Fast Four checks what pupils remember from Key Stage 3. Abstraction is the focus word: pupils often think it means 'making things abstract or vague'. It means removing detail you do not need.",
+ "fastfour": {
+  "from": "what you already know",
+  "questions": [
+   {
+    "q": "What is an algorithm?",
+    "a": "A set of step-by-step instructions to solve a problem",
+    "wrong": [
+     "A type of computer",
+     "A programming language",
+     "A mistake in a program"
+    ],
+    "why": "A recipe and a set of directions are both algorithms."
+   },
+   {
+    "q": "Which of these is a programming language?",
+    "a": "Python",
+    "wrong": [
+     "HTML tags",
+     "Windows",
+     "Google"
+    ],
+    "why": "Python is a high-level programming language."
+   },
+   {
+    "q": "What does a computer program need to be before a computer can follow it?",
+    "a": "Precise and in the right order",
+    "wrong": [
+     "Written in capital letters",
+     "Very long",
+     "Written in English"
+    ],
+    "why": "Computers follow instructions exactly, so each step must be clear and in order."
+   },
+   {
+    "q": "What is a bug?",
+    "a": "A mistake in a program",
+    "wrong": [
+     "A virus",
+     "A type of loop",
+     "A slow computer"
+    ],
+    "why": "Finding and fixing bugs is called debugging."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Abstraction",
+   "def": "Removing the details you do not need, so you can focus on the ones that matter.",
+   "icon": "filter",
+   "focus": true,
+   "example": "A satnav map shows roads and junctions. It leaves out trees, houses and lamp posts because you do not need them to plan a route.",
+   "not": "Abstraction does not mean making something vague. It means choosing what to keep and what to leave out."
+  },
+  {
+   "word": "Decomposition",
+   "def": "Breaking a big problem down into smaller problems that are easier to solve.",
+   "icon": "fork",
+   "pic": "decomposition-tree"
+  },
+  {
+   "word": "Algorithmic thinking",
+   "def": "Working out the steps needed to solve a problem, in the right order.",
+   "icon": "list"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Abstraction",
+   "icon": "filter",
+   "explain": [
+    {
+     "type": "text",
+     "text": "<b>Abstraction</b> means removing the details you do not need and keeping only the ones that matter for the problem."
+    },
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "Keep (needed for a bus planner)",
+       "icon": "checkcircle",
+       "points": [
+        "+ The stops on each route",
+        "+ The times of each bus",
+        "+ Where routes join"
+       ]
+      },
+      {
+       "title": "Remove (not needed)",
+       "icon": "xcircle",
+       "points": [
+        "- The colour of the bus",
+        "- The driver's name",
+        "- The shops along the road"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: a program stores pupils for a school register. It keeps <b>name</b>, <b>form</b> and <b>present or absent</b>. It ignores shoe size and favourite food, because the register does not need them."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: when a question asks how abstraction is used, say <b>what is removed</b> and <b>what is kept</b> for that exact scenario."
+    }
+   ],
+   "try": {
+    "embed": "the-three-principles",
+    "label": "A program plans bus journeys. Keep or remove each detail.",
+    "part": "t2"
+   },
+   "teacher": "Ask: what would a map of the school leave out? (Furniture, displays.) What must it keep? (Rooms, corridors, stairs.)",
+   "guide": {
+    "say": "Abstraction is about leaving things out. Show a tube or bus map: it is useful because it leaves out almost everything.",
+    "know": "Abstraction = remove unnecessary detail, keep what matters for this problem. Benefits: simpler program, faster to write, fewer errors, less memory. The exam always gives a scenario: answers must use it.",
+    "watch": "Pupils say abstraction is 'making it simple' without saying what is removed. Push for one thing removed and one kept."
+   },
+   "task": {
+    "title": "Abstraction",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What does abstraction mean?",
+        "lines": 2,
+        "answer": "Removing the details that are not needed so you can focus on the important ones.",
+        "hint": "Think about what a map leaves out."
+       },
+       {
+        "q": "A weather app shows temperature and rain. Name one detail it leaves out.",
+        "lines": 1,
+        "answer": "Any sensible detail, such as the exact shape of each cloud or the smell of the air.",
+        "hint": "What do you not need to know to pick a coat?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A car racing game uses abstraction. Give two details of real driving it could leave out.",
+        "lines": 2,
+        "answer": "Any two: fuel running out, the car needing a service, traffic lights, changing gear, other road users.",
+        "hint": "What would make the game boring or too hard to program?"
+       },
+       {
+        "q": "Give one detail the racing game must keep.",
+        "lines": 1,
+        "answer": "Any one: the speed of the car, the shape of the track, the position of other cars.",
+        "hint": "What does the game need to work at all?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain two benefits of abstraction to a programmer.",
+        "lines": 3,
+        "answer": "The program is simpler, so it is quicker to write and has fewer errors. It also needs less memory and processing because unneeded data is not stored or calculated.",
+        "hint": "Think about time, mistakes and computer resources."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "table",
+     "title": "Keep or remove?",
+     "do": "A program sells cinema tickets. Write Keep or Remove for each detail.",
+     "head": [
+      "Detail",
+      "Keep or remove?"
+     ],
+     "rows": [
+      [
+       "The film times",
+       {
+        "a": "Keep"
+       }
+      ],
+      [
+       "The colour of the seats",
+       {
+        "a": "Remove"
+       }
+      ],
+      [
+       "How many seats are free",
+       {
+        "a": "Keep"
+       }
+      ],
+      [
+       "The name of the person selling popcorn",
+       {
+        "a": "Remove"
+       }
+      ]
+     ],
+     "gold": {
+      "do": "A program sells cinema tickets. Write Keep or Remove, and give a reason.",
+      "head": [
+       "Detail",
+       "Keep or remove, and why?"
+      ],
+      "rows": [
+       [
+        "The film times",
+        {
+         "a": "Keep: needed to pick a showing."
+        }
+       ],
+       [
+        "The colour of the seats",
+        {
+         "a": "Remove: does not affect a booking."
+        }
+       ],
+       [
+        "The age rating of the film",
+        {
+         "a": "Keep: needed to check who can buy a ticket."
+        }
+       ],
+       [
+        "The actors in the film",
+        {
+         "a": "Remove: not needed to sell a ticket."
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "The cinema now wants to show a seating plan so customers can pick a seat. Which detail that was removed might now be kept? Explain.",
+      "answer": "The position of each seat (row and number) must now be kept, because the customer chooses one. What you keep depends on the problem being solved.",
+      "hint": "What does a seating plan need to show?",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Take one answer for each box and ask why.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "Abstraction means [[removing]] details that are not [[needed]]. This makes a problem [[simpler]] to solve. A map is an example because it [[ignores]] things like trees.",
+     "extra": [
+      "adding",
+      "harder"
+     ],
+     "bronze": {
+      "text": "Abstraction means [[removing]] details that are not [[needed]]. This makes a problem [[simpler]] to solve.",
+      "extra": []
+     },
+     "teacher": "Pupils read the finished sentence to a partner in their head, then check.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Decomposition",
+   "icon": "fork",
+   "explain": [
+    {
+     "type": "pic",
+     "id": "decomposition-tree",
+     "side": [
+      {
+       "type": "text",
+       "text": "<b>Decomposition</b> means breaking a big problem into <b>smaller problems</b>. Each small problem is easier to solve, and they can be solved one at a time."
+      },
+      {
+       "type": "text",
+       "text": "Each box can be broken down again until every part is small enough to program. In a program, each part often becomes its own <b>sub program</b>."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "users",
+       "title": "Share the work",
+       "text": "Different people can write different parts at the same time."
+      },
+      {
+       "icon": "search",
+       "title": "Easier to test",
+       "text": "Each small part can be tested on its own."
+      },
+      {
+       "icon": "copy",
+       "title": "Reuse",
+       "text": "A part that works can be used again in another program."
+      }
+     ]
+    }
+   ],
+   "try": {
+    "embed": "the-three-principles",
+    "label": "Watch a big problem get broken down into a structure diagram.",
+    "part": "t3"
+   },
+   "teacher": "Ask pupils to decompose 'get ready for school' on a whiteboard before the Try it.",
+   "guide": {
+    "say": "Big problems are scary; small ones are not. Decomposition is how every large program, game and website gets built.",
+    "know": "Decomposition = break a problem into smaller sub problems, repeatedly. It is drawn as a structure diagram (the tree). Benefits: easier to solve, share between a team, test and reuse.",
+    "watch": "Pupils list steps in order (that is an algorithm) instead of parts of the problem. Decomposition is 'what are the parts?', not 'what happens first?'."
+   },
+   "task": {
+    "title": "Decomposition",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What does decomposition mean?",
+        "lines": 2,
+        "answer": "Breaking a large problem down into smaller problems that are easier to solve.",
+        "hint": "Think of the tree diagram."
+       },
+       {
+        "q": "Break 'make a cup of tea' into three smaller tasks.",
+        "lines": 2,
+        "answer": "For example: boil the water, put the tea bag in the cup, add water and milk.",
+        "hint": "What are the main jobs?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A team is making an online shop. Decompose it into four smaller parts.",
+        "lines": 2,
+        "answer": "For example: show the products, the basket, taking payment, customer accounts.",
+        "hint": "What can a customer do on a shopping site?"
+       },
+       {
+        "q": "Give one benefit of decomposing the shop before coding it.",
+        "lines": 2,
+        "answer": "Each part can be given to a different programmer, so the work is finished sooner (or each part can be tested separately).",
+        "hint": "Think about a team of programmers."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why decomposition makes a large program easier to test and maintain.",
+        "lines": 3,
+        "answer": "Each small part can be tested on its own, so errors are easier to find. If one part needs changing, only that part is edited and the rest still works.",
+        "hint": "Compare finding a bug in 20 lines with finding it in 2,000."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "Top to bottom",
+     "do": "Drag these into order, from the whole problem down to the smallest part.",
+     "items": [
+      "Make a quiz game",
+      "Scoring",
+      "Add points for a right answer",
+      "Add 10 to the score variable"
+     ],
+     "gold": {
+      "items": [
+       "Make a quiz game",
+       "Scoring",
+       "Update the score",
+       "Add points for a right answer",
+       "Add 10 to the score variable"
+      ]
+     },
+     "teacher": "Ask what else could go under 'Scoring'.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Match the benefit",
+     "do": "Drag each one onto its partner (or tap one, then the other).",
+     "pairs": [
+      [
+       "Smaller problems",
+       "Easier to solve"
+      ],
+      [
+       "Separate parts",
+       "Different people can work at once"
+      ],
+      [
+       "Small sub programs",
+       "Easier to test and fix"
+      ],
+      [
+       "Working parts",
+       "Can be reused later"
+      ]
+     ],
+     "stretch": {
+      "q": "A pupil says 'decomposition is a waste of time, just start coding'. Give two reasons they are wrong.",
+      "answer": "Without it the problem is too big to plan, so parts get missed. It is also harder to share the work, test it and find errors in one huge program.",
+      "hint": "Think about planning and testing.",
+      "lines": 3
+     },
+     "teacher": "Link each benefit to the school's own IT projects if you can.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Algorithmic thinking",
+   "icon": "list",
+   "explain": [
+    {
+     "type": "text",
+     "text": "<b>Algorithmic thinking</b> means working out the <b>steps</b> that solve a problem and putting them in the <b>right order</b>. The finished set of steps is an <b>algorithm</b>."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Work out the <b>inputs</b>: what data goes in?",
+      "Work out the <b>processes</b>: what must be done to it?",
+      "Work out the <b>outputs</b>: what comes out?",
+      "Put the steps in <b>order</b> and check them."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Worked example: a cash machine. <b>Input</b>: card, PIN, amount. <b>Process</b>: check the PIN, check the balance. <b>Output</b>: the cash and a new balance."
+    },
+    {
+     "type": "text",
+     "text": "Careful: an algorithm is not the same as a program. An algorithm is the plan. A program is the plan written in a programming language."
+    }
+   ],
+   "try": {
+    "embed": "the-three-principles",
+    "label": "Put the steps for getting cash in order.",
+    "part": "t4"
+   },
+   "teacher": "Next lesson draws these algorithms as flowcharts, so keep the inputs, processes and outputs language going.",
+   "guide": {
+    "say": "Now we have the parts, we need the steps. Inputs, processes, outputs is the way in to any algorithm.",
+    "know": "Algorithmic thinking = identifying the steps and their order. An algorithm is the plan (flowchart or pseudocode); a program is that plan in a programming language.",
+    "watch": "Pupils mix up the three principles. Abstraction = remove detail. Decomposition = break down. Algorithmic thinking = steps in order."
+   },
+   "task": {
+    "title": "Algorithmic thinking",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is an algorithm?",
+        "lines": 2,
+        "answer": "A set of step-by-step instructions that solve a problem.",
+        "hint": "A recipe is one."
+       },
+       {
+        "q": "Name one input to a calculator app.",
+        "lines": 1,
+        "answer": "A number (or the + button).",
+        "hint": "What do you type in?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A program works out the average of three test marks. State the inputs, the process and the output.",
+        "lines": 3,
+        "answer": "Inputs: the three marks. Process: add them and divide by 3. Output: the average.",
+        "hint": "What goes in, what happens, what comes out?"
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A vending machine takes coins and a choice of drink. Write the steps of an algorithm for it, including what happens if not enough money is put in.",
+        "lines": 4,
+        "answer": "Input the choice. Input the coins and add them up. If the total is less than the price, ask for more money and repeat. Otherwise give the drink and any change.",
+        "hint": "You need a decision."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "An algorithm is a set of steps to solve a problem."
+      },
+      {
+       "t": "The order of the steps in an algorithm does not matter.",
+       "fix": "The order matters: the steps must be in the right order."
+      },
+      {
+       "t": "Abstraction means removing detail that is not needed."
+      },
+      {
+       "t": "Decomposition means joining small problems into one big one.",
+       "fix": "Decomposition breaks a big problem into smaller ones."
+      }
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "An algorithm is a set of steps to solve a problem."
+       },
+       {
+        "t": "The order of the steps in an algorithm does not matter.",
+        "fix": "The order matters: the steps must be in the right order."
+       },
+       {
+        "t": "Abstraction means removing detail that is not needed."
+       }
+      ]
+     },
+     "teacher": "Pupils correct the wrong ones.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "A programmer is making a train ticket app. (a) Define the term abstraction. (b) Describe one way the programmer can use decomposition for this app.",
+     "marks": 4,
+     "lines": 6,
+     "ms": [
+      "(a) Removing unnecessary detail (1) to focus on the important parts of the problem (1)",
+      "(b) Break the app into smaller parts (1), with an example such as search for trains, choose seats, take payment (1)"
+     ],
+     "bronze": {
+      "q": "A programmer is making a train ticket app. (a) Define the term abstraction. Start: 'Abstraction means removing...' (b) Describe one way the programmer can use decomposition for this app. Name two smaller parts of the app."
+     },
+     "stretch": {
+      "q": "(c) Give one detail about real trains that the app could ignore, and explain why. [2]",
+      "answer": "For example the colour of the train (1), because it is not needed to book a ticket (1).",
+      "hint": "What does a customer not need to know?",
+      "lines": 2,
+      "on60": true
+     },
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "Name the three principles of computational thinking.",
+   "a": "Abstraction, decomposition and algorithmic thinking."
+  },
+  {
+   "q": "Which principle is 'breaking a problem into smaller parts'?",
+   "a": "Decomposition."
+  },
+  {
+   "q": "Give one detail a map app removes, and say which principle this is.",
+   "a": "For example trees or house colours. This is abstraction."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 2.1.1",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 2.1.1 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 2.1.1, with more Try its."
+  },
+  {
+   "label": "2.1.1 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

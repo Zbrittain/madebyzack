@@ -4368,3 +4368,24 @@ html[data-motion="reduce"] .hp-dot{animation:none}
 .tc-b{display:flex;gap:8px;flex-wrap:wrap}
 .tc-c{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;min-height:40px}
 .tc-c.on{background:#1a7a57;border-color:#1a7a57;color:#fff}
+
+/* Lessons: code boxes side by side (Python beside OCR reference language) and a picture beside its explanation */
+.fl-cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin:12px 0}
+.fl-cxb{border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 16px;min-width:0}
+.fl-cxb h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1em;color:var(--accent)}
+.fl-cxb h3 .ico{width:1.1em;height:1.1em}
+.fl-cxb pre{margin:0;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8em;line-height:1.45;white-space:pre-wrap;tab-size:4;background:none;border:0;padding:0;color:var(--fg)}
+.fl-cxb p{margin:.4em 0 0;color:var(--muted);font-size:.85em}
+.fl-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center;margin:12px 0}
+.fl-split .fl-pic{margin:0}
+@media (max-width:760px){.fl-split{grid-template-columns:1fr}}
+.dg .dg-arrow{fill:var(--good);stroke:none}
+.dg .dg-io{fill:var(--chip);stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.dg .dg-dec{fill:var(--gold-soft);stroke:var(--gold-line);stroke-width:2;stroke-linejoin:round}
+.fl-q p,.fl-ans,.fl-order li span,.fl-eq,.fl-tans{white-space:pre-wrap}
+.fl-ex>.fl-pic{max-width:none}.fl-ex>.fl-pic svg{max-height:none}
+.fl-split .fl-pic{max-width:none}.fl-split .fl-pic svg{max-height:64vh}
+.fl-cx{text-align:left}
+.fl-table thead th:first-child{color:var(--fg)}
+.fl-col li.fl-pt,.fl-col li.fl-good,.fl-col li.fl-bad{white-space:normal;overflow:visible;max-width:none;font-weight:inherit;color:inherit;text-overflow:clip}
+html.embed .op-bar,html.embed .op-switch{display:none!important}
