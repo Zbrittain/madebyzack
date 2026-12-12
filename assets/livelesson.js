@@ -129,7 +129,17 @@
       call("/game/state", { code: code }, true).then(function (s) {
         if (!s.names) return;
         box.querySelector(".fl-n").textContent = s.names.length;
-        box.querySelector(".fl-names").innerHTML = s.names.map(function (n) { return "<li>" + face(n.look) + "<span>" + esc(n.nick) + "</span></li>"; }).join("");
+        // redraw only when someone joins, leaves or changes character: rewriting the list every poll replayed the pop-in animation, so names flashed
+        var ul = box.querySelector(".fl-names"), have = {};
+        Array.prototype.forEach.call(ul.children, function (li) { have[li.getAttribute("data-k")] = li; });
+        var want = s.names.map(function (n) { return { k: n.nick + "|" + JSON.stringify(n.look || ""), n: n }; });
+        want.forEach(function (w, i) {
+          var li = have[w.k];
+          if (!li) { li = document.createElement("li"); li.setAttribute("data-k", w.k); li.innerHTML = face(w.n.look) + "<span>" + esc(w.n.nick) + "</span>"; }
+          delete have[w.k];
+          if (ul.children[i] !== li) ul.insertBefore(li, ul.children[i] || null);
+        });
+        Object.keys(have).forEach(function (k) { have[k].remove(); });
       });
     }, 1500);
     box.onclick = null;
