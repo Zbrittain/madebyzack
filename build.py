@@ -1334,6 +1334,7 @@ def build_course():
                           desc="Every KS4 GCSE Computer Science (J277) topic in spec order, from the CPU to programming, with visual notes, interactives and exam questions."))
 
 
+MS_LOGO = '<svg class="brandlogo" viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>'
 GOOGLE_G = ('<svg class="brandlogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/>'
             '<path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/>'
             '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/>'
@@ -1374,6 +1375,7 @@ def build_account():
   <p data-view="teacher" hidden>Only email addresses on the teacher list can sign in here. Your email is checked, then forgotten.</p>
   <p class="accmsg" id="acc-msg" role="status" hidden></p>
   <button type="button" class="signbtn" data-provider="google">{GOOGLE_G}<span>Sign in with Google</span></button>
+  <button type="button" class="signbtn" data-provider="microsoft" hidden>{MS_LOGO}<span>Sign in with Microsoft</span></button>
 </section>
 <section class="acard" data-state="in" hidden>
   <div class="abadge big">{svg("user")}</div>
@@ -1445,6 +1447,9 @@ def build_join():
 {js}{my_day_js()}'''
     write("/classes/", page("Classes", cls_body, (), nav="classes", index=False, main_cls="tcwide mdmain",
                             desc="Your classes and pupils."))
+    # Pupils' homework from all their classes (2026-12-12); teachers set it on the Classes page.
+    write("/homework/", page("Homework", f'<div id="hw-app" class="jt hw"><h1>Homework</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Homework", None)], index=False,
+                             desc="Homework from your teacher."))
 
 
 def build_privacy():
@@ -1460,7 +1465,7 @@ def build_privacy():
 <li><b>Your character and progress.</b> How your pixel character looks, your Brittcoins (points), your badges, which topic pages you have read, how many exam mark schemes you have checked and how many games you have finished. None of this says who you are.</li>
 <li><b>Code you save in the code editor</b>, if you are signed in: your Python, HTML and CSS, so you can carry on at another computer. Don't type personal details (like your full name or address) into your code. If you are not signed in, your code stays only in this browser on this computer and is never sent to us.</li>
 <li><b>Whether you are a teacher.</b> Teachers use a separate teacher sign-in. Google shares their email address so we can check it against our teacher list.</li>
-<li><b>Your class</b>, if you type a class code from your teacher. Your teacher then sees your nickname, character, Brittcoins, badges and the progress listed above. Nothing else. You can be taken out of a class, or delete your account, at any time.</li>
+<li><b>Your class</b>, if you type a class code from your teacher. Your teacher then sees your nickname, character, Brittcoins, badges and the progress listed above. Nothing else. You can be taken out of a class, or delete your account, at any time. If your teacher sets homework, we keep whether you ticked it as done. A class can be shared by more than one teacher at your school.</li>
 <li><b>A date to delete it.</b> If you don't sign in for a year, everything is deleted automatically.</li>
 </ul>
 <p>If you join a live game such as Bug Hunt, your nickname, answers, guesses that were right and any drawings are kept for 12 hours so your teacher can see how the class did, then deleted automatically.</p>
@@ -1476,7 +1481,7 @@ def build_privacy():
 <p>Settings such as text size, and code in the code editor when you are not signed in, are saved only on your device. The site's fonts come from Google Fonts.</p>
 <h2>Questions</h2>
 <p>Ask your Computer Science teacher, or contact the site owner through <a href="https://github.com/Zbrittain/madebyzack">the site's GitHub page</a>.</p>
-<p class="muted">Last updated 11 December 2026.</p>"""
+<p class="muted">Last updated 12 December 2026.</p>"""
     if not STUDENT_SIGNIN:
         body = body.replace("<h2>If you sign in</h2>", "<h2>Signing in is switched off</h2>\n<p>At the moment students can't sign in. Pupils use the site and its games as guests, and no account is made for them. Nobody needs to sign in to host or play games. Only teachers sign in, for teacher tools such as reports. The notes below say what would be kept if student sign-in is switched on again.</p>\n<h2>If you sign in</h2>")
     write("/privacy/", page("Privacy", body, [("Home", "/"), ("Privacy", None)], nav="", desc="What MadeByZack keeps about you, and how to delete it."))

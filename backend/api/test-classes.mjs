@@ -50,6 +50,23 @@ assert.equal(pup.nick, p1nick); assert.ok("coins" in pup && "progress" in pup); 
 r = await call("GET", "/classes", null, zack); assert.equal(r.classes.length, 0);   // other teachers can't see it
 r = await call("POST", "/classes/remove", { code, pid: pup.pid }, zack); assert.equal(r.status, 404);
 r = await call("POST", "/classes/rename", { code, name: "8X" }, sam); assert.equal(r.name, "8X");
+// Homework + shared teachers (2026-12-12)
+r = await call("POST", "/classes/hw/add", { code, t: "Network quiz", u: "/play/", due: "2026-12-20" }, sam); const hid = r.hw.id; assert.ok(hid);
+r = await call("POST", "/classes/hw/add", { code, t: "Bad", u: "javascript:x", due: "2026-12-20" }, sam); assert.equal(r.hw.u, "");
+r = await call("POST", "/classes/hw/add", { code, t: "x", due: "soon" }, sam); assert.equal(r.status, 400);
+r = await call("POST", "/classes/hw/add", { code, t: "x", due: "2026-12-20" }, zack); assert.equal(r.status, 404);
+r = await call("GET", "/classes", null, p1); assert.equal(r.joined[0].hw.length, 2); assert.equal(r.joined[0].hw[0].done, false);
+r = await call("POST", "/classes/hw/done", { code, id: hid, done: true }, p1); assert.equal(r.hw[0].done, true);
+r = await call("GET", "/classes", null, sam); assert.equal(r.classes[0].hw[0].d.length, 1); assert.equal(r.classes[0].own, true);
+r = await call("POST", "/classes/cojoin", { code, key: "nope" }, zack); assert.equal(r.status, 404);
+r = await call("POST", "/classes/invite", { code }, sam); const key = r.key; assert.ok(key);
+r = await call("POST", "/classes/cojoin", { code, key }, zack); assert.equal(r.joined.code, code);
+r = await call("GET", "/classes", null, zack); assert.equal(r.classes[0].own, false); assert.equal(r.classes[0].teachers.length, 2); assert.equal(r.classes[0].pupils.length, 1);
+r = await call("POST", "/classes/hw/del", { code, id: hid }, zack); assert.equal(r.deleted, hid);
+r = await call("POST", "/classes/delete", { code }, zack); assert.equal(r.status, 403);
+r = await call("POST", "/classes/rename", { code, name: "nope" }, zack); assert.equal(r.status, 403);
+r = await call("POST", "/classes/unshare", { code }, zack); assert.equal(r.removed.length > 0, true);
+r = await call("GET", "/classes", null, zack); assert.equal(r.classes.length, 0);
 r = await call("POST", "/classes/remove", { code, pid: pup.pid }, sam);
 r = await call("GET", "/classes", null, p1); assert.equal(r.joined.length, 0);
 await call("POST", "/classes/join", { code }, p1);

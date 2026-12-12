@@ -1166,6 +1166,11 @@
     }
     var ln = lastNote(g, iso(new Date(Date.now() + 864e5)), "");
     if (ln) h += '<div class="md-lpcard"><h2>Last note</h2><p class="ch-sub">' + esc(when(ln, 1)) + '</p><p class="ch-note">' + esc(ln.n) + "</p></div>";
+    if (api && (api.hw || []).length) {
+      var t0 = iso(new Date()), live = api.hw.filter(function (x) { return x.due >= t0; }).sort(function (a, b) { return a.due < b.due ? -1 : 1; }).slice(0, 3);
+      h += '<div class="md-lpcard"><h2>Homework</h2>' + (live.length ? live.map(function (x) { return '<p class="ch-hwl"><span>' + esc(x.t) + "<small>Due " + esc(niceDue(x.due)) + '</small></span><b>' + x.d.length + " of " + api.pupils.length + "</b></p>"; }).join("") : '<p class="ch-sub">Nothing due at the moment.</p>') +
+        '<div class="ch-btns"><button type="button" class="md-cancel" data-htab="hw">Homework</button></div></div>';
+    }
     h += '<div class="md-lpcard"><h2>Pupils</h2>' + (api ? (api.pupils.length ? '<div class="ch-faces">' + api.pupils.slice(0, 14).map(function (p) { return '<span title="' + esc(p.nick) + '">' + (window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, p.look) : "") + "</span>"; }).join("") + "</div>" : "") +
       '<p class="ch-sub">' + (api.pupils.length ? api.pupils.length + (api.pupils.length === 1 ? " pupil has" : " pupils have") + " joined." : "Nobody has joined yet. Show the code on the board.") + "</p>" +
       '<div class="ch-btns"><button type="button" class="md-cancel" data-htab="pup">See pupils</button></div>'
@@ -1185,15 +1190,45 @@
       '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="sow">Year ' + year(g) + " scheme of work</button></div></div>";
     return h;
   }
+  function niceDue(d) { var q = fromIso(d); return DAYS[(q.getDay() + 6) % 7].slice(0, 3) + " " + q.getDate() + " " + MONTHS[q.getMonth()].slice(0, 3); }
+  function hubHw(g, api) {   // homework (2026-12-12): set a piece of work with a due date; pupils tick it at /homework/
+    if (!api) return '<div class="md-lpcard"><h2>Homework needs a join code</h2><p class="ch-sub">Pupils see homework once they have joined the class. Make a code first.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div></div>';
+    var up = upcomingFor(g, 2), nx = up[0], due = nx ? nx.dt : iso(new Date(Date.now() + 7 * 864e5)), picks = nx ? resFor(g, nx.dt, nx.p).slice(0, 4) : [];
+    hub.picks = picks;
+    var h = '<div class="ch-grid"><div class="ch-col"><div class="md-lpcard"><h2>Set homework</h2>' +
+      '<label class="ch-lab" for="mf-hwt">What to do</label><input id="mf-hwt" class="ch-in" maxlength="100" placeholder="e.g. Finish the networks quiz">' +
+      '<label class="ch-lab" for="mf-hwu">Link (optional)</label><input id="mf-hwu" class="ch-in" maxlength="500" placeholder="Paste a link, or pick below">' +
+      (picks.length ? '<div class="ch-picks">' + picks.map(function (r, i) { return '<button type="button" class="ch-t" data-hwpick="' + i + '">' + esc(r.t) + "</button>"; }).join("") + "</div>" : "") +
+      '<label class="ch-lab" for="mf-hwd">Due</label><input id="mf-hwd" class="ch-in ch-date" type="date" value="' + due + '">' +
+      '<div class="ch-btns"><button type="button" class="tc-btn" data-hact="hwadd">' + (I.plus || "") + "<span>Set homework</span></button></div>" +
+      '<p class="md-hint">Pupils see it at MadeByZack.co.uk/homework and tick it when done.</p></div></div><div class="ch-col"><div class="md-lpcard"><h2>Homework set</h2>';
+    var list = (api.hw || []).slice().sort(function (a, b) { return a.due < b.due ? 1 : -1; }), n = api.pupils.length, t = iso(new Date());
+    if (!list.length) h += '<p class="ch-sub">Nothing set yet.</p>';
+    list.forEach(function (x) {
+      var open = hub.hwOpen === x.id, not = api.pupils.filter(function (p) { return x.d.indexOf(p.pid) < 0; });
+      h += '<div class="ch-hw' + (x.due < t ? " past" : "") + '"><button type="button" class="ch-hwh" data-hwopen="' + x.id + '" aria-expanded="' + open + '"><span class="ch-what"><b>' + esc(x.t) + "</b><small>Due " + esc(niceDue(x.due)) + "</small></span>" +
+        '<span class="ch-hwn">' + x.d.length + " of " + n + '</span></button><div class="ch-bar"><span style="width:' + (n ? Math.round(100 * x.d.length / n) : 0) + '%"></span></div>';
+      if (open) h += '<p class="ch-sub">' + (n ? (not.length ? "Not done yet: " + esc(not.map(function (p) { return p.nick; }).join(", ")) : "Everyone has done it.") : "No pupils have joined yet.") + '</p><div class="ch-btns">' +
+        (x.u ? '<a class="md-cancel" href="' + esc(x.u) + '" target="_blank" rel="noopener">Open</a>' : "") + '<button type="button" class="md-cancel ch-danger" data-hwdel="' + x.id + '">Delete</button></div>';
+      h += "</div>";
+    });
+    return h + "</div></div></div>";
+  }
   function hubSet(g, api) {
     var o = cs(g), seg = function (key, list, val) { return '<div class="md-tog ch-seg">' + list.map(function (x) { return '<button type="button" data-' + key + '="' + x[0] + '" aria-pressed="' + (String(val) === String(x[0])) + '">' + x[1] + "</button>"; }).join("") + "</div>"; };
     var h = '<div class="ch-grid"><div class="ch-col"><div class="md-lpcard"><h2>Colour</h2><p class="ch-sub">Used for this class everywhere: My day, lessons and here.</p><div class="ch-sw">' +
       '<button type="button" class="ch-swb ' + kind({ g: g }).split(" ")[0] + '" data-hcol="-1" aria-pressed="' + !(o.c >= 0) + '" title="Year colour"><span></span>Year</button>' +
       COLS.map(function (n, i) { return '<button type="button" class="ch-swb cc' + i + '" data-hcol="' + i + '" aria-pressed="' + (o.c === i) + '" title="' + n + '"><span></span>' + n + "</button>"; }).join("") + "</div></div>" +
       '<div class="md-lpcard"><h2>Join code</h2>' + (api ? '<p class="ch-sub">Pupils go to MadeByZack.co.uk/join and type <b>' + api.code + "</b>.</p>" +
-        (hub.ask === "del" ? '<p class="ch-sub">Delete the code? Pupils leave the class but keep their accounts.</p><div class="ch-btns"><button type="button" class="md-cancel ch-danger" data-hact="delcode">Yes, delete it</button><button type="button" class="md-cancel" data-hact="nodel">No</button></div>'
+        (api.own === false ? '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="board">Show on board</button></div>'
+          : hub.ask === "del" ? '<p class="ch-sub">Delete the code? Pupils leave the class but keep their accounts.</p><div class="ch-btns"><button type="button" class="md-cancel ch-danger" data-hact="delcode">Yes, delete it</button><button type="button" class="md-cancel" data-hact="nodel">No</button></div>'
           : '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="board">Show on board</button><button type="button" class="md-cancel" data-hact="askdel">Delete code</button></div>')
-        : '<p class="ch-sub">No code yet.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div>') + "</div></div>";
+        : '<p class="ch-sub">No code yet.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div>') + "</div>" +
+      (api ? '<div class="md-lpcard"><h2>Teachers</h2><p class="ch-sub">Share this class with another teacher. They see the same pupils and homework.</p><div class="ch-tch">' +
+        (api.teachers || []).map(function (t) { return '<span class="ch-tc">' + esc(t.name || "Teacher") + (t.own ? " <small>owner</small>" : t.me ? " <small>you</small>" : "") + (api.own && !t.own ? ' <button type="button" data-unshare="' + esc(t.uid) + '" title="Remove">' + (I.xcircle || "x") + "</button>" : "") + "</span>"; }).join("") + "</div>" +
+        (api.own === false ? '<div class="ch-btns"><button type="button" class="md-cancel ch-danger" data-unshare="me">Leave this class</button></div>'
+          : hub.link ? '<p class="ch-sub">Send this link to the other teacher. They need a teacher account, and a class called <b>' + esc(g) + '</b> on their timetable.</p><input class="ch-in" readonly value="' + esc(hub.link) + '" onfocus="this.select()" aria-label="Invite link"><div class="ch-btns"><button type="button" class="md-cancel" data-hact="copylink">Copy link</button></div>'
+          : '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="invite">Invite a teacher</button></div>') + "</div>" : "") + "</div>";
     h += '<div class="ch-col"><div class="md-lpcard"><h2>Lessons for this class</h2>' +
       '<p class="ch-lab">Starting challenge</p>' + seg("hch", CH, o.ch || "s") +
       '<p class="ch-lab">Lessons run</p>' + seg("hpc", [["t", "Teacher led"], ["s", "Own pace"]], o.pc || "t") +
@@ -1210,8 +1245,8 @@
     var head = '<div class="ch-hd"><span class="md-lptag">' + esc(g) + '</span><div class="ch-ttl"><h2>' + esc(plain(g) || g) + '</h2><p class="ch-sub">' +
       esc(wk.length ? wk.length + (wk.length === 1 ? " lesson" : " lessons") + " a week" + (rooms.length ? " · " + rooms.join(", ") : "") : "Not on your timetable") + "</p></div>" +
       (api ? '<button type="button" class="ch-code" data-hact="board" title="Show on board"><span>Join code</span><b>' + api.code + "</b></button>" : "") + "</div>";
-    var tabs = '<div class="md-tog ch-tabs" role="group" aria-label="Class">' + [["over", "Overview"], ["les", "Lessons"], ["pup", "Pupils"], ["set", "Settings"]].map(function (t) { return '<button type="button" data-htab="' + t[0] + '" aria-pressed="' + (hub.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    var body = hub.tab === "les" ? hubLessons(g) : hub.tab === "set" ? hubSet(g, api) : hub.tab === "pup" ? (api ? '<div id="ch-pup" class="ch-pup"></div>' : '<div class="md-lpcard"><h2>No join code yet</h2><p class="ch-sub">Make one, show it on the board, and pupils appear here as they join.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div></div>') : hubOver(g, api);
+    var tabs = '<div class="md-tog ch-tabs" role="group" aria-label="Class">' + [["over", "Overview"], ["les", "Lessons"], ["hw", "Homework"], ["pup", "Pupils"], ["set", "Settings"]].map(function (t) { return '<button type="button" data-htab="' + t[0] + '" aria-pressed="' + (hub.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    var body = hub.tab === "les" ? hubLessons(g) : hub.tab === "set" ? hubSet(g, api) : hub.tab === "hw" ? hubHw(g, api) : hub.tab === "pup" ? (api ? '<div id="ch-pup" class="ch-pup"></div>' : '<div class="md-lpcard"><h2>No join code yet</h2><p class="ch-sub">Make one, show it on the board, and pupils appear here as they join.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div></div>') : hubOver(g, api);
     return '<div class="ch ' + kind({ g: g }) + '">' + hubList(gs) + '<div class="ch-main">' + head + tabs + body + '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div></div>";
   }
   function hubDraw() {
@@ -1221,13 +1256,30 @@
   }
   function hubClick(b) {
     var d = b.dataset, api = apiFor(hub.g);
-    if (d.hg) { hub.g = d.hg; hub.tab = "over"; hub.ask = ""; history.replaceState(null, "", "#c=" + encodeURIComponent(hub.g)); draw(); return; }
+    if (d.hg) { hub.g = d.hg; hub.tab = "over"; hub.ask = ""; hub.link = ""; hub.hwOpen = ""; history.replaceState(null, "", "#c=" + encodeURIComponent(hub.g)); draw(); return; }
     if (d.htab) { hub.tab = d.htab; hub.ask = ""; draw(); return; }
     if (d.hcol != null) { setCs(hub.g, { c: +d.hcol >= 0 ? +d.hcol : null }); return; }
     if (d.hch) { setCs(hub.g, { ch: d.hch }); return; }
     if (d.hpc) { setCs(hub.g, { pc: d.hpc }); return; }
     if (d.htm != null) { setCs(hub.g, { tm: +d.htm }); return; }
+    var say = function (t) { msg = t; draw(); msg = ""; }, P = window.MBZCL && window.MBZCL.post;
+    if (d.hwpick != null) { var pr = (hub.picks || [])[+d.hwpick], ti = document.getElementById("mf-hwt"), ui = document.getElementById("mf-hwu"); if (pr) { if (ti && !ti.value) ti.value = pr.t; if (ui) ui.value = /^(built|mine):/.test(pr.u) ? location.origin + href(pr.u) : pr.u; } return; }
+    if (d.hwopen) { hub.hwOpen = hub.hwOpen === d.hwopen ? "" : d.hwopen; draw(); return; }
+    if (d.hwdel && api) { if (!d.sure) { d.sure = "1"; b.textContent = "Tap again to delete"; return; } P("/classes/hw/del", { code: api.code, id: d.hwdel }, function () { say("Deleted."); }); return; }
+    if (d.unshare && api) { if (!d.sure) { d.sure = "1"; if (d.unshare === "me") b.textContent = "Tap again to leave"; else b.classList.add("sure"); return; } P("/classes/unshare", d.unshare === "me" ? { code: api.code } : { code: api.code, uid: d.unshare }, function () { say("Done."); }); return; }
     var a = d.hact;
+    if (a === "hwadd" && api) {
+      var tv = (document.getElementById("mf-hwt") || {}).value || "", uv = ((document.getElementById("mf-hwu") || {}).value || "").trim(), dv = (document.getElementById("mf-hwd") || {}).value || "";
+      if (uv.indexOf(location.origin) === 0) uv = uv.slice(location.origin.length) || "/";
+      if (!tv.trim()) { say("Type what the homework is first."); return; }
+      if (!/^\d{4}-\d\d-\d\d$/.test(dv)) { say("Pick the day it is due."); return; }
+      if (uv && !/^(\/|https:\/\/)/.test(uv)) { say("The link needs to start with https://"); return; }
+      if (document.activeElement) document.activeElement.blur();
+      P("/classes/hw/add", { code: api.code, t: tv.trim(), u: uv, due: dv }, function (r) { say(r.hw ? "Homework set." : "That didn't save. Check you're signed in."); });
+      return;
+    }
+    if (a === "invite" && api) { P("/classes/invite", { code: api.code }, function (r) { if (r.key) hub.link = location.origin + "/classes/?add=" + api.code + "." + r.key; say(r.key ? "" : "Couldn't make a link."); }); return; }
+    if (a === "copylink" && hub.link) { (navigator.clipboard ? navigator.clipboard.writeText(hub.link) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () {}); return; }
     if (a === "sow") { lessons = true; sowY = year(hub.g); draw(); window.scrollTo(0, 0); }
     else if (a === "board" && api) window.MBZCL.board(api);
     else if (a === "mkcode" && window.MBZCL) { msg = "Making a code..."; draw(); window.MBZCL.make(hub.g, function (c) { msg = c ? "Join code made: " + c.code : "Couldn't make a code. Check you're signed in."; draw(); msg = ""; }); }
@@ -1279,7 +1331,7 @@
   root.addEventListener("click", function (ev) {
     var lk = ev.target.closest("a");
     if (lk) { if (lk.dataset.lsn) openLesson(lk); return; }   // a resource: open it, don't open the class
-    var hb = CLS && ev.target.closest("[data-hg],[data-htab],[data-hact],[data-hcol],[data-hch],[data-htm],[data-hpc]");
+    var hb = CLS && ev.target.closest("[data-hg],[data-htab],[data-hact],[data-hcol],[data-hch],[data-htm],[data-hpc],[data-hwpick],[data-hwopen],[data-hwdel],[data-unshare]");
     if (hb) { hubClick(hb); return; }
     var cv = ev.target.closest("[data-cover]");
     if (cv) { coverClick(cv); return; }
@@ -1484,6 +1536,10 @@
       else { if (rows === null) rows = []; draw(); }
     }, function () { if (rows === null) rows = []; draw(); });
   }
-  function start() { if (!pending()) sync(); loadBank(); if (CLS && window.MBZCL && realOwner()) window.MBZCL.list(function () { if (!slot && !lessons) draw(); }); }
+  function start() { if (!pending()) sync(); loadBank(); if (CLS && window.MBZCL && realOwner()) {
+      var add = /[?&]add=([A-Za-z0-9]{6})\.([\w-]+)/.exec(location.search);
+      if (add) { history.replaceState(null, "", "/classes/"); window.MBZCL.post("/classes/cojoin", { code: add[1], key: add[2] }, function (r) { if (r.joined) hub.g = r.joined.name; msg = r.joined ? "You now share " + r.joined.name + "." : "That invite link didn't work. Ask for a new one."; draw(); msg = ""; }); }
+      else window.MBZCL.list(function () { if (!slot && !lessons) draw(); });
+    } }
   if (window.MBZA) start(); else window.addEventListener("load", start);
 })();

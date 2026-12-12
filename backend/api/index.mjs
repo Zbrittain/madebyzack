@@ -108,6 +108,11 @@ export async function verifyIdToken(provider, token, nonce, fetchJson) {
   if (typeof claims.sub !== "string" || !claims.sub) throw new Problem(401, "bad_token");
   // Only the account number is kept; the email (teacher sign-in only) is used
   // for the teacher check and then dropped.
+  if (provider === "microsoft") {   // school/work accounts only: the school checks the address (2026-12-12)
+    const personal = claims.tid === "9188040d-6c67-4c5b-b112-36a304b66dad";
+    const em = String(claims.email || claims.preferred_username || "").toLowerCase();
+    return { sub: claims.sub, email: !personal && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? em : "" };
+  }
   return { sub: claims.sub, email: claims.email_verified === true || claims.email_verified === "true" ? String(claims.email || "").toLowerCase() : "" };
 }
 
