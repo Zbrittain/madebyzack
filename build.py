@@ -1229,6 +1229,16 @@ def build_home():
 # Anything in a page section that students can tap, sort, step through or play with.
 ACTIVITY = re.compile(r'class="tryit"|class="(sim|sorter|stepper|reveal)\b|data-(stepper|explore|sort|order)\b')
 
+def teach_strip(code):
+    """Teachers only (Zack 2026-12-12): "Teach this topic" toolbar on a topic page, linking to its full lessons, the
+    Lessons library on this topic and a game. Same plain .tbar look as the lesson pages."""
+    top = ".".join(code.split(".")[:2])
+    fl = [L for L in FULL_LESSONS if L["sub"] == code]
+    btns = "".join(f'<a class="stepbtn{" main" if k == 0 else ""}" href="{L["url"]}" title="{e(L["title"])}">{svg("monitor")}<span>Lesson {L["n"]}</span></a>' for k, L in enumerate(fl[:3]))
+    btns += f'<a class="stepbtn" href="/teach/#ready={top}">{svg("book")}<span>All lessons</span></a>'
+    return f'<div class="tbar t-show tstrip" role="toolbar" aria-label="Teach this topic"><b class="tstrip-h">{svg("key")}Teach this topic</b><span class="tstrip-b">{btns}</span></div>'
+
+
 def build_subtopic(i, t, st):
     code = st["code"]
     content, secs = OV[code]
@@ -1299,6 +1309,7 @@ def build_subtopic(i, t, st):
     exam = exam_practice(groups)
     body = f"""<p class="eyebrow">{e(code)} {e(st["name"])} · Paper {t["paper"]}</p>
 <div class="h1i">{badge(SUB_ICON[code], "lg")}<h1>{e(PLAIN[code])}</h1></div>
+{teach_strip(code)}
 {block_key([k for k in ["explain", "try", "watch", "life", "points", "words", "exam"] if k in ("explain", "exam") or f'b-{k}' in content])}
 {toc(items_toc)}
 <div class="overview">{content}
