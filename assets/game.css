@@ -1934,3 +1934,16 @@ html[data-motion="reduce"] .game .fx-guesser .fx-qmark{animation:none}
 .game .g-btnglow{animation:g-btnglow .8s ease-in-out 5 alternate}
 @keyframes g-btnglow{from{box-shadow:0 0 0 0 #ffd166}to{box-shadow:0 0 0 8px #ffd166}}
 html[data-motion="reduce"] .game :is(.g-splash-ring,.g-btnglow){animation:none}
+/* Data Fishing, round 4 (Zack 2026-12-12): the "bag is full" / "too big" message looks like the game's other
+   pop-ups: dark card, icon beside the title, calm red edge, no tail, in the same place as the catch card */
+.game .f-full,.game .f-full.f-full-at,.game .f-full.f-full-low{left:50%!important;top:12px!important;transform:translateX(-50%);display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;text-align:left;
+  width:max-content;max-width:min(460px,calc(100% - 24px));background:var(--g-bg);color:var(--g-fg);border:3px solid var(--g-bad);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.game .f-full.f-full-at::before{content:none}
+.game .f-full .f-fullico{grid-row:1/3;width:48px;height:48px;background:var(--g-bad);color:#2a0a0a}
+.game .f-full .f-fullico svg{width:26px;height:26px}
+.game .f-full b{font-size:1.25rem;color:var(--g-bad)}
+.game .f-full>span:last-child{font-size:1rem}
+.game .f-sum{background:var(--g-bg);color:var(--g-fg);border-color:var(--g-hi)}
+.game .f-sum i{color:var(--g-fg);opacity:.75}
+.game .f-sum.f-sumno{border-color:var(--g-bad);color:var(--g-fg)}
+.game .f-sum{top:auto;bottom:96px}
