@@ -4836,3 +4836,7 @@ html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 @media (min-width:1280px){.fl-wrap{grid-template-columns:290px 1fr}}
 .fl-ms2 span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
 .fl-ms2{padding-top:4px;padding-bottom:4px}
+/* lesson plan timeline: the last group (Plenary) never gets cut off at the right edge (958px report) */
+.fl-tlg>li{min-width:5.4em}
+.fl-tlg .fl-tls{min-width:0}
+.fl-tlg .fl-tls button{min-width:0}
