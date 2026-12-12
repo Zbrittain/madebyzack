@@ -793,7 +793,7 @@
   var ERR = {
     no_game: "There's no game with that code. Check the code on the board.", bad_code: "The code is 6 numbers.",
     game_over: "That game has finished.", host_only: "Only the person who made this game can do that.", removed: "Your teacher removed you from this game.", full: "That game is full.",
-    signed_out: "Please sign in again.", teacher_only: "Hosting is for teachers. Use Teacher login at the top of the page.",
+    signed_out: "Please sign in again.", game_off: "This game is switched off for now. Pick another game.", teacher_only: "Hosting is for teachers. Use Teacher login at the top of the page.",
     no_players: "Wait for at least one player to join.", sign_in_first: "This game needs you to sign in first, so it can keep your progress.", no_questions: "Pick at least one topic.",
     maps_key: "Pin Point isn't switched on yet: it needs a Google Maps key.", maps_load: "Can't load Google Maps. Check the internet connection.",
     maps_auth: "Google Maps turned down the key. Check the key's settings in Google Cloud.", maps_none: "Couldn't find enough Street View places. Try again, or pick another map.",
@@ -1533,12 +1533,15 @@
       ];
       var TI = { clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', board: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
         flag: '<path d="M4 20V5l7 3-7 3M13 20V5l7 3-7 3"/>', no: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' };
-      var TAGS = { self: ["clock", "Own pace"], both: ["clock", "Own pace or teacher-led"], led: ["board", "Teacher-led"], teams: ["flag", "Teams"], noq: ["no", "No quiz questions"], login: ["lock", "Login needed"] };
+      var OFF_GAMES = (window.MBZ_CFG && window.MBZ_CFG.games_off) || [];
+      TI.off = TI.no;
+      var TAGS = { off: ["off", "Switched off for now"], self: ["clock", "Own pace"], both: ["clock", "Own pace or teacher-led"], led: ["board", "Teacher-led"], teams: ["flag", "Teams"], noq: ["no", "No quiz questions"], login: ["lock", "Login needed"] };
       var tagHTML = function (t) { var d = TAGS[t]; return '<span class="g-tag g-tag-' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + TI[d[0]] + "</svg>" + d[1] + "</span>"; };
       var C = window.MBZ_CARDS;   // animated scenes + "how it plays" steps (assets/gamecards.js)
       var card = function (g) {
-        var id = g[0], k = KINDS[g[4]], tags = g[5].concat(NEEDS_LOGIN[id] ? ["login"] : []);
-        return '<button type="button" class="g-tile g-k-' + g[4] + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '">' +
+        // Zack can switch a game off on /admin/ (window.MBZ_CFG, assets/sitecfg.js): the tile stays, greyed out
+        var id = g[0], off = OFF_GAMES.indexOf(id) >= 0, k = KINDS[g[4]], tags = off ? ["off"] : g[5].concat(NEEDS_LOGIN[id] ? ["login"] : []);
+        return '<button type="button" class="g-tile g-k-' + g[4] + (off ? " g-off" : "") + '" data-game="' + id + '" data-kind="' + g[4] + '" data-login="' + (NEEDS_LOGIN[id] ? 1 : 0) + '"' + (off ? " disabled" : "") + ">" +
           '<span class="g-tart">' + (C && C.has(id) ? C.art(id) : g[1]) + '</span><span class="g-tkind">' + k.name + '</span><b class="g-tname">' + g[2] + '</b><span class="g-tline">' + g[3] + "</span>" +
           '<span class="g-tags">' + tags.map(tagHTML).join("") + "</span>" + (C ? '<span class="sr-only">' + C.steps(id) + "</span>" : "") + "</button>"; };
       var used = {}; GAMES.forEach(function (g) { used[g[4]] = 1; });

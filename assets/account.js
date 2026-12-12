@@ -9,7 +9,9 @@
   function set(store, k, v) { try { v == null ? store.removeItem(k) : store.setItem(k, JSON.stringify(v)); } catch (e) {} }
   // Student sign-in switched off (content/auth.json "student_sign_in"): sign students out on this
   // device. A signed-in teacher stays signed in (hosting games, Report button, Present mode).
-  var OFF = window.MBZ_SIGNIN === false || CFG.student_sign_in === false;
+  // Zack's Admin setting (assets/sitecfg.js sets MBZ_SIGNIN / MBZ_PROFILE) wins over the built-in value.
+  var OFF = typeof window.MBZ_SIGNIN === "boolean" ? !window.MBZ_SIGNIN : CFG.student_sign_in === false;
+  var PROFILE = typeof window.MBZ_PROFILE === "boolean" ? window.MBZ_PROFILE : CFG.profile_changes !== false;
   if (OFF) {
     var u0 = get(localStorage, KEY_USER);
     if (!(u0 && u0.role === "teacher")) { set(localStorage, KEY_TOKEN, null); set(localStorage, KEY_USER, null); }
@@ -137,6 +139,7 @@
   }
 
   function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
+  var rr = document.getElementById("acc-reroll"); if (rr) rr.hidden = !PROFILE;   // nickname changes switch
   on("acc-reroll", function () { nickConfirm(true); });
   on("acc-nick-no", function () { nickConfirm(false); });
   on("acc-nick-yes", function () {
