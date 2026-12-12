@@ -12,7 +12,7 @@ The site turns it into a lesson page (/teach/lessons/1.4.1/1/), teaching slides 
 
 ## The lesson shape (Zack's)
 
-A 50 minute lesson: Fast Four starter (4 quick questions on LAST lesson), what we are learning, 3 key words (one is the focus word), then explain + Try it + task, 3 to 6 times. Every task has three levels: Bronze (get going), Silver (build up), Gold (stretch, exam style). Every question has a model answer and a hint. Then an exit ticket and links to MadeByZack activities.
+A 50 minute lesson: Rapid Recall starter (4 quick questions on LAST lesson), what we are learning, 3 key words (one is the focus word), then explain + Try it + task, 3 to 6 times. Every task has three levels: Bronze (get going), Silver (build up), Gold (stretch, exam style). Every question has a model answer and a hint. Then an exit ticket and links to MadeByZack activities.
 
 ## Fields
 

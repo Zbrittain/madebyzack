@@ -27,7 +27,7 @@
   "Silver: I can convert between 2-digit hex and denary.",
   "Gold: I can convert between hex and 8-bit binary using nibbles."
  ],
- "teacher": "Recap with the Fast Four (it is on addition and shifts). Share the aim and key words. Nibble is the focus word: it is the key to hex and binary conversion.",
+ "teacher": "Recap with the Rapid Recall (it is on addition and shifts). Share the aim and key words. Nibble is the focus word: it is the key to hex and binary conversion.",
  "fastfour": {
   "from": "1.2.4",
   "questions": [

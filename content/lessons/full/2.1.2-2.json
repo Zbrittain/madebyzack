@@ -27,7 +27,7 @@
   "Silver: I can translate an if statement and a loop from one to the other.",
   "Gold: I can explain the differences that catch people out, such as where a for loop stops."
  ],
- "teacher": "The Fast Four recaps flowcharts. Pupils need to know: exam questions are written in OCR Exam Reference Language, so they must be able to read it, but they may write their answers in Python. This lesson puts the two side by side. If pupils have laptops, they can type the Python versions into the Code editor.",
+ "teacher": "The Rapid Recall recaps flowcharts. Pupils need to know: exam questions are written in OCR Exam Reference Language, so they must be able to read it, but they may write their answers in Python. This lesson puts the two side by side. If pupils have laptops, they can type the Python versions into the Code editor.",
  "fastfour": {
   "from": "2.1.2 Flowcharts",
   "questions": [

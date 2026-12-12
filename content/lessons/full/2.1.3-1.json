@@ -27,7 +27,7 @@
   "Silver: I can carry out a binary search on a sorted list, showing each step.",
   "Gold: I can compare the two searches and say which to use and why."
  ],
- "teacher": "The Fast Four recaps trace tables and errors. Binary search is the focus word: the two classic mistakes are forgetting the list must be sorted, and saying it 'splits the list in half' without saying it compares the middle item first.",
+ "teacher": "The Rapid Recall recaps trace tables and errors. Binary search is the focus word: the two classic mistakes are forgetting the list must be sorted, and saying it 'splits the list in half' without saying it compares the middle item first.",
  "fastfour": {
   "from": "2.1.2 Trace tables and errors",
   "questions": [

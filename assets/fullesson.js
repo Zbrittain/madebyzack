@@ -1,5 +1,5 @@
 /* Full lessons (/teach/lessons/<sub>/<n>/, built by full_lessons.py): level tabs (Bronze, Silver, Gold),
-   Hint and Model answer buttons, Show answers on the Fast Four and exit ticket, and Try it frames that size
+   Hint and Model answer buttons, Show answers on the Rapid Recall and exit ticket, and Try it frames that size
    themselves so they never scroll. assets/lesson.js does Present (full screen, one slide at a time). */
 (function () {
   var root = document.getElementById("ls");
@@ -36,7 +36,7 @@
 })();
 
 /* 2026-12-11 (Zack): lesson stages with timings (50 or 60 minute version), a countdown for each stage with +1 min and
-   pause, a progress strip; Fast Four answers gone over one at a time and a Change topic picker; activities
+   pause, a progress strip; Rapid Recall answers gone over one at a time and a Change topic picker; activities
    (fill the gaps, match up, order, table, spot the mistake, exam question with self marking); goal ticks. */
 (function () {
   var root = document.getElementById("ls");
@@ -80,12 +80,17 @@
     menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
-    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><button type="button" class="fl-tt" aria-live="off" title="Tap to switch: this step or the whole lesson"></button>' +
+    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><svg class="fl-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/><circle class="fl-ringv" cx="18" cy="18" r="15" pathLength="100"/></svg><span class="fl-tt" aria-live="off"></span>' +
       '<div class="fl-tbar"><i></i></div>';
     // I do / We do / You do (Zack 2026-12-11): Teach = I do, Try it = We do, activities and tasks = You do
     var ROLE = { explain: "I do", "try": "We do", act: "You do", task: "You do" };
     // today's date on the title slide (Zack 2026-12-11), e.g. Friday 11 December 2026
     document.querySelectorAll(".fl-date").forEach(function (d) { d.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); });
+    // Kinds (Zack 2026-12-12, pin 17): every stage is a Starter, Learn, Activity, Task or Check-in, each with its own
+    // colour (--kind-* in site.css) on the Present top bar and the progress strip
+    var KN = { starter: "starter", intro: "learn", explain: "learn", "try": "learn", act: "activity", task: "task", plenary: "check" };
+    var KW = { starter: "Starter", learn: "Learn", activity: "Activity", task: "Task", check: "Check-in" };
+    function kindOf(i) { return KN[(ST[i].id || "").replace(/\d+$/, "")] || "learn"; }
     var ACTS = []; ST.forEach(function (x, i) { if (/^act\d/.test(x.id)) ACTS.push(i); });
     function actsText() {
       var role = ROLE[(ST[cur].id || "").replace(/\d+$/, "")], k = ACTS.indexOf(cur), t;
@@ -98,16 +103,18 @@
     // Back and Next, with the Quiet meter (Zack 2026-12-12: the top bar was too busy)
     var ctl = document.createElement("div");
     ctl.className = "fl-ctl";
-    ctl.innerHTML = '<button type="button" class="stepbtn fl-tp" aria-label="Pause">' + ico(I.pause) + '</button>' +
-      '<button type="button" class="stepbtn fl-tm1" aria-label="Take off 1 minute"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>1 min</span></button>' +
-      '<button type="button" class="stepbtn fl-t1" aria-label="Add 1 minute">' + ico(I.plus) + '<span>1 min</span></button>';
+    ctl.innerHTML = '<button type="button" class="stepbtn fl-tp has-tip" data-tip="Pause (P)" aria-label="Pause">' + ico(I.pause) + '</button>' +
+      '<button type="button" class="stepbtn fl-tm1 has-tip" data-tip="Take off 1 minute (-)" aria-label="Take off 1 minute">-1</button>' +
+      '<button type="button" class="stepbtn fl-t1 has-tip" data-tip="Add 1 minute (+)" aria-label="Add 1 minute">+1</button>';
     tm.appendChild(ctl);
+    var lt = document.createElement("span");
+    lt.className = "fl-lt has-tip tip-up"; lt.setAttribute("data-tip", "Lesson time left"); lt.tabIndex = 0;
     // Whole-lesson progress bar (Zack 2026-12-11): sits along the bottom of the Present top bar, one piece per stage,
     // sized by its minutes and coloured teach / do / check, filling up as the lesson goes on
     var lp = document.createElement("div");
     lp.className = "fl-lprog"; lp.setAttribute("aria-hidden", "true");
     function drawLp() {
-      if (!lp.firstChild || lp._len !== len) { lp._len = len; lp.innerHTML = ST.map(function (x) { return '<span class="fl-k-' + x.k + '" style="flex:' + x.m[len] + '"><i></i></span>'; }).join(""); }
+      if (!lp.firstChild || lp._len !== len) { lp._len = len; lp.innerHTML = ST.map(function (x, i) { return '<span class="fl-kd-' + kindOf(i) + '" style="flex:' + x.m[len] + '"><i></i></span>'; }).join(""); }
       lp.querySelectorAll("span").forEach(function (sp, i) {
         var f = i < cur ? 1 : i > cur ? 0 : 1 - Math.max(0, left) / Math.max(1, tm._full || 1);
         sp.firstChild.style.width = (100 * f) + "%";
@@ -155,10 +162,11 @@
       (tm.querySelector(".fl-acts") || document.querySelector(".fl-acts")).innerHTML = actsText();
       tm.querySelector(".fl-tn2").textContent = (cur + 1) + "/" + ST.length + " " + ST[cur].n;
       var tt = tm.querySelector(".fl-tt");
-      if (whole) {   // minutes left in the whole lesson: this step's time left plus every step after it
-        var rest = Math.max(0, left); for (var j = cur + 1; j < ST.length; j++) rest += mins(j) * 60;
-        tt.innerHTML = fmt(rest) + "<small>whole lesson</small>";
-      } else tt.innerHTML = (left > 0 ? fmt(left) : "Time!") + "<small>this step</small>";
+      // Task time at the top, lesson time left quietly at the bottom (Zack 2026-12-12, pins 3 and 10)
+      tt.innerHTML = "<small>Task time</small>" + (left > 0 ? fmt(left) : "Time!");
+      tm.querySelector(".fl-ringv").style.strokeDasharray = (100 * Math.max(0, left) / (tm._full || 1)) + " 100";
+      var rest = Math.max(0, left); for (var j = cur + 1; j < ST.length; j++) rest += mins(j) * 60;
+      lt.innerHTML = ico(I.clock) + Math.ceil(rest / 60) + " min";
       tm.classList.toggle("fl-up", left <= 0);
       tm.classList.toggle("fl-low", left > 0 && left <= 30);
       var p = ctl.querySelector(".fl-tp");
@@ -174,7 +182,6 @@
     function onTm(ev) {
       var b = ev.target.closest("button"); if (!b) return;
       if (b.classList.contains("fl-tp")) run = !run;
-      else if (b.classList.contains("fl-tt")) whole = !whole;
       else if (b.classList.contains("fl-tm1")) { left = Math.max(0, left - 60); }
       else if (b.classList.contains("fl-t1")) { left = Math.max(0, left) + 60; tm._full = Math.max(tm._full, left); run = true; }
       drawT();
@@ -189,27 +196,51 @@
     drawTl();
     // Teachers see the timer straight away, ready on the first stage and paused (Zack 2026-12-11: he couldn't find it)
     setTimeout(function () { if (teacher() && cur < 0) { startStage(0); run = false; drawT(); } }, 400);
+    // Present: the kind chip and name on the top bar for each slide (lesson.js sends mbz-slide)
+    document.addEventListener("mbz-slide", function (ev) {
+      var pr = ev.target, s = ev.detail.s, kc = pr.querySelector(".pr-kind"), g = pr.querySelector(".pr-grp");
+      var st = s.getAttribute("data-st"), part = s.getAttribute("data-part") || "";
+      if (st == null) { kc.hidden = true; g.textContent = s.classList.contains("ls-title") ? (root.getAttribute("data-title") || part) : part; return; }
+      var i = +st, k = kindOf(i);
+      kc.hidden = false; kc.className = "pr-kind kind-" + k;
+      kc.textContent = /^(act|task)\d/.test(ST[i].id) ? ST[i].s : KW[k];
+      g.textContent = (/^act\d/.test(ST[i].id) ? ST[i].n : part).replace(/^(Starter|Activity \d+|Task \d+|Part \d+|Plenary):\s*/, "");
+    }, true);
+    // keys while presenting: P pause, + and - minutes, Q quiet meter
+    document.addEventListener("keydown", function (ev) {
+      if (!document.querySelector(".ls-pres:not([hidden])") || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
+      var k = ev.key.toLowerCase(), b = null;
+      if (k === "p") b = ".fl-tp"; else if (k === "+" || k === "=") b = ".fl-t1"; else if (k === "-" || k === "_") b = ".fl-tm1"; else if (k === "q") b = ".fl-noise";
+      var el = b && document.querySelector(".ls-pres " + b);
+      if (el) { ev.preventDefault(); el.click(); }
+    });
     // Present mode: the timer follows the slide on screen (a new stage starts its countdown)
     var seen = null;
     setInterval(function () {
       var pres = document.querySelector(".ls-pres:not([hidden]) .ls-stage > .ls-s");
       tm.classList.toggle("fl-inpres", !!pres);
       // full screen only shows the Present box, so the timer has to live inside it
-      var home = pres ? document.querySelector(".ls-pres") : document.body;
-      // in Present it sits in the middle of the top bar, so it never moves or covers the slide
-      if (pres) { document.querySelector(".ls-pres").classList.add("fl-pres"); home = document.querySelector(".ls-pres .pr-top") || home; }
-      if (tm.parentNode !== home) home.appendChild(tm);
-      var acts = tm.querySelector(".fl-acts") || document.querySelector(".ls-pres .pr-top > .fl-acts");
-      var bar = pres && document.querySelector(".ls-pres .pr-bar");
-      if (bar) { if (ctl.parentNode !== bar) bar.insertBefore(ctl, bar.querySelector(".pr-next")); if (acts.parentNode !== home) home.insertBefore(acts, home.firstChild); }
-      else { if (ctl.parentNode !== tm) tm.appendChild(ctl); if (acts.parentNode !== tm) tm.insertBefore(acts, tm.querySelector(".fl-tt")); }
-      if (pres && lp.parentNode !== home) home.appendChild(lp);
+      if (pres) document.querySelector(".ls-pres").classList.add("fl-pres");
+      var pr = document.querySelector(".ls-pres"), bar = pres && pr.querySelector(".pr-bar");
+      if (pres) {   // timer and its buttons in the middle of the top bar; lesson time and the quiet meter at the bottom
+        var mid = pr.querySelector(".pr-mid"), midb = pr.querySelector(".pr-midb");
+        if (tm.parentNode !== mid) mid.appendChild(tm);
+        if (ctl.parentNode !== tm) tm.appendChild(ctl);
+        if (lt.parentNode !== midb) midb.appendChild(lt);
+        var nb = ctl.querySelector(".fl-noise") || midb.querySelector(".fl-noise");
+        if (nb && nb.parentNode !== midb) midb.appendChild(nb);
+      } else {
+        if (tm.parentNode !== document.body) document.body.appendChild(tm);
+        var nb2 = document.querySelector(".ls-pres .fl-noise"); if (nb2) ctl.appendChild(nb2);
+      }
+      if (pres && lp.parentNode !== pr.querySelector(".pr-top")) pr.querySelector(".pr-top").appendChild(lp);
       if (pres && pres !== seen) { seen = pres; var k = pres.getAttribute("data-st"); if (k != null && teacher()) startStage(+k); }
       if (!pres) seen = null;
     }, 300);
   }
 
-  // ---------------- Fast Four: go through the answers, change topic ----------------
+  // ---------------- Rapid Recall: go through the answers, change topic ----------------
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest(".fl-ffnext,.fl-ffchg,.fl-ffpick button");
     if (!b) return;

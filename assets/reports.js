@@ -39,7 +39,7 @@
     var now = Date.now(), d = 86400000, j = { _status: 200 };
     if (path === "/reports/list") j.reports = [
       { id: "s1", kind: "bug", text: "Sample: the Next button jumps when the slide changes.", page: "/teach/", title: "Teach", section: "Lessons", at: now - d, view: "1366x768" },
-      { id: "s2", kind: "idea", text: "Sample: add a timer to Fast Four.", page: "/teach/fast-four/", title: "Fast Four", at: now - 2 * d },
+      { id: "s2", kind: "idea", text: "Sample: add a timer to Rapid Recall.", page: "/teach/rapid-recall/", title: "Rapid Recall", at: now - 2 * d },
       { id: "s3", kind: "bug", text: "Sample: a typo on the CPU page.", page: "/gcse/1.1.1/", title: "The CPU", quote: "proccessor", at: now - 5 * d, done: 1 }];
     else if (path === "/coins/summary") { j.summary = { students: 120, active30: 64, unspent: 18400, before: 5000,
       earned: { daily: 9000, page: 7200, streak: 2100, "prize:bughunt": 4300, "prize:climb": 2600, code: 1500, gift: 500 },

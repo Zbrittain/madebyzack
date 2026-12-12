@@ -70,7 +70,11 @@
   tbar.insertBefore(go, tbar.firstChild);   // Present is always the first button on the teacher toolbar
   if (window.mbzDlMenu && !full) tbar.appendChild(window.mbzDlMenu("prdl", "Downloads", function (k) { pptx(k); }));
 
-  var box = null, cur = 0, ph = null, last = null;
+  var box = null, cur = 0, ph = null, last = null, setp = null;
+  // Present frame (Zack 2026-12-12, lesson consistency round): the same frame on every slide.
+  // Top: where we are (kind + name) on the left, the task timer in the middle, the icon corner (Full screen, Settings,
+  // Exit) on the right. Bottom: Back on the left, Next on the right; nothing moves when a button is pressed.
+  // Next first reveals a slide's [data-rv] parts one at a time (in reserved space); hold Next to skip to the next slide.
   function build() {
     box = document.createElement("div");
     box.className = "present ls-pres";
@@ -78,47 +82,85 @@
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "Lesson slides, full screen");
     box.innerHTML =
-      '<div class="pr-top"><span class="pr-grp"></span><span class="stepcount pr-count" aria-live="polite"></span>' +
-      '<button type="button" class="stepbtn pr-th" aria-pressed="false">' + mbzIcon(MOON) + "<span>Dark</span></button>" +
-      '<button type="button" class="stepbtn pr-x" aria-label="Close">' + mbzIcon(CLOSE) + "<span>Close</span></button></div>" +
+      '<div class="pr-top"><div class="pr-where"><span class="pr-kind" hidden></span><span class="pr-grp"></span></div><div class="pr-mid"></div><div class="pr-end"></div></div>' +
       '<div class="pr-body ls-stage"></div>' +
-      '<div class="pr-bar"><button type="button" class="stepbtn pr-prev">' + mbzIcon(MBZ_LEFT) + "<span>Back</span></button>" +
-      '<button type="button" class="stepbtn ls-pshow" aria-pressed="false">' + mbzIcon(PLAY) + "<span>Show it</span></button>" +
-      '<button type="button" class="stepbtn ls-pms" aria-pressed="false">' + mbzIcon(TICK) + "<span>Mark scheme</span></button>" +
-      '<button type="button" class="stepbtn main pr-next"><span>Next</span>' + mbzIcon(MBZ_RIGHT) + "</button></div>";
+      '<div class="pr-bar"><button type="button" class="stepbtn pr-prev has-tip tip-up" data-tip="Back (Left arrow)">' + mbzIcon(MBZ_LEFT) + "<span>Back</span></button>" +
+      '<div class="pr-midb"><button type="button" class="stepbtn ls-pshow has-tip tip-up" data-tip="Show it (S)" aria-pressed="false">' + mbzIcon(PLAY) + "<span>Show it</span></button>" +
+      '<button type="button" class="stepbtn ls-pms has-tip tip-up" data-tip="Mark scheme (M)" aria-pressed="false">' + mbzIcon(TICK) + "<span>Mark scheme</span></button>" +
+      '<span class="stepcount pr-count" aria-live="polite"></span></div>' +
+      '<button type="button" class="stepbtn main pr-next has-tip tip-up tip-end" data-tip="Next (Right arrow). Hold to skip"><span>Next</span>' + mbzIcon(MBZ_RIGHT) +
+      '<svg class="pr-hold" aria-hidden="true"><rect x="1.5" y="1.5" rx="8" pathLength="100"/></svg></button></div>';
     document.body.appendChild(box);
-    box.querySelector(".pr-x").addEventListener("click", close);
-    box.querySelector(".pr-prev").addEventListener("click", function () { show(cur - 1); });
-    box.querySelector(".pr-next").addEventListener("click", function () { show(cur + 1); });
+    var corner = window.mbzCorner({ fs: box, settings: settings, exit: close });
+    box.querySelector(".pr-end").appendChild(corner);
+    box._corner = corner;
+    box.querySelector(".pr-prev").addEventListener("click", function () { show(cur - 1, -1); });
+    var nx = box.querySelector(".pr-next"), holdT = 0, held = false;
+    function holdStart() { held = false; clearTimeout(holdT); nx.classList.add("holding"); holdT = setTimeout(function () { held = true; nx.classList.remove("holding"); show(cur + 1); }, 900); }
+    function holdEnd(go) { clearTimeout(holdT); nx.classList.remove("holding"); if (go && !held) next(); held = false; }
+    nx.addEventListener("pointerdown", function (ev) { if (ev.button === 0 && !nx.disabled) holdStart(); });
+    nx.addEventListener("pointerup", function () { holdEnd(true); });
+    nx.addEventListener("pointerleave", function () { if (nx.classList.contains("holding")) holdEnd(false); });
+    nx.addEventListener("pointercancel", function () { holdEnd(false); });
+    nx.addEventListener("click", function (ev) { if (ev.detail === 0) next(); });   // keyboard Enter only; mouse and touch use the hold above
     box.querySelector(".ls-pshow").addEventListener("click", function () { ptoggle("show"); });
     box.querySelector(".ls-pms").addEventListener("click", function () { ptoggle("ms"); });
-    var th = box.querySelector(".pr-th");
-    function theme(t) {
-      if (t) box.setAttribute("data-theme", t); else box.removeAttribute("data-theme");
-      var dk = t ? t === "dark" : document.documentElement.getAttribute("data-mode") === "dark";
-      th.setAttribute("aria-pressed", dk ? "true" : "false");
-      th.lastChild.textContent = dk ? "Light" : "Dark";
-      th.firstChild.outerHTML = mbzIcon(dk ? SUN : MOON);
-    }
     var saved = null; try { saved = localStorage.getItem("mbz-present-theme"); } catch (e) {}
     theme(saved);
-    th.addEventListener("click", function () {
-      var t = th.getAttribute("aria-pressed") === "true" ? "light" : "dark";
-      try { localStorage.setItem("mbz-present-theme", t); } catch (e) {}
-      theme(t);
-    });
+    var keyHold = false;
     document.addEventListener("keydown", function (ev) {
       if (!box || box.hidden) return;
       if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
-      var k = ev.key;
-      if (k === "Escape") { if (!document.fullscreenElement) close(); return; }
-      if (k === "ArrowRight" || k === "PageDown" || (k === " " && !ev.target.closest("button"))) { ev.preventDefault(); show(cur + 1); }
-      else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); show(cur - 1); }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var k = ev.key, onBtn = ev.target.closest && ev.target.closest("button") && ev.target !== nx;
+      if (k === "Escape") { if (setp && !setp.hidden) { settings(); return; } if (!document.fullscreenElement) close(); return; }
+      if (k === "ArrowRight" || k === "PageDown" || (k === " " && !onBtn)) { ev.preventDefault(); if (!ev.repeat && !keyHold) { keyHold = true; holdStart(); } }
+      else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); show(cur - 1, -1); }
       else if (k.toLowerCase() === "s") ptoggle("show");
       else if (k.toLowerCase() === "m") ptoggle("ms");
+      else if (k.toLowerCase() === "f") corner.toggleFs();
+      else if (k === "?") settings();
     });
-    document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && box && !box.hidden && box.getAttribute("data-fs")) close(); });
+    document.addEventListener("keyup", function (ev) {
+      if (!keyHold) return;
+      if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " ") { ev.preventDefault(); keyHold = false; holdEnd(true); }
+    });
   }
+  function theme(t) {
+    if (t) box.setAttribute("data-theme", t); else box.removeAttribute("data-theme");
+    if (setp) setp.querySelectorAll("[data-th]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-th") === dk() ? "true" : "false"); });
+  }
+  function dk() { var t = box.getAttribute("data-theme"); return (t ? t === "dark" : document.documentElement.getAttribute("data-mode") === "dark") ? "dark" : "light"; }
+  // Settings (the gear): display options and the keyboard keys, in a small pop-up under the corner
+  var KEYS = [["Right / Space", "Next (hold to skip a slide)"], ["Left", "Back"], ["F", "Full screen"], ["P", "Pause the timer"], ["+ / -", "Add or take off a minute"], ["Q", "Quiet meter"], ["S / M", "Show it / Mark scheme"], ["Esc", "Exit"]];
+  function settings() {
+    if (!setp) {
+      setp = document.createElement("div");
+      setp.className = "pr-set"; setp.setAttribute("role", "dialog"); setp.setAttribute("aria-label", "Settings"); setp.hidden = true;
+      setp.innerHTML = '<p class="pr-seth">Colours</p><div class="pr-seg"><button type="button" class="stepbtn" data-th="light" aria-pressed="false">' + mbzIcon(SUN) + '<span>Light</span></button><button type="button" class="stepbtn" data-th="dark" aria-pressed="false">' + mbzIcon(MOON) + "<span>Dark</span></button></div>" +
+        '<p class="pr-seth">Keys</p><dl class="pr-keys">' + KEYS.map(function (k) { return "<dt><kbd>" + k[0] + "</kbd></dt><dd>" + k[1] + "</dd>"; }).join("") + "</dl>";
+      box.appendChild(setp);
+      setp.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-th]"); if (!b) return;
+        var t = b.getAttribute("data-th");
+        try { localStorage.setItem("mbz-present-theme", t); } catch (e) {}
+        theme(t);
+      });
+      box.addEventListener("click", function (ev) { if (!setp.hidden && !setp.contains(ev.target) && !ev.target.closest(".mbz-cset")) settings(); });
+    }
+    setp.hidden = !setp.hidden;
+    var g = box.querySelector(".mbz-cset"); if (g) g.setAttribute("aria-expanded", setp.hidden ? "false" : "true");
+    theme(box.getAttribute("data-theme"));
+  }
+  // Next: reveal the next hidden part of this slide, or go to the next slide
+  function rvList(s) { return Array.prototype.slice.call(s.querySelectorAll("[data-rv]")).sort(function (a, b) { return (+a.getAttribute("data-rv")) - (+b.getAttribute("data-rv")); }); }
+  function rvLeft(s) { return rvList(s).filter(function (e) { return !e.classList.contains("rv-on"); }); }
+  function next() {
+    var h = rvLeft(slides[cur]);
+    if (h.length) { h[0].classList.add("rv-on"); nextState(); return; }
+    show(cur + 1);
+  }
+  function nextState() { box.querySelector(".pr-next").disabled = cur === slides.length - 1 && !rvLeft(slides[cur]).length; }
   function ptoggle(which) {
     var s = slides[cur], b = box.querySelector(which === "show" ? ".ls-pshow" : ".ls-pms");
     if (b.disabled) return;
@@ -182,7 +224,7 @@
     var h = s.querySelector("h2,h3,.ls-qt,p");
     return "Lesson slide " + (at + 1) + " of " + slides.length + (open ? " (Present mode)" : "") + (h ? ": " + (h.innerText || h.textContent).trim().replace(/\s+/g, " ").slice(0, 200) : "");
   });
-  function show(i) {
+  function show(i, dir) {
     if (i < 0 || i >= slides.length) return;
     putBack();
     cur = i;
@@ -199,10 +241,12 @@
     bs.setAttribute("aria-pressed", "false"); bm.setAttribute("aria-pressed", "false");
     bs.lastChild.textContent = s.getAttribute("data-show") || "Show it";
     box.querySelector(".pr-grp").textContent = s.getAttribute("data-part") || "";
-    box.querySelector(".pr-count").textContent = "Slide " + (i + 1) + " of " + slides.length;
+    box.querySelector(".pr-count").textContent = (i + 1) + " / " + slides.length;
+    rvList(s).forEach(function (e) { e.classList.toggle("rv-on", dir < 0); });   // going Back shows the slide whole
     box.querySelector(".pr-prev").disabled = i === 0;
-    box.querySelector(".pr-next").disabled = i === slides.length - 1;
+    nextState();
     stage.scrollTop = 0;
+    box.dispatchEvent(new CustomEvent("mbz-slide", { detail: { i: i, s: s } }));   // fullesson.js: kind, timer
     fitSoon();
   }
   function open(i) {
@@ -211,9 +255,7 @@
     box.hidden = false;
     document.documentElement.classList.add("presenting");
     show(i);
-    var fs = box.requestFullscreen || box.webkitRequestFullscreen;
-    box.removeAttribute("data-fs");
-    if (fs) { try { var p = fs.call(box); if (p && p.then) p.then(function () { box.setAttribute("data-fs", "1"); }, function () {}); else box.setAttribute("data-fs", "1"); } catch (e) {} }
+    if (!document.fullscreenElement) box._corner.toggleFs();   // leaving full screen keeps Present open (Zack 2026-12-12)
     box.querySelector(".pr-next").focus();
   }
   function close() {
@@ -221,6 +263,7 @@
     var s = slides[cur];
     putBack();
     box.hidden = true;
+    if (setp && !setp.hidden) settings();
     document.documentElement.classList.remove("presenting");
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
     s.scrollIntoView({ block: "start" });

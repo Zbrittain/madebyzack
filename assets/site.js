@@ -4417,3 +4417,38 @@ window.mbzFit = function (box, min) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
   window.addEventListener("load", fix);
 })();
+
+/* One corner for full screen views (Zack 2026-12-12, decision card): Full screen, Settings and Exit as icon-only
+   buttons, each with a hover pop-up that names it and its key. The same component in Present and (next) the games.
+   mbzCorner({ fs: element to make full screen, settings: function (button), exit: function () }) returns the corner. */
+window.mbzCorner = function (o) {
+  var I = {
+    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    exit: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>'
+  };
+  function ico(d) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
+  function b(cls, tip, d) { return '<button type="button" class="mbz-cbtn has-tip ' + cls + '" aria-label="' + tip.replace(/ \(.*/, "") + '" data-tip="' + tip + '">' + ico(d) + "</button>"; }
+  var el = document.createElement("div");
+  el.className = "mbz-corner";
+  var canFs = !!(o.fs && (o.fs.requestFullscreen || o.fs.webkitRequestFullscreen) && document.fullscreenEnabled !== false);
+  el.innerHTML = (canFs ? b("mbz-cfs", "Full screen (F)", I.full) : "") + (o.settings ? b("mbz-cset", "Settings (?)", I.gear) : "") + b("mbz-cexit tip-end", "Exit (Esc)", I.exit);
+  var fb = el.querySelector(".mbz-cfs");
+  function fsDraw() {
+    if (!fb) return;
+    var on = !!document.fullscreenElement, t = on ? "Leave full screen (F)" : "Full screen (F)";
+    fb.innerHTML = ico(on ? I.shrink : I.full); fb.setAttribute("data-tip", t); fb.setAttribute("aria-label", t.replace(/ \(.*/, ""));
+  }
+  el.toggleFs = function () {
+    if (!fb) return;
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); }
+    else { var f = o.fs.requestFullscreen || o.fs.webkitRequestFullscreen; try { var p = f.call(o.fs); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  };
+  if (fb) fb.addEventListener("click", function () { el.toggleFs(); fb.blur(); });
+  document.addEventListener("fullscreenchange", fsDraw);
+  var sb = el.querySelector(".mbz-cset");
+  if (sb) sb.addEventListener("click", function () { o.settings(sb); });
+  el.querySelector(".mbz-cexit").addEventListener("click", function () { o.exit(); });
+  return el;
+};

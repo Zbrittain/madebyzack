@@ -27,7 +27,7 @@
   "Silver: I can convert between units, such as megabytes to kilobytes.",
   "Gold: I can calculate the size of an image, sound or text file and say if it fits on a device."
  ],
- "teacher": "Recap last lesson with the Fast Four (it is on 1.2.2 Secondary storage). Share the aim and the three key words. Byte is the focus word: pupils often mix up bits and bytes, and forget to divide by 8.",
+ "teacher": "Recap last lesson with the Rapid Recall (it is on 1.2.2 Secondary storage). Share the aim and the three key words. Byte is the focus word: pupils often mix up bits and bytes, and forget to divide by 8.",
  "fastfour": {
   "from": "1.2.2",
   "questions": [

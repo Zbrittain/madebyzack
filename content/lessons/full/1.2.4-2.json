@@ -27,7 +27,7 @@
   "Silver: I can explain what overflow is and when it happens.",
   "Gold: I can do a binary shift and say what it does to the number."
  ],
- "teacher": "Recap last lesson with the Fast Four (it is on binary and denary). Share the aim and key words. Overflow is the focus word: pupils need to say the answer is too big for 8 bits AND that the extra bit is lost.",
+ "teacher": "Recap last lesson with the Rapid Recall (it is on binary and denary). Share the aim and key words. Overflow is the focus word: pupils need to say the answer is too big for 8 bits AND that the extra bit is lost.",
  "fastfour": {
   "from": "1.2.4",
   "questions": [

@@ -27,7 +27,7 @@
   "Silver: I can use abstraction and decomposition on a given problem.",
   "Gold: I can explain how each principle helps a programmer solve a large problem."
  ],
- "teacher": "This is the first lesson of the algorithms unit, so the Fast Four checks what pupils remember from Key Stage 3. Abstraction is the focus word: pupils often think it means 'making things abstract or vague'. It means removing detail you do not need.",
+ "teacher": "This is the first lesson of the algorithms unit, so the Rapid Recall checks what pupils remember from Key Stage 3. Abstraction is the focus word: pupils often think it means 'making things abstract or vague'. It means removing detail you do not need.",
  "fastfour": {
   "from": "what you already know",
   "questions": [
