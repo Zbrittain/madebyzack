@@ -7,13 +7,14 @@
 (function () {
   var root = document.getElementById("md") || document.getElementById("md-mini");
   if (!root) return;
-  var MINI = root.id === "md-mini";   // the small card at the top of /teach/ (Zack, 2026-12-09)
+  var MINI = root.id === "md-mini";
+  var CLS = root.getAttribute("data-page") === "classes";   // the Classes page (2026-12-12)   // the small card at the top of /teach/ (Zack, 2026-12-09)
   var C = window.MBZ_MD || {}, I = C.ico || {};
   var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];   // Sat/Sun only show once the teacher gives them times (Zack, 2026-12-11)
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ORDER = ["Pre-School", "Form AM", "1", "2", "Break AM", "3", "4", "Form PM", "Break PM", "5", "6", "Post-School"];
   var KEY = "mbz-tt", VIEW = "mbz-tt-view";
-  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], res = [], notes = [], drops = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
+  var rows = null, meets = [], covers = [], offs = [], sow = [], plan = [], res = [], notes = [], drops = [], cset = [], lessons = false, view = "today", editing = false, meeting = false, msg = "";
   var addOpen = false, pan = null;   // the + Add menu, and a side panel {k: "off"|"sheet"|"covpick", ...} (2026-12-11 redesign)
   var wk = 0, pick = null, cover = null, mon = 0, msel = null, mk = "hol";   // week shown, day picked, cover being edited, month shown, days picked on the month
 
@@ -48,7 +49,7 @@
     if (/^sup$/i.test(g)) return "sup";
     if (/^(ppa|free)$/i.test(g)) return "free";
     var y = year(g);
-    return y >= 7 && y <= 13 ? "y" + Math.min(y, 11) : "misc";
+    return (y >= 7 && y <= 13 ? "y" + Math.min(y, 11) : "misc") + cc(g);   // + the class's own colour (Classes page settings)
   }
   function name(g) { return { PPA: "PPA (planning)", SUP: "Supply", Duty: "Break duty" }[g] || g; }
   function isSup(r) { return /^sup$/i.test((r.g || "").trim()); }
@@ -372,7 +373,7 @@
       else if (m) m.textContent = "That didn't save. Check you're signed in, then try again.";
     }, function () { if (m) m.textContent = "That didn't save. Check you're signed in, then try again."; });
   }
-  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; res = t && t.res || []; notes = t && t.notes || []; drops = t && t.drops || []; }
+  function take(t) { rows = t ? t.rows || [] : []; meets = t && t.meetings || []; covers = t && t.covers || []; offs = t && t.days || []; sow = t && t.sow || []; plan = t && t.plan || []; res = t && t.res || []; notes = t && t.notes || []; drops = t && t.drops || []; cset = t && t.cset || []; }
 
   // ---- Lesson of the week (2026-12-09): each class moves one lesson on in its year's scheme of work every school week ----
   function monday(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - (dt.getDay() + 6) % 7); }
@@ -424,7 +425,7 @@
   // from the timetable or the scheme of work). tt.res {w, k, t, u}: w = "c|class|date|period" or "s|year|unit|lesson".
   var slot = null, pickW = null, pto = "c", ptab = "lessons", ptop = "", pk3 = null, sowY = 0, sowEd = -1, sowPick = -1, sowOpen = {}, sowMore = false, sowAddU = -1, opts = [], BANK = null, MINE = null;
   var KICO = { lesson: "book", topic: "layers", exam: "file", game: "play", link: "link", page: "monitor" };
-  function isClass(r) { return !r.mt && !isSup(r) && /^(y\d+|misc)$/.test(kind(r)) && !/^duty$/i.test((r.g || "").trim()); }
+  function isClass(r) { return !r.mt && !isSup(r) && /^(y\d+|misc)( cc\d+)?$/.test(kind(r)) && !/^duty$/i.test((r.g || "").trim()); }
   function slotAttr(g, dt, p) { return ' role="button" tabindex="0" data-sg="' + esc(g) + '" data-sdt="' + dt + '" data-sp="' + esc(p) + '" title="Pick a lesson or materials for this class"'; }
   function cKey(g, dt, p) { return "c|" + g + "|" + dt + "|" + p; }
   function sKey(x) { return "s|" + x.y + "|" + x.u + "|" + x.l; }
@@ -455,7 +456,7 @@
     if (!BANK && C.tb) fetch(C.tb).then(function (r) { return r.json(); }).then(function (j) { BANK = j; if (slot || lessons) draw(); }).catch(function () {});
     if (!MINE && window.MBZA) window.MBZA.call("GET", "/lessons").then(function (j) { if (j && Array.isArray(j.list)) { MINE = j.list; if (slot || lessons) draw(); } }, function () {});
   }
-  function slotClick(el) { slot = { g: el.dataset.sg, dt: el.dataset.sdt, p: el.dataset.sp }; pto = "c"; msg = ""; draw(); window.scrollTo(0, 0); }
+  function slotClick(el) { slot = { g: el.dataset.sg, dt: el.dataset.sdt, p: el.dataset.sp }; if (CLS) hub.g = slot.g; pto = "c"; msg = ""; draw(); window.scrollTo(0, 0); }
   function resList(w, empty) {
     var h = "";
     (res || []).forEach(function (x, i) { if (x.w === w) h += '<div class="md-ri">' + chip(x) + '<button type="button" class="md-del" data-rdel="' + i + '">Remove</button></div>'; });
@@ -497,7 +498,7 @@
       esc(DAYS[d] + " " + dt.getDate() + " " + MONTHS[dt.getMonth()]) + '</h1><p class="md-sub">' + esc(label(slot.p) + (r.s ? ", " + r.s + " to " + r.e : "") + (room(r) ? " · " + room(r) : "")) + "</p></div>" +
       '<div class="md-lpnav">' + (pv ? '<button type="button" class="md-arr" data-lpgo="' + pv.dt + "|" + esc(pv.p) + '" title="Previous lesson">' + (I.arrowleft || "") + "<span>" + esc(when(pv)) + "</span></button>" : "") +
       (nx ? '<button type="button" class="md-arr" data-lpgo="' + nx.dt + "|" + esc(nx.p) + '" title="Next lesson">' + "<span>" + esc(when(nx)) + "</span>" + (I.arrowright || "") + "</button>" : "") +
-      '<button type="button" class="md-cancel" data-act="slotdone">Back to My day</button></div></div>';
+      '<button type="button" class="md-cancel" data-act="slotdone">' + (CLS ? "Back to " + esc(slot.g) : "Back to My day") + '</button></div></div>';
     h += '<div class="md-lpgrid"><div class="md-lpmain">';
     // Start lesson
     h += all.length ? '<a class="md-start" href="' + esc(href(all[0].u)) + '" target="_blank" rel="noopener"' + (/^(built|mine):/.test(all[0].u) ? ' data-lsn="' + esc(all[0].u) + '"' : "") + ">" + (I.play || "") + "<span><b>Start lesson</b>" + esc(all[0].t) + "</span></a>"
@@ -1080,6 +1081,161 @@
     return h;
   }
 
+  // ---- Classes page (/classes/, Zack 2026-12-12): one home per class. Left: every class on the timetable with its
+  // colour and lesson times (tap a time = that day's lesson page). Right: tabs Overview, Lessons, Pupils, Settings.
+  // Per-class settings live in tt.cset {g, c colour 0-11, ch b|s|g challenge, tm 0|1 pupil timer, pc t|s pace}.
+  // Join codes and pupils come from /classes (assets/classes.js, window.MBZCL); a code is linked by its class name.
+  var hub = { g: "", tab: "over", ask: "" };
+  try { var hm = /^#c=(.+)$/.exec(location.hash); if (hm) hub.g = decodeURIComponent(hm[1]); } catch (e) {}
+  var COLS = ["Red", "Orange", "Amber", "Lime", "Green", "Teal", "Sky", "Blue", "Indigo", "Purple", "Pink", "Brown"];
+  var CH = [["b", "Bronze"], ["s", "Silver"], ["g", "Gold"]];
+  function cs(g) { return (cset || []).filter(function (x) { return x.g === g; })[0] || { g: g }; }
+  function cc(g) { var c = cs(g).c; return c >= 0 ? " cc" + c : ""; }
+  function setCs(g, f) {
+    var o = Object.assign({}, cs(g), f);
+    Object.keys(o).forEach(function (k) { if (o[k] == null) delete o[k]; });
+    saveTT({ cset: (cset || []).filter(function (x) { return x.g !== g; }).concat([o]) }, "Saved.");
+  }
+  function codes() { return window.MBZCL ? window.MBZCL.cached() : null; }
+  function apiFor(g) { return (codes() || []).filter(function (c) { return c.name === g; })[0] || null; }
+  function hubClasses() {
+    var gs = [];
+    (rows || []).forEach(function (r) { if (isClass(r) && /\//.test(r.g || "") && gs.indexOf(r.g) < 0) gs.push(r.g); });
+    gs.sort(function (a, b) { return year(a) - year(b) || a.localeCompare(b); });
+    (codes() || []).forEach(function (c) { if (gs.indexOf(c.name) < 0) gs.push(c.name); });
+    return gs;
+  }
+  function weekly(g) { return (rows || []).filter(function (r) { return r.g === g; }).sort(function (a, b) { return a.d - b.d || mins(a.s) - mins(b.s); }); }
+  function nextOn(g, r) {   // the next date this weekly slot really happens (today if it hasn't finished)
+    var t = new Date();
+    for (var k = 0; k < 90; k++) {
+      var dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() + k);
+      if ((dt.getDay() + 6) % 7 !== r.d) continue;
+      if (k === 0 && nowMins() >= mins(r.e)) continue;
+      if (gSlots(g, dt).some(function (x) { return x.p === r.p; })) return iso(dt);
+    }
+    return null;
+  }
+  function upcomingFor(g, n) {   // the class's next n lessons from now
+    var out = [], t = new Date();
+    for (var k = 0; k < 150 && out.length < n; k++) {
+      var dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() + k);
+      gSlots(g, dt).forEach(function (r) { if (out.length < n && !(k === 0 && nowMins() >= mins(r.e))) out.push({ dt: iso(dt), p: r.p, r: r }); });
+    }
+    return out;
+  }
+  function sAt(g, x) { return ' data-sg="' + esc(g) + '" data-sdt="' + x.dt + '" data-sp="' + esc(x.p) + '"'; }
+  function when(x, long) { var q = fromIso(x.dt); return DAYS[(q.getDay() + 6) % 7].slice(0, 3) + " " + q.getDate() + (long ? " " + MONTHS[q.getMonth()].slice(0, 3) : "") + " · " + short(x.p); }
+  function trimEnd(g, list) {   // stop at the first lesson past the end of the scheme
+    var out = [];
+    for (var i = 0; i < list.length; i++) { var L = lessonFor(g, fromIso(list[i].dt), list[i].p); out.push(list[i]); if (L && L.last) { list[i].end = 1; break; } }
+    return out;
+  }
+  function lrow(g, x) {
+    if (x.end) return '<button type="button" class="ch-row ch-end" data-hact="sow"><span class="ch-when">' + esc(when(x)) + '</span><span class="ch-what">The scheme of work runs out here. Add more lessons.</span></button>';
+    var t = lessonText(g, fromIso(x.dt), x.p), nt = noteAt(g, x.dt, x.p);
+    return '<button type="button" class="ch-row"' + sAt(g, x) + '><span class="ch-when">' + esc(when(x)) + '</span><span class="ch-what">' + esc(t ? t.replace(/^L(\S+) /, "Lesson $1: ") : "No scheme lesson") + "</span>" +
+      (nt && nt.ok ? '<span class="ch-ok">' + (I.checkcircle || "") + "Taught</span>" : nt && nt.n ? '<span class="ch-nt">Note</span>' : "") + "</button>";
+  }
+  function hubList(gs) {
+    return '<aside class="ch-list"><h1>Classes</h1>' + gs.map(function (g) {
+      var ts = weekly(g).map(function (r) { var dt = nextOn(g, r); return dt ? '<button type="button" class="ch-t"' + sAt(g, { dt: dt, p: r.p }) + ' title="Open this lesson">' + esc(DAYS[r.d].slice(0, 3) + " " + short(r.p)) + " <span>" + esc(r.s) + "</span></button>" : ""; }).join("");
+      return '<div class="ch-c ' + kind({ g: g }) + '"' + (g === hub.g ? ' aria-current="true"' : "") + '><button type="button" class="ch-cn" data-hg="' + esc(g) + '"><i></i><b>' + esc(g) + "</b></button>" +
+        (ts ? '<div class="ch-ts">' + ts + "</div>" : "") + "</div>";
+    }).join("") + '<p class="ch-tip">Classes come from your timetable in <a href="/my-day/">My day</a>.</p></aside>';
+  }
+  function hubOver(g, api) {
+    var up = upcomingFor(g, 6), nx = up[0], list = sowFor(g), h = '<div class="ch-grid"><div class="ch-col">';
+    if (nx) {
+      var L = sowAt(g, nx.dt, nx.p), all = resFor(g, nx.dt, nx.p), inU = L ? list.filter(function (q) { return q.u === L.x.u; }) : [];
+      h += '<div class="md-lpcard ch-next"><span class="ch-k">Next lesson · ' + esc(when(nx, 1) + ", " + nx.r.s + " to " + nx.r.e) + "</span>" +
+        "<b class=\"ch-big\">" + esc(L ? "Lesson " + L.x.l + ": " + L.x.n : "No scheme lesson yet") + "</b>" +
+        '<span class="ch-sub">' + esc(L ? L.x.un + " · lesson " + (inU.indexOf(L.x) + 1) + " of " + inU.length + (L.part ? " (part " + L.part + " of 2)" : "") : "Set up the Year " + year(g) + " scheme of work to see lessons here.") + "</span>" +
+        '<div class="ch-btns">' + (all.length ? '<a class="tc-btn" href="' + esc(href(all[0].u)) + '" target="_blank" rel="noopener"' + (/^(built|mine):/.test(all[0].u) ? ' data-lsn="' + esc(all[0].u) + '"' : "") + ">" + (I.play || "") + "<span>Start lesson</span></a>" : "") +
+        '<button type="button" class="md-cancel"' + sAt(g, nx) + ">Open lesson page</button>" + (L ? "" : '<button type="button" class="md-cancel" data-hact="sow">Scheme of work</button>') + "</div></div>";
+      h += '<div class="md-lpcard"><h2>Coming up</h2><div class="ch-rows">' + trimEnd(g, up).slice(1).map(function (x) { return lrow(g, x); }).join("") + "</div></div>";
+    } else h += '<div class="md-lpcard"><h2>No lessons on the timetable</h2><p class="md-hint">' + esc(g) + ' isn\'t on your timetable yet. Add it in <a href="/my-day/">My day</a> with Edit.</p></div>';
+    h += '</div><div class="ch-col">';
+    if (nx && list.length) {
+      var L2 = lessonFor(g, fromIso(nx.dt), nx.p), us = [];
+      list.forEach(function (q) { if (us.indexOf(q.u) < 0) us.push(q.u); });
+      var bb = byBreak(g, { dt: fromIso(nx.dt) });
+      h += '<div class="md-lpcard"><h2>Scheme of work</h2><div class="ch-bar"><span style="width:' + Math.round(100 * L2.i / list.length) + '%"></span></div>' +
+        '<p class="ch-sub">Unit ' + (us.indexOf(L2.x.u) + 1) + " of " + us.length + " · lesson " + (L2.i + 1) + " of " + list.length + " this year</p>" + (bb ? '<p class="ch-sub">' + esc(bb) + "</p>" : "") +
+        '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="sow">Open scheme of work</button></div></div>';
+    }
+    var ln = lastNote(g, iso(new Date(Date.now() + 864e5)), "");
+    if (ln) h += '<div class="md-lpcard"><h2>Last note</h2><p class="ch-sub">' + esc(when(ln, 1)) + '</p><p class="ch-note">' + esc(ln.n) + "</p></div>";
+    h += '<div class="md-lpcard"><h2>Pupils</h2>' + (api ? (api.pupils.length ? '<div class="ch-faces">' + api.pupils.slice(0, 14).map(function (p) { return '<span title="' + esc(p.nick) + '">' + (window.MBZA ? window.MBZA.svg(window.MBZA.CROP.head, p.look) : "") + "</span>"; }).join("") + "</div>" : "") +
+      '<p class="ch-sub">' + (api.pupils.length ? api.pupils.length + (api.pupils.length === 1 ? " pupil has" : " pupils have") + " joined." : "Nobody has joined yet. Show the code on the board.") + "</p>" +
+      '<div class="ch-btns"><button type="button" class="md-cancel" data-htab="pup">See pupils</button></div>'
+      : '<p class="ch-sub">Make a join code so pupils can join this class and you can see how they get on.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div>') + "</div>";
+    return h + "</div></div>";
+  }
+  function hubLessons(g) {
+    var up = upcomingFor(g, 10), h = '<div class="md-lpcard"><h2>Next lessons</h2>';
+    if (!up.length) return h + '<p class="md-hint">No lessons on the timetable.</p></div>';
+    var past = [], at = up[0];
+    var pl = (plan || []).filter(function (x) { return x.g === g; })[0], from = pl ? pl.wk : iso(new Date());
+    for (var k = 0; k < 3; k++) { at = stepSlot(g, at.dt, at.p, -1); if (!at || at.dt < from) break; past.unshift(at); }
+    up = trimEnd(g, up);
+    if (past.length) h += '<div class="ch-rows ch-past">' + past.map(function (x) { return lrow(g, x); }).join("") + "</div>";
+    h += '<div class="ch-rows">' + up.map(function (x) { return lrow(g, x); }).join("") + "</div>" +
+      '<p class="md-hint">Tap a lesson to open it. Lost a lesson (half day, illness, cover)? Open it and tap <b>Do it again next time</b>: the rest move back by one.</p>' +
+      '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="sow">Year ' + year(g) + " scheme of work</button></div></div>";
+    return h;
+  }
+  function hubSet(g, api) {
+    var o = cs(g), seg = function (key, list, val) { return '<div class="md-tog ch-seg">' + list.map(function (x) { return '<button type="button" data-' + key + '="' + x[0] + '" aria-pressed="' + (String(val) === String(x[0])) + '">' + x[1] + "</button>"; }).join("") + "</div>"; };
+    var h = '<div class="ch-grid"><div class="ch-col"><div class="md-lpcard"><h2>Colour</h2><p class="ch-sub">Used for this class everywhere: My day, lessons and here.</p><div class="ch-sw">' +
+      '<button type="button" class="ch-swb ' + kind({ g: g }).split(" ")[0] + '" data-hcol="-1" aria-pressed="' + !(o.c >= 0) + '" title="Year colour"><span></span>Year</button>' +
+      COLS.map(function (n, i) { return '<button type="button" class="ch-swb cc' + i + '" data-hcol="' + i + '" aria-pressed="' + (o.c === i) + '" title="' + n + '"><span></span>' + n + "</button>"; }).join("") + "</div></div>" +
+      '<div class="md-lpcard"><h2>Join code</h2>' + (api ? '<p class="ch-sub">Pupils go to MadeByZack.co.uk/join and type <b>' + api.code + "</b>.</p>" +
+        (hub.ask === "del" ? '<p class="ch-sub">Delete the code? Pupils leave the class but keep their accounts.</p><div class="ch-btns"><button type="button" class="md-cancel ch-danger" data-hact="delcode">Yes, delete it</button><button type="button" class="md-cancel" data-hact="nodel">No</button></div>'
+          : '<div class="ch-btns"><button type="button" class="md-cancel" data-hact="board">Show on board</button><button type="button" class="md-cancel" data-hact="askdel">Delete code</button></div>')
+        : '<p class="ch-sub">No code yet.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div>') + "</div></div>";
+    h += '<div class="ch-col"><div class="md-lpcard"><h2>Lessons for this class</h2>' +
+      '<p class="ch-lab">Starting challenge</p>' + seg("hch", CH, o.ch || "s") +
+      '<p class="ch-lab">Lessons run</p>' + seg("hpc", [["t", "Teacher led"], ["s", "Own pace"]], o.pc || "t") +
+      '<p class="ch-lab">Timer on pupils\' screens</p>' + seg("htm", [["1", "On"], ["0", "Off"]], o.tm == null ? 1 : o.tm) +
+      '<p class="md-hint">Turn the timer off for classes it worries. Full lessons use these as they arrive.</p></div></div></div>';
+    return h;
+  }
+  function classHub() {
+    var gs = hubClasses();
+    if (!gs.length) return '<div class="md-lpcard ch-empty"><h1>Classes</h1><p>Your classes come from your timetable. Set it up in <a href="/my-day/">My day</a> first.</p></div>';
+    if (gs.indexOf(hub.g) < 0) hub.g = gs[0];
+    var g = hub.g, api = apiFor(g), wk = weekly(g), rooms = [];
+    wk.forEach(function (r) { if (room(r) && rooms.indexOf(room(r)) < 0) rooms.push(room(r)); });
+    var head = '<div class="ch-hd"><span class="md-lptag">' + esc(g) + '</span><div class="ch-ttl"><h2>' + esc(plain(g) || g) + '</h2><p class="ch-sub">' +
+      esc(wk.length ? wk.length + (wk.length === 1 ? " lesson" : " lessons") + " a week" + (rooms.length ? " · " + rooms.join(", ") : "") : "Not on your timetable") + "</p></div>" +
+      (api ? '<button type="button" class="ch-code" data-hact="board" title="Show on board"><span>Join code</span><b>' + api.code + "</b></button>" : "") + "</div>";
+    var tabs = '<div class="md-tog ch-tabs" role="group" aria-label="Class">' + [["over", "Overview"], ["les", "Lessons"], ["pup", "Pupils"], ["set", "Settings"]].map(function (t) { return '<button type="button" data-htab="' + t[0] + '" aria-pressed="' + (hub.tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    var body = hub.tab === "les" ? hubLessons(g) : hub.tab === "set" ? hubSet(g, api) : hub.tab === "pup" ? (api ? '<div id="ch-pup" class="ch-pup"></div>' : '<div class="md-lpcard"><h2>No join code yet</h2><p class="ch-sub">Make one, show it on the board, and pupils appear here as they join.</p><div class="ch-btns"><button type="button" class="md-cancel" data-hact="mkcode">Make a join code</button></div></div>') : hubOver(g, api);
+    return '<div class="ch ' + kind({ g: g }) + '">' + hubList(gs) + '<div class="ch-main">' + head + tabs + body + '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div></div>";
+  }
+  function hubDraw() {
+    root.innerHTML = rows === null ? "<p>Loading your classes...</p>" : classHub();
+    var el = document.getElementById("ch-pup"), api = apiFor(hub.g);
+    if (el && api && window.MBZCL) window.MBZCL.mount(el, api.code);
+  }
+  function hubClick(b) {
+    var d = b.dataset, api = apiFor(hub.g);
+    if (d.hg) { hub.g = d.hg; hub.tab = "over"; hub.ask = ""; history.replaceState(null, "", "#c=" + encodeURIComponent(hub.g)); draw(); return; }
+    if (d.htab) { hub.tab = d.htab; hub.ask = ""; draw(); return; }
+    if (d.hcol != null) { setCs(hub.g, { c: +d.hcol >= 0 ? +d.hcol : null }); return; }
+    if (d.hch) { setCs(hub.g, { ch: d.hch }); return; }
+    if (d.hpc) { setCs(hub.g, { pc: d.hpc }); return; }
+    if (d.htm != null) { setCs(hub.g, { tm: +d.htm }); return; }
+    var a = d.hact;
+    if (a === "sow") { lessons = true; sowY = year(hub.g); draw(); window.scrollTo(0, 0); }
+    else if (a === "board" && api) window.MBZCL.board(api);
+    else if (a === "mkcode" && window.MBZCL) { msg = "Making a code..."; draw(); window.MBZCL.make(hub.g, function (c) { msg = c ? "Join code made: " + c.code : "Couldn't make a code. Check you're signed in."; draw(); msg = ""; }); }
+    else if (a === "askdel") { hub.ask = "del"; draw(); }
+    else if (a === "nodel") { hub.ask = ""; draw(); }
+    else if (a === "delcode" && api) window.MBZCL.del(api.code, function () { hub.ask = ""; draw(); });
+  }
+
   function fit() {   // the views fill the screen below the header, so there is no scroll bar
     var box = root.querySelector(".md-list, .md-wk, .md-mgrid");   // (.md-edwk is a .md-wk too)
     if (!box || box.classList.contains("md-edwk")) return;   // editing: slots keep a comfortable size
@@ -1093,6 +1249,7 @@
     if (MINI) { root.innerHTML = rows && rows.length ? mini() : '<a class="md-mset-up" href="/my-day/">' + (I.calendar || "") + "<span>Set up my timetable</span></a>"; return; }
     var focus = document.activeElement && document.activeElement.id === "md-paste";
     if (slot || lessons) { if (!/^mf-/.test((document.activeElement || {}).id || "")) root.innerHTML = slot ? slotView() : sowView(); return; }
+    if (CLS) { if (!/^mf-/.test((document.activeElement || {}).id || "")) hubDraw(); return; }
     if (editing) { if (!focus) root.innerHTML = editor(); return; }
     if (rows === null) { root.innerHTML = "<p>Loading your timetable...</p>"; return; }   // wait for the account before offering a blank timetable
     if (!rows.length && !ed) edStart();
@@ -1122,6 +1279,8 @@
   root.addEventListener("click", function (ev) {
     var lk = ev.target.closest("a");
     if (lk) { if (lk.dataset.lsn) openLesson(lk); return; }   // a resource: open it, don't open the class
+    var hb = CLS && ev.target.closest("[data-hg],[data-htab],[data-hact],[data-hcol],[data-hch],[data-htm],[data-hpc]");
+    if (hb) { hubClick(hb); return; }
     var cv = ev.target.closest("[data-cover]");
     if (cv) { coverClick(cv); return; }
     var so = ev.target.closest("[data-sg]");
@@ -1317,7 +1476,7 @@
   if (/^#sow\b/.test(location.hash) && document.getElementById("md")) lessons = true;   // /my-day/#sow opens the scheme of work
   draw();
   window.addEventListener("resize", fit);
-  setInterval(function () { if (!editing && !ed && !meeting && !cover && !lessons && !slot && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
+  setInterval(function () { if (!CLS && !editing && !ed && !meeting && !cover && !lessons && !slot && view !== "month") draw(); }, 30000);   // keep "now" and minutes left up to date
   function sync() {
     if (!realOwner() || !window.MBZA) { if (rows === null) { rows = []; draw(); } return; }
     window.MBZA.call("GET", "/timetable").then(function (j) {
@@ -1325,6 +1484,6 @@
       else { if (rows === null) rows = []; draw(); }
     }, function () { if (rows === null) rows = []; draw(); });
   }
-  function start() { if (!pending()) sync(); loadBank(); }
+  function start() { if (!pending()) sync(); loadBank(); if (CLS && window.MBZCL && realOwner()) window.MBZCL.list(function () { if (!slot && !lessons) draw(); }); }
   if (window.MBZA) start(); else window.addEventListener("load", start);
 })();

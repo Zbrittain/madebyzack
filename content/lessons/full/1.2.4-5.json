@@ -77,7 +77,8 @@
   {
    "word": "Pixel",
    "def": "Short for picture element: one dot of colour, the smallest part of an image.",
-   "icon": "grid"
+   "icon": "grid",
+   "pic": "pixel-grid"
   },
   {
    "word": "Colour depth",
@@ -85,12 +86,14 @@
    "icon": "image",
    "focus": true,
    "example": "1 bit gives 2 colours (black and white). 2 bits give 4 colours. 8 bits give 256 colours. 24 bits give over 16 million.",
-   "not": "Colour depth is not the number of colours. It is the number of bits, and the number of colours is 2 to the power of that."
+   "not": "Colour depth is not the number of colours. It is the number of bits, and the number of colours is 2 to the power of that.",
+   "pic": "colour-depth"
   },
   {
    "word": "Resolution",
    "def": "The number of pixels in an image, given as width x height (for example 1920 x 1080).",
-   "icon": "monitor"
+   "icon": "monitor",
+   "pic": "resolution-grids"
   }
  ],
  "parts": [

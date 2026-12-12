@@ -77,7 +77,8 @@
   {
    "word": "Sample",
    "def": "A measurement of the sound wave's amplitude (height) taken at one moment in time.",
-   "icon": "sound"
+   "icon": "sound",
+   "pic": "sound-samples"
   },
   {
    "word": "Sample rate",
@@ -85,12 +86,14 @@
    "icon": "clock",
    "focus": true,
    "example": "A sample rate of 44,100 Hz (CD quality) means 44,100 measurements are taken every second.",
-   "not": "Sample rate is not the loudness or the pitch of the sound. It is how often the sound is measured."
+   "not": "Sample rate is not the loudness or the pitch of the sound. It is how often the sound is measured.",
+   "pic": "sample-rate"
   },
   {
    "word": "Bit depth",
    "def": "The number of bits used to store each sample.",
-   "icon": "binary"
+   "icon": "binary",
+   "pic": "bit-depth-levels"
   }
  ],
  "parts": [

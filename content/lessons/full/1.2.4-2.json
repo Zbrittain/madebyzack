@@ -77,7 +77,8 @@
   {
    "word": "Carry",
    "def": "When a column adds up to 2 or 3, a 1 is carried over to the next column on the left.",
-   "icon": "plus"
+   "icon": "plus",
+   "pic": "binary-carry"
   },
   {
    "word": "Overflow",
@@ -85,12 +86,14 @@
    "icon": "warning",
    "focus": true,
    "example": "11111111 (255) + 00000001 (1) = 256, which needs 9 bits. The 9th bit is lost, so 8 bits store 00000000.",
-   "not": "Overflow is not a mistake in your adding. It happens because 8 bits cannot hold an answer bigger than 255."
+   "not": "Overflow is not a mistake in your adding. It happens because 8 bits cannot hold an answer bigger than 255.",
+   "pic": "overflow-9th-bit"
   },
   {
    "word": "Binary shift",
    "def": "Moving all the bits left or right. A left shift multiplies by 2 for each place, a right shift divides by 2.",
-   "icon": "shift"
+   "icon": "shift",
+   "pic": "binary-shift-left"
   }
  ],
  "parts": [

@@ -230,6 +230,19 @@ export function cleanDrops(list) {
   if (!Array.isArray(list) || list.length > 400) throw new Problem(400, "bad_request");
   return list.map((x) => { if (!x || !isDate(x.dt)) throw new Problem(400, "bad_request"); return { dt: x.dt, p: txt(x.p, 20) }; });
 }
+// Per-class settings (2026-12-12, Classes page): {g, c: colour 0-11 (-1 = year colour), ch: "b"|"s"|"g", tm: 0|1 pupil timer, pc: "t"|"s"}
+export function cleanCset(list) {
+  if (!Array.isArray(list) || list.length > 80) throw new Problem(400, "bad_request");
+  return list.map((x) => {
+    if (!x || typeof x !== "object") throw new Problem(400, "bad_request");
+    const o = { g: txt(x.g, 40) };
+    if (Number.isInteger(x.c) && x.c >= 0 && x.c < 12) o.c = x.c;
+    if (["b", "s", "g"].includes(x.ch)) o.ch = x.ch;
+    if (x.tm === 0 || x.tm === 1) o.tm = x.tm;
+    if (x.pc === "t" || x.pc === "s") o.pc = x.pc;
+    return o;
+  });
+}
 export function cleanTimetable(rows) {
   if (!Array.isArray(rows) || rows.length > TT_MAX) throw new Problem(400, "bad_request");
   return rows.map((r) => {
@@ -450,13 +463,13 @@ export function makeHandler(deps) {
         if (!item) throw new Problem(401, "signed_out");
         if (item.role !== "teacher") throw new Problem(403, "teachers_only");   // every teacher since 2026-12-10 (was admins only)
         if (method === "GET") return reply(200, { timetable: item.tt || null });
-        if (["rows", "meetings", "covers", "days", "sow", "plan", "res", "notes", "drops"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
+        if (["rows", "meetings", "covers", "days", "sow", "plan", "res", "notes", "drops", "cset"].every((k) => body[k] == null)) throw new Problem(400, "bad_request");
         const old = item.tt || {};
         item.tt = { at: now(), rows: body.rows != null ? cleanTimetable(body.rows) : old.rows || [], meetings: body.meetings != null ? cleanMeetings(body.meetings) : old.meetings || [],
           covers: body.covers != null ? cleanCovers(body.covers) : old.covers || [], days: body.days != null ? cleanDays(body.days) : old.days || [],
           sow: body.sow != null ? cleanSow(body.sow) : old.sow || [], plan: body.plan != null ? cleanPlan(body.plan) : old.plan || [],
           res: body.res != null ? cleanRes(body.res) : old.res || [], notes: body.notes != null ? cleanNotes(body.notes) : old.notes || [],
-          drops: body.drops != null ? cleanDrops(body.drops) : old.drops || [] };
+          drops: body.drops != null ? cleanDrops(body.drops) : old.drops || [], cset: body.cset != null ? cleanCset(body.cset) : old.cset || [] };
         if (JSON.stringify(item.tt).length > 250000) throw new Problem(413, "too_big");
         await deps.db.put(item);
         return reply(200, { saved: true, timetable: item.tt });

@@ -69,4 +69,5 @@ r = await call("POST", "/timetable", { notes: [{ g: "10/Cs1", dt: "2026-12-10", 
 assert.deepEqual(r.timetable.notes, [{ g: "10/Cs1", dt: "2026-12-10", p: "2", n: "Didn't finish task 2", ok: 1 }]);
 r = await call("POST", "/timetable", { notes: [{ g: "x", dt: "bad" }] }, zack); assert.equal(r.status, 400);
 r = await call("POST", "/timetable", { drops: [{ dt: "2026-12-18", p: "4" }] }, zack); assert.deepEqual(r.timetable.drops, [{ dt: "2026-12-18", p: "4" }]); assert.equal(r.timetable.notes.length, 1);
+r = await call("POST", "/timetable", { cset: [{ g: "10/Cs1", c: 3, ch: "s", tm: 1, pc: "t", x: 9 }, { g: "8a", c: 99 }] }, zack); assert.deepEqual(r.timetable.cset, [{ g: "10/Cs1", c: 3, ch: "s", tm: 1, pc: "t" }, { g: "8a" }]); assert.equal(r.timetable.drops.length, 1);
 console.log("classes + teacher sign-up: all ok");

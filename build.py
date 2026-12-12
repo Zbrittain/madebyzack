@@ -994,7 +994,7 @@ def teach_topics():
             for i, t in enumerate(DATA["topics"])]
 
 
-MD_ICONS = ["calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
+MD_ICONS = ["users", "calendar", "pen", "checkcircle", "eye", "plus", "arrowleft", "arrowright", "book", "clock", "xcircle", "link", "play", "file", "layers", "list", "monitor", "target"]
 
 
 def md_cfg():
@@ -1151,64 +1151,78 @@ def build_teach():
                                  desc="A lesson of exam-style questions with animations and mark schemes."))
 
 
-def build_home():
-    n_over = len(SUBS)
-    n_q = sum(len(v) for v in QUESTIONS.values()) + sum(len(c.get("q", [])) for c in CONCEPTS.values())
-    tiles = "".join(f'''<li><a class="tile" href="/gcse/#{t["id"]}">{badge(TOPIC_ICON[t["code"]])}<span class="tt"><span class="code">{e(t["code"])}</span> {e(t["name"])}</span>
-<span class="tc">Paper {t["paper"]} · {len(t["subtopics"])} page{"s" if len(t["subtopics"]) != 1 else ""}</span></a></li>''' for t in DATA["topics"])
-    steps = [("list", "Pick a page", "Topics follow the order of the OCR specification. Each part of a topic has one page."),
-             ("play", "Look, then try", "Each section has pictures and things to tap, sort or step through."),
-             ("pen", "Open the extras", "Under each section: key points, key words and exam questions with mark schemes.")]
-    how = "".join(f'<li>{badge(i)}<div><b>{e(h)}</b><span>{e(t)}</span></div></li>' for i, h, t in steps)
-    # What's on this site: one card per feature, so students and teachers can see where everything is.
-    feats = [("gcse", "/study/", "book", "Learn", f"KS3 topics and skill cards, or all {n_over} KS4 GCSE pages. Pictures, things to tap and sort, key words.", "Start studying")]
-    feats.append(("exam", "/gcse/", "pen", "Exam questions", f"{n_q} exam questions, under each section of every topic page. Each has a hint and a mark scheme.", "Pick a topic"))
-    if HAS_GAMES:
-        feats.append(("play", "/play/", "play", "Play", "Quiz games: join your class's live game with a code, or practise on your own.", "Play"))
-    feats.insert(2, ("revise", "/revise/", "pen", "Practise", "Full Paper 1 and Paper 2 practice papers, a test for every topic, or build your own. Print, present or do on screen.", "Get an exam"))
-    if HAS_GAMES:
-        feats.append(("codebot", "/play/dotpath/", "route", "Dotpath", "You are the computer. Read real Python and press the arrow keys to follow it, through 200 levels from first steps to recursion.", "Play Dotpath"))
-    feats.append(("code", "/code/", "terminal", "Code", "Learn Python, HTML and CSS one small step at a time, or open the code editor. Your work saves by itself.", "Start coding"))
-    feats.append(("search", "/search/", "search", "Search", "Type a word like RAM or SQL in the search box at the top of any page.", "Search"))
-    cards = "".join(f'''<li><a class="feat" href="{h}">{badge(i)}<span class="fb"><b>{e(t)}</b><span>{e(d)}</span><span class="fgo">{e(g)}{svg("arrowright")}</span></span></a></li>''' for k, h, i, t, d, g in feats)
-    cards += f'''<li><button type="button" class="feat" data-open-settings><span class="ib">{GEAR}</span><span class="fb"><b>Settings</b><span>Bigger text, page tints and an easy-read font. The gear is at the top of every page.</span><span class="fgo">Open settings{svg("arrowright")}</span></span></button></li>'''
+# Home page (2026-12-12, Zack picked version B of the mockups in project files screenshots/homepage/).
+# One page that changes with who is looking (assets/home.js sets data-who on #hp): guest, pupil or teacher.
+# Everything sits on one two-column grid so the boxes line up. The featured game uses its animated banner
+# scene from assets/gamecards.js; change HOME_FEATURE to feature another game (id = a SCENES id there).
+HOME_FEATURE = ("fort", "Fort Fight", "Snowball battles that run on right answers.", "/play/")
 
+def gc_css():
+    """The game picker scene rules from game.css (anything mentioning gc), so the home banner can play a scene
+    without loading the whole game stylesheet."""
+    css = open(os.path.join(ROOT, "assets", "game.css"), encoding="utf-8").read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0: break
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {"{": 1, "}": -1}.get(css[k], 0); k += 1
+        block = css[i:k].strip()
+        if "gc" in block[:css[i:k].find("{") + 1] or (block.startswith("@keyframes gc")):
+            out.append(block)
+        elif block.startswith("@media") and ".gc" in block:
+            out.append(block)
+        i = k
+    return "\n".join(out)
+
+def build_home():
+    def door(href, icon, title, line, colour, anim, extra=""):
+        return (f'<a class="hp-door {anim}" href="{href}" style="--c:{colour}"><span class="hp-ic">{svg(icon)}{extra}</span>'
+                f'<span class="hp-dt"><b>{e(title)}</b><span>{e(line)}</span></span></a>')
+    pupil = "".join([door("/study/", "book", "Learn", "Topics explained with pictures", "var(--k-learn)", "a-flip"),
+                     door("/revise/", "target", "Practise", "Exam papers and topic tests", "var(--k-exam)", "a-aim"),
+                     door("/play/", "play", "Play", "Class quiz games", "var(--k-quiz)", "a-pulse"),
+                     door("/code/", "code", "Code", "Python, HTML and CSS", "var(--k-flash)", "a-type")])
+    teach = "".join([door("/teach/", "layers", "Lessons", "Build a lesson or set one for a class", "var(--gold)", "a-stack"),
+                     door("/play/host/", "play", "Host a game", "Your class joins with a code", "var(--k-quiz)", "a-pulse"),
+                     door("/classes/", "users", "Classes", "Class codes and pupils", "var(--k-flash)", "a-wave"),
+                     door("/revise/", "checklist", "Exam papers", "Print, present or set a paper", "var(--k-exam)", "a-tick")])
+    gid, gname, gline, glink = HOME_FEATURE
+    feat = (f'<a class="hp-feat" href="{glink}"><span class="hp-fart" data-scene="{gid}"></span><span class="hp-ftext">'
+            f'<span class="hp-new">New this week</span><b>{e(gname)}</b><span>{e(gline)}</span><span class="hp-steps" data-steps="{gid}"></span></span>'
+            f'<span class="hp-fgo">Have a look</span></a>')
+    code = ('<form class="hp-card hp-code grad-edge" action="/play/" data-code-form><label class="hp-cap" for="hp-code">Got a code?</label>'
+            '<p class="hp-small">Type the code on the board.</p>'
+            '<input id="hp-code" name="code" class="hp-cin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="······" aria-describedby="hp-kinds">'
+            f'<span class="hp-kinds" id="hp-kinds"><span>{svg("play")}Game</span><span>{svg("users")}Class</span><span>{svg("book")}Live lesson</span></span>'
+            '<p class="hp-msg" role="status" aria-live="polite"></p>'
+            '<button type="submit" class="hp-btn">Go</button></form>')
     body = f"""
-<section class="hero">
-  <h1>Computer Science, one idea at a time</h1>
-  <p class="lede">Short pages, clear pictures and exam practice for KS4 GCSE Computer Science.</p>
-  <p class="whoami" id="whoami" hidden>{badge("user", "sm")}<span>Signed in as <b id="whoami-nick"></b></span><a href="/account/">Your account</a></p>
-  {search_form()}
-</section>
-<div id="carryon" hidden></div>
-<section class="homesec">
-  <h2>What's on this site</h2>
-  <ul class="feats">{cards}</ul>
-</section>
-<section class="homesec">
-  <h2>Courses</h2>
-  <div class="courses">
-    <a class="course go" href="/gcse/">{badge("cpu", "lg")}
-      <span class="cbody"><span class="eyebrow">KS4 · OCR J277</span><span class="cardtitle">KS4 GCSE Computer Science</span>
-      <span class="stats"><span><b>{len(DATA["topics"])}</b> topics</span><span><b>{n_over}</b> pages</span><span><b>{n_q}</b> exam questions</span></span></span>
-      <span class="gobtn">Start GCSE</span></a>
-    <a class="course go" href="/ks3/">{badge("book", "lg")}
-      <span class="cbody"><span class="eyebrow">KS3 · Years 7 to 9</span><span class="cardtitle">KS3 Computing</span>
-      <span class="stats"><span><b>{len(KS3["learn"])}</b> topics</span><span><b>{sum(1 for p in KS3["make"] for c in KS3_CARDS[p["slug"]]["lessons"] if c.get("steps"))}</b> skill cards</span></span></span>
-      <span class="gobtn">Start KS3</span></a>
-  </div>
-</section>
-<section class="homesec">
-  <h2>GCSE topics</h2>
-  <ul class="tiles">{tiles}</ul>
-</section>
-<section class="homesec">
-  <h2>How to use this site</h2>
-  <ol class="how">{how}</ol>
-  <p class="hometip">{GEAR} Text too small, or the colours hard to read? Use the settings button at the top of every page.</p>
+<section class="hp" id="hp" data-who="guest">
+<script>(function(){{try{{var u=JSON.parse(localStorage.getItem("mbz-user")||"null"),t=localStorage.getItem("mbz-session");if(u&&t)document.getElementById("hp").setAttribute("data-who",u.role==="teacher"?"teacher":"pupil")}}catch(e){{}}}})()</script>
+<div class="hp-g">
+  <h1 class="hp-h span for-guest">What do you want to do?</h1>
+  <h1 class="hp-h span for-pupil for-teacher">Hi <span data-nick></span></h1>
+  <div class="hp-card hp-carry for-pupil" data-carry><p class="hp-cap">Start here</p>
+    <div class="hp-row">{badge("book")}<div class="hp-grow"><b class="hp-big">Pick a topic to learn</b><span class="hp-small">KS3 and KS4 topics, with pictures and things to try.</span></div><a class="hp-btn" href="/study/">Start</a></div></div>
+  <div class="hp-card hp-me for-pupil"><span class="hp-av" data-av></span><span class="hp-coins"><span data-coin></span><b data-coins>0</b></span><span class="hp-small">Brittcoins · <span data-badges>0</span> badges</span></div>
+  <div class="hp-card hp-today grad-edge gold-edge for-teacher" data-today><p class="hp-cap">Today</p>
+    <div class="hp-row">{badge("calendar")}<div class="hp-grow"><b class="hp-big" data-tt-title>Your day</b><span class="hp-small" data-tt-line>Your timetable, lessons and cover in one place.</span></div></div>
+    <div class="hp-acts"><a class="hp-btn gold" href="/my-day/" data-tt-go>Open my day</a><a class="hp-btn ghost" href="/play/host/">Host live</a></div></div>
+  <div class="hp-card hp-classes for-teacher"><p class="hp-cap">Class codes for the board</p><div data-classes><p class="hp-small">Make a class and its code shows here.</p></div><a class="hp-link" href="/classes/">All classes</a></div>
+  <div class="span hp-search grad-edge">{search_form()}</div>
+  <div class="hp-doors for-guest for-pupil">{pupil}</div>
+  <div class="hp-doors span for-teacher">{teach}</div>
+  {code.replace('class="hp-card hp-code', 'class="hp-card hp-code for-guest for-pupil')}
+  <div class="span">{feat}</div>
+  <p class="span hp-tlink for-guest"><a href="/account/?teacher">Teachers: sign in</a></p>
+</div>
 </section>"""
-    write("/", page("Home", body, nav="home", full_title="MadeByZack: free OCR GCSE Computer Science (J277) revision and quiz games",
-                     head=HOME_LD))
+    head = HOME_LD + f'\n<style>{gc_css()}</style>'
+    js = f'<script src="/assets/gamecards.js?v={BUILD}" defer></script><script src="/assets/home.js?v={BUILD}" defer></script>'
+    write("/", page("Home", body + js, nav="home", full_title="MadeByZack: free KS3 and GCSE Computer Science, quiz games and coding", head=head))
 
 # Anything in a page section that students can tap, sort, step through or play with.
 ACTIVITY = re.compile(r'class="tryit"|class="(sim|sorter|stepper|reveal)\b|data-(stepper|explore|sort|order)\b')
@@ -1424,7 +1438,12 @@ def build_join():
     js = f'<script src="/assets/classes.js?v={BUILD}" defer></script>'
     write("/join/", page("Join", f'<div id="join-app" class="jt"><h1>Join MadeByZack</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Join", None)], nav="account", main_cls="tcwide",
                          desc="Make a free MadeByZack account, for teachers and students."))
-    write("/classes/", page("Classes", f'<div id="classes-app" class="jt"><h1>Classes</h1><p class="muted">Loading...</p></div>{js}', [("Home", "/"), ("Classes", None)], nav="classes", index=False, main_cls="tcwide",
+    # Since 2026-12-12 /classes/ is one home per class, drawn by assets/myday.js (data-page="classes"); classes.js does codes + pupils.
+    cls_body = f'''<div class="md-out tc-out"><div class="tc-hero">{badge("users", "lg")}<div><h1>Classes</h1><p>This page is for teachers.</p></div></div>
+<p class="lede">See each class, its next lessons, pupils and settings. <a href="/account/?teacher&back=%2Fclasses%2F">Sign in as a teacher</a> or <a href="/join/">sign up</a>.</p></div>
+<div class="md-in"><div id="md" data-page="classes"><p>Loading your classes...</p></div></div>
+{js}{my_day_js()}'''
+    write("/classes/", page("Classes", cls_body, (), nav="classes", index=False, main_cls="tcwide mdmain",
                             desc="Your classes and pupils."))
 
 

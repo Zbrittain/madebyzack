@@ -23,5 +23,189 @@
   "used": [
    "lesson 1.3.1-1 key word WAN"
   ]
+ },
+ "bit-switch": {
+  "title": "A bit is one switch",
+  "topic": "1.2.3",
+  "alt": "A bit is one switch: off is 0, on is 1",
+  "used": [
+   "lesson 1.2.3-1 key word Bit"
+  ]
+ },
+ "byte-8-bits": {
+  "title": "A byte is 8 bits",
+  "topic": "1.2.3",
+  "alt": "One byte is 8 bits, which is two nibbles of 4 bits",
+  "used": [
+   "lesson 1.2.3-1 key word Byte"
+  ]
+ },
+ "units-ladder": {
+  "title": "Units ladder",
+  "topic": "1.2.3",
+  "alt": "Units ladder: byte, kilobyte, megabyte, gigabyte, each 1,000 times bigger",
+  "used": [
+   "lesson 1.2.3-1 key word Kilobyte"
+  ]
+ },
+ "binary-digits": {
+  "title": "Binary digits",
+  "topic": "1.2.4",
+  "alt": "Binary uses only 0 and 1",
+  "used": [
+   "lesson 1.2.4-1 key word Binary"
+  ]
+ },
+ "denary-columns": {
+  "title": "Denary columns",
+  "topic": "1.2.4",
+  "alt": "Denary 345 is 3 hundreds, 4 tens and 5 ones",
+  "used": [
+   "lesson 1.2.4-1 key word Denary"
+  ]
+ },
+ "place-values-8bit": {
+  "title": "8-bit place values",
+  "topic": "1.2.4",
+  "alt": "8-bit place values 128 to 1: 00101101 is 32 + 8 + 4 + 1 = 45",
+  "used": [
+   "lesson 1.2.4-1 key word Place value"
+  ]
+ },
+ "binary-carry": {
+  "title": "Binary carry",
+  "topic": "1.2.4",
+  "alt": "Adding 011 and 001: 1 plus 1 is 0 carry 1, giving 100",
+  "used": [
+   "lesson 1.2.4-2 key word Carry"
+  ]
+ },
+ "overflow-9th-bit": {
+  "title": "Overflow loses the 9th bit",
+  "topic": "1.2.4",
+  "alt": "Overflow: 255 plus 1 needs a 9th bit, which is lost, so 8 bits store 0",
+  "used": [
+   "lesson 1.2.4-2 key word Overflow"
+  ]
+ },
+ "binary-shift-left": {
+  "title": "Binary shift left",
+  "topic": "1.2.4",
+  "alt": "Shift 00001100 (12) left 2 places to get 00110000 (48), which is times 4",
+  "used": [
+   "lesson 1.2.4-2 key word Binary shift"
+  ]
+ },
+ "hex-letters": {
+  "title": "Hex letters",
+  "topic": "1.2.4",
+  "alt": "Hex letters: A is 10, B 11, C 12, D 13, E 14, F 15",
+  "used": [
+   "lesson 1.2.4-3 key word Hexadecimal"
+  ]
+ },
+ "nibble-to-hex": {
+  "title": "Nibbles to hex",
+  "topic": "1.2.4",
+  "alt": "Split 11010011 into nibbles 1101 = 13 = D and 0011 = 3, so it is D3 in hex",
+  "used": [
+   "lesson 1.2.4-3 key word Nibble"
+  ]
+ },
+ "char-to-binary": {
+  "title": "A character becomes binary",
+  "topic": "1.2.4",
+  "alt": "The character A has code 65, stored as 01000001",
+  "used": [
+   "lesson 1.2.4-4 key word Character"
+  ]
+ },
+ "ascii-table": {
+  "title": "A character set table",
+  "topic": "1.2.4",
+  "alt": "Part of the ASCII character set: A 65, B 66, C 67, a 97",
+  "used": [
+   "lesson 1.2.4-4 key word Character set"
+  ]
+ },
+ "unicode-chars": {
+  "title": "Unicode characters",
+  "topic": "1.2.4",
+  "alt": "Unicode stores characters from every language, such as A, e acute, Japanese, Arabic and symbols",
+  "used": [
+   "lesson 1.2.4-4 key word Unicode"
+  ]
+ },
+ "pixel-grid": {
+  "title": "Pixels as binary",
+  "topic": "1.2.4",
+  "alt": "A 4 by 4 pixel picture: each pixel stored as 1 for dark or 0 for light",
+  "used": [
+   "lesson 1.2.4-5 key word Pixel"
+  ]
+ },
+ "colour-depth": {
+  "title": "Colour depth and colours",
+  "topic": "1.2.4",
+  "alt": "Colour depth: 1 bit gives 2 colours, 2 bits give 4, 3 bits give 8",
+  "used": [
+   "lesson 1.2.4-5 key word Colour depth"
+  ]
+ },
+ "resolution-grids": {
+  "title": "Low and high resolution",
+  "topic": "1.2.4",
+  "alt": "Resolution: a 4 by 4 image is blocky, a 10 by 10 image has more detail",
+  "used": [
+   "lesson 1.2.4-5 key word Resolution"
+  ]
+ },
+ "sound-samples": {
+  "title": "Sound samples",
+  "topic": "1.2.4",
+  "alt": "A sound wave measured at regular intervals: each dot is a sample",
+  "used": [
+   "lesson 1.2.4-6 key word Sample"
+  ]
+ },
+ "sample-rate": {
+  "title": "Sample rate compared",
+  "topic": "1.2.4",
+  "alt": "Low sample rate takes few samples, a rough copy; high sample rate takes many, closer to the real sound",
+  "used": [
+   "lesson 1.2.4-6 key word Sample rate"
+  ]
+ },
+ "bit-depth-levels": {
+  "title": "Bit depth levels",
+  "topic": "1.2.4",
+  "alt": "Bit depth: 2 bits give 4 levels, 4 bits give 16 finer levels",
+  "used": [
+   "lesson 1.2.4-6 key word Bit depth"
+  ]
+ },
+ "compress-file": {
+  "title": "Compression makes files smaller",
+  "topic": "1.2.5",
+  "alt": "Compression squashes a 10 MB file to 2 MB so it is smaller and faster to send",
+  "used": [
+   "lesson 1.2.5-1 key word Compression"
+  ]
+ },
+ "lossy-photo": {
+  "title": "Lossy removes detail",
+  "topic": "1.2.5",
+  "alt": "Lossy compression: the photo keeps its look but fine detail is removed for good",
+  "used": [
+   "lesson 1.2.5-1 key word Lossy"
+  ]
+ },
+ "lossless-zip": {
+  "title": "Lossless rebuilds the file exactly",
+  "topic": "1.2.5",
+  "alt": "Lossless: a file is zipped and unzipped back exactly the same",
+  "used": [
+   "lesson 1.2.5-1 key word Lossless"
+  ]
  }
 }

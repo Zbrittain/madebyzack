@@ -77,7 +77,8 @@
   {
    "word": "Hexadecimal",
    "def": "Base 16: a number system using 0 to 9 and then A to F (A = 10 up to F = 15).",
-   "icon": "hex"
+   "icon": "hex",
+   "pic": "hex-letters"
   },
   {
    "word": "Nibble",
@@ -85,12 +86,14 @@
    "icon": "binary",
    "focus": true,
    "example": "11010011 splits into two nibbles: 1101 = 13 = D and 0011 = 3. So 11010011 = D3.",
-   "not": "Don't convert the whole 8 bits at once. Split them into two nibbles of 4 bits."
+   "not": "Don't convert the whole 8 bits at once. Split them into two nibbles of 4 bits.",
+   "pic": "nibble-to-hex"
   },
   {
    "word": "Denary",
    "def": "Base 10: the normal numbers we use.",
-   "icon": "calc"
+   "icon": "calc",
+   "pic": "denary-columns"
   }
  ],
  "parts": [
