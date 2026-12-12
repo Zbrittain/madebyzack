@@ -4480,3 +4480,11 @@ html.embed .op-bar,html.embed .op-switch{display:none!important}
 .fl-tier-b span,.fl-hc span{grid-column:1/-1;font-size:.875rem}
 .fl-pres .ls-stage .fl-opts{grid-template-columns:1fr 1fr}
 .fl-pres .ls-stage>.ls-s.fl-kws:not(.ls-ex) .fl-pic svg{max-height:calc(var(--ph,60vh)*.7)}
+/* One plain teacher toolbar on every lesson page (Zack 2026-12-12: no yellow box). Present first, every button one size. */
+.tbar{flex-wrap:nowrap;align-items:center;gap:8px;padding:8px;margin:14px 0;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.tbar>*{flex:0 1 190px;min-width:0;margin:0}
+.tbar .stepbtn.main{order:-2}.tbar .fl-hostbtn{order:-1}
+.tbar .stepbtn,.tbar summary.stepbtn,.tbar a.stepbtn{width:100%;height:46px;min-height:0;margin:0;justify-content:center;white-space:nowrap;box-sizing:border-box;text-decoration:none}
+.tbar .tv-edit{margin-left:0;color:var(--fg)}
+@media (max-width:760px){.tbar{flex-wrap:wrap}.tbar>*{flex:1 1 150px}}
+.tbar .dlm{display:block}.tbar .dlm-list{left:0;right:auto}

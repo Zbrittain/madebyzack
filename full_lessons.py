@@ -300,7 +300,7 @@ def build(ctx, lessons):
 <button type="button" class="fl-tier-b fl-lv2" data-tier="2" aria-pressed="true">{svg("stairs")}<b>Silver</b><span>The core lesson</span></button>
 <button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>{"Harder versions, extra challenges, no hints shown" if tiered else "Hardest task level, no hints shown"}</span></button></div>
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
-<div class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}<button type="button" class="stepbtn fl-coverb" aria-pressed="false" title="Show a fuller teacher guide on every slide: what to say, the subject explained, common mistakes">{svg("idcard")}<span>Cover mode</span></button></div>
+<div class="ls-bar fl-bar tbar" role="toolbar" aria-label="Teacher tools">{dl}<button type="button" class="stepbtn fl-coverb" aria-pressed="false" title="Show a fuller teacher guide on every slide: what to say, the subject explained, common mistakes">{svg("idcard")}<span>Cover mode</span></button></div>
 <div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps([dict(x, ic=svg(x.get("ic", "pen"))) for x in ST] if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>
