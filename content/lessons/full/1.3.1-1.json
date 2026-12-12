@@ -210,7 +210,11 @@
       "Bluetooth",
       "website"
      ],
-     "teacher": "Pupils fill their workbook first, then check as a class. Ask why the internet counts as a WAN."
+     "teacher": "Pupils fill their workbook first, then check as a class. Ask why the internet counts as a WAN.",
+     "bronze": {
+      "text": "A [[LAN]] covers one site, such as a school. A [[WAN]] joins sites that are far apart. The biggest WAN is the [[internet]].",
+      "extra": []
+     }
     },
     {
      "type": "order",
@@ -226,7 +230,23 @@
       "A bank joining its branches across the UK",
       "The internet"
      ],
-     "teacher": "The first two are LANs, the last two are WANs. Ask where the line between LAN and WAN falls."
+     "teacher": "The first two are LANs, the last two are WANs. Ask where the line between LAN and WAN falls.",
+     "gold": {
+      "items": [
+       "A Bluetooth link between a phone and earbuds",
+       "A home Wi-Fi network",
+       "A school network on one site",
+       "A bank joining its branches across the UK",
+       "The internet"
+      ]
+     },
+     "stretch": {
+      "q": "A school has two buildings on the same site joined by a cable it owns. Is this a LAN or a WAN? Explain.",
+      "answer": "A LAN: it is one site and the school owns all the hardware. A WAN uses lines rented from telecoms companies.",
+      "hint": "Who owns the cable?",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {
@@ -362,7 +382,23 @@
        "Data has to be sent again, which wastes time"
       ]
      ],
-     "teacher": "Push for the word 'shared' when pupils explain the first one."
+     "teacher": "Push for the word 'shared' when pupils explain the first one.",
+     "bronze": {
+      "pairs": [
+       [
+        "Too many users",
+        "The bandwidth is shared, so each gets less"
+       ],
+       [
+        "Low bandwidth",
+        "Less data can be sent each second"
+       ],
+       [
+        "Wireless connection",
+        "Walls and distance weaken the signal"
+       ]
+      ]
+     }
     },
     {
      "type": "spot",
@@ -388,7 +424,30 @@
        "fix": "Walls and distance make a Wi-Fi signal weaker."
       }
      ],
-     "teacher": "Pupils rewrite each wrong sentence correctly in their workbook."
+     "teacher": "Pupils rewrite each wrong sentence correctly in their workbook.",
+     "gold": {
+      "do": "Three of these are wrong. Tap the wrong ones.",
+      "lines": [
+       {
+        "t": "Bandwidth is measured in bits per second."
+       },
+       {
+        "t": "Adding more users makes a network faster.",
+        "fix": "More users share the bandwidth, so it gets slower."
+       },
+       {
+        "t": "Latency is the delay before data arrives."
+       },
+       {
+        "t": "Walls and distance make a Wi-Fi signal stronger.",
+        "fix": "They make it weaker."
+       },
+       {
+        "t": "A 100 Mbps link shared by 4 users gives each 400 Mbps.",
+        "fix": "Each gets about 25 Mbps."
+       }
+      ]
+     }
     }
    ],
    "guide": {
@@ -561,7 +620,14 @@
       "There is no dependence on a server (1) so if one computer fails the others carry on working (1)",
       "Max 2 marks for each reason: 1 for the point, 1 for the explanation"
      ],
-     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4 and write the score in the box."
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4 and write the score in the box.",
+     "stretch": {
+      "q": "The office grows to 60 computers. Explain why it might now switch to client-server.",
+      "answer": "Managing backups, security and updates on 60 separate computers is hard; a server does them centrally, and the cost is now worth it.",
+      "hint": "What gets harder as it grows?",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {

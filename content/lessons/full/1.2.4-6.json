@@ -206,7 +206,11 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "text": "To store sound, the [[amplitude]] is measured at regular intervals. Each measurement is a [[sample]].",
+      "extra": []
+     }
     }
    ],
    "guide": {
@@ -351,7 +355,51 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "gold": {
+      "do": "Fill in the empty boxes. Say why.",
+      "head": [
+       "Change",
+       "Quality",
+       "File size"
+      ],
+      "rows": [
+       [
+        "Sample rate doubled",
+        {
+         "a": "Better: closer to the real wave"
+        },
+        {
+         "a": "Doubles"
+        }
+       ],
+       [
+        "Bit depth 8 to 16",
+        {
+         "a": "Better: more levels for each sample"
+        },
+        {
+         "a": "Doubles"
+        }
+       ],
+       [
+        "Recording cut to half the time",
+        {
+         "a": "Same"
+        },
+        {
+         "a": "Halves"
+        }
+       ]
+      ]
+     },
+     "stretch": {
+      "q": "Phone calls use a low sample rate. Give one reason why this is acceptable.",
+      "answer": "Speech only needs to be understood, not perfect, and a smaller file is quicker to send over the network.",
+      "hint": "What is the call for?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "spot",
@@ -377,7 +425,22 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "do": "One of these is wrong. Tap the wrong one.",
+      "lines": [
+       {
+        "t": "Sample rate is measured in hertz (Hz)."
+       },
+       {
+        "t": "A higher bit depth makes the file smaller.",
+        "fix": "It makes the file bigger."
+       },
+       {
+        "t": "More samples per second make the sound closer to the original."
+       }
+      ]
+     }
     }
    ],
    "guide": {
@@ -508,7 +571,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "A sound file is recorded at a sample rate of 1,000 Hz with a bit depth of 4 bits for 20 seconds. (a) Calculate the file size in bytes. Use: sample rate x bit depth x seconds, then divide by 8. (b) State one way to improve the quality."
+     },
+     "stretch": {
+      "q": "(c) How big would the file be in KB at 44,100 Hz, 16-bit, for 20 seconds? [2]",
+      "answer": "44,100 x 16 x 20 = 14,112,000 bits (1). / 8 / 1,000 = 1,764 KB (1).",
+      "hint": "Same formula, bigger numbers.",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {

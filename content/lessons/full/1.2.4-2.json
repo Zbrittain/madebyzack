@@ -234,7 +234,14 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "stretch": {
+      "q": "Why does 1 + 1 give 0 carry 1 in binary?",
+      "answer": "1 + 1 = 2, and 2 in binary is 10: a 0 in this column and 1 carried to the next.",
+      "hint": "What is 2 in binary?",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "table",
@@ -268,7 +275,52 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "bronze": {
+      "rows": [
+       [
+        "0001 + 0010",
+        {
+         "a": "0011"
+        }
+       ],
+       [
+        "0100 + 0001",
+        {
+         "a": "0101"
+        }
+       ],
+       [
+        "0011 + 0001",
+        {
+         "a": "0100"
+        }
+       ]
+      ]
+     },
+     "gold": {
+      "do": "Fill in the empty boxes. Say if the answer overflows 8 bits.",
+      "rows": [
+       [
+        "01111111 + 00000001",
+        {
+         "a": "10000000 (no overflow)"
+        }
+       ],
+       [
+        "10110110 + 01001011",
+        {
+         "a": "1 00000001: overflow"
+        }
+       ],
+       [
+        "00111100 + 00111100",
+        {
+         "a": "01111000 (no overflow)"
+        }
+       ]
+      ]
+     }
     }
    ],
    "guide": {
@@ -387,7 +439,11 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "bronze": {
+      "text": "8 bits can store numbers up to [[255]]. If an answer needs a 9th bit, it is [[lost]]. This is an [[overflow]] error.",
+      "extra": []
+     }
     },
     {
      "type": "spot",
@@ -413,7 +469,35 @@
      "min": [
       2,
       2
-     ]
+     ],
+     "gold": {
+      "do": "Tap the sums that will overflow in 8 bits.",
+      "lines": [
+       {
+        "t": "11110000 + 00001111"
+       },
+       {
+        "t": "11000000 + 01000000",
+        "fix": "192 + 64 = 256: overflow."
+       },
+       {
+        "t": "01111111 + 01111111"
+       },
+       {
+        "t": "10000000 + 10000000",
+        "fix": "128 + 128 = 256: overflow."
+       },
+       {
+        "t": "11111110 + 00000001"
+       }
+      ]
+     },
+     "stretch": {
+      "q": "Why does 01111111 + 01111111 not overflow, even though both numbers are big?",
+      "answer": "127 + 127 = 254, which is still 255 or less, so it fits in 8 bits.",
+      "hint": "Convert both to denary.",
+      "lines": 2
+     }
     }
    ],
    "guide": {
@@ -535,7 +619,14 @@
      "min": [
       2,
       3
-     ]
+     ],
+     "stretch": {
+      "q": "Shift 00010100 right 2 places. Give the result and its effect.",
+      "answer": "00000101: 20 becomes 5, so it divides by 4.",
+      "hint": "A right shift does the opposite of a left shift.",
+      "lines": 2,
+      "on60": true
+     }
     },
     {
      "type": "exam",
@@ -553,7 +644,17 @@
      "min": [
       3,
       3
-     ]
+     ],
+     "bronze": {
+      "q": "(a) Add the binary numbers 01101001 and 00110110. Work right to left and write each carry. (b) The binary number 00010110 is shifted 2 places to the left. Give the result. Then finish: 'A left shift of 2 places multiplies the number by...'"
+     },
+     "stretch": {
+      "q": "(c) Shift 11000000 left 1 place. What goes wrong? [2]",
+      "answer": "The 1 at the left is lost (1), so the answer 10000000 = 128 is wrong instead of 384 (1).",
+      "hint": "What happens to bits pushed off the left?",
+      "lines": 2,
+      "on60": true
+     }
     }
    ],
    "guide": {
