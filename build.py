@@ -1127,7 +1127,7 @@ def build_teach():
                                           f'<button type="button" class="tl-tab" data-tab="{key}">{svg(icon)}<span>{t}</span></button>')
     body = f'''{out}<div class="tc-in tl">
 <div class="tl-top"><h1>{svg("book")}<span>Lessons</span></h1></div>
-<nav class="tl-tabs" aria-label="Lessons">{tab("mine", "book", "My lessons")}{tab("ready", "layers", "Ready-made")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Fast Four", "/teach/fast-four/")}</nav>
+<nav class="tl-tabs" aria-label="Lessons">{tab("ready", "book", "Lessons")}{tab("", "file", "Papers and tests", "/revise/")}{tab("", "zap", "Fast Four", "/teach/fast-four/")}</nav>
 <div id="tc-list"><p>Loading lessons...</p></div>
 </div>{js}'''
     write("/teach/", page("Lessons", body, [("Home", "/"), ("Lessons", None)], nav="teach", index=False, main_cls="tcwide",

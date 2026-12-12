@@ -306,12 +306,12 @@ def build(ctx, lessons):
 </div>
 <script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>
 <script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/livelesson.js?v={BUILD}" defer></script><script src="/assets/noisemeter.js?v={BUILD}" defer></script><script src="/assets/gdrive.js?v={BUILD}" defer></script>'''
-        write(L["url"], page(L["title"], body, [("Home", "/"), ("Teach", "/teach/"), ("Full lessons", "/teach/lessons/"), (f'{sub} lesson {L["n"]}', None)],
+        write(L["url"], page(L["title"], body, [("Home", "/"), ("Lessons", "/teach/#ready=" + ".".join(sub.split(".")[:2])), (f'{sub} lesson {L["n"]}', None)],
                              nav="teach", main_cls="tcwide", desc=f'Ready-to-teach lesson on {subname}: slides, worksheet, answers and hints.'))
     # the list of every full lesson
     write("/teach/lessons/", page("Full lessons", f'''<div class="h1i">{badge("book", "lg")}<h1>Full lessons</h1></div>
 <p class="lede">Ready-to-teach lessons: a Fast Four starter, key words, explanations with live activities, and tasks at three levels with hints and model answers. Each one has teaching slides, a student worksheet and an answer sheet to download.</p>
-{cards_html(lessons, e, badge, ctx["subname"])}''', [("Home", "/"), ("Teach", "/teach/"), ("Full lessons", None)], nav="teach", desc="Ready-to-teach GCSE computer science lessons."))
+{cards_html(lessons, e, badge, ctx["subname"])}''', [("Home", "/"), ("Lessons", "/teach/"), ("Full lessons", None)], nav="teach", desc="Ready-to-teach GCSE computer science lessons."))
 
 
 def cards_html(lessons, e, badge, subname):
