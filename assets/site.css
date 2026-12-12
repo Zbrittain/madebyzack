@@ -4875,3 +4875,8 @@ html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 .fl-ovtl{gap:0}.fl-ovtl .fl-ms2{padding:3px 6px}
 .fl-ovph{display:block!important;font-size:var(--fs-s);font-weight:700;color:var(--muted);margin:8px 0 2px 4.2em}
 .fl-ovcol{grid-template-rows:auto 1fr}
+/* live results on the board (stage 4): no names, only counts and the most missed item */
+.fl-lres{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-s);color:var(--fg);white-space:nowrap;padding:6px 12px;border-radius:var(--r-s);background:var(--kind-activity-soft);max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+.fl-lres[hidden]{display:none}
+.fl-lres b{color:var(--kind-activity)}
+.fl-lres i{width:1px;height:14px;background:var(--line);margin:0 4px}
