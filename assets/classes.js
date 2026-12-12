@@ -98,7 +98,7 @@
         k[2].map(function (x) { return '<li class="n">' + ic("no") + "<span>" + x + "</span></li>"; }).join("") +
         '</ul><p>' + k[3] + ' <a href="/privacy/">Privacy</a></p></aside></div>';
       var mine = document.getElementById("jt-mine");
-      if (mine) A.call("GET", "/classes").then(function (r) { if (r.joined && r.joined.length) mine.innerHTML = '<div class="jt-card"><b>Your classes</b><ul class="jt-list">' + r.joined.map(function (c) { return "<li>" + esc(c.name) + ' <span class="muted">' + esc(c.teacher) + "</span></li>"; }).join("") + "</ul></div>"; });
+      if (mine) A.call("GET", "/classes").then(function (r) { if (r.joined && r.joined.length) mine.innerHTML = '<div class="jt-card"><b>Your classes</b><ul class="jt-list">' + r.joined.map(function (c) { return "<li>" + esc(c.name) + ' <span class="muted">' + esc(c.teacher) + "</span></li>"; }).join("") + '</ul><p><a class="btn ghost" href="/homework/">See my homework</a></p></div>'; });
     };
     J.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-step]");
@@ -153,7 +153,8 @@
     list: listClasses,
     make: function (name, cb) { A.call("POST", "/classes/new", { name: name }).then(function (r) { listClasses(function () { cb && cb(r.class || null, r.error); }); }); },
     del: function (code, cb) { A.call("POST", "/classes/delete", { code: code }).then(function () { listClasses(function () { cb && cb(); }); }); },
-    board: board
+    board: board,
+    post: function (path, body, cb) { A.call("POST", path, body).then(function (r) { listClasses(function () { cb && cb(r || {}); }); }, function () { cb && cb({ error: "net" }); }); }
   };
   var C0 = document.getElementById("classes-app");
   if (C0) initC(C0);
@@ -163,6 +164,8 @@
     var daysAgo = function (d) { return d ? Math.round((Date.parse(today) - Date.parse(d)) / 864e5) : 999; };
     var seen = function (d) { var n = daysAgo(d); return n === 0 ? "today" : n === 1 ? "yesterday" : n < 999 ? n + " days ago" : "not yet"; };
     var face = function (look) { return A.svg(A.CROP.head, look); };
+    var niceDay = function (d) { var q = new Date(d + "T12:00:00"); return q.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); };
+    var missed = function (c, p) { var due = (c.hw || []).filter(function (h) { return h.due < today; }).sort(function (x, y) { return x.due < y.due ? 1 : -1; }).slice(0, 2); return due.length === 2 && due.every(function (h) { return h.d.indexOf(p.pid) < 0; }); };
     var cur = function () { return (S.list || []).filter(function (c) { return c.code === S.at; })[0]; };
     var load = function () {
       A.call("GET", "/classes").then(function (r) {
@@ -198,7 +201,7 @@
           '<button type="button" class="btn" data-board="1">Show on board</button><button type="button" class="btn ghost" data-copy="' + esc(link) + '">Copy link</button></div>') +
           '<div class="jt-seg">' + [["all", "Everyone (" + c.pupils.length + ")"], ["quiet", "Not seen this week"]].map(function (f) { return '<button type="button" class="jt-sg" data-filt="' + f[0] + '" aria-pressed="' + (S.filt === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>" +
           (c.pupils.length ? '<div class="jt-tiles pupils">' + (pupils.length ? pupils.map(function (p) {
-            return '<button type="button" class="jt-tile pt" style="--k:' + TEAL + '" data-pup="' + esc(p.pid) + '"><span class="jt-art">' + face(p.look) + "</span><b>" + esc(p.nick) + '</b><span class="jt-d">Seen ' + seen(p.day) + '</span><span class="jt-chips">' +
+            return '<button type="button" class="jt-tile pt' + (missed(c, p) ? " miss" : "") + '" style="--k:' + TEAL + '" data-pup="' + esc(p.pid) + '"' + (missed(c, p) ? ' title="Missed the last two pieces of homework"' : "") + '><span class="jt-art">' + face(p.look) + "</span><b>" + esc(p.nick) + '</b><span class="jt-d">Seen ' + seen(p.day) + '</span><span class="jt-chips">' +
               chip("coin", p.coins + " coins") + chip("badge", p.badges.length + " badges") + "</span></button>";
           }).join("") : '<p class="muted">Everyone has been on this week.</p>') + "</div>" : '<div class="jt-card cl-empty"><b>Nobody here yet</b><p class="muted">Show the code on the board, or send the link. Pupils appear here as soon as they join.</p></div>') +
           (fixed ? "" : '<details class="cl-set"><summary>Class settings</summary><form id="cl-ren" class="jt-row"><input id="cl-rn" maxlength="40" value="' + esc(c.name) + '" aria-label="Class name"><button class="btn ghost" type="submit">Rename</button></form>' +
@@ -211,10 +214,15 @@
       var pr = p.progress || {}, stars = 0; Object.keys(pr.code || {}).forEach(function (k) { stars += pr.code[k] || 0; });
       var stat = function (n, l) { return '<div class="cl-stat"><b>' + n + "</b><span>" + l + "</span></div>"; };
       var later = function (t, d) { return '<div class="cl-later"><b>' + t + "</b><span>" + d + "</span></div>"; };
+      var hw = (c.hw || []).slice().sort(function (x, y) { return x.due < y.due ? 1 : -1; }), doneN = hw.filter(function (h) { return h.d.indexOf(p.pid) >= 0; }).length;
+      var hwBox = hw.length ? '<h2 class="cl-h2">Homework</h2><ul class="cl-hw">' + hw.slice(0, 8).map(function (h) {
+        var ok = h.d.indexOf(p.pid) >= 0, late = !ok && h.due < today;
+        return '<li class="' + (ok ? "ok" : late ? "late" : "") + '"><b>' + esc(h.t) + '</b><span>Due ' + esc(niceDay(h.due)) + '</span><em>' + (ok ? "Done" : late ? "Missed" : "Not yet") + "</em></li>";
+      }).join("") + "</ul>" : "";
       return '<p><button type="button" class="btn ghost" data-pup="">Back to ' + esc(c.name) + "</button></p>" +
         '<div class="cl-phead"><span class="cl-av">' + face(p.look) + '</span><div><h1>' + esc(p.nick) + '</h1><p class="muted">' + esc(c.name) + " · seen " + seen(p.day) + (p.streak > 1 ? " · " + p.streak + " day streak" : "") + "</p></div></div>" +
-        '<div class="cl-stats">' + stat(p.coins, "Brittcoins") + stat(p.badges.length, "Badges") + stat((pr.pages || []).length, "Topic pages read") + stat(pr.exams || 0, "Mark schemes checked") + stat(pr.games || 0, "Games finished") + stat(stars, "Code Bot stars") + "</div>" +
-        '<h2 class="cl-h2">Coming later</h2><div class="cl-lgrid">' + later("Lesson progress", "Which lessons they have done") + later("Homework", "Set work and see who has done it") + later("Test scores", "Marks from exams on the site") + later("Weak topics", "What to go over again") + "</div>" +
+        '<div class="cl-stats">' + stat(p.coins, "Brittcoins") + stat(p.badges.length, "Badges") + stat((pr.pages || []).length, "Topic pages read") + stat(pr.exams || 0, "Mark schemes checked") + stat(pr.games || 0, "Games finished") + stat(stars, "Code Bot stars") + (hw.length ? stat(doneN + " of " + hw.length, "Homework done") : "") + "</div>" + hwBox +
+        '<h2 class="cl-h2">Coming later</h2><div class="cl-lgrid">' + later("Lesson progress", "Which lessons they have done") + later("Test scores", "Marks from exams on the site") + later("Weak topics", "What to go over again") + "</div>" +
         '<div class="cl-acts">' + (S.ask === "rm" ? "<p>Take " + esc(p.nick) + ' out of this class? Their account stays. <button type="button" class="btn danger" data-rm="' + esc(p.pid) + '">Yes, remove</button> <button type="button" class="btn ghost" data-ask="">No</button></p>'
           : '<button type="button" class="linkbtn" data-ask="rm">Remove from class</button>') + "</div>";
     };
@@ -244,6 +252,41 @@
     });
     drawC();
     if (user() && user().role === "teacher") load();
+  }
+
+  // ---------------------------------------------------------------- /homework/ (pupils, 2026-12-12)
+  var H = document.getElementById("hw-app");
+  if (H) {
+    var hday = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+    var hnice = function (d) { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); };
+    var drawH = function (joined, err) {
+      var u = user(), h = "<h1>Homework</h1>";
+      if (!signed() || !u) h += '<div class="jt-card"><p>Sign in to see homework from your teacher.</p><p><a class="btn" href="' + signInPupil("/homework/") + '">Sign in</a></p></div>';
+      else if (u.role === "teacher") h += '<div class="jt-card"><p>This page is for pupils. Set homework on your <a href="/classes/">Classes</a> page.</p></div>';
+      else if (err) h += '<div class="jt-card"><p>Couldn\'t load your homework. Check your internet and try again.</p></div>';
+      else if (!joined) h += '<p class="muted">Loading...</p>';
+      else if (!joined.length) h += '<div class="jt-card"><p>You aren\'t in a class yet. Ask your teacher for the class code.</p><p><a class="btn" href="/join/?step=code">Type a class code</a></p></div>';
+      else {
+        var all = [];
+        joined.forEach(function (c) { (c.hw || []).forEach(function (x) { all.push({ c: c, h: x }); }); });
+        all.sort(function (a, b) { return a.h.done - b.h.done || (a.h.due < b.h.due ? -1 : 1); });
+        var todo = all.filter(function (x) { return !x.h.done; }).length;
+        h += '<p class="lede">' + (all.length ? (todo ? todo + (todo === 1 ? " thing" : " things") + " to do." : "All done. Nice work.") : "Nothing set at the moment.") + '</p><div class="hw-list">' + all.map(function (x) {
+          var late = !x.h.done && x.h.due < hday;
+          return '<div class="hw-it' + (x.h.done ? " done" : late ? " late" : "") + '"><div class="hw-tx"><b>' + esc(x.h.t) + '</b><span>' + esc(x.c.name) + " · due " + esc(hnice(x.h.due)) + (late ? " · late" : "") + "</span></div>" +
+            (x.h.u ? '<a class="btn" href="' + esc(x.h.u) + '">Open</a>' : "") + '<button type="button" class="btn ghost hw-tick" data-hw="' + esc(x.c.code + "|" + x.h.id) + '" aria-pressed="' + !!x.h.done + '">' + ic("tick") + (x.h.done ? "Done" : "I've done it") + "</button></div>";
+        }).join("") + "</div>";
+      }
+      H.innerHTML = h;
+    };
+    var loadH = function () { A.call("GET", "/classes").then(function (r) { r.error ? drawH(null, 1) : drawH(r.joined || []); }, function () { drawH(null, 1); }); };
+    H.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-hw]"); if (!b) return;
+      var k = b.dataset.hw.split("|");
+      A.call("POST", "/classes/hw/done", { code: k[0], id: k[1], done: b.getAttribute("aria-pressed") !== "true" }).then(loadH);
+    });
+    drawH(null);
+    if (signed() && user() && user().role !== "teacher") loadH();
   }
 
   // ---------------------------------------------------------------- /settings/ teacher sign-ups

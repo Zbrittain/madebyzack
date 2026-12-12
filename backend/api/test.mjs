@@ -151,4 +151,10 @@ r = await call("GET", "/me", null, tok); assert.equal(r.status, 401);
   assert.equal(tp.user.role, "teacher");
 }
 r = await call("GET", "/nope"); assert.equal(r.status, 404);
+{ // Microsoft school accounts (2026-12-12): the school's address is the teacher check; personal Microsoft accounts give no email
+  const school = "11111111-2222-3333-4444-555555555555";
+  const ms = (tid2, upn) => sign({ iss: `https://login.microsoftonline.com/${tid2}/v2.0`, tid: tid2, aud: "ms-client", sub: "ms-" + upn, preferred_username: upn, exp: t + 600, iat: t, nonce: "n2" });
+  const a1 = await call("POST", "/login", { provider: "microsoft", teacher: true, nonce: "n2", id_token: ms(school, "Other@School.org") }); assert.equal(a1.user.role, "teacher");
+  const a2 = await call("POST", "/login", { provider: "microsoft", teacher: true, nonce: "n2", id_token: ms(tid, "other@school.org") }); assert.equal(a2.status, 403);
+}
 console.log("All sign-in API tests passed");

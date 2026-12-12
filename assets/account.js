@@ -82,20 +82,22 @@
   if (OFF && !teacherView && !get(localStorage, KEY_TOKEN) && !/(^#|&)(id_token|error)=/.test(location.hash)) { show("off"); return; }
   root.querySelectorAll("[data-view]").forEach(function (el) { el.hidden = el.getAttribute("data-view") !== (teacherView ? "teacher" : "student"); });
   if (joinView && teacherView) root.querySelectorAll('[data-view="teacher"]').forEach(function (el) {
-    el.textContent = el.tagName === "H1" ? "Teacher sign-up" : "Sign in with your school Google account. Next you'll tell us your name and school, and we check new teachers once.";
+    el.textContent = el.tagName === "H1" ? "Teacher sign-up" : "Sign in with your school Google or Microsoft account. Next you'll tell us your name and school, and we check new teachers once.";
   });
   var URLS = {
-    google: "https://accounts.google.com/o/oauth2/v2/auth"
+    google: "https://accounts.google.com/o/oauth2/v2/auth",
+    microsoft: "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize"   // school / work accounts (teachers), 2026-12-12
   };
-  var IDS = { google: CFG.google_client_id };
+  var IDS = { google: CFG.google_client_id, microsoft: teacherView ? CFG.microsoft_client_id : "" };
   root.querySelectorAll("[data-provider]").forEach(function (b) {
     var p = b.getAttribute("data-provider");
     if (!IDS[p]) { b.hidden = true; return; }
+    b.hidden = false;
     b.addEventListener("click", function () {
       var back = new URLSearchParams(location.search).get("back") || "";
       var pending = { provider: p, state: rand(), nonce: rand(), teacher: teacherView, signup: teacherView && joinView, back: /^\/[^\/\\]/.test(back) ? back : "" };
       set(sessionStorage, KEY_PENDING, pending);
-      var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: teacherView ? "openid email" : "openid",
+      var q = new URLSearchParams({ client_id: IDS[p], redirect_uri: redirect, response_type: "id_token", scope: !teacherView ? "openid" : p === "microsoft" ? "openid profile email" : "openid email",
         nonce: pending.nonce, state: pending.state, prompt: "select_account" });
       location.assign(URLS[p] + "?" + q.toString());
     });
