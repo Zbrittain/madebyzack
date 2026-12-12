@@ -4921,3 +4921,17 @@ html.embed.embed .tstrip.tstrip.t-show{display:none!important}
   .fl-btns .fl-ffans,.fl-btns .fl-ffchg{flex:none;padding:0 12px}
   .fl-btns .stepbtn.main{min-width:0;flex:0 1 auto}.fl-btns .stepbtn.main>span{overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Lesson page: one part at a time (site check 19 + T4, 2026-12-12) */
+@media screen{#ls>.ls-s.fl-off{display:none}}
+@media print{.fl-pnav,.fl-pfoot{display:none!important}}
+.fl-pnav{display:flex;gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);position:sticky;top:8px;z-index:6;overflow:hidden}
+.fl-pnav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;font:inherit;text-align:left;border:0;border-radius:var(--r-s);background:none;color:var(--fg);padding:8px 12px;cursor:pointer}
+.fl-pnav button b{font-size:var(--fs-m)}
+.fl-pnav button span{font-size:var(--fs-s);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fl-pnav button:hover{background:var(--chip)}
+.fl-pnav button[aria-selected="true"]{background:var(--accent);color:#fff}.fl-pnav button[aria-selected="true"] span{color:#fff;opacity:.9}
+.fl-pnav button:focus-visible{outline:3px solid var(--accent-soft);outline-offset:1px}
+.fl-pfoot{display:flex;justify-content:space-between;gap:10px;margin:18px 0 8px}.fl-pfoot .fl-pnext{margin-left:auto}
+.fl-pfoot [hidden]{display:none}
+@media (max-width:640px){.fl-pnav button span{display:none}.fl-pnav button{align-items:center;padding:8px 4px}.fl-pnav button b{font-size:var(--fs-s);white-space:nowrap}}
