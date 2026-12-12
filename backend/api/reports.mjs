@@ -14,6 +14,12 @@ const SHOT_MAX = 350000;   // characters of data URL (about 260 KB of picture); 
 const SHOT_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const clip = (v, n) => String(v == null ? "" : v).replace(/\r/g, "").trim().slice(0, n);
 const cleanId = (v) => { const id = String(v || ""); if (!/^r#\d{13}#[A-Za-z0-9_-]{6,12}$/.test(id)) throw new ReportProblem(400, "bad_request"); return id; };
+// one id (body.id) or several ticked on /reports/ (body.ids, up to 200)
+const cleanIds = (body) => {
+  const list = Array.isArray(body.ids) ? body.ids : [body.id];
+  if (!list.length || list.length > 200) throw new ReportProblem(400, "bad_request");
+  return [...new Set(list.map(cleanId))];
+};
 
 export function memoryReports() {
   const m = new Map();
@@ -28,7 +34,7 @@ export function memoryReports() {
   };
 }
 
-// path is /reports/add, /reports/list, /reports/done or /reports/delete; user is the signed-in user's record
+// path is /reports/add, /list, /done, /archive, /edit, /shot or /delete (done, archive and delete take id or ids); user is the signed-in user's record
 export async function reportRoute({ path, body, user, store }) {
   if (!user) throw new ReportProblem(401, "signed_out");
   if (user.role !== "teacher") throw new ReportProblem(403, "not_teacher");
@@ -43,7 +49,7 @@ export async function reportRoute({ path, body, user, store }) {
     const at = Date.now();
     const item = { id: `r#${at}#${crypto.randomBytes(6).toString("base64url")}`, kind, text, page,
                    title: clip(body.title, 200), section: clip(body.section, 200), quote: clip(body.quote, 1500),
-                   where: clip(body.where, 1200), view: clip(body.view, 40), by: clip(user.nick, 60), at, done: 0 };
+                   where: clip(body.where, 1200), view: clip(body.view, 40), area: clip(body.area, 800), by: clip(user.nick, 60), at, done: 0 };
     const img = typeof body.shot === "string" ? body.shot : "";
     if (img && (img.length > SHOT_MAX || !SHOT_RE.test(img))) throw new ReportProblem(413, "bad_shot");
     if (img) item.shot = 1;
@@ -57,9 +63,25 @@ export async function reportRoute({ path, body, user, store }) {
     return { reports: all };
   }
   if (path === "/reports/done") {
-    const ok = await store.update(cleanId(body.id), { done: body.done ? 1 : 0, doneAt: body.done ? Date.now() : 0 });
-    if (!ok) throw new ReportProblem(404, "not_found");
-    return { done: !!body.done };
+    const ids = cleanIds(body), now = Date.now();
+    let found = 0;
+    for (const id of ids) if (await store.update(id, { done: body.done ? 1 : 0, doneAt: body.done ? now : 0 })) found++;
+    if (!found) throw new ReportProblem(404, "not_found");
+    return { done: !!body.done, count: found };
+  }
+  if (path === "/reports/archive") {   // archived reports are kept but hidden from To do and Done
+    const ids = cleanIds(body);
+    let found = 0;
+    for (const id of ids) if (await store.update(id, { archived: body.archived ? 1 : 0 })) found++;
+    if (!found) throw new ReportProblem(404, "not_found");
+    return { archived: !!body.archived, count: found };
+  }
+  if (path === "/reports/edit") {   // change the words, the kind or the part of the page of a saved report
+    const id = cleanId(body.id), kind = String(body.kind || ""), text = clip(body.text, 3000);
+    if (!KINDS.includes(kind) || !text) throw new ReportProblem(400, "bad_request");
+    const fields = { kind, text, section: clip(body.section, 200), editedAt: Date.now() };
+    if (!(await store.update(id, fields))) throw new ReportProblem(404, "not_found");
+    return { edited: true, report: fields };
   }
   if (path === "/reports/shot") {
     const img = await store.getShot(cleanId(body.id));
@@ -67,9 +89,7 @@ export async function reportRoute({ path, body, user, store }) {
     return { img };
   }
   if (path === "/reports/delete") {
-    const id = cleanId(body.id);
-    await store.remove(id);
-    await store.removeShot(id);
+    for (const id of cleanIds(body)) { await store.remove(id); await store.removeShot(id); }
     return { deleted: true };
   }
   throw new ReportProblem(404, "not_found");
@@ -85,9 +105,9 @@ const ukTime = (ms) => ms ? new Date(ms).toLocaleString("en-GB", { timeZone: "Eu
 
 export function reportsCsv(list, picLink) {
   const rows = [...list].sort((a, b) => b.at - a.at);
-  const head = ["Date", "Type", "Report", "Page", "Page link", "Part of page", "Highlighted text", "On screen", "Screen size", "By", "Picture", "Done", "Done date"];
+  const head = ["Date", "Type", "Report", "Page", "Page link", "Part of page", "Highlighted text", "On screen", "Screen size", "By", "Picture", "Done", "Done date", "Picked area"];
   const out = rows.map((r) => [ukTime(r.at), r.kind === "bug" ? "Bug" : "Addition", r.text, r.title || "", SITE + (r.page || "/"), r.section || "",
-    r.quote || "", r.where || "", r.view || "", r.by || "", r.shot ? picLink(r.id) : "", r.done ? "Done" : "To do", r.done ? ukTime(r.doneAt) : ""]);
+    r.quote || "", r.where || "", r.view || "", r.by || "", r.shot ? picLink(r.id) : "", r.archived ? "Archived" : r.done ? "Done" : "To do", r.done ? ukTime(r.doneAt) : "", r.area || ""]);
   return [head, ...out].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
 }
 
