@@ -462,7 +462,21 @@
     var row = root.querySelector(":scope > .spread, :scope > .g-you + .spread");
     if (row) row.classList.add("g-ctrlrow");
     ctrlRoom(parseFloat(row && row.style.zoom) || 1);
+    // Round 4: if the top row doesn't fit on one line (long name on a small screen, so the time dropped out of
+    // sight), the corner buttons show their icons only for the rest of the game
+    tightCheck();
   }
+  function tightCheck() {
+    var ls = poll.last, row = root.querySelector(":scope > .g-ctrlrow");
+    if (!CTRL.el || CTRL.el.hidden) return;
+    if (ls && ls.phase === "lobby") { root.classList.remove("g-ctrltight"); return; }
+    if (row && row.children.length > 1 && !root.classList.contains("g-ctrltight") && row.lastElementChild.offsetTop > row.firstElementChild.offsetTop + 8) {
+      root.classList.add("g-ctrltight");
+      [].forEach.call(CTRL.el.querySelectorAll(".g-cbtn"), function (b) { b.title = b.textContent.trim(); b.setAttribute("aria-label", b.title); });
+      ctrlRoom(parseFloat(row.style.zoom) || 1);
+    }
+  }
+  setInterval(function () { if (poll.code) tightCheck(); }, 1500);
   // The room the top row leaves for the buttons (divided by the row's zoom, as fit() may shrink or grow the screen)
   function ctrlRoom(z) { if (CTRL.el && !CTRL.el.hidden) root.style.setProperty("--ctrlw", Math.ceil((CTRL.el.offsetWidth + 12) / (z || 1)) + "px"); }
   function askExit(open) {
