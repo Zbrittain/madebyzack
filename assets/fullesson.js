@@ -123,7 +123,7 @@
           return '<li style="flex:' + m + '"><p><b>' + esc(g.n.replace(/:.*/, "")) + "</b><span>" + m + ' min</span></p><div class="fl-tls">' + g.at.map(function (i) {
             var x = ST[i];
             // each step shows its own icon (activity type etc.); hover or focus shows what is in it (Zack's report 2026-12-11)
-            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" aria-label="' + esc(x.n + ", " + x.m[len] + " min. " + (x.d || "")) + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.s || x.n) + '</span><em class="fl-tip"><b>' + esc(x.n) + "</b> " + x.m[len] + " min<br>" + esc(x.d || "") + "</em></button>";
+            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" aria-label="' + esc(x.n + ", " + x.m[len] + " min. " + (x.d || "")) + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.s || x.n) + '</span><em class="fl-tip"><span class="fl-tiph"><b>' + esc(x.n) + '</b><i class="fl-tipm">' + ico(I.clock) + x.m[len] + " min</i></span>" + esc(x.d || "") + "</em></button>";
           }).join("") + "</div></li>";
         }).join("") + "</ol>" +
         '<p class="fl-key"><span class="fl-k-teach">' + ico(KI.teach) + 'Teach</span><span class="fl-k-do">' + ico(KI["do"]) + 'Pupils do</span><span class="fl-k-check">' + ico(KI.check) + 'Check answers</span><span class="muted">' + tot + " minutes. Tap a step to jump to it.</span></p>";

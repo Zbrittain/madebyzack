@@ -3597,7 +3597,7 @@ html[data-motion="reduce"] .tl-wi,html[data-motion="reduce"] .tl-hi{animation:no
 .fl-tlg li p span{color:var(--muted)}
 .fl-tls{display:flex;gap:2px}
 .fl-tls button{position:relative}.fl-tls button:first-child{border-radius:10px 0 0 10px}.fl-tls button:last-child{border-radius:0 10px 10px 0}.fl-tls button:only-child{border-radius:10px}
-.fl-tls button.ic span{display:none}
+.fl-tls button.ic>span{display:none}
 .fl-tls .fl-tip{display:none;position:absolute;z-index:30;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:260px;background:var(--surface);color:var(--fg);border:2px solid var(--kc);border-radius:12px;padding:8px 12px;font-size:.85rem;font-weight:400;font-style:normal;line-height:1.35;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.15);white-space:normal;pointer-events:none}
 .fl-tls button:hover .fl-tip,.fl-tls button:focus-visible .fl-tip{display:block}
 .fl-tlg>li:first-child .fl-tls button:first-child .fl-tip{left:0;transform:none}.fl-tlg>li:last-child .fl-tls button:last-child .fl-tip{left:auto;right:0;transform:none}
@@ -4031,3 +4031,6 @@ button.fl-tt:hover{background:var(--chip)}
 .fl-dlm small{color:var(--muted);font-size:.8rem}
 .fl-dlm p{margin:6px 10px 4px}
 div.tzone.fl-bar{padding:10px 14px;margin:14px 0}
+.fl-tiph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.fl-tipm{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:.8rem;white-space:nowrap;background:var(--kc);color:#fff;border-radius:999px;padding:2px 9px}
+.fl-tipm .ico{width:13px;height:13px}
