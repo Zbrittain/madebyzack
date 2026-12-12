@@ -2,11 +2,16 @@
    Our own kart football game: drive a bumper kart into a big bouncy ball, tilted camera that follows you.
    Right answers fill the boost bar and give gems; gems buy kart upgrades at pit stops by the walls.
    Everything runs in this browser (computer karts, no server). Stage 2 (live class matches) is not built yet.
-   Page: build.py build_bumper(). CSS: assets/bumper.css (bb-*). Notes: docs/handoff.md "Bumper Ball". */
+   It sits on the shared game shell (assets/game.js, role "solo", window.MBZ_SHELL): the same banner, topic picker,
+   top row, time bar, question card, How to play slides and Exit as the hosted games. Only the pitch, pit stop
+   pop-up and controls strip are its own (assets/bumper.css, bb-*). Page: build.py build_bumper().
+   Notes: docs/handoff.md "Bumper Ball". */
 (function () {
   "use strict";
-  var root = document.getElementById("bb"), CFG = window.MBZ_BUMPER || {};
-  if (!root) return;
+  var SH = window.MBZ_SHELL, CFG = window.MBZ_GAME || {};
+  if (!SH) return;
+  var root = SH.root, esc = SH.esc, ICO = SH.ICO;
+  var FX = function () { return window.MBZFX; };
   var BLUE = "#3f7be0", ORANGE = "#f08c2e", BLUE_D = "#1f4a9a", ORANGE_D = "#a8580f";
   var SIZES = { s: { w: 70, h: 42, n: 2, balls: 1, name: "Small", line: "2 v 2, 1 ball" },
                 m: { w: 100, h: 60, n: 3, balls: 1, name: "Medium", line: "3 v 3, 1 ball" },
@@ -23,25 +28,18 @@
                { skin: 3, hair: "short", hairC: 1, top: "space_white" }, { skin: 4, hair: "bun", hairC: 0, top: "jacket_coral" },
                { skin: 7, hair: "short", hairC: 0, top: "football_red", hat: "cap_navy" }, { skin: 1, hair: "short", hairC: 2, top: "lab_teal" },
                { skin: 2, hair: "long", hairC: 7, top: "hoodie_purple" }];
-  var GEM = '<svg class="bb-gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#2ec4b6"/><path d="M2 9h20L12 21z" fill="#1f9e93"/><path d="M6 3l3 6h6l3-6z" fill="#7ee8de"/></svg>';
-  var ICO = {
-    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
-    full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>',
-    exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 17l-5-5 5-5M5 12h12M14 4h5v16h-5"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M11 6l6 6-6 6"/></svg>',
-    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>'
-  };
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function load(k, d) { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // The flat teal gem every game uses for shop money (same drawing as Server Tycoon and Bug Hunt)
+  var GEM = '<svg class="b-coin" viewBox="0 0 100 100" aria-hidden="true"><path fill="#2ec4b6" d="M25 15h50l20 25-45 50L5 40z"/><path fill="#5fe0d3" d="M25 15h50L60 40H40z"/><path fill="#1a9e92" d="M5 40h35l10 50z"/><path fill="#8af0e6" d="M40 40h20L50 90z"/></svg>';
+  var BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M11 6l6 6-6 6"/></svg>';
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   var calm = function () { return document.documentElement.getAttribute("data-motion") === "reduce"; };
 
-  var setup = Object.assign({ tab: "gcse", topic: "all", mins: 5, size: "m", level: "normal" }, load("mbz-bb-setup", {}));
-  var BANK = null, G = null, raf = 0;
+  var KEY = "mbz-bb-setup";
+  var setup = Object.assign({ subs: [], tab: "gcse", mins: 5, size: "m", level: "normal" }, SH.get(KEY) || {});
+  if (!Array.isArray(setup.subs)) setup.subs = [];
+  var G = null, raf = 0;
 
   // A character's head as a picture for the canvas (assets/avatar.js draws it); a plain face if that isn't loaded
   function headImg(look) {
@@ -52,75 +50,82 @@
     } catch (e) { img = null; }
     return img;
   }
-  function myLook() { var u = load("mbz-user", null); return (u && u.look && u.look !== "guest" && typeof u.look === "object") ? u.look : { skin: 1, hair: "short", hairC: 0, top: "hoodie_teal" }; }
+  function user() { var u = SH.get("mbz-user"); return u && u.nick ? u : null; }
+  function myLook() { var u = user(); return (u && u.look && u.look !== "guest" && typeof u.look === "object") ? u.look : { skin: 1, hair: "short", hairC: 0, top: "hoodie_teal" }; }
 
-  // ------------------------------------------------------------------ setup screen
-  function topicsOf(tab) { return (CFG.topics || []).filter(function (t) { return (tab === "ks3") === !/^\d/.test(t.code) && t.subs && t.subs.length; }); }
-  function setupScreen() {
-    cancelAnimationFrame(raf); G = null;
-    var tops = topicsOf(setup.tab);
-    if (setup.topic !== "all" && !tops.some(function (t) { return t.code === setup.topic; })) setup.topic = "all";
-    var chip = function (grp, val, label, sub) {
-      return '<button type="button" class="bb-chip' + (String(setup[grp]) === String(val) ? " on" : "") + '" data-set="' + grp + '" data-val="' + esc(val) + '"><b>' + esc(label) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + "</button>"; };
-    root.innerHTML = '<div class="bb-setup">' +
-      '<div class="bb-banner"><div class="bb-bart">' + sceneArt() + '</div><div><h1>Bumper Ball</h1><p>Drive your kart into the big ball and score. Right answers give you boost and gems.</p></div><span class="bb-badge">Solo practice</span></div>' +
-      '<div class="bb-cols"><div class="bb-card"><p class="bb-lbl">1. Topics</p>' +
-      '<div class="bb-tabs"><button type="button" class="' + (setup.tab === "gcse" ? "on" : "") + '" data-set="tab" data-val="gcse">GCSE (J277)</button><button type="button" class="' + (setup.tab === "ks3" ? "on" : "") + '" data-set="tab" data-val="ks3">KS3 (Years 7 to 9)</button></div>' +
-      '<div class="bb-topics">' + chip("topic", "all", "Everything", "All " + (setup.tab === "ks3" ? "KS3" : "GCSE") + " topics") +
-      tops.map(function (t) { return chip("topic", t.code, /^\d/.test(t.code) ? t.code : t.name, /^\d/.test(t.code) ? t.name : ""); }).join("") + "</div></div>" +
-      '<div class="bb-card"><p class="bb-lbl">2. Match</p>' +
-      '<p class="bb-sub">How long</p><div class="bb-row">' + [3, 5, 8].map(function (m) { return chip("mins", m, m + " min"); }).join("") + "</div>" +
-      '<p class="bb-sub">Arena</p><div class="bb-row">' + Object.keys(SIZES).map(function (k) { return chip("size", k, SIZES[k].name, SIZES[k].line); }).join("") + "</div>" +
-      '<p class="bb-sub">Computer karts</p><div class="bb-row">' + Object.keys(LEVELS).map(function (k) { return chip("level", k, LEVELS[k][0]); }).join("") + "</div>" +
-      '<button type="button" class="bb-go" id="bb-go">' + ICO.play + "Play</button>" +
-      '<p class="bb-note">This is practice against computer karts. Class matches are coming later.</p></div></div></div>';
-    root.querySelectorAll("[data-set]").forEach(function (b) {
-      b.addEventListener("click", function () { var k = b.getAttribute("data-set"), v = b.getAttribute("data-val"); setup[k] = k === "mins" ? +v : v; if (k === "tab") setup.topic = "all"; save("mbz-bb-setup", setup); setupScreen(); });
-    });
-    root.querySelector("#bb-go").addEventListener("click", start);
+  // ------------------------------------------------------------------ setup screen (same parts as the Host a game setup)
+  function seg(key, opts) {
+    return '<div class="g-seg">' + opts.map(function (o) {
+      return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>"; }).join("") + "</div>";
   }
-  function sceneArt() {
-    return '<svg viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" fill="#3f8f63"/><rect x="0" y="0" width="240" height="26" fill="#4a54a0"/>' +
-      '<path d="M120 26v114" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><ellipse cx="120" cy="84" rx="34" ry="20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>' +
-      '<ellipse cx="72" cy="98" rx="26" ry="15" fill="' + BLUE_D + '"/><ellipse cx="72" cy="92" rx="26" ry="15" fill="' + BLUE + '" stroke="#fff" stroke-width="2"/><circle cx="72" cy="80" r="12" fill="#f2c49b"/><path d="M60 79a12 12 0 0 1 24 0z" fill="#2a2340"/>' +
-      '<ellipse cx="182" cy="76" rx="22" ry="13" fill="' + ORANGE_D + '"/><ellipse cx="182" cy="71" rx="22" ry="13" fill="' + ORANGE + '" stroke="#fff" stroke-width="2"/><circle cx="182" cy="61" r="10" fill="#c98a5c"/><path d="M172 60a10 10 0 0 1 20 0z" fill="#2a2340"/>' +
-      '<ellipse cx="128" cy="104" rx="17" ry="8" fill="#000" fill-opacity=".25"/><circle cx="126" cy="78" r="19" fill="#eef1ff" stroke="#5a62a8" stroke-width="2.5"/></svg>';
+  function info(t) { return '<button type="button" class="g-info" data-tip="' + esc(t) + '" aria-label="What does this do?">i</button>'; }
+  function isKs(c) { return /^Y/.test(c); }
+  function setupScreen() {
+    cancelAnimationFrame(raf); G = null; SH.stop();
+    var you = root.querySelector(":scope > .g-you"); if (you) you.remove();
+    root.setAttribute("data-g", "circuit");
+    var C = window.MBZ_CARDS, sc = C && C.has("bumper") ? C.scene("bumper") : "";
+    SH.draw('<div class="g-banner g-k-battle">' + (sc ? '<span class="g-tile gc-play g-bart g-k-battle"><span class="g-tart">' + sc + "</span></span>" : '<span class="g-bico">' + SH.gameIcon("bumper") + "</span>") +
+      '<div class="g-btext"><p class="g-bname">Bumper Ball ' + info("Kart football. Drive your bumper kart into the big ball and knock it into the other team's goal. Right answers fill your boost and give you gems for upgrades. This is practice against computer karts.") +
+      '<span class="g-bbadges g-bbin"><span class="g-bbadge">' + ICO.person + 'Solo</span><span class="g-bbadge">Battle</span></span></p>' +
+      '<p class="g-bline">' + (C ? C.list("bumper") : []).map(function (t, i) { return "<span><i>" + (i + 1) + "</i>" + esc(t) + "</span>"; }).join("") + "</p></div>" +
+      '<button type="button" class="gbtn g-ghost g-small" id="pickgame">Change game</button></div>' +
+      '<div class="setup">' + SH.topicsCard() +
+      '<div style="display:flex;flex-direction:column;gap:14px"><h3 class="g-sec"><i class="g-stepno">2</i>Game</h3>' +
+      '<div class="gcard"><p class="g-lbl">Game length</p>' + seg("mins", [[3, "3 min"], [5, "5 min"], [8, "8 min"], [10, "10 min"]]) + "</div>" +
+      '<div class="gcard"><p class="g-lbl">Arena size' + info("Small is 2 against 2 with one ball. Medium is 3 against 3 with one ball. Big is 5 against 5 with two balls.") + "</p>" +
+      seg("size", Object.keys(SIZES).map(function (k) { return [k, SIZES[k].name]; })) + "</div>" +
+      '<div class="gcard"><p class="g-lbl">Computer karts' + info("How fast and clever the other karts are, on both teams.") + "</p>" +
+      seg("level", Object.keys(LEVELS).map(function (k) { return [k, LEVELS[k][0]]; })) + "</div>" +
+      '<button type="button" class="gbtn g-startbig" id="go">' + ICO.play + 'Play</button><p class="gm g-small" role="status" id="setmsg"></p></div></div>');
+    // The topics card gets its step number, like the Host a game setup
+    var l = root.querySelector(".tp-wrap .g-lbl"); if (l) { l.classList.add("g-sechead"); l.innerHTML = '<i class="g-stepno">1</i>Topics'; }
+    function note() {
+      var n = setup.subs.filter(function (c) { return isKs(c) === (setup.tab === "ks3"); }).length, m = root.querySelector("#setmsg");
+      if (m) m.textContent = n ? "" : "No topics ticked, so questions come from every " + (setup.tab === "ks3" ? "KS3" : "GCSE") + " topic.";
+    }
+    SH.topics(setup, KEY, CFG.topics || [], note);
+    note();
+    root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
+      var k = b.getAttribute("data-set"), v = b.getAttribute("data-v");
+      setup[k] = k === "mins" ? +v : v; SH.put(KEY, setup);
+      root.querySelectorAll('[data-set="' + k + '"]').forEach(function (x) { x.setAttribute("aria-pressed", x === b); });   // in place: no button moves
+    }; });
+    root.querySelector("#go").onclick = start;
+    root.querySelector("#pickgame").onclick = function () { location.href = "/play/"; };
   }
 
   // ------------------------------------------------------------------ start a match
   function start() {
-    var go = function () {
-      var tops = topicsOf(setup.tab), subs = [];
-      tops.forEach(function (t) { if (setup.topic === "all" || setup.topic === t.code) subs = subs.concat(t.subs); });
-      var qs = [];
-      subs.forEach(function (c) { (BANK[c] || []).forEach(function (q) { if (q && q.length >= 5) qs.push(q); }); });
-      if (!qs.length) { root.querySelector(".bb-note").textContent = "No questions found for that topic yet. Pick another one."; return; }
-      play(shuffle(qs));
-    };
-    if (BANK) return go();
-    var b = root.querySelector("#bb-go"); b.disabled = true; b.lastChild.textContent = "Loading...";
-    fetch(CFG.bank).then(function (r) { return r.json(); }).then(function (j) { BANK = j; go(); })
-      .catch(function () { b.disabled = false; root.querySelector(".bb-note").textContent = "Couldn't load the questions. Check the internet and try again."; });
+    var b = root.querySelector("#go"); if (b) b.disabled = true;
+    var fail = function (t) { if (!root.querySelector("#setmsg")) setupScreen(); var m = root.querySelector("#setmsg"), g = root.querySelector("#go"); if (m) m.textContent = t; if (g) g.disabled = false; };
+    SH.bank().then(function (bank) {
+      var ks = setup.tab === "ks3", subs = setup.subs.filter(function (c) { return isKs(c) === ks; });
+      if (!subs.length) (CFG.topics || []).forEach(function (t) { if (isKs(t.code) === ks) subs = subs.concat(t.subs); });
+      var qs = SH.pickQuestions(bank, subs, 400);
+      if (!qs.length) return fail("No questions found for those topics yet. Tick another one.");
+      play(qs);
+    }, function () { fail("Couldn't load the questions. Check the internet and try again."); });
   }
 
   function play(qs) {
-    var Z = SIZES[setup.size], PW = Z.w, PH = Z.h, GH = Math.round(PH * 0.38);
-    root.innerHTML = '<div class="bb-play">' +
-      '<div class="bb-bar"><span class="bb-pill bb-you"><span class="bb-face" id="bb-face"></span>You<span class="bb-gems">' + GEM + '<b id="bb-gems">0</b></span></span>' +
-      '<span class="bb-pill bb-boost"><i>' + ICO.bolt + '</i><b>Boost</b><span class="bb-meter"><span id="bb-boost"></span></span></span><span class="bb-sp"></span>' +
-      '<span class="bb-pill bb-score"><b class="bb-b">Blue <span id="bb-sb">0</span></b><em>v</em><b class="bb-o"><span id="bb-so">0</span> Orange</b></span><span class="bb-sp"></span>' +
-      '<span class="bb-pill">' + ICO.clock + '<span id="bb-time"></span></span>' +
-      '<button type="button" class="bb-pill bb-btn" id="bb-full">' + ICO.full + "Full screen</button>" +
-      '<button type="button" class="bb-pill bb-btn" id="bb-how">' + ICO.help + "How to play</button>" +
-      '<button type="button" class="bb-pill bb-btn bb-exit" id="bb-exit">' + ICO.exit + "Exit</button></div>" +
-      '<div class="bb-tbar"><span id="bb-tbar"></span></div>' +
-      '<div class="bb-main"><div class="bb-stage" id="bb-stage"><canvas id="bb-cv"></canvas><canvas id="bb-mini" class="bb-mini" width="180" height="112"></canvas>' +
+    var Z = SIZES[setup.size] || SIZES.m, PW = Z.w, PH = Z.h, GH = Math.round(PH * 0.38), u = user();
+    root.setAttribute("data-g", "bumper");
+    // The You pill, then gems right after the name (the same place in every game), boost, the score and the time left
+    var you = root.querySelector(":scope > .g-you") || document.createElement("p");
+    you.className = "g-you"; you.innerHTML = '<span class="g-youface" id="bb-face"></span><span>You are <b>' + esc(u ? u.nick : "Guest") + "</b></span>";
+    root.insertBefore(you, root.firstChild);
+    SH.draw('<div class="spread"><div id="c-hud" class="g-row c-hud"><span class="pill g-gems tabnum" id="bb-gems" title="Gems: spend them at a pit stop">' + GEM + "<b>0</b></span>" +
+      '<span class="c-energy" id="bb-en" title="Boost: hold Space to use it"><span class="c-en tabnum">' + BOLT + '<b id="bb-bn">50</b></span><span class="c-bar" aria-hidden="true"><i id="bb-boost"></i></span></span>' +
+      '<span class="pill bb-score"><b class="bb-b">Blue <span id="bb-sb">0</span></b><em>v</em><b class="bb-o"><span id="bb-so">0</span> Orange</b></span></div>' +
+      '<span class="g-row"><span class="pill tabnum" id="tleft"></span></span></div>' +
+      '<div class="c-grid"><div class="c-play"><div class="bb-stage" id="bb-stage"><canvas id="bb-cv" class="c-cv" role="img" aria-label="The arena. Drive with W, A, S, D or the arrow keys. Hold Space to boost."></canvas>' +
+      '<canvas id="bb-mini" class="bb-mini" width="180" height="112" aria-hidden="true"></canvas>' +
       '<div class="bb-ptr" id="bb-p-own"></div><div class="bb-ptr" id="bb-p-their"></div><div class="bb-ptr bb-ptr-pit" id="bb-p-pit"></div>' +
-      '<div class="bb-pop" id="bb-pop" hidden></div><div class="bb-flash" id="bb-flash" hidden></div><div class="bb-over" id="bb-over" hidden></div></div>' +
-      '<div class="bb-side"><p class="bb-lbl">Answer to earn boost and gems</p><div id="bb-q"></div><div class="bb-fill"></div>' +
-      '<div class="bb-ctrl"><p class="bb-lbl">Controls</p><div class="bb-keys">' +
-      '<div><div class="bb-wasd"><span></span><kbd>W</kbd><span></span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><p>Drive</p></div>' +
-      '<div><kbd class="bb-space">Space</kbd><p>Hold to boost</p></div><div><kbd>B</kbd><p>Buy at a pit stop</p></div></div></div></div></div></div>';
+      '<div class="bb-pop" id="bb-pop" hidden></div><div class="bb-flash" id="bb-flash" role="status" hidden></div></div>' +
+      '<div class="bb-keys" aria-label="Controls"><span><span class="bb-wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Drive</span>' +
+      '<span><kbd class="bb-space">Space</kbd>Hold to boost</span><span><kbd>B</kbd>Buy at a pit stop</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>Answer</span></div></div>' +
+      '<div class="c-q" id="c-q"></div></div>');
     var $ = function (id) { return root.querySelector("#" + id); };
     var cv = $("bb-cv"), ctx = cv.getContext("2d"), stage = $("bb-stage"), mini = $("bb-mini").getContext("2d");
     var me = { x: PW * 0.3, y: PH / 2, vx: 0, vy: 0, ang: 0, team: 0, name: "You", me: true, img: headImg(myLook()), spin: 0 };
@@ -130,7 +135,16 @@
     var balls = []; for (i = 0; i < Z.balls; i++) balls.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, last: null });
     var pads = [["engine", 0.25, 5], ["bumper", 0.5, 5], ["boost", 0.75, 5], ["grip", 0.25, PH - 5], ["magnet", 0.5, PH - 5], ["engine", 0.75, PH - 5]].map(function (p) { return { k: p[0], x: PW * p[1], y: p[2] }; });
     G = { PW: PW, PH: PH, karts: karts, balls: balls, me: me, score: [0, 0], gems: 0, boost: 50, lvl: { engine: 0, bumper: 0, boost: 0, grip: 0, magnet: 0 },
-          left: setup.mins * 60, total: setup.mins * 60, pause: 0, paused: false, cam: { x: me.x, y: me.y }, keys: {}, qs: qs, qi: 0, lock: 0, over: false, pad: null, botK: LEVELS[setup.level][1] };
+          left: setup.mins * 60, total: setup.mins * 60, pause: 0, paused: false, live: false, cam: { x: me.x, y: me.y }, keys: {}, qs: qs, qi: 0, right: 0, asked: 0, mine: 0, over: false, pad: null,
+          botK: (LEVELS[setup.level] || LEVELS.normal)[1] };
+    // The shell's view of this match (like a hosted game's state): it drives the top row buttons, the time bar,
+    // the How to play slides before kick off and the How to play card
+    var ST = SH.play({ mode: "bumper", phase: "live", startAt: Date.now() + 17000, endsAt: 0, settings: {} });
+    ST.endsAt = ST.startAt + G.total * 1000;
+    G.state = ST;
+    function kickIn(ms) { ST.startAt = Date.now() + ms; ST.endsAt = ST.startAt + G.total * 1000; SH.intro(ST); wireSkip(); }
+    function wireSkip() { var sk = root.querySelector(":scope > .g-intro .g-iskip"); if (sk) sk.onclick = function () { kickIn(3600); }; }
+    SH.intro(ST); wireSkip();
     var KR = 2.3, BR = 2.6;
     function kickoff() {
       var per = [[0.3, 0.5], [0.18, 0.25], [0.18, 0.75], [0.36, 0.2], [0.36, 0.8]], c = [0, 0];
@@ -139,51 +153,52 @@
     }
     kickoff();
 
-    // ---------------------------------------------------------------- questions
-    var COLS = ["#3f6fd8", "#d9822b", "#7a5fd0", "#1f9e8a"], cur = null;
+    // ---------------------------------------------------------------- questions (the same card as Paint Rush and Cloud Climb)
+    var cur = null;
+    // The question card always fits beside the pitch: if a long question or explanation would run off the bottom,
+    // the whole card is scaled down a little (no scroll bars, nothing cut off)
+    function fitQ() {
+      var box = $("c-q"); if (!box) return;
+      box.style.zoom = "";
+      var have = box.parentNode.clientHeight, need = Math.max(box.offsetHeight, box.scrollHeight);
+      if (have > 100 && need > have) box.style.zoom = Math.max(0.55, Math.floor(have / need * 96) / 100);
+    }
     function nextQ() {
-      var q = G.qs[G.qi++ % G.qs.length], opts = shuffle([q[1], q[2], q[3], q[4]].filter(Boolean));
-      cur = { q: q, opts: opts, done: false };
-      $("bb-q").innerHTML = '<div class="bb-qcard"><p class="bb-qn">Question ' + G.qi + '</p><p class="bb-qt">' + esc(q[0]) + "</p></div>" +
-        opts.map(function (o, n) { return '<button type="button" class="bb-ans" data-n="' + n + '" style="background:' + COLS[n] + '"><span>' + esc(o) + "</span><kbd>" + (n + 1) + "</kbd></button>"; }).join("") +
-        '<p class="bb-fb" id="bb-fb" aria-live="polite"></p>';
-      $("bb-q").querySelectorAll(".bb-ans").forEach(function (b) { b.addEventListener("click", function () { answer(+b.getAttribute("data-n")); b.blur(); }); });
+      var q = G.qs[G.qi++ % G.qs.length], box = $("c-q");
+      cur = { q: q, done: false, wrong: false };
+      box.innerHTML = '<p class="g-lbl">Answer to earn boost and gems</p><p class="g-big c-qtext g-qt">' + esc(q.q) + "</p>" +
+        '<div><button type="button" class="gbtn g-ghost g-small" id="say">' + ICO.speaker + "Read aloud</button></div>" +
+        SH.answersHTML(q, { buttons: true }) + '<div id="cfb"></div>';
+      box.querySelector("#say").onclick = function () { SH.speak(q); this.blur(); };
+      box.querySelectorAll(".ans button").forEach(function (b) { b.onclick = function () { answer(+b.getAttribute("data-i")); }; });
+      fitQ();
     }
     function answer(n) {
-      if (!cur || cur.done || G.over || n >= cur.opts.length) return;
-      cur.done = true;
-      var ok = cur.opts[n] === cur.q[1], btns = $("bb-q").querySelectorAll(".bb-ans"), fb = $("bb-fb");
-      btns.forEach(function (b, k) { b.disabled = true; if (cur.opts[k] === cur.q[1]) b.classList.add("ok"); else if (k === n) b.classList.add("no"); else b.classList.add("dim"); });
-      if (ok) { G.boost = clamp(G.boost + 34, 0, 100); G.gems += 5; fb.className = "bb-fb ok"; fb.innerHTML = "Right! Boost filled, +5 " + GEM; }
-      else { fb.className = "bb-fb no"; fb.textContent = "Not quite. The answer is shown in green."; }
-      hud(); setTimeout(function () { if (G && !G.over && cur && cur.done) nextQ(); }, ok ? 900 : 2400);
+      if (!cur || cur.done || !G.live || G.over || n >= cur.q.a.length) return;
+      cur.done = true; G.asked++;
+      var q = cur.q, ok = n === q.c, box = $("c-q"), btn = box.querySelector('.ans button[data-i="' + n + '"]'), from = btn && FX() ? FX().at(btn) : null;
+      box.querySelector(".ans").outerHTML = SH.answersHTML(q, { right: q.c, picked: n });
+      if (ok) {
+        G.right++; G.boost = clamp(G.boost + 34, 0, 100); G.gems += 5;
+        if (FX() && from) FX().fly(from, $("bb-gems"), GEM, { n: 5, stagger: 60 });
+      }
+      box.querySelector("#cfb").innerHTML = '<div class="g-fb ' + (ok ? "g-ok" : "g-no") + '" role="status"><b>' + (ok ? "Right! Boost up and +5 gems" : "Not this time.") + "</b>" +
+        (ok ? "" : esc(q.why || "") + '<div style="margin-top:10px"><button class="gbtn" id="nx" type="button">Next question</button></div>') + "</div>";
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      hud(); fitQ();
+      var nx = box.querySelector("#nx");
+      if (nx) { cur.wrong = true; nx.onclick = nextQ; }
+      else setTimeout(function () { if (G && !G.over && cur && cur.q === q) nextQ(); }, 800);
     }
     nextQ();
 
-    // ---------------------------------------------------------------- top bar
-    function mmss(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
+    // ---------------------------------------------------------------- top row
     function hud() {
-      $("bb-gems").textContent = G.gems; $("bb-boost").style.width = G.boost + "%";
-      $("bb-sb").textContent = G.score[0]; $("bb-so").textContent = G.score[1]; $("bb-time").textContent = mmss(G.left) + " left";
-      var f = G.left / G.total, tb = $("bb-tbar"); tb.style.width = (f * 100) + "%"; tb.className = G.left <= 30 ? "red" : G.left <= 60 ? "amber" : "";
-    }
-    $("bb-exit").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); setupScreen(); });
-    $("bb-full").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen(); });
-    $("bb-how").addEventListener("click", function () { howTo(false); });
-
-    // ---------------------------------------------------------------- how to play (also shown before kick off)
-    function howTo(first) {
-      G.paused = true;
-      var step = function (n, t, body) { return '<div class="bb-step"><i>' + n + "</i><b>" + t + "</b><p>" + body + "</p></div>"; };
-      var o = $("bb-over"); o.hidden = false;
-      o.innerHTML = '<div class="bb-howcard"><h2>How to play</h2><div class="bb-steps">' +
-        step(1, "Answer questions", "Right answers fill your <b>boost</b> and give you <b>gems</b>. Wrong answers cost nothing.") +
-        step(2, "Drive into the ball", "Steer with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. Bump the ball towards the <b>orange</b> goal.") +
-        step(3, "Boost for a big hit", "Hold <kbd>Space</kbd> to boost. The faster you go, the harder the ball flies.") +
-        step(4, "Upgrade at a pit stop", "Park on a glowing pit stop by the wall and press <kbd>B</kbd> to buy with gems.") +
-        '</div><button type="button" class="bb-go" id="bb-okgo">' + ICO.play + (first ? "Kick off" : "Back to the game") + "</button></div>";
-      $("bb-okgo").addEventListener("click", function () { o.hidden = true; G.paused = false; last = 0; });
-      $("bb-okgo").focus();
+      var g = $("bb-gems"); if (!g) return;
+      g.lastChild.textContent = G.gems;
+      $("bb-boost").style.width = G.boost + "%"; $("bb-bn").textContent = Math.round(G.boost);
+      $("bb-en").className = "c-energy" + (G.boost <= 0 ? " c-zero" : G.boost < 20 ? " c-low" : "");
+      $("bb-sb").textContent = G.score[0]; $("bb-so").textContent = G.score[1]; $("tleft").textContent = SH.mmss(G.left) + " left";
     }
 
     // ---------------------------------------------------------------- keys
@@ -192,10 +207,12 @@
       if (!G || G.over) return;
       var k = (e.key || "").toLowerCase(), t = e.target;
       if (t && /^(input|textarea|select)$/i.test(t.tagName)) return;
+      if (G.paused) { if (!down) G.keys[k] = false; return; }
       if (MOVE[k] || k === " ") { G.keys[k] = down; e.preventDefault(); return; }
-      if (!down || G.paused) return;
+      if (!down || !G.live) return;
       if (k >= "1" && k <= "4") answer(+k - 1);
       else if (k === "b") buy();
+      else if (k === "enter" && cur && cur.wrong) { e.preventDefault(); nextQ(); }
     }
     var kd = function (e) { key(e, true); }, ku = function (e) { key(e, false); };
     document.addEventListener("keydown", kd); document.addEventListener("keyup", ku);
@@ -216,14 +233,15 @@
         var c = price(k), need = c - G.gems;
         body = '<p class="bb-cost"><span>Level ' + (lv + 1) + " costs</span><b>" + GEM + c + "</b></p>" +
           (need > 0 ? '<p class="bb-need"><b>You need ' + need + " more gem" + (need === 1 ? "" : "s") + ".</b><br>Answer about " + Math.ceil(need / 5) + " more question" + (need > 5 ? "s" : "") + ".</p>"
-                    : '<button type="button" class="bb-buy" id="bb-buy">Buy <kbd>B</kbd></button>');
+                    : '<button type="button" class="gbtn bb-buy" id="bb-buy" data-buyfx>Buy <kbd>B</kbd></button>');
       }
-      p.innerHTML = '<div class="bb-ph"><i style="border-color:' + u[4] + ";color:" + u[4] + '">' + ICO.bolt + "</i><div><b>" + u[1] + "</b><span>" + u[2] + '</span></div></div><div class="bb-lv">' + bars + "</div>" + body;
-      var b = $("bb-buy"); if (b) b.addEventListener("click", function () { buy(); b.blur(); });
+      p.innerHTML = '<div class="bb-ph"><i style="border-color:' + u[4] + ";color:" + u[4] + '">' + BOLT + "</i><div><b>" + u[1] + "</b><span>" + u[2] + '</span></div></div><div class="bb-lv">' + bars + "</div>" + body;
+      var b = $("bb-buy"); if (b) b.onclick = function () { buy(true); b.blur(); };
     }
-    function buy() {
+    function buy(clicked) {
       var pad = G.pad; if (!pad || G.lvl[pad.k] >= 3) return;
       var c = price(pad.k); if (G.gems < c) return;
+      if (!clicked && FX()) { var at = FX().at($("bb-pop")); FX().sparkle(at, 12); if (FX().ring) FX().ring(at, "#2ec4b6", 70); }   // a click gets this from the shell
       G.gems -= c; G.lvl[pad.k]++; hud(); popup();
       flash(UP[pad.k][1] + " level " + G.lvl[pad.k] + "!", UP[pad.k][4], 1200);
     }
@@ -332,25 +350,36 @@
       if (G.pause > 0) return;
       G.score[team]++; G.pause = 2.2;
       var mine = team === 0, by = b.last && b.last.team === team ? b.last.name : "";
-      if (mine && b.last === me) G.gems += 10;
+      if (mine && b.last === me) { G.gems += 10; G.mine++; }
       flash("GOAL! " + (team ? "Orange" : "Blue") + (by ? " (" + (by === "You" ? "you! +10 gems" : by) + ")" : ""), team ? ORANGE : BLUE, 2100);
       hud();
     }
     function finish() {
-      G.over = true; hud(); $("bb-pop").hidden = true;
-      var s = G.score, msg = s[0] > s[1] ? "You win!" : s[0] < s[1] ? "Orange wins this time." : "It's a draw.";
-      var o = $("bb-over"); o.hidden = false;
-      o.innerHTML = '<div class="bb-howcard bb-end"><h2>Full time</h2><p class="bb-final"><b class="bb-b">Blue ' + s[0] + '</b><em>v</em><b class="bb-o">' + s[1] + " Orange</b></p><p class=\"bb-msg\">" + msg + "</p>" +
-        '<p class="bb-stat">You answered ' + (G.qi - 1) + " questions and finished with " + G.gems + " " + GEM + '</p><div class="bb-endbtns"><button type="button" class="bb-go" id="bb-again">' + ICO.play + 'Play again</button><button type="button" class="bb-pill bb-btn" id="bb-change">Change settings</button></div></div>';
-      $("bb-again").addEventListener("click", function () { stop(); start(); });
-      $("bb-change").addEventListener("click", function () { stop(); setupScreen(); });
+      G.over = true; ST.phase = "done"; stop();
+      var s = G.score, win = s[0] > s[1], msg = win ? "Blue wins. That's your team!" : s[0] < s[1] ? "Orange wins this time." : "It's a draw.";
+      try { window.dispatchEvent(new CustomEvent("mbz:game", { detail: { right: G.right, total: G.asked, win: win, practice: true } })); } catch (e) {}
+      var stat = function (n, t) { return '<div><div class="g-big tabnum">' + n + '</div><div class="gm">' + t + "</div></div>"; };
+      SH.draw('<div class="bb-end"><div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px"><h2 class="g-big">Full time! ' + msg + "</h2>" +
+        '<p class="bb-final"><b class="bb-b">Blue ' + s[0] + '</b><em>v</em><b class="bb-o">' + s[1] + " Orange</b></p></div>" +
+        '<div class="gcard g-row" style="justify-content:space-around;text-align:center">' + stat(G.mine, G.mine === 1 ? "goal by you" : "goals by you") + stat(G.right + " of " + G.asked, "right") + stat(GEM + " " + G.gems, "gems left") + "</div>" +
+        '<div class="bb-endrow"><button type="button" class="gbtn g-startbig" id="go">' + ICO.play + 'Play again</button><button type="button" class="gbtn g-ghost" id="bb-change">Change settings</button></div></div>');
+      root.querySelector("#go").onclick = function () { this.disabled = true; start(); };
+      root.querySelector("#bb-change").onclick = setupScreen;
+      if (win && FX() && FX().confetti) FX().confetti(60);
     }
     function stop() { cancelAnimationFrame(raf); document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); }
 
     // ---------------------------------------------------------------- drawing (tilted camera)
-    var W = 0, H = 0, S = 20, dots = [];
+    var W = 0, H = 0, S = 20, dots = [], VIEW = { lo: 6, hi: PH - 4, xl: 14, xh: PW - 14 };
     for (i = 0; i < 260; i++) dots.push([Math.random(), Math.random(), i % 5]);
-    function size() { var r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(200, r.height); cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); S = W / 44; }
+    function size() { var r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = Math.max(200, r.width); H = Math.max(200, r.height); cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      // Zoom so the pitch fills the box whatever its shape, and work out how far the camera may travel so the view
+      // never runs off the pitch into empty space (the box is taller in full screen and on small windows)
+      S = Math.max(W / 44, H / 30);
+      var v = (H / 2) / (S * 0.6), below = (-1 + Math.sqrt(1 + 0.036 * v)) / 0.018, above = v / Math.max(0.3, 1 - 0.009 * v), half = W / 2 / S;
+      var lo = above - 7, hi = PH + 3.6 - below; if (hi < lo) lo = hi = (lo + hi) / 2;
+      var xl = half - 6, xh = PW - half + 6; if (xh < xl) xl = xh = PW / 2;
+      VIEW = { lo: lo, hi: hi, xl: xl, xh: xh }; fitQ(); }
     function pr(x, y, z) { var d = y - G.cam.y, k = d < 0 ? 1 / (1 - d * 0.009) : 1 + d * 0.009; return [W / 2 + (x - G.cam.x) * S * k, H * 0.5 + d * S * 0.6 * k - (z || 0) * S * k * 0.85, k]; }
     function quad(pts, fill, alpha) { ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = fill; ctx.beginPath(); for (var n = 0; n < pts.length; n++) { var q = pr(pts[n][0], pts[n][1], pts[n][2]); n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
     function line(a, b, col, lw) { var p = pr(a[0], a[1], a[2]), q = pr(b[0], b[1], b[2]); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
@@ -411,12 +440,12 @@
       var p = pr(wx, wy), m = 46, inside = p[0] > m && p[0] < W - m && p[1] > m && p[1] < H - m;
       if (inside) { el.style.display = "none"; return; }
       var x = clamp(p[0], 70, W - 70), y = clamp(p[1], 30, H - 30), a = Math.atan2(p[1] - H / 2, p[0] - W / 2) * 180 / Math.PI;
-      if (el._t !== text) { el._t = text; el.innerHTML = "<i>" + ICO.arrow + "</i>" + text; el.style.borderColor = col; el.firstChild.style.color = col; }
+      if (el._t !== text) { el._t = text; el.innerHTML = "<i>" + ARROW + "</i>" + text; el.style.borderColor = col; el.firstChild.style.color = col; }
       el.style.display = "flex"; el.style.left = x + "px"; el.style.top = y + "px"; el.firstChild.style.transform = "rotate(" + a + "deg)";
     }
     function draw() {
       // the camera follows you, looking a little ahead
-      var tx = clamp(me.x + me.vx * 0.25, 14, PW - 14), ty = clamp(me.y + me.vy * 0.2 + 2, 6, PH - 4);
+      var tx = clamp(me.x + me.vx * 0.25, VIEW.xl, VIEW.xh), ty = clamp(me.y + me.vy * 0.2 + 2, VIEW.lo, VIEW.hi);
       G.cam.x += (tx - G.cam.x) * 0.08; G.cam.y += (ty - G.cam.y) * 0.08;
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#171b3a"; ctx.fillRect(0, 0, W, H);
       var wt = pr(0, 0, 4)[1]; ctx.fillStyle = "#22284f"; ctx.fillRect(0, 0, W, Math.max(0, wt));
@@ -454,17 +483,22 @@
     // ---------------------------------------------------------------- loop
     var last = 0, acc = 0, hudT = 0;
     function frame(t) {
-      if (!G || !root.contains(cv)) return stop();
+      if (!G || G.over || !root.contains(cv)) return stop();
       raf = requestAnimationFrame(frame);
-      var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
-      if (!G.paused && !G.over) { acc += dt; while (acc >= DT && !G.over) { step(); acc -= DT; } }
+      var dt = last ? Math.min(0.1, (t - last) / 1000) : 0, now = Date.now(); last = t;
+      // Paused while the How to play card or the Exit question is open; the match starts when the slides and 3, 2, 1 end
+      G.paused = !!root.querySelector(":scope > .g-howcard:not([hidden]), :scope > .g-exitask:not([hidden])");
+      if (!G.live && now >= ST.startAt) { G.live = true; acc = 0; }
+      if (G.live && !G.paused) { acc += dt; while (acc >= DT && !G.over) { step(); acc -= DT; } }
+      if (G.over) return;
+      if (G.live) { ST.endsAt = now + G.left * 1000; ST.startAt = ST.endsAt - G.total * 1000; }   // keeps the shell's time bar right through pauses
       draw(); popup();
       if (t - hudT > 200) { hudT = t; hud(); }
     }
     var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(stage); else window.addEventListener("resize", size);
-    size(); hud(); howTo(true); raf = requestAnimationFrame(frame);
+    size(); hud(); raf = requestAnimationFrame(frame);
     // test hook (Playwright): lets a test read the state and step the world
-    window.MBZ_BB_TEST = { G: G, step: step, answer: answer, buy: buy, pads: pads };
+    window.MBZ_BB_TEST = { G: G, step: step, answer: answer, buy: buy, pads: pads, kickIn: kickIn };
   }
 
   setupScreen();

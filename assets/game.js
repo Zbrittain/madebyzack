@@ -385,6 +385,7 @@
     fish: { n: "Data Fishing", st: ["Answer questions to earn energy.", "Sail with the arrow keys. Space casts your line.", "Sell your catch, then buy better gear."], sc: "The most data sold wins" },
     draw: { n: "Pixel Pictures", st: ["One player draws a computing word.", "Everyone else types their guesses.", "Quicker right guesses score more points."], sc: "The most points wins" },
     geo: { n: "Pin Point", st: ["Look around the place on the screen.", "Drop a pin on the map where you think it is.", "The closer your pin, the more points."], sc: "The most points wins" },
+    bumper: { n: "Bumper Ball", st: ["Answer questions to fill your boost and earn gems.", "Drive with WASD or the arrow keys. Hold Space to boost into the ball.", "Park on a glowing pit stop and press B to buy an upgrade."], sc: "The team with the most goals wins" },
     race: { n: "Class race", st: ["Type the text on your screen.", "A wrong key turns red: type the right one to keep going.", "The first to the finish wins."], sc: "Speed and accuracy both count" }
   };
   // A bold line icon for each game (the setup banner)
@@ -397,7 +398,8 @@
     fish: '<path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z"/><path d="M8 11h.01"/>',
     draw: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
     geo: '<path d="M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
-    race: '<path d="M3 16v-3l2-4h10l3 4h3v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'
+    race: '<path d="M3 16v-3l2-4h10l3 4h3v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+    bumper: '<ellipse cx="9" cy="15" rx="6.5" ry="4"/><path d="M6 13a3 3 0 0 1 6 0"/><circle cx="18.5" cy="9" r="3"/>'
   };
   function gameIcon(id) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GICO[id] || GICO.bughunt) + "</svg>"; }
   function howKey(s) { var m = (s && s.mode) || "bughunt"; return m === "bughunt" && s && s.pace === "self" ? "bounty" : m; }
@@ -454,14 +456,15 @@
       CTRL.ask = document.createElement("div"); CTRL.ask.className = "g-exitask g-keep"; CTRL.ask.setAttribute("role", "dialog"); CTRL.ask.setAttribute("aria-modal", "true"); CTRL.ask.setAttribute("aria-label", host ? "End the game?" : "Leave the game?");
       CTRL.ask.innerHTML = '<div class="g-exitbox"><span class="g-exitico">' + EXIT_ICO + "</span>" +
         '<p class="g-exitt">' + (host ? "End the game for everyone?" : "Leave this game?") + "</p>" +
-        '<p class="g-exitp">' + (host ? "Every pupil's game stops and you go back to the game menu." : "You will stop playing. Check with your teacher first.") + "</p>" +
+        '<p class="g-exitp">' + (host ? "Every pupil's game stops and you go back to the game menu." : ROLE === "solo" ? "Your match stops and you go back to the game's menu." : "You will stop playing. Check with your teacher first.") + "</p>" +
         '<div class="g-exitrow"><button type="button" class="gbtn g-ghost g-exitno">' + (host ? "Keep playing" : "Stay in the game") + "</button>" +
         '<button type="button" class="gbtn g-exityes">' + (host ? "Yes, end the game" : "Yes, leave") + "</button></div></div>";
       CTRL.ask.addEventListener("click", function (ev) { if (ev.target === CTRL.ask) askExit(false); });
       CTRL.ask.querySelector(".g-exitno").onclick = function () { askExit(false); };
       CTRL.ask.querySelector(".g-exityes").onclick = function () {
         var c = poll.code;
-        put(host ? "mbz-hosting" : "mbz-game", null); stopPolling();
+        if (ROLE !== "solo") put(host ? "mbz-hosting" : "mbz-game", null);
+        stopPolling();
         var done = function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); location.href = location.pathname; };
         if (host && c) call("/game/end", { code: c }).then(done, done); else done();
       };
@@ -692,9 +695,11 @@
     fish: [["Every right answer gives you energy. Casting your line uses it."], ["Sail with the arrow keys. Press Space to cast. Deeper water costs more, but has bigger fish."], ["Fish go in your bag. When it's full, sail to a buyer and sell your fish for gems."],
            [0, "Spend gems in the shop", "Buy a bigger bag, a better rod or a faster boat. The most data sold wins."]],
     draw: [["When it's your turn, hold the button to see your word. Cover your screen, then draw it."], ["Everyone else types what they think the drawing is. Spelling doesn't need to be perfect."], ["The quicker you guess, the more points you get. The drawer scores too."]],
-    geo: [["Look around the picture for clues."], ["Drop a pin on the map where you think it is."], ["The closer your pin, the more points you get."]]
+    geo: [["Look around the picture for clues."], ["Drop a pin on the map where you think it is."], ["The closer your pin, the more points you get."]],
+    bumper: [["Every right answer fills your boost and gives you gems. Wrong answers cost nothing."], ["Drive with WASD or the arrow keys. Hold Space to boost. The faster you go, the harder the ball flies."], ["Bump the ball into the other team's goal. The gold arrow round your kart points at the ball."],
+             [0, "Upgrade at a pit stop", "Park on a glowing pit stop by the wall and press B to spend your gems."]]
   };
-  var INAMES = { bughunt: "Bug Hunt", bounty: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point" };
+  var INAMES = { bughunt: "Bug Hunt", bounty: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bumper: "Bumper Ball" };
   var introT = [];
   function intro(s, host) {
     introT.forEach(clearTimeout); introT = [];
@@ -752,6 +757,102 @@
     removed_rename: "Your teacher removed you from the game. You can join again with a different name."
   };
   function errText(e) { return ERR[e] || DRAW_ERR[e] || "Something went wrong. Try again."; }
+
+  // The shared topic picker lives out here (moved from host() 2026-12-12) so solo game pages (role "solo", e.g. Bumper Ball)
+  // use the very same one. tpSetup is the settings object it ticks (needs .subs and .tab), tpKey is where it is saved.
+  var tpSetup = null, tpKey = "mbz-host-setup";
+    var tpCounts = {};   // counts: tpCounts.q (questions) and tpCounts.w (Pixel Pictures words)
+    function topicsCard() { return '<div class="gcard tp-wrap"><p class="g-lbl">1. Topics</p><div id="tpick"></div></div>'; }
+    function tpIco(k, cls) { var d = (CFG.ico || {})[k]; return d ? '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>" : ""; }
+    var TICK = '<svg class="tp-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function mountTopics(TOPICS, isDraw, changed) {
+      if (!tpSetup) return;
+      var el = document.getElementById("tpick"); if (!el) return;
+      var kind = isDraw ? "w" : "q";
+      var isKs = function (c) { return /^Y/.test(c); };
+      var has = function (c) { return tpSetup.subs.indexOf(c) >= 0; };
+      var gc = TOPICS.filter(function (t) { return !isKs(t.code); }), ks = TOPICS.filter(function (t) { return isKs(t.code); });
+      var inKs = tpSetup.subs.filter(isKs).length, inGc = tpSetup.subs.length - inKs;
+      var tab = !ks.length ? "gcse" : tpSetup.tab === "ks3" || tpSetup.tab === "gcse" ? tpSetup.tab : inKs && !inGc ? "ks3" : "gcse";
+      tpSetup.tab = tab;
+      // Never both courses in one game: drop any old picks from the other course
+      var before = tpSetup.subs.length;
+      tpSetup.subs = tpSetup.subs.filter(function (c) { return tab === "ks3" ? isKs(c) : !isKs(c); });
+      if (tpSetup.subs.length !== before) put(tpKey, tpSetup);
+      var groups = tab === "ks3" ? ks : gc, order = [];
+      groups.forEach(function (t) { order = order.concat(t.subs); });
+      var short = function (c) { var s = CFG.subs[c] || {}; return esc(s.short || s.name || c); };
+      var chip = function (c) {
+        var ico = isKs(c) ? "ks3." + c.split(".")[1] : c;
+        return '<button type="button" class="tp-chip" data-sub="' + esc(c) + '" aria-pressed="' + has(c) + '" title="' + esc((CFG.subs[c] || {}).name || c) + '">' +
+          '<span class="tp-box">' + TICK + "</span>" + tpIco(ico, "tp-si") + '<span class="tp-cn">' + (isKs(c) ? "" : '<span class="tp-code">' + esc(c) + "</span> ") + short(c) + "</span></button>"; };
+      var card = function (t) {
+        var title = isKs(t.code) ? esc(t.name) : '<span class="tp-code">' + esc(t.code) + "</span> " + esc(t.name);
+        var ico = isKs(t.code) ? "ks3.1" : t.code;
+        return '<section class="tp-card" data-grp="' + esc(t.subs.join(" ")) + '"><div class="tp-head">' +
+          '<span class="tp-ib">' + (isKs(t.code) ? '<b class="tp-yr">' + esc(t.code.replace("Y", "")) + "</b>" : tpIco(ico)) + "</span>" +
+          '<span class="tp-name"><b>' + title + '</b><span class="gm g-small tp-of"></span></span>' +
+          '<button type="button" class="tp-all" data-many="' + esc(t.subs.join(" ")) + '" aria-pressed="false" aria-label="All of ' + esc(t.name) + '">' +
+          '<span class="tp-box">' + TICK + "</span>All</button></div>" +
+          '<div class="tp-chips">' + t.subs.map(chip).join("") + "</div></section>"; };
+      var html = "";
+      if (ks.length) html += '<div class="tp-tabs" role="tablist" aria-label="Course">' +
+        [["gcse", "GCSE (J277)"], ["ks3", "KS3 (Years 7 to 9)"]].map(function (t) {
+          return '<button type="button" role="tab" class="tp-tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
+        '<div class="tp-ask" id="tpask" hidden></div>';
+      html += '<div class="tp-sum" aria-live="polite"><span id="tpsumt"></span><button type="button" class="gbtn g-ghost g-small" id="tpclear">Clear</button></div>';
+      html += '<div class="tp-list">' + groups.map(card).join("") + "</div>";
+      el.innerHTML = html;
+      // Update ticks, group headers and the summary in place (no redraw, so nothing moves)
+      function sync() {
+        var counts = tpCounts[kind] || {};
+        el.querySelectorAll("[data-sub]").forEach(function (b) { b.setAttribute("aria-pressed", has(b.getAttribute("data-sub"))); });
+        el.querySelectorAll(".tp-card").forEach(function (cd) {
+          var cs = cd.getAttribute("data-grp").split(" "), on = cs.filter(has).length;
+          cd.classList.toggle("tp-some", on > 0);
+          cd.querySelector(".tp-all").setAttribute("aria-pressed", on === cs.length);
+          cd.querySelector(".tp-of").textContent = on ? on + " of " + cs.length + " picked" : cs.length + (cs.length === 1 ? " sub topic" : " sub topics");
+        });
+        var picked = tpSetup.subs.filter(function (c) { return order.indexOf(c) >= 0; });
+        var total = picked.reduce(function (a, c) { return a + (+counts[c] || 0); }, 0);
+        el.querySelector("#tpsumt").innerHTML = picked.length
+          ? "<b>" + picked.length + (picked.length === 1 ? " sub topic" : " sub topics") + " picked</b>" + (tpCounts[kind] ? ", " + total + (isDraw ? " words" : " questions") : "")
+          : '<span class="gm">Nothing picked yet. Tick topics below.</span>';
+        el.querySelector("#tpclear").hidden = !picked.length;
+      }
+      function save() { put(tpKey, tpSetup); sync(); changed(); }
+      el.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
+        var c = b.getAttribute("data-sub"), i = tpSetup.subs.indexOf(c);
+        if (i >= 0) tpSetup.subs.splice(i, 1); else tpSetup.subs.push(c);
+        save(); }; });
+      el.querySelectorAll("[data-many]").forEach(function (b) { b.onclick = function () {
+        var cs = b.getAttribute("data-many").split(" "), all = cs.every(has);
+        tpSetup.subs = tpSetup.subs.filter(function (c) { return cs.indexOf(c) < 0; });
+        if (!all) tpSetup.subs = tpSetup.subs.concat(cs);
+        save(); }; });
+      el.querySelector("#tpclear").onclick = function () { tpSetup.subs = []; save(); var t = el.querySelector(".tp-tab[aria-selected=true]") || el.querySelector(".tp-chip"); if (t) t.focus({ preventScroll: true }); };
+      // Switching course clears the picks (no mixing). If something is picked, ask first.
+      var ask = el.querySelector("#tpask");
+      function go(t) { tpSetup.tab = t; tpSetup.subs = []; put(tpKey, tpSetup); mountTopics(TOPICS, isDraw, changed); changed();
+        var f = el.querySelector('.tp-tab[aria-selected=true]'); if (f) f.focus({ preventScroll: true }); }
+      el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () {
+        var t = b.getAttribute("data-tab"); if (t === tab) { ask.hidden = true; return; }
+        if (!tpSetup.subs.length) { go(t); return; }
+        ask.innerHTML = "<span>Switch to " + (t === "ks3" ? "KS3" : "GCSE") + "? A game uses one course, so your " +
+          (tab === "ks3" ? "KS3" : "GCSE") + (tpSetup.subs.length === 1 ? " pick" : " picks") + " will be cleared.</span>" +
+          '<span class="tp-askb"><button type="button" class="gbtn g-small" id="tpyes">Switch</button><button type="button" class="gbtn g-ghost g-small" id="tpno">Keep ' + (tab === "ks3" ? "KS3" : "GCSE") + "</button></span>";
+        ask.hidden = false;
+        ask.querySelector("#tpyes").onclick = function () { go(t); };
+        ask.querySelector("#tpno").onclick = function () { ask.hidden = true; };
+        ask.querySelector("#tpyes").focus({ preventScroll: true });
+      }; });
+      sync();
+      // Question (or word) counts arrive once the bank has loaded
+      if (!tpCounts[kind]) (isDraw ? drawWords() : bank()).then(function (b) {
+        var c = tpCounts[kind] = {}; Object.keys(b).forEach(function (k) { if (Array.isArray(b[k])) c[k] = b[k].length; });
+        if (document.getElementById("tpick") === el) sync();
+      });
+    }
 
   // =================================================================================
   // STUDENT
@@ -1311,6 +1412,7 @@
   function host() {
     var user = get("mbz-user");
     var setup = Object.assign({ subs: [], n: 15, timer: 30, calm: false, board: true, pace: "self", minutes: 8, game: "bughunt", rounds: 10, secs: 80, hints: true, energy: 60, fenergy: 20, geoMap: "world", geoRounds: 5, geoSecs: 90, geoMove: true, pickSecs: 60, guardPen: 5, guardBlur: true, guardHover: false, guardCopy: true }, get("mbz-host-setup") || {});
+    tpSetup = setup;   // the shared topic picker (above) ticks this
     // Students at their own pace is the default now (teachers can still pick teacher led)
     if (!setup.v2) { setup.pace = "self"; setup.v2 = true; }
     if (!setup.v3) { setup.board = true; setup.v3 = true; }   // the leaderboard is on unless the teacher switches it off
@@ -1483,97 +1585,6 @@
     // KS3 year) is one card: header with an "All" tick, sub topics as small tick chips that wrap. One fixed summary
     // line on top (count, questions, Clear). Ticking only updates the page in place, so the page never moves.
     // New games should use topicsCard() and mountTopics() so the picker stays the same everywhere.
-    var tpCounts = {};   // counts: tpCounts.q (questions) and tpCounts.w (Pixel Pictures words)
-    function topicsCard() { return '<div class="gcard tp-wrap"><p class="g-lbl">1. Topics</p><div id="tpick"></div></div>'; }
-    function tpIco(k, cls) { var d = (CFG.ico || {})[k]; return d ? '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>" : ""; }
-    var TICK = '<svg class="tp-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-    function mountTopics(TOPICS, isDraw, changed) {
-      var el = document.getElementById("tpick"); if (!el) return;
-      var kind = isDraw ? "w" : "q";
-      var isKs = function (c) { return /^Y/.test(c); };
-      var has = function (c) { return setup.subs.indexOf(c) >= 0; };
-      var gc = TOPICS.filter(function (t) { return !isKs(t.code); }), ks = TOPICS.filter(function (t) { return isKs(t.code); });
-      var inKs = setup.subs.filter(isKs).length, inGc = setup.subs.length - inKs;
-      var tab = !ks.length ? "gcse" : setup.tab === "ks3" || setup.tab === "gcse" ? setup.tab : inKs && !inGc ? "ks3" : "gcse";
-      setup.tab = tab;
-      // Never both courses in one game: drop any old picks from the other course
-      var before = setup.subs.length;
-      setup.subs = setup.subs.filter(function (c) { return tab === "ks3" ? isKs(c) : !isKs(c); });
-      if (setup.subs.length !== before) put("mbz-host-setup", setup);
-      var groups = tab === "ks3" ? ks : gc, order = [];
-      groups.forEach(function (t) { order = order.concat(t.subs); });
-      var short = function (c) { var s = CFG.subs[c] || {}; return esc(s.short || s.name || c); };
-      var chip = function (c) {
-        var ico = isKs(c) ? "ks3." + c.split(".")[1] : c;
-        return '<button type="button" class="tp-chip" data-sub="' + esc(c) + '" aria-pressed="' + has(c) + '" title="' + esc((CFG.subs[c] || {}).name || c) + '">' +
-          '<span class="tp-box">' + TICK + "</span>" + tpIco(ico, "tp-si") + '<span class="tp-cn">' + (isKs(c) ? "" : '<span class="tp-code">' + esc(c) + "</span> ") + short(c) + "</span></button>"; };
-      var card = function (t) {
-        var title = isKs(t.code) ? esc(t.name) : '<span class="tp-code">' + esc(t.code) + "</span> " + esc(t.name);
-        var ico = isKs(t.code) ? "ks3.1" : t.code;
-        return '<section class="tp-card" data-grp="' + esc(t.subs.join(" ")) + '"><div class="tp-head">' +
-          '<span class="tp-ib">' + (isKs(t.code) ? '<b class="tp-yr">' + esc(t.code.replace("Y", "")) + "</b>" : tpIco(ico)) + "</span>" +
-          '<span class="tp-name"><b>' + title + '</b><span class="gm g-small tp-of"></span></span>' +
-          '<button type="button" class="tp-all" data-many="' + esc(t.subs.join(" ")) + '" aria-pressed="false" aria-label="All of ' + esc(t.name) + '">' +
-          '<span class="tp-box">' + TICK + "</span>All</button></div>" +
-          '<div class="tp-chips">' + t.subs.map(chip).join("") + "</div></section>"; };
-      var html = "";
-      if (ks.length) html += '<div class="tp-tabs" role="tablist" aria-label="Course">' +
-        [["gcse", "GCSE (J277)"], ["ks3", "KS3 (Years 7 to 9)"]].map(function (t) {
-          return '<button type="button" role="tab" class="tp-tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
-        '<div class="tp-ask" id="tpask" hidden></div>';
-      html += '<div class="tp-sum" aria-live="polite"><span id="tpsumt"></span><button type="button" class="gbtn g-ghost g-small" id="tpclear">Clear</button></div>';
-      html += '<div class="tp-list">' + groups.map(card).join("") + "</div>";
-      el.innerHTML = html;
-      // Update ticks, group headers and the summary in place (no redraw, so nothing moves)
-      function sync() {
-        var counts = tpCounts[kind] || {};
-        el.querySelectorAll("[data-sub]").forEach(function (b) { b.setAttribute("aria-pressed", has(b.getAttribute("data-sub"))); });
-        el.querySelectorAll(".tp-card").forEach(function (cd) {
-          var cs = cd.getAttribute("data-grp").split(" "), on = cs.filter(has).length;
-          cd.classList.toggle("tp-some", on > 0);
-          cd.querySelector(".tp-all").setAttribute("aria-pressed", on === cs.length);
-          cd.querySelector(".tp-of").textContent = on ? on + " of " + cs.length + " picked" : cs.length + (cs.length === 1 ? " sub topic" : " sub topics");
-        });
-        var picked = setup.subs.filter(function (c) { return order.indexOf(c) >= 0; });
-        var total = picked.reduce(function (a, c) { return a + (+counts[c] || 0); }, 0);
-        el.querySelector("#tpsumt").innerHTML = picked.length
-          ? "<b>" + picked.length + (picked.length === 1 ? " sub topic" : " sub topics") + " picked</b>" + (tpCounts[kind] ? ", " + total + (isDraw ? " words" : " questions") : "")
-          : '<span class="gm">Nothing picked yet. Tick topics below.</span>';
-        el.querySelector("#tpclear").hidden = !picked.length;
-      }
-      function save() { put("mbz-host-setup", setup); sync(); changed(); }
-      el.querySelectorAll("[data-sub]").forEach(function (b) { b.onclick = function () {
-        var c = b.getAttribute("data-sub"), i = setup.subs.indexOf(c);
-        if (i >= 0) setup.subs.splice(i, 1); else setup.subs.push(c);
-        save(); }; });
-      el.querySelectorAll("[data-many]").forEach(function (b) { b.onclick = function () {
-        var cs = b.getAttribute("data-many").split(" "), all = cs.every(has);
-        setup.subs = setup.subs.filter(function (c) { return cs.indexOf(c) < 0; });
-        if (!all) setup.subs = setup.subs.concat(cs);
-        save(); }; });
-      el.querySelector("#tpclear").onclick = function () { setup.subs = []; save(); var t = el.querySelector(".tp-tab[aria-selected=true]") || el.querySelector(".tp-chip"); if (t) t.focus({ preventScroll: true }); };
-      // Switching course clears the picks (no mixing). If something is picked, ask first.
-      var ask = el.querySelector("#tpask");
-      function go(t) { setup.tab = t; setup.subs = []; put("mbz-host-setup", setup); mountTopics(TOPICS, isDraw, changed); changed();
-        var f = el.querySelector('.tp-tab[aria-selected=true]'); if (f) f.focus({ preventScroll: true }); }
-      el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () {
-        var t = b.getAttribute("data-tab"); if (t === tab) { ask.hidden = true; return; }
-        if (!setup.subs.length) { go(t); return; }
-        ask.innerHTML = "<span>Switch to " + (t === "ks3" ? "KS3" : "GCSE") + "? A game uses one course, so your " +
-          (tab === "ks3" ? "KS3" : "GCSE") + (setup.subs.length === 1 ? " pick" : " picks") + " will be cleared.</span>" +
-          '<span class="tp-askb"><button type="button" class="gbtn g-small" id="tpyes">Switch</button><button type="button" class="gbtn g-ghost g-small" id="tpno">Keep ' + (tab === "ks3" ? "KS3" : "GCSE") + "</button></span>";
-        ask.hidden = false;
-        ask.querySelector("#tpyes").onclick = function () { go(t); };
-        ask.querySelector("#tpno").onclick = function () { ask.hidden = true; };
-        ask.querySelector("#tpyes").focus({ preventScroll: true });
-      }; });
-      sync();
-      // Question (or word) counts arrive once the bank has loaded
-      if (!tpCounts[kind]) (isDraw ? drawWords() : bank()).then(function (b) {
-        var c = tpCounts[kind] = {}; Object.keys(b).forEach(function (k) { if (Array.isArray(b[k])) c[k] = b[k].length; });
-        if (document.getElementById("tpick") === el) sync();
-      });
-    }
     // Same look for every game's own settings: a "Game" heading over them, and each switch's grey explanation moved
     // into an "i" pop-up (the shared sections below are already built that way)
     function tidySetup() {
@@ -2218,5 +2229,13 @@
     }, 500);
   })();
 
-  if (ROLE === "host") host(); else student();
+  // Solo game pages (data-role="solo", e.g. Bumper Ball practice): no joining or hosting. They get the same shell as
+  // the hosted games: the redraw, top row buttons, time bar, How to play slides and card, answer buttons and the
+  // topic picker. play(state) opens the game view (state like a hosted one: mode, phase, startAt, endsAt, settings).
+  if (ROLE === "solo") window.MBZ_SHELL = { root: root, esc: esc, get: get, put: put, draw: draw, ICO: ICO, mmss: mmss, shuffle: shuffle, speak: speak,
+    answersHTML: answersHTML, bank: bank, pickQuestions: pickQuestions, gameIcon: gameIcon, intro: intro, howCard: howCard, howClose: howClose, fit: fit,
+    topicsCard: topicsCard, topics: function (st, key, TOPICS, changed) { tpSetup = st; tpKey = key; mountTopics(TOPICS, false, changed || function () {}); },
+    play: function (state) { state.offset = 0; poll.last = state; poll.code = "solo"; placeCtrl(); return state; },
+    stop: function () { stopPolling(); placeCtrl(); howClose(); } };
+  else if (ROLE === "host") host(); else student();
 })();
