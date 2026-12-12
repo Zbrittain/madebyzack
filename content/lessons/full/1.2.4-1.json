@@ -77,12 +77,14 @@
   {
    "word": "Binary",
    "def": "Base 2: a number system that only uses the digits 0 and 1.",
-   "icon": "binary"
+   "icon": "binary",
+   "pic": "binary-digits"
   },
   {
    "word": "Denary",
    "def": "Base 10: the normal number system we use, with the digits 0 to 9.",
-   "icon": "calc"
+   "icon": "calc",
+   "pic": "denary-columns"
   },
   {
    "word": "Place value",
@@ -90,7 +92,8 @@
    "icon": "grid",
    "focus": true,
    "example": "In 8-bit binary the columns are 128, 64, 32, 16, 8, 4, 2, 1. So 00000101 is 4 + 1 = 5.",
-   "not": "Place values do not go 1, 2, 3, 4. They double each time: 1, 2, 4, 8."
+   "not": "Place values do not go 1, 2, 3, 4. They double each time: 1, 2, 4, 8.",
+   "pic": "place-values-8bit"
   }
  ],
  "parts": [

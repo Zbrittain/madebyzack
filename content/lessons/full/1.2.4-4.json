@@ -77,7 +77,8 @@
   {
    "word": "Character",
    "def": "A single letter, digit, symbol or space, such as A, 7, ? or an emoji.",
-   "icon": "text"
+   "icon": "text",
+   "pic": "char-to-binary"
   },
   {
    "word": "Character set",
@@ -85,12 +86,14 @@
    "icon": "list",
    "focus": true,
    "example": "In ASCII, A is 65 (01000001), B is 66 and C is 67. The codes for letters are in order, so if you know A you can work out the rest.",
-   "not": "A character set is not a font. The font changes how a letter looks, the character set gives it its number."
+   "not": "A character set is not a font. The font changes how a letter looks, the character set gives it its number.",
+   "pic": "ascii-table"
   },
   {
    "word": "Unicode",
    "def": "A large character set that uses more bits per character, so it can store the characters of every language and emojis.",
-   "icon": "globe"
+   "icon": "globe",
+   "pic": "unicode-chars"
   }
  ],
  "parts": [

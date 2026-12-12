@@ -344,11 +344,16 @@ def block_html(b, e, svg, badge):
     if t == "pic":
         return pic(b["id"], e(b.get("caption", "")))
     if t == "text":
+        # worked examples, exam tips and warnings get their own coloured box with an icon (Zack 2026-12-12)
+        for pre, cls, ic, lab in (("Worked example:", "fl-cw", "pen", "Worked example"), ("Exam tip:", "fl-ct", "target", "Exam tip"),
+                                  ("Careful:", "fl-cc", "warning", "Careful"), ("Memory trick:", "fl-cm", "bulb", "Memory trick")):
+            if b["text"].startswith(pre):
+                return f'<p class="fl-call {cls}"><b>{svg(ic)}{lab}</b>{b["text"][len(pre):].strip()}</p>'
         return f'<p class="fl-text">{b["text"]}</p>'   # may hold <b> tags
     if t == "cards":
         return '<div class="fl-cards">' + "".join(f'<div class="fl-c">{badge(c.get("icon", "bulb"))}<b>{e(c["title"])}</b><span>{e(c.get("text", ""))}</span></div>' for c in b["items"]) + "</div>"
     if t == "steps":
-        return '<ol class="fl-steps">' + "".join(f"<li><span>{e(s)}</span></li>" for s in b["items"]) + "</ol>"
+        return '<ol class="fl-steps">' + "".join(f"<li><span>{s}</span></li>" for s in b["items"]) + "</ol>"
     if t == "compare":
         cols = []
         for c in b["cols"]:
@@ -468,6 +473,7 @@ def blocks_pptx(s, blocks, y0=1.6):
         elif t == "steps":
             k = len(b["items"]); gap = 0.2; cw = (W - 1.2 - gap * (k - 1)) / k
             for i, it in enumerate(b["items"]):
+                it = re.sub(r"</?b>", "", it)
                 x = 0.6 + i * (cw + gap)
                 box(s, x, y, cw, h, fill=C["soft"])
                 c = box(s, x + 0.15, y + h / 2 - 0.3, 0.6, 0.6, fill=C["accent"], shape=MSO_SHAPE.OVAL)

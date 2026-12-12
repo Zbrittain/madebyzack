@@ -77,7 +77,8 @@
   {
    "word": "Compression",
    "def": "Making a file smaller, so it takes up less storage space and sends faster.",
-   "icon": "compress"
+   "icon": "compress",
+   "pic": "compress-file"
   },
   {
    "word": "Lossy",
@@ -85,12 +86,14 @@
    "icon": "warning",
    "focus": true,
    "example": "A holiday photo saved as a JPEG: tiny details you would not notice are removed, so the file is far smaller.",
-   "not": "Lossy does not mean the file is broken. The data removed is chosen so people are unlikely to notice."
+   "not": "Lossy does not mean the file is broken. The data removed is chosen so people are unlikely to notice.",
+   "pic": "lossy-photo"
   },
   {
    "word": "Lossless",
    "def": "Compression where no data is lost: the original file can be rebuilt exactly.",
-   "icon": "checkcircle"
+   "icon": "checkcircle",
+   "pic": "lossless-zip"
   }
  ],
  "parts": [

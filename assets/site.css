@@ -4253,3 +4253,22 @@ main:has(.hp){max-width:1180px}
 @media (max-width:860px){.hp-g{grid-template-columns:minmax(0,1fr)}.hp-h{order:-2}.hp-code{order:-1}.hp-feat{flex-direction:column;align-items:stretch}.hp-fart{width:100%}.hp-fgo{text-align:center}}
 @media (max-width:560px){.hp-doors,.hp-doors.span{grid-template-columns:minmax(0,1fr)}.hp-h{font-size:1.6rem}.hp-door{min-height:0}}
 html[data-motion="reduce"] .hp *,html[data-motion="reduce"] .hp-g>*,html[data-motion="reduce"] .grad-edge{animation:none!important;transition:none!important}
+.dg .dg-cell{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.dg .dg-on{fill:var(--accent);stroke:var(--accent);stroke-width:2}
+.dg .dg-bad{fill:var(--bad);stroke:var(--bad)}
+.dg .dg-w{fill:#fff}
+.dg .dg-bt{fill:var(--bad);font-weight:700}
+.dg .dg-wave{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.dg .dg-dot{fill:var(--good)}
+.dg .dg-grid{stroke:var(--line);stroke-width:1.5}
+.dg .dg-sw{stroke:var(--line);stroke-width:2}
+/* Call-out boxes in teaching slides */
+.fl-call{border-radius:12px;padding:.55em .8em;margin:.5em 0;border:1.5px solid var(--line);background:var(--surface)}
+.fl-call>b:first-child{display:flex;align-items:center;gap:6px;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15em}
+.fl-call>b:first-child .ico{width:1.1em;height:1.1em}
+.fl-cw{border-color:var(--accent);background:var(--accent-soft)}.fl-cw>b:first-child{color:var(--accent)}
+.fl-ct{border-color:var(--gold-line);background:var(--gold-soft)}.fl-ct>b:first-child{color:var(--gold)}
+.fl-cc{border-color:var(--bad);background:#fbe9e7}.fl-cc>b:first-child{color:var(--bad)}
+[data-mode="dark"] .fl-cc,.present[data-theme="dark"] .fl-cc{background:#3a1d1a}
+.fl-cm{border-color:var(--good);background:var(--good-soft,#dcf2e8)}.fl-cm>b:first-child{color:var(--good)}
+.dg .dg-ln,.dg .dg-sep,.dg .dg-grid{fill:none}
