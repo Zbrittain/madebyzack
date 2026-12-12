@@ -4439,3 +4439,7 @@ html.embed .op-bar,html.embed .op-switch{display:none!important}
 .sc.shot.zoom.whole .shot-ring.wr{display:block;font-size:1.6cqw}
 .sc.shot.zoom.whole .shot-mini i{display:none}
 .sc.shot.zoom.whole .mz-a{display:none}.sc.shot.zoom.whole .mz-b{display:block}
+/* Google menu on lesson pages (same menu as Downloads): status line + the link to the saved file */
+.fl-gg .fl-ggs{margin:6px 10px 8px}
+.fl-gg .fl-ggs.fl-ggbad{color:var(--bad,#b0372f);font-weight:600}
+.fl-gg .fl-ggs a.fl-ggopen{display:inline;padding:0;color:var(--accent);text-decoration:underline;font-weight:600}
