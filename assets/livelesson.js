@@ -259,7 +259,7 @@
       sec.querySelectorAll(".ls-lines").forEach(function (l, q) {
         var item = l.closest(".fl-q"), qt, model, m;
         if (item) { qt = (item.querySelector("p") || {}).textContent; model = (item.querySelector(".fl-ans") || {}).textContent || ""; m = Math.max(1, Math.min(4, +l.getAttribute("data-n") || 2)); }
-        else { qt = (sec.querySelector(".fl-eq") || {}).textContent; model = Array.prototype.map.call(sec.querySelectorAll(".fl-ms li"), function (x) { return x.textContent; }).join(" "); m = Math.max(1, sec.querySelectorAll(".fl-sc").length - 1); }
+        else { var bx = l.closest(".fl-act") || sec; qt = (bx.querySelector(".fl-eq") || {}).textContent; model = Array.prototype.map.call(bx.querySelectorAll(".fl-ms li"), function (x) { return x.textContent; }).join(" "); m = Math.max(1, sec.querySelectorAll(".fl-sc").length - 1); }
         QS.push({ key: i + "." + q, slide: i, q: (qt || "").trim(), model: model.trim(), m: m, part: sec.getAttribute("data-part") || "" });
       });
     });
@@ -447,8 +447,9 @@
         var right, n;
         if (b.classList.contains("fl-sc")) { right = +b.textContent; n = sec.querySelectorAll(".fl-sc").length - 1; }
         else {
-          var txt = (sec.querySelector(".fl-res") || {}).textContent || "", m = txt.match(/(\d+) out of (\d+)/);
-          n = sec.querySelectorAll(".fl-gap, .fl-ml:not([hidden]), .fl-order li:not([hidden]), .fl-sl").length;
+          var box = b.closest(".fl-act") || sec;   // the version of the activity this pupil's level shows
+          var txt = (box.querySelector(".fl-res") || {}).textContent || "", m = txt.match(/(\d+) out of (\d+)/);
+          n = box.querySelectorAll(".fl-gap, .fl-ml:not([hidden]), .fl-order li:not([hidden]), .fl-sl").length;
           right = m ? +m[1] : /All right/.test(txt) ? n : 0; if (m) n = +m[2];
         }
         call("/game/lesson/done", { code: code, slide: i, right: right, n: n }).then(function (r) {

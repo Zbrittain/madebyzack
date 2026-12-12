@@ -55,6 +55,7 @@
   // ---------------- stages, timer and progress ----------------
   if (ST.length) {
     var len = load("mbz-fl-len", 0) === 1 ? 1 : 0, cur = -1, left = 0, run = false, tick = null;
+    document.documentElement.setAttribute("data-fl-len", len);   // the 60 minute lesson shows the Extra challenges (.fl-more60)
     var tl = document.getElementById("fl-tl");
     // "In this lesson": a side menu like the Study pages, showing where the lesson is (wide screens)
     var menu = document.createElement("nav");
@@ -179,7 +180,7 @@
     ctl.addEventListener("click", function (ev) { ev.stopPropagation(); onTm(ev); });
     if (tl) tl.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
-      if (b.hasAttribute("data-l")) { len = +b.getAttribute("data-l"); save("mbz-fl-len", len); if (cur >= 0) { left = mins(cur) * 60; tm._full = left; } drawTl(); drawT(); return; }
+      if (b.hasAttribute("data-l")) { len = +b.getAttribute("data-l"); save("mbz-fl-len", len); document.documentElement.setAttribute("data-fl-len", len); fit(); if (cur >= 0) { left = mins(cur) * 60; tm._full = left; } drawTl(); drawT(); return; }
       jump(b);
     });
     drawTl();
@@ -363,7 +364,7 @@
   // ---------------- level for the class ----------------
   // Bronze: hints showing, Bronze task first, at most 4 items in order and match. Silver: as written. Gold: Gold task first.
   function tier(t) {
-    root.setAttribute("data-tier", t);
+    root.setAttribute("data-tier", t); document.documentElement.setAttribute("data-fl-tier", t);
     document.querySelectorAll(".fl-tier-b").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tier") === String(t)); });
     root.querySelectorAll(".fl-task").forEach(function (s) { var b = s.querySelector('.fl-tab[data-lv="' + t + '"]'); if (b) b.click(); });
     root.querySelectorAll(".fl-hint").forEach(function (h) { h.hidden = t !== 1; });

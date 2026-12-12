@@ -4308,3 +4308,21 @@ html[data-motion="reduce"] .hp *,html[data-motion="reduce"] .hp-g>*,html[data-mo
 [data-mode="dark"] .fl-cc,.present[data-theme="dark"] .fl-cc{background:#3a1d1a}
 .fl-cm{border-color:var(--good);background:var(--good-soft,#dcf2e8)}.fl-cm>b:first-child{color:var(--good)}
 .dg .dg-ln,.dg .dg-sep,.dg .dg-grid{fill:none}
+
+/* Lessons: a level's own version of an activity (.fl-var, picked by the Level switch) and the Extra challenge box (.fl-more: Gold, and 60 minute lessons) */
+html[data-fl-tier="1"] .fl-var:not([data-tv~="1"]),html[data-fl-tier="2"] .fl-var:not([data-tv~="2"]),html[data-fl-tier="3"] .fl-var:not([data-tv~="3"]),html:not([data-fl-tier]) .fl-var:not([data-tv~="2"]){display:none}
+.fl-vtag{display:inline-flex;align-items:center;gap:6px;margin:0 0 .3em;padding:3px 12px;border-radius:999px;background:var(--lvs);color:var(--lv);font-weight:700;font-size:.9rem}
+.fl-vtag .ico{width:18px;height:18px}
+.fl-more{display:none;margin-top:14px;border:2px dashed #c9a227;background:var(--gold-soft);border-radius:14px;padding:10px 16px}
+html[data-fl-tier="3"] .fl-more,html[data-fl-len="1"] .fl-more60{display:block}
+.fl-moreh{display:flex;align-items:center;gap:8px;margin:0 0 .3em;font-weight:700}
+.fl-moreh .ico{width:22px;height:22px;color:#c9a227}
+.fl-more .fl-qs{list-style:none;margin:0;padding:0;border-left:0}
+/* Cover guide: only when Cover mode is on (the general teacher rule .is-teacher .t-show was beating the old hide rule), never in Present or live */
+.fl-guide.fl-guide.t-show{display:none!important}
+.is-teacher.fl-cover-on .fl-guide.fl-guide.t-show{display:flex!important}
+.ls-pres .fl-guide.fl-guide.fl-guide.fl-guide.t-show,.fl-live .fl-guide.fl-guide.fl-guide.fl-guide.t-show{display:none!important}
+/* Present: the instruction line and version tag scale with the slide */
+.ls-pres .ls-stage .fl-act .fl-do{font-size:.75em}
+.ls-pres .ls-stage .fl-vtag{font-size:.55em}
+.ls-pres .ls-stage .fl-more{font-size:.85em}
