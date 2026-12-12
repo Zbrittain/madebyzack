@@ -4368,21 +4368,25 @@ window.mbzFit = function (box, min) {
   window.addEventListener("load", function () { add(); });   // step-through code is drawn after the page loads
 })();
 
-/* First visit: a small bubble points at the settings gear, so people who need bigger text or the easy-read font
-   know where it is (usability review 10, 2026-12-12). Shown once; "Got it" or opening settings hides it for good. */
+/* First visit: a small "Need bigger text?" speech bubble by the settings gear, so people who need bigger text or the
+   easy-read font know where it is (usability review 10). Zack 2026-12-12: just a bubble that fades away by itself, no
+   button. Shown once; tapping it opens settings. Reduce motion: no fade, it just goes. */
 (function () {
   function go() {
     var b = document.getElementById("setbtn"), H = document.documentElement;
     if (!b || H.classList.contains("embed") || !b.offsetParent) return;
-    try { if (localStorage.getItem("mbz-gearhint")) return; } catch (e) { return; }
-    var t = document.createElement("div");
-    t.className = "gearhint"; t.setAttribute("role", "note");
-    t.innerHTML = "<b>Need bigger text?</b><span>Text size, colours and an easy-read font are here.</span><button type=\"button\">Got it</button>";
+    try { if (localStorage.getItem("mbz-gearhint")) return; localStorage.setItem("mbz-gearhint", "1"); } catch (e) { return; }
+    var t = document.createElement("button");
+    t.type = "button"; t.className = "gearhint"; t.textContent = "Need bigger text?";
+    t.setAttribute("aria-label", "Need bigger text? Open settings");
     document.body.appendChild(t);
-    function place() { var r = b.getBoundingClientRect(); t.style.top = (r.bottom + window.scrollY + 10) + "px"; t.style.right = Math.max(8, document.documentElement.clientWidth - r.right - 6) + "px"; }
-    function done() { try { localStorage.setItem("mbz-gearhint", "1"); } catch (e) {} t.remove(); window.removeEventListener("resize", place); }
+    function place() { var r = b.getBoundingClientRect(); t.style.top = (r.bottom + window.scrollY + 12) + "px"; t.style.right = Math.max(8, document.documentElement.clientWidth - r.right - 4) + "px"; }
+    function done() { t.remove(); window.removeEventListener("resize", place); }
     place(); window.addEventListener("resize", place);
-    t.querySelector("button").onclick = done; b.addEventListener("click", done);
+    t.onclick = function () { done(); b.click(); };
+    b.addEventListener("click", done);
+    requestAnimationFrame(function () { t.classList.add("in"); });
+    setTimeout(function () { t.classList.remove("in"); setTimeout(done, 700); }, 5000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(go, 1200); });
   else setTimeout(go, 1200);

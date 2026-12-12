@@ -3916,10 +3916,10 @@ html .eyebrow,html .group,html .before-h,html .pair h3,html .rows-h,html .toc-h,
 html .moreh,html .kwh,html .mw dt,html .tryh,html .bh,html .pileh,html .md-k,html .fl-ftag,html .jt-lb,html .cc-group h3,
 html .ce-vscope,html .tb-lbl,html .cx-lb,html .hx-lb,html .tt-badge,html .game .g-tkind,html .game .g-kind{text-transform:none;letter-spacing:.01em}
 html .eyebrow,html .toc-h,html .rows-h,html .group,html .before-h,html .cx-lb,html .hx-lb,html .tb-lbl,html .jt-lb,html .game .g-tkind,html .rtype{font-size:.88rem}
-.gearhint{position:absolute;z-index:60;width:min(260px,calc(100vw - 16px));display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:var(--surface);color:var(--fg);border:2px solid var(--accent);box-shadow:0 8px 24px rgba(30,20,50,.18)}
-.gearhint::before{content:"";position:absolute;top:-9px;right:16px;width:14px;height:14px;background:var(--surface);border-left:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
-.gearhint span{color:var(--muted);font-size:.92rem}
-.gearhint button{align-self:flex-end;margin-top:6px;min-width:96px;min-height:40px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;cursor:pointer}
+.gearhint{position:absolute;z-index:60;padding:8px 14px;border-radius:14px;background:var(--surface);color:var(--fg);border:2px solid var(--accent);box-shadow:0 6px 18px rgba(30,20,50,.16);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;opacity:0;transform:translateY(-4px);transition:opacity .6s ease,transform .6s ease}
+.gearhint.in{opacity:1;transform:none}
+.gearhint::before{content:"";position:absolute;top:-8px;right:14px;width:12px;height:12px;background:var(--surface);border-left:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
+html[data-motion="reduce"] .gearhint{transition:none}
 @media print{.gearhint{display:none}}
 /* Topic pages, one part at a time (review 4). */
 html.onepart .overview>#spec:not(.op-on),html.onepart .overview>section.ov:not(.op-on),html.onepart .overview>section.exam:not(.op-on){display:none}
