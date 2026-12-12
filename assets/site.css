@@ -4809,3 +4809,30 @@ html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 /* No gold teacher boxes (Zack 2026-12-12): teacher-only parts get a plain grey label and a hairline box */
 .tonly{background:var(--chip);color:var(--muted);border:0}
 .rv-tbox{border:1px solid var(--line);background:var(--surface)}
+/* ===== Lesson consistency stage 2 (Zack 2026-12-12) ===== */
+/* (a) (b) (c) parts: the stem, then one row per part */
+.fl-parts{display:grid;gap:6px;margin-top:8px}
+.fl-part{display:grid;grid-template-columns:2.4em 1fr;gap:var(--sp-2);align-items:baseline;padding:6px 10px;border-left:3px solid var(--line);background:var(--surface);border-radius:0 var(--r-s) var(--r-s) 0}
+.fl-part > b{color:var(--accent)}
+.fl-ans .fl-parts{margin-top:4px}.fl-ans .fl-part{background:none}
+/* order: a grip on the left shows rows can be dragged; no numbers (they looked like the answer) until Check */
+.fl-order li::before{content:none}
+.fl-order li.ok::before{content:counter(or);display:grid}
+.fl-grip{flex:none;width:14px;height:22px;cursor:grab;background:radial-gradient(circle,var(--muted) 1.6px,transparent 2px) 0 0/7px 7.3px;opacity:.7}
+.fl-order li{cursor:grab}
+.fl-order li.fl-dragging,.fl-order li:active{cursor:grabbing;box-shadow:var(--sh-2);border-color:var(--accent)}
+/* no text highlighting while dragging words, matches or rows (pin 15) */
+.fl-gt,.fl-bank,.fl-order,.fl-match,.fl-word,.fl-ml,.fl-mr{-webkit-user-select:none;user-select:none}
+.fl-ghostwrap{margin:0;padding:0;list-style:none;display:block}
+.fl-ghostwrap li{height:100%;box-sizing:border-box;background:var(--surface);border-color:var(--accent);box-shadow:var(--sh-2)}
+.fl-eq:has(.fl-parts){display:grid}
+.fl-eq .fl-parts + .fl-mk{justify-self:end}
+/* ===== stage 3: lesson menu, one naming rule "Kind N: name" with kind colours (pin 17) ===== */
+.fl-ms2.fl-kd-starter{--kc:var(--kind-starter);--kc-soft:var(--kind-starter-soft)}.fl-ms2.fl-kd-learn{--kc:var(--kind-learn);--kc-soft:var(--kind-learn-soft)}
+.fl-ms2.fl-kd-activity{--kc:var(--kind-activity);--kc-soft:var(--kind-activity-soft)}.fl-ms2.fl-kd-task{--kc:var(--kind-task);--kc-soft:var(--kind-task-soft)}
+.fl-ms2.fl-kd-check{--kc:var(--kind-check);--kc-soft:var(--kind-check-soft)}
+.fl-ms2 .ico{padding:2px;border-radius:var(--r-xs);background:var(--kc-soft);width:20px;height:20px}
+.fl-ms2.on{color:var(--kc);box-shadow:inset 0 0 0 1.5px var(--kc)}
+@media (min-width:1280px){.fl-wrap{grid-template-columns:290px 1fr}}
+.fl-ms2 span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+.fl-ms2{padding-top:4px;padding-bottom:4px}

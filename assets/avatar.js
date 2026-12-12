@@ -545,17 +545,47 @@
   // Old pixel views (callers pass CROP values) and the matching views in the new 100 x 136 drawing
   var VVIEW={"4 0 24 23":"2 -14 96 96","3 -1 26 38":"5 -15 90 131","0 0 42 37":"0 -16 100 136","5 19 22 17":"16 62 68 56","8 28 16 8":"26 86 48 30",
     "8 10 16 7":"24 30 52 30","10 14 12 7":"30 44 40 26","29 22 13 14":"0 -16 100 136"};
-  function vdraw(look,style){var o=vnorm(Object.assign({},START,look||{})),b=vkid(o);return style==="B"?vgeo(b):b;}
+  /* Guest robots (stage 2, 2026-12-12): three models told apart by head shape, all on the same legs, no mouths.
+     look = {bot: "bit" | "round" | "tri", c: body colour}. Same box, classes and views as the people. */
+  function vbot(o){
+    var c=/^#[0-9a-f]{6}$/i.test(o.c||"")?o.c:"#6a3fb0",d=vsh(c,-.22),l=vsh(c,.35),a="#5fdccf",scr="#2a2340",s="",m=o.bot,hy=10;
+    // legs and feet (.lgl/.lgr like the people, so the same walk works)
+    s+='<g class="lgl">'+vR(37,92,10,14,4,d)+vR(33,104,15,10,5,scr)+'</g><g class="lgr">'+vR(53,92,10,14,4,vsh(d,-.12))+vR(52,104,15,10,5,scr)+"</g>";
+    // arms with claw hands
+    s+='<g class="arml">'+vR(21,64,9,22,4.5,d)+vP("M19 85h13v5l-3 3h-7l-3-3z",scr)+'</g><g class="armr">'+vR(70,64,9,22,4.5,d)+vP("M68 85h13v5l-3 3h-7l-3-3z",scr)+"</g>";
+    // body with a little panel
+    s+=vR(29,60,42,35,11,d)+vR(29,60,37,31,10,c)+vR(39,68,18,13,3,vsh(c,-.42))+vC(44,74.5,2.4,a)+vC(52,74.5,2.4,"#f4b740");
+    // antenna (behind the head)
+    if(m==="round") s+=vS("M38 "+(hy+4)+"l-6-13M62 "+(hy+4)+"l6-13",d,3.5)+vC(31,hy-10,4.2,a)+vC(69,hy-10,4.2,a);
+    else if(m==="tri") s+=vS("M50 "+(hy-1)+"v-9",d,3.5)+vR(36,hy-14,28,5,2.5,scr)+vC(50,hy-11.5,2.6,a);
+    else s+=vS("M50 "+(hy+2)+"v-11",d,3.5)+vC(50,hy-11,5,a);
+    // head, then a face screen: eyes only (no mouths on the robots)
+    var fy;
+    if(m==="round"){s+=vC(50,hy+25,28,d)+vC(48.5,hy+23,25.5,c);fy=hy+24;
+      s+=vR(30,fy-10,38,20,10,scr)+vR(35.5,fy-2.5,9,5,2.5,a)+vR(53.5,fy-2.5,9,5,2.5,a);}
+    else if(m==="tri"){s+=vP("M22 "+(hy-2)+"H78Q90 "+(hy-2)+" 83 "+(hy+9)+"L57 "+(hy+48)+"Q50 "+(hy+57)+" 43 "+(hy+48)+"L17 "+(hy+9)+"Q10 "+(hy-2)+" 22 "+(hy-2)+"Z",d)+
+        vP("M22 "+(hy-2)+"H74Q85 "+(hy-2)+" 79 "+(hy+8)+"L55 "+(hy+44)+"Q49 "+(hy+52)+" 43 "+(hy+44)+"L18 "+(hy+8)+"Q11 "+(hy-2)+" 22 "+(hy-2)+"Z",c);fy=hy+15;
+      s+=vR(31,fy-9,36,18,5,scr)+vR(37,fy-4,7,8,1.5,a)+vR(54,fy-4,7,8,1.5,a);}
+    else{s+=vR(22,hy,56,48,14,d)+vR(22,hy,52,44,13,c);fy=hy+23;
+      s+=vR(28.5,fy-11,40,22,9,scr)+vC(39.5,fy,4.5,a)+vC(57.5,fy,4.5,a);}
+    // a soft shine on the head
+    s+=vR(28,hy+3,10,4,2,l,' opacity=".7"');
+    return s;
+  }
+  // In the old pixel style a robot is the pixel robot head in a space suit
+  function vbotPixel(look){return {skin:0,eyes:"round",mouth:"calm",feat:[],glasses:"none",hair:"none",hairC:0,top:"space",bottom:"joggers",shoes:"boots",hat:"none",gadget:"none",pet:"none",head:"robot"};}
+  function vdraw(look,style){var b=look&&look.bot?vbot(look):vkid(vnorm(Object.assign({},START,look||{})));return style==="B"?vgeo(b):b;}
 
   var START = { skin: 2, eyes: "bright", mouth: "smile", feat: [], glasses: "none", hair: "short", hairC: 2, top: "hoodie", topC: 0, bottom: "trousers", botC: 0, shoes: "trainers", shoeC: 0, hat: "none", gadget: "none", accC: 5, pet: "none" };
   function drawLook(look) { var s = Object.assign({}, START, look || {}); if (s.hair === "hijab") { s.hair = "short"; s.hat = "hijab"; } if (!Array.isArray(s.feat)) s.feat = []; return draw(s); }
   // style: "A" soft round, "B" geometric, "pixel" the old pixel characters. Left out = the site's style (admin switch).
   function styleNow() { return AVS || "A"; }
-  function drawAny(look, style) { var st = style || styleNow(); return st === "pixel" ? drawLook(look) : vdraw(look, st); }
+  function drawAny(look, style) { var st = style || styleNow(); return st === "pixel" ? drawLook(look && look.bot ? vbotPixel(look) : look) : vdraw(look, st); }
   function view(v, style) { return (style || styleNow()) === "pixel" ? v : VVIEW[v] || v; }
   function svg(v, look, cls, style) {
     var st = style || styleNow(), px = st === "pixel";
-    return '<svg viewBox="' + view(v, st) + '"' + (px ? ' shape-rendering="crispEdges"' : "") + ' aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + ">" + drawAny(look, st) + "</svg>";
+    var vb = !px && look && look.bot && v === CROP.head ? "8 -8 84 84" : view(v, st);   // robots' heads sit higher: zoom in on them
+    return '<svg viewBox="' + vb + '"' + (px ? ' shape-rendering="crispEdges"' : "") + ' aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + ">" + drawAny(look, st) + "</svg>";
   }
   // Where the top of the head (or hat) is, as a fraction down the full-body view: the podium crown sits there
   var VTOP_HAT = { beanie: -6, headband: 11, bucket: 2, cap: 3, beret: 5, grad: -3, wizard: -13, crown: 1, diamond: -12, flame: -11, party: -14, cone: -10, chef: -12, cowboy: -1, viking: 1, propeller: -8, boss: -6 };
@@ -563,10 +593,12 @@
   // Leg and shoe colours, for games that draw their own legs under the head (Cloud Climb, Paint Rush)
   function legs(look) {
     if (styleNow() === "pixel") return null;
+    if (look && look.bot) { var bc = /^#[0-9a-f]{6}$/i.test(look.c || "") ? look.c : "#6a3fb0"; return { leg: vsh(bc, -.22), shoe: "#2a2340" }; }
     var o = vnorm(Object.assign({}, START, look || {})), sk = o.head ? VSPEC[o.head].c : o.skin;
     return { leg: o.botk === "shorts" || o.botk === "skirt" ? sk : o.botk === "boss" ? "#4a2a7a" : o.bot, shoe: o.shoek === "gold" ? "#f4b740" : o.shoe };
   }
   function vtop(look) {
+    if (look && look.bot) return ((look.bot === "round" ? -15 : look.bot === "tri" ? -5 : -17) + 16) / 136;
     var o = vnorm(Object.assign({}, START, look || {})), y = 13;
     if (o.head) y = VTOP_HEAD[o.head] != null ? VTOP_HEAD[o.head] : 13;
     else if (o.hat && VTOP_HAT[o.hat] != null) y = VTOP_HAT[o.hat];

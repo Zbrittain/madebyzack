@@ -139,14 +139,14 @@
           return '<li style="flex:' + m + '"><p><b>' + esc(g.n.replace(/:.*/, "")) + "</b><span>" + m + ' min</span></p><div class="fl-tls">' + g.at.map(function (i) {
             var x = ST[i];
             // each step shows its own icon (activity type etc.); hover or focus shows what is in it (Zack's report 2026-12-11)
-            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" aria-label="' + esc(x.n + ", " + x.m[len] + " min. " + (x.d || "")) + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.s || x.n) + '</span><em class="fl-tip"><span class="fl-tiph"><b>' + esc(x.n) + '</b><i class="fl-tipm">' + ico(I.clock) + x.m[len] + " min</i></span>" + esc(x.d || "") + "</em></button>";
+            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" aria-label="' + esc(x.n + ", " + x.m[len] + " min. " + (x.d || "")) + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.s || x.n) + '</span><em class="fl-tip"><span class="fl-tiph"><b>' + esc(x.L || x.n) + '</b><i class="fl-tipm">' + ico(I.clock) + x.m[len] + " min</i></span>" + esc(x.d || "") + "</em></button>";
           }).join("") + "</div></li>";
         }).join("") + "</ol>" +
         '<p class="fl-key"><span class="fl-k-teach">' + ico(KI.teach) + 'Teach</span><span class="fl-k-do">' + ico(KI["do"]) + 'Pupils do</span><span class="fl-k-check">' + ico(KI.check) + 'Check answers</span><span class="muted">' + tot + " minutes. Tap a step to jump to it.</span></p>";
       if (menu) menu.innerHTML = '<p class="fl-mh">In this lesson</p>' + G.map(function (g) {
         var m = g.at.reduce(function (a, i) { return a + ST[i].m[len]; }, 0), on = g.at.indexOf(here) >= 0, done = here > g.at[g.at.length - 1];
         return '<div class="fl-mg' + (on ? " on" : "") + (done ? " done" : "") + '"><button type="button" class="fl-mgh" data-i="' + g.at[0] + '"><b>' + (done ? ico(I.tick) : "") + esc(g.n) + "</b><span>" + m + "</span></button>" +
-          (g.at.length > 1 && on ? g.at.map(function (i) { var x = ST[i]; return '<button type="button" class="fl-ms2 fl-k-' + x.k + (i === here ? " on" : "") + '" data-i="' + i + '">' + ico(KI[x.k]) + "<span>" + esc(x.s || x.n) + "</span><i>" + x.m[len] + "</i></button>"; }).join("") : "") + "</div>";
+          (g.at.length > 1 && on ? g.at.map(function (i) { var x = ST[i]; return '<button type="button" class="fl-ms2 fl-kd-' + kindOf(i) + (i === here ? " on" : "") + '" data-i="' + i + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.L || x.s || x.n) + "</span><i>" + x.m[len] + "</i></button>"; }).join("") : "") + "</div>";
       }).join("") + '<p class="muted small">' + tot + " min. Tap to jump.</p>";
       fitTl();
     }
@@ -212,7 +212,13 @@
       if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
       var k = ev.key.toLowerCase(), b = null;
       if (k === "p") b = ".fl-tp"; else if (k === "+" || k === "=") b = ".fl-t1"; else if (k === "-" || k === "_") b = ".fl-tm1"; else if (k === "q") b = ".fl-noise";
-      var el = b && document.querySelector(".ls-pres " + b);
+      // the slide's own buttons (pin 30): N next answer, A show all, C check, H hint, B / S / G level
+      else if (k === "n") b = ".ls-stage .fl-one:not([hidden]), .ls-stage .fl-ffnext";
+      else if (k === "a") b = ".ls-stage .fl-show:not([hidden]), .ls-stage .fl-ffans";
+      else if (k === "c") b = ".ls-stage .fl-chk";
+      else if (k === "h") b = ".ls-stage .fl-qs:not([hidden]) .fl-bh[aria-pressed=false]";
+      else if (k === "b" || k === "s" || k === "g") b = '.ls-stage .fl-tab[data-lv="' + { b: 1, s: 2, g: 3 }[k] + '"]';
+      var el = b && Array.prototype.filter.call(document.querySelectorAll(".ls-pres " + b.split(", ").join(", .ls-pres ")), function (x) { return x.offsetParent !== null || x.closest(".pr-top,.pr-bar"); })[0];
       if (el) { ev.preventDefault(); el.click(); }
     });
     // Present mode: the timer follows the slide on screen (a new stage starts its countdown)
@@ -468,13 +474,16 @@
       if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 8) return;
       drag.on = true;
       var r = drag.el.getBoundingClientRect(), g = drag.el.cloneNode(true);
-      g.className += " fl-ghost"; g.style.width = r.width + "px"; g.style.height = r.height + "px";
-      drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
-      (drag.el.closest(".ls-pres") || document.body).appendChild(g); drag.ghost = g;
+      // in Present the slide is zoomed: the ghost gets the same zoom (and the same list around it) so it looks the same
+      var zs = drag.el.closest(".ls-s"), z = (zs && parseFloat(zs.style.zoom)) || 1, host = drag.el.closest(".ls-pres") || document.body;
+      if (drag.el.tagName === "LI") { var wr = document.createElement(drag.el.parentNode.tagName); wr.className = drag.el.parentNode.className + " fl-ghostwrap"; wr.appendChild(g); g = wr; }
+      g.className += " fl-ghost"; g.style.zoom = z; g.style.width = (r.width / z) + "px"; g.style.height = (r.height / z) + "px";
+      drag.dx = drag.x - r.left; drag.dy = drag.y - r.top; drag.z = z;
+      host.appendChild(g); drag.ghost = g;
       drag.el.classList.add("fl-dragging");
     }
     ev.preventDefault();
-    drag.ghost.style.left = (ev.clientX - drag.dx) + "px"; drag.ghost.style.top = (ev.clientY - drag.dy) + "px";
+    drag.ghost.style.left = ((ev.clientX - drag.dx) / drag.z) + "px"; drag.ghost.style.top = ((ev.clientY - drag.dy) / drag.z) + "px";
     document.querySelectorAll(".fl-over").forEach(function (x) { x.classList.remove("fl-over"); });
     var t = target(ev); if (t) t.classList.add("fl-over");
   });
