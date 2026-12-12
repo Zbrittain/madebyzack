@@ -1918,6 +1918,19 @@ html[data-motion="reduce"] .game #f-sellb.f-sellnow{animation:none;box-shadow:0 
 .game .g-splash:is(.g-splash-draw,.g-splash-guess) :is(.g-big,.g-splash-sub){color:#14213d}
 .game .g-splash.g-splash-guess .g-big{color:#0f2a6b}.game .g-splash.g-splash-draw .g-big{color:#4a2a00}
 .game .fx-guesser{position:relative}
-.game .fx-guesser .fx-qmark{position:absolute;right:-84px;top:-34px;width:104px!important;height:104px!important;animation:fx-qbob 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+/* Round 4: pencil and speech bubble share one spot, top right of the face, same size, never over the face */
+.game :is(.fx-drawer,.fx-guesser) .fx-pencil{position:absolute;right:-78px;left:auto;top:-30px;bottom:auto;width:84px!important;height:84px!important;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+.game .fx-guesser .fx-qmark{animation:fx-qbob 1.2s ease-in-out infinite alternate}
 @keyframes fx-qbob{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
 html[data-motion="reduce"] .game .fx-guesser .fx-qmark{animation:none}
+
+/* Round 4 (Zack 2026-12-12): the drawer is shown where the hold button is */
+.game .g-splash-btn{margin:0}.game .g-splash-btn .gbtn{pointer-events:none;box-shadow:0 0 0 4px #fff,0 6px 18px rgba(0,0,0,.2)}
+.game .g-splash-ring{position:absolute;z-index:2;border:4px solid #fff;border-radius:18px;box-shadow:0 0 0 4px #4a2a00,0 0 24px 6px #fff;animation:g-ringpulse 1s ease-in-out infinite alternate;pointer-events:none}
+.game .g-splash-ring>.gbtn{position:absolute;inset:4px;margin:0;pointer-events:none}
+.game .g-splash-ring>span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;background:#4a2a00;color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:1rem}
+.game .g-splash-ring>span::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#4a2a00}
+@keyframes g-ringpulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.game .g-btnglow{animation:g-btnglow .8s ease-in-out 5 alternate}
+@keyframes g-btnglow{from{box-shadow:0 0 0 0 #ffd166}to{box-shadow:0 0 0 8px #ffd166}}
+html[data-motion="reduce"] .game :is(.g-splash-ring,.g-btnglow){animation:none}
