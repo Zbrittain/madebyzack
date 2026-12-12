@@ -456,9 +456,9 @@
     },
     {
      "h": "Delete a shape",
-     "do": "Click a shape, then press Delete.",
+     "do": "Click a shape. Press X, then click Delete.",
      "keys": [
-      "Delete"
+      "X"
      ],
      "t": "Or press X and pick Delete.",
      "stuck": [
@@ -484,6 +484,9 @@
        "verb": "Click Delete",
        "side": "right"
       }
+     ],
+     "kb": [
+      "x"
      ]
     }
    ],
@@ -547,14 +550,7 @@
     },
     {
      "h": "Open Material",
-     "do": "On the right, click the red ball tab, then click + New.",
-     "t": "The tabs are a column of small icons down the right-hand panel. Material is near the bottom.",
-     "stuck": [
-      [
-       "I can't find a New button",
-       "It might already have a material. You can skip to the next step."
-      ]
-     ],
+     "do": "On the right, click the red ball tab.",
      "pics": [
       {
        "img": "blender/material-new.webp",
@@ -571,7 +567,15 @@
        ],
        "verb": "Click the red ball tab",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a material",
+     "do": "Click + New.",
+     "t": "The cube already has a material, so it shows the colour settings straight away. Then skip this step.",
+     "pics": [
       {
        "img": "blender/material-new.webp",
        "hot": [
@@ -588,18 +592,17 @@
        "verb": "Click + New",
        "cap": "The red ball tab is at the bottom of the column."
       }
+     ],
+     "stuck": [
+      [
+       "I can't find a New button",
+       "It might already have a material. You can skip to the next step."
+      ]
      ]
     },
     {
-     "h": "Choose the colour",
-     "do": "Click the white bar next to Base Color and pick a colour.",
-     "t": "Drag the dot around the circle for the colour, and the slider for light or dark.",
-     "stuck": [
-      [
-       "All my shapes changed colour",
-       "They share one material. Click the shape, then click the number next to the material name to make it its own."
-      ]
-     ],
+     "h": "Open the colours",
+     "do": "Click the white bar next to Base Color.",
      "pics": [
       {
        "img": "blender/material.webp",
@@ -615,7 +618,15 @@
         56.25
        ],
        "verb": "Click this bar"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Choose the colour",
+     "do": "Pick a colour on the wheel.",
+     "t": "Drag the dot around the circle for the colour, and the slider for light or dark.",
+     "pics": [
       {
        "img": "blender/fm-pickA.webp",
        "hot": [
@@ -632,6 +643,12 @@
        "verb": "Pick a colour",
        "side": "left"
       }
+     ],
+     "stuck": [
+      [
+       "All my shapes changed colour",
+       "They share one material. Click the shape, then click the number next to the material name to make it its own."
+      ]
      ]
     }
    ],
@@ -1968,10 +1985,8 @@
      ]
     },
     {
-     "h": "Add a second material",
-     "do": "Click the red ball tab. Click the + on the right. Then click New.",
-     "t": "Now there are two materials in the list.",
-     "stuck": [],
+     "h": "Open Material",
+     "do": "Click the red ball tab.",
      "pics": [
       {
        "img": "blender/e-f.webp",
@@ -1988,7 +2003,14 @@
        ],
        "verb": "Click the red ball tab",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a slot",
+     "do": "Click the + on the right.",
+     "pics": [
       {
        "img": "blender/fm-face.webp",
        "hot": [
@@ -2004,7 +2026,15 @@
        ],
        "verb": "Click +",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a second material",
+     "do": "Click New.",
+     "t": "Now there are two materials in the list.",
+     "pics": [
       {
        "img": "blender/fm-plus.webp",
        "hot": [
@@ -2021,12 +2051,12 @@
        "verb": "Then click New",
        "side": "left"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
-     "h": "Choose its colour",
-     "do": "Click the Base Color bar and pick a new colour.",
-     "stuck": [],
+     "h": "Open the colours",
+     "do": "Click the Base Color bar.",
      "pics": [
       {
        "img": "blender/fm-new.webp",
@@ -2043,7 +2073,14 @@
        ],
        "verb": "Click the Base Color bar",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Choose its colour",
+     "do": "Pick a new colour on the wheel.",
+     "pics": [
       {
        "img": "blender/fm-pickA.webp",
        "hot": [
@@ -2060,7 +2097,8 @@
        "verb": "Pick a colour",
        "side": "left"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
      "h": "Assign it",
@@ -2326,11 +2364,8 @@
      ]
     },
     {
-     "h": "Draw the cut",
-     "do": "Click on one edge, then click on another edge.",
-     "mouse": "left",
-     "t": "A green line shows the cut.",
-     "stuck": [],
+     "h": "Start the cut",
+     "do": "Click on one edge.",
      "pics": [
       {
        "img": "blender/kn-k.webp",
@@ -2347,7 +2382,15 @@
        ],
        "verb": "Click this edge",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Finish the line",
+     "do": "Click on another edge.",
+     "t": "A green line shows the cut.",
+     "pics": [
       {
        "img": "blender/kn-line.webp",
        "hot": [
@@ -2364,7 +2407,8 @@
        "verb": "Then click here",
        "side": "right"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
      "h": "Finish",
@@ -2428,10 +2472,8 @@
      ]
     },
     {
-     "h": "Subdivide",
-     "do": "Click Edge at the top, then Subdivide.",
-     "t": "Every face is split into smaller ones.",
-     "stuck": [],
+     "h": "Open Edge",
+     "do": "Click Edge at the top.",
      "pics": [
       {
        "img": "blender/sd-a.webp",
@@ -2448,7 +2490,15 @@
        ],
        "verb": "Click Edge",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Subdivide",
+     "do": "Click Subdivide.",
+     "t": "Every face is split into smaller ones.",
+     "pics": [
       {
        "img": "blender/sd-menu.webp",
        "hot": [
@@ -2465,18 +2515,12 @@
        "verb": "Click Subdivide",
        "side": "right"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
-     "h": "Do more cuts",
-     "do": "Click the small Subdivide box at the bottom left and change Number of Cuts.",
-     "t": "Try 3. More cuts means more detail, but a slower computer.",
-     "stuck": [
-      [
-       "The box disappeared",
-       "It goes when you do anything else. Ctrl and Z, then Subdivide again."
-      ]
-     ],
+     "h": "Open the box",
+     "do": "Click the small Subdivide box at the bottom left.",
      "pics": [
       {
        "img": "blender/sd-done.webp",
@@ -2493,7 +2537,15 @@
        ],
        "verb": "Click here",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Do more cuts",
+     "do": "Change Number of Cuts.",
+     "t": "Try 3. More cuts means more detail, but a slower computer.",
+     "pics": [
       {
        "img": "blender/sd-panel.webp",
        "hot": [
@@ -2510,6 +2562,12 @@
        "verb": "Change this number",
        "side": "right"
       }
+     ],
+     "stuck": [
+      [
+       "The box disappeared",
+       "It goes when you do anything else. Ctrl and Z, then Subdivide again."
+      ]
      ]
     },
     {
@@ -2546,14 +2604,12 @@
    "aim": "Use different lights for daylight or a spotlight on stage.",
    "steps": [
     {
-     "h": "Add a sun",
-     "do": "Press Shift and A, then Light, then Sun.",
+     "h": "Open Add",
+     "do": "Press Shift and A, then point at Light.",
      "keys": [
       "Shift",
       "A"
      ],
-     "t": "A sun lights everything from one direction, like daylight.",
-     "stuck": [],
      "kb": [
       "shift",
       "a"
@@ -2574,7 +2630,15 @@
        ],
        "verb": "Point to Light",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a sun",
+     "do": "Click Sun.",
+     "t": "A sun lights everything from one direction, like daylight.",
+     "pics": [
       {
        "img": "blender/li-sub.webp",
        "hot": [
@@ -2591,7 +2655,8 @@
        "verb": "Click Sun",
        "side": "right"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
      "h": "Point the sun",
@@ -2617,14 +2682,12 @@
      ]
     },
     {
-     "h": "Add a spot light",
-     "do": "Shift and A, Light, Spot. Move it above a shape.",
+     "h": "Open Add",
+     "do": "Press Shift and A, then point at Light.",
      "keys": [
       "Shift",
       "A"
      ],
-     "t": "A spot light makes a circle of light, like on a stage.",
-     "stuck": [],
      "kb": [
       "shift",
       "a"
@@ -2645,7 +2708,15 @@
        ],
        "verb": "Point to Light",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a spot light",
+     "do": "Click Spot. Then move it above a shape.",
+     "t": "A spot light makes a circle of light, like on a stage.",
+     "pics": [
       {
        "img": "blender/li-sub.webp",
        "hot": [
@@ -2662,7 +2733,8 @@
        "verb": "Click Spot",
        "side": "right"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
      "h": "Check the brightness",
@@ -2918,15 +2990,8 @@
      ]
     },
     {
-     "h": "Make it a video",
-     "do": "Set Media Type to Video, then Container to MPEG-4.",
-     "t": "MPEG-4 makes an .mp4 that plays on most computers.",
-     "stuck": [
-      [
-       "I can't see Media Type",
-       "Scroll down a little in the Output panel. In older Blender, set File Format to FFmpeg Video instead."
-      ]
-     ],
+     "h": "Open Media Type",
+     "do": "Click the Media Type box.",
      "pics": [
       {
        "img": "blender/out-1.webp",
@@ -2943,7 +3008,14 @@
        ],
        "verb": "Click Media Type",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Pick Video",
+     "do": "Click Video.",
+     "pics": [
       {
        "img": "blender/out-media.webp",
        "hot": [
@@ -2959,7 +3031,14 @@
        ],
        "verb": "Click Video",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Open Encoding",
+     "do": "Click Encoding to open it.",
+     "pics": [
       {
        "img": "blender/out-video.webp",
        "hot": [
@@ -2975,7 +3054,14 @@
        ],
        "verb": "Click Encoding",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Open Container",
+     "do": "Click the Container box.",
+     "pics": [
       {
        "img": "blender/out-enc.webp",
        "hot": [
@@ -2991,7 +3077,15 @@
        ],
        "verb": "Click Container",
        "side": "left"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Pick MPEG-4",
+     "do": "Click MPEG-4.",
+     "t": "MPEG-4 makes an .mp4 that plays on most computers.",
+     "pics": [
       {
        "img": "blender/out-cont.webp",
        "hot": [
@@ -3008,26 +3102,17 @@
        "verb": "Click MPEG-4",
        "side": "left"
       }
+     ],
+     "stuck": [
+      [
+       "I can't see Media Type",
+       "Scroll down a little in the Output panel. In older Blender, set File Format to FFmpeg Video instead."
+      ]
      ]
     },
     {
-     "h": "Render it",
-     "do": "Click Render at the top, then Render Animation.",
-     "keys": [
-      "Ctrl",
-      "F12"
-     ],
-     "t": "Each frame is drawn one at a time, so wait until it reaches the end.",
-     "stuck": [
-      [
-       "It's taking ages",
-       "That's normal. Fewer frames or a smaller size is quicker."
-      ],
-      [
-       "It's all black",
-       "Add a light, and check the camera is pointing at your shapes."
-      ]
-     ],
+     "h": "Open Render",
+     "do": "Click Render at the very top.",
      "pics": [
       {
        "img": "blender/out-0.webp",
@@ -3044,7 +3129,19 @@
        ],
        "verb": "Click Render",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Render it",
+     "do": "Click Render Animation.",
+     "t": "Each frame is drawn one at a time, so wait until it reaches the end. Shortcut: Ctrl and F12.",
+     "keys": [
+      "Ctrl",
+      "F12"
+     ],
+     "pics": [
       {
        "img": "blender/out-rmenu.webp",
        "hot": [
@@ -3061,6 +3158,16 @@
        "verb": "Click Render Animation",
        "side": "right"
       }
+     ],
+     "stuck": [
+      [
+       "It's taking ages",
+       "That's normal. Fewer frames or a smaller size is quicker."
+      ],
+      [
+       "It's all black",
+       "Add a light, and check the camera is pointing at your shapes."
+      ]
      ]
     }
    ],
@@ -3073,18 +3180,8 @@
    "ext": true,
    "steps": [
     {
-     "h": "Build the scene",
-     "do": "Add a plane for the floor and a UV Sphere for the ball. Shade Smooth the ball.",
-     "keys": [
-      "Shift",
-      "A"
-     ],
-     "t": "Give them both colours.",
-     "stuck": [],
-     "kb": [
-      "shift",
-      "a"
-     ],
+     "h": "Add a floor",
+     "do": "Click Add at the top.",
      "pics": [
       {
        "img": "blender/pm-add.webp",
@@ -3101,7 +3198,14 @@
        ],
        "verb": "Click Add",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Pick Plane",
+     "do": "Point at Mesh, then click Plane.",
+     "pics": [
       {
        "img": "blender/pm-mesh.webp",
        "hot": [
@@ -3117,7 +3221,14 @@
        ],
        "verb": "Mesh, then Plane",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Add a ball",
+     "do": "Click Add again.",
+     "pics": [
       {
        "img": "blender/pm-add.webp",
        "hot": [
@@ -3133,7 +3244,15 @@
        ],
        "verb": "Click Add again",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Pick UV Sphere",
+     "do": "Point at Mesh, then click UV Sphere.",
+     "t": "Give them both colours.",
+     "pics": [
       {
        "img": "blender/pm-mesh.webp",
        "hot": [
@@ -3150,7 +3269,32 @@
        "verb": "Mesh, then UV Sphere",
        "side": "right"
       }
-     ]
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Smooth the ball",
+     "do": "Right-click the ball, then click Shade Smooth.",
+     "t": "Give the floor and ball a colour each.",
+     "pics": [
+      {
+       "img": "blender/shade-smooth.webp",
+       "hot": [
+        25.43,
+        31.09,
+        36.0,
+        6.17
+       ],
+       "zoom": [
+        21.88,
+        38.0,
+        43.75
+       ],
+       "verb": "Click Shade Smooth",
+       "side": "left"
+      }
+     ],
+     "stuck": []
     },
     {
      "h": "Ball up high",
@@ -3264,16 +3408,8 @@
    "result": "blender-snowman",
    "steps": [
     {
-     "h": "Clear the cube",
-     "do": "Click the cube. Press X, then click Delete.",
-     "keys": [
-      "X"
-     ],
-     "kb": [
-      "x"
-     ],
-     "card": 3,
-     "stuck": [],
+     "h": "Pick the cube",
+     "do": "Click the cube.",
      "pics": [
       {
        "img": "blender/pm-start.webp",
@@ -3290,7 +3426,20 @@
        ],
        "verb": "Click the cube",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Delete it",
+     "do": "Press X, then click Delete.",
+     "keys": [
+      "X"
+     ],
+     "kb": [
+      "x"
+     ],
+     "pics": [
       {
        "img": "blender/pm-x.webp",
        "hot": [
@@ -3307,7 +3456,9 @@
        "verb": "Click Delete",
        "side": "right"
       }
-     ]
+     ],
+     "card": 3,
+     "stuck": []
     },
     {
      "h": "Add a big ball",
@@ -3621,15 +3772,8 @@
    "result": "blender-tree",
    "steps": [
     {
-     "h": "Clear the cube",
-     "do": "Click the cube. Press X, then click Delete.",
-     "keys": [
-      "X"
-     ],
-     "kb": [
-      "x"
-     ],
-     "stuck": [],
+     "h": "Pick the cube",
+     "do": "Click the cube.",
      "pics": [
       {
        "img": "blender/pm-start.webp",
@@ -3646,7 +3790,20 @@
        ],
        "verb": "Click the cube",
        "side": "right"
-      },
+      }
+     ],
+     "stuck": []
+    },
+    {
+     "h": "Delete it",
+     "do": "Press X, then click Delete.",
+     "keys": [
+      "X"
+     ],
+     "kb": [
+      "x"
+     ],
+     "pics": [
       {
        "img": "blender/pm-x.webp",
        "hot": [
@@ -3663,7 +3820,8 @@
        "verb": "Click Delete",
        "side": "right"
       }
-     ]
+     ],
+     "stuck": []
     },
     {
      "h": "The trunk",
