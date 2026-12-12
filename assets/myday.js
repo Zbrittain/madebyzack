@@ -423,7 +423,7 @@
   }
   // ---- Resources (2026-12-10, Zack: every teacher can pick a lesson or materials for a class on a day and period,
   // from the timetable or the scheme of work). tt.res {w, k, t, u}: w = "c|class|date|period" or "s|year|unit|lesson".
-  var slot = null, pickW = null, pto = "c", ptab = "lessons", ptop = "", pk3 = null, sowY = 0, sowEd = -1, sowPick = -1, opts = [], BANK = null, MINE = null;
+  var slot = null, pickW = null, pto = "c", ptab = "lessons", ptop = "", pk3 = null, sowY = 0, sowEd = -1, sowPick = -1, sowOpen = {}, sowMore = false, sowAddU = -1, opts = [], BANK = null, MINE = null;
   var KICO = { lesson: "book", topic: "layers", exam: "file", game: "play", link: "link", page: "monitor" };
   function isClass(r) { return !r.mt && !isSup(r) && /^(y\d+|misc)( cc\d+)?$/.test(kind(r)) && !/^duty$/i.test((r.g || "").trim()); }
   function slotAttr(g, dt, p) { return ' role="button" tabindex="0" data-sg="' + esc(g) + '" data-sdt="' + dt + '" data-sp="' + esc(p) + '" title="Pick a lesson or materials for this class"'; }
@@ -612,37 +612,52 @@
     var list = [], units = [], up = upcoming(sowY);
     (sow || []).forEach(function (x, gi) { if (x.y === sowY) list.push({ x: x, gi: gi, i: list.length }); });
     list.forEach(function (o) { var u = units.filter(function (z) { return z.u === o.x.u; })[0]; if (!u) units.push(u = { u: o.x.u, un: o.x.un, ls: [] }); u.ls.push(o); });
-    var h = '<div class="md-set md-less md-sow"><div class="md-hd"><div><h1>Scheme of work</h1><p class="md-sub">Plan each year\'s lessons. What you pick for a lesson here shows for every class in that year when they reach it.</p></div>' +
+    var h = '<div class="md-set md-less md-sow"><div class="md-hd"><div><h1>Scheme of work</h1><p class="md-sub">Your lessons for each year, in order. Tap a lesson to change it. Classes move down the list as you teach them.</p></div>' +
       '<button type="button" class="md-cancel" data-act="cancel" style="margin-left:auto">Done</button></div>';
-    h += '<div class="md-tog md-ytabs" role="group" aria-label="Year">' + ys.map(function (y) { return '<button type="button" class="y' + Math.min(y, 11) + '" data-sowy="' + y + '" aria-pressed="' + (y === sowY) + '">Year ' + y + "</button>"; }).join("") + "</div>";
+    h += '<div class="sw-top"><div class="md-tog md-ytabs" role="group" aria-label="Year">' + ys.map(function (y) { return '<button type="button" class="y' + Math.min(y, 11) + '" data-sowy="' + y + '" aria-pressed="' + (y === sowY) + '">Year ' + y + "</button>"; }).join("") + "</div>" +
+      '<button type="button" class="md-cancel sw-more" data-act="sowmore" aria-pressed="' + !!sowMore + '">' + (I.layers || "") + "<span>Ready-made and copy</span></button></div>";
+    // 2026-12-12 tidy-up (Zack: "ugly buttons", "L1 for all units"): fold-up unit cards with progress dots, plain
+    // numbered lesson rows (tap one to edit it in the side panel), one "Add a lesson" per unit, extras under More.
+    var hereAt = {}, gsY = classesOf(sowY);
+    gsY.forEach(function (g) { var ns = nextSlot(g), L = ns ? lessonFor(g, ns.dt, ns.p) : null; if (L && !L.last) (hereAt[L.i] = hereAt[L.i] || []).push(g); });
+    var minAt = Math.min.apply(null, Object.keys(hereAt).map(Number).concat([1e9]));
+    if (sowOpen.y !== sowY) { sowOpen = { y: sowY }; units.forEach(function (u) { if (u.ls.some(function (o) { return hereAt[o.i]; })) sowOpen[u.u] = 1; }); if (units.length && Object.keys(sowOpen).length < 2) sowOpen[units[0].u] = 1; }
     h += '<div class="md-sgrid md-sowgrid"><div class="md-sowmain y' + Math.min(sowY, 11) + '">';
-    if (!units.length) h += '<p class="md-none">No Year ' + sowY + " lessons yet. Start from a ready-made scheme, or add your own units below.</p>" + readyBox(true);
+    var splittable = sowY < 10 ? units.filter(function (u) { var t = ks3Of(u.un); return u.ls.length === 1 && t && ((t[3] || {})[String(sowY)] || []).length > 1; }) : [];
+    if (splittable.length) h += '<div class="md-ready sw-split"><b>' + (I.layers || "") + "Split KS3 topics into lessons</b><span>" + splittable.length + (splittable.length === 1 ? " unit has" : " units have") + " just one lesson. Split each into one lesson per learning goal for Year " + sowY + '.</span><div><button type="button" class="md-add" data-act="ks3split">' + (I.plus || "") + "<span>Split them</span></button></div></div>";
+    if (sowMore || !units.length) h += (units.length ? "" : '<p class="md-none">No Year ' + sowY + " lessons yet. Start from a ready-made scheme, or add your own unit below.</p>") + readyBox(!units.length) +
+      (units.length ? '<div class="md-copyy"><b>Copy Year ' + sowY + "'s scheme to</b><div>" + [7, 8, 9, 10, 11, 12, 13].filter(function (y) { return y !== sowY; }).map(function (y) { return '<button type="button" class="md-cancel" data-sowcopy="' + y + '">Year ' + y + "</button>"; }).join("") + "</div></div>" : "");
     units.forEach(function (u, ui) {
-      h += '<div class="md-unit"><h2><span>Unit ' + esc(u.u) + "</span>" + esc(u.un) + '<span class="md-umv">' + (ui > 0 ? '<button type="button" class="md-arr" data-umv="' + ui + '|-1" title="Move this unit earlier"><span>Move up</span></button>' : "") +
-        (ui < units.length - 1 ? '<button type="button" class="md-arr" data-umv="' + ui + '|1" title="Move this unit later"><span>Move down</span></button>' : "") + "</span></h2>";
-      u.ls.forEach(function (o) {
-        if (sowEd === o.gi) {
-          h += '<div class="md-srow ed"><b class="md-sn">L' + esc(o.x.l) + '</b><input id="mf-sn" maxlength="100" value="' + esc(o.x.n) + '" aria-label="Lesson name">' +
-            '<button type="button" class="tc-btn" data-act="sowsave">' + (I.checkcircle || "") + '<span>Save</span></button><button type="button" class="md-del" data-act="sowdel">Delete</button><button type="button" class="md-cancel" data-act="sowedx">Cancel</button>' +
-            '<div class="md-sedx"><button type="button" class="md-arr" data-sowmv="-1" title="Move up"><span>Move up</span></button><button type="button" class="md-arr" data-sowmv="1" title="Move down"><span>Move down</span></button>' +
-            '<button type="button" class="md-okb sm" data-act="sowdbl" aria-pressed="' + (o.x.d === 2) + '">' + (I.clock || "") + "<span>Double lesson</span></button></div></div>";
-          return;
-        }
-        var rs = resAt(sKey(o.x)), cl = up[o.i] || [];
-        h += '<div class="md-srow' + (sowPick === o.gi ? " pk" : "") + '"><b class="md-sn">L' + esc(o.x.l) + '</b><div class="md-sbody"><span class="md-sname">' + esc(o.x.n) + (o.x.d === 2 ? ' <small class="md-dbl">Double</small>' : "") + "</span>" +
-          (rs.length ? '<div class="md-rsl">' + rs.map(chip).join("") + "</div>" : "") +
-          (cl.length ? '<div class="md-scl">' + cl.map(function (c) { var dt = fromIso(c.dt); return '<button type="button" class="md-scls ' + kind({ g: c.g }) + '"' + slotAttr(c.g, c.dt, c.p) + ">" + esc(c.g) + " <small>" + esc(DAYS[(dt.getDay() + 6) % 7].slice(0, 3) + " " + dt.getDate() + " " + MONTHS[dt.getMonth()].slice(0, 3)) + "</small></button>"; }).join("") + "</div>" : "") +
-          '</div><div class="md-sacts"><button type="button" class="md-add" data-sowpick="' + o.gi + '">' + (I.plus || "") + '<span>Pick</span></button><button type="button" class="md-arr" data-sowed="' + o.gi + '" title="Rename or delete">' + (I.pen || "") + '<span class="sr">Rename or delete</span></button></div></div>';
-      });
-      h += '<div class="md-sadd"><input id="mf-nl' + ui + '" maxlength="100" placeholder="New lesson name" aria-label="New lesson in unit ' + esc(u.u) + '"><button type="button" class="md-add" data-sowaddl="' + ui + '">' + (I.plus || "") + "<span>Add lesson</span></button></div></div>";
+      var open = !!sowOpen[u.u], here = [];
+      u.ls.forEach(function (o) { (hereAt[o.i] || []).forEach(function (g) { here.push(g); }); });
+      var dots = u.ls.map(function (o) { return '<i class="' + (hereAt[o.i] ? "at" : o.i < minAt ? "done" : "") + '"></i>'; }).join("");
+      h += '<div class="sw-unit' + (open ? " open" : "") + '"><button type="button" class="sw-uh" data-uo="' + esc(u.u) + '" aria-expanded="' + open + '"><span class="sw-un">' + (ui + 1) + '</span><span class="sw-ut"><b>' + esc(u.un) + "</b><small>" +
+        u.ls.length + (u.ls.length === 1 ? " lesson" : " lessons") + (here.length ? " · " + esc(here.join(", ")) + " here" : u.ls[u.ls.length - 1].i < minAt && minAt < 1e9 ? " · done" : "") + '</small></span><span class="sw-dots">' + dots + '</span><span class="sw-chev">' + (open ? I.arrowleft : I.arrowright) + "</span></button>";
+      if (open) {
+        h += '<div class="sw-ls">' + u.ls.map(function (o) {
+          var rs = resAt(sKey(o.x)), cl = hereAt[o.i] || [];
+          var icons = rs.slice(0, 3).map(function (r) { return '<span class="sw-ic" title="' + esc(r.t) + '">' + (I[KICO[r.k] || "link"] || "") + "</span>"; }).join("");
+          return '<button type="button" class="sw-l' + (sowPick === o.gi ? " sel" : "") + (o.i < minAt && minAt < 1e9 ? " done" : "") + '" data-sowpick="' + o.gi + '"><span class="sw-n">' + esc(o.x.l) + '</span><span class="sw-nm"><b>' + esc(o.x.n) + (o.x.d === 2 ? ' <small class="md-dbl">Double</small>' : "") + "</b><small>" +
+            (rs.length ? rs.length + (rs.length === 1 ? " thing" : " things") + " attached" : "Nothing attached yet") + '</small></span><span class="sw-ics">' + icons + "</span>" + (cl.length ? '<span class="sw-here">' + esc(cl.join(" · ")) + " next</span>" : "") + "</button>";
+        }).join("");
+        h += sowAddU === ui ? '<div class="md-sadd sw-add"><input id="mf-nl' + ui + '" maxlength="100" placeholder="New lesson name" aria-label="New lesson in ' + esc(u.un) + '"><button type="button" class="tc-btn" data-sowaddl="' + ui + '">' + (I.plus || "") + '<span>Add</span></button><button type="button" class="md-cancel" data-uadd="-1">Cancel</button></div>'
+          : '<div class="sw-foot"><button type="button" class="sw-addl" data-uadd="' + ui + '">' + (I.plus || "") + "<span>Add a lesson</span></button>" +
+            '<span class="sw-umv">' + (ui > 0 ? '<button type="button" class="sw-ib" data-umv="' + ui + '|-1" title="Move this unit up">' + (I.arrowleft || "") + '<span class="sr">Move unit up</span></button>' : "") +
+            (ui < units.length - 1 ? '<button type="button" class="sw-ib dn" data-umv="' + ui + '|1" title="Move this unit down">' + (I.arrowright || "") + '<span class="sr">Move unit down</span></button>' : "") + "</span></div>";
+        h += "</div>";
+      }
+      h += "</div>";
     });
     h += '<div class="md-sadd md-saddu"><input id="mf-nu" maxlength="80" placeholder="New unit name, e.g. Networks" aria-label="New unit name"><button type="button" class="md-add" data-act="sowaddu">' + (I.plus || "") + "<span>Add unit</span></button></div>";
-    if (units.length) h += readyBox(false) + '<div class="md-copyy"><b>Copy Year ' + sowY + "'s scheme to</b><div>" + [7, 8, 9, 10, 11, 12, 13].filter(function (y) { return y !== sowY; }).map(function (y) { return '<button type="button" class="md-cancel" data-sowcopy="' + y + '">Year ' + y + "</button>"; }).join("") + "</div></div>";
     h += '<p class="md-msg" id="md-msg" aria-live="polite">' + esc(msg) + "</p></div>";
     var pk = sow[sowPick];
     if (pk && pk.y === sowY) {
-      h += '<div class="md-sowside"><div class="md-hd"><h2>' + esc("Lesson " + pk.l + ": " + pk.n) + '</h2><button type="button" class="md-cancel" data-act="sowpickx" style="margin-left:auto">Close</button></div>' +
-        resList(sKey(pk), "Nothing picked yet.") + picker({ w: sKey(pk), t: "Add a lesson or materials" }, null, sowY) + "</div>";
+      h += '<div class="md-sowside sw-side"><div class="md-hd"><span class="md-k">' + esc("Year " + pk.y + " · " + pk.un + " · lesson " + pk.l) + '</span><button type="button" class="md-cancel" data-act="sowpickx" style="margin-left:auto">Close</button></div>' +
+        '<div class="sw-name"><input id="mf-sn" maxlength="100" value="' + esc(pk.n) + '" aria-label="Lesson name"><button type="button" class="md-cancel" data-act="sowsave">Rename</button></div>' +
+        '<div class="sw-tools"><button type="button" class="md-okb sm" data-act="sowdbl" aria-pressed="' + (pk.d === 2) + '">' + (I.clock || "") + "<span>Double lesson</span></button>" +
+        '<button type="button" class="sw-ib" data-sowmv="-1" title="Move up">' + (I.arrowleft || "") + '<span class="sr">Move up</span></button><button type="button" class="sw-ib dn" data-sowmv="1" title="Move down">' + (I.arrowright || "") + '<span class="sr">Move down</span></button>' +
+        '<button type="button" class="md-del" data-act="sowdel">Delete</button></div>' +
+        '<h3 class="md-h2s">Teach with</h3>' + resList(sKey(pk), "Nothing attached yet.") + picker({ w: sKey(pk), t: "Add a lesson or materials" }, null, sowY) + "</div>";
     } else {
       var gs = classesOf(sowY);
       h += '<div class="md-sowside"><h2>Where each class is up to</h2><p class="md-sub">The lesson each class does next. A class moves on one lesson every time you teach it (days off are skipped).</p><div class="md-lgrid">';
@@ -667,7 +682,11 @@
   // order (one unit per topic with its page attached). Units the year already has (same name) are left alone.
   function readyUnits(mode) {
     if (mode === "ks3") return (C.ks3 || []).filter(function (t) { return /^\/ks3\/learn\//.test(t[1]) && (t[2] || []).indexOf(sowY) >= 0; })
-      .map(function (t) { return { un: t[0], ls: [{ n: t[0], res: [{ k: "page", t: t[0], u: t[1] }] }] }; });
+      .map(function (t) {   // one lesson per learning goal for that year (2026-12-12: was one lesson per topic)
+        var gl = (t[3] || {})[String(sowY)] || [], pg = [{ k: "page", t: t[0], u: t[1] }];
+        var nice = function (x) { x = String(x).replace(/\.$/, ""); return x.length > 70 ? x.slice(0, 68).replace(/\s+\S*$/, "") + "..." : x; };
+        return { un: t[0], ls: gl.length ? gl.map(function (x) { return { n: nice(x), res: pg }; }) : [{ n: t[0], res: pg }] };
+      });
     return (C.gcse || []).filter(function (t) { return mode === "all" || (mode === "p1") === (String(t.c).charAt(0) === "1"); }).map(function (t) {
       return { u: t.c, un: t.n, ls: t.s.map(function (x) {
         var r = [{ k: "topic", t: x[0] + " " + x[1], u: x[2] }];
@@ -676,6 +695,30 @@
         return { n: x[0] + " " + x[1], res: r };
       }) };
     });
+  }
+  function ks3Of(un) { return (C.ks3 || []).filter(function (t) { return t[0] === un && /^\/ks3\/learn\//.test(t[1]); })[0] || null; }
+  function ks3Split() {   // a KS3 unit with one lesson becomes one lesson per goal; classes stay at the start of their unit
+    var m = monday(new Date()), out = [], nres = (res || []).slice(), map = [], at = {};
+    (plan || []).concat(classesOf(sowY).map(function (g) { return { g: g }; })).forEach(function (x) {
+      if (year(x.g) !== sowY || at[x.g]) return;
+      var ns = nextSlot(x.g), L = ns ? lessonFor(x.g, ns.dt, ns.p) : lessonFor(x.g, m); if (L && !L.unset) at[x.g] = { x: L.x, dt: ns ? iso(ns.dt) : iso(m) };
+    });
+    var n = 0, same = function (a2, b2) { return a2 === b2; };
+    (sow || []).forEach(function (x) {
+      if (x.y !== sowY) { out.push(x); return; }
+      var t = ks3Of(x.un), gl = t ? (t[3] || {})[String(sowY)] || [] : [], solo = (sow || []).filter(function (z) { return z.y === sowY && z.u === x.u; }).length === 1;
+      if (!solo || gl.length < 2) { map.push({ old: x, i: n++ }); out.push(x); return; }
+      var first = n, old = resAt(sKey(x));
+      gl.forEach(function (g0, k) {
+        var nx = { y: x.y, u: x.u, un: x.un, l: String(k + 1), n: String(g0).replace(/\.$/, "").slice(0, 100) };
+        out.push(nx); n++;
+        if (k > 0) old.forEach(function (r) { nres.push(Object.assign({}, r, { w: sKey(nx) })); });
+      });
+      map.push({ old: x, i: first });
+    });
+    var np = (plan || []).filter(function (x) { return year(x.g) !== sowY; });
+    Object.keys(at).forEach(function (g) { var hit = map.filter(function (z) { return same(z.old, at[g].x); })[0]; if (hit) np.push({ g: g, i: hit.i, wk: at[g].dt }); });
+    saveTT({ sow: out, res: nres, plan: np }, "Split into lessons. Each class starts at lesson 1 of the unit it was on.");
   }
   function readyBox(big) {
     var opts = sowY >= 10 ? [["all", "Whole OCR course", "1.1 to 2.5"], ["p1", "Paper 1 topics", "1.1 to 1.6"], ["p2", "Paper 2 topics", "2.1 to 2.5"]] : sowY >= 7 ? [["ks3", "KS3 topics for Year " + sowY, "in site order"]] : [];
@@ -762,7 +805,7 @@
       var s5 = sow.slice(); s5[sowEd] = s5[k2]; s5[k2] = cur;
       var map = {}, num = 0;
       s5 = s5.map(function (x) { if (x.y !== cur.y || x.u !== cur.u) return x; var nx2 = Object.assign({}, x, { l: String(++num) }); map[sKey(x)] = sKey(nx2); return nx2; });
-      saveTT({ sow: s5, res: (res || []).map(function (r) { return map[r.w] ? Object.assign({}, r, { w: map[r.w] }) : r; }) }, "Moved.", function () { sowEd = k2; });
+      saveTT({ sow: s5, res: (res || []).map(function (r) { return map[r.w] ? Object.assign({}, r, { w: map[r.w] }) : r; }) }, "Moved.", function () { sowEd = k2; if (sowPick >= 0) sowPick = k2; });
       return true;
     }
     if (a === "sowdbl" && sowEd >= 0) {
@@ -771,8 +814,12 @@
       return true;
     }
     if (b.dataset.sowy) { sowY = +b.dataset.sowy; sowEd = -1; sowPick = -1; draw(); return true; }
-    if (b.dataset.sowpick) { sowPick = +b.dataset.sowpick === sowPick ? -1 : +b.dataset.sowpick; sowEd = -1; draw(); return true; }
-    if (a === "sowpickx") { sowPick = -1; draw(); return true; }
+    if (b.dataset.sowpick) { sowPick = +b.dataset.sowpick === sowPick ? -1 : +b.dataset.sowpick; sowEd = sowPick; draw(); if (sowPick >= 0 && window.innerWidth <= 1000) { var sd0 = root.querySelector(".sw-side"); if (sd0) sd0.scrollIntoView({ block: "start" }); } return true; }
+    if (a === "sowpickx") { sowPick = -1; sowEd = -1; draw(); return true; }
+    if (b.dataset.uo != null) { sowOpen[b.dataset.uo] = sowOpen[b.dataset.uo] ? 0 : 1; draw(); return true; }
+    if (b.dataset.uadd != null) { sowAddU = +b.dataset.uadd; draw(); var nf = document.getElementById("mf-nl" + sowAddU); if (nf) nf.focus(); return true; }
+    if (a === "sowmore") { sowMore = !sowMore; draw(); return true; }
+    if (a === "ks3split") { ks3Split(); return true; }
     if (b.dataset.sowed) { sowEd = +b.dataset.sowed; sowPick = -1; draw(); var f = document.getElementById("mf-sn"); if (f) f.focus(); return true; }
     if (a === "sowedx") { sowEd = -1; draw(); return true; }
     var yi = function (gi) { var n = 0; for (var i = 0; i < gi; i++) if (sow[i].y === sowY) n++; return n; };
@@ -780,13 +827,13 @@
       var nn = v("mf-sn"); if (!nn) { say("Give the lesson a name."); return true; }
       var s2 = sow.slice(); s2[sowEd] = Object.assign({}, s2[sowEd], { n: nn });
       if (document.activeElement) document.activeElement.blur();
-      saveTT({ sow: s2 }, "Saved.", function () { sowEd = -1; });
+      saveTT({ sow: s2 }, "Saved.", function () { if (sowPick < 0) sowEd = -1; });
       return true;
     }
     if (a === "sowdel") {
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return true; }
       var gone = sow[sowEd], k0 = yi(sowEd);
-      saveTT({ sow: sow.filter(function (x, i) { return i !== sowEd; }), plan: shiftPlan(k0, -1), res: (res || []).filter(function (x) { return x.w !== sKey(gone); }) }, "Deleted.", function () { sowEd = -1; });
+      saveTT({ sow: sow.filter(function (x, i) { return i !== sowEd; }), plan: shiftPlan(k0, -1), res: (res || []).filter(function (x) { return x.w !== sKey(gone); }) }, "Deleted.", function () { sowEd = -1; sowPick = -1; });
       return true;
     }
     if (b.dataset.sowaddl != null) {
@@ -797,7 +844,7 @@
       (sow || []).forEach(function (x, i) { if (x.y === sowY && x.u === uu) { last = i; un = x.un; top = Math.max(top, parseInt(x.l, 10) || 0); } });
       var s3 = sow.slice(); s3.splice(last + 1, 0, { y: sowY, u: uu, un: un, l: String(top + 1), n: nm });
       if (document.activeElement) document.activeElement.blur();
-      saveTT({ sow: s3, plan: shiftPlan(yi(last) + 1, 1) }, "Added " + nm + ".");
+      saveTT({ sow: s3, plan: shiftPlan(yi(last) + 1, 1) }, "Added " + nm + ".", function () { sowAddU = -1; });
       return true;
     }
     if (a === "sowaddu") {

@@ -1002,7 +1002,7 @@ def md_cfg():
     ready-made lessons, GCSE topic pages, KS3 pages, code lessons and teacher tools."""
     gcse = [{"c": t["code"], "n": t["name"], "s": [[c, n, sub_url(c)] for c, n in t["subs"]]} for t in teach_topics()]
     k3 = json.load(open(os.path.join(ROOT, "content", "ks3.json"), encoding="utf-8"))
-    ks3 = [[t["name"], f'/ks3/learn/{t["slug"]}/', t.get("years", [])] for t in k3.get("learn", [])]
+    ks3 = [[t["name"], f'/ks3/learn/{t["slug"]}/', t.get("years", []), {y: v.get("goals", []) for y, v in (t.get("y") or {}).items()}] for t in k3.get("learn", [])]
     ks3 += [[p["name"], k3_card_url(p["slug"]), p.get("years", [])] for p in k3.get("make", [])]
     code = [[f'{L["name"]}: {x["title"]}', f'/code/{L["id"]}/{x["slug"]}/'] for L in json.load(open(os.path.join(ROOT, "content", "learn.json"), encoding="utf-8"))["langs"] for x in L.get("lessons", [])]
     tools = [["Exam builder", "/revise/", "exam"], ["Fast Four starter", "/teach/fast-four/", "exam"], ["Host a game", "/play/host/", "game"],
