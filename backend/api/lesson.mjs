@@ -154,7 +154,8 @@ export async function lessonRoute({ path, body, code, meta, pid, isHost, games, 
                   players: kids.length, now, slide: meta.slide || 0, st: meta.st == null ? -1 : meta.st,
                   ends: meta.ends || 0, left: meta.left || 0, paused: !!meta.paused, shown: meta.shown || [] };
     const mine = kids.find((p) => p.sk === "p#" + pid);
-    if (mine) out.me = { nick: mine.nick, look: mine.look || null, help: (mine.lp || {}).help || "", gems: (mine.lp || {}).gems || 0, done: Object.keys((mine.lp || {}).done || {}).map(Number), marks: (mine.lp || {}).marks || {} };
+    if (mine) out.me = { nick: mine.nick, look: mine.look || null, help: (mine.lp || {}).help || "", gems: (mine.lp || {}).gems || 0, done: Object.keys((mine.lp || {}).done || {}).map(Number), marks: (mine.lp || {}).marks || {},
+      right: Object.values((mine.lp || {}).done || {}).reduce((a, x) => a + x[0], 0), n: Object.values((mine.lp || {}).done || {}).reduce((a, x) => a + x[1], 0) };
     const row = (p) => { const lp = p.lp || {}, d = Object.values(lp.done || {});
       return { pid: p.sk.slice(2), nick: p.nick, look: p.look || null, gold: !!p.gold, at: lp.at || 0, stuck: !!lp.stuck, help: lp.help || "", left: lp.left || 0,
                gems: lp.gems || 0, acts: d.length, wrote: Object.keys(lp.ans || {}).length, marked: Object.values(lp.marks || {}).reduce((a, x) => a + x[0], 0), right: d.reduce((a, x) => a + x[0], 0), n: d.reduce((a, x) => a + x[1], 0), seen: lp.seen || 0 }; };
@@ -171,8 +172,9 @@ export async function lessonRoute({ path, body, code, meta, pid, isHost, games, 
       for (const r of Object.values(res)) { const top = Object.entries(r.m).sort((a, b) => b[1] - a[1])[0]; r.m = top ? top : null; }
       out.res = res;
     }
-    // the podium and the Brittcoin prize rank by Gems (podium.mjs SCORE.lesson)
-    if (isHost || meta.phase === "done") out.top = kids.map(row).sort((a, b) => b.gems - a.gems).map((r) => ({ pid: r.pid, nick: r.nick, look: r.look, gold: r.gold, gems: r.gems, right: r.right, n: r.n, marked: r.marked }));
+    // the Brittcoin prize ranks by Gems (podium.mjs SCORE.lesson). No podium in lessons (Zack 2026-12-12, site check 33):
+    // only the teacher gets the list (for Download marks); each pupil sees only their own result.
+    if (isHost) out.top = kids.map(row).sort((a, b) => b.gems - a.gems).map((r) => ({ pid: r.pid, nick: r.nick, look: r.look, gold: r.gold, gems: r.gems, right: r.right, n: r.n, marked: r.marked }));
     if (meta.phase === "done" && mine) out.rank = 1 + kids.filter((p) => ((p.lp || {}).gems || 0) > ((mine.lp || {}).gems || 0)).length;
     return out;
   }
