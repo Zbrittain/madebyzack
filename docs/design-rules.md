@@ -28,6 +28,9 @@ Check every new page, change and game against this list. The sizes live as CSS v
 9. **One look per kind of card.** A game card looks the same everywhere it appears; so does a lesson card and a topic card.
 10. **Test before it goes live:** largest text size, phone width, dark mode, reduced motion.
 11. **Calm motion.** Game pictures and tiles animate on hover only (Zack, 2026-12-12), and never when reduced motion is on.
+12. **No text tables (Zack, 2026-12-12).** Never show features, options or comparisons as a table or a bulleted list of text. Use a row of icons with short words, cards for things you can pick, simple bars, or numbered steps instead.
+13. **Data tables only for real data** (marks, results, scores). A few columns, no heavy borders (1px grey lines between rows only), and they must fit the screen with no sideways scroll. On a phone, drop or stack the least useful columns.
+14. **No dead white space.** Every page fills its width sensibly; a half-empty area gets a useful item, a picture or a tighter layout, never a big blank.
 
 ## Zack's standing rules (still apply)
 
