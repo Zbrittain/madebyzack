@@ -4098,3 +4098,39 @@ button.fl-tt{flex-direction:column;align-items:center;line-height:1;gap:2px}
 .fl-noise.on,.fl-noise.on:hover{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
 .fl-noise.on .ico{color:#fff}
 .fl-pres .pr-bar .pr-none{display:none!important}
+/* Scheme of work tidy-up (2026-12-12): fold-up units, plain lesson rows, tap a row to edit in the side panel */
+.sw-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sw-top .md-ytabs{margin:0}.sw-more{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px}.sw-more svg{width:20px;height:20px}
+.sw-more[aria-pressed="true"]{border-color:var(--s,var(--accent));color:var(--d,var(--accent))}
+.sw-unit{background:var(--surface);border:2px solid var(--line);border-radius:18px;margin:0 0 10px;overflow:hidden}
+.sw-unit.open{border-color:var(--s,var(--line))}
+.sw-uh{display:flex;align-items:center;gap:14px;width:100%;font:inherit;color:var(--fg);background:none;border:0;padding:12px 16px;cursor:pointer;text-align:left}
+.sw-un{width:40px;height:40px;border-radius:50%;background:var(--c,var(--bg));color:var(--d,var(--fg));font-weight:700;display:grid;place-items:center;flex:none}
+.sw-ut{flex:1;min-width:0;display:grid}.sw-ut b{font-size:1.1rem;line-height:1.25}.sw-ut small{color:var(--muted);font-size:.9rem}
+.sw-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:40%}
+.sw-dots i{width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.sw-dots i.done{background:var(--s,var(--accent));border-color:var(--s,var(--accent))}
+.sw-dots i.at{background:var(--surface);border:3px solid var(--s,var(--accent))}
+.sw-chev{width:22px;height:22px;color:var(--muted);flex:none;display:grid;place-items:center}.sw-chev svg{width:20px;height:20px}
+.sw-unit.open .sw-chev{transform:rotate(-90deg)}
+.sw-ls{border-top:2px solid var(--line)}
+.sw-l{display:flex;align-items:center;gap:14px;width:100%;font:inherit;color:var(--fg);text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 16px 10px 22px;cursor:pointer}
+.sw-l:hover,.sw-l:focus-visible{background:var(--c,var(--bg))}
+.sw-l.sel{background:var(--c,var(--bg));box-shadow:inset 5px 0 0 var(--s,var(--accent))}
+.sw-l.done .sw-n{background:var(--s,var(--accent));color:#fff}
+.sw-n{width:32px;height:32px;border-radius:10px;background:var(--bg);color:var(--muted);font-weight:700;display:grid;place-items:center;flex:none;font-size:.95rem}
+.sw-nm{flex:1;min-width:0;display:grid}.sw-nm b{font-weight:500;line-height:1.3}.sw-nm small{color:var(--muted);font-size:.85rem}
+.sw-ics{display:flex;gap:6px;color:var(--d,var(--muted))}.sw-ic svg{width:20px;height:20px}
+.sw-here{background:var(--c,var(--bg));color:var(--d,var(--fg));border-radius:999px;padding:3px 11px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.sw-l.sel .sw-here{background:var(--surface)}
+.sw-foot{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 16px}
+.sw-addl{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;color:var(--d,var(--accent));background:none;border:0;padding:8px 6px;cursor:pointer}.sw-addl svg{width:20px;height:20px}
+.sw-umv{margin-left:auto;display:flex;gap:6px}
+.sw-ib{width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);display:grid;place-items:center;cursor:pointer;flex:none}
+.sw-ib svg{width:20px;height:20px;transform:rotate(90deg)}.sw-ib.dn svg{transform:rotate(90deg)}
+.sw-ib:not(.dn) svg{transform:rotate(90deg) scaleX(1)}
+.sw-add{padding:10px 16px}
+.sw-side .md-k{font-weight:600;color:var(--d,var(--muted))}
+.sw-name{display:flex;gap:8px;margin:6px 0 10px}.sw-name input{flex:1;min-width:0;font:inherit;font-size:1.1rem;font-weight:600;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.sw-name .md-cancel{min-height:46px;padding:8px 16px}
+.sw-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.sw-tools .md-del{margin-left:auto}
+.sw-split{margin:0 0 10px}
