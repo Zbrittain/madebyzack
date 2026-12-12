@@ -386,7 +386,7 @@
     fish: { n: "Data Fishing", st: ["Answer questions to earn energy.", "Sail with the arrow keys. Space casts your line.", "Sell your catch, then buy better gear."], sc: "The most data sold wins" },
     draw: { n: "Pixel Pictures", st: ["One player draws a computing word.", "Everyone else types their guesses.", "Quicker right guesses score more points."], sc: "The most points wins" },
     geo: { n: "Pin Point", st: ["Look around the place on the screen.", "Drop a pin on the map where you think it is.", "The closer your pin, the more points."], sc: "The most points wins" },
-    bumper: { n: "Bumper Ball", st: ["Answer questions to fill your boost and earn gems.", "Drive with WASD or the arrow keys. Hold Space to boost into the ball.", "Park on a glowing pit stop and press B to buy an upgrade."], sc: "The team with the most goals wins" },
+    bumper: { n: "Bumper Ball", st: ["Answer questions to fill your energy and earn gems.", "Drive with WASD or the arrow keys. Hold Space to boost into the ball.", "Park on a glowing pit stop and press B to buy an upgrade."], sc: "The team with the most goals wins" },
     race: { n: "Class race", st: ["Type the text on your screen.", "A wrong key turns red: type the right one to keep going.", "The first to the finish wins."], sc: "Speed and accuracy both count" }
   };
   // A bold line icon for each game (the setup banner)
@@ -697,7 +697,7 @@
            [0, "Spend gems in the shop", "Buy a bigger bag, a better rod or a faster boat. The most data sold wins."]],
     draw: [["When it's your turn, hold the button to see your word. Cover your screen, then draw it."], ["Everyone else types what they think the drawing is. Spelling doesn't need to be perfect."], ["The quicker you guess, the more points you get. The drawer scores too."]],
     geo: [["Look around the picture for clues."], ["Drop a pin on the map where you think it is."], ["The closer your pin, the more points you get."]],
-    bumper: [["Every right answer fills your boost and gives you gems. Wrong answers cost nothing."], ["Drive with WASD or the arrow keys. Hold Space to boost. The faster you go, the harder the ball flies."], ["Bump the ball into the other team's goal. The gold arrow round your kart points at the ball."],
+    bumper: [["Every right answer fills your energy and gives you gems. Driving uses a little energy, boosting uses a lot."], ["Drive with WASD or the arrow keys. Hold Space to boost. The faster you go, the harder the ball flies."], ["Bump the ball into the other team's goal. The gold arrow round your kart points at the ball."],
              [0, "Upgrade at a pit stop", "Park on a glowing pit stop by the wall and press B to spend your gems."]]
   };
   var INAMES = { bughunt: "Bug Hunt", bounty: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bumper: "Bumper Ball" };
