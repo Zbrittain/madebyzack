@@ -247,9 +247,11 @@
     var key = p.look === "guest" ? "guest" : p.look ? JSON.stringify(p.look) : "c" + (p.nick || "");
     if (imgs[key]) return imgs[key];
     // Their profile picture (the head from the character creator, drawn by the shared avatar.js), so changes there show here too
-    var A = window.MBZA, svg = p.look && p.look !== "guest" && A ? A.svg(A.CROP.head, p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+    var A = window.MBZA, svg = p.look && p.look !== "guest" && A ? A.svg(A.CROP.head, p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" ')
       : p.look === "guest" ? GUEST : plain(["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c"][hash(p.nick || "") % 6]);
     var im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    var lg = p.look && p.look !== "guest" && A && A.legs ? A.legs(p.look) : null;   // flat characters: legs in their trouser and shoe colours
+    if (lg) { im.leg = lg.leg; im.shoe = lg.shoe; }
     imgs[key] = im; return im;
   }
 
@@ -655,9 +657,15 @@
     var ph = walk ? walk * 12 : 0, sw = walk ? Math.sin(ph) * 0.9 : 0, bob = walk && !air ? (1 - Math.abs(Math.sin(ph))) * 2.6 : 0;   // round 2: a bigger stride and bob, easier to see
     var A = air ? [-0.7, 0.5] : [sw, -sw], L = air ? 5.5 : 7 + bob;
     x.fillStyle = "#24262b";
-    [[-5, A[0]], [5, A[1]]].forEach(function (g) { x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]); x.fillRect(-3, 0, 6, L); x.fillRect(-3, L - 2.5, 8, 2.5); x.restore(); });
+    [[-5, A[0]], [5, A[1]]].forEach(function (g, i) {
+      x.save(); x.translate(g[0], -7 - bob); x.rotate(g[1]);
+      if (im && im.leg) {   // flat characters (2026-12-12): rounded legs in their trousers, shoes in their shoe colour, the far leg a shade darker
+        x.fillStyle = im.leg; rr(x, -3, -1, 6, L + 1, 2.5); x.fill(); x.fillStyle = im.shoe; rr(x, -3.5, L - 3.5, 9, 4, 2); x.fill();
+        if (i) { x.fillStyle = "rgba(0,0,0,.14)"; rr(x, -3, -1, 6, L + 1, 2.5); x.fill(); }
+      } else { x.fillRect(-3, 0, 6, L); x.fillRect(-3, L - 2.5, 8, 2.5); }
+      x.restore(); });
     if (walk && !air) x.rotate(0.07);
-    if (im && im.complete && im.naturalWidth) x.drawImage(im, -HW / 2, -SH - bob, HW, HH);
+    if (im && im.complete && im.naturalWidth) { x.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); x.drawImage(im, -HW / 2, -SH - bob, HW, HH); x.imageSmoothingEnabled = false; }
     else { x.fillStyle = "#ccc"; x.fillRect(-HW / 2, -SH - bob, HW, HH); }
     x.restore();
   }

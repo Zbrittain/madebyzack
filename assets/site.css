@@ -3044,6 +3044,20 @@ html[data-motion="reduce"] [data-hot]{animation:none}
 .ad-tile svg{grid-row:1/3;width:26px;height:26px;color:var(--gold)}
 .ad-tile b{font-size:1.05rem}.ad-tile span{color:var(--muted);font-size:.9rem}
 @media (max-width:560px){.ad-tiles{grid-template-columns:1fr}}
+/* Admin: character style switch (avatar.js adminStyle, 2026-12-12). Same chosen look as the character maker: thick border + tick. */
+.avs-box{margin-top:22px}.avs-h{margin:0 0 4px}.avs-l{margin:0 0 12px}
+.avs-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.avs-opt{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;padding:12px 14px 14px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.avs-opt:hover{border-color:var(--accent)}
+.avs-opt[aria-checked="true"]{border:4px solid var(--accent);padding:10px 12px 12px}
+.avs-opt:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.avs-pics{display:flex;align-items:flex-end;gap:2px;width:100%;padding:8px 6px 4px;margin-bottom:6px;border-radius:12px;background:linear-gradient(#e9e4f5,#d9d2ea)}
+.avs-head{width:22%;aspect-ratio:1;height:auto}.avs-body{width:20%;aspect-ratio:100/136;height:auto;margin-left:auto}
+.avs-opt b{font-size:1.05rem}.avs-d{color:var(--muted);font-size:.9rem}
+.avs-tick{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.avs-tick svg{width:18px;height:18px}
+.avs-msg{min-height:1.5em;margin:10px 0 0;font-weight:600}
+@media (max-width:640px){.avs-opts{grid-template-columns:1fr}}
 
 /* Copy buttons on code examples (site.js, 2026-12-10) */
 .cp-wrap{position:relative}

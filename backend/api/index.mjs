@@ -286,6 +286,13 @@ export function cleanTinfo(b) {
   return { name, school, town: t(b.town, 40), ks };
 }
 
+const AV_STYLES = ["A", "B", "pixel"];
+const SITE_MEM = { v: null };   // used when there's no table (tests, local runs)
+async function siteGet(deps) {
+  const v = deps.site ? await deps.site.get() : SITE_MEM.v;
+  return { avatar: v && AV_STYLES.includes(v.avatar) ? v.avatar : "A" };
+}
+
 export function makeHandler(deps) {
   // Four kinds of user: student, teacher, admin (a teacher with the admin flag), parent (for later, no features yet).
   const publicUser = (item) => ({ nick: item.nick, role: item.role || "student", ...(isAdmin(item) ? { admin: true, owner: true } : {}),
@@ -302,6 +309,18 @@ export function makeHandler(deps) {
       }
       const auth = event.headers?.authorization || event.headers?.Authorization;
 
+      // Site-wide look settings everyone can read (Zack, 2026-12-12): which character style the whole site draws,
+      // "A" soft round, "B" geometric, or "pixel" (the old pixel characters, kept as a way back). Only an admin changes it.
+      if (path === "/site" && method === "GET") return reply(200, await siteGet(deps));
+      if (path === "/admin/site" && method === "POST") {
+        const item = await deps.db.get(readSession(keys, auth));
+        if (!item) throw new Problem(401, "signed_out");
+        if (!isAdmin(item)) throw new Problem(403, "not_admin");
+        const cur = await siteGet(deps);
+        if (body.avatar !== undefined) cur.avatar = AV_STYLES.includes(body.avatar) ? body.avatar : "A";
+        await (deps.site ? deps.site.put(cur) : (SITE_MEM.v = cur));
+        return reply(200, cur);
+      }
       if (method === "POST" && path === "/login") {
         const { sub, email } = await verifyIdToken(body.provider, body.id_token, body.nonce, deps.fetchJson);
         const uid = anonId(keys, body.provider, sub);
@@ -600,6 +619,7 @@ export async function handler(event) {
       },
       games: dynamoGames(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
       classes: dynamoClasses(doc, { GetCommand, PutCommand, DeleteCommand }),
+      site: dynamoSite(doc, { GetCommand, PutCommand }),
       reports: dynamoReports(doc, { UpdateCommand, QueryCommand, GetCommand, PutCommand, DeleteCommand }),
     });
   }
@@ -618,6 +638,15 @@ function dynamoClasses(doc, C) {
     get: async (code) => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "cls", sk: code }, ConsistentRead: true }))).Item,
     put: async (item) => doc.send(new C.PutCommand({ TableName, Item: { ...item, pk: "cls" } })),
     remove: async (code) => doc.send(new C.DeleteCommand({ TableName, Key: { pk: "cls", sk: code } })),
+  };
+}
+
+// Site-wide settings (character style) live in the games table under pk "site", sk "settings" (no "expires").
+function dynamoSite(doc, C) {
+  const TableName = process.env.GAMES_TABLE;
+  return {
+    get: async () => (await doc.send(new C.GetCommand({ TableName, Key: { pk: "site", sk: "settings" } }))).Item || null,
+    put: async (v) => doc.send(new C.PutCommand({ TableName, Item: { avatar: v.avatar, pk: "site", sk: "settings" } })),
   };
 }
 

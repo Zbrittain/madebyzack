@@ -305,6 +305,7 @@
     var A = window.MBZA;
     if (!A) return { svg: "", top: 0.2, cx: 0.5 };
     if (!look || typeof look !== "object") look = {};   // no character picked (teacher playing along): the plain one
+    if (A.style && A.style() !== "pixel") return { svg: A.svg(VIEW.join(" "), look), top: A.vtop(look), cx: 0.5 };   // flat characters (2026-12-12)
     var inner = A.draw(look), re = /<rect x="(\d+)" y="(\d+)" width="(\d+)"[^>]*fill="([^"]+)"/g, m, top = 99, rows = {};
     while ((m = re.exec(inner))) {
       var x = +m[1], y = +m[2], w = +m[3];

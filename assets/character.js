@@ -125,7 +125,7 @@
   // ---- the character -----------------------------------------------------------------
   function renderStage() {
     var v = zoomIn;
-    var b = $("cc-big"); b.setAttribute("viewBox", v ? A.CROP.head : A.CROP.full); b.innerHTML = A.draw(look);
+    var b = $("cc-big"); b.setAttribute("viewBox", A.view(v ? A.CROP.head : A.CROP.full)); b.innerHTML = A.draw(look);
     $("cc-zoom").setAttribute("aria-pressed", v); $("cc-zoom").title = v ? "Show the whole body" : "Zoom in on the face";
     $("cc-zoom").querySelector("span").textContent = $("cc-zoom").title;
     $("cc-zoomnote").textContent = v ? "Zoomed in on your face" : "";

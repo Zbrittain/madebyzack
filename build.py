@@ -873,6 +873,7 @@ def build_settings():
 <div class="tc-top"><h1>{svg("key")}<span>Admin</span></h1></div>
 <p class="muted">Only you see this page.</p>
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
+<section id="avstyle" class="avs-box"></section>
 <section id="signups" class="su-box"></section>
 </div><script src="/assets/classes.js?v={BUILD}" defer></script>'''
     write("/admin/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",

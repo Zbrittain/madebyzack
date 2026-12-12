@@ -246,7 +246,7 @@
   function spriteFor(p) {
     var key = p.look === "guest" ? "guest" : p.look ? JSON.stringify(p.look) : "c" + (p.nick || "");
     if (imgs[key]) return imgs[key];
-    var A = window.MBZA, svg = p.look && p.look !== "guest" && A ? A.svg(A.CROP.head, p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+    var A = window.MBZA, svg = p.look && p.look !== "guest" && A ? A.svg(A.CROP.head, p.look).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" ')
       : p.look === "guest" ? GUEST : plain(["#ff6b6b", "#ffd166", "#06d6a0", "#4cc9f0", "#b388eb", "#ff9f1c"][hash(p.nick || "") % 6]);
     var im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     return (imgs[key] = im);
@@ -885,7 +885,7 @@
   function boat(x, bx, sea, level, face, img, t) {
     var bob = calm ? 0 : Math.sin(t * 2.2) * 1.5, y = sea + bob;
     x.save(); x.translate(bx, y);
-    if (img && img.complete && img.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(img, -14, -44, 28, 28); x.imageSmoothingEnabled = true; }
+    if (img && img.complete && img.naturalWidth) { x.imageSmoothingEnabled = !!(window.MBZA && MBZA.style && MBZA.style() !== "pixel"); x.drawImage(img, -14, -44, 28, 28); x.imageSmoothingEnabled = true; }
     else { x.fillStyle = "#ffd166"; x.fillRect(-12, -42, 24, 24); }
     // The rod
     x.strokeStyle = level >= 2 ? "#7fd4ff" : level >= 1 ? "#ffd166" : "#6b4420"; x.lineWidth = 2.5;
