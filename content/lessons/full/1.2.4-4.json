@@ -1,0 +1,555 @@
+{
+ "sub": "1.2.4",
+ "n": 4,
+ "title": "Characters and character sets",
+ "lengths": [
+  50,
+  60
+ ],
+ "times": {
+  "starter": [
+   4,
+   5
+  ],
+  "intro": [
+   2,
+   3
+  ],
+  "plenary": [
+   3,
+   4
+  ]
+ },
+ "icon": "text",
+ "aim": "To know how characters are stored in binary using a character set, and compare ASCII and Unicode.",
+ "success": [
+  "Bronze: I can say what a character set is and give an example.",
+  "Silver: I can explain why the number of bits per character matters.",
+  "Gold: I can compare ASCII and Unicode and choose the right one for a scenario."
+ ],
+ "teacher": "Recap with the Fast Four (it is on hexadecimal). Share the aim and key words. Character set is the focus word: pupils should say it is a list linking each character to a binary code.",
+ "fastfour": {
+  "from": "1.2.4",
+  "questions": [
+   {
+    "q": "What is hex A in denary?",
+    "a": "10",
+    "wrong": [
+     "11",
+     "16",
+     "1"
+    ],
+    "why": "A = 10, B = 11, up to F = 15."
+   },
+   {
+    "q": "Convert hex 1F to denary.",
+    "a": "31",
+    "wrong": [
+     "16",
+     "115",
+     "25"
+    ],
+    "why": "1 x 16 + 15 = 31."
+   },
+   {
+    "q": "Convert 10100011 to hex.",
+    "a": "A3",
+    "wrong": [
+     "3A",
+     "B3",
+     "A4"
+    ],
+    "why": "1010 = A, 0011 = 3."
+   },
+   {
+    "q": "Why do programmers use hex?",
+    "a": "It is shorter and easier for people to read",
+    "wrong": [
+     "Computers store data in hex",
+     "It uses less memory",
+     "It is more secure"
+    ],
+    "why": "Computers still store binary: hex is for people."
+   }
+  ]
+ },
+ "keywords": [
+  {
+   "word": "Character",
+   "def": "A single letter, digit, symbol or space, such as A, 7, ? or an emoji.",
+   "icon": "text"
+  },
+  {
+   "word": "Character set",
+   "def": "A list that gives every character a unique binary code, so that all computers agree on what each code means.",
+   "icon": "list",
+   "focus": true,
+   "example": "In ASCII, A is 65 (01000001), B is 66 and C is 67. The codes for letters are in order, so if you know A you can work out the rest.",
+   "not": "A character set is not a font. The font changes how a letter looks, the character set gives it its number."
+  },
+  {
+   "word": "Unicode",
+   "def": "A large character set that uses more bits per character, so it can store the characters of every language and emojis.",
+   "icon": "globe"
+  }
+ ],
+ "parts": [
+  {
+   "title": "Characters as binary",
+   "icon": "text",
+   "explain": [
+    {
+     "type": "text",
+     "text": "A computer can only store binary. So every character is given a <b>number</b>, and that number is stored in binary."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "You press a key, for example <b>A</b>.",
+      "The computer looks up A in the <b>character set</b>: it is 65.",
+      "65 is stored as binary: <b>01000001</b>."
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Codes are <b>in order</b>: A = 65, B = 66, C = 67. Lower case a = 97. Digits '0' to '9' are 48 to 57."
+    },
+    {
+     "type": "text",
+     "text": "Exam tip: you do not need to learn the codes, but you may be given one and asked to work out another."
+    }
+   ],
+   "try": {
+    "embed": "characters",
+    "label": "Type a word and see the code for each character.",
+    "part": "t1"
+   },
+   "teacher": "Ask: if A is 65, what is E? (69.) What is lower case b? (98.) Pupils love working out their initials.",
+   "task": {
+    "title": "Codes for characters",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "What is a character set?",
+        "lines": 2,
+        "answer": "A list of characters where each one has its own unique binary code.",
+        "hint": "Think: a list that links each character to a..."
+       },
+       {
+        "q": "In ASCII, A is 65. What is D?",
+        "lines": 1,
+        "answer": "68.",
+        "hint": "Count on from A."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "The character 'H' is 72 in ASCII. Give the code for 'K' in denary and binary.",
+        "lines": 2,
+        "answer": "75, which is 01001011.",
+        "hint": "Count on 3, then convert to binary."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why two computers must use the same character set to share text.",
+        "lines": 3,
+        "answer": "Text is sent as binary codes. If the computers use different character sets, the same code could mean a different character, so the text would show up wrong.",
+        "hint": "What would happen if the codes meant different things?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "order",
+     "title": "How a key press is stored",
+     "do": "Drag the steps into order.",
+     "items": [
+      "A key is pressed",
+      "The character set is used to look up its code",
+      "The code is turned into binary",
+      "The binary is stored in memory"
+     ],
+     "teacher": "Ask a pupil to act it out.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Work out the codes",
+     "do": "Fill in the empty boxes.",
+     "head": [
+      "Character",
+      "Denary code",
+      "Binary"
+     ],
+     "rows": [
+      [
+       "A",
+       "65",
+       "01000001"
+      ],
+      [
+       "C",
+       {
+        "a": "67"
+       },
+       {
+        "a": "01000011"
+       }
+      ],
+      [
+       "a",
+       "97",
+       {
+        "a": "01100001"
+       }
+      ]
+     ],
+     "teacher": "Remind pupils the codes are in order.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ASCII and Unicode",
+   "icon": "globe",
+   "explain": [
+    {
+     "type": "compare",
+     "cols": [
+      {
+       "title": "ASCII",
+       "icon": "text",
+       "points": [
+        "7 bits per character (often stored in 8)",
+        "128 characters",
+        "English letters, digits, symbols",
+        "Smaller files"
+       ]
+      },
+      {
+       "title": "Unicode",
+       "icon": "globe",
+       "points": [
+        "16 bits or more per character",
+        "Over 1 million possible characters",
+        "Every language, plus emojis",
+        "Bigger files"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Unicode was made because ASCII could not store characters from languages like Chinese, Arabic or Hindi. The first 128 Unicode codes are the <b>same</b> as ASCII."
+    }
+   ],
+   "try": {
+    "embed": "characters",
+    "label": "Switch to Unicode, or try an emoji."
+   },
+   "teacher": "Ask: why not just use Unicode for everything? (It uses more bits, so bigger files.)",
+   "task": {
+    "title": "ASCII or Unicode?",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "How many characters can 7-bit ASCII store?",
+        "lines": 1,
+        "answer": "128.",
+        "hint": "2 to the power 7."
+       },
+       {
+        "q": "Name the character set that can store emojis.",
+        "lines": 1,
+        "answer": "Unicode.",
+        "hint": "The bigger one."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Give one advantage and one disadvantage of Unicode compared with ASCII.",
+        "lines": 2,
+        "answer": "Advantage: it can represent many more characters (all languages and emojis). Disadvantage: it uses more bits per character, so files are bigger.",
+        "hint": "Think about the number of characters and file size."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A company makes a chat app used in Japan, India and the UK. Recommend a character set and justify your choice.",
+        "lines": 3,
+        "answer": "Unicode, because the app needs Japanese and Indian characters (and emojis), which ASCII cannot represent. The bigger file size does not matter much for short messages.",
+        "hint": "Which languages does the app need?"
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     2,
+     2
+    ],
+    "task": [
+     5,
+     5
+    ]
+   },
+   "activities": [
+    {
+     "type": "match",
+     "title": "Match the fact",
+     "do": "Drag each fact onto the character set it belongs to (or tap one, then the other).",
+     "pairs": [
+      [
+       "7 bits",
+       "ASCII"
+      ],
+      [
+       "Emojis",
+       "Unicode"
+      ],
+      [
+       "128 characters",
+       "ASCII"
+      ],
+      [
+       "Every language",
+       "Unicode"
+      ]
+     ],
+     "teacher": "Push for the reason behind each.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "spot",
+     "title": "Spot the mistakes",
+     "do": "Two of these are wrong. Tap the wrong ones.",
+     "lines": [
+      {
+       "t": "ASCII can store 128 different characters."
+      },
+      {
+       "t": "Unicode uses fewer bits than ASCII.",
+       "fix": "Unicode uses more bits per character than ASCII."
+      },
+      {
+       "t": "The first 128 Unicode codes match ASCII."
+      },
+      {
+       "t": "ASCII can store Chinese characters.",
+       "fix": "ASCII cannot store Chinese characters: Unicode can."
+      }
+     ],
+     "teacher": "Pupils rewrite the wrong ones.",
+     "min": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bits and text file size",
+   "icon": "calc",
+   "explain": [
+    {
+     "type": "text",
+     "text": "More bits per character means <b>more</b> characters can be stored, but each character takes <b>more space</b>."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "icon": "binary",
+       "title": "7 bits",
+       "text": "2<sup>7</sup> = 128 characters"
+      },
+      {
+       "icon": "binary",
+       "title": "8 bits",
+       "text": "2<sup>8</sup> = 256 characters"
+      },
+      {
+       "icon": "binary",
+       "title": "16 bits",
+       "text": "2<sup>16</sup> = 65,536 characters"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Text file size = <b>bits per character x number of characters</b>. Example: 'HELLO' in 8-bit ASCII = 8 x 5 = 40 bits = 5 bytes."
+    }
+   ],
+   "try": {
+    "embed": "characters",
+    "label": "Type a longer word and watch the bits add up"
+   },
+   "teacher": "Remind pupils that spaces and punctuation are characters too.",
+   "task": {
+    "title": "How big is the text?",
+    "levels": [
+     {
+      "q": [
+       {
+        "q": "How many bits does 'CAT' take in 8-bit ASCII?",
+        "lines": 1,
+        "answer": "24 bits.",
+        "hint": "3 characters x 8 bits."
+       },
+       {
+        "q": "How many characters can 8 bits represent?",
+        "lines": 1,
+        "answer": "256.",
+        "hint": "2 to the power 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "A message is 200 characters long, using 16-bit Unicode. How many bytes is it?",
+        "lines": 2,
+        "answer": "200 x 16 = 3,200 bits. 3,200 / 8 = 400 bytes.",
+        "hint": "Work out bits first, then divide by 8."
+       }
+      ]
+     },
+     {
+      "q": [
+       {
+        "q": "Explain why changing a character set from 8 bits to 16 bits per character doubles the file size of a text document.",
+        "lines": 2,
+        "answer": "Each character now takes 16 bits instead of 8, so every character needs twice as much space. The number of characters is the same, so the total size doubles.",
+        "hint": "Use the text file formula."
+       }
+      ]
+     }
+    ]
+   },
+   "min": {
+    "explain": [
+     3,
+     4
+    ],
+    "try": [
+     1,
+     2
+    ],
+    "task": [
+     4,
+     4
+    ]
+   },
+   "activities": [
+    {
+     "type": "gaps",
+     "title": "Fill the gaps",
+     "do": "Drag each word into a gap (or tap a word to drop it in the next gap).",
+     "text": "Each character is given a unique [[binary]] code by the [[character set]]. ASCII uses [[7]] bits, so it has 128 characters. [[Unicode]] uses more bits, so it can store every language, but files are [[bigger]].",
+     "extra": [
+      "smaller",
+      "hex"
+     ],
+     "teacher": "Check pupils can say why more bits means more characters.",
+     "min": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "exam",
+     "title": "Exam question",
+     "do": "Answer in full sentences. Then mark your own answer.",
+     "q": "(a) Describe what is meant by a character set. (b) Explain why Unicode can represent more characters than ASCII.",
+     "marks": 4,
+     "lines": 6,
+     "ms": [
+      "(a) A defined list of characters recognised by the computer (1) where each character has a unique binary code (1)",
+      "(b) Unicode uses more bits per character (1)",
+      "More bits give more possible combinations / codes (1)"
+     ],
+     "teacher": "Show the mark scheme. Pupils mark their own answer out of 4.",
+     "min": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "exit": [
+  {
+   "q": "What is a character set?",
+   "a": "A list giving each character a unique binary code."
+  },
+  {
+   "q": "Which uses more bits: ASCII or Unicode?",
+   "a": "Unicode."
+  },
+  {
+   "q": "How many bits in 'HI' using 8-bit ASCII?",
+   "a": "16 bits."
+  }
+ ],
+ "play": [
+  {
+   "label": "Play Bug Hunt on 1.2.4",
+   "href": "/play/host/",
+   "icon": "bug",
+   "text": "Host a live quiz game on this topic."
+  },
+  {
+   "label": "Revise the 1.2.4 page",
+   "href": "sub",
+   "icon": "book",
+   "text": "Every section of 1.2.4, with more Try its."
+  },
+  {
+   "label": "1.2.4 exam questions",
+   "href": "/revise/",
+   "icon": "file",
+   "text": "A topic test with mark schemes."
+  }
+ ]
+}

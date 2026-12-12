@@ -76,9 +76,10 @@
     menu.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-i]"); if (b) jump(b); });
     var tm = document.createElement("div");
     tm.className = "fl-timer"; tm.hidden = true;
-    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><span class="fl-tgrp"><span class="fl-tt" aria-live="off"></span>' +
+    tm.innerHTML = '<span class="fl-now" title="Time now"></span><span class="fl-tn2"></span><span class="fl-acts"></span><span class="fl-tgrp"><button type="button" class="fl-tt" aria-live="off" title="Tap to switch: this step or the whole lesson"></button>' +
       '<button type="button" class="stepbtn fl-tp" aria-label="Pause">' + ico(I.pause) + '</button>' +
-      '<button type="button" class="stepbtn fl-t1">' + ico(I.plus) + '<span>1 min</span></button></span>' +
+      '<button type="button" class="stepbtn fl-tm1" aria-label="Take off 1 minute"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>1</span></button>' +
+      '<button type="button" class="stepbtn fl-t1" aria-label="Add 1 minute">' + ico(I.plus) + '<span>1</span></button></span>' +
       '<div class="fl-tbar"><i></i></div>';
     // I do / We do / You do (Zack 2026-12-11): Teach = I do, Try it = We do, activities and tasks = You do
     var ROLE = { explain: "I do", "try": "We do", act: "You do", task: "You do" };
@@ -133,17 +134,22 @@
       }).join("") + '<p class="muted small">' + tot + " min. Tap to jump.</p>";
       fitTl();
     }
+    var whole = false;   // the timer shows this step's time left, or (tapped) the whole lesson's (Zack 2026-12-12)
     function fitTl() { if (tl) tl.querySelectorAll(".fl-tls button").forEach(function (b) { b.classList.remove("ic"); var sp = b.querySelector("span"); if (sp && sp.scrollWidth > sp.clientWidth + 1) b.classList.add("ic"); }); }
     window.addEventListener("resize", fitTl);
     function fmt(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
     function drawT() {
       if (cur < 0) { tm.hidden = true; return; }
       tm.hidden = false;
-      var d = new Date(); tm.querySelector(".fl-now").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2);
+      var d = new Date(); tm.querySelector(".fl-now").textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
       drawLp();
       tm.querySelector(".fl-acts").innerHTML = actsText();
       tm.querySelector(".fl-tn2").textContent = (cur + 1) + "/" + ST.length + " " + ST[cur].n;
-      tm.querySelector(".fl-tt").textContent = left > 0 ? fmt(left) : "Time!";
+      var tt = tm.querySelector(".fl-tt");
+      if (whole) {   // minutes left in the whole lesson: this step's time left plus every step after it
+        var rest = Math.max(0, left); for (var j = cur + 1; j < ST.length; j++) rest += mins(j) * 60;
+        tt.innerHTML = fmt(rest) + "<small>lesson</small>";
+      } else tt.innerHTML = (left > 0 ? fmt(left) : "Time!") + "<small>step</small>";
       tm.classList.toggle("fl-up", left <= 0);
       tm.classList.toggle("fl-low", left > 0 && left <= 30);
       var p = tm.querySelector(".fl-tp");
@@ -159,6 +165,8 @@
     tm.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
       if (b.classList.contains("fl-tp")) run = !run;
+      else if (b.classList.contains("fl-tt")) whole = !whole;
+      else if (b.classList.contains("fl-tm1")) { left = Math.max(0, left - 60); }
       else if (b.classList.contains("fl-t1")) { left = Math.max(0, left) + 60; tm._full = Math.max(tm._full, left); run = true; }
       drawT();
     });
@@ -424,3 +432,7 @@
   // a drag ends with a click on the same thing: don't let that click count as a tap
   document.addEventListener("click", function (ev) { if (eat && ev.isTrusted) { ev.stopPropagation(); ev.preventDefault(); } }, true);
 })();
+// close the Downloads menu when clicking anywhere else
+document.addEventListener("click", function (ev) {
+  document.querySelectorAll(".fl-dl[open]").forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute("open"); });
+});

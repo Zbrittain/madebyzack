@@ -194,9 +194,9 @@ def build(ctx, lessons):
         for k in L["keywords"]:
             if k.get("focus"):
                 kw.append(f'''<div class="fl-kw fl-focus"><span class="fl-ftag">Focus word</span><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}
-{f'<p class="fl-eg"><b>Example:</b> {e(k["example"])}</p>' if k.get("example") else ""}{f'<p class="fl-not"><b>Careful:</b> {e(k["not"])}</p>' if k.get("not") else ""}</div>''')
+{f'<p class="fl-eg"><b>{svg("bulb")}Example</b>{e(k["example"])}</p>' if k.get("example") else ""}{f'<p class="fl-not"><b>{svg("warning")}Careful</b>{e(k["not"])}</p>' if k.get("not") else ""}</div>''')
             else:
-                kw.append(f'<div class="fl-kw"><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p></div>')
+                kw.append(f'<div class="fl-kw"><h3>{badge(k.get("icon", "bulb"))}{e(k["word"])}</h3><p>{e(k["def"])}</p>{pic(k["pic"]) if k.get("pic") else ""}</div>')
         S.append(f'<section class="ls-s fl-kws" data-part="Key words"{st("intro")}><h2>{badge("book")}Key words</h2><div class="fl-kwg">{"".join(kw)}</div></section>')
         # Parts
         an = 0
@@ -241,11 +241,14 @@ def build(ctx, lessons):
 
         dl = ""
         if files:
-            dl = (f'<a class="stepbtn" href="{files["slides"]}" download>{svg("monitor")}<span>Teaching slides{" (50 min)" if "slides-60" in files else ""}</span></a>'
-                  + (f'<a class="stepbtn" href="{files["slides-60"]}" download>{svg("monitor")}<span>Teaching slides (60 min)</span></a>' if "slides-60" in files else "") +
-                  ''
-                  f'<a class="stepbtn" href="{files["worksheet"]}" download>{svg("file")}<span>Student workbook</span></a>'
-                  f'<a class="stepbtn" href="{files["worksheet-answers"]}" download>{svg("checkcircle")}<span>Workbook answers</span></a>')
+            # one Downloads menu instead of four buttons (Zack 2026-12-12: the teacher bar was long and odd)
+            items = [("slides", "monitor", "Teaching slides" + (" (50 min)" if "slides-60" in files else ""), "PowerPoint for the board"),
+                     ("slides-60", "monitor", "Teaching slides (60 min)", "The same lesson with more time"),
+                     ("worksheet", "file", "Student workbook", "Pupils type in the boxes"),
+                     ("worksheet-answers", "checkcircle", "Workbook answers", "Model answers for marking")]
+            links = "".join(f'<a href="{files[k]}" download>{svg(ic)}<span><b>{t}</b><small>{d}</small></span></a>' for k, ic, t, d in items if k in files)
+            dl = (f'<details class="fl-dl"><summary class="stepbtn">{svg("folder")}<span>Downloads</span>{svg("chevdown")}</summary>'
+                  f'<div class="fl-dlm">{links}<p class="muted small">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the workbook and pick "Make a copy for each student".</p></div></details>')
         body = f'''<div class="h1i">{badge(L.get("icon", "book"), "lg")}<h1>{e(L["title"])}</h1></div>
 <p class="lede">{e(sub)} {e(subname)}, lesson {L["n"]}. Starter, goals and key words, then explain, try it, activities and a task for each part. Every task has three levels, hints and model answers.</p>
 <div class="fl-tier" role="group" aria-label="Level for this class"><p class="fl-tierh">Level for this class</p>
@@ -253,13 +256,12 @@ def build(ctx, lessons):
 <button type="button" class="fl-tier-b fl-lv2" data-tier="2" aria-pressed="true">{svg("stairs")}<b>Silver</b><span>The core lesson</span></button>
 <button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>Hardest task level, no hints shown</span></button></div>
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
-<p class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</p>
-<p class="muted small t-show fl-gs">PowerPoints open in Google Slides too (File, Open, Upload). For Google Classroom, attach the worksheet and pick "Make a copy for each student".</p>
+<div class="tzone ls-bar fl-bar"><span class="tonly">{svg("key")}Teacher only</span>{dl}</div>
 <div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps([dict(x, ic=svg(x.get("ic", "pen"))) for x in ST] if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>
 <script src="/assets/fullesson.js?v={BUILD}" defer></script><script src="/assets/lesson.js?v={BUILD}" defer></script>
-<script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/livelesson.js?v={BUILD}" defer></script>'''
+<script src="/assets/qr.js?v={BUILD}" defer></script><script src="/assets/livelesson.js?v={BUILD}" defer></script><script src="/assets/noisemeter.js?v={BUILD}" defer></script>'''
         write(L["url"], page(L["title"], body, [("Home", "/"), ("Teach", "/teach/"), ("Full lessons", "/teach/lessons/"), (f'{sub} lesson {L["n"]}', None)],
                              nav="teach", main_cls="tcwide", desc=f'Ready-to-teach lesson on {subname}: slides, worksheet, answers and hints.'))
     # the list of every full lesson

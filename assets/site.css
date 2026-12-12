@@ -3907,3 +3907,64 @@ button.fl-hf .ico{width:16px;height:16px}button.fl-hf[aria-pressed="true"]{backg
 .dg .dg-dev{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}
 .dg .dg-sep{stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}
 .ls-pres .pr-top .pr-count{display:none}
+button.fl-tt{font:inherit;font-size:2rem;font-weight:700;border:0;background:none;padding:0 4px;cursor:pointer;color:var(--fg);display:inline-flex;align-items:baseline;gap:4px;border-radius:8px}
+button.fl-tt:hover{background:var(--chip)}
+.fl-tt small{font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fl-timer.fl-inpres button.fl-tt{font-size:1.25rem}
+/* Key words slide tidy (Zack 2026-12-12): even padding, same heading size, own boxes for Example and Careful, centred diagrams */
+.fl-kwg{gap:16px}
+.fl-kw{padding:18px 22px;display:flex;flex-direction:column}
+.fl-kw h3,.fl-focus h3{font-size:1.35em;gap:10px;margin:0 0 .3em}
+.fl-kw h3 .ib{width:1.5em;height:1.5em}
+.fl-ftag{margin-bottom:.4em}
+.fl-kw .fl-pic{margin:auto auto 0;padding-top:.6em;width:100%;max-width:440px}
+.fl-focus .fl-pic{margin:.4em auto}
+.fl-eg,.fl-not{border-radius:12px;padding:.55em .8em;margin:.5em 0 0!important;font-size:.92em}
+.fl-eg{background:var(--surface);border:1.5px solid var(--gold-line)}
+.fl-not{background:#fbe9e7;border:1.5px solid var(--bad);color:var(--fg)}
+[data-mode="dark"] .fl-not,.present[data-theme="dark"] .fl-not{background:#3a1d1a}
+.fl-eg b,.fl-not b{display:flex;align-items:center;gap:6px;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15em}
+.fl-eg b{color:var(--gold)}.fl-not b{color:var(--bad)}
+.fl-eg b .ico,.fl-not b .ico{width:1.1em;height:1.1em}
+.dg .dg-xs{font-size:13px}
+.dg .dg-site{fill:var(--chip);stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.dg .dg-ln{stroke:var(--fg);stroke-width:2;stroke-linecap:round}
+.dg .dg-rent{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:8 6}
+.fl-focus .fl-pic{width:100%;max-width:520px}
+.fl-kw h3 .ib svg{width:62%;height:62%}
+.fl-noise.nm-hint{border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft);animation:nmpulse 1.6s ease-in-out infinite}
+@keyframes nmpulse{50%{box-shadow:0 0 0 6px var(--gold-soft)}}
+@media (prefers-reduced-motion:reduce){.fl-noise.nm-hint{animation:none}}
+.fl-noise.on{background:var(--good);border-color:var(--good);color:#fff}
+.fl-timer.fl-inpres .fl-noise{height:40px;border-radius:999px;padding:0 14px}
+.fl-timer:not(.fl-inpres) .fl-noise{display:none}
+.nm{position:fixed;left:16px;bottom:6px;z-index:1002;width:max(240px,calc(50% - 318px));max-width:460px;height:70px;display:flex;gap:10px;align-items:stretch;background:var(--surface);color:var(--fg);border:2px solid var(--line);border-radius:16px;padding:6px 8px 6px 10px;font-size:.85rem}
+.nm.nm-loud{border-color:var(--bad);box-shadow:0 0 0 4px rgba(176,55,47,.25)}
+.nm-cv{flex:1 1 auto;min-width:0;height:100%}
+.nm-side{flex:0 0 130px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.nm-say{margin:0;font-weight:700;font-size:.95rem;white-space:nowrap}
+.nm.nm-loud .nm-say{color:var(--bad)}
+.nm-bar{position:relative;height:9px;border-radius:6px;background:var(--line)}
+.nm-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--good);transition:width .1s}
+.nm.nm-loud .nm-bar i{background:var(--bad)}
+.nm-bar b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--bad);border-radius:2px}
+.nm-lim{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)}.nm-lim input{height:14px;min-width:0}
+.nm-lim input{flex:1}
+.nm-count{margin:0;font-size:.75rem;color:var(--muted)}
+.nm-x{align-self:center;padding:0;width:34px;height:34px;min-height:0;justify-content:center}.nm-x span{display:none}
+.nm-msg{height:auto;justify-content:center;padding:10px;font-weight:600}
+/* Teacher bar (Zack 2026-12-12): one row, same height buttons, downloads in one menu */
+.fl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fl-bar>.stepbtn,.fl-bar .fl-dl>summary{height:46px;min-height:0;margin:0}
+.fl-dl{position:relative}
+.fl-dl>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.fl-dl>summary::-webkit-details-marker{display:none}
+.fl-dl[open]>summary .ico:last-child{transform:rotate(180deg)}
+.fl-dlm{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:320px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.fl-dlm a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--fg);text-decoration:none}
+.fl-dlm a:hover,.fl-dlm a:focus-visible{background:var(--chip)}
+.fl-dlm a .ico{width:22px;height:22px;flex:none;color:var(--accent)}
+.fl-dlm a span{display:flex;flex-direction:column}
+.fl-dlm small{color:var(--muted);font-size:.8rem}
+.fl-dlm p{margin:6px 10px 4px}
+div.tzone.fl-bar{padding:10px 14px;margin:14px 0}
