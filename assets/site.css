@@ -4779,3 +4779,21 @@ main.tcwide>.locbar,main.playwide>.locbar{max-width:none}
 /* "Teach this topic" strip never shows inside a lesson's Try it frame */
 html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 @media (max-width:900px){.ls-pres .pr-top{grid-template-columns:1fr auto;}.ls-pres .pr-mid{grid-column:1 / -1;grid-row:2}.ls-pres .pr-bar .pr-prev span,.ls-pres .pr-bar .pr-next span{display:none}.ls-pres .pr-bar .pr-prev,.ls-pres .pr-bar .pr-next{min-width:0}}
+/* ===== Lesson consistency stage 2 (Zack 2026-12-12) ===== */
+/* (a) (b) (c) parts: the stem, then one row per part */
+.fl-parts{display:grid;gap:6px;margin-top:8px}
+.fl-part{display:grid;grid-template-columns:2.4em 1fr;gap:var(--sp-2);align-items:baseline;padding:6px 10px;border-left:3px solid var(--line);background:var(--surface);border-radius:0 var(--r-s) var(--r-s) 0}
+.fl-part > b{color:var(--accent)}
+.fl-ans .fl-parts{margin-top:4px}.fl-ans .fl-part{background:none}
+/* order: a grip on the left shows rows can be dragged; no numbers (they looked like the answer) until Check */
+.fl-order li::before{content:none}
+.fl-order li.ok::before{content:counter(or);display:grid}
+.fl-grip{flex:none;width:14px;height:22px;cursor:grab;background:radial-gradient(circle,var(--muted) 1.6px,transparent 2px) 0 0/7px 7.3px;opacity:.7}
+.fl-order li{cursor:grab}
+.fl-order li.fl-dragging,.fl-order li:active{cursor:grabbing;box-shadow:var(--sh-2);border-color:var(--accent)}
+/* no text highlighting while dragging words, matches or rows (pin 15) */
+.fl-gt,.fl-bank,.fl-order,.fl-match,.fl-word,.fl-ml,.fl-mr{-webkit-user-select:none;user-select:none}
+.fl-ghostwrap{margin:0;padding:0;list-style:none;display:block}
+.fl-ghostwrap li{height:100%;box-sizing:border-box;background:var(--surface);border-color:var(--accent);box-shadow:var(--sh-2)}
+.fl-eq:has(.fl-parts){display:grid}
+.fl-eq .fl-parts + .fl-mk{justify-self:end}

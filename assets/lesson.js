@@ -116,7 +116,7 @@
       if (k === "Escape") { if (setp && !setp.hidden) { settings(); return; } if (!document.fullscreenElement) close(); return; }
       if (k === "ArrowRight" || k === "PageDown" || (k === " " && !onBtn)) { ev.preventDefault(); if (!ev.repeat && !keyHold) { keyHold = true; holdStart(); } }
       else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); show(cur - 1, -1); }
-      else if (k.toLowerCase() === "s") ptoggle("show");
+      else if (k.toLowerCase() === "s" && !box.querySelector(".ls-pshow").disabled) ptoggle("show");
       else if (k.toLowerCase() === "m") ptoggle("ms");
       else if (k.toLowerCase() === "f") corner.toggleFs();
       else if (k === "?") settings();
@@ -132,7 +132,7 @@
   }
   function dk() { var t = box.getAttribute("data-theme"); return (t ? t === "dark" : document.documentElement.getAttribute("data-mode") === "dark") ? "dark" : "light"; }
   // Settings (the gear): display options and the keyboard keys, in a small pop-up under the corner
-  var KEYS = [["Right / Space", "Next (hold to skip a slide)"], ["Left", "Back"], ["F", "Full screen"], ["P", "Pause the timer"], ["+ / -", "Add or take off a minute"], ["Q", "Quiet meter"], ["S / M", "Show it / Mark scheme"], ["Esc", "Exit"]];
+  var KEYS = [["Right / Space", "Next (hold to skip a slide)"], ["Left", "Back"], ["F", "Full screen"], ["P", "Pause the timer"], ["+ / -", "Add or take off a minute"], ["Q", "Quiet meter"], ["N / A", "Next answer / Show all answers"], ["C", "Check"], ["H", "Hint"], ["B / S / G", "Bronze / Silver / Gold"], ["Esc", "Exit"]];
   function settings() {
     if (!setp) {
       setp = document.createElement("div");

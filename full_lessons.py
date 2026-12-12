@@ -115,6 +115,16 @@ def stages(L):
     return out
 
 
+
+def parts_html(text, e):
+    """Pin 26 (Zack 2026-12-12): a question with parts (a) (b) (c) shows its stem, then one row per part."""
+    bits = re.split(r"\s*\(([a-f])\)\s+", text)
+    if len(bits) < 5:
+        return e(text)
+    stem = bits[0].strip()
+    rows = "".join(f'<span class="fl-part"><b>({bits[i]})</b><span>{e(bits[i + 1].strip())}</span></span>' for i in range(1, len(bits) - 1, 2))
+    return (e(stem) + " " if stem else "") + f'<span class="fl-parts">{rows}</span>'
+
 def shuf(items, salt=""):
     """A fixed shuffle (the same on the page and in the PowerPoints), never left in the starting order."""
     idx = sorted(range(len(items)), key=lambda i: hashlib.md5((salt + str(i) + str(items[i])).encode()).hexdigest())
@@ -196,8 +206,8 @@ def build(ctx, lessons):
 <p class="fl-why" hidden>{svg("checkcircle")}{e(q.get("why", ""))}</p></li>''' for i, q in enumerate(ff["questions"], 1))
         S.append(f'''<section class="ls-s fl-ff" data-part="Starter: Rapid Recall"{st("starter")}><h2>{badge("zap")}Rapid Recall</h2>
 <p class="muted">Four quick questions on last lesson{(" (" + e(ff["from"]) + ")") if ff.get("from") else ""}.</p><ol class="fl-ffl">{qs}</ol>
-<div class="fl-btns"><button type="button" class="stepbtn main fl-ffnext">{svg("checkcircle")}<span>Go through the answers</span></button>
-<button type="button" class="stepbtn fl-ffans" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>
+<div class="fl-btns"><button type="button" class="stepbtn main fl-ffnext has-tip tip-up" data-tip="Next answer (N)">{svg("checkcircle")}<span>Go through the answers</span></button>
+<button type="button" class="stepbtn fl-ffans has-tip tip-up" data-tip="Show all answers (A)" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>
 <button type="button" class="stepbtn t-show fl-ffchg">{svg("cycle")}<span>Change topic</span></button></div>
 <div class="fl-ffpick" hidden></div>{tnote(L.get("teacher", ""))}</section>''')
         # Aim + success
@@ -241,7 +251,7 @@ def build(ctx, lessons):
                     inner = f'''<p class="fl-do">{e(a["do"])}</p>{act_html(a, e, svg, f"{L['slug']}-{an}")}'''
                 x = a.get("stretch")
                 more = f'''<div class="fl-more{" fl-more60" if x.get("on60") else ""}"><p class="fl-moreh">{svg("flame")}Extra challenge</p><ol class="fl-qs"><li class="fl-q"><p>{e(x["q"])}</p><div class="ls-lines" data-n="{int(x.get("lines", 2))}"></div>
-<div class="fl-btns">{f'<button type="button" class="stepbtn fl-bh" aria-pressed="false">{svg("bulb")}<span>Hint</span></button>' if x.get("hint") else ""}<button type="button" class="stepbtn fl-ba" aria-pressed="false">{svg("checkcircle")}<span>Model answer</span></button></div>
+<div class="fl-btns">{f'<button type="button" class="stepbtn fl-bh has-tip tip-up" data-tip="Hint (H)" aria-pressed="false">{svg("bulb")}<span>Hint</span></button>' if x.get("hint") else ""}<button type="button" class="stepbtn fl-ba" aria-pressed="false">{svg("checkcircle")}<span>Model answer</span></button></div>
 {f'<p class="fl-hint" hidden>{svg("bulb")}{e(x["hint"])}</p>' if x.get("hint") else ""}<p class="fl-ans" hidden>{svg("checkcircle")}{e(x["answer"])}</p></li></ol></div>''' if x else ""
                 lvl = ("Bronze and Gold pupils may see a different version of this activity on their own screens. On the board, the Level switch at the top of the page picks which version shows." if vs else "") + \
                       (" The Extra challenge box is for Gold pupils" + (" and for everyone in a 60 minute lesson" if x.get("on60") else "") + ": anyone who finishes early can start it." if x else "")
@@ -255,9 +265,9 @@ def build(ctx, lessons):
                 items = []
                 for q in lvl["q"]:
                     qn += 1
-                    items.append(f'''<li class="fl-q"><p>{e(q["q"])}</p><div class="ls-lines" data-n="{int(q.get("lines", 2))}"></div>
-<div class="fl-btns">{f'<button type="button" class="stepbtn fl-bh" aria-pressed="false">{svg("bulb")}<span>Hint</span></button>' if q.get("hint") else ""}<button type="button" class="stepbtn fl-ba" aria-pressed="false">{svg("checkcircle")}<span>Model answer</span></button></div>
-{f'<p class="fl-hint" hidden>{svg("bulb")}{e(q["hint"])}</p>' if q.get("hint") else ""}<p class="fl-ans" hidden>{svg("checkcircle")}{e(q["answer"])}</p></li>''')
+                    items.append(f'''<li class="fl-q"><p>{parts_html(q["q"], e)}</p><div class="ls-lines" data-n="{int(q.get("lines", 2))}"></div>
+<div class="fl-btns">{f'<button type="button" class="stepbtn fl-bh has-tip tip-up" data-tip="Hint (H)" aria-pressed="false">{svg("bulb")}<span>Hint</span></button>' if q.get("hint") else ""}<button type="button" class="stepbtn fl-ba" aria-pressed="false">{svg("checkcircle")}<span>Model answer</span></button></div>
+{f'<p class="fl-hint" hidden>{svg("bulb")}{e(q["hint"])}</p>' if q.get("hint") else ""}<p class="fl-ans" hidden>{svg("checkcircle")}<span>{parts_html(q["answer"], e)}</span></p></li>''')
                 pans.append(f'<ol class="fl-qs fl-lv{i}" data-lv="{i}"{"" if i == 1 else " hidden"}>{"".join(items)}</ol>')
             S.append(f'''<section class="ls-s fl-task" data-part="Part {pi}: Task"{st(f"task{pi}")}><h2>{badge("pen")}Task {pi}: {e(task.get("title", p["title"]))}</h2>
 <div class="fl-tabs" role="group" aria-label="Pick a level">{tabs}</div>{"".join(pans)}{guide([("Run it", "Pupils answer in their workbook. Most start on Silver; give Bronze to anyone stuck and Gold to anyone who finishes. Hints are on the Hint button. With a few minutes left, show the Model answer for each level and pupils tick or correct their own.")])}</section>''')
@@ -338,9 +348,9 @@ ACT_ICON = {"gaps": "text", "match": "link", "order": "stairs", "table": "grid",
 def act_html(a, e, svg, key):
     """One activity on the lesson page. assets/fullesson.js runs it (tap to answer, Check, Show answers)."""
     t = a["type"]
-    chk = f'<button type="button" class="stepbtn main fl-chk">{svg("checkcircle")}<span>Check</span></button>'
-    one = f'<button type="button" class="stepbtn fl-one">{svg("checkcircle")}<span>Next answer</span></button>'
-    show = one + f'<button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>'
+    chk = f'<button type="button" class="stepbtn main fl-chk has-tip tip-up" data-tip="Check (C)">{svg("checkcircle")}<span>Check</span></button>'
+    one = f'<button type="button" class="stepbtn fl-one has-tip tip-up" data-tip="Next answer (N)">{svg("checkcircle")}<span>Next answer</span></button>'
+    show = one + f'<button type="button" class="stepbtn fl-show has-tip tip-up" data-tip="Show all answers (A)" aria-pressed="false">{svg("eye")}<span>Show all answers</span></button>'
     again = f'<button type="button" class="stepbtn fl-again">{svg("undo")}<span>Start again</span></button>'
     btns = f'<div class="fl-btns">{chk}{show}{again}<span class="fl-res" aria-live="polite"></span></div>'
     if t == "gaps":
@@ -354,7 +364,7 @@ def act_html(a, e, svg, key):
         right = "".join(f'<button type="button" class="fl-mr" data-k="{i}"><i></i><span>{e(a["pairs"][i][1])}</span></button>' for i in shuf([r for l, r in a["pairs"]], key))
         return f'<div class="fl-match"><div class="fl-mc">{left}</div><div class="fl-mc">{right}</div></div>{btns}'
     if t == "order":
-        items = "".join(f'<li data-i="{i}"><span>{e(a["items"][i])}</span><button type="button" class="fl-up" aria-label="Move up">{svg("chevdown")}</button><button type="button" class="fl-dn" aria-label="Move down">{svg("chevdown")}</button></li>'
+        items = "".join(f'<li data-i="{i}"><i class="fl-grip" aria-hidden="true"></i><span>{e(a["items"][i])}</span><button type="button" class="fl-up" aria-label="Move up">{svg("chevdown")}</button><button type="button" class="fl-dn" aria-label="Move down">{svg("chevdown")}</button></li>'
                         for i in shuf(a["items"], key))
         return f'<ol class="fl-order">{items}</ol>{btns}'
     if t == "table":
@@ -371,8 +381,8 @@ def act_html(a, e, svg, key):
         m = int(a["marks"])
         score = "".join(f'<button type="button" class="fl-sc" aria-pressed="false">{i}</button>' for i in range(m + 1))
         ms = "".join(f"<li>{e(x)}</li>" for x in a["ms"])
-        return f'''<p class="fl-eq">{e(a["q"])} <b class="fl-mk">[{m}]</b></p><div class="ls-lines" data-n="{int(a.get("lines", m + 1))}"></div>
-<div class="fl-btns"><button type="button" class="stepbtn fl-one">{svg("checkcircle")}<span>Next mark point</span></button><button type="button" class="stepbtn fl-show" aria-pressed="false">{svg("eye")}<span>Whole mark scheme</span></button></div>
+        return f'''<p class="fl-eq">{parts_html(a["q"], e)} <b class="fl-mk">[{m}]</b></p><div class="ls-lines" data-n="{int(a.get("lines", m + 1))}"></div>
+<div class="fl-btns"><button type="button" class="stepbtn fl-one has-tip tip-up" data-tip="Next mark point (N)">{svg("checkcircle")}<span>Next mark point</span></button><button type="button" class="stepbtn fl-show has-tip tip-up" data-tip="Whole mark scheme (A)" aria-pressed="false">{svg("eye")}<span>Whole mark scheme</span></button></div>
 <div class="fl-ms" hidden><ul>{ms}</ul><p class="fl-self"><b>Mark your own answer:</b> <span class="fl-scs">{score}</span> <span>out of {m}</span></p></div>'''
     return ""
 
