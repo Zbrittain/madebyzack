@@ -312,7 +312,13 @@ def build(ctx, lessons):
 <button type="button" class="fl-tier-b fl-lv2" data-tier="2" aria-pressed="true">{svg("stairs")}<b>Silver</b><span>The core lesson</span></button>
 <button type="button" class="fl-tier-b fl-lv3" data-tier="3" aria-pressed="false">{svg("stairs")}<b>Gold</b><span>{"Harder versions, extra challenges, no hints shown" if tiered else "Hardest task level, no hints shown"}</span></button></div>
 {'<div class="fl-tl t-show" id="fl-tl"></div>' if timed else ""}
-<div class="ls-bar fl-bar tbar" role="toolbar" aria-label="Teacher tools">{dl}<button type="button" class="stepbtn fl-coverb" aria-pressed="false" title="Show a fuller teacher guide on every slide: what to say, the subject explained, common mistakes">{svg("idcard")}<span>Cover mode</span></button></div>
+<div class="ls-bar fl-bar tbar" role="toolbar" aria-label="Teacher tools">{dl}</div>
+<section class="fl-ov t-show" id="fl-ov" aria-labelledby="fl-ovh"><div class="fl-ovtop"><h2 id="fl-ovh">{badge("book")}Lesson overview</h2>
+<button type="button" class="fl-coverb fl-sw" aria-pressed="false"><i aria-hidden="true"></i><span><b>Cover teacher</b><small>Fuller notes on every slide</small></span></button>
+<button type="button" class="stepbtn fl-ovprint">{svg("printer")}<span>Print</span></button></div>
+<div class="fl-ovg"><div class="fl-ovbox"><h3>Timeline <span class="fl-ovmin"></span></h3><ol class="fl-ovtl"></ol></div>
+<div class="fl-ovcol"><div class="fl-ovbox"><h3>Goals</h3><ul class="fl-ovgoals">{"".join(f'<li class="fl-lv{i}"><b>{e(c.split(":", 1)[0])}</b><span>{e(c.split(":", 1)[1].strip() if ":" in c else c)}</span></li>' for i, c in enumerate(L.get("success", []), 1))}</ul></div>
+<div class="fl-ovbox fl-ovcover"><h3>How to run it</h3><ol><li>Press <b>Present</b>. Pupils follow on the board.</li><li>Press <b>Next</b> to move on. Each step has its own timer at the top.</li><li>On activities, press <b>Next answer</b> to go over the answers one at a time.</li><li>Tasks have three levels: most pupils start on <b>Silver</b>. Give Bronze to anyone stuck and Gold to anyone who finishes.</li><li>New to the topic? Turn on <b>Cover teacher</b> for what to say on every slide.</li></ol></div></div></div></section>
 <div class="ls fl" id="ls" data-api="{e(API)}" data-title="{e(L["title"])}" data-slug="{L["slug"]}" data-stages="{e(json.dumps([dict(x, ic=svg(x.get("ic", "pen"))) for x in ST] if timed else []))}" data-nopptx>
 {"".join(S)}
 </div>

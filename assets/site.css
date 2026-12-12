@@ -4840,3 +4840,38 @@ html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 .fl-tlg>li{min-width:5.4em}
 .fl-tlg .fl-tls{min-width:0}
 .fl-tlg .fl-tls button{min-width:0}
+/* ===== stage 3b: Lesson overview (teachers), with the Cover teacher switch ===== */
+.fl-ov{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:var(--sp-5);margin:var(--sp-4) 0}
+.fl-ovtop{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:nowrap}
+.fl-ovtop h2{margin:0;flex:1 1 auto;display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-xl)}
+.fl-ovtop .stepbtn{height:var(--btn-h);min-height:0;border-radius:var(--r-s)}
+.fl-sw{display:inline-flex;align-items:center;gap:var(--sp-3);border:0;background:none;font:inherit;color:var(--fg);cursor:pointer;text-align:left;padding:4px}
+.fl-sw i{flex:none;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .15s}
+.fl-sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:var(--sh-1);transition:left .15s}
+.fl-sw[aria-pressed="true"] i{background:var(--accent)}.fl-sw[aria-pressed="true"] i::after{left:23px}
+.fl-sw span{display:flex;flex-direction:column;line-height:1.2}.fl-sw small{color:var(--muted);font-size:var(--fs-xs)}
+@media (prefers-reduced-motion:reduce){.fl-sw i,.fl-sw i::after{transition:none}}
+.fl-ovg{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-4)}
+.fl-ovcol{display:grid;gap:var(--sp-4);align-content:start}
+.fl-ovbox{border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-4)}
+.fl-ovbox h3{margin:0 0 var(--sp-3);font-size:var(--fs-l)}.fl-ovmin{color:var(--muted);font-weight:500;font-size:var(--fs-m)}
+.fl-ovtl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fl-ovtl li{display:grid;grid-template-columns:4.2em 1fr;align-items:center}
+.fl-ovt{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.fl-ovtl .fl-ms2{width:100%;font-size:var(--fs-m);padding:6px;border:0;background:none;color:var(--fg);display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;border-radius:var(--r-s);font:inherit;text-align:left}
+.fl-ovtl .fl-ms2:hover{background:var(--kc-soft)}
+.fl-ovgoals{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fl-ovgoals li{display:grid;grid-template-columns:5em 1fr;gap:var(--sp-2)}
+.fl-ovcover{background:var(--kind-starter-soft);border-color:var(--kind-starter)}
+.fl-ovcover h3{color:var(--kind-starter)}.fl-ovcover ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.fl-cover-on .fl-ovcover h3::after{content:" (cover notes on)";font-weight:500;font-size:var(--fs-s)}
+@media (max-width:800px){.fl-ovg{grid-template-columns:1fr}.fl-ovtop{flex-wrap:wrap}}
+@media print{.fl-printov body *{visibility:hidden}.fl-printov #fl-ov,.fl-printov #fl-ov *{visibility:visible}.fl-printov #fl-ov{position:absolute;left:0;top:0;width:100%;border:0}.fl-printov .fl-ovtop button{display:none}}
+.is-teacher .fl-ov.t-show{display:block!important}
+.fl-sw.fl-coverb[aria-pressed="true"]{background:none;border:0;color:var(--fg)}
+.fl-ovtop .fl-sw{flex:none}
+.fl-ovtl .fl-ms2 span{white-space:normal;display:block}
+@media (max-width:1100px){.fl-ovgoals li{grid-template-columns:1fr;gap:0}}
+.fl-ovtl{gap:0}.fl-ovtl .fl-ms2{padding:3px 6px}
+.fl-ovph{display:block!important;font-size:var(--fs-s);font-weight:700;color:var(--muted);margin:8px 0 2px 4.2em}
+.fl-ovcol{grid-template-rows:auto 1fr}
