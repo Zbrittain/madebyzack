@@ -21,6 +21,7 @@ add it here in the same change.
 6. **One message at a time.** A pop-up, toast or step hint never overlaps another.
 7. **Original only.** Our own names, art and ideas. Never the look or characters of another game.
 8. **Never the arrow character.** Use the line arrow icon.
+9. **No text tables.** Results and scores may use a slim data table (few columns, 1px row lines, no sideways scroll). Rules, options and features never go in a table or a list of text: use icons with short words or numbered steps.
 
 ## 2. What every game has, in the same place
 
