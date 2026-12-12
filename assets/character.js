@@ -49,12 +49,15 @@
   // Which bits of the picture each kind of tile shows (in the 100 x 136 drawing)
   var VW = { full: "0 -16 100 136", skin: "8 6 84 76", hair: "2 -14 96 96", face: "14 12 72 62", eyes: "24 26 52 42", mouth: "31 41 38 30", top: "18 60 64 56",
     legs: "24 84 52 34", feet: "26 98 48 22", head: "2 -14 96 96" };
-  function owned(key) { return (CAT.items[key] || []).filter(function (it) { return it[0] !== "none" && !/^hijab/.test(it[0]) && (it[3] === "staff" ? isTeacher() : owns(key, it[0])); }); }
-  function specialTops() { return (CAT.items.top || []).filter(function (it) { return (it[2] > 0 || it[3]) && owns("top", it[0]); }); }
+  // The shop: things with a price or a badge, cheapest first (teacher-only things only for teachers). Hijabs are free coverings now.
+  function forSale(key) {
+    return (CAT.items[key] || []).filter(function (it) { return it[0] !== "none" && !/^hijab/.test(it[0]) && (it[3] === "staff" ? isTeacher() : true) && (key !== "top" || it[2] > 0 || it[3]); })
+      .sort(function (a, b) { return (owns(key, b[0]) - owns(key, a[0])) || (a[2] || 0) - (b[2] || 0); });
+  }
   // Tabs, each with its groups. A group: n name, key, o options [label, value], v picture view, lab show labels,
   // many pick any, col the colour row under the grid, tip the hint.
   function TABS() {
-    var tops = V2.tops.concat(isTeacher() ? V2.ttops : []).concat(specialTops().map(function (it) { return [it[1], "x:" + it[0]]; }));
+    var tops = V2.tops.concat(isTeacher() ? V2.ttops : []), shopTops = forSale("top").map(function (it) { return [it[1], "x:" + it[0]]; });
     function plain(list) { return list.map(function (x) { return ["", x]; }); }
     return [
       { n: "Skin", v: VW.skin, g: [{ n: "Skin", key: "s", o: V2.skin.map(function (c, i) { return ["Skin tone " + (i + 1), i]; }), v: VW.skin }] },
@@ -65,7 +68,7 @@
         { n: "Nose", key: "nose", clean: FACE, o: plain(V2.nose), v: VW.mouth, pic: VW.mouth },
         { n: "Mouth", key: "mouth", clean: FACE, o: plain(V2.mouth), v: VW.mouth, pic: VW.mouth },
         { n: "Marks", key: "marks", clean: FACE, o: V2.marks, v: VW.face, lab: 1, many: 1, pic: VW.face }] },
-      { n: "Top", v: VW.top, g: [{ n: "Top", key: "top", o: tops, v: VW.top, lab: 1, col: String(look.top).slice(0, 2) === "x:" ? null : ["tc", V2.tc, "Colour"] }] },
+      { n: "Top", v: VW.top, g: [{ n: "Top", key: "top", o: tops, v: VW.top, lab: 1, parts: [{ n: "Free", key: "top", o: tops, v: VW.top, lab: 1 }, { n: "Shop", key: "top", o: shopTops, v: VW.top, lab: 1, shop: "top" }], col: String(look.top).slice(0, 2) === "x:" ? null : ["tc", V2.tc, "Colour"] }] },
       { n: "Legs", v: VW.legs, g: [{ n: "Legs", key: "legs", o: V2.legs, v: VW.legs, lab: 1, col: look.top === "abaya" ? null : ["lc", V2.lc, "Colour"] }] },
       { n: "Feet", v: VW.feet, g: [{ n: "Feet", key: "feet", o: V2.feet, v: VW.feet, lab: 1, col: ["fc", V2.fc, "Colour"] }] },
       { n: "Extras", v: VW.head, g: [
@@ -74,9 +77,9 @@
         { n: "Ears", key: "ears", o: V2.ears, v: VW.head, lab: 1, pic: VW.head },
         { n: "Moving", key: "move", o: V2.move, v: VW.full, lab: 1, pic: VW.full, tip: "Pick one. Free for everyone." },
         { n: "Health", key: "health", o: V2.health, v: VW.full, lab: 1, many: 1, pic: VW.full, tip: "Pick any. Tap again to take one off." },
-        { n: "Shop", v: VW.head, lab: 1, pic: VW.head, tip: "Hats and gadgets you own. Get more in the Extras shop below.", parts: [
-          { n: "Hats", key: "hat", o: [["None", "none"]].concat(owned("hat").map(function (it) { return [it[1], it[0]]; })), v: VW.head, lab: 1 },
-          { n: "Gadgets", key: "gadget", o: [["None", "none"]].concat(owned("gadget").map(function (it) { return [it[1], it[0]]; })), v: VW.head, lab: 1 }] }] }
+        { n: "Shop", v: VW.head, lab: 1, pic: VW.head, tip: "Tap to try something on. Buy it with Brittcoins to keep it.", parts: [
+          { n: "Hats", key: "hat", o: [["None", "none"]].concat(forSale("hat").map(function (it) { return [it[1], it[0]]; })), v: VW.head, lab: 1, shop: "hat" },
+          { n: "Glasses and gadgets", key: "gadget", o: [["None", "none"]].concat(forSale("gadget").map(function (it) { return [it[1], it[0]]; })), v: VW.head, lab: 1, shop: "gadget" }] }] }
     ];
   }
   var BARE = { hat: "none", cover: "", gadget: "none" }, FACE = { hat: "none", gadget: "none", glasses: "" };
@@ -98,6 +101,7 @@
     shuffle: '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
     again: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
     tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     none: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
     book: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',
     check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
@@ -142,13 +146,13 @@
 
   // ---- the page frame --------------------------------------------------------------
   root.innerHTML =
-    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Pick a tab, then tap a picture. Everything in the maker is free.</p>' +
+    '<div class="cc-head"><div><h1>Your character</h1><p class="lede">Pick a tab, then tap a picture. Things with a price are in the shop: try them on, then buy them with Brittcoins.</p>' +
     '</div>' +
     '<div class="cc-xp" id="cc-xpbox">'+ A.coin("cc-coin") + '<span><b id="cc-xp">0</b> Brittcoins to spend</span></div></div>' +
     '<div class="cc-note" id="cc-signin" hidden>You can try everything here, but you need to <a href="/account/">sign in</a> to save your character and earn Brittcoins.</div>' +
     '<div class="cc-gift" id="cc-gift" hidden>' + ico("gift") + '<div><b id="cc-gift-t"></b><div class="muted">Your teacher sent you something.</div></div><button type="button" class="btn" id="cc-open">Open it</button></div>' +
     '<nav class="toc cc-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>' +
-    [["maker", "Make your character"], ["extras", "Extras shop"], ["badges", "Badges"], ["earn", "Ways to earn Brittcoins"], ["cc-teacher", "Give a badge"]].map(function (x) {
+    [["maker", "Make your character"], ["badges", "Badges"], ["earn", "Ways to earn Brittcoins"], ["cc-teacher", "Give a badge"]].map(function (x) {
       return '<li' + (x[0] === "cc-teacher" ? ' id="cc-teachlink" hidden' : "") + '><a href="#' + x[0] + '"><span>' + x[1] + "</span></a></li>";
     }).join("") + "</ol></nav>" +
     '<section class="mk" id="maker" aria-label="Make your character">' +
@@ -159,7 +163,6 @@
     '<div class="mk-end"><button type="button" class="mk-act" id="mk-rand">' + ico("shuffle") + "Surprise me</button>" +
     '<span class="mk-againw" id="mk-againw"></span>' +
     '<a class="btn mk-done" id="mk-done" href="' + esc(doneTo) + '">' + ico("tick") + esc(doneWord) + "</a></div></section>" +
-    '<section class="cc-card" id="extras" aria-label="Extras shop"><h2>Extras shop</h2><p class="muted">Spend your Brittcoins on hats, gadgets and special clothes. Tap something to try it on, then buy it. Once it\'s yours it shows in the maker.</p><div id="cc-shop"></div></section>' +
     '<section class="cc-card" id="badges" aria-label="Badges"><h2>Badges</h2><p class="muted">Earn them for Brittcoin goals, streaks, topics and games. Some unlock special items you can\'t buy. Tap a badge you\'ve earned to pin it next to your name, here and in game lobbies.</p><div id="cc-badges"></div></section>' +
     '<section class="cc-card" id="earn"><h2>Ways to earn Brittcoins</h2><div class="cc-earn" id="cc-earn"></div><p class="muted">Brittcoins are only ever spent, never lost. Nobody else sees how many you have.</p></section>' +
     '<section class="cc-card tzone" id="cc-teacher" hidden><h2>Give a student a badge <span class="tonly">Teacher only</span></h2><p class="muted">Type their nickname exactly as it shows in Bug Hunt. They get the badge and ' + 25 + ' Brittcoins when they open their gift.</p>' +
@@ -223,7 +226,8 @@
     fitGroups();
     $("mk-tip").textContent = G.tip || (G.many ? "Pick any. Tap again to take one off." : "");
     var h = "";
-    (G.parts || [G]).forEach(function (P) { h += tiles(P, G.parts ? P.n : ""); });
+    // A group with a free part and a shop part (Top): the colours go straight after the free part, where they apply
+    (G.parts || [G]).forEach(function (P, i) { h += tiles(P, G.parts ? P.n : ""); if (G.parts && G.col && i === 0) h += '<div class="mk-cols in">' + swatches(G.col) + "</div>"; });
     var gr = $("mk-grid"); gr.innerHTML = h; gr.classList.toggle("nolab", !G.lab);
     gr.classList.toggle("few", gr.querySelectorAll(".mk-t").length <= 6 && !G.parts);
     colours(G);
@@ -242,20 +246,28 @@
         var none = G.lab && (o[0] === "None"), lab = G.lab ? o[0] : "";
         return '<button type="button" class="mk-t' + (none ? " none" : "") + '" data-set="' + key + '" data-v="' + esc(o[1]) + '" aria-pressed="' + (look[key] === o[1]) + '"' +
           (lab ? "" : ' aria-label="' + esc(o[0] || G.n + ", option " + (j + 1) + " of " + G.o.length) + '"') + '><span class="mk-th">' + (none ? ico("none") : pic(withV(key, o[1], 0, G.clean), G.v)) + "</span>" +
-          (lab ? '<span class="mk-nm">' + esc(lab) + "</span>" : "") + "</button>";
+          (lab ? '<span class="mk-nm">' + esc(lab) + "</span>" : "") + (G.shop && !none ? price(G.shop, String(o[1]).replace(/^x:/, "")) : "") + "</button>";
       }).join("");
     }
     return h;
   }
+  function price(key, id) {
+    var it = info(key, id); if (!it) return "";
+    if (owns(key, id)) return '<span class="mk-tag own">' + ico("tick") + "Yours</span>";
+    if (it[3] === "staff") return '<span class="mk-tag">Teachers</span>';
+    if (it[3] && !(it[2] > 0)) return '<span class="mk-tag lock">' + ico("lock") + esc((badge(it[3]) || {}).name || "Badge") + "</span>";
+    return '<span class="mk-tag">' + A.coin() + it[2].toLocaleString("en-GB") + "</span>";
+  }
+  function swatches(col) {
+    var ck = col[0], list = col[1];
+    return '<span class="mk-cl">' + col[2] + '</span><div class="mk-sws" style="--n:' + list.length + '">' + list.map(function (c, i) {
+      return '<button type="button" class="mk-sw" style="--c:' + c[1] + '" data-col="' + ck + '" data-v="' + i + '" aria-pressed="' + (look[ck] === i) + '" aria-label="' + esc(c[0]) + '" title="' + esc(c[0]) + '"></button>';
+    }).join("") + "</div>";
+  }
   function colours(G) {
     var cb = $("mk-cols");
-    if (G.col) {
-      var ck = G.col[0], list = G.col[1];
-      cb.innerHTML = '<span class="mk-cl">' + G.col[2] + '</span><div class="mk-sws" style="--n:' + list.length + '">' + list.map(function (c, i) {
-        return '<button type="button" class="mk-sw" style="--c:' + c[1] + '" data-col="' + ck + '" data-v="' + i + '" aria-pressed="' + (look[ck] === i) + '" aria-label="' + esc(c[0]) + '" title="' + esc(c[0]) + '"></button>';
-      }).join("") + "</div>";
-      cb.hidden = false;
-    } else { cb.innerHTML = ""; cb.hidden = true; }
+    if (G.col && !G.parts) { cb.innerHTML = swatches(G.col); cb.hidden = false; }
+    else { cb.innerHTML = ""; cb.hidden = true; }
   }
   // The group buttons stay on one line: picture beside the word, then picture above it, then the word alone
   function fitGroups() {
@@ -307,54 +319,8 @@
     e.preventDefault(); clearTimeout(saveT); saveT = null; saveNow(function () { location.href = doneTo; });
   });
 
-  function renderShop() {
-    var SHOP = [["Clothes", "top"], ["Hats", "hat"], ["Gadgets", "gadget"]], h = "";
-    SHOP.forEach(function (g) {
-      var key = g[1], list = CAT.items[key].filter(function (it) { return it[2] > 0; }).sort(function (a, b) { return a[2] - b[2]; });
-      h += '<div class="cc-group"><h3>' + g[0] + '</h3><div class="cc-tiles">' + list.map(function (it) {
-        var val = key === "top" ? "x:" + it[0] : it[0], s = clone(look); s[key] = val;
-        var own = owns(key, it[0]), short = signed && !own ? it[2] - coins() : 0;
-        return '<div class="cc-item"><button type="button" class="cc-tile" aria-pressed="' + (look[key] === val) + '" data-sk="' + key + '" data-v="' + it[0] + '">' +
-          pic(s, key === "top" ? VW.top : VW.head) + "<span>" + esc(it[1]) + "</span>" + tag(key, it[0], it[2], own) + "</button>" +
-          (own ? '<button type="button" class="cc-buy1 own" data-wk="' + key + '" data-v="' + it[0] + '">Wear</button>'
-               : '<button type="button" class="cc-buy1" data-bk="' + key + '" data-v="' + it[0] + '"' + (short > 0 ? ' aria-disabled="true" title="You need ' + short + ' more Brittcoins"' : "") + ">Buy</button>") + "</div>";
-      }).join("") + "</div></div>";
-    });
-    $("cc-shop").innerHTML = h;
-    function wear(key, id) { look[key] = key === "top" ? "x:" + id : id; }
-    $("cc-shop").querySelectorAll("[data-wk]").forEach(function (b) {
-      b.onclick = function () { wear(b.getAttribute("data-wk"), b.getAttribute("data-v")); changed(); };
-    });
-    $("cc-shop").querySelectorAll("[data-bk]").forEach(function (b) {
-      b.onclick = function () {
-        var key = b.getAttribute("data-bk"), id = b.getAttribute("data-v"), it = info(key, id);
-        if (!signed) { say("Sign in to buy things with Brittcoins."); return; }
-        if (it[2] > coins()) { say("You need " + (it[2] - coins()) + " more Brittcoins for the " + it[1] + "."); return; }
-        if (busy) return; busy = true;
-        A.call("POST", "/buy", { key: key, id: id }).then(function (r) {
-          busy = false;
-          if (r.error) { say(apiError(r)); return; }
-          user = r.user; wear(key, id); changed();
-          A.toast("<b>You bought " + esc(it[1]) + "!</b> " + coins().toLocaleString("en-GB") + " Brittcoins left");
-        }, function () { busy = false; say(apiError({})); });
-      };
-    });
-    $("cc-shop").querySelectorAll("[data-sk]").forEach(function (b) {
-      b.onclick = function () {
-        wear(b.getAttribute("data-sk"), b.getAttribute("data-v")); touched = true; all();
-        if (window.innerWidth < 820) $("mk-pv").scrollIntoView({ behavior: "smooth", block: "center" });
-      };
-    });
-  }
-  function tag(key, id, p, own) {
-    var it = info(key, id);
-    if (it[3] === "staff") return '<span class="cc-unl tonly">Teacher only</span>';
-    if (it[3] && !own && !(p > 0)) return '<span class="cc-unl">Badge: ' + esc(badge(it[3]).name) + "</span>";
-    if (own) return '<span class="cc-own">' + (p || it[3] ? "Yours" : "Free") + "</span>";
-    return '<span class="cc-price">' + A.coin() + p.toLocaleString("en-GB") + "</span>";
-  }
   // Every change saves itself (when you are signed in and not trying shop things on)
-  function all() { renderStage(); renderMaker(); renderShop(); autosave(); }
+  function all() { renderStage(); renderMaker(); autosave(); }
   var saveT = null, saving = false, again = false, after = null;
   function autosave() {
     if (!signed || !touched || trying().length || (saved && JSON.stringify(look) === JSON.stringify(saved))) { savedNote(); return; }

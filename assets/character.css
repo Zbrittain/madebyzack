@@ -173,3 +173,10 @@ html[data-motion="reduce"] .cc-delta{transition:opacity .5s}html[data-motion="re
 .mk-grp.stack .mk-gi{width:22px;height:22px}
 .mk-grp.tight .mk-gi{display:none}
 .mk-sub{grid-column:1/-1;margin:var(--sp-2) 0 0;font-weight:600;font-size:var(--fs-s)}.mk-sub:first-child{margin-top:0}
+/* shop tiles in the maker (stage 4): a price, "Yours" or the badge that unlocks it, always with an icon and a word */
+.mk-tag{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-xs);font-weight:600;color:var(--fg);line-height:1.2;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mk-tag .bcoin{width:15px;height:15px;flex:none}
+.mk-tag .cc-ico{width:14px;height:14px;flex:none}
+.mk-tag.own{color:var(--good,#0b6b62)}
+.mk-tag.lock{color:var(--muted)}
+.mk-cols.in{grid-column:1/-1;border-top:0;padding:var(--sp-1) 0 var(--sp-2);border-bottom:1px solid var(--line)}
