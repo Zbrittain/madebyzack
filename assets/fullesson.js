@@ -139,14 +139,14 @@
           return '<li style="flex:' + m + '"><p><b>' + esc(g.n.replace(/:.*/, "")) + "</b><span>" + m + ' min</span></p><div class="fl-tls">' + g.at.map(function (i) {
             var x = ST[i];
             // each step shows its own icon (activity type etc.); hover or focus shows what is in it (Zack's report 2026-12-11)
-            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" aria-label="' + esc(x.n + ", " + x.m[len] + " min. " + (x.d || "")) + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.s || x.n) + '</span><em class="fl-tip"><span class="fl-tiph"><b>' + esc(x.n) + '</b><i class="fl-tipm">' + ico(I.clock) + x.m[len] + " min</i></span>" + esc(x.d || "") + "</em></button>";
+            return '<button type="button" class="fl-k-' + x.k + (i === cur ? " on" : "") + (i < cur ? " done" : "") + '" style="flex:' + x.m[len] + '" data-i="' + i + '" aria-label="' + esc(x.n + ", " + x.m[len] + " min. " + (x.d || "")) + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.s || x.n) + '</span><em class="fl-tip"><span class="fl-tiph"><b>' + esc(x.L || x.n) + '</b><i class="fl-tipm">' + ico(I.clock) + x.m[len] + " min</i></span>" + esc(x.d || "") + "</em></button>";
           }).join("") + "</div></li>";
         }).join("") + "</ol>" +
         '<p class="fl-key"><span class="fl-k-teach">' + ico(KI.teach) + 'Teach</span><span class="fl-k-do">' + ico(KI["do"]) + 'Pupils do</span><span class="fl-k-check">' + ico(KI.check) + 'Check answers</span><span class="muted">' + tot + " minutes. Tap a step to jump to it.</span></p>";
       if (menu) menu.innerHTML = '<p class="fl-mh">In this lesson</p>' + G.map(function (g) {
         var m = g.at.reduce(function (a, i) { return a + ST[i].m[len]; }, 0), on = g.at.indexOf(here) >= 0, done = here > g.at[g.at.length - 1];
         return '<div class="fl-mg' + (on ? " on" : "") + (done ? " done" : "") + '"><button type="button" class="fl-mgh" data-i="' + g.at[0] + '"><b>' + (done ? ico(I.tick) : "") + esc(g.n) + "</b><span>" + m + "</span></button>" +
-          (g.at.length > 1 && on ? g.at.map(function (i) { var x = ST[i]; return '<button type="button" class="fl-ms2 fl-k-' + x.k + (i === here ? " on" : "") + '" data-i="' + i + '">' + ico(KI[x.k]) + "<span>" + esc(x.s || x.n) + "</span><i>" + x.m[len] + "</i></button>"; }).join("") : "") + "</div>";
+          (g.at.length > 1 && on ? g.at.map(function (i) { var x = ST[i]; return '<button type="button" class="fl-ms2 fl-kd-' + kindOf(i) + (i === here ? " on" : "") + '" data-i="' + i + '">' + (x.ic || ico(KI[x.k])) + "<span>" + esc(x.L || x.s || x.n) + "</span><i>" + x.m[len] + "</i></button>"; }).join("") : "") + "</div>";
       }).join("") + '<p class="muted small">' + tot + " min. Tap to jump.</p>";
       fitTl();
     }
