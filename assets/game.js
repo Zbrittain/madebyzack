@@ -425,6 +425,16 @@
   }
   function howClose() { clearTimeout(HC.t); if (HC.el) HC.el.hidden = true; }
   window.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && HC.el && !HC.el.hidden) howClose(); }, true);
+  var ADDSEL = "#tleft, #fleft, #dtime, .g-toptime", addBusy = false;
+  function addMinute(t) {
+    if (addBusy || !poll.code || !root.classList.contains("g-canadd")) return;
+    addBusy = true; setTimeout(function () { addBusy = false; }, 700);
+    call("/game/addtime", { code: poll.code }).then(function (r) {
+      if (r && r.added && window.MBZFX) { MBZFX.float(MBZFX.at(t, 1.2), "+1 minute"); MBZFX.bump(t, "fx-pop", 500); }
+    }).catch(function () {});
+  }
+  root.addEventListener("click", function (ev) { var t = ev.target.closest && ev.target.closest(ADDSEL); if (t) addMinute(t); });
+  root.addEventListener("keydown", function (ev) { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches(ADDSEL) && root.classList.contains("g-canadd")) { ev.preventDefault(); addMinute(ev.target); } });
   function placeCtrl() {
     var on = !!poll.code;
     if (!on) { if (CTRL.el) CTRL.el.hidden = true; askExit(false); return; }
@@ -441,7 +451,11 @@
     }
     CTRL.el.hidden = false;
     var ls = poll.last, hb = CTRL.el.querySelector(".g-chow");
-    if (ls && ls.phase === "lobby" && window.MBZFX && MBZFX.untrack) MBZFX.untrack();   // a new game: forget the last game's energy and gems
+    if (ls && ls.phase === "lobby" && window.MBZFX && MBZFX.untrack) MBZFX.untrack();
+    // Round 4 (Zack 2026-12-12): on the teacher's screen the time is a button that adds 1 minute
+    var canAdd = ROLE === "host" && !!ls && ls.endsAt > 0 && /^(live|draw|guess)$/.test(ls.phase || "");
+    if (root.classList.contains("g-canadd") !== canAdd) root.classList.toggle("g-canadd", canAdd);
+    if (canAdd) [].forEach.call(root.querySelectorAll(ADDSEL), function (t) { if (!t.title) { t.title = "Click to add 1 minute"; t.setAttribute("role", "button"); t.tabIndex = 0; } });   // a new game: forget the last game's energy and gems
     if (hb) hb.hidden = !(ROLE !== "host" && ls && ls.phase && ls.phase !== "lobby" && ls.phase !== "done" && !ls.practice && HOW[howKey(ls)]);
     if (CTRL.el.parentNode !== root) root.appendChild(CTRL.el);
     var rows = root.querySelectorAll(".g-ctrlrow"); for (var i = 0; i < rows.length; i++) rows[i].classList.remove("g-ctrlrow");
@@ -719,7 +733,9 @@
     if (!list || !window.MBZ_CARDS || ms == null || ms < 6000) { if (count && window.MBZFX) MBZFX.countdown(ms); return; }
     var titles = MBZ_CARDS.list(cid), sc = MBZ_CARDS.has(cid) ? MBZ_CARDS.scene(cid) : "", name = INAMES[s.mode || "bughunt"] || "";
     var slides = list.map(function (x, i) { return x.length > 1 ? { beat: x[0], t: x[1], d: x[2] } : { beat: i + 1, t: titles[i] || "", d: x[0] }; });
-    var showMs = ms - (count ? 3600 : 400), per = Math.max(2400, showMs / slides.length);
+    // Round 4 (Zack 2026-12-12): no separate 3, 2, 1 screen after the slides. The slides stay to the end and their
+    // "Starting in" count goes big for the last 3 seconds, so everyone still starts together.
+    var showMs = ms - 400, per = Math.max(2400, (ms - (count ? 3600 : 400)) / slides.length);
     var ov = document.createElement("div"); ov.className = "g-intro g-keep"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "How to play " + name);
     ov.innerHTML = '<div class="g-ibox"><p class="g-ihead">How to play <b>' + esc(name) + "</b></p>" +
       slides.map(function (sl, i) {
@@ -741,14 +757,16 @@
       // The teacher skipped for everyone: the start came forward, so close the slides and count down now
       var L = poll.last, nm = L && L.phase !== "lobby" ? msOf(L) : null;
       if (nm != null && nm < end - Date.now() - 1500) {
-        introT.forEach(clearTimeout); introT = []; end = Date.now() + nm; close();
-        if (count && window.MBZFX) MBZFX.countdown(Math.max(0, nm)); return clearInterval(tick);
+        introT.forEach(clearTimeout); introT = []; end = Date.now() + nm;
+        introT.push(setTimeout(close, Math.max(0, nm - 400)));
+        var skb = ov.querySelector(".g-iskip"); if (skb) skb.hidden = true;
       }
-      var left = Math.ceil((end - Date.now()) / 1000);
-      var w = ov.querySelector(".g-iwait"); if (w) w.textContent = left > 0 ? "Starting in " + left + " s" : "";
+      var left = Math.ceil((end - Date.now()) / 1000), big = count && left > 0 && left <= 3;
+      if (ov.classList.contains("g-icount") !== big) ov.classList.toggle("g-icount", big);
+      var w = ov.querySelector(".g-iwait"), wt = big ? String(left) : left > 0 ? "Starting in " + left + " s" : "";
+      if (w && w.textContent !== wt) { w.textContent = wt; if (big && window.MBZFX) MBZFX.bump(w, "fx-pop", 500); }
     }, 250);
     introT.push(setTimeout(close, Math.max(0, showMs)));
-    if (count && window.MBZFX) introT.push(setTimeout(function () { MBZFX.countdown(end - Date.now()); }, Math.max(0, ms - 3600)));
     var sk = ov.querySelector(".g-iskip");
     if (sk) sk.onclick = function () { sk.disabled = true; call("/game/skipintro", { code: poll.code }); };   // the next poll brings the new start time
     ov.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" && idx < slides.length - 1) go(idx + 1); if (e.key === "ArrowLeft" && idx > 0) go(idx - 1); });
