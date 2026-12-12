@@ -284,11 +284,11 @@
   var poll = { timer: null, code: null, fails: 0, last: null, every: 1200 };
   // What the teacher was looking at, for the gold Report pop-up (assets/reports.js reads window.mbzReportInfo)
   var reportState = null;
-  var GAME_TITLES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bug Hunt", race: "Class race", lesson: "A live lesson" };
+  var GAME_TITLES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", bumper: "Bumper Ball", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bug Hunt", race: "Class race", lesson: "A live lesson" };
   function gameTitle(s) { return (s.settings && s.mode === "lesson" && s.settings.title) || GAME_TITLES[s.mode || "bughunt"] || "A live game"; }
   (window.mbzReportInfo = window.mbzReportInfo || []).push(function () {
     var s = poll.last || reportState; if (!s) return "";
-    var NAMES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bounty", race: "Class race" };
+    var NAMES = { bughunt: "Bug Hunt", fort: "Fort Fight", tycoon: "Server Tycoon", paint: "Paint Rush", bumper: "Bumper Ball", climb: "Cloud Climb", fish: "Data Fishing", draw: "Pixel Pictures", geo: "Pin Point", bounty: "Bounty", race: "Class race" };
     var st = s.settings || {}, out = [];
     out.push("Game: " + (NAMES[s.mode || "bughunt"] || s.mode) + (s.practice ? " (practice on own)" : "") + (ROLE === "host" ? ", teacher's screen" : ", pupil's screen"));
     out.push("Mode: " + (s.practice || s.pace === "self" || st.pace === "self" ? "own pace" : "teacher-led") + (st.title ? ", set: " + st.title : "") + (s.code ? ", game code " + s.code : ""));
@@ -348,10 +348,10 @@
   // Helpers for Pixel Pictures (draw.js)
   function helpers(extra) {
     return Object.assign({ root: root, call: call, esc: esc, face: face, nameHTML: nameHTML, draw: draw, mmss: mmss, put: put, poll: poll,
-                           stopPolling: stopPolling, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG, zapBug: zapBug }, extra);
+                           stopPolling: stopPolling, token: token, api: API, subLink: subLink, resultsCard: resultsCard, answersHTML: answersHTML, speak: speak, ICO: ICO, bug: bugSVG, zapBug: zapBug }, extra);
   }
   // The other game modes (draw.js, tycoon.js) register themselves here
-  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT, paint: window.MBZ_PAINT, race: window.MBZ_RACE })[s.mode] : null;
+  function modeOf(s) { return s && s.mode && s.mode !== "bughunt" ? ({ draw: window.MBZ_DRAW, tycoon: window.MBZ_TYCOON, bounty: window.MBZ_BOUNTY, climb: window.MBZ_CLIMB, fish: window.MBZ_FISH, geo: window.MBZ_PIN, fort: window.MBZ_FORT, paint: window.MBZ_PAINT, bumper: window.MBZ_BUMPER, race: window.MBZ_RACE })[s.mode] : null;
   }
   // Games pupils must sign in for (the server has the same list: NEEDS_LOGIN in backend/api/games.mjs)
   var NEEDS_LOGIN = {}; // e.g. { climb: true } to force sign-in again
@@ -519,6 +519,12 @@
     "#wboost": ["snow", '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'],
     "#wshrink": ["thaw", '<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>'],
     "#wstop": ["stop", '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M9 12h6"/>'],
+    "#bb-pw-boost": ["boost", '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
+    "#bb-pw-gems": ["lucky", '<path d="M6 4h12l4 5-10 11L2 9z"/><path d="M2 9h20"/>'],
+    "#bb-pw-giant": ["giant", '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>'],
+    "#bb-pw-extra": ["extra", '<circle cx="8" cy="13" r="5"/><circle cx="17" cy="9" r="4"/>'],
+    "#bb-pw-ice": ["snow", '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'],
+    "#bb-pw-gold": ["gold", '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'],
     "#c-me, #f-me": ["back", '<path d="M7 5l12 7-12 7z"/>'],
     "#end, #pp-end": ["end", '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>']
   };
@@ -1477,6 +1483,7 @@
         ["fort", window.MBZ_FORT ? MBZ_FORT.art() : "", "Fort Fight", "Build a fort and throw snowballs.", "battle", ["self", "teams"]],
         ["tycoon", window.MBZ_TYCOON ? MBZ_TYCOON.art() : "", "Server Tycoon", "Earn gems and upgrade your servers.", "race", ["self"]],
         ["paint", window.MBZ_PAINT ? MBZ_PAINT.art() : "", "Paint Rush", "Paint the map in your team colour.", "battle", ["self", "teams"]],
+        ["bumper", "", "Bumper Ball", "Kart football: bump the ball in.", "battle", ["self", "teams"]],
         ["climb", window.MBZ_CLIMB ? MBZ_CLIMB.art() : "", "Cloud Climb", "Jump your way up to the cloud.", "adventure", ["self"]],
         ["fish", window.MBZ_FISH ? MBZ_FISH.art() : "", "Data Fishing", "Catch fish from kilobytes to petabytes.", "adventure", ["self"]],
         ["draw", window.MBZ_DRAW ? MBZ_DRAW.art() : "", "Pixel Pictures", "One draws a keyword, everyone guesses.", "party", ["led"]],
@@ -1647,10 +1654,10 @@
           return '<button type="button" class="g-chip" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(setup[key]) === String(o[0])) + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }
-      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort", isPa = setup.game === "paint", isRa = setup.game === "race";
-      var gname = isRa ? (setup.raceKind === "test" ? "Class test" : "Class race") : isPa ? "Paint Rush" : isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
+      var self = setup.pace === "self", isDraw = setup.game === "draw", isTy = setup.game === "tycoon", isCl = setup.game === "climb", isFi = setup.game === "fish", isGeo = setup.game === "geo", isFo = setup.game === "fort", isPa = setup.game === "paint", isBb = setup.game === "bumper", isRa = setup.game === "race";
+      var gname = isBb ? "Bumper Ball" : isRa ? (setup.raceKind === "test" ? "Class test" : "Class race") : isPa ? "Paint Rush" : isFo ? "Fort Fight" : isGeo ? "Pin Point" : isDraw ? "Pixel Pictures" : isTy ? "Server Tycoon" : isCl ? "Cloud Climb" : isFi ? "Data Fishing" : "Bug Hunt";
       // The game banner (Zack, 2026-12-11: no little game pictures on setup screens, a banner with an icon instead)
-      var gid = setup.game || "bughunt", BK = { bughunt: "battle", fort: "battle", paint: "battle", tycoon: "race", race: "race", climb: "adventure", fish: "adventure", draw: "party", geo: "party" };
+      var gid = setup.game || "bughunt", BK = { bughunt: "battle", fort: "battle", paint: "battle", bumper: "battle", tycoon: "race", race: "race", climb: "adventure", fish: "adventure", draw: "party", geo: "party" };
       var BKN = { battle: "Battle", race: "Race", adventure: "Adventure", party: "Party" };
       var sc = window.MBZ_CARDS && MBZ_CARDS.has(gid) ? MBZ_CARDS.scene(gid) : "";
       // Round 2 (Zack): the banner matches the animated cards on the game select screen: the game's own scene, playing
@@ -1736,6 +1743,26 @@
           '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           '<div class="gcard"><p class="g-lbl">4. You</p>' + seg("play", [[0, "Watch the class"], [1, "Play along"]]) +
           '<p class="gm g-small" style="margin-top:8px">' + (setup.play ? "You climb too, as your own character, and can switch to the class board at any time." : "You see the class board: everyone on the map, the time and the top climbers.") + "</p></div>" +
+          pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
+      } else if (isBb) {
+        // Bumper Ball class matches (bumper.js, backend/api/bumper.mjs + live.mjs, Zack 2026-12-12)
+        var bbs = function (k, d) { if (setup[k] == null) setup[k] = d; return seg(k, arguments[2]); };
+        draw('<div class="spread"><h1>Host a game</h1><span class="pill">' + esc(user.nick) + "</span></div>" + picker +
+          '<p class="gm">Kart football. Everyone is shared into two even teams and drives a bumper kart with their own character in it. They answer questions at their own pace to fill their energy and earn gems, then drive into the big ball to knock it into the other team\'s goal. Gems buy kart upgrades at pit stops. Computer karts (all called Bob) fill any gaps so the teams are even. You see the whole arena on the board.</p>' +
+          '<div class="setup">' + topicsCard() +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="gcard"><p class="g-lbl">2. Game length</p>' + minutesPicker() + '<p class="gm g-small" id="avail" style="margin-top:8px"></p></div>' +
+          '<div class="gcard"><p class="g-lbl">3. Pitches</p>' + bbs("bbPitches", "auto", [["auto", "Auto"], ["1", "One"], ["2", "Two"]]) +
+          '<p class="gm g-small" style="margin-top:8px">Two slightly smaller pitches side by side for big classes, with half the class on each. Goals on both count for the team. Auto uses two from 17 players.</p></div>' +
+          '<div class="gcard"><p class="g-lbl">4. Arena size</p>' + bbs("bbSize", "auto", [["auto", "Auto"], ["s", "Small"], ["m", "Medium"], ["l", "Big"]]) +
+          '<p class="gm g-small" style="margin-top:8px">Auto picks the size and the number of balls from how many are on each pitch.</p></div>' +
+          '<div class="gcard"><p class="g-lbl">5. Kart speed</p>' + bbs("bbSpeed", "normal", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]]) + "</div>" +
+          '<div class="gcard"><p class="g-lbl">6. Bobs (computer karts)</p>' + bbs("bbLevel", "normal", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"], ["extreme", "Extreme"]]) +
+          '<p class="gm g-small" style="margin-top:8px">Bobs fill a short team so both sides have the same number of karts.</p></div>' +
+          '<div class="gcard"><div class="opt"><span><b>Energy to drive</b><br><span class="gm g-small">On: driving uses a little energy and boosting a lot, so pupils need to keep answering. When it runs out their kart crawls (they get a warning first).</span></span>' +
+          '<button type="button" class="g-chip" data-tog="bbEnergyOff" aria-pressed="' + !setup.bbEnergyOff + '">' + (setup.bbEnergyOff ? "Off" : "On") + "</button></div>" +
+          '<div class="opt"><span><b>Show top players</b><br><span class="gm g-small">The top 5 on the board while playing, and the top 3 at the end.</span></span>' +
+          '<button type="button" class="g-chip" data-tog="board" aria-pressed="' + !!setup.board + '">' + (setup.board ? "On" : "Off") + "</button></div></div>" +
           pickOpt() + '<button type="button" class="gbtn" id="create">Open the lobby</button><p role="status" id="setmsg">' + esc(msg || "") + "</p></div></div>");
       } else if (isPa) {
         var PP = (window.MBZ_PAINT && window.MBZ_PAINT.PAIRS) || [];
@@ -1854,7 +1881,7 @@
       tidySetup();
       function save() { put("mbz-host-setup", setup); setupScreen(); }
       root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () {
-        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" || k === "raceKind" || k === "raceTopic" || k === "funits" ? v : +v; save(); }; });
+        var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); setup[k] = k === "pace" || k === "geoMap" || k === "fortLook" || k === "names" || k === "endShow" || k === "raceKind" || k === "raceTopic" || k === "funits" || /^bb[A-Z]/.test(k) ? v : +v; save(); }; });
       // The words for Pixel Pictures, spread across the topics picked
       function drawGame() {
         return drawWords().then(function (b) {
@@ -1921,8 +1948,9 @@
         if (!setup.subs.length && !isGeo && !isRa) { document.getElementById("setmsg").textContent = "Pick at least one topic."; return; }
         document.getElementById("setmsg").textContent = "Setting up...";
         (isGeo ? geoGame() : isRa ? raceGame() : isDraw ? drawGame() : bank().then(function (b) {
-          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa ? 40 : setup.n);
+          var qs = pickQuestions(b, setup.subs, setup.pace === "self" || isTy || isCl || isFi || isFo || isPa || isBb ? 40 : setup.n);
           if (isCl) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "climb", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, nets: !setup.nonets } });
+          if (isBb) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "bumper", questions: qs, settings: { minutes: setup.minutes || 5, board: !!setup.board, pitches: setup.bbPitches || "auto", size: setup.bbSize || "auto", speed: setup.bbSpeed || "normal", level: setup.bbLevel || "normal", energy: !setup.bbEnergyOff } });
           if (isPa) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "paint", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.energy || 60, colours: setup.colours || 0, calm: !!setup.paintCalm, pvp: !!setup.paintPvp } });
           if (isFi) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fish", questions: qs, settings: { minutes: setup.minutes || 8, board: setup.board, energy: setup.fenergy || 20, surprises: !!setup.fishSurprise, units: setup.funits === "weight" ? "weight" : "data", sellPoints: setup.fishSell !== false, maths: !!setup.fishMaths } });
           if (isFo) return call("/game/create", { pickSecs: setup.pickSecs == null ? 60 : setup.pickSecs, names: setup.names === "typed" ? "typed" : "random", endShow: setup.endShow === "board" ? "board" : "podium", guard: guardOf(), mode: "fort", questions: qs, settings: { minutes: setup.minutes || 8, look: setup.fortLook || "snow", teams: !!setup.fortTeams } });
@@ -2032,7 +2060,7 @@
       var canPlay = isClimb || s.mode === "geo";   // games the teacher can join as a player
       var solo = canPlay && !s.players;
       if (M) s.boss = s.boss || { max: 0, hp: 0, zaps: 0 };
-      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush", race: s.settings && s.settings.kind === "test" ? "Class test" : "Class race" }[s.mode] || "Bug Hunt") + "</span>" +
+      var top = '<div class="spread"><span class="pill">' + ({ draw: "Pixel Pictures", tycoon: "Server Tycoon", bounty: "Bug Hunt", climb: "Cloud Climb", fish: "Data Fishing", geo: "Pin Point", fort: "Fort Fight", paint: "Paint Rush", bumper: "Bumper Ball", race: s.settings && s.settings.kind === "test" ? "Class test" : "Class race" }[s.mode] || "Bug Hunt") + "</span>" +
         // The join code, big and clear in every game (Zack, 2026-12-10). Click it or press Alt+J for the full join card.
         '<button type="button" class="g-joinpill" data-joincard title="Show how to join">' + ICO.globe + "<span>" + esc(CFG.joinUrl || location.host + "/play") + '</span><span class="g-jcode tabnum">' + esc(s.code.slice(0, 3) + " " + s.code.slice(3)) + '</span></button>' +
         '<span class="g-row"><span class="pill tabnum">' + s.players + " player" + (s.players === 1 ? "" : "s") + "</span>" +
