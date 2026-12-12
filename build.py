@@ -860,10 +860,10 @@ def build_search():
 
 def build_settings():
     """/settings/: the admin page (Zack, 2026-12-11). Every admin-only tool is gathered here and nowhere else:
-    timetable card, Reports, Fast Four, Brittcoins. Only admins (html.is-owner, site.js) see it; everyone else
+    Reports, Fast Four, Brittcoins, sign-ups (timetable card removed 2026-12-12, Zack: Admin is for global changes
+    to games, the site and users; the timetable stays at /my-day/). Only admins (html.is-owner, site.js) see it; everyone else
     gets a polite "not available". The APIs still check admin on the server. Not the settings gear (text size etc.)."""
-    tiles = [("/my-day/", "calendar", "Timetable", "Your week, cover and meetings"),
-             ("/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
+    tiles = [("/reports/", "checklist", "Reports", "Bugs and ideas sent from the site"),
              ("/teach/fast-four/", "zap", "Fast Four", "Starter quiz in Google Forms"),
              ("/coins/", "coin", "Brittcoins", "Where pupils' coins come from")]
     tl = "".join(f'<a class="ad-tile" href="{h}">{svg(i)}<b>{t}</b><span>{d}</span></a>' for h, i, t, d in tiles)
@@ -873,9 +873,8 @@ def build_settings():
 <div class="tc-top"><h1>{svg("key")}<span>Admin</span></h1></div>
 <p class="muted">Only you see this page.</p>
 <nav class="ad-tiles" aria-label="Admin tools">{tl}</nav>
-<div id="md-mini" class="md-in"></div>
 <section id="signups" class="su-box"></section>
-</div>{my_day_js()}<script src="/assets/classes.js?v={BUILD}" defer></script>'''
+</div><script src="/assets/classes.js?v={BUILD}" defer></script>'''
     write("/settings/", page("Admin", body, [("Home", "/"), ("Admin", None)], nav="account", index=False, main_cls="tcwide",
                              desc="Admin tools."))
 
@@ -883,7 +882,7 @@ def build_settings():
 def build_reports():
     """/reports/: teacher only list of bug and addition reports made with the gold Report button (assets/reports.js)."""
     body = f'''<h1>Reports {TONLY}</h1>
-<p class="lede">Bugs and additions you report from any page: press <b>Alt+T</b> (<b>Option+T</b> on a Mac), or use <b>Report a bug or idea</b> in the settings gear. Each one keeps a picture of the page and exactly what was on screen. Tick one when it's sorted. See also the <a href="/coins/">Brittcoin log</a>.</p>
+<p class="lede">Bugs and additions you report from any page: press <b>Alt+T</b> (<b>Option+T</b> on a Mac), or use <b>Report a bug or idea</b> in the settings gear. Each one keeps a picture (press <b>Pick an area</b> to drag a box round just the bit you mean) and exactly what was on screen. Tick the boxes to copy, mark complete, archive or delete several at once, or press <b>Edit</b> to change one. See also the <a href="/coins/">Brittcoin log</a>.</p>
 <p class="rpl-empty" id="rpl-msg" role="status" hidden></p>
 <div id="rpl"></div>
 <script src="/assets/reports-list.js?v={BUILD}" defer></script>'''

@@ -45,6 +45,22 @@ r = await call("T", "/reports/delete", { id: withShot }); assert.equal(r.status,
 r = await call("T", "/reports/shot", { id: withShot }); assert.equal(r.status, 404);
 r = await call("T", "/reports/delete", { id: first }); assert.equal(r.status, 200);
 r = await call("T", "/reports/list"); assert.equal(r.reports.length, 1);
+// several at once, archive, edit, picked area
+const a1 = (await call("T", "/reports/add", { kind: "bug", text: "A1", area: "Picked area: x 10, y 20, 300 x 200 px" })).report;
+assert.equal(a1.area, "Picked area: x 10, y 20, 300 x 200 px");
+const a2 = (await call("T", "/reports/add", { kind: "bug", text: "A2" })).report;
+r = await call("T", "/reports/done", { ids: [a1.id, a2.id], done: true }); assert.equal(r.count, 2);
+r = await call("T", "/reports/archive", { ids: [a1.id, a2.id], archived: true }); assert.equal(r.count, 2);
+r = await call("T2", "/reports/archive", { ids: [a1.id], archived: true }); assert.equal(r.status, 403);
+r = await call("T", "/reports/archive", { ids: [] }); assert.equal(r.status, 400);
+r = await call("T", "/reports/list"); assert.ok(r.reports.filter((x) => x.archived && x.done).length === 2);
+r = await call("T", "/reports/edit", { id: a1.id, kind: "idea", text: "  New words ", section: "Top" }); assert.equal(r.status, 200);
+r = await call("T", "/reports/edit", { id: a1.id, kind: "idea", text: "" }); assert.equal(r.status, 400);
+r = await call("T2", "/reports/edit", { id: a1.id, kind: "idea", text: "x" }); assert.equal(r.status, 403);
+r = await call("T", "/reports/list"); const e1 = r.reports.find((x) => x.id === a1.id);
+assert.equal(e1.text, "New words"); assert.equal(e1.kind, "idea"); assert.equal(e1.section, "Top"); assert.ok(e1.editedAt);
+r = await call("T", "/reports/delete", { ids: [a1.id, a2.id] }); assert.equal(r.status, 200);
+r = await call("T", "/reports/list"); assert.equal(r.reports.length, 1);
 // Google Sheet feed
 const get = (path, q) => handler({ requestContext: { http: { method: "GET" }, domainName: "api.test" }, rawPath: path, queryStringParameters: q, headers: {} });
 r = await call("S", "/reports/sheetlink"); assert.equal(r.status, 403);
