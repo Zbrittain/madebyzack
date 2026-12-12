@@ -4694,12 +4694,14 @@ main.tcwide>.locbar,main.playwide>.locbar{max-width:none}
 /* hover pop-ups: names a button and its key (corner, timer, quiet meter, Back/Next) */
 .has-tip{position:relative}
 .has-tip::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#211a2e;color:#fff;font-size:var(--fs-s);font-weight:600;line-height:1.3;padding:6px 10px;border-radius:var(--r-s);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s;z-index:20;box-shadow:var(--sh-2)}
-.has-tip:hover::after{opacity:1;visibility:visible;transition-delay:.35s}
+.has-tip:not(:hover)::after{display:none}
+.has-tip:hover::after{opacity:1;visibility:visible;animation:mbztip .15s .35s both}
+@keyframes mbztip{from{opacity:0}to{opacity:1}}
 .has-tip[aria-expanded="true"]::after,.has-tip.holding::after{opacity:0;visibility:hidden}
 .has-tip.tip-up::after{top:auto;bottom:calc(100% + 8px)}
 .has-tip.tip-end::after{left:auto;right:0;transform:none}
 .present[data-theme="dark"] .has-tip::after{background:#ece6f6;color:#17131f}
-@media (prefers-reduced-motion:reduce){.has-tip::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.has-tip::after{transition:none;animation:none!important}}
 /* the icon corner (site.js mbzCorner): the same three square buttons in Present and the games */
 .mbz-corner{display:flex;gap:var(--sp-2);justify-content:flex-end}
 .mbz-cbtn{width:var(--btn-h);height:var(--btn-h);display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:var(--fg);cursor:pointer}
@@ -4880,3 +4882,28 @@ html.embed.embed .tstrip.tstrip.t-show{display:none!important}
 .fl-lres[hidden]{display:none}
 .fl-lres b{color:var(--kind-activity)}
 .fl-lres i{width:1px;height:14px;background:var(--line);margin:0 4px}
+/* Site check 18 + 32 (Zack 2026-12-12): Present slides fill the screen. Key words sit side by side (focus word
+   last) with the picture under the words, so the slide is never tiny in a corner; short slides are centred. */
+.fl-pres .ls-stage>.ls-s.fl-kws .fl-kwg{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.fl-pres .ls-stage>.ls-s.fl-kws .fl-focus{grid-row:auto;grid-column:auto;order:9}
+.fl-pres .ls-stage>.ls-s.fl-kws .fl-kw{display:flex;flex-direction:column}
+.fl-pres .ls-stage>.ls-s.fl-kws .fl-kw .fl-pic{margin-top:auto}
+.fl-pres .ls-stage>.ls-s.fl-kws:not(.ls-ex) .fl-pic svg{max-height:calc(var(--ph,60vh)*1.1);width:100%}
+.fl-pres .ls-stage>.ls-s.fl-kws .fl-kw .fl-pic{margin:auto 0}
+.fl-pres .ls-stage>.ls-s.fl-aim,.fl-pres .ls-stage>.ls-s.ls-title{display:flex;flex-direction:column;justify-content:center}
+/* Site check 31: the pupil's live lesson bar on phones: the lesson name on its own line, icon-only buttons; the
+   activity buttons never wrap (Show all answers and Start again become icons, their words kept for screen readers) */
+@media (max-width:640px){
+  .fl-ptop{flex-wrap:wrap;row-gap:6px}
+  .fl-ptop .fl-pt{flex:1 1 100%;max-width:none;order:-1;color:var(--fg)}
+  .fl-ptop .stepbtn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fl-ptop .stepbtn{padding:0 10px}
+  .fl-btns{flex-wrap:nowrap}
+  .fl-btns .fl-show>span,.fl-btns .fl-again>span,.fl-btns .fl-one>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fl-btns .fl-show,.fl-btns .fl-again,.fl-btns .fl-one{flex:none;padding:0 12px}
+}
+@media (max-width:640px){
+  .fl-btns .stepbtn{white-space:nowrap}
+  .fl-btns .fl-ffans>span,.fl-btns .fl-ffchg>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fl-btns .fl-ffans,.fl-btns .fl-ffchg{flex:none;padding:0 12px}
+}
